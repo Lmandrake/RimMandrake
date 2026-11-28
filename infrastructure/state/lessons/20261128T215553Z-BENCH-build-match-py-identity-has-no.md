@@ -1,0 +1,3 @@
+build_match.py identity has no game flag and reads ArchBig even after eval of game_instance.py env ArchSmall (2026-11-28: game archmagi, game_build rev590, while ArchSmall is rev591). For an ArchSmall live row, write game archmagi.b, instance b and the ArchSmall game build into the row by hand, and do not pass --identity to maturation.py live-row. A vanilla colonist gets more CarryingCapacity from an existing bridge call: jawa/pawn_health action=bionic hediff=ArchotechArm bodyPart=Shoulder (one shoulder: 75 to 94 kg); the pack (jawa/pawn_gear action=inventory) takes any mass with no capacity check, and the pawn's Mass stat counts it.
+item: RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH
+home: skills/rimbridge/SKILL.md
