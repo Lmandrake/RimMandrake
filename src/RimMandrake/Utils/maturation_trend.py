@@ -351,7 +351,9 @@ def rule_lines(d):
          "when a ticket goes stale, is parked, is taken up or comes back: %s." % "; ".join(moved),
          "Left out now: %d of %d open tickets. " % (out_total(d), d["open"])
          + " · ".join("%d %s" % (g[k], GROUP_WORDS[k]) for k in GROUPS) + ".",
-         "Mod = the ticket's id or title names a mod on this page, or a run on it recorded that mod. "
+         "Mod = the non-mod block's one rule: the ticket's id or title names a mod on this page, a run of a mod's stage "
+         "recorded that mod, or its home or every path it names is one mod's (mod_work); a ticket that the lane launched a "
+         "run on is not mod work. "
          "Could not class: %d (in no line)." % d["unclassed"],
          "Closed = done, dropped or superseded. Also in five days, on left-out tickets and not drawn: %d opened, %d closed. "
          "The last hour is still running." % (d["flow_out"]["opened"], d["flow_out"]["closed"])]

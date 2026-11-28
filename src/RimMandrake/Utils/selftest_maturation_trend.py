@@ -138,6 +138,7 @@ def t_left_out_tickets_are_named_and_counted():
 def t_mod_by_the_page_rule_and_unclassed_counted():
     d = run(BASE)
     assert d["unclassed"] == 1 and "Could not class: 1" in " ".join(T.rule_lines(d))
+    assert "mod_work" in " ".join(T.rule_lines(d)), "the graph's words leave out the block's mod_work clause"
     assert T.names_old_mod("RIMMANDRAKE_FIX_OLDMOD_LAMP", "", {"OLDMOD"}) and \
         T.names_old_mod("X_Y", "the OldMod lamp", {"OLDMOD"}) and not T.names_old_mod("X_OLD", "a lamp", {"OLDMOD"})
 
