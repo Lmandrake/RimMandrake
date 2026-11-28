@@ -256,6 +256,9 @@ SETTINGS = {
         "ladderNoKeys": True, "ladderMaxClimberBodySize": 1.2, "raiderChopRadius": 30, "raidLadderChance": 0.35,
         "raidLadderCarrierShare": 0.25, "raiderTakeLadders": True, "raiderTakeLadderRadius": 25, "breachRepairEnabled": True,
         "ladderOverWalls": True, "wallLadderSlowFactor": 4.0,
+        # RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (RM_LadderWeightMath.DefaultLimitKg)
+        "ladderWeightLimitOn": True, "ladderWeightLimitKg": 95.0, "ladderWeightCountsCarried": False,
+        "ladderHeavyCreaturesTry": True,
     },
     # WATER_ART_CANDIDATES_BUILD_WHAT_HE_APPROVED (RM_WaterLooks.cs, scribed from RM_WaterMendSettings.ExposeData under
     # waterDeepTintEnabled). Missing from this table until SITE_SPEC_WIRE_TOWER_COST_KEY's audit

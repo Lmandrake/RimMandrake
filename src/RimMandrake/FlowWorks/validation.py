@@ -1830,7 +1830,13 @@ TOGGLES_NOT_ON_FLOOR = ["rainPocketApproxEnabled", "blastsBreakPitCovers", "pitS
                         "raiderFillLineFollowsDigCap", "deepWaterTintEnabled",
                         # RIMMANDRAKE_PROVE_LIT_CHEMFUEL_BLAST_THROWS_WITH_KNOCKBACK: offline FuelFire_chemfuel_ignition_blast_*;
                         # live northstar/live_chemfuel_blast.py (Explosive Knockback throws), not yet a toggle chain
-                        "chemfuelIgnitionBlastEnabled"]
+                        "chemfuelIgnitionBlastEnabled",
+                        # RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (b049a7c95a): offline LadderWeight_*
+                        # C# cases (RM_LadderWeightMath), not yet a toggle chain
+                        "ladderWeightLimitOn", "ladderWeightCountsCarried", "ladderHeavyCreaturesTry",
+                        # melee across a pit edge needs reach: live northstar/pit_melee_reach_live.py and
+                        # concept_scenes.py's melee scene; stepped pit relief (52182cca96): a look; neither a toggle chain yet
+                        "pitLipMeleeDeniedEnabled", "pitSteppedReliefEnabled"]
 # KNOWN_GOOD_BUILD_SKIP_UNCHANGED_PASS (modcheck/gate.py): what these chains read beyond their code and the game. A chain
 # that shells out or reads files and declares nothing is never skipped by the known-good gate; a declaration must name
 # EVERYTHING the chain reads (it replaces the gate's read scan). The C# SelfTest: the sources it compiles and the runner
