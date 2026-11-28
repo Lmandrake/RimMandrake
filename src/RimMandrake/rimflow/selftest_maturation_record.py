@@ -201,6 +201,8 @@ def t_next_version_sets_aside_numbered_evidence():
     check(kept == OLD_EVIDENCE, "the old version's evidence is kept whole under version/previous/0.1.0/", kept)
     want = sorted(M.rel(MOD, p.rsplit("/", 1)[0] if "/cycle_" in p or "/visit_" in p else p) for p in OLD_EVIDENCE)
     check(sorted(r.get("archived") or []) == want, "the result names every path it set aside", r.get("archived"))
+    aside = M.rel(MOD, "version/previous/0.1.0")
+    check(r.get("aside") == aside, "the result names the folder it set the evidence aside in", r.get("aside"))
     check("set aside in `version/previous/0.1.0`" in (M.read_text(root, MOD, "journal.md") or ""),
           "the journal entry says where the evidence went")
     jt = M.read_text(root, MOD, "journal.md") or ""
@@ -225,6 +227,7 @@ def t_next_version_sets_aside_numbered_evidence():
         rc = M.main(["--root", root, "next-version", MOD, "--by", "BENCH", "--why", "selftest"])
     check(rc == 0 and all(w in buf.getvalue() for w in want), "the CLI line names every path set aside",
           buf.getvalue()[-300:])
+    check(aside in buf.getvalue(), "the CLI line names the folder to land", buf.getvalue()[-300:])
     # an archive folder that already exists is refused before anything moves
     root = rollover_root("roll_taken")
     M.write_text(root, MOD, "version/previous/0.1.0/blind_challenge/cycle_1/SUMMARY.md", "already here\n")
@@ -279,6 +282,18 @@ def t_next_version_refuses_evidence_a_slim_clone_does_not_hold():
     r = M.next_version(root, MOD, "BENCH", "selftest")
     check(r.get("ok") and M.read_text(root, MOD, pic.replace("version/", "version/previous/0.1.0/", 1)) == "png bytes\n",
           "a full clone moves the media with the rest", r)
+    # a work tree git cannot list raises; it never reads as "nothing absent", so nothing moves
+    root = rollover_root("unlistable")
+    g = lambda *a: subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True)
+    g("init", "-q"); g("add", "-A"); g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "base")
+    with open(os.path.join(root, ".git", "index"), "wb") as f:
+        f.write(b"garbage")
+    try:
+        r, raised = M.next_version(root, MOD, "BENCH", "selftest"), None
+    except OSError as e:
+        r, raised = None, e
+    check(raised is not None and M.load(root, MOD).get("version") == "0.1.0" and M.cycle_numbers(root, MOD) == [1, 2],
+          "a work tree git cannot list raises, and nothing moves", (r, raised))
 
 
 def t_next_version_waits_for_his_scope_answer():
