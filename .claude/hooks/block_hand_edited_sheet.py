@@ -34,6 +34,10 @@ WRITE_VERB = re.compile(
     r"\bgit\s+(checkout|restore)\b)")
 SERVER = re.compile(r"\bserve_sheet\.py\b")
 SERVER_READONLY = re.compile(r"--(status|selftest|help)\b")
+# The quoted value of a long option or of -m is prose (a ledger --text/--why, a commit message): the server's name there
+# starts nothing, and refusing it refused ledger closes (RIMMANDRAKE_SERVE_HELPER_SHEETS_OFF_POOL_CLONES_TWO_PINNED_TODAY).
+# `-c "..."` is not blanked, so `bash -c "python3 serve_sheet.py ..."` is still refused.
+PROSE_ARG = re.compile(r"""(--[\w-]+|-m)(\s+|=)("(?:[^"\\]|\\.)*"|'[^']*')""")
 # The 2026-10-31 copy was `cp $N.html $D/`: variables, so no sheet path to match. Here the three parts may sit anywhere in the
 # command, because a helper builds them in shell variables. The page's own block (art/sheet_live_guard.py) stands behind this.
 COPY_VERB = re.compile(r"(?:^|[;&|(]|\bsudo)\s*(?:cp|rsync|install|scp)\b|\bshutil\.copy|\bCopy-Item\b|\brobocopy\b")
@@ -97,7 +101,8 @@ def refused(tool: str, ti: dict) -> bool:
         # A gated tool excuses only the command it is part of: `art_sheet.py --help; rm <sheet>` used to
         # pass because the exemption looked at the whole line (wave 7, DIRTY_CODE_REVIEW_STANDING_LOOP_1).
         segs = [x for x in re.split(r"&&|\|\||;|\n", cmd) if x.strip()]
-        if any(SERVER.search(x) and not SERVER_READONLY.search(x) and "serve_gated.py" not in x for x in segs):
+        run_segs = [x for x in re.split(r"&&|\|\||;|\n", PROSE_ARG.sub(r"\1\2''", cmd)) if x.strip()]
+        if any(SERVER.search(x) and not SERVER_READONLY.search(x) and "serve_gated.py" not in x for x in run_segs):
             return True
         if SHEETISH.search(cmd) and OUTSIDE.search(cmd) and any(COPY_VERB.search(x.strip()) and re.search(r"\.html?\b|biome_ffar", x, re.I) for x in segs):
             return True

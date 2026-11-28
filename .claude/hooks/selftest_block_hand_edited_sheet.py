@@ -44,6 +44,13 @@ CASES = [
     ({"tool_name": "Bash", "tool_input": {"command": f"echo serve_gated.py && sed -i 's/a/b/' {S}"}}, True),
     ({"tool_name": "Bash", "tool_input": {"command": "python3 src/RimMandrake/Utils/art/serve_gated.py --status; python3 ~/.claude/skills/review-sheets/assets/serve_sheet.py --sheet x_sheet_2026-10-05.html"}}, True),
     ({"tool_name": "Bash", "tool_input": {"command": f"S={S}; rm $S"}}, True),
+    # RIMMANDRAKE_SERVE_HELPER_SHEETS_OFF_POOL_CLONES_TWO_PINNED_TODAY: the server's name in ledger prose or a commit message
+    # starts nothing; a real start, even inside bash -c or systemd-run, is still refused
+    ({"tool_name": "Bash", "tool_input": {"command": "python3 src/RimMandrake/rimflow/cli.py close X --evidence \"gate always 0); no serve_sheet.py process remains\" --why \"w\" --publish"}}, False),
+    ({"tool_name": "Bash", "tool_input": {"command": "./publish -m 'serve_gated execs serve_sheet.py after its gates' a.py"}}, False),
+    ({"tool_name": "Bash", "tool_input": {"command": "bash -c \"python3 ~/.claude/skills/review-sheets/assets/serve_sheet.py --sheet x_sheet_2026-10-05.html\""}}, True),
+    ({"tool_name": "Bash", "tool_input": {"command": "systemd-run --user --unit rm-sheet-x python3 ~/.claude/skills/review-sheets/assets/serve_sheet.py --sheet x_sheet_2026-10-05.html"}}, True),
+    ({"tool_name": "Bash", "tool_input": {"command": "cli.py note X --text \"a; b\" ; python3 serve_sheet.py --sheet x_sheet_2026-10-05.html"}}, True),
 ]
 # content-based (owner card 2026-10-11): a hand-written review sheet of game art is refused anywhere, decided by its pictures
 import base64, tempfile  # noqa: E401,E402
