@@ -33,8 +33,9 @@ ROOTS = [
 SKIP_DIRS = {"obj", "bin", "SelfTest"}
 
 # A static FIELD declaration (not a method/property/const): `... static [readonly] <type> <name> (=|;)`
+# a generic type may hold a tuple "(" but never a method name's "(" (a static method with a default argument is no field)
 FIELD = re.compile(r"^\s*(?:\[[^\]]*\]\s*)*(?:(?:private|internal|public|protected)\s+)*static\s+(?:readonly\s+|volatile\s+)*"
-                   r"(?P<type>[A-Za-z_][\w.]*(?:<[^=;]*>)?(?:\[\])?)\s+(?P<names>\w+(?:\s*,\s*\w+)*)\s*(?:=|;)")
+                   r"(?P<type>[A-Za-z_][\w.]*(?:<(?:[^=;(]|(?<!\w)\()*>)?(?:\[\])?)\s+(?P<names>\w+(?:\s*,\s*\w+)*)\s*(?:=|;)")
 PER_GAME_KEY = r"(?:(?:int|long|Thing|Pawn|Map|Ideo|Faction|Game|Region|Gravship)\b|\()"
 COLLECTION = re.compile(r"^(?:[\w.]*\.)?(?:Dictionary|HashSet|List|Queue|SortedDictionary|SortedSet|Stack)<\s*" + PER_GAME_KEY)
 OBJECT = re.compile(r"^(?:Map|Pawn|Thing|Game|Gravship|Ideo|Faction|RM_MapComponent_\w+|MapComponent_\w+)$")
