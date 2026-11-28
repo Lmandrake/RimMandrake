@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -112,6 +113,8 @@ def t_principal_is_the_conductor_window_or_the_owner():
     import mod_owner_hold
     check(mod_owner_hold.conductor_window(conductor_env(AGENT_SEAT="CONDUCTOR", RIMFLOW_SEAT=""))[0],
           "principal: mod_owner_hold.conductor_window answers through it (CONDUCTOR typed is BENCH)")
+    check(not mod_owner_hold.conductor_window(helper_env())[0],
+          "principal: mod_owner_hold.conductor_window says no to a launched run")
 
 
 def t_a_planted_form_gate_waives_for_the_conductor_only():
@@ -270,8 +273,10 @@ def t_replay_fold_before_the_act_is_recorded():
         rc, text = MH.fold(REPO, "clear-Graffiti-1795250000", item="RIMMANDRAKE_PROBE_FOLLOW_UP_ITEM", why="x", fx=fx)
         check(rc == 0 and "KEPT" in text, "fold replay: a fold of an act the tick has not recorded yet is kept", text)
         MH._append(MH.ACTS, MH._act("clear-Graffiti-1795250000", time.time(), "clear", "Graffiti", "cleared"))
-        open_ = [a for a in MH.read_acts() if a["id"] not in MH.read_folds()]
-        check(not open_, "fold replay: once the tick records it, the act reads folded", open_)
+        acts = MH.read_acts()
+        open_ = [a for a in acts if a["id"] not in MH.read_folds()]
+        check(any(a["id"] == "clear-Graffiti-1795250000" for a in acts) and not open_,
+              "fold replay: once the tick records it, the act reads folded", (acts, open_))
         rc, text = MH.fold(REPO, "clear-Graffiti-1795250001", item="RIMMANDRAKE_NOT_ON_THE_LEDGER", fx=fx)
         check(rc == 2 and "not an item on the ledger" in text, "fold replay: an item off the ledger is still refused",
               text)
@@ -349,7 +354,7 @@ def t_replay_launch_publishes_the_ledger_shard():
         with as_caller(helper_env()):
             rc, text = DH.launch("BENCH", item, "Build.", "sonnet", None, 0, runner=fake, known={item}, clone=clone,
                                  skip_launch_checks="selftest")
-        check(rc == 2 and "is not on origin/main" in text and not fake.published(),
+        check(rc == 2 and "is not on origin/main" in text and "./publish" in text and not fake.published(),
               "launch replay: a helper's launch of an unpublished item is refused as before, nothing published", text)
         fake = FakeSys(shards=shards)
         with as_caller(conductor_env()), contextlib.redirect_stderr(io.StringIO()) as err:
@@ -495,6 +500,7 @@ def main():
         except Exception as e:  # noqa: BLE001  a test that raises is a FAIL with its cause, never a crash of the rest
             check(False, "%s raised" % t.__name__, "%s: %s" % (type(e).__name__, e))
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    shutil.rmtree(TMP, ignore_errors=True)
     return 1 if FAILS else 0
 
 

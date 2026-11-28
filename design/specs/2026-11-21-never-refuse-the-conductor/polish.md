@@ -8,3 +8,6 @@
 
 - `design/specs/2026-11-21-never-refuse-the-conductor/boundary.md` Code line: it lists `maturation_hands.py fold` among the gates that ask principal.form, but `fold()` calls no principal (the behaviour is right; only the page line is wrong).
 - risk: `src/RimMandrake/rimflow/maturation_hands.py` `_fold_his_words` reads owner_said only from the recorded act, so a hand_move recorded before acts carried owner_said never folds by itself (unmeasured: no hand_acts state on SteveDesktop).
+- selftest_never_refuse_conductor.py t_real_ledger_unchanged: risk: a real-ledger write by another seat during the run
+  turns this check red although the test wrote nothing (a false red, never a false green); compare only the shards'
+  lines that carry this test's probe ids.
