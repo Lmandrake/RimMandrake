@@ -103,8 +103,9 @@ namespace RimMandrake.FlowWorks.Hose
         /// <summary>State read: transfers credited to this hose this session (the probe's real-flow rows).</summary>
         public int creditsSeen, unitsSeen;
         /// <summary>State read (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND): true while this laid end holds its tank's
-        /// drawn spigot (TankDrawnPort), with the spigot's bore in map cells; written each time the end's port is resolved
-        /// (RM_MapComponent_Hoses.PortEnd, every drawn frame). Not saved.</summary>
+        /// drawn spigot (TankDrawnPort), with the spigot's coupling point in map cells; written each time the end's port is
+        /// resolved (RM_MapComponent_Hoses.PortEnd, every drawn frame) and cleared when the hose stops lying (Watch) or is
+        /// wound in (DrawAll). Not saved.</summary>
         public bool drawnPortHeld;
         public float drawnPortX = -1f, drawnPortZ = -1f;
 
