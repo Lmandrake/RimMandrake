@@ -21,4 +21,4 @@ marks each file clean (or flags it) and closes each ticket whose `fresh_reader.p
 
 ## Next
 
-- Close each ticket on `fresh_reader.py holds`.
+- Nothing. All 5 tickets closed (ff79574556, 287efde7e3, a1db68b676, a88aaa770a, 4d217aa5f6); the bundle end files the fresh reader of the fixes.
