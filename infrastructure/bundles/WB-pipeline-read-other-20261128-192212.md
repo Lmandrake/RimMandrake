@@ -1,13 +1,11 @@
 # Work bundle WB-pipeline-read-other-20261128-192212 (pipeline:read-other): state
 
-## Done
-- RIMMANDRAKE_READ_FIX_30939D60FF_WITH_FRESH_EYES: closed. design/specs/2026-11-28-joint-walk/boundary.md READ-CLEAN at 49711b38f8 (selftest_joint_walk.py 13/13 pass); one polish line in design/specs/2026-11-28-joint-walk/polish.md.
+## Done (all 5 members closed)
+- RIMMANDRAKE_READ_FIX_30939D60FF_WITH_FRESH_EYES: design/specs/2026-11-28-joint-walk/boundary.md READ-CLEAN (selftest_joint_walk 13/13); polish line in design/specs/2026-11-28-joint-walk/polish.md. Close 337af4af26.
+- RIMMANDRAKE_READ_FIX_998517B9B0_WITH_FRESH_EYES, RIMMANDRAKE_READ_FIX_F39986BF8D_WITH_FRESH_EYES: owner_review_stage.py, walk_map.py READ-CLEAN at b4572e31d8.
+- RIMMANDRAKE_READ_FIX_1DE2B5A88E_WITH_FRESH_EYES: review_map.py READ-CLEAN at 5b696c1c21.
+- RIMMANDRAKE_READ_FIX_2C979BDF9F_WITH_FRESH_EYES: three hose files READ-CLEAN at 7154b4a86b; selftest_hose_pipe_saddle.py row drawends_face_on_saddle read wrong on correct code, repaired at 46c206c96b (red_seen.json), file FLAGGED.
+- Polish lines for all FlowWorks findings: design/concepts/FlowWorks/version/polish.md.
 
-## In hand (four rm-builder fresh readers, launched by this run; each reports, the worker marks/flags and publishes)
-- review_map.py -> RIMMANDRAKE_READ_FIX_1DE2B5A88E_WITH_FRESH_EYES (with owner_review_stage.py)
-- owner_review_stage.py + walk_map.py -> 1DE2B5A88E, 998517B9B0, F39986BF8D
-- RM_MapComponent_Hoses.cs; HoseCorridorVersions.cs + validation_hose.py -> 2C979BDF9F
-
-## Next context needs to know
-- Reader brief: /mnt/d/ClaudeWork/rimmandrake/scratch/WB-pipeline-read-other-20261128-192212/reader_brief.md
-- FlowWorks files have the mod's locked bars as page (page_states reads UNREADABLE: bars STALE); mark-clean still records READ-CLEAN.
+## Context after the groups
+- 125k of 1M after group 1; the reads ran in four rm-builder subagents.
