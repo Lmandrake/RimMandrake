@@ -225,6 +225,9 @@ def t_a_check_whose_reads_cannot_be_named_runs_every_time():
         "expansion": "cmd:test -f $HOME/x || python3 un_exp.py",
         "child without record": "cmd:python3 un_env.py",
         "os._exit": "cmd:python3 un_exit.py",
+        "socket": "cmd:python3 un_sock.py",
+        "/proc read": "cmd:python3 un_proc.py",
+        "folder listed by descriptor": "cmd:python3 un_dfd.py",
     }
     fake("un_pipe", "print('x')")
     fake("un_other", "import subprocess; subprocess.run(['true'])")
@@ -232,11 +235,16 @@ def t_a_check_whose_reads_cannot_be_named_runs_every_time():
     fake("un_exp")
     fake("un_env", "import subprocess; subprocess.run([sys.executable, '-c', 'pass'], env={'PATH': '/usr/bin'})")
     fake("un_exit", "os._exit(0)")
+    fake("un_sock", "import socket; s = socket.socket(); s.close()")
+    fake("un_proc", "open('/proc/version').read()")     # its key does not change between runs: only the mark reruns it
+    fake("un_dfd", "fd = os.open(here, os.O_RDONLY)\nos.listdir(fd)\nos.close(fd)")
     for why, t in cases.items():
         name = t.split("un_")[1].split(".py")[0]
         for _ in range(2):
-            co.run_many([t], X["root"], store=store)
+            stats = co.run_many([t], X["root"], store=store)[1]
         chk(runs("un_" + name) == 2, "unnamed: %s runs every time (%d runs of 2)" % (why, runs("un_" + name)))
+        named = (stats.get("unnamed_why") or {}).get(" ".join(t.split())[:160])
+        chk(bool(named), "unnamed: the reading names %s with its reason (checks.unnamed_why: %r)" % (why, named))
     chk(co.plan("python3 a.py")[0] is not None and co.plan("test -f a && python3 a.py --x 1")[0] is not None,
         "unnamed: the simple forms are named")
     chk(co.plan('python3 -c "import sys;sys.path[:0]=[1]; print(2*3)"')[0] is not None
