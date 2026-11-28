@@ -245,6 +245,21 @@ try:
     S.DEF_CONFIG_SRC = os.path.join(tmp, "no_such_config")
     check("def_source_digest of an unread source is None, not a digest", S.def_source_digest() is None,
           S.def_source_digest())
+
+    # site-saves-ship-when-the-registry-changes / steve-games-load-archbigs-def-set: the tick tries a failed --sites
+    # copy again only on a nonzero exit, so --sites exits with the worse of the site-save copy and the def-settings copy
+    real_site, real_def = S.site_saves, S.def_settings
+    try:
+        for site_rc, def_rc in ((0, 1), (1, 0), (0, 2), (0, 0)):
+            S.site_saves = lambda apply, extra=(), _rc=site_rc: _rc
+            S.def_settings = lambda apply, extra=(), _rc=def_rc: _rc
+            sys.argv = ["sync_test_mods.py", "--sites", "--apply", "--also-saves", "/steve2/Saves"]
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = S.main()
+            check("--sites exits %d when the site saves give %d and the def settings %d" % (
+                max(site_rc, def_rc), site_rc, def_rc), rc == max(site_rc, def_rc), rc)
+    finally:
+        S.site_saves, S.def_settings = real_site, real_def
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
