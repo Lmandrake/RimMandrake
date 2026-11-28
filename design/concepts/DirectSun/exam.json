@@ -395,5 +395,877 @@
  },
  "accept_where_reject_core": 0,
  "challenger_misses": [],
- "notes": "Run rm-role-designer-1795887128 held the exam. Both Readers matched expect on all 24 scenarios (17 reject, 7 accept) and named the expect_source bar on each. The scenarios were frozen (scenarios_hash) before any Reader was started; the Readers got a copy with id and text only, outside the concept folder. The Challenger noted two silences, not misses: mountain_band_drawn does not say whether the drawing changes under cloud, and solid_things_cast_lee leaves the 16-cell lee cap out of its range. Helper files: exam_evidence/."
+ "notes": "Run rm-role-designer-1795887128 held the exam. Both Readers matched expect on all 24 scenarios (17 reject, 7 accept) and named the expect_source bar on each. The scenarios were frozen (scenarios_hash) before any Reader was started; the Readers got a copy with id and text only, outside the concept folder. The Challenger noted two silences, not misses: mountain_band_drawn does not say whether the drawing changes under cloud, and solid_things_cast_lee leaves the 16-cell lee cap out of its range. Helper files: exam_evidence/.",
+ "carried": {
+  "e01": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_long_shadow"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "f80dc8b9390e0295cadaf472c030e82598839cca7cee47385ce474edecef4471",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_long_shadow": "8787a991db0b75a16f824bb33f2f7eb58eb815708d82e1f4eba68005d53929bc"
+   }
+  },
+  "e02": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_long_shadow"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "36f5e34e1ee46ce978b9bed2ab0dbb678b36be6e5a4a79ee3f6f26892f2d6318",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_long_shadow": "8787a991db0b75a16f824bb33f2f7eb58eb815708d82e1f4eba68005d53929bc"
+   }
+  },
+  "e03": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_band_drawn"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "5a2b7b4ed500ddbd11b8d3c742cd2bf183dd540387224c43da27136493964bb7",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_band_drawn": "fffbdfa0d2dca19637889ff7f654ed57e1782d34a697fcf21fd0ad3db3454b59"
+   }
+  },
+  "e04": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_band_drawn"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "b69bb4e035f8d9abe194f864f1d1036fae3f0e85429629bef442baa13578c9e7",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_band_drawn": "fffbdfa0d2dca19637889ff7f654ed57e1782d34a697fcf21fd0ad3db3454b59"
+   }
+  },
+  "e05": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "shade_takes_light"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "6113b71241e7d8c309d423784f7c898825c6dabc2d1bf29951b6a25b1784d441",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "shade_takes_light": "ddd9eebdd41e05625c318ddaed421dba42ff459e4a00fd5460e586758751ec7c"
+   }
+  },
+  "e06": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "shade_takes_light"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "e335d4d8e3e07b222575722b1ae6f72205654ae32f01e7a2c62c54c5f012ad36",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "shade_takes_light": "ddd9eebdd41e05625c318ddaed421dba42ff459e4a00fd5460e586758751ec7c"
+   }
+  },
+  "e07": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "one_rule_every_map"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "70acb1a01d6780e2783bc7d05e71db8d9bb0c8f8293c1fd70e347dc0fbe3e5c8",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "one_rule_every_map": "e40653f3db8791cd5e7210e64dfaef5c66dabccceee281e924e9011b5bb3b8d1"
+   }
+  },
+  "e08": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "cover_takes_sun"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "81226f24672943d54437917de3a2a02e4db3e5948a7bac80d0985086269368a7",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "cover_takes_sun": "803e987ec3cdc6ef19cdfae40cf1143986f5603e0e414f18efff887bd65d68a1"
+   }
+  },
+  "e09": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "crowns_shade_ground"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "2fa8655610c2e23d52a2ba2675ddcb8efd257113dc205fd93035616fa6603547",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "crowns_shade_ground": "7a5bd10ceb6ce7f526c9e0194e29508dcacac778ef645d4d93ed3f803fc299ec"
+   }
+  },
+  "e10": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "switches_off_cleanly"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "6d641f6d607fb2b31505e6acaffaba616ddc828a6276af73c35e8ccbb0017862",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "switches_off_cleanly": "58b28816f530304fe3d6f06180b9385c1ead200386873517d459f9ee5ce02634"
+   }
+  },
+  "e11": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "sun_felt_by_height"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "94a9112a4f56c705fad790b991dae3a190e13ef9948655d8b8b56ae0e704d8cc",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "sun_felt_by_height": "091eeedd2fea186100f47c7127966e896f9a47993d491988a8afa317ae5bb328"
+   }
+  },
+  "e12": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "sun_stands_still"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "00f316c7666e75b83ae119d9d614bbad05dd00a3657a48485ca42e7bae28abf2",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "sun_stands_still": "d4e81a7016dc300ecc3250f44b122cff679348c7f9652931c418ff2860019ac0"
+   }
+  },
+  "e13": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "solid_things_cast_lee"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "1db512319be44de8a8ec10103409591aa164e97fd2e60dd2030f73a7485003a5",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "solid_things_cast_lee": "f37c7f987aa8793acf32da0e30f0f4d33e4aeffaab0dde8dfbdf8147cb19249b"
+   }
+  },
+  "e14": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "animals_dash_shade"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "68a46a68fc716c0ef517e495d29101c62e28d3dff91cb4b0a18b4be0db28b03d",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "animals_dash_shade": "3f6fa235273c998a3304d4f9c11fa11138c0a45f4b55695a551c7b1c65b71316"
+   }
+  },
+  "e15": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "colonists_keep_to_shade"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "ff02a8560195c4a5e08c6daf29a1810b06802cdf3a1aaf75ea7029bb071daf79",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "colonists_keep_to_shade": "dd78a4ed56303ae8dd2a8496ec2e2b7cef24bc4dc6b589222e5aa162fca4cb48"
+   }
+  },
+  "e16": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "sand_glare"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "1fd1b2fa0e14a66e22863b977dd71b8014a469f3120b6b4743c1bc9abf6224a8",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "sand_glare": "3f5f7179e981a54544bbc2c85b253cdf6c895365cf6193fcd478452231026009"
+   }
+  },
+  "c01": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_band_drawn"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "5b913fe1f22247d7ef26d50898e20e361d2b75cc38e8706015fcee87e5a95b32",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_band_drawn": "fffbdfa0d2dca19637889ff7f654ed57e1782d34a697fcf21fd0ad3db3454b59"
+   }
+  },
+  "c02": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "shade_takes_light"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "91859f3803feaa1891aef0a51c6503a35f6c3c35ef883b7feec656d90075a39b",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "shade_takes_light": "ddd9eebdd41e05625c318ddaed421dba42ff459e4a00fd5460e586758751ec7c"
+   }
+  },
+  "c03": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "cover_takes_sun"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "e68358e85805504ffbbf7c6a585cd168e48c58da50b807f3acebb6353bf79ea3",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "cover_takes_sun": "803e987ec3cdc6ef19cdfae40cf1143986f5603e0e414f18efff887bd65d68a1"
+   }
+  },
+  "c04": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "mountain_long_shadow"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "3d3f2665c2f17a48a2cf4efa5b5b4d8455e2d397f02ae2710d3a1af85049c93e",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "mountain_long_shadow": "8787a991db0b75a16f824bb33f2f7eb58eb815708d82e1f4eba68005d53929bc"
+   }
+  },
+  "c05": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "one_rule_every_map"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "e17a763603592e854600fd6fa1a844591f1a120608bbb30e9c5cb5a6d130f695",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "one_rule_every_map": "e40653f3db8791cd5e7210e64dfaef5c66dabccceee281e924e9011b5bb3b8d1"
+   }
+  },
+  "c06": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "switches_off_cleanly"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "4148d6caf83d7bcadf2d5923099cd594b78c283be820e496b06a463c8cf18ee6",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "switches_off_cleanly": "58b28816f530304fe3d6f06180b9385c1ead200386873517d459f9ee5ce02634"
+   }
+  },
+  "c07": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "colonists_keep_to_shade"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "reject",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "reject"
+   },
+   "right": true,
+   "hash": "b3beac021f535651a30206e924ac87a36f1d78a8e0642c3efaaaafde79c58ea2",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "colonists_keep_to_shade": "dd78a4ed56303ae8dd2a8496ec2e2b7cef24bc4dc6b589222e5aa162fca4cb48"
+   }
+  },
+  "c08": {
+   "from": {
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+    "readers": [
+     "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)",
+     "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)"
+    ]
+   },
+   "reads": [
+    "sun_felt_by_height"
+   ],
+   "verdicts": {
+    "rm-judge Reader A a0ddee4556af6a738 (fresh Opus; sheet, tree, scenario text only)": "accept",
+    "rm-judge Reader B ab995de3e5f4b5977 (fresh Opus; sheet, tree, scenario text only)": "accept"
+   },
+   "right": true,
+   "hash": "d6217968dcd640c997b4f5341539f48a21df6e11aebe65fa60e4b3477b0cbe5e",
+   "shared": "dd8705e2604445a99fd4dbcf0b76e3efac36826fae5aeb58aa95089795067e57",
+   "unit_hashes": {
+    "sun_felt_by_height": "091eeedd2fea186100f47c7127966e896f9a47993d491988a8afa317ae5bb328"
+   }
+  }
+ },
+ "retake": {
+  "outcome": "none_touched",
+  "retaken": [],
+  "carried": [
+   "e01",
+   "e02",
+   "e03",
+   "e04",
+   "e05",
+   "e06",
+   "e07",
+   "e08",
+   "e09",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05",
+   "c06",
+   "c07",
+   "c08"
+  ],
+  "changed": [],
+  "against": {
+   "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+   "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+   "scenarios_hash": "d97e795634a5e9017a46d694035eedd46181d32b626c076b0ef676883f83e1ff",
+   "at": "2026-11-28T17:41:04Z"
+  },
+  "units": {
+   "sun_felt_by_height": "091eeedd2fea186100f47c7127966e896f9a47993d491988a8afa317ae5bb328",
+   "sun_stands_still": "d4e81a7016dc300ecc3250f44b122cff679348c7f9652931c418ff2860019ac0",
+   "cover_takes_sun": "803e987ec3cdc6ef19cdfae40cf1143986f5603e0e414f18efff887bd65d68a1",
+   "solid_things_cast_lee": "f37c7f987aa8793acf32da0e30f0f4d33e4aeffaab0dde8dfbdf8147cb19249b",
+   "crowns_shade_ground": "7a5bd10ceb6ce7f526c9e0194e29508dcacac778ef645d4d93ed3f803fc299ec",
+   "mountain_long_shadow": "8787a991db0b75a16f824bb33f2f7eb58eb815708d82e1f4eba68005d53929bc",
+   "mountain_band_drawn": "fffbdfa0d2dca19637889ff7f654ed57e1782d34a697fcf21fd0ad3db3454b59",
+   "shade_takes_light": "ddd9eebdd41e05625c318ddaed421dba42ff459e4a00fd5460e586758751ec7c",
+   "shade_readable": "b59d6b773cf05a73a0ff0bc10b641602604d6ca99359054a2e93bde5d0a1ff64",
+   "animals_dash_shade": "3f6fa235273c998a3304d4f9c11fa11138c0a45f4b55695a551c7b1c65b71316",
+   "colonists_keep_to_shade": "dd78a4ed56303ae8dd2a8496ec2e2b7cef24bc4dc6b589222e5aa162fca4cb48",
+   "sand_glare": "3f5f7179e981a54544bbc2c85b253cdf6c895365cf6193fcd478452231026009",
+   "one_rule_every_map": "e40653f3db8791cd5e7210e64dfaef5c66dabccceee281e924e9011b5bb3b8d1",
+   "switches_off_cleanly": "58b28816f530304fe3d6f06180b9385c1ead200386873517d459f9ee5ce02634",
+   "whole_camp_under_the_mountain": "369e8c6040eb2a6f4c844aab57ce65dbf31f51839e22751b27aa69d5363ae876"
+  },
+  "sheet_order": [
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "his words",
+    null
+   ],
+   [
+    "what it is",
+    null
+   ],
+   [
+    "what it is",
+    null
+   ],
+   [
+    "does",
+    "sun_felt_by_height"
+   ],
+   [
+    "does",
+    "sun_stands_still"
+   ],
+   [
+    "does",
+    "cover_takes_sun"
+   ],
+   [
+    "does",
+    "solid_things_cast_lee"
+   ],
+   [
+    "does",
+    "crowns_shade_ground"
+   ],
+   [
+    "does",
+    "mountain_long_shadow"
+   ],
+   [
+    "does",
+    "mountain_band_drawn"
+   ],
+   [
+    "does",
+    "shade_takes_light"
+   ],
+   [
+    "does",
+    "shade_readable"
+   ],
+   [
+    "does",
+    "animals_dash_shade"
+   ],
+   [
+    "does",
+    "colonists_keep_to_shade"
+   ],
+   [
+    "does",
+    "sand_glare"
+   ],
+   [
+    "does",
+    "one_rule_every_map"
+   ],
+   [
+    "does",
+    "switches_off_cleanly"
+   ],
+   [
+    "does",
+    "whole_camp_under_the_mountain"
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "calls that an agent made, which you can undo",
+    null
+   ],
+   [
+    "what it costs",
+    null
+   ],
+   [
+    "what it costs",
+    null
+   ],
+   [
+    "what it costs",
+    null
+   ],
+   [
+    "what it costs",
+    null
+   ],
+   [
+    "what it costs",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "does not",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ],
+   [
+    "later",
+    null
+   ]
+  ],
+  "by": "exam_retake.py carry",
+  "at": "2026-11-28T18:01:46Z"
+ }
 }

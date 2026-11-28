@@ -149,10 +149,17 @@
     "ref": "run rm-role-designer-1795888403",
     "stage": 3,
     "tokens": 291284
+   },
+   {
+    "at": "2026-11-28T18:04:22Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795888776",
+    "stage": 4,
+    "tokens": 194467
    }
   ],
   "reserve": 60000,
-  "spent": 7636087
+  "spent": 7830554
  },
  "coverage_rounds": [
   {
@@ -638,6 +645,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1795888403: stage 3 done"
+  },
+  {
+   "at": "2026-11-28T18:01:05Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "7636087 of 4000000 spent; run rm-role-designer-1795888776 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-28T18:01:06Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1795888776, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-11-28T18:04:24Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1795888776: stage 4 done"
+  },
+  {
+   "at": "2026-11-28T18:04:25Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 24 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -880,12 +911,41 @@
    "run": "rm-role-designer-1795888403",
    "stage": 3,
    "summary": "Stage 3 reopened only because the coverage judge rm-coverage-judge-1795887741 fixed scenes.json itself (11 gaps, all in scenes.json; judge_fixed in coverage_verdict.json). Re-read the judge's scenes against the tree: every requirement names one of the 15 bars, every live-only bar keeps an acceptance scene, the new acceptance scene sc_forest_floor (crowns_shade_ground) names its build item. Gate A lint PASS, showcase set accepted unchanged (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). Tree, sheet, plan and floor unchanged. The build item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL got a note correcting its counts (missing 17 now, the new scene_forest_floor and the extended still_sun_row and live_tree_crowns main), published 18ac47be51. Next: a fresh coverage judge look at stage 5."
+  },
+  {
+   "at": "2026-11-28T18:04:23Z",
+   "inputs": {
+    "exam": "3b813d346db62264bb948f3098a4c095f3a01fe710b93cccfd3f5c1277e3e78a",
+    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
+    "scenes": "91a5ffb3a2641a16130dc71557ddbb38bde60c9f8fe6e4bb1f01762f8ec2c1ad",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
+   },
+   "manifest": {
+    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
+    "floor": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
+    "root": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
+    "scenes": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
+    "sheet": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
+    "tree": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4"
+   },
+   "run": "rm-role-designer-1795888776",
+   "stage": 4,
+   "summary": "Stage 4 re-entered after stage 3 changed only scenes.json (the coverage judge's own fix). exam_retake.py plan: NONE_TOUCHED, nothing any of the 24 scenarios read changed (tree d390b490, sheet 48325532 as examined). Carried all 24 answers with an empty fresh file, which restamped exam.json's inputs; exam_reads.json re-recorded (24 scenarios over 15 leaves). The exam stands: 24/24 right, accept_where_reject_core 0, control missed e15 and c07 on the removed colonists_keep_to_shade bar. No new Readers spent. Next: stage 5, a fresh coverage judge on the current scenes.json."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
