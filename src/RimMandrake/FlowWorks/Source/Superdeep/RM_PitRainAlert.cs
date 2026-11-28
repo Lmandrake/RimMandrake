@@ -20,6 +20,7 @@ namespace RimMandrake.FlowWorks
 		private readonly List<Thing> culprits = new List<Thing>();
 		private readonly Dictionary<Pawn, long> lastDl = new Dictionary<Pawn, long>();
 		private readonly Dictionary<Pawn, int> riseTick = new Dictionary<Pawn, int>();
+		private readonly Dictionary<Pawn, IntVec3> lastAt = new Dictionary<Pawn, IntVec3>();
 		private readonly HashSet<Pawn> seen = new HashSet<Pawn>();
 		private readonly List<Pawn> gone = new List<Pawn>();
 		private int checkedAt = -RecheckTicks;
@@ -66,11 +67,14 @@ namespace RimMandrake.FlowWorks
 						seen.Add(p);
 						long dl = eng.WaterDlAt(p.Position);
 						long was;
-						if (lastDl.TryGetValue(p, out was) && dl > was)
+						IntVec3 at;
+						// a rise on the same square only: a pawn stepping onto a deeper square of the pit is not the water rising
+						if (lastDl.TryGetValue(p, out was) && dl > was && lastAt.TryGetValue(p, out at) && at == p.Position)
 						{
 							riseTick[p] = now;
 						}
 						lastDl[p] = dl;
+						lastAt[p] = p.Position;
 						int rose;
 						int age = riseTick.TryGetValue(p, out rose) ? now - rose : int.MaxValue;
 						bool stays = RM_PitRoomMath.RainStays(p.Downed, p.IsPrisonerOfColony, RM_CliffMask.On,
@@ -100,6 +104,7 @@ namespace RimMandrake.FlowWorks
 			{
 				lastDl.Remove(p);
 				riseTick.Remove(p);
+				lastAt.Remove(p);
 			}
 			return culprits;
 		}
