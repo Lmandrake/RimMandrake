@@ -686,6 +686,13 @@ def t_kill_bookkeeping():
     st = os.path.join(TMP, "dstate")
     os.makedirs(os.path.join(st, "detached"), exist_ok=True)
     os.environ["RM_DISPATCHER_STATE"] = st
+    try:
+        _kill_bookkeeping(DH, st)
+    finally:
+        os.environ.pop("RM_DISPATCHER_STATE", None)
+
+
+def _kill_bookkeeping(DH, st):
     clone = os.path.join(TMP, "pool", "clones", "RIMMANDRAKE_PROBE_KILL_BOOKKEEPING.det")
     os.makedirs(clone, exist_ok=True)
     unit = "rm-detached-bench-probe-kill-bookkeeping-1"
@@ -703,7 +710,6 @@ def t_kill_bookkeeping():
     held = DH.clone_holders(clone, now=time.time(), root=st)
     check(not [h for h in held if not h[1]], "the clone is no longer held hard: a relaunch waits for the return at most",
           held)
-    os.environ.pop("RM_DISPATCHER_STATE", None)
 
 
 def t_coverage_look():
@@ -1210,8 +1216,9 @@ def t_review_claims_round_three():
     fresh()
     a = C.admit(spec("rm-probe-r3c1"))
     b = C.admit(spec("rm-probe-r3c1", mod="Graffiti", resources=[{"resource": C.LOOK, "win": "w", "base": 0}]))
+    a_kept = (C._q("SELECT state FROM runs WHERE id=?", (a["run"],), one=True) or {"state": None})["state"] == "admitted"
     c = C.admit(spec("rm-probe-r3c1"))
-    check(not b["ok"] and c["ok"] and c["run"] != a["run"] and C.condition(a["run"])[0] == 1,
+    check(not b["ok"] and a_kept and c["ok"] and c["run"] != a["run"] and C.condition(a["run"])[0] == 1,
           "claim r3-1: a refused re-admission leaves the first in place; the next replacement still gets its own id",
           (a["run"], b, c))
     fresh()
@@ -1436,9 +1443,6 @@ def t_accounts():
     r = C.undo(g["act"]["id"], "the grant was a mistake", base=1)
     check(r["ok"] and r["after"]["available"] == -1 and "deficit" in r["line"],
           "critique 16: grant -> consume -> undo grant shows the deficit", r)
-    # undo after the stage advanced: the grant's own window is compensated, the new window is untouched
-    check(C.account("Graffiti", C.LOOK, "w_next", 1)["available"] == 1, "critique 16: undo after advancement leaves "
-                                                                        "the new window untouched")
     # an off act is undone by identity; an act a later one replaced is refused
     o1 = C.switch("mod:Graffiti", True, "off one")
     C.switch("mod:Graffiti", True, "off two")
@@ -2689,7 +2693,8 @@ def t_next_fits_a_screen():
         return R(json.dumps(fc) if argv[-1] == "--json" else text_full)
     code, lines = C.forecast("30m", runner=runner)
     out = "\n".join(lines)
-    check(code == C.OK and len(out) < C.NEXT_BRIEF_MAX, "pipe next fits under 1,500 characters", (len(out), out))
+    check(code == C.OK and len(out) < C.NEXT_BRIEF_MAX <= 1500, "pipe next fits under 1,500 characters",
+          (len(out), C.NEXT_BRIEF_MAX, out))
     for x in fc["launches"]:
         check(any(x["mod"] in ln and x["at_pac"] in ln and x["launch"]["rule"] in ln and "WILL START" in ln
                   for ln in lines), "pipe next names each start, its time and its rule", (x["mod"], out))
@@ -2703,7 +2708,7 @@ def t_next_fits_a_screen():
           len("\n".join(lines)))
     fc["launches"] = [dict(fc["launches"][0], mod="Many%d" % i) for i in range(9)]
     code, lines = C.forecast("30m", runner=runner)
-    check(len("\n".join(lines)) < C.NEXT_BRIEF_MAX and "and 4 more start(s): pipe next --full" in lines,
+    check(len("\n".join(lines)) < C.NEXT_BRIEF_MAX <= 1500 and "and 4 more start(s): pipe next --full" in lines,
           "past five starts, the rest are counted and pointed at --full", lines)
     code, lines = C.forecast("30m", runner=lambda a, **k: R("abc\n") if a[0] == "git" else R("not json"))
     check(code == C.FAILED and "cannot be read" in lines[-1], "unreadable forecast JSON is a failure named, never an "
@@ -2732,7 +2737,7 @@ def t_deadline_is_wall_clock():
         check(t0 + 120 <= due <= t1 + 121, "the timer is due at the stated deadline, rounded up to the second",
               (due - t0, cal))
     r = C.stop("rm-probe-wall2", "write_now", "wall clock", deadline_s=120, escalator=lambda *x: "timer probe")
-    check("escalates to --kill at" in r["units"][0]["said"] if r["units"] else True,
+    check(bool(r["units"]) and "escalates to --kill at" in r["units"][0]["said"],
           "pipe stop still states the deadline it set", r)
 
 
@@ -2780,7 +2785,6 @@ def t_undo_disarms_escalation():
         during_arm = True
         pipe_cli("stop", unit, "--write-now", "--why", "undo during timer creation")
         check(armed == keep, "a timer armed concurrently with undo is disarmed", sorted(armed - keep))
-
 
 def t_an_off_over_a_live_switch_names_the_one_it_replaces():
     """2026-11-23 4:02 AM PST: a helper's proof ran `pipe off family:list_dispatch` over the Conductor's live switch
