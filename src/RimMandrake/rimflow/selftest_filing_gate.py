@@ -228,7 +228,7 @@ def t_the_door_calls_the_gate_before_it_writes():
         check("%s calls the gate before the event is written (%d < %d)" % (head[4:].split("(")[0], at, emit),
               0 <= at < emit, None)
         check("%s resolves a refusal after it writes" % head[4:].split("(")[0],
-              emit < body.find("_filed_through_door(") , None)
+              emit < body.rfind("_filed_through_door(") , None)   # the last call; an existing id resolves earlier
     flags = _body(src, "def _filing_flags(s):")
     check("the three ways are on the parser", all(f in flags for f in ('"--not-now"', '"--did-it"', '"--not-worth-it"')))
     check("both doors take them", src.count("    _filing_flags(s)") == 2, src.count("    _filing_flags(s)"))
@@ -453,6 +453,33 @@ def t_the_file_door_refuses_records_and_writes_nothing():
                   "a cosmetic typo in a log line nobody reads")
     check("cli file --not-worth-it: exit 0, nothing filed", rc == 0 and "nothing filed" in out and
           events(env, ID + "_TWO") == [], (rc, out[-400:]))
+
+
+def t_a_refusal_on_an_id_already_filed_resolves_with_evidence():
+    # 2026-11-28 (run of RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS): the item was filed with evidence,
+    # then a second try of the same id was refused and recorded; every later `file` of that id died at the name gate
+    # ("already exists") before the door's resolution was written, so the Stop hook held the run on a refusal no act
+    # could resolve
+    fresh_cli("refiled")
+    env, d = cli_env("refiled")
+    rc, out = cli(env, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe", "--not-now",
+                  "no-tool: the bridge DLL cannot be replaced while a game runs")
+    check("filed with evidence", rc == 0 and len(events(env, ID)) == 1, (rc, out[-400:]))
+    rc, out = cli(env, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe")
+    check("a second try with no evidence: refused and recorded", rc == 6 and
+          [r["id"] for r in FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"])] == [ID], (rc, out[-400:]))
+    rc, out = cli(env, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe", "--not-now",
+                  "no-tool: the bridge DLL cannot be replaced while a game runs")
+    check("again with evidence: the id exists, so nothing new is filed", rc != 0 and "already exists" in out and
+          len(events(env, ID)) == 1, (rc, out[-400:], events(env, ID)))
+    check("and the refusal of the filed id is resolved", FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"]) == [],
+          FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"]))
+    rc, out = cli(env, "file", ID + "_NEW", "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe")
+    rc, out = cli(env, "file", ID, "--for", "CONDUCTOR", "--kind", "bug", "--title", "probe", "--not-now",
+                  "no-tool: the bridge DLL cannot be replaced while a game runs")
+    check("an existing id never resolves the refusal of another id",
+          [r["id"] for r in FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"])] == [ID + "_NEW"],
+          FG.unresolved(UNIT, env["RM_DISPATCHER_STATE"]))
 
 
 def t_per_ruling_alone_is_not_the_owner():
@@ -935,6 +962,7 @@ def main():
         t_the_run_end_names_each_unresolved_refusal,
         t_the_stop_hook_keeps_the_run_until_each_refusal_is_resolved,
         t_the_file_door_refuses_records_and_writes_nothing,
+        t_a_refusal_on_an_id_already_filed_resolves_with_evidence,
         t_per_ruling_alone_is_not_the_owner,
         t_the_spawn_door_has_the_same_gate,
         t_did_it_reads_git_at_the_door,

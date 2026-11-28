@@ -136,6 +136,10 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   and record a resolution after it. Both doors take the three flags.
 - **the-file-door-refuses-records-and-writes-nothing.** Through `cli.py file`: a refusal exits 6, records the refusal
   and writes no ledger event. Then a filing with evidence writes the event and resolves the refusal.
+- **a-refusal-on-an-id-already-filed-resolves-with-evidence.** Through `cli.py file`: when the id is already an item and
+  the run files it again with evidence that passes the door, nothing new is filed (the name gate still refuses the
+  existing id), and an open refusal of that id is resolved as filed, because the work already has its item. It
+  resolves no refusal of another id.
 - **the-spawn-door-has-the-same-gate.** Through `cli.py spawn`: the same refusal, record and resolution.
 - **every-refusal-is-recorded.** Each refusal writes one line `{"at", "unit", "id", "title", "kind", "why"}` to
   `<state>/filing_refusals/<unit>.jsonl`. A filing that passes writes no line.

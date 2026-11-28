@@ -2123,6 +2123,10 @@ def cmd_file(args, seat):
 
 def _file(args, seat, w, pf):
     fg = _filing_door("file", args.id, args.title, args.kind, args)   # before any write (filing_gate.py)
+    if args.id in w.items:
+        # a-refusal-on-an-id-already-filed-resolves-with-evidence: the door passed and the work already has this item, so
+        # an open refusal of this id is resolved as filed; the name gate below still refuses the existing id
+        _filed_through_door(args.id, fg)
     name_note = pf.gate("A1", _mint_or_die, args.id, w)
     args.for_ = _unretire(args.for_)
     _reader_or_die(args.for_)
