@@ -25,8 +25,10 @@ written 2026-11-28. Each promise has a test of its name in `src/RimMandrake/rimf
 ## PROMISES
 
 - **a-refused-start-leaves-no-stage-entry.** A launch that the control store refused, at admission or at the unit's
-  start check, leaves the concept's stage.json history as it was before the open: no `open` row and no `abort` row,
-  no open run, nothing charged. What the open settled for an earlier run (a `retry` charge) stays. A launch that
-  systemd-run itself refused still drops the open run uncharged and records an `abort` row. Added 2026-11-28: 22
-  refused Designer starts on DirectSun left 44 rows in the Designer clone's stage.json. Tested by
-  `t_a_refused_start_leaves_no_stage_entry`.
+  start check, or that was held while its role clone is made (`role_clones.MAKING`), leaves no row of its own in the
+  concept's stage.json: its `open` row and its `over_budget` row are taken back, no `abort` row is written, no open
+  run stays, and nothing is charged for it. What the open settled before this run stays, with its rows: the `retry`
+  row and charge of an earlier run that never closed, a lifted block (`unblock`), a lifted park (`park_lifted`), a
+  return to an earlier stage whose inputs changed (`invalidated`). A launch that systemd-run itself refused still drops the open run uncharged,
+  and its `open` row and an `abort` row stay. Added 2026-11-28: 22 refused Designer starts on DirectSun left 44 rows
+  in the Designer clone's stage.json. Tested by `t_a_refused_start_leaves_no_stage_entry`.

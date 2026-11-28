@@ -1704,7 +1704,9 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
     dispatcher opens the stage's run (an `open` history entry) before systemd-run, and a launch the control store
     refused (at admission, or at the unit's start check) appended an `abort` entry beside it: 22 starts refused on
     DirectSun 2026-11-28 left 44 entries in the Designer clone's stage.json. A refused start now leaves stage.json as it
-    was. A launch systemd-run itself refuses still records its abort (wiring, above). Red on the parent."""
+    was, a start held while the role clone is made (role_clones.MAKING) too; what the open settled for an earlier run
+    that never closed (its retry row and charge) stays, and an over_budget row of this open goes with its open row. A
+    launch systemd-run itself refuses still records its open and abort rows. Red on the parent."""
     import dispatcher as D
     import role_launch as RL
     import time as _t
@@ -1722,8 +1724,10 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
     xroot = os.path.join(tmp, "exec")
     os.makedirs(xroot)
     now = _t.time()
+    import role_clones as RC
     for why in ("REFUSED by control: refused at start: OFF (mod:Wire, act ct_9 at now): off",
-                "REFUSED by control: OFF (mod:Wire, act ct_9 at now): off"):
+                "REFUSED by control: OFF (mod:Wire, act ct_9 at now): off",
+                RC.MAKING + " the role clone is being made"):
         before = DS.load_state(d)
         st = {"roles": {row["name"]: {"run_now": dict(req, at=now - 5)}}, "alarms": {}}
         acts = []
@@ -1744,6 +1748,49 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
         check("a refused start (%s) leaves no open run and charges nothing" % why[:40],
               after.get("running") is None and after["budget"] == before["budget"],
               (after.get("running"), after["budget"], before["budget"]))
+
+    def one_launch(dd, reqd, launch):
+        st = {"roles": {row["name"]: {"run_now": dict(reqd, at=now - 5)}}, "alarms": {}}
+        acts = []
+        RL.decide_roles(s2, st, robs, now, lambda **kw: acts.append(kw), set(), None)
+        la = [a for a in acts if a.get("do") == "role_launch"]
+        D.execute(la, s2, st, xroot, True, now, dict(fx, role_launch=launch))
+        return la     # execute appends its own actions (a failed launch's alarm) after the launch
+
+    # what the open settled for an earlier run stays, and only this open's rows go: an earlier run that never closed
+    # (its `retry` row and charge) on a concept over its task budget (this open's `over_budget` row is taken back)
+    d2 = os.path.join(tmp, "design/concepts/Wire2")
+    DS.init(d2, "Wire2", "WIRE2_ITEM", cap=100000, reserve=10000)
+    DS.charge(d2, 95000, "consult", "gpt")
+    s0 = DS.load_state(d2)
+    s0["running"] = {"run": "rm-role-designer-old", "stage": s0["stage"], "reserved": 5000, "at": "x"}
+    DS.write_json(DS.state_path(d2), s0)
+    before = DS.load_state(d2)
+    req2 = RL.run_now_request(s2, {"role": row["name"], "by": "BENCH", "why": "w", "concept": "design/concepts/Wire2"},
+                              1.0)
+    la = one_launch(d2, req2, lambda r, unit, msg, root_, claude: (
+        False, "REFUSED by control: OFF (mod:Wire2, act ct_9 at now): off", {}))
+    after = DS.load_state(d2)
+    new = after.get("history")[len(before.get("history")):]
+    check("a refused start over budget, after a run that never closed, keeps only that run's retry row",
+          len(la) == 1 and after.get("history")[:len(before.get("history"))] == before.get("history")
+          and [h.get("what") for h in new] == ["retry"] and "rm-role-designer-old" in new[0].get("why", ""), new)
+    check("a refused start after a run that never closed keeps that run's retry charge and charges nothing more",
+          after.get("running") is None and after["budget"]["spent"] == before["budget"]["spent"] + 5000
+          and [c.get("kind") for c in after["budget"]["charges"][len(before["budget"]["charges"]):]] == ["unmeasured"],
+          (after.get("running"), after["budget"]))
+    # a launch systemd-run itself refused still drops the open run uncharged and records an `abort` row
+    d3 = os.path.join(tmp, "design/concepts/Wire3")
+    DS.init(d3, "Wire3", "WIRE3_ITEM", cap=100000, reserve=10000)
+    before = DS.load_state(d3)
+    req3 = RL.run_now_request(s2, {"role": row["name"], "by": "BENCH", "why": "w", "concept": "design/concepts/Wire3"},
+                              1.0)
+    la = one_launch(d3, req3, lambda r, unit, msg, root_, claude: (False, "systemd-run said no", None))
+    after = DS.load_state(d3)
+    new = [h.get("what") for h in after.get("history")[len(before.get("history")):]]
+    check("a launch systemd-run refused records its open and an abort row, drops the open run, charges nothing",
+          [a.get("do") for a in la][:1] == ["role_launch"] and new == ["open", "abort"] and la[0]["unit"] in after["history"][-1].get("why", "")
+          and after.get("running") is None and after["budget"] == before["budget"], (new, after.get("running")))
 
 
 def wiring(tmp, repo):
