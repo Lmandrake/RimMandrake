@@ -177,6 +177,26 @@
     "OWNER:1792410159136516913"
    ],
    "why": "Evidence-for-Ask: the flood doubt went to him in a_root; his answer softened 'every sunlit map' to 'many maps' and made unwanted mountain shade a major planning concern; a cap outside the geometry fights d_geometry_not_biome."
+  },
+  {
+   "id": "d_shade_takes_light",
+   "speaker": "owner",
+   "source": [
+    "OWNER:1795884722833072158"
+   ],
+   "text": "Shade takes the warmth and the light: in any cast shade (a mountain's band, a wall's lee, under a parasol, a roof edge or a tree crown), crops grow slower and solar panels make less power, by the one geometry, on every sunlit map."
+  },
+  {
+   "id": "d_light_share_detail",
+   "speaker": "agent",
+   "source": [
+    "OWNER:1795884722833072158",
+    "OWNER:1792410159136516913",
+    "GUIDING_PRINCIPLES.md",
+    "src/RimMandrake/SolarMirrors/Source/RM_InsolationPatch.cs:20"
+   ],
+   "text": "Design detail of d_shade_takes_light, the design's to refine at stage 3: (1) shade lowers only the sun's share that sun-fed things read (plant growth, solar panel output, sun-powered work tables); it does not lower the glow grid that pawns see and work by, so a parasol's shade never counts as darkness (GUIDING_PRINCIPLES entry 2: a visible effect with no meaning is removed); (2) shade leaves the sky's diffuse light, so a crop in shade grows slower and never stops from shade alone, each plant's own light needs decide how much, and a lamp's glow still feeds it in full; (3) every plant reads it, wild plants and trees included, and a tree never shades itself; (4) a solar panel's output follows the share of its cells in sun; (5) the plant's and the panel's inspect lines name the shade and its cause, so the loss is readable; (6) Mod Settings: a plain on/off 'Shade takes light from plants and solar panels', default on, and the diffuse share as tuning; (7) in-world brake (entry 3): the player builds out of the band, fells trees, mines, or adds lamps; load on every map (entry 5): one shade-grid read per plant per long tick and per panel output, and one new readout line, no second sun model.",
+   "why": "Each follows from his answer plus standing rules with no evidence against: his card says 'grow slower', not stop; one geometry admits no crop-versus-wild exception; darkness in a lee would be a visible effect with no meaning."
   }
  ],
  "asks": [
@@ -301,7 +321,7 @@
   },
   {
    "id": "a_shade_takes",
-   "status": "sent",
+   "status": "answered",
    "author": "rm-role-designer-1795862643",
    "source": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatPatches.cs:151",
@@ -333,6 +353,11 @@
     "by": "rm-judge a64da4d3def01ce1c (fresh reviewer, opus)",
     "verdict": "pass",
     "why": "after four fixes the code claims match (no shade touches crops or panels; sun-powered tables dim in shade); not answered by his words or asked before; the answer changes what gets built; no removal offered; answerable as (a) or (b); after the pass, 'cut stone' became 'dress stone' because the launcher's KEEP_REMOVE regex reads 'cut' as a removal offer"
+   },
+   "answer": {
+    "source": "OWNER:1795884722833072158",
+    "by_card": "Shade takes: what does shade take? → Warmth and light",
+    "recorded_by": "rm-role-designer-1795884947"
    }
   }
  ],
@@ -738,6 +763,18 @@
    "proof_evidence": [
     "src/RimMandrake/Utils/selftest_direct_sun.py"
    ]
+  },
+  {
+   "id": "inv_shade_takes_light",
+   "what": "Shade takes light (new): cast shade lowers the sun's share that plants and solar panels read, by the one geometry (d_shade_takes_light, d_light_share_detail).",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/**/*.cs files that read the shade grid (RM_MapComponent_ShadeGrid) cross-checked against plant growth and solar output (GrowthRate, CompPowerPlantSolar, Insolation), 2026-11-28: only a bridge probe tool matches; RM_InsolationPatch.cs scales panels by sun height only",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1795884722833072158",
+   "source": [
+    "OWNER:1795884722833072158"
+   ]
   }
  ],
  "built_reviewed": [
@@ -963,5 +1000,12 @@
    "boundary": "shade never cools the air (inv_air_heat), whichever way he answers"
   },
   "source": "design/concepts/DirectSun/record.json"
+ },
+ "turn_stage2_close": {
+  "run": "rm-role-designer-1795884947",
+  "answered": [
+   "a_shade_takes"
+  ],
+  "note": "His answer makes the root's 'take the sun from ... a field' true; no ask stays sent; c_lee_mode_vs_parasols_only and c_pipeline_spans_members are not core and settle at stage 3 and the build stages."
  }
 }
