@@ -45,6 +45,9 @@ All in a temp state dir with a faked runner: no systemd unit, no claude, no clon
              60 s, the launch raised, its record stayed "launching" with no unit and held the clone, so the next two
              launches were refused): a systemd-run that does not answer ends launch_failed when systemd reads no unit,
              holding nothing; running when the unit is up after all; never a traceback
+  raised     RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM (2026-11-28): any exception past the record asks systemd:
+             no unit -> launch_failed with the exception and its last frames, no clone held; a unit up -> running;
+             unreadable -> LAUNCH UNCONFIRMED, still launching; a record its finish already wrote keeps what it wrote
   scopegone  RIMMANDRAKE_QUIET_CLEAN_FINISH_SCOPE_ALREADY_GONE: a scope systemd already collected reads clean; any
              other kill failure reads FAILED and the stop is still tried
 """
@@ -1512,9 +1515,10 @@ def t_a_launch_that_raises_records_its_cause_and_holds_no_clone():
     (a traceback, cut to 300 characters on the lane's row, and no control row), so the record stayed `launching` with
     no unit and held its clone. Now an exception of any kind after the record exists asks systemd: no unit ->
     `launch_failed` with the exception in `why`, the clone free; a unit up -> `running`; systemd unreadable -> the
-    record stays `launching`, said as unconfirmed (the lane's dead-run chore resolves it)."""
+    record stays `launching`, said as unconfirmed (the lane's dead-run chore resolves it). A record that its finish
+    already wrote (a helper that ended at once, before the launch raised) keeps what the finish wrote."""
     for n, (state, want_rc, want_status) in enumerate((("inactive", 1, "launch_failed"), ("active", 0, "running"),
-                                                       ("unknown", 1, "launching"))):
+                                                       ("unknown", 1, "launching"), ("finished", 1, "finished"))):
         calls = []
 
         def run(argv, **kw):
@@ -1522,12 +1526,16 @@ def t_a_launch_that_raises_records_its_cause_and_holds_no_clone():
                 return fake_origin_git(argv, kw)
             calls.append(list(argv))
             if argv and argv[0].endswith("systemd-run"):
+                if state == "finished":     # the unit ran and its finish step wrote the record, then the launch raised
+                    u = argv[argv.index("--unit") + 1]
+                    DH.write_record(dict(DH.read_record(u), status="finished", outcome="planted finish"))
                 raise RuntimeError("planted: the launch broke past its record")
             if argv[:3] == ["systemctl", "--user", "show"]:
                 if state == "unknown":
                     return R(1, "")
-                return R(0, state + "\n") if "ActiveState" in argv else R(0, ("not-found" if state == "inactive"
-                                                                                else "loaded") + "\n")
+                gone = state in ("inactive", "finished")
+                return R(0, ("inactive" if gone else state) + "\n") if "ActiveState" in argv else R(
+                    0, ("not-found" if gone else "loaded") + "\n")
             return R(0, "")
         try:
             rc, text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=T0 + 960 + n, runner=run,
@@ -1540,10 +1548,20 @@ def t_a_launch_that_raises_records_its_cause_and_holds_no_clone():
         check(rc == want_rc and rec["status"] == want_status,
               "raised launch: unit %s -> rc %s, record %s (%s)" % (state, rc, rec["status"], text[:120]))
         if state == "inactive":
-            check("planted: the launch broke" in (rec.get("why") or "") and "RuntimeError" in (rec.get("why") or ""),
-                  "raised launch: the record keeps the exception (%s)" % (rec.get("why") or "")[:160])
+            why = rec.get("why") or ""
+            check("planted: the launch broke" in why and "RuntimeError" in why,
+                  "raised launch: the record keeps the exception (%s)" % why[:160])
+            check(re.search(r"\(at File \"[^\"]*\", line \d+, in \w+", why) is not None,
+                  "raised launch: the record keeps the exception's last frames (%s)" % why[-160:])
             later = DH.clone_holders(CLONE, run, now=T0 + 960 + DH.LAUNCH_GRACE_S + 60)
             check(not any(h[0] == unit for h in later), "raised launch: the failed launch holds no clone")
+        if state == "unknown":
+            check(text.startswith("LAUNCH UNCONFIRMED %s" % unit), "raised launch: systemd unreadable says LAUNCH "
+                                                                   "UNCONFIRMED (%s)" % text[:80])
+        if state == "finished":
+            check(rec.get("outcome") == "planted finish" and "LAUNCH RAISED" in text,
+                  "raised launch: a record its finish already wrote keeps what the finish wrote (%s, %s)"
+                  % (rec.get("outcome"), text[:80]))
         DH.write_record(dict(rec, status="finished", returned=T0))     # no holder for the next case
 
 
