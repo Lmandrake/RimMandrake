@@ -25,7 +25,8 @@ mods at `his_walk`. The live part (deploy, load, captures) is the code of the on
 ## DOES NOT SURVIVE (not handled)
 
 - **a-rival-zoom-mod.** When one walked mod's list holds Camera+ and another's holds the simple zoom mod, the joint list
-  holds Camera+ only (the tier never loads both). `check-joint` names that difference from the plain union.
+  holds Camera+ only (the tier never loads both). `check-joint` does not name that difference: it leaves both zoom mods
+  out of its comparison with the plain union, and its judge asks only that one zoom mod is on the list.
 - **two-rebuilds-on-one-map.** Each mod's rebuild steps run in the order named. A later mod's step that makes a fresh map
   is refused, and so are stations of two mods that overlap. Rebuild scripts that move things outside their stations are
   not read.
