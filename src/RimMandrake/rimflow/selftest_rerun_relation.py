@@ -1102,16 +1102,6 @@ def t_a_path_outside_the_repo_is_not_in_the_change():
         tr.close()
 
 
-TESTS = [t_declared_paths_are_exercises_reads_and_file, t_untouched_row_counts, t_touched_check_reruns,
-         t_undeclared_change_reruns_nothing_and_is_listed, t_unreadable_relation_reruns_alone,
-         t_whole_mod_check_reruns_on_any_change, t_whole_mod_check_skips_hashignored,
-         t_csharp_relates_by_source_file, t_python_relates_by_symbol,
-         t_json_relates_by_entry, t_spec_change_reruns, t_rows_from_several_builds, t_walk_not_the_source_is_one_deploy,
-         t_stale_walk_folder_still_reads_the_source_change,
-         t_tier_list_of_any_install_here_counts, t_full_list_is_the_mods_the_game_can_load,
-         t_a_path_outside_the_repo_is_not_in_the_change]
-
-
 def t_python_imports_read_once_per_commit():
     """Three checks declare validation.py and it changed: its imports are parsed once at each of the two commits (the
     symbol tables parse it once more per commit), never once per check."""
