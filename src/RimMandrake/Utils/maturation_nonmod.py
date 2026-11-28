@@ -729,9 +729,6 @@ def section(s, now, spend=None, stage=None):
     sx = LP.six(facts, now, stage=stage_fn)
     out["stage_of"] = {i: st["stage"] for i, st in stage.items()}
 
-    def title(i):
-        return g(items.get(i), "title") if i in items else ""
-
     def oldest(ids):
         ids = [i for i in ids if i in items]
         if not ids:

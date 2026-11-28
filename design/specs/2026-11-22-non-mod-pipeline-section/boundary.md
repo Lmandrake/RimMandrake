@@ -68,7 +68,9 @@ not started, in groups, and the only count it shows as work to start is the grou
   (`item_identity.named_mod`, the rule the mod cards use) or when a run of a mod's own stage on it recorded
   `RM_CONTROL_MOD` (a run that the Workshop Pipeline launched is not one: see the next promise). An id or title
   that names a mod but ties between two mods is "could not class": counted and shown, and in no list. A run that
-  recorded `RM_CONTROL_MOD=none` (detached_helper's mark for no mod) recorded no mod. Every other item is non-mod work.
+  recorded `RM_CONTROL_MOD=none` (detached_helper's mark for no mod) recorded no mod. An item whose id names no mod and
+  that a run with no recorded mod or stage worked (a hand launch on a pipeline-tool ticket, `lane_items_of`) is non-mod
+  work, whatever its title names. Every other item is non-mod work.
   The section states this rule in words. Tested by `t_mod_or_not_by_one_rule`.
 - **a-lane-run-on-a-ticket-that-names-a-mod-is-a-pipeline-repair.** A run that the ticket lane launched (record
   `next_act_owner` list_dispatch, or a work bundle that is not `WB-mod-`) with no `RM_CONTROL_STAGE` is a Workshop
