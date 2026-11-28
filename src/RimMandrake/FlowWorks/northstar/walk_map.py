@@ -82,6 +82,11 @@ class WalkStage(R.Stage):
             self.notes.append("%s at %s NOT spawned (%s)" % (kind, cell, str(r)[:100]))
             return None
         if person:
+            # an adult: a "Colonist" can spawn as a teenager (body size 0.8, 48 kg), who weighs 12 kg less in the same kit
+            # (live ArchSmall 2026-11-28: Joy in full flak armor weighed 65.85 kg and climbed the ladder)
+            g = self.w.call("jawa/set_pawn_age", pawn=pid, biologicalYears=30.0) or {}
+            if g.get("success") is False and "FORWARD-ONLY" not in str(g.get("message")):   # older than 30 already: an adult
+                self.notes.append("adult %s NOT set: %s" % (pid, str(g)[:120]))
             self.chk("clear gear of %s" % pid, self.w.call("jawa/pawn_gear", pawn=pid, action="clear", clearWhat="all"))
             for d in wear:
                 g = self.w.call("jawa/pawn_gear", pawn=pid, action="wear", **{"def": d}) or {}
@@ -94,6 +99,8 @@ class WalkStage(R.Stage):
             m = re.search(r"(\d+)$", str(pid))
             if draft and m:
                 self.w.hp("pawn:%d=draft" % int(m.group(1)))
+        st = (self.w.call("jawa/pawn_stats", pawn=pid, stats="Mass") or {}).get("stats") or [{}]
+        self.say("  %s weighs %s (its Mass stat: body, gear and inventory)" % (pid, st[0].get("valueString")))
         return pid
 
     def fluid(self, c, metres, fluid):

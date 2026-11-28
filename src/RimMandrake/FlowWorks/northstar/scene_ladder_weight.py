@@ -12,7 +12,7 @@ Contract, before the first run:
 - entry point: the fixture save FLOWWORKS_LADDER_WEIGHT_FIXTURE that scene_ladder_weight_stage.py makes (three 3 x 3 pits in
   a row at x 100, 106 and 112, z 100; A and C 2 m with a portable ladder, B 3 m with a wooden wall ladder: an elephant climbs
   2 m of wall by itself). A holds the plain colonist (69.35 kg) on its floor; the armored colonist (77.85 kg) stands north of
-  C, the elephant (240 kg) north of B. Each ladder stands in its pit's north row, hung on the north wall; the lip row is z 103.
+  C, the elephant (240 kg) north of B; each weight is read off the pawn's Mass stat when it is staged. Each ladder stands in its pit's north row, hung on the north wall; the lip row is z 103.
 - valid opportunity: the armored colonist or the elephant stands on the lip row above a ladder, ordered down into its pit.
 - success (last sample): ladder A stands and the plain colonist is out on the ground; ladders C and B are gone; the armored
   colonist and the elephant are still at or above the lip row.
@@ -32,8 +32,8 @@ from scene import cond as c
 
 GAME, SAVE = "ArchSmall", "FLOWWORKS_LADDER_WEIGHT_FIXTURE"
 LIP = 103                                            # the pits' lip row (pits z 100..102)
-PLAIN, HEAVY, ELEPH = "Human43075", "Human43082", "Elephant43090"     # in that save (scene_ladder_weight_stage.py prints them)
-LADDERS = ["RM_LadderPortable43072", "RM_LadderPortable43073", "RM_Ladder43074"]   # A (plain), C (armored), B (elephant)
+PLAIN, HEAVY, ELEPH = "Human39469", "Human39476", "Elephant39484"     # in that save (scene_ladder_weight_stage.py prints them)
+LADDERS = ["RM_LadderPortable39466", "RM_LadderPortable39467", "RM_Ladder39468"]   # A (plain), C (armored), B (elephant)
 SETTINGS = "RimMandrake.FlowWorks.RM_LadderParitySettings"
 TICKS = 3000                                         # hang guard: each walk is under 10 squares, a few hundred ticks; 10x and more
 
