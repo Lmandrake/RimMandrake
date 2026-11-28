@@ -6,11 +6,12 @@ Dispatch have a "pause all pipeline items" setting we can easily toggle (non-cod
 really don't want work starting (or failing to start) when we expect otherwise."
 
 The verbs live on maturation_dispatch.py (`pause`, `resume`, `next`) and `rimflow pipeline pause|resume|next`; this
-module is the store every launch path reads (census: design/RimMandrake/pipeline_launch_paths_census_2026-11-18.md):
-the Dispatch tick (every layer), the Dispatcher's pipeline roles (Designer, DesignerCodex: role_launch.owner_held and
-the launch point) and red_dispatch.
+module is the one reading of pauses that every launch path asks (census:
+design/RimMandrake/pipeline_launch_paths_census_2026-11-18.md): the Dispatch tick (every layer), the Dispatcher's pipeline
+roles (Designer, DesignerCodex: role_launch.owner_held and the launch point) and red_dispatch. `pause` writes the control
+store (control.py); state() reads the store's switches and this retired file, so an old entry still holds.
 
-The file is <maturation dispatch state dir>/pause.json (RM_PIPELINE_PAUSE_FILE overrides):
+The retired file is <maturation dispatch state dir>/pause.json (RM_PIPELINE_PAUSE_FILE overrides):
     {"all": ENTRY or null, "mods": {"<Mod>": ENTRY}, "history": [ {"act", "scope", "at", "by", "why", ...} ]}
     ENTRY = {"why", "by", "at" (epoch), "until" (epoch or null), "until_release" (bool)}
 Absent means nothing is paused. A file that cannot be read or has the wrong shape means EVERYTHING is paused: a pause

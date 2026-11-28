@@ -4,7 +4,8 @@
 The owner, 2026-11-16 ~5:20 PM PST: "And stop the new biome mods work. Only Pyrelands as a biome mod right now. They are
 poorly defined builds right now and the system choked at their lack of precision I think."
 
-One list, in mod_owner_hold.json beside this file. A mod on it:
+One list of held mods, written by the control store and mirrored to mod_owner_hold.json beside this file (below). A
+mod on it:
   - the Dispatch tick (maturation_dispatch._tick) launches nothing on it: no builder, judge, live driver, steward, fixer
     or holder; its row reads decision owner_hold, klass held, status HELD BY OWNER with his words, date and the lift
     command, and it counts toward no idle, paused or stalled list;
@@ -464,7 +465,7 @@ def _run(o):
     except (KeyError, ValueError, RuntimeError, C.Refused) as e:
         print(str(e).strip("'\""), file=sys.stderr)
         return 1
-    if o.said:
+    if (o.said or "").strip():     # as lift() tells his words from the Conductor's act
         print("lifted %s; publish it: ./publish -m \"owner hold: lift %s\" src/RimMandrake/rimflow/mod_owner_hold.json"
               % (key(o.mod), key(o.mod)))
     else:
