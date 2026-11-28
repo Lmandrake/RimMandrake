@@ -142,10 +142,17 @@
     "ref": "run rm-role-designer-1795887660",
     "stage": 5,
     "tokens": 0
+   },
+   {
+    "at": "2026-11-28T17:59:43Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795888403",
+    "stage": 3,
+    "tokens": 291284
    }
   ],
   "reserve": 60000,
-  "spent": 7344803
+  "spent": 7636087
  },
  "coverage_rounds": [
   {
@@ -607,6 +614,30 @@
    "stage": 5,
    "what": "judge_look",
    "why": "run rm-role-designer-1795887660: the stage-5 coverage judge rm-coverage-judge-1795887741 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
+  },
+  {
+   "at": "2026-11-28T17:54:36Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-11-28T17:54:36Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "7344803 of 4000000 spent; run rm-role-designer-1795888403 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-28T17:54:36Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1795888403, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-11-28T17:59:44Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1795888403: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -800,69 +831,6 @@
    "summary": "Stage 2 Argue the edge closed for DirectSun. His card of 8:47 AM PST 2026-11-28 (OWNER:1795884722833072158) answered a_shade_takes: shade takes warmth and light, so crops grow slower and solar panels make less power in any cast shade by the one geometry (d_shade_takes_light). Design detail taken as the design's (d_light_share_detail): shade lowers only the sun's share that sun-fed things read, never the glow grid pawns work by; diffuse light remains so growth slows and never stops; every plant reads it; readouts name the cause; one on/off setting plus a tuning share. New inventory line inv_shade_takes_light (absent, opened_by_owner). No ask is sent; the two open contradictions are not core."
   },
   {
-   "at": "2026-11-28T17:32:14Z",
-   "inputs": {
-    "exam": null,
-    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
-    "scenes": "9d2da74334038eedf3d6b0de723f2382c42ac5c1afefb19440dc7e1a89fbb859",
-    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
-    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
-   },
-   "manifest": {
-    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
-    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8",
-    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24",
-    "floor": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24",
-    "root": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24",
-    "scenes": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24",
-    "sheet": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24",
-    "tree": "a95dfc0ddebf5d6d4c7e8e348ad8610ccc1cda24"
-   },
-   "quick_look": {
-    "offer": false,
-    "why": "no question goes to him at this stage; the greatbole save CROWN_SHADOW_GREATBOLE_REVIEW stays staged for his own trial (exploration scene sc_greatbole_review), and the mountain band it would compare with is not built yet"
-   },
-   "run": "rm-role-designer-1795885290",
-   "stage": 3,
-   "summary": "Stage 3 Write for DirectSun. On disk: root.md (his approved root, VALIDATED, one checklist id), sheet.md, tree.json (15 six-part bars, whole bar whole_camp_under_the_mountain, 8 checks, 15 rules, 14 argued meetings), plan.md (structure; the fate of each unruled built part; three designs for the mountain's height, depth into the mass picked; order; risks; offline simulation: yes for the shade geometry and the light share as the shipped C# against a fake map, no for rendering and AI), scenes.json (18 acceptance, 1 interaction, 2 exploration; showcases mountain_over_the_camp, the flagship by a delegated pick CONDUCTOR:1795885910202288514, and cover_and_casters_high_sun; 9 capabilities in coverage_rest) and floor.json. Gate A lint passes and the showcase set is accepted. Built parts he had not ruled on, classed: moving shade, sun pathing, standing casters kept as signature; shade lessons kept as needed by cover; mirage is Stillsand's (held), no ticket; the decoy tarp is next version, switched off (RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION); the smoke haze lengthens every shadow under a condition, against his geometry ruling, so it is recommended for retiring and switched off meanwhile (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY); the record's line that called it a visual edge haze is corrected. Build item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL filed for the 16 missing entry points. All three tickets carry acceptance tests seen red on c846ec75b5. Contradiction c_lee_mode_vs_parasols_only resolved by rule R_casters_not_gear. Open for later stages: the small list (floor test_isolation) and the readiness of one version across member mods (c_pipeline_spans_members)."
-  },
-  {
-   "at": "2026-11-28T17:41:03Z",
-   "inputs": {
-    "exam": "669ccf2bfe78e05f26ac34ecc730964237058bf632637fdf4f2610403b930344",
-    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
-    "scenes": "9d2da74334038eedf3d6b0de723f2382c42ac5c1afefb19440dc7e1a89fbb859",
-    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
-    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
-   },
-   "manifest": {
-    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
-    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "4d301c8a6b6caf822eddc69f0b632bc762441f34",
-    "floor": "4d301c8a6b6caf822eddc69f0b632bc762441f34",
-    "root": "4d301c8a6b6caf822eddc69f0b632bc762441f34",
-    "scenes": "4d301c8a6b6caf822eddc69f0b632bc762441f34",
-    "sheet": "4d301c8a6b6caf822eddc69f0b632bc762441f34",
-    "tree": "4d301c8a6b6caf822eddc69f0b632bc762441f34"
-   },
-   "run": "rm-role-designer-1795887128",
-   "stage": 4,
-   "summary": "Cold Reader exam passed: 24 scenarios (16 by a fresh Examiner, 8 by a fresh Challenger; 17 reject, 7 accept), frozen before any Reader. Both fresh Readers matched expect on 24/24 and named the source bar each time; accept_where_reject_core 0; no Challenger misses. The control Reader, on a copy with colonists_keep_to_shade removed, accepted e15 and c07, both sourced on that bar, so the scenarios discriminate. Challenger noted two silences that no scenario turns on: whether the drawn band changes under cloud, and the 16-cell lee cap outside solid_things_cast_lee's range."
-  },
-  {
    "at": "2026-11-28T17:53:27Z",
    "judge_look": {
     "at": "2026-11-28T17:42:21Z",
@@ -876,12 +844,48 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-11-28T17:54:36Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-11-28T17:59:44Z",
+   "inputs": {
+    "exam": "669ccf2bfe78e05f26ac34ecc730964237058bf632637fdf4f2610403b930344",
+    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
+    "scenes": "91a5ffb3a2641a16130dc71557ddbb38bde60c9f8fe6e4bb1f01762f8ec2c1ad",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
+   },
+   "manifest": {
+    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
+    "designer_scene_contract.md": "09226da911e86bf1a7e5930a39dd7b7afb416df68b4ff54fffd2e5b090b629b8",
+    "designer_write.md": "c97c5bac20083d5d6c474f01c6c1ff1de9db66915ea20e709a6ba1a384dbf026"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
+    "floor": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
+    "root": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
+    "scenes": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
+    "sheet": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
+    "tree": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3"
+   },
+   "run": "rm-role-designer-1795888403",
+   "stage": 3,
+   "summary": "Stage 3 reopened only because the coverage judge rm-coverage-judge-1795887741 fixed scenes.json itself (11 gaps, all in scenes.json; judge_fixed in coverage_verdict.json). Re-read the judge's scenes against the tree: every requirement names one of the 15 bars, every live-only bar keeps an acceptance scene, the new acceptance scene sc_forest_floor (crowns_shade_ground) names its build item. Gate A lint PASS, showcase set accepted unchanged (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). Tree, sheet, plan and floor unchanged. The build item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL got a note correcting its counts (missing 17 now, the new scene_forest_floor and the extended still_sun_row and live_tree_crowns main), published 18ac47be51. Next: a fresh coverage judge look at stage 5."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
