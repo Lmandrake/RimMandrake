@@ -216,6 +216,9 @@ def t_a_waiting_ticket_says_why():
           MNM.GROUP_OF.get("walk_wait") == "walk", MNM.GROUP_OF.get("walk_wait"))
     check("5 the lane's verdict reader counts it as not run", "walk_wait" in LP._NOT_RUN)
     check("5 the row names its mod", LD._mod_fields(facts["items"]["T_WAITS"], by["T_WAITS"]).get("mod") == MOD)
+    check("5 a waiting ticket with no outcome check still gets its row",
+          LD.listed(False, None, False, None, None, why) and not LD.listed(False, None, False, None, None, None)
+          and LD.listed(True, None, False, None, None, None))
     root = fake_root()
     try:
         fix = It("FAKE_FIX_OF_VISIT_FAULT", caused_by="RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE")

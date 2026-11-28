@@ -1875,6 +1875,12 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
     return got
 
 
+def listed(effect, acc, shape_due, route, lane_cause, walk_wait):
+    """True when an open item gets a row: it has a check, an acceptance script, a Shape due, a route or a lane cause,
+    or it waits for its mod's walk (visit_first.py, line 4: each such ticket shows its waiting state)."""
+    return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait)
+
+
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     import list_effect as LE
     now = time.time() if now is None else now
@@ -1923,11 +1929,21 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 with open(p, encoding="utf-8", errors="replace") as f:
                     acc = accept_script(f.read())
         lane_cause = lane_cause_facts(x, op)
-        if not x.effect and not acc and not sdue and not sf["route"] and lane_cause is None:
-            continue
-        waits, blocked = block_facts(w, x, now)
         mw = ({"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else
               MW.reading(x, mw_mods, LM.ITEMS))
+        ww = None
+        if isinstance(mw, dict) and mw.get("mod") and not mw.get("unreadable"):
+            try:
+                if vfw is None:
+                    import visit_first as VF
+                    vfw = VF.Waits(w.items)
+                ww = vfw.of(mw["mod"], iid)
+            except Exception as e:  # noqa: BLE001 - could not look: it waits as a mod ticket does, and says so
+                ww = "could not look whether it is on the path of %s's owed visit (%s: %s), so it waits and holds no " \
+                     "visit" % (mw["mod"], type(e).__name__, e)
+        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww):
+            continue
+        waits, blocked = block_facts(w, x, now)
         d = {"state": x.state, "blocked": blocked, "blocked_reason": x.blocked_reason,
              "effect": x.effect, "waits_on": waits, "events": len(x.history), "title": x.title,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
@@ -1938,17 +1954,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
              # a Shape split is a naming: the run that wrote it read the old item against now (old-work filter)
              "second_look": bool(sf["named"] or sf["shape_at"] or (sf["filed"] and cfg.get("shape_from")
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))}
-        if isinstance(mw, dict) and mw.get("mod") and not mw.get("unreadable"):
-            try:
-                if vfw is None:
-                    import visit_first as VF
-                    vfw = VF.Waits(w.items)
-                ww = vfw.of(mw["mod"], iid)
-            except Exception as e:  # noqa: BLE001 - could not look: it waits as a mod ticket does, and says so
-                ww = "could not look whether it is on the path of %s's owed visit (%s: %s), so it waits and holds no " \
-                     "visit" % (mw["mod"], type(e).__name__, e)
-            if ww:
-                d["walk_wait"] = ww
+        if ww:
+            d["walk_wait"] = ww
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
         if x.wait_until:
