@@ -249,6 +249,14 @@ def t_replay_pipe_undo_stop_and_on_unit():
     C.switch(sc6, False, "on again")
     a6b = C.admit(dict(sp6))
     check(C.blocked(sp6) is None and a6b.get("ok"), "pipe replay: `pipe on unit:<unit>` lets that unit run again", a6b)
+    # a scope stop (not unit:) sets that scope's control switch; its undo lifts it ("a scope stop's switch is lifted")
+    r7 = C.stop("mod:Graffiti", "at_easy_spot", "scope stop 7", **nokill)
+    q7 = "SELECT act FROM switches WHERE scope='mod:Graffiti' AND layer='control'"
+    sw_before = C._q(q7, one=True)
+    u7 = C.undo(r7["act"]["id"], "withdraw the scope stop")
+    sw_after = C._q(q7, one=True)
+    check(sw_before and u7["ok"] and sw_after is None and "new starts allowed again" in u7["line"],
+          "pipe replay: undo of a scope stop lifts that scope's switch", (sw_before, u7, sw_after))
 
 
 def t_replay_fold_before_the_act_is_recorded():
@@ -295,6 +303,16 @@ class FakeSys:
 
     def published(self):
         return [c for c in self.calls if c and c[0] == "./publish"]
+
+
+class FakeSysActive(FakeSys):
+    """FakeSys whose systemd answers that every unit is active: a run whose unit is still up."""
+
+    def __call__(self, argv, **kw):
+        if argv[:3] == ["systemctl", "--user", "show"]:
+            self.calls.append(list(argv))
+            return subprocess.CompletedProcess(argv, 0, "active", "")
+        return super().__call__(argv, **kw)
 
 
 def _det_repo(name, item):
@@ -439,8 +457,16 @@ def t_replay_resume_takes_a_fresh_clone_and_restores_the_bundle():
     # a live run on the clone still refuses a resume (two runs, one clone)
     DH.write_record({"unit": "rm-detached-bench-probe-resume-live", "seat": "BENCH", "item": item, "clone": old,
                      "clone_how": "made " + old, "status": "running", "at": time.time(), "budget_usd": 0.0})
-    check(DH.resume_fresh_clone(item, old, FakeSys()) is None, "resume replay: a clone a LIVE run holds gets no "
-          "fresh twin (the resume waits or refuses as before)")
+    live_rec = DH.read_record("rm-detached-bench-probe-resume-live")
+    # FakeSys answers `systemctl show` with inactive, so under it the holder reads dead: each half is read under the
+    # runner that gives its state, and the state is checked first, so neither check reads the other half
+    check(DH.live_status(live_rec, FakeSysActive()) == "running" and
+          DH.resume_fresh_clone(item, old, FakeSysActive()) is None,
+          "resume replay: a clone a LIVE run holds gets no fresh twin (the resume waits or refuses as before)",
+          DH.live_status(live_rec, FakeSysActive()))
+    check(DH.live_status(live_rec, FakeSys()) == "dead" and DH.resume_fresh_clone(item, old, FakeSys()) is None,
+          "resume replay: a clone a DEAD run holds gets no fresh twin (its work is in that clone only)",
+          DH.live_status(live_rec, FakeSys()))
 
 
 BEFORE = []
