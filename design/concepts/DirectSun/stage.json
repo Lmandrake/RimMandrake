@@ -114,11 +114,91 @@
     "ref": "run rm-role-designer-1795887128",
     "stage": 4,
     "tokens": 844864
+   },
+   {
+    "at": "2026-11-28T17:50:20Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795887741",
+    "stage": 5,
+    "tokens": 717640
+   },
+   {
+    "at": "2026-11-28T17:52:27Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795887741",
+    "stage": 5,
+    "tokens": 144216
+   },
+   {
+    "at": "2026-11-28T17:52:56Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795887741-reader",
+    "stage": 5,
+    "tokens": 179363
+   },
+   {
+    "at": "2026-11-28T17:53:27Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795887660",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 6303584
+  "spent": 7344803
  },
+ "coverage_rounds": [
+  {
+   "at": "2026-11-28T17:42:21Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 11,
+   "ids": [
+    "animals_dash_shade",
+    "cover_takes_sun",
+    "crowns_shade_ground",
+    "inv_cover",
+    "inv_direct_sun_heat",
+    "inv_mirage",
+    "inv_mountain_shade",
+    "inv_sand_glare",
+    "inv_settings",
+    "inv_shade_hop",
+    "inv_sky_light",
+    "inv_tree_crowns",
+    "mountain_band_drawn",
+    "sand_glare",
+    "sun_felt_by_height",
+    "sun_stands_still",
+    "switches_off_cleanly",
+    "whole_camp_under_the_mountain"
+   ],
+   "judge": "rm-coverage-judge-1795887741",
+   "judge_fixed": true,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 9,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "first": 11
+   },
+   "tokens": 861856,
+   "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
+  }
+ ],
  "history": [
   {
    "at": "2026-11-28T05:57:35Z",
@@ -497,6 +577,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 24 scenarios"
+  },
+  {
+   "at": "2026-11-28T17:42:13Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "6303584 of 4000000 spent; run rm-role-designer-1795887660 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-28T17:42:14Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1795887660, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-11-28T17:53:27Z",
+   "judge_look": {
+    "at": "2026-11-28T17:42:21Z",
+    "judge": "rm-coverage-judge-1795887741",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1795887660 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-11-28T17:53:27Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designer-1795887660: the stage-5 coverage judge rm-coverage-judge-1795887741 answered not_covered; next: a fresh judge look (the judge fixed scenes.json itself); its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -751,6 +861,21 @@
    "run": "rm-role-designer-1795887128",
    "stage": 4,
    "summary": "Cold Reader exam passed: 24 scenarios (16 by a fresh Examiner, 8 by a fresh Challenger; 17 reject, 7 accept), frozen before any Reader. Both fresh Readers matched expect on 24/24 and named the source bar each time; accept_where_reject_core 0; no Challenger misses. The control Reader, on a copy with colonists_keep_to_shade removed, accepted e15 and c07, both sourced on that bar, so the scenarios discriminate. Challenger noted two silences that no scenario turns on: whether the drawn band changes under cloud, and the 16-cell lee cap outside solid_things_cast_lee's range."
+  },
+  {
+   "at": "2026-11-28T17:53:27Z",
+   "judge_look": {
+    "at": "2026-11-28T17:42:21Z",
+    "judge": "rm-coverage-judge-1795887741",
+    "next": "a fresh judge look (the judge fixed scenes.json itself)",
+    "verdict": "not_covered"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designer-1795887660",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",

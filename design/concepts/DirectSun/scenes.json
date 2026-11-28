@@ -12,15 +12,15 @@
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
     "weather held Clear (asserted by a weather read)",
-    "two quicktest maps on two tiles whose E differ widely, one near the substellar point and one near the terminator (asserted by the E read)",
-    "an adult colonist with apparel cleared in an open cell whose exposure reads full on each map (asserted)"
+    "three quicktest maps on three tiles: one near the substellar point on a hot tile, one near the terminator, and one cold tile whose outdoor temperature reads below 0 C (asserted by the E read and a temperature read)",
+    "on each map an adult colonist with apparel cleared in an open cell whose exposure reads full, and a second adult colonist with apparel cleared under a constructed roof beside it (asserted)"
    ],
-   "action": "read SunOffsetFor of the colonist on each map in clear weather, then force overcast on the near-terminator map and read it again",
-   "expect": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; overcast reads lower than clear on the same map",
+   "action": "read SunOffsetFor of each colonist on each map in clear weather, and the temperature that vanilla's heatstroke and comfort read for each colonist (the pawn's felt temperature, not the offset function); on the hot substellar map hold both colonists for a span of game hours and read the Heatstroke hediff of each; then force overcast on the near-terminator map and read it again, then clear the sky and read it a third time",
+   "expect": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; on every map, the cold map included, the open colonist's felt temperature exceeds the roofed colonist's by that offset; on the hot substellar map the open colonist gains Heatstroke and the roofed colonist does not; overcast reads lower than clear on the same map, and the cleared sky brings the clear reading back",
    "control": {
     "case": "the same reads with the sun-heat master off",
-    "expect": "both colonists read zero offset",
-    "rules_out": "a felt heat that is a constant of the map or of the biome, not of the sun's height"
+    "expect": "every colonist reads zero offset, the open and roofed colonists on each map read the same felt temperature, and the open colonist on the hot map gains no Heatstroke",
+    "rules_out": "a felt heat that is a constant of the map or of the biome, an offset that is computed but never reaches the felt temperature that vanilla reads, or a sun that warms only hot maps"
    },
    "restore": "the harness reloads the starting save; the quicktest map is disposable",
    "hold": "immediate",
@@ -36,17 +36,19 @@
    "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py::still_sun_row",
    "start": [
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
-    "a quicktest map on a tile whose E is above 0 (asserted)"
+    "a quicktest map on a tile whose E is above 0 (asserted)",
+    "a second tile near the west terminator and a third near the east day rim, at like E (asserted by the E read)"
    ],
-   "action": "read the sun elevation and bearing, and the map's sky glow, at hours apart over a game day",
-   "expect": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour",
+   "action": "read the sun elevation and bearing, and the map's sky glow, at hours apart over a game day; at the same hours open the world view and read the drawn sun's direction (the world-view sun that RM_WorldSunPatch sets) and the sun flare's occlusion state; read the glow of the west-terminator tile and of the east day-rim tile",
+   "expect": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow is higher than the east day-rim tile's, as the tidal sun glow lights the west terminator and darkens the east day rim",
    "control": {
-    "case": "the game clock read at the same moments, and the glow of a second tile near the terminator",
-    "expect": "the ticks advance between the reads, and the terminator tile's glow is lower than this tile's",
-    "rules_out": "an instrument that returns one cached number, or a clock that did not run"
+    "case": "the game clock read at the same moments, the glow of a second tile near the terminator, and the world-view sun with RM_WorldSunPatch's row (worldSunPinned) off",
+    "expect": "the ticks advance between the reads, the terminator tile's glow is lower than this tile's, and with worldSunPinned off the world-view sun's direction changes between the hours",
+    "rules_out": "an instrument that returns one cached number, a clock that did not run, or a world-view read blind to a sun that wheels"
    },
    "restore": "nothing persistent changes; close the quicktest map",
-   "hold": "immediate"
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
   },
   {
    "id": "sc_cover_at_two_heights",
@@ -136,17 +138,42 @@
    "entry_point": "src/RimMandrake/CreatureBehaviors/live_tree_crowns.py::main",
    "start": [
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
-    "cleared ground asserted open",
-    "a grown shade tree planted and asserted mature"
+    "two maps on two tiles: one with E high (above 60 degrees) and one with E low (below 20 degrees) (asserted by the E read)",
+    "on each map cleared ground asserted open, and a grown shade tree planted and asserted mature"
    ],
-   "action": "read the disc cells and their cause, then fell the tree and read the same cells",
-   "expect": "the disc lies down-sun by the crown height x cot E and reads the tree's canopy; after the felling it reads open",
+   "action": "on each map read the disc cells and their cause; place one adult colonist at the trunk cell, one under the crown's down-sun edge and one just outside the crown's drawn edge, and read SunOffsetFor of each; then fell the tree and read the same cells",
+   "expect": "on each map the disc lies down-sun by the crown height x cot E and reads the tree's canopy; under the high sun the disc covers the trunk cell, the colonist under the crown is spared and the one past the crown's edge feels the sun; under the low sun the disc lies beside the tree, away from the sun, and the colonist at the trunk feels the sun while a colonist in the disc is spared; after the felling the disc reads open",
    "control": {
-    "case": "the mirror cell up-sun of the tree",
-    "expect": "it reads canopy 0 before and after the felling",
-    "rules_out": "a grid that shades the ground around every tree whatever the sun"
+    "case": "the mirror cell up-sun of the tree on each map, and the low-sun disc compared with the high-sun disc",
+    "expect": "the up-sun cell reads canopy 0 before and after the felling, and the low-sun disc's centre lies farther down-sun than the high-sun disc's",
+    "rules_out": "a grid that shades the ground around every tree whatever the sun, or a shade that stays under the tree at every sun height"
    },
    "restore": "the tree is felled and the square left clear; the harness reloads the starting save",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_forest_floor",
+   "kind": "acceptance",
+   "requirement": [
+    "crowns_shade_ground"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_forest_floor",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "a quicktest map of a dense-forest biome on a tile with E high, holding a stand of grown trees and a clearing with no tree in it (asserted by a plant read), weather Clear (asserted)"
+   ],
+   "action": "read shadegrid_read over every cell of the stand and of the clearing, and the cells walked by an adult colonist given a walk through the stand and across the clearing",
+   "expect": "most cells of the stand read canopy shade, the clearing's inner cells read sun, and the colonist's walk crosses sun only in the stand's gaps and in the clearing",
+   "control": {
+    "case": "the same reads with treeCanopyShadeEnabled off",
+    "expect": "the stand's cells read the sun as the clearing's do",
+    "rules_out": "a forest whose shade comes from its trunks or from another caster, not from its crowns"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
    "hold": "immediate"
   },
   {
@@ -188,12 +215,12 @@
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
     "the mountain map of sc_mountain_bulk_and_height at its starting save, the band read (asserted)"
    ],
-   "action": "mine out a block of rock under the massif's roof and read the band; then remove the mountain roof over a strip of the massif's edge cells and read the band again",
-   "expect": "after the mining the band reads as before, cell by cell; after the roof is removed the band behind that strip is shorter and the rest is unchanged",
+   "action": "mine out a block of rock under the massif's roof and read the band; place one adult colonist with apparel cleared in a mined cell under thin mountain roof and one under thick mountain roof (each asserted by a roof-grid read) and read SunOffsetFor of each; then remove the mountain roof over a strip of the massif's edge cells and read the band again",
+   "expect": "after the mining the band reads as before, cell by cell; the colonists under thin and under thick mountain roof read no offset, as under a constructed roof; after the roof is removed the band behind that strip is shorter and the rest is unchanged",
    "control": {
-    "case": "a save of the mined map reloaded",
-    "expect": "the reloaded band equals the band before the reload, cell by cell (check C_band_rebuild_equal)",
-    "rules_out": "a band that is cached at load and never follows the roof, or one that is lost on reload"
+    "case": "a save of the mined map reloaded, and a colonist in an open cell of the plain on the same tick",
+    "expect": "the reloaded band equals the band before the reload, cell by cell (check C_band_rebuild_equal); the open colonist reads the full offset",
+    "rules_out": "a band that is cached at load and never follows the roof, one that is lost on reload, or a mountain roof that gives no cover because only a constructed roof counts"
    },
    "restore": "the harness reloads the starting save; the quicktest map is disposable",
    "hold": "immediate",
@@ -210,11 +237,11 @@
    "start": [
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
-    "the mountain map of sc_mountain_bulk_and_height, the band read (asserted)",
+    "the mountain map of sc_mountain_bulk_and_height and its second, lower-E tile, the band read on each (asserted); and a pinned-sky (Long Shade) map with a massif on a tile whose E is above the pinned sky's clamp (asserted by the E read and the clamp read)",
     "the camera over the massif's foot at play zoom (asserted by a camera read), the overlay off (asserted), the game neither fullscreen nor focused"
    ],
-   "action": "read the rendered-shadow layer's band cells and compare them with shadegrid_read's band cells; take one zoomed capture of the massif's foot for the art judge beside the greatbole capture of CROWN_SHADOW_GREATBOLE_REVIEW",
-   "expect": "the layer's band cells equal the grid's band cells within the soft edge; the judge reads a soft dark band of the same kind as the greatbole's drawn shadow, the ground readable through it",
+   "action": "on each map read the rendered-shadow layer's band cells and compare them with shadegrid_read's band cells; take one zoomed capture of the massif's foot for the art judge beside the greatbole capture of CROWN_SHADOW_GREATBOLE_REVIEW",
+   "expect": "on every map the layer's band cells equal the grid's band cells within the soft edge, so the drawn band is longer on the lower-E tile as the felt band is, and on the pinned-sky map it follows the grid's E, not the clamped sky; the judge reads a soft dark band of the same kind as the greatbole's drawn shadow, the ground readable through it",
    "control": {
     "case": "the same capture and read with 'Drawn shadows on the ground' off",
     "expect": "the layer holds no band cell and the capture shows the bare ground, while shadegrid_read still reads the band",
@@ -236,11 +263,11 @@
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
     "weather held Clear (asserted by a weather read)",
-    "rows of sown rice on one terrain (asserted by a terrain read) in the sun, in a wall's lee, in a shade tent's footprint, under a tree's crown and in a mountain's band (each asserted by shadegrid_read), and one shaded row under a sun lamp",
+    "on two tiles, one with E low (near the terminator, where the sky's light is dim) and one with E high (asserted by the E read): rows of sown rice and rows of the crop on the small list with the highest minimum growth light (asserted by a def read), on one terrain (asserted by a terrain read), in the sun, in a wall's lee, in a shade tent's footprint, under a tree's crown and in a mountain's band (each asserted by shadegrid_read), and one shaded row of each crop under a sun lamp",
     "a wild tree whose own crown shades its own cell (asserted)"
    ],
    "action": "advance a long-tick span and read Plant.GrowthRate of each row and of the wild tree, and the glow grid at a shaded and an open cell",
-   "expect": "every shaded row grows slower than the sun row and none stops; the lamp row grows as the sun row; the tree's growth reads no loss from its own crown; the glow grid reads the same in the lee as in the open",
+   "expect": "on both tiles and for both crops every shaded row grows slower than the sun row of the same crop and none stops (its growth rate reads above zero); each lamp row grows as its sun row; the tree's growth reads no loss from its own crown; the glow grid reads the same in the lee as in the open",
    "control": {
     "case": "the same reads with 'Shade takes light from plants and solar panels' off",
     "expect": "every row reads the sun row's growth, while shadegrid_read still reads each shade",
@@ -311,14 +338,15 @@
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
     "the Pyrelands ullai fixture of live_shade_spread.py: a herd of wild animals asserted in shade, E high, hot open ground between two patches asserted by shadegrid_read",
-    "a second fixture on a forest map with a vanilla herd and crown shade"
+    "a second fixture on a forest map with a vanilla herd and crown shade",
+    "a third fixture: the same ullai herd on a tile near the terminator under a gentle sun, with the same shade patches and open ground between them (asserted by shadegrid_read and the E read)"
    ],
    "action": "advance a span of ticks and read each animal's cell and job at intervals; count dash jobs between two patches",
-   "expect": "animals rest in shade, pause at its edge and dash to the next patch, on both maps",
+   "expect": "animals rest in shade, pause at its edge and dash to the next patch, on the two hot-sun maps; under the gentle sun of the third fixture no dash job is seen and the herd grazes in the open",
    "control": {
-    "case": "the same fixtures with shadeHopEnabled off",
+    "case": "the same fixtures with shadeHopEnabled off, and the gentle-sun fixture",
     "expect": "no dash job is seen and the herd wanders as vanilla animals do",
-    "rules_out": "a herd that moves for another reason (a predator, hunger, a wander); a run with no dash is COULD NOT LOOK, never PASS"
+    "rules_out": "a herd that moves for another reason (a predator, hunger, a wander), or a dash that runs whatever the sun's heat; a run with no dash on a hot-sun map is COULD NOT LOOK, never PASS"
    },
    "restore": "the fixture is reloaded; a run saves under a new name",
    "hold": "immediate",
@@ -362,15 +390,15 @@
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
     "weather held Clear (asserted by a weather read)",
-    "natural sand and a paved patch on one map (asserted by a terrain read), E high",
-    "three adult colonists held: one on sunlit sand, one on sunlit paving, one on sunlit sand wearing goggles; a wall with its lee on sand and a wall with its lee on paving"
+    "two maps: a desert map and a temperate forest map, each with natural sand (a forest map's river bank or beach sand) and a paved floor laid over natural sand (asserted by a terrain read of the floor and of the terrain under it), E high",
+    "on each map three adult colonists held: one on sunlit sand, one on sunlit paving, one on sunlit sand wearing goggles; a wall with its lee on sand and a wall with its lee on the paving"
    ],
    "action": "advance a span of ticks; read RM_GlareBlind on each colonist and the exposure of the shaded sand cell and the shaded paved cell",
-   "expect": "the bare colonist on sand gains glare; the colonist with goggles and the colonist on paving gain none; the shaded sand cell reads a little exposure and the shaded paved cell none",
+   "expect": "on both maps the bare colonist on sand gains glare, the colonist with goggles and the colonist on paving gain none, the shaded sand cell reads a little exposure and the shaded paved cell none; the forest map's sand glares as the desert's does",
    "control": {
     "case": "the same reads with sandGlareEnabled off",
     "expect": "no colonist gains glare and the shaded sand cell reads no exposure",
-    "rules_out": "a dazzle from heat or mood that is not the sand's glare"
+    "rules_out": "a dazzle from heat or mood that is not the sand's glare, a glare that only a desert biome gives, or a floor that glares from the sand under it"
    },
    "restore": "the harness reloads the starting save; the quicktest map is disposable",
    "hold": "immediate",
@@ -434,12 +462,12 @@
     "the staging map of sc_whole_mountain_camp at its starting save",
     "every Direct Sun row at its default (asserted by a settings read)"
    ],
-   "action": "switch each row off in turn and read the part that the row's own bar names, then the parts it does not own; then switch every row off and advance a game day; read Player.log for errors of this mod",
-   "expect": "each row removes only its own part; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the build menu",
+   "action": "read each row's label; switch each row off in turn and read the part that the row's own bar names, then the parts it does not own; for a row whose label says it acts at the next rebuild or only on a new map, read its part after that rebuild (a roof change) or on a newly generated map, and for every other row read it at once on the loaded map; for a row whose part does not arise on the camp map (the mirage, which only a biome that names it starts; the decoy and the smoke haze, off as shipped), read its field off and that the shade grid reads unchanged with it on and off; then switch every row off and advance a game day; read Player.log for errors of this mod",
+   "expect": "each row removes only its own part, at the moment its label names; every row that acts only on a new map or at the next rebuild says so in its label, and no other row's part stays present after it is switched off on the loaded map; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the build menu",
    "control": {
     "case": "each row's part read before the row is switched",
-    "expect": "the part reads present before and gone after, and the parts the row does not own read unchanged",
-    "rules_out": "a row that is saved but changes nothing, or one that takes another row's part with it"
+    "expect": "the part reads present before and gone after, at the moment its label names, and the parts the row does not own read unchanged",
+    "rules_out": "a row that is saved but changes nothing, a row that waits for a restart or a new map while its label does not say so, or one that takes another row's part with it"
    },
    "restore": "write the defaults back and read them; the harness reloads the starting save",
    "hold": "immediate",
@@ -456,12 +484,12 @@
    "start": [
     "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
     "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
-    "a quicktest map on a mountainous tile with a massif under natural mountain roof (asserted by a roof-grid read), E low; the same on a mid-E tile and on a cold tile",
+    "a quicktest map on a mountainous hot tile with a massif under natural mountain roof (asserted by a roof-grid read), E low, the sun hot enough to drive the herd (asserted: the shade-hop trigger reads active for a herd animal in the open); the same on a mid-E hot tile and on a cold tile (outdoor temperature asserted below 0 C)",
     "every Direct Sun row at its shipped value (asserted)",
     "weather Clear at the start"
    ],
-   "action": "found the camp: sow rice half in the band, build panels half in the band, raise a wall, plant a shade tree, spawn a wild herd near; play several game days with reads at intervals; save mid-way and reload; then play the run again in the second order of the main actions (panels and tree first, field and wall after)",
-   "expect": "colonists rest in the band and the tent; the rice in the band ripens later; the panels in the band make less; the herd dashes from the band to the crowns; the drawn band and the overlay agree with the grid; after the reload every shade cell's value and cause read as before; the second order ends with the same shade over the same cells; the log holds no error of this mod",
+   "action": "found the camp: sow rice half in the band, build panels half in the band, raise a wall, pitch a shade tent, plant a shade tree, spawn a wild herd near; play several game days with reads at intervals, including the cell readout of a band cell, a tent cell, a lee cell and a crown cell and the inspect text of a rice plant in the band; save mid-way and reload; then play the run again in the second order of the main actions (panels and tree first, field and wall after)",
+   "expect": "on every tile colonists in the open feel the sun and those in the band, the lee, the tent and the crown shade are spared; the rice in the band ripens later; the panels in the band make less; the drawn band and the overlay agree with the grid; each readout names its cause and the rice's text names the mountain's shade; on the two hot tiles the herd dashes from the band to the crowns; on the cold tile the herd grazes in the open and the stonecutters in the band stand colder than those in the sun; after the reload every shade cell's value and cause read as before; the second order ends with the same shade over the same cells; the log holds no error of this mod",
    "control": {
     "case": "the reload compared cell by cell against the reads before it, and the second order of the main actions",
     "expect": "every cell's shade value and cause match; pawn positions may differ",
