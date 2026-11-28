@@ -723,6 +723,10 @@ def t_open_tickets_in_groups_by_why_not_started():
         by["game_pause"]
     assert all(g_["reason"] and g_["label"] for g_ in wg["groups"]), "a group without its reason in words"
     assert wg["mod_ready"] == 1, "the lane's ready row on a mod ticket is counted apart: %s" % wg.get("mod_ready")
+    rows = {i: {"decision": sorted(N.READY)[0]} for i in ("A_MOD_TICKET", "B_UNCLASSED", "C_CLOSED")}
+    w2 = N.work_groups([], rows, {}, {}, {}, True, None, mod_ids={"A_MOD_TICKET"})
+    assert w2["mod_ready_ids"] == ["A_MOD_TICKET"], "the mod-work line counts a ticket the page does not read as mod work: %s" % (
+        w2["mod_ready_ids"])
     import html as _html
     page, detail = _html.unescape(N.panel(x)), "\n".join(N.markdown(x))
     import re as _re

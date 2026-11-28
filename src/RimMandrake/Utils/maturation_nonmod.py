@@ -138,10 +138,11 @@ def group_of(row, stage, verdict=None):
     return "unmeasured"      # a stage of ready the tick does not list, or a stage that could not be read
 
 
-def work_groups(open_ids, lane_rows, stages, verdicts, lane, lane_ok, lane_cause, order_key=None):
+def work_groups(open_ids, lane_rows, stages, verdicts, lane, lane_ok, lane_cause, order_key=None, mod_ids=None):
     """-> {"state", "cause", "groups": [{"key", "label", "reason", "count", "ids", "example"}], "mod_ready",
     "mod_ready_ids"}. open_ids: the section's open non-mod tickets (oldest first); lane_rows: the tick's rows;
-    lane_ok: the tick's reading is current. A reading that is not current: state blind, every count UNMEASURED. Pure."""
+    lane_ok: the tick's reading is current. A reading that is not current: state blind, every count UNMEASURED. mod_ids:
+    the open tickets that the page reads as mod work; only their ready rows are counted apart (None: every other row). Pure."""
     gp = (lane or {}).get("game_pause") if isinstance(lane, dict) else None
     gp_reason = clip((gp or {}).get("reason"), 160) if isinstance(gp, dict) and gp.get("reason") else None
     def reason(k, why):
@@ -154,7 +155,8 @@ def work_groups(open_ids, lane_rows, stages, verdicts, lane, lane_ok, lane_cause
     for i in open_ids:
         ids[group_of(lane_rows.get(i), stages.get(i), verdicts.get(i))].append(i)
     mine = set(open_ids)
-    mr = [i for i, r in lane_rows.items() if (r or {}).get("decision") in READY and i not in mine and not str(i).startswith("-")]
+    mr = [i for i, r in lane_rows.items() if (r or {}).get("decision") in READY and i not in mine and not str(i).startswith("-")
+          and (mod_ids is None or i in mod_ids)]
     return {"state": "ok", "cause": None, "mod_ready": len(mr), "mod_ready_ids": sorted(mr),
             "groups": [{"key": k, "label": lab, "reason": reason(k, why), "count": len(ids[k]), "ids": ids[k],
                         "example": ids[k][0] if ids[k] else None} for k, lab, why in WORK_GROUPS]}
@@ -949,7 +951,8 @@ def section(s, now, spend=None, stage=None):
     out["his_read"] = his is not None
     lane_ok = lane_at is not None and now - lane_at <= LP.LANE_STALE_S
     wg = work_groups(open_nm, lane_rows, stage, {i: f.get("verdict") for i, f in facts.items()}, lane, lane_ok,
-                     lane_cause if lane_at is None else "the tick's reading is %d min old: not current" % ((now - lane_at) // 60))
+                     lane_cause if lane_at is None else "the tick's reading is %d min old: not current" % ((now - lane_at) // 60),
+                     mod_ids={i for i, k in klass.items() if k == "mod"})
     out["work_groups"] = wg
     out["group_titles"] = {i: title(i) for g_ in wg["groups"] for i in g_["ids"][:1]}
     out["ready_now"] = [{"id": i, "title": title(i)} for i in sorted(
