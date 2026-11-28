@@ -479,7 +479,7 @@ def main(argv=None):
         bad = audit_briefs(subjects, desc)
         print("\n".join(bad) if bad else f"audit-briefs: {len(subjects)} subjects, every brief {BRIEF_TAG} and grounded")
         return 1 if bad else 0
-    spec = json.loads(Path(a.spec).read_text()) if a.cmd == "build" else pilot_spec(a.ref)
+    spec = load_spec(a.spec) if a.cmd == "build" else pilot_spec(a.ref)
     card = build_card(spec, Path(a.out))
     print(f"card {card['subject']} -> {a.out} panels={sorted(card['panels'])} gates={card['gates'].get('height_spread')}")
     return 0
