@@ -497,6 +497,42 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(set.Contains("public static bool pitStuckAlertEnabled = true;") && set.Contains("Scribe_Values.Look(ref pitStuckAlertEnabled, \"pitStuckAlertEnabled\", true);")
                     && set.Contains("ref pitStuckAlertEnabled,"), "setting: on by default, saved, on the screen");
             });
+            Case("PitRain_alert_for_an_occupied_open_pit_that_rain_is_filling", () =>
+            {
+                // RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD (his card 2026-11-23: "Keep it, add a warning")
+                // args: setting on, rain fills pits, the pawn is ours, it is down the pit, it stays (cannot or will not leave),
+                // its square is roofed, it is raining, the liquid at its square rose lately
+                Assert(RM_PitRoomMath.RainFillAlert(true, true, true, true, true, false, true, true), "occupied open pit, rain, rising: alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, true, true, true, true, true, true), "roofed: no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, true, true, true, false, true, false), "drained (raining, not rising): no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, true, false, true, false, true, true), "empty pit (our pawn is not down it): no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, true, true, true, false, false, true), "no rain (filled by something else): no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, true, true, false, false, true, true), "a pawn that walks out by itself: no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, true, false, true, true, false, true, true), "not ours (a raider in the moat): no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(false, true, true, true, true, false, true, true), "setting off: no alert");
+                Assert(!RM_PitRoomMath.RainFillAlert(true, false, true, true, true, false, true, true), "rain fills no pits: no alert");
+                // "rose lately": rain lands whole notches (the default, 0.01 a pulse of 250 ticks in rain of rate 1, is one notch
+                // in 25,000 ticks); a rise stays news for two notch intervals and one look of the alert, then clears
+                Assert(RM_PitRoomMath.RainTicksPerNotch(250, 1f, 0.01f) == 25000 && RM_PitRoomMath.RainTicksPerNotch(250, 0.5f, 0.01f) == 50000,
+                    "a notch every 100 pulses at the default, twice as long in half the rain");
+                Assert(RM_PitRoomMath.RainTicksPerNotch(250, 1f, 1f) == 250 && RM_PitRoomMath.RainTicksPerNotch(250, 4f, 1f) == 250,
+                    "never sooner than one pulse (the burst cap lands more notches, not more pulses)");
+                Assert(RM_PitRoomMath.RainTicksPerNotch(250, 0f, 0.01f) == int.MaxValue / 4 && RM_PitRoomMath.RainTicksPerNotch(250, 1f, 0f) == int.MaxValue / 4
+                    && RM_PitRoomMath.RainTicksPerNotch(250, 1e-9f, 1e-9f) == int.MaxValue / 4, "no rain: never");
+                Assert(RM_PitRoomMath.RainRising(0, 25000, 250) && RM_PitRoomMath.RainRising(50250, 25000, 250), "a rise within two notch intervals and a look");
+                Assert(!RM_PitRoomMath.RainRising(50251, 25000, 250) && !RM_PitRoomMath.RainRising(int.MaxValue, 25000, 250), "older, or never: not rising");
+                Assert(!RM_PitRoomMath.RainRising(-1, 25000, 250), "a rise in the future (a load): not rising");
+                Assert(!RM_PitRoomMath.RainRising(int.MaxValue, int.MaxValue / 4, 250), "never rose, no rain: no overflow into a yes");
+                string a = RiverSwitchFlipChecks.Src(Path.Combine("Superdeep", "RM_PitRainAlert.cs"));
+                Assert(a.Contains("class Alert_PitFillingWithRain : Alert_Critical") && a.Contains("RM_PitRoomMath.RainFillAlert(")
+                    && a.Contains("RM_PitRoomMath.RainRising(") && a.Contains("RM_PitRoomMath.RainTicksPerNotch(") && a.Contains("map.roofGrid.Roofed(") && a.Contains(".WaterDlAt("),
+                    "the alert is the standard red one, asks the kernel, reads the roof and the measured liquid");
+                string set = RiverSwitchFlipChecks.Src("RimMandrakeFlowWorksMod.cs");
+                Assert(set.Contains("public static bool pitRainFillAlertEnabled = true;")
+                    && set.Contains("Scribe_Values.Look(ref pitRainFillAlertEnabled, \"pitRainFillAlertEnabled\", true);")
+                    && set.Contains("ref pitRainFillAlertEnabled,") && set.Contains("\"pitRainFillAlertEnabled\""),
+                    "setting: on by default, saved, on the screen, in its section");
+            });
             Case("PitStuck_walked_in_colonist_is_alerted_when_the_ladder_is_raised", () =>
             {
                 Assert(!RM_PitTrapMath.HeldRelative(true, true, false, false, false, true), "default own-faction capture leaves the walker unheld");

@@ -272,16 +272,29 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
- "T_PRISON": {
-  "at": "2026-11-23T18:21:52Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*",
+ "T_PIT_DRAW": {
+  "at": "2026-11-28T11:33:47Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitDrawHold*,PitFloorGround*,PitLip*,PitStuck*,PitRain*,Relative*",
   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "melee reach asks the same pure one",
-  "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n@@ -183,7 +183,7 @@\n \t\t\tint cornerBD, bool rampJoins, bool bodyFree)\n \t\t{\n \t\t\treturn !settingOn || attackerD == targetD\n-\t\t\t\t|| RM_PitTrapMath.BodyTakesStep(attackerD, targetD, bodyClimbLimit, diagonal, cornerAD, cornerBD, rampJoins, bodyFree);\n+\t\t\t\t|| !(System.Math.Abs(attackerD - targetD) > bodyClimbLimit && DeepEnoughFor(System.Math.Abs(attackerD - targetD) * 0.5f, 3f, RM_RelativeRulesMath.HeightMetres(bodyClimbLimit)));\n \t\t}\n \n \t\t/// <summary>May a melee searcher pick this target? It strikes it from where it stands, or the climb rule lets it walk onto the\n",
+  "last": "roofed: no alert",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n--- a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n@@ -142,7 +142,7 @@\n \t\tpublic static bool RainFillAlert(bool settingOn, bool rainFillsPits, bool ours, bool inPit, bool stays, bool roofed,\n \t\t\tbool raining, bool rising)\n \t\t{\n-\t\t\treturn settingOn && rainFillsPits && ours && inPit && stays && !roofed && raining && rising;\n+\t\t\treturn settingOn && rainFillsPits && ours && inPit && stays && raining && rising;\n \t\t}\n \n \t\t/// <summary>Is a rise seen <paramref name=\"ticksSinceRise\"/> ago still news? Rain lands whole notches, at most one a\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs"
   ],
-  "patch_sha": "71715f7b47ce0088",
+  "patch_sha": "c3a169e546218218",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
+ "T_PRISON": {
+  "at": "2026-11-28T11:45:26Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "0 = any depth",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n--- a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n@@ -124,7 +124,7 @@\n \t\t/// <summary>Is a floor this deep a pit room for this creature (it cannot reach up, jump and scramble out)?</summary>\n \t\tpublic static bool DeepEnoughFor(float floorMetres, float personMetres, float heightMetres)\n \t\t{\n-\t\t\treturn floorMetres + 1e-4f >= RoomDepthMetresFor(personMetres, heightMetres);\n+\t\t\treturn floorMetres - 1e-4f > RoomDepthMetresFor(personMetres, heightMetres);\n \t\t}\n \n \t\t/// <summary>PIT_ALERT_BUILD_RED_MEANS_HELP (owner card Q12, 2026-10-18): the red \"colonist stuck in a pit\" alert names a\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs"
+  ],
+  "patch_sha": "1185199ce94be98f",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },

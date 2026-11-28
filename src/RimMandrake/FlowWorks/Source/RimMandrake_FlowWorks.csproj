@@ -146,6 +146,7 @@
     <Compile Include="Superdeep\RM_Patch_PitLipMelee.cs" />
     <Compile Include="Superdeep\RM_PitPrisonCare.cs" />
     <Compile Include="Superdeep\RM_PitStuckAlert.cs" />
+    <Compile Include="Superdeep\RM_PitRainAlert.cs" />
     <Compile Include="RM_FireMath.cs" />
     <Compile Include="RM_FuelFireMath.cs" />
     <Compile Include="RM_ExcavationSanityMath.cs" />

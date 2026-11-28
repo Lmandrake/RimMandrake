@@ -1,0 +1,122 @@
+using System.Collections.Generic;
+using System.Text;
+using RimWorld;
+using Verse;
+
+namespace RimMandrake.FlowWorks
+{
+	/// <summary>
+	/// RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD (his card 2026-11-23: "Keep it, add a warning"):
+	/// rain still fills an open pit (physics stays); this red alert names each pawn of ours (colonist, prisoner, slave or
+	/// animal) down a pit it will not leave by itself, under open sky, while it rains and the liquid at its square is
+	/// rising. The decision is RM_PitRoomMath.RainFillAlert / RainRising (selftested); this is its Verse half. The rise is
+	/// measured (the liquid at the pawn's square grew since the last look), so a pit a drain or pump keeps level raises nothing.
+	/// </summary>
+	public class Alert_PitFillingWithRain : Alert_Critical
+	{
+		private const int RecheckTicks = 250;
+
+		private readonly List<Thing> culprits = new List<Thing>();
+		private readonly Dictionary<Pawn, long> lastDl = new Dictionary<Pawn, long>();
+		private readonly Dictionary<Pawn, int> riseTick = new Dictionary<Pawn, int>();
+		private readonly HashSet<Pawn> seen = new HashSet<Pawn>();
+		private readonly List<Pawn> gone = new List<Pawn>();
+		private int checkedAt = -RecheckTicks;
+
+		public Alert_PitFillingWithRain()
+		{
+			defaultLabel = "Pit filling with rain";
+		}
+
+		private static bool Ours(Pawn p)
+		{
+			return p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony;
+		}
+
+		private List<Thing> Culprits()
+		{
+			int now = Find.TickManager?.TicksGame ?? 0;
+			if (now - checkedAt < RecheckTicks && now >= checkedAt)
+			{
+				return culprits;
+			}
+			checkedAt = now;
+			culprits.Clear();
+			seen.Clear();
+			if (RimMandrakeFlowWorksSettings.pitRainFillAlertEnabled && Find.Maps != null)
+			{
+				foreach (Map map in Find.Maps)
+				{
+					RM_MapComponent_Excavation eng = RM_SuperdeepTrap.EngineOf(map);
+					if (eng == null)
+					{
+						continue;
+					}
+					float rate = map.weatherManager != null ? map.weatherManager.RainRate : 0f;
+					bool raining = rate > 0.01f;   // RM_MapComponent_Excavation.RainLevelsNow's own threshold
+					int perNotch = RM_PitRoomMath.RainTicksPerNotch(RimMandrakeFlowWorksSettings.PulseIntervalTicks, rate,
+						RimMandrakeFlowWorksSettings.rainFillPerPulse);
+					foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+					{
+						if (!Ours(p) || !eng.IsExcavated(p.Position) || eng.DepthAt(p.Position) == 0)
+						{
+							continue;
+						}
+						seen.Add(p);
+						long dl = eng.WaterDlAt(p.Position);
+						long was;
+						if (lastDl.TryGetValue(p, out was) && dl > was)
+						{
+							riseTick[p] = now;
+						}
+						lastDl[p] = dl;
+						int rose;
+						int age = riseTick.TryGetValue(p, out rose) ? now - rose : int.MaxValue;
+						bool stays = p.Downed || p.IsPrisonerOfColony
+							|| (RM_CliffMask.On ? RM_SuperdeepTrap.HasNoWayOut(p) : RM_SuperdeepTrap.IsHeld(p));
+						if (RM_PitRoomMath.RainFillAlert(true, RimMandrakeFlowWorksSettings.rainFillsExcavationsEnabled, true, true,
+							stays, map.roofGrid.Roofed(p.Position), raining, RM_PitRoomMath.RainRising(age, perNotch, RecheckTicks)))
+						{
+							culprits.Add(p);
+						}
+					}
+				}
+			}
+			gone.Clear();
+			foreach (Pawn p in lastDl.Keys)
+			{
+				if (!seen.Contains(p))
+				{
+					gone.Add(p);
+				}
+			}
+			foreach (Pawn p in gone)
+			{
+				lastDl.Remove(p);
+				riseTick.Remove(p);
+			}
+			return culprits;
+		}
+
+		public override TaggedString GetExplanation()
+		{
+			var sb = new StringBuilder("Rain is filling the pit under these, and they will not get out by themselves:\n");
+			foreach (Thing t in culprits)
+			{
+				sb.Append("\n  - ").Append(t.LabelShortCap);
+				RM_MapComponent_Excavation eng = t.Spawned ? RM_SuperdeepTrap.EngineOf(t.Map) : null;
+				if (eng != null)
+				{
+					sb.Append(" (").Append(eng.WaterMetresAt(t.Position).ToString("0.0")).Append(" m of water)");
+				}
+			}
+			sb.Append("\n\nRoof the pit, drain or pump it, or lower a ladder and bring them out before the water is over their heads.");
+			return sb.ToString();
+		}
+
+		public override AlertReport GetReport()
+		{
+			return RimMandrakeFlowWorksSettings.pitRainFillAlertEnabled ? AlertReport.CulpritsAre(Culprits()) : AlertReport.Inactive;
+		}
+	}
+}

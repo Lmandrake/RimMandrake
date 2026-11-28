@@ -1,0 +1,12 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs
+--- a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs
++++ b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs
+@@ -142,7 +142,7 @@
+ 		public static bool RainFillAlert(bool settingOn, bool rainFillsPits, bool ours, bool inPit, bool stays, bool roofed,
+ 			bool raining, bool rising)
+ 		{
+-			return settingOn && rainFillsPits && ours && inPit && stays && !roofed && raining && rising;
++			return settingOn && rainFillsPits && ours && inPit && stays && raining && rising;
+ 		}
+ 
+ 		/// <summary>Is a rise seen <paramref name="ticksSinceRise"/> ago still news? Rain lands whole notches, at most one a

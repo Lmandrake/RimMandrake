@@ -1,0 +1,75 @@
+{
+ "script": "live_pit_rain_alert.py",
+ "started": "2026-11-28T03:51:06",
+ "rows": [
+  {
+   "id": "RAIN_control_clear_sky",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "RAIN_control_roofed_pit",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     0,
+     8
+    ],
+    "why": "a roofed pit takes no rain and raises nothing"
+   }
+  },
+  {
+   "id": "RAIN_open_pit_alert",
+   "status": "PASS",
+   "detail": {
+    "alert": [
+     {
+      "type": "RimMandrake.FlowWorks.Alert_PitFillingWithRain",
+      "active": true,
+      "label": "Pit filling with rain",
+      "priority": "Critical",
+      "explanation": "Rain is filling the pit under these, and they will not get out by themselves:\n\n  - Laila (1.5 m of water)\n\nRoof the pit, drain or pump it, or lower a ladder and bring them out before the water is over their heads."
+     }
+    ],
+    "water": [
+     [
+      0,
+      8
+     ],
+     [
+      30000,
+      8
+     ]
+    ],
+    "colonist": "Laila",
+    "alive": true,
+    "why": "the alert names the colonist in the filling pit"
+   }
+  },
+  {
+   "id": "RAIN_control_setting_off",
+   "status": "PASS",
+   "detail": {
+    "alert": []
+   }
+  },
+  {
+   "id": "RAIN_control_rain_stopped",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     50000,
+     8
+    ]
+   }
+  }
+ ]
+}

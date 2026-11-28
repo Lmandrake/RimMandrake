@@ -229,6 +229,7 @@ namespace RimMandrake.FlowWorks
         // PIT_ALERT_BUILD_RED_MEANS_HELP (owner card Q12, 2026-10-18): the red alert for a colonist held in a pit who cannot
         // reach food or a bed.
         public static bool pitStuckAlertEnabled = true;
+        public static bool pitRainFillAlertEnabled = true;
         public static bool ladderRequiredToExitEnabled = true;
         // LADDER_PRISON_DOOR_1 (owner Q1 2026-10-02): a ladder is a prison door. Off = any ladder lets anyone out.
         public static bool ladderPrisonDoorEnabled = true;
@@ -636,6 +637,7 @@ namespace RimMandrake.FlowWorks
             Scribe_Values.Look(ref blastsBreakPitCovers, "blastsBreakPitCovers", true);
             Scribe_Values.Look(ref superdeepCapturesOwnFaction, "superdeepCapturesOwnFaction", false);
             Scribe_Values.Look(ref pitStuckAlertEnabled, "pitStuckAlertEnabled", true);
+            Scribe_Values.Look(ref pitRainFillAlertEnabled, "pitRainFillAlertEnabled", true);
             Scribe_Values.Look(ref ladderRequiredToExitEnabled, "ladderRequiredToExitEnabled", true);
             Scribe_Values.Look(ref ladderPrisonDoorEnabled, "ladderPrisonDoorEnabled", true);
             Scribe_Values.Look(ref ladderRaiseLowerEnabled, "ladderRaiseLowerEnabled", true);
@@ -1524,7 +1526,7 @@ namespace RimMandrake.FlowWorks
 
             }
 
-            if (Section(list, "Pits and climbing", new[] { "superdeepCaptureEnabled", "superdeepCapturesOwnFaction", "pitStuckAlertEnabled", "ladderRequiredToExitEnabled", "ladderPrisonDoorEnabled", "ladderRaiseLowerEnabled", "pitWidthBodySizeMultiplier", "pitRelativeClimbEnabled", "pitClimbAbilityMultiplier", "pitSlowClimbFactor", "pitRampsEnabled", "pitRampMaxSpan", "pitLadderSlowness", "portableLadderEnabled", "portableLadderMaxLevels", "climbingGearEnabled", "climbingGearSlowness", "pitJumpLandsSafe", "pitTeleportLandsSafe", "pitFreeTravelEnabled", "reachSeesWallsAndCliffs", "pitRescueLadderEnabled", "buildInDugWaterEnabled", "pitFloorCarriesGroundEnabled", "pitEdgeStraddleRefusedEnabled", "pitWalkNormalEnabled" }))
+            if (Section(list, "Pits and climbing", new[] { "superdeepCaptureEnabled", "superdeepCapturesOwnFaction", "pitStuckAlertEnabled", "pitRainFillAlertEnabled", "ladderRequiredToExitEnabled", "ladderPrisonDoorEnabled", "ladderRaiseLowerEnabled", "pitWidthBodySizeMultiplier", "pitRelativeClimbEnabled", "pitClimbAbilityMultiplier", "pitSlowClimbFactor", "pitRampsEnabled", "pitRampMaxSpan", "pitLadderSlowness", "portableLadderEnabled", "portableLadderMaxLevels", "climbingGearEnabled", "climbingGearSlowness", "pitJumpLandsSafe", "pitTeleportLandsSafe", "pitFreeTravelEnabled", "reachSeesWallsAndCliffs", "pitRescueLadderEnabled", "buildInDugWaterEnabled", "pitFloorCarriesGroundEnabled", "pitEdgeStraddleRefusedEnabled", "pitWalkNormalEnabled" }))
             {
             list.Label("A pit is any dug pocket nothing can climb out of, nothing more: there is no pit building. "
                      + "What holds a creature is the height of the step it must climb against its own size, never the "
@@ -1543,6 +1545,10 @@ namespace RimMandrake.FlowWorks
             list.CheckboxLabeled("Red alert: a colonist stuck in a pit", ref pitStuckAlertEnabled,
                 "On (the default), a red alert names any of your colonists held down a pit who cannot reach food or a bed. "
               + "Off: no alert; they may starve quietly.");
+
+            list.CheckboxLabeled("Red alert: rain is filling a pit with someone in it", ref pitRainFillAlertEnabled,
+                "On (the default), a red alert names any of your colonists, prisoners, slaves or animals down an open pit "
+              + "they will not leave by themselves while rain is filling it. Rain still fills the pit either way. Off: no alert.");
 
             list.CheckboxLabeled("A ladder is needed to get out", ref ladderRequiredToExitEnabled,
                 "On, nobody climbs out of a pit deeper than they can climb without a way out: a lowered ladder "

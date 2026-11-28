@@ -1,0 +1,67 @@
+{
+ "script": "live_pit_rain_alert.py",
+ "started": "2026-11-28T03:47:34",
+ "rows": [
+  {
+   "id": "RAIN_control_clear_sky",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     0,
+     8
+    ]
+   }
+  },
+  {
+   "id": "RAIN_control_roofed_pit",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     0,
+     8
+    ],
+    "why": "a roofed pit takes no rain and raises nothing"
+   }
+  },
+  {
+   "id": "RAIN_open_pit_alert",
+   "status": "FAIL",
+   "detail": {
+    "alert": [],
+    "water": [
+     [
+      0,
+      8
+     ],
+     [
+      30000,
+      8
+     ]
+    ],
+    "colonist": "FT",
+    "alive": true,
+    "why": "no alert named the colonist while rain filled the pit"
+   }
+  },
+  {
+   "id": "RAIN_control_setting_off",
+   "status": "PASS",
+   "detail": {
+    "alert": []
+   }
+  },
+  {
+   "id": "RAIN_control_rain_stopped",
+   "status": "PASS",
+   "detail": {
+    "alert": [],
+    "water": [
+     50000,
+     8
+    ]
+   }
+  }
+ ]
+}

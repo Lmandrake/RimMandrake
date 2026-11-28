@@ -135,6 +135,41 @@ namespace RimMandrake.FlowWorks
 			return settingOn && freeColonist && held && ((needsFood && !foodReachable) || (needsRest && !bedReachable));
 		}
 
+		/// <summary>RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD (his card 2026-11-23, "Keep it, add a
+		/// warning"): the red "pit filling with rain" alert names a pawn of ours down a pit it will not leave by itself, under
+		/// open sky, while it rains and the liquid at its square is rising. Rain keeps filling the pit (physics stays); the
+		/// alert gives the player the time to act. A roofed, drained (not rising) or empty pit raises nothing.</summary>
+		public static bool RainFillAlert(bool settingOn, bool rainFillsPits, bool ours, bool inPit, bool stays, bool roofed,
+			bool raining, bool rising)
+		{
+			return settingOn && rainFillsPits && ours && inPit && stays && !roofed && raining && rising;
+		}
+
+		/// <summary>Is a rise seen <paramref name="ticksSinceRise"/> ago still news? Rain lands whole notches, at most one a
+		/// pulse and at the default about one every hundred pulses (the remainder carries, RM_MapComponent_Excavation
+		/// .RainLevelsNow), so a rise counts for two notch intervals at today's rain plus one look of the alert.
+		/// int.MaxValue = never rose; a negative age (a load) is not rising.</summary>
+		public static bool RainRising(int ticksSinceRise, int ticksPerNotch, int recheckTicks)
+		{
+			long window = 2L * ticksPerNotch + recheckTicks;
+			return ticksSinceRise >= 0 && ticksSinceRise <= window;
+		}
+
+		/// <summary>Ticks between two notches of rain on an open square: a notch is due when the per-pulse remainder
+		/// (rainRate x fillPerPulse) reaches 1, never sooner than one pulse. No rain: int.MaxValue / 4 (no window to speak of,
+		/// and 2x it cannot overflow).</summary>
+		public static int RainTicksPerNotch(int pulseTicks, float rainRate, float fillPerPulse)
+		{
+			const int Never = int.MaxValue / 4;
+			double perPulse = (double)rainRate * fillPerPulse;
+			if (!(perPulse > 0) || pulseTicks <= 0)
+			{
+				return Never;
+			}
+			double t = pulseTicks / System.Math.Min(1.0, perPulse);
+			return t >= Never ? Never : (int)System.Math.Round(t);   // 0.01f is 0.0099999998: round, not ceil
+		}
+
 		/// <summary>Capture down is a short act, not a fight: the pit already did the work.
 		/// PROVISIONAL (no owner number): 3 seconds.</summary>
 		public const int CaptureDownTicks = 180;
