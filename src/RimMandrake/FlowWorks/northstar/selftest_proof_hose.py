@@ -584,7 +584,7 @@ def main():
     import types
     spec = PH.hose_matrix_spec()
     if spec is None:
-        check("H0_probe_channel surfacing (UNMEASURED: GSS northstar_matrix not on disk)", True)
+        print("skip  H0_probe_channel surfacing: UNMEASURED, GSS northstar_matrix is not on disk (no pass is counted)")
     else:
         fake = types.ModuleType("run_live")
         fake.LiveBridge = lambda: None
@@ -666,7 +666,7 @@ def main():
     check("dropped-hose row on an unread tank is UNMEASURED, not a vacuous PASS", r1["NS_hose_dropped_carries_nothing"]["status"] == "UNMEASURED")
     r2 = rf_rows(tank_units=500, powered=None)
     check("dropped-hose row with a pump that never powered is UNMEASURED, not a vacuous PASS", r2["NS_hose_dropped_carries_nothing"]["status"] == "UNMEASURED")
-    rp = rf_rows(tank_units=500, powered=None)
+    rp = r2                 # the same staging as r2: a never-powered pump
     check("a FAIL row over a pump that never powered reads UNMEASURED (SITE), not a MOD FAIL",
           rp["NS_hose_carries_real_units"]["status"] == "UNMEASURED" and rp["NS_hose_carries_real_units"]["class"] == "SITE", rp["NS_hose_carries_real_units"])
     r3 = rf_rows(tank_units=500, powered=True, short=True)
