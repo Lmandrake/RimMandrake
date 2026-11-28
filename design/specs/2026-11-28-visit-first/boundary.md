@@ -112,6 +112,14 @@ read-only.
   members open at that restart and the ledger events written by then: a member that closed after the restart still
   counts as open there, so an on-path fix that was open then lets the restart go on.
 
+- **an-item-that-cannot-start-holds-no-visit.** A ticket that cannot start now (`visit_first.cannot_start`: kind
+  `owed`, a dated wait still ahead, a `./pipe off item:<ID>` switch) gets no road-back fixer and no holder run
+  (`maturation_autonomy._road_back` with `cannot_start_reader`, `maturation_dispatch.pilot_holders`). With no other
+  road-back item left to work, the row keeps the stage's own decision (at `in_game`, the owed visit or its certificate
+  rerun), names each such item and its reason in `cannot_start_items`, and the road back stays open. An item that can
+  start still gets its one fixer. Why: at 2:05 PM PST 2026-11-28 the tick ran a holder on an owed reading of visit 14
+  in place of visit 14; at 2:20 PM the Conductor's `pipe off item:` on that reading held the whole mod.
+
 ## LIMITS
 
 None. The rule adds no time limit and no count limit.

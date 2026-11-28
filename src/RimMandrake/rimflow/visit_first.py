@@ -194,6 +194,49 @@ def mod_state(root, mod, now=None):
     return out
 
 
+def cannot_start(it, now=None, switch=None, owner=True):
+    """-> why no run can start on the ledger item `it` now, or None. A ticket that cannot start never holds the owed
+    visit, and no layer launches a fixer on it: an owed item (kind owed, the act of the seat it names), a dated wait
+    still ahead, a `./pipe off item:<ID>` switch (switch: {id: why}), and, with owner, a ticket routed to him (needs
+    owner). The tick's road-back fixer reads it with owner False: an owner item still gets its one fixer (the judge's
+    look before his pick, selftest_visit_wait_cited_items)."""
+    if it is None:
+        return None
+    now = time.time() if now is None else now
+    iid = _g(it, "id")
+    if _g(it, "kind") == "owed":
+        return "an owed act of seat %s: no run starts on it" % (_g(it, "owner") or "unknown")
+    w = _epoch(_g(it, "wait_until"))
+    if w is not None and w > now:
+        return "in a dated wait until %s (%s)" % (_pac(w), _g(it, "wait_reason") or "no reason written")
+    if switch and iid in switch:
+        return "switched off by pipe: %s" % switch[iid]
+    if owner and _g(it, "needs") == "owner":
+        return "routed to him (needs owner): no run does his act"
+    return None
+
+
+def item_switches():
+    """-> {id: why} for every live `./pipe off item:<ID>` switch (control.py's store). Raises Unreadable when the store
+    cannot be read."""
+    import control as C
+    try:
+        rows = C.switches()
+    except C.Unreadable as e:
+        raise Unreadable("the control store: %s" % e)
+    out = {}
+    for r in rows:
+        sc = str(r.get("scope") or "")
+        if sc.startswith("item:") and r.get("layer") in ("control", "owner"):
+            out[sc[5:]] = "act %s at %s: %s" % (r.get("act"), r.get("at_pacific"), _one(r.get("why")))
+    return out
+
+
+def _one(s, n=160):
+    s = " ".join(str(s or "").split())
+    return s if len(s) <= n else s[:n - 3] + "..."
+
+
 def _chain(iid, items):
     """-> [iid, its cause, the cause's cause, ...]: each id once (a loop ends the walk)."""
     seen, out, cur = set(), [], iid

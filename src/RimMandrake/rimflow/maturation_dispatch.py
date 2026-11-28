@@ -3613,6 +3613,10 @@ def pilot_holders(root, cfg, st, facts, rows, launches, now, fx=None):
                     mod, mod, no)
             continue
         items = list(row["road_back_items"]) if hold else AUT.road_back_open(s, s["road_back"], open_items, mod=mod)
+        # an item that cannot start (kind owed, a dated wait ahead, `pipe off item:`) gets no holder and holds no visit
+        # (AUT.cannot_start_reader; RIMMANDRAKE_REPAIR_VISIT_FIRST_FIXER_RAN_BEFORE_OWED_VISIT)
+        no = fx.get("cannot_start") or AUT.cannot_start_reader(now)
+        items = [x for x in items or [] if not no(str((x or {}).get("id") if isinstance(x, dict) else x))]
         if not items:
             continue
         game_set = not M.game_takeable(row.get("stage")) and all((x or {}).get("needs") in M.LIVE_NEEDS for x in items)

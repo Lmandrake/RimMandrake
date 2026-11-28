@@ -401,12 +401,88 @@ def t_the_replay_reads_each_restart_at_its_time():
         shutil.rmtree(root)
 
 
+# ---- the five tickets of 2:08 PM PST 2026-11-28 (FlowWorks, visit 14 owed; their ledger fields as read then) ----------
+
+OWED_READ = "RIMMANDRAKE_CHECK_FLOWWORKS_VISIT_STAGED_TAR_SHEET_IN_FIRE_SCENE"
+STATION = "RIMMANDRAKE_ADD_COVER_FADE_STATION_TO_NEXT_FLOWWORKS_LOOK_HE_JUDGES_IT"
+JETTY_ART = "RIMMANDRAKE_DRAW_SCRAPPER_JETTIES_HEAVY_BRIDGE_IN_HIS_PICKED_MANNER"
+KEPT_ICON = "RIMMANDRAKE_REPLACE_ROPE_BRIDGE_MENU_ICON_HIS_KEEP_HOLDS_OLD_PLANKS"
+WALK_MAP = "RIMMANDRAKE_RESTAGE_WALK_MAP_STEEL_BRIDGES_FIVE_STATIONS_STILL_FUTURISTIC"
+CONFIRM5 = "RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE"     # the fixture's move into in_game names it (fake_root)
+T208 = 1795903551.0     # 2:05:51 PM PST 2026-11-28, the tick that launched the holder
+
+
+class Led(object):
+    """A ledger item with the fields cannot_start reads."""
+
+    def __init__(self, iid, kind="task", owner="BENCH", needs="offline", state="proposed", wait_until=None,
+                 caused_by=None, title=""):
+        self.id, self.kind, self.owner, self.needs, self.state = iid, kind, owner, needs, state
+        self.wait_until, self.wait_reason, self.caused_by, self.title = wait_until, None, caused_by, title
+
+
+def five(switched=True):
+    """-> (items, switches) of the five tickets: their kinds, waits and needs as the ledger held them at 2:08 PM."""
+    its = [Led(OWED_READ, kind="owed", state="doing", caused_by=CONFIRM5,
+               title="When FakeMod in-game visit 2 ends: read that its run of sc_canal_fire staged a tar sheet"),
+           Led(STATION, kind="owed", state="ready", wait_until="2026-12-01T08:00:00Z", caused_by="FAKE_WALK_FAULT_ONE_FILED",
+               title="When FakeMod is next staged for him: add a station for the pit cover that fades"),
+           Led(JETTY_ART, state="doing", wait_until="2026-11-28T08:00:00Z",
+               title="FakeMod, default look Scrapper: the heavy bridge and both jetties still draw the OLD art"),
+           Led(KEPT_ICON, needs="owner", caused_by="FAKE_WALK_FAULT_ONE_FILED",
+               title="FakeMod 0.1.0: the rope bridge's menu icon still shows the old plank deck; the picture is KEPT"),
+           Led(WALK_MAP, needs="bridge", caused_by="FAKE_WALK_FAULT_ONE_FILED",
+               title="FakeMod walk save: stations 52, 53, 70, 78 and 84 still hold steel bridges")]
+    sw = {i.id: "act ct_0003%d" % (16 + k) for k, i in enumerate(its)} if switched else {}
+    return {i.id: i for i in its}, sw
+
+
+def t_an_item_that_cannot_start_holds_no_visit():
+    import maturation_autonomy as AUT
+    import maturation_dispatch as MD
+    items, sw = five()
+    no = AUT.cannot_start_reader(T208, items=items, switches=sw)
+    rb = {"caused_by": CONFIRM5, "at": T208 - 86400, "from": "blind_challenge"}
+    open_items = lambda ids, **kw: [{"id": OWED_READ, "title": items[OWED_READ].title, "needs": "offline"}]  # noqa
+    base = {"mod": "FlowWorks", "stage": "in_game", "decision": "launch", "why": "the visit (or its certificate rerun)"}
+    s, row = {"road_back": dict(rb)}, dict(base)
+    got = AUT._road_back(s, row, open_items, T208, moved=True, cannot_start=no)
+    check("12 an owed item on the road back gets no fixer: the stage's own decision (the visit) stands",
+          got is False and row.get("decision") == "launch" and not row.get("fix_item") and not row.get("aut"), row)
+    check("12 the row names it and why", "an owed act of seat BENCH" in str((row.get("cannot_start_items") or {})
+                                                                             .get(OWED_READ)), row)
+    check("12 the road back stays open", "road_back" in s, s)
+    # a dated wait ahead and a pipe-off switch are the same: no fixer, no hold
+    for label, it, sws in (("a dated wait ahead", Led("FAKE_FIX_WAITS", wait_until="2026-11-29T08:00:00Z"), {}),
+                           ("a pipe-off switch", Led("FAKE_FIX_SWITCHED"), {"FAKE_FIX_SWITCHED": "act ct_1"})):
+        s2, row2 = {"road_back": dict(rb)}, dict(base)
+        r2 = AUT._road_back(s2, row2, lambda ids, it=it, **kw: [{"id": it.id, "title": "", "needs": "offline"}],
+                            T208, moved=True, cannot_start=AUT.cannot_start_reader(T208, {it.id: it}, sws))
+        check("12 %s: no fixer, the visit stands" % label, r2 is False and row2.get("decision") == "launch", row2)
+    # planted fault: an item that can start still gets its fixer (the rule never blinds the road back)
+    s3, row3 = {"road_back": dict(rb)}, dict(base)
+    AUT._road_back(s3, row3, lambda ids, **kw: [{"id": "FAKE_FIX_PLAIN", "title": "", "needs": "offline"}], T208,
+                   moved=True, cannot_start=AUT.cannot_start_reader(T208, {"FAKE_FIX_PLAIN": Led("FAKE_FIX_PLAIN")}, {}))
+    check("12 an item that can start still gets its one fixer", row3.get("aut") == "fixer"
+          and row3.get("fix_item") == "FAKE_FIX_PLAIN", row3)
+    # the pilot holder: the 2:05 PM launch shape (a per-item fixer row on the owed reading, holder goes first)
+    st = {"mods": {"FlowWorks": {"road_back": dict(rb)}}}
+    rows = [dict(base, decision="fixer", aut="fixer", fix_item=OWED_READ)]
+    fx = {"open_items": open_items, "account": lambda: (True, "ok"), "pilot": lambda root, mod: True,
+          "cannot_start": no}
+    rs, la = MD.pilot_holders("/nonexistent", {"max_live": 4, "cap_tokens": 1}, st,
+                              {"FlowWorks": {"stage": "in_game", "live_units": []}}, rows, [], T208, fx)
+    check("12 the pilot holder runs on no item that cannot start", not rs[0].get("holder_items")
+          and "FlowWorks" not in la, rs[0])
+
+
 def main():
     for t in [t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
-              t_an_owed_visit_with_nothing_live_is_a_need, t_the_replay_reads_each_restart_at_its_time]:
+              t_an_owed_visit_with_nothing_live_is_a_need, t_the_replay_reads_each_restart_at_its_time,
+              t_an_item_that_cannot_start_holds_no_visit]:
         print("-- %s" % t.__name__)
         try:
             t()
