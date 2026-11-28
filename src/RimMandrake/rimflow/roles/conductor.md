@@ -535,6 +535,15 @@ When `seat_restart.py wake` and `handoff.py --wake` both run in one window, the 
 place. Do not run the owed list or the log tail again on that turn. On a later turn, run `cli.py queue CONDUCTOR --owed`
 and read the newest lines of `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` when you need them.
 
+**Tell him in time when the system account needs his full reset** (owner, 2026-11-27: the full reset of system is
+available, and he uses it when needed). At each wake, run `./acct status` (on Archmagi; one pure read, no poll). When the
+live account is system, no account can take over, and system has 15% left or less, your next reply to him says that his
+full reset of system is owed before its stop line. Give the percent left, the stop line and the estimated time of the
+stop. A headless run writes the same line in the Conductor log, headed `NEEDS CONDUCTOR`. The stop line ends no run
+by force, but no new run starts there and each live run is told to save and end. Item
+`RIMMANDRAKE_TELL_HIM_AT_FIFTEEN_LEFT_HE_HOLDS_RESET`; its check is
+`design/specs/2026-11-28-system-full-reset-seen/reset_seen.py`.
+
 **Ask about a run that is long on one or two checks** (owner, 2026-11-24: "If they're spending a lot of time on one or
 two tests, PLEASE let's ask if it's even sensible to try that, if it needs to be deferred, re-examined, replaced with a
 simpler test, or needs to be raised with me"). `run_peek.py show` lists each live mod run's checks by time, its last
