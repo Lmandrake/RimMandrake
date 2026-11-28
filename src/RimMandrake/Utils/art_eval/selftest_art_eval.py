@@ -733,6 +733,29 @@ def departures_checks():
             C.BRIEFS = old
 
 
+def load_spec_checks():
+    """A relative picture path in a spec is relative to the repo root wherever it sits: a string, a list item or a dict
+    value of `images` (owner_RM_FireHawk_birdA_af2991860e.json holds `flight` as a list). Fresh read, 2026-11-28."""
+    import os
+    import cards as C
+    with tempfile.TemporaryDirectory() as td:
+        sp = Path(td) / "spec.json"
+        sp.write_text(json.dumps({"subject": "RM_T", "images": {"south": "a/s.png", "flight": ["a/f1.png", "a/f2.png"],
+                                                                "parts": {"wing": "a/w.png"}, "n": 3}}))
+        cwd = os.getcwd()
+        os.chdir(td)                      # a working directory that is not the repo root
+        try:
+            im = C.load_spec(sp)["images"]
+        finally:
+            os.chdir(cwd)
+        root = str(C.ROOT)
+        check("load_spec roots a string picture path", im["south"] == str(C.ROOT / "a/s.png"), im["south"])
+        check("load_spec roots each picture path of a list", im["flight"] == [str(C.ROOT / "a/f1.png"),
+                                                                         str(C.ROOT / "a/f2.png")], im["flight"])
+        check("load_spec roots each picture path of a dict", im["parts"] == {"wing": str(C.ROOT / "a/w.png")}, im["parts"])
+        check("load_spec leaves a value that is no path", im["n"] == 3 and root, im["n"])
+
+
 def main():
     from unittest.mock import patch
     import round_series as RS
@@ -748,6 +771,7 @@ def main():
 
 
 def run_checks():
+    load_spec_checks()
     pol = P.load_policy()
     check("policy version", pol["version"].startswith("severity@"), pol.get("version"))
     for t in P.TEMPLATES:

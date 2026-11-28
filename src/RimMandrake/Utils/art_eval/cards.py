@@ -320,7 +320,16 @@ def load_spec(path) -> dict:
     """A spec file. A relative picture path in it is relative to the repo root, so a committed picture is found from
     every clone and every working directory."""
     spec = json.loads(Path(path).read_text())
-    spec["images"] = {k: str(ROOT / v) if isinstance(v, str) else v for k, v in spec.get("images", {}).items()}
+
+    def rooted(v):                  # a string, or each string of a list or a dict (`flight`, `parts`)
+        if isinstance(v, str):
+            return str(ROOT / v)
+        if isinstance(v, list):
+            return [rooted(x) for x in v]
+        if isinstance(v, dict):
+            return {k: rooted(x) for k, x in v.items()}
+        return v
+    spec["images"] = {k: rooted(v) for k, v in spec.get("images", {}).items()}
     return spec
 
 
