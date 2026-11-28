@@ -47,8 +47,9 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   go through `run`; `_git_log` names `--since` to git, so git does not walk older history, and its answer stays that of a
   whole walk when a commit's clock is up to a day back. A test's own runner is used as given.
 - **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
-  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. On a HOLDS
-  verdict it rewrites `tick_peak_holds.json` in the ops_watch store; on a failing verdict it leaves the file as it was;
+  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The verdict
+  judges the launching ticks the journal holds, up to the check's three: a day with few launches is no relapse. On a
+  HOLDS verdict it rewrites `tick_peak_holds.json` in the ops_watch store; on a failing verdict it leaves the file as it was;
   a journal it cannot read, or one with too few ticks, is UNMEASURED and writes nothing. So a live promise on the file's
   age (`rimflow close --live`) reopens the item when the peak comes back. (2026-11-25 to 2026-11-28: the earlier item's
   promise watched only the status page's age, and the tick sat at its 1 GB limit for days unseen.)

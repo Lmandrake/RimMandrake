@@ -46,11 +46,11 @@ def ticks(journal):
     return out
 
 
-def verdict(rows):
-    """-> (exit code, [lines])."""
-    launch, recent = [r for r in rows if r[3]][-LAUNCHES:], rows[-RECENT:]
-    if len(launch) < LAUNCHES or len(recent) < RECENT:
-        return 2, ["COULD NOT LOOK: %d launching ticks of %d wanted, %d ticks of %d" % (len(launch), LAUNCHES, len(recent), RECENT)]
+def verdict(rows, launches=LAUNCHES):
+    """-> (exit code, [lines]). launches: the launching ticks wanted (ops_watch's reading asks for those it sees)."""
+    launch, recent = ([r for r in rows if r[3]][-launches:] if launches else []), rows[-RECENT:]
+    if len(launch) < launches or len(recent) < RECENT:
+        return 2, ["COULD NOT LOOK: %d launching ticks of %d wanted, %d ticks of %d" % (len(launch), launches, len(recent), RECENT)]
     bad = ["launching tick %s peaked at %.0f MB (wall %.0f s)" % r[:3] for r in launch if r[1] >= LAUNCH_MB]
     bad += ["tick %s reached %.0f MB (wall %.0f s)" % r[:3] for r in recent if r[1] >= LIMIT_MB]
     med = statistics.median(r[2] for r in recent)
@@ -59,7 +59,7 @@ def verdict(rows):
     if bad:
         return 1, bad
     return 0, ["HOLDS: newest %d launching ticks %s MB; newest %d ticks peak %.0f MB at most, median wall %.0f s" % (
-        LAUNCHES, ", ".join("%.0f" % r[1] for r in launch), RECENT, max(r[1] for r in recent), med)]
+        len(launch), ", ".join("%.0f" % r[1] for r in launch) or "(none)", RECENT, max(r[1] for r in recent), med)]
 
 
 def journal():

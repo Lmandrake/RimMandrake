@@ -3608,9 +3608,10 @@ TICK_PEAK_HOLDS = "tick_peak_holds.json"
 
 
 def tick_peak_reading(now, read=None):
-    """-> the highest memory peak of the newest Dispatch ticks (MB) with the outcome check's verdict; on a HOLDS verdict,
-    the holds file in ops_dir() is rewritten. A journal it cannot read, or one with too few ticks, is UNMEASURED and
-    writes nothing."""
+    """-> the highest memory peak of the newest Dispatch ticks (MB) with the outcome check's verdict over the launching
+    ticks the journal holds (up to the check's count: a day with few launches is no relapse); on a HOLDS verdict, the
+    holds file in ops_dir() is rewritten. A journal it cannot read, or one with too few ticks, is UNMEASURED and writes
+    nothing."""
     acc = str(HERE.parent / "rimflow" / "acceptance")
     if acc not in sys.path:
         sys.path.insert(0, acc)
@@ -3619,7 +3620,7 @@ def tick_peak_reading(now, read=None):
         rows = TPA.ticks((read or TPA.journal)())
     except OSError as e:
         return U("the tick journal: %s" % e, "MB")
-    code, lines = TPA.verdict(rows)
+    code, lines = TPA.verdict(rows, min(TPA.LAUNCHES, len([r for r in rows if r[3]])))
     if code == 2:
         return U(lines[0], "MB")
     recent, launch = rows[-TPA.RECENT:], [r for r in rows if r[3]][-TPA.LAUNCHES:]

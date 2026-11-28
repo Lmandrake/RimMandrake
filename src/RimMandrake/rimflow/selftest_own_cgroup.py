@@ -296,10 +296,18 @@ def t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds():
         def blind():
             raise OSError("journalctl: no such file")
         p = OW.tick_peak_reading(3000.0, read=blind)
-        p2 = OW.tick_peak_reading(3000.0, read=lambda: journal(good[3:]))
+        p2 = OW.tick_peak_reading(3000.0, read=lambda: journal(good[4:]))
         ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: a journal it cannot read, or one with too "
            "few ticks, is UNMEASURED and writes nothing", p["m"] == "UNMEASURED" and p2["m"] == "UNMEASURED"
            and os.path.getmtime(holds) == 5, (p, p2))
+        p = OW.tick_peak_reading(4000.0, read=lambda: journal(good[3:]))
+        ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: a day with no launching tick judges the ticks "
+           "there are: under the limit it holds and writes the file", p["m"] == "MEASURED" and p["x"]["verdict"] == "holds"
+           and p["x"]["launch_peaks_mb"] == [] and os.path.getmtime(holds) > 5, (p, os.path.getmtime(holds)))
+        os.utime(holds, (5, 5))
+        p = OW.tick_peak_reading(5000.0, read=lambda: journal([("1G", "1min", det)] + good[3:]))
+        ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: one launching tick at the limit fails",
+           p["x"]["verdict"] == "fails" and os.path.getmtime(holds) == 5, p)
     finally:
         if keep is None:
             os.environ.pop("RM_OPS_WATCH_DIR", None)
