@@ -1,0 +1,2 @@
+A ./publish that changes a widely imported brief file (fresh_reader.py, the agent change block) runs about 200 pipeline checks for about 16 min. A plain Bash call with a 120 s timeout moves it to the background, and the harness kills it at 10 min, so the commit stays only in the clone. Run such a publish under waitalive.py run from the start.
+item: RIMMANDRAKE_RULE_UNTESTED_PROMISE_SIGNIFICANT_ELEVEN_FLAGS_ASK
