@@ -2642,7 +2642,8 @@ def tick(cfg, apply, fx=None, now=None, only=None):
               "launched": [{"item": r["item"], "unit": r.get("unit"), "model": r.get("model")} for r in rows
                            if r.get("decision") == "launched"],
               "items": {r["item"]: dict({k: r.get(k) for k in ("decision", "why", "model", "unit", "need", "hold_until")
-                                         + (("onboard",) if r.get("onboard") else ())},
+                                         + (("onboard",) if r.get("onboard") else ())
+                                         + (("host_no",) if "host_no" in r else ())},
                                         stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now),
                                         since=ks[r["item"]][1], **_mod_fields((facts.get("items") or {}).get(r["item"]), r))
                         for r in rows}}
