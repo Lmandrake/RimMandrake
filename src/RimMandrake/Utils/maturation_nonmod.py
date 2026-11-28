@@ -55,7 +55,8 @@ RED_WAIT = {"launch": "launches at its next tick", "slots_full": "waits for a fr
 STAGE_ORDER = ("shape", "waiting", "ready", "work", "verify", "trouble", "review", "conflict", "unmeasured")
 RULE = ("An item is mod work when its id or title names a mod on this page (the rule the mod cards use, "
         "item_identity.named_mod) or a run of a mod's own stage recorded its mod; a name that ties between two mods is "
-        "\"could not class\"; an item that the ticket lane launched a run on is not mod work, whatever its title names; "
+        "\"could not class\"; an item whose id names no mod and that a run with no recorded mod or stage worked (a hand "
+        "launch) is not mod work by its title; an item that the ticket lane launched a run on is not mod work at all; "
         "any other item is still mod work when its home is mod:<folder> or every repo path it names is inside one mod's "
         "folder (mod_work, the rule the Workshop Pipeline's tick uses); every other item is work that is not mod work. "
         "The graph of tickets by hour classes each ticket by this same rule.")
@@ -296,6 +297,13 @@ def run_mods_of(recs):
             and not lane_launched(r)}     # detached_helper records "none" on a run for no mod
 
 
+def lane_launched_of(recs):
+    """-> the set of item ids with a run that the Workshop Pipeline launched (`lane_launched`). Such an item stays non-mod
+    work even when mod_work reads it as one mod's (a-lane-run-on-a-ticket-that-names-a-mod-is-a-pipeline-repair); a hand
+    launch, also in lane_items_of, does not (mod-or-not-by-one-rule)."""
+    return {r.get("item") for r in recs or [] if lane_launched(r)}
+
+
 def lane_items_of(recs, mods=()):
     """-> the set of item ids with a run on no mod: the Workshop Pipeline launched it, or no launch recorded a mod or a
     stage and the item's id names none of `mods` (a hand launch on a pipeline-tool ticket). Such an item is not mod work,
@@ -333,23 +341,23 @@ def mod_work_reader():
     return (lambda it: MW.reading(it, ms)), None
 
 
-def page_class(iid, it, mods, run_mods, lane_items=(), mw=None):
+def page_class(iid, it, mods, run_mods, lane_items=(), mw=None, launched=()):
     """-> (class, mod or None): the page's one rule (mod-or-not-by-one-rule), for the non-mod block and the graph of
     tickets by hour alike. classify first; a ticket it reads as non-mod is still one mod's work when mod_work reads it so
     (its home, or its repo paths). mw: item -> mod_work reading, or None when the mod folders could not be read. A ticket
-    that the lane launched a run on stays non-mod."""
+    that the lane launched a run on (`launched`, lane_launched_of) stays non-mod; a hand launch in lane_items does not."""
     k = classify(iid, g(it, "title"), mods, run_mods, lane_items)
-    if k != "nonmod" or mw is None or iid in lane_items:
+    if k != "nonmod" or mw is None or iid in launched:
         return k, None
     r = mw(it)                       # mod_work.reading: always a dict
     return ("mod", r["mod"]) if r.get("mod") else ("nonmod", None)
 
 
-def page_classifier(mods, run_mods, lane_items=()):
+def page_classifier(mods, run_mods, lane_items=(), launched=()):
     """-> fn(iid, item) -> (class, mod): page_class with the mod folders read once (maturation_now.trend gives it to
     maturation_trend.hours)."""
     mw, _cause = mod_work_reader()
-    return lambda iid, it: page_class(iid, it, mods, run_mods, lane_items, mw)
+    return lambda iid, it: page_class(iid, it, mods, run_mods, lane_items, mw, launched)
 
 
 def launcher(rec, red_units):
@@ -694,7 +702,7 @@ def section(s, now, spend=None, stage=None):
     byitem = {}
     for r in recs or []:
         byitem.setdefault(r.get("item"), []).append(r)
-    run_mods, lane_items = run_mods_of(recs), lane_items_of(recs, mods)
+    run_mods, lane_items, launched = run_mods_of(recs), lane_items_of(recs, mods), lane_launched_of(recs)
     for v in byitem.values():
         v.sort(key=lambda r: r.get("at") or 0)
     red_state = s.get("red_state")
@@ -722,7 +730,7 @@ def section(s, now, spend=None, stage=None):
         return mw_seen[k]
 
     def pclass(iid, it):
-        return page_class(iid, it, mods, run_mods, lane_items, None if mw_mods is None else mod_work)[0]
+        return page_class(iid, it, mods, run_mods, lane_items, None if mw_mods is None else mod_work, launched)[0]
 
     klass, unclassed = {}, []
     for iid, it in items.items():

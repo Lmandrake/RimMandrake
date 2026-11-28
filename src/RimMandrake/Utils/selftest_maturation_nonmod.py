@@ -167,6 +167,18 @@ def t_mod_or_not_by_one_rule():
                    "RIMMANDRAKE_FIX_FLOWWORKS_DONE"):
         assert mod_id not in t, mod_id + " is mod work and is in a list"
     assert "item_identity.named_mod" in t and "Could not class: 1" in t
+    # a hand launch (no mod, no stage) makes an item non-mod by the words, but mod_work's home still makes it mod work;
+    # only a run that the lane launched keeps it non-mod (fresh read, WB-pipeline-read-utils-20261128-214156)
+    hid, it = "RIMMANDRAKE_TUNE_BURN_RADIUS_HAND", {"title": "Tune the burn radius", "home": "mod:Pyrelands"}
+    mw = lambda _it: {"mod": "Pyrelands", "why": "its home is mod:Pyrelands", "unreadable": None}  # noqa: E731
+    for recs, want in (([{"item": hid, "env": {}}], ("mod", "Pyrelands")),
+                       ([{"item": hid, "env": {"RM_CONTROL_MOD": "none"}}], ("mod", "Pyrelands")),
+                       ([{"item": hid, "env": {}, "next_act_owner": "list_dispatch"}], ("nonmod", None)),
+                       ([{"item": hid, "env": {"RM_WORK_BUNDLE": "WB-pipeline-x"}}], ("nonmod", None))):
+        lane = N.lane_items_of(recs, MODS)
+        assert hid in lane, recs
+        got = N.page_class(hid, it, MODS, N.run_mods_of(recs), lane, mw, launched=N.lane_launched_of(recs))
+        assert got == want, (recs, got, want)
 
 
 WANT_STAGE = {

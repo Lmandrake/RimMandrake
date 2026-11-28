@@ -1342,7 +1342,7 @@ def trend(lf, mods, now, live):
     cause = "live reads off (--no-live)" if not live else next(
         (e for e in lf.get("errors") or [] if e.startswith("ledger")), "the ledger was not read")
     return MT.safe(lf.get("_evs"), now, mods, lambda i, t, m, r: MNM.classify(i, t, m, r, lane), run_mods, recs, MNM.is_live, cause=cause,
-                   classify_item=MNM.page_classifier(mods, run_mods, lane))   # the non-mod block's one rule
+                   classify_item=MNM.page_classifier(mods, run_mods, lane, MNM.lane_launched_of(recs)))   # the non-mod block's one rule
 
 
 def convergence(root, errors):
