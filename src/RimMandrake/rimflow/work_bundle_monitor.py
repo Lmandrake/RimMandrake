@@ -375,6 +375,7 @@ def first_edit_tokens(rec, projects=PROJECTS):
                 c = m.get("content") if isinstance(m.get("content"), list) else []
                 if any(isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") in EDIT_TOOLS for b in c):
                     edited = True
+                    per.pop(m.get("id"), None)   # its earlier lines (text, thinking) are the editing turn, not before it
                     break
                 if isinstance(m.get("usage"), dict) and m.get("id"):
                     per[m["id"]] = (m["usage"], m.get("model"))

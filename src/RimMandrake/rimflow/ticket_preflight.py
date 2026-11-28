@@ -96,10 +96,10 @@ def _split_def(val):
     return t.strip() or None, n.strip()
 
 
-def _asks_full(decls, live_tiers, text):
+def _asks_full(decls, live_tiers, text, declared_only=False):
     crit = re.search(r"^##\s*criteria\s*$(.*?)(?=^##\s|\Z)", text or "", re.M | re.S | re.I)
-    return (any(k == "tier" and v.lower() == "full" for k, v, *_ in decls) or "full" in [t.lower() for t in live_tiers]
-            or bool(crit and "GREEN-FULL" in crit.group(1)))
+    return (any(k == "tier" and v.lower() == "full" and (o == "declared" or not declared_only) for k, v, _n, o, _r in decls)
+            or "full" in [t.lower() for t in live_tiers] or bool(crit and "GREEN-FULL" in crit.group(1)))
 
 
 def _owes_declared(kind, needs, proof_text):
@@ -269,24 +269,27 @@ def _child(decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx, emit
         emit(o)
 
     for n, line, why, rel in bad:
+        org = "auto" if line.endswith("(auto)") else None     # a tool's malformed guess is still only a guess
         obs("P0", "line %d" % n, "FAIL", "line %d `%s`: %s" % (n, line, why),
-            "write the line as `file: <path>`, `new: <path>`, `def: [Type/]<defName>` or `tier: <name>`")
+            "write the line as `file: <path>`, `new: <path>`, `def: [Type/]<defName>` or `tier: <name>`", origin=org)
         obs("E11", "line %d" % rel, "FAIL", "refs line %d (file line %d) `%s`: %s" % (rel, n, line, why),
-            "use one of: %s" % ", ".join(k + ":" for k in KEYS))
-    tier_lines = [(v, n, r) for k, v, n, _o, r in decls if k == "tier"]
-    for i, (v, n, r) in enumerate(tier_lines):
-        other = next(((v2, n2, r2) for v2, n2, r2 in tier_lines[i + 1:] if v2.lower() != v.lower()), None)
+            "use one of: %s" % ", ".join(k + ":" for k in KEYS), origin=org)
+    def guess(*origins):                          # a clash that a tool's `(auto)` guess takes part in is only a guess
+        return "auto" if "auto" in origins else None
+    tier_lines = [(v, n, r, o) for k, v, n, o, r in decls if k == "tier"]
+    for i, (v, n, r, o) in enumerate(tier_lines):
+        other = next(((v2, n2, r2, o2) for v2, n2, r2, o2 in tier_lines[i + 1:] if v2.lower() != v.lower()), None)
         if other:
             obs("E11", "tier", "FAIL", "two tiers: refs line %d (file line %d) says `%s` and refs line %d (file line %d) says `%s`"
-                % (r, n, v, other[2], other[1], other[0]), "keep one `tier:` line")
+                % (r, n, v, other[2], other[1], other[0]), "keep one `tier:` line", origin=guess(o, other[3]))
             break
-    newdefs = {_split_def(v)[1]: (n, r) for k, v, n, _o, r in decls if k == "new-def"}
-    for k, v, n, _o, r in decls:
+    newdefs = {_split_def(v)[1]: (n, r, o) for k, v, n, o, r in decls if k == "new-def"}
+    for k, v, n, o, r in decls:
         if k == "def" and _split_def(v)[1] in newdefs:
-            n2, r2 = newdefs[_split_def(v)[1]]
+            n2, r2, o2 = newdefs[_split_def(v)[1]]
             obs("E11", _split_def(v)[1], "FAIL", "`%s` is both existing (refs line %d, file line %d `def:`) and to be made "
                 "(refs line %d, file line %d `new-def:`)" % (_split_def(v)[1], r, n, r2, n2),
-                "keep `def:` if it exists today, `new-def:` if this ticket creates it")
+                "keep `def:` if it exists today, `new-def:` if this ticket creates it", origin=guess(o, o2))
 
     t0 = time.perf_counter()
     tracked, why = _load("paths", paths, _git_paths)
@@ -316,6 +319,8 @@ def _child(decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx, emit
 
     # the mod list the defs are judged against: the proof file's live-tier / live-mods, else the ticket's tier: lines
     tier_names = live_tiers or [v for k, v, *_ in decls if k == "tier"]
+    tier_auto = set() if live_tiers else ({v for k, v, _n, o, _r in decls if k == "tier" and o == "auto"} -
+                                          {v for k, v, _n, o, _r in decls if k == "tier" and o == "declared"})
     tier_map, twhy = (None, None)
     if tier_names:
         tier_map, twhy = _load("tiers", tiers, _real_tiers)
@@ -332,7 +337,8 @@ def _child(decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx, emit
         got = tier_map.get(name)
         if got is None:
             obs("C1", name, "FAIL", "`%s` is no tier modset_builder knows" % name,
-                "name a tier from `python3 src/RimMandrake/Utils/modset_builder.py --list`", t0=t)
+                "name a tier from `python3 src/RimMandrake/Utils/modset_builder.py --list`", t0=t,
+                origin="auto" if name in tier_auto else None)
         else:
             obs("C1", name, "PASS", "%d packages%s" % (len(got), " (named mods only: " + BUILD_INSTALLED + ")"
                                                       if getattr(tier_map, "approx", False) else ""), t0=t)
@@ -342,13 +348,22 @@ def _child(decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx, emit
     defdecls = [(k, v, org) for k, v, _n, org, _r in decls if k == "def"]
     kinddecls = [(k, v, org) for k, v, _n, org, _r in decls if k in KIND_TYPES]
     state = {}
-    _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src, state)
+    _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src, state,
+                _implicit() if live_mods else set())
     _id_checks(obs, decls, ctx)
     _full_check(obs, decls, live_tiers, ctx, state)
     _declared_check(obs, decls, bad, ctx)
 
 
-def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src, state):
+def _implicit():
+    """What a `live-mods:` list loads besides the mods it names: Core, the five DLC, the bridge and Gimme Some Slack
+    (modset_builder's mods__ tier, `dlc: True`, MODS_TIER_ALWAYS)."""
+    sys.path.insert(0, UTILS)
+    import modset_builder as MB
+    return {MB.CORE} | set(MB.DLC_IDS) | set(MB.MODS_TIER_ALWAYS)
+
+
+def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src, state, implicit=frozenset()):
     raw = None
     undumped = []
     if defdecls or kinddecls or known_lists:
@@ -377,7 +392,7 @@ def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src
     sys.path.insert(0, UTILS)
     import defindex
     ix = _index(raw)
-    ms = defindex.ModSetDefs(ix, pkgs, srcmap or {})
+    ms = defindex.ModSetDefs(ix, pkgs | implicit, srcmap or {})
     state["ms"], state["ix"] = ms, ix
     for k, v, org in kinddecls:
         t = time.perf_counter()
@@ -427,6 +442,10 @@ def _def_checks(obs, defdecls, kinddecls, known_lists, pkgs, tier_map, defs, src
         elif got is False and getattr(tier_map, "approx", False):
             obs("C2", name, "UNMEASURED", "`%s` is not in the tier's named mods (%s), but their dependencies were not "
                 "resolved" % (name, ", ".join(ms.owner(name)) or "?"), BUILD_INSTALLED, t0=t, origin=org)
+        elif got is False and undumped:          # e.g. a live-mods: folder name (FlowWorks): it may be the owner itself
+            obs("C2", name, "UNMEASURED", "`%s` looks off the list (owner: %s), but the list holds names the dump never "
+                "saw (%s); one of them may provide it" % (name, ", ".join(ms.owner(name)) or "?", ", ".join(undumped)),
+                t0=t, origin=org)
         elif got is False:
             owners = ms.owner(name)
             obs("C2", name, "FAIL", "`%s` is real but its mod is off the list; owner: %s" % (name, ", ".join(owners) or "?"),
@@ -503,7 +522,8 @@ def _full_check(obs, decls, live_tiers, ctx, state):
                 if owners else "no declared def gave an owning mod to build a `live-mods:` list from; declare defs, or name a "
                 "smaller tier from `python3 src/RimMandrake/Utils/modset_builder.py --list`")
         obs("C4", None, "FAIL", "the ticket asks for the Full list (`tier: full` or a GREEN-FULL criterion) with no `full-why:` line",
-            "add `full-why: <%s>: <specifics>`, or use a smaller list; %s" % ("|".join(FULL_REASONS), cand), t0=t)
+            "add `full-why: <%s>: <specifics>`, or use a smaller list; %s" % ("|".join(FULL_REASONS), cand), t0=t,
+            origin=None if ctx.get("asks_full_declared", True) else "auto")
         return
     v, org = whys[0]
     word, _, rest = v.partition(":")
@@ -629,6 +649,7 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
     decls, bad, live_tiers, live_mods = parse(text, proof_text)
     ctx = {"kind": kind, "needs": needs, "items": items, "repo": repo, "head": head, "item_id": item_id,
            "asks_full": _asks_full(decls, live_tiers, text),
+           "asks_full_declared": _asks_full(decls, live_tiers, text, declared_only=True),
            "owes_declared": _owes_declared(kind, needs, proof_text)}
     owed = plan(decls, bad, live_tiers, live_mods, ctx["asks_full"], ctx["owes_declared"])
     checks, cut = [], False

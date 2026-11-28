@@ -242,6 +242,12 @@ def t_tokens_before_first_edit():
     chk(n2 == "no edit", "tokens-before-first-edit: a run with no edit reads 'no edit', not 0")
     n3, w3 = M.first_edit_tokens({"session": "s-gone"}, proj)
     chk(n3 is None and "no transcript" in w3, "tokens-before-first-edit: a lost transcript is could not look")
+    # Claude Code writes one API message as several lines (text, then tool_use), each with the same id and usage;
+    # measured 2026-11-28: 90 of 102 real transcripts split their first editing message this way.
+    _transcript(os.path.join(proj, "p1", "s-split.jsonl"),
+                [_turn("m1", inp=100), _turn("m2", inp=1000, text="I will edit x"), _turn("m2", tool="Edit", inp=1000)])
+    n4, _w4 = M.first_edit_tokens({"session": "s-split"}, proj)
+    chk(n4 == 100, "tokens-before-first-edit: the editing message split over lines is not before the edit (%s)" % n4)
 
 
 def t_bundle_live_ran_and_unrun():

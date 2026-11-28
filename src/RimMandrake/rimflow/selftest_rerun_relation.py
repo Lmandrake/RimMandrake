@@ -319,6 +319,31 @@ def t_rebuilt_dll_relates_by_its_srchash():
             res["rows"][t]["state"] == "untouched" for t in ("sc_a", "sc_b", "sc_c", "sc_def")), res["rows"])
     finally:
         tr.close()
+    # the recompiled file's text changed too, but OLD's DLL was built from text older than OLD's (Rain edited, not
+    # rebuilt): the DLL moved in Rain as well as Fire, so the member reading of OLD..NEW text must not hide Rain
+    ck = {"rain": [H + "::Rain"], "fire": [H + "::Fire"]}
+    for stale in (True, False):
+        tr, base, tests = _part_tree(ck)
+        try:
+            def rebuild(n):
+                tr.write(src + "Assemblies/P.dll", "dll%d" % n)
+                tr.write(src + "Assemblies/P.dll.srchash", "# dll: %d\n00 A.cs\n00 B.cs\n00 C.cs\n%s H.cs\n00 S.cs\n" % (
+                    n, hashlib.sha256(tr.read(H).encode("utf-8")).hexdigest()))
+            rebuild(1)
+            old = tr.commit("the DLL built from the text it holds")
+            if stale:
+                tr.edit(H, "return Settings.beta;", "return Settings.beta + 1;")
+                old = tr.commit("Rain edited, not rebuilt")
+            tr.edit(H, "return 1;", "return 2;")
+            rebuild(2)
+            tr.commit("Fire edited and rebuilt")
+            got = _states(relate(tr, all_rows(old, tests), tests), ck)
+            want = {"rain": "touched" if stale else "untouched", "fire": "touched"}
+            ok(name + (": a recompiled file whose text at OLD is not the text OLD's DLL was built from relates whole"
+                       if stale else ": a recompiled file whose DLL held its text at both commits relates by its members"),
+               got == want, {"got": got, "want": want})
+        finally:
+            tr.close()
 
 
 def t_unreadable_relation_reruns_alone():

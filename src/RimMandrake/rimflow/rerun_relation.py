@@ -33,7 +33,8 @@ check (kind live_full) declares the whole mod. How a changed file relates, by ki
          A path may name parts: `F.cs::Type,member` (those types and members, and what they name in F.cs) and `F.cs::~`
          (the members of F.cs that the check's other declared C# names: a settings or tuning file). "none" in exercises
          says that the check was read and exercises no C#.
-         A file whose .srchash line differs between OLD and NEW changed in the DLL, whatever its text: it relates whole.
+         A file whose .srchash line differs between OLD and NEW changed in the DLL, whatever its text: it relates whole,
+         unless its text at each commit is the text that commit's DLL was built from (then the text diff is the DLL's).
          A check that runs in the game and declares no C# that ships has no readable relation to a change of shipped C#.
          The DLL's bytes relate to nothing by themselves.
   other  by file.
@@ -44,6 +45,7 @@ row whose commit git cannot resolve, has no readable relation: it alone runs aga
 """
 import argparse
 import ast
+import hashlib
 import json
 import os
 import re
@@ -1323,6 +1325,15 @@ class Relation:
         # a commit with no .srchash at all says nothing of what its DLL was compiled from
         return ships, ({f for f in set(a) | set(b) if a.get(f) != b.get(f)} if a and b else set())
 
+    def built_from(self, sha, f):
+        """True when the C# file's text at the commit is the text its DLL(s) there were compiled from: each of its
+        .srchash hashes is the SHA-256 of those bytes (MSBuild GetFileHash)."""
+        hs, text = self._compiled(sha).get(f), self.git.show(sha, f)
+        if not hs or text is None:
+            return False
+        got = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        return all(h.lower() == got for h in hs.split())
+
     def cs_named_files(self, files, o):
         """The mod's C# files, outside `files`, that define a type a C# file of `files` names (a partial class's other
         parts among them), to a fixed point, at either commit: the helpers a proof file calls (RM_KnockbackVerdicts.cs)."""
@@ -1579,7 +1590,10 @@ class Relation:
                         ".hashignore lists (never ships; the mod hash does not move)" % len(under), [])
             return "untouched", "a whole-mod check, and nothing under the mod changed", []
         imported = self.py_closure([p for p in paths if p.endswith(".py")], o)
-        redone = self.shipped_cs(o)[1] - set(ch)     # changed in the DLL, its text unchanged between the commits
+        rec = self.shipped_cs(o)[1]
+        # changed in the DLL, its text unchanged between the commits, or its text at a commit not the text that commit's
+        # DLL was built from (the text diff then is not the DLL's change)
+        redone = (rec - set(ch)) | {f for f in rec & set(ch) if not (self.built_from(o, f) and self.built_from(self.new, f))}
         decl_cs = sorted({f for f in ch if f.endswith(".cs") and any(covers(p, f) for p in paths)} |
                          {p for p in paths if p.endswith(".cs")})
         cs_named = self.cs_named_files(decl_cs, o) if decl_cs else set()

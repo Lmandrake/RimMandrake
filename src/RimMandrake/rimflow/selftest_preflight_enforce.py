@@ -35,12 +35,18 @@ def check(cond, what, detail=""):
         FAILS.append(what)
 
 
-def shadow(door, refs=None, kind="build"):
+# a planted def dump: a Core def, a def of one of our mods (folder FlowWorks), and a def of a mod no list below names
+DEFS = {"capture": "T", "mods": ["ludeon.rimworld", "mandrake.rsw.flowworks", "pkg.b"],
+        "defs": [["ThingDef", "Steel", 1, "ludeon.rimworld"], ["ThingDef", "FW_Pipe", 2, "mandrake.rsw.flowworks"],
+                 ["ThingDef", "RM_Off", 3, "pkg.b"]]}
+
+
+def shadow(door, refs=None, kind="build", proof="", defs=None, tiers=None):
     """A Shadow whose new checks ran over a planted ticket: `refs` is the `## refs` body (None: no section)."""
     sh = TP.Shadow(door, ITEM, "BENCH", runs_path=RUNS)
     text = "## spec\nplanted\n" + ("\n## refs\n%s\n" % refs if refs is not None else "")
-    rep = TP.run_text(text, item_id=ITEM, paths=["src/x.py"], defs={}, src={}, tiers={}, items={}, kind=kind,
-                      record=False, inline=True)
+    rep = TP.run_text(text, proof, item_id=ITEM, paths=["src/x.py"], defs=defs if defs is not None else {}, src={},
+                      tiers=tiers if tiers is not None else {}, items={}, kind=kind, record=False, inline=True)
     sh.checks = rep["checks"]
     return sh
 
@@ -72,6 +78,15 @@ def t_claim_and_start_stop_a_launched_run_on_a_failed_declared_fact():
     check(code == 2 and "C4" in err, "claim: a Full Mod ask with no `full-why:` stops on C4", (code, err))
     code, _, _ = stop(shadow("claim", None, kind="task"), HELPER)
     check(code is None, "claim: a task ticket owes no refs and is not stopped", code)
+    # a live-mods: line names mod folders (95 of 109 proof files, 2026-11-28) and loads Core, the five DLC, the bridge
+    # and Gimme Some Slack besides (modset_builder's mods__ tier): a def it provides is no wrong declared fact
+    for proof, d in (("live-mods: FlowWorks\n", "FW_Pipe"), ("live-mods: mandrake.rsw.flowworks\n", "Steel")):
+        code, err, _ = stop(shadow("claim", "def: ThingDef/%s" % d, proof=proof, defs=DEFS), HELPER)
+        check(code is None, "claim: `def: ThingDef/%s` with `%s` is on the list the run loads, not stopped"
+              % (d, proof.strip()), (code, err))
+    code, err, _ = stop(shadow("claim", "def: ThingDef/RM_Off", proof="live-mods: mandrake.rsw.flowworks\n", defs=DEFS),
+                        HELPER)
+    check(code == 2 and "C2" in err, "claim: a def whose mod is off a live-mods list still stops on C2", (code, err))
 
 
 def t_the_refusal_carries_each_repair_and_the_repaired_ticket_passes():
@@ -112,6 +127,10 @@ def t_a_check_that_cannot_look_stops_nothing():
     sh.checks = [{"id": "B4", "ref": "X", "status": "UNMEASURED", "evidence": "no def index"},
                  {"id": "B1", "ref": "src/y.py", "status": "FAIL", "evidence": "the tool's guess", "origin": "auto"}]
     check(stop(sh, HELPER)[0] is None, "an UNMEASURED check and a tool's (auto) guess stop nothing")
+    for guess in ("tier: no_such_tier (auto)", "bogus: x (auto)", "tier: full (auto)",
+                  "tier: base\ntier: other (auto)", "def: RM_X (auto)\nnew-def: RM_X"):
+        code, err, _ = stop(shadow("claim", "file: src/x.py\n" + guess, tiers={"base": []}, defs=DEFS), HELPER)
+        check(code is None, "a tool's `%s` guess stops nothing" % guess, (code, err))
     sh = shadow("claim", "file: src/x.py")
     sh.gates.append({"id": "E1", "ref": None, "status": "FAIL", "evidence": "missing ## spec", "fix": "", "ms": 0.0,
                      "origin": "gate"})
