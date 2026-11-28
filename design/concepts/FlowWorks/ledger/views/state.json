@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "64ee3c8f5745cf7aaadc9a233dac5c431e7e265d3ec209549c9b9fc3b2489bc6",
+  "body_sha256": "abc1cc96623e844d4de2fa8bb4d9cfd5dfc10a03a8509469ac244845b2424e26",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892335,
@@ -49,7 +49,7 @@
    "HOLDER.run-1795782541": 1037,
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
-   "HOLDER.run-1795831307": 19909,
+   "HOLDER.run-1795831307": 22055,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1301,10 +1301,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795831307",
-   "done": "tall, cargo and extra-tall tanks of Industrial and Futuristic drawn in his picks at 87d6f776ba, fresh rm-judge KEEP 6/6; install waits on him (kept art), dated wait 2026-12-05",
-   "next": "Build the warning when rain fills an occupied pit (RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD)",
-   "ruled_out": "a delegated install over the six kept tank pictures: replacing kept art is his act",
-   "ts": "2026-11-28T10:39:11Z"
+   "done": "rain-filling pit alert built and closed at f171e38db5 (offline red then green, live ArchSmall old FAIL, fix 5/5 PASS); tall/cargo tanks wait on his kept-art act",
+   "next": "Seal a shut sluice at its panel edge, not its square (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE, design in the bundle state file)",
+   "ruled_out": "a pulse-sized rise window: at the default rain lands one notch per 100 pulses, so the window scales with the rain rate",
+   "ts": "2026-11-28T12:02:31Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1756,7 +1756,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1921,
+  "events": 1927,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7872,7 +7872,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-28T10:39:11Z",
+   "last": "2026-11-28T12:02:31Z",
    "lease": "run-1795831307",
    "released": false,
    "token": 66
