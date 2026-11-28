@@ -2034,16 +2034,16 @@
     "src/RimMandrake/FlowWorks/Source/SelfTest/ReviewBatch56Checks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/TakenIdentityChecks.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*",
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 184.34,
-    "last": "--only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*: 23 case(s) and 0 hose suite(s) ran, 1475 filtered out",
-    "at": "2026-11-27T11:34:01Z",
+    "seconds": 172.95,
+    "last": "--only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*: 24 case(s) and 0 hose suite(s) ran, 1492 filtered out",
+    "at": "2026-11-28T15:01:01Z",
     "result": "PASS",
-    "build": "56c3bfe0b187b84f86bf",
-    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*",
+    "build": "ef6cf743ceeefb91d19d",
+    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",
     "margins": []
    }
   },

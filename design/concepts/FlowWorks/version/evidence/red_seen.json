@@ -286,15 +286,15 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_PRISON": {
-  "at": "2026-11-28T11:45:26Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*",
+  "at": "2026-11-28T14:57:22Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",
   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "0 = any depth",
-  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n--- a/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs\n@@ -124,7 +124,7 @@\n \t\t/// <summary>Is a floor this deep a pit room for this creature (it cannot reach up, jump and scramble out)?</summary>\n \t\tpublic static bool DeepEnoughFor(float floorMetres, float personMetres, float heightMetres)\n \t\t{\n-\t\t\treturn floorMetres + 1e-4f >= RoomDepthMetresFor(personMetres, heightMetres);\n+\t\t\treturn floorMetres - 1e-4f > RoomDepthMetresFor(personMetres, heightMetres);\n \t\t}\n \n \t\t/// <summary>PIT_ALERT_BUILD_RED_MEANS_HELP (owner card Q12, 2026-10-18): the red \"colonist stuck in a pit\" alert names a\n",
+  "last": "the warden reach check has only a touching lip, so the centre prisoner gets no food job",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\nindex 4f50af24ef..c06d8d2ad0 100644\n--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\n@@ -134,7 +134,7 @@ namespace RimMandrake.FlowWorks\n                 || !RM_PitPrisonCare.LipCare(patient)) return;\n             IntVec3 lip;\n             if (peMode == PathEndMode.OnCell && RM_Patch_PitPrisonMealScan.IsScanning(patient)\n-                ? RM_PitPrisonCare.TryFindMealLip(worker, patient, out lip)\n+                ? RM_PitRooms.TryFindLipCell(worker, patient.Position, RM_PitRoomMath.LipKind.Touch, out lip)\n                 : RM_PitRooms.TryFindLipCell(worker, patient.Position, RM_PitRoomMath.LipKind.Touch, out lip))\n             {\n                 dest = lip;\n",
   "patch_files": [
-   "src/RimMandrake/FlowWorks/Source/RM_PitRoomMath.cs"
+   "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs"
   ],
-  "patch_sha": "1185199ce94be98f",
+  "patch_sha": "6a5209db254bdb8a",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
