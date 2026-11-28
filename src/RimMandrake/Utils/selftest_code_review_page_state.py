@@ -180,7 +180,7 @@ def t_could_not_look_is_its_own_answer():
        (3, "UNREADABLE", True), "a page list that cannot be read: the cause is named")
 
 
-def code_line_root_files():
+def t_code_line_root_files():
     """ACCEPTS a-code-line: a file at the repo root is named bare (`now`) or as `./now`, and resolves to `now`."""
     code = "Code: `./now`, `publish`, `nofile` and `src/pkg/one.py`"
     r = root("rootfile", {"design/specs/p/boundary.md": "tests/t_p.py"},
@@ -632,7 +632,7 @@ def main():
     t_a_red_tests_file_is_dirty()
     t_no_page_is_its_own_answer()
     t_could_not_look_is_its_own_answer()
-    code_line_root_files()
+    t_code_line_root_files()
     t_a_review_record_cleans_nothing()
     t_the_worst_answer_sets_the_exit()
     t_each_tests_file_runs_once()
