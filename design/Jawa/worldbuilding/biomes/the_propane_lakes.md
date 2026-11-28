@@ -18,7 +18,7 @@ fuel; the V-wake lake creature; refueling by long flexible pipes from the ground
 tanker runs CUT; vents; saturation; the non-flammable heist) and R-H6b/R-H10 bind the
 physics (propane liquefies at −42 °C; the crossing is an engineering cost; nightside
 creatures must genuinely enjoy the cold and are untransportable dayside). This sheet
-does not restate those; it houses them. And read against `the_blue_desert.md`: this is
+does not restate those; it houses them. And read against `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28): this is
 the same mechanism two degrees colder — where the haze finally pools.
 
 ## 0. The measurements everything rests on
@@ -93,7 +93,7 @@ physical** — surges in electrical circuits, and ⭐ **the electrojet tap** (§
 🔴 **Umbra is the crags' tholin factory** (owner-ratified cross-flow): auroral and particle
 chemistry in a hydrocarbon atmosphere manufactures the fractal organics that fill the
 Abyss with the Dark. The Dark is aurora-ash, blown toward the terminator
-(`abyss.md` §3).
+(`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §3).
 
 ### Ignition has an engine
 
@@ -219,7 +219,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
   permanently change the map**: the lake becomes **a massive fresh crater and a
   ripped-open ancient lab, shielding intact, amazingly** — on a frozen world that is
   otherwise never allowed to change.
-  🔑 **Reconciled with `wastes.md` §10 (owner, 2026-09-07)**: this IS "the sealed
+  🔑 **Reconciled with `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) §10 (owner, 2026-09-07)**: this IS "the sealed
   research station holding active Assailants" — the study subjects here are **live,
   trapped, and being studied**, not corpses. Hard ban #8 stands unchanged: live and
   dangerous under containment is not the same as resident weapon-fauna roaming the
@@ -318,7 +318,7 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
   and the faction/canon docs (the dynamo, the Cathedral as remnant, mutual learning).
 - `MECHANOID_BIOME_PRESENCE_REVIEW_1` — the allowed map; this biome and the Cathedral by
   ruling.
-- **The Frostling** → `abyss.md` roster (moved back).
+- **The Frostling** → `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) roster (moved back).
 - **Engine feasibility pass:** aurora weather with radiation + GIC surge events; the tap
   building; fuel-snow weather; the lake terrain (flammable, off-gassing into saturation);
   the crater event (map permanence — the biggest single engine question on the ladder).

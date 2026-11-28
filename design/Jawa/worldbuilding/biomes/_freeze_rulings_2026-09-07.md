@@ -96,8 +96,8 @@ circulation. Owner's words, 2026-09-07:**
   high mountain ranges.**
 
 **Settles, in one ruling:**
-- The two-wind-field conflict — `dune_sea.md`'s radial inflow is the surface
-  law; `deep_desert.md` / `fall_line.md`'s superrotation is real but is an
+- The two-wind-field conflict — `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28)'s radial inflow is the surface
+  law; `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) / `fall_line.md`'s superrotation is real but is an
   aloft, periodic perturbation, not the grain-cutting wind.
 - **Circulation closure**, previously written three different ways: the dayside
   cell closes **at the Stormwall**; the nightside cell sinks **at the antisolar
@@ -107,12 +107,12 @@ circulation. Owner's words, 2026-09-07:**
   outward-radial high-altitude return, and the superrotation perturbation
   redistributes it off the bullseye.
 - **The anti-bullseye question** — superrotation is the named mechanism that
-  keeps the planet from being a clean radial bullseye. `deep_desert.md`'s "far
+  keeps the planet from being a clean radial bullseye. `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)'s "far
   ring" wording is legal in substance under this ruling.
 
-**Amends:** `dune_sea.md`, `deep_desert.md`, `fall_line.md`,
-`arid_shrubland.md` (stormwall sink), `terminator_sea.md` + `nightside_ice.md`
-(antistellar sink), `desert.md` (ash route), and the world-def's weather
+**Amends:** `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28), `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md), `fall_line.md`,
+`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) (stormwall sink), `terminator_sea.md` + `nightside_ice.md`
+(antistellar sink), `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) (ash route), and the world-def's weather
 section, which should carry this model in full as the single cited source.
 
 ---
@@ -157,12 +157,12 @@ open water where animals can watch each other and keep their spacing. In
 enclosed water — slot canyons, walled cracks, roofed pools — there is no
 distance to keep, so the truce **cannot** hold.
 
-Derives `the_cracked_lands.md`'s 27 water tiles automatically, rules every
+Derives `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28)'s 27 water tiles automatically, rules every
 future enclosed water without a list, and makes the Cracked Lands the planet's
 **one lethal water**.
 
 **Amends:** the truce's statement in the world-def (add the sightline
-mechanism); `the_cracked_lands.md` cites the rule instead of asserting a bare
+mechanism); `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) cites the rule instead of asserting a bare
 exception.
 **Owed at the roster pass:** which other biomes have enclosed water (the Sump,
 the Lantern Deeps, canyon reaches of any river).
@@ -234,9 +234,9 @@ strongest existing commitment. The others are demoted to holdings:
 - **The Miasma seat** — the cool-weather retreat and first coastal foothold.
 - **The Webwork seats** — the war front, ringing the Webwork's Scald side.
 
-**Amends:** `the_greentide.md` (name the capital), `the_fever_wood.md` (Sporefall
+**Amends:** `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) (name the capital), `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) (Sporefall
 is second city; its "home-canton preference" question for the Wednesday sitting
-is now ANSWERED — remove it), `the_miasma.md`, `the_webwork.md`.
+is now ANSWERED — remove it), `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28), `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28).
 **Feeds:** the settlement pass, directly.
 
 ---
@@ -251,7 +251,7 @@ the Miasma to die** — the elders too brine-broken to go back out become the
 Both sheets stand with one line each, and the planet gains a migration worth
 more than either sheet alone.
 
-**Amends:** `the_miasma.md` (the mothers are the END of the cycle, not the
+**Amends:** `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) (the mothers are the END of the cycle, not the
 species), `the_grey_deep.md` (its giant is paired against adults on their ocean
 ground), and `sea_beasts_roster.md`.
 **Owed:** a stated route between the Miasma delta and the Grey Deep.
@@ -281,7 +281,7 @@ mechanism.
 
 **This is a BUILD item, not a prose amendment** — geysers are placed by RimWorld
 mapgen per map, so honouring the field means constraining that placement.
-**Amends:** `the_forge.md`, `the_scald.md`, and the Anvil seep lines, each to
+**Amends:** `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md), `the_scald.md`, and the Anvil seep lines, each to
 cite the field rather than claim or deny exclusivity.
 
 ---
@@ -327,7 +327,7 @@ contrast is the story):**
   Pyrelands detail.
 
 **Amends:** `the_pyrelands.md` (strike the farmer culture; the Deep Tribes visit
-on a rite-circuit), `deep_desert.md` (the circuit, and the religious renunciation
+on a rite-circuit), `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) (the circuit, and the religious renunciation
 of high technology and water mastery), and the faction docs.
 **Confirms [R7]:** no permanent settlement in the Pyrelands — now with a named
 people and a stated reason for the visit.
@@ -341,7 +341,7 @@ what Sporefall is named for and what the Wildsteam harvest there. The hazard and
 the resource are the same thing, so living there is a bargain rather than an
 accident.
 
-**Amends:** `the_fever_wood.md` (state the disease, its clock, and the bargain).
+**Amends:** `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) (state the disease, its clock, and the bargain).
 ⚠️ **Owed with it:** distinguish it clearly from the Miasma's and the Rot's
 disease registers — three fungal/rot hazards must not read as one.
 **Unblocks:** the Fever Wood disease roster, and [R10]'s Sporefall as second city.
@@ -355,7 +355,7 @@ fibres and web dust suspended in the air and inhaled**: a mechanical, chronic
 lung hazard, not an infection. It derives from what the biome already is and
 distinguishes it cleanly from the Miasma's stagnation and the Greentide's rot.
 
-**Amends:** `the_webwork.md` — replace the unsupported disease clock with the
+**Amends:** `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) — replace the unsupported disease clock with the
 silk mechanism.
 **Owed:** a name and a clock for it.
 
@@ -371,8 +371,8 @@ Fliers — and migrants generally — range across biomes by design. A cross-bio
 appearance is not a contradiction to be reconciled, and must not be filed as one.
 
 **Closes outright:** the review's Cracked Lands flier-citation finding (#28) —
-citing `desert.md` for a flier seen in the Cracked Lands is legitimate, not an
-error, though the stronger support is `deep_desert.md` §4.
+citing `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) for a flier seen in the Cracked Lands is legitimate, not an
+error, though the stronger support is `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §4.
 **Supports [R11]:** the warden migration is an instance of the same principle.
 **Doctrine for reviewers:** before filing "this animal appears in two biomes",
 check whether it can travel. If it can, there is no finding.
@@ -399,8 +399,8 @@ reviewer does not re-file it as a contradiction.
 
 ## R19 — ARC 40–50: MEASURE BEFORE RULING
 
-**Ruled: do not rule the coverage gap blind.** `dune_sea.md` owns θ 0–40 and
-`deep_desert.md` owns arc 50–69; read the world data for what biome defs
+**Ruled: do not rule the coverage gap blind.** `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) owns θ 0–40 and
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) owns arc 50–69; read the world data for what biome defs
 actually occupy arc 40–50 and how many tiles are involved, then rule with the
 number in hand. The band may already be painted as one of the two, which decides
 it for free.
@@ -428,11 +428,11 @@ deletion — the sheet going quiet does not remove the animal from play.
 
 ## R21 — THE WEEPING STONES DO NOT GET RAIN
 
-**Ruled:** `weeping_stones.md` §10b's "rare gentle rain" is a slip and is
+**Ruled:** `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §10b's "rare gentle rain" is a slip and is
 **struck**. The Weeping Stones live on **condensate**, exactly as its own §6
 says. Minimum surface area; the rain law is not rewritten.
 
-**Amends:** `weeping_stones.md` §10b (strike), and **R-H4 — write in the
+**Amends:** `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §10b (strike), and **R-H4 — write in the
 BlackRain carve-out that was ruled but never recorded in the rule.** R-H1 and
 the rest of the rain law stand as written.
 
@@ -446,7 +446,7 @@ the rest of the rain law stand as written.
 | tiles | biome def | sheet status |
 |---:|---|---|
 | 748 | `ExtremeDesert` | covered — dune sea + deep desert share this def |
-| 203 | `Desert` | covered — `desert.md` |
+| 203 | `Desert` | covered — `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) |
 | 97 | `RUT_TheScald` | covered — the Scald reaches out to arc 50 |
 | 57 | `BiomeCypreJungle` | **no sheet** (on the item's undefined list) |
 | 45 | `COMIGO_GreaterSwamp_Tropical` | **no sheet** |
@@ -491,7 +491,7 @@ weather** — aerosolised toxin still suspended over the province, settling out 
 a corrosive fall when the air stills. It is **not rain**, needs no carve-out from
 the rain law, and fits the biome's identity as a wounded place.
 
-**Amends:** `the_scarlands.md` — replace ToxRain-as-weather with the aerosol.
+**Amends:** `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) — replace ToxRain-as-weather with the aerosol.
 **Owed:** a name that is not "rain", and a settling mechanism (when the air
 stills — which [R4] now lets you site).
 
@@ -504,7 +504,7 @@ export is dried greenwood, and the drying is **long, space-hungry and
 settlement-scale** — putting it exactly where [R5] puts every other fuel: real,
 but never a supply a passing player taps.
 
-**Amends:** `the_greentide.md` — the non-flammable-natives ban stands untouched;
+**Amends:** `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) — the non-flammable-natives ban stands untouched;
 the export gains its drying process.
 
 ---
@@ -512,8 +512,8 @@ the export gains its drying process.
 ## R25 — THE ASSAILANTS' AUTHORSHIP IS AUTHORS' KNOWLEDGE EVERYWHERE
 
 **Ruled:** the engineered-bioweapon origin is gated across the board. **The
-player may INFER it; the player is never TOLD it.** Partition `the_rot.md`,
-`the_slime.md` and `the_contagion.md` the way `the_scarlands.md` already is.
+player may INFER it; the player is never TOLD it.** Partition `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md),
+`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) and `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) the way `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) already is.
 
 Keeps the discovery available as a late-campaign payoff instead of spending it
 in a biome description.
@@ -532,10 +532,10 @@ the model.
 
 **They overlap at arc 70–75.** The Miasma's rivers reach the Grey Sea because the
 two biomes physically touch. The review's flagged gap came from
-`the_miasma.md`'s stated range (arc 24–66), which is simply **understated against
+`design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28)'s stated range (arc 24–66), which is simply **understated against
 the paint**. No ruling owed.
 
-**Amends:** `the_miasma.md` — correct its arc range to the measured span.
+**Amends:** `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) — correct its arc range to the measured span.
 
 ---
 
@@ -658,7 +658,7 @@ Zero unreachable or all-water-bounded tiles.
 
 **Ruled:** absorbing the 352 tiles pushes `AB_MycoticJungle`'s arc footprint from
 the sheet's stated **89–130** to the measured **75.3–132.9**. Amend
-`the_rot.md` to the new footprint. The Rot really is that big; taking those tiles
+`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) to the new footprint. The Rot really is that big; taking those tiles
 is what dissolving `BMT_FungalForest` *means*.
 
 This is the freeze working as designed — **an amendment adds detail, it never

@@ -119,7 +119,7 @@ canon sitting decides where the amended rules live.
     Scald and seep oases.
 27. Desert receives Pyrelands ash against the surface wind — the high-branch
     return route exists in canon but no sheet states it.
-28. Small fixes: Cracked Lands' flier cite points at desert.md §4c (megafauna)
+28. Small fixes: Cracked Lands' flier cite points at `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §4c (megafauna)
     — real support is deep_desert §4 · Wildsteam "home ground" (Greentide) vs
     "home canton" (Fever Wood) — name the seat · SporeFlesh's benefits vs the
     Miasma's fever-forged exclusivity — one line · "The Patient" name
@@ -129,7 +129,7 @@ canon sitting decides where the amended rules live.
 ## TIER 3 — decay and internal nits
 
 29. **Terminator superlative decay** [x4]: "only free potable water" (five
-    later sources), plus desert.md "only ground a colony can live off" and
+    later sources), plus `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) "only ground a colony can live off" and
     Weeping Stones "only standing fresh water" — the early sheets' "only"s
     predate the corpus. One decay pass over the three oldest sheets.
 30. Phase-chemistry nits: Blue Desert's "warm side of −42" vs its own −44.4

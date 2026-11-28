@@ -12,7 +12,7 @@ Nothing is built. Build items: §5.
 > *"Your idea for the hoist should be repurposed. Inhabited locations ijnhutt territories that are slave pits. You can sell any slave to the pit and the characters walk them over and lower them down the pit. Also has slaves already down there in an oubliette that cannot get out. Will also pay for unconscious beasts even if not tamed. Slave put fodder for the arenas. Could also have dungeon entrances that support this joist up and down. Now I'm wondering if we can have a universal cool new mechanic be the ships's houst. A cargo device that is universal for vertical cargo movement. Could be a unique gravship component in this campaign. Reuse it all over the place. Send this idea out for deep planning, then get gpt commentary on how to next it and all the differentnusefulnplot moments it might help in. I named two here. Could we even incorporate a lottery in the hutt trading areas like that cool old catapult idea from the ancients rimworld expansion mod in their vault? Replaced what you sent with items of similar value. Lots of possibilities here. Just have to be careful we don't get caught in endless animation development."*
 
 Origin: GPT's idea 2, "The Veyrline Keel Hoist", in
-`design/Jawa/worldbuilding/biomes/lanterndeeps_bedazzle_review_2026-10-01.md` §5. BENCH judged it
+`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28) §5. BENCH judged it
 there as *"unique mechanism, thin need ... pawns already carry things through a pocket-map
 portal."* The owner's answer is to widen the need rather than drop the mechanism.
 

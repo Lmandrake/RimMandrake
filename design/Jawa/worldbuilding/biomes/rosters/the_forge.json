@@ -59,7 +59,7 @@
     {
       "def": "Dewback",
       "disposition": "move:ZBiome_DesertOasis",
-      "reason": "RULED move (owner 2026-09-06, weeping_stones.md Owed + WEEPING_STONES_ROSTER_1): the dew-drinking lizard was mis-cast to LavaField"
+      "reason": "RULED move (owner 2026-09-06, design/concepts/WeepingStones/rewrite_choices.md (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) Owed + WEEPING_STONES_ROSTER_1): the dew-drinking lizard was mis-cast to LavaField"
     },
     {
       "def": "Megascarab",
@@ -594,7 +594,7 @@
     }
   ],
   "law_sources": [
-    "the_forge.md §4 admission ('lives in the flash-interval, or in the sky'), §6 bans",
+    "design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §4 admission ('lives in the flash-interval, or in the sky'), §6 bans",
     "_freeze_rulings_2026-09-07.md R12",
     "_assignment_prep.md §9",
     "owner cards 2026-09-09"
@@ -623,7 +623,7 @@
   "sheet": "the_forge",
   "stat_adjustments": [
     {
-      "authority": "the_forge.md §4 sheet-named ‘vast, placid, drifting over the melt’ vs register predator special (MEASURED) — adjust-and-keep pattern (owner card 2026-09-09), same treatment the Scald gave the sandos",
+      "authority": "design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §4 sheet-named ‘vast, placid, drifting over the melt’ vs register predator special (MEASURED) — adjust-and-keep pattern (owner card 2026-09-09), same treatment the Scald gave the sandos",
       "def": "Beldon",
       "field": "predator",
       "from": true,

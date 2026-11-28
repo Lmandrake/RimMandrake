@@ -279,8 +279,8 @@ shallow+deep only; ocean/moving variants exist where a consumer does
 - `src/RimUtinni/UtinniPatches/Defs/TerrainDefs/RUT_ScaldWater.xml` (the house
   prototype and its verified traps)
 - Biome sheets (all FROZEN; consumed, not amended): `the_propane_lakes.md`,
-  `the_rust_cathedral.md`, `the_scarlands.md`, `the_greentide.md`,
-  `the_sump.md`, `the_miasma.md`, `the_grey_deep.md`, `the_twilight_deep.md`,
-  `the_fever_wood.md`, `the_scald.md`; `the_seas.md`
-- `design/RimMandrake/RM_gelatinous_slime_mod.md` (tier precedent, format) ·
+  `the_rust_cathedral.md`, `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md), `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28),
+  `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28), `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28), `the_grey_deep.md`, `the_twilight_deep.md`,
+  `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28), `the_scald.md`; `the_seas.md`
+- `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime page RM gelatinous slime mod; deleted 2026-11-28) (tier precedent, format) ·
   `design/NAMING_SCHEME_PLAN.md`

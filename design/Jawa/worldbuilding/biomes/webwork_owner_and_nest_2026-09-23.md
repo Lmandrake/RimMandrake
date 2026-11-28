@@ -8,12 +8,12 @@ _Owner + BENCH, 2026-09-23 sitting; drafted by a Fable design subagent against t
 
 This is the **sitting record** for the Webwork's own roster sitting of 2026-09-23. It records six
 rulings taken by question card and turns them into design detail under the frozen sheet's own rule
-(`the_webwork.md`: *amendments add detail; they never change a ruling*). Companions, same sitting,
+(`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28): *amendments add detail; they never change a ruling*). Companions, same sitting,
 same naming register:
 
 - `webwork_flora_roster_2026-09-23.md` — the invented flora (the thicket, the root-mat, the pale
   flowers, the tap-trees, the nightmare plants).
-- `webwork_fauna_roster_2026-09-23.md` — the thin resident cast besides the owner species.
+- `design/concepts/Webwork/rewrite_choices.md` (old Webwork fauna roster; deleted 2026-11-28) — the thin resident cast besides the owner species.
 
 🔴 **Nothing here changes a sheet ruling.** Where a design question could not be answered without
 changing one, it is in §6 (needs owner ruling), not written as fact. Every mechanism in sheet §4
@@ -21,7 +21,7 @@ changing one, it is in §6 (needs owner ruling), not written as fact. Every mech
 sun-helpless, untameable, fecund and self-predating) is **mechanism, not IP**, and carries to the
 free-tier species unchanged. Every hard ban in sheet §6 still holds.
 
-🔑 **The precedent this copies:** `fever_wood_deep_and_mud_2026-09-23.md` §1/§1a — the Fever Wood's
+🔑 **The precedent this copies:** `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §1/§1a — the Fever Wood's
 invented **Sekkulaath** in the free tier, mapped to the dianoga when the campaign layer is active.
 Same shape here: an invented spider of ours, mapped to the Wyyyschokk under Utinni.
 
@@ -43,11 +43,11 @@ the owner; ⛔ do not cite any of these as owner-verbatim.
 | 2 | **ONE race, ONE kind.** No castes, no guild. The parked guild names nettik / chirrik / rothrik are **not used**. | §1a. `rosters/the_webwork.json` `new_defs` row "Wyyyschokk guild pawnkinds (nettik/chirrik/rothrik)" is dead, and the sheet's Owed line offering those clade names is discharged negative. Ambusher vs. roamer is a *state* of the one kind (dormant or not), never a second PawnKindDef. |
 | 3 | Its name is **Ollathrix** (the owner's pick from three proposed). | §1b fixes the plural and the register. |
 | 4 | The silk (hyperweave renamed, sole source — sheet §7) is named **after the spider in the free tier**; under Utinni it patches to **Shokkweave**. | §2 picks the word-form and makes the rename two-layered. |
-| 5 | Resident cast besides the spider is **very thin, 4–6 rows**: anchor-beetle, egg-mite, one or two trace prey, one trace flier. Every row carries a war or a use; **silence is doctrine**. | `webwork_fauna_roster_2026-09-23.md` — 5 rows. |
+| 5 | Resident cast besides the spider is **very thin, 4–6 rows**: anchor-beetle, egg-mite, one or two trace prey, one trace flier. Every row carries a war or a use; **silence is doctrine**. | `design/concepts/Webwork/rewrite_choices.md` (old Webwork fauna roster; deleted 2026-11-28) — 5 rows. |
 | 6 | **Nests and the egg economy are designed this sitting**: the nest as a raidable place, eggs as the smuggler's jackpot, the carried-eggs mark (sheet §7, §8). | §3, §4. |
 
 Standing rules that also bind this record: invent-first-then-inject (owner, 2026-09-23, quoted in
-`fever_wood_flora_roster_2026-09-23.md` READ FIRST); one animal one biome (`design/RimMandrake/biome_rulings.md`); evictions
+`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood flora roster; deleted 2026-11-28) READ FIRST); one animal one biome (`design/RimMandrake/biome_rulings.md`); evictions
 are stopped as a sweep but this is the Webwork's own sitting, so dispositions are PROPOSED in the
 roster docs and executed by nobody here; if it flies in the fiction it flies in the game.
 
@@ -91,7 +91,7 @@ Silhouette FORM for the art commission: **too many sharp legs under a low, wide,
 head carried forward and low, mouthparts open** — the mouth-loom must read in the sprite (ban 5:
 web always from the mouth). Facing set: standard `_north/_east/_south` plus masks; no flight.
 
-**Every sheet §4 mechanism, and where it lives** (kit spec `kits/webwork_kit_spec.md`; state from
+**Every sheet §4 mechanism, and where it lives** (kit spec `design/concepts/Webwork/rewrite_choices.md` (old Webwork kit spec; deleted 2026-11-28); state from
 `WEBWORK_RM_MOD_BUILD_1` §8, MEASURED 2026-09-23):
 
 | sheet §4 mechanism | kit piece | shipped? | what changes for the Ollathrix |
@@ -144,7 +144,7 @@ that same def. No separate Star Wars race def.** Reasons, in order of weight:
    thing, the deeper layer patches it. Duplicating would produce two spiders that are the same
    animal with different skins living in the same biome, which is the impoverished-base failure Q11a
    forbids in reverse.
-3. **The Sekkulaath precedent** (`fever_wood_deep_and_mud_2026-09-23.md` §1a): one species at two
+3. **The Sekkulaath precedent** (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §1a): one species at two
    layers, *"with the dianoga mapped over it when the campaign layer is active"* — mapped *over*, not
    spawned beside. Same verb here.
 4. **Savegame safety.** A player who removes the campaign layer keeps every spawned Ollathrix,
@@ -170,7 +170,7 @@ after today the *mechanisms* are RM and only the *skin* is RSW.
 **Consequences for the donor `Wyyyschokk` (`mlie.starwarsanimalcollection`):** it stops being this
 biome's owner species. The `RUT_Webwork.xml` row and the `RUT_Webwork_Nest` guardian both retarget
 to `RM_Ollathrix`; the donor def stays in the game but homeless (disposition PROPOSED in
-`webwork_fauna_roster_2026-09-23.md` §7). The canon entry's header line *"defName `Wyyyschokk`
+`design/concepts/Webwork/rewrite_choices.md` (old Webwork fauna roster; deleted 2026-11-28) §7). The canon entry's header line *"defName `Wyyyschokk`
 (bare, third-party)"* becomes false the day the mapping ships and is corrected then, not now.
 
 ## §2 The silk name and the free-tier rename rule

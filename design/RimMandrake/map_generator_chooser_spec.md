@@ -10,8 +10,8 @@ marked *owner grades*, the comparator sheet decides, not the implementer.
 Inputs: `sheet` (one file under `design/Jawa/worldbuilding/biomes/`, fields 6 and 8 are
 the only fields the chooser parses), `tile` (`{has_river, has_coast, elevation_m}` —
 all default false/0 when unknown), `seed` (int), `map_size` (int, edge length).
-Corpus biomes map to sheets: vanilla `Desert` → `desert.md`, `AridShrubland` →
-`arid_shrubland.md`; `ExtremeDesert` → `deep_desert.md`; `Wasteland` → `wastes.md`.
+Corpus biomes map to sheets: vanilla `Desert` → `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28), `AridShrubland` →
+`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28); `ExtremeDesert` → `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md); `Wasteland` → `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md).
 All four exist (read 2026-09-06). Every other sheet is parsed the same way.
 
 ## A. The PLAN schema
@@ -21,7 +21,7 @@ All four exist (read 2026-09-06). Every other sheet is parsed the same way.
   "schema_version": 1,                 // int — bump on any field change; validator refuses unknown versions
   "seed": 4127,                        // int — the only entropy; same (sheet, tile, seed, map_size) ⇒ byte-identical plan
   "biome": "Desert",                   // string — vanilla BiomeDef defName of the tile
-  "sheet": "desert.md",                // string — the sheet file the weights came from
+  "sheet": "`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28)",                // string — the sheet file the weights came from
   "map_size": 275,                     // int — edge length; picks the calibration bucket
   "premise": "…",                      // string — ONE sentence ≤20 words a player could say about the map; names the landform noun and the anchor noun
   "landform": {
@@ -152,12 +152,12 @@ Calibration buckets are copied verbatim from `corpus_map_stats.md` "By size buck
     rejects out-of-range; the R2 regression flags `largest_region_fraction` outside bucket.
 11. **Grain.** When the sheet names a wind grain (deep desert §9 yardangs; dune sea), the
     long axis of a linear landform (Canyon, Gorge, Rift, Badlands) is `orientation_deg` =
-    grain ±15°. *Test:* on `deep_desert.md`, 8 seeds' orientations lie in one 30° band.
+    grain ±15°. *Test:* on `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md), 8 seeds' orientations lie in one 30° band.
 
 Least certain: rule 2's lexicon is hand-built from four sheets; a noun it lacks contributes nothing silently, so the chooser must log unmatched bullets.
 ## C. Five calibration plans (as the chooser would write them; corpus maps are the reference, not measured)
 
-**1. In Memory of Rain** — Desert, 325², sheet `desert.md`, tile `has_river:true` (a river
+**1. In Memory of Rain** — Desert, 325², sheet `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28), tile `has_river:true` (a river
 that dies).
 `premise`: "A river fans into a dry delta and dies in the basin it once filled."
 `landform` DryLake (vanilla) · `landform_params` {footprint 0.38, orientation 20, relief low}
@@ -172,7 +172,7 @@ p/a 2.725-2.975, openness 0.544-0.880, std 0.189-0.316, terrains 11-27).
 *One idea:* everything on the map is a consequence of one river that stopped — the braids,
 the basin, the canals, the settlement placed where the water last arrived.
 
-**2. Deserted Trader** — Desert, 275², `desert.md`, landlocked.
+**2. Deserted Trader** — Desert, 275², `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28), landlocked.
 `premise`: "One rock stands in a wide gap, and the waystation in its shade is empty."
 `landform` LoneMountain (gl) · params {footprint 0.18, orientation 0, relief high} ·
 `hydrology` {none, cause: "none, because the tile is 20°+ of arc from water; the station's
@@ -185,7 +185,7 @@ no burn scars (sheet:6.5), no shelter anywhere but the lee (premise) · bucket 2
 *One idea:* the wide gap IS the map (desert field 8: "the last patch before a wide gap is
 the most contested real estate"); one shadow, one road across nothing, one empty building.
 
-**3. Lush River** — Arid Shrubland, 250², `arid_shrubland.md`, `has_river:true`.
+**3. Lush River** — Arid Shrubland, 250², `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28), `has_river:true`.
 `premise`: "A river runs the valley floor and every green thing on the map hugs its bank."
 `landform` Valley (vanilla) · params {footprint 0.45, orientation 110, relief mid} ·
 `hydrology` {river, cause: "the world river descends the Valley floor; the lush line is the
@@ -199,7 +199,7 @@ the valley walls (landform) · bucket 250 (496-3056, 0.044-0.635, 2.619-3.064, 0
 *One idea:* the river is the only reason anything lives here, and the map says so by making
 the green a line, not an area.
 
-**4. Point Sea** — Arid Shrubland, 275², `arid_shrubland.md`, `has_coast:true`.
+**4. Point Sea** — Arid Shrubland, 275², `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28), `has_coast:true`.
 `premise`: "A headland pushes into the sea; the only shelter is the cove in its lee."
 `landform` Peninsula (vanilla) · params {footprint 0.50, orientation 45, relief mid} ·
 `hydrology` {coast_inlet, cause: "the sea wraps the Peninsula; the cove is its lee side"} ·
@@ -210,7 +210,7 @@ point; its markers still stand." · `deletions`: no inland water (premise), no s
 burn scars (sheet:6.2) · bucket 275 (as plan 2).
 *One idea:* one shape — land into water — and the anchor sits where the shape points.
 
-**5. Blood Gulch** — Arid Shrubland, 250², `arid_shrubland.md`, landlocked.
+**5. Blood Gulch** — Arid Shrubland, 250², `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28), landlocked.
 `premise`: "One red gulch cuts the shrubland corner to corner; the only way across is the
 narrows."
 `landform` Canyon (gl) · params {footprint 0.22, orientation 40, relief high} · `hydrology`
@@ -229,7 +229,7 @@ no thicket away from the fort (sheet:6.6) · bucket 250 (as plan 3).
 | same landform every time | seeds 1-8 on each of the four sheets ⇒ ≥4 distinct ids, or a `sheet_narrow` warning naming the surviving count; a run that gives 1 id and no warning FAILS |
 | premise with no consequence | `deletions` empty, <3, untagged, or lacking a `premise`-sourced entry ⇒ REJECT |
 | hydrology without cause | `kind≠none` and empty cause, or cause naming neither landform nor a history word ⇒ REJECT; `river`/`delta`/`coast_inlet` on a tile without the fact ⇒ REJECT |
-| banned landform leaks | 1,000 seeds on `deep_desert.md` ⇒ 0 Oasis/Lake/Coast plans; 0 Caldera on `abyss.md` |
+| banned landform leaks | 1,000 seeds on `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) ⇒ 0 Oasis/Lake/Coast plans; 0 Caldera on `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) |
 | nondeterminism | same inputs twice ⇒ identical bytes |
 | anchor off-composition | position not in the rule-3 row, or `cell_frac` within 0.12 of an edge ⇒ REJECT |
 | road in a no-roads biome | `history` matching `road` on a sheet whose field 6 or 8 says `no roads` ⇒ REJECT |

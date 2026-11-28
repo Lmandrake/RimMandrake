@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.6</li>
   </supportedVersions>
-  <description>Ships the persistent underground "Lantern Deeps" cave-map dungeon layer (LANTERN_DEEPS_INJECTION_1, design/Jawa/worldbuilding/biomes/the_lantern_deeps.md): two entrance buildings - a natural lanternstone emergence and a ruined mineshaft - that appear on qualifying nightside/cold-biome maps and, when entered, generate a permanent pocket map.
+  <description>Ships the persistent underground "Lantern Deeps" cave-map dungeon layer (LANTERN_DEEPS_INJECTION_1, design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28)): two entrance buildings - a natural lanternstone emergence and a ruined mineshaft - that appear on qualifying nightside/cold-biome maps and, when entered, generate a permanent pocket map.
 
 As of CAVERNS_PARITY_BUILD_1 the pocket map is entirely OURS: the RM_LanternDeeps biome, the RM_DeepCalm weather, the lanternstone floor and walls, the four lanternstone formation sizes with their own scatter GenStep, the sowable lanternstone line and eleven cave plants all ship here. Nothing is borrowed from Biomes! Caverns any more. The eight invented residents (drinker, glowbulb, grabber, soulchime, gembug, megapleura, moss grub, shatterjaw) are owned RM_ defs in Defs/Fauna, so the free Deep is populated and the darkness mechanic draws predators with no Star Wars mod present.
 

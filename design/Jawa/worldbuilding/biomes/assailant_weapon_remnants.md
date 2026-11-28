@@ -16,14 +16,14 @@ The Assailant bioweapon, left alone too long with nature, met three ends:
 
 | panel | sheet | what happened |
 |---|---|---|
-| **The Rot** | `the_rot.md` | nature won — the weapon was digested; only useful genes kept |
-| **The Slime** | `the_slime.md` | the weapon won, and victory unmade it — a living, flowing genetic database |
+| **The Rot** | `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) | nature won — the weapon was digested; only useful genes kept |
+| **The Slime** | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) | the weapon won, and victory unmade it — a living, flowing genetic database |
 | **The remnants** | *this doc* | **neither side won — the weapon is still fighting**, in two failure modes by energy regime |
 
 The two failure modes are the grammar's own logic (one anomaly, two regimes):
 
 - **Starved-cold patrol** — the deep nightside (Deadstone → now the Blue Desert's ice,
-  `the_blue_desert.md` §3). Starved of energy and prey, the weapon has **degraded LESS
+  `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §3). Starved of energy and prey, the weapon has **degraded LESS
   than anywhere else**: slow, patient, cold-adapted, dormant in crysalises, surfacing to
   hunt and to *collect* (the BroodLord still takes victims alive — samples for a master
   who no longer exists). 🔴 Owner, 2026-09-06: these are the weapon's **"spore forms" —
@@ -62,7 +62,7 @@ interrupted. The machine history itself lives in the propane sheet; this doc onl
    nightside map tiles as Inhabited objects and dungeon templates (`fall_line.md`
    precedent: injection layer, no new BiomeDef). Same item.
 4. ~~The Ocular Forest stays as a named site~~ — **SUPERSEDED the same day: it is a BIOME
-   again, `the_contagion.md` ("the Contagion")**, placed on the peaks above the green per
+   again, `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) ("the Contagion")**, placed on the peaks above the green per
    the rain instrument; the custom dungeon becomes the **Ashfall Research Base**
    (`OCULAR_OVERDRIVE_SITE_1` carries it). The "Overdrive" name is retired.
 5. **The Rust Cathedral hates it** (owner): a mechanoid cathedral and a biological weapon
@@ -94,7 +94,7 @@ lands."
 2. 🔴 **No `HorrorWastes` tiles on the frozen world** after `HORRORWASTES_BIOME_DISSOLVE_1`
    closes; no sheet is ever written for it.
 3. ~~The Overdrive stays a point~~ — struck 2026-09-06; the Contagion is a biome with its
-   own bans (`the_contagion.md` §6), chief among them: **no green squares taken**.
+   own bans (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §6), chief among them: **no green squares taken**.
 4. 🔴 **The war-legacy split holds**: this material never enters the Wasteland (its bans
    1–2), and the Rot/Slime stay the *disarmed* siblings.
 5. 🔴 **The recognizability rule applies**; the icon carve-out protects mynock and neebray

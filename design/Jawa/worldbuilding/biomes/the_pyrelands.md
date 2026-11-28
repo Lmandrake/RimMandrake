@@ -89,7 +89,7 @@ makes and the fire dies by. The Dew Belt outlier tiles carry the ordinary
 kind.
 
 **The receipts**: R-H9 stands — the endless ash, churned by the violent
-floods, becomes the tar (the making here, the collecting at `the_sump.md`).
+floods, becomes the tar (the making here, the collecting at `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28)).
 And the **nightside mirror** stands: Pyrelands↔Propane Lakes, fire-as-danger
 against fuel-as-danger, opposite poles of one design.
 
@@ -232,7 +232,7 @@ they will treat an unplanned burn as an act of war"*).
 - **Canon sitting (Wednesday)** — the Sun-Debt reconciliation line into
   `faction_religions.md` §4; the genetic-tech theme line into the Rakata
   spec; the flame harvest/fire raids into the Tribes' dossier.
-- **Cross-flow ledger**: R-H9 → `the_sump.md` (making here, collecting
+- **Cross-flow ledger**: R-H9 → `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) (making here, collecting
   there); the nightside mirror → `the_propane_lakes.md`; the Kiln overlap →
   `sacred_sites_pass_1.md`; furnace-beast warmth routes → nightside travel
   canon.

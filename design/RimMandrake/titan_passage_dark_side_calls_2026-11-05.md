@@ -40,7 +40,7 @@ correct, or whether the biome has a hole that a new giant should fill.
 
 ## The Sleeping Ice (`RM_SleepingIce`, `RUT_SleepingIce`): no
 
-The sheet `design/Jawa/worldbuilding/biomes/sleeping_ice.md` rules this out in so many words:
+The sheet `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) rules this out in so many words:
 
 - §6, a hard ban: *"No warm-blooded, fast, pursuing, fleeing or flocking fauna on the surface; the tunnelers move only
   within the ice and surface only to feed or in a thaw pulse."*

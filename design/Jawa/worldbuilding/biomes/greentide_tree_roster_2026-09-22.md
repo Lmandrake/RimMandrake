@@ -119,7 +119,7 @@ Constraints taken as given, not re-litigated:
 3. **Fire.** Owner, 2026-09-22: *"Fire will harm and burn things, but no they do not catch fire
    themselves, just take damage."* §5 states this as a roster-wide property and flags what needs
    measuring, because it is **not** obviously expressible as a single `Flammability` number.
-4. **Three fellers, one fall** (`the_greentide.md` §4, §7b). Every tree is subject to being *gnawed
+4. **Three fellers, one fall** (`design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §4, §7b). Every tree is subject to being *gnawed
    from below, cracked from within, or shouldered over from the side*. Each row below declares
    whether it falls and how big the fall is. `RM_FellableTreeExtension` + `CompProperties_CrackFall`
    are the wiring, and **MEASURED 2026-09-22 they are def-agnostic** — `RM_TreeFallUtility.cs:67`
@@ -156,7 +156,7 @@ Ruled in **after** the 21 rows below were proposed, which is why it is numbered 
 
 | # | defName | label | silhouette FORM | what it looks like | cells · falls | job | art |
 |---|---|---|---|---|---|---|---|
-| 22 | `RM_Greatbole` | greatbole | **colossal fluted column under a raft of leaves** | A single grey-brown column so broad at the base that its fluting reads as separate trunks fused together, rising far past every other crown before opening into one horizontal raft of paddle leaves — the same leaf as `RUT_GreatboleCore`'s, at the same proportions, on a tree a third its age. Bark in long vertical plates that shed. Nothing grows in its shadow, so it stands in a clearing of its own making. | **16** · yes — and the fall is the largest event on the map | 🔑 **The hardwood jackpot.** `the_greentide.md:214`'s ladder — *normal trees (fall) → giants (crack, fall, hardwood jackpot)* — ends here, and this is the only tree that pays true hardwood by being felled. Also what `RM_FellableTreeExtension` / `CompProperties_CrackFall` were built for. | **OWED** — and it is the largest canvas on the page |
+| 22 | `RM_Greatbole` | greatbole | **colossal fluted column under a raft of leaves** | A single grey-brown column so broad at the base that its fluting reads as separate trunks fused together, rising far past every other crown before opening into one horizontal raft of paddle leaves — the same leaf as `RUT_GreatboleCore`'s, at the same proportions, on a tree a third its age. Bark in long vertical plates that shed. Nothing grows in its shadow, so it stands in a clearing of its own making. | **16** · yes — and the fall is the largest event on the map | 🔑 **The hardwood jackpot.** `design/concepts/Greentide/rewrite_choices.md (old Greentide sheet; deleted 2026-11-28):214`'s ladder — *normal trees (fall) → giants (crack, fall, hardwood jackpot)* — ends here, and this is the only tree that pays true hardwood by being felled. Also what `RM_FellableTreeExtension` / `CompProperties_CrackFall` were built for. | **OWED** — and it is the largest canvas on the page |
 
 **Why 16.** Veluthar is 10 and is the largest *ordinary* tree. A giant one rung up reads as a big
 canopy tree, not as a different class of object, so 16 puts it 60% above the canopy — far enough that
@@ -405,7 +405,7 @@ felled. MEASURED 2026-09-22 from our own files:
   It is in no `wildPlants` list and it does not fall.
 
 🔴 **And a FELLABLE giant exists too — `RM_Greatbole`, row 22, §3a0.** Choosing a non-fellable
-landmark had silently removed the rung premium hardwood came from: `the_greentide.md:199` says *"True
+landmark had silently removed the rung premium hardwood came from: `design/concepts/Greentide/rewrite_choices.md (old Greentide sheet; deleted 2026-11-28):199` says *"True
 hardwood — only from the heart of fallen giants"* and `:214` runs the ladder *normal trees (fall) →
 giants (crack, fall, hardwood jackpot)*. Put to him as a card, he ruled **keep a fellable giant too**
 — the landmark stays the thing you mine, and a separate huge tree also comes down.
@@ -461,7 +461,7 @@ themselves, just take damage."*
 are **not ignition sources**, they do not sustain a burn, and they do not propagate fire to
 neighbours. A dropped incendiary in the Greentide leaves a scorched hole, not a burning jungle.
 
-This is the biome's existing design, tightened. `the_greentide.md` §6 hard ban 3 reads *"No
+This is the biome's existing design, tightened. `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §6 hard ban 3 reads *"No
 high-Flammability native flora — saturated growth does not burn; a flammable Greentide plant def is
 a violation"*, and §4b makes it load-bearing: *"Fire is not the tool"*, precisely so the dry-air
 blower stays the answer. His ruling supplies the number-free version of that ban and extends it from
@@ -633,7 +633,7 @@ lore encumbers the mod for no gain.
 
 **Two invented rows in this roster owe nothing to canon at all** and came straight from the biome
 sheet: **sarnstilt** (§4's Lungers waiting in the water's shade) and **quathis** (a building material
-the biome needed). A third, **mirrelbole**, dramatises `the_greentide.md` §4's *"Trees grow until they
+the biome needed). A third, **mirrelbole**, dramatises `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §4's *"Trees grow until they
 crack and fall"* more than it does the wroshyr.
 
 ⚠️ **The old canon-tier bookkeeping is gone, not archived.** Which rows were current canon versus
@@ -714,6 +714,6 @@ canon gourd and chak-root remain available to the campaign tier. ⛔ Read
   `infrastructure/artpipe/registry.jsonl`, `Transient/port_*.decisions.json`.
 - **Design authority:** `infrastructure/state/items/GREENTIDE_JUNGLE_TREE_ROSTER_1.md`,
   `GREENTIDE_BIOME_DENSITY_1.md`, `HOSTILE_MOBILE_PLANTS_1.md`, `TREE_GRAPHICS_OWNERSHIP_1.md`,
-  `design/Jawa/worldbuilding/biomes/the_greentide.md`.
+  `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28).
 - ⛔ **No claim on this page is live-proven.** There is no game, no def dump and no decompiler on this
   machine. Everything engine-side is marked UNMEASURED in §8.

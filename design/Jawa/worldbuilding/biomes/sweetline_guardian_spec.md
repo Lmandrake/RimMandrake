@@ -3,7 +3,7 @@
 **The one authoritative spec** for the sweetline tree's wool economy, the scratching-tree
 behaviour, the bark-warden guardian and its activation, tree placement, and their settings.
 Every owner question on `LEANINGSCRUB_SWEETLINE_GUARDIAN_1` is ruled (2026-10-03). The former
-`leaningscrub_sweetline_guardian_activation_2026-10-02.md` was merged here and is now a pointer.
+`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub page leaningscrub sweetline guardian activation of 2026-10-02; deleted 2026-11-28) was merged here and is now a pointer.
 The owner-facing account of how this was reached is `Transient/barkwarden_readout_2026-10-03.md`
 (transient; this file is the authority).
 
@@ -52,7 +52,7 @@ Items: `SHRUBLAND_TREE_GUARDIAN_1` (closed, built `fd8b0b8d2`), `SWEETLINE_SCRAT
 
 ## 2. The tree
 
-**Fiction (ruled, biome sheet `arid_shrubland.md` §4):** huge, ancient, never small; grows only on
+**Fiction (ruled, biome sheet `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §4):** huge, ancient, never small; grows only on
 the sweetline; a surveyor's mark seen from a day's walk; every tree has a name and the roads run
 tree to tree. Its bark is rough enough that every coated beast of the plain comes to scratch on it,
 and the scratched-off coats, matted into the bark's resin, are the sweetline felt.

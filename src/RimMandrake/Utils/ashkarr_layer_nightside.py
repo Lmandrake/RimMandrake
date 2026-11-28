@@ -101,7 +101,7 @@ def main() -> int:
     #   - HorrorWastes: fully dissolved into the Blue Desert/ice sheet mosaic
     #     (HORRORWASTES_BIOME_DISSOLVE_1) — 0 rows remain, so it is no longer a
     #     real destination band, just a name this script would recreate from scratch.
-    #   - BMT_CrystalCaverns: `the_lantern_deeps.md` hard ban #1, "No worldmap
+    #   - BMT_CrystalCaverns: `design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28)` hard ban #1, "No worldmap
     #     biome — BMT_CrystalCaverns never holds a surface tile again." Writing it
     #     here as a worldmap biome (line ~77, `CAVERNS`) would directly violate
     #     that ruling.
@@ -116,7 +116,7 @@ def main() -> int:
         if a.apply:
             print("🔴 REFUSED: HorrorWastes and %s both hold 0 tiles today - both carve "
                   "targets are superseded by later rulings (HORRORWASTES_BIOME_DISSOLVE_1; "
-                  "the_lantern_deeps.md hard ban #1 forbids %s as a worldmap biome at all). "
+                  "design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28) hard ban #1 forbids %s as a worldmap biome at all). "
                   "This script cannot --apply without writing a banned biome. See "
                   "ASHKARR_NIGHTSIDE_LAYER_SUPERSEDED_1." % (CAVERNS, CAVERNS),
                   file=sys.stderr)

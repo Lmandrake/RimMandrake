@@ -47,7 +47,7 @@ components hold 87% of the tiles. The neighbour-to-neighbour hilliness step aver
 - **Dew Horn — ejecta spurs, not a second ring.** Ridges thrown outward from an impact run
   *radially* from the crater (Copernicus, the Imbrium sculpture), and they are broken. The arc is
   rebuilt as 6 spurs at 15–88° to the old ring line, each a different length. The Contagion's
-  tiles keep their Mountainous peaks (`the_contagion.md`: the biome lives *on* the peaks).
+  tiles keep their Mountainous peaks (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28): the biome lives *on* the peaks).
 - **Twilight, Gray and South Crags — nightside compression ridges.** The cold hemisphere
   contracts against the hot one. That squeezes the crust into wrinkle ridges and lobate scarps
   (as on Mercury and the Moon): narrow, sinuous and **en-echelon**, each segment tens of tiles

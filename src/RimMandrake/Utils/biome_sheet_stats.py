@@ -115,7 +115,7 @@ def biome_stats(rows):
 
 def from_water(rows, regions):
     """Region-median angular distance (degrees) to the nearest water OR river
-    tile — deep_desert.md's 'from water' metric. CALIBRATED 2026-09-08 against
+    tile — design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)'s 'from water' metric. CALIBRATED 2026-09-08 against
     the sheet's own pre-repaint numbers on the deprecated CSV: 5 of 6 regions
     within ~1° (Thornbelt off — tile-set drift, not the metric). Water and
     river columns are canon-CSV-authoritative; overlays don't touch them."""

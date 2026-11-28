@@ -8,7 +8,7 @@
       "form": "per-row comparison table (no p10/p90 stated)",
       "verbatim": "**`Desert` — here** | **14.4°** | **3.9× height** | **2.0** | **25.5 °C**"},
     "ExtremeDesert": {"sheet": "dune_sea + deep_desert", "median": 48.3, "p10": null, "p90": null, "floor": 26.0, "max": 70.0,
-      "form": "per-row table in desert.md for the def as a whole; floor/max are the two sheets' own region ranges (deep desert Cracklands 27 → Kiln 43; dune sea +52 outer edge → +70 substellar)",
+      "form": "per-row table in design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28) for the def as a whole; floor/max are the two sheets' own region ranges (deep desert Cracklands 27 → Kiln 43; dune sea +52 outer edge → +70 substellar)",
       "verbatim": "`ExtremeDesert` — deep desert | 47.4° | 0.9× height | 1.0 | 48.3 °C  ·  \"Deep dayside (θ ≈ 0-40°), +70 °C at the substellar point falling to about +52 °C at the outer edge\""},
     "AridShrubland": {"sheet": "arid_shrubland", "median": 19.7, "p10": -0.8, "p90": 32.1, "floor": null, "max": 59.4,
       "form": "canonical",

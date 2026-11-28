@@ -27,7 +27,7 @@ does not mean it has passed anything, except where a live check is named.
 
 ## What this place is
 
-> *"A just-lost sunset, flickering with wrathful lightning."* (`wastes.md`, header)
+> *"A just-lost sunset, flickering with wrathful lightning."* (`design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md), header)
 
 The planet's drain. *"A wasteland is anywhere the planet drains to and nothing drains from"*: the basins where
 dying rivers evaporate to salt and brine, the dark shoulder where the sky's soot falls and no rain will ever wash

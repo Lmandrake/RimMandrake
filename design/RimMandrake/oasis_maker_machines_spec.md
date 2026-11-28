@@ -21,7 +21,7 @@
 
 Redirect of Weeping Stones shine
 option 3 ("The Machines That Weep") — the four-state restorable-vane draft in
-`design/Jawa/worldbuilding/biomes/weeping_stones_shine_options_2026-09-24.md` is
+`design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones page weeping stones shine options of 2026-09-24; deleted 2026-11-28) is
 SUPERSEDED by this; it is mined here only for register and flavor.
 
 > Owner ruling (typed, 2026-09-24, binding): "machines that create oases slowly when

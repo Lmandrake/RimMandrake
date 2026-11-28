@@ -26,7 +26,7 @@ never a settlement, landmark or water tile; candidates per tile chosen by hillin
 map below, filtered by every gate the def declares; tiles ranked by great-circle distance to the
 nearest road tile (the item: "read thin where caravans travel most"), ties by tile id. The quota
 stops at TARGET_ZERO_SHARE: the bare tiles that remain are the ones farthest from any road, which
-is where desert.md's "wide gaps" are supposed to be.
+is where design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28)'s "wide gaps" are supposed to be.
 
     python3 src/RimMandrake/Utils/desert_wasteland_enrichment_plan.py            # write the plan
     python3 src/RimMandrake/Utils/desert_wasteland_enrichment_plan.py --check    # rebuild, diff, exit 1 on drift
@@ -61,7 +61,7 @@ HILL_ORDER = {n: i for i, n in HILL_NAMES.items()}
 KIT = {
     "RUT_Desert": {
         "successor": "RM_LongShade",
-        "sheet": "design/Jawa/worldbuilding/biomes/desert.md",
+        "sheet": "design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28)",
         "why": {
             "Caves": "8. 'Rock shelters and crevice dwellings in the hills'; 7. 'Crevice shelter'",
             "Junkyard": "8. 'Shade patches are ... middens ... bones, debris and wreckage'",
@@ -75,7 +75,7 @@ KIT = {
     },
     "RUT_Wasteland": {
         "successor": "RM_Wastes",
-        "sheet": "design/Jawa/worldbuilding/biomes/wastes.md",
+        "sheet": "design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)",
         "why": {
             "Junkyard": "8. the Junkers' dump; 7. 'ruined vehicles of past attempts, crashed ships'",
             "Stockpile": "8. palette 'War ground: buried arsenals'; 7. 'War salvage priced in dose'",

@@ -3,7 +3,7 @@
 **Status: RULED 2026-10-01 (owner, Lantern Deeps bedazzle sitting turn 1): all twelve admitted,
 every one a hydrocarbon organism that survives the Deep; the yolk is renamed the galuush.** Item
 `DEEPS_FAUNA_REPOPULATION_1`; build `LANTERNDEEPS_HYDROCARBON_FAUNA_BUILD_1`; sitting record
-`../lanterndeeps_bedazzle_review_2026-10-01.md` §3 and §7. Premises 1 to 4 below are ruled by that
+`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28) §3 and §7. Premises 1 to 4 below are ruled by that
 answer. On 2026-09-18 the owner had cut or remade 15 of the 16 Lantern Deeps animals and asked for
 "more truly alien hydrocarbon-based life forms that are utterly different than anything
 on the dayside... we need to repopulate this biome's fauna significantly with surprising
@@ -475,13 +475,13 @@ no kyber mechanic anywhere; nothing above −40 °C.
 
 ## Invented premises
 
-Things this doc assumes that `the_lantern_deeps.md` does not state. Each is a
+Things this doc assumes that `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) does not state. Each is a
 one-line ruling if he wants it; strike the concept if he does not.
 
 1. **The Deep's animal life is hydrocarbon-based on the Blue Desert model** — the
    sheet's cast is crystal life plus "ordinary dark-cave life"; the pale-blue/yellow
    hydrocarbon register comes from his regen briefs tonight and from
-   `the_blue_desert.md` §"Hydrocarbon biology", not from the Deeps sheet itself.
+   `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §"Hydrocarbon biology", not from the Deeps sheet itself.
 2. **Warm-reactive applies to animal products** — cold wax spoils/ignites above ~0 °C
    (Blue Desert ban 3 says this of hydrocarbon organics; the Deeps sheet is silent).
 3. **Hydrocarbon animals are not food** — butchering yields fuel-class items, never

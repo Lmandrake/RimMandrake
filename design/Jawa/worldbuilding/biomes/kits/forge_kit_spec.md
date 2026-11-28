@@ -1,7 +1,7 @@
 # FORGE_MECHANICS_1 — C# mechanics kit spec (engine mapping)
 
 Drafted 2026-09-11 against the FROZEN lore sheet
-`design/Jawa/worldbuilding/biomes/the_forge.md` (§0, §3, §4, §5, §6 hard bans,
+`design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) (§0, §3, §4, §5, §6 hard bans,
 §7, §8, Owed) and the RULED comp kit in
 `design/Jawa/worldbuilding/alpha_family_source_review.md` §4 (owner, 2026-09-11:
 all six RM_ comps IN; build item `ALPHA_MECHANICS_KIT_1`). This spec maps the
@@ -349,7 +349,7 @@ lose.
   this kit's own scripted `RM_CompScriptedDieOff`, exactly the "physics as
   def structure" the sheet already calls for. (`RM_CompScriptedDieOff` also
   ships this pass — see FORGE_MECHANICS_1's own spike-pass write-up.)
-- Cross-flow: `the_contagion.md`'s own kit owns real creep mechanics; this
+- Cross-flow: `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28)'s own kit owns real creep mechanics; this
   kit's die-off pieces are standalone so the Forge never waits on it — if a
   shared creep system lands later, `RUT_DyingCreep` becomes its client
   (noted for that kit's drafting).

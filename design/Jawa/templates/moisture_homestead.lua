@@ -5,7 +5,7 @@
 -- family grave by the door, a GONK power-droid prop marking a utility spot
 -- (DROID_FACTION_LOADOUTS_1 concept - no PawnKindDef spawned), solar+battery
 -- feeding the house, and a sandbag yard line on the sun/flood-facing edges.
--- the_cracked_lands.md section 8/11: build on the higher bench, never the
+-- design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) section 8/11: build on the higher bench, never the
 -- canyon floor - that placement gate belongs to the TileMutatorDef/world-tile
 -- pass, out of this template's reach.
 --
@@ -87,7 +87,7 @@ function build(ctx)
     end
   end
 
-  -- shade-soil patch under the vaporators - the_cracked_lands.md's "soil in
+  -- shade-soil patch under the vaporators - design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28)'s "soil in
   -- the shade", the only real farmland on the dryland ladder.
   ctx:floor_rect(vap_x, hz, 1, 8, "MossyTerrain")
 

@@ -1,12 +1,12 @@
 # The tibanna embargo — the Empire's quietest weapon, and the clock it winds
 
 **Item:** `TIBANNA_EMBARGO_PLOT_1`. **Source of intent:** owner, ratified in
-`design/Jawa/worldbuilding/biomes/the_forge.md` §8 ("The Imperial gas operation").
+`design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §8 ("The Imperial gas operation").
 **Sibling precedent:** `design/Jawa/kyber_trade_plot_spec.md` (KYBER_TRADE_PLOT_1) —
 this spec reuses its Heat/Interest machinery wholesale and cites it rather than
 restating it.
 
-## 🔴 The law (owner, verbatim in the_forge.md §8)
+## 🔴 The law (owner, verbatim in `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §8)
 
 **The Empire holds the tibanna harvest over the heads of all** — a garrisoned
 gas-mining station working the beldon herds, metering the one thing every blaster
@@ -17,7 +17,7 @@ resistance's loudest deadline. Doctrine-consistent: Allow-supplied, vertical pow
 they don't need the Forge; they need everyone else not to have it.
 
 Standing gates this spec lives under:
-- 🔴 `the_forge.md` §6 ban 5: **no tibanna source but the beldons** — no mineral or
+- 🔴 `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §6 ban 5: **no tibanna source but the beldons** — no mineral or
   synthetic route, ever. The herds are the monopoly's whole basis. (See CARD T1 —
   the live mod stack currently violates this.)
 - 🔴 No Force routes (`FORCE_POWERS_ARE_V2_1`). Tibanna is money, guns, heat, and story.
@@ -32,14 +32,14 @@ hydrocarbon family (`design/Jawa/worldbuilding/biomes/the_propane_lakes.md`, FRO
 `design/Jawa/proposals/propane_gas_deep_design.md`) — abundant, dangerous, and free
 of Imperial interest. **Tibanna** is blaster gas — rare, beldon-borne, and the thing
 the Empire meters. No conversion route exists in either direction; a design that
-refines propane into tibanna violates the_forge.md §6 ban 5.
+refines propane into tibanna violates `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §6 ban 5.
 
 ## 1. The goods
 
 | Thing | defName | Source | Verified |
 |---|---|---|---|
 | Tibanna (item) | `OuterRim_Tibanna` | `neronix17.outerrim.core` (workshop 2919227155) | read in `1.6/Defs/ThingDefs_Items/Item_Tibanna.xml`, 2026-09-11 |
-| Beldons (the source) | roster pass owed (`the_forge.md` §Owed) | Forge sky-herd, canon carve-out | not yet a def — do not guess |
+| Beldons (the source) | roster pass owed (`design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §Owed) | Forge sky-herd, canon carve-out | not yet a def — do not guess |
 
 Harvest mechanics (herd system, extraction, yields) are **FORGE_MECHANICS_1's**
 charge, not this spec's. This spec owns only the *legality layer*: what the meter is,
@@ -70,7 +70,7 @@ crafted blaster reads as a sale.
 ## 3. Who enforces it
 
 - **The garrison** — the Imperial gas operation at the Forge, entering the faction
-  roster in the canon sitting the_forge.md §Owed already schedules (this spec adds
+  roster in the canon sitting `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §Owed already schedules (this spec adds
   no faction; the Empire is vanilla `Empire` reskinned, `faction_roster_v2.md`).
 - **The pursuit spine** — the existing Act I bounties → Act II raids → Act III
   blockade arc (`required_mods.md` CQF sections). Tibanna crimes are an accelerant

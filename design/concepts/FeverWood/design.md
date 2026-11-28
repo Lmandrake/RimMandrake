@@ -38,7 +38,7 @@ not mean it has passed anything.
 ## What this place is
 
 > *"wood-roads twisting through a living crown, high above black mirror pools that nothing sane touches."*
-> (`the_fever_wood.md`, header)
+> (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28), header)
 
 The place where trees finally won. Trunks wider than houses rooted the backswamp still, and their limbs grew together
 into roads of living wood above shallow, perfectly black pools that never ripple. The crown is the loudest place on
@@ -48,7 +48,7 @@ to be seen whole, that reaches up with tentacles, takes what comes near, and set
 water's edge as bait.
 
 > *"Below: the black mirrors, unrippled. Nothing goes in the water here. Everything remembers why."*
-> (`the_fever_wood.md` §1)
+> (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) §1)
 
 > *"It's the classic Star Wars beast that is so big it can't even enter the screen, but it can reach up with
 > tentacles to lash out, grab, pull under."* (owner, 2026-09-23)
@@ -121,7 +121,7 @@ crown goes quiet only for the water, so this silence means exactly one thing, an
 their first minute: the hatch opens onto the quietest moment the Fever Wood ever has.
 
 > *"crown-life constant and easy; ground-level none — then a ripple, and everything above goes silent to watch."*
-> (`the_fever_wood.md` §9)
+> (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) §9)
 
 And from the hatch the crew can already see why they will not simply stay aboard: gear, glinting at the margin of
 the nearest pool.
@@ -180,7 +180,7 @@ pursuit already reads.
 
 **Wear on the hull: the ground that refuses and the thing that hears.** His ruling: *"Yes in 0.1.0. It's easy, and
 most of the biome already talk about this."* The Fever Wood's sources name two wears, both in the review of
-2026-10-02 (`feverwood_bedazzle_review_2026-10-02.md`, the row called the Mooring): *"The biome acts on the ship in
+2026-10-02 (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood bedazzle review; deleted 2026-11-28), the row called the Mooring): *"The biome acts on the ship in
 its own two voices: the ground that refuses and the thing that hears."*
 
 - *The marsh.* *"A ship on mud lists and mires a few hull cells a day."* Hull resting on refusing marsh takes wear

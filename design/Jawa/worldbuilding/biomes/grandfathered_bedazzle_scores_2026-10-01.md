@@ -2,7 +2,7 @@
 
 Scoring pass only (track a of the "top top shape" push). **Nothing is filed.** The bar is the nine
 marks in `infrastructure/state/items/BAROQUE_BEDAZZLE_PROGRAM_1.md`, plus the 2026-10-01 rites question.
-The method is the scorecard in `blackcrags_bedazzle_review_2026-09-30.md` §3/§11.
+The method is the scorecard in `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §3/§11.
 
 **Tiers.**
 - **Free** is the `RM_` BiomeDef as its own mod ships it.
@@ -16,7 +16,7 @@ Read from `origin/main` at 2642b45e7. Rosters were parsed as XML elements, and t
 Sources: `src/RimMandrake/TheRot/` (BiomeDef `Defs/BiomeDefs/RM_TheRot_Biome.xml`), twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_TheRot.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_TheRot.xml` (targets `RM_TheRot`), sheet
-`design/Jawa/worldbuilding/biomes/the_rot.md`, `rot_rm_cast_proposal_2026-09-24.md`.
+`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md), `design/concepts/TheRot/rewrite_choices.md` (old Rot page rot rm cast proposal of 2026-09-24; deleted 2026-11-28).
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ appeasing whichever god sits closest to the Wildsteam's grove), but nothing is p
 Sources: `src/RimMandrake/FeverWood/` (BiomeDef `Defs/BiomeDefs/RM_FeverWood.xml`, 31 C# files), twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_FeverWood.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_FeverWood.xml` (targets `RM_FeverWood`; 10 canon
-`RSW_` animals plus chak-root, hydenock and jogan), sheet `the_fever_wood.md` and the 2026-09-23/24 roster docs.
+`RSW_` animals plus chak-root, hydenock and jogan), sheet `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) and the 2026-09-23/24 roster docs.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ Sources: `src/RimMandrake/Greentide/` (BiomeDef `Defs/BiomeDefs/RM_Greentide_Bio
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Greentide.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_Greentide.xml` (targets `RM_Greentide`; 23 canon
 `RSW_` rows plus the canopy swinger), `RUT_RoilLock_BiomeWiring.xml`, `RUT_GreentideWetBulbLock_BiomeWiring.xml`,
-`src/RimUtinni/GreentideRaidAnt/`, sheets `the_greentide.md`, `greentide_risk_reward_2026-09-22.md`, `greentide_tree_roster_2026-09-22.md`.
+`src/RimUtinni/GreentideRaidAnt/`, sheets `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28), `design/concepts/Greentide/rewrite_choices.md` (old Greentide page greentide risk reward of 2026-09-22; deleted 2026-11-28), `greentide_tree_roster_2026-09-22.md`.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Sources: `src/RimMandrake/Greentide/` (BiomeDef `Defs/BiomeDefs/RM_Greentide_Bio
 
 Sources: `src/RimMandrake/GelatinousSlime/` (BiomeDef `Defs/BiomeDefs/GelatinousSlime.xml`, 12 C# files), twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Slime.xml`, `src/RimUtinni/UtinniPatches/Patches/Slime_Rename.xml`
-(labels only). **No `WildAnimals_` patch targets either Slime def.** Sheets `the_slime.md`, `the_slime_gene_lists.md`.
+(labels only). **No `WildAnimals_` patch targets either Slime def.** Sheets `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28), `the_slime_gene_lists.md`.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -132,7 +132,7 @@ Sources: `src/RimMandrake/WeepingStones/` (BiomeDef `Defs/BiomeDefs/RM_WeepingSt
 `src/RimMandrake/OasisMaker/`, `src/RimMandrake/EnvironmentalHazards/Source/RM_MapComponent_WaterTruce.cs`, twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_WeepingStones.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_WeepingStones.xml` (targets `RM_WeepingStones`; 8 canon desert
-`RSW_` rows), sheets `weeping_stones.md` and `weeping_stones_shine_options_2026-09-24.md` (verdicts).
+`RSW_` rows), sheets `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) and `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones page weeping stones shine options of 2026-09-24; deleted 2026-11-28) (verdicts).
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ Sources: `src/RimMandrake/WeepingStones/` (BiomeDef `Defs/BiomeDefs/RM_WeepingSt
 | 6 | Gravship touch | MISS | MISS | Nothing. |
 | 7 | Soundscape | MISS | MISS | No SoundDef and no `soundsAmbient`. The loomu's mimicry is description only. Wind-hour, the obvious register, was ruled DEAD (*"nah"*, 2026-09-24). |
 | 8 | Interesting weather | MISS | MISS | `Clear` 70, `Fog` 25, `Sandstorm` 6. Vanilla. The weeping faces are terrain, not sky. |
-| 9 | Relationship to the gods | MISS | PARTIAL | Free: nothing. Campaign: the sheet makes the oasis the **Oomo** water-archetype ground, and a sacred register runs through it (`weeping_stones.md` l.19, l.109, l.200). Oasis landmarks carry it as whispers (`StructureInjectionsRUT`). That is lore with no precept. |
+| 9 | Relationship to the gods | MISS | PARTIAL | Free: nothing. Campaign: the sheet makes the oasis the **Oomo** water-archetype ground, and a sacred register runs through it (`design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) l.19, l.109, l.200). Oasis landmarks carry it as whispers (`StructureInjectionsRUT`). That is lore with no precept. |
 
 **Free: 5 HIT / 1 PARTIAL / 3 MISS. Campaign: 5 HIT / 2 PARTIAL / 2 MISS.**
 
@@ -161,7 +161,7 @@ Sources: `src/RimMandrake/TheSump/` (BiomeDef `Defs/BiomeDefs/RM_TheSump_Biome.x
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Sump.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_Sump.xml` (targets `RM_TheSump`; adds only `RSW_Hssiss`),
 `BiomeArrivalLetters_TheSump.xml`, `src/RimUtinni/UtinniPatches/Defs/ResearchProjectDefs/RUT_Sump_Research.xml`,
-sheets `the_sump.md`, `sump_fauna_roster_2026-09-24.md` and `sump_flora_roster_2026-09-24.md`, and the live `SUMP_*` items.
+sheets `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28), `sump_fauna_roster_2026-09-24.md` and `sump_flora_roster_2026-09-24.md`, and the live `SUMP_*` items.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ sheets `the_sump.md`, `sump_fauna_roster_2026-09-24.md` and `sump_flora_roster_2
 Sources: `src/RimMandrake/Miasma/` (BiomeDef `Defs/BiomeDefs/RM_Miasma.xml`), twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Miasma.xml`, cast patch
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_Miasma.xml` (targets `RM_Miasma`; 14 `RSW_` rows, including the sea-fish
-juveniles), `RUT_Miasma_PollinationGate.xml`, sheets `the_miasma.md`, `miasma_fauna_roster_2026-09-23.md` and `miasma_flora_roster_2026-09-23.md`.
+juveniles), `RUT_Miasma_PollinationGate.xml`, sheets `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28), `design/concepts/Miasma/rewrite_choices.md` (old Miasma fauna roster; deleted 2026-11-28) and `miasma_flora_roster_2026-09-23.md`.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -201,7 +201,7 @@ juveniles), `RUT_Miasma_PollinationGate.xml`, sheets `the_miasma.md`, `miasma_fa
 | 6 | Gravship touch | MISS | MISS | Nothing. |
 | 7 | Soundscape | MISS | MISS | The haze weather says *"Sound is muted"*, but its own comment leaves `ambientSounds` *"intentionally empty… a sound-design content call"* (`Defs/WeatherDefs/RUT_MiasmaWeather.xml` l.40). |
 | 8 | Interesting weather | **HIT** | **HIT** | `RUT_MiasmaWeather` is a permanent green-gold haze that *"never, ever rains"*, locked by `RUT_MiasmaWeatherLock` (wired inline in `RM_Miasma.xml` l.104). It is joined by `RUT_SurgeWeather`. Built. |
-| 9 | Relationship to the gods | MISS | MISS | The sheet calls the nurseries *"sacred-adjacent"* and says harming one is *not* sacrilege (`the_miasma.md` l.218). No god is attached. |
+| 9 | Relationship to the gods | MISS | MISS | The sheet calls the nurseries *"sacred-adjacent"* and says harming one is *not* sacrilege (`design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) l.218). No god is attached. |
 
 **Free: 6 HIT / 1 PARTIAL / 2 MISS. Campaign: 6 HIT / 1 PARTIAL / 2 MISS.**
 
@@ -217,7 +217,7 @@ juveniles), `RUT_Miasma_PollinationGate.xml`, sheets `the_miasma.md`, `miasma_fa
 Sources: `src/RimMandrake/Webwork/` (BiomeDef `Defs/BiomeDefs/RM_Webwork_Biome.xml`), twin
 `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_Webwork.xml`, `src/RimUtinni/UtinniPatches/Defs/ThingDefs*/RUT_WebworkStructures.xml`,
 `src/RimUtinni/UtinniPatches/Patches/WildAnimals_Webwork.xml` (**empty by ruling**: all 4 SW rows cut 2026-09-24),
-`WildPlants_Webwork.xml` (adds the tooke-trap), sheets `the_webwork.md` and the roster docs.
+`WildPlants_Webwork.xml` (adds the tooke-trap), sheets `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) and the roster docs.
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|
@@ -272,7 +272,7 @@ Sources: `src/RimMandrake/RustCathedral/` (BiomeDef `Defs/BiomeDefs/RM_RustCathe
 Sources: `src/RimMandrake/LanternDeeps/` (BiomeDef `Defs/Biomes/RM_LanternDeeps.xml`, a pocket-map layer entered from
 other biomes). **There is no `RUT_` twin.** Cast patch `src/RimUtinni/UtinniPatches/Patches/WildAnimals_LanternDeeps.xml`
 (targets `RM_LanternDeeps`; 8 ported Biomes! Team cave rows). Also `RUT_LanternDeepGateKyber.xml`,
-`RUT_LanternDeepGateKotorStygium.xml` and `RUT_LanternstoneKotorCrystals.xml`. Sheets `the_lantern_deeps.md` and `lantern_deeps_flora_names.md`.
+`RUT_LanternDeepGateKotorStygium.xml` and `RUT_LanternstoneKotorCrystals.xml`. Sheets `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) and `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps page lantern deeps flora names; deleted 2026-11-28).
 
 | # | Mark | Free | Campaign | Why (source) |
 |---|---|---|---|---|

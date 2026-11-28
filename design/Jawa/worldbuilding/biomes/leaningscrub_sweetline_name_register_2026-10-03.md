@@ -10,7 +10,7 @@ Trees already named in a save keep their saved name whatever is ruled here.
 
 The sweetline trees are huge, ancient and each grows only on the optimum, so each one is a
 surveyor's mark visible for a day's walk; the roads run tree to named tree
-(`arid_shrubland.md` §4 "The sweetline trees", §8 "The sweetline tree-roads"). The people who
+(`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §4 "The sweetline trees", §8 "The sweetline tree-roads"). The people who
 need those names are **the road-folk**: the moisture farmers and hedge-fort households who walk
 the tree-roads between farmsteads, and give directions by them ("two trees past Gomaun, then
 downwind").

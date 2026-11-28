@@ -12,7 +12,7 @@ so nothing here waits on a later Designer run to reconcile.
 
 **What kind of place this is (checked against the sheet's own header):** not a world-map biome and not a sea. It is
 an **underground layer**: a cave map reached through a mouth on any nightside map at −40 °C or colder. *"Not a
-worldmap biome (owner: 'that was a mistake')"* (`the_lantern_deeps.md`). **The ship cannot go down.** It parks on
+worldmap biome (owner: 'that was a mistake')"* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)). **The ship cannot go down.** It parks on
 the frozen surface above, and the crew goes down on foot and on a cable. (Forty below is the rule. As built the
 test is a list of host biome names in the mod's settings, defaulting to the three cold hosts; the temperature test
 itself is owed.)
@@ -30,7 +30,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 
 ## What this place is
 
-> *"A blue lantern burning under the mountain, and a dead miner's suit walking toward it."* (`the_lantern_deeps.md` §9)
+> *"A blue lantern burning under the mountain, and a dead miner's suit walking toward it."* (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §9)
 
 Under the coldest mountains on the planet the crust is thick and slow, and slow cold crystal grows big. The voids it
 grew in are the Deeps: enclosed, still, humming, *"warm-by-comparison"*, lit from inside by **lanternstone**, the

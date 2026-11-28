@@ -25,7 +25,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 
 ## What this place is
 
-> *"Dark foundry towers rising defiantly against the sun, over herds grazing the smoke."* (`the_forge.md`, header)
+> *"Dark foundry towers rising defiantly against the sun, over herds grazing the smoke."* (`design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md), header)
 
 One mountain. Red seams and open lava below, ash skirts around, tall dark towers above, and over all of it, floating
 in the columns of vapor, herds. *"The mountain rains on itself in scalding bursts."* On a world where every joule

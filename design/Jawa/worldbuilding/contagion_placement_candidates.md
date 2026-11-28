@@ -1,13 +1,13 @@
 # The Contagion — placement candidates (CONTAGION_BIOME_PLACEMENT_1)
 
 Computed 2026-09-07, offline, against `world/ASHKARR_WORLDMAP_tiles.csv` (21,872 tiles,
-30 distinct biomes) — the SAME source `the_contagion.md` §0 cites. **Nothing painted.**
+30 distinct biomes) — the SAME source `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §0 cites. **Nothing painted.**
 This is the tile list and a preview render for the owner's look, per the item's own gate
 ("put it to the owner as a rendered worldview before painting") and this repo's
 patch-a-curated-artifact rule (diffed to a scratch copy, never touched the committed CSV
 or the live game/savegame).
 
-## The rule, as ruled (the_contagion.md's Owed section, 2026-09-06 widening)
+## The rule, as ruled (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28)'s Owed section, 2026-09-06 widening)
 
 > put the Contagion everywhere it reasonably can go, as a world presence — every
 > rain-receiving non-green high on the dayside — so long as there is an excuse it is
@@ -18,7 +18,7 @@ Operationalized here as four conditions on a candidate tile, all required:
 1. **Dayside**: `arc < 75` (matching the item's own "MEASURED candidate bands" framing;
    Cratercrown itself sits at arc ~48, "mid-dayside").
 2. **Non-green**: `biome` not in `{BiomeCypreJungle, AB_FeraliskInfestedJungle,
-   ZBiome_DesertOasis}` — the three defNames `the_contagion.md` §230 names as "the green
+   ZBiome_DesertOasis}` — the three defNames `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §230 names as "the green
    below" wanting their own definitions, and hard ban #1 protects. 🔴 **Judgment call,
    flagged**: other green-reading biomes exist on the dayside (`AB_MycoticJungle`,
    `ZBiome_Grasslands`, `BMT_FungalForest`, `COMIGO_GreaterSwamp_Tropical`) that the sheet
@@ -32,7 +32,7 @@ Operationalized here as four conditions on a candidate tile, all required:
 
 ## Cratercrown is kept as the sheet's own unconditional core, not re-derived
 
-`the_contagion.md` §0 names Cratercrown's "38 non-green tiles" as *the core* without an
+`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §0 names Cratercrown's "38 non-green tiles" as *the core* without an
 elevation qualifier (unlike Ashfall Range and Dew Horn, both stated with an explicit
 `≥1,200 m`). Reproducing "all non-green tiles in the Cratercrown region" against the live
 CSV gives exactly 38 (Volcano 18, ZBiome_Badlands 13, LavaField 7) — an exact match to the
@@ -66,7 +66,7 @@ By biome (what's being replaced): ZBiome_Badlands 107, AridShrubland 29, Volcano
 LavaField 7, ExtremeDesert 7, AB_OcularForest 3 (already-Contagion, the donor's current
 strays — fold in per the item's own instruction), ZBiome_Grasslands 1, Desert 1.
 
-Two named regions widen the set beyond what `the_contagion.md` §0 originally scoped:
+Two named regions widen the set beyond what `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §0 originally scoped:
 **Dune Sea** (17 tiles) and **Fall Line** (5 tiles) and **Anvil** (2 tiles) were not named
 in the sheet's §0 candidate bands at all — they surfaced only once the widened, planet-wide
 rain+elevation rule was actually run, which is exactly what "put it everywhere it
@@ -108,4 +108,4 @@ does not assume the file survives past the standard ~14-day sweep.
   savegame, once the render is approved (or the tile list is adjusted and re-rendered).
 - Savegame re-freeze, Saves-keeper backup first (this repo's standing worldmap-repair
   procedure).
-- CSV re-count verification post-paint, matching `the_contagion.md`'s own verify block.
+- CSV re-count verification post-paint, matching `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28)'s own verify block.

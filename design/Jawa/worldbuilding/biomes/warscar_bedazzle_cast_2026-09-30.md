@@ -7,7 +7,7 @@
 **Date:** 2026-09-30 · **Author:** BENCH movement-4 commission agent
 
 **Authorities:** `warscar_turn3_development_2026-09-30.md` (turn 3, `44ab4d560`),
-`warscar_bedazzle_review_2026-09-30.md` (movements 1–2 and turn 1), the GPT consult
+`design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) (movements 1–2 and turn 1), the GPT consult
 `Transient/bedazzle_gpt_enrich_2026-09-30/warscar.md`, and the seven ledger notes on
 `WARSCAR_BEDAZZLE_SITTING_1` (last synced `65488c2a9`). Where the rulings and the docs differ, **the
 rulings win**. Card selections are recorded as *decision taken by question card*; only typed words

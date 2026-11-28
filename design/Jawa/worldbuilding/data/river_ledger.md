@@ -41,7 +41,7 @@ DATA are inferred from elevation only._
    wherever a tidally-locked desert lets it stop.
 4. Nine of sixteen never reach a sea. Extreme Desert sun on open water boils it off mile by
    mile; the river thickens, salts, and **dies in a grave** — a salt pan where the last water
-   gives up (`the_greentide.md` §3). Droid enclaves squat the graves.
+   gives up (`design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §3). Droid enclaves squat the graves.
 5. Only the great ones reach a coast: one to the **Twilight Sea**, two creeks to the **Grey Sea**,
    whose brackish **Miasma** deltas are the lifeboat of a dying sea.
 6. The **terminator** is where the seas lie, so a river that reaches the sea has crossed the whole

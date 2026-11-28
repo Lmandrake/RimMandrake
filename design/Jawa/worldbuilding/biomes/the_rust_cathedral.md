@@ -16,7 +16,7 @@ machine doctrine — this sheet defers to it rather than duplicating it), the
 §GM. What this sitting added: the naming settlement, the wall ladder, the
 coolant canals, the hum, the eels, and the living bolts._
 
-🔴 **THE LORE IS PARTITIONED** (same law as `the_scarlands.md`): most of what
+🔴 **THE LORE IS PARTITIONED** (same law as `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md)): most of what
 this sheet knows is unfolding plot the players must discover. §P is the whole
 player-facing register; §GM carries the truth and its gates; §6 bans the leak.
 
@@ -105,7 +105,7 @@ mostly evictions. The residents:
 
 - **Mynock flocks** — the one grazer that belongs, working the dead conduit;
   the Cathedral tolerates them, or grooms them, like a man brushing flies off
-  a grave. (Shared with `the_scarlands.md`; one home, two ranges.)
+  a grave. (Shared with `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md); one home, two ranges.)
 - ⭐ **The coolant eels** (owner: "why not?") — blind, pale things circling
   the closed loop for uncounted generations, eating the microfouling: dead
   micromachines, scale, silt. The filters were reconfigured, once, to let
@@ -321,7 +321,7 @@ added history. Changes no ruling above or below.**
   Cathedral** — that doc owns them; this sheet points.
 - The living bolts drift in its thoughts; the eels are kept; the hum is its
   voice leaking. The Scarlands next door are its builders' graves and its
-  last stand's cost (`the_scarlands.md` §GM).
+  last stand's cost (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §GM).
 
 ## 7. Uniquely available
 
@@ -401,7 +401,7 @@ ruling here.
 ## Owed
 
 - `RUST_CATHEDRAL_MECHANICS_1` — ⭐ **C# kit spec DRAFTED 2026-09-11**:
-  `kits/rust_cathedral_kit_spec.md` — six mechanics engine-mapped, donor roach
+  `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral kit spec; deleted 2026-11-28) — six mechanics engine-mapped, donor roach
   DLL measured clone-safe, sacrilege hysteresis is exact vanilla behavior
   (zero C#); no cards open, 2 in-authority reads flagged in the spec — the hum-mood system (attitude
   value, layered tones, bolt-dance display, droid commentary, hysteresis

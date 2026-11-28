@@ -84,7 +84,8 @@ freeze stamp (`ASHKARR_WORLDMAP_tiles.csv.frozen.json`, owner ruling 2026-09-07)
 - Every other `RUT_` def is a frozen twin, and its RM_ successor wins. So the count of 27 holds the `RM_` def, not its twin.
 - **A sea IS its floor:** in a table of biomes, each sea is one row, and the sea's row holds its floor's minerals. A
   floor gets no row of its own. The `RM_SeabedFloor_*` defs are plumbing.
-- **RM_Cauldron's sheet is `design/Jawa/worldbuilding/biomes/cauldron.md`.** Its key in `_freeze_matrix.csv` is
+- **RM_Cauldron's design is `design/concepts/Cauldron/design.md`.** Its old sheet was deleted on 2026-11-28; what the rewrite
+  kept and lost is in `design/concepts/Cauldron/rewrite_choices.md`. Its key in `_freeze_matrix.csv` is
   `poison_forest`. The Cauldron is the toxic pools in the terminator band.
 - Never ask him about a biome's existence, home or sheet before you read those files.
 

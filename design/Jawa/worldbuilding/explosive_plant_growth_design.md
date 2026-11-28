@@ -2,9 +2,9 @@
 
 _Fable draft, 2026-09-09. PROPOSAL for an owner sitting — nothing here is built,
 deployed, or ruled. Sources: `infrastructure/state/items/EXPLOSIVE_PLANT_GROWTH_1.md`;
-`biomes/the_cracked_lands.md` §10b (frozen); `flood_witness_event_design.md`
-(beats 4–5, the `RUT_BloomBurst` hook); `biomes/the_greentide.md` §4/§5/§7
-(frozen); `biomes/the_fever_wood.md` (frozen); `biomes/the_webwork.md` §4c;
+`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) §10b (frozen); `flood_witness_event_design.md`
+(beats 4–5, the `RUT_BloomBurst` hook); `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §4/§5/§7
+(frozen); `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) (frozen); `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §4c;
 `biomes/the_pyrelands.md`; `PLANT_GROWTH_SPEC.md` (live, DECIDE-owned);
 `hydrology_and_fire_ecology.md` R-H1/R-H3/R-H4; `water_taxonomy.csv`._
 
@@ -183,7 +183,7 @@ it **ruptures, and turns toward the work of the bioweapon at open throttle**. Ve
   spreading red gas/fog cloud, not a scatter of chaff.
 - **SPAWNS**: red slimes and ocular entities, plus little sprouts around it. The plant is
   not reproducing so much as **manufacturing** — which is what the Contagion is
-  (`the_contagion.md`: *the weapon at open throttle*; the Helix call it the Overdrive).
+  (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28): *the weapon at open throttle*; the Helix call it the Overdrive).
 - **THREATENS**: the cloud carries **extra mutation hediffs for any pawn in it without 100%
   vacuum protection**. Sealed suits are the answer; nothing else is.
 - 🔑 This is the one top that is *vile* rather than merely dangerous, and it is the reason
@@ -191,7 +191,7 @@ it **ruptures, and turns toward the work of the bioweapon at open throttle**. Ve
 
 
 **Carve-outs**: terminator/poison forest (R-G3 — never soaks, stays stunted); the deep
-desert (`deep_desert.md` §6 HARD BAN 4 — no fast growth at all); the Rot and all fungal
+desert (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6 HARD BAN 4 — no fast growth at all); the Rot and all fungal
 biomes (the Sheen is not water — taxonomy); every saline shore. The exceptions are what
 make the rule readable, same argument as R-G3.
 
@@ -430,7 +430,7 @@ trait, and is **NOT yet ruled** — it was asked as a biome question and he redi
 ### Carve-out §3 omits — MEASURED 2026-09-20
 
 **`RUT_ExtremeDesert` (the deep desert) must not soak or fast-grow at all.**
-`biomes/deep_desert.md` §6 HARD BANS item 4 is explicit and linter-checkable:
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6 HARD BANS item 4 is explicit and linter-checkable:
 *"No fast growth. The planet's freakish-growth fact does NOT apply here — the same
 deliberate exception the terminator gets (R-H2b)."* The design doc never mentions it.
 Mapping `deep_desert` → `RUT_ExtremeDesert` is by elimination: three desert sheets

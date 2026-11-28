@@ -99,7 +99,7 @@ evals of `skill-creator`, and the number does not decide when the skill loads.
 ## What this run did not test
 
 - No live game was driven, and no web request was sent. The Wookieepedia and Fetcher lines stand as written.
-- That `IsReconnected()` is the swim-eligibility test is a design ruling (`miasma_fauna_roster_2026-09-23.md`). No
+- That `IsReconnected()` is the swim-eligibility test is a design ruling (`design/concepts/Miasma/rewrite_choices.md` (old Miasma fauna roster; deleted 2026-11-28)). No
   shipped swim code that calls it was found.
 - 133 backticked image names are not in their entry directories. Many lines record a deletion. The run did not read each one.
 - The trigger evals were not run, because the description did not change.

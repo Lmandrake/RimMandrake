@@ -30,7 +30,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 
 ## What this place is
 
-> *"A green ribbon of total war, steaming, growing while you watch."* (`the_greentide.md` §9)
+> *"A green ribbon of total war, steaming, growing while you watch."* (`design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §9)
 
 A gallery jungle hugging every mile of the rivers that fall off the storm peaks, a ribbon a few tiles wide through
 country that gets full desert sun. The rivers steam all the time and the steam cannot rise, so a hot fog rolls low
@@ -160,7 +160,7 @@ lasts (his card of 2026-11-19: cover is what is on the tile at that moment).
 
 **Wear on the hull: the jungle eats metal too.** His ruling: *"Yes in 0.1.0. It's easy, and most of the biome
 already talk about this."* The Greentide's own wear is in the review of 2026-10-02
-(`greentide_bedazzle_review_2026-10-02.md`), the hull rasp: *"a colonial organism rasps exposed wet metal, the
+(`design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28)), the hull rasp: *"a colonial organism rasps exposed wet metal, the
 landed ship as one more feeding surface; scrape it off by hand in the heat; take off and the damage flies home, the
 rasp blanches and dies away from the jungle."* He did not choose it that day (he chose the lace). His card of
 2026-11-18 asked about it by name and he answered yes.

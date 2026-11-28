@@ -186,7 +186,7 @@ and is NOT decided here.
   381 (`Ocean` → `RUT_GreySea`), and — separately, gated on its own render decision —
   whichever propane-lake tile subset the owner rules.
 - **A Scald biome sheet** (`the_scald.md` or similar), owner conversation, the same shape
-  `terminator_sea.md`/`sleeping_ice.md` already have — needed before `RUT_TheScald`'s
+  `terminator_sea.md`/`design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) already have — needed before `RUT_TheScald`'s
   `wildAnimals`, `diseases`, `baseWeatherCommonalities`, `settleWarning` etc. can be
   filled in for real.
 - **`README_BIOME_GRAMMAR.md`'s "the three seas ✅ done" line** — overclaims for the

@@ -1,7 +1,7 @@
 # The Contagion's five grown limbs — owner review sheet (2026-09-30)
 
 Item: `CONTAGION_GROWN_LIMBS_DESIGN_1`, which feeds `CONTAGION_MECHANICS_BUILD_1` §5.
-The limb line was ruled at the bedazzle sitting (`the_contagion.md`, 2026-09-27 amendment,
+The limb line was ruled at the bedazzle sitting (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28), 2026-09-27 amendment,
 point 5). This sheet is a draft. Nothing here is built.
 
 ## Recommendation

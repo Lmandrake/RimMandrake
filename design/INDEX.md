@@ -446,110 +446,110 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `_freeze_review_2026-09-07.md` | The Biome Freeze Review — BIOME_FREEZE_FABLE_REVIEW_1 | — |
 | `_freeze_rulings_2026-09-07.md` | Freeze-review card rulings — owner, 2026-09-07 | — |
 | `_openers_prep.md` | Biome opener prep — measured tables for the remaining sheets | — |
-| `abyss.md` | The Abyss — definition sheet | — |
+| `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) | The Abyss — definition sheet | — |
 | `abyss_cast_bible_2026-10-01.md` | The Abyss — bedazzle cast bible (movement 4: ticket-out) | ? cast bible — ticket-out under blackcrags_bedazzle_sitting_1 movement 4 (commission waits for the owner) |
 | `abyss_free_cryptid_2026-10-01.md` | The Abyss's free-tier cryptid: the Nhaleth (2026-10-01) | — |
-| `arid_shrubland.md` | The Arid Shrubland — definition sheet | — |
+| `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) | The Arid Shrubland — definition sheet | — |
 | `assailant_weapon_remnants.md` | The Assailant weapon remnants — the triptych's third panel (not a biome) | — |
-| `blackcrags_bedazzle_review_2026-09-30.md` | The Abyss (asked as Black Crags; was the Forsaken Crags): bedazzle review, movements 1 and 2 | — |
+| `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) | The Abyss (asked as Black Crags; was the Forsaken Crags): bedazzle review, movements 1 and 2 | — |
 | `bluedesert_bedazzle_cast_2026-09-28.md` | Blue Desert bedazzle cast — the four new natives + art commission | ? cast bible — commissioned under bluedesert_bedazzle_sitting_1 movement 4 |
-| `bluedesert_bedazzle_review_2026-09-28.md` | Blue Desert — bedazzle review (movement 1 + movement 2 prep) | — |
+| `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert bedazzle review; deleted 2026-11-28) | Blue Desert — bedazzle review (movement 1 + movement 2 prep) | — |
 | `bluedesert_carbon_garden_2026-09-30.md` | The Carbon Garden — hydrocarbon flora vetting (Blue Desert) | — |
 | `bluedesert_flora_expansion_pitch_2026-10-02.md` | Blue Desert — flora expansion pitch (2026-10-02) | ? pitch — design only, nothing filed, nothing built |
-| `cauldron.md` | The Cauldron (formerly the Poison Forest) — biome definition sheet | — |
-| `cauldron_bedazzle_cast_2026-09-28.md` | The Cauldron — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under cauldron_bedazzle_sitting_1 movement 4 |
-| `cauldron_bedazzle_review_2026-09-28.md` | The Cauldron (shipping as Poison Forest) — bedazzle review, 2026-09-28 | — |
-| `cauldron_enrichment_audio_visuals_spec_2026-10-02.md` | Cauldron enrichment — audio & visuals spec (2026-10-02) | — |
-| `cauldron_flora_expansion_pitch_2026-10-02.md` | The Cauldron — flora expansion pitch (2026-10-02) | — |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) | The Cauldron (formerly the Poison Forest) — biome definition sheet | — |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron cast bible; deleted 2026-11-28) | The Cauldron — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under cauldron_bedazzle_sitting_1 movement 4 |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron bedazzle review; deleted 2026-11-28) | The Cauldron (shipping as Poison Forest) — bedazzle review, 2026-09-28 | — |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron page cauldron enrichment audio visuals spec of 2026-10-02; deleted 2026-11-28) | Cauldron enrichment — audio & visuals spec (2026-10-02) | — |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron page cauldron flora expansion pitch of 2026-10-02; deleted 2026-11-28) | The Cauldron — flora expansion pitch (2026-10-02) | — |
 | `cauldron_trunk_deposits_design_2026-11-02.md` | Cauldron trunk deposits: scabs and crystal fans on the trees we already have | — |
 | `caverns_replacement_scoping.md` | Caverns replacement scoping — CAVERNS_REPLACEMENT_SCOPING_1 | — |
-| `contagion_grotesque_cast_2026-09-27.md` | The Contagion — grotesque cast bible (full RM_ development) | — |
+| `design/concepts/Contagion/rewrite_choices.md` (old Contagion cast bible; deleted 2026-11-28) | The Contagion — grotesque cast bible (full RM_ development) | — |
 | `contagion_grown_limbs_2026-09-30.md` | The Contagion's five grown limbs — owner review sheet (2026-09-30) | — |
 | `contagion_rawshade_2026-11-02.judge.md` | Judge record: Rawshade design (delegated design call, delegation_policy.md §4) | — |
 | `contagion_rawshade_2026-11-02.md` | Rawshade (`RM_Rawshade`): the Contagion creature made from Scaldhide render C | — |
-| `cracked_lands_bedazzle_cast_2026-09-28.md` | The Cracked Lands — bedazzle cast bible (movement 4: commission) | — |
-| `cracked_lands_flora_expansion_pitch_2026-10-02.md` | The Cracked Lands — flora expansion pitch (2026-10-02) | — |
-| `deep_desert.md` | The Deep Desert — definition sheet | — |
-| `desert.md` | The Desert — definition sheet | — |
-| `dune_sea.md` | The Dune Sea — definition sheet (a REGION of the Stillsand) | — |
+| `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands cast bible; deleted 2026-11-28) | The Cracked Lands — bedazzle cast bible (movement 4: commission) | — |
+| `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands page cracked lands flora expansion pitch of 2026-10-02; deleted 2026-11-28) | The Cracked Lands — flora expansion pitch (2026-10-02) | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) | The Deep Desert — definition sheet | — |
+| `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) | The Desert — definition sheet | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) | The Dune Sea — definition sheet (a REGION of the Stillsand) | — |
 | `edible_genepack_native_mechanism.md` | The edible-genepack loop — reverse-engineered, verified, ready to implement natively | — |
 | `fall_line.md` | The Fall Line — definition sheet | — |
-| `fever_wood_deep_and_mud_2026-09-23.md` | The Fever Wood — the mud, the water, and the thing in it | — |
-| `fever_wood_fauna_roster_2026-09-23.md` | The Fever Wood fauna roster — 11 invented creatures, 2026-09-23 | — |
-| `fever_wood_flora_roster_2026-09-23.md` | The Fever Wood flora roster — 18 invented plants, 2026-09-23 | — |
-| `fever_wood_rm_cast_proposal_2026-09-24.md` | Fever Wood — RM_ invented cast proposal (2026-09-24) | — |
-| `fever_wood_syllable_variety_pass_2026-09-24.md` | Fever Wood syllable-variety pass — 2026-09-24 | — |
-| `feverwood_bedazzle_review_2026-10-02.md` | The Fever Wood: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
-| `floodedcanyon_bedazzle_review_2026-09-28.md` | The Cracked Lands (RM_FloodedCanyon) — bedazzle review (movement 1 + movement 2 prep) | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) | The Fever Wood — the mud, the water, and the thing in it | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood fauna roster; deleted 2026-11-28) | The Fever Wood fauna roster — 11 invented creatures, 2026-09-23 | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood flora roster; deleted 2026-11-28) | The Fever Wood flora roster — 18 invented plants, 2026-09-23 | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood rm cast proposal of 2026-09-24; deleted 2026-11-28) | Fever Wood — RM_ invented cast proposal (2026-09-24) | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood syllable variety pass of 2026-09-24; deleted 2026-11-28) | Fever Wood syllable-variety pass — 2026-09-24 | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood bedazzle review; deleted 2026-11-28) | The Fever Wood: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
+| `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands bedazzle review; deleted 2026-11-28) | The Cracked Lands (RM_FloodedCanyon) — bedazzle review (movement 1 + movement 2 prep) | — |
 | `forge_bedazzle_cast_2026-09-29.md` | The Forge — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under forge_bedazzle_sitting_1 movement 4 |
-| `forge_bedazzle_review_2026-09-28.md` | The Forge — bedazzle review (movements 1–2), 2026-09-28 | — |
-| `gelatinousslime_bedazzle_review_2026-10-02.md` | The Gelatinous Slime: bedazzle review (grandfathered sitting, turn 1 ruled and ticketed) | — |
+| `design/concepts/TheForge/rewrite_choices.md` (old Forge bedazzle review; deleted 2026-11-28) | The Forge — bedazzle review (movements 1–2), 2026-09-28 | — |
+| `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime bedazzle review; deleted 2026-11-28) | The Gelatinous Slime: bedazzle review (grandfathered sitting, turn 1 ruled and ticketed) | — |
 | `grandfathered_bedazzle_scores_2026-10-01.md` | Grandfathered biomes scored against the Baroque bar (2026-10-01) | — |
 | `greatbole_atmosphere_crossovers_design_2026-10-02.md` | Greatbole atmosphere and crossovers — design (GREATBOLE_ATMOSPHERE_AND_CROSSOVERS_1) | — |
-| `greentide_bedazzle_review_2026-10-02.md` | Greentide: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
-| `greentide_risk_reward_2026-09-22.md` | The Greentide as an exchange — audit, progression, and new reward categories | — |
-| `greentide_terror_replacement_design_2026-10-02.md` | GREENTIDE_TERROR_REPLACEMENT_1: the Vurrak, design (BENCH, 2026-10-02) | — |
-| `greentide_terror_replacement_gpt_consult_2026-10-02.md` | — | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) | Greentide: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide page greentide risk reward of 2026-09-22; deleted 2026-11-28) | The Greentide as an exchange — audit, progression, and new reward categories | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide page greentide terror replacement design of 2026-10-02; deleted 2026-11-28) | GREENTIDE_TERROR_REPLACEMENT_1: the Vurrak, design (BENCH, 2026-10-02) | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide page greentide terror replacement gpt consult of 2026-10-02; deleted 2026-11-28) | — | — |
 | `greentide_tree_roster_2026-09-22.md` | Greentide flora roster — 15 invented trees + 7 invented understory plants, 2026-09-22 | — |
 | `grey_deep_pool_sentinel_2026-09-27.md` | The Grey Deep pool sentinel — the orruhmu (2026-09-27) | — |
 | `grey_deep_sitting_agenda_2026-09-27.md` | The Grey Deep — sitting agenda, 2026-09-27 | — |
-| `lantern_deeps_flora_names.md` | Lantern Deeps — flora names (second proposal) | — |
-| `lanterndeeps_bedazzle_review_2026-10-01.md` | Lantern Deeps: bedazzle review (grandfathered sitting, turn 1 ruled, ticketed) | — |
+| `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps page lantern deeps flora names; deleted 2026-11-28) | Lantern Deeps — flora names (second proposal) | — |
+| `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28) | Lantern Deeps: bedazzle review (grandfathered sitting, turn 1 ruled, ticketed) | — |
 | `leaningscrub_bedazzle_cast_2026-09-29.md` | Leaning Scrub — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under leaningscrub_bedazzle_sitting_1 movement 4 |
-| `leaningscrub_bedazzle_review_2026-09-29.md` | Leaning Scrub — bedazzle review (movements 1–2), 2026-09-29 | — |
-| `leaningscrub_sweetline_guardian_activation_2026-10-02.md` | Moved | — |
+| `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub bedazzle review; deleted 2026-11-28) | Leaning Scrub — bedazzle review (movements 1–2), 2026-09-29 | — |
+| `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub page leaningscrub sweetline guardian activation of 2026-10-02; deleted 2026-11-28) | Moved | — |
 | `leaningscrub_sweetline_name_register_2026-10-03.md` | Sweetline tree name register — the Leaning Scrub (DRAFT 2026-10-03) | — |
-| `leaningscrub_venomvine_forms_pitch_2026-10-03.md` | Leaning Scrub — further venomvine forms, a pitch for the owner (2026-10-03) | — |
-| `long_shade_bedazzle_2026-09-27.md` | The Long Shade — bedazzle to full-mod status (2026-09-27) | — |
+| `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub page leaningscrub venomvine forms pitch of 2026-10-03; deleted 2026-11-28) | Leaning Scrub — further venomvine forms, a pitch for the owner (2026-10-03) | — |
+| `design/concepts/LongShade/rewrite_choices.md` (old Long Shade page long shade bedazzle of 2026-09-27; deleted 2026-11-28) | The Long Shade — bedazzle to full-mod status (2026-09-27) | — |
 | `longshade_bedazzle_cast_2026-09-29.md` | Long Shade — bedazzle cast bible (movement 4: commission) | ? cast bible — commissioned under longshade_bedazzle_sitting_1 movement 4 |
-| `longshade_bedazzle_review_2026-09-29.md` | Long Shade — bedazzle review (movements 1–2), 2026-09-29 | — |
-| `longshade_shade_ideation_2026-09-29.md` | The Long Shade — what's in the shade (volley turn 3 ideation, 2026-09-29) | — |
-| `miasma_bedazzle_review_2026-10-02.md` | The Miasma: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
-| `miasma_fauna_roster_2026-09-23.md` | The Miasma fauna roster — the arthropod floor, the composters, and what the stranded actually are, 2026-09-23 | — |
+| `design/concepts/LongShade/rewrite_choices.md` (old Long Shade bedazzle review; deleted 2026-11-28) | Long Shade — bedazzle review (movements 1–2), 2026-09-29 | — |
+| `design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28) | The Long Shade — what's in the shade (volley turn 3 ideation, 2026-09-29) | — |
+| `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28) | The Miasma: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
+| `design/concepts/Miasma/rewrite_choices.md` (old Miasma fauna roster; deleted 2026-11-28) | The Miasma fauna roster — the arthropod floor, the composters, and what the stranded actually are, 2026-09-23 | — |
 | `miasma_flora_roster_2026-09-23.md` | The Miasma flora roster — 19 invented plants, 2026-09-23 | — |
 | `nightside_ice_roster_draft_2026-10-05.md` | Nightside Ice: the strange life (roster draft, 2026-10-05) | — |
-| `nightsideice_bedazzle_review_2026-10-01.md` | Nightside Ice: bedazzle review (grandfathered sitting, movements 1-2) | — |
+| `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice bedazzle review; deleted 2026-11-28) | Nightside Ice: bedazzle review (grandfathered sitting, movements 1-2) | — |
 | `noncanon_beast_names_crags_nightside_contagion_slime.md` | Non-canon beast names — Abyss, Nightside Ice, the Contagion, the Slime | — |
 | `noncanon_beast_names_poison_miasma_desert_scar_rot_dune_waste_cracked.md` | Non-canon beast names — Poison Forest, Miasma, Desert, Scarlands, the Rot, Dune Sea, Wasteland, Cracked Lands | — |
 | `noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md` | Non-canon beast names — Propane Lakes, Arid Shrubland, the Forge, the Pyrelands, Fever Wood, Greentide, Rust Cathedral, Lantern Deeps, Blue Desert | — |
 | `pyrelands_bedazzle_review_2026-10-01.md` | Pyrelands: bedazzle review (grandfathered sitting, turn 1 ruled, ticketed) | — |
-| `rot_bedazzle_review_2026-10-02.md` | The Rot: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
+| `design/concepts/TheRot/rewrite_choices.md` (old Rot bedazzle review; deleted 2026-11-28) | The Rot: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
 | `rot_flora_fauna_names.md` | The Rot — flora and fauna names and regen briefs | — |
-| `rot_new_marks_redo_2026-10-02.md` | The Rot: the three open marks, pitched again (2026-10-02) | — |
-| `rot_rm_cast_proposal_2026-09-24.md` | The Rot — RM_TheRot franchise-free cast proposal (2026-09-24) | — |
-| `rustcathedral_bedazzle_review_2026-10-02.md` | The Rust Cathedral: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
-| `rustcathedral_mining_droid_hooks_2026-10-02.md` | The Rust Cathedral's giant: five plot hooks for the mining droid (pitch, 2026-10-02) | — |
-| `sleeping_ice.md` | The Nightside Ice — biome definition sheet | — |
-| `stillsand_bedazzle_2026-09-27.md` | The Stillsand — bedazzle to full-mod status (proposal, 2026-09-27) | — |
+| `design/concepts/TheRot/rewrite_choices.md` (old Rot page rot new marks redo of 2026-10-02; deleted 2026-11-28) | The Rot: the three open marks, pitched again (2026-10-02) | — |
+| `design/concepts/TheRot/rewrite_choices.md` (old Rot page rot rm cast proposal of 2026-09-24; deleted 2026-11-28) | The Rot — RM_TheRot franchise-free cast proposal (2026-09-24) | — |
+| `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) | The Rust Cathedral: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
+| `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral page rustcathedral mining droid hooks of 2026-10-02; deleted 2026-11-28) | The Rust Cathedral's giant: five plot hooks for the mining droid (pitch, 2026-10-02) | — |
+| `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) | The Nightside Ice — biome definition sheet | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand bedazzle of 2026-09-27; deleted 2026-11-28) | The Stillsand — bedazzle to full-mod status (proposal, 2026-09-27) | — |
 | `stillsand_bedazzle_cast_2026-09-30.md` | The Stillsand — bedazzle cast bible (movement 4: ticket-out and commission) | ? cast bible — commissioned under stillsand_bedazzle_sitting_1 movement 4 |
-| `stillsand_bedazzle_review_2026-09-29.md` | The Stillsand — bedazzle review (movements 1–2), 2026-09-29 | — |
-| `stillsand_roster_fillout_2026-09-27.md` | Stillsand roster fill-out — 2026-09-27 | — |
-| `stillsand_turn3_development_2026-09-30.md` | The Stillsand — volley turn 3: developing what the owner ruled | — |
-| `sump_bedazzle_review_2026-10-01.md` | The Sump: bedazzle review (grandfathered sitting, turns 1 and 2 ruled; the tar rites ruled) | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand bedazzle review; deleted 2026-11-28) | The Stillsand — bedazzle review (movements 1–2), 2026-09-29 | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand roster fillout of 2026-09-27; deleted 2026-11-28) | Stillsand roster fill-out — 2026-09-27 | — |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28) | The Stillsand — volley turn 3: developing what the owner ruled | — |
+| `design/concepts/TheSump/rewrite_choices.md` (old Sump bedazzle review; deleted 2026-11-28; §6 and §9 kept verbatim in design/concepts/TheSump/old_text_carried_2026-11-28.md) | The Sump: bedazzle review (grandfathered sitting, turns 1 and 2 ruled; the tar rites ruled) | — |
 | `sump_fauna_roster_2026-09-24.md` | The Sump — invented fauna roster | — |
 | `sump_flora_roster_2026-09-24.md` | The Sump — invented flora roster | — |
-| `sump_noothelm_b_plant_2026-10-10.md` | Sump plant from "noothelm B" art — SUMP_NOOTHELM_B_PLANT_1 (2026-10-10) | — |
+| `design/concepts/TheSump/rewrite_choices.md` (old Sump page sump noothelm b plant of 2026-10-10; deleted 2026-11-28) | Sump plant from "noothelm B" art — SUMP_NOOTHELM_B_PLANT_1 (2026-10-10) | — |
 | `sweetline_guardian_spec.md` | The sweetline tree, its wool and its bark-wardens: the ruled spec | — |
 | `terminal_seas_cast_proposal_2026-09-25.md` | Terminal seas cast proposal — 2026-09-25 | — |
 | `terminator_sea.md` | The Terminator Sea — biome definition sheet | — |
-| `the_blue_desert.md` | The Blue Desert — definition sheet | — |
+| `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) | The Blue Desert — definition sheet | — |
 | `the_chill_warlab_routes_spec_2026-09-27.md` | The Chill — routes into the ancient war lab (spec, 2026-09-27) | — |
-| `the_contagion.md` | The Contagion — definition sheet | — |
-| `the_cracked_lands.md` | The Cracked Lands — definition sheet | — |
-| `the_fever_wood.md` | The Fever Wood — definition sheet | — |
-| `the_forge.md` | The Forge — definition sheet | — |
-| `the_greentide.md` | The Greentide — definition sheet | — |
+| `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) | The Contagion — definition sheet | — |
+| `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) | The Cracked Lands — definition sheet | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) | The Fever Wood — definition sheet | — |
+| `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) | The Forge — definition sheet | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) | The Greentide — definition sheet | — |
 | `the_grey_deep.md` | The Grey Deep — definition sheet | — |
 | `the_grey_deep_content_2026-09-26.md` | The Grey Deep — content drop, 2026-09-26 | — |
 | `the_grey_deep_danger_floor_pass_2026-09-27.md` | The Grey Deep — danger + floor design pass (2026-09-27) | — |
 | `the_grey_deep_flora_pass_2026-09-27.md` | The Grey Deep — underwater flora pass (2026-09-27) | — |
-| `the_lantern_deeps.md` | The Lantern Deeps — injection-layer definition sheet | — |
-| `the_miasma.md` | The Miasma — definition sheet | — |
+| `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) | The Lantern Deeps — injection-layer definition sheet | — |
+| `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) | The Miasma — definition sheet | — |
 | `the_propane_lake_floor_sitting_agenda_2026-10-02.md` | The Chill (the Propane Lake) — floor-pass sitting agenda (draft, 2026-10-02) | — |
 | `the_propane_lake_flora_pass_2026-09-27.md` | The Chill (ex-Propane Lake) — underwater flora design pass (2026-09-27) | — |
 | `the_propane_lakes.md` | The Propane Lakes — definition sheet | — |
 | `the_pyrelands.md` | The Pyrelands — definition sheet | — |
-| `the_rot.md` | The Rot — definition sheet | — |
+| `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) | The Rot — definition sheet | — |
 | `the_rust_cathedral.md` | The Rust Cathedral — definition sheet | — |
 | `the_rust_cathedral_SCALD_HISTORY_amendment_draft.md` | DRAFT amendment for owner ratification (RUST_CATHEDRAL_SCALD_HISTORY_1) — freeze rule: adds history/detail, changes no standing ruling. | — |
 | `the_scald.md` | The Scald — definition sheet | — |
@@ -557,10 +557,10 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `the_scald_floor_sitting_agenda_2026-10-02.md` | The Scald — floor-pass sitting agenda (draft, 2026-10-02) | — |
 | `the_scald_margin_bath_rite_2026-10-03.md` | The Margin Bath: a found rite for the Scald (SCALD_BATHING_RITE_1, 2026-10-03) | — |
 | `the_scald_underwater_flora_pass_2026-09-27.md` | The Scald — underwater flora design pass (2026-09-27) | — |
-| `the_scarlands.md` | The Scarlands — definition sheet | — |
-| `the_slime.md` | The Slime — definition sheet | — |
+| `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) | The Scarlands — definition sheet | — |
+| `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) | The Slime — definition sheet | — |
 | `the_slime_gene_lists.md` | The Slime — gene machine lists — ✅ ACCEPTED (owner, 2026-09-06) | — |
-| `the_sump.md` | The Sump — definition sheet | — |
+| `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) | The Sump — definition sheet | — |
 | `the_twilight_deep.md` | The Twilight Deep — definition sheet | — |
 | `the_twilight_deep_bedazzle_2026-09-26.md` | The Twilight Deep — the marquee: rewards, experiences, interactions (2026-09-26) | — |
 | `the_twilight_deep_content_2026-09-26.md` | The Twilight Deep — content drop, 2026-09-26 | — |
@@ -568,42 +568,42 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `the_twilight_deep_flora_pass_2026-09-27.md` | The Twilight Sea — underwater flora design pass (2026-09-27) | — |
 | `the_twilight_deep_light_economy_pass_2026-09-27.md` | The Twilight Deep — light economy & Compact pass (2026-09-27) | — |
 | `the_twilight_deep_river_pass_2026-09-27.md` | The Twilight Deep — river pass (2026-09-27) | — |
-| `the_webwork.md` | The Webwork — definition sheet | — |
+| `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) | The Webwork — definition sheet | — |
 | `twilight_bottom_cast_draft_2026-10-29.md` | The Twilight Deep — bottom cast, draft sheet (2026-10-29) | — |
 | `warscar_bedazzle_cast_2026-09-30.md` | Warscar — bedazzle cast bible (movement 4: ticket-out and commission) | ? cast bible — commissioned under warscar_bedazzle_sitting_1 movement 4 |
-| `warscar_bedazzle_review_2026-09-30.md` | Warscar — bedazzle sitting, movements 1–2 + volley turn 1 (2026-09-30) | — |
+| `design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) | Warscar — bedazzle sitting, movements 1–2 + volley turn 1 (2026-09-30) | — |
 | `warscar_turn3_development_2026-09-30.md` | Warscar — volley turn 3: developing what the owner ruled | — |
 | `wasteland_survivor_cast_2026-09-28.md` | The Wasteland survivor cast — full RM_ replacement bible | — |
-| `wastes.md` | The Wasteland — definition sheet | — |
-| `webwork_bedazzle_review_2026-10-02.md` | Webwork: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
+| `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) | The Wasteland — definition sheet | — |
+| `design/concepts/Webwork/rewrite_choices.md` (old Webwork bedazzle review; deleted 2026-11-28) | Webwork: bedazzle review (grandfathered sitting, turn 1 ruled) | — |
 | `webwork_egg_blackmarket_2026-09-24.md` | The Webwork egg black market and the assassination quests (design draft) | — |
-| `webwork_fauna_roster_2026-09-23.md` | The Webwork — invented fauna roster (resident cast besides the Ollathrix) | — |
+| `design/concepts/Webwork/rewrite_choices.md` (old Webwork fauna roster; deleted 2026-11-28) | The Webwork — invented fauna roster (resident cast besides the Ollathrix) | — |
 | `webwork_flora_roster_2026-09-23.md` | The Webwork — invented flora roster | — |
 | `webwork_owner_and_nest_2026-09-23.md` | The Webwork — owner species, silk name, nest and egg economy (sitting record) | — |
-| `weeping_stones.md` | The Weeping Stones — definition sheet | — |
+| `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) | The Weeping Stones — definition sheet | — |
 | `weeping_stones_fauna_roster_2026-09-24.md` | The Weeping Stones — fauna roster | — |
 | `weeping_stones_flora_roster_2026-09-24.md` | The Weeping Stones — flora roster | — |
-| `weeping_stones_shine_options_2026-09-24.md` | Weeping Stones — "Make It Shine" Option Portfolio (2026-09-24) | — |
+| `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones page weeping stones shine options of 2026-09-24; deleted 2026-11-28) | Weeping Stones — "Make It Shine" Option Portfolio (2026-09-24) | — |
 | `weeping_stones_stocked_pool_2026-09-24.md` | Weeping Stones — The Stocked Pool: pool-fish bestiary, husbandry loop, cuisine hooks | — |
-| `weepingstones_bedazzle_review_2026-10-02.md` | The Weeping Stones: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
+| `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) | The Weeping Stones: bedazzle review (grandfathered sitting, turn 1 drafted) | — |
 | `wreck_fields.md` | The Wreck Fields — biome definition sheet | — |
 
 ### `design/Jawa/worldbuilding/biomes/kits/`
 
 | doc | title | status |
 |---|---|---|
-| `fever_wood_kit_spec.md` | FEVER_WOOD_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
+| `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood kit spec; deleted 2026-11-28) | FEVER_WOOD_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
 | `forge_kit_spec.md` | FORGE_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
 | `greatbole_harvest_spec.md` | The greatbole harvest — spec | — |
-| `greentide_kit_spec.md` | GREENTIDE_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
-| `miasma_kit_spec.md` | MIASMA_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide kit spec; deleted 2026-11-28) | GREENTIDE_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
+| `design/concepts/Miasma/rewrite_choices.md` (old Miasma kit spec; deleted 2026-11-28) | MIASMA_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
 | `rot_kit_spec.md` | The Rot — mechanics kit spec | — |
-| `rust_cathedral_kit_spec.md` | RUST_CATHEDRAL_MECHANICS_1 — C# mechanics kit spec (DRAFT) | — |
+| `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral kit spec; deleted 2026-11-28) | RUST_CATHEDRAL_MECHANICS_1 — C# mechanics kit spec (DRAFT) | — |
 | `scald_kit_spec.md` | SCALD_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
-| `scarlands_kit_spec.md` | Scarlands C# mechanics kit spec | — |
+| `design/concepts/Warscar/rewrite_choices.md` (old Warscar kit spec; deleted 2026-11-28) | Scarlands C# mechanics kit spec | — |
 | `shokkweave_sole_source_spec.md` | SHOKKWEAVE_SOLE_SOURCE_1 — economy spec (DRAFT for build) | — |
-| `sump_kit_spec.md` | SUMP_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
-| `webwork_kit_spec.md` | WEBWORK_MECHANICS_1 — C# mechanics kit spec (DRAFT for owner review) | — |
+| `design/concepts/TheSump/rewrite_choices.md` (old Sump kit spec; deleted 2026-11-28) | SUMP_MECHANICS_1 — C# mechanics kit spec (engine mapping) | — |
+| `design/concepts/Webwork/rewrite_choices.md` (old Webwork kit spec; deleted 2026-11-28) | WEBWORK_MECHANICS_1 — C# mechanics kit spec (DRAFT for owner review) | — |
 
 ### `design/Jawa/worldbuilding/biomes/rosters/`
 
@@ -621,8 +621,8 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `RUT_mechanoid_origin_canon.md` | Mechanoid origin canon — the mindstone, the crystal-mind race, and the Cathedral's true children | ? ruled 2026-09-11 (card sitting, §5) + legends-sitting corrections
      same day (mindstone_arc_legends.md). propagated to both frozen sheets. |
 | `RUT_ruled_commissions_wave2.md` | The ruled commissions, wave 2 — seven creatures from the 2026-09-10 sitting | ? design brief — nothing here is built except where a row says so |
-| `RUT_slime_transformation_system.md` | MOVED → `design/RimMandrake/RM_gelatinous_slime_mod.md` | — |
-| `blue_desert_hydrocarbon_life.md` | The Blue Desert's life — BLUE_DESERT_LIFE_AUTHORING_1, step 1 (design brief) | ? design brief — nothing here is built |
+| `RUT_slime_transformation_system.md` | MOVED → `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime page RM gelatinous slime mod; deleted 2026-11-28) | — |
+| `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert page blue desert hydrocarbon life; deleted 2026-11-28; §1 kept verbatim in design/concepts/BlueDesert/old_text_carried_2026-11-28.md) | The Blue Desert's life — BLUE_DESERT_LIFE_AUTHORING_1, step 1 (design brief) | ? design brief — nothing here is built |
 | `goo_boom_commission.md` | The vhessk — GOO_BOOM_COMMISSION_1, the one boom creature that replaces the family | ? built 2026-09-25 (foundry) — thingdef+pawnkinddef in
      src/rimutinni/utinnipatches/defs/thingdefs_races/rut_vhessk.xml, per every
      ruling in s6 below. art queued (rut_vhessk_{south,east,north}), pending
@@ -743,9 +743,9 @@ This is an index, not doctrine — the tier rule and the promotion test live in
 | `Custom_World.md` | Custom_World.md — How to Build a Crafted RimWorld (living playbook) |  |
 | `GIT_WORKFLOW.md` | Git workflow — the operating doc (2026-10-02) | — |
 | `Jev_Opportunities.md` | Jev opportunities — where a cheap typed-judgment model changes this project | — |
-| `RM_gelatinous_slime_mod.md` | The Gelatinous Slime Biome — GELATINOUS_SLIME_MOD_1 (RimMandrake tier) | ? design brief — nothing here is built · 📜 names a retired era |
+| `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime page RM gelatinous slime mod; deleted 2026-11-28) | The Gelatinous Slime Biome — GELATINOUS_SLIME_MOD_1 (RimMandrake tier) | ? design brief — nothing here is built · 📜 names a retired era |
 | `RM_liquid_types_mod.md` | One Liquid System, Many Liquids — LIQUID_TYPES_MOD_1 (RimMandrake tier) | ? design brief — nothing here is built |
-| `RM_titanoslime_spec.md` | The Titanoslime — `RM_Titanoslime`, the Slime's own mouth | ? design spec — nothing here is built. item · 📜 names a retired era |
+| `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime page RM titanoslime spec; deleted 2026-11-28) | The Titanoslime — `RM_Titanoslime`, the Slime's own mouth | ? design spec — nothing here is built. item · 📜 names a retired era |
 | `agent_systems_assessment_2026-11-12.md` | Assessment of Relentless, Artisan and Whittle — 2026-11-12 | 📜 names a retired era |
 | `alpha_biomes_census_2026-11-01.md` | Alpha Biomes census: the rest of the names, decided (2026-11-01) | — |
 | `alpha_biomes_retirement_2026-10-16.md` | Alpha Biomes retirement plan, 2026-10-16 (FOUNDRY helper) | 📜 names a retired era |

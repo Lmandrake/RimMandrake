@@ -785,7 +785,7 @@
    "files": [
     "src/RimMandrake/TheRot/Patches/RotSpecies_NamesAndSizes.xml"
    ],
-   "note": "both variants tagged in RotSpecies_NamesAndSizes.xml; the health-share comp itself is the_rot.md Owed work; wave 15"
+   "note": "both variants tagged in RotSpecies_NamesAndSizes.xml; the health-share comp itself is design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) Owed work; wave 15"
   },
   {
    "key": "ledger:the_rot:heat-generating-gene",

@@ -8,7 +8,7 @@
 
 _Draft 2 accepted with one cut: **A23 battle premonition is STRUCK** (P2 wins). Knobs:
 K1 = unlimited visits (riders accumulate), K2 = riders permanent; K3 (animals) and K4
-(rarity tiers) remain open. Companion to `the_slime.md` §7._
+(rarity tiers) remain open. Companion to `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) §7._
 
 ## Curation principles
 

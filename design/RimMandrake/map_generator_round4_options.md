@@ -57,7 +57,7 @@ about rendering, the chooser has its own round owed.
 **The unit of choice becomes a shape class.** A landform id says what GL draws;
 a shape class says what the eye finds. Eight classes fit the deep desert's
 surviving vocabulary (Canyon, Sinkhole, Rift, LoneMountain, DesertPlateau,
-Crater, Caldera — after `deep_desert.md` §6 bans remove Cirque, SecludedValley,
+Crater, Caldera — after `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6 bans remove Cirque, SecludedValley,
 Gorge, Oasis and the coast group):
 
 | class | landform(s) | the eye should find | anchor positions | "only way through" legal? |
@@ -108,7 +108,7 @@ chooser: if these do not read as silhouettes, the problem is not choosing.
 
 | # | corpus | transposed premise | what it needs that the sheet/spec lacks |
 |---|---|---|---|
-| C1 | In Memory of Rain | a dead river braids in from the north and dies in the salt basin it once filled | `deep_desert.md` field 8 names no salt pan or dead river, so rule 2 gives DryLake weight 0; the sheet's §4 flood-bloom and §7 mineral salts imply both. An **amendment** (allowed under the freeze — adds detail, changes no ruling) |
+| C1 | In Memory of Rain | a dead river braids in from the north and dies in the salt basin it once filled | `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) field 8 names no salt pan or dead river, so rule 2 gives DryLake weight 0; the sheet's §4 flood-bloom and §7 mineral salts imply both. An **amendment** (allowed under the freeze — adds detail, changes no ruling) |
 | C2 | Deserted Trader | one rock stands in a wide gap, and the halt in its shade is empty | "no roads" (§8) — a halt, not a waystation on a road |
 | C3 | Lush River | every green thing on the map hugs one brine line down the canyon floor | hydrology as a LINE, not a stamp; the green line IS the visible idea |
 | C4 | Point Sea | a tongue of plateau pushes into the sand; the only shelter is the cove in its lee | a PENINSULA shape for DesertPlateau (rock into sand, where the corpus had land into water) |
@@ -128,7 +128,7 @@ chooser: if these do not read as silhouettes, the problem is not choosing.
 3. **Rule 10 scale.** Blood Gulch's gulch is ~0.4 of its map; the spec caps
    Canyon at 0.30. Raise the cap toward the corpus, or keep the corpus as an
    outlier?
-4. **`deep_desert.md` field 8 amendment** to name salt pans and dead
+4. **`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) field 8 amendment** to name salt pans and dead
    riverbeds, so DryLake can survive rule 2 on this sheet (C1, C6). Without it
    the deep desert has no basin premise at all.
 5. **New anchor position `breach` for DesertPlateau** (B4); rule 3's table

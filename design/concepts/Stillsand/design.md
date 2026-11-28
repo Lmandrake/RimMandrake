@@ -34,7 +34,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 ## What this place is
 
 > *"A corrugated ochre plain that goes on past every horizon, under a star that has not moved in the history of the
-> world."* (`dune_sea.md` §1)
+> world."* (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Dune Sea sheet; deleted 2026-11-28) §1)
 
 Every dune runs the same way. Every shadow is the same length and points the same way, so *"the whole landscape is a
 compass pointing at the star."* There is no night, no evening, no cool hour to wait for. It looks dead: *"the

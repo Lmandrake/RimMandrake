@@ -50,11 +50,11 @@ HILL_ATLAS = "src/RimMandrake/TerminalBiomes/Textures/World/RM_Hills/{}.png"
 P = {
  # the burning savanna: golden straw, black ash bands, ember line (the_pyrelands.md; 70s gold-brown)
  "Pyrelands":    ["#3b2f25", "#a8834a", "#d0ac6c", "#c2602a", "#6e5a40"],
- # silver-green fuzz, grey darkward, waxy gold sunward, near-black venomvine islands (arid_shrubland.md)
+ # silver-green fuzz, grey darkward, waxy gold sunward, near-black venomvine islands (design/concepts/LeaningScrub/rewrite_choices.md (old Leaning Scrub sheet; deleted 2026-11-28))
  "LeaningScrub": ["#3a3d30", "#8a916c", "#b6b28a", "#c4a24e", "#6f7462"],
- # wet black and slate; sulfur yellow, bruised blue crystal, red-purple films, no warm light (cauldron.md)
+ # wet black and slate; sulfur yellow, bruised blue crystal, red-purple films, no warm light (design/concepts/Cauldron/rewrite_choices.md (old Cauldron sheet; deleted 2026-11-28))
  "Cauldron":     ["#1f2122", "#45494a", "#696f6f", "#c4ac3e", "#4d5878"],
- # red water and fog, pink-and-blue aberrations, grey-white husks (the_contagion.md)
+ # red water and fog, pink-and-blue aberrations, grey-white husks (design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28))
  "Contagion":    ["#4a1d22", "#954848", "#c79c98", "#d6cec4", "#6878a6"],
  # the Dune Sea: warm sand (context only)
  "Stillsand":    ["#8a6c46", "#c2a06c", "#dcc394", "#a27c4c", "#b49464"],

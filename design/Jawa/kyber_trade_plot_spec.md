@@ -1,7 +1,7 @@
 # The kyber trade — heat, Hutts, the alleged Jedi, and the smuggle
 
 **Item:** `KYBER_TRADE_PLOT_1`. **Source of intent:** owner, 2026-09-06, captured in
-`design/Jawa/worldbuilding/biomes/the_lantern_deeps.md` §8 ("The kyber trade").
+`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §8 ("The kyber trade").
 
 ## 🔴 The law (owner, verbatim in intent)
 

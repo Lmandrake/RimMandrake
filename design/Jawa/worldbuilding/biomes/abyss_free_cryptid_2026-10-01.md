@@ -1,8 +1,8 @@
 # The Abyss's free-tier cryptid: the Nhaleth (2026-10-01)
 
 Item: `ABYSS_FREE_CRYPTID_1` (FOUNDRY). Sitting: `BLACKCRAGS_BEDAZZLE_SITTING_1`. Sheet:
-`design/Jawa/worldbuilding/biomes/abyss.md` §6 ban 7 and §8. Review:
-`design/Jawa/worldbuilding/biomes/blackcrags_bedazzle_review_2026-09-30.md` §2, "The word
+`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §6 ban 7 and §8. Review:
+`design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §2, "The word
 'Forsaken' survives elsewhere", and §6 card item 1.
 
 ## 1. Ruling
@@ -161,7 +161,7 @@ the **cryptid** into it.
   race "the Forsakens (true as the first stage…)".
 - `src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_RustCathedral.xml` line ~45, in a comment:
   *"canon-sitting naming propagation (Forsakens=Rakatans=Ancients)"*.
-- `design/Jawa/worldbuilding/biomes/blackcrags_bedazzle_review_2026-09-30.md` §2: the review
+- `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §2: the review
   frames the cryptid against the Rakata exonym. That framing is fine as a description of a
   naming collision, but it is not a lore tie.
 - The task brief for this doc also said the Star Wars rumour was that they are "the ancient

@@ -1,8 +1,8 @@
 # The Miasma flora roster — 19 invented plants, 2026-09-23
 
 _MACBENCH, authored against the owner's rulings of 2026-09-23 (this sitting) and the
-frozen sheet (`the_miasma.md`). Copies the format of
-`fever_wood_flora_roster_2026-09-23.md` and `greentide_tree_roster_2026-09-22.md` — the
+frozen sheet (`design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28)). Copies the format of
+`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood flora roster; deleted 2026-11-28) and `greentide_tree_roster_2026-09-22.md` — the
 two sibling wetlands, both authored in the preceding two days._
 
 ---

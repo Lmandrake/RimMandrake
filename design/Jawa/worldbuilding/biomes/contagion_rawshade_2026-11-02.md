@@ -42,7 +42,7 @@ review, `Rawshade` had 0 hits in `src/`, `design/` and `infrastructure/state/ite
 ## Behaviour
 
 **Role in the biome: the false shelter on open ground.** The Danglemaw makes the tree canopy dangerous to
-shelter under (`contagion_grotesque_cast_2026-09-27.md` §3). The Rawshade does the same for open ground,
+shelter under (`design/concepts/Contagion/rewrite_choices.md` (old Contagion cast bible; deleted 2026-11-28) §3). The Rawshade does the same for open ground,
 where there are no trees.
 
 1. **Between Burns.** It is a slow, solitary carnivore. It mostly stands still on its stilts, and its
@@ -106,7 +106,7 @@ Heat 0.70 · tools: *skirt clamp* (Blunt 14), *underside maw* (Bite 16) · lifeE
   and the moving/standing gate.
 - Proof: a `burn_forced` row showing that a UV-shy native dives under a Rawshade and is counted as
   `sheltered`.
-- Sheet amendment to `the_contagion.md` admitting it, like the five enrichment species.
+- Sheet amendment to `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) admitting it, like the five enrichment species.
 
 ## Judge verdict
 

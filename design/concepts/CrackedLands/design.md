@@ -36,7 +36,7 @@ sea. Water comes to it, rarely, and leaves.
 > *"Most days it is a quiet canyon, and one day it is a river that kills. Listen for the chimes and farm the mud it
 > leaves."* (owner, by card, 2026-10-20)
 
-> *"A thin line of green in the shade, beside the razor's edge of the open sun."* (`the_cracked_lands.md` §9)
+> *"A thin line of green in the shade, beside the razor's edge of the open sun."* (`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) §9)
 
 Canyon country below the only dayside mountains that rain: mesas, hoodoos, slot canyons, clay pans split into
 polygons. *"Most of the time it is dry, cracked, shadowed and still."* Then the water comes down: *"violent downward

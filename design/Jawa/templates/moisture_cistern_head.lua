@@ -1,6 +1,6 @@
 -- moisture_cistern_head.lua - "The Cistern Head" (MOISTURE_FARM_TEMPLATES_1,
 -- RimUtinni tier, ZBiome_Badlands): the found-and-held flood water
--- (the_cracked_lands.md section 7 - "the planet's most defensible water").
+-- (design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) section 7 - "the planet's most defensible water").
 -- One small, thick-walled stone room over the well, a sign at the door, and
 -- shelving for the crack-wax the Farmers line a cistern with. Deliberately
 -- the smallest, most defended footprint of the family - no vaporators here,

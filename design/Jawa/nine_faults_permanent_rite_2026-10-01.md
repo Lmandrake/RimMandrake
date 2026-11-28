@@ -194,7 +194,7 @@ Owner, 2026-10-01, typed: *"This is the first rite with a permanent decision and
 That's pretty cool. Like a game changing decision. We should explore this further."* He picked
 the rite for the Lantern Deeps.
 
-The pitch as it stands is `design/Jawa/worldbuilding/biomes/lanterndeeps_bedazzle_review_2026-10-01.md`
+The pitch as it stands is `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28)
 §6 R2. Worshippers surround one healthy, powered machine of real value and miswire it, nine
 faults in sequence, into a controlled breakdown in front of everyone. Poor: the machine burns.
 Fair: Zizzik's meter vents a step. Good: two steps, and the broken vessel stays standing as a

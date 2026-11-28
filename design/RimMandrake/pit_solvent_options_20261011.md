@@ -14,8 +14,8 @@ Read from `src/` before anything was proposed:
   defNames**, so any new pit recipe has to be added to that list or the toggle will not cover
   it. The glurro salve (spec 2) has been cut (`c46bfc123`).
 - **What is still missing is spec 3**: an input that is "the Rot's finest". No def in `src/`
-  is called that. The sheets give two leads. `the_slime.md` §7 says the pit renders down
-  "the indigestible, the toxic, the dangerous". `the_rot.md` §7b lists **ambrosyx shroom**
+  is called that. The sheets give two leads. `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) §7 says the pit renders down
+  "the indigestible, the toxic, the dangerous". `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §7b lists **ambrosyx shroom**
   as "an ambrosia analog — a gourmet-line candidate".
 - **The Rot's ingestibles** (parsed from `src/RimMandrake/TheRot/Defs`, 31 ThingDefs with an
   `<ingestible>`). Three can stand as "dangerous or indigestible":
@@ -61,7 +61,7 @@ recipe does. Three separate questions sit inside it:
 
 **Validity floor (fixed before any option was scored):** every input and output is an existing
 defName in `src/` or vanilla, or a new def is named as a cost. No option may break a Rot hard
-ban (`the_rot.md` §6). Every DLC is assumed present.
+ban (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §6). Every DLC is assumed present.
 
 ## 3. Options
 

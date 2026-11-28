@@ -6,8 +6,8 @@
 
 ## 0. Rulings this commission carries (turn 4, 2026-09-30)
 
-**Authorities:** `stillsand_turn3_development_2026-09-30.md` (the turn-3 development, `7136bb115`),
-`stillsand_bedazzle_review_2026-09-29.md` (movements 1–2), and the ledger notes on
+**Authorities:** `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28) (the turn-3 development, `7136bb115`),
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand bedazzle review; deleted 2026-11-28) (movements 1–2), and the ledger notes on
 `STILLSAND_BEDAZZLE_SITTING_1`. Where the rulings and the turn-3 doc differ, **the rulings win**.
 Card selections are recorded as *decision taken by question card*; only typed words are quoted.
 
@@ -48,7 +48,7 @@ Each carries a Mod Settings toggle per feature and the readable-sign rule.
 - 🔴 **Palette diversity is law.** Owner, verbatim, carried in every `style_notes`: *"Your color
   palette is too uniform per biome. Needs more variety."* Each subject has its own anchor (§6), no
   two the same.
-- **The admission test** (`stillsand_bedazzle_2026-09-27.md` §1): everything admitted is buried,
+- **The admission test** (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand bedazzle of 2026-09-27; deleted 2026-11-28) §1): everything admitted is buried,
   dormant, giant, or a line. The new creatures are a buried-until-it-arrives giant (muurrok) and
   owed faces for creatures already built.
 - **Hard bans** (dune_sea §6, deep_desert): no rain and nothing rain-slicked (the thunderstorm is

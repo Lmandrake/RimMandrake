@@ -1,5 +1,5 @@
 # Wasteland enrichment plan — part of BIOME_ENRICHMENT_DESERT_WASTELAND_1
-# Sheet: design/Jawa/worldbuilding/biomes/wastes.md (FROZEN, BIOME_FREEZE_FABLE_REVIEW_1)
+# Sheet: design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) (FROZEN, BIOME_FREEZE_FABLE_REVIEW_1)
 # Before: 1126 tiles, 709 zero-mutator (63%). Target: ~35% zero (394), so 315 tiles touched, 441 rows.
 # No anomaly entities, no bioweapon-class lifeforms, wildlife never the headline threat, no unmarked
 # wildlife (hard bans Sec.6) — every pick below is ground/air/water hazard or salvage, not a creature def.

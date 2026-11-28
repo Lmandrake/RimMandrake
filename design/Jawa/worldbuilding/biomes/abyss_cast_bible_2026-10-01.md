@@ -7,7 +7,7 @@
 
 ## 0. Rulings this ticket-out carries
 
-**Authorities:** `blackcrags_bedazzle_review_2026-09-30.md` §§7–14 (the ruling tables are the truth;
+**Authorities:** `design/concepts/Abyss/rewrite_choices.md` (old Abyss bedazzle review; deleted 2026-11-28) §§7–14 (the ruling tables are the truth;
 §§1–6 predate the rename, so `ForsakenCrags` there is `Abyss` now), every `ABYSS_*` item,
 `SALVATION_RITES_UNIFICATION_1` (`design/Jawa/salvation_rites_2026-10-01.md`), and `abyss_free_cryptid_2026-10-01.md`. Card selections are
 *decision taken by question card*; only typed words are quoted.

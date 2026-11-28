@@ -14,7 +14,7 @@ from the owner amend THESE files, then regenerate.
   "defNames": ["Desert"],
   "tiles": 3932,
   "authored": "2026-09-09",
-  "law_sources": ["desert.md", "_assignment_prep.md §2", "_freeze_rulings_2026-09-07.md R22"],
+  "law_sources": ["`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28)", "_assignment_prep.md §2", "_freeze_rulings_2026-09-07.md R22"],
   "fauna": [
     {"def": "Bantha", "commonality": 0.8, "action": "keep|import|adjust-keep",
      "band": "huge-herd", "law": "herds wanted — a herd is a mobile shade structure",

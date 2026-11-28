@@ -201,7 +201,7 @@ FAMILIES = {
                         # rare", owner's own words). Family A because AB_CrystalHorn is already
                         # owned by RUT_Umbra/RM_Cauldron here — a shared plant can't split
                         # families. 🔴 If either toxic-grass def turns out to carry an ordinary
-                        # water metabolism, that is a live conflict with the_blue_desert.md §6
+                        # water metabolism, that is a live conflict with design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §6
                         # ban 1 ("no water-based plants") — not re-litigated by this pass, which
                         # only executes the owner's already-graded, already-applied move; flag it
                         # if BENCH/owner revisits this roster.
@@ -213,7 +213,7 @@ FAMILIES = {
                             # Plant_Bloddle rewired to our own RSW_Plant_Bloddle at
                             # `fda35ff14`; RM_LightPipeNub and RM_Ollim (RSW_ twins retired 2026-10-05) are this biome's
                             # named signature flora (EXTREME_DESERT_SIGNATURE_FLORA_1,
-                            # dune_sea.md SS4 / deep_desert.md SS4b), deliberately sparse.
+                            # design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) SS4 / design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) SS4b), deliberately sparse.
                             # AB_GiantStikehr removed 2026-09-20 on the owner's eye ("The
                             # giant mushroom seems misplaced") — it is a Abyss
                             # organism by Alpha Biomes' own description and is carried there.
@@ -382,7 +382,7 @@ FAMILIES = {
 # set still answers for a world that carries them.
 # 🔴 RUT_BlueDesert moved OUT of this set 2026-09-20 (SHEET_ORPHAN_CONSUMPTION_1) — the
 # roster now carries 3 flora rows from the owner-graded flora move sheet. This is in
-# tension with the_blue_desert.md §6 ban 1 ("no water-based plants or animals"); not
+# tension with design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §6 ban 1 ("no water-based plants or animals"); not
 # re-litigated here (see the RUT_BlueDesert family-A entry above), flagging for whoever
 # next reads that sheet's hard bans.
 PLANTLESS = {'RUT_SleepingIce', 'RM_SleepingIce', 'RUT_RustCathedral',

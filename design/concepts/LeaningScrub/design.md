@@ -43,7 +43,7 @@ fuzzviper's ambushes, the ribbonwhip's canopy routes, pillowmoss wetting ground 
 > (owner, picked by card, `biome_experiences_2026-10-20.md`)
 
 > *"Knee-high silver-green fuzz at eerily even spacing, running unbroken to every horizon, all of it leaning the
-> same way, all of it moving — because the wind never, ever stops."* (`arid_shrubland.md` §1)
+> same way, all of it moving — because the wind never, ever stops."* (`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §1)
 
 No rain falls. The only water is fog carried on the ground-wind from the stormwall, thinning with every metre
 toward the sun. *"It is mild here — the first ground on the dayside that is not trying to kill you — and that is

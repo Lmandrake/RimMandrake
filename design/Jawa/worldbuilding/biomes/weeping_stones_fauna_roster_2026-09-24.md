@@ -26,7 +26,7 @@ _Drafted by a Fable design subagent, 2026-09-24, against the frozen sheet, for
 
 Subject: the `RM_WeepingStones` biome mod (RM_ tier per Q12–Q15; live def today is
 `RUT_WeepingStones`). Companion doc: `weeping_stones_flora_roster_2026-09-24.md`.
-Frozen sheet: `weeping_stones.md` — §4–§6 and §10 are the grading standard; its
+Frozen sheet: `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) — §4–§6 and §10 are the grading standard; its
 rulings bind and this roster adds detail, never changes one. The ruled roster
 JSON (`rosters/weeping_stones.json`, 2026-09-09) is INPUT: its ten kept/imported
 rows, its 24 evictions, and the **RULED dewback move from LavaField (owner,

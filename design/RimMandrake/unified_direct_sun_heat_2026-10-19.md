@@ -34,7 +34,7 @@ By card, 2026-09-30: *the cover that counts follows the sun angle.*
 
 **Where the three heat kinds came from.** The list "overhead / lowSun / ambient", and *"overhead
 sun here [the Long Shade], so parasols and tents work"*, are **our paraphrase** after a `⇒` in
-`design/Jawa/worldbuilding/biomes/longshade_shade_ideation_2026-09-29.md` §"Rulings — volley turn
+`design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28) §"Rulings — volley turn
 4". They are not his words, and CLAUDE.md §"One kind of heat" repeats them as if they were. He
 never typed "heat kind". He typed *one* kind of heat, plus a description of which shade helps
 where.
@@ -55,8 +55,8 @@ Elevation is the sun's height above the horizon, 90 − (arc to the substellar p
 
 | Biome (def) | Sheet: sun / temperature | `heatKind` | Sun heat °C | Scales with sun angle? | Kind switch | Sun height cap | Pinned sky | Def file |
 |---|---|---|---|---|---|---|---|---|
-| Long Shade `RM_LongShade` | **14.4°** median / 25.5 °C (`desert.md`) | **overhead** | **30 flat** | no | none | pinned 2–30° | yes | `src/RimMandrake/LongShade/Defs/BiomeDefs/RM_LongShade.xml` |
-| Stillsand `RM_Stillsand` | 47.4° / 48.3 °C (`desert.md`) | lowSun base | **55 × sin, floor 35** (owner card) | yes | 55° | 85° | yes | `src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml` |
+| Long Shade `RM_LongShade` | **14.4°** median / 25.5 °C (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28)) | **overhead** | **30 flat** | no | none | pinned 2–30° | yes | `src/RimMandrake/LongShade/Defs/BiomeDefs/RM_LongShade.xml` |
+| Stillsand `RM_Stillsand` | 47.4° / 48.3 °C (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28)) | lowSun base | **55 × sin, floor 35** (owner card) | yes | 55° | 85° | yes | `src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml` |
 | Cracked Lands `RM_FloodedCanyon` | **21°** median (arc 17→116) / 9·27·45 °C | **lowSun** | 25 flat | no | none | default 60° | no | `src/RimMandrake/CrackedLands/Defs/BiomeDefs/RM_CrackedLands_Biome.xml` |
 | Weeping Stones `RM_WeepingStones` | 31° median / 20.5·35.3·57 °C | lowSun base | 14 × sin, floor 7 | yes | 55° | 85° | no | `src/RimMandrake/WeepingStones/Defs/BiomeDefs/RM_WeepingStones_Biome.xml` |
 | Contagion `RM_Contagion` | arc median 59, so sun **~31°** / 25·32·45 °C | **overhead** (set today) | 10 flat | no | none | default 60° | no | `src/RimMandrake/Contagion/Defs/BiomeDefs/RM_Contagion.xml` (+ Bloom weather `sunExposureFactor 0.2`) |
@@ -199,7 +199,7 @@ against tile median + offset. The vanilla field is still to be looked up in RimS
 | Change | Ruling it touches | Effect |
 |---|---|---|
 | Per-biome `heatKind` goes; shade is geometry | CLAUDE.md's old "every extreme-heat biome declares a heat KIND" (our paraphrase) | Corrected 2026-10-19: CLAUDE.md §"One Direct Sun" |
-| The Long Shade keeps parasols, and its long low-sun shadows count too | Our gloss *"overhead sun here, so parasols and tents work"* | The gloss is deleted from `longshade_shade_ideation_2026-09-29.md`; parasols work at every angle |
+| The Long Shade keeps parasols, and its long low-sun shadows count too | Our gloss *"overhead sun here, so parasols and tents work"* | The gloss is deleted from `design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28); parasols work at every angle |
 | One zenith value of 55; the Stillsand's far-ring floor of 35 goes | Card 2026-09-30: *"+55 °C at the substellar point … about 35 °C in the far ring"* | The low edge falls to 55 × sin E |
 | The sun shield is removed | `SHADE_GEAR_FAMILY_1` (closed), whose card listed *"simple shields you can stand behind"* | His 2026-10-19 words replace it: *"Keep only Parasols and Tents"* |
 | Ambient heat becomes air temperature | Card 2026-10-08, the Greentide at 12 °C | Kept at 12 °C, now as hotter air |
@@ -380,8 +380,8 @@ history of a day and direct nothing now, so they were left as written.
 | `SHADECRAFT_LESSONS_DESIGN_1` | three pieces; the shield is the low-sun piece | **edited**: two pieces; question 2 restated |
 | `LONGSHADE_BEDAZZLE_MECHANICS_1` (Long Carry), `DECOY_SHADE_TARP_1`, `PIT_SUPERDEEP_COLLAPSE_1`, `SOLAR_MIRRORS_BUILD_1`, `STILLSAND_SUN_LANCE_1`, `STILLSAND_SOLAR_STILL_1`, `PYRELANDS_*`, `SCRUB_SETTINGS_WIRE_MASTER_CANNOT_GREY` | do not depend on a heat kind | none. Long Carry gives the dead a parasol, which stays. |
 | `FEVERWOOD_CROWN_SOUND_HEAT_1`, `PYRELANDS_HEAT_KIND_BUILD_1`, `WEBWORK_HEAT_SHADE_BUILD_1`, `WEEPINGSTONES_HEAT_WINDHOUR_TEXT_1`, `STILLSAND_SUN_FROM_LATITUDE_1`, `SHADE_GEAR_FAMILY_1`, `SHADEGRID_BRIDGE_READER_1` | closed; built the per-biome kinds | none (closed). Their code is undone by the model item. |
-| `design/Jawa/worldbuilding/biomes/longshade_shade_ideation_2026-09-29.md` | the `⇒` paraphrase of three kinds | **deleted and replaced** with the ruling |
-| `design/Jawa/worldbuilding/biomes/kits/greentide_kit_spec.md` | ambient kind and its engine route | **edited**: air heat |
+| `design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28) | the `⇒` paraphrase of three kinds | **deleted and replaced** with the ruling |
+| `design/concepts/Greentide/rewrite_choices.md` (old Greentide kit spec; deleted 2026-11-28) | ambient kind and its engine route | **edited**: air heat |
 | `design/RimMandrake/northstar_trials/Pyrelands_trial_plan.md` | "overhead-sun biome", heat kind recorded | **edited**: sun elevation |
 | `design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md` (line ~99) | mirrors inert under ambient | **edited** |
 | same file, lines ~17–23 | inventory of today's code (`ExposureAt` by heat kind) | true of today's code; left |
@@ -389,7 +389,7 @@ history of a day and direct nothing now, so they were left as written.
 | `design/validation_walks/RimMandrake/EnvironmentalHazards.md`, `LongShade.md` | owned by `SOLAR_HEAT_EXPOSURE_1` | **repointed** to `DIRECT_SUN_LIVE_VERIFY_ANGLE_NOT_BIOME` |
 | `design/validation_walks/RimMandrake/Stillsand.md` | carries the sun-heat extension | true today; the model item decides it |
 | `design/RimMandrake/four_biomes_readiness_2026-10-19.md` | heat-kind row; Contagion FAIL | **edited**: no kind owed |
-| `stillsand_bedazzle_review_2026-09-29.md`, `stillsand_turn3_development_2026-09-30.md`, `stillsand_bedazzle_cast_2026-09-30.md`, `longshade_bedazzle_cast_2026-09-29.md`, `pyrelands_bedazzle_review_2026-10-01.md`, `webwork_bedazzle_review_2026-10-02.md`, `rustcathedral_bedazzle_review_2026-10-02.md`, `weepingstones_bedazzle_review_2026-10-02.md`, `feverwood_bedazzle_review_2026-10-02.md`, `greentide_bedazzle_review_2026-10-02.md`, `miasma_bedazzle_review_2026-10-02.md`, `gelatinousslime_bedazzle_review_2026-10-02.md`, `sump_bedazzle_review_2026-10-01.md`, `the_scald_floor_sitting_agenda_2026-10-02.md` | per-biome kind findings and recommendations | record |
+| `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand bedazzle review; deleted 2026-11-28), `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28), `stillsand_bedazzle_cast_2026-09-30.md`, `longshade_bedazzle_cast_2026-09-29.md`, `pyrelands_bedazzle_review_2026-10-01.md`, `design/concepts/Webwork/rewrite_choices.md` (old Webwork bedazzle review; deleted 2026-11-28), `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28), `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28), `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood bedazzle review; deleted 2026-11-28), `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28), `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28), `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime bedazzle review; deleted 2026-11-28), `design/concepts/TheSump/rewrite_choices.md` (old Sump bedazzle review; deleted 2026-11-28; §6 and §9 kept verbatim in design/concepts/TheSump/old_text_carried_2026-11-28.md), `the_scald_floor_sitting_agenda_2026-10-02.md` | per-biome kind findings and recommendations | record |
 | `design/RimMandrake/gpt_reviews/{DESIGN_PASS_2026-10-08,CreatureBehaviors,FeverWood,VERDICTS}.md`, `design/RimMandrake/mod_audit/records/batch_15.md` | heat-kind references | record |
-| `cauldron.md`, `the_webwork.md`, `webwork_kit_spec.md`, `folk_gesture_mechanics.md`, `assailant_weapon_remnants.md`, `ship_shields_deep_design.md`, `flowworks_pits_unified_model_2026-10-02.md`, `pit_superdeep_collapse_spec.md`, `pit_exposure_to_the_elements_2026-10-11.md`, `mod_validation_runner_spec.md` | "direct sunlight" as prose, or vanilla heat | none: no kind is stated |
+| `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28), `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28), `design/concepts/Webwork/rewrite_choices.md` (old Webwork kit spec; deleted 2026-11-28), `folk_gesture_mechanics.md`, `assailant_weapon_remnants.md`, `ship_shields_deep_design.md`, `flowworks_pits_unified_model_2026-10-02.md`, `pit_superdeep_collapse_spec.md`, `pit_exposure_to_the_elements_2026-10-11.md`, `mod_validation_runner_spec.md` | "direct sunlight" as prose, or vanilla heat | none: no kind is stated |
 | `src/**` (C#, XML, selftests) | the built kinds | **not touched** (mod code is out of scope here); listed in §4 for the model item |

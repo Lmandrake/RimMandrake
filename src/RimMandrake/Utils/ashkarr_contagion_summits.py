@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Widen the Contagion (AB_OcularForest) onto every rain-receiving non-green
-high on the dayside, per the_contagion.md's Owed-section ruling (owner,
+high on the dayside, per design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28)'s Owed-section ruling (owner,
 2026-09-06, Badlands sitting) and CONTAGION_BIOME_PLACEMENT_1.
 
 ⛔ NOT a generator. One deterministic pass over the fixed tile list already

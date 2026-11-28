@@ -15,7 +15,7 @@ virr in `src/RimMandrake/BlueDesert/Defs/ThingDefs_Plants/RM_BlueDesertFlora.xml
   the palefloss plant block (`completelyIgnoreFertility`, −90…−1 °C band, `growMinGlow 0`,
   `dieIfNoSunlight false`), `Flammability 0.05`, the ButaneGut outcome doer, MaxHP ≤ 40 so a
   blast chains.
-- **Hard bans** (`the_blue_desert.md` §6): no water metabolism; **never sowable** (no
+- **Hard bans** (`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §6): no water metabolism; **never sowable** (no
   `sowTags`); **no warm-safe hydrocarbon produce** — any new yield item carries the cold-wax
   comps (`CompTemperatureRuinable` + `RM_CompRuinedDetonator` + `CompExplosive`). The one
   exception below (Kethevar) yields pure carbon, which is not a hydrocarbon.

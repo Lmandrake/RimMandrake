@@ -1,5 +1,5 @@
 -- moisture_farm_ruined.lua - "The Ruined Farm" (MOISTURE_FARM_TEMPLATES_1,
--- RimUtinni tier, ZBiome_Badlands): the_cracked_lands.md section 8/11's
+-- RimUtinni tier, ZBiome_Badlands): design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) section 8/11's
 -- flood-marked ruin - "the farm that was built one meter too low." Builds a
 -- small homestead + vaporator cluster like moisture_homestead.lua, then runs
 -- ctx:ruin() to breach the walls, drop the roof near the breach, ash the

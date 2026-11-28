@@ -41,7 +41,7 @@ Ash'karr"*, *"zero water and river tiles"*). It is not a sea and the ship lands 
 > *"Kind, generous and slowly eating you. It feeds you, heals you and reads you, and the price is who you are."*
 > (owner, by card, 2026-10-20)
 
-> *"A body the size of a country, reading everything that touches it."* (`the_slime.md` §9)
+> *"A body the size of a country, reading everything that touches it."* (`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) §9)
 
 *"It was a weapon once. It ate everything it was sent against, and what it ate unmade it — now it is a living
 registry and database, forever seeking to ingest, analyze, recombine, store, and multiply, still faithfully serving

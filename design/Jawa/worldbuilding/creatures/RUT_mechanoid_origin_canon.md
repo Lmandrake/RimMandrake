@@ -4,7 +4,7 @@
 # Mechanoid origin canon — the mindstone, the crystal-mind race, and the Cathedral's true children
 
 _Draft under `MECHANOID_ORIGIN_CANON_1`. The owner's charge (2026-09-06,
-`biomes/the_lantern_deeps.md` §8, verbatim in intent): a special droid mind made
+`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §8, verbatim in intent): a special droid mind made
 from the mindstone *"is not really a droid any more — a new race,"* and that
 **"explains what the mechanoids and the Rust Cathedral are: a very different
 form of AI, not so artificial after all, and the Deeps' crystal minds are their
@@ -33,7 +33,7 @@ form of AI, not so artificial after all, and the Deeps' crystal minds are their
   "Mindstone race = a Droidworks chassis with a special head (rides B3)"** —
   B3 already names **`RSW_DW_Head_Mindstone`**. §0 ruling 2: **no rogue droid
   faction, ever** — droids ride other factions' loadouts.
-- **Kyber is crafting material only** (`the_lantern_deeps.md` §6.4,
+- **Kyber is crafting material only** (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §6.4,
   `FORCE_POWERS_ARE_V2_1`): *"the mindstone's droid race is likewise no Force
   route."*
 - **The Oracle's two laws, unchanged** (`RimMandrake/llm_ingame_wiring_spec.md`
@@ -47,7 +47,7 @@ form of AI, not so artificial after all, and the Deeps' crystal minds are their
   scatter"* and the wild cousins as *"narrative (dialogue, quests), never an
   ambient-spawn axis."* The Empire is reskinned vanilla `Empire` (faction
   consequences in §4 price against it). **No worldgen, in any form.**
-- **"Forgotten Sentries" CONFIRMED to exist**: `the_lantern_deeps.md:184` and
+- **"Forgotten Sentries" CONFIRMED to exist**: `design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28):184` and
   `:223`, and `mechanoid_biome_presence_draft.md:96` — but it collides with the
   Cathedral sheet's frozen naming settlement (**Forgotten Sentinels**) and
   `03_deep_history.md`'s **Forsaken Sentinels**. Card N3.
@@ -73,7 +73,7 @@ text gets the mystery, never the mechanism (Cathedral §6.1 stands).
 ## 2. The mindstone as a findable
 
 - **What it IS in-world**: the third and rarest crystal of the Deeps
-  (`the_lantern_deeps.md` §3/§7 — lanternstone glows, kyber is quiet, *"the
+  (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §3/§7 — lanternstone glows, kyber is quiet, *"the
   mindstone is aware"*): a naturally sentient crystal, a wild mind that never
   grew a colony. Holding one is holding a person who has never had a body.
 - **Where it surfaces**: ONLY inside Lantern Deeps cave maps — mined from rare

@@ -137,10 +137,10 @@ Unburdening, the Named Grief, the Dedication.
 | The Return (pour water toward the star) | Sun-Debt (Deep Desert Tribes), the sun | settlement | Stillsand | BUILT (XML) | `src/RimUtinni/UtinniPatches/Defs/PreceptDefs/RUT_TheReturn.xml` |
 | The deep tribes' fire rite | deep tribes | feeding | Pyrelands | BUILT (C#) | `src/RimUtinni/PyrelandsMechanics/Source/LordJob_RUT_FireRite.cs` |
 | Revering the Holy Flame | Sh'kaar (any Ritualist ideo) | warding | carved-stone flame | BUILT (precept) | `src/RimUtinni/UtinniPatches/Defs/PreceptDefs/RUT_HolyFlamePrecepts.xml` |
-| The Rite of Tipping | unassigned | unknown | Wasteland | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `design/Jawa/worldbuilding/biomes/warscar_bedazzle_review_2026-09-30.md` |
+| The Rite of Tipping | unassigned | unknown | Wasteland | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) |
 | The Watch (stand a night facing outward) | — | — | Warscar | RULED OUT (turn 3) | `design/Jawa/worldbuilding/biomes/warscar_turn3_development_2026-09-30.md` |
 | The pilgrim camps (lore rungs, not a rite) | Rust Cathedral, "a god's deathbed" | — | Warscar | SPECCED (lore ladder caller) | same, §2.10 |
-| The pool rites | Mob'Unloo (resolved as the Refused Toll, B15) | feeding | Weeping Stones | RULED as B15 (owner, 2026-10-02, typed) | `design/Jawa/worldbuilding/biomes/weeping_stones.md` §4; `weepingstones_bedazzle_review_2026-10-02.md` §6 R2, §8 |
+| The pool rites | Mob'Unloo (resolved as the Refused Toll, B15) | feeding | Weeping Stones | RULED as B15 (owner, 2026-10-02, typed) | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §4; `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 | The rite of offering and forgetting | Deep Desert Tribes | settlement | sarlacc habitat | DRAFT | `design/Jawa/worldbuilding/sarlacc_native_habitat_draft.md` §3.1 |
 
 ### B7. Found rites of the other ten biomes (accepted 2026-10-02)
@@ -172,14 +172,14 @@ condition, inscription site, outcomes and draft inscription. Every row accepted 
 | The Unspilled March | Oomo | feeding | a mirage on the horizon | Stillsand, sealed jars on a glasscrust line | ruled-kept | `biome_rites_pass_2026-10-01.md` §9.2 |
 | The Deserter's Welcome | Ohm | feeding | a hospice waking (day 7+) | Warscar, a campaign-tier old-tongue chassis plate | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §10.1 |
 | The Vindication Walk | Ta'Baa | consolation | a Settling; ends when wind lifts the prints | Warscar, chalk inside a firing slit | ruled-kept (owner 2026-10-02, typed: "Accept all rites for now.") | `biome_rites_pass_2026-10-01.md` §10.2 |
-| The Cold Ledger | Mob'Unloo | consolation | a frozen dead man's debt, a ledger tablet calved from the ice | Nightside Ice, a calved body carrying a tablet | ruled-kept (owner, 2026-10-01, question card) | `design/Jawa/worldbuilding/biomes/nightsideice_bedazzle_review_2026-10-01.md` §6 R1 |
+| The Cold Ledger | Mob'Unloo | consolation | a frozen dead man's debt, a ledger tablet calved from the ice | Nightside Ice, a calved body carrying a tablet | ruled-kept (owner, 2026-10-01, question card) | `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice bedazzle review; deleted 2026-11-28) §6 R1 |
 
 ### B8. Found rites of the Lantern Deeps (RULED)
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
 | Zizzik's Nine Faults | Zizzik (Rekko pays) | feeding, the bank (a favour transfer) | a newly found machine, never run, still on its map | Lantern Deeps, a dead droid with nine wires crossed | RULED (owner, 2026-10-01) | `design/Jawa/nine_faults_permanent_rite_2026-10-01.md` |
-| The Answering | Ohm | settlement | a mindstone or Shard-mind in line of sight and a colony droid present; lit is fine | Lantern Deeps, a Working Dead chassis that scratches the cousins' terms into the gallery wall | RULED (owner, 2026-10-01, question card) | `design/Jawa/worldbuilding/biomes/lanterndeeps_bedazzle_review_2026-10-01.md` §6 R1 |
+| The Answering | Ohm | settlement | a mindstone or Shard-mind in line of sight and a colony droid present; lit is fine | Lantern Deeps, a Working Dead chassis that scratches the cousins' terms into the gallery wall | RULED (owner, 2026-10-01, question card) | `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps bedazzle review; deleted 2026-11-28) §6 R1 |
 
 ### B9. Found rites of the Pyrelands (RULED)
 
@@ -191,7 +191,7 @@ condition, inscription site, outcomes and draft inscription. Every row accepted 
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Felled Noon | Sh'kaar | feeding | the tallest living tree felled by hand at the hour of highest sun; participants stand bare-headed in the hole it leaves; on the Webwork the owners gather at the shade line and wait | Webwork, a great kollavane stump carved with a sun-mark, ringed by bleached ollathrix legs | RULED (owner, 2026-10-02, question card); build `WEBWORK_FELLED_NOON_RITE_1` | `design/Jawa/worldbuilding/biomes/webwork_bedazzle_review_2026-10-02.md` §6 R1 |
+| The Felled Noon | Sh'kaar | feeding | the tallest living tree felled by hand at the hour of highest sun; participants stand bare-headed in the hole it leaves; on the Webwork the owners gather at the shade line and wait | Webwork, a great kollavane stump carved with a sun-mark, ringed by bleached ollathrix legs | RULED (owner, 2026-10-02, question card); build `WEBWORK_FELLED_NOON_RITE_1` | `design/concepts/Webwork/rewrite_choices.md` (old Webwork bedazzle review; deleted 2026-11-28) §6 R1 |
 
 ### B11. Found rites ruled at the Greentide sitting (RULED)
 
@@ -202,8 +202,8 @@ yet. Likely one with open sight lines."* The Open Boast's home, decision taken b
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Ceded Room | Ozzik | venting | a finished room built outside the ship, above an impressiveness floor, ceded with everything in it: doors held open, cooling off, wild seed sown; nothing reclaimed for a season; works better the better the room | Greentide, a grown-through mud dome with a lintel scratched *we were proud of this* | RULED (owner, 2026-10-02, typed); build `GREENTIDE_CEDED_ROOM_RITE_1` | `design/Jawa/worldbuilding/biomes/greentide_bedazzle_review_2026-10-02.md` §6 R1 |
-| The Open Boast | Ozzik | feeding | each participant declares an ambition and the congregation answers with the colony's name; days later a warned hostile challenge may arrive; once per colony | Warscar, a broken reviewing rostrum on a slag terrace with long sight lines, its rail gouged with names | RULED (owner, 2026-10-02, typed; home by question card); build `WARSCAR_OPEN_BOAST_RITE_1` | `design/Jawa/worldbuilding/biomes/greentide_bedazzle_review_2026-10-02.md` §5 idea 4 |
+| The Ceded Room | Ozzik | venting | a finished room built outside the ship, above an impressiveness floor, ceded with everything in it: doors held open, cooling off, wild seed sown; nothing reclaimed for a season; works better the better the room | Greentide, a grown-through mud dome with a lintel scratched *we were proud of this* | RULED (owner, 2026-10-02, typed); build `GREENTIDE_CEDED_ROOM_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §6 R1 |
+| The Open Boast | Ozzik | feeding | each participant declares an ambition and the congregation answers with the colony's name; days later a warned hostile challenge may arrive; once per colony | Warscar, a broken reviewing rostrum on a slag terrace with long sight lines, its rail gouged with names | RULED (owner, 2026-10-02, typed; home by question card); build `WARSCAR_OPEN_BOAST_RITE_1` | `design/concepts/Greentide/rewrite_choices.md` (old Greentide bedazzle review; deleted 2026-11-28) §5 idea 4 |
 
 Ozzik carries five found rites (the Lightless Burial, B2; the Salted Keeping, B7, accepted; the
 Flawed Masterwork, B7, ruled-kept; the Ceded Room and the Open Boast, B11): at the cap.
@@ -220,8 +220,8 @@ rite is Ohm's and is named the Stranger's Overhaul.
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Mending Weld | Rekko | feeding (very sacred) | a broken stretch of old, non-colony structure rebuilt by hand, in its own material where it has one, into one enclosed, roofed room that keeps its original owner; scrapping it later is scrapping the mendable | Rust Cathedral, a conduit-wall gap mended in a foreign hand and roofed, its plate scratched *what was broken is whole* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_MENDING_WELD_RITE_1` | `design/Jawa/worldbuilding/biomes/rustcathedral_bedazzle_review_2026-10-02.md` §6 R1, §8 |
-| The Stranger's Overhaul | Ohm (Mob'Unloo, Ozzik react) | feeding | a damaged droid that is not the colony's, repaired in the open; at half progress, capture it (Mob'Unloo and Ohm pleased; Ozzik, the Free Droid Enclaves and the Cathedral angered) or finish and release it (Mob'Unloo annoyed; Ohm, the Enclaves and the Cathedral pleased); on the borehulk it is the Worn Bit's last stage | Rust Cathedral, a droid chassis on its back by the enclaves' road, panel open, tools laid round it, scratched *fixed, not kept* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_STRANGERS_OVERHAUL_RITE_1` | `design/Jawa/worldbuilding/biomes/rustcathedral_bedazzle_review_2026-10-02.md` §8 |
+| The Mending Weld | Rekko | feeding (very sacred) | a broken stretch of old, non-colony structure rebuilt by hand, in its own material where it has one, into one enclosed, roofed room that keeps its original owner; scrapping it later is scrapping the mendable | Rust Cathedral, a conduit-wall gap mended in a foreign hand and roofed, its plate scratched *what was broken is whole* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_MENDING_WELD_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §6 R1, §8 |
+| The Stranger's Overhaul | Ohm (Mob'Unloo, Ozzik react) | feeding | a damaged droid that is not the colony's, repaired in the open; at half progress, capture it (Mob'Unloo and Ohm pleased; Ozzik, the Free Droid Enclaves and the Cathedral angered) or finish and release it (Mob'Unloo annoyed; Ohm, the Enclaves and the Cathedral pleased); on the borehulk it is the Worn Bit's last stage | Rust Cathedral, a droid chassis on its back by the enclaves' road, panel open, tools laid round it, scratched *fixed, not kept* | RULED (owner, 2026-10-02, typed); build `RUSTCATHEDRAL_STRANGERS_OVERHAUL_RITE_1` | `design/concepts/RustCathedral/rewrite_choices.md` (old Rust Cathedral bedazzle review; deleted 2026-11-28) §8 |
 
 Ohm carries five found rites (the Engine Hour, the Last Track, the Deserter's Welcome, B7, accepted; the
 Answering, B8, ruled; the Stranger's Overhaul, B12): at the cap. Rekko's count is at B17 (five, at the cap).
@@ -233,7 +233,7 @@ Unrooted — flight, the refusal to root"* (`divine_satiation_engine.md` ⑥).
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Unjoining | Ta'Baa | feeding | a colonist carrying a Rot symbiont is held by the participants through a hard purge until the symbiont dies (benefit gone for good); counts if the clan launches within days, sours if it stays the season; the first one teaches the Unjoining Draught | The Rot, a Wildsteam pilgrim path: an overturned empty brewing vessel, a rag stiff with dried Sheen, footprints that stop shining halfway | RULED (owner, 2026-10-02, question card); build `ROT_UNJOINING_RITE_1` | `design/Jawa/worldbuilding/biomes/rot_bedazzle_review_2026-10-02.md` §6 R2, §8 |
+| The Unjoining | Ta'Baa | feeding | a colonist carrying a Rot symbiont is held by the participants through a hard purge until the symbiont dies (benefit gone for good); counts if the clan launches within days, sours if it stays the season; the first one teaches the Unjoining Draught | The Rot, a Wildsteam pilgrim path: an overturned empty brewing vessel, a rag stiff with dried Sheen, footprints that stop shining halfway | RULED (owner, 2026-10-02, question card); build `ROT_UNJOINING_RITE_1` | `design/concepts/TheRot/rewrite_choices.md` (old Rot bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 
 Ta'Baa carries four found rites (the Returned, B7, ruled-kept; the Shadow Walk and the Vindication Walk, B7,
 accepted; the Unjoining, B13): one under the cap.
@@ -245,7 +245,7 @@ These two were ticketed without a register row; added here.
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Sinking | Ishko | warding | one valuable thrown into the tar: the next Imperial probe or raid is pushed 5x further away (Heat untouched), other raids lull on this map, other parties' ownership claims on almost anything the colony owns are erased; offering riders: the tar beast sleeps a season, the next three dug-up ancient traps fizzle | the Sump, a sunk tar ring with a tally board at a barrel yard | RULED (owner, 2026-10-02, typed + question card); build `SUMP_SINKING_RITE_BUILD_1` | `design/Jawa/worldbuilding/biomes/sump_bedazzle_review_2026-10-01.md` §6, §9 |
+| The Sinking | Ishko | warding | one valuable thrown into the tar: the next Imperial probe or raid is pushed 5x further away (Heat untouched), other raids lull on this map, other parties' ownership claims on almost anything the colony owns are erased; offering riders: the tar beast sleeps a season, the next three dug-up ancient traps fizzle | the Sump, a sunk tar ring with a tally board at a barrel yard | RULED (owner, 2026-10-02, typed + question card); build `SUMP_SINKING_RITE_BUILD_1` | `design/concepts/TheSump/rewrite_choices.md` (old Sump bedazzle review; deleted 2026-11-28; §6 and §9 kept verbatim in design/concepts/TheSump/old_text_carried_2026-11-28.md) §6, §9 |
 | Mob'Unloo's Price | Mob'Unloo | venting | one good thing plus one hated effigy into the tar: misfortune on someone else, paid by you; Empire effigy holds the Empire off 5x on this map (Heat untouched), faction effigy makes that faction's next group arrive tarred | the Sump, a ring of half-sunk effigies, one holding a carved stormtrooper helmet | RULED (owner, 2026-10-02, typed); build `SUMP_EFFIGY_RITE_BUILD_1` | same, §6, §9 |
 
 ### B15. Found rites ruled at the Weeping Stones sitting (RULED)
@@ -255,7 +255,7 @@ of debt and trade* (Mob'Unloo). The Open Water (Oomo) was not chosen. (Oomo's co
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Refused Toll | Mob'Unloo | feeding | water metered by someone who does not live on it (an Imperial metering station, a new campaign site): draw in the open, in sight of the meter, and walk away without paying; the toll-keeper answers, and a participant who strikes first at that water turns the truce's wild herds on the clan | Weeping Stones, an oasis outside an Imperial garrison: a water meter torn off its post, face-down in the pool's ring, dial jammed at zero, scratched *nothing owed* | RULED (owner, 2026-10-02, typed); build `WEEPINGSTONES_REFUSED_TOLL_RITE_1` | `design/Jawa/worldbuilding/biomes/weepingstones_bedazzle_review_2026-10-02.md` §6 R2, §8 |
+| The Refused Toll | Mob'Unloo | feeding | water metered by someone who does not live on it (an Imperial metering station, a new campaign site): draw in the open, in sight of the meter, and walk away without paying; the toll-keeper answers, and a participant who strikes first at that water turns the truce's wild herds on the clan | Weeping Stones, an oasis outside an Imperial garrison: a water meter torn off its post, face-down in the pool's ring, dial jammed at zero, scratched *nothing owed* | RULED (owner, 2026-10-02, typed); build `WEEPINGSTONES_REFUSED_TOLL_RITE_1` | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones bedazzle review; deleted 2026-11-28) §6 R2, §8 |
 
 Mob'Unloo carries five found rites (the Blind Offering, B2; the Storm's Receipt, B7, accepted; the Cold Ledger,
 B7, ruled-kept; Mob'Unloo's Price, B14; the Refused Toll, B15): at the cap. B6's "pool rites" row resolves to this.
@@ -268,7 +268,7 @@ one person to weak hediffs on several instead."* None of the three pitched rites
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Joining Water | Oomo | — (unruled) | everyone briefly joins hands, each holding some slime; one person's permanent hediffs are reduced to weak hediffs spread over several participants (the owner's explicit ask; a power, ruled an exception to the cohesion-only rule) | the Slime (site to draft at build) | RULED (owner, 2026-10-02, typed); build `GELATINOUSSLIME_JOINING_WATER_RITE_1` | `design/Jawa/worldbuilding/biomes/gelatinousslime_bedazzle_review_2026-10-02.md` §8 |
+| The Joining Water | Oomo | — (unruled) | everyone briefly joins hands, each holding some slime; one person's permanent hediffs are reduced to weak hediffs spread over several participants (the owner's explicit ask; a power, ruled an exception to the cohesion-only rule) | the Slime (site to draft at build) | RULED (owner, 2026-10-02, typed); build `GELATINOUSSLIME_JOINING_WATER_RITE_1` | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime bedazzle review; deleted 2026-11-28) §8 |
 
 ### B17. Found rites ruled at the Miasma sitting (RULED)
 
@@ -278,7 +278,7 @@ side (Ishko) were not chosen.
 
 | Rite | God | Kind | Condition | Found | Status | Source |
 |---|---|---|---|---|---|---|
-| The Recall of the Written-Off | Rekko | — (unruled) | a found disposal order, struck out in the rite, calls an old salvage operation whose machines strip loose metal and then the colony's powered buildings, the ship included, until driven off; a dramatic, risky world event | the Miasma, a river-mouth disposal depot: an inscription under condemnation stamps | RULED (owner, 2026-10-02, question card); build `MIASMA_RECALL_WRITTEN_OFF_RITE_1` | `design/Jawa/worldbuilding/biomes/miasma_bedazzle_review_2026-10-02.md` §5 idea 4, §8 |
+| The Recall of the Written-Off | Rekko | — (unruled) | a found disposal order, struck out in the rite, calls an old salvage operation whose machines strip loose metal and then the colony's powered buildings, the ship included, until driven off; a dramatic, risky world event | the Miasma, a river-mouth disposal depot: an inscription under condemnation stamps | RULED (owner, 2026-10-02, question card); build `MIASMA_RECALL_WRITTEN_OFF_RITE_1` | `design/concepts/Miasma/rewrite_choices.md` (old Miasma bedazzle review; deleted 2026-11-28) §5 idea 4, §8 |
 
 Rekko carries five found rites (the Unfinished Laid Down, the Inherited Wreck, the Mud Claim, B7, accepted; the Mending Weld, B12;
 the Recall of the Written-Off, B17): **at the cap**. (The Seating, B4, is a pantheon-design rite, not a found one, and is not counted,

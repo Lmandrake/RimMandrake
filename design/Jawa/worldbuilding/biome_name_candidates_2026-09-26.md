@@ -41,7 +41,7 @@ plain`, `glowforest`, `grassland`, `lava field`, `orbit`, `scarlands`, `space`. 
 labels nor any of the nine candidates (Slime, Slough, Registry, Ringing Ice, Dirty Ice, White Slabs,
 Slagwood, Breathing Ground, Smelter Wood, Midden, Dead Ends, Scour) matches or contains one. Nearest
 brushes, noted per biome: *Nightside Ice* ↔ `ice sheet`/`sea ice`/`glacial plain` (the rename removes
-it); *Wasteland* ↔ `scarlands` (a different word; our own `the_scarlands.md` sheet is the real neighbour).
+it); *Wasteland* ↔ `scarlands` (a different word; our own `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) sheet is the real neighbour).
 Modded biome labels in the 600-mod list were NOT swept — only vanilla, as briefed.
 
 Repo-internal collision sweep (grep over `design/` and `src/`, `.md`/`.xml`/`.json`): *Slagwood*, *Ringing
@@ -52,7 +52,7 @@ block). *Slough* and *Scour* are existing world-map region names, noted in their
 ## RM_BlueDesert
 
 - **Current label:** `the Blue Desert` · **Verdict: STAY**
-- The sheet (`the_blue_desert.md`) records this as already the owner's call: *"**the name stays**: it IS
+- The sheet (`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28)) records this as already the owner's call: *"**the name stays**: it IS
   extremely blue, just not up close"* (2026-09-06), and the whole artistic theme is built on the name —
   *"Extremely blue from far away; colorless up close."* It names what a person meets (a blue plain that is
   not blue), not a category. Nothing to propose.
@@ -60,7 +60,7 @@ block). *Slough* and *Scour* are existing world-map region names, noted in their
 ## RM_Contagion
 
 - **Current label:** `the Contagion` · **Verdict: STAY**
-- Sheet (`the_contagion.md`): *"**The biome's name is THE CONTAGION** (owner's pick; the earlier working
+- Sheet (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28)): *"**The biome's name is THE CONTAGION** (owner's pick; the earlier working
   name 'the Overdrive' is superseded)"*, reaffirmed 2026-09-10 when "the Overdrive" was kept as the Helix's
   in-faction word for it. Ruled, with identity. Nothing to propose.
 
@@ -82,7 +82,7 @@ block). *Slough* and *Scour* are existing world-map region names, noted in their
 ## RM_LanternDeeps
 
 - **Current label:** `lantern deeps` · **Verdict: STAY** (fix the label's case and article: **the Lantern Deeps**)
-- Sheet (`the_lantern_deeps.md`) amendment of 2026-09-18 on the owner's word (`DEEP_FLORA_RENAME_1`):
+- Sheet (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28)) amendment of 2026-09-18 on the owner's word (`DEEP_FLORA_RENAME_1`):
   *"lanternstone and **the biome name unchanged**."* The name is grounded in the place itself — *"Lantern
   Deeps is named for the light these leak"* (§8, the natural emergences) and *"a blue lantern burning under
   the mountain"* (§9). The only defect is the label string: lower-case, no article, out of house style.
@@ -152,14 +152,14 @@ block). *Slough* and *Scour* are existing world-map region names, noted in their
 ## RM_Webwork
 
 - **Current label:** `the Webwork` · **Verdict: STAY**
-- Sheet (`the_webwork.md`): *"**The biome's name is THE WEBWORK** (owner's pick)"*, ratified *"Go for it,
+- Sheet (`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28)): *"**The biome's name is THE WEBWORK** (owner's pick)"*, ratified *"Go for it,
   write it up!"*. Grounded in the mechanism — *"elaborate **webwork** laid through the entire ecosystem"*,
   *"the silk is the plumbing"* — and the thematic handle is *the loom*. Nothing to propose.
 
 ## RM_TheRot
 
 - **Current label:** `the Rot` · **Verdict: STAY**
-- Sheet (`the_rot.md`): *"**The biome's name is THE ROT** (owner's pick)"*; handle *"the planet's gut"*,
+- Sheet (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md)): *"**The biome's name is THE ROT** (owner's pick)"*; handle *"the planet's gut"*,
   image *"a pale forest with a heartbeat of rot"*, mechanism *"the rot clock… raw meat left exposed is gone
   within a day."* Ruled, and the name is the mechanism. Nothing to propose.
 

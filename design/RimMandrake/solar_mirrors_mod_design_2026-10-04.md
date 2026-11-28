@@ -2,7 +2,7 @@
 
 ## 0. Ruling and scope
 
-Owner, typed 2026-10-04, on the Long Shade mirror field (`design/Jawa/worldbuilding/biomes/longshade_shade_ideation_2026-09-29.md` N6 and W3): *"I like this. Should be its own RimMandrake mod. Solar Mirrors. Heliostats. Static mirrors. We should do a full design pass on this mod to make sure it's feasible in the current engine, both Claude and GPT. Then propose fun extensions to make it full and rich."* He chose the **full puzzle-map version** (W3), not the single set-piece (N6).
+Owner, typed 2026-10-04, on the Long Shade mirror field (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28) N6 and W3): *"I like this. Should be its own RimMandrake mod. Solar Mirrors. Heliostats. Static mirrors. We should do a full design pass on this mod to make sure it's feasible in the current engine, both Claude and GPT. Then propose fun extensions to make it full and rich."* He chose the **full puzzle-map version** (W3), not the single set-piece (N6).
 
 This document is the design pass. Item: `SOLAR_MIRRORS_MOD_DESIGN_1`. The mod is `src/RimMandrake/SolarMirrors/`; what is built per phase is the **Status** column of §6.1, and the remainder is `SOLAR_MIRRORS_BUILD_1`.
 

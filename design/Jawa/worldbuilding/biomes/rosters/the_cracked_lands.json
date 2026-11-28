@@ -84,7 +84,7 @@
     {
       "def": "AA_Bumbledrone",
       "disposition": "move:AB_TarPits",
-      "reason": "Sump named home — donor hives kept there (the_sump.md §0)"
+      "reason": "Sump named home — donor hives kept there (design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §0)"
     },
     {
       "def": "AA_BumbledroneHierophant",
@@ -632,32 +632,32 @@
     }
   ],
   "law_sources": [
-    "the_cracked_lands.md §10 (the sorts — fauna divided by TIME: Sealed/Spenders/Patient — SORTS ARE LAW, named animals are gravy), §4 (fliers feed, never nest — ban 4), §6 bans",
+    "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §10 (the sorts — fauna divided by TIME: Sealed/Spenders/Patient — SORTS ARE LAW, named animals are gravy), §4 (fliers feed, never nest — ban 4), §6 bans",
     "_freeze_rulings_2026-09-07.md R6 (truce fails in enclosed water — the planet's ONE lethal water), R17",
     "_assignment_prep.md §9",
     "owner cards 2026-09-09"
   ],
   "new_defs": [
     {
-      "from_sheet": "the_cracked_lands.md §10 — no live def answers to it (Odyssey Vulture is Earth-nameable, banned; BMT_CarrionVulture a reskin)",
+      "from_sheet": "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §10 — no live def answers to it (Odyssey Vulture is Earth-nameable, banned; BMT_CarrionVulture a reskin)",
       "kind": "creature",
       "mechanic_load": "none blocking",
       "name": "ulvassk (the sky's undertaker, rides the flats' thermals)"
     },
     {
-      "from_sheet": "the_cracked_lands.md §10/§11",
+      "from_sheet": "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §10/§11",
       "kind": "creature",
       "mechanic_load": "C#: water-trigger wake + crack-wax product; borrow the dormant comp (107-row family)",
       "name": "Sealed signature sleeper (wax-lined burrow, water-wake, sheds crack-wax)"
     },
     {
-      "from_sheet": "the_cracked_lands.md §10b",
+      "from_sheet": "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §10b",
       "kind": "plant",
       "mechanic_load": "C#: EXPLOSIVE_PLANT_GROWTH_1 (world mechanic born here, §10b)",
       "name": "bloom crop (flood-week boom-bust harvest, visible growth)"
     },
     {
-      "from_sheet": "the_cracked_lands.md §4 (TREE_GRAPHICS_OWNERSHIP_1)",
+      "from_sheet": "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §4 (TREE_GRAPHICS_OWNERSHIP_1)",
       "kind": "plant",
       "mechanic_load": "none blocking",
       "name": "twisted trees + shade-line grasses/mosses (our own vegetation, our own scales)"

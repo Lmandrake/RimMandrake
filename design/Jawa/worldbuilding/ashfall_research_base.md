@@ -4,7 +4,7 @@
 _Owner-named 2026-09-06; carried by `OCULAR_OVERDRIVE_SITE_1` (which began as the
 "Ocular Overdrive" site before the biome flip). The Helix themselves call the place
 and the program **the Overdrive** — their in-faction term for the site and what they
-do to it (`biomes/the_contagion.md`, amendment 2026-09-10). The campaign and everyone
+do to it (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28), amendment 2026-09-10). The campaign and everyone
 else say the Ashfall Research Base._
 
 > 🔶 **DESIGN DOC, not final creative lock-in.** Same discipline as
@@ -12,7 +12,7 @@ else say the Ashfall Research Base._
 > every remaining creative call is HELD FOR OWNER. Exact map authoring, dialogue
 > and datafile text stay a bench sitting.
 
-Sources, not restated: `biomes/the_contagion.md` (§8 carries the one-line pointer
+Sources, not restated: `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) (§8 carries the one-line pointer
 here), `biomes/assailant_weapon_remnants.md` (rulings 4–5),
 `reconciled_lore/04_factions.md` §9, `canon.yml > helix_lineage`,
 `canon.yml > rust_cathedral`, `canon.yml > rakata.reclamation`,
@@ -23,7 +23,7 @@ shadow), `dungeons_arc_spec.md` (authoring route and dungeon doctrine).
 
 The Ascendant Helix's live study of the weapon at open throttle — a compound on a
 Contagion peak in the Ashfall Range, upslope of the observation posts at the valley
-mouths (`the_contagion.md` §8). Not a lab improvised in a panic like the war lab
+mouths (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §8). Not a lab improvised in a panic like the war lab
 under the propane lake: this one is deliberate, funded, polite, and meticulously
 recorded, which is the Helix horror register (`INHABITED_CAST_HELIX.md` — "competent,
 polite, slow, and keep excellent records"). The cruellest ground on the dayside,
@@ -33,12 +33,12 @@ kept tidy.
 intent): the base's datafiles show the Helix **actively attempting to modify the
 Contagion to make it more robust and productive** — to focus its creativity where
 they want it — **at the risk of unleashing it across the planet.** The UV cage
-(`the_contagion.md` §3) is the planet's only quarantine, and the Overdrive program
+(`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §3) is the planet's only quarantine, and the Overdrive program
 is an attempt to breed something the cage cannot hold.
 
 ## 2. The plot the base carries (owner, verbatim in intent — RULED)
 
-One line of plot only, by the owner's instruction (`the_contagion.md` §8):
+One line of plot only, by the owner's instruction (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §8):
 
 **The reveal of the real relationship between the Helix and the Assailants**: how
 the Helix "adopted" Rakatan genetics to adopt *themselves* into that family line, in
@@ -71,7 +71,7 @@ How it braids with standing canon:
 ## 3. Where
 
 - The Contagion now paints **24 Ashfall Range tiles** among its 179
-  (`the_contagion.md` §0); the base sits on one of them. The original filing's 3
+  (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §0); the base sits on one of them. The original filing's 3
   donor tiles (lat −2.0/−0.7/−1.4, lon 63.1/63.2/64.3, elev 2,177 m, hilliness 4)
   are superseded as biome tiles but fix the neighborhood: dayside high mountain,
   ringed by ExtremeDesert/Desert/AridShrubland.
@@ -79,13 +79,13 @@ How it braids with standing canon:
   final ruled list** — the landmark is placed live via the bridge and must read back
   from the live world (this item's verify), which is a bridge sitting, not a doc.
 - Content stays a POINT: one tile's dungeon, never terrain-scale. The biome around
-  it is the Contagion's own (`the_contagion.md` owns everything ambient).
+  it is the Contagion's own (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) owns everything ambient).
 
 ## 4. Dungeon sketch (DRAFTED this pass — layout concept only)
 
 The environment does the heavy lifting: the Bloom's red fog (ranged accuracy ×0.4),
 the Burn's sterilizing lance, forage nil, water red — all inherited from
-`the_contagion.md` §§3–6, none of it restated or modified here. The base is the one
+`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §§3–6, none of it restated or modified here. The base is the one
 place on the peak that pretends none of that is happening.
 
 - **Concentric grammar** (dungeons doctrine, `dungeons_arc_spec.md`): outer
@@ -97,7 +97,7 @@ place on the peak that pretends none of that is happening.
   (`04_factions.md` §9); escaped Assets are hunted alive. The base does not raid;
   it **retrieves** — hostility here reads as recovery of specimens, the player
   included.
-- **The Burn is the way in** (the biome's own clock, `the_contagion.md` §3): the fog
+- **The Burn is the way in** (the biome's own clock, `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §3): the fog
   lifts, the natives hide, and the Helix's outdoor lines are exposed to the same
   sky. Move in the Burn; hide in the Bloom — the base's assault window is the
   biome's survival lesson, taught twice.
@@ -116,7 +116,7 @@ place on the peak that pretends none of that is happening.
 3. 🔴 **No worldgen**: the base is a fixed site on the one frozen map, authored in
    place via the bridge.
 4. 🔴 The base never functions as a Contagion-sample vendor that upgrades the
-   player — the genetic lottery pays in trade goods (`the_contagion.md` §7), never
+   player — the genetic lottery pays in trade goods (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §7), never
    in boons.
 
 ## 6. Owner rulings — card sitting 2026-09-12 (and what stays owed)

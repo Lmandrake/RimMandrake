@@ -30,7 +30,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 ## What this place is
 
 > *"Dirty white ice on the highest ground of the night, under the aurora, with something moving inside it."*
-> (`sleeping_ice.md`, header)
+> (`design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28), header)
 
 Ice as hard as quartzite, white because it is full of everything the sky ever dropped, under stars and aurora, with
 no wind at all. *"The ground rings when you strike it and fractures in slabs."* Nothing grows. There is no water in

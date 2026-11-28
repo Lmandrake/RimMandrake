@@ -433,7 +433,7 @@
     }
   ],
   "law_sources": [
-    "the_contagion.md §4 (the ruled table IS the roster), §6 ban 3 (no finished natives beyond the ruled table)",
+    "design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28) §4 (the ruled table IS the roster), §6 ban 3 (no finished natives beyond the ruled table)",
     "_assignment_prep.md §9",
     "_freeze_rulings_2026-09-07.md R25 (authorship gated), R17",
     "CONTAGION_BIOME_PLACEMENT_1 (tile move pending — roster binds per def, R19a)",
@@ -441,7 +441,7 @@
   ],
   "new_defs": [
     {
-      "from_sheet": "the_contagion.md §4",
+      "from_sheet": "design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28) §4",
       "kind": "creature",
       "mechanic_load": "C#: spawner with random stats + random Hediff_AddedPart limbs, days-long lifespan, dissolution to goo (sheet Owed)",
       "name": "the Unfinished (random-stat short-lived chimera spawns, goo corpse)"

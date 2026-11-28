@@ -30,7 +30,7 @@ word.
 ## What this place is
 
 > *"Stone that sweats on its cold faces, and everything alive or built crowding around to drink the wind."*
-> (`weeping_stones.md`, header)
+> (`design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md), header)
 
 High pale stone standing in the path of a wet sea-wind on the hot side of the world. Most of it is *"bright, dry,
 wind-scoured ridge and shoulder — but every cold shaded face of it weeps: thin black streaks of wet running down

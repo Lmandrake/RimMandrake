@@ -84,7 +84,7 @@ typed rulings 1 and 6 — the one ruled exception to one-liquid-per-biome.
 |---|---|---|---|---|
 | 1 | the Stillsand / Dune Sea (`RM_Stillsand`) | **NONE** | — | the emptiness is the texture; no water in the timeless deep dayside |
 | 2 | the Long Shade (`RM_LongShade`) | **NONE** | — | the shade economy exists because water does not; any water is a guest |
-| 3 | the Rot (`RM_TheRot`) | **WHITE slime** | G | owner, typed, 2026-09-24: *"It's white slime. The description calls it the shine I believe."* — the sheet's word is **the Sheen** (`the_rot.md` §Surface: "everything gloss-coated — the Sheen reads as a wet shine on creatures, ruins and visitors alike"); the 54 water tiles remain Twilight Sea guests |
+| 3 | the Rot (`RM_TheRot`) | **WHITE slime** | G | owner, typed, 2026-09-24: *"It's white slime. The description calls it the shine I believe."* — the sheet's word is **the Sheen** (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface: "everything gloss-coated — the Sheen reads as a wet shine on creatures, ruins and visitors alike"); the 54 water tiles remain Twilight Sea guests |
 | 4 | the Wasteland (`RM_Wastes`) | **brine** | G | "no outlet" — the drained flat; the mod owns the `RUT_WastesBrine*` terrain family |
 | 5 | the Nightside Ice (`RM_SleepingIce`) | **icy water** | G+S | the atmosphere's drain freezing out in order; dirty ice ground, snow sky |
 | 6 | the Abyss (`RM_Abyss`) | **NONE** | — | the fog light cannot cross is weather, not saturation; 36 water tiles are strays |
@@ -152,7 +152,7 @@ a clicked label is never quoted as his words.
 3. **Native — the Rot. RULED, typed, verbatim:** *"It's white slime. The description
    calls it the shine I believe."* ⇒ WHITE slime, not NONE. Sheet wording confirmed:
    the Rot sheet's word is **the Sheen** — "everything gloss-coated — the Sheen reads
-   as a wet shine on creatures, ruins and visitors alike" (`the_rot.md` §Surface).
+   as a wet shine on creatures, ruins and visitors alike" (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §Surface).
 4. **Native — the Blue Desert. RULED** (decision taken by question card, 2026-09-24):
    icy water, ground-native — the ice is a first-class substance for the
    weapon-in-the-ice fiction.

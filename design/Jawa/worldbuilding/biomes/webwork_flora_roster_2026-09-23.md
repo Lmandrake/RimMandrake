@@ -7,7 +7,7 @@ _Owner + BENCH, 2026-09-23 sitting; drafted by a Fable design subagent against t
 ## READ FIRST — every plant on this page is OURS and INVENTED
 
 **Owner's standing instruction, 2026-09-23** (quoted first in
-`fever_wood_flora_roster_2026-09-23.md` READ FIRST, binding here the same way):
+`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood flora roster; deleted 2026-11-28) READ FIRST, binding here the same way):
 
 > *"we should just invent our own complete roster of fauna, flora, etc. that make it a
 > rich place THEN look for Star Wars specific injection opportunistically (as long as it
@@ -25,7 +25,7 @@ Regrowth chokevine, and one genuine canon Star Wars plant — a donor tree stand
 the thicket that drank a river. ⛔ They are placeholders to replace, not a base to extend.
 
 This roster is a companion to `webwork_owner_and_nest_2026-09-23.md` (the sitting record —
-its §0 rulings govern here) and `webwork_fauna_roster_2026-09-23.md` (same sitting, same
+its §0 rulings govern here) and `design/concepts/Webwork/rewrite_choices.md` (old Webwork fauna roster; deleted 2026-11-28) (same sitting, same
 naming register). Rows this record already cites by name and which therefore exist here
 exactly as cited: **`RM_Kollavane`** (§2 row 1 — the nest is woven from its young masses),
 **`RM_Ruddreth`** (§5 row 13 — the nest-bloom), **`RM_Kessaroth`** (§4 row 9 — the free

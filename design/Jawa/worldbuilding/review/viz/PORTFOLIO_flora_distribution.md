@@ -98,7 +98,7 @@ linted for real.
 
 - **185 of 199 landed flora rows will burn.** Only the Forge's three defs and the Rot
   carry fireproof (0.0) plants at all.
-- 🔴 **`arid_shrubland.md` ban 9 — "No flammable living flora" — is VIOLATED by 10 of
+- 🔴 **`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) ban 9 — "No flammable living flora" — is VIOLATED by 10 of
   its 10 landed flora.** Every one: `Plant_ShrubLow` 1.0, `RG_Plant_AridGrass` **1.3**,
   `Plant_Bush` 1.0, `Plant_Brambles` 1.0, `Plant_Ripthorn` 1.0, `Plant_HealrootWild` 1.0,
   `RG_Plant_Dervish` 1.0, `RG_Plant_CreepStern` 0.6, `RG_Plant_CrimsonCushion` 0.6,

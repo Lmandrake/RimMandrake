@@ -22,7 +22,7 @@ frozen world. The painted tiles they once had are gone:
 - `BMT_CrystalCaverns` 578 tiles + 829 ring tiles → re-homed to ice sheet / Blue Desert,
   `HORRORWASTES_BIOME_DISSOLVE_1` **done**, closed `bb437a16`. Hard ban in the frozen
   sheet: "`BMT_CrystalCaverns` never holds a surface tile again"
-  (`the_lantern_deeps.md` §6.1).
+  (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §6.1).
 - `BMT_EarthenDepths`: never placed; its only reference in our source is a −4
   suppression scoreOffset (`src/RimUtinni/UtinniPatches/Patches/JawaWorld_BiomeMix.xml:151`).
 - (Tile zeros are per the closed items; not re-parsed from the live `.rws` this pass — a
@@ -75,7 +75,7 @@ somewhere (includes Polluted Lands fish and guarded compat patches).
 
 **Route recommendation: keep the pocket-map route. Not a biome tile, not a map
 mutator.** The evidence: the owner's hard ban on worldmap placement
-(`the_lantern_deeps.md` §6.1), the frozen world (a mutator would have to be authored
+(`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §6.1), the frozen world (a mutator would have to be authored
 onto specific frozen tiles and still only alters a HOST map — the ruled experience is a
 separate persistent underground layer), and the fact that the pocket-map build **already
 exists and is deployed** (`LANTERN_DEEPS_INJECTION_1`, blocked on quicktest only). The
@@ -105,7 +105,7 @@ collapse on/off if built) join the existing screen.
 for the fauna port). Zero generation required unless the owner orders a restyle.
 
 **What is NOT replacement:** the sheet's crystal-life cast — the Lantern, the Creep, the
-Cleavers, the Chorus, the Shard-minds animating dead gear (`the_lantern_deeps.md` §4,
+Cleavers, the Chorus, the Shard-minds animating dead gear (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §4,
 "Owed: crystal-life authoring") — is **new content already owed by the frozen sheet**,
 donor or no donor (the donor's crystal fauna is evicted by hard ban 3). It is its own
 L-sized C#+art program and should not be billed to the retirement.

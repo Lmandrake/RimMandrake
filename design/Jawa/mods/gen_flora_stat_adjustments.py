@@ -113,7 +113,7 @@ def main(argv=None):
          '  AUTHORITY  BIOME_FAUNA_ASSIGNMENT_SITTING_1, 2026-09-09 FIX WAVE. Two findings',
          '             from the flora portfolio (figF3) are answered here:',
          '',
-         '             BAN 9, arid shrubland (arid_shrubland.md §6, frozen): "No flammable',
+         '             BAN 9, arid shrubland (design/concepts/LeaningScrub/rewrite_choices.md (old Leaning Scrub sheet; deleted 2026-11-28) §6, frozen): "No flammable',
          '             living flora. The native plants resist fire greatly and burn only',
          '             grudgingly." All 10 landed flora rows burn - 10/10 violation,',
          '             MEASURED off resolved statBases (plants inherit Flammability from',

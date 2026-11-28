@@ -40,7 +40,7 @@
     {
       "def": "BMT_GlowBat",
       "disposition": "move:AB_MycoticJungle",
-      "reason": "Earth-nameable (bat) here; the_rot.md §7b keeps 'glow bats' by sheet law — its home is the Rot (R17: it still crosses as a flier)"
+      "reason": "Earth-nameable (bat) here; design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §7b keeps 'glow bats' by sheet law — its home is the Rot (R17: it still crosses as a flier)"
     },
     {
       "def": "WompRat",
@@ -552,7 +552,7 @@
     }
   ],
   "law_sources": [
-    "the_miasma.md §4/§6",
+    "design/concepts/Miasma/rewrite_choices.md (old Miasma sheet; deleted 2026-11-28) §4/§6",
     "_freeze_rulings_2026-09-07.md R11/R24a",
     "_assignment_prep.md §9",
     "BIOME_FAUNA_ASSIGNMENT_SITTING_1.md owner cards 2026-09-09",

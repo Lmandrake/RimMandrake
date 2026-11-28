@@ -301,7 +301,7 @@ def compute(plants):
         # the tile p05/p95 ± SWING window is a spawn-gate allowance layered on top, and
         # letting it drive re-picks would evict plants their own sheet admits. Where the two
         # diverge most - the Rot, whose fungi are extended ~53 °C below their shipped floor -
-        # the SHEET is what justifies it: the_rot.md, "Thermogenesis - the warmth is
+        # the SHEET is what justifies it: design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md), "Thermogenesis - the warmth is
         # metabolic": the mycelial mat is a heated floor the jungle makes for itself, and
         # "air temperature is a lie about the ground". Cold air, warm substrate; the cold
         # edge (Frostcaps) is where that heat fails, which is the biome's own story.

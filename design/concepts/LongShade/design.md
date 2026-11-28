@@ -37,7 +37,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 > cast yourself."* (owner, by card, 2026-10-20)
 
 > *"The one place on the dayside with enough shade to survive between — but never enough to survive in."*
-> (`desert.md` §1)
+> (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §1)
 
 The sun sits a hand's width above the horizon and never moves, so every rock and scarp throws a shadow four times
 its own height, and the shadows never move either. They are *"patches, not cover"*: islands of cool dark with hot
@@ -46,7 +46,7 @@ in this biome pursues."* The predator owns a shadow and waits *"for something to
 options."* And every patch is a commons, predator and prey together, the strongest in the deep centre and
 everything else on the rim: *"the biome's waterhole."*
 
-> *"Permanent golden hour, and everything is waiting at the edge of a shadow."* (`desert.md` §9)
+> *"Permanent golden hour, and everything is waiting at the edge of a shadow."* (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §9)
 
 It is *"the most straightforwardly beautiful ground on the planet: a sunset that has been going on for a million
 years."*

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dissolve HorrorWastes into a five-lobe mosaic, per the_blue_desert.md §0's
+"""Dissolve HorrorWastes into a five-lobe mosaic, per design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §0's
 anti-bullseye ruling (owner, 2026-09-06) and HORRORWASTES_BIOME_DISSOLVE_1 /
 NIGHTSIDE_ICE_DEF_1.
 
@@ -8,7 +8,7 @@ already computed in design/Jawa/worldbuilding/horrorwastes_dissolve_mosaic.json
 (2,338 tiles: 1,711 former HorrorWastes ring + 578 BMT_CrystalCaverns + 49
 vanilla IceSheet). It does not re-derive that map.
 
-Rule (the_blue_desert.md §0's table, cross-validated against sleeping_ice.md
+Rule (design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §0's table, cross-validated against design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28)
 §0's own tile counts before trusting it — ring sectors 1-3 = 337 matches
 exactly, caverns elev>=900 = 416 matches exactly, total ice = 802 matches
 exactly):
@@ -18,15 +18,15 @@ exactly):
       sectors 4,5,8        -> BiomeGRimond (the elevation split in this band
                                is CrystalCaverns-only, see below -- ring tiles
                                here are NOT re-split by elevation; verified
-                               against sleeping_ice.md's own 802 total, which
+                               against design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28)'s own 802 total, which
                                has no room for a ring-4/5/8 contribution)
       sector 6              -> AB_PropaneLakes (the propane bulge)
-  - BMT_CrystalCaverns tiles (no longer a worldmap biome, the_lantern_deeps.md):
+  - BMT_CrystalCaverns tiles (no longer a worldmap biome, design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28)):
       elev_m >= 900  -> RUT_SleepingIce
       elev_m < 900   -> BiomeGRimond
   - Vanilla IceSheet's 49 tiles repaint too -> RUT_SleepingIce (NIGHTSIDE_ICE_DEF_1)
 
-NOT included here, flagged and deferred: the_blue_desert.md's "arc excursion"
+NOT included here, flagged and deferred: design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28)'s "arc excursion"
 refinement (Blue Desert lobes in sectors 0/11 push further into arc 143-155;
 the propane bulge in sector 6 pushes toward lower arc) -- no measurable tile
 population was pinned down for this pass; it pulls in tiles OUTSIDE the three

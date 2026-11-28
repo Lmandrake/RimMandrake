@@ -55,7 +55,7 @@ detonation-register flora and its eater (§6), and the lakebed as a layer (§7).
 ## 1. Waxblood — the hydrocarbon biochemistry through-line
 
 One shared mechanism, so every species below cites it instead of re-inventing its own
-chemistry. The ruled base is `the_blue_desert.md` §3 "Hydrocarbon biology
+chemistry. The ruled base is `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §3 "Hydrocarbon biology
 (owner-ratified, in full)": *no glucose; metal-organic compounds trapped in cell
 membranes, a hydrocarbon soup for blood; butane and pentane as the power-storage
 molecules; methane exchange as the basis of metabolism, with some fast creatures toying
@@ -98,10 +98,10 @@ falls. Consequence for play: these creatures rarely bleed out; you kill them or 
 recover. **[INVENTED]**
 
 **Butchery and product.** Waxblood tissue is not food — no water-based gut digests it,
-and warmed to habitable temperature it becomes what `the_blue_desert.md` §3 says it is:
+and warmed to habitable temperature it becomes what `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §3 says it is:
 *catastrophically reactive in a warm oxygen environment.* Butchery yields **cold wax**
 — the fauna's storage chemistry as harvestable fuel, exactly the already-ruled pattern
-(`the_blue_desert.md` §7: "Burner fuel glands / Swallower gut-oil — the fauna's own
+(`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §7: "Burner fuel glands / Swallower gut-oil — the fauna's own
 storage chemistry as harvestable fuel, at the fauna's own risk"). Every wax product
 carries the warm-detonation behavior or it violates §6 ban 3 ("no warm-safe hydrocarbon
 organics… you never bring one indoors"). Zero meat, zero leather, no kitchen path —
@@ -216,7 +216,7 @@ species slots saying less than one lifecycle says.
 | nickname | "lakestar" — from shore it is a point of violet light moving under the mirror |
 | body plan | a hand-to-forearm-sized faceted shard — translucent crystal, violet-blue self-lit core — trailing two to four helix-braided tentacle skeins. Drifts; swims only to right itself and to rise |
 | the niche split vs AA_AuroraSylph (required reconciliation) | the sylph is the ruled perfect creature of the AIR — the aurora register above the ice. The aviir is the same register taken INTO the liquid: it rises to just under the surface on reconnection nights and its core brightens with the sky (it metabolizes induced charge — see below). Sylph above the mirror, aviir below it, the reflection made literal. No niche overlap: one flies, one drifts; they meet only in the player's screenshot |
-| why crystal life is lawful here | the biome already rules partially-inorganic life: `the_propane_lakes.md` §4 "Crystal flora: partially inorganic, regrowing daily from the fuel snow." The aviir is that ruling's faunal step. And it passes the Lantern Deeps' principle (`the_lantern_deeps.md` §6 ban 3: "resident crystal life is crystal, not an animal wearing crystals") — the aviir IS crystal: the shard is the body, not armor on flesh |
+| why crystal life is lawful here | the biome already rules partially-inorganic life: `the_propane_lakes.md` §4 "Crystal flora: partially inorganic, regrowing daily from the fuel snow." The aviir is that ruling's faunal step. And it passes the Lantern Deeps' principle (`design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) §6 ban 3: "resident crystal life is crystal, not an animal wearing crystals") — the aviir IS crystal: the shard is the body, not armor on flesh |
 | one lineage with the Lantern Deeps' cast, or unrelated? | **PROPOSED AS AN OPTION, flagged for the owner:** the deep-lore thread — the caverns' crystal cast (Gembug/CrystalCrab/Glowtail) and the lake's crystal pair share an origin in the planet's mineral-organic chemistry, two expressions of one very old trick (deep warm caverns vs cold surface pooling). It would make crystal life a planet-level fact rather than two coincidences. The alternative is deliberate unrelatedness (convergence). Nothing below depends on the answer; no sheet currently rules it either way |
 | energy | waxblood §1 plus a second income no other native has: **piezo-charge** — the crystal body harvests the auroral ground currents the biome already rules (§3 "the electrojet"; §7 the tap harvests the same sky). It is the electrojet tap, evolved first. **[INVENTED, anchored on the ruled GIC physics]** |
 | ignition safety | ban 4 pass: it carries charge, not heat, and micro-currents at −79 °C in a body with no free oxidizer spark nothing. The TAP is the dangerous electrode, not the aviir **[INVENTED]** |
@@ -401,7 +401,7 @@ Description carries the lifecycle.
 ## 6. The Blue Desert — the detonation register
 
 What "grows" where warmth detonates: the sheet already answers — the ruled transparent
-fractal flora (`the_blue_desert.md` §3: *transparent, needing no light, growing fractal
+fractal flora (`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §3: *transparent, needing no light, growing fractal
 branches for gas exchange in place of leaves — ferns, dandelions, fuzzballs… when they
 go, it is not a fire, it is an explosive chain reaction*). The roster's `new_defs` has
 carried "transparent fractal flora set" undesigned; these are the cards.
@@ -410,7 +410,7 @@ carried "transparent fractal flora set" undesigned; these are the cards.
 
 ```
 flora_register (the_blue_desert):
-  sheet:            biomes/the_blue_desert.md
+  sheet:            `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28)
   palette_family:   #1c2430 #35455a #5a7086 #8fa4b8 #d2dde6 (anchors file; its own note
                     warns transparent flora anchors what refraction TINTS — expect overrule)
   accent (the ONE): NOT claimed by flora. The anchors file assigns the biome accent
@@ -728,10 +728,10 @@ mussels growing around brine pool").
 ## 13. Sources read for this brief
 
 - Biome sheets: `biomes/the_propane_lakes.md` (§0–§9, bans, admission test),
-  `biomes/the_blue_desert.md` (§3 ruled biochemistry, §6 bans),
+  `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) (§3 ruled biochemistry, §6 bans),
   `biomes/the_twilight_deep.md` (habitats, frozen rulings, §6 bans),
   `biomes/the_scald.md` (§4 cast, §6 bans, §8 margins), `biomes/the_grey_deep.md`
-  (§4 cast, §6 bans), `biomes/the_lantern_deeps.md` (§6 ban 3, crystal-life principle)
+  (§4 cast, §6 bans), `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (§6 ban 3, crystal-life principle)
 - `flora_commission_template.md` (register/card structure; §8 RULED calls: interaction
   test, contrast law, set default 3, size bins)
 - `palettes/biome_palette_anchors.json` (the five biomes' families and accents)

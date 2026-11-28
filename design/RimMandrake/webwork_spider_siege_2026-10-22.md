@@ -24,7 +24,7 @@ shaded only / yields thrixweave / dies after a day / stays until cut.*
   it always draws a response (Q7). This siege is the other direction: the Webwork coming OUT.
 - No living giant; one biome per animal; the ollathrix is one race, one kind. The siege adds
   **no new creature and no siege caste**: it is ordinary `RM_Ollathrix` (combatPower 160).
-- Hard bans (`design/Jawa/worldbuilding/biomes/the_webwork.md` §6): never tamed or negotiated (a
+- Hard bans (`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §6): never tamed or negotiated (a
   siege has no parley, no tribute, no truce text); web comes from the mouth, never an abdomen.
 - Ban 4 (thrixweave comes only from the Webwork) gains one route by the owner's answer 2: silk the
   Webwork's own spiders spun, cut on your map, capped per siege.
@@ -51,7 +51,7 @@ Machinery the siege reuses rather than rebuilds:
 
 ## 1. The one hard fact: they cannot cross sun
 
-Canon (`the_webwork.md` §4, §5, §7b): *"helpless in direct sunlight"*, *"the owners physically
+Canon (`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §4, §5, §7b): *"helpless in direct sunlight"*, *"the owners physically
 cannot cross open sunlit ground"*, *"Nothing they do overcomes the dry heat of the desert."* On
 Ash'karr's tidally locked day side there is no night; only weather and shade turn the sun off.
 

@@ -172,7 +172,7 @@ Read aloud: izzai, ekkrai, rovvai — and beside them his own flamefang and syth
 ## Batch 5e — the Fever Wood (`the_fever_wood.json`, 12 rows; 4 in scope, 3 drafted here)
 
 *Canopy grazers and their small patient predators, in ambivalent harmony.* The September roster
-(`fever_wood_fauna_roster_2026-09-23.md`) adds eleven invented `RM_` creatures in a ruled register —
+(`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood fauna roster; deleted 2026-11-28)) adds eleven invented `RM_` creatures in a ruled register —
 vaulm, ollareth, drommath, brathek, lommerel, silloch, chellow, murrelith, thavrik, skellick — and
 these three donor/ported rows join it (rule 10). ⚠️ All three sit in bands that roster fills with
 `RM_` rows; their dispositions belong to the Fever Wood sitting, and the names exist so that
@@ -288,7 +288,7 @@ default.
    retired the identity patch, so the donor `AA_Razorjack` where it still spawns has fallen back to
    *razorjack*: the same creature reads two ways on the planet today, and that is a wiring defect
    independent of this item.
-2. **The aerofleet carries a sheet placeholder against a draft.** `the_forge.md` §4 (ratified
+2. **The aerofleet carries a sheet placeholder against a draft.** `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §4 (ratified
    2026-09-07) records *"Fumeriders (the Alpha Animals Aerofleet, renamed — recorded for the
    roster)"*; the roster JSON says of it *"flagged for owner review… rename rides the naming pass"*,
    the verdict sitting listed it among the 54 contested rows, and no patch applies it. So

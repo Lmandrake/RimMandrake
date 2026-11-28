@@ -36,7 +36,7 @@ as our setting prefers"*.
 - **Our own scale, our own art.** `infrastructure/state/items/TREE_GRAPHICS_OWNERSHIP_1.md`, owner verbatim: *"we should
   simply generate our own tree graphics at the scales we want and drop all the nonsense of multiple tree mods modifying
   our designs to who-knows-what scale."* The sweetline: *"Huge, ancient, powerful things (owner's ruling — never small
-  trees)."* (quoting `design/Jawa/worldbuilding/biomes/arid_shrubland.md` §4).
+  trees)."* (quoting `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §4).
 - **Huge plants get a body when chosen.** `design/RimMandrake/giant_footprint_design_2026-10-07.md` (HugeThings, owner
   Option 1, 2026-10-07): *"Solid trunk, open canopy — the stem blocks a small patch (~2×2 to 4×4 by species) so pawns
   path around it; clicking anywhere on the trunk selects it; you walk under the cap like a tree canopy."* Built for the

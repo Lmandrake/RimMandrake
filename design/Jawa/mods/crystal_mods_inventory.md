@@ -2,7 +2,7 @@
 
 _BENCH research pass, 2026-09-08. Def dump `mods=596/cec112bad2152f47 captured=2026-09-05T14:41:26Z`
 (measured via `measure` — `~/.claude/skills/measuring-large-artifacts`), cross-checked against mod
-XML on disk. Read against `design/Jawa/worldbuilding/biomes/the_lantern_deeps.md` (frozen
+XML on disk. Read against `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps sheet; deleted 2026-11-28) (frozen
 `BIOME_FREEZE_FABLE_REVIEW_1`) — this doc proposes, it does not rule._
 
 ## 1. The orange glowing crystal — identified: pyrinth

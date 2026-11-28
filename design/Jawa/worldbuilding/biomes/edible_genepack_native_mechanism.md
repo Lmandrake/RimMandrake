@@ -6,7 +6,7 @@
 > changes it; contradiction cards from the freeze review amend under this rule.
 
 
-Filed as `EDIBLE_GENEPACK_NATIVE_1`, owed by [the Slime's gene machine](the_slime.md) §7.
+Filed as `EDIBLE_GENEPACK_NATIVE_1`, owed by [the Slime's gene machine](`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28)) §7.
 Source: `GenepacksInjection.dll` (TommasoBelluzzo.GenepacksInjection, workshop 3784789591,
 packageId `TommasoBelluzzo.GenepacksInjection`) — **INACTIVE, not in ModsConfig.xml**, on
 disk only at
@@ -106,7 +106,7 @@ no further contact with the donor DLL to implement.**
 **Does not need copied**: `JobDriverGpi`'s exact toil shape, the float-menu provider, or the
 prisoner/slave-only gate — those exist to serve GenepacksInjection's own UX (drag a
 genepack to a captive), which is NOT the Slime's gene machine's UX (owner's design, §7 of
-`the_slime.md`: pick a target gene → the machine computes where the current carrying that
+`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28): pick a target gene → the machine computes where the current carrying that
 gene passes on the map → the pawn stands there in the open → activates → coma → emerges
 with the target gene *plus a hidden random rider* → must then take the Rot injection).
 That flow needs its OWN job/building logic built around the same core primitive — a
@@ -115,7 +115,7 @@ different targeting and framing entirely, not a copy of GenepacksInjection's job
 ## Why the C# has not been written yet
 
 The gene machine's actual content — the curated target-gene list (SW-race gifts, etc.) and
-the hidden odd-rider list — is still `the_slime.md`'s FIRST Owed item, unauthored, and
+the hidden odd-rider list — is still `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28)'s FIRST Owed item, unauthored, and
 needs an owner sitting. Writing a mod (About.xml, csproj, defs) around content that does not
 exist yet is exactly the premature scaffolding this repo's conventions warn against
 (`CLAUDE.md`: "Don't design for hypothetical future requirements"). **This document is the

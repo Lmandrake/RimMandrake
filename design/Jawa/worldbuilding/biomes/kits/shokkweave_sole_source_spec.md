@@ -1,7 +1,7 @@
 # SHOKKWEAVE_SOLE_SOURCE_1 — economy spec (DRAFT for build)
 
 Engine mapping for the sole-source ruling in
-`design/Jawa/worldbuilding/biomes/the_webwork.md` §6 ban 4 and §7 (frozen sheet,
+`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) §6 ban 4 and §7 (frozen sheet,
 `BIOME_FREEZE_FABLE_REVIEW_1`): **the silk IS hyperweave, renamed, and the ONLY
 way to obtain it in the game.** This spec invents no lore. Every def field and
 leak vector below was MEASURED against the frozen official dump

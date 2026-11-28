@@ -83,7 +83,7 @@ A **low, broad, ground-hugging slab** — wider than it is tall, roughly 2 : 1 l
 width from above, the way `GR_AberrantFleshbeast` reads as a lumpy mass rather than an
 animal with a neck. No head worth the name: a frontal cleft with a ring of teeth, no eyes,
 no ears, no face. **Six to eight short thick legs** in an irregular row down each flank
-(asymmetry is the register — `the_contagion.md` §9: "creatures that read as drafts").
+(asymmetry is the register — `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §9: "creatures that read as drafts").
 
 **The sacs are the point of the silhouette.** Five to seven **translucent, taut,
 membranous sacs** of clearly different sizes, budding from the dorsal ridge and the upper
@@ -268,8 +268,8 @@ donor sprites (dominant opaque colours, quantised to 16 levels):
 
 Use that for the **body**, so it sits beside the GR/VQEA mutants as one family. For the
 **sacs**, take the campaign's own established goo palette rather than the donors':
-`the_slime.md` §"artistic theme" — *"translucent greens and ambers, membrane pinks"* — and
-`the_contagion.md` §9 — *"pink-and-blue aberrations, the grey-white of husks"*. So: sac
+`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) §"artistic theme" — *"translucent greens and ambers, membrane pinks"* — and
+`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §9 — *"pink-and-blue aberrations, the grey-white of husks"*. So: sac
 membrane in a desaturated membrane-pink (`#c08080` family) over a **sick amber-green
 fill** (chemfuel-amber toward bile-green; it must read *fuel*, not water), with a small
 near-white specular. **Value rule:** the sacs must be visibly LIGHTER than the body so
@@ -325,7 +325,7 @@ Left open for the owner / BENCH, with the default that ships if nobody rules:
 
 - `infrastructure/state/items/closed/BOOM_FAMILY_CUT_1.md`, `ASSAILANT_FLESH_DUNGEON_1.md`, `infrastructure/state/items/ANCIENT_WAR_LAB_1.md`
 - `design/Jawa/worldbuilding/review/round2/reserved_groups_draft.md` §1, §9, rulings 2026-09-10
-- `src/RimUtinni/UtinniPatches/Patches/AncientsAreRakata.xml` header; `ANCIENTS_AS_RAKATA_SPEC.md`; `reconciled_lore/03_deep_history.md`; `infrastructure/state/canon.yml` `assailant_reveal_arc`, `anomaly_content`; `dungeons_arc_spec.md` §1–2; `biomes/assailant_weapon_remnants.md`, `the_contagion.md` §9, `the_slime.md` palette line
+- `src/RimUtinni/UtinniPatches/Patches/AncientsAreRakata.xml` header; `ANCIENTS_AS_RAKATA_SPEC.md`; `reconciled_lore/03_deep_history.md`; `infrastructure/state/canon.yml` `assailant_reveal_arc`, `anomaly_content`; `dungeons_arc_spec.md` §1–2; `biomes/assailant_weapon_remnants.md`, `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §9, `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) palette line
 - `design/NAMING_SCHEME_PLAN.md`; `Alien_Bestiary.md` §1; `creature_names_ashkarr.md`; `creature_recognizability_rule.md`; `creature_normalization_doctrine.md`; `creature_size_model.md` §1, §4; `beast_normalization_spec.md` Law 3
 - Core `Races_Animal_CowGroup.xml` (Boomalope), `Races_Animal_SquirrelGroup.xml` (Boomrat), `DamageDefs/Damages_Environmental.xml` (Flame), `Damages_Misc.xml` (Bomb); Biotech `Damages_Misc.xml` (ToxGas)
 - RimSage: `DeathActionWorker_BigExplosion`, `_SmallExplosion`, `_ToxCloud`, `DeathActionProperties`, `GenExplosion.DoExplosion`, and the worker-class sweep

@@ -37,7 +37,7 @@ It is not a sea, it is not dark, and the ship lands on it like any ground.
 > *"The sky roils with eternal anger and lightning yet no rain ever falls. Water is acid, animals are minerals, and
 > life twists under the load… including you."* (owner, typed 2026-10-20)
 
-> *"A forest slowly turning into a smelter, lit like a dawn that never arrives."* (`cauldron.md` §9)
+> *"A forest slowly turning into a smelter, lit like a dawn that never arrives."* (`design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) §9)
 
 *"A low, wet-black forest standing in permanent dusk over ground that breathes."* The terminator is where the
 dayside's scorched crust meets the nightside's hoarded volatiles, and where they touch they react. There is no

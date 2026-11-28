@@ -31,7 +31,7 @@ So a second look at the silent passes covers 29 ideas, not about 14.
 | Sleeping Ice 2 | the kesshet | *"I don't like any of these. We should likely just pass this. Home for now."* 2026-10-01 | the design's entry 2 |
 | Sleeping Ice 2 | the Keel-Press | the same words | the same |
 | Weeping Stones 3 | the pilgrim passage through the ship | *"None of these. Close misses."* 2026-10-02 | the design's entry 3 |
-| The Rot 1 | the sheened hull | *"none of these hit the mark"* 2026-10-02 | `design/Jawa/worldbuilding/biomes/rot_bedazzle_review_2026-10-02.md` §8, item 3 |
+| The Rot 1 | the sheened hull | *"none of these hit the mark"* 2026-10-02 | `design/concepts/TheRot/rewrite_choices.md` (old Rot bedazzle review; deleted 2026-11-28) §8, item 3 |
 | Cauldron 1 | Scabweight (GPT's extension of the ship scab) | *"None of these thanks"* 2026-09-30 | `design/concepts/Cauldron/rewrite_choices.md` |
 | The Chill 5 | tanker runs as the fuel mechanic | *"You're not extra flammable on the way home, just right next to that explosive lake..."* 2026-09-02 | the design's entry 5 |
 | Twilight Sea 5 | the selling of light | his words of 2026-09-27, quoted in the design | the design's entry 5 |

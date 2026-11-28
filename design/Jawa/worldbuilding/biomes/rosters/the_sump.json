@@ -368,32 +368,32 @@
     }
   ],
   "law_sources": [
-    "the_sump.md §0 (donor corrections: animalDensity 3.5 → sparse-but-strange; bumbledrone hives kept), §4, §6 bans",
+    "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §0 (donor corrections: animalDensity 3.5 → sparse-but-strange; bumbledrone hives kept), §4, §6 bans",
     "_freeze_rulings_2026-09-07.md R26 (tar churned upstream from Pyrelands ash + water; entombment identity), R9 (entombs all who fall into it), R5 (tar is processed, slow, not fuel)",
     "_assignment_prep.md §9",
     "owner cards 2026-09-09"
   ],
   "new_defs": [
     {
-      "from_sheet": "the_sump.md §4 (family register with sarlacc_spec.md and the Fever Wood deep thing)",
+      "from_sheet": "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §4 (family register with sarlacc_spec.md and the Fever Wood deep thing)",
       "kind": "creature",
       "mechanic_load": "C#: SUMP_MECHANICS_1 — wake causes, evacuation frame; §6 ban 2: NEVER a wild/fightable roster spawn, so it is deliberately absent from fauna above",
       "name": "tar beast (Patient family — slow station-eating set-piece, woken by deep digs/explosions/greedy pumping)"
     },
     {
-      "from_sheet": "the_sump.md §4 — no donor passes (all rodent donors are Earth reskins, banned)",
+      "from_sheet": "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §4 — no donor passes (all rodent donors are Earth reskins, banned)",
       "kind": "creature",
       "mechanic_load": "none blocking for the def; mouse-line telegraphy rides SUMP_MECHANICS_1",
       "name": "sump-mouse (splay-footed oil-shedding mouse-analog — prey base, charm, and the mouse-line instrument)"
     },
     {
-      "from_sheet": "the_sump.md §4",
+      "from_sheet": "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §4",
       "kind": "plant",
       "mechanic_load": "crop + harvest def; fuel accessibility clause rides R5",
       "name": "wick-plant (slow-burning stems; candles and lamp-stock; farmed fire-in-waiting)"
     },
     {
-      "from_sheet": "the_sump.md §4 (nightside lush rule working as written)",
+      "from_sheet": "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §4 (nightside lush rule working as written)",
       "kind": "plant",
       "mechanic_load": "none blocking",
       "name": "edge chemotroph ring flora (waxy grey-greens feeding on the tar's energy)"

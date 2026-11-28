@@ -6,7 +6,7 @@
 
 Item: `infrastructure/state/items/closed/SARLACC_NATIVE_HABITAT_1.md`. Premise binding everything:
 **the sarlacc is a well, not a predator; killing one is campaign-scale; it reads as grown in
-place.** Kept deliberately OUT of `biomes/deep_desert.md` (its ticket, sheet's "Owed" list).
+place.** Kept deliberately OUT of `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) (its ticket, sheet's "Owed" list).
 
 ## 1. What exists today (MEASURED unless marked)
 
@@ -36,7 +36,7 @@ The item's main design work. Three framings, each honouring: well not predator �
 is campaign-scale · grown in place · "many, semi-permanent when huge, smaller mobile ones."
 
 ### Framing A — the water ladder (the overnight draft's)
-Stage = how much water one individual holds; mass IS the balance sheet (`deep_desert.md` §4).
+Stage = how much water one individual holds; mass IS the balance sheet (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §4).
 **I swimmer** (a pawn: sub-sand PawnKindDef, appraises like every biome predator, born from a
 canteen-egg, a countdown) → **II anchored** (a building + a few tentacle pawns: rooted on a
 seep, pit that breaks the yardang grain, dew forming at the lip) → **III cistern** (landmark +
@@ -95,7 +95,7 @@ open check, still unchecked.
 
 ## 4. The deep-desert carve-out — wording options
 
-Current ban (`deep_desert.md` §6.5): *"No green in the open, and no standing surface water
+Current ban (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6.5): *"No green in the open, and no standing surface water
 except brine seeps."* Three ways to carve the sarlacc out, strictest to loosest:
 
 **W-A — the draft's full clause** (`sarlacc_native_habitat_draft.md` §5, verbatim there): the
@@ -157,5 +157,5 @@ sarlacc design doc**, cross-cited both ways per the superseding rule.
 
 ## Owed after the sitting
 Rulings propagated: strikes into `sarlacc_spec.md` (its §1 "one sarlacc" language, "ONE ever"
-pearl, digested-memories layer), the ban-5 edit INTO `deep_desert.md`, the item file updated,
+pearl, digested-memories layer), the ban-5 edit INTO `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md), the item file updated,
 and this pack superseded by the ruled design doc.

@@ -9,7 +9,7 @@
     {
       "claim": "Plant_Bloddle has no green leafy above-ground parts",
       "status": "MEASURED",
-      "why": "green-dominant pixel fraction 0.0000 on all three Graphic_Random variants (BloddleA/B/C, 256x256, donor mlie Star Wars Animal Collection workshop 3497316713, extracted from Mlie_StarWarsAnimalCollection AssetBundle swplants/Bloddle/*): opaque pixels 19962/18021/20085, green pixels 0/0/0 on every variant, even under a loose g>r-and-g>b test. Average colour is warm brown/tan (~RGB 143,121,76), a bulbous rounded body with no leaf shapes — passes dune_sea.md §6's 'no green, no leaves' ban. Not glassy/white/mirrored per §6's positive aesthetic guidance, but that is a separate stylistic note, not the checkable ban this claim covers. BLODDLE_DUNE_SEA_EYE_TEST_1, 2026-09-20."
+      "why": "green-dominant pixel fraction 0.0000 on all three Graphic_Random variants (BloddleA/B/C, 256x256, donor mlie Star Wars Animal Collection workshop 3497316713, extracted from Mlie_StarWarsAnimalCollection AssetBundle swplants/Bloddle/*): opaque pixels 19962/18021/20085, green pixels 0/0/0 on every variant, even under a loose g>r-and-g>b test. Average colour is warm brown/tan (~RGB 143,121,76), a bulbous rounded body with no leaf shapes — passes design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) §6's 'no green, no leaves' ban. Not glassy/white/mirrored per §6's positive aesthetic guidance, but that is a separate stylistic note, not the checkable ban this claim covers. BLODDLE_DUNE_SEA_EYE_TEST_1, 2026-09-20."
     },
     {
       "claim": "nocturnal-behaviour ban (dune sea ban 1) enforced",
@@ -425,7 +425,7 @@
     {
       "def": "Ronto",
       "disposition": "move:Desert",
-      "reason": "deep desert ban 7: no large surface herds — bs 6.0 herd (MEASURED); herds belong to Desert where a herd is infrastructure (desert.md §4)"
+      "reason": "deep desert ban 7: no large surface herds — bs 6.0 herd (MEASURED); herds belong to Desert where a herd is infrastructure (design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28) §4)"
     },
     {
       "def": "Scavrat",
@@ -782,7 +782,7 @@
     {
       "commonality": 0.1,
       "def": "RM_LightPipeNub",
-      "law": "EXTREME_DESERT_SIGNATURE_FLORA_1 (2026-09-20) — dune_sea.md SS4: the region's whole visible flora. ->RM_LightPipeNub with the Q1 tier move (2026-09-27); biosilica harvest item checked at build (Q12)."
+      "law": "EXTREME_DESERT_SIGNATURE_FLORA_1 (2026-09-20) — design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) SS4: the region's whole visible flora. ->RM_LightPipeNub with the Q1 tier move (2026-09-27); biosilica harvest item checked at build (Q12)."
     },
     {
       "commonality": 0.05,
@@ -792,7 +792,7 @@
     {
       "commonality": 0.01,
       "def": "RM_Ollim",
-      "law": "EXTREME_DESERT_SIGNATURE_FLORA_1 (2026-09-20) — deep_desert.md SS4b's shade tree, sparse per the sheets' own \"if the roster looks healthy, it is wrong\" ruling. ->RM_Ollim / RM_OllimWood with the Q1 tier move (2026-09-27)."
+      "law": "EXTREME_DESERT_SIGNATURE_FLORA_1 (2026-09-20) — design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) SS4b's shade tree, sparse per the sheets' own \"if the roster looks healthy, it is wrong\" ruling. ->RM_Ollim / RM_OllimWood with the Q1 tier move (2026-09-27)."
     },
     {
       "commonality": 0.008,
@@ -863,8 +863,8 @@
     }
   ],
   "law_sources": [
-    "dune_sea.md §6/§Roster",
-    "deep_desert.md §6",
+    "design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) §6/§Roster",
+    "design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6",
     "_freeze_rulings_2026-09-07.md R22 (one merged roster, strict intersection)",
     "_assignment_prep.md §1, §9",
     "BIOME_FAUNA_ASSIGNMENT_SITTING_1.md owner cards 2026-09-09"
@@ -921,17 +921,17 @@
     {
       "kind": "creature-family",
       "name": "the sand busters (vanilla infestation trio rebuilt)",
-      "from_sheet": "dune_sea.md amendment 2026-09-24 (owner-ruled at NIGHTSIDE_ICE_DESIGN_SITTING_1)",
+      "from_sheet": "design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) amendment 2026-09-24 (owner-ruled at NIGHTSIDE_ICE_DESIGN_SITTING_1)",
       "mechanic_load": "vanilla infestation mechanics, ONE planetary home: hive eruption from dry sand, incident biome-gated here and BANNED planet-wide by the Utinni scenario layer; bodies rebuilt to sheet law — giant or grain-scale only, sun-axis polarised, no nameable insect/spider silhouette; owner: sand BUSTERS, they erupt, they do not swim. Build FILED 2026-09-27 (Q9, SANDBUSTER_CASTES_BUILD_1): castes ruukka (giant eruptor) + oorrik (grain swarm), the mound a structure"
     },
     {
-      "from_sheet": "stillsand_roster_fillout_2026-09-27.md — the 2026-09-27 fill-out commission (owner, typed: 'but we need to fill out that roster. That's silly. More!')",
+      "from_sheet": "design/concepts/Stillsand/rewrite_choices.md (old Stillsand page stillsand roster fillout of 2026-09-27; deleted 2026-11-28) — the 2026-09-27 fill-out commission (owner, typed: 'but we need to fill out that roster. That's silly. More!')",
       "kind": "creature",
       "mechanic_load": "reuses shipped comps only (core flight; RM_FilterFeed*; RM_CompFluidSacs; vanilla corpse diet; RM_CompDungSeeder + shade stack)",
       "name": "six fill-out species BUILT (RM_Soorrak, RM_Gaanok, RM_Liikka, RM_Duumma, RM_Veessa, RM_Loomma) in STILLSAND_BEDAZZLE_CONTENT_1 (built 2026-10-01)"
     },
     {
-      "from_sheet": "stillsand_roster_fillout_2026-09-27.md §3 (same commission)",
+      "from_sheet": "design/concepts/Stillsand/rewrite_choices.md (old Stillsand page stillsand roster fillout of 2026-09-27; deleted 2026-11-28) §3 (same commission)",
       "kind": "plant",
       "mechanic_load": "hourbloom rides the shipped RM_IncidentWorker_BloomBurst; the other two are pure XML",
       "name": "three fill-out flora BUILT (RM_Hourbloom, RM_KneelOllim, RM_Glasscrust) in STILLSAND_BEDAZZLE_CONTENT_1 (built 2026-10-01)"

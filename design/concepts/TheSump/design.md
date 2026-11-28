@@ -28,7 +28,7 @@ passed anything. The special-mechanics review of 2026-10-22 records every Sump m
 
 ## What this place is
 
-> *"Black glass under a sun that never rises, holding a million years of the unlucky, perfectly."* (`the_sump.md`,
+> *"Black glass under a sun that never rises, holding a million years of the unlucky, perfectly."* (`design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28),
 > header)
 
 The planet's oil sump: the lowest basin on Ash'karr, just past the terminator on the night side, filled by every

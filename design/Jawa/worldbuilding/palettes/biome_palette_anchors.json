@@ -20,7 +20,7 @@
    "accent": "#c9a84c",
    "accentLabel": "waxy gold (sunward flank)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/arid_shrubland.md §9",
+   "sheet": "design/concepts/LeaningScrub/rewrite_choices.md (old Leaning Scrub sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “silver-green fuzz banding to grey fog-country darkward and waxy gold sunward”",
     "§9: “venomvine as near-black islands” (family dark end)"
@@ -43,7 +43,7 @@
    "accent": "#a8b878",
    "accentLabel": "pale green (ultracactus / dew-line)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/desert.md §9",
+   "sheet": "design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “hot low sun on lit faces — amber, ochre, rust — against long cool blue shadows”",
     "§9: “The only greens are the pale ultracactus flush with the ground and the dew-line halo”"
@@ -69,7 +69,7 @@
    "accent": "#2f9245",
    "accentLabel": "the hard green line (river/coast edge)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/dune_sea.md §9",
+   "sheet": "design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “ochre, bone, rust-tan and pale gold in the sand”",
     "§9: “a hard green line arrives with no warning … the most saturated thing on the dayside”"
@@ -94,7 +94,7 @@
    ],
    "accent": null,
    "accentLabel": "none — zero accents claimed (§8.4 allows zero)",
-   "sheet": "design/Jawa/worldbuilding/biomes/deep_desert.md §9",
+   "sheet": "design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “bleached bone, pale dust, wind-glazed dark stone, salt-white. No green anywhere in the open”",
     "§9: “no black char, because nothing has ever burned here”"
@@ -143,7 +143,7 @@
    "accent": "#4f9fe8",
    "accentLabel": "glow-blue darklight (gamma flora)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/abyss.md §9",
+   "sheet": "design/concepts/Abyss/rewrite_choices.md (old Abyss sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “obsidian black, glow-blue, lamp-yellow, hydrocarbon-frost grey on the rime faces”",
     "§9: “blue darklight gammas against yellow giant flora, a harbor-at-night palette”"
@@ -166,7 +166,7 @@
    "accent": "#4fd6a0",
    "accentLabel": "aurora-green / pan chemistry color",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/sleeping_ice.md §9",
+   "sheet": "design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “white dirty ice over blue-black rock … aurora green and violet as the ambient · starlight grey”",
     "§9: “in the pans and nowhere else, the shockingly clean saturated chemistry colour”"
@@ -187,7 +187,7 @@
    "accent": "#eaac27",
    "accentLabel": "mineral-ochre runoff band (owner reference)",
    "accentDerivation": "owner-reference",
-   "sheet": "design/Jawa/worldbuilding/biomes/cauldron.md §9",
+   "sheet": "design/concepts/Cauldron/rewrite_choices.md (old Cauldron sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “wet black and slate ground · bone-pale trunks streaked with grey metal tears”",
     "OWNER (2026-09-10): “Artistic reference for Poison Forest. Rainbow springs due to minerals and chemistry, not vulcanism.”"
@@ -238,7 +238,7 @@
    "accent": "#55c0f0",
    "accentLabel": "blue-fire halo (Burners)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_blue_desert.md §9",
+   "sheet": "design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “scattering-blue at distance, glass-clear and grey underfoot; transparent flora refracting”",
     "§9: “the Burners' halos of blue fire the only warm light for a hundred kilometers”"
@@ -260,7 +260,7 @@
    "accent": "#6b8fd6",
    "accentLabel": "aberration blue (pink-and-blue)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_contagion.md §9",
+   "sheet": "design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “red water, red fog, pink-and-blue aberrations, the grey-white of husks and sterilized matter at the burn line”"
    ],
@@ -281,7 +281,7 @@
    "accent": "#5e7d3a",
    "accentLabel": "slot-moss green (only in blue shade)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_cracked_lands.md §9",
+   "sheet": "design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “cracked clay grey-white, red-brown flood stain on the walls, moss green in the slots”",
     "§9: “the green only ever in the blue shade”"
@@ -303,7 +303,7 @@
    "accent": "#e0a83c",
    "accentLabel": "nectar amber / steam-lamp gold",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_fever_wood.md §9",
+   "sheet": "design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “living-wood browns and moss greens, nectar amber, oil-sheen rainbows on the seeps”",
     "§9: “warm steam-lamp gold and green-filtered sun in the crown”"
@@ -325,7 +325,7 @@
    "accent": "#7ce22a",
    "accentLabel": "fireweed's defiant green",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_forge.md §9",
+   "sheet": "design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “basalt black, obsidian gloss, seam-red, ash grey, fireweed's defiant green in the flash-zones, beldon amber”"
    ],
@@ -346,7 +346,7 @@
    ],
    "accent": null,
    "accentLabel": "none — zero accents claimed (§8.4 allows zero)",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_greentide.md §9",
+   "sheet": "design/concepts/Greentide/rewrite_choices.md (old Greentide sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “every green at once, white steam, black mud, the river's gradient from glass-clear … to milk and salt-crust”"
    ],
@@ -389,7 +389,7 @@
    "accent": "#e8862e",
    "accentLabel": "imported kyber orange",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_lantern_deeps.md §9",
+   "sheet": "design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “blue-on-black, fungal grey and green, the metal and ceramic of superb dead technology, the orange of the imported crystal”"
    ],
@@ -409,7 +409,7 @@
    "accent": "#e0559a",
    "accentLabel": "rainbow-bloom (representative hex of a multi-hue suite)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_miasma.md §9",
+   "sheet": "design/concepts/Miasma/rewrite_choices.md (old Miasma sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “muck-browns and mangal greens, salt-crust white on the sea side”",
     "§9: “the rainbow flora burning through it: genuine, saturated, beautiful color that means exactly what it seems to mean”"
@@ -473,7 +473,7 @@
    "accent": "#5ac8e8",
    "accentLabel": "glow-blue (glowstool constellations)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_rot.md §9",
+   "sheet": "design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “bone white, lilac, milk white, glow-blue and lantern-gold against wet black soil”"
    ],
@@ -534,7 +534,7 @@
    "accent": "#86c81e",
    "accentLabel": "acid-green pool (the rainbow pools' lead hue)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_scarlands.md §9",
+   "sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “crater-black glower crusts, rust and bone of the works, slag grey”",
     "§9: “the rainbow pools as the only saturation on the map: acid greens, copper blues, sulfur yellows, all lying about what they are”"
@@ -554,7 +554,7 @@
    "accent": "#d8879a",
    "accentLabel": "membrane pink (rich ground)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_slime.md §9",
+   "sheet": "design/concepts/GelatinousSlime/rewrite_choices.md (old Slime sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “translucent greens and ambers, membrane pinks in the rich ground, the grey of drowned ruins”"
    ],
@@ -576,7 +576,7 @@
    "accent": "#e0a63c",
    "accentLabel": "lamp gold (wick-gardens)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_sump.md §9",
+   "sheet": "design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “every black (wet, glassy, matte), horizon amber, lamp gold, the waxy grey-greens of the edge-flora, rust of the derricks”"
    ],
@@ -612,7 +612,7 @@
    "accent": "#f2ead6",
    "accentLabel": "bone-white bloom (pale-flowers, glowing)",
    "accentDerivation": "prose",
-   "sheet": "design/Jawa/worldbuilding/biomes/the_webwork.md §9",
+   "sheet": "design/concepts/Webwork/rewrite_choices.md (old Webwork sheet; deleted 2026-11-28) §9",
    "derivedFrom": [
     "§9: “every dark green, dead white silk, bone-white blooms, the red-brown of hide-woven nests”",
     "§9: “the pale flowers glowing in the dark like route-lights”"
@@ -635,7 +635,7 @@
    "accent": "#7c3f92",
    "accentLabel": "sickly radiance violet (radiotroph glow)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/wastes.md §9",
+   "sheet": "design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “salt white, ash grey, vitrified black-green, brine-pool mineral color — and the sickly radiances against it”"
    ],
@@ -657,7 +657,7 @@
    "accent": "#4aa88e",
    "accentLabel": "verdigris (where metal meets moss)",
    "accentDerivation": "prose+art",
-   "sheet": "design/Jawa/worldbuilding/biomes/weeping_stones.md §9",
+   "sheet": "design/concepts/WeepingStones/rewrite_choices.md (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) §9",
    "derivedFrom": [
     "§9: “bone-white sunlit stone; wet black weep-streaks; green held in blue shade; verdigris where metal meets moss”"
    ],

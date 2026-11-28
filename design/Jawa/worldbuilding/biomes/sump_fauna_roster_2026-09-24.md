@@ -6,7 +6,7 @@ _Drafted by a Fable design subagent, 2026-09-24, against the frozen sheet, for t
 **Status: DESIGN PROPOSAL. Nothing authored.**
 
 Subject: `RM_TheSump` (packageId `mandrake.rm.thesump`, `THESUMP_RM_MOD_BUILD_1`).
-Companion doc: `sump_flora_roster_2026-09-24.md`. Frozen sheet: `the_sump.md` —
+Companion doc: `sump_flora_roster_2026-09-24.md`. Frozen sheet: `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) —
 its rulings bind; this roster adds detail and never changes one.
 
 > **AMENDED 2026-09-24, same sitting: all 8 open rulings landed** (three typed

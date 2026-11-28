@@ -116,7 +116,7 @@ Source names. In `design/Jawa/worldbuilding/biomes/`: *sheet* = `the_grey_deep.m
 pass* = `the_grey_deep_flora_pass_2026-09-27.md`; *sentinel* = `grey_deep_pool_sentinel_2026-09-27.md`; *agenda* =
 `grey_deep_sitting_agenda_2026-09-27.md`; *shore sheet* = `terminator_sea.md`; *cast proposal* =
 `terminal_seas_cast_proposal_2026-09-25.md`; *roster* = `rosters/the_grey_sea.json`; *Twilight danger* =
-`the_twilight_deep_danger_pass_2026-09-27.md`; *Miasma sheet* = `the_miasma.md`; *freeze rulings* =
+`the_twilight_deep_danger_pass_2026-09-27.md`; *Miasma sheet* = `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28); *freeze rulings* =
 `_freeze_rulings_2026-09-07.md`. Elsewhere in `design/`: *catch rosters* =
 `Jawa/worldbuilding/sea_catch_rosters_2026-09-24.md`; *landmarks* = `Jawa/worldbuilding/enrichment/grey_sea.csv`;
 *world definition* = `Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md`; *legacy index* =

@@ -325,7 +325,7 @@
     {
       "from_sheet": "the_propane_lakes §4",
       "kind": "creature",
-      "mechanic_load": "C#: flame-halo movement VFX + detonation-on-death (shared authoring with the Blue Desert's Burners — the_blue_desert.md fauna-authoring owed)",
+      "mechanic_load": "C#: flame-halo movement VFX + detonation-on-death (shared authoring with the Blue Desert's Burners — design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28) fauna-authoring owed)",
       "name": "Burner, polar ascendant form (blue-fire halo as LOCOMOTION — 'almost required'; apex of the Blue Desert's line)"
     },
     {

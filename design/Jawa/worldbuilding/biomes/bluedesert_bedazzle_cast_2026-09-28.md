@@ -3,9 +3,9 @@
 
 **Item:** `BLUEDESERT_BEDAZZLE_SITTING_1` (movement 4: commission) · **Date:** 2026-09-28
 **Feeds:** `BLUEDESERT_RULED_CONTENT_1` (defs) + `BLUEDESERT_MECHANICS_BUILD_1` (mechanics)
-**Authorities:** the 2026-09-28 amendment block in `the_blue_desert.md` (ruled names and
-facts) · `bluedesert_bedazzle_review_2026-09-28.md` §3/§4/§5 (developed pitches + turn-2
-rulings) · `creatures/blue_desert_hydrocarbon_life.md` (the built cast's register, stats
+**Authorities:** the 2026-09-28 amendment block in `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) (ruled names and
+facts) · `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert bedazzle review; deleted 2026-11-28) §3/§4/§5 (developed pitches + turn-2
+rulings) · `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert page blue desert hydrocarbon life; deleted 2026-11-28; §1 kept verbatim in design/concepts/BlueDesert/old_text_carried_2026-11-28.md) (the built cast's register, stats
 laws, the charge family §2).
 
 ## 0. Shared law — every card below obeys this without restating it

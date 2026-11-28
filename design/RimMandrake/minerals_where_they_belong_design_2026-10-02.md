@@ -177,29 +177,29 @@ Steel deep deposit (F11). That is the whole of "things like iron".
 | | lanternstone | biome rock wall + F11 deep | `RM_LanternstoneWall`, `RM_Lanternstone` | BUILT; deep leaks planet-wide (§4) |
 | | gems: diamond, ruby, sapphire; rough gem | F4 crystal clusters (Minerals Sparkle `allowedBiomes`) + F2 vein | `MineableDiamond/Ruby/Sapphire`, `*Crystal` | PROPOSED — the cave is where crystals belong in the docs already |
 | | glowstone | F4 cluster | `GLO_MineableGlowstone` | PROPOSED |
-| | Rakatan kyber mine; mindstone | F12 custom location | none yet | PROMISED `the_lantern_deeps.md:157,168` |
+| | Rakatan kyber mine; mindstone | F12 custom location | none yet | PROMISED `design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28):157,168` |
 | **Rust Cathedral** | steel | deck plate walls (free bulk) | `RUT_CathedralDeckPlate` | BUILT |
 | | dead smartsteel | F10 salvage seam | `RUT_MineableDeadSmartsteel` | BUILT |
 | | live pattern metal | F11 deep, this biome only | `RUT_LivePatternMetal` | BUILT; deep leaks planet-wide (§4) |
 | | components (industrial, spacer) | F10 ruin salvage | loot on deconstruct | PROPOSED |
 | **Cauldron** | steel | F7 tree second yield | `RM_CompMetalYield` on thornwood/martyr | BUILT |
 | | vexxith | F7 shear from the vexxiss | working name | PROMISED (turn-4 ruling) |
-| **The Forge** | obsidian | F2 biome vein | Odyssey `MineableObsidian` (a forced-def GenStep already exists in `TileMutatorWorker_ObsidianDeposits`) | PROPOSED; obsidian PROMISED `the_forge.md:140` |
-| | components, plasteel/durasteel | F10 tower salvage | loot | PROMISED `the_forge.md:143,148` |
-| | tibanna | F7 beldon herds ONLY | `RUT_TibannaGas` | RULED `the_forge.md:127` |
+| **The Forge** | obsidian | F2 biome vein | Odyssey `MineableObsidian` (a forced-def GenStep already exists in `TileMutatorWorker_ObsidianDeposits`) | PROPOSED; obsidian PROMISED `design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md):140` |
+| | components, plasteel/durasteel | F10 tower salvage | loot | PROMISED `design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md):143,148` |
+| | tibanna | F7 beldon herds ONLY | `RUT_TibannaGas` | RULED `design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md):127` |
 | **Flooded Canyon (Cracked Lands)** | fossils, amber | F9 stratum seams | `RM_FossilSeam_*`; donor `BMT_MineableAmber/Fossils` confined here | seams BUILT; amber PROPOSED |
 | | jade | F2 biome vein in canyon walls | `MineableJade` | PROPOSED |
 | **Wasteland (the Wastes)** | brine plate, drazz, tekk | F7 colony beds | `RM_BrineDeposit_*` | BUILT |
 | | bezoars | F7 carcass seams | `RM_MiddenshellSeam`, `RM_MiddenshellVitrifiedSeam` | BUILT |
-| | salt, glass | F5 basin crust | none | PROMISED `wastes.md:246` |
-| | uranium, components | F10 warcasket cores, war salvage | loot | PROPOSED (`wastes.md:247-253` names the salvage) |
-| **Warscar** | Beskar, durasteel, spacer components | F10/F12 sealed salvage trove, stripped fleet | loot table | PROPOSED; trove PROMISED `the_scarlands.md:190,233` |
+| | salt, glass | F5 basin crust | none | PROMISED `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):246` |
+| | uranium, components | F10 warcasket cores, war salvage | loot | PROPOSED (`design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):247-253` names the salvage) |
+| **Warscar** | Beskar, durasteel, spacer components | F10/F12 sealed salvage trove, stripped fleet | loot table | PROPOSED; trove PROMISED `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):190,233` |
 | **Weeping Stones** | seep-salt | F5 crust off steamfrond vents (the only source) | `RM_SeepSalt` | BUILT |
 | **Miasma** | delta salt | F5/F7 | `RM_DeltaSalt` | BUILT |
 | **Stillsand** | glass sand, fine sand | F8 sieve | `RM_SandSieve` | BUILT |
 | **Blue Desert** | blue ice | biome wall | `RM_BlueIceMineable` | BUILT |
-| | meteoritic metal (silver, gold, a little uranium) | F3 nodules + F10 wreckage at the ablation line | none | PROMISED `the_blue_desert.md:221,251`; metals PROPOSED |
-| **Contagion** | gallium | F7 off Red Spore shells | none | PROMISED `the_contagion.md:210` |
+| | meteoritic metal (silver, gold, a little uranium) | F3 nodules + F10 wreckage at the ablation line | none | PROMISED `design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28):221,251`; metals PROPOSED |
+| **Contagion** | gallium | F7 off Red Spore shells | none | PROMISED `design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28):210` |
 | **Sump** | mixed (bones, sunken machines) | F9 dig strata | `RUT_DigShaft`, `RUT_DigStratumTable` | BUILT |
 | | deepchem | F11 deep, this biome only | `VCHE_Deepchem` | PROPOSED (tar country) |
 | **Propane Lake (the Chill)** | rime nodules (propane) | F7 plant | none | PROMISED `the_propane_lakes.md:47,140` |

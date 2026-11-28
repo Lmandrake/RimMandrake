@@ -1,7 +1,7 @@
 -- moisture_walled_compound.lua - "The Walled Compound" (MOISTURE_FARM_TEMPLATES_1,
 -- RimUtinni tier, ZBiome_Badlands): a real wall ring (not sandbags) around a
 -- family house, a small cistern room, a vaporator cluster on the shade side,
--- an animal pen and family graves - the_cracked_lands.md section 8's "walled
+-- an animal pen and family graves - design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) section 8's "walled
 -- compounds", walls facing the sun and the flood: the gate sits on the
 -- north wall, away from both, and the south (flood-facing) wall is unbroken.
 --

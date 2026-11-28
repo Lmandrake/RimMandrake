@@ -1902,7 +1902,7 @@
   {
    "def": "VanillaIceSheetZoo",
    "sheet": "sleeping_ice",
-   "ruling": "sleeping_ice.md §0 + owner card 2026-09-09",
+   "ruling": "design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28) §0 + owner card 2026-09-09",
    "reason": "NOT A DEF — records that vanilla IceSheet's arctic zoo (bears, muffalo, hares, penguins, fish) is never inherited: RUT_SleepingIce overrides every list (sheet §0, own-def ruling); Earth five appear nowhere (owner card)"
   },
   {

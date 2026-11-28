@@ -12,30 +12,30 @@ lies in the ring plane, so the ring throws no broad shadow band across the disc.
 
 | record biome | face | seed colour | seen from orbit | frozen sheet |
 |---|---|---|---|---|
-| RUT_ExtremeDesert | Stillsand | pale tan | pale gold and bone dune sheets, machined-regular ripple, glass glints, utterly dry | deep_desert.md |
-| RUT_Desert | LongShade | warm tan | amber and ochre sand with rust outcrops and long cool blue shadows near the terminator | desert.md |
-| RUT_AridShrubland | LeaningScrub | olive tan | root-bound dun crust with a dusty grey-olive scrub fuzz | arid_shrubland.md |
-| RUT_Wasteland | Wasteland | putty grey | salt white and ash-grey flats with vitrified black-green scars | wastes.md |
-| RUT_CrackedLands | CrackedLands | brick red | grey-white cracked clay pans with red-brown flood stain | the_cracked_lands.md |
+| RUT_ExtremeDesert | Stillsand | pale tan | pale gold and bone dune sheets, machined-regular ripple, glass glints, utterly dry | `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) |
+| RUT_Desert | LongShade | warm tan | amber and ochre sand with rust outcrops and long cool blue shadows near the terminator | `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) |
+| RUT_AridShrubland | LeaningScrub | olive tan | root-bound dun crust with a dusty grey-olive scrub fuzz | `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) |
+| RUT_Wasteland | Wasteland | putty grey | salt white and ash-grey flats with vitrified black-green scars | `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md) |
+| RUT_CrackedLands | CrackedLands | brick red | grey-white cracked clay pans with red-brown flood stain | `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) |
 | RUT_RustCathedral | RustCathedral | deep rust with dark grid | rust film over a dark buried metal lattice, a vast derelict machine plain with verdigris streaks | the_rust_cathedral.md |
-| RUT_Scarlands | Warscar | dark mauve-brown | black glassed war scars with rust and acid-bright pools | the_scarlands.md |
-| RUT_TheForge | Forge | charcoal | basalt black and obsidian with thin glowing red lava seams under ash grey | the_forge.md |
+| RUT_Scarlands | Warscar | dark mauve-brown | black glassed war scars with rust and acid-bright pools | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) |
+| RUT_TheForge | Forge | charcoal | basalt black and obsidian with thin glowing red lava seams under ash grey | `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) |
 | RUT_TheScald | Scald | turquoise | a perfectly round crater ocean, scald cyan water with boiling white steam and a dark basalt rim | the_scald.md |
-| RUT_Greentide | Greentide | saturated green | dense wet jungle of every green with white steam and black mud | the_greentide.md |
+| RUT_Greentide | Greentide | saturated green | dense wet jungle of every green with white steam and black mud | `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) |
 | ZBiome_Grasslands | Pyrelands | khaki | grass-gold plains crossed by migrating ash-black burn bands and week-old green regrowth | the_pyrelands.md |
-| RUT_WeepingStones | WeepingStones | bone white | bone-white sunlit stone with wet black streaks and green held in shade | weeping_stones.md |
-| RUT_Contagion | Contagion | dusty rose | red water and red fog over grey-white husk ground | the_contagion.md |
-| RUT_Webwork | Webwork | dark green | every dark green veiled in dead white silk | the_webwork.md |
-| RUT_Miasma | Miasma | muddy olive | muck-brown and mangrove green swamp with salt crust on its sea edge | the_miasma.md |
-| RUT_FeverWood | FeverWood | moss green | a raised table of living-wood brown and moss green forest | the_fever_wood.md |
+| RUT_WeepingStones | WeepingStones | bone white | bone-white sunlit stone with wet black streaks and green held in shade | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) |
+| RUT_Contagion | Contagion | dusty rose | red water and red fog over grey-white husk ground | `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) |
+| RUT_Webwork | Webwork | dark green | every dark green veiled in dead white silk | `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) |
+| RUT_Miasma | Miasma | muddy olive | muck-brown and mangrove green swamp with salt crust on its sea edge | `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) |
+| RUT_FeverWood | FeverWood | moss green | a raised table of living-wood brown and moss green forest | `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) |
 | RUT_TwilightSea | TwilightSea | deep navy | a torn, elongated dark sea, deep green and kelp-bronze water, near the terminator | the_twilight_deep.md |
 | RUT_GreySea | GreySea | slate blue | a torn, elongated grey sea, salt-encrusted and shrinking, bone-pale shoals, near the terminator | the_grey_deep.md |
-| RUT_PoisonForest | Cauldron | slate olive | wet black and slate ground with bone-pale forest, a dark margin against the ochre | cauldron.md |
-| RUT_Sump | Sump | near black | every black, wet and glassy, with amber horizon glints | the_sump.md |
-| RUT_BlueDesert | BlueDesert | slate blue-grey | pale blue-white water-ice sand and blue ice fields in dim twilight | the_blue_desert.md |
-| RUT_TheRot | TheRot | violet | wet dark ground under bone white, lilac and milk-white growth with faint glow-blue and lantern gold | the_rot.md |
-| RUT_NightsideIce | SleepingIce | pale grey | dirty white ice sheet over blue-black rock at the fractures, faint aurora | sleeping_ice.md |
+| RUT_PoisonForest | Cauldron | slate olive | wet black and slate ground with bone-pale forest, a dark margin against the ochre | `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) |
+| RUT_Sump | Sump | near black | every black, wet and glassy, with amber horizon glints | `design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) |
+| RUT_BlueDesert | BlueDesert | slate blue-grey | pale blue-white water-ice sand and blue ice fields in dim twilight | `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) |
+| RUT_TheRot | TheRot | violet | wet dark ground under bone white, lilac and milk-white growth with faint glow-blue and lantern gold | `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) |
+| RUT_NightsideIce | SleepingIce | pale grey | dirty white ice sheet over blue-black rock at the fractures, faint aurora | `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) |
 | RUT_Umbra | Umbra | dark slate | dark frozen nightside under perpetual green and violet aurora | the_propane_lakes.md |
-| RUT_ForsakenCrags | Abyss | black | obsidian-black crags with rime-frost grey and tiny glow-blue points | abyss.md |
-| RUT_Slime | Slime | yellow-green | translucent green and amber living film over dark ground | the_slime.md |
+| RUT_ForsakenCrags | Abyss | black | obsidian-black crags with rime-frost grey and tiny glow-blue points | `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) |
+| RUT_Slime | Slime | yellow-green | translucent green and amber living film over dark ground | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) |
 | RUT_PropaneLake | Chill | night blue | black mirror lakes of liquid fuel, frost white at the edges, aurora reflected | the_propane_lakes.md |

@@ -201,7 +201,7 @@ study and stays.
   `DA_Leather_Troll`. They go inert if the leathers are cut.
 - `OnlyOurFactions.xml`: the `DA_Troll` zeroing.
 - `design/Jawa/fauna/cast_assignment.csv` row 58 still assigns `DA_RockTroll` to `RUT_CrackedLands`.
-  `cracked_lands_bedazzle_cast_2026-09-28.md` superseded that ("donor `DA_RockTroll` row leaves, ours replaces"), and no
+  `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands cast bible; deleted 2026-11-28) superseded that ("donor `DA_RockTroll` row leaves, ours replaces"), and no
   live roster names either troll.
 
 **Save.** No troll pawn, no burrow, no condition. Only filters, price history, 2 auto-slaughter rows and the one

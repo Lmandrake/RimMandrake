@@ -6,7 +6,7 @@ rewards, experiences, and interaction? ... Feed it the other finished biome desc
 to normalize it." Written against the frozen sheet `the_twilight_deep.md` (amendments add
 detail, never change a ruling) and normalized against `the_grey_deep.md` +
 `the_grey_deep_content_2026-09-26.md`, `the_scald.md`, and
-`greentide_risk_reward_2026-09-22.md`. Nothing here is a def; nothing here is filed._
+`design/concepts/Greentide/rewrite_choices.md` (old Greentide page greentide risk reward of 2026-09-22; deleted 2026-11-28). Nothing here is a def; nothing here is filed._
 
 **Scope boundary.** The parallel content pass (`the_twilight_deep_content_2026-09-26.md`)
 owns the roster: the twelve-plus seaweeds, the clinging micro-fauna, the fish analogs and

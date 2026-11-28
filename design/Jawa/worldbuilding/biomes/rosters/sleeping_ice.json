@@ -63,7 +63,7 @@
     },
     {
       "def": "VanillaIceSheetZoo",
-      "disposition": "cut:sleeping_ice.md §0 + owner card 2026-09-09",
+      "disposition": "cut:design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28) §0 + owner card 2026-09-09",
       "reason": "NOT A DEF — records that vanilla IceSheet's arctic zoo (bears, muffalo, hares, penguins, fish) is never inherited: RUT_SleepingIce overrides every list (sheet §0, own-def ruling); Earth five appear nowhere (owner card)"
     },
     {
@@ -163,7 +163,7 @@
     }
   ],
   "law_sources": [
-    "sleeping_ice.md §4/§6 (frozen)",
+    "design/concepts/SleepingIce/rewrite_choices.md (old Sleeping Ice sheet; deleted 2026-11-28) §4/§6 (frozen)",
     "_assignment_prep.md §7 (rebound: binds RUT_SleepingIce ONLY; AB_RockyCrags has its own sheet) + §9 (BINDING)",
     "_freeze_rulings_2026-09-07.md R27 (deposition not precipitation)",
     "owner cards 2026-09-09: ~87% eviction ACCEPTED, near-empty is correct"

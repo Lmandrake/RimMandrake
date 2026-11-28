@@ -5,7 +5,7 @@ list: baroque_wave0
 status-hint: a low, wet-black forest in permanent dusk over gas-breathing ground — four owned weathers (scatter-dusk, vapour bank, dewfall, vent bloom), the vent bloom's metal load, metal-sweating trees with an assay line, the vexxiss (fire warden, poisons water, shears vexxith), the suush (floats, detonates when shot), nettles that colonise toxic shores; script = `src/RimMandrake/Cauldron/validation.py`, plan = `northstar_plan.py`, selftest = `selftest_cauldron.py`
 
 ## must be true
-Every line ends in `→ chain.component` (a suite component that reads the state back) or `→ UNCOVERED: why`. Sources: the mod's About.xml description, `RM_CauldronMod.cs`, the mechanic `.cs` headers, the def XML headers, `CAULDRON_RULED_CONTENT_1`, `CAULDRON_MECHANICS_BUILD_1`, `CAULDRON_GPT_ENRICHMENT_1`, `SUUSH_CAULDRON_DRIFTER_1`, `CAULDRON_ENRICHMENT_LIVE_PROOF_1`, `design/Jawa/worldbuilding/biomes/cauldron.md`.
+Every line ends in `→ chain.component` (a suite component that reads the state back) or `→ UNCOVERED: why`. Sources: the mod's About.xml description, `RM_CauldronMod.cs`, the mechanic `.cs` headers, the def XML headers, `CAULDRON_RULED_CONTENT_1`, `CAULDRON_MECHANICS_BUILD_1`, `CAULDRON_GPT_ENRICHMENT_1`, `SUUSH_CAULDRON_DRIFTER_1`, `CAULDRON_ENRICHMENT_LIVE_PROOF_1`, `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28).
 
 Load and wiring
 - Every def this mod ships (4 weathers, the metal-load hediff, 2 soils, 2 items, 11 plants, 4 creatures and their 4 kinds, the biome) resolves in the live game; none is silently discarded for a missing comp or extension type. → load.defs_resolve

@@ -34,7 +34,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 > *"A pale fungal continent on the night shoulder of the stormwall — bone-white and lilac towers under a black sky,
 > a glow-moss floor that is warm to lie on while the air above it would kill you, milky ponds that are not water,
 > and a fine wet gloss on every surface that is the jungle deciding whether you belong to it yet."*
-> (`the_rot.md` §1)
+> (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §1)
 
 *"Nothing here is a plant. Nothing here is quite an animal. Everything here is connected, everything is warm from
 the inside, and everything — including what you take away with you — is still alive."* The sheet's name for it is

@@ -1,8 +1,8 @@
 # Warscar — volley turn 3: developing what the owner ruled
 
 **Item:** `WARSCAR_BEDAZZLE_SITTING_1` · BENCH design agent · 2026-09-30
-**Reads:** `warscar_bedazzle_review_2026-09-30.md` (turn 1), the three turn-2 ledger notes,
-`stillsand_turn3_development_2026-09-30.md` (shape), `BAROQUE_BEDAZZLE_PROGRAM_1`.
+**Reads:** `design/concepts/Warscar/rewrite_choices.md` (old Warscar bedazzle review; deleted 2026-11-28) (turn 1), the three turn-2 ledger notes,
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28) (shape), `BAROQUE_BEDAZZLE_PROGRAM_1`.
 
 ## 0. The owner's words
 

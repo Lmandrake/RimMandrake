@@ -349,7 +349,7 @@
       "commonality": 0.12,
       "def": "RM_Titanoslime",
       "law": "owner ask 2026-09-20 (TITANOSLIME_SLIME_BIOME_1): a titanic green slime that swallows pawns whole and grows as it eats; §1 the body's own imperative (ingest, analyze, store), resistant by identity; distinct from the Harvester eviction because it IS the body, not a foreign apex",
-      "note": "spec design/RimMandrake/RM_titanoslime_spec.md; built 2026-09-20 in mandrake.rm.gelatinousslime; ecoSystemWeight 6, so one titanoslime costs the map's animal budget what six gelatids would"
+      "note": "spec design/concepts/GelatinousSlime/rewrite_choices.md (old Slime page RM titanoslime spec; deleted 2026-11-28); built 2026-09-20 in mandrake.rm.gelatinousslime; ecoSystemWeight 6, so one titanoslime costs the map's animal budget what six gelatids would"
     }
   ],
   "fish": {
@@ -390,7 +390,7 @@
     }
   ],
   "law_sources": [
-    "the_slime.md §3 (admission: resistant or being transformed), §4, §6",
+    "design/concepts/GelatinousSlime/rewrite_choices.md (old Slime sheet; deleted 2026-11-28) §3 (admission: resistant or being transformed), §4, §6",
     "the_slime_gene_lists.md (aux; gene machine content, not wild roster)",
     "_assignment_prep.md §9 (ubiquity-25 BINDING), §10",
     "_freeze_rulings_2026-09-07.md R9 (living flowing genetic database), R25 (assailant authorship gated), R17",
@@ -398,7 +398,7 @@
   ],
   "new_defs": [
     {
-      "from_sheet": "the_slime.md §4 + Owed (NEW-ART ledger)",
+      "from_sheet": "design/concepts/GelatinousSlime/rewrite_choices.md (old Slime sheet; deleted 2026-11-28) §4 + Owed (NEW-ART ledger)",
       "kind": "creature",
       "mechanic_load": "none blocking — graze mechanic is vanilla; art is the ask",
       "name": "filter-feeder line (scooping-mouthed slime-grazers)"

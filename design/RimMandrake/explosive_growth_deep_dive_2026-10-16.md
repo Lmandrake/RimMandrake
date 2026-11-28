@@ -294,7 +294,7 @@ I'd like to restore its original intention."* Eight rulings:
 
 **Carve-outs (§3, §8):**
 - The terminator never soaks and stays stunted.
-- The deep desert (`RUT_ExtremeDesert`) gets *"No fast growth"* (`deep_desert.md` §6, HARD BAN 4).
+- The deep desert (`RUT_ExtremeDesert`) gets *"No fast growth"* (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6, HARD BAN 4).
 - Fungal biomes and saline shores never soak.
 
 ### 2.3 Today's rulings (2026-10-16, ledger `infrastructure/state/ledger/events/OWNER.jsonl`)

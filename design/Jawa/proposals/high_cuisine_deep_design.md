@@ -333,7 +333,7 @@ immediately below, because **a venomous creature you keep is a venom supply, not
 from a captive layer, blood from something that must stay alive to give it, and sap-drinkers kept
 for nectar — that last already has its own ruling that **taming buys access, never obedience**, so
 a tamed one still triggers its defence when mishandled
-(`design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md` §6n).
+(`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §6n).
 
 ⚠️ **Build note:** the tank's own mechanics live on `FEVERWOOD_DIANOGA_PRISON_1`, not here. This
 section records that cuisine is a **consumer** of it, and that the pattern is meant to be reused —

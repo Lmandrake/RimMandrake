@@ -36,7 +36,7 @@ etc. that make it a rich place THEN look for Star Wars specific injection opport
 
 ## What this place is
 
-> *"A green and white hellscape, silent, owned, and growing."* (`the_webwork.md`, header)
+> *"A green and white hellscape, silent, owned, and growing."* (`design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28), header)
 
 A jungle with no river on the map, because the plants *"drank their entire river"*: *"the water is inside."* Above
 it a sealed canopy; under it a dim green gloom threaded with white silk, laid *"through the entire ecosystem"* by

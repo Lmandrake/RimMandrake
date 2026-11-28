@@ -1,6 +1,6 @@
 -- moisture_vaporator_field.lua - "The Vaporator Field" (MOISTURE_FARM_TEMPLATES_1,
 -- RimUtinni tier, ZBiome_Badlands): an open field of moisture vaporators
--- terraced into the shade-soil bench (the_cracked_lands.md section 11 -
+-- terraced into the shade-soil bench (design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28) section 11 -
 -- "fields terraced into the shade line"), watched from one small roofed
 -- lean-to, ringed by a low sandbag line gated on the flood-approach edge. No
 -- family home here - a satellite field a homestead or compound tends.

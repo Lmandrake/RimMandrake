@@ -1,5 +1,5 @@
 {
-  "_what": "Three candidate 8-premise sets for MACRO_GENERATOR_V0_1 round 4, as silhouette-drawing params. Row A is the eight round-3 plans (MAPGEN_PAINTER_V1_1 round 3, 2026-09-09, seeds 1-8 on deep_desert.md) drawn literally: through-channels at the plan's orientation, anchor at the plan's cell_frac. Rows B and C are proposals. Doc: ../map_generator_round4_options.md",
+  "_what": "Three candidate 8-premise sets for MACRO_GENERATOR_V0_1 round 4, as silhouette-drawing params. Row A is the eight round-3 plans (MAPGEN_PAINTER_V1_1 round 3, 2026-09-09, seeds 1-8 on design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)) drawn literally: through-channels at the plan's orientation, anchor at the plan's cell_frac. Rows B and C are proposals. Doc: ../map_generator_round4_options.md",
   "rows": [
     {
       "id": "A",

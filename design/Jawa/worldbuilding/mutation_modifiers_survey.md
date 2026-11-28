@@ -1,6 +1,6 @@
 # Mutation modifiers survey — `MUTATION_MODIFIERS_SURVEY_1`
 
-Feeds `the_contagion.md` §7's Contagion-touched deck (owner ruling: **"It never just
+Feeds `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §7's Contagion-touched deck (owner ruling: **"It never just
 upgrades you. You do not want this."**) and the Unfinished's random-limb spawner
 (same part-addition mechanism, still owed as C#).
 
@@ -42,12 +42,12 @@ narrative)? **Vis.**: visible on the pawn (art/render, not just a tooltip)?
 | More Consumables — `SlurryHigh` roll engine | `SlurryHigh` (hediffClass `HediffWithComps`, `HediffCompProperties_SeverityPerDay −0.30`) drives 19× `HediffGiver_Random` (`mtbDays` 13–26, several with `partsToAffect`+`countToAffect`) while active (~3 days) | S (delivery mechanism) | the delivery hediff itself decays (`severityPerDay −0.30`) but every mutation it rolls is permanent | n/a (roll table, see rows above) | n/a | live XML `HM_Slurry.xml:242-424`. **This IS the mechanism to reuse for Contagion exposure** — a timed reaction hediff whose `HediffGiver_Random` list rolls sub-hediffs onto random parts. |
 | More Consumables — `CatalystSerum`/`CMSlime` | hatcher item → creature | P (creates a new organism, not a pawn mutation) | n/a | n/a | n/a | `genepack_mods_plunder.md` — reused, not re-derived. Relevant to the Unfinished spawner as a "grows into something" precedent, not to the pawn-modifier deck. |
 | Alpha Biomes — half-transformed tree | `AB_HalfAlienTree` (a wild `ThingDef`, not a hediff) | **not a modifier system at all — a static def variant** | n/a (it's a separate plant def, no transition mechanic) | n/a | yes (that's the point) | live XML `Plants_OcularForest.xml:153`. "A strange infection seems to be transforming this regular oak into an ocular tree" — the transformation is AUTHORED as a fixed intermediate def, never a runtime process. Confirms the item spec's "half-transformed tree pattern" is a content-authoring trick, not code to survey. |
-| Alpha Animals — infected variants | `AA_InfectedAerofleet` (own `ThingDef`/race, already the Contagion's Infected Aerofleet per `the_contagion.md` §4) | same as above — a separate race def, not a hediff transform | n/a | n/a | yes | live XML `Races_InfectedAerofleet.xml:4`. Already in play as Contagion fauna; not a modifier mechanism to reuse for pawns. |
+| Alpha Animals — infected variants | `AA_InfectedAerofleet` (own `ThingDef`/race, already the Contagion's Infected Aerofleet per `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §4) | same as above — a separate race def, not a hediff transform | n/a | n/a | yes | live XML `Races_InfectedAerofleet.xml:4`. Already in play as Contagion fauna; not a modifier mechanism to reuse for pawns. |
 | Alpha Animals — added-part mutations | `AA_MutantLeg`, `AA_MutantArm` (+ 6 eye variants) | S/P (`Hediff_AddedPart`, `isBad=false` on the abstract base) | no (no removal path found; `spawnThingOnRemoved` only covers surgical removal, not natural reversal) | **no** — each pairs a small capacity gain (`Moving +0.05` / `Manipulation +0.05`, `AA_MutantArm` also grants a fist-tool melee verb) against `PsychicSensitivity +0.1..0.15` and `ToxicResistance −0.1..−0.15` **in the same hediff** | yes | live XML `Hediffs_Local_AddedParts.xml:1-80`. **Second exemplar of cost-paired-in-one-def**, alongside vanilla `Instability_*` — closest existing pattern to what the Contagion deck needs. |
 | Vanilla — luciferium | `LuciferiumHigh` (pure positive: Consciousness/Moving/Sight/BloodFiltration/BloodPumping/Metabolism/Breathing all up, `HealPermanentWounds` comp) + `LuciferiumAddiction` (separate hediff, `everCurableByItem false`, berserk + `deathMtbDays 10` on withdrawal) | S | **no** — first dose is permanent per the flavor text ("no way to get the mechanites out, ever"); `LuciferiumAddiction` itself never clears | **no, and this is the cautionary case**: the boon hediff alone is a strict upgrade; the cost lives entirely in a SEPARATE hediff a min-maxer can service by never running out. | no (no visual tell) | live XML `Luciferium.xml`. Explicit anti-pattern for the Contagion deck: **do not split boon and cost into two hediffs** — a well-stocked player evades the cost forever. Pair them in one hediff, as `Instability_*` and `AA_Mutant*` do. |
 | Vanilla — permanent scars | old-wound/chronic hediffs (generic engine behavior: an unhealed injury converts to a permanent low-severity chronic hediff) | S | no | no (pure downside, small) | yes (scar art) | Not a bespoke def — this is base-game injury-permanence behavior, not a named mutation system. Cited for completeness per the spec bullet; no single defName names it. |
 | Anomaly containment/mutation research context | n/a | — | — | — | — | `ANOMALY_EXCEPTION_ACCESS_1` confirmed DONE/closed — Anomaly content (incl. the above two hediffs) is readable and usable; access is by Memory-Core event, not research, per that item's ruling. No blocker to citing it here. |
-| The Unfinished (random-limb spawner) | **not yet built** — no defName exists | P | — | — | — | Per `the_contagion.md` "Owed": "the C# spawner (random stats, random `Hediff_AddedPart` limbs, short lifespan, goo-corpse)" is still outstanding. This survey supplies its mechanism precedent (`AA_Mutant*`, `SlurryHigh`'s `HediffGiver_Random` engine) but **cannot inventory a defName that doesn't exist yet** — flagged, not guessed. |
+| The Unfinished (random-limb spawner) | **not yet built** — no defName exists | P | — | — | — | Per `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) "Owed": "the C# spawner (random stats, random `Hediff_AddedPart` limbs, short lifespan, goo-corpse)" is still outstanding. This survey supplies its mechanism precedent (`AA_Mutant*`, `SlurryHigh`'s `HediffGiver_Random` engine) but **cannot inventory a defName that doesn't exist yet** — flagged, not guessed. |
 
 ## What surprised
 
@@ -73,13 +73,13 @@ narrative)? **Vis.**: visible on the pawn (art/render, not just a tooltip)?
    placed by hand/mapgen, not a hediff-driven mutation process. The item spec named
    them as a "pattern" to survey; the finding is that the pattern is **authoring**, not
    **mechanism** — nothing to wire up, just a naming/placement convention already in use
-   in `the_contagion.md` §4.
+   in `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §4.
 
 ## Proposed Contagion-touched deck
 
 Per the item's spec ("weighted toward somatic/part mutations and instability, with the
 never-upgrade guarantee enforced by construction (every roll pairs at least one cost)")
-and `the_contagion.md` §7's ruling that it "starts much larger, more random mutations…
+and `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §7's ruling that it "starts much larger, more random mutations…
 It never just upgrades you."
 
 **Mechanism**: reuse `SlurryHigh`'s shape — one delivery hediff
@@ -143,7 +143,7 @@ more code for the same guarantee a hand-written table already gives for free.
 - **"xenogerm rejection"** — searched and found absent as a named mechanic (see
   "What surprised" #1). Reported as a measured negative, not invented.
 - **The Unfinished's own defName inventory** — cannot be surveyed because the C#
-  spawner and its hediffs are not yet built (`the_contagion.md` "Owed" still lists it).
+  spawner and its hediffs are not yet built (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) "Owed" still lists it).
   This survey supplies the mechanism precedent it should draw from instead.
 - **A specific vanilla "mechanites" system separate from luciferium** — checked; vanilla
   RimWorld has no standalone mechanite/nanite hediff outside luciferium's flavor text

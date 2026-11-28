@@ -11,11 +11,11 @@ agents"*):** all ten admitted; hessarund, saallen, oolm and the ice-kept dead ad
 One build item per unbuilt organism (listed in `infrastructure/state/items/NIGHTSIDE_ICE_NEW_LIFE_1.md`); where a
 change there disagrees with a row below, the item wins.
 
-Authority: `design/Jawa/worldbuilding/biomes/sleeping_ice.md` (frozen; this adds detail and changes
+Authority: `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28) (frozen; this adds detail and changes
 no ruling). Read with it: §4 (catalysts on seams, sessile and enormous, the one-move animal, thermal
 sensing only, clonal reproduction, nothing warm), §4c (the tunneler slate and the cast closed
 2026-09-24), §5/§6 (always and never true), "Roster consequences", and
-`nightsideice_bedazzle_review_2026-10-01.md` §8 (turn-1 rulings).
+`design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice bedazzle review; deleted 2026-11-28) §8 (turn-1 rulings).
 
 ## 0. What already existed (searched first, reused)
 

@@ -58,7 +58,7 @@ Four findings shape the rest.
 - **`tile.feature` cannot be the region test alone**, because Sporefall is off the label. The event
   therefore names its sites and does not sweep the region.
 - **The Wildsteam's map-level places are not world objects.** The herd-groves, wood-roads and mirrors
-  (`the_fever_wood.md` §8) have no world tile and no persistent state, so there is nothing to
+  (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) §8) have no world tile and no persistent state, so there is nothing to
   damage. "Wildsteam sites" here means their two world settlements.
 
 ## 2. The event
@@ -228,7 +228,7 @@ driving off the limbs is how it is driven off. **The rising brings no `RM_Sekkul
 Bloom carries `RM_CompTentacleEye`, whose severe branch calls `KillPermanentlyOnThisMap`; the whole
 body offers no small eye to hit, so the rising's own limbs hold no way to end it for good. An ordinary
 Bloom already up, or one that ambient emergence brings during the two days, stays under the ruled
-ladder (`fever_wood_deep_and_mud_2026-09-23.md` §2b). Beating it clears the map's limbs, so the mass
+ladder (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §2b). Beating it clears the map's limbs, so the mass
 sinks with the second letter below. Colonists are grabbed under the
 Snare's existing rescue window, which outlives the mass, so nobody vanishes without a sign. When the
 mass sinks, the map's player gets a second letter: *"It has gone down again. It has not gone back to

@@ -221,4 +221,70 @@ work that still reads the file as its only copy (step 2 of the brief).
 
 ## References to the deleted paths
 
-(Written after the deletions.)
+After the deletions, a search for each deleted file name (alone or with any directory prefix) found about 1,340 tracked
+files. They were handled in four ways.
+
+- **Repointed (227 live files, design docs, data and tools).** Each reference now names the biome's choices page,
+  with the old file's kind and the date it went, for example `design/concepts/TheForge/rewrite_choices.md` (old Forge
+  sheet; deleted 2026-11-28; §6 and §8 kept verbatim in `design/concepts/TheForge/old_text_carried_2026-11-28.md`).
+  A section number after the reference is a section of the old file. `design/RimMandrake/biome_rulings.md` names
+  `design/concepts/Cauldron/design.md` as RM_Cauldron's design. `design/INDEX.md` was regenerated with its own tool
+  (`src/RimMandrake/Utils/doc_roster.py --write`).
+- **Two tools read a deleted file, and were repaired, test first.** `src/RimMandrake/Utils/rimbench/mapgen_v0.py
+  --selftest` read the Deep Desert sheet: it now reads that sheet from git at its last commit (red after the deletion,
+  5/5 after the repair). `src/RimMandrake/Cauldron/selftest_cauldron_trunk_deposits.py` checked that the trunk-deposits
+  design's cites resolve: the design now cites the Cauldron's choices page, and the selftest and its mutant sweep
+  (`mutants_cauldron_trunk_deposits.sh`, every mutant red) check that page.
+- **Records, left as written.** Closed items, handoffs, history files, lessons, the ledger, conversation transcripts,
+  run records (cleanse runs, the Designer's codex runs, exam and blind runs, audits, previous versions, the round-two art review deck) and the choices
+  pages themselves. A path in a record was true when it was written; this page maps it to its commit. The list of
+  record kinds is `RECORD_KINDS` in the check.
+- **Open items.** Item prose is written only through rimflow, so each open item whose prose names a deleted file has
+  a note that names this page and the biome's new design.
+- **Mod source, not edited (408 files).** C#, defs, patches and mod scripts under `src/` name the old files in
+  comments. A `.cs` edit needs a rebuild of the mod, and the biome mods are held; a def or script edit re-opens the
+  checks that read the file. So these comments are repaired when the mod next changes the file. `python3
+  design/RimMandrake/old_biome_files_deleted_2026-11-28_check.py --list` lists them.
+
+| mod source folder | files |
+|---|---|
+| `src/RimMandrake/EnvironmentalHazards/` | 67 |
+| `src/RimUtinni/UtinniPatches/` | 41 |
+| `src/RimMandrake/Stillsand/` | 29 |
+| `src/RimMandrake/CreatureBehaviors/` | 28 |
+| `src/RimMandrake/FeverWood/` | 27 |
+| `src/RimMandrake/Miasma/` | 21 |
+| `src/RimMandrake/LanternDeeps/` | 19 |
+| `src/RimMandrake/LongShade/` | 17 |
+| `src/RimStarWars/SWBestiary/` | 15 |
+| `src/RimMandrake/TheSump/` | 15 |
+| `src/RimMandrake/GelatinousSlime/` | 11 |
+| `src/RimMandrake/Contagion/` | 11 |
+| `src/RimMandrake/LeaningScrub/` | 10 |
+| `src/RimMandrake/BlueDesert/` | 10 |
+| `src/RimMandrake/TheRot/` | 8 |
+| `src/RimMandrake/Greentide/` | 8 |
+| `src/RimMandrake/CrackedLands/` | 8 |
+| `src/RimMandrake/Warcasket/` | 7 |
+| `src/RimUtinni/StructureInjectionsRUT/` | 6 |
+| `src/RimMandrake/Webwork/` | 6 |
+| `src/RimMandrake/Wastes/` | 6 |
+| `src/RimMandrake/SleepingIce/` | 6 |
+| `src/RimMandrake/Cauldron/` | 5 |
+| `src/RimUtinni/FungalSoilTrade/` | 3 |
+| `src/RimStarWars/Sarlacc/` | 3 |
+| `src/RimMandrake/TheForge/` | 3 |
+| `src/RimUtinni/WasteRun/` | 2 |
+| `src/RimUtinni/ScarlandsLadder/` | 2 |
+| `src/RimMandrake/TerminalBiomes/` | 2 |
+| `src/RimMandrake/ExplosiveGrowth/` | 2 |
+| `src/RimMandrake/Abyss/` | 2 |
+| `src/RimStarWars/StructureInjectionsSW/` | 1 |
+| `src/RimStarWars/Shokk/` | 1 |
+| `src/RimMandrake/WeepingStones/` | 1 |
+| `src/RimMandrake/Watchers/` | 1 |
+| `src/RimMandrake/Scarlands/` | 1 |
+| `src/RimMandrake/RimProperty/` | 1 |
+| `src/RimMandrake/HugeThings/` | 1 |
+| `src/RimMandrake/FlowWorks/` | 1 |
+

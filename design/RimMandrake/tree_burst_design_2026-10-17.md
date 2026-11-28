@@ -165,7 +165,7 @@ He took option (2) "Let Pyrelands grass burst too", reversing the build's readin
 
 **The Rot** is `RM_TheRot` (mod `src/RimMandrake/TheRot`, twin `RUT_TheRot`), the fungal jungle: *"The fungi own all
 the moisture they need; what falls here is emitted, not received"*, no water rain ever, the Sheen (white slime) its only
-precipitation (`design/Jawa/worldbuilding/biomes/the_rot.md` §"The Sheen"). **The wet-biome rulings** are C1/C2/WP3
+precipitation (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §"The Sheen"). **The wet-biome rulings** are C1/C2/WP3
 (`explosive_growth_rulings_2026-10-16.md`): ×4 at home always, fruit prolifically at maturity, then wither leaving a
 few sprouts (RS §4.2).
 

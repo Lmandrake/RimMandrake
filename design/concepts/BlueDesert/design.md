@@ -33,7 +33,7 @@ It is not a sea and the ship lands on it like any ground.
 > *"An alien expanse of beautiful blue locking ancient secrets from the depths of time. Mine slowly and carefully or
 > risk your own passion's heat turning everything into a bomb."* (owner, typed 2026-10-20)
 
-> *"From orbit it is the bluest thing on the planet; underfoot it is colorless."* (`the_blue_desert.md` §1)
+> *"From orbit it is the bluest thing on the planet; underfoot it is colorless."* (`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §1)
 
 A plateau of the oldest ice on Ash'karr, scoured bare by cold wind. Its sand is ice grain; its snow is that sand
 blowing. *"It is usually clear, and silent, and beautiful, and almost empty. Then the ablation line gives something

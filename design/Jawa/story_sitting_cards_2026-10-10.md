@@ -194,7 +194,7 @@ _Prepared for `CAMPAIGN_STORY_SITTING_1` Phase B. Source: `design/Jawa/campaign/
 
 ### Card 18 — What is the Sump for, in the story?
 
-**Cold context.** "Junker derricks, holding ponds, barrel yards" and tar pits as one of "many paths to fuel" (`the_sump.md` section 8; G32). No spine beat.
+**Cold context.** "Junker derricks, holding ponds, barrel yards" and tar pits as one of "many paths to fuel" (`design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28) section 8; G32). No spine beat.
 **Options**
 - **A. Only a fuel route. No story role.** Buys: honest. Costs: a biome with no plot.
 - **B. Stitch: the Junkers' supply chain feeds the Hutt ledger pressure.** Joins the Sump's stations with the Hutt economic pressure. Buys: a purpose with no new faction. Costs: needs to be tied to the ledger.
@@ -203,7 +203,7 @@ _Prepared for `CAMPAIGN_STORY_SITTING_1` Phase B. Source: `design/Jawa/campaign/
 
 ### Card 19 — What is the Fever Wood's Tenant for in the campaign?
 
-**Cold context.** "One aquifer, one entity, never seen" (`kits/fever_wood_kit_spec.md` F1; G33). No spine tie.
+**Cold context.** "One aquifer, one entity, never seen" (`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood kit spec; deleted 2026-11-28) F1; G33). No spine tie.
 **Options**
 - **A. A pure biome mystery with no spine role.** Buys: preserves mystery. Costs: a loose end.
 - **B. Stitch: it is a sleeper in the same family as the Rakata sleepers, a candidate for the Reclamation's woken.** Joins `ANCIENTS_AS_RAKATA_SPEC.md` with the Tenant. Buys: a payoff. Costs: forces the Tenant to be a Rakata sleeper, which "never seen" suggests it is not.
@@ -285,4 +285,4 @@ Implications for Phase C (not yet propagated to lore docs): the Rust Cathedral's
 - **Card 21 (Hutt sites):** one job each from the Hutt ledger roles (palace = tribute demands, kennels = Named Hunters, …). Decision taken by question card.
 - **Card 22 (asteroid belt), typed:** *"v2 was going to include gravship chapter 2 with ship combat and asteroid visits. Right now, the near asteroids will be there as resources within the orbital station orbits, and the location of the Mandalorian forge site. That's it so far."*
 
-**Sitting complete: all 22 cards ruled 2026-10-10.** Open follow-ups for Phase C: correct the flesh-complex Umbra placement (`dungeons_arc_spec.md` §2.1) and the Scald tower's lake placement (`the_scald.md`) to the round-2 rulings; reconcile the Cradle strike on the war lab with the player's lab dive; design the containment choice → breakout → recover-or-fail beat; tune the Reclamation's woken-count; retire "never seen" from `kits/fever_wood_kit_spec.md` and gather G33.
+**Sitting complete: all 22 cards ruled 2026-10-10.** Open follow-ups for Phase C: correct the flesh-complex Umbra placement (`dungeons_arc_spec.md` §2.1) and the Scald tower's lake placement (`the_scald.md`) to the round-2 rulings; reconcile the Cradle strike on the war lab with the player's lab dive; design the containment choice → breakout → recover-or-fail beat; tune the Reclamation's woken-count; retire "never seen" from `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood kit spec; deleted 2026-11-28) and gather G33.

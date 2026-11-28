@@ -573,8 +573,8 @@ words on each in the content doc §1):
 - **Roster** — the three residents into the assignment pass;
   `sea_beasts_roster.md` pairing (the giant ↔ the Miasma's warden mothers).
 - **Cross-flow ledger**: `terminator_sea.md` (shore, inherited
-  law); `the_miasma.md` (the crèche); the preservation triptych
-  (`the_sump.md`, `the_scarlands.md`); `LIQUID_TYPES_MOD_1` (saturated
+  law); `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) (the crèche); the preservation triptych
+  (`design/concepts/TheSump/rewrite_choices.md` (old Sump sheet; deleted 2026-11-28), `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md)); `LIQUID_TYPES_MOD_1` (saturated
   brine as a liquid grade); the future dry-statuary archaeology as plot
   soil.
 

@@ -24,19 +24,19 @@ Legend: **OWNER** = his verbatim words or a decision by question card, recorded 
 
 | date | source | status | what it says |
 |---|---|---|---|
-| 2026-09-07 | `design/Jawa/worldbuilding/biomes/the_fever_wood.md:104-116` | OWNER (sheet written with him) | *"absolutely huge, dark, and unspeakable. A tentacled monstrosity … An aquatic equivalent of a sarlacc."* It is built in full *"so that it can emerge at some point: the emergence is plot-reserved, never ambient."* In ordinary play it was *"evidence only."* |
+| 2026-09-07 | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28):104-116` | OWNER (sheet written with him) | *"absolutely huge, dark, and unspeakable. A tentacled monstrosity … An aquatic equivalent of a sarlacc."* It is built in full *"so that it can emerge at some point: the emergence is plot-reserved, never ambient."* In ordinary play it was *"evidence only."* |
 | 2026-09-07 | same file, §6 ban 1 (now struck through at `:132`) | OWNER, **SUPERSEDED** | Old ban: never resolved in ordinary play, no name, no codex entry. |
-| 2026-09-11 | `design/Jawa/worldbuilding/biomes/kits/fever_wood_kit_spec.md:9-12, :45-78` | AGENT (kit spec) | Coins **"the Tenant"** as an *internal working name*. F1 *"one aquifer, one entity, never seen"*: the creature is data, not a Thing. Every pool is one aquifer and one creature. Strikes take wild animals with a splash. |
-| 2026-09-12 | `kits/fever_wood_kit_spec.md:366-369` | OWNER (card) | Colonists are **dragged under with a rescue window**. Wild animals are still subtracted outright. |
-| **2026-09-23** | `design/Jawa/worldbuilding/biomes/fever_wood_deep_and_mud_2026-09-23.md` §0 (`:11-34`) | **OWNER, at a sitting** | **Ban 1 is superseded: the thing below is now ambient and NAMED.** Only the *full emergence* stays plot-reserved (`:30-34`). |
+| 2026-09-11 | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28):9-12, :45-78` | AGENT (kit spec) | Coins **"the Tenant"** as an *internal working name*. F1 *"one aquifer, one entity, never seen"*: the creature is data, not a Thing. Every pool is one aquifer and one creature. Strikes take wild animals with a splash. |
+| 2026-09-12 | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28):366-369` | OWNER (card) | Colonists are **dragged under with a rescue window**. Wild animals are still subtracted outright. |
+| **2026-09-23** | `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28) §0 (`:11-34`) | **OWNER, at a sitting** | **Ban 1 is superseded: the thing below is now ambient and NAMED.** Only the *full emergence* stays plot-reserved (`:30-34`). |
 | 2026-09-23 | same, §1 (`:36-67`) | OWNER verbatim | *"make up our own tentacled eldritch horror down there and map it to the Dianoga when Utinni is active."* *"so big it can't even enter the screen … reach up with tentacles to lash out, grab, pull under … you never can kill, but you can drive it off."* *"The Dianoga grow to unusual size in this environment... shocking even to those who know them."* ⇒ `:62` **"The horror is SCALE, not mystery."** |
 | 2026-09-23 | same, §1a (`:69-96`) | OWNER verbatim | *"…Let's call it a Sekkulaath."* It is one species at two scales: the **tank holds a juvenile, and the adult is the thing below.** |
 | 2026-09-23 | same, §2 / §2a / §2b (`:112-218`) | OWNER verbatim + cards | It strips the gear from its victims and **leaves it at the pool margins as bait**. A slender **porter** limb sets the items down. Its tentacles act *"like different species, but they are all connected to the same great elder being."* The drive-off ladder: limbs retreat or are severed. The rare set-piece of **many limbs plus the eye** can kill it **permanently, on that map only**. Poison or radioactive fouling suppresses it. |
 | 2026-09-23 | same, §6e (`:469-492`) | OWNER card *"1+2+3+4"* | Why anything lives down there: **the pools are windows onto one water table under the whole biome.** The mud is its food, it eats the terribly lost, and **it farms deliberately**. The agent gloss at `:486-490` reads *"a thinking antagonist … **Intent without communication**."* |
 | 2026-09-23 | same, §6j / §6m (`:581-693`) | OWNER verbatim | *"it is TOUGH. That's why they're not farmed, they're imprisoned."* The tank is a **prison**. An escapee that reaches a pool **establishes**, and left alone it **matures into the real thing**. |
-| **2026-10-02** | `design/Jawa/worldbuilding/biomes/feverwood_bedazzle_review_2026-10-02.md:513-520` (§8 row 2) | **OWNER, decision by question card** | **The giant's story is the ransom of its young.** The small tentacled things that towns keep in prison tanks are its young, and it knows. The more young the world holds, the bolder the pools get. Freeing one into a pool makes the deep set down **one great gift from the very bottom**. **Sporefall's** famous display tank holds the biggest young ever caught: freeing it buys a gift and breaks the town's peace. NOT CHOSEN: the Lost Crawler and the salvage house. **Held off the card:** the Wildsteam Drum, because it *"spends the plot-reserved emergence."* |
+| **2026-10-02** | `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28):513-520` (§8 row 2) | **OWNER, decision by question card** | **The giant's story is the ransom of its young.** The small tentacled things that towns keep in prison tanks are its young, and it knows. The more young the world holds, the bolder the pools get. Freeing one into a pool makes the deep set down **one great gift from the very bottom**. **Sporefall's** famous display tank holds the biggest young ever caught: freeing it buys a gift and breaks the town's peace. NOT CHOSEN: the Lost Crawler and the salvage house. **Held off the card:** the Wildsteam Drum, because it *"spends the plot-reserved emergence."* |
 | 2026-10-02 | same, row 1 → `FEVERWOOD_DIANOGA_GIANT_MAP_1` | OWNER (card) | In the campaign the **dianoga goes over the whole monster** (all six limbs), not just the tank. |
-| 2026-10-07/08 | `Transient/biome_ffar/feverwood_sheet_2026-10-05.decisions.json` (notes) | OWNER (sheet notes) | **No note on any sekkulaath row.** One note bears on it: **`RM_Gorrameth`, the roster's "Tenant-prey" wanderer, was cut ("cut no longer needed")**. `the_fever_wood.md:113-115`'s "terribly lost" now has no dedicated big drinker in the cast. |
+| 2026-10-07/08 | `Transient/biome_ffar/feverwood_sheet_2026-10-05.decisions.json` (notes) | OWNER (sheet notes) | **No note on any sekkulaath row.** One note bears on it: **`RM_Gorrameth`, the roster's "Tenant-prey" wanderer, was cut ("cut no longer needed")**. `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28):113-115`'s "terribly lost" now has no dedicated big drinker in the cast. |
 | 2026-10-10 | `story_sitting_cards_2026-10-10.md:278` | OWNER typed | *"not an unknown mystery, but a mystery still for most of the game."* |
 
 ### 1.2 What it is, per the newest sources
@@ -56,9 +56,9 @@ Legend: **OWNER** = his verbatim words or a decision by question card, recorded 
 ### 1.3 Contradictions and stale text
 
 1. 🔴 **The card's own context was stale.** The kit spec F1 heading and its *"Player experience. Nothing."*
-   paragraph (`kits/fever_wood_kit_spec.md:45-51`) were overturned by `deep_and_mud` §0. F4 (`:126-153`) is
+   paragraph (`design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28):45-51`) were overturned by `deep_and_mud` §0. F4 (`:126-153`) is
    overturned too: its *"labels are evasive descriptors, never a name"* is wrong. The kit spec carries no
-   pointer to the overturning. `the_fever_wood.md:132` does, and `deep_and_mud:845` says F4's
+   pointer to the overturning. `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28):132` does, and `deep_and_mud:845` says F4's
    rationale is void. ⇒ **The kit spec's F1 and F4 prose is owed a correction**, deleting the false text
    (deletion rule). `CAMPAIGN_ARC_GATHER.md` G33 (`design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md:116-117, :267`)
    still cites F1 as the Tenant's home and ruling. That is how the stale quote reached card 19.
@@ -101,7 +101,7 @@ Legend: **OWNER** = his verbatim words or a decision by question card, recorded 
 | mid | **the ransom**: buy a young in a cask (Wildsteam stock), *"Somewhere under the Fever Wood, something counts one more"*; threshold letters as the world's tally rises; return it and the deep sets down a gift from the bottom (`ShipChunk`, `AncientSealedCrate`, `Gravcore`, `ArchiteCapsule`, `AIPersonaCore`) | `RM_BroodRansom.cs`, `RUT_BroodRansom_Campaign.xml:122-124`; item `infrastructure/state/items/FEVERWOOD_BROOD_RANSOM_1.md` | ✅ built offline (2026-10-06/07, `81f360450`). ⚠️ not live-proven |
 | mid–late | **Sporefall's display tank**: the biggest young ever caught. Freeing it gives a doubled gift and costs −50 goodwill with the Wildsteam | `RUT_SporefallDisplayTank`, `RM_GenStep_DisplayTank` | ✅ built offline. ⚠️ not live-proven |
 | rare, any time | **the eye set-piece**: a large pool, many limbs and the eye. Severe damage kills it **on this map** | TentacleWatch great emergence | ✅ built on a placeholder frequency (`FEVERWOOD_TENTACLE_SETPIECE_TUNING_1`: the four-input pressure model is not chosen) |
-| **unassigned** | **the whole animal rises**: the plot-reserved full emergence | `RUT_TenantEmergenceSpawner` (dormant; mass and tentacle defs skipped) | ❌ design only. The kit's promise is *"one IncidentDef of XML"* once the plot picks the moment (`kits/fever_wood_kit_spec.md:147-149`) |
+| **unassigned** | **the whole animal rises**: the plot-reserved full emergence | `RUT_TenantEmergenceSpawner` (dormant; mass and tentacle defs skipped) | ❌ design only. The kit's promise is *"one IncidentDef of XML"* once the plot picks the moment (`design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28):147-149`) |
 
 ⇒ The player learns **what** it is early: from the Atlas, the first tentacle and the tank. They learn
 **how big** and **what it wants** only by degrees, through the bait, the tally and the gifts. **The
@@ -182,7 +182,7 @@ and trades them back for its children. The full emergence stays reserved.
 
 ### C. Earned and spent by the player: the Wildsteam lend the deep, on trust
 
-This is the bedazzle review's **Wildsteam Drum** (`feverwood_bedazzle_review_2026-10-02.md:273-277`), which the owner
+This is the bedazzle review's **Wildsteam Drum** (`design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28):273-277`), which the owner
 held off the 2026-10-02 card as *"his call alone."* It is shaped like the ruled Cathedral→Spire gate (card 7).
 Sporefall knows what the deep is. **Its trust**, measured as goodwill with the Wildsteam, is what lets the clan
 call the whole animal up once at a pool, as a weapon on the two-front war. Freeing Sporefall's young
@@ -203,9 +203,9 @@ option's reward are mutually exclusive.
 
 ## Sources read
 
-`design/Jawa/worldbuilding/biomes/the_fever_wood.md`, `…/fever_wood_deep_and_mud_2026-09-23.md`,
-`…/fever_wood_fauna_roster_2026-09-23.md`, `…/fever_wood_rm_cast_proposal_2026-09-24.md`,
-`…/feverwood_bedazzle_review_2026-10-02.md`, `…/kits/fever_wood_kit_spec.md`, `design/Jawa/story_sitting_cards_2026-10-10.md`,
+`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28), `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28)`,
+`…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood fauna roster; deleted 2026-11-28)`, `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood rm cast proposal of 2026-09-24; deleted 2026-11-28)`,
+`…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28)`, `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28)`, `design/Jawa/story_sitting_cards_2026-10-10.md`,
 `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md`, `design/Jawa/reconciled_lore/{03_deep_history,06_the_ship,09_arcs_dungeons_quests}.md`,
 `design/Jawa/worldbuilding/{ANCIENTS_AS_RAKATA_SPEC,rakatan_legacy_index}.md`, `design/Jawa/antiquities_design.md`,
 `design/validation_walks/RimMandrake/FeverWood.md`, `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md`,

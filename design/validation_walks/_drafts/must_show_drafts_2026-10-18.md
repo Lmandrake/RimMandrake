@@ -41,16 +41,16 @@ no visual surface — no bar: a pure data patch (zeroes `startingCountAtWorldCre
 
 ## RimMandrake/TheRot
 ### must show
-- [ ] `rot_pale_forest_with_heartbeat` — the Rot reads as a pale forest with a heartbeat of rot (source: sheet, owner-ratified, `B/the_rot.md:12`)
+- [ ] `rot_pale_forest_with_heartbeat` — the Rot reads as a pale forest with a heartbeat of rot (source: sheet, owner-ratified, `design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md):12`)
 - [ ] `rot_giant_maggot_with_tentacles_and_eyespots` — the hwelgrue reads as a huge, slow maggot covered in small wriggling tentacles and eye spots (source: owner, `I/closed/ROT_HWELGRUE_GIANT_BUILD_1.md:7`; `OWNER.jsonl:195` ts 2026-10-02T17:44:23Z ROT_SCORING_SITTING_1: "Like a huge maggot slow maggot covered in small wriggling tentacles and eye spots")
-- [ ] `rot_hybrids_from_our_creatures` — thozzik, illoth and brogg read as hybrids of our own creatures from other biomes, not terrain-animal hybrids (source: owner, `OWNER.jsonl:198` ts 2026-10-02T18:56:05Z ROT_RM_CAST_MIGRATION_1; `B/rot_bedazzle_review_2026-10-02.md:571`)
+- [ ] `rot_hybrids_from_our_creatures` — thozzik, illoth and brogg read as hybrids of our own creatures from other biomes, not terrain-animal hybrids (source: owner, `OWNER.jsonl:198` ts 2026-10-02T18:56:05Z ROT_RM_CAST_MIGRATION_1; `design/concepts/TheRot/rewrite_choices.md (old Rot bedazzle review; deleted 2026-11-28):571`)
 
 ## RimMandrake/Stillsand
 ### must show
 - [ ] `stillsand_huge_skeletons_on_sand` — huge skeletons lie on the sand (source: owner, `I/closed/STILLSAND_SKELETONS_TRACKS_1.md:6`, "Huge skeletons on the sand.")
 - [ ] `stillsand_barren_tracks_of_nothing` — the sand around the skeletons shows barren tracks of apparent nothingness (source: owner, `I/closed/STILLSAND_SKELETONS_TRACKS_1.md:6`)
 - [ ] `stillsand_rare_rock_has_precious_cave` — a rare rock outcrop is celebrated and almost always shows a precious cave (source: owner, `I/closed/STILLSAND_PRECIOUS_CAVES_1.md:9`)
-- [ ] `stillsand_deep_sand_own_terrain` — deep sand pools are their own terrain type, plentiful in the Stillsand (source: owner, `B/stillsand_bedazzle_2026-09-27.md:441`: "They should be an entire terrain type... Muchly in the Stillsand")
+- [ ] `stillsand_deep_sand_own_terrain` — deep sand pools are their own terrain type, plentiful in the Stillsand (source: owner, `design/concepts/Stillsand/rewrite_choices.md (old Stillsand page stillsand bedazzle of 2026-09-27; deleted 2026-11-28):441`: "They should be an entire terrain type... Muchly in the Stillsand")
 - [ ] `stillsand_mirror_beam_attack` — the mirror-crested event creature's ranged attack is drawn as a mechanoid-style beam, from reflection of the sun (source: owner, `I/closed/STILLSAND_EVENT_CREATURES_1.md:29`: "use the beam attack style from mechanics due to reflections")
 - [ ] `stillsand_fulgurite_real_not_tube` — fulgurite art looks like real fulgurite from actual lightning striking actual sand, not a simple tube or fantasy image (source: owner, `I/closed/STILLSAND_GLASS_LENS_CHAIN_1.md:87`)
 - [ ] `stillsand_palette_varied` — the biome's sprites do not share one uniform palette (source: owner, `B/stillsand_bedazzle_cast_2026-09-30.md:49`: "Your color palette is too uniform per biome. Needs more variety.")
@@ -71,49 +71,49 @@ no visual surface — no bar: a pure data patch (zeroes `startingCountAtWorldCre
 - [ ] `greentide_choked_with_foliage` — virtually no square is uncovered by lush foliage; the ground reads choked with foliage (source: owner, `I/closed/GREENTIDE_BIOME_DENSITY_1.md:8`)
 - [ ] `greentide_understory_blocks_sight` — the understory plants are tall and broad enough that a colonist cannot see over or past them (source: owner, `I/closed/GREENTIDE_UNDERSTORY_PLANT_ROSTER_1.md:30`)
 - [ ] `greentide_greatbole_reads_as_wood_blob` — the greatbole landmark is a blob of wood on the map whose outer edge reads as bark (source: owner, `I/closed/GREENTIDE_JUNGLE_TREE_ROSTER_1.md:20`: "a blob of wood on the map, representing a trunk so vast that you can't even see the tree in the game")
-- [ ] `greentide_look_and_go_around` — landing on the map, the player looks at it and decides to go around (source: owner's acceptance bar, `B/greentide_risk_reward_2026-09-22.md:244`: "You look at the map when you land and decide to go around.")
+- [ ] `greentide_look_and_go_around` — landing on the map, the player looks at it and decides to go around (source: owner's acceptance bar, `design/concepts/Greentide/rewrite_choices.md (old Greentide page greentide risk reward of 2026-09-22; deleted 2026-11-28):244`: "You look at the map when you land and decide to go around.")
 - [ ] `greentide_illisk_shoal_of_toothy_fish` — the illisk reads as a shoal of toothy fish (source: owner, `I/closed/GREENTIDE_TERROR_REPLACEMENT_1.md:85`)
 - [ ] `greentide_wasps_small_and_numerous` — wasps are very small and numerous, boiling out of hives attached to plants (source: owner, `I/closed/GREENTIDE_WASP_SWARM_1.md:9`)
-- [ ] `greentide_steam_not_fog` — the jungle's weather layer reads as steam, not fog (source: owner, `B/the_greentide.md:77`: "Not fog: STEAM")
+- [ ] `greentide_steam_not_fog` — the jungle's weather layer reads as steam, not fog (source: owner, `design/concepts/Greentide/rewrite_choices.md (old Greentide sheet; deleted 2026-11-28):77`: "Not fog: STEAM")
 
 ## RimMandrake/FeverWood
 ### must show
-- [ ] `feverwood_giant_beyond_the_screen` — the Dianoga-class giant is too big to enter the screen; only its tentacles reach in to lash, grab or pull under (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:54`)
-- [ ] `feverwood_tentacle_sizes_and_types` — tentacles of different sizes and types emerge from the pools, all reading as one great elder being (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:118`)
-- [ ] `feverwood_placing_tentacle_visible` — a tentacle is occasionally seen coming up to place a new item (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:118`: "a rare moment of a tentacle coming up and placing a new item")
-- [ ] `feverwood_angry_pool_slender_tentacle` — an angered pool shows a special-looking tentacle, more slender and delicate than the others (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:164`)
-- [ ] `feverwood_birds_alien_not_parrots` — birds look alien, not parrots: membranous, hairy or weirdly shaped feathers (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:420`)
-- [ ] `feverwood_birds_swoop_dramatic` — birds are dramatic and beautiful, swooping across the crown (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:264`)
-- [ ] `feverwood_brathek_larva_not_drill` — the brathek reads as a wood-boring larva that rasps into trees, not a drill head (source: owner, Feverwood sheet 2026-10-08, quoted at `B/fever_wood_fauna_roster_2026-09-23.md:93`)
+- [ ] `feverwood_giant_beyond_the_screen` — the Dianoga-class giant is too big to enter the screen; only its tentacles reach in to lash, grab or pull under (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):54`)
+- [ ] `feverwood_tentacle_sizes_and_types` — tentacles of different sizes and types emerge from the pools, all reading as one great elder being (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):118`)
+- [ ] `feverwood_placing_tentacle_visible` — a tentacle is occasionally seen coming up to place a new item (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):118`: "a rare moment of a tentacle coming up and placing a new item")
+- [ ] `feverwood_angry_pool_slender_tentacle` — an angered pool shows a special-looking tentacle, more slender and delicate than the others (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):164`)
+- [ ] `feverwood_birds_alien_not_parrots` — birds look alien, not parrots: membranous, hairy or weirdly shaped feathers (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):420`)
+- [ ] `feverwood_birds_swoop_dramatic` — birds are dramatic and beautiful, swooping across the crown (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):264`)
+- [ ] `feverwood_brathek_larva_not_drill` — the brathek reads as a wood-boring larva that rasps into trees, not a drill head (source: owner, Feverwood sheet 2026-10-08, quoted at `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood fauna roster; deleted 2026-11-28):93`)
 - [ ] `feverwood_ant_hives_are_dungeons` — ant hives read as dungeons in their own right, full of gross insect symbiotic relationships (source: owner, `I/FEVERWOOD_ANT_HIVE_DUNGEON_1.md:8`)
-- [ ] `feverwood_destroyed_crown_does_not_fall` — a destroyed crown tree does not fall (interlocked above) (source: owner, `B/fever_wood_deep_and_mud_2026-09-23.md:366`)
+- [ ] `feverwood_destroyed_crown_does_not_fall` — a destroyed crown tree does not fall (interlocked above) (source: owner, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28):366`)
 
 ## RimMandrake/Miasma
 ### must show
-- [ ] `miasma_stranded_look_transitional` — surge-stranded creatures look transitional: gills going leathery, fins splaying into feet that do not quite work (source: owner, `B/miasma_fauna_roster_2026-09-23.md:178`)
-- [ ] `miasma_scuttlers_in_numbers` — little armored scuttlers appear in uncountable numbers (source: owner, `B/miasma_fauna_roster_2026-09-23.md:65`)
-- [ ] `miasma_giant_in_shallows_not_on_land` — the not-so-gentle giant lumbers in water, its creche in the shallows, and does not come onto dry land (source: owner, `B/miasma_fauna_roster_2026-09-23.md:221`)
+- [ ] `miasma_stranded_look_transitional` — surge-stranded creatures look transitional: gills going leathery, fins splaying into feet that do not quite work (source: owner, `design/concepts/Miasma/rewrite_choices.md (old Miasma fauna roster; deleted 2026-11-28):178`)
+- [ ] `miasma_scuttlers_in_numbers` — little armored scuttlers appear in uncountable numbers (source: owner, `design/concepts/Miasma/rewrite_choices.md (old Miasma fauna roster; deleted 2026-11-28):65`)
+- [ ] `miasma_giant_in_shallows_not_on_land` — the not-so-gentle giant lumbers in water, its creche in the shallows, and does not come onto dry land (source: owner, `design/concepts/Miasma/rewrite_choices.md (old Miasma fauna roster; deleted 2026-11-28):221`)
 - [ ] `miasma_muck_colour_gradient` — muck colour, trees and fauna sort along a fresh-to-brine axis across the map (source: owner, `B/miasma_flora_roster_2026-09-23.md:80`)
 - [ ] `miasma_rotting_bed_exists` — decay cells become a rotting bed (source: owner, `I/closed/MIASMA_ROTTING_BED_CUISINE_1.md:5`; `OWNER.jsonl:208` ts 2026-10-02T22:56:14Z)
 
 ## RimMandrake/Wastes
 ### must show
-- [ ] `wasteland_just_lost_sunset_lightning` — the light reads as a just-lost sunset flickering with wrathful lightning (source: sheet, owner-ratified, `B/wastes.md:10`)
-- [ ] `wasteland_survivors_ugly_warty` — native life reads as ugly, warty and tough (source: owner, `B/wastes.md:26`: "ugly warty life that was already tough enough to survive the waste products")
-- [ ] `wasteland_middenshell_twenty_cells_wide` — the Middenshell is twenty cells wide (source: owner, `B/wastes.md:36`)
-- [ ] `wasteland_warcasket_primitive_tank` — a warcasket reads as a primitive tank around a person (source: `B/wastes.md:49`, ruling quote "a primitive tank around a person")
+- [ ] `wasteland_just_lost_sunset_lightning` — the light reads as a just-lost sunset flickering with wrathful lightning (source: sheet, owner-ratified, `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):10`)
+- [ ] `wasteland_survivors_ugly_warty` — native life reads as ugly, warty and tough (source: owner, `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):26`: "ugly warty life that was already tough enough to survive the waste products")
+- [ ] `wasteland_middenshell_twenty_cells_wide` — the Middenshell is twenty cells wide (source: owner, `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):36`)
+- [ ] `wasteland_warcasket_primitive_tank` — a warcasket reads as a primitive tank around a person (source: `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):49`, ruling quote "a primitive tank around a person")
 - [ ] `wasteland_no_precipitation` — no snow or any precipitation falls on the Wasteland (source: owner, `OWNER.jsonl:903` ts 2026-10-17T03:35:16Z EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS: "Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation")
 
 ## RimMandrake/Scarlands
 ### must show
-- [ ] `warscar_battlefield_still_legible` — the ground reads as a battlefield where the whole story is still legible, except who the enemy was (source: sheet, owner-ratified, `B/the_scarlands.md:15`)
-- [ ] `warscar_rainbow_pools_reaction_not_life` — the rainbow pools are bright and pretty but read as reaction and acid, not life (source: owner, verbatim, `B/the_scarlands.md:237`: "The color isn't life, it's reaction and acid.")
+- [ ] `warscar_battlefield_still_legible` — the ground reads as a battlefield where the whole story is still legible, except who the enemy was (source: sheet, owner-ratified, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):15`)
+- [ ] `warscar_rainbow_pools_reaction_not_life` — the rainbow pools are bright and pretty but read as reaction and acid, not life (source: owner, verbatim, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):237`: "The color isn't life, it's reaction and acid.")
 - [ ] `warscar_hospice_droids_strange_insides` — the deserter droids are interesting cases whose bodies hold strange features from a slow death (source: owner, `I/WARSCAR_HOSPICE_DESERTERS_1.md:5`)
 - [ ] `warscar_jurrox_ultra_gaunt` — the (renamed) jurrox in the Warscar reads as ultra-gaunt, wonderfully grotesque (source: owner, `OWNER.jsonl:698` ts 2026-10-16T12:16:39Z JURROX_MIGRATE_INTO_WARSCAR_GAUNT)
 
 ## RimMandrake/TheSump
 ### must show
-- [ ] `sump_black_glass_under_dark_sun` — the tar reads as black glass under a sun that never rises (source: sheet, owner-ratified, `B/the_sump.md:12`)
+- [ ] `sump_black_glass_under_dark_sun` — the tar reads as black glass under a sun that never rises (source: sheet, owner-ratified, `design/concepts/TheSump/rewrite_choices.md (old Sump sheet; deleted 2026-11-28):12`)
 - [ ] `sump_capstan_ropes_target_in` — the Blackline Capstan turret visibly lassoes an enemy and pulls it toward the turret without moving the turret (source: owner, `I/closed/SUMP_CAPSTAN_TURRET_BUILD_1.md:3`; `OWNER.jsonl:177` ts 2026-10-02T05:01:21Z)
 - [ ] `sump_tar_belch_covers_terrain` — a tar pit belches a huge amount of tar out over the local terrain (source: owner, `OWNER.jsonl:1` ts 2026-09-24T13:42:41Z SUMP_TAR_BELCH_EVENT_1)
 - [ ] `sump_no_precipitation` — no snow or other precipitation falls on the Sump (source: owner, `OWNER.jsonl:903` ts 2026-10-17T03:35:16Z)
@@ -123,17 +123,17 @@ no visual surface — no bar: a pure data patch (zeroes `startingCountAtWorldCre
 
 ## RimMandrake/BlueDesert
 ### must show
-- [ ] `bluedesert_extremely_blue_from_afar` — the plain reads extremely blue from far away but colourless up close (source: sheet, owner-ratified, `B/the_blue_desert.md:11` and `:289`)
+- [ ] `bluedesert_extremely_blue_from_afar` — the plain reads extremely blue from far away but colourless up close (source: sheet, owner-ratified, `design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert sheet; deleted 2026-11-28):11` and `:289`)
 - [ ] `bluedesert_hydrocarbon_flora_only` — the flora are hydrocarbon plants only (source: owner, `B/bluedesert_flora_expansion_pitch_2026-10-02.md:13`: "Only hydrocarbon plants please.")
-- [ ] `bluedesert_ice_sand_drift_deep` — ice-sand drift goes deep (source: owner, `B/bluedesert_bedazzle_review_2026-09-28.md:24`: "we need to do testing to make sure it goes deep")
+- [ ] `bluedesert_ice_sand_drift_deep` — ice-sand drift goes deep (source: owner, `design/concepts/BlueDesert/rewrite_choices.md (old Blue Desert bedazzle review; deleted 2026-11-28):24`: "we need to do testing to make sure it goes deep")
 - [ ] `bluedesert_palette_varied` — flora palettes are not uniform (source: owner, `B/bluedesert_flora_expansion_pitch_2026-10-02.md:22`)
 
 ## RimMandrake/WeepingStones
 ### must show
-- [ ] `weeping_stone_sweats_on_cold_faces` — stone sweats on its cold faces, with everything alive or built crowding around to drink the wind (source: sheet, owner-ratified, `B/weeping_stones.md:13`)
+- [ ] `weeping_stone_sweats_on_cold_faces` — stone sweats on its cold faces, with everything alive or built crowding around to drink the wind (source: sheet, owner-ratified, `design/concepts/WeepingStones/rewrite_choices.md (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md):13`)
 - [ ] `weeping_rockfinger_long_terrible_shadow` — the rockfinger is scraggly and hardy, rooted on a rim, throwing a long terrible shadow (source: owner, `B/weeping_stones_flora_roster_2026-09-24.md:116`: "long terrible shadows from the rims of tall rocks")
 - [ ] `weeping_dewgourd_large_melon` — the dewgourd is a large melon-like gourd (source: owner, `B/weeping_stones_flora_roster_2026-09-24.md:129`)
-- [ ] `weeping_oasis_green_eye_in_flat` — a seep oasis is a green eye ringed in open flat nothing, impossibly lush (source: sheet `B/weeping_stones.md:77` and §9, owner-ratified; weaker than a quote)
+- [ ] `weeping_oasis_green_eye_in_flat` — a seep oasis is a green eye ringed in open flat nothing, impossibly lush (source: sheet `design/concepts/WeepingStones/rewrite_choices.md (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md):77` and §9, owner-ratified; weaker than a quote)
 
 # part_01 — candidate `### must show` lines (drafts from existing owner rulings; he reacts)
 
@@ -192,7 +192,7 @@ no sourced line found (pyrinth appears only in agent-written census/audit text; 
 - [ ] `flame_statuary_flame_points` — flame statuary has flames that make sense at its flame points (source: ledger OWNER.jsonl:32 STATUE_ART_EXPANSION_1 ts 2026-09-25T17:16:23Z, "invisible points where flames would make sense"; :34 "the Flame statues")
 
 ## RimMandrake/SleepingIce
-- [ ] `nightside_ice_dirty_not_blue` — the ice reads as dirty ice (white, with impurities), not pure blue ice (source: design/Jawa/worldbuilding/biomes/sleeping_ice.md:52-53, "Not blue: dirty ice (owner's ruling). Ice only turns blue when it is very pure, clean, old and compressed")
+- [ ] `nightside_ice_dirty_not_blue` — the ice reads as dirty ice (white, with impurities), not pure blue ice (source: `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28):52-53, "Not blue: dirty ice (owner's ruling). Ice only turns blue when it is very pure, clean, old and compressed")
 - [ ] `nightside_ice_near_empty` — the biome reads as near-empty, almost nothing alive, no lush flora (source: the walk's own [S] "dirty ice, near-empty by design; owner decides" is agent text; owner-side sources: nightside_ice.md "No lush flora of the ordinary kind" sheet text and items/closed/NIGHTSIDEICE_RM_MOD_BUILD_1.md:11-14; sheet text, weak)
 - [ ] `nightside_ice_no_snow_underfoot` — the interior shows no precipitation and no snow underfoot (source: nightside_ice.md:56-58 sheet text, "no wind ... and no snow underfoot"; weak, sheet not verbatim)
 
@@ -207,11 +207,11 @@ no sourced line found (pyrinth appears only in agent-written census/audit text; 
 - [ ] `dormant_droids_on_floor_not_ship` — dormant droids lie on the sea floor, not inside the ship (source: OWNER.jsonl:50 SEA_DIVE_MAPS_BUILD_1 ts 2026-09-25, "it's just on the sea floor, NOT in the ship")
 
 ## RimMandrake/CrackedLands
-- [ ] `cracked_flood_plants_visibly_grow` — water-soaked plants visibly get bigger on screen over a sequence (source: design/Jawa/worldbuilding/biomes/the_cracked_lands.md:271-274, 2026-09-06 owner, "water-soaked plants grow VISIBLY — actually getting bigger on screen")
-- [ ] `cracked_soaked_plant_intimidating` — near a water-soaked plant the scene reads as threatening ("OMG, what's going to happen?") (source: the_cracked_lands.md:275-276, "'OMG, what's going to happen?' should be the feeling near any water-soaked plant.")
-- [ ] `cracked_no_buildings_on_canyon_floor` — no settlement or building stands on the canyon floor (source: the_cracked_lands.md:184-186, owner 2026-09-06, "No structure on the canyon bottom — higher tiers, NEVER the floor")
+- [ ] `cracked_flood_plants_visibly_grow` — water-soaked plants visibly get bigger on screen over a sequence (source: `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28):271-274, 2026-09-06 owner, "water-soaked plants grow VISIBLY — actually getting bigger on screen")
+- [ ] `cracked_soaked_plant_intimidating` — near a water-soaked plant the scene reads as threatening ("OMG, what's going to happen?") (source: `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28):275-276, "'OMG, what's going to happen?' should be the feeling near any water-soaked plant.")
+- [ ] `cracked_no_buildings_on_canyon_floor` — no settlement or building stands on the canyon floor (source: `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28):184-186, owner 2026-09-06, "No structure on the canyon bottom — higher tiers, NEVER the floor")
 - [ ] `cracked_no_precipitation` — no rain or snow falls on the canyon (source: ledger OWNER.jsonl:903 tsn 1792208116047391807, "Sump, Wasteland, and Flooded Canyon should NOT be snowing! No precipitation")
-- [ ] `cracked_soil_in_shade` — the shaded canyon bottom shows actual soil with plants in it, not sand (source: the_cracked_lands.md:117-118, "Soil in the shade (owner's ruling): actual soil, not just tough plants that grow in sand and shade")
+- [ ] `cracked_soil_in_shade` — the shaded canyon bottom shows actual soil with plants in it, not sand (source: `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28):117-118, "Soil in the shade (owner's ruling): actual soil, not just tough plants that grow in sand and shade")
 
 ## RimMandrake/LuminousPigment
 
@@ -235,7 +235,7 @@ no visual surface - no bar (shared behaviour engine of ~50 mechanics; its creatu
 
 ## RimMandrake/Warcasket
 
-- [ ] `warcasket_primitive_tank` — the warcasket reads as a primitive tank around a person: bulky, heavy, not a sleek suit. (source: BENCH.jsonl:528, Wasteland sitting, owner typed, "'a primitive tank around a person'"; `design/Jawa/worldbuilding/biomes/wastes.md:46-47`)
+- [ ] `warcasket_primitive_tank` — the warcasket reads as a primitive tank around a person: bulky, heavy, not a sleek suit. (source: BENCH.jsonl:528, Wasteland sitting, owner typed, "'a primitive tank around a person'"; `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):46-47`)
 - [ ] `cask_bay_lead_lined_hardpoint` — the cask bay reads as a lead-lined, shielded hardpoint on the ship. (source: FOUNDRY.jsonl:1393, "the lead-lined cask bay (gravship touch) - a shielded hardpoint", recorded as owner-approved at Wasteland sitting turn 2)
 
 ## RimStarWars/Shokk
@@ -267,7 +267,7 @@ no sourced line found (visual surface: fang pendant on the RSW neck layer; no ow
 
 ## RimMandrake/SolarMirrors
 
-- [ ] `mirror_lights_shadow_patch` — a mirror's beam makes a lit patch inside an otherwise shaded area, reading as light inside a rendered shadow. (source: owner typed 2026-10-04 "I like this. Should be its own RimMandrake mod. Solar Mirrors." at `design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md:5`, on N6 "They throw light into shadows", `design/Jawa/worldbuilding/biomes/longshade_shade_ideation_2026-09-29.md:292-293`; item `infrastructure/state/items/SOLAR_MIRRORS_BUILD_1.md:47` A8)
+- [ ] `mirror_lights_shadow_patch` — a mirror's beam makes a lit patch inside an otherwise shaded area, reading as light inside a rendered shadow. (source: owner typed 2026-10-04 "I like this. Should be its own RimMandrake mod. Solar Mirrors." at `design/RimMandrake/solar_mirrors_mod_design_2026-10-04.md:5`, on N6 "They throw light into shadows", `design/concepts/LongShade/rewrite_choices.md (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28):292-293`; item `infrastructure/state/items/SOLAR_MIRRORS_BUILD_1.md:47` A8)
 - [ ] `mirror_field_frozen_array` — the ancient Long Shade field reads as an old array of sun-tracking mirrors frozen at the angle they last held. (source: ideation.md:292-293 as accepted by the owner's 2026-10-04 "I like this", chose the full puzzle-map W3)
 
 ## RimMandrake/OasisMaker

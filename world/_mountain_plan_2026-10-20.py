@@ -110,7 +110,7 @@ for idx in belt_tiles.values(): oldbelt[idx] = True
 for t in np.flatnonzero(oldbelt.copy()):
     for u in NB[t]:
         if L[u] and H0[u] == 3 and not (ang(SCALD, V[u:u+1])[0] <= 21.5): oldbelt[u] = True
-contagion = biome == "RM_Contagion"  # the Contagion lives ON the peaks (the_contagion.md placement ruling)
+contagion = biome == "RM_Contagion"  # the Contagion lives ON the peaks (design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28) placement ruling)
 # old belt ring (1 tile) also eligible for demotion of LargeHills skirt that framed the old band
 for t in np.flatnonzero(oldbelt):
     if contagion[t]: v = max(4, newH[t])

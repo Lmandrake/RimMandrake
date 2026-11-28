@@ -131,7 +131,7 @@ one nickname each.
 ### 2A. The Weeping Stones — the truce pools (`ZBiome_DesertOasis`)
 
 Standing fresh water, seep-fed from below and vent-warmed, mineral-tasting; the
-pools are breeding, ritual and romance grounds under the truce (`weeping_stones.md`
+pools are breeding, ritual and romance grounds under the truce (`design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md)
 §4). Hard constraints carried: **nothing pollution-flavored, nothing that makes
 the pool a hunting story** (§6, §10). Every native carries the comb (§5). The
 `mirrik` dew-smoke falls into these pools every wind-hour, and that is the whole
@@ -218,7 +218,7 @@ corpses in this table — the pool is never a hunting story.
 One freshwater table serves both the 27 slot-canyon water tiles and the
 `RM_DeepSand` pools (ratified merge, `_fish_assignment_proposal.md` §2). No truce:
 sightlines are gone under the roof, and the kill happens at the water. The fauna
-divides by TIME — the Sealed, the Spenders, the Patient (`the_cracked_lands.md`
+divides by TIME — the Sealed, the Spenders, the Patient (`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28)
 §10). The table below is the water's version of those three sorts.
 
 | bucket | contents (ratified entries in plain text, new in bold) |
@@ -252,7 +252,7 @@ not proposed here).
 > crack-wax the Farmers trade. Landed, it is cool and dry and does not struggle,
 > as if it has already decided to wait this out too.
 
-Mechanism: eel stats. Crack-wax stays `the_cracked_lands.md` §11's item; ⚑ a
+Mechanism: eel stats. Crack-wax stays `design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) §11's item; ⚑ a
 butcher-product link is NOT proposed (fish are not butchered).
 
 **hurrok** — cucumber, uncommon. *crack-tongue.*
@@ -285,7 +285,7 @@ at three options; the glass pearl stays the headline.
 The planet's one *lush* water: explosive growth, fruit that yearns to be eaten,
 churnmud that swallows things, root causeways, and the Lungers — huge submerged
 predators for whom crossing water is the scariest routine act in the biome
-(`the_greentide.md` §4, §8b). Ratified: mee 0.4 common, faa/laa 0.3 uncommon,
+(`design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) §4, §8b). Ratified: mee 0.4 common, faa/laa 0.3 uncommon,
 `maxFishPopulation` 720 — the scalefish stay and the commission builds the rest of
 the river around them. This is the fresh water the owner's "plethora" most
 obviously wants.

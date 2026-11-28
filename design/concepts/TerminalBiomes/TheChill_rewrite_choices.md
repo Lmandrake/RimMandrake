@@ -129,7 +129,7 @@ Source names. In `design/Jawa/worldbuilding/biomes/`: *sheet* = `the_propane_lak
 `the_propane_lake_flora_pass_2026-09-27.md`; *lab routes* = `the_chill_warlab_routes_spec_2026-09-27.md`; *roster
 file* = `rosters/the_propane_lakes.json`; *cast proposal* = `terminal_seas_cast_proposal_2026-09-25.md`; *names
 doc* = `noncanon_beast_names_propane_arid_forge_pyre_fever_greentide_rust_lantern_blue.md`; *freeze rulings* =
-`_freeze_rulings_2026-09-07.md`; *ice sheet* = `sleeping_ice.md`. In `design/Jawa/worldbuilding/`: *lakebed
+`_freeze_rulings_2026-09-07.md`; *ice sheet* = `design/concepts/SleepingIce/rewrite_choices.md` (old Sleeping Ice sheet; deleted 2026-11-28). In `design/Jawa/worldbuilding/`: *lakebed
 commission* = `creatures/RUT_hydrocarbon_ecology_commission.md`; *catch rosters* =
 `sea_catch_rosters_2026-09-24.md`; *land names* = `propane_lands_name_candidates_2026-10-03.md`; *reconciliation*
 = `LIQUID_BIOMES_MAP_1_RECONCILIATION.md`; *garrison note* = `warlab_garrison_early_blast_2026-11-01.md`. In
@@ -519,7 +519,7 @@ by a script and read.
   *minerals design*, *gear matrix*, *liquid matrix*, and also `design/RimMandrake/sea_shore_mutator_spec.md`,
   `RM_liquid_types_mod.md`, `biome_mod_architecture.md`, `biome_rulings.md`,
   `design/Jawa/worldbuilding/dungeons_arc_spec.md`, `design/Jawa/story_sitting_cards_2026-10-10.md`,
-  `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md`, `design/Jawa/worldbuilding/biomes/the_blue_desert.md`,
+  `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md`, `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28),
   `design/concepts/BlueDesert/design.md`, the Empire ladder design (headings and the lines on intervals) and the
   pursuit's validation walk (to the end, lines cut at 900 characters).
 - *source*: `ShieldHazardUtility.cs` whole; the header comments of `ShieldHazardExposureTracker.cs`,

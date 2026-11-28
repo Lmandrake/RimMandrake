@@ -5,7 +5,7 @@
 not touched here. Every drafted name below passed
 `python3 src/RimMandrake/Utils/check_pseudo_sw_name.py` (shape + no collision with the 137
 canon entries), a sweep against every `<label>` in `src/` (5,521 labels), a sweep against
-every coined stem already ruled in `rot_flora_fauna_names.md`, `lantern_deeps_flora_names.md`
+every coined stem already ruled in `rot_flora_fauna_names.md`, `design/concepts/LanternDeeps/rewrite_choices.md` (old Lantern Deeps page lantern deeps flora names; deleted 2026-11-28)
 and batch 2, and a Wookieepedia title search (a coined word that turns out to be a real Star
 Wars name was swapped — rule 2). The checker judges shape; the owner judges taste. Strike
 what you dislike, say what it should be, or say *"all fine"*. **Revised 2026-09-24** per the
@@ -29,7 +29,7 @@ acceptance, never the label alone.
 - **The Rot's six fauna** (rennok, gromma, durrok, mullgoth, vorrugath, chittik) and the two
   keep-renames (skerrith, grellik) are ruled in `rot_flora_fauna_names.md`.
 - **The ikee** (`AA_Eyeling`) is the owner's own ruling of 2026-08-15.
-- **The dusk rat stays** — `abyss.md` §4 and §Owed: *"the name stays; owner ruled
+- **The dusk rat stays** — `design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §4 and §Owed: *"the name stays; owner ruled
   the name IS the joke."* Not drafted.
 
 🔑 **A donor def and its `RSW_` port are one beast and get one name.** Several donor rows in
@@ -149,7 +149,7 @@ is named in the Contagion batch below (*ghaaz*, slime law), where it is the body
 > Eyegore. Fleshsop. Bloody Mess."* The drafted labels below (ghaaz, zhool, bulloo,
 > vezzok, …) are NOT used for the Contagion cast; the biome's register is English
 > grotesque description. The ruled replacement map lives in
-> `contagion_grotesque_cast_2026-09-27.md`. This table stays as the record of the
+> `design/concepts/Contagion/rewrite_choices.md` (old Contagion cast bible; deleted 2026-11-28). This table stays as the record of the
 > accent work and for names shared with OTHER biomes (bileworm outside the Contagion,
 > ikee in the deserts, chittik in the Rot) — those biomes are unaffected.
 
@@ -464,7 +464,7 @@ Source: every `fauna[]` row in `design/Jawa/worldbuilding/biomes/rosters/*.json`
 | `RSW_GlowSlug` | glowbulb | the_fever_wood | RimMandrake: SW — Bestiary | RULED | donor art | already carries a ruled coined name |
 | `RM_Kroffa` (was `RSW_Maligoat`) | kroffa | wasteland | RimMandrake: Wasteland | RULED | donor art | owner 2026-10-09 Wasteland sheet: moved to the RimMandrake tier |
 | `RSW_Stoneback` | bokka | desert | RimMandrake: SW — Bestiary | RULED | regen:3 | already carries a ruled coined name |
-| `AA_DuskRat` | dusk rat | abyss | Alpha Animals | KEPT | donor art | KEPT — owner ruled the name IS the joke (abyss.md §4/§Owed); art redo owed, name stays |
+| `AA_DuskRat` | dusk rat | abyss | Alpha Animals | KEPT | donor art | KEPT — owner ruled the name IS the joke (`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §4/§Owed); art redo owed, name stays |
 | `RM_Titanoslime` | None | the_slime | ? | OURS | UNMEASURED | owner's own creature, named in his ask 2026-09-20 |
 | `RSW_Korrum` | None | the_scarlands | ? | OURS | regen:3 done:3 | our DesertPort def, label 'korrum' |
 | `RUT_CathedralRoach` | cathedral roach | the_rust_cathedral | RimMandrake: Utinni — Rust Cathedral Roaches | OURS | donor art | our def (Rust Cathedral) |

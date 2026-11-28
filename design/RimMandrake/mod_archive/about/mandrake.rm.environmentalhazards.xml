@@ -62,7 +62,7 @@ Live proof is OWED: this mod has not yet been loaded in a running game.
 
 FEVER_WOOD_MECHANICS_1 F2 (2026-09-18): RUT_IncidentWorker_MirrorBreak calls
 RimMandrake.CreatureBehaviors.RM_MapComponent_SilenceCue.TriggerHush for the
-mirror-break "everything goes silent to watch" beat (the_fever_wood.md §9),
+mirror-break "everything goes silent to watch" beat (design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28) §9),
 reusing the Greentide kit's own silence-cue class rather than a second
 implementation. This makes mandrake.rm.creaturebehaviors a real dependency
 of this mod, same shape mandrake.rm.shipvermin already ships.

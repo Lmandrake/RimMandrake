@@ -34,7 +34,7 @@ census of 2026-11-17 (`cleanse/census.json`) found it in source; it does not mea
 > (owner, by card, 2026-10-20)
 
 > *"Out of darkness, possibility. Out of muck and stink, rebirth... maybe. It's being worked out."*
-> (owner, `the_miasma.md` header)
+> (owner, `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) header)
 
 A salt-crusted forest of mangal trees on stilt-roots, standing in brackish channels between a dying sea and the
 rivers that feed it, *"under a green-gold haze of its own breath."* It has never once rained here. *"Everything

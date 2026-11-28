@@ -273,7 +273,7 @@ Each one says what a map shows, never what is built today.
 
 ### 1.1 Cauldron
 
-**Experience (from `design/Jawa/worldbuilding/biomes/cauldron.md` §1, for him to replace with his own words):** a low,
+**Experience (from `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) §1, for him to replace with his own words):** a low,
 wet-black forest in permanent dusk, over ground that breathes cold, metal-rich gas; trees weep metal; the water and meat
 are poison but prized.
 
@@ -341,7 +341,7 @@ Proposed INFERRED rows: none.
 
 ### 1.2 Contagion
 
-**Experience (sheet `design/Jawa/worldbuilding/biomes/the_contagion.md`):** *"A red valley under a storm that never
+**Experience (sheet `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28)):** *"A red valley under a storm that never
 stops, where the clear sky is the thing to fear."*
 
 **Machine rows.** The suite has 59 rows in 12 chains: defs, settings, log, repulsor_clear, spawner, site, burn_forced,
@@ -413,7 +413,7 @@ scored from the forced-formation rows plus the Bloom-duration timer.
 
 ### 1.3 LeaningScrub
 
-**Experience (sheet `design/Jawa/worldbuilding/biomes/arid_shrubland.md`):** a flat, wind-scoured fuzz plain under a low
+**Experience (sheet `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28)):** a flat, wind-scoured fuzz plain under a low
 sun. A knee-high canopy leans one way across the whole map, and the wind never stops except in the Stall.
 
 **Machine rows.** The 2026-10-08 suite had 68 components in 17 chains: defs, patches, settings, fauna, flora, stall,

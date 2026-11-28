@@ -764,7 +764,7 @@
       "band": "huge-herd",
       "commonality": 0.8,
       "def": "Bantha",
-      "law": "ICON; herd = mobile shade structure (desert.md §4); comm raised 0.5→0.8 per prep §2.2 recommendation",
+      "law": "ICON; herd = mobile shade structure (design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28) §4); comm raised 0.5→0.8 per prep §2.2 recommendation",
       "note": "icon"
     },
     {
@@ -1214,7 +1214,7 @@
     }
   ],
   "law_sources": [
-    "desert.md §5/§6",
+    "design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28) §5/§6",
     "_assignment_prep.md §2, §3.5 (bulk-move accepted), §9",
     "BIOME_FAUNA_ASSIGNMENT_SITTING_1.md owner cards 2026-09-09"
   ],
@@ -1250,19 +1250,19 @@
       "name": "glitter-birds (megafauna shadow commensals) — draft PIRRIK (RM_Pirrik, real flyer), at art per the 2026-09-27 fill-out commission, pending the owner's review sheet"
     },
     {
-      "from_sheet": "long_shade_bedazzle_2026-09-27.md §2c — the 2026-09-27 fill-out commission (owner, typed: 'Fill gaps in the animal and plant roster creatively and show me what you make for review.')",
+      "from_sheet": "design/concepts/LongShade/rewrite_choices.md (old Long Shade page long shade bedazzle of 2026-09-27; deleted 2026-11-28) §2c — the 2026-09-27 fill-out commission (owner, typed: 'Fill gaps in the animal and plant roster creatively and show me what you make for review.')",
       "kind": "creature",
       "mechanic_load": "reuses shipped comps only (RM_ShadeSeekingWanderExtension; RM_CompHeatBurstPredator on the dakkra)",
       "name": "four DRAFT fill-out species pending the owner's review sheet: RM_Sollak (huge-herd shade wall, bs ~4.0, pack), RM_Gennok (herd endurer, pack), RM_Tebbra (herd-small dense-patch grazer), RM_Dakkra (burst predator) — names checker- and probe-clean, art queued 2026-09-27"
     },
     {
-      "from_sheet": "desert §8 dew line / long_shade_bedazzle_2026-09-27.md §3",
+      "from_sheet": "desert §8 dew line / design/concepts/LongShade/rewrite_choices.md (old Long Shade page long shade bedazzle of 2026-09-27; deleted 2026-11-28) §3",
       "kind": "plant",
       "mechanic_load": "small C#: growth gate reading RM_MapComponent_ShadeGrid boundary adjacency",
       "name": "RM_Dewfringe — the dew-line band plant; RULED 2026-09-27 (Q10): BOUND to the ultracactus ceiling — pale, rim-only, never green in quantity; art landed"
     },
     {
-      "from_sheet": "long_shade_bedazzle_2026-09-27.md §3 / Q3",
+      "from_sheet": "design/concepts/LongShade/rewrite_choices.md (old Long Shade page long shade bedazzle of 2026-09-27; deleted 2026-11-28) §3 / Q3",
       "kind": "item",
       "mechanic_load": "pure XML",
       "name": "RM_UltracactusPad — the free tier's foragedFood (RULED 2026-09-27, follows the ultracactus-is-ours ruling; closes the standalone forageability hole DESERT_FORAGEDFOOD_INERT_1 measured)"

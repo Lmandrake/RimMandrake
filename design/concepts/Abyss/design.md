@@ -52,7 +52,7 @@ flight eligibility and four cryptid checks) and the cold grip, seen once on an o
 
 > *"A country of obsidian-black stone twisted into shapes no wind carved, drowned in a darkness that behaves like a
 > substance: it fills the air, it pools, it parts without warning into pockets of impossibly clear air, and it
-> closes again. Light does not fail here for lack of a sun — light is eaten in transit."* (`abyss.md` §1)
+> closes again. Light does not fail here for lack of a sun — light is eaten in transit."* (`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28) §1)
 
 The owner's own line for the experience, typed 2026-10-20:
 

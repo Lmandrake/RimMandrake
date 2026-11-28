@@ -44,6 +44,7 @@ RECORD_KINDS = [
     r"^design/RimMandrake/mod_audit/",                         # an audit's records
     r"^design/RimMandrake/biome_recheck_",                     # the second reader's row checks
     r"^infrastructure/state/art/", r"^infrastructure/artpipe/_art_lists/",
+    r"^design/Jawa/worldbuilding/review/round2/",              # a past art review round (a gated sheet: not re-edited)
 ]
 ITEM_PROSE = r"^infrastructure/state/items/[^/]+\.md$"
 MOD_SOURCE = r"^src/(?!RimMandrake/(Utils|rimflow)/)"

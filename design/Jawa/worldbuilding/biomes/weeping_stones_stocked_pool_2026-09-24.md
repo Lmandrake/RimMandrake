@@ -18,8 +18,8 @@
 > Make the fish nasty and way too active. And some shouldn't be fish but alien beasts you
 > really wonder if we should be eating."
 
-Builds on: `weeping_stones_shine_options_2026-09-24.md` option 1 (greenlit by the ruling above),
-the frozen sheet `weeping_stones.md`, the ruled fauna roster
+Builds on: `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones page weeping stones shine options of 2026-09-24; deleted 2026-11-28) option 1 (greenlit by the ruling above),
+the frozen sheet `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md), the ruled fauna roster
 `weeping_stones_fauna_roster_2026-09-24.md`, and the fish naming voice in
 `design/Jawa/worldbuilding/fish_bestiary_commission_2026-09-10.md`.
 

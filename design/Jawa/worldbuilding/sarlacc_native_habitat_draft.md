@@ -4,7 +4,7 @@
 # The Sarlacc — native habitat, three stages, and the well that is a mouth
 
 _The owner's framing, verbatim in intent: **"a massive deep reservoir of water permanently
-grown in place like a cistern of living flesh."** Read against `biomes/deep_desert.md` — the
+grown in place like a cistern of living flesh."** Read against `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) — the
 sarlacc is that sheet's missing keystone animal, and every line below is derived from that
 sheet's own physics, not from the films' monster._
 
@@ -13,7 +13,7 @@ sheet's own physics, not from the films' monster._
 | | |
 |---|---|
 | **This doc** | the native-habitat design: three stages, the ecosystem, the dungeon module, the standing-water carve-out |
-| **Stands on** | `biomes/deep_desert.md` (the biome's rules — all of them apply) · `proposals/sarlacc_deep_design.md` §🔴 RULED (the 2026-09-02 verdicts, quoted below where they bind) · `sarlacc_spec.md` (the engine measurements of 2026-08-31 — reused, not re-measured) |
+| **Stands on** | `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) (the biome's rules — all of them apply) · `proposals/sarlacc_deep_design.md` §🔴 RULED (the 2026-09-02 verdicts, quoted below where they bind) · `sarlacc_spec.md` (the engine measurements of 2026-08-31 — reused, not re-measured) |
 | **Supersedes nothing yet.** | Where it contradicts `sarlacc_spec.md` it says so (§6) and leaves the strike-through to the sitting |
 | **Does not touch** | tentacle animation, the emergence event, the KCSG/pocket-map build ladder — those stay in `sarlacc_spec.md` §2, §3, §7 |
 
@@ -34,7 +34,7 @@ sheet's own physics, not from the films' monster._
 
 ## 1. The premise as physics — a press, not a stomach
 
-`deep_desert.md` §4 hands the sarlacc its whole biology before it is named:
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §4 hands the sarlacc its whole biology before it is named:
 
 > Energy is free and water is money. · Nothing eats for calories out here. **The prize is a
 > full animal**, and a dried one is worthless. · Nothing rots. Bodies desiccate almost
@@ -69,7 +69,7 @@ malice or hunting, any "boss" framing. A cistern is not hostile. It is a place, 
 
 ## 2. The three stages
 
-Working names for the sitting. The dead state is **the throat** — `wastes.md`'s word for a
+Working names for the sitting. The dead state is **the throat** — `design/concepts/Wastes/rewrite_choices.md` (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)'s word for a
 dead sarlacc ("a pre-dug descending throat") and already canon; a stage name that survives
 death should not be invented twice.
 
@@ -82,7 +82,7 @@ death should not be invented twice.
 
 ### 2.1 Stage I — the swimmer
 
-**What it is.** The sand is a medium, not a surface (`deep_desert.md` §4), and the swimmer is
+**What it is.** The sand is a medium, not a surface (`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §4), and the swimmer is
 the largest thing that swims it. It is a mouth with a body behind it — the radial beak and the
 tentacle ring are already there, small, because the icon carve-out protects the sarlacc's
 recognizability outright (`README_BIOME_GRAMMAR.md`) and the mouth is what a player must be able
@@ -169,7 +169,7 @@ digs at the rim finds flesh under stone under flesh.
   powdered like the biome's other life.
 - 🔑 **The dew ring.** The reservoir breathes. Wet air rises from the mouth, and where it
   meets the biome's sterilising light it condenses on the first cool thing — the lip of the
-  pit — exactly as `desert.md` describes dew forming at a shade line. So the rim of a cistern
+  pit — exactly as `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) describes dew forming at a shade line. So the rim of a cistern
   carries a ring of dark damp sand a few metres wide. **That is what the ecosystem drinks.**
   Nothing drinks from the reservoir; they lick its breath at the rim, which is precisely where
   the mouth can reach them. The well's toll is built into its geometry.
@@ -178,7 +178,7 @@ digs at the rim finds flesh under stone under flesh.
   silverboles: **the apron**, the bones and wreckage of everything the press has finished with
   (§2.4).
 - **Stillness.** Tentacles that do not rise for a walker. A cistern almost never strikes; it
-  tithes. `deep_desert.md`: *a predator that watches you walk past is doing arithmetic* — a
+  tithes. `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md): *a predator that watches you walk past is doing arithmetic* — a
   cistern's arithmetic says everything comes back.
 
 **What it holds.** The dungeon (§4). Trapped living things. The pearls. And the roots — the
@@ -189,7 +189,7 @@ which is how a cistern that never moves can still reach you at range.
 **Reproduction — the swimmer's egg.** Sky-seeding is cut, and a thing that never moves must
 still make swimmers. The press voids the dry into the apron; **among the dry, occasionally, is
 a clutch** — eggs the cistern has invested water in, laid out in the one place every scavenger
-on the planet will walk to. 🔑 `deep_desert.md`'s birth-trap eggs are the model verbatim:
+on the planet will walk to. 🔑 `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)'s birth-trap eggs are the model verbatim:
 *"Approached, they hatch violently, and the newborn tries to drink the intruder as fast as it
 can."* A sarlacc egg is a canteen a Jawa would cross a desert for, and some of them are
 swimmers waiting for their first drink. ⚠️ §7 fork: whether these ARE the biome's birth-traps
@@ -215,7 +215,7 @@ The press must void what it has finished with, or it fills with dry. So:
   ground on the planet.
 - **Nothing rots**, so nothing in either place has decayed. Every stratum of the apron and
   every chamber of the interior is intact, mummified, in whatever state of technology it
-  arrived in — `deep_desert.md` §7's preservation rule, concentrated at one site.
+  arrived in — `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §7's preservation rule, concentrated at one site.
 
 ## 3. The ecosystem it builds
 
@@ -361,7 +361,7 @@ brine or the dark, not in memory. Owner picks any number; none is chosen here.
 
 ## 5. The standing-water carve-out — exact wording
 
-`deep_desert.md` §6 ban 5 currently reads: *"No green in the open, and no standing surface
+`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6 ban 5 currently reads: *"No green in the open, and no standing surface
 water except brine seeps."* The wrong fix is to add "and sarlaccs" — that opens every pit and
 every wet thing to argument. The right fix scopes the exception by what the water **is**, so
 that nothing else can qualify:
@@ -403,7 +403,7 @@ premise in four places. Nothing struck here — listed for the sitting to strike
 | collapse "kills everyone left" by roof-fall | — | same timer, same shape; the medium is water rising |
 
 Also: 🔴 **the one live landmark is at tile 2920, Dew Belt — which is not a deep-desert region**
-(`deep_desert.md` §0 lists Cracklands · Thornbelt · Dry Marches · Long Sand · Glare · Kiln; the
+(`design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §0 lists Cracklands · Thornbelt · Dry Marches · Long Sand · Glare · Kiln; the
 four dead ones sit in Glare, Dry Marches, Kiln and Pale Flats). A cistern beside the Dew Belt's
 water is a lesser thing than a cistern 30° from any drink. §7 makes this a fork rather than
 quietly moving it.
@@ -461,7 +461,7 @@ quietly moving it.
   the dew ring and the silverbole ring, the pearl. The mouth is the one wet surface in the
   biome; that single contrast is the brief. Landmark world-art for the dead/live defs is still
   owed from `sarlacc_spec.md` §1 regardless.
-- The `deep_desert.md` §6 ban-5 edit (§5 wording) — written INTO the sheet once ruled, not
+- The `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §6 ban-5 edit (§5 wording) — written INTO the sheet once ruled, not
   left here.
 - Placement: tiles for the cisterns and any anchored pits, by procedure at a bridge pass, after
   fork 2.

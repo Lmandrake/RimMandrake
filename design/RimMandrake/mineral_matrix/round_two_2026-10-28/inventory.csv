@@ -7,7 +7,7 @@ mineral,jade,jade,MineableJade>Jade,Core,MEASURED,5,0.5,0.065,200 (lump 2-8 x40)
 mineral,diamond,diamond,MineableDiamond>Diamond,Jewelry,MEASURED,7.5,0.4,0.06,70 (lump 2-5 x20),T3,PLANET,10-09 Q3.1 gems home-only; 10-03 Lantern Deeps,LanternDeeps,
 mineral,ruby,ruby,MineableRuby>Ruby,Jewelry,MEASURED,6,0.5,0.08,80 (lump 2-6 x20),T3,PLANET,10-09 Q3.1; 10-03 Forge GUESS,TheForge,this pass: one gem per home (was all three in the Deeps)
 mineral,sapphire,sapphire,MineableSapphire>Sapphire,Jewelry,MEASURED,6,0.5,0.08,80 (lump 2-6 x20),T3,PLANET,10-09 Q3.1; 10-03 Sleeping Ice GUESS,SleepingIce,
-mineral,obsidian,obsidian,Obsidian,Odyssey,MEASURED,5,0,0,UNMEASURED (no scatter mineable in dump),T1,PLANET,the_forge.md:140 PROMISED; Chill crater 'cracked black glass' (baroque list),TheForge; ChillCrater,Pyrelands dropped (savanna fire is not volcanic)
+mineral,obsidian,obsidian,Obsidian,Odyssey,MEASURED,5,0,0,UNMEASURED (no scatter mineable in dump),T1,PLANET,design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md):140 PROMISED; Chill crater 'cracked black glass' (baroque list),TheForge; ChillCrater,Pyrelands dropped (savanna fire is not volcanic)
 mineral,zersium,zersium,RSW_Zersium,Jawa Armoury Rebalance,MEASURED,5,0,0,UNMEASURED (RUT_ZersiumForgeLumps),T3,PLANET,RULED 2026-10-09 Forge biome mineral; durasteel = steel + zersium,TheForge,BUILT; counts PROVISIONAL
 mineral,phrikite,phrikite,RSW_Phrikite,Jawa Armoury Rebalance,MEASURED,8,0,0,UNMEASURED,T4,PLANET,RULED 2026-10-09 phrik 'Both': rare desert phrikite deposit in ONE desert,Stillsand (BUILT PROVISIONAL; owner question open: Stillsand / BlueDesert / RUT_ExtremeDesert),
 mineral,chimney_iron,chimney iron,(no def),-,PROMISED_NO_DEF,,,,-,T1,PLANET,sea_dive_maps_spec.md:520,SeabedFloor_TheScald,Scald floor 'Ore is NODULES you simply gather'
@@ -17,7 +17,7 @@ mineral,scaldpearl,Mother-of-Scaldpearl,(no def),-,PROMISED_NO_DEF,,,,-,T4,PLANE
 mineral,pyrinth,pyrinth,DV_Pyrinth,RimMandrake: Pyrinth,MEASURED,7,0.4,0,UNMEASURED,T3,PLANET,BUILT gate Lantern Deeps; Scald :525 PROMISED,LanternDeeps; SeabedFloor_TheScald (minor),
 mineral,kyber,kyber crystal,Force_KyberCrystal,Jawa Armoury Rebalance,MEASURED,100,0,0,formation,T4,PLANET,BUILT Deeps generator only; canon Ilum (ice-world crystal caves),LanternDeeps,
 mineral,stygium,stygium,RSW_Stygium,Jawa Armoury Rebalance,MEASURED,2980,0,0,formation,T4,PLANET,RULED 2026-10-09 only in the Lantern Deeps crystal formations,LanternDeeps,
-mineral,mindstone,mindstone,RUT_Mindstone,RimUtinni Patches,MEASURED,900,0,0,custom location,T4,PLANET,the_lantern_deeps.md:168 PROMISED (F12),LanternDeeps,
+mineral,mindstone,mindstone,RUT_Mindstone,RimUtinni Patches,MEASURED,900,0,0,custom location,T4,PLANET,design/concepts/LanternDeeps/rewrite_choices.md (old Lantern Deeps sheet; deleted 2026-11-28):168 PROMISED (F12),LanternDeeps,
 mineral,lanternstone,lanternstone,RM_Lanternstone,RimMandrake: Baroque Biomes,MEASURED,1,1,0,biome rock,T1,PLANET,BUILT; deep leak closed,LanternDeeps,terrain-scale (99)
 mineral,cave_crystal,cave crystal (Bestiary),RSW_ResourceBlueCrystal,RimMandrake: SW Bestiary,MEASURED,1,1,0,UNMEASURED,T1,PLANET,def text 'mined from crystal caves'; purpose UNMEASURED in 10-03,LanternDeeps,vanilla deepCommonality 1 must be zeroed outside home
 mineral,live_pattern_metal,live pattern metal,RM_LivePatternMetal,RimMandrake: Baroque Biomes,MEASURED,14,4,0,deep lump,T2,PLANET,"BUILT deep-only, Rust Cathedral",RustCathedral (deep only),
@@ -44,7 +44,7 @@ mineral,spice,KotOR spice,KOTOR_Spice (vein zeroed R2),Jawa Armoury Rebalance,ME
 mineral,coaxium,coaxium,RSW_Coaxium,Jawa Armoury Rebalance,MEASURED,60,0,0,-,X,OFF,"RULED 10-09 trade-only, never on the planet",trade only,
 mineral,phrik,phrik,RSW_Phrik,Jawa Armoury Rebalance,MEASURED,90,0,0,-,X,OFF,RULED 10-09 'Both': trade + smelted aboard from phrikite,trade + smelt,
 mineral,gravitonium,gravitonium,Gravitonium,Research Retag,MEASURED,12,0.4,0,-,X,OFF,def text: an alloy made on a grav forge; deepCommonality 0.4 is a donor error,made + rare trade,zero its deep weight
-mineral,tibanna,tibanna gas,KOTOR_Tibanna OuterRim_Tibanna (zeroed R2),Jawa Armoury Rebalance / Outer Rim,MEASURED,50/1,2,0,-,X,OFF,RULED the_forge.md:127 beldon herds only,Forge beldon herds (fauna) + trade,
+mineral,tibanna,tibanna gas,KOTOR_Tibanna OuterRim_Tibanna (zeroed R2),Jawa Armoury Rebalance / Outer Rim,MEASURED,50/1,2,0,-,X,OFF,RULED design/concepts/TheForge/rewrite_choices.md (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md):127 beldon herds only,Forge beldon herds (fauna) + trade,
 mineral,glower_crust,glower crust,RM_GlowerCrust,RimMandrake: Baroque Biomes,MEASURED,4.5,0,0,-,ORG,ORG,RULED 10-09 'more lore than anything else but connects them',Warscar plant RM_Glower harvest,doonium-ore flux: makes Warscar a must-visit for doonium
 mineral,glass_pearl,glass pearl,RM_GlassPearl,RimMandrake: Baroque Biomes,MEASURED,38,0,0,-,ORG,ORG,sand-fishing rare catch (RSW_RareSandCatches),sand-fishing biomes,
 mineral,biosilica,biosilica,RM_Biosilica RM_BiosilicaGrit,RimMandrake: Baroque Biomes,MEASURED,7/1.5,0,0,-,ORG,ORG,light-pipe nub flora,dune-sea flora,
@@ -52,7 +52,7 @@ mineral,charlace,char-lace,RM_CharLace,RimMandrake: Baroque Biomes,MEASURED,4,0,
 mineral,ossrith,ossrith crystal,RM_OssrithCrystal,RimMandrake: Baroque Biomes,MEASURED,65,0,0,-,ORG,ORG,shed from an ossrith's spine; refines to uranium,ossrith range,a second uranium route outside the Wastes
 mineral,vexxith,vexxith,RM_Vexxith,RimMandrake: Baroque Biomes,MEASURED,18,0,0,-,ORG,ORG,PROMISED shear from the vexxiss,Cauldron,
 mineral,tollhorn,tollhorn core,RM_TollhornCore,RimMandrake: Baroque Biomes,MEASURED,45,0,0,-,ORG,ORG,horn-coral core,coral seas,
-mineral,gallium,gallium,(no def),-,PROMISED_NO_DEF,,,,-,ORG,ORG,the_contagion.md:210 off Red Spore shells,Contagion,
+mineral,gallium,gallium,(no def),-,PROMISED_NO_DEF,,,,-,ORG,ORG,design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28):210 off Red Spore shells,Contagion,
 mineral,rime_nodules,rime nodules,(no mineral def; RM_RimeNoduleEuphoric is the drug),-,PROMISED_NO_DEF,,,,-,ORG,ORG,the_propane_lakes.md:47 plant,TheChill,
 mineral,amber,amber,BMT_AmberResource,(mod not active),INACTIVE,,,,-,-,INACTIVE,10-03 PROPOSED FloodedCanyon,-,binding unresolved in the 2026-10-28 dump
 mineral,glowstone,glowstone,GLO_GlowstoneCluster,(mod not active; no licence),INACTIVE,,,,-,-,INACTIVE,10-03 PROPOSED Deeps,-,

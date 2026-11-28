@@ -87,9 +87,9 @@ All three are procedural, periodic (seamless at 512) and from our own palettes. 
 | biome | palette source | dark · mid · light · accent |
 |---|---|---|
 | Pyrelands | `the_pyrelands.md` (burning savanna, ash bands, flame line) | char `#3b2f25` · straw `#a8834a` · `#d0ac6c` · ember `#c2602a` |
-| Leaning Scrub | `arid_shrubland.md` (silver-green fuzz, waxy gold sunward, venomvine near-black) | `#3a3d30` · `#8a916c` · `#b6b28a` · gold `#c4a24e` |
-| Cauldron | `cauldron.md` (wet black and slate, sulfur yellow, bruised blue, no warm light) | `#1f2122` · `#45494a` · `#696f6f` · sulfur `#c4ac3e`, blue `#4d5878` |
-| Contagion | `the_contagion.md` (red water/fog, pink-and-blue aberrations, grey-white husks) | `#4a1d22` · `#954848` · `#c79c98` · husk `#d6cec4`, blue `#6878a6` |
+| Leaning Scrub | `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) (silver-green fuzz, waxy gold sunward, venomvine near-black) | `#3a3d30` · `#8a916c` · `#b6b28a` · gold `#c4a24e` |
+| Cauldron | `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) (wet black and slate, sulfur yellow, bruised blue, no warm light) | `#1f2122` · `#45494a` · `#696f6f` · sulfur `#c4ac3e`, blue `#4d5878` |
+| Contagion | `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) (red water/fog, pink-and-blue aberrations, grey-white husks) | `#4a1d22` · `#954848` · `#c79c98` · husk `#d6cec4`, blue `#6878a6` |
 | Stillsand (context) | the Dune Sea all four sit in | `#8a6c46` · `#c2a06c` · `#dcc394` |
 
 - **A. Painted (WME's technique, our colours).** Domain-warped mottle in three close hues, soft crust patches, a faint

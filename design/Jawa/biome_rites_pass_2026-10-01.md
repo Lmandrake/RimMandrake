@@ -46,8 +46,8 @@ weathers or conditions the biome already ships, or has ruled and not built.
 budding. The Burn is a tear in the cloud where raw UV sterilises the valley and everything native
 hides. Red water is lethal until the sun has had it; the Unfinished are forms the goo abandons
 mid-build and reabsorbs within days; the rim is littered with failed escapes. Its gods mark had no
-Salvation content. Source: `design/Jawa/worldbuilding/biomes/the_contagion.md` §3 to §8,
-`contagion_grotesque_cast_2026-09-27.md`.
+Salvation content. Source: `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §3 to §8,
+`design/concepts/Contagion/rewrite_choices.md` (old Contagion cast bible; deleted 2026-11-28).
 
 ### 1.1 The Sunning (Oomo, feeding)
 
@@ -166,7 +166,7 @@ Source: `design/Jawa/worldbuilding/biomes/wasteland.md` §4b to §8,
 ablation line gives back what fell from orbit: a meteorite, a hull, a freeze-dried body, a cocoon
 from the war. The plants run on hydrocarbon plumbing and go off as an explosive chain when they
 burn, and ion detonates a living vhaulk. Silence and then a boom. Source:
-`design/Jawa/worldbuilding/biomes/the_blue_desert.md`, `bluedesert_bedazzle_review_2026-09-28.md`.
+`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28), `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert bedazzle review; deleted 2026-11-28).
 
 Rites are allowed in every biome (owner ruling, 2026-10-01), the Blue Desert included. Its rites live
 in `mandrake.rut.rites`, not the biome mod.
@@ -222,8 +222,8 @@ _Status: ruled, reworked from its pitch (card, 2026-10-01)._
 alive, ring ahead of the wall, and refuge ledges line the roads. The flood is the planet's one
 lethal water. Each recede exposes buried wreckage for a few days, a salvage strike for anyone in
 the mud, and the one commandment on the roads is that settled water is legal water. Source:
-`design/Jawa/worldbuilding/biomes/floodedcanyon_bedazzle_review_2026-09-28.md` (slate G, H, I),
-`the_cracked_lands.md`. Slate G proposed biome-local lore (the Blue Desert precedent); these rites
+`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands bedazzle review; deleted 2026-11-28) (slate G, H, I),
+`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28). Slate G proposed biome-local lore (the Blue Desert precedent); these rites
 sit in `mandrake.rut.rites`, so the free biome mod stays god-free either way.
 
 ### 4.1 The Chime Vigil (Oomo, warding)
@@ -267,7 +267,7 @@ all. The ground is loud, like a slow steam engine, and silence is the alarm (ven
 The discoverable tech is filtering one fluid into another. Vent gas is very flammable, burns with
 toxic smoke, and should be capped. The vexxiss inhales vents and puts fires out. The gods mark is
 ruled: **Oomo dislikes the Cauldron but does not refuse to go** (the refusal was softened to a
-grimace). Source: `design/Jawa/worldbuilding/biomes/cauldron_bedazzle_review_2026-09-28.md`,
+grimace). Source: `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron bedazzle review; deleted 2026-11-28),
 rulings 1 to 6.
 
 ### 5.1 The Filtered Cup (Oomo, consolation)
@@ -329,8 +329,8 @@ towers, the herds grazing the smoke. Its gods mark is ruled at the freeze as **t
 mountain**. The Jawa see **Sh'kaar's forge**, the war-sun's anvil, at his lava lakes and craters.
 The Deep Desert Tribes see the unstolen fire, whose precept is *"Forge fire is only witnessed"*.
 The witnessed fire is the Tribes' rite and stays theirs. Nothing below carries Forge fire away,
-which also keeps hard ban 4. Source: `design/Jawa/worldbuilding/biomes/the_forge.md` §8,
-`forge_bedazzle_review_2026-09-28.md` (mark 9, slate F).
+which also keeps hard ban 4. Source: `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md) §8,
+`design/concepts/TheForge/rewrite_choices.md` (old Forge bedazzle review; deleted 2026-11-28) (mark 9, slate F).
 
 ### 6.1 The Anvil Gift (Sh'kaar, venting)
 
@@ -381,7 +381,7 @@ and the Gale whites the canopy out, with raids riding it. Thunderstep giants sta
 and its source. The sheet's **calling-pyre** is the plain's one prayer: torch your own fields to
 bring the herds down on all who remain, a last rite *"spoken of the way sailors speak of running
 aground on purpose"*. It is already in the register (B6), PITCHED, god unassigned. Source:
-`design/Jawa/worldbuilding/biomes/leaningscrub_bedazzle_review_2026-09-29.md` (slate 1, 6, 7, 8).
+`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub bedazzle review; deleted 2026-11-28) (slate 1, 6, 7, 8).
 
 ### 7.1 The Calling-Pyre (Zizzik, settlement)
 
@@ -427,7 +427,7 @@ _Status: ruled (card, 2026-10-01): MERGED with the controlled waking (register B
 golden hour, shade as currency, a roof as the most powerful act. The gloomcast, a bs-16 grazer,
 carries its own shade across the plain. Slate 2 proposed **Sh'kaar's country** and a ritual called
 **the Shade Tithe**: cutting a new roofed patch as liturgy. The Long Shade's gods mark is the sun
-itself. Source: `design/Jawa/worldbuilding/biomes/longshade_bedazzle_review_2026-09-29.md`
+itself. Source: `design/concepts/LongShade/rewrite_choices.md` (old Long Shade bedazzle review; deleted 2026-11-28)
 (slate 1, 2, 9); the Holy Flame precept (`RUT_HolyFlamePrecepts.xml`) is any Ritualist ideo's, and
 is not reused.
 
@@ -474,7 +474,7 @@ erases them, crawler treads among them, sometimes with a dead crawler at the end
 under the sand. The mirage shows water that is not there. **The Return** is the Sun-Debt's ritual
 (built, `RUT_TheReturn.xml`): the Deep Desert Tribes pour water into the sand at a debt stone.
 That rite is theirs, and a Salvation colony cannot learn it (ruled 2026-10-01). Nothing below
-pours, pays or owes the sun. Source: `design/Jawa/worldbuilding/biomes/stillsand_turn3_development_2026-09-30.md`
+pours, pays or owes the sun. Source: `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand page stillsand turn3 development of 2026-09-30; deleted 2026-11-28)
 §1, §2.3, §2.6, §3.2, §4.
 
 ### 9.1 The Last Track (Ohm, consolation)

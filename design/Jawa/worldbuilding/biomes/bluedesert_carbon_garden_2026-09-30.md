@@ -15,7 +15,7 @@ also records the §5 calls. He sees them in the daily digest and may overturn th
 
 ## 1. What "hydrocarbon plant" has to mean here
 
-From `the_blue_desert.md` §3 and the hard bans (§6):
+From `design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28) §3 and the hard bans (§6):
 
 - Body: hydrocarbon plumbing, butane/pentane stores, methane exchange; transparent, fractal gas
   exchange instead of leaves; **small**. Stable only in the cold.

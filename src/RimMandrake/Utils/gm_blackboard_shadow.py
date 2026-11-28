@@ -187,7 +187,7 @@ DARK_BIOMES = {
 # CATHEDRAL_REGARD_BLACKBOARD_1 -- the "anomaly" sold by volume, not buyer
 # (cathedral spec §2 card A5): bolt-shed curiosities + eel-catch, both
 # "salable, both watched" (kit spec, the_rust_cathedral.md §"watched"; the
-# eel ThingDef confirmed at rust_cathedral_kit_spec.md §RM_CoolantEelCatch /
+# eel ThingDef confirmed at design/concepts/RustCathedral/rewrite_choices.md (old Rust Cathedral kit spec; deleted 2026-11-28) §RM_CoolantEelCatch /
 # RM_BoltShedCuriosity).
 ANOMALY_DEFNAMES = ["RM_BoltShedCuriosity", "RM_CoolantEelCatch"]
 

@@ -68,7 +68,7 @@ biomes' rows still resolve.
 Live proof (a scratch-world quicktest with all five expansions) is Desktop-only and OWED —
 see the item's own verify record.
 
-✅ SANDBUSTER_CASTES_BUILD_1 (2026-09-27/28, dune_sea.md's ruled "Amendment — the
+✅ SANDBUSTER_CASTES_BUILD_1 (2026-09-27/28, design/concepts/Stillsand/rewrite_choices.md (old Stillsand Dune Sea sheet; deleted 2026-11-28)'s ruled "Amendment — the
 sand busters"): ships the biome's one incident-spawned threat. RM_Ruukka (the giant
 eruptor) and RM_Oorrik (the grain swarm) are the two ruled castes; RM_SandBusterMound
 is vanilla Hive re-skinned (same thingClass, new comps/art); RM_SandBusterTunnel
@@ -81,7 +81,7 @@ wired into wildAnimals — both are purely incident-spawned, matching the biome'
 event-driven/dormant design law. Both castes and the mound ship with their own renders.
 
 ✅ DESERT_CAVERN_BEAST_EGGS_1: ships the deep desert's cave-beast (guzzka, RM_Guzzka)
-and its prize eggs (RM_GuzzkaEggFertilized/Unfertilized) — deep_desert.md §8's "huge
+and its prize eggs (RM_GuzzkaEggFertilized/Unfertilized) — design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §8's "huge
 shaggy thing deep in a cavern, with massive eggs a Jawa would cross a desert for"
 (flavor-only reference to a canon Star Wars creature; guzzka itself is an original,
 non-canon coinage, checker-passed and Wookieepedia 0-hit). Creature + egg only, scoped

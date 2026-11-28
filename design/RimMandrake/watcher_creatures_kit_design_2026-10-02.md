@@ -60,7 +60,7 @@ is loaded is UNMEASURED and it is not on any Stillsand map. See Q1.
 Not found: any "watch/peek" ThinkNode or JobDriver in `src/` (grep of `watch|peek|burrow|hide`
 over `*.cs` hit only unrelated settings, quest watchers and the pieces above). No piinnok def,
 no piinnok art (`artpipe_state.py find piinnok`: 0 hits across 7,891 entries). The piinnok's
-design text is in `design/Jawa/worldbuilding/biomes/stillsand_bedazzle_review_2026-09-29.md`
+design text is in `design/concepts/Stillsand/rewrite_choices.md` (old Stillsand bedazzle review; deleted 2026-11-28)
 (row 2, "the watching glass") and `stillsand_bedazzle_cast_2026-09-30.md` (admitted, owned by this
 item).
 

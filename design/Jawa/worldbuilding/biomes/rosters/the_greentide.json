@@ -34,7 +34,7 @@
     {
       "def": "BMT_SonarRabbit",
       "disposition": "homeless-reserve",
-      "reason": "ban 2 Earth-nameable (rabbit); the_rot.md §7b evicts the same def by name"
+      "reason": "ban 2 Earth-nameable (rabbit); design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §7b evicts the same def by name"
     },
     {
       "def": "AM_Dryad_Spitter",
@@ -416,7 +416,7 @@
     }
   ],
   "law_sources": [
-    "the_greentide.md §4/§6",
+    "design/concepts/Greentide/rewrite_choices.md (old Greentide sheet; deleted 2026-11-28) §4/§6",
     "_assignment_prep.md §9",
     "_freeze_rulings_2026-09-07.md R17/R24",
     "BIOME_FAUNA_ASSIGNMENT_SITTING_1.md owner cards 2026-09-09"

@@ -2,13 +2,13 @@
 -- candidate for Deep Desert / ExtremeDesert). Site dressing, not a building -
 -- no walls, no rooms, matching krayt_graveyard.lua's idiom.
 --
--- THE IMAGE this exists to build - deep_desert.md section 4b, verbatim:
+-- THE IMAGE this exists to build - design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) section 4b, verbatim:
 --   "It grows among the true bones of vast creatures that also died out
 --    here long ago, and it is nursing the very source of water that might
 --    sustain it - the seep, the corpse, the buried moisture. The bones and
 --    the tree are one system, not scenery beside each other."
 -- One enormous animal died here (decades to centuries ago - nothing decays
--- in this biome, deep_desert.md section 6.2, so what is left is bone, never
+-- in this biome, design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) section 6.2, so what is left is bone, never
 -- a mummy), predators/scavengers appraised and drained it at time of death
 -- (section 4, "the prize is a full animal, and a dried one is worthless"),
 -- and a silverbole later rooted in the moisture its remains still hold.
@@ -47,7 +47,7 @@
 -- (observed/def_sizes.json) for the footprint math below.
 -- ⚠️ Alpha Biomes' OWN flavor text calls these bones "fosilized" [sic] -
 -- their baked-in description, not reachable from this template - which
--- leans closer to deep_desert.md section 6.3's banned "mineralized/shiny"
+-- leans closer to design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) section 6.3's banned "mineralized/shiny"
 -- language than the sheet wants. The geometry and the zero market value are
 -- both right for this use; a human should eyeball the ACTUAL rendered
 -- sprite for a bone-white/dusty read (not a grey-stone/gem read) before this
@@ -57,7 +57,7 @@
 -- (not a def-dump read - this needed LOOKING): AB_EuphorbiaDesiccata is
 -- legally an ExtremeDesert plant and its name says "desiccated," but its
 -- actual sprite renders as an ordinary solid dark-green cactus - a direct
--- hit on deep_desert.md hard ban #5 ("No green in the open"). The def's own
+-- hit on design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) hard ban #5 ("No green in the open"). The def's own
 -- naming cannot be trusted for a visual compliance check, same lesson as
 -- the Alpha Biomes bone flavor-text warning above. No pale/bleached desert
 -- flora candidate was found to replace it with this pass, so the tenant
@@ -113,7 +113,7 @@ function build(ctx)
 
   if not compact then
     -- ---- the one animal ---------------------------------------------------
-    -- "what died here is still lying where it fell" (deep_desert.md section
+    -- "what died here is still lying where it fell" (design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) section
     -- 1) - a single fossil skeleton dropped at the footprint's own center,
     -- never scattered like a graveyard of many.
     if ctx:can_place(SKELETON, cx, cz) then
@@ -243,7 +243,7 @@ function build(ctx)
   end
 
   -- ---- the silverbole (standin): rooted immediately against the ribcage,
-  -- where the seep and the buried moisture would pool. deep_desert.md 4b:
+  -- where the seep and the buried moisture would pool. design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) 4b:
   -- "The bones and the tree are one system, not scenery beside each other."
   -- Placed ADJACENT to the skeleton's edge, never overlapping it - RimWorld
   -- has no way to grow a plant through a building's own footprint, so

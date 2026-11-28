@@ -37,7 +37,7 @@ letter or first-tier text. This document keeps to that rule itself: it describes
 ## What this place is
 
 > *"A battlefield where the whole story is still legible in the ground, except who the enemy was."*
-> (`the_scarlands.md`, header)
+> (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md), header)
 
 Crater fields and slag terraces on shattered megastructure floors, under a white sun almost straight overhead.
 Along every rise sits a line of old fortification facing **outward**, toward nothing anyone can see: bunkers,

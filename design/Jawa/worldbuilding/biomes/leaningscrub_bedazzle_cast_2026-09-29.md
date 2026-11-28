@@ -4,9 +4,9 @@
 **Item:** `LEANINGSCRUB_BEDAZZLE_SITTING_1` · **Program:** BAROQUE_BEDAZZLE_PROGRAM_1 (row 7)
 **Date:** 2026-09-29 · **Author:** movement-4 commission agent (Fable)
 **Feeds:** `LEANINGSCRUB_RULED_CONTENT_1` (defs) + `LEANINGSCRUB_MECHANICS_BUILD_1` (wind spine)
-**Authorities:** `leaningscrub_bedazzle_review_2026-09-29.md` (the review; volley CLOSED),
-both tickets above (every ruling below is fixed), the frozen sheet `arid_shrubland.md`
-(voice only — never edited; ⚠️ `desert.md` is the Long Shade, a different biome).
+**Authorities:** `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub bedazzle review; deleted 2026-11-28) (the review; volley CLOSED),
+both tickets above (every ruling below is fixed), the frozen sheet `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28)
+(voice only — never edited; ⚠️ `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) is the Long Shade, a different biome).
 Mod: `src/RimMandrake/LeaningScrub/`.
 
 ## 0. Shared law — every card obeys this without restating it

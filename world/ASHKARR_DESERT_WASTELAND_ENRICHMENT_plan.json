@@ -753,7 +753,7 @@
    "refusals": {},
    "save_biome": "RM_LongShade",
    "save_biome_hash": 33954,
-   "sheet": "design/Jawa/worldbuilding/biomes/desert.md",
+   "sheet": "design/concepts/LongShade/rewrite_choices.md (old Long Shade sheet; deleted 2026-11-28)",
    "shortfall": 0,
    "tiles": 2390,
    "why": {
@@ -1412,7 +1412,7 @@
    "refusals": {},
    "save_biome": "?18404",
    "save_biome_hash": 18404,
-   "sheet": "design/Jawa/worldbuilding/biomes/wastes.md",
+   "sheet": "design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md)",
    "shortfall": 0,
    "tiles": 1853,
    "why": {

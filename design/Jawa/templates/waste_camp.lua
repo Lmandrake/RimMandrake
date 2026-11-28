@@ -3,7 +3,7 @@
 -- walls/rooms). A small hunting/foraging band camped here, near what was
 -- once a moisture source or in a silverbole's shade, stayed long enough to
 -- leave real traces, then moved on - one to a hundred years ago, no way to
--- tell which. Per deep_desert.md doctrine (section 1, section 7): nothing
+-- tell which. Per design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) doctrine (section 1, section 7): nothing
 -- here ROTS, it DESICCATES. The camp is time-worn - sun-bleached, wind-
 -- eroded, maybe half-buried by a sandstorm - never rotted, mildewed or
 -- decayed. No ash, no char, no green, nothing shiny or crystalline
@@ -25,7 +25,7 @@
 -- rather than scattered independently across the old wide radius.
 --
 -- HARD-BAN TENSION, RESOLVED (read this before touching the fire content):
--- deep_desert.md section 6.1 bans ALL fire-ecology vocabulary here - no ash,
+-- design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) section 6.1 bans ALL fire-ecology vocabulary here - no ash,
 -- char, cinder, ember or burn-scar, full stop. But section 8 also makes fire
 -- sacred and precious to the Deep Desert Tribes precisely BECAUSE they
 -- import every scrap of fuel across the whole biome carrying none of its

@@ -1,6 +1,6 @@
 -- long_crossing.lua - "The Long Crossing" (structure_injection_roster.md,
 -- deep-desert band, extends #4 The Podracer Wreck's family but a DIFFERENT
--- story - a droid-crewed ground crawler, not a racing pod): deep_desert.md
+-- story - a droid-crewed ground crawler, not a racing pod): design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)
 -- §4's campaign-defining fact is that a droid carries no water, so nothing
 -- under the sand will spend a strike on it - a Jawa clan that fields droids
 -- can cross ground nothing alive can cross. This crawler was exploiting
@@ -31,20 +31,20 @@
 --
 -- Sand accretion: ctx:floor paints SoftSand (verified TerrainDef, vanilla)
 -- on the leeward side, thinning with distance - the dune building up
--- against a fixed obstacle that deep_desert.md §9 calls out as one of the
+-- against a fixed obstacle that design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §9 calls out as one of the
 -- map's few permanent, hard-edged shade shapes.
 --
--- The shade-ecosystem hint (deep_desert.md §8: "where debris falls it makes
+-- The shade-ecosystem hint (design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §8: "where debris falls it makes
 -- shade, and shade makes a small living biome right beside it... these are
 -- the treasured sites of the deep desert"): ONE Iguana (vanilla PawnKindDef,
 -- desert-neutral, no campaign baggage) spawned via ctx:pawn in the
 -- state="dessicated" (engine's spelling, not "desiccated") state, sitting
 -- in the sand patch in the hull's shadow. Not a population, not a food web -
--- deep_desert.md §4 is explicit that nothing rots here, it desiccates, so a
+-- design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §4 is explicit that nothing rots here, it desiccates, so a
 -- single sun-dried lizard that wandered into the one patch of permanent
 -- shade for hundreds of tiles and never found enough there to leave again
 -- IS the "just beginning to form" beat, not a shortcut around it. No living
--- plant/animal was used, and nothing green: both would cross deep_desert.md
+-- plant/animal was used, and nothing green: both would cross design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md)
 -- §6's hard bans (no green in the open, no abundant shade/structure) for a
 -- site whose entire point is that shade here is rare and this is the whole
 -- of it.
@@ -127,7 +127,7 @@ function build(ctx)
   end
 
   -- ---- leeward sand accretion: one direction, tapering with distance ----
-  -- The wind is fixed campaign-wide (deep_desert.md §9's yardang grain);
+  -- The wind is fixed campaign-wide (design/concepts/Stillsand/rewrite_choices.md (old Stillsand Deep Desert sheet; deleted 2026-11-28; §6 kept verbatim in design/concepts/Stillsand/old_text_carried_2026-11-28.md) §9's yardang grain);
   -- this template just needs ONE consistent side, so it picks the map's own
   -- +x edge as "downwind" rather than guess a numeric wind-angle constant
   -- nothing in the ctx API exposes. A reviewer who knows the real bearing

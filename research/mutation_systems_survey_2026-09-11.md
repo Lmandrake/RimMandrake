@@ -1,6 +1,6 @@
 # Mutation systems survey — MUTATION_MODIFIERS_SURVEY_1
 
-2026-09-11. Feeds `the_contagion.md` §7 (Contagion-touched exposure) and the Unfinished's
+2026-09-11. Feeds `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §7 (Contagion-touched exposure) and the Unfinished's
 random-limb spawner (shares the part-addition mechanism below).
 
 ## Sources and their currency

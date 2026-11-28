@@ -20,7 +20,7 @@ ledger notes, which are the authority over the item's older prose) · the four f
 rosters (`rosters/the_grey_sea.json`, `the_twilight_sea.json`, `the_propane_lakes.json`,
 `the_scald.json`) · the four defs (`src/RimUtinni/UtinniPatches/Defs/BiomeDefs/RUT_*.xml`,
 `Defs/TerrainDefs/RUT_ScaldWater.xml`) · the two noncanon naming docs (style rules + Appendix C
-register) · `rot_rm_cast_proposal_2026-09-24.md` as the pattern.
+register) · `design/concepts/TheRot/rewrite_choices.md` (old Rot page rot rm cast proposal of 2026-09-24; deleted 2026-11-28) as the pattern.
 
 **The gap this proposal fills.** The sea-biome ruling (owner, 2026-09-21) says a sea biome
 describes BOTH its floor and its catch: each sea species owes a floor resident in

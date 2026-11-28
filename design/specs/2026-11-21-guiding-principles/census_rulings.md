@@ -43,7 +43,7 @@ Three things about what I searched:
 | A9 | `design/concepts/Contagion/rewrite_choices.md:493`; `infrastructure/state/items/RIMMANDRAKE_BUILD_CONTAGION_REPULSOR_WARNING_NAMES_WHOLE_MAP.md:12` | "The Burn must never fire on another biome's map", kept as a build law | none | 1, 3. This is fine if the cause is the Bloom cloud, wrong if it is the biome. |
 | A10 | `design/concepts/Wastes/design.md:379` | "The same food on another biome's map at the same temperature rots." | none | 1, 3. No physical reason is given. |
 | A11 | `design/RimMandrake/explosive_growth_ruled_spec_2026-10-16.md` §6, setting A | "Vanilla crops in our biomes … need water nearby" | none | 1. Applied everywhere, this would change vanilla crops on the whole planet. |
-| A12 | His two growth rulings disagree: `design/Jawa/worldbuilding/biomes/the_cracked_lands.md:273` against R7 | "the owner took it planet-wide" (2026-09-06) against "only natively apply to plants within the Baroque Biomes" (2026-10-16) | both dated | 1 |
+| A12 | His two growth rulings disagree: `design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28):273` against R7 | "the owner took it planet-wide" (2026-09-06) against "only natively apply to plants within the Baroque Biomes" (2026-10-16) | both dated | 1 |
 | A13 | Pyrelands fire: `design/concepts/Pyrelands/tree.json` leaves 0-21 ("a running Pyrelands map with the biome's clocks"); the `pyrelandsEnabled` gates | Pyrelands cross-biome not picked | card 2026-10-15 (FIRE_ECOLOGY): "(Pyrelands cross-biome not picked)" | 1. This is the draft's question about mechanics that are dangerous everywhere. |
 | A14 | `design/concepts/PyrelandsMechanics/tree.json` leaf 8 | "The player whose colony sets fires on a Pyrelands map … never sees a raid" | none | 1, 4. Is the Tribes rite biome data, or a mechanic? |
 | A15 | `design/concepts/SleepingIce/design.md:44` | "the law of the place, from the sheet, which no other biome has: 'Sensing is thermal'" | none | 1, 2. Is heat-sensing physics everywhere, with the Sleeping Ice as its showcase? |
@@ -66,7 +66,7 @@ I did not read the sentence at `design/RimMandrake/sprinklers_design_2026-10-16.
 | C6 | `design/RimMandrake/rot_warm_mat_portable_2026-10-22.md:20-21` | no upkeep inside the Rot, needs food outside | Matches his 2026-11-21 words. The mechanism is the problem, in R9. |
 | C7 | Pyrelands `populations_are_the_biomes_own`, no foreign arrivals, "never sees ordinary rain" (`design/concepts/Pyrelands/tree.json`, `record.json`) | the biome's own roster and weather | biome data (principle 4) |
 | C8 | `infrastructure/state/items/RUST_CATHEDRAL_MECHANICS_1.md:360`, `RUSTCATHEDRAL_BOREHULK_GIANT_BUILD_1.md:70`, `FORGE_MECHANICS_1.md:449` | infestation off "on Cathedral maps only"; borehulk "on any other biome's map: none"; a hard-coded Forge biome check | Incident and placement odds are data (principle 4), even though they are built as biome checks. |
-| C9 | `design/Jawa/worldbuilding/biomes/the_webwork.md:180`; `design/Jawa/worldbuilding/biomes/the_propane_lakes.md:180` | "No hyperweave from any source but the Webwork"; ban #8 "binds the biome map only" | The Webwork as the source (principle 2); a roster ban (principle 4). |
+| C9 | `design/concepts/Webwork/rewrite_choices.md (old Webwork sheet; deleted 2026-11-28):180`; `design/Jawa/worldbuilding/biomes/the_propane_lakes.md:180` | "No hyperweave from any source but the Webwork"; ban #8 "binds the biome map only" | The Webwork as the source (principle 2); a roster ban (principle 4). |
 | C10 | `design/RimMandrake/biome_rulings.md:217` | "natives should drink their own environmental water" | 2026-11-01. This is biome data, worded by biome. |
 
 ## (a) Biomes whose text treats a mechanic as special to them
@@ -74,7 +74,7 @@ I did not read the sentence at `design/RimMandrake/sprinklers_design_2026-10-16.
 - **Stillsand** (`design/concepts/Stillsand/design.md:374`): "Every dayside biome uses the geometry; only here is there never anything else."
 - **The Rot** (`design/concepts/TheRot/design.md:107`): "The floor is the heater. Living mat warms a room built over it." Nothing says it dies in direct sun.
 - **Sleeping Ice:** thermal sensing (A15). **Warscar:** the mark's nightmares (C1). **Contagion:** the zhool haze (R2). **The Forge:** the geyser haze (R13). **The Scald:** the steam clock and the water (A4).
-- **Webwork** (`design/Jawa/worldbuilding/biomes/the_webwork.md:206`): the light-moat is "the only base-defense of its kind on the planet".
+- **Webwork** (`design/concepts/Webwork/rewrite_choices.md (old Webwork sheet; deleted 2026-11-28):206`): the light-moat is "the only base-defense of its kind on the planet".
 - **Twilight Deep** (`design/Jawa/worldbuilding/biomes/the_twilight_deep_content_2026-09-26.md:757`): "nowhere else on the planet do you rent light".
 - **Wreck fields** (`design/Jawa/worldbuilding/biomes/wreck_fields.md:161`): "Life is in circles around live wrecks, and nowhere else."
 
@@ -87,13 +87,13 @@ I did not read the sentence at `design/RimMandrake/sprinklers_design_2026-10-16.
   - Tree shade, 2026-10-19: "direct sun works the same everywhere on the day side"
 - **Shade-seeking**, 2026-11-10: "This mechanic should be true everywhere in the biomes … It's the beasts that should act specially since they're evolved to do so." This is principle 2's showcase idea almost word for word. The card of 2026-11-19 (`biome_rulings.md` §5) repeats it: "one shared rule for every day-side biome".
 - **Rot warm mat**, 2026-10-22: "Make it work anywhere … Would grow in other biomes if tended with food." This is principles 2 and 3 in one sentence.
-- **Explosive growth**, 2026-09-06 (`design/Jawa/worldbuilding/biomes/the_cracked_lands.md:273`): "a WORLD mechanic, born here".
+- **Explosive growth**, 2026-09-06 (`design/concepts/CrackedLands/rewrite_choices.md (old Cracked Lands sheet; deleted 2026-11-28):273`): "a WORLD mechanic, born here".
 - **Seas**, 2026-11-20: "underocean rivers should be commonplace in all the oceans, so this isn't even special for Twilight".
 - **Cover card**, 2026-11-19: "where you land is a real choice everywhere".
 - **Other dated words:** anima trees blocked "on ALL biomes" (2026-10-11); "Rites are allowed everywhere" (2026-10-01).
 - **The design pattern** in the biome designs: "Featured here / Merely active here", for example Greentide `:358` "Growth runs on every wet map; only here is it the thing the player fights", FeverWood `:381` "this is its home", TheSump `:434`, LeaningScrub `:420`, CrackedLands `:122` "nothing special to this".
 - **Know-how items:** "learned here, works anywhere" (Cauldron `:246`, Greentide `:315`, Abyss `:391`).
-- **Slime:** `design/RimMandrake/RM_gelatinous_slime_mod.md:170`: "the cure geography is data, not code".
+- **Slime:** `design/concepts/GelatinousSlime/rewrite_choices.md (old Slime page RM gelatinous slime mod; deleted 2026-11-28):170`: "the cure geography is data, not code".
 
 ## Where I did not look, or only grepped
 - `cleanse/census.json` and `review.json` files: not read. They have the highest keyword counts (Miasma 50, Stillsand 25, TheRot 22).

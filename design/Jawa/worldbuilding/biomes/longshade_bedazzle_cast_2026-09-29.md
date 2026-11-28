@@ -5,9 +5,9 @@
 **Date:** 2026-09-29 · **Author:** movement-4 commission agent
 **Feeds:** `LONGSHADE_BEDAZZLE_CONTENT_1` (defs + wiring) · `LONGSHADE_BEDAZZLE_MECHANICS_1`
 (mirrak, swimmer kill signs, Crawler Road) · `SHADE_GEAR_FAMILY_1` (parasol, shade tent, sun shield)
-**Authorities:** `longshade_bedazzle_review_2026-09-29.md` ("Art status per cast member",
-"Proposed fills", "Art already generated"), `longshade_shade_ideation_2026-09-29.md` §3.2, §6
-and "Rulings — volley turn 4", the three items above, and the frozen sheet `desert.md` (voice
+**Authorities:** `design/concepts/LongShade/rewrite_choices.md` (old Long Shade bedazzle review; deleted 2026-11-28) ("Art status per cast member",
+"Proposed fills", "Art already generated"), `design/concepts/LongShade/rewrite_choices.md` (old Long Shade page longshade shade ideation of 2026-09-29; deleted 2026-11-28) §3.2, §6
+and "Rulings — volley turn 4", the three items above, and the frozen sheet `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) (voice
 and hard bans only; never edited). Mod: `src/RimMandrake/LongShade/`.
 **Art list:** `infrastructure/artpipe/art_lists/longshade_bedazzle_cast.csv`. Its `prompt` and
 `style_notes` cells are the exact text each job carries. This bible gives the intent behind them.
@@ -17,7 +17,7 @@ and hard bans only; never edited). Mod: `src/RimMandrake/LongShade/`.
 - **The light (§3.2, owner: *"A perpetual beautiful sunset."*).** The sun is pinned on the
   horizon: apricot at the horizon, rose overhead, and it never moves. Lit faces are warm amber,
   ochre and rust, and every shadow is a long, cool violet-blue. That warm/cool split across
-  every object is the biome's signature (`desert.md` §9). Every sprite is lit with a warm
+  every object is the biome's signature (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §9). Every sprite is lit with a warm
   apricot key from the front-top and cool violet in its own undersides and recesses.
 - 🔴 **No baked cast shadow.** The engine draws the long parallel shadows from the pinned
   vector (§3.1, `OverrideShadowVector`). A shadow painted into a sprite would point the wrong
@@ -26,7 +26,7 @@ and hard bans only; never edited). Mod: `src/RimMandrake/LongShade/`.
 - 🔴 **Palette diversity is law.** Owner, verbatim, carried in every `style_notes`: *"Your
   color palette is too uniform per biome. Needs more variety."* Each subject has its own anchor
   (§4 table), and no two anchors are the same.
-- **Hard bans from `desert.md` §6 apply to every prompt:** no night and nothing
+- **Hard bans from `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §6 apply to every prompt:** no night and nothing
   dusk-triggered; no rain and nothing rain-slicked (dew is fine); no pursuit predators, so
   every predator is drawn as an ambusher or a lunger, never a runner; no lush (the only greens
   are pale and sparse: the dew line and the ultracactus); and the recognizability rule (familiar

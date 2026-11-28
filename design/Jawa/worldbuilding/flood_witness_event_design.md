@@ -2,7 +2,7 @@
 
 _Fable draft, 2026-09-09. PROPOSAL for an owner sitting — nothing here is built,
 deployed, or ruled. Sources: `infrastructure/state/items/FLOOD_WITNESS_EVENT_1.md`;
-`biomes/the_cracked_lands.md` §3/§4b/§9/§10b/§11/§12 (frozen — this design adds
+`design/concepts/CrackedLands/rewrite_choices.md` (old Cracked Lands sheet; deleted 2026-11-28) §3/§4b/§9/§10b/§11/§12 (frozen — this design adds
 detail, changes no ruling); `infrastructure/state/items/EXPLOSIVE_PLANT_GROWTH_1.md`;
 `biomes/rosters/_fish_assignment_proposal.md` §1 row `the_cracked_lands` (the
 no-truce canyon water). Quest machinery per the `rimworld-quests` skill._

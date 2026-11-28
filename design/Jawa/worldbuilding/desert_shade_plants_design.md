@@ -3,7 +3,7 @@
 _Fable design pass, 2026-09-20. DECIDED — a build pass executes this without
 re-deriving the trigger, damage-shape or tier questions. Nothing here is built.
 Sources: `infrastructure/state/items/closed/DESERT_SHADE_PLANTS_DESIGN_1.md`;
-`biomes/desert.md` §4b/§6/§9/§10 (FROZEN); `biomes/arid_shrubland.md` §Venomvine
+`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §4b/§6/§9/§10 (FROZEN); `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §Venomvine
 (FROZEN); `PLANT_GROWTH_SPEC.md`; the round-2 flora review
 (`review/round2/flora_decisions_propagated.json`, owner ruled
 `ledger:desert:defending-shade-plants-thorn-venom-patch-flora` **in**); and the
@@ -19,7 +19,7 @@ Numbers marked 🄸 are defaults for the build, all of them exposed in Mod Setti
 
 ## 0. How many plants: TWO, not three
 
-desert.md §4b "The shade plants, which defend" has exactly two bullets:
+`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §4b "The shade plants, which defend" has exactly two bullets:
 
 1. "Strange vines and thorny venom writhing around some areas — plants that hold
    territory by injury."
@@ -29,7 +29,7 @@ desert.md §4b "The shade plants, which defend" has exactly two bullets:
 The "2-3" in the filing item was a hedge over whether bullet 1 is one plant or
 two. The arid shrubland sheet settles it: its **venomvine** ("a scratch carries
 venom with serious results", "nearly impossible to cut down", "resist fire
-greatly") is explicitly **"Desert lineage"** (arid_shrubland.md §Venomvine). The
+greatly") is explicitly **"Desert lineage"** (`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28) §Venomvine). The
 desert's "strange vines and thorny venom" is that plant's ancestral, sparser
 form — one plant, one mechanism, shared with the shrubland's thicket form.
 
@@ -39,7 +39,7 @@ form — one plant, one mechanism, shared with the shrubland's thicket form.
 | 2 | the moss that leaches nutrients | **leachmoss** 🄸 INVENTED working name | **b** (pure XML) | a spawn-roll competitor that owns the fertile patch ground |
 
 The two are split. The moss was never a pawn-damage mechanic and must not wait on
-the C#. Names: desert.md's Owed list reserves owner's-pick names for the cycle
+the C#. Names: `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28)'s Owed list reserves owner's-pick names for the cycle
 plant, the prepared seed dish and the glitter-birds only — not for these two — so
 the working names ship unless he renames them (the ultracactus precedent). No card
 filed.
@@ -85,7 +85,7 @@ filed.
 | **trigger** | **Both, unified as one per-pawn contact clock.** A pawn standing in any venomvine cell takes one venom scratch on first contact, then one more for every 🄸 **2500 ticks (one in-game hour)** it remains in contact with the stand. Moving between two vine cells is lingering, not re-entry; leaving and re-entering inside the hour does not re-trigger. This is the `Building_Trap` on-enter model plus a linger timer, and it is what "holds territory" means in a biome where shade is used by *resting*: crossing costs one scratch, staying costs one an hour, lying down in it is fatal by the end of the day. |
 | **detection** | A `MapComponent` (one per map) holding a `HashSet<IntVec3>` of venomvine cells, maintained by the plant's comp on `PostSpawnSetup`/`PostDeSpawn`. It samples every 🄸 **15 ticks**: for each of `map.mapPawns.AllPawnsSpawned`, test `Position` against the set. O(pawns) per sample, independent of stand size and of the plant's Long ticker. Per-pawn state: last-contact tick and next-scratch tick, in a dictionary, pruned when a pawn leaves for longer than the clock. |
 | **damage shape** | **A new `DamageDef`, `RM_VenomvineScratch`, `ParentName="Scratch"`**, carrying `additionalHediffs` → **a new `HediffDef`, `RM_VenomvineVenom`** — the `ScratchToxic` shape, pure XML. Not `ToxicBuildup`: the shrubland sheet says "serious results" from *a scratch*, and ToxicBuildup is shared planetary toxin accounting that Biotech genes and gas masks already zero. 🄸 Scratch 3 damage, armour penetration 0.05, `SetBodyRegion(Bottom, Outside)` — thorns take the legs. 🄸 `severityPerDamageDealt 0.04` (one full scratch = 0.12 venom), `victimSeverityScalingByInvBodySize true` (a Jawa gets a serious dose, a giant shrugs), **no** `ToxicResistance` scaling — armour is the counter, not a gas mask. |
-| **the venom** | 🄸 `RM_VenomvineVenom`: `severityPerDay -0.5` (one scratch clears in ~6 h), stages at 0.05 minor (pain), 0.30 serious (pain, moving −20%, consciousness −10%, vomiting), 0.60 grave (consciousness −30%, blood-filtration −20%), `lethalSeverity 1.0`. Arithmetic: lingering nets +0.10/h, so serious after ~3 h in the vines, lethal after ~9 h. A crossing pawn gets minor-stage pain for six hours and nothing else. Lethality is a Mod Settings toggle (default on — desert.md §6.7: "there is no safety anywhere"). |
+| **the venom** | 🄸 `RM_VenomvineVenom`: `severityPerDay -0.5` (one scratch clears in ~6 h), stages at 0.05 minor (pain), 0.30 serious (pain, moving −20%, consciousness −10%, vomiting), 0.60 grave (consciousness −30%, blood-filtration −20%), `lethalSeverity 1.0`. Arithmetic: lingering nets +0.10/h, so serious after ~3 h in the vines, lethal after ~9 h. A crossing pawn gets minor-stage pain for six hours and nothing else. Lethality is a Mod Settings toggle (default on — `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) §6.7: "there is no safety anywhere"). |
 | **avoidable?** | **Avoidable by route and by armour, a flat tax only where the stand walls the patch.** Route: the plant def carries 🄸 `pathCost 60` (a tree is 42), so the pathfinder threads gaps and detours a band when the detour is cheaper — sparse stands ("around some areas") are threadable, solid bands cost a scratch. Armour: Sharp armour reduces the 3-damage scratch and a scratch reduced to 0 delivers no venom, so leg armour is protective gear without a new stat. Flyers are immune (`Pawn.Flying`, same as vanilla traps — "if it flies in the fiction, it flies in the game"). Race immunity: a `DefModExtension`, `RimMandrake.EnvironmentalHazards.ContactVenomImmunity`, on the **race** ThingDef, so any mod's creature opts out without touching the vine (the shrubland's "residents move through the walls to their advantage"; the desert's glitter-birds). |
 | **cutting it** | Safe from the adjacent cell (MEASURED `PathEndMode.Touch`), so the player verb is **clear a stand from the edge inward**; a colonist ordered to cut a vine whose only adjacent cells are vine cells will stand in one and be scratched hourly. 🄸 `MaxHitPoints 300`, `harvestWork 900` ("nearly impossible to cut down"). No harvest product in the desert form (dead-venomvine fuel is the shrubland's industry — that sheet's later work). |
 | **who it hurts** | Every non-flying, non-immune pawn: colonists, animals, raiders, caravans. No instigator pawn on the `DamageInfo`, so no manhunter response, no faction relation hit; the `DamageInfo.Instigator` is the vine Thing so the health tab names it. Wild animals that rest in a stand are the biome's own casualties — a steady tax, not a boom-and-bust (§6.4). |

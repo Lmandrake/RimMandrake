@@ -49,7 +49,7 @@
     {
       "def": "BMT_FungalWeevil",
       "disposition": "move:AB_MycoticJungle",
-      "reason": "ban 5: no fungal miracle — fungal fauna reads the Rot; the_rot.md §7b names it a keep there"
+      "reason": "ban 5: no fungal miracle — fungal fauna reads the Rot; design/concepts/TheRot/rewrite_choices.md (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) §7b names it a keep there"
     },
     {
       "def": "BMT_Glowtail",
@@ -300,7 +300,7 @@
     }
   ],
   "law_sources": [
-    "the_fever_wood.md §4/§6",
+    "design/concepts/FeverWood/rewrite_choices.md (old Fever Wood sheet; deleted 2026-11-28) §4/§6",
     "_freeze_rulings_2026-09-07.md R10/R15",
     "_assignment_prep.md §9",
     "BIOME_FAUNA_ASSIGNMENT_SITTING_1.md owner cards 2026-09-09"

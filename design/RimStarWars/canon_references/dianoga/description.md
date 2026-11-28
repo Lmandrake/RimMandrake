@@ -109,7 +109,7 @@ across 13 dianoga-related pages. URLs at the end of this section.
   with **barbed** tentacles rather than suckered, **red** skin and **red** eye, and a
   **giant red eyestalk about equal in length to its tentacles**. Its maw is *"a gaping
   maw lined with sharp teeth, **not unlike that of a sarlacc**"* — canon draws the
-  sarlacc comparison itself, which `the_fever_wood.md` §4 independently arrived at.
+  sarlacc comparison itself, which `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) §4 independently arrived at.
   ⚠️ **Only ONE specimen was recorded in Legends history** (Coruscant sewers, c. 4 ABY),
   appearing solely in the *Shadows of the Empire* video game — whose article flags that
   the game contradicted its source material, so that individual is of doubtful standing even within

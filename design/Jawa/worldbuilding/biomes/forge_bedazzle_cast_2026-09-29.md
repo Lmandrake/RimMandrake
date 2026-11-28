@@ -4,8 +4,8 @@
 **Item:** `FORGE_BEDAZZLE_SITTING_1` · **Program:** BAROQUE_BEDAZZLE_PROGRAM_1 (row 6)
 **Date:** 2026-09-29 · **Author:** movement-4 commission agent (Fable)
 **Feeds:** `FORGE_RULED_CONTENT_1` (defs) + `FORGE_CYCLE_MECHANICS_1` (the grand cycle)
-**Authorities:** `forge_bedazzle_review_2026-09-28.md` (the review; volley CLOSED),
-both tickets above (every ruling below is fixed), the frozen sheet `the_forge.md`
+**Authorities:** `design/concepts/TheForge/rewrite_choices.md` (old Forge bedazzle review; deleted 2026-11-28) (the review; volley CLOSED),
+both tickets above (every ruling below is fixed), the frozen sheet `design/concepts/TheForge/rewrite_choices.md` (old Forge sheet; deleted 2026-11-28; §6 and §8 kept verbatim in design/concepts/TheForge/old_text_carried_2026-11-28.md)
 (voice only — never edited). Mod: `src/RimMandrake/TheForge/`.
 
 ## 0. Shared law — every card obeys this without restating it

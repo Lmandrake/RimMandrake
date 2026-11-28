@@ -43,7 +43,7 @@ tiles, red pools on the map). It is not a sea and the ship lands on it like any 
 > everything is wet, warm, and unfinished: trees half-way to being something else, animals with one design completed
 > and two abandoned, ground that is itself an organism budding new attempts every hour. And then the cloud tears —
 > and the sun comes through like a sterilizing lamp, and everything alive dives for cover, because here the clear
-> sky is the killer."* (`the_contagion.md` §1)
+> sky is the killer."* (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) §1)
 
 This is the old war's bioweapon with the governor off. Everywhere else it is starved of water; here it has all it
 wants, so it mutates faster than it can finish anything. *"Ferociously effective at infecting, hopeless at

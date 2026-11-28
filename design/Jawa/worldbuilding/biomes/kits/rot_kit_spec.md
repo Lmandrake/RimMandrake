@@ -1,9 +1,9 @@
 # The Rot — mechanics kit spec
 
 Drafted 2026-09-17 against the FROZEN lore sheet
-`design/Jawa/worldbuilding/biomes/the_rot.md` (§3–§7b, Owed — the AUTHORITY; this
+`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) (§3–§7b, Owed — the AUTHORITY; this
 spec maps its mechanics onto the engine and invents no lore). Structure and voice
-follow `greentide_kit_spec.md` / `scarlands_kit_spec.md`. Anything marked
+follow `design/concepts/Greentide/rewrite_choices.md` (old Greentide kit spec; deleted 2026-11-28) / `design/concepts/Warscar/rewrite_choices.md` (old Warscar kit spec; deleted 2026-11-28). Anything marked
 **INVENTED** is a tuning value this spec had to pick; anything marked ❓ or
 UNMEASURED is an engine claim not fully verified and must be checked before build.
 Claims marked *(verified)* were read from the RimSage source index THIS session
@@ -285,7 +285,7 @@ verified, both pure XML on every live-prep item:
      sunlight — reuse `RM_Hediff_SunScald`
      (`mandrake.rm.creaturebehaviors`, already shipped) if its shape fits ❓,
      else a small clone.
-  - The two Slime-serving exports (`the_slime.md`): the mycoid
+  - The two Slime-serving exports (`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28)): the mycoid
     slimification-resistance symbiote is symbiont #4 in the same XML shape
     (its resistance hediff is read by the Slime's own kit, not built here);
     the intentionally toxic injection is a live-prep item whose only consumer

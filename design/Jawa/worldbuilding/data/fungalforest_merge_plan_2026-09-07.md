@@ -124,16 +124,16 @@ only, not modified — another agent is editing that directory live).
 
 | receiving biome | sheet's stated arc range | new tiles' arc range and fit |
 |---|---|---|
-| AB_MycoticJungle (the Rot) (352 tiles) | 89–130 (`the_rot.md`) | arc 75.3–132.9 pushes past BOTH ends — new min 75.3 is 14° below the sheet's dayside edge, new max 132.9 is 3° past its nightside edge |
-| Desert (53 tiles) | 60–88 core (`desert.md`; already only ~51% of the def sits inside this per `WORLDMAP_DESERT_BAND_REPAIR_1`) | arc 74.0–96.1 — mean 86.5 fits, but max 96.1 adds MORE tiles past 88°, compounding the already-open band-repair issue |
-| BiomeGRimond (Blue Desert) (8 tiles) | Deadstone ring 126–143, lobes to 155 in places (`the_blue_desert.md`) | arc 123.7–131.4 — slightly below 126 at the low end, otherwise inside |
-| AB_RockyCrags (Abyss) (8 tiles) | 99–121 (`abyss.md`) | arc 118.5–122.9 — top end 1.9° past 121, otherwise inside |
+| AB_MycoticJungle (the Rot) (352 tiles) | 89–130 (`design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md)) | arc 75.3–132.9 pushes past BOTH ends — new min 75.3 is 14° below the sheet's dayside edge, new max 132.9 is 3° past its nightside edge |
+| Desert (53 tiles) | 60–88 core (`design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28); already only ~51% of the def sits inside this per `WORLDMAP_DESERT_BAND_REPAIR_1`) | arc 74.0–96.1 — mean 86.5 fits, but max 96.1 adds MORE tiles past 88°, compounding the already-open band-repair issue |
+| BiomeGRimond (Blue Desert) (8 tiles) | Deadstone ring 126–143, lobes to 155 in places (`design/concepts/BlueDesert/rewrite_choices.md` (old Blue Desert sheet; deleted 2026-11-28)) | arc 123.7–131.4 — slightly below 126 at the low end, otherwise inside |
+| AB_RockyCrags (Abyss) (8 tiles) | 99–121 (`design/concepts/Abyss/rewrite_choices.md` (old Abyss sheet; deleted 2026-11-28)) | arc 118.5–122.9 — top end 1.9° past 121, otherwise inside |
 | RUT_NightsideIce (the deep-night highland) (4 tiles) | 128–159, 802 tiles measured (`nightside_ice.md`) | arc 130.5–131.9 — fully inside, and only 4 tiles vs. its own 802 (0.5% growth) |
 
 **The Rot (`AB_MycoticJungle`) is the one that matters**: it gains 352 of the 425 tiles
 (83% of the merge), growing from its own 1,939-tile base (per `README_BIOME_GRAMMAR.md`)
 by ~18%, and the new tiles push its arc footprint outside the range its own sheet states —
-both ends. That range statement in `the_rot.md` line 17 will need a follow-up edit once
+both ends. That range statement in `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) line 17 will need a follow-up edit once
 this merge is ruled and painted (not done here — that file is being edited live by another
 agent right now).
 
