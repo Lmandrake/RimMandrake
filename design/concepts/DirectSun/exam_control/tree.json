@@ -1,0 +1,1033 @@
+{
+ "schema_version": 1,
+ "subject": "DirectSun",
+ "kind": "mod",
+ "authored_by": "concept",
+ "root_ref": "design/concepts/DirectSun/root.md#north-star",
+ "root_state": "VALIDATED",
+ "root_hash": "b16a293b44205188feed75eee07cd6f549b58e83a667e19d54cc894e90209249",
+ "floor": {
+  "ref": "concept_floor.json",
+  "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
+  "off": []
+ },
+ "exam_waived": null,
+ "waived": [],
+ "advisory": [],
+ "leaves": [
+  {
+   "id": "sun_felt_by_height",
+   "says": "A colonist standing in open sunlight feels the sun's heat hard under a high sun and gently under a low sun, cloud dims it, and the colonist feels it as heat on a hot map and as welcome warmth on a cold map.",
+   "meant": {
+    "intent": "The first half of the root: 'The sun's heat a colonist feels follows the sun's height, dimmed only by cloud'. The root's later sentence ('the sun's warmth is felt too') makes the same felt sun a warmth on a cold map, so a mountain's shadow can take it from a cold camp. Built today as zenith C x sin E, scaled by the weather's sun factor and the strength dial, added to the felt temperature of a pawn at every temperature (RM_SunHeatPatches).",
+    "source": "OWNER:1795861938602549019 (the root); OWNER:1792410159136516913 (by card: '55 C everywhere / pure geometry, no biome kind'); design/RimMandrake/standing_rulings.md section Direct Sun.",
+    "figurative": [
+     {
+      "word": "hard",
+      "stands_for": "a felt heat large enough to bring heatstroke to a colonist who works a long spell in open ground on a hot map with no cover",
+      "accept": "Under a high sun on a hot map a colonist working in the open gains heatstroke, and the colonist working under a roof beside it does not."
+     },
+     {
+      "word": "cloud",
+      "stands_for": "the weathers that cover the sun (overcast, rain, fog, snow, storm); nothing but the sun's height, these weathers and cover changes the felt sun",
+      "accept": "Rain comes in and the colonist in the open feels less sun; when the sky clears the felt sun returns."
+     }
+    ]
+   },
+   "accept": [
+    "Two colonists stand in the open on two maps of the same world, one near the point under the sun and one near the terminator: the first feels far more of the sun than the second.",
+    "On a cold tile under a low sun a colonist in the open is a little warmer than one in shade, and the colonist's temperature readout shows the sun's part.",
+    "Overcast weather comes in and the felt sun of the colonist in the open falls; the clear sky brings it back."
+   ],
+   "reject": [
+    "The colonist in the open feels the same sun under a high sun as under a low sun.",
+    "Only hot maps give the sun's heat: on a cold map the sun gives no warmth, so the shade of a mountain costs a cold camp nothing.",
+    "The sun's heat is shown only as a number in the colonist's temperature readout; no colonist ever gains heatstroke or comfort from it, so the player never feels it."
+   ],
+   "lazy": "The sun's heat is shown only as a number in the colonist's temperature readout; no colonist ever gains heatstroke or comfort from it, so the player never feels it.",
+   "range": {
+    "varies": "Sun elevation E from a few degrees (a terminator tile) to near the zenith, across tiles of the fixed-sun world; felt heat 55 C x sin E at the shipped zenith and strength. Clear weather against each weather with a sun factor below 1 (overcast, rain, fog, snow, storm). A hot map and a cold map. An adult colonist with no apparel.",
+    "left_out": "A day/night world, where Direct Sun is off (OWNER:1792410410301592239). A child, whose felt load scales by body size. Apparel's own effect on the sun load. The zenith and strength values, which are tuning rows in Mod Settings."
+   },
+   "sees": {
+    "instrument": "Offline first: the C# SelfTest cases 'intensity is 55 x sin E at defaults, 0 at or below the horizon' and 'weather and the strength dial scale Direct Sun only' (python3 src/RimMandrake/Utils/selftest_sun_heat.py), which run the shipped RM_SunHeatMath. Live: RM_SunHeatPatches.SunOffsetFor of an adult colonist in an open cell (jawa/static_call) and jawa/shadegrid_read of the cell, on quicktest maps of two tiles of different E, clear and then overcast.",
+    "start": "A fixed-sun world loaded (asserted: shadegrid_read reports directional true and a sun elevation above 0); weather held Clear (asserted by a weather read); an adult colonist with apparel cleared in a cell whose exposure reads full.",
+    "on": "Direct Sun master on; strength and zenith at shipped values; weather dims on (asserted by a settings read).",
+    "control": "The cheapest other explanation is a felt heat that is a constant of the map. With the sun-heat master off both maps must read zero offset, and on one map the overcast read must be lower than the clear read.",
+    "reset": "Clear the weather lock and the spawned colonist. The harness reloads the starting save; the quicktest map is disposable."
+   },
+   "touches": [
+    "felt_heat",
+    "sun_elevation",
+    "weather"
+   ],
+   "live_only": false,
+   "experience": "A colonist standing in open sunlight feels the sun's heat hard under a high sun and gently under a low sun, cloud dims it, and the colonist feels it as heat on a hot map and as welcome warmth on a cold map."
+  },
+  {
+   "id": "sun_stands_still",
+   "says": "On a world whose sun stands still, the sun over a map keeps its height and its bearing through the whole of play, and the sky's light and the world view show the sun where it stands.",
+   "meant": {
+    "intent": "The root's first words, 'On a world whose sun stands still'. Every other bar reads one fixed sun per map; the drawn sky must agree with it, or the player sees a sky that turns while the shade lies still. His card on lopsided tidal-lock daylight: 'Light follows the sun'.",
+    "source": "OWNER:1792410410301592239 ('time of day = location, permanently'); OWNER:1792545682386028702 (by card: 'Light follows the sun'); OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "show the sun where it stands",
+      "stands_for": "the map's sky light and the world view's sun agree with the fixed sun's height and bearing; a map near the terminator has the low light of a low sun all day",
+      "accept": "A map near the terminator has the dim, low light of a sun near the horizon all day, and the world view draws the sun over the point under it."
+     }
+    ]
+   },
+   "accept": [
+    "A map is played for many days and the sun's height read on it is the same at every hour.",
+    "A map near the terminator has dim, low light all day, and a map near the point under the sun is bright all day.",
+    "The world view draws the sun pinned over the point under it, and the planet's stars do not wheel."
+   ],
+   "reject": [
+    "The sun's height on the map is fixed, but the sky still darkens and brightens with the hours as on a turning world.",
+    "The shade lies still but the sky light follows a clock, so at the game's midnight the map is dark under a sun that the shade says is high.",
+    "On a turning world the same fixed sun is used, so the shade never moves with the hour there."
+   ],
+   "lazy": "The sun's height on the map is fixed, but the sky still darkens and brightens with the hours as on a turning world.",
+   "range": {
+    "varies": "Tiles from near the substellar point to near the terminator; the hours of several game days; a map with a pinned sky (the Long Shade's clamp of 2 to 30 degrees) and a map without one.",
+    "left_out": "A turning (day/night) world: Direct Sun is off there and the vanilla clock rules (rule R_day_night_off). The sky's colour by biome, which the pinned sky owns."
+   },
+   "sees": {
+    "instrument": "Offline: python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py (the shipped geometry on fixed tiles). Live: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py still_sun_row (the sun elevation and bearing read at hours apart); jawa/read_paths of the map's sky glow at hours apart.",
+    "start": "A fixed-sun world loaded (asserted: its PlanetGeometryDef sets fixedSun); a quicktest map on a tile whose E is above 0 (asserted).",
+    "on": "pinnedSunEnabled, worldSunPinned and tidalSunGlowByGeometry on (shipped); Direct Sun master on.",
+    "control": "The cheapest other explanation is an instrument that reads one cached number. Across the same hours the game clock must be seen to advance (ticks read), and the glow read must differ between a tile near the substellar point and one near the terminator.",
+    "reset": "Nothing persistent changes; close the quicktest map."
+   },
+   "touches": [
+    "sun_elevation",
+    "sky_light"
+   ],
+   "live_only": false,
+   "experience": "On a world whose sun stands still, the sun over a map keeps its height and its bearing through the whole of play, and the sky's light and the world view show the sun where it stands."
+  },
+  {
+   "id": "cover_takes_sun",
+   "says": "A colonist under a roof, inside a shade tent or carrying a parasol is out of the sun under a high sun and under a low sun alike, and the colonist feels the sun again on stepping out.",
+   "meant": {
+    "intent": "His ruling of 2026-10-19: keep only parasols and tents, and any roof structure does what a tent does; cover works at every sun angle. The root: 'a roof, a tent or a parasol covers its ground'. The shade lessons are the colony's route to the parasol and the tent (record.json, inv_shade_lessons).",
+    "source": "OWNER:1792410159136516913 ('Keep only Parasols and Tents ... any roof structure will do the same'); OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "out of the sun",
+      "stands_for": "the sun's felt heat on the colonist is gone or nearly gone: a roof takes all of it, a tent and a parasol take most of it",
+      "accept": "A colonist carrying a parasol in the open still feels a small part of the sun, far less than the colonist beside it without one."
+     }
+    ]
+   },
+   "accept": [
+    "Under a low sun a colonist steps under the roof of a hut and the sun-load bar drops to nothing.",
+    "A colonist carrying a parasol walks across open ground and feels far less sun than the colonist walking beside it.",
+    "A colony that has learned the parasol and shade tent lessons builds both, and a colonist resting in the tent is spared the sun."
+   ],
+   "reject": [
+    "A roof shades only under a high sun; under a low sun the sun reaches in under its edge as if the roof were not there.",
+    "The parasol shades the cell where it was dropped, not the colonist who carries it.",
+    "The tent shades its footprint on the overlay, but the colonist inside it still feels the full sun."
+   ],
+   "lazy": "none: the words name each of the three covers, both sun heights and the step back out, so a build that leaves any of them out fails the words.",
+   "range": {
+    "varies": "E low (a terminator tile) and high; a constructed roof, a thin and a thick mountain roof; a shade tent with and without the shade-cloth stuff; a worn parasol; entering and leaving each.",
+    "left_out": "Shade gear other than the parasol and the tent (his words). The decoy tarp (next version, switched off). The fractions that the tent and the parasol leave (tuning)."
+   },
+   "sees": {
+    "instrument": "Live: jawa/shadegrid_read exposure and cause of a roofed cell, a tent cell and an open cell, and RM_SunHeatPatches.SunOffsetFor of four adult colonists (open, roof, tent, parasol), the method of src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py stage_and_read, on tiles of two different E. Offline: the C# case 'a roof, a tent and a parasol cover at every E'.",
+    "start": "A fixed-sun quicktest map with a staged square of open ground (asserted open by shadegrid_read before staging), weather Clear (asserted), four adult colonists with apparel cleared, the parasol worn (asserted).",
+    "on": "Direct Sun master on; parasolShadeEnabled and shadeTentEnabled on.",
+    "control": "The colonist in the open beside the covers must read the full offset on the same tick, and with parasolShadeEnabled off the parasol carrier must read as the open colonist: that rules out a map-wide drop of the sun.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "The felt offset reaches vanilla Heatstroke through a patch on a live pawn, and the parasol is worn apparel; only a loaded game holds a pawn wearing it under a real roof grid."
+   },
+   "touches": [
+    "felt_heat",
+    "shade_grid",
+    "sun_elevation",
+    "cover_gear"
+   ],
+   "live_only": true,
+   "experience": "A colonist under a roof, inside a shade tent or carrying a parasol is out of the sun under a high sun and under a low sun alike, and the colonist feels the sun again on stepping out."
+  },
+  {
+   "id": "solid_things_cast_lee",
+   "says": "A wall, a building, a natural rock, a standing mast, an awning or a giant skeleton throws a lee on its down-sun side, a large creature throws one that moves with it, and each lee is short under a high sun and longer under a low sun.",
+   "meant": {
+    "intent": "The root: 'Everything solid casts shade by one geometry ... a wall or a rock throws a short lee'. One length rule for every caster, height x cot E. The masts, the awning and the skeletons are casters, not shade gear (rule R_casters_not_gear); a creature that carries the shadow-caster comp is a solid thing too.",
+    "source": "OWNER:1795861938602549019; OWNER:1792410159136516913 ('a pure function of geometry'); delegated: record.json inventory fates of inv_moving_shade and inv_standing_lee_casters (kept, signature).",
+    "figurative": [
+     {
+      "word": "short",
+      "stands_for": "a few cells at most for a wall, much shorter than a mountain's band at the same sun",
+      "accept": "Under a high sun a wall throws no lee that a colonist can stand in, and under a low sun its lee is a few cells long."
+     },
+     {
+      "word": "down-sun",
+      "stands_for": "on the side away from the fixed sun's bearing, along the one shadow direction that every caster on the map shares",
+      "accept": "Every lee on a map points the same way, away from the sun."
+     }
+    ]
+   },
+   "accept": [
+    "Under a low sun a row of colonists in a wall's lee feels no sun, and the colonist one step past the lee's end feels the full sun.",
+    "A Long Shade mast and a wall throw lees in the same direction, the taller thing the longer one.",
+    "A harrok walks past a colonist on hot ground and its lee slides with it, sparing the colonist for a moment."
+   ],
+   "reject": [
+    "A wall throws a lee of the same length under a high sun and a low sun.",
+    "Walls cast lees, but the masts and the skeletons only carry a shade label and spare no one.",
+    "A creature's lee stays where the creature stood when the map loaded.",
+    "A wall's lee is a single cell under a high sun and grows by a single cell under any lower sun, whatever the sun's height."
+   ],
+   "lazy": "A wall's lee is a single cell under a high sun and grows by a single cell under any lower sun, whatever the sun's height.",
+   "range": {
+    "varies": "E from near the terminator to near the zenith; a wall, a natural rock with no mountain roof, a building at the casting fill threshold, the shade mast and the lure awning (Long Shade), a giant skeleton (Stillsand, held: read from its def only), a harrok walking (RM_Comp_ShadowCaster); the sun's bearing on maps of two tiles.",
+    "left_out": "A mountain's band (bar mountain_long_shadow). Shade gear (bar cover_takes_sun). A flyer's moving shade in flight (never live-tested without him; read only from state). The grid's per-thing cast cap of 16 cells, reached only by a tall standing thing under a very low sun."
+   },
+   "sees": {
+    "instrument": "Live: jawa/shadegrid_read along the down-sun line from each staged caster, counted as lee cells until the first open cell (the method of live_direct_sun_angle.py stage_and_read), on tiles of two different E; for the harrok, the same read at two ticks while it walks on a goto order. Offline: the C# case 'a shadow is h / tan E long; none beside a wall at E 85, about 4 h at E 14'.",
+    "start": "A fixed-sun quicktest map, a staged square asserted open, weather Clear, each caster built or spawned and asserted present.",
+    "on": "directionalShadeEnabled, sunShieldEnabled ('Standing masts and skeletons cast shade') and movingShadeEnabled on.",
+    "control": "The mirror cells up-sun of each caster must read no shade, and with sunShieldEnabled off the mast must cast nothing while the wall still does: that rules out a grid that shades the whole square.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "The lee comes from the shade grid of a live map built from real defs (fill, shadow height, the comps of three mods) and a walking pawn; the offline case proves only the length formula."
+   },
+   "touches": [
+    "shade_grid",
+    "sun_elevation",
+    "felt_heat",
+    "casters"
+   ],
+   "live_only": true,
+   "experience": "A wall, a building, a natural rock, a standing mast, an awning or a giant skeleton throws a lee on its down-sun side, a large creature throws one that moves with it, and each lee is short under a high sun and longer under a low sun."
+  },
+  {
+   "id": "crowns_shade_ground",
+   "says": "A tree's crown shades the ground under it under a high sun and the ground down-sun of it under a low sun, so a forest floor is mostly shade with sunlit clearings, and when the tree is felled its shade is gone.",
+   "meant": {
+    "intent": "His card of 2026-10-19 on tree shade: projected crowns, full shade, overlay and mouseover. Without an excellent tree model Direct Sun could not work the same on tree-heavy maps. His card of 2026-11-27: tree shade stays in Direct Sun 'as an addition to the obvious shade induced by hard walls'.",
+    "source": "OWNER:1792411872974606312; OWNER:1792412236936119410 (by card: 'Projected crowns; Full shade; overlay+mouseover'); OWNER:1795844096864149267; OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "mostly shade",
+      "stands_for": "more of a dense forest's open floor lies in crown shade than in sun",
+      "accept": "A colonist walking through a dense forest crosses sun only in its gaps and clearings."
+     }
+    ]
+   },
+   "accept": [
+    "Under a low sun the shade of a lone tree lies beside it, away from the sun, and a colonist at its trunk feels the sun.",
+    "Under a high sun a colonist under a big tree's crown is spared and the colonist at the crown's edge is not.",
+    "A colonist cuts a shade tree and the patch it shaded is sunlit the moment it falls."
+   ],
+   "reject": [
+    "Every tree shades only its own cell, so a forest gives no more shade than its trunks.",
+    "A tree's shade stays under it at every sun height.",
+    "A felled tree's shade stays until the map is reloaded.",
+    "Each tree's shade is a disc of one size for every kind of tree, slid down-sun, so a sapling shades as much as a giant."
+   ],
+   "lazy": "Each tree's shade is a disc of one size for every kind of tree, slid down-sun, so a sapling shades as much as a giant.",
+   "range": {
+    "varies": "E low and high; a sapling and a grown tree; the six giants with crown factors measured from their art; a dense forest map and a sparse one; a tree felled, burned and cut.",
+    "left_out": "Plants drawn smaller than 1.5 cells (not trees, by his card). The greatbole's drawn crown shadow, his open trial (scene sc_greatbole_review). The crown and height factors (tuning)."
+   },
+   "sees": {
+    "instrument": "Live: src/RimMandrake/CreatureBehaviors/live_tree_crowns.py: one grown tree on cleared ground; shadegrid_read of the disc cells and their cause '<tree> canopy', the mirror cell up-sun reading canopy 0, and the same cells after the tree is felled. Offline: python3 src/RimMandrake/Utils/selftest_tree_crowns.py. The forest share is read by live_canopy_census.py, a census that informs and decides nothing.",
+    "start": "Cleared ground asserted open; a grown tree planted and asserted mature; a fixed-sun map with E above 0.",
+    "on": "treeCanopyShadeEnabled on, canopyShadeStrength at shipped.",
+    "control": "The up-sun mirror cell must read no canopy, the disc must read none after the felling, and with treeCanopyShadeEnabled off the disc must read none while a wall's lee on the same map still reads.",
+    "reset": "The tree is felled; The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "A crown's size follows the tree's drawn size at its growth in the loaded game, and the forest share needs a generated forest."
+   },
+   "touches": [
+    "shade_grid",
+    "sun_elevation",
+    "felt_heat",
+    "tree_crowns"
+   ],
+   "live_only": true,
+   "experience": "A tree's crown shades the ground under it under a high sun and the ground down-sun of it under a low sun, so a forest floor is mostly shade with sunlit clearings, and when the tree is felled its shade is gone."
+  },
+  {
+   "id": "mountain_long_shadow",
+   "says": "A mountain throws a long shadow over the open ground on its down-sun side, longer behind a great massif than behind a lone ridge and longer where the sun stands lower, a small rock outcrop with no mountain roof throws only a wall's short lee, and a colonist in the mountain's band is out of the sun.",
+   "meant": {
+    "intent": "His card of 2026-11-27: shadows cast by mountain-covered squares 'much larger than short walls would, so you get a feel for said mountain on the map depending on the sun angle'. The bigger mass throws farther and an unroofed outcrop is rock (d_mountain_bulk); the band reaches as far as the geometry casts it, with no length rule (d_mountain_reach_geometry). The root: 'the lee of a mountain is a refuge from the sun', and a long shadow that falls where the player did not want it is a planning concern, not a fault.",
+    "source": "OWNER:1795844096864149267; CONDUCTOR:1795847134968698829 (d_mountain_bulk); CONDUCTOR:1795862831529445191 (d_mountain_reach_geometry); OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "long",
+      "stands_for": "many times a wall's lee at the same sun, enough ground that colonists can live and work in it",
+      "accept": "Under a mid sun a massif's band covers a whole work yard, while the wall beside the yard throws a lee a colonist can barely stand in."
+     },
+     {
+      "word": "mountain",
+      "stands_for": "the cells under a natural overhead mountain roof, mined out or not; an outcrop too small to carry such a roof is rock",
+      "accept": "A colony tunnels into the massif and its band on the open ground stays as it was."
+     }
+    ]
+   },
+   "accept": [
+    "Under a low sun the band behind a wide massif reaches far across the plain, and the band behind a narrow ridge on the same map stops much sooner.",
+    "Two maps of the same world with like mountains: the map nearer the terminator has the longer bands.",
+    "A colonist working in the band feels no sun, and the colonist past its edge feels the full sun.",
+    "A colony tunnels into the massif and its band on the open ground stays as it was."
+   ],
+   "reject": [
+    "Every cell under the mountain roof casts the same lee as a wall, so the massif's shadow is a strip as narrow as the ridge's.",
+    "The band has one length on every map, whatever the sun's height.",
+    "The band is drawn on the ground, but colonists in it still feel the full sun.",
+    "The band is cut short at the reach of a wall's longest lee, so under a low sun it stops long before the geometry would."
+   ],
+   "lazy": "The band is cut short at the reach of a wall's longest lee, so under a low sun it stops long before the geometry would.",
+   "range": {
+    "varies": "E from a few degrees (a terminator tile) to high; a wide massif, a lone ridge, a cliff that edges a massif, an outcrop under the vanilla 20-cell natural-roof patch limit; thin and thick mountain roof; a massif mined into; a mountain cell whose roof is removed; a band that reaches the map edge.",
+    "left_out": "Caves and pocket maps with no sky. A constructed roof over open ground: it is cover, not mountain height. Hills drawn by a mod that writes no mountain roof. The slope and peak of the height model, which are tuning rows in Mod Settings (rule R_height_by_depth)."
+   },
+   "sees": {
+    "instrument": "Offline first: a C# SelfTest case on a fake map runs the shipped mountain-layer code over a hand-made roof grid (a ridge, a massif, an outcrop, a mined massif) and reads the band length at several E (check C_mountain_fake_map). Live: jawa/shadegrid_read along lines down-sun from a ridge and from a massif on a mountainous quicktest map, on tiles of two different E; the cause word of a band cell; SunOffsetFor of a colonist in the band and one past its edge.",
+    "start": "A fixed-sun quicktest map on a mountainous tile with a massif and a ridge, both under natural mountain roof (asserted by a roof-grid read), weather Clear, an open plain down-sun of both (asserted open).",
+    "on": "directionalShadeEnabled on and the row 'Mountains cast long shadows' on (rule R_new_rows).",
+    "control": "With 'Mountains cast long shadows' off the same lines must read only a wall's lee at each mountain edge, and the up-sun side of the massif must read no band: that rules out a grid that shades all ground near rock.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "The massifs and ridges that a player meets come from the generated roof grid of a real map; the fake map proves the geometry, not that real terrain gives the bulk he asked for."
+   },
+   "touches": [
+    "shade_grid",
+    "sun_elevation",
+    "felt_heat",
+    "mountain_roof"
+   ],
+   "live_only": true,
+   "experience": "A mountain throws a long shadow over the open ground on its down-sun side, longer behind a great massif than behind a lone ridge and longer where the sun stands lower, a small rock outcrop with no mountain roof throws only a wall's short lee, and a colonist in the mountain's band is out of the sun."
+  },
+  {
+   "id": "mountain_band_drawn",
+   "says": "At play zoom with no overlay open, the player sees a mountain's long shadow as a soft dark band drawn on the ground down-sun of the mountain, the same kind of drawing as the greatbole's crown shadow, lying where colonists feel the band and nowhere else.",
+   "meant": {
+    "intent": "His card answer: 'Draw a soft dark band on the ground' (d_mountain_drawn_band). The first failure mode of the record: vanilla draws a rock's shadow at height 1, so without a drawing he would see a short shadow beside a long band of relief, and invisible shade reads as a bug.",
+    "source": "OWNER:1795861940796843369 (by card: 'Mtn shadow: Draw a soft dark band on the ground'); ITEM:RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE.",
+    "figurative": [
+     {
+      "word": "soft",
+      "stands_for": "a darkening of the ground that fades at its edge and leaves the ground and the things on it readable through it, not a hard black shape",
+      "accept": "The sand's ripples and the plants on it are still seen through the band, a little darker, and its edge fades over about a cell."
+     },
+     {
+      "word": "where colonists feel the band and nowhere else",
+      "stands_for": "the drawn band and the shade grid's band cells agree, to within the drawing's soft edge",
+      "accept": "A colonist just inside the drawn edge is spared, and one just outside it feels the sun."
+     }
+    ]
+   },
+   "accept": [
+    "A player who has never opened the overlay sees the massif's band and walks colonists into it to rest.",
+    "The band and a greatbole's drawn shadow look like the same kind of shadow.",
+    "With the overlay open, the overlay's mountain shade covers the same ground as the drawn band."
+   ],
+   "reject": [
+    "The band shows only on the shade overlay; at play zoom the ground looks as it did without the mod.",
+    "A dark band is drawn on the ground, but at a fixed distance from the mountain on every map, so under a low sun it disagrees with the shade colonists feel.",
+    "The band is a hard black slab that hides the ground and the things on it."
+   ],
+   "lazy": "none: the words tie the drawing to the felt band, to play zoom with the overlay closed and to the greatbole's drawing, so a build that draws anything else fails them.",
+   "range": {
+    "varies": "E low and mid; a massif and a ridge; clear and overcast weather; camera from play zoom to close zoom (the advanced-zoom mod on the small list).",
+    "left_out": "Whether the greatbole's own drawn crown shadow stays: his trial, open (ITEM:RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE). The band at the world view. The darkness value (tuning)."
+   },
+   "sees": {
+    "instrument": "Live: the rendered-shadow layer's band cells (a state read through jawa/static_call) against jawa/shadegrid_read of the band's cells, and one zoomed capture of the massif's foot that an art judge reads beside the greatbole capture of CROWN_SHADOW_GREATBOLE_REVIEW (design/RimMandrake/art_judge_brief.md).",
+    "start": "The mountain scene's map (bar mountain_long_shadow), the camera over the massif's foot at play zoom (asserted by a camera read), the overlay off (asserted), the game neither fullscreen nor focused.",
+    "on": "renderedCrownShadows ('Drawn shadows on the ground') on and 'Mountains cast long shadows' on.",
+    "control": "With 'Drawn shadows on the ground' off the same capture shows the bare ground and the layer holds no band cell, while shadegrid_read still reads the band: that rules out a drawing that is the overlay left on.",
+    "reset": "Put the camera and the row back. The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "A drawing on the ground exists only in the rendered game; one layer read and one capture are the cheapest sight of it."
+   },
+   "touches": [
+    "ground_drawing",
+    "mountain_roof",
+    "shade_grid"
+   ],
+   "live_only": true,
+   "experience": "At play zoom with no overlay open, the player sees a mountain's long shadow as a soft dark band drawn on the ground down-sun of the mountain, the same kind of drawing as the greatbole's crown shadow, lying where colonists feel the band and nowhere else."
+  },
+  {
+   "id": "shade_takes_light",
+   "says": "In any cast shade (a mountain's band, a wall's lee, a tent's footprint or a tree's crown) a crop grows slower than the same crop in the sun beside it and never stops from shade alone, a solar panel makes less power than one in the sun, a lamp's light still feeds a shaded crop in full, and the light colonists see and work by is not dimmed.",
+   "meant": {
+    "intent": "His card answer 'Warmth and light' (d_shade_takes_light): in any cast shade, crops grow slower and solar panels make less power, by the one geometry, on every sunlit map. The design detail d_light_share_detail: shade lowers only the sun's share that sun-fed things read, never the glow grid; the sky's diffuse light stays, so growth slows and never stops; each plant's own light needs decide how much; a tree never shades itself; a panel follows the share of its cells in sun. This makes the root's 'take the sun from ... a field' true.",
+    "source": "OWNER:1795884722833072158 (by card: 'Shade takes: what does shade take? Warmth and light'); delegated: record.json decision d_light_share_detail.",
+    "figurative": [
+     {
+      "word": "never stops from shade alone",
+      "stands_for": "the sky's diffuse light is left in shade, so a crop still grows there, slower; a crop that needs more light than the diffuse light gives may grow very slowly, and shade alone never reads as darkness",
+      "accept": "Rice in the band grows on, plainly slower than the rice in the sun, and is harvested later."
+     },
+     {
+      "word": "less power",
+      "stands_for": "output that falls with the share of the panel's cells that lie in shade",
+      "accept": "A panel with half its cells in a wall's lee makes less than a panel wholly in sun and more than one wholly in the band."
+     }
+    ]
+   },
+   "accept": [
+    "Rice in the band grows on, plainly slower than the rice in the sun beside it, and ripens later.",
+    "A solar panel in the mountain's band makes less power than the same panel in the sun, and one only partly in a wall's lee makes an amount between the two.",
+    "A sun lamp over a shaded rice row brings the row back to full growth.",
+    "A colonist standing in a wall's lee works at a bench at full speed: shade is not darkness."
+   ],
+   "reject": [
+    "Shade takes only the warmth: the rice in the band grows as fast as the rice in the sun.",
+    "Shade counts as darkness: the rice in a wall's lee stops growing, and colonists in the lee work as in the dark.",
+    "Only the mountain's band takes light; a wall's lee and a tree's crown take none.",
+    "Every plant in shade grows at one slower pace whatever light it needs, and a tree is slowed by the shade of its own crown."
+   ],
+   "lazy": "Every plant in shade grows at one slower pace whatever light it needs, and a tree is slowed by the shade of its own crown.",
+   "range": {
+    "varies": "E low and high; a crop of high light need and one of low; wild plants and trees; a lamp's glow over a shaded crop; a solar panel wholly in sun, partly in shade and wholly in the band; clear and overcast weather; Solar Mirrors' reflected light on a shaded cell (rule R_mirror_light).",
+    "left_out": "Plants under a roof, which vanilla already darkens. The diffuse share and any yield, which are tuning. Sun-powered work tables, which already lose speed in shade (Stillsand's RM_SunPowered, held)."
+   },
+   "sees": {
+    "instrument": "Offline: a C# SelfTest case runs the shipped light-share function over shade, E, the diffuse share, a plant's light needs and a lamp's glow (check C_light_share). Live: jawa/read_paths of Plant.GrowthRate for rows of one crop in sun, in a wall's lee, in a tent's footprint, under a crown and in the band, and of the power output of panels in sun, partly shaded and in the band; the glow grid at a shaded cell against an open cell.",
+    "start": "A fixed-sun quicktest map with staged growing zones of rice (asserted sown and growing; soil of one terrain, asserted by a terrain read), panels built and asserted connected, weather Clear, E above 0.",
+    "on": "The row 'Shade takes light from plants and solar panels' on; directionalShadeEnabled, treeCanopyShadeEnabled and 'Mountains cast long shadows' on.",
+    "control": "With 'Shade takes light' off each shaded row must read the growth of the sun row and each panel the output of the sun panel while shadegrid_read still reads the shade, and the glow grid must read the same in shade and in sun: that rules out a slower growth from soil, temperature or a roof.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "Plant growth and panel output are computed by vanilla on live things with the real glow grid; only a loaded map runs them."
+   },
+   "touches": [
+    "plant_light",
+    "shade_grid",
+    "sun_elevation",
+    "mod_settings"
+   ],
+   "live_only": true,
+   "experience": "In any cast shade (a mountain's band, a wall's lee, a tent's footprint or a tree's crown) a crop grows slower than the same crop in the sun beside it and never stops from shade alone, a solar panel makes less power than one in the sun, a lamp's light still feeds a shaded crop in full, and the light colonists see and work by is not dimmed."
+  },
+  {
+   "id": "shade_readable",
+   "says": "The player can tell where shade lies and what casts it: the shade overlay shows the shade a colonist feels, the cell readout names its cause (a roof, a tent, a tree's canopy, a lee, the mountain), a colonist's sun-load shows how much sun the colonist takes, and a shaded crop's or panel's text names the shade and its cause.",
+   "meant": {
+    "intent": "The root: 'The player sees where the shade lies and what casts it, the shade overlay shows the shade a colonist feels'. His tree card: overlay plus mouseover. A loss that the player cannot read is a bug to him: d_light_share_detail part 5, the plant's and the panel's inspect lines name the shade and its cause.",
+    "source": "OWNER:1795861938602549019; OWNER:1792412236936119410 (by card: 'overlay+mouseover'); OWNER:1795884722833072158 with record.json decision d_light_share_detail.",
+    "figurative": [
+     {
+      "word": "names its cause",
+      "stands_for": "a short plain word for the thing that casts the shade, in the player's language, not an internal name",
+      "accept": "Mousing over a band cell reads mountain shade; over a crown, the tree's name and canopy."
+     }
+    ]
+   },
+   "accept": [
+    "The player opens the overlay, and the shaded ground in it matches where colonists rest out of the sun.",
+    "The player selects a slow rice plant and its text says it is in the mountain's shade.",
+    "A colonist's sun-load bar falls as the colonist walks into a lee."
+   ],
+   "reject": [
+    "The overlay shows shade by a simpler rule of its own, so a wall's long lee under a low sun is missing from it.",
+    "The cell readout says only shade, for every cause.",
+    "A shaded crop grows slower, and nothing on it tells the player why."
+   ],
+   "lazy": "none: the words tie each readout to the felt shade and to a named cause.",
+   "range": {
+    "varies": "Each cause: roof, shade tent, parasol, wall's lee, standing caster, tree canopy, mountain band, a creature's moving lee; the overlay on and off; a shaded crop and a shaded panel; E low and high.",
+    "left_out": "The world view. The crowns' ground tint (canopyGroundTint), a look kept as built."
+   },
+   "sees": {
+    "instrument": "Live: the overlay's cells (a state read of RM_ShadeOverlay's grid) against jawa/shadegrid_read; the readout string for one cell of each cause; the sun-load gizmo's value against SunOffsetFor; the inspect string of a shaded plant and a shaded panel (jawa/read_paths of GetInspectString); one capture of each readout for the reads_as floor line.",
+    "start": "A staged map with one of each cause (the staging of the cover, lee, crown and mountain scenes), each cause asserted in the grid.",
+    "on": "shadeOverlayButton, sunLoadBarEnabled and 'Shade takes light' on.",
+    "control": "An open cell's readout must name no cause and the overlay must show it unshaded; with 'Shade takes light' off a shaded crop's text must name no loss of light.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "The overlay, the gizmo and the inspect lines are drawn by the game's interface from a live grid."
+   },
+   "touches": [
+    "shade_grid",
+    "plant_light",
+    "ground_drawing",
+    "readouts"
+   ],
+   "live_only": true,
+   "experience": "The player can tell where shade lies and what casts it: the shade overlay shows the shade a colonist feels, the cell readout names its cause (a roof, a tent, a tree's canopy, a lee, the mountain), a colonist's sun-load shows how much sun the colonist takes, and a shaded crop's or panel's text names the shade and its cause."
+  },
+  {
+   "id": "animals_dash_shade",
+   "says": "Under a hot sun, wild animals rest in shade, pause at its edge and dash across the hot open ground to the next patch of shade, on any sunlit map where the sun is hot enough to drive them.",
+   "meant": {
+    "intent": "His words of 2026-11-27: creatures 'dash out to cross dangerously hot areas from shade to shade patch'; 'a biome mechanic present everywhere but critical to one biome due to its geometry, evolution, and contents'. The root: 'animals dash across hot ground from shade to shade'.",
+    "source": "OWNER:1795764108962326792; OWNER:1795764178460456308; OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "dash",
+      "stands_for": "a run faster than the animal's wandering pace, straight to the next shade, after a pause at the edge",
+      "accept": "A herd waits at a crown's edge, then runs across the sand one by one to the mountain's band."
+     },
+     {
+      "word": "hot enough to drive them",
+      "stands_for": "a felt sun that would harm the animal if it stayed in it; under a gentle sun they wander as vanilla animals do",
+      "accept": "Under a gentle sun near the terminator the same herd grazes in the open."
+     }
+    ]
+   },
+   "accept": [
+    "A herd waits at a crown's edge, then runs across the sand one by one to the mountain's band.",
+    "On a forest map under a high sun, deer pause under a crown and dash to the next one.",
+    "Under a gentle sun near the terminator the same herd grazes in the open."
+   ],
+   "reject": [
+    "Animals stand in shade and never leave it, so the herd starves under one tree.",
+    "Animals dash only on the biome they come from.",
+    "Animals walk from shade to shade at their wandering pace, with no pause and no run."
+   ],
+   "lazy": "none: the words name the rest, the pause, the dash and any sunlit map, so a build that drops any of them fails the words.",
+   "range": {
+    "varies": "A herd of a native desert animal (ullai on a Pyrelands fixture) and of a vanilla animal on a forest map; E high and low; patches made by a mountain, crowns and walls; the slider 'How far they will dash' at shipped.",
+    "left_out": "Tamed animals under orders. Pyrelands' own roster and its bars."
+   },
+   "sees": {
+    "instrument": "Live: the herd's cells and jobs over a span of ticks, counted as dashes (a dash job between two shade patches) and as spread over the patch, the method of src/RimMandrake/CreatureBehaviors/live_shade_spread.py scene, with a control in the same run.",
+    "start": "A fixture map with a herd of wild animals asserted in shade, E high, and hot open ground between two patches (asserted by shadegrid_read).",
+    "on": "shadeHopEnabled on, its range at shipped.",
+    "control": "The same fixture with shadeHopEnabled off: no dash job is seen and the herd wanders as vanilla animals do. A run with no dash is COULD NOT LOOK, never PASS.",
+    "reset": "The fixture is reloaded; a run saves under a new name.",
+    "live_only_why": "An animal's choice of job over many ticks on a live map, against a live shade grid."
+   },
+   "touches": [
+    "shade_grid",
+    "pathing",
+    "felt_heat"
+   ],
+   "live_only": true,
+   "experience": "Under a hot sun, wild animals rest in shade, pause at its edge and dash across the hot open ground to the next patch of shade, on any sunlit map where the sun is hot enough to drive them."
+  },
+  {
+   "id": "sand_glare",
+   "says": "A colonist on sunlit natural sand is dazzled by its glare over time and slowly gets used to it, eye cover spares the colonist, sand in shade still throws a little of the sun up, and a paved floor in shade throws none.",
+   "meant": {
+    "intent": "His card of 2026-10-19: sand glare comes from any natural sand under the sun, on every sunlit map. The sun felt wherever it shines (the root) includes the glare off bright ground.",
+    "source": "OWNER:1792413247195290826 (by card: 'Sand glare: Any natural sand under the sun'); OWNER:1795861938602549019.",
+    "figurative": [
+     {
+      "word": "gets used to it",
+      "stands_for": "a slow adaptation that lessens the dazzle for a colonist who keeps working on sand",
+      "accept": "A colonist who has worked many days on the sand is dazzled less than a newcomer."
+     }
+    ]
+   },
+   "accept": [
+    "A colonist sent to haul across a sunlit dune is dazzled after a while, and a colonist wearing goggles is not.",
+    "In a wall's lee on sand a colonist feels a little sun from the glare; in a wall's lee on a paved floor, none.",
+    "Sand on a forest map's river bank glares as desert sand does."
+   ],
+   "reject": [
+    "Only a desert biome's sand glares.",
+    "A paved floor laid over sand still glares.",
+    "Glare is a mood line only, and it changes nothing that the colonist does or feels."
+   ],
+   "lazy": "Glare is a mood line only, and it changes nothing that the colonist does or feels.",
+   "range": {
+    "varies": "Sand terrains of vanilla and of our mods (terrain category Sand, not a floor); E high and low; with and without eye cover; a newcomer and an adapted colonist; shade on sand and on paving.",
+    "left_out": "Snow and ice glare (not built). The rates (tuning rows)."
+   },
+   "sees": {
+    "instrument": "Offline: the C# SelfTest cases GlareBlind, GlareAdapted and GlareFloor (python3 src/RimMandrake/Utils/selftest_sun_heat.py). Live: adult colonists held on sunlit sand, on paving and with goggles, read for the RM_GlareBlind hediff over a span of ticks (jawa/read_paths), and the exposure of a shaded sand cell against a shaded paved cell (shadegrid_read).",
+    "start": "A quicktest map with natural sand and a paved patch (asserted by a terrain read), E high, weather Clear.",
+    "on": "sandGlareEnabled and glareBlindEnabled on.",
+    "control": "The colonist on paving gains no glare hediff, and with sandGlareEnabled off the colonist on sand gains none.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable."
+   },
+   "touches": [
+    "felt_heat",
+    "shade_grid",
+    "terrain"
+   ],
+   "live_only": false,
+   "experience": "A colonist on sunlit natural sand is dazzled by its glare over time and slowly gets used to it, eye cover spares the colonist, sand in shade still throws a little of the sun up, and a paved floor in shade throws none."
+  },
+  {
+   "id": "one_rule_every_map",
+   "says": "On every sunlit map of the fixed-sun world, whatever its biome, the same sun height and the same casters give the same shade and the same felt sun, a hot-air biome warms its air and shade never cools that air, and no weather, smoke or biome makes a shadow longer or shorter.",
+   "meant": {
+    "intent": "His ruling of 2026-10-19: shade versus not shade is a pure function of geometry, not biome; no biome-specific heat or sun; Direct Sun on every sunlit map. His card of 2026-11-21: conditions, never the place. Shade haze breaks this today while the Long Shade's smoke runs (record.json inv_shade_haze), so it is switched off by default and recommended for retirement.",
+    "source": "OWNER:1792410159136516913; OWNER:1792413247195290826 (by card: 'Yes, every sunlit map'); OWNER:1795295446582329979 (by card: 'Conditions, never the place'); design/RimMandrake/standing_rulings.md section Direct Sun.",
+    "figurative": [
+     {
+      "word": "the same shade",
+      "stands_for": "the same shade grid values for the same casters at the same sun height and bearing",
+      "accept": "A wall built on a Pyrelands map and a wall built on a temperate forest map at the same sun throw lees of the same length."
+     }
+    ]
+   },
+   "accept": [
+    "A wall built on a Pyrelands map and a wall built on a temperate forest map at the same sun throw lees of the same length.",
+    "On the Forge the air is hot, and a colonist in shade there is still hot from the air, though spared the sun.",
+    "A save made with the older per-biome sun fields loads, and its maps follow the one rule."
+   ],
+   "reject": [
+    "One biome carries a heat kind of its own, so its shade is cooler than the same shade elsewhere.",
+    "Shade cools the hot air of the Forge, so a lee there is a cold room.",
+    "While the Long Shade's smoke runs, every shadow on the map grows longer."
+   ],
+   "lazy": "none: the words forbid each way that a biome, a weather or a condition could change the rule.",
+   "range": {
+    "varies": "The RM_ biomes, the RUT_ twins, vanilla biomes, Scarlands and Miasma, at one tile's sun (the map regenerated on one tile with each biome); the hot-air biomes with air heat on and off; the Long Shade smoke condition; a save that names the removed fields.",
+    "left_out": "A day/night world (off, rule R_day_night_off). The held mods' own XML, which the strip patch handles until their lift (design/specs/2026-11-26-direct-sun/boundary.md, a-held-mods-own-xml)."
+   },
+   "sees": {
+    "instrument": "Offline first: python3 src/RimMandrake/Utils/selftest_direct_sun.py (every-biome-carries-no-sun-field, no-code-names-a-heat-kind, removed-fields-are-stripped-at-load, hot-air-is-a-vanilla-condition) and the new check C_no_condition_lengthens. Live: src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py same_numbers_row (one tile, the same E and the same numbers across biomes) and air_heat_row.",
+    "start": "One fixed-sun tile; the map regenerated with each biome (asserted by a biome read); weather Clear.",
+    "on": "Direct Sun master on; each air-heat biome's row on; smokeHazeEffectsEnabled at its shipped default.",
+    "control": "air_heat_row: with air heat off, the exposure and the sun offset read unchanged; a staged wall's lee length is read on each biome, and any difference fails.",
+    "reset": "The harness reloads the starting save; the quicktest map is disposable."
+   },
+   "touches": [
+    "shade_grid",
+    "felt_heat",
+    "sun_elevation",
+    "air_heat"
+   ],
+   "live_only": false,
+   "experience": "On every sunlit map of the fixed-sun world, whatever its biome, the same sun height and the same casters give the same shade and the same felt sun, a hot-air biome warms its air and shade never cools that air, and no weather, smoke or biome makes a shadow longer or shorter."
+  },
+  {
+   "id": "switches_off_cleanly",
+   "says": "In Mod Settings the player can switch off each major part of Direct Sun on its own (the sun's heat, cast shade, tree crowns, mountain shade, shade taking light, the drawn shadows, the overlay, the animals' dash, the colonists' shade paths, sand glare, the mirage), each row says when it acts only on a new map, and with any row or every row off the game plays on with that part gone and nothing broken.",
+   "meant": {
+    "intent": "The standing ruling: every mod ships superb Mod Settings: an on/off for each major feature, defaults that equal the shipped behaviour, a game that works when every switch is off, and a label on each toggle that acts only on a new map. d_light_share_detail part 6 adds the plain on/off 'Shade takes light from plants and solar panels'. Two built extras ship off: the decoy tarp (next version) and the smoke haze's lengthening (recommended for retirement).",
+    "source": "design/RimMandrake/standing_rulings.md section Every mod ships superb Mod Settings; delegated: record.json decision d_light_share_detail and the inventory fates of inv_decoy_tarp and inv_shade_haze.",
+    "figurative": [
+     {
+      "word": "nothing broken",
+      "stands_for": "no error of this mod in the log, no colonist or animal stuck, and the parts still on behave as they do with every row on",
+      "accept": "With mountain shade off, the walls' lees and the crowns' shade read as before and the log is clean."
+     }
+    ]
+   },
+   "accept": [
+    "With 'Shade takes light' off, crops in shade grow as in the sun and the sun's heat still works.",
+    "With every Direct Sun row off, a colony plays a day with no sun heat and no shade overlay, and the log holds no error of this mod.",
+    "The decoy tarp's row is off as shipped and labelled as next version, and the tarp is not in the build menu."
+   ],
+   "reject": [
+    "Switching off mountain shade also takes away every wall's lee.",
+    "A row is saved but changes nothing until the game restarts, and its label does not say so.",
+    "With every row off the shade grid still runs in full on every map."
+   ],
+   "lazy": "A row is saved but changes nothing until the game restarts, and its label does not say so.",
+   "range": {
+    "varies": "Each row alone; every row off; a row switched on a loaded map and on a new map; defaults read against the shipped behaviour; the decoy and smoke-haze rows off as shipped.",
+    "left_out": "The values of tuning rows (zenith, strength, diffuse share, mountain slope and peak, dash range)."
+   },
+   "sees": {
+    "instrument": "Live: for each row, a settings write (jawa/static_call into RM_CreatureBehaviorsSettings) and then the reading that the row's own bar names (a lee length, a crop's growth, a band, a dash, a path, a glare hediff), and Player.log read for errors of this mod. Offline: selftest_direct_sun.py settings-rows-match-the-ruling and check C_settings_defaults.",
+    "start": "The staging map of sc_whole_mountain_camp at its starting save, every row at its default (asserted by a settings read).",
+    "on": "Each row in turn, then every row.",
+    "control": "Before each row is switched, the part it owns reads present; after it, the parts it does not own read unchanged.",
+    "reset": "Write the defaults back and read them. The harness reloads the starting save; the quicktest map is disposable.",
+    "live_only_why": "The rows act on live map components and on live pawns; only the game reads their effect."
+   },
+   "touches": [
+    "mod_settings",
+    "shade_grid",
+    "plant_light",
+    "log"
+   ],
+   "live_only": true,
+   "experience": "In Mod Settings the player can switch off each major part of Direct Sun on its own (the sun's heat, cast shade, tree crowns, mountain shade, shade taking light, the drawn shadows, the overlay, the animals' dash, the colonists' shade paths, sand glare, the mirage), each row says when it acts only on a new map, and with any row or every row off the game plays on with that part gone and nothing broken."
+  },
+  {
+   "id": "whole_camp_under_the_mountain",
+   "says": "With every part of Direct Sun on, a colony founded beside a mountain under a low fixed sun lives several days in which its colonists feel the sun in the open and are spared in every kind of shade, its field and its panels in the mountain's band give less than those in the sun, its animals dash from shade to shade, and the player reads all of it on the ground, in the overlay and in the readouts; after a reload mid-way, and again in a second order of the main actions, every shade lies where it lay and nothing breaks.",
+   "meant": {
+    "intent": "The first version running complete, as the root reads: a sun that is felt, one geometry of shade from every solid thing, a mountain whose shadow the player plans around, shade that takes warmth and light, and all of it readable. Each part can pass alone and the camp can still fail: a band that the crops read and the drawing misses, a band gone after a reload, a dash that never meets the mountain's shade.",
+    "source": "OWNER:1795861938602549019 (the root, read as one camp); the definition of the whole bar (design/specs/2026-11-16-designer-cleanse-and-bar-definition.md section 3).",
+    "figurative": [
+     {
+      "word": "second order of the main actions",
+      "stands_for": "the camp is built in a different order in the second run: the field and the wall first in one run, the panels and the shade tree first in the other, so no part passes only because another was made first",
+      "accept": "In the first run the field is sown before the wall beside it rises; in the second the wall rises first; both runs end with the same lee over the same rows."
+     }
+    ]
+   },
+   "accept": [
+    "One run on the mod's small list: under a low sun beside a massif, the colony sows rice half in the band, builds panels half in the band, raises a wall, plants a shade tree and has a wild herd near; over several days the colonists rest in the band and the tent, the rice in the band ripens later, the panels in the band make less, the herd dashes from the band to the crowns, and the log holds no error of this mod; a save made mid-way is reloaded and every shade cell reads as before; the run is played again in a second order of the main actions with the same end.",
+    "A player who has never seen the mod sees the band on the ground and moves the field out of it.",
+    "On a cold tile the same camp's stonecutters in the band stand colder than those in the sun."
+   ],
+   "reject": [
+    "Each part passes in a scene of its own on a cleared square, and in the camp the band and the crowns disagree with what the colonists feel.",
+    "After the reload the band is gone until a roof changes.",
+    "The run is played with the sun's strength set to almost nothing, so no colonist is ever at risk and nothing was watched at the shipped values."
+   ],
+   "lazy": "The run is played with the sun's strength set to almost nothing, so no colonist is ever at risk and nothing was watched at the shipped values.",
+   "range": {
+    "varies": "One tile with a low sun and one with a mid sun; a hot tile and a cold tile; two orders of the main actions (field and wall first, or panels and tree first); a reload from a save made mid-way; every row on at its shipped value.",
+    "left_out": "A day/night world. A raid (raid tests are paused, and the mod is not about raiders). Play beyond several days, which is play testing."
+   },
+   "sees": {
+    "instrument": "Live: scene sc_whole_mountain_camp reads at intervals the shade grid over the camp, SunOffsetFor of each colonist, Plant.GrowthRate of each row, the power output of each panel, the herd's jobs, the overlay's and the drawn layer's cells, and Player.log; the same reads after the reload are compared cell by cell (what must match: the shade value and the cause of every cell; what may differ: where the pawns stand).",
+    "start": "The mod's small list with all five expansions; a fixed-sun quicktest map on a mountainous tile with a massif (asserted by a roof-grid read); every Direct Sun row at its shipped value (asserted); weather Clear at the start.",
+    "on": "Every Direct Sun row on as shipped (the decoy and the smoke haze off, as shipped after their tickets); the main actions in a second order on the second run, after a reload mid-way on the first.",
+    "control": "The second order of the main actions, and the reload compared cell by cell against the reads before it.",
+    "reset": "The harness reloads the starting save; nothing persistent changes.",
+    "live_only_why": "The whole mod running together on a generated mountain map over several days."
+   },
+   "touches": [
+    "shade_grid",
+    "felt_heat",
+    "plant_light",
+    "ground_drawing",
+    "mountain_roof",
+    "pathing",
+    "sun_elevation",
+    "readouts",
+    "mod_settings",
+    "log"
+   ],
+   "live_only": true,
+   "experience": "With every part of Direct Sun on, a colony founded beside a mountain under a low fixed sun lives several days in which its colonists feel the sun in the open and are spared in every kind of shade, its field and its panels in the mountain's band give less than those in the sun, its animals dash from shade to shade, and the player reads all of it on the ground, in the overlay and in the readouts; after a reload mid-way, and again in a second order of the main actions, every shade lies where it lay and nothing breaks."
+  }
+ ],
+ "checks": [
+  {
+   "id": "C_no_biome_input",
+   "what": "selftest_sun_heat.py's case 'the model takes no biome input (same E, same offset and shade in every biome)' and selftest_direct_sun.py's every-biome-carries-no-sun-field stay green."
+  },
+  {
+   "id": "C_cast_length",
+   "what": "A cast is h / tan E long: none beside a wall at E 85, about 4 h at E 14 (the C# case of the same name)."
+  },
+  {
+   "id": "C_mountain_fake_map",
+   "what": "On a hand-made roof grid the shipped mountain layer gives: a massif's band longer than a ridge's at the same E; each band longer at E 10 than at E 30; an unroofed outcrop's cast equal to a wall's; a massif with its rock mined out under the roof equal to the unmined massif; a cell whose roof is removed no longer counting; no cast cap on the band (a band at E 3 reaches the map edge when the geometry says so)."
+  },
+  {
+   "id": "C_band_rebuild_equal",
+   "what": "The band rebuilt after a save and reload equals the band before it, cell by cell (value and cause)."
+  },
+  {
+   "id": "C_light_share",
+   "what": "The shipped light-share function: the sun's share falls with the cell's shade down to the diffuse floor and never below it; a lamp's glow above the share wins; a tree's own crown is left out; with 'Shade takes light' off the function returns the vanilla light; the glow grid is never written."
+  },
+  {
+   "id": "C_no_condition_lengthens",
+   "what": "No GameConditionDef, weather or biome extension changes the shadow length per height at the shipped defaults: with smokeHazeEffectsEnabled at its default the haze factor reads 1."
+  },
+  {
+   "id": "C_settings_defaults",
+   "what": "Each Direct Sun row's field default equals its Scribe default and the shipped behaviour; decoyShadeEnabled and smokeHazeEffectsEnabled default off once their tickets land; the two new rows default on."
+  },
+  {
+   "id": "C_tick_cost",
+   "what": "The mountain layer is built at map load and on a roof change only (never per tick), and the light share adds one grid read per plant per long tick and per panel output: read by the tick_cost floor line on the small list."
+  }
+ ],
+ "meetings": [
+  {
+   "thing": "felt_heat",
+   "members": [
+    "sun_felt_by_height",
+    "cover_takes_sun",
+    "solid_things_cast_lee",
+    "crowns_shade_ground",
+    "mountain_long_shadow",
+    "animals_dash_shade",
+    "sand_glare",
+    "one_rule_every_map",
+    "whole_camp_under_the_mountain",
+    "R_air_not_cooled"
+   ],
+   "holds_together": "argued",
+   "why": "A colonist's felt sun is one number per cell: the sun's offset at the map's E, scaled by weather and by one minus the cell's shade, which every caster writes by max; glare adds a floor only on sand, and air heat is a separate vanilla condition that shade never touches. So no two bars ask for different felt sun in one cell at one moment, and each bar reads its own caster's part of the same number."
+  },
+  {
+   "thing": "sun_elevation",
+   "members": [
+    "sun_felt_by_height",
+    "sun_stands_still",
+    "cover_takes_sun",
+    "solid_things_cast_lee",
+    "crowns_shade_ground",
+    "mountain_long_shadow",
+    "shade_takes_light",
+    "one_rule_every_map",
+    "whole_camp_under_the_mountain",
+    "R_mountain_layer",
+    "R_light_share",
+    "R_no_condition_lengthens",
+    "R_drawn_reads_grid_sun",
+    "R_day_night_off"
+   ],
+   "holds_together": "argued",
+   "why": "Every map has one fixed E from the planet's geometry, read once (bar sun_stands_still). Every length, share and heat in the other bars is a function of that one E; the drawing reads the grid's E, never the pinned sky's clamp (R_drawn_reads_grid_sun), and no condition changes the length per height (R_no_condition_lengthens). On a turning world all of it is off together."
+  },
+  {
+   "thing": "shade_grid",
+   "members": [
+    "cover_takes_sun",
+    "solid_things_cast_lee",
+    "crowns_shade_ground",
+    "mountain_long_shadow",
+    "mountain_band_drawn",
+    "shade_takes_light",
+    "shade_readable",
+    "animals_dash_shade",
+    "sand_glare",
+    "one_rule_every_map",
+    "switches_off_cleanly",
+    "whole_camp_under_the_mountain",
+    "R_height_by_depth",
+    "R_mountain_layer",
+    "R_casters_not_gear",
+    "R_light_share",
+    "R_mirror_light",
+    "R_no_condition_lengthens"
+   ],
+   "holds_together": "argued",
+   "why": "One grid per map holds the cast shade; each caster writes its own layer (things, crowns, gear, moving casters, the mountain), joined by max, and every consumer (felt heat, overlay, readout, path cost, dash, plant light) reads the joined value. A cell is never shaded for one bar and lit for another; the mountain layer adds cells and takes none away, and a switch removes only its own layer."
+  },
+  {
+   "thing": "cover_gear",
+   "members": [
+    "cover_takes_sun",
+    "R_casters_not_gear"
+   ],
+   "holds_together": "argued",
+   "why": "Cover is the roof, the tent and the parasol; the masts and skeletons are casters, not gear (R_casters_not_gear), so the cover bar and the caster rule never claim the same thing."
+  },
+  {
+   "thing": "casters",
+   "members": [
+    "solid_things_cast_lee",
+    "R_outcrop_is_rock",
+    "R_casters_not_gear"
+   ],
+   "holds_together": "argued",
+   "why": "A wall, a rock with no mountain roof, a mast, an awning, a skeleton and a creature all cast by height x cot E; R_outcrop_is_rock gives an unroofed outcrop a wall's height, and R_casters_not_gear keeps the masts out of the gear layer, so each solid thing is cast once by one rule."
+  },
+  {
+   "thing": "tree_crowns",
+   "members": [
+    "crowns_shade_ground",
+    "R_tree_never_shades_itself"
+   ],
+   "holds_together": "argued",
+   "why": "The crown disc writes canopy shade into the grid; R_tree_never_shades_itself removes only the tree's own disc from the light its own growth reads, so its shade on other plants and pawns is unchanged."
+  },
+  {
+   "thing": "mountain_roof",
+   "members": [
+    "mountain_long_shadow",
+    "mountain_band_drawn",
+    "whole_camp_under_the_mountain",
+    "R_height_by_depth",
+    "R_mined_mountain_stands",
+    "R_outcrop_is_rock",
+    "R_mountain_layer",
+    "R_drawn_band_one_layer"
+   ],
+   "holds_together": "argued",
+   "why": "The band is derived from the roof grid alone (R_height_by_depth, R_mountain_layer); mining leaves the roof and so the band (R_mined_mountain_stands); an unroofed outcrop is a wall (R_outcrop_is_rock); the drawing reads the same band cells (R_drawn_band_one_layer). So the felt band, the drawn band and the whole camp's band are one set of cells, rebuilt together on a roof change and at load."
+  },
+  {
+   "thing": "ground_drawing",
+   "members": [
+    "mountain_band_drawn",
+    "shade_readable",
+    "whole_camp_under_the_mountain",
+    "R_drawn_band_one_layer",
+    "R_drawn_reads_grid_sun"
+   ],
+   "holds_together": "argued",
+   "why": "The drawn band and the greatbole's drawn crown are one layer built from the grid's cells, and the overlay reads the same grid; the drawing reads the grid's E. So the drawing, the overlay and the felt shade cannot disagree except within the drawing's soft edge, which the bar allows."
+  },
+  {
+   "thing": "plant_light",
+   "members": [
+    "shade_takes_light",
+    "shade_readable",
+    "switches_off_cleanly",
+    "whole_camp_under_the_mountain",
+    "R_light_share",
+    "R_glow_untouched",
+    "R_tree_never_shades_itself",
+    "R_mirror_light"
+   ],
+   "holds_together": "argued",
+   "why": "Plant light and panel output read one share per cell (R_light_share) after mirror light (R_mirror_light); the glow grid is never written (R_glow_untouched), so colonists' sight and work are untouched; the readout names the same share's cause; the row 'Shade takes light' turns the share off as one piece. No bar asks a plant to read darkness from shade."
+  },
+  {
+   "thing": "readouts",
+   "members": [
+    "shade_readable",
+    "whole_camp_under_the_mountain"
+   ],
+   "holds_together": "argued",
+   "why": "The readouts read the grid and the share that the other bars set; they decide nothing, so they cannot contradict a bar, only fail to show it."
+  },
+  {
+   "thing": "pathing",
+   "members": [
+    "animals_dash_shade",
+    "whole_camp_under_the_mountain"
+   ],
+   "holds_together": "argued",
+   "why": "(removed)"
+  },
+  {
+   "thing": "air_heat",
+   "members": [
+    "one_rule_every_map",
+    "R_air_not_cooled"
+   ],
+   "holds_together": "argued",
+   "why": "Air heat raises the air through a vanilla condition; shade lowers only the sun's offset on the pawn (R_air_not_cooled). The two add in the felt temperature and neither reads the other."
+  },
+  {
+   "thing": "mod_settings",
+   "members": [
+    "shade_takes_light",
+    "switches_off_cleanly",
+    "whole_camp_under_the_mountain",
+    "R_new_rows"
+   ],
+   "holds_together": "argued",
+   "why": "Each row owns one layer or one consumer; the new rows (R_new_rows) are a mountain layer and a plant-light consumer that no older row touches. The whole bar runs every row on; the switches bar runs each off; neither asks for a row in two states at once."
+  },
+  {
+   "thing": "log",
+   "members": [
+    "switches_off_cleanly",
+    "whole_camp_under_the_mountain"
+   ],
+   "holds_together": "argued",
+   "why": "Both bars read Player.log for errors of this mod in their own runs; a clean log is the same claim in each."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R_height_by_depth",
+   "rule": "A cell under a natural overhead mountain roof (thin or thick) belongs to the mountain mass. Its height grows with its distance in cells from the nearest cell that is not under mountain roof, from a wall's height at the edge up to a peak; the slope and the peak are tuning rows in Mod Settings. So a massif's inner cells stand taller than a ridge's, and their cast reaches over the edge farther: the bulk he asked for. The saved roof grid is the only input; its thin and thick bands are a cross-check on the depth, not a second input.",
+   "touches": [
+    "mountain_roof",
+    "shade_grid"
+   ]
+  },
+  {
+   "id": "R_mined_mountain_stands",
+   "rule": "Mining the rock out from under a mountain roof does not lower the mountain: the roof stays, so the mass stays. A cell whose mountain roof is gone stops counting from that change.",
+   "touches": [
+    "mountain_roof"
+   ]
+  },
+  {
+   "id": "R_outcrop_is_rock",
+   "rule": "Natural rock with no mountain roof over it is rock, with a wall's height. Vanilla clears every natural roof patch under 20 cells, so a small outcrop carries none (d_mountain_bulk).",
+   "touches": [
+    "mountain_roof",
+    "casters"
+   ]
+  },
+  {
+   "id": "R_mountain_layer",
+   "rule": "The mountain's band is its own layer of the shade grid, built at map load and when the roof grid changes, never per tick, and joined with the other cast shade by max. It is derived from the saved roof grid and saves nothing of its own. It is cast by a sweep along the sun's direction whose cost does not grow with the band's length, so it carries no cast cap: the band ends where the geometry ends it or at the map edge. The grid's per-thing cap of 16 cells guards the cost of casting each thing cell by cell, and stays for things.",
+   "touches": [
+    "mountain_roof",
+    "shade_grid",
+    "sun_elevation"
+   ]
+  },
+  {
+   "id": "R_casters_not_gear",
+   "rule": "The shade mast, the lure awning and the giant skeletons are casters: each throws a lee by the geometry of a wall. Shade gear stays the parasol and the shade tent (his words of 2026-10-19). Settles contradiction c_lee_mode_vs_parasols_only.",
+   "touches": [
+    "casters",
+    "shade_grid",
+    "cover_gear"
+   ]
+  },
+  {
+   "id": "R_light_share",
+   "rule": "Shade lowers only the sun's share of light that sun-fed things read. A plant's growth light is the larger of the lamp glow and the sky light whose sun share is lowered by the cell's cast shade down to a diffuse floor (a tuning row); each plant's own light needs decide what that light gives it. A panel's output is scaled by the sun share of its cells. One grid read per plant per long tick and per panel output; no second sun model.",
+   "touches": [
+    "plant_light",
+    "shade_grid",
+    "sun_elevation"
+   ]
+  },
+  {
+   "id": "R_glow_untouched",
+   "rule": "Shade never lowers the glow grid that pawns see and work by; a lee's or a parasol's shade is not darkness (GUIDING_PRINCIPLES.md entry 2: a visible effect with no meaning is removed).",
+   "touches": [
+    "plant_light"
+   ]
+  },
+  {
+   "id": "R_tree_never_shades_itself",
+   "rule": "A tree's own crown is left out of the shade that its own growth reads.",
+   "touches": [
+    "plant_light",
+    "tree_crowns"
+   ]
+  },
+  {
+   "id": "R_mirror_light",
+   "rule": "Light that a Solar Mirror throws onto a shaded cell counts as sun there for plants and panels: the share reads the shade after the light layer (RM_SunHeatMath.ShadeWithLight).",
+   "touches": [
+    "plant_light",
+    "shade_grid"
+   ]
+  },
+  {
+   "id": "R_air_not_cooled",
+   "rule": "Shade never cools the air. Hot air is a vanilla temperature condition of the biome that has it (RM_AirHeatExtension), with its own on/off and degrees in that biome mod.",
+   "touches": [
+    "air_heat",
+    "felt_heat"
+   ]
+  },
+  {
+   "id": "R_no_condition_lengthens",
+   "rule": "No game condition, weather or biome changes the length of a shadow; weather dims only the sun's heat and light. The Long Shade smoke haze's lengthening ships off (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY) and is recommended for retirement.",
+   "touches": [
+    "shade_grid",
+    "sun_elevation"
+   ]
+  },
+  {
+   "id": "R_drawn_band_one_layer",
+   "rule": "The mountain's band is drawn by the same rendered-shadow layer as the greatbole's crown shadow, from the grid's band cells, max-joined, under the row 'Drawn shadows on the ground'. His trial of that drawing for trees stays open and this rule decides nothing for trees.",
+   "touches": [
+    "ground_drawing",
+    "mountain_roof"
+   ]
+  },
+  {
+   "id": "R_drawn_reads_grid_sun",
+   "rule": "The drawn band reads the shade grid's sun height, never a pinned sky's clamped height, so the drawn band and the felt band agree on a tile above the clamp.",
+   "touches": [
+    "ground_drawing",
+    "sun_elevation"
+   ]
+  },
+  {
+   "id": "R_day_night_off",
+   "rule": "On a world with a day/night cycle Direct Sun is off and vanilla rules (his words of 2026-10-19).",
+   "touches": [
+    "sun_elevation"
+   ]
+  },
+  {
+   "id": "R_new_rows",
+   "rule": "Two new plain on/off rows, default on, with no biome in them: 'Mountains cast long shadows' and 'Shade takes light from plants and solar panels'. The diffuse share and the mountain slope and peak are tuning rows. The mountain row acts on a loaded map at its next rebuild, and its label says so.",
+   "touches": [
+    "mod_settings"
+   ]
+  }
+ ],
+ "whole": "whole_camp_under_the_mountain"
+}

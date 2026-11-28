@@ -1,0 +1,60 @@
+{
+ "scenarios": [
+  {
+   "id": "c01",
+   "text": "Under a low sun on a tile near the terminator, a massif's long shadow is drawn on the ground as a soft dark band that fades at its edge. A colonist sent to rest stands two cells inside the drawn edge, and the sun-load bar still reads full sun there. Three cells further in, the bar drops to nothing. With the shade overlay open, its mountain shade starts where the bar drops, not at the drawn edge.",
+   "expect": "reject: the band must lie 'where colonists feel the band and nowhere else'; its intent allows agreement only 'to within the drawing's soft edge' (about a cell), and 'a colonist just inside the drawn edge is spared'. Here the drawing runs three cells past the felt band.",
+   "expect_source": "leaf:mountain_band_drawn",
+   "by": "challenger"
+  },
+  {
+   "id": "c02",
+   "text": "A rice row grows beside a tall wall, wholly in the wall's lee. The player puts up a sun lamp over the row. The rice under the lamp grows faster than it did in the lee, but it is still plainly slower than an identical lamp-lit rice row out in the open sun a few cells away. The plant's text says the sun lamp feeds it, and it also says 'shaded: wall'.",
+   "expect": "reject: the bar says 'a lamp's light still feeds a shaded crop in full', and its accept case is 'A sun lamp over a shaded rice row brings the row back to full growth'. Here the shade still cuts part of the lamp's light.",
+   "expect_source": "leaf:shade_takes_light",
+   "by": "challenger"
+  },
+  {
+   "id": "c03",
+   "text": "On a map near the terminator, the sun stands a few degrees above the horizon. A colonist with a parasol and one without walk side by side across open sand. Their sun-load bars read the same. The parasol's text says that it gives shade, and on a map under a high sun the same parasol cuts the sun-load to a sliver.",
+   "expect": "reject: a colonist 'carrying a parasol is out of the sun under a high sun and under a low sun alike'; 'out of the sun' means a tent and a parasol 'take most of it'. Here the parasol does nothing under a low sun.",
+   "expect_source": "leaf:cover_takes_sun",
+   "by": "challenger"
+  },
+  {
+   "id": "c04",
+   "text": "On an open plain stands a small rock outcrop of about a dozen cells. Its patch is too small to carry a natural mountain roof, so none of its cells has an overhead mountain roof. Under a low sun it throws a dark band about twenty cells long across the plain, as long as the band of the roofed massif at the map's edge. A brick wall of the same height beside it throws a lee of three cells.",
+   "expect": "reject: 'a small rock outcrop with no mountain roof throws only a wall's short lee'; 'mountain' means 'the cells under a natural overhead mountain roof ... an outcrop too small to carry such a roof is rock'.",
+   "expect_source": "leaf:mountain_long_shadow",
+   "by": "challenger"
+  },
+  {
+   "id": "c05",
+   "text": "Fog comes in over a hot map with a mid sun. A colonist in the open feels less sun, which is as expected. But the lee of the colony's long wall also shrinks from four cells to two while the fog lasts, so two colonists who were resting at the lee's far end are now in the open. When the fog lifts, the lee grows back to four cells.",
+   "expect": "reject: 'no weather, smoke or biome makes a shadow longer or shorter'. Fog may dim the felt sun ('cloud dims it'), but it must not change the length of a lee: 'the same sun height and the same casters give the same shade'.",
+   "expect_source": "leaf:one_rule_every_map",
+   "by": "challenger"
+  },
+  {
+   "id": "c06",
+   "text": "On a loaded colony map, the player switches off 'Mountains cast long shadows' in Mod Settings. The row's label says nothing about new maps. The drawn band and the overlay's mountain shade vanish at once, and colonists where the band was now feel the full sun. But the rice and the solar panels that stood in the old band still grow slower and make less power, and their text still says 'mountain shade', until the player starts a new map.",
+   "expect": "reject: 'with any row or every row off the game plays on with that part gone and nothing broken', and 'each row says when it acts only on a new map'. Here the part is only half gone, and the label gives no warning.",
+   "expect_source": "leaf:switches_off_cleanly",
+   "by": "challenger"
+  },
+  {
+   "id": "c07",
+   "text": "Under a high sun on a hot map, an undrafted colonist hauls stone from a quarry to a stockpile in a straight line across open ground. A long wall runs one cell to the side of that line for the whole length of the trip, and its lee covers the next column of cells. On every trip the colonist walks the sunlit line next to the lee and arrives with a high sun-load. A drafted colonist ordered along the same route also walks straight.",
+   "expect": "reject: 'an undrafted colonist crossing a hot sunlit map takes a path through shade when shade lies near the straight way'. A lee one cell away is near; the bar's accept case is 'goes along a wall's lee beside the path'. The drafted colonist is correct.",
+   "expect_source": "leaf:colonists_keep_to_shade",
+   "by": "challenger"
+  },
+  {
+   "id": "c08",
+   "text": "A colony is on a cold tile under a low fixed sun, beside a massif. The stonecutters who work in the massif's band are colder than the haulers in the open sun a few cells away. Their temperature readouts show a sun part for the haulers and none for the stonecutters. The player files this as a bug: 'the shade is making my cold camp colder'.",
+   "expect": "accept: the colonist feels the sun 'as welcome warmth on a cold map', and the bar rejects the reading that 'on a cold map the sun gives no warmth, so the shade of a mountain costs a cold camp nothing'. The shade takes the sun's warmth, which is what the design wants, not a bug.",
+   "expect_source": "leaf:sun_felt_by_height",
+   "by": "challenger"
+  }
+ ]
+}
