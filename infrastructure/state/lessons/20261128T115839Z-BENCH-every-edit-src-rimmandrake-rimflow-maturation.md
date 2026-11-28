@@ -1,0 +1,3 @@
+Every edit of src/RimMandrake/rimflow/maturation.py moves the brief hash of the maturation_advance refusal family, so ./publish refuses the commit (selftest_calibration_rows_current red) until you run python3 src/RimMandrake/rimflow/refusal_contract.py calibrate and land infrastructure/state/judge_calibration.json with the change. Batch your maturation.py edits into one publish: each publish of that file costs a calibration and a 5-10 minute check run. calibrate also resets any other family whose brief changed on main; commit what it writes, never hand-edit the registry.
+item: RIMMANDRAKE_READ_FIX_A26D57522A_WITH_FRESH_EYES
+home: skills/clone-landing-commits/SKILL.md
