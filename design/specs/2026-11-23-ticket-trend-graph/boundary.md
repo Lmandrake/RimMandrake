@@ -32,7 +32,9 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
 - **hours-of-five-days.** 120 whole clock hours and the hour in progress, each with its own reading.
 - **stocks-and-flows-by-replay.** Waiting is read at the end of each hour; opened and closed count the tickets that
   became open (filed, spawned or reopened) or stopped being open (done, dropped, superseded) in that hour. With nothing
-  stale or parked, waiting moves by exactly opened minus closed. An event after now is not counted.
+  stale or parked, waiting of both classes plus being worked moves by exactly opened minus closed of both classes; with
+  nothing worked either, each class's waiting does (a worked ticket does not wait: `worked-is-run-or-lease`). An event
+  after now is not counted.
 - **left-out-tickets-are-named-and-counted.** A ticket is left out when it is on a mod he holds, on an old mod, for a
   later version, parked (a wait not come, or a block whose blocker is still open or that names none), or stale (not
   filed, taken up, run or given a check, wait or block in `STALE_DAYS`). The first that is true is its group. A note,

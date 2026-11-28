@@ -91,6 +91,12 @@ def t_stocks_and_flows_by_replay():
     for c in T.CLASSES:
         for k in range(1, 121):
             assert d["waiting"][c][k] - d["waiting"][c][k - 1] == d["opened"][c][k] - d["closed"][c][k], (c, k)
+    # with a ticket being worked, waiting of both classes plus worked moves by opened minus closed of both classes
+    w = run(BASE, runs=[("RIMMANDRAKE_FIX_PAGE_TYPO_ONE", NOW - 3.2 * H, NOW - 1.2 * H)])
+    assert max(w["worked"]) == 1, w["worked"][-6:]
+    for k in range(1, 121):
+        stock = [sum(w["waiting"][c][j] for c in T.CLASSES) + w["worked"][j] for j in (k - 1, k)]
+        assert stock[1] - stock[0] == sum(w["opened"][c][k] - w["closed"][c][k] for c in T.CLASSES), (k, stock)
     # an event after now is not counted
     assert run(BASE + [filed("RIMMANDRAKE_LATER_THAN_NOW_ONE", -2)])["waiting"]["nonmod"][-1] == 1
     # a spawned ticket is opened, and a drop closes
