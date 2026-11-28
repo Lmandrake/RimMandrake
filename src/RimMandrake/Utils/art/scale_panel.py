@@ -14,6 +14,8 @@ a value not measured says FALLBACK.
   animals  cells = max(adult lifeStage bodyGraphicData.drawSize)           (PawnRenderNode_AnimalPart)
   things   buildings and items: graphicData.drawSize (engine default 1×1), centred on the def's `size` footprint
            (south rotation, as placed) and moved by graphicData.drawOffset; the footprint is outlined in the scene.
+  styles   a ThingStyleDef: its own graphicData (the thing's when it has none) on the footprint of the ThingDef it
+           styles (StyleCategoryDef link, else the name <thing>_<look>); page design/specs/2026-11-28-scale-panel-style-defs.
   none     a def the game draws only in the UI (no graphicData, or a non-ThingDef such as a ResearchProjectDef):
            MEASURED "no world size" — the resolver, never a sheet author, is what exempts a row from a panel.
   plants   quad  = graphicData.drawSize.x × plant.visualSizeRange.max, a SQUARE   (Plant.Print,
@@ -327,6 +329,10 @@ class Resolver:
             if td:
                 break
         else:
+            for n in names:      # a ThingStyleDef: its own graphic, drawn on the footprint of the ThingDef it styles
+                sd = self._def(n, "ThingStyleDef")
+                if sd is not None:
+                    return self._style(n, sd)
             other = self._ui_only(names)
             if other:
                 return other
@@ -433,8 +439,66 @@ class Resolver:
                             "source": f"live def dump {self.captured[:10]} · {n} is a {t}, drawn only in the UI — no world size"}
         return None
 
-    def _thing(self, n, td, gd, tmod, dump_src) -> dict:
-        """A building or item: graphicData.drawSize centred on the `size` footprint (south rotation), + drawOffset."""
+    @lru_cache(maxsize=None)
+    def _style_links(self) -> dict:
+        """{ThingStyleDef: (ThingDef, StyleCategoryDef)} from every StyleCategoryDef.thingDefStyles: the engine's own link."""
+        out = {}
+        for cat, js in self.db.execute("select def_name, json from defs where def_type='StyleCategoryDef'"):
+            for e in json.loads(js)["fields"].get("thingDefStyles") or []:
+                if isinstance(e, dict) and e.get("styleDef") and e.get("thingDef"):
+                    out.setdefault(e["styleDef"], (e["thingDef"], cat))
+        return out
+
+    def _style_owner(self, style: str):
+        """(ThingDef name, its fields, how it was found) of the thing STYLE styles, or (None, None, None).
+        A StyleCategoryDef link first. A style that no def links (a mod pairs them in C#, as FlowWorks does with
+        PipeStyles.StyleDefName = <thing>_<look>) is matched by name: the longest `_`-prefix of STYLE that is a ThingDef."""
+        link = self._style_links().get(style)
+        if link:
+            td = self._def(link[0], "ThingDef")
+            if td is not None:
+                return link[0], td, f"StyleCategoryDef {link[1]} thingDefStyles"
+        parts = style.split("_")
+        for i in range(len(parts) - 1, 0, -1):
+            cand = "_".join(parts[:i])
+            td = self._def(cand, "ThingDef")
+            if td is not None:
+                return cand, td, f"by name: {cand} + _{'_'.join(parts[i:])}, no def links them"
+        return None, None, None
+
+    def _style(self, style: str, sd: dict) -> dict:
+        """A ThingStyleDef row: the engine draws a styled thing with the style's graphicData (the thing's own when the
+        style has none), on the thing's `size` footprint. A style whose thing is not found keeps its own drawSize on a
+        1-cell FALLBACK footprint."""
+        dump_src = f"live def dump {self.captured[:16].replace('T', ' ')}Z"
+        owner, td, how = self._style_owner(style)
+        sgd = sd.get("graphicData") or {}
+        if td is None:
+            if not sgd.get("texPath"):
+                return {"status": "fallback", "cells": 1.0, "kind": "thing", "def": style,
+                        "source": f"FALLBACK 1 cell — ThingStyleDef {style} has no graphic and styles no ThingDef found"}
+            ds = _vec(sgd.get("drawSize"))
+            ds = [1.0, 1.0] if ds[0] is None else ds
+            off = sgd.get("drawOffset") or {}
+            return {"status": "fallback", "kind": "thing", "category": "Building", "def": style, "drawSize": ds,
+                    "footprint": [1, 1], "offset": [float(off.get("x") or 0), float(off.get("z") or 0)]
+                    if isinstance(off, dict) else [0.0, 0.0],
+                    "graphicClass": (sgd.get("graphicClass") or "").rsplit(".", 1)[-1], "color": [1, 1, 1],
+                    "quad": ds[0], "cells": 1.0, "mesh": 1,
+                    "source": f"{dump_src} · ThingStyleDef {style} drawSize {_fmt(ds[0])}×{_fmt(ds[1])} · "
+                              "FALLBACK footprint 1×1 — no ThingDef found that this style styles"}
+        tmod = (td.get("modContentPack") or {}).get("packageId", "")
+        if not sgd.get("texPath"):
+            r = self._thing(owner, td, td.get("graphicData") or {}, tmod, dump_src)
+            r["source"] = f"ThingStyleDef {style} has no graphic, so the thing's own is drawn ({how}) · " + r["source"]
+        else:
+            r = self._thing(owner, td, sgd, tmod, dump_src, style=(style, sd, how))
+        r["def"], r["thingDef"] = style, owner
+        return r
+
+    def _thing(self, n, td, gd, tmod, dump_src, style=None) -> dict:
+        """A building or item: graphicData.drawSize centred on the `size` footprint (south rotation), + drawOffset.
+        STYLE (name, fields, how found): GD is that ThingStyleDef's graphicData, cross-checked against the style's XML."""
         ds = _vec(gd.get("drawSize"))
         default = ds[0] is None
         if default:
@@ -447,18 +511,21 @@ class Resolver:
         def gds(el):
             d = el.find("graphicData/drawSize")
             return _vec(d.text.strip()) if d is not None and d.text else None
-        xds, hds = self._xml_value(tmod, td.get("fileName", ""), n, "ThingDef", gds)
-        pat = self._patches_for(n)
+        xname, xfields, xtype = (style[0], style[1], "ThingStyleDef") if style else (n, td, "ThingDef")
+        cat = td.get("category") or "Thing"
+        label = f"ThingStyleDef {style[0]} on ThingDef {n} ({style[2]}; {cat})" if style else f"ThingDef {n} ({cat})"
+        xmod, xfile = (xfields.get("modContentPack") or {}).get("packageId", ""), xfields.get("fileName", "")
+        xds, hds = self._xml_value(xmod, xfile, xname, xtype, gds)
+        pat = self._patches_for(xname)
         check = self._agree(ds, xds, hds, pat, "drawSize", engine_default=[1.0, 1.0])
         col = gd.get("color") or {}
-        cat = td.get("category") or "Thing"
         return {"status": "measured", "kind": "thing", "category": cat, "def": n, "drawSize": ds, "footprint": fp,
                 "offset": offset, "graphicClass": (gd.get("graphicClass") or "").rsplit(".", 1)[-1],
                 "color": [col.get("r", 1), col.get("g", 1), col.get("b", 1)],
                 "quad": ds[0], "cells": float(max(fp)), "mesh": 1,
-                "source": f"{dump_src} · ThingDef {n} ({cat}) · footprint {fp[0]}×{fp[1]} · "
+                "source": f"{dump_src} · {label} · footprint {fp[0]}×{fp[1]} · "
                           + ("drawSize absent → engine default 1×1 · " if default else "") + check,
-                "xml": {"drawSize": [xds, hds], "patches": pat, "mod": tmod, "file": td.get("fileName")}}
+                "xml": {"drawSize": [xds, hds], "patches": pat, "mod": xmod, "file": xfile}}
 
     @staticmethod
     def _agree(dump, xv, xhow, patches, label="drawSize", engine_default="_none"):
