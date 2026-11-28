@@ -318,7 +318,7 @@ def test_dispatch_tick():
                                                                                     for x in SIX})
     check("allowed to finish" in str(m["Contagion"].get("status")),
           "a held mod's live run is named as allowed to finish: %s" % m["Contagion"].get("status"))
-    check(all(m[x]["decision"] == "would_launch" for x in UNTOUCHED), "the unheld six still launch (dry run): %r"
+    check(all(m[x]["decision"] == "would_launch" for x in UNTOUCHED), "the unheld mods still launch (dry run): %r"
           % {x: m[x]["decision"] for x in UNTOUCHED})
     check(not any(x in str(rd.get("idle_owed_mods")) + str(rd.get("needs_conductor")) + str(rd.get("stalled"))
                   + str(rd.get("paused")) for x in SIX), "no held mod in the idle, Needs Conductor, stalled or paused "
