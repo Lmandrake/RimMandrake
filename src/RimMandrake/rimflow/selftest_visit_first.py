@@ -212,8 +212,13 @@ def t_a_waiting_ticket_says_why():
     check("5 its words say why", "waits for the walk of FakeMod 0.1.0" in by["T_WAITS"]["why"]
           and "decides no bar" in by["T_WAITS"]["why"], by["T_WAITS"]["why"])
     check("5 a ticket with no wait keeps mod_work", by["T_PLAIN"]["decision"] == "mod_work", by["T_PLAIN"])
-    check("5 the page shows the state in a group of its own, not as could-not-look",
-          MNM.GROUP_OF.get("walk_wait") == "walk", MNM.GROUP_OF.get("walk_wait"))
+    # the page's one rule (page_class) reads such a ticket as its mod's, so the non-mod block never counts it; a
+    # walk_wait row on a ticket of the block is older than its state now and is placed by its stage, never could-not-look
+    check("5 the page reads the waiting ticket as its mod's work, not as could-not-look",
+          MNM.page_class("T_WAITS", facts["items"]["T_WAITS"], [], set(), (), lambda it: it["mod_work"]) == ("mod", MOD)
+          and "walk_wait" in MNM.OLD_MOD_ROWS
+          and MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}) == "waiting",
+          MNM.group_of({"decision": "walk_wait", "why": why}, {"stage": "waiting", "why": "x"}))
     check("5 the lane's verdict reader counts it as not run", "walk_wait" in LP._NOT_RUN)
     check("5 the row names its mod", LD._mod_fields(facts["items"]["T_WAITS"], by["T_WAITS"]).get("mod") == MOD)
     check("5 a waiting ticket with no outcome check still gets its row",

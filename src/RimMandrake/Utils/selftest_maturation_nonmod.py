@@ -651,8 +651,12 @@ def group_stores(ready=True):
                        ("RIMMANDRAKE_RT_COND", "A ticket routed to the Conductor"),
                        ("RIMMANDRAKE_MW_TICKET", "A ticket whose files are in a mod folder"),
                        ("RIMMANDRAKE_READY_LOAD", "A ready ticket over the load line"),
-                       ("RIMMANDRAKE_READY_STEVE", "A ready ticket SteveDesktop could take")):
+                       ("RIMMANDRAKE_READY_STEVE", "A ready ticket SteveDesktop could take"),
+                       ("RIMMANDRAKE_MW_OLD_ROW", "A ticket the tick read as a mod's before it was re-homed")):
         s["items"][iid] = item(iid, title, days=1.0, effect="cmd:false")
+    # one mod's work by mod_work (its home), though its id and title name no mod: not in the block
+    s["items"]["RIMMANDRAKE_MW_TICKET"]["home"] = {"home": "mod:FlowWorks", "group": "mods", "flag": "mod"}
+    s["items"]["RIMMANDRAKE_MW_OLD_ROW"]["home"] = {"home": "pipeline:maturation_now", "group": "pipeline", "flag": "x"}
     rows = dict(s["lane"]["items"])
     rows["RIMMANDRAKE_LANE_READY"] = {k: v for k, v in rows["RIMMANDRAKE_LANE_READY"].items() if k != "host_no"}
     rows.update({
@@ -660,6 +664,7 @@ def group_stores(ready=True):
         "RIMMANDRAKE_RT_OWNER": {"decision": "routed", "why": "a part is routed to owner: sit for a test; resumes on: x"},
         "RIMMANDRAKE_RT_COND": {"decision": "routed", "why": "a part is routed to conductor: rule it; resumes on: x"},
         "RIMMANDRAKE_MW_TICKET": {"decision": "mod_work", "why": "waits for the Maturation Pipeline run of FlowWorks"},
+        "RIMMANDRAKE_MW_OLD_ROW": {"decision": "mod_work", "why": "waits for the Maturation Pipeline run of FlowWorks"},
         "RIMMANDRAKE_READY_LOAD": {"decision": "machine_load", "why": "load average 31.7 on 14 cores; no host has room",
                                    "host_no": {"SteveDesktop": "SteveDesktop takes no mod work (FlowWorks): his order"}},
         "RIMMANDRAKE_READY_STEVE": {"decision": "slots_full", "why": "2 live", "host_no": {"SteveDesktop": None}},
@@ -691,12 +696,17 @@ def t_open_tickets_in_groups_by_why_not_started():
         by["ready"]["count"], by["ready"]["ids"])
     assert set(by["ready"]["ids"]) == {"RIMMANDRAKE_LANE_READY", "RIMMANDRAKE_READY_LOAD", "RIMMANDRAKE_READY_STEVE"}
     for k, iid in (("game_pause", "RIMMANDRAKE_GP_HELD"), ("owner", "RIMMANDRAKE_RT_OWNER"),
-                   ("conductor", "RIMMANDRAKE_RT_COND"), ("mod", "RIMMANDRAKE_MW_TICKET"),
+                   ("conductor", "RIMMANDRAKE_RT_COND"),
                    ("running", "RIMMANDRAKE_LIVE_NO_MOD"), ("running", "RIMMANDRAKE_BUILD_LIVE_THING"),
                    ("closing", "RIMMANDRAKE_LANE_HOLDS"),
                    ("trouble", "RIMMANDRAKE_LANE_STOPPED"), ("shape", "RIMMANDRAKE_FIX_PAGE_TYPO_NEVER_LAUNCHED"),
                    ("waiting", "RIMMANDRAKE_WAIT_DATE_FUTURE")):
         assert iid in by[k]["ids"], "%s is not in the group %s: %s" % (iid, k, {g_["key"]: g_["ids"] for g_ in wg["groups"]})
+    # one mod's work is not in the block (mod-or-not-by-one-rule), and no group calls a ticket of the block a mod's
+    assert "RIMMANDRAKE_MW_TICKET" not in seen, "the block counts a mod's ticket (home mod:FlowWorks) as not mod work"
+    assert "mod" not in by and "walk" not in by and not any("its mod's" in g_["label"] for g_ in wg["groups"]), \
+        [g_["label"] for g_ in wg["groups"]]
+    assert "RIMMANDRAKE_MW_OLD_ROW" in seen, "a ticket the tick read as a mod's before its re-homing left the block"
     assert "2026-11-27" in by["game_pause"]["reason"] and "his order: the owner's" not in by["game_pause"]["reason"], \
         by["game_pause"]
     assert all(g_["reason"] and g_["label"] for g_ in wg["groups"]), "a group without its reason in words"

@@ -1,6 +1,6 @@
 # BOUNDARY: the graph of tickets by hour on MATURATION_NOW, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it) and its calls in `src/RimMandrake/Utils/maturation_now.py`
+Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it), `maturation_nonmod.page_class` and `trend_groups`, and its calls in `src/RimMandrake/Utils/maturation_now.py`
 (`trend`, `build`, `phone_trend`). Tests: `src/RimMandrake/Utils/selftest_maturation_trend.py` (each promise below has a
 test of its name). Item: `RIMMANDRAKE_REDRAW_NONMOD_PAGE_HALF_SLEEK_SUMMARY_NOT_LOG_BARF`. The owner, 2026-11-23: *"of
 the tickets NOT held (due to staleness, old mods, etc), not many are waiting, being worked, and have been completed as a
@@ -20,6 +20,10 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   five days shows no step.
 - **an-old-mod-named-in-other-words.** An old mod is known by its whole folder name in a ticket's id or title. A ticket
   that names it in other words counts as non-mod work.
+- **a-class-that-changed-in-the-window.** A ticket's class is read once, from its state now, and used for all five days.
+  A ticket re-homed into a mod this week shows as mod work in every hour before the re-homing too.
+- **a-closed-ticket's-prose.** The prose of a closed ticket lies in `items/closed/`, which `mod_work` does not read. A
+  closed ticket is placed in a mod by its home, title and check only.
 - **an-event-written-late.** An event carries the time of its writer's clock. A clone that lands its events late moves
   an earlier hour on the next build.
 
@@ -34,8 +38,25 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   filed, taken up, run or given a check, wait or block in `STALE_DAYS`). The first that is true is its group. A note,
   a re-homing or a program's re-check does not make a ticket fresh. The page prints each group with its count, and how
   many opened and closed events fell on left-out tickets and are not drawn. A ticket filed and parked at once is opened.
-- **mod-by-the-page-rule-and-unclassed-counted.** Mod or non-mod is `maturation_nonmod.classify`, the page's one rule.
-  A ticket it cannot class is in no line, and is counted.
+- **mod-by-the-page-rule-and-unclassed-counted.** Mod or non-mod is `maturation_nonmod.page_class`, the page's one
+  rule, which the non-mod block also calls: `classify` (the id or title names a mod on the page, or a mod stage's run
+  recorded its mod), then `mod_work` (its home is `mod:<folder>`, or every repo path it names is inside one mod's
+  folder). Each ticket gets one class, from its state now. A ticket that `mod_work` places in a mod that is not on the
+  page is left out as on an old mod. A ticket it cannot class is in no line, and is counted.
+- **one-ticket-one-class-in-graph-and-block.** A ticket that the non-mod block counts is a non-mod ticket in the graph,
+  and a ticket that the block leaves out as one mod's work is a mod ticket in the graph. The owner, 2026-11-28: "Sorry,
+  but I still see "mod 44, non-mod 44" on the Tickets by hour graph. That means there are 44 non-mod tickets waiting.
+  That seems different than your assessment that they're waiting mod work." Item
+  RIMMANDRAKE_SPLIT_GRAPH_WAITING_COUNT_STILL_READS_FORTY_FOUR. Tested by `t_one_ticket_one_class_in_graph_and_block`.
+- **waiting-non-mod-count-shows-its-split.** Under the headline, the graph's count of waiting non-mod tickets is split
+  by the block's groups (`maturation_nonmod.work_groups`), in the block's order, each group with its count and its
+  label: how many are ready to start now and why each of the others has not started. The counts of the split sum to
+  the count. A waiting ticket in no group of the block is counted under its own words. With no groups read, the split
+  reads UNMEASURED. Tested by `t_waiting_non_mod_count_shows_its_split`.
+- **graph-says-what-it-leaves-out-of-the-block.** Beside the split, one sentence: the block counts N open non-mod
+  tickets, the line holds W of them, and the graph leaves out the rest, with the count of each reason (being worked,
+  and each left-out group). A ticket that one counts and the other does not see is counted as a disagreement. Tested by
+  `t_graph_says_what_it_leaves_out_of_the_block`.
 - **worked-is-run-or-lease.** A ticket is being worked at the end of an hour when a run was live on it or its lease was.
   A worked ticket does not wait. With no run records, being worked reads UNMEASURED.
 - **replay-matches-the-ledger.** The open tickets at the end of the replay are the ledger's open tickets: waiting, worked,
@@ -60,5 +81,5 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
 
 ## LIFE CYCLES
 
-- **a page build:** `gather` reads the ledger and the run records once → `trend` folds the ledger a second time, hour by
-  hour → `block` and `phone_trend` draw one list of primitives (`ops`).
+- **a page build:** `gather` reads the ledger and the run records once → `trend` folds the ledger again, once to class each
+  ticket by its state now (`page_classifier`) and once hour by hour → `block` and `phone_trend` draw one list of primitives (`ops`).

@@ -56,7 +56,9 @@ STAGE_ORDER = ("shape", "waiting", "ready", "work", "verify", "trouble", "review
 RULE = ("An item is mod work when its id or title names a mod on this page (the rule the mod cards use, "
         "item_identity.named_mod) or a run of a mod's own stage recorded its mod; a name that ties between two mods is "
         "\"could not class\"; an item that the ticket lane launched a run on is not mod work, whatever its title names; "
-        "every other item is work that is not mod work.")
+        "any other item is still mod work when its home is mod:<folder> or every repo path it names is inside one mod's "
+        "folder (mod_work, the rule the Workshop Pipeline's tick uses); every other item is work that is not mod work. "
+        "The graph of tickets by hour classes each ticket by this same rule.")
 
 CANNOT = [
     "UNMEASURED: work promised in conversation and never filed on the ledger. No store holds it.",
@@ -82,10 +84,6 @@ WORK_GROUPS = (
     ("off", "switched off or held", "the code review pause, a hold on its mod, or a switch in the control store"),
     ("owner", "routed to the owner", "a part waits for his act, his look or his answer"),
     ("conductor", "routed to the Conductor", "a part waits for the Conductor's ruling"),
-    ("mod", "waiting for its mod's Maturation Pipeline run", "it is one mod's work; the Workshop Pipeline does not work it"),
-    ("walk", "waiting for its mod's walk",
-     "it decides no bar of its mod's locked version: the mod's owed in-game visit goes first, and it returns after his "
-     "walk (visit_first.py)"),
     ("waiting", "waiting for a date, a run or another ticket", "a wait, a block or a live bundle that has not ended"),
     ("shape", "no outcome check yet (Shape)",
      "a Shape run gives it a check: one filed in the last 24 h first gets its filer's day; an older one waits to be named"),
@@ -97,12 +95,14 @@ GROUP_OF = dict([(d, "ready") for d in READY] +
                 [(d, "closing") for d in ("close", "would_close", "closed_by_check", "closed", "adopt", "would_adopt",
                                           "adopted")] +
                 [(d, "off") for d in ("off", "held", "disabled", "pipeline_paused")] +
-                [("mod_work", "mod"), ("walk_wait", "walk")] +
                 [(d, "waiting") for d in ("waiting", "blocked", "waits_on", "bundle_live", "waits_game",
                                           "judge_waits_game", "system_wait")] +
                 [(d, "shape") for d in ("no_effect", "reshape", "adopt_too_heavy")] +
                 [(d, "trouble") for d in ("stopped", "blind", "close_refused", "adopt_refused", "launch_failed", "no_cap",
                                           "chain_stop", "unseen", "host_left_out")])
+# A tick row that reads a ticket of the block as one mod's work is older than the ticket's state now (the page's one rule,
+# page_class, reads mod_work too): the ticket is placed by its stage.
+OLD_MOD_ROWS = ("mod_work", "walk_wait")
 GAME_PAUSED = "game work is paused"       # list_dispatch._game_paused's words
 ROUTED_RE = re.compile(r"routed to (\w+)")
 
@@ -113,7 +113,7 @@ def group_of(row, stage, verdict=None):
     st, why = (stage or {}).get("stage"), str((stage or {}).get("why") or "")
     if st == "work" or why.startswith("a run is live on it"):
         return "running"        # a run on it beats the tick's row: a hand run on a ticket a pause holds is worked
-    if isinstance(row, dict) and row.get("decision"):
+    if isinstance(row, dict) and row.get("decision") and row["decision"] not in OLD_MOD_ROWS:
         d, why = row["decision"], str(row.get("why") or "")
         if d == "off" and why.startswith(GAME_PAUSED):
             return "game_pause"
@@ -133,8 +133,6 @@ def group_of(row, stage, verdict=None):
     if st == "waiting":
         if why.startswith("routed to the Conductor"):
             return "conductor"
-        if why.startswith("waits for the Maturation Pipeline run"):
-            return "mod"
         return "waiting"
     return "unmeasured"      # a stage of ready the tick does not list, or a stage that could not be read
 
@@ -162,12 +160,15 @@ def work_groups(open_ids, lane_rows, stages, verdicts, lane, lane_ok, lane_cause
 
 
 def ready_word(sec):
-    """-> {"count", "at"}: the count of the group ready to start now and the tick's time, for the trend headline; an
-    unbuilt or unread section reads UNMEASURED. Pure."""
+    """-> {"count", "at", "groups"}: the count of the group ready to start now, the tick's time, and every group's key,
+    label and ids (for the split of the graph's waiting count, maturation_trend.split_lines); an unbuilt or unread
+    section reads UNMEASURED with no groups. Pure."""
     wg = (sec or {}).get("work_groups") or {}
     if (sec or {}).get("state") != "ok" or wg.get("state") != "ok":
-        return {"count": UNM, "at": None}
-    return {"count": wg["groups"][0]["count"], "at": (sec.get("lane") or "").split(",")[0] or None}
+        return {"count": UNM, "at": None, "groups": None,
+                "cause": (wg.get("cause") if wg else None) or "the block's groups were not built"}
+    return {"count": wg["groups"][0]["count"], "at": (sec.get("lane") or "").split(",")[0] or None,
+            "groups": [{"key": g_["key"], "label": g_["label"], "ids": list(g_["ids"])} for g_ in wg["groups"]]}
 
 
 def group_lines(sec, titles=None):
@@ -320,6 +321,35 @@ def classify(iid, title, mods, run_mods, lane_items=()):
     if hit:
         return "mod" if mod else "unclassed"
     return "mod" if iid in run_mods else "nonmod"
+
+
+def mod_work_reader():
+    """-> (fn(item) -> mod_work.reading, None) with the mod folders read once, or (None, cause) when they cannot be read."""
+    import mod_work as MW
+    try:
+        ms = MW.mods()
+    except Exception as e:  # noqa: BLE001 - no mod list: page_class falls back on classify, named
+        return None, "the mod folders could not be read (%s: %s)" % (type(e).__name__, e)
+    return (lambda it: MW.reading(it, ms)), None
+
+
+def page_class(iid, it, mods, run_mods, lane_items=(), mw=None):
+    """-> (class, mod or None): the page's one rule (mod-or-not-by-one-rule), for the non-mod block and the graph of
+    tickets by hour alike. classify first; a ticket it reads as non-mod is still one mod's work when mod_work reads it so
+    (its home, or its repo paths). mw: item -> mod_work reading, or None when the mod folders could not be read. A ticket
+    that the lane launched a run on stays non-mod."""
+    k = classify(iid, g(it, "title"), mods, run_mods, lane_items)
+    if k != "nonmod" or mw is None or iid in lane_items:
+        return k, None
+    r = mw(it)                       # mod_work.reading: always a dict
+    return ("mod", r["mod"]) if r.get("mod") else ("nonmod", None)
+
+
+def page_classifier(mods, run_mods, lane_items=()):
+    """-> fn(iid, item) -> (class, mod): page_class with the mod folders read once (maturation_now.trend gives it to
+    maturation_trend.hours)."""
+    mw, _cause = mod_work_reader()
+    return lambda iid, it: page_class(iid, it, mods, run_mods, lane_items, mw)
 
 
 def launcher(rec, red_units):
@@ -675,10 +705,29 @@ def section(s, now, spend=None, stage=None):
     red_cur = isinstance(rr, dict) and red_age <= RED_STALE_S
     red_items = (rr.get("items") or {}) if red_cur else {}
 
+    import mod_work as MW      # a ticket that is one mod's work waits for that mod's Maturation Pipeline run
+    try:
+        mw_mods, mw_cause = MW.mods(), None
+    except Exception as e:  # noqa: BLE001 - no mod list: each ticket reads could not look, none reads as list work
+        mw_mods, mw_cause = None, "the mod folders could not be read (%s: %s)" % (type(e).__name__, e)
+
+    mw_seen = {}
+
+    def mod_work(it):
+        if mw_mods is None:
+            return {"mod": None, "why": mw_cause, "unreadable": mw_cause}
+        k = id(it)                    # the object: one reading per ticket for this build
+        if k not in mw_seen:          # read once: page_class and the facts ask for the same reading
+            mw_seen[k] = MW.reading(it, mw_mods)
+        return mw_seen[k]
+
+    def pclass(iid, it):
+        return page_class(iid, it, mods, run_mods, lane_items, None if mw_mods is None else mod_work)[0]
+
     klass, unclassed = {}, []
     for iid, it in items.items():
         if g(it, "state") in OPEN_STATES:
-            k = classify(iid, g(it, "title"), mods, run_mods, lane_items)
+            k = pclass(iid, it)
             klass[iid] = k
             if k == "unclassed":
                 unclassed.append(iid)
@@ -716,17 +765,6 @@ def section(s, now, spend=None, stage=None):
             f["note"] = "the run records could not be read"
         return f
 
-    import mod_work as MW      # a ticket that is one mod's work waits for that mod's Maturation Pipeline run
-    try:
-        mw_mods, mw_cause = MW.mods(), None
-    except Exception as e:  # noqa: BLE001 - no mod list: each ticket reads could not look, none reads as list work
-        mw_mods, mw_cause = None, "the mod folders could not be read (%s: %s)" % (type(e).__name__, e)
-
-    def mod_work(it):
-        if mw_mods is None:
-            return {"mod": None, "why": mw_cause, "unreadable": mw_cause}
-        return MW.reading(it, mw_mods)
-
     facts = {i: fact(i) for i in open_nm}
     stage = {i: stage_fn(f, now) for i, f in facts.items()}
     sx = LP.six(facts, now, stage=stage_fn)
@@ -744,7 +782,7 @@ def section(s, now, spend=None, stage=None):
         by_stage.setdefault(st["stage"], []).append(i)
     out["stages"] = [{"stage": k, "who": LP.MOVED_BY[k][0], "how": LP.MOVED_BY[k][1], "count": len(by_stage.get(k, [])),
                       "oldest": oldest(by_stage.get(k, []))} for k in STAGE_ORDER]
-    lv = [(i, it) for i, it in items.items() if g(it, "live") and classify(i, g(it, "title"), mods, run_mods, lane_items) == "nonmod"]
+    lv = [(i, it) for i, it in items.items() if g(it, "live") and pclass(i, it) == "nonmod"]
     dead = sorted(i for i, it in lv if g(it, "live_broken"))
     out["promises"] = {"kept": len(lv) - len(dead), "dead": dead}
     al = s.get("alarms")
@@ -844,7 +882,7 @@ def section(s, now, spend=None, stage=None):
         it = items.get(i)
         if it is None or g(it, "state") in OPEN_STATES:
             continue
-        if classify(i, g(it, "title"), mods, run_mods, lane_items) == "nonmod":
+        if pclass(i, it) == "nonmod":
             st = stage_fn(LP.facts(it, byitem.get(i, []), now=now), now)
             cl.append({"at": t, "verb": verb, "what": named(i, g(it, "title")), "id": i, "title": g(it, "title"),
                        "when": pac(t),
@@ -1072,7 +1110,7 @@ STAGE_COL = {"shape": "#8f8470", "waiting": "#c98536", "ready": "#e6c34e", "work
              "trouble": "#d8694a", "review": "#e0803a", "conflict": "#d8694a", "unmeasured": "#6d6252"}
 TOP = 4              # rows drawn per list; the heading carries the full count and MATURATION_DETAIL the rest
 GROUP_COL = {"ready": GOLD, "running": OLIVE, "closing": STAGE_COL["verify"], "game_pause": RUST,
-             "off": STAGE_COL["shape"], "owner": STAGE_COL["review"], "conductor": GOLD, "mod": "#62b0a4", "walk": "#4f8f86",
+             "off": STAGE_COL["shape"], "owner": STAGE_COL["review"], "conductor": GOLD,
              "waiting": STAGE_COL["waiting"], "shape": STAGE_COL["shape"], "trouble": STAGE_COL["trouble"],
              "unmeasured": STAGE_COL["unmeasured"]}
 

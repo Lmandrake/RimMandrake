@@ -7,8 +7,9 @@ the past five days would be a great start. ... waiting(mod), waiting(non-mod), o
 closed(mod), closed(non-mod)". Boundary page: design/specs/2026-11-23-ticket-trend-graph/boundary.md. Tests:
 selftest_maturation_trend.py.
 
-hours() folds the ledger once through rimflow's own model.replay and looks at every open ticket at the end of each clock
-hour (Pacific). ops() lays the graph out as drawing primitives; svg() and the phone page each draw those primitives.
+hours() folds the ledger through rimflow's own model.replay and looks at every open ticket at the end of each clock hour
+(Pacific); given the page's one rule (classify_item), it first folds the ledger once more to class each ticket by its
+state now. ops() lays the graph out as drawing primitives; svg() and the phone page each draw those primitives.
 """
 import datetime as dt
 import glob
@@ -101,13 +102,16 @@ def left_out(s, klass, mod, old, held, t, is_open):
     return None
 
 
-def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), replay=None, n=HOURS):
+def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), replay=None, n=HOURS, classify_item=None):
     """-> {"t0", "ends": [epoch], "waiting"/"opened"/"closed": {class: [int]}, "worked": [int] or UNMEASURED,
-    "out": {class: {group: n}} now, "flow_out": {"opened": n, "closed": n}, "unclassed": n, "open": n, "mismatch": n}.
+    "out": {class: {group: n}} now, "flow_out": {"opened": n, "closed": n}, "unclassed": n, "open": n, "mismatch": n,
+    "where": {iid: (class, "waiting" | "worked" | a group of GROUPS)} now, "waiting_ids": {class: [iid]} now}.
 
     evs: the ledger (model.read()); classify(iid, title, mods, run_mods) -> "mod" | "nonmod" | "unclassed"
     (maturation_nonmod.classify, the page's one rule); runs: [(item, start, end or None)] or None when the run records
-    could not be read; held: the mods he holds; old: names of mods not on the page."""
+    could not be read; held: the mods he holds; old: names of mods not on the page. classify_item(iid, item) -> (class,
+    mod or None): the page's one rule (maturation_nonmod.page_classifier), read once on each ticket's state now; when it
+    is given, `classify` is not called (one-ticket-one-class-in-graph-and-block)."""
     if replay is None:
         import model
         replay = model.replay
@@ -117,6 +121,11 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
     tokens = {o.upper().replace("_", "") for o in old}
     mods, held, run_mods = list(mods), set(held), set(run_mods)
     sh, kl, info = {}, {}, {}
+
+    def to_come(e):
+        t = epoch(e.get("ts"))
+        return t is not None and t > now
+
     B = len(ends)
     waiting = {c: [0] * B for c in CLASSES}
     opened, closed = ({c: [0] * B for c in CLASSES} for _ in range(2))
@@ -127,11 +136,22 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
         for iid, a, z in runs:
             spans.setdefault(iid, []).append((a, z))
 
+    final = {}
+    if classify_item is not None:     # one class per ticket, from its state now: the class the non-mod block gives it
+        for i, x in replay([e for e in evs if not to_come(e)]).items.items():
+            final[i] = (classify_item(i, x), x.title)
+
     def klass(iid, it):
         if iid not in kl:
-            kl[iid] = classify(iid, it.title, mods, run_mods)
-            mod = item_identity.item_mod(iid, mods, it.title) if kl[iid] == "mod" else None
-            info[iid] = (mod, kl[iid] == "nonmod" and names_old_mod(iid, it.title, tokens))
+            if iid in final:
+                (kl[iid], mod), title = final[iid]
+            else:
+                kl[iid], mod, title = classify(iid, it.title, mods, run_mods), None, it.title
+            if kl[iid] == "mod" and mod is None:
+                mod = item_identity.item_mod(iid, mods, title)
+            # a ticket that mod_work places in a mod that is not on the page is on an old mod
+            info[iid] = (mod, (kl[iid] == "nonmod" and names_old_mod(iid, title, tokens))
+                         or (kl[iid] == "mod" and mod is not None and mod not in mods))
         return kl[iid]
 
     def is_open(iid):
@@ -146,20 +166,25 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
             return True
         return any(a <= t and (z is None or z > t) for a, z in spans.get(iid, ()))
 
+    where = [{}]
+
     def sample(b):
         t = ends[b]
         grp = {c: {g: 0 for g in GROUPS} for c in CLASSES}
+        where[0] = {}               # at the end of this hour: each classed open ticket -> its class and its place
         for iid, s in sh.items():
             if not s["open"] or kl[iid] not in CLASSES:
                 continue
             if in_work(iid, s, t):
                 worked[b] += 1
+                where[0][iid] = (kl[iid], "worked")
                 continue
             g = out_of(iid, s, t)
             if g:
                 grp[kl[iid]][g] += 1
             else:
                 waiting[kl[iid]][b] += 1
+            where[0][iid] = (kl[iid], g or "waiting")
         return grp
 
     cur = [0]
@@ -196,10 +221,6 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
             (flow_out.__setitem__("closed", flow_out["closed"] + 1) if g else
              closed[k].__setitem__(cur[0], closed[k][cur[0]] + 1))
 
-    def to_come(e):
-        t = epoch(e.get("ts"))
-        return t is not None and t > now
-
     world = replay([e for e in evs if not to_come(e)], observe=observe)
     while cur[0] < B:
         last[0] = sample(cur[0])
@@ -208,6 +229,8 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
     mine = {i for i, s in sh.items() if s["open"]}
     return {"t0": t0, "ends": ends, "waiting": waiting, "opened": opened, "closed": closed,
             "worked": UNM if runs is None else worked, "out": last[0], "flow_out": flow_out, "open": len(op),
+            "where": where[0], "waiting_ids": {c: sorted(i for i, (k, p) in where[0].items() if k == c and p == "waiting")
+                                               for c in CLASSES},
             "unclassed": sum(1 for i in mine if kl[i] not in CLASSES), "mismatch": len(op ^ mine), "now": now}
 
 
@@ -227,12 +250,13 @@ def run_spans(records, live):
     return out
 
 
-def safe(evs, now, mods, classify, run_mods, records, live, cause=None, root=REPO):
+def safe(evs, now, mods, classify, run_mods, records, live, cause=None, root=REPO, classify_item=None):
     """hours(), or {"state": "blind" | "failed", "cause"}: could not look and failed never read as a count."""
     if evs is None:
         return {"state": "blind", "cause": cause or "the ledger was not read"}
     try:
-        d = hours(evs, now, mods, classify, run_mods, run_spans(records, live), held_mods(), old_mods(mods, root))
+        d = hours(evs, now, mods, classify, run_mods, run_spans(records, live), held_mods(), old_mods(mods, root),
+                  classify_item=classify_item)
         d["state"] = "ok"
         return d
     except Exception as e:      # noqa: BLE001
@@ -260,6 +284,49 @@ def headline(d):
             r.get("count"), ", the tick of %s" % r["at"] if r.get("at") else "")
     return "%s%d open tickets nobody is on (not left out), %s in five days: %s" % (lead, now, _moved(sum(x.values())), ", ".join(
         "%s %d (%s)" % (NAME[c], d["waiting"][c][-1], _moved(x[c])) for c in CLASSES))
+
+
+def split_lines(d):
+    """-> two lines beside the graph (waiting-non-mod-count-shows-its-split, graph-says-what-it-leaves-out-of-the-block):
+    the graph's waiting non-mod tickets split by the non-mod block's groups (`d["ready"]["groups"]`,
+    maturation_nonmod.ready_word), in the block's order; then which of the block's tickets the graph leaves out, by
+    reason. No groups read: UNMEASURED with the cause."""
+    w = d["waiting"]["nonmod"][-1]
+    where = d.get("where") or {}
+    head = "The non-mod %d, by why each has not started" % w
+    gs = (d.get("ready") or {}).get("groups") if isinstance(d.get("ready"), dict) else None
+    if not isinstance(gs, list):
+        cause = (d.get("ready") or {}).get("cause") if isinstance(d.get("ready"), dict) else None
+        why = "UNMEASURED: the block's groups could not be read (%s)" % (cause or "not given")
+        return [head + ": " + why + ".", "What the graph leaves out of the block below: " + why + "."]
+    group_of = {i: g_["key"] for g_ in gs for i in g_["ids"]}
+    waiting = [i for i, (k, p) in where.items() if k == "nonmod" and p == "waiting"]
+    parts = []
+    for g_ in gs:
+        n = sum(1 for i in waiting if group_of.get(i) == g_["key"])
+        if n:
+            parts.append("%d %s" % (n, g_["label"]))
+    lone = sum(1 for i in waiting if i not in group_of)
+    if lone:
+        parts.append("%d in no group of the block below" % lone)
+    first = "%s: %s." % (head, " · ".join(parts) if parts else "none waits")
+    block_ids = list(group_of)
+    held = sum(1 for i in block_ids if where.get(i) == ("nonmod", "waiting"))
+    why = {}
+    for i in block_ids:
+        p = where.get(i)
+        if p == ("nonmod", "waiting"):
+            continue
+        k = ("being worked" if p[1] == "worked" else GROUP_WORDS[p[1]]) if p and p[0] == "nonmod" else \
+            "that the block counts and the graph does not"
+        why[k] = why.get(k, 0) + 1
+    order = ["being worked"] + [GROUP_WORDS[k] for k in GROUPS] + ["that the block counts and the graph does not"]
+    out = " · ".join("%d %s" % (why[k], k) for k in order if why.get(k))
+    second = "The block below counts %d open non-mod tickets; this line holds %d of them and leaves out %d%s." % (
+        len(block_ids), held, len(block_ids) - held, (": " + out) if out else "")
+    if lone:
+        second += " Also on this line: %d that the graph counts and the block does not." % lone
+    return [first, second]
 
 
 def flow_words(d):
@@ -432,7 +499,8 @@ def block(d):
                 'graph of tickets by hour was not drawn (%s). Every number in it is UNMEASURED.</div>'
                 % (BG, TEXT, word, esc(d.get("cause"))))
     return ('<div style="background:%s;border-radius:10px;padding:12px 14px;color:%s;font-size:13px">'
-            '<div style="font-size:16px;font-weight:600">%s</div><div style="color:%s;margin:2px 0 8px">In five days, %s.'
+            '<div style="font-size:16px;font-weight:600">%s</div><div style="font-size:13.5px;line-height:1.5;margin:4px 0">%s'
+            '</div><div style="color:%s;margin:2px 0 8px">In five days, %s.'
             '</div>%s<div style="color:%s;font-size:11.5px;line-height:1.5;margin-top:4px">%s</div></div>'
-            % (BG, TEXT, esc(headline(d)), DIM, esc(flow_words(d)), svg(d), DIM,
+            % (BG, TEXT, esc(headline(d)), "<br>".join(esc(x) for x in split_lines(d)), DIM, esc(flow_words(d)), svg(d), DIM,
                "<br>".join(esc(x) for x in rule_lines(d))))

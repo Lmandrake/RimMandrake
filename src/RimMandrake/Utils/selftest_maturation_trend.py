@@ -202,10 +202,122 @@ def t_headline_never_reads_as_ready():
     assert "Ready to start now: 0" in T.block(dict(d, ready={"count": 0, "at": "10:11 AM PST"}))
 
 
+# the block's groups for the fixture below: every open non-mod ticket of SPLIT in one group (work_groups' shape)
+SPLIT = BASE + [filed("RIMMANDRAKE_READY_TO_GO_ONE", 6), filed("RIMMANDRAKE_NO_CHECK_YET_ONE", 6),
+                filed("RIMMANDRAKE_GAME_PAUSED_ONE", 6)]
+SPLIT_GROUPS = [
+    {"key": "ready", "label": "ready to start now", "ids": ["RIMMANDRAKE_READY_TO_GO_ONE"]},
+    {"key": "game_pause", "label": "held by the owner's game work pause", "ids": ["RIMMANDRAKE_GAME_PAUSED_ONE"]},
+    {"key": "waiting", "label": "waiting for a date, a run or another ticket", "ids": ["RIMMANDRAKE_FIX_OLDMOD_LAMP"]},
+    {"key": "shape", "label": "no outcome check yet (Shape)",
+     "ids": ["RIMMANDRAKE_FIX_PAGE_TYPO_ONE", "RIMMANDRAKE_NO_CHECK_YET_ONE", "RIMMANDRAKE_STALE_ONE_NOBODY_TOUCHED"]}]
+
+
+def ready_of(groups, count=1):
+    return {"count": count, "at": "12:51 PM PST", "state": "ok", "groups": groups}
+
+
+def t_waiting_non_mod_count_shows_its_split():
+    """promises waiting-non-mod-count-shows-its-split and graph-says-what-it-leaves-out-of-the-block. The owner,
+    2026-11-28: "Sorry, but I still see "mod 44, non-mod 44" on the Tickets by hour graph. That means there are 44 non-mod
+    tickets waiting. That seems different than your assessment that they're waiting mod work." Red on the code before
+    (no split_lines)."""
+    d = dict(run(SPLIT), ready=ready_of(SPLIT_GROUPS))
+    w = d["waiting"]["nonmod"][-1]
+    assert w == 4, "the fixture's waiting non-mod count is %d, not 4" % w
+    L = T.split_lines(d)
+    assert len(L) == 2, L
+    head = "The non-mod %d, by why each has not started" % w
+    assert L[0].startswith(head), L[0]
+    parts = dict((lab, int(n)) for n, lab in re.findall(r"(\d+) ([^·:]+?)(?= ·|\.$)", L[0][len(head):]))
+    want = {"ready to start now": 1, "no outcome check yet (Shape)": 2, "held by the owner's game work pause": 1}
+    assert parts == want, "the split is %s, the block's groups give %s" % (parts, want)
+    assert sum(parts.values()) == w, "the split sums to %d, the count is %d" % (sum(parts.values()), w)
+    assert L[0].index("ready to start now") < L[0].index("held by the owner") < L[0].index("no outcome check"), \
+        "the split is not in the block's order: %s" % L[0]
+    b = T.block(d)
+    import html as _h
+    for x in L:
+        assert _h.escape(x, quote=True) in b, "the line is not beside the graph: %s" % x
+    assert b.index(_h.escape(L[0], quote=True)) < b.index("<svg"), "the split is not above the graph"
+    # a waiting ticket in no group of the block is counted under its own words, and the parts still sum to the count
+    lone = [dict(g_, ids=[i for i in g_["ids"] if i != "RIMMANDRAKE_NO_CHECK_YET_ONE"]) for g_ in SPLIT_GROUPS]
+    L2 = T.split_lines(dict(d, ready=ready_of(lone)))
+    assert "1 in no group of the block below" in L2[0] and "1 no outcome check yet (Shape)" in L2[0], L2[0]
+    # no groups read: the split reads UNMEASURED, never 0
+    for r in (None, {"count": "UNMEASURED", "at": None}, {"count": "UNMEASURED", "at": None, "groups": None}):
+        u = T.split_lines(dict(d, ready=r))
+        assert "UNMEASURED" in u[0] and " 0 " not in u[0], u
+    # the phone draws the same lines
+    import maturation_now as MNW
+    class P:
+        def __init__(self):
+            self.lines, self.ops, self.y = [], [], 0
+        def text(self, s, *a, **k):
+            self.lines.append(s)
+    ph = P()
+    MNW.phone_trend(ph, dict(d, state="ok"))
+    assert L[0] in ph.lines and L[1] in ph.lines, "the phone does not show the split: %s" % ph.lines[:4]
+
+
+def t_graph_says_what_it_leaves_out_of_the_block():
+    """promise graph-says-what-it-leaves-out-of-the-block: one sentence beside the split names the block's count, the
+    line's share of it, and each reason the graph leaves the rest out, with its count. Red on the code before."""
+    d = dict(run(SPLIT), ready=ready_of(SPLIT_GROUPS))
+    L = T.split_lines(d)[1]
+    for x in ("counts 6 open non-mod tickets", "holds 4 of them", "leaves out 2", "1 on an old mod",
+              "1 stale (not filed or worked in 7 days)"):
+        assert x in L, "%r is not in the sentence on what the graph leaves out: %s" % (x, L)
+    n = sum(int(k) for k in re.findall(r"(\d+) (?:being worked|on a|on an|for a|parked|stale|that the)", L))
+    assert n == 2, "the reasons sum to %d, the graph leaves out 2: %s" % (n, L)
+    # a ticket the graph is on (a live run) is named as being worked
+    w = dict(run(SPLIT, runs=[("RIMMANDRAKE_READY_TO_GO_ONE", NOW - H, None)]), ready=ready_of(SPLIT_GROUPS))
+    assert "1 being worked" in T.split_lines(w)[1], T.split_lines(w)[1]
+    # a ticket that one counts and the other does not see is a disagreement, counted both ways
+    lone = [dict(g_, ids=[i for i in g_["ids"] if i != "RIMMANDRAKE_NO_CHECK_YET_ONE"]) for g_ in SPLIT_GROUPS]
+    L2 = T.split_lines(dict(d, ready=ready_of(lone)))[1]
+    assert "1 that the graph counts and the block does not" in L2 and "that the block counts and the graph" not in L2, L2
+    extra = SPLIT_GROUPS + [{"key": "trouble", "label": "stopped, needs a hand", "ids": ["RIMMANDRAKE_NOT_IN_LEDGER"]}]
+    L3 = T.split_lines(dict(d, ready=ready_of(extra)))[1]
+    assert "1 that the block counts and the graph does not" in L3 and "counts 7 open" in L3, L3
+
+
+def t_one_ticket_one_class_in_graph_and_block():
+    """promise one-ticket-one-class-in-graph-and-block. A ticket whose home is mod:Pyrelands and whose id and title name no
+    mod is one mod's work: the graph draws it as mod, and the block does not count it as work that is not mod work. On the
+    code before, the graph called it non-mod and the block put it in "waiting for its mod's Maturation Pipeline run"."""
+    import model
+    iid, path_iid = "RIMMANDRAKE_FIX_THE_SEAL_LEAK", "RIMMANDRAKE_TRIM_THE_ODD_DEF"
+    evs = BASE + [filed(iid, 6, title="Fix the seal leak"),
+                  ev("home", iid, 5, home="mod:Pyrelands", group="mods", flag="mod"),
+                  filed(path_iid, 6, title="Trim src/RimMandrake/Pyrelands/Defs/odd.xml")]
+    fn = N.page_classifier(MODS, set(), set())
+    evs = sorted(evs, key=lambda e: (e["ts"], e["tsn"]))
+    d = T.hours(evs, NOW, MODS, N.classify, (), [], ("Cauldron",), ("OldMod",), replay=model.replay, classify_item=fn)
+    assert iid in d["waiting_ids"]["mod"] and path_iid in d["waiting_ids"]["mod"], \
+        "the graph does not draw the mod's tickets as mod: %s" % d["waiting_ids"]
+    # the block: the same tickets, as the section reads them
+    import selftest_maturation_nonmod as SN
+    s = SN.stores()
+    w = model.replay(evs)
+    for i in (iid, path_iid):
+        x = w.items[i]
+        s["items"][i] = SN.item(i, x.title, days=0.3, home=x.home)
+    sec = N.section(s, SN.NOW, spend=SN.spend)
+    for i in (iid, path_iid):
+        assert i not in sec["stage_of"], "the block counts %s as work that is not mod work" % i
+    keys = {g_["key"] for g_ in sec["work_groups"]["groups"]}
+    labels = " ".join(g_["label"] + " " + g_["reason"] for g_ in sec["work_groups"]["groups"])
+    assert "mod" not in keys and "its mod's" not in labels and "one mod's work" not in labels, \
+        "a group of the block calls a ticket one mod's work: %s" % labels
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
-             t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready]
+             t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready,
+             t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
+             t_one_ticket_one_class_in_graph_and_block]
     failed = 0
     for t in tests:
         try:

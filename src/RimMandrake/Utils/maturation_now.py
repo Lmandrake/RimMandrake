@@ -1341,7 +1341,8 @@ def trend(lf, mods, now, live):
     run_mods, lane = MNM.run_mods_of(recs), MNM.lane_items_of(recs, mods)
     cause = "live reads off (--no-live)" if not live else next(
         (e for e in lf.get("errors") or [] if e.startswith("ledger")), "the ledger was not read")
-    return MT.safe(lf.get("_evs"), now, mods, lambda i, t, m, r: MNM.classify(i, t, m, r, lane), run_mods, recs, MNM.is_live, cause=cause)
+    return MT.safe(lf.get("_evs"), now, mods, lambda i, t, m, r: MNM.classify(i, t, m, r, lane), run_mods, recs, MNM.is_live, cause=cause,
+                   classify_item=MNM.page_classifier(mods, run_mods, lane))   # the non-mod block's one rule
 
 
 def convergence(root, errors):
@@ -2555,6 +2556,8 @@ def phone_trend(P, t):
                                                       clip((t or {}).get("cause") or "no reading", 120)), "body", fill=ALERT)
         return
     P.text(MT.headline(t), "body", gap=8)
+    for x in MT.split_lines(t):     # the split of the waiting non-mod count, beside it (waiting-non-mod-count-shows-its-split)
+        P.text(x, "small", gap=6)
     h, prim = MT.ops(t, w=PH_W - 2 * PH_M + 30, fs=2.5)
     for p in prim:
         P.ops.append(("g", P.y, p))

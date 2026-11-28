@@ -1,4 +1,4 @@
-# BOUNDARY: the "Pipeline for work that is not mod work" section of MATURATION_NOW, Design Version 0.4.0
+# BOUNDARY: the "Pipeline for work that is not mod work" section of MATURATION_NOW, Design Version 0.5.0
 
 Code: `src/RimMandrake/Utils/maturation_nonmod.py` (the reader `read_stores`, the pure builder `section`, the two
 renderers of the whole lists `markdown` and `html_block`, and the picture `panel`) and its calls in
@@ -28,6 +28,12 @@ Version 0.4.0 (item `RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WOR
 do... fix the form."*): the 48 was the trend headline's count of open tickets that nobody is on. None of them was ready:
 the game work pause, Shape's missing checks, routes and dates held them. The section now shows why each open ticket has
 not started, in groups, and the only count it shows as work to start is the group "ready to start now".
+
+Version 0.5.0 (item `RIMMANDRAKE_SPLIT_GRAPH_WAITING_COUNT_STILL_READS_FORTY_FOUR`; the owner, 2026-11-28 about 12:44 PM
+PST: *"Sorry, but I still see "mod 44, non-mod 44" on the Tickets by hour graph. That means there are 44 non-mod tickets
+waiting. That seems different than your assessment that they're waiting mod work."*): the block counted 545 tickets as
+not mod work by `classify` and as one mod's work by `mod_work`. One rule, `page_class`, now classes each ticket for the
+block and the graph alike, so a ticket that is one mod's work is not in the block.
 
 ## ACCEPTS
 
@@ -70,7 +76,11 @@ not started, in groups, and the only count it shows as work to start is the grou
   that names a mod but ties between two mods is "could not class": counted and shown, and in no list. A run that
   recorded `RM_CONTROL_MOD=none` (detached_helper's mark for no mod) recorded no mod. An item whose id names no mod and
   that a run with no recorded mod or stage worked (a hand launch on a pipeline-tool ticket, `lane_items_of`) is non-mod
-  work, whatever its title names. Every other item is non-mod work.
+  work, whatever its title names. An item that is non-mod work by these words is still mod work when `mod_work` (the
+  rule the lane uses) reads it as one mod's work: its home is `mod:<folder>`, or every repo path it names is inside one
+  mod's folder. A `mod_work` reading that cannot be made leaves the item as the words above class it. Every other item
+  is non-mod work. This whole rule is `page_class`; the graph of tickets by hour calls it too
+  (`design/specs/2026-11-23-ticket-trend-graph/boundary.md`, `one-ticket-one-class-in-graph-and-block`).
   The section states this rule in words. Tested by `t_mod_or_not_by_one_rule`.
 - **a-lane-run-on-a-ticket-that-names-a-mod-is-a-pipeline-repair.** A run that the ticket lane launched (record
   `next_act_owner` list_dispatch, or a work bundle that is not `WB-mod-`) with no `RM_CONTROL_STAGE` is a Workshop
@@ -175,9 +185,11 @@ not started, in groups, and the only count it shows as work to start is the grou
   by one rule: the lane tick's decision on it when the tick lists it, else its stage (`stage_of`). The groups, in this
   order: ready to start now (a decision of `READY`: nothing holds it but room, a bundle to join or an account);
   taken by a run, a bundle or a holder; closing by its check; held by the owner's game work pause (with the pause's reason and the date of his
-  order); switched off or held otherwise; routed to the owner; routed to the Conductor; waiting for its mod's Maturation
-  Pipeline run; waiting for a date, a run or another ticket; no outcome check yet (Shape); stuck, needs a hand; could not
-  look. Each group has its count, its reason in plain words and one example; the counts sum to the open total. The
+  order); switched off or held otherwise; routed to the owner; routed to the Conductor; waiting for a date, a run or
+  another ticket; no outcome check yet (Shape); stuck, needs a hand; could not look. No group calls a ticket one mod's
+  work: a ticket that is one mod's work is not in the block (`mod-or-not-by-one-rule`). A tick row that reads a ticket
+  of the block as one mod's work (`mod_work`, `walk_wait`) is older than the ticket's state now: the ticket is placed by
+  its stage. Each group has its count, its reason in plain words and one example; the counts sum to the open total. The
   ready count is the count of the section's tickets that the tick offers (`READY`). The lane's ready rows on tickets
   that the page counts as mod work are counted on their own line, never in a group. A tick reading that cannot be read
   or is not current reads could not look and every count UNMEASURED. The picture, the detail and the phone show the
