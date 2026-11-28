@@ -470,6 +470,64 @@ def t_a_refused_close_a_run_can_repair_rings_no_one():
         "run_can_repair: a live line yes, an unknown cause no, nothing no")
 
 
+def t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item():
+    """Item RIMMANDRAKE_RING_REFUSED_CLOSE_ONCE_FOUR_RINGS_ONE_ITEM: on 2026-11-27 the Conductor log got 4 Needs Conductor
+    lines for TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO, one refusal (an owed criterion), each beat after the live run
+    on the item wrote a note. One ring for one refusal cause at one state of the item; no ring while a live run works
+    the item (it rings once after that run ends, if the refusal still stands); a new cause rings again."""
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_ONE_RING_PER_CAUSE"
+    page("led/once.md", "x\n")
+    file_item(iid, "path-has:led/once.md::READY")
+    page("led/once.md", "READY\n")
+    sent, needs, live = [], [], {"units": []}
+    said = {"line": "close refused (a cause this tool does not know): the ledger said no"}
+
+    def close(i, text, why, publish):
+        sent.append(i)
+        return 2, said["line"]
+
+    def live_runs(i):
+        if live["units"] == "unreadable":
+            raise OSError("run records gone")
+        return list(live["units"]) if i == iid else []
+    fx = {"pause": lambda now: None, "blocked": lambda i: None, "close": close, "need": lambda t, now: needs.append(t),
+          "lane_takes": lambda it: False, "live_runs": live_runs}
+    rings = lambda: len([n for n in needs if iid in n])     # noqa: E731
+    L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 1, "the first refusal rings once (%d)" % rings())
+    cli("note", iid, "--text", "PROGRESS: a run's note", "--why", "selftest")
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: sent.count(iid) == 2, "after the item changes, the close is sent again (sent %d)" % sent.count(iid))
+    chk(lambda: rings() == 1, "the same refusal on a later beat rings no second line (%d)" % rings())
+    chk(lambda: "no ring" in rd["items"][iid]["why"], "the row says why it did not ring: %s" % rd["items"][iid]["why"][-160:])
+    # a live run on the item: a new cause, which would ring, rings none while the run is live
+    said["line"] = "close refused (a guard): some new guard; repair: read the guard's own line"
+    live["units"] = ["rm-detached-bench-the-run-1"]
+    cli("note", iid, "--text", "PROGRESS: the run goes on", "--why", "selftest")
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 1, "a beat with a live run on the item writes no Needs Conductor line (%d)" % rings())
+    chk(lambda: "rm-detached-bench-the-run-1" in rd["items"][iid]["why"], "the row names the live run: %s"
+        % rd["items"][iid]["why"][-200:])
+    L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 1 and sent.count(iid) == 3, "an unchanged beat while it is live: no close, no ring (%d, %d)"
+        % (rings(), sent.count(iid)))
+    live["units"] = []
+    L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 2 and sent.count(iid) == 3,
+        "after the run ends, the new cause that still stands rings once, with no second close (%d, %d)"
+        % (rings(), sent.count(iid)))
+    L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 2, "and once only (%d)" % rings())
+    # could not look whether a run is live: it rings, as before (a new cause, so it would ring)
+    said["line"] = "close refused (a cause this tool does not know): a third cause"
+    live["units"] = "unreadable"
+    cli("note", iid, "--text", "another change", "--why", "selftest")
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rings() == 3 and "could not look" in rd["items"][iid].get("live_could_not_look", ""),
+        "run records that cannot be read ring the new cause (%d)" % rings())
+
+
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
     import types
     L = LE()
@@ -668,6 +726,7 @@ def main():
                   t_the_tick_obeys_pause_and_pipe_off,
                   t_the_tick_launches_nothing_and_files_nothing,
                   t_a_refused_close_is_not_sent_again_unchanged, t_a_refused_close_a_run_can_repair_rings_no_one,
+                  t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:

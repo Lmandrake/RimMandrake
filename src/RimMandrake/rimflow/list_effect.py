@@ -27,8 +27,9 @@ Per open item that carries a check, one decision:
     blind           the check could not be run: nothing
     closed_by_check the check holds: `rimflow close --no-code` with the check, head sha and output (seat BENCH,
                     role_unit rm-list-effect.service: the pipeline's act, never his or the Conductor's)
-    close_refused   `rimflow close` refused: said once on the Needs Conductor line; no second close until the item or
-                    its check changes (a program never sends the same refused input again unchanged)
+    close_refused   `rimflow close` refused: said once on the Needs Conductor line per refusal cause at one state of
+                    the item, never while a live run works the item; no second close until the item or its check
+                    changes (a program never sends the same refused input again unchanged)
     would_close     a dry beat
 Runs on rm-list-effect.timer from the dispatch clone. Reading: <RM_DISPATCHER_STATE>/list_effect/reading.json
 (RM_LIST_EFFECT_DIR overrides); evidence/<ID>-<epoch>.txt beside it holds each close's whole output.
@@ -452,6 +453,57 @@ def refusal_line(said):
     return "close refused (a cause this tool does not know): %s" % (text or "(the close printed nothing)")
 
 
+def refusal_cause(why):
+    """-> the cause a refused close's line names (refusal_line), else the whole line: the ring's key."""
+    m = re.match(r"close refused \(([^)]*)\)", str(why or ""))
+    return m.group(1) if m else " ".join(str(why or "").split())
+
+
+def live_runs_on(iid):
+    """-> the units of the detached runs launching or running on the item ([] = looked, none is live). Raises when the
+    run records cannot be read: the caller rings, as before."""
+    import detached_helper as DH
+    return [rec["unit"] for rec in DH.all_records() if rec.get("item") == iid
+            and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
+
+
+# One ring per refusal cause at one state of the item (its check, its state word): a run's note changes the item, so
+# the beat sends the close again, and the same refusal then rang again each beat. No ring while a live run works the
+# item: the run's own end line reaches the Conductor, and the ring waits for it. Why: item
+# RIMMANDRAKE_RING_REFUSED_CLOSE_ONCE_FOUR_RINGS_ONE_ITEM, four lines for TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO
+# (one owed criterion) on 2026-11-27 while run rm-detached-bench-telemetry-colony-vitals-build-spec-said-1795778940
+# worked to earn it.
+def ring_once(iid, s, row, fx, do_need, now):
+    """Say the item's pending ring (s["ring"]) on the Needs Conductor line unless the same cause at the same state was
+    said already (s["rung"]) or a live run works the item (the ring stays pending for a later beat)."""
+    ring = s.get("ring")
+    if not ring:
+        return
+    rung = s.get("rung") or {}
+    if rung.get("key") == ring["key"]:
+        s.pop("ring", None)
+        row["why"] = "%s | no ring: this cause at this state was said to the Conductor at %s" % (
+            row.get("why"), pac(rung.get("at") or now))
+        return
+    try:
+        units = fx.get("live_runs", live_runs_on)(iid)
+    except Exception as e:  # noqa: BLE001 - could not look whether a run is live: it rings, as before
+        units = []
+        row["live_could_not_look"] = "could not look whether a run is live on it: %s: %s" % (type(e).__name__,
+                                                                                           _one(e, 200))
+    if units:
+        row["why"] = ("%s | no ring while run %s works the item: it rings once after that run ends, if this refusal "
+                      "still stands" % (row.get("why"), ", ".join(units)))
+        return
+    try:
+        do_need(ring["text"], now)
+    except Exception as e:  # noqa: BLE001 - said on the row; the ring stays pending for the next beat
+        row["need_failed"] = "%s: %s" % (type(e).__name__, e)
+        return
+    s["rung"] = {"key": ring["key"], "at": now}
+    s.pop("ring", None)
+
+
 def conductor_need(text, now, path=None):
     """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses)."""
     import detached_helper as DH
@@ -474,7 +526,7 @@ def _one(s, n):
 
 def tick(apply=False, publish=True, root=None, fx=None, now=None):
     """One beat. -> the reading. fx (tests): pause(now), blocked(iid), close(iid, text, why, publish), need(text, now),
-    run_many(texts, root, world, write) (check_once.run_many)."""
+    run_many(texts, root, world, write) (check_once.run_many), lane_takes(it), live_runs(iid) (live_runs_on)."""
     fx = fx or {}
     root = root or check_root()
     now = time.time() if now is None else now
@@ -548,6 +600,7 @@ def _tick(apply, publish, root, fx, now, d):
         ref = s.get("refused") or {}
         if ref.get("fp") == fp:
             put("close_refused", ref.get("why") or "refused")
+            ring_once(iid, s, row, fx, do_need, now)       # a ring that a live run held back
             continue
         if not apply:
             put("would_close", "the check holds: %s" % _one(out, 200))
@@ -564,7 +617,8 @@ def _tick(apply, publish, root, fx, now, d):
         row["evidence"] = epath
         if rc == 0:
             put("closed_by_check", "closed: %s" % _one(out, 200))
-            s.pop("refused", None)
+            for k in ("refused", "ring", "rung"):
+                s.pop(k, None)
             continue
         if rc in (LIVE_WAIT, LIVE_BLIND):
             put("blind" if rc == LIVE_BLIND else "close_refused", _one(said, 600))
@@ -579,15 +633,16 @@ def _tick(apply, publish, root, fx, now, d):
             except Exception as e:  # noqa: BLE001 - could not look whether the lane works it: it rings, as before
                 row["lane_could_not_look"] = "%s: %s" % (type(e).__name__, _one(e, 200))
         if takes:
+            s.pop("ring", None)
             row["why"] = ("%s | no ring: a run can do this repair, so the lane (list_dispatch) starts one close-fix run "
                           "whose brief carries this refusal, and rings the Conductor only if that run ends without it"
                           % why)
             continue
-        try:
-            do_need("%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends no "
-                    "second close until the item or its check changes." % (iid, eff, _one(why, 300)), now)
-        except Exception as e:  # noqa: BLE001 - said on the row; the reading carries it
-            row["need_failed"] = "%s: %s" % (type(e).__name__, e)
+        s["ring"] = {"key": [eff, it.state, refusal_cause(why)],
+                     "text": "%s: its outcome check holds (%s) but `rimflow close` refused: %s. The list_effect tick sends "
+                             "no second close until the item or its check changes, and says this cause once." % (
+                                 iid, eff, _one(why, 300))}
+        ring_once(iid, s, row, fx, do_need, now)
     counts = {}
     for r in rows.values():
         counts[r["decision"]] = counts.get(r["decision"], 0) + 1

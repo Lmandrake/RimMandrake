@@ -91,6 +91,14 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   a-refused-close-a-run-can-repair-gets-one-run), which rings only if that run ends with the close still refused. A
   refusal of an unknown cause, a mod's item, or an item whose mod reading cannot be made rings as before. Item
   RIMMANDRAKE_ROUTE_GUARD_REFUSED_CLOSE_TO_A_RUN_TWO_RANG_TONIGHT (three rings on 2026-11-27 that started nothing).
+- **one-refusal-rings-once-and-never-while-a-live-run-works-the-item.** A refusal that rings rings once per refusal
+  cause (`refusal_cause`) at one state of the item (its check and its state word): a later beat that sends the close
+  again after a note and gets the same cause writes no second line, and its row says when the cause was said. While a
+  detached run launches or runs on the item (`live_runs_on`), the beat writes no line and the ring stays pending; it
+  rings once on the first beat after that run ends, if the refusal still stands, with no second close. A new cause
+  rings again. Run records that cannot be read ring, as before. Item
+  RIMMANDRAKE_RING_REFUSED_CLOSE_ONCE_FOUR_RINGS_ONE_ITEM (four lines on 2026-11-27 for one owed criterion while a live
+  run worked to earn it).
 - **a-refused-close-says-its-own-cause.** A refused `close_item` returns `close refused (<cause>): <the close's own
   words>; repair: <repair>` (`refusal_line`, `CLOSE_CAUSES`: an owed criterion, a card's unaccounted work, a missing
   live line, a guard, else "a cause this tool does not know"). The publish wrapper's "nothing to publish" line is
