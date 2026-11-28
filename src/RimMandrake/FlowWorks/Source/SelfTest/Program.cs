@@ -2244,6 +2244,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             RaiderTrenchChecks.Run(Case);      // RAIDERS_TRENCH_BUILD_BREACH_AND_JUMP: go around, jump, ladders, fill; sieges unchanged (RaiderTrenchChecks.cs)
             ShovelChecks.Run(Case);            // SHOVELS_BUILD_NO_DIGGING_BARE_HANDED: who needs one, raid shares (siege none, sappers more), wiring (ShovelChecks.cs)
             LadderParityChecks.Run(Case);      // LADDER_PARITY_BUILD_NO_KEYS_REQUIRED: no keys, carried/taken ladders, slow fill + repair, ladder over a wall (LadderParityChecks.cs)
+            LadderWeightChecks.Run(Case);      // RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH: a ladder breaks under a climber over its limit (LadderWeightChecks.cs)
             FwFix2Checks.Run(Case);            // FlowWorks C# fix batch 2 (review debt 2026-10-26): pipe arm redraw, river probe leaks, ladder inspect, detached bed (FwFix2Checks.cs)
             PlotDBodyPruneChecks.Run(Case);    // PLOT_D_BODY_PRUNE_STALE_SEA: the dev plot reset releases body claims (PlotDBodyPruneChecks.cs)
             SpanBaseChecks.Run(Case);          // SUSPENSION_BASE_REWIRE_COVERS_STEP_OUT: the span base under pit covers, DeckedAt (SpanBaseChecks.cs)

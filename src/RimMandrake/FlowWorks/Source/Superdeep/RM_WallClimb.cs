@@ -264,6 +264,12 @@ namespace RimMandrake.FlowWorks
 					return;
 				}
 				pawn.pather.StopDead();
+				// RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH: too heavy for the ladder, it breaks as the climb starts
+				if (byLadder && RM_LadderWeight.BreaksUnder(pawn, RM_LadderParity.LadderLeaningAt(Map, Foot, WallCell)))
+				{
+					EndJobWith(JobCondition.Incompletable);
+					return;
+				}
 				pawn.rotationTracker.FaceCell(WallCell);
 			};
 			climb.tickAction = delegate

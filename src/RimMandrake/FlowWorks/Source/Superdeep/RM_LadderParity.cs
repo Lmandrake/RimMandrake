@@ -86,8 +86,10 @@ namespace RimMandrake.FlowWorks
 				return false;
 			}
 			ClimberTraits t = TraitsOf(p.def);
+			// RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH: a creature too heavy for a ladder tries one anyway, and
+			// breaks it (the owner's elephant)
 			return RM_LadderParityMath.ClimbEligible(p.BodySize, RM_LadderParitySettings.ladderMaxClimberBodySize, t.wheeled, t.arms,
-				t.jumps, t.slithers, t.over);
+				t.jumps, t.slithers, t.over) || RM_LadderWeight.HeavyTries(p, t.over);
 		}
 
 		// ── owner Q2 2026-10-23: chop a tree for the wood, then build ───────
@@ -834,6 +836,12 @@ namespace RimMandrake.FlowWorks
 		public static bool breachRepairEnabled = true;
 		public static bool ladderOverWalls = true;
 		public static float wallLadderSlowFactor = RM_LadderParityMath.DefaultWallLadderSlowFactor;
+		/// <summary>RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (owner 2026-11-28): a ladder breaks under a climber
+		/// heavier than this (RM_LadderWeightMath).</summary>
+		public static bool ladderWeightLimitOn = true;
+		public static float ladderWeightLimitKg = RM_LadderWeightMath.DefaultLimitKg;
+		public static bool ladderWeightCountsCarried = false;
+		public static bool ladderHeavyCreaturesTry = true;
 
 		// FLOWWORKS_RESET_BUILD_TWELVE_SCREENS_MISSING: MUST stay below the LAST public setting field.
 		private static readonly Dictionary<string, object> shippedDefaults = RM_SettingsReset.Snapshot(typeof(RM_LadderParitySettings));
@@ -855,6 +863,10 @@ namespace RimMandrake.FlowWorks
 			Scribe_Values.Look(ref breachRepairEnabled, "breachRepairEnabled", true);
 			Scribe_Values.Look(ref ladderOverWalls, "ladderOverWalls", true);
 			Scribe_Values.Look(ref wallLadderSlowFactor, "wallLadderSlowFactor", RM_LadderParityMath.DefaultWallLadderSlowFactor);
+			Scribe_Values.Look(ref ladderWeightLimitOn, "ladderWeightLimitOn", true);
+			Scribe_Values.Look(ref ladderWeightLimitKg, "ladderWeightLimitKg", RM_LadderWeightMath.DefaultLimitKg);
+			Scribe_Values.Look(ref ladderWeightCountsCarried, "ladderWeightCountsCarried", false);
+			Scribe_Values.Look(ref ladderHeavyCreaturesTry, "ladderHeavyCreaturesTry", true);
 		}
 
 		public static void DoSettingsSection(Listing_Standard list)
@@ -895,6 +907,20 @@ namespace RimMandrake.FlowWorks
 			list.Label("  Ladder over a wall: x" + wallLadderSlowFactor.ToString("0") + " a step", tooltip:
 				"How many of the climber's own steps the climb takes (climbing gear: see Climbing over walls).");
 			wallLadderSlowFactor = Mathf.Round(list.Slider(wallLadderSlowFactor, 1f, 20f));
+			list.CheckboxLabeled("Ladders break under heavy climbers", ref ladderWeightLimitOn,
+				"A creature heavier than the limit below breaks any ladder the moment it starts up or down it (or over a wall): a "
+			  + "crunch, a letter, and the creature stays where it was. Weight is the creature's Mass on its info card: body, worn "
+			  + "armor and clothes, weapons and inventory. Heavy armor counts; an elephant breaks one. Off: no ladder ever breaks.");
+			list.Label("  A ladder holds: " + ladderWeightLimitKg.ToString("0") + " kg", tooltip:
+				"An unarmored person is about 60 kg, 68 with a flak vest and a rifle; marine armor with a helmet and rifle makes 78, "
+			  + "cataphract 81. A muffalo is 144 kg, an elephant 240.");
+			ladderWeightLimitKg = Mathf.Round(list.Slider(ladderWeightLimitKg, RM_LadderWeightMath.MinLimitKg, RM_LadderWeightMath.MaxLimitKg));
+			list.CheckboxLabeled("  What a climber carries in its hands counts", ref ladderWeightCountsCarried,
+				"Off (default): a hauled stack or a rescued colonist adds nothing, so hauling out of a dig and pit rescues go on. On: "
+			  + "it counts, and a rescuer carrying a colonist (about 120 kg) breaks most ladders.");
+			list.CheckboxLabeled("  Heavy creatures try ladders anyway", ref ladderHeavyCreaturesTry,
+				"On: a creature too big or without arms to climb a ladder still tries one when it is too heavy for it, and breaks "
+			  + "it. Off: such creatures leave ladders alone, as before.");
 		}
 	}
 }

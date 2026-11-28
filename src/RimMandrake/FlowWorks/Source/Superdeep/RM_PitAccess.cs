@@ -92,7 +92,9 @@ namespace RimMandrake.FlowWorks
 			// RIMMANDRAKE_RESCUE_FLOWWORKS_STRANDED_COLONIST_REACHABLE_LADDER: a colonist stranded on his feet in a sealed pit is
 			// not held (IsTrapped asks captures only) but has no way out; he needs the ladder too (live 2026-11-12, run 18).
 			bool needsHelp = downed || RM_SuperdeepTrap.HasNoWayOut(p);
-			if (!needsHelp)
+			// RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH: a colonist on his feet too heavy for any ladder would
+			// break the rescue ladder at once, and the next one, every 2500 ticks: none is laid (his armor off, or a ramp, frees him)
+			if (!needsHelp || !downed && RM_LadderWeight.TooHeavy(p))
 			{
 				return RM_PitAccessMath.RescueLadder.None;
 			}
