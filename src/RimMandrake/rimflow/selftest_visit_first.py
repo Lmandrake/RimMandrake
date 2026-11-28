@@ -462,7 +462,7 @@ def five(switched=True):
                title="When FakeMod in-game visit 2 ends: read that its run of sc_canal_fire staged a tar sheet"),
            Led(STATION, kind="owed", state="ready", wait_until="2026-12-01T08:00:00Z", caused_by="FAKE_WALK_FAULT_ONE_FILED",
                title="When FakeMod is next staged for him: add a station for the pit cover that fades"),
-           Led(JETTY_ART, state="doing", wait_until="2026-11-28T08:00:00Z",
+           Led(JETTY_ART, state="doing", wait_until="2026-11-28T08:00:00Z", caused_by="FAKE_WALK_FAULT_ONE_FILED",
                title="FakeMod, default look Scrapper: the heavy bridge and both jetties still draw the OLD art"),
            Led(KEPT_ICON, needs="owner", caused_by="FAKE_WALK_FAULT_ONE_FILED",
                title="FakeMod 0.1.0: the rope bridge's menu icon still shows the old plank deck; the picture is KEPT"),
@@ -511,13 +511,193 @@ def t_an_item_that_cannot_start_holds_no_visit():
           and "FlowWorks" not in la, rs[0])
 
 
+def _sides(st, items, ids=None, by=None):
+    by = by if by is not None else {i: [] for i in items}
+    return VF.gate(list(ids or items), st, items, by, prose())
+
+
+def t_an_owed_item_is_no_path_ticket():
+    root = fake_root()
+    try:
+        st = VF.mod_state(root, MOD)
+        items, _sw = five(switched=False)
+        old = Led("OLD_TICKET_ONE_HARNESS")
+        items[old.id] = old
+        g = _sides(st, items, [OWED_READ, old.id])
+        sd = g["sides"][OWED_READ]
+        check("13 an owed item waits: it is not on the path", sd["side"] == "wait" and OWED_READ not in g["on"], sd)
+        check("13 its reason says whose act it is", sd["why"].startswith("an owed act of seat BENCH: no run starts on it"),
+              sd["why"])
+        check("13 it opens no path: the off-path ticket is held, and so is the owed item",
+              g["hold"] and old.id in g["held"] and OWED_READ in g["held"], g)
+    finally:
+        shutil.rmtree(root)
+
+
+def t_a_ticket_that_reads_the_visit_waits_for_its_end():
+    for exit_written in (False, True):
+        root = fake_root(exit_written=exit_written)
+        try:
+            st = VF.mod_state(root, MOD)
+            rd = Led("FAKE_READ_VISIT_RESULT", caused_by=CONFIRM5,
+                     title="When FakeMod in-game visit 2 ends: read that its run of sc_red staged the sheet")
+            g = _sides(st, {rd.id: rd})
+            sd = g["sides"][rd.id]
+            if not exit_written:
+                check("14 a ticket that reads the owed visit's result waits for that visit's end",
+                      sd["side"] == "wait" and "reads the result of in-game visit 2" in sd["why"], sd)
+            else:
+                check("14 after the visit ended it is classed as any other ticket", sd["side"] != "wait", sd)
+        finally:
+            shutil.rmtree(root)
+
+
+def t_a_walk_ticket_goes_after_the_visit_starts():
+    root = fake_root()
+    try:
+        st = VF.mod_state(root, MOD)
+        items, _sw = five(switched=False)
+        art = items[JETTY_ART]
+        art.caused_by = "FAKE_WALK_FAULT_ONE_FILED"
+        g = _sides(st, {art.id: art})
+        sd = g["sides"][art.id]
+        check("15 a walk ticket waits while the visit is owed and not started",
+              sd["side"] == "wait" and "from his walk: before his walk, after the visit starts" in sd["why"], sd)
+        drv = Led("RIMMANDRAKE_DRIVE_FAKEMOD_IN_GAME_ACCEPTANCE_VISIT_TWO")
+        its = {art.id: art, drv.id: drv}
+        by = {art.id: [], drv.id: [{"event": "file", "id": drv.id, "ts": "2026-11-28T23:00:00Z"}]}
+        sd = VF.gate([art.id], st, its, by, prose())["sides"][art.id]
+        check("15 once the visit's driver started, the walk ticket is on the path (before his walk)",
+              sd["side"] == "on" and "from his walk" in sd["why"] and "the visit has started" in sd["why"], sd)
+        by = {art.id: [], drv.id: [{"event": "file", "id": drv.id, "ts": "2026-11-20T19:00:00Z"}]}  # an earlier visit's
+        sd = VF.gate([art.id], st, its, by, prose())["sides"][art.id]
+        check("15 a driver filed before the visit opened does not start it", sd["side"] == "wait", sd)
+        names = Led("FAKE_WALK_FIX_NAMES_A_CHECK", caused_by="FAKE_WALK_FAULT_ONE_FILED",
+                    title="his walk: the cover slides; also run sc_green live")
+        sd = _sides(st, {names.id: names})["sides"][names.id]
+        check("15 a walk ticket that names a check of the visit goes before it", sd["side"] == "on"
+              and "sc_green" in sd["why"], sd)
+        visit = Led("FAKE_FIX_OF_VISIT_FAULT", caused_by=CONFIRM5)
+        sd = _sides(st, {visit.id: visit})["sides"][visit.id]
+        check("15 a ticket a visit or steward filed is still on the path", sd["side"] == "on", sd)
+    finally:
+        shutil.rmtree(root)
+    root = fake_root(stage="pre_human")
+    try:
+        st = VF.mod_state(root, MOD)
+        art = Led(JETTY_ART, caused_by="FAKE_WALK_FAULT_ONE_FILED")
+        sd = _sides(st, {art.id: art})["sides"][art.id]
+        check("15 after the visit (pre_human) the walk ticket is on the path", sd["side"] == "on", sd)
+    finally:
+        shutil.rmtree(root)
+
+
+def t_the_records_of_2_08_pm_pick_the_visit():
+    root = fake_root()
+    try:
+        st = VF.mod_state(root, MOD)
+        items, sw = five()
+        st["switches"] = sw
+        g = _sides(st, items)
+        check("16 none of the five is on the path", g["on"] == [], g["sides"])
+        want = {OWED_READ: "an owed act of seat BENCH", STATION: "an owed act of seat BENCH",
+                KEPT_ICON: "switched off by pipe", WALK_MAP: "switched off by pipe", JETTY_ART: "switched off by pipe"}
+        check("16 each has a side and a reason a person can read",
+              all(g["sides"][i]["side"] == "wait" and g["sides"][i]["why"].startswith(w) for i, w in want.items()),
+              {i: (g["sides"][i]["side"], g["sides"][i]["why"]) for i in items})
+        g = _sides(dict(st, switches={}), items)
+        check("16 without the switches: the icon is routed to him, the art and the walk map wait for the visit start",
+              g["sides"][KEPT_ICON]["why"].startswith("routed to him") and all(
+                  "from his walk: before his walk, after the visit starts" in g["sides"][i]["why"]
+                  for i in (JETTY_ART, WALK_MAP)) and g["on"] == [],
+              {i: g["sides"][i]["why"] for i in items})
+        # the bundle of 2:05 PM: none of its members on the path, so no restart; the tick's decision is the visit
+        import maturation_dispatch as MD
+        row = {"mod": MOD}
+        f = {"mod": MOD, "visit": 2, "version": "0.1.0", "exit": {"state": "absent"}, "owed": "run", "live_units": [],
+             "last_end": None, "killed": {}}
+        MD.decide_ingame({"ingame_enabled": True, "ingame_cap_tokens": 1000, "game_instances": ["a", "b"]}, {}, f,
+                         row, lambda d, why, need=None: row.update(decision=d, why=why), NOW, (True, "ok"), 0, [], None)
+        check("16 the tick's decision is the visit", row.get("decision") in ("launch", "bridge_held", "driver_busy"),
+              row)
+    finally:
+        shutil.rmtree(root)
+
+
+def t_the_replay_names_a_holder_start_the_rule_would_not_make():
+    root = fake_root()
+    try:
+        items, _sw = five(switched=False)
+        by = {i: [] for i in items}
+        b = {"id": "WB-mod-FakeMod-2", "system": "mod:%s" % MOD, "members": list(items), "at": T208,
+             "launched_by": "maturation_dispatch holder", "lead": OWED_READ,
+             "units": [{"unit": "u-holder", "at": T208, "kind": "launch"}]}
+        def run():
+            keep = VF.road_back
+            VF.road_back = lambda m: set()
+            try:
+                return VF.replay(MOD, settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root, bundle=b)
+            finally:
+                VF.road_back = keep
+        r = run()
+        s0 = (r.get("steps") or [{}])[0]
+        check("17 the replay names the holder launch on the owed reading as a start the rule would not make",
+              s0.get("kind") == "launch" and s0.get("lead") == OWED_READ and s0.get("hold") is True
+              and (r.get("cut") or {}).get("unit") == "u-holder", r)
+        items[JETTY_ART].caused_by = CONFIRM5       # planted: one member a visit filed, so on the path
+        r = run()
+        s0 = (r.get("steps") or [{}])[0]
+        check("17 with an on-path member open the holder launch stands", s0.get("hold") is False and not r.get("cut"), r)
+    finally:
+        shutil.rmtree(root)
+
+
+def t_a_walk_ticket_is_worked_before_his_walk():
+    import maturation_autonomy as AUT
+
+    def route(s, reader):
+        row = {"mod": MOD, "stage": "pre_human", "decision": "not_offline"}
+        AUT._route("/nonexistent", {"launch_tries": 3}, s, {"arrived": {}}, row, "0.1.0", lambda m: None,
+                   lambda m: True, lambda ids, **kw: [], fx_walk_owed=lambda root, mod: {"owed": set(), "why": None},
+                   fx_walk_game=lambda: None, fx_walk_prep=reader)
+        return row
+    root = fake_root(stage="pre_human")
+    try:
+        st = VF.mod_state(root, MOD)
+        items, _sw = five(switched=False)
+        art, wmap = items[JETTY_ART], items[WALK_MAP]
+        by = {i: [] for i in items}
+
+        def reader(mod):
+            g = VF.gate(list(items), st, items, by, prose())
+            return [i for i in g["on"] if g["sides"][i]["why"].startswith(VF.WALK_SIDE)]
+        check("18 after the visit, the walk tickets that can start are the walk-prep work",
+              sorted(reader(MOD)) == sorted([art.id, wmap.id]), reader(MOD))
+        s = {}
+        row = route(s, reader)
+        check("18 at Stage 7 a walk ticket gets one fixer run before the walk brief", row.get("aut") == "fixer"
+              and row.get("fix_for") == "walk" and row.get("fix_item") in (art.id, wmap.id), row)
+        s = {"fixers": {art.id: {"item": art.id, "unit": "u1"}, wmap.id: {"item": wmap.id, "unit": "u2"}}}
+        row = route(s, reader)
+        check("18 once each has had its one run, the walk brief runs", row.get("aut") != "fixer"
+              and row.get("walk_prep_spent") == reader(MOD), row)
+        row = route({}, lambda m: (_ for _ in ()).throw(OSError("ledger gone")))
+        check("18 a reading that could not be made is said, and the walk brief runs as before",
+              row.get("aut") != "fixer" and "ledger gone" in str(row.get("walk_prep_unread")), row)
+    finally:
+        shutil.rmtree(root)
+
+
 def main():
     for t in [t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
               t_an_owed_visit_with_nothing_live_is_a_need, t_the_replay_reads_each_restart_at_its_time,
-              t_an_item_that_cannot_start_holds_no_visit]:
+              t_an_item_that_cannot_start_holds_no_visit, t_an_owed_item_is_no_path_ticket,
+              t_a_ticket_that_reads_the_visit_waits_for_its_end, t_a_walk_ticket_goes_after_the_visit_starts,
+              t_the_records_of_2_08_pm_pick_the_visit, t_the_replay_names_a_holder_start_the_rule_would_not_make,
+              t_a_walk_ticket_is_worked_before_his_walk]:
         print("-- %s" % t.__name__)
         try:
             t()

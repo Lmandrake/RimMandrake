@@ -1509,7 +1509,7 @@ def visit_reading(rec, open_ids, now=None):
     mod = system[len("mod:"):]
     import visit_first as VF
     try:
-        st = VF.mod_state(REPO, mod, now)
+        st = VF.add_switches(VF.mod_state(REPO, mod, now))
         if not st["window"]:
             return None
         items, by = VF.ledger()

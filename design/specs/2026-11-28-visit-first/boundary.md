@@ -7,7 +7,9 @@ commit sent the in-game checks that it touched back to "owed". Census:
 `design/concepts/FlowWorks/version/why_still_0_1_0_2026-11-28.md`. The Conductor's design is the six lines of the
 item's brief (`D:\ClaudeWork\rimmandrake\conductor\briefs\visit_before_old_tickets_20261128.md`).
 
-Code: `src/RimMandrake/rimflow/visit_first.py` (all of it); the bundle's restart gate in `work_bundle.loc_plan`; the
+Code: `src/RimMandrake/rimflow/visit_first.py` (all of it); the road back's and the holder's cannot-start filter
+(`maturation_autonomy.cannot_start_reader`, `_road_back`; `maturation_dispatch.pilot_holders`); the walk-prep step
+(`maturation_autonomy.walk_prep_tickets`, `_walk_prep`, its call in `_route` at `pre_human`); the bundle's restart gate in `work_bundle.loc_plan`; the
 `walk_wait` row of `list_dispatch` (`gather` reads `visit_first.Waits`, `_decide` puts the row) and its readers
 (`list_pipeline._NOT_RUN`, `maturation_nonmod.GROUP_OF` and its group `walk`, `list_dispatch._mod_fields`); the
 visit-launch reading in `maturation_dispatch.gather` (`visit_writers`, `add_visit_writers`) and `decide_ingame`; the
@@ -29,12 +31,13 @@ split in `src/RimMandrake/Utils/maturation_now.py` (`launch_job`, `launches_line
     `ON PATH:`). This is the one command; it is never refused for its words;
   - (a ticket that the mod's next-version list names, `version/next_version/*.md`, is off the path: it is the next
     version's work, even when a walk result names it);
+  - (a ticket that **waits**, below, is not on the path);
   - **road back**: the stage record's road back holds it open (`work_bundle.road_back_ids`): the stage's exit refuses
     while it is open;
-  - **filed by a visit, a steward or his walk**: its cause chain (`caused_by`, followed to its root) reaches an item
-    that the stage record names on a move, an item named in a `walk_brief/walk_*_result.md`, or an item whose id names
-    the mod's visit driver, steward, route or confirm run (`DRIVE_<MOD>_IN_GAME`, `STEWARD_<MOD>`, `ROUTE_<MOD>`,
-    `CONFIRM_<MOD>`);
+  - **filed by a visit or a steward**: its cause chain (`caused_by`, followed to its root) reaches an item that the
+    stage record names on a move out of a stage other than `his_walk`, or an item whose id names the mod's visit
+    driver, steward, route or confirm run (`DRIVE_<MOD>_IN_GAME`, `STEWARD_<MOD>`, `ROUTE_<MOD>`, `CONFIRM_<MOD>`; a
+    `ROUTE_<MOD>_WALK` run is his walk's);
   - **his words**: an `ownerSaid` or `byCard` on any event of it, dated after the end of the mod's last walk (the last
     move out of `his_walk`), or after the version's lock when he never walked it; or it is a fast add
     (`infrastructure/state/fast_adds/<ID>.json`);
@@ -44,7 +47,20 @@ split in `src/RimMandrake/Utils/maturation_now.py` (`launch_job`, `launches_line
     or SUCCESS). The rows are read in the order the stage reads them (`build_match._visit_rows`): for each visit k, the
     early rows of visit k (`before_visit` k), then visit k's own rows. A spoiled row (COULD NOT LOOK, an apparatus or
     environment fault) never replaces a real one (`live_kinds.later`). A check that is only owed again after a change
-    is not red.
+    is not red;
+  - **from his walk, and it names a check of the visit**: its cause chain reaches an item that a move out of
+    `his_walk` names or that a `walk_brief/walk_*_result.md` names, and its title or prose names a live check of
+    `version/test_table.json` (kind `live...`): the visit must see its result;
+  - **from his walk, after the visit starts**: the same walk origin and no check named. It is on the path once the
+    owed visit has started (a ledger item of the mod's visit driver, `DRIVE_<MOD>_IN_GAME...`, filed at or after the
+    move that opened the visit), or when no visit is owed (`pre_human`, `his_walk`). Before that it **waits**.
+- **waits** (side `wait`): it is not started, it opens no path for the off-path tickets, and it holds no visit. Its
+  reason says why, in this order:
+  - **cannot start** (`cannot_start`): kind `owed` ("an owed act of seat <S>: no run starts on it"), a dated wait
+    still ahead, a `./pipe off item:<ID>` switch, or routed to him (needs `owner`);
+  - **reads the visit's result**: its title says its work starts when the owed visit ends ("When <Mod> in-game visit
+    N ends", "after visit N ends");
+  - **from his walk, before the visit starts**: "from his walk: before his walk, after the visit starts".
 - **off the path**: every other ticket of that mod.
 - **cannot class**: the ticket's events, prose or the mod's files cannot be read. Such a ticket **waits** (it is not
   started, as off the path), and it **holds no visit**. Why: "nothing launches on a blind reading" binds the lane, and
@@ -68,6 +84,9 @@ read-only.
 - **the-ledger.** `model.read()` events and `model.replay().items`.
 - **the-run-records.** `detached_helper.all_records()`; a record's `env` (`RM_CONTROL_MOD`, `RM_CONTROL_STAGE`,
   `RM_READ_ONLY`, `RM_WORK_BUNDLE`), `item`, `clone`, `next_act_owner`.
+- **the-item-fields.** A ledger item's `kind`, `owner`, `needs`, `wait_until`, `wait_reason`, `title` and `caused_by`
+  (`model.replay().items`), and the live `item:` rows of control.py's switches (`item_switches`). A control store that
+  cannot be read gives no switch to the sides (`switches_unread`); every launch still reads the store and refuses.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -82,6 +101,13 @@ read-only.
   `ingame_enabled`, the account or the spend limit.
 - **a-cause-chain-through-an-unrecorded-parent.** A ticket that a visit found but that was filed with no `caused_by`
   and no mention in a walk result is off the path. The Conductor's on-path command puts it on.
+- **a-visit-started-by-hand.** "The visit has started" reads the ledger item of the mod's visit driver. A visit that a
+  hand starts under another item name is not seen until its `## Exit` is written; until then a walk ticket waits.
+- **a-reading-in-other-words.** "Reads the visit's result" reads the title's words ("when ... visit N ends"). A
+  ticket that says so in other words is classed by the other rules. Most such tickets are kind `owed`, which waits.
+- **a-walk-ticket-that-changes-a-check-without-naming-it.** A walk ticket that changes code a check of the visit
+  exercises, and names no check, waits until the visit starts. The Conductor's on-path command puts it before the
+  visit.
 - **an-unreadable-fast-add-record.** One record in `infrastructure/state/fast_adds/` that exists and cannot be read,
   of any mod, makes the mod's reading unread: every open ticket of the mod waits, and its row says what could not be
   read.
@@ -116,6 +142,28 @@ read-only.
   members open at that restart and the ledger events written by then: a member that closed after the restart still
   counts as open there, so an on-path fix that was open then lets the restart go on.
 
+- **an-owed-item-is-no-path-ticket.** `side` gives a kind `owed` ticket the side `wait` with the words "an owed act
+  of seat <S>: no run starts on it"; it opens no path, so the off-path tickets stay held, and it is held itself.
+- **a-ticket-that-reads-the-visit-waits-for-its-end.** While visit N is owed, a ticket whose title says that its work
+  starts when visit N ends waits ("it reads the result of in-game visit N"); once the visit's `## Exit` is written it
+  is classed by the other rules.
+- **a-walk-ticket-goes-after-the-visit-starts.** A ticket from his walk that names no check of the visit waits while
+  the visit is owed and not started ("from his walk: before his walk, after the visit starts"), and is on the path
+  once the visit's driver item is filed after the visit opened, or at `pre_human`. A walk ticket that names a check of
+  the visit is on the path. A ticket that a visit or a steward filed is on the path as before.
+- **the-records-of-2-08-pm-pick-the-visit.** On the five tickets of FlowWorks at 2:08 PM PST 2026-11-28 (their kinds,
+  waits, needs, causes and the five `pipe off item:` switches), none is on the path, each has the side `wait` and a
+  reason a person can read, and the tick's in-game decision is the visit.
+- **the-replay-names-a-holder-start-the-rule-would-not-make.** `visit_first.py replay <Mod>` classes the tick's holder
+  launch of a mod bundle (`launched_by` "maturation_dispatch holder") on its lead at its time: a lead that is not on
+  the path, with no member on the path, is named "a fixer start that the repaired rule would not make", and the
+  bundle is cut there.
+- **a-walk-ticket-is-worked-before-his-walk.** At Stage 7 (`pre_human`), before the walk-brief reader, each open walk
+  ticket of the mod that is on the path (`maturation_autonomy.walk_prep_tickets`) gets one fixer run with the
+  walk-finding brief (`_walk_prep`, fix_for `walk`), one per tick; once each has had its run, the walk brief runs
+  (`walk_prep_spent`). A reading that could not be made is said (`walk_prep_unread`) and the walk brief runs as before.
+  Why this stage: the visit's driver holds the mod's one live run until the visit ends, so Stage 7 is the first stage
+  after the visit started where such a run can start.
 - **an-item-that-cannot-start-holds-no-visit.** A ticket that cannot start now (`visit_first.cannot_start`: kind
   `owed`, a dated wait still ahead, a `./pipe off item:<ID>` switch) gets no road-back fixer and no holder run
   (`maturation_autonomy._road_back` with `cannot_start_reader`, `maturation_dispatch.pilot_holders`). With no other

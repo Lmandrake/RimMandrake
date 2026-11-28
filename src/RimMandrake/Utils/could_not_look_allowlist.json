@@ -320,7 +320,8 @@
   "src/RimMandrake/rimflow/visit_first.py::_epoch::except-returns-empty": 1,
   "src/RimMandrake/rimflow/visit_first.py::_json::except-returns-empty": 1,
   "src/RimMandrake/rimflow/visit_first.py::_jsonl::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": 1
+  "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_autonomy.py::_walk_prep::except-returns-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
@@ -1342,6 +1343,9 @@
   ],
   "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": [
    "NOT A COLLAPSE: no SUMMARY.md is \"no Exit section\", as maturation.read_ingame_exit reads an absent visit record; any other error raises Unreadable (design/specs/2026-11-28-visit-first/boundary.md)"
+  ],
+  "src/RimMandrake/rimflow/maturation_autonomy.py::_walk_prep::except-returns-empty": [
+   "NOT A COLLAPSE: the could-not-look is said on the row (walk_prep_unread, with the error), and False is \"walk prep decides nothing\": the walk-brief reader runs as before, which reads the open tickets itself (design/specs/2026-11-28-visit-first/boundary.md a-walk-ticket-is-worked-before-his-walk)"
   ]
  }
 }

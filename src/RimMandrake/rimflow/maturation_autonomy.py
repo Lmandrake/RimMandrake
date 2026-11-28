@@ -1001,7 +1001,7 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                    fx_exam=fx.get("exam_gate", lambda m: exam_gate(root, m)), endings=endings, fx_version_bugs=vbugs,
                    fx_walk_owed=fx.get("walk_owed"), fx_walk_game=fx.get("walk_game"),
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
-                   fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now))
+                   fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"))
             if row.get("decision") == "designer_blocked":
                 # a Designer blocked on a filed fix item (a pipeline defect) gets that item's one fixer run; the mod
                 # stays paused meanwhile (RIMMANDRAKE_BUDGET_DESIGNER_EXAM_HELPERS_FIVE_READERS_ZERO_SLOTS)
@@ -1389,6 +1389,45 @@ def cannot_start_reader(now=None, items=None, switches=None):
     return why
 
 
+def walk_prep_tickets(mod):
+    """-> the open tickets of `mod` that visit_first sides on the path as walk tickets ("from his walk: before his
+    walk"): his walk's work that no check of the visit reads, owed before his next walk. Raises when the mod's files or
+    the ledger cannot be read (the caller says it)."""
+    import visit_first as VF
+    st = VF.add_switches(VF.mod_state(VF.REPO, mod))
+    if not st.get("window"):
+        return []
+    items, by = VF.ledger()
+    g = VF.gate(VF.mod_tickets(mod, items), st, items, by, VF.prose_reader(), VF.road_back(mod))
+    return [i for i in g["on"] if str((g["sides"].get(i) or {}).get("why") or "").startswith(VF.WALK_SIDE)]
+
+
+def _walk_prep(s, row, cfg, reader):
+    """At Stage 7 (pre_human), before the walk-brief reader: each open walk ticket of the mod (walk_prep_tickets) gets
+    one fixer run, the walk-finding brief (fix_for walk), one per tick. -> True when the row is that fixer. A ticket
+    whose one run ended with it open is spent: the walk brief goes on and names nothing new (its reader reads the open
+    tickets). A reading that could not be made is said on the row (walk_prep_unread) and the walk brief runs as before.
+    Why: a walk ticket waits while the visit is owed (visit_first: "from his walk: before his walk, after the visit
+    starts"); the visit's driver holds the mod's one run until it ends, so this is the first stage where it can run
+    (RIMMANDRAKE_REPAIR_VISIT_FIRST_FIXER_RAN_BEFORE_OWED_VISIT)."""
+    mod = row["mod"]
+    try:
+        ids = list(reader(mod))
+    except Exception as e:  # noqa: BLE001
+        row["walk_prep_unread"] = "%s: %s" % (type(e).__name__, e)
+        return False
+    fixed = s.setdefault("fixers", {})
+    todo = [i for i in ids if i not in fixed] + [i for i in ids if i in fixed and _retriable(fixed[i], cfg, mod)]
+    if not todo:
+        if ids:
+            row["walk_prep_spent"] = ids
+        return False
+    row.update(aut="fixer", fix_item=todo[0], fix_for="walk", decision="fixer", need=None,
+               why="walk ticket %s (of %d open: %s) gets one fixer run before the walk brief: it is from his walk and "
+                   "owed before his walk; no check of the visit read it" % (todo[0], len(ids), ", ".join(ids)))
+    return True
+
+
 def _road_back(s, row, open_items, now=None, moved=False, endings=None, cfg=None, ver=None, version_bugs=None,
                paused_items=None, runs_of=None, cannot_start=None):
     """-> True when the mod's open road back decides the row: a fixer on its next open item, fixers spent, or an
@@ -1645,7 +1684,7 @@ def _fix_chain_ended(f):
 
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
-           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None):
+           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     dst = dstate(mod)
     lc = chain_owed(dst)
@@ -1708,6 +1747,8 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     if stage in STEWARD_STAGES and dec == "not_offline":
         skey = _arrival_key(s, "%s|%s" % (ver, stage), (f.get("arrived") or {}).get(stage))
+        if stage == "pre_human" and _walk_prep(s, row, cfg, fx_walk_prep or walk_prep_tickets):
+            return
         if stage == "pre_human":
             # Stage 7 judges nothing (owner, 2026-11-17, RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): one
             # fresh reader, who made none of the evidence writes, writes his walk brief; it has no veto

@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 WINDOW_STAGES = ("in_game", "pre_human", "his_walk")
 ON_PATH_MARK = "ON PATH:"
+WALK_SIDE = "from his walk"     # the words that start a walk ticket's side (maturation_autonomy._walk_prep)
 PASS_WORDS = ("PASS", "SUCCESS")
 CLOSED = ("done", "dropped", "superseded")
 ON_PATH_CMD = "python3 src/RimMandrake/rimflow/visit_first.py on-path %s --why \"...\""
@@ -149,7 +150,8 @@ def mod_state(root, mod, now=None):
     vdir = os.path.join(root, "design", "concepts", mod, "version")
     out = {"mod": mod, "window": False, "why": "", "version": None, "stage": None, "visit": None, "owed": False,
            "owed_since": None, "last_walk_end": None, "lock_at": None, "roots": set(), "walk_named": set(), "red": {},
-           "fast_adds": set(), "next_named": set(), "id_rx": None}
+           "fast_adds": set(), "next_named": set(), "id_rx": None, "walk_roots": set(), "checks": set(),
+           "driver_rx": None}
     v = _json(os.path.join(vdir, "VERSION.json"))
     if not isinstance(v, dict):
         return dict(out, why="%s has no version (VERSION.json)" % mod)
@@ -175,6 +177,7 @@ def mod_state(root, mod, now=None):
         out["owed"] = not _has_exit(os.path.join(vdir, "in_game", "visit_%d" % n, "SUMMARY.md"))
         out["owed_since"] = _epoch(ins[-1].get("at")) if ins else _epoch(rec.get("since"))
     out["roots"] = {str(m["item"]) for m in moves if m.get("item")}
+    out["walk_roots"] = {str(m["item"]) for m in moves if m.get("item") and m.get("from") == "his_walk"}
     for p in glob.glob(os.path.join(vdir, "walk_brief", "walk_*_result.md")):
         try:
             with open(p, encoding="utf-8", errors="replace") as f:
@@ -190,13 +193,48 @@ def mod_state(root, mod, now=None):
     tt = _json(os.path.join(vdir, "test_table.json"))
     lb = _json(os.path.join(vdir, "locked_bars.json"))
     out["red"] = red_deciders(vdir, tt, set(lb.get("ids") or []) if isinstance(lb, dict) else set())
+    out["checks"] = {str(t) for t, x in ((tt or {}).get("tests") or {}).items()
+                     if isinstance(x, dict) and str(x.get("kind", "")).startswith("live")}
     for p in glob.glob(os.path.join(root, "infrastructure", "state", "fast_adds", "*.json")):
         fa = _json(p)
         if isinstance(fa, dict) and fa.get("mod") == mod and fa.get("id"):
             out["fast_adds"].add(str(fa["id"]))
     word = re.sub(r"[^A-Z0-9]", "", mod.upper())
     out["id_rx"] = re.compile(r"(?:^|_)(?:DRIVE_%s_IN_GAME|STEWARD_%s|ROUTE_%s|CONFIRM_%s)(?:_|$)" % ((word,) * 4))
+    out["driver_rx"] = re.compile(r"(?:^|_)DRIVE_%s_IN_GAME(?:_|$)" % word)
+    out["walk_rx"] = re.compile(r"(?:^|_)ROUTE_%s_WALK(?:_|$)" % word)
     return out
+
+
+def visit_started(st, items, events_by_id):
+    """True when the owed visit has started: a ledger item of the mod's visit driver (DRIVE_<MOD>_IN_GAME...) was filed
+    at or after the move that opened the visit. Read once per mod reading and ledger (st["_started"])."""
+    key = id(events_by_id)
+    if (st.get("_started") or (None,))[0] == key:
+        return st["_started"][1]
+    t0, rx, got = st.get("owed_since"), st.get("driver_rx"), False
+    if rx is not None and isinstance(t0, (int, float)) and isinstance(events_by_id, dict):
+        for iid in items:
+            if not rx.search(str(iid)):
+                continue
+            ts = [_epoch(e.get("ts")) for e in events_by_id.get(iid) or [] if e.get("event") in ("file", "spawn")]
+            if any(t is not None and t >= t0 for t in ts):
+                got = True
+                break
+    st["_started"] = (key, got)
+    return got
+
+
+def reads_visit(st, text):
+    """-> the visit number when the text says its work starts when the owed visit ends ("When <Mod> in-game visit N
+    ends", "after visit N ends"), else None."""
+    n = st.get("visit")
+    if not st.get("owed") or not n:
+        return None
+    if re.search(r"\b(?:when|after|once)\b[^.:;]{0,60}?\bvisit %d\b[^.:;]{0,20}?\b(?:ends|has ended|is over|closes)\b"
+                 % int(n), text, re.I):
+        return n
+    return None
 
 
 def cannot_start(it, now=None, switch=None, owner=True):
@@ -219,6 +257,18 @@ def cannot_start(it, now=None, switch=None, owner=True):
     if owner and _g(it, "needs") == "owner":
         return "routed to him (needs owner): no run does his act"
     return None
+
+
+def add_switches(st):
+    """st with st["switches"], the live `pipe off item:` switches, for the real callers (show, the lane's Waits, the
+    bundle restart). A store that cannot be read gives none, said in st["switches_unread"]: every launch still reads the
+    store itself and refuses on it."""
+    if isinstance(st, dict) and st.get("window") and "switches" not in st:
+        try:
+            st["switches"] = item_switches()
+        except Unreadable as e:
+            st["switches"], st["switches_unread"] = {}, str(e)
+    return st
 
 
 def item_switches():
@@ -252,7 +302,7 @@ def _chain(iid, items):
     return out
 
 
-def side(iid, st, items, events_by_id, prose_of, road_back=()):
+def side(iid, st, items, events_by_id, prose_of, road_back=(), now=None):
     """-> {"side": "on" | "off" | "unread", "why"} for one ticket of the mod, by the page's rules in its order."""
     evs = events_by_id.get(iid) if isinstance(events_by_id, dict) else None
     if evs is None and events_by_id is None:
@@ -263,16 +313,30 @@ def side(iid, st, items, events_by_id, prose_of, road_back=()):
             return {"side": "on", "why": "the Conductor put it on the path: %s" % str(e["text"])[len(ON_PATH_MARK):].strip()}
     if iid in st.get("next_named", ()):
         return {"side": "off", "why": "the next-version list of %s names it (version/next_version/)" % st["mod"]}
+    no = cannot_start(items.get(iid), now, st.get("switches"))
+    if no:
+        return {"side": "wait", "why": "%s; it holds no visit" % no}
+    title = _g(items.get(iid), "title")
+    title = title if isinstance(title, str) else ""      # an item with no title says nothing of a visit
+    rv = reads_visit(st, title)
+    if rv:
+        return {"side": "wait", "why": "it reads the result of in-game visit %s: it starts after that visit ends, and "
+                                       "holds no visit" % rv}
     if iid in set(road_back or ()):
         return {"side": "on", "why": "the stage record's road back holds it open"}
     if iid in st["fast_adds"]:
         return {"side": "on", "why": "it is a fast add of %s" % st["mod"]}
+    walk = None
     for a in _chain(iid, items):
-        if a in st["roots"] or a in st["walk_named"] or (st["id_rx"] and st["id_rx"].search(a)):
-            how = ("a move of the stage record names %s" % a if a in st["roots"] else
-                   "a walk result names %s" % a if a in st["walk_named"] else "%s is a visit or steward run" % a)
-            return {"side": "on", "why": "filed by a visit, a steward or his walk (%s)" % (
+        wr = st.get("walk_rx")
+        if a in st.get("walk_roots", ()) or (wr is not None and wr.search(a)):
+            walk = walk or (a, "a walk's move of the stage record names %s" % a)
+        elif a in st["roots"] or (st["id_rx"] and st["id_rx"].search(a)):
+            how = "a move of the stage record names %s" % a if a in st["roots"] else "%s is a visit or steward run" % a
+            return {"side": "on", "why": "filed by a visit or a steward (%s)" % (
                 how if a == iid else "its cause chain reaches %s: %s" % (a, how))}
+        elif a in st["walk_named"]:
+            walk = walk or (a, "a walk result names %s" % a)
     since = st["last_walk_end"] if st["last_walk_end"] is not None else st["lock_at"]
     for e in evs:
         if e.get("ownerSaid") or e.get("byCard"):
@@ -287,6 +351,19 @@ def side(iid, st, items, events_by_id, prose_of, road_back=()):
     for t, why in sorted(st["red"].items()):
         if re.search(r"(?<![\w])%s(?![\w])" % re.escape(t), text):
             return {"side": "on", "why": "it names %s, a check that decides a locked bar and is not PASS (%s)" % (t, why)}
+    if walk:
+        a, how = walk
+        src = how if a == iid else "its cause chain reaches %s: %s" % (a, how)
+        for t in sorted(st.get("checks") or ()):
+            if re.search(r"(?<![\w])%s(?![\w])" % re.escape(t), text):
+                return {"side": "on", "why": "from his walk (%s), and it names %s, a check of the visit: the visit must "
+                                             "see its result" % (src, t)}
+        if st.get("owed") and not visit_started(st, items, events_by_id):
+            return {"side": "wait", "why": "from his walk: before his walk, after the visit starts (%s); no check of "
+                                           "in-game visit %s reads what it changes, so it holds no visit" % (
+                                               src, st.get("visit"))}
+        return {"side": "on", "why": "from his walk: before his walk (%s); %s" % (
+            src, "the visit has started" if st.get("owed") else "%s stands at %s" % (st["mod"], st["stage"]))}
     return {"side": "off", "why": "it decides no bar of %s %s" % (st["mod"], st["version"])}
 
 
@@ -309,24 +386,27 @@ def _pac(t):
         return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t))
 
 
-def gate(ids, st, items, events_by_id, prose_of, road_back=()):
-    """-> {"hold": bool, "held": {id: why}, "sides": {id: side}, "on": [], "off": [], "unread": []} over the open
-    tickets `ids` of one mod. In the window with no on-path ticket among `ids`, every off-path and unread ticket is
-    held (line 1); with one, nothing is held (line 2, they ride along); outside the window nothing is held (line 3)."""
+def gate(ids, st, items, events_by_id, prose_of, road_back=(), now=None):
+    """-> {"hold": bool, "held": {id: why}, "sides": {id: side}, "on": [], "off": [], "unread": [], "wait": []} over
+    the open tickets `ids` of one mod. In the window with no on-path ticket among `ids`, every off-path and unread
+    ticket is held (line 1); with one, they ride along (line 2); outside the window nothing is held (line 3). A ticket
+    that waits (side wait: it cannot start, it reads the visit's result, or it is a walk ticket before the visit starts)
+    is held in the window with its own reason, opens no path, and holds no visit."""
     ids = [i for i in ids if _g(items.get(i), "state") not in CLOSED]
-    sides = {i: side(i, st, items, events_by_id, prose_of, road_back) for i in ids} if st.get("window") else {}
+    sides = {i: side(i, st, items, events_by_id, prose_of, road_back, now) for i in ids} if st.get("window") else {}
     on = [i for i in ids if (sides.get(i) or {}).get("side") == "on"]
     off = [i for i in ids if (sides.get(i) or {}).get("side") == "off"]
     unread = [i for i in ids if (sides.get(i) or {}).get("side") == "unread"]
+    wait = [i for i in ids if (sides.get(i) or {}).get("side") == "wait"]
     hold = bool(st.get("window")) and not on
-    held = {}
+    held = {i: sides[i]["why"] for i in wait}
     if hold:
         for i in off:
             held[i] = "%s; on the path: `%s`" % (wait_words(st), ON_PATH_CMD % i)
         for i in unread:
             held[i] = "could not look whether it is on the path (%s), so it waits and holds no visit; %s; on the path: " \
                       "`%s`" % (sides[i]["why"], wait_words(st), ON_PATH_CMD % i)
-    return {"hold": hold, "held": held, "sides": sides, "on": on, "off": off, "unread": unread}
+    return {"hold": hold, "held": held, "sides": sides, "on": on, "off": off, "unread": unread, "wait": wait}
 
 
 class Waits(object):
@@ -342,7 +422,7 @@ class Waits(object):
     def of(self, mod, iid):
         if mod not in self._st:
             try:
-                self._st[mod] = mod_state(self.root, mod)
+                self._st[mod] = add_switches(mod_state(self.root, mod))
             except Unreadable as e:
                 self._st[mod] = {"unread": str(e)}
         st = self._st[mod]
@@ -367,6 +447,8 @@ class Waits(object):
         if sd.get("side") == "unread":
             return "could not look whether it is on the path (%s), so it waits and holds no visit; %s; on the path: " \
                    "`%s`" % (sd["why"], wait_words(st), ON_PATH_CMD % iid)
+        if sd.get("side") == "wait":
+            return "%s (%s %s, the visit goes first)" % (sd["why"], st["mod"], st["version"])
         return None
 
 
@@ -416,13 +498,14 @@ def road_back(mod):
 # ---- the command line -----------------------------------------------------------------------------------------------
 
 def cmd_show(o):
-    st = mod_state(REPO, o.mod)
+    st = add_switches(mod_state(REPO, o.mod))
     items, by = ledger()
     ids = mod_tickets(o.mod, items)
     g = gate(ids, st, items, by, prose_reader(), road_back(o.mod) if st["window"] else ())
     print("%s: window %s (%s), stage %s, visit %s, owed %s since %s" % (
         o.mod, st["window"], st["why"] or "in the window", st["stage"], st["visit"], st["owed"], _pac(st["owed_since"])))
-    print("hold: %s; on the path %d, off %d, cannot class %d" % (g["hold"], len(g["on"]), len(g["off"]), len(g["unread"])))
+    print("hold: %s; on the path %d, waits %d, off %d, cannot class %d" % (
+        g["hold"], len(g["on"]), len(g["wait"]), len(g["off"]), len(g["unread"])))
     for i in ids:
         s = g["sides"].get(i) or {"side": "-", "why": st["why"]}
         print("  %-6s %-64s %s" % (s["side"], i, s["why"]))
@@ -526,15 +609,30 @@ def replay(mod, bundle_id=None, settle_s=None, records=None, ledger_fn=None, roo
         for m in bundle["members"]:
             ts = [x for x in (_ended_at(e, bundle.get("at") or 0, bundle["system"]) for e in by.get(m, [])) if x]
             done[m] = min(ts) if ts else None
+        holder = str(bundle.get("launched_by") or "").startswith("maturation_dispatch holder")
         for u in units:
-            if u.get("kind") != "restart":
+            if u.get("kind") != "restart" and not (u.get("kind") == "launch" and holder):
                 continue
             t = u.get("at") or 0
             opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]
             then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}     # no word written later
             then_items = dict(items, **{m: _OpenAt(items.get(m)) for m in opened})   # open then, whatever its state now
-            g = gate(opened, st, then_items, then, prose_reader(), rb)
-            steps.append({"at": t, "unit": u.get("unit"), "open": len(opened), "on": g["on"], "hold": g["hold"]})
+            g = gate(opened, st, then_items, then, prose_reader(), rb, now=t)
+            step = {"at": t, "unit": u.get("unit"), "open": len(opened), "on": g["on"], "hold": g["hold"],
+                    "kind": u.get("kind")}
+            if u.get("kind") == "launch":
+                # the tick's holder launch on its lead: the repaired rule makes no fixer start on a lead that waits
+                lead = bundle.get("lead") or (opened[0] if opened else None)
+                ls = (g["sides"].get(lead) or {}) if lead else {}
+                step.update(lead=lead, lead_side=ls.get("side"), lead_why=ls.get("why"))
+                if ls.get("side") != "on" and not g["on"]:
+                    step["hold"] = True
+                elif ls.get("side") != "on":
+                    step["hold"] = False    # the holder would lead with an on-path member instead
+            else:
+                step["kind"] = "restart"
+            steps.append(step)
+            g = dict(g, hold=step["hold"])
             if g["hold"] and cut is None:
                 cut = {"at": t, "unit": u.get("unit"), "open": opened}
     cut_at = cut["at"] if cut else None
@@ -590,6 +688,12 @@ def cmd_replay(o):
         return 2
     print("visit owed since %s; bundle %s" % (_pac(r["opened"]), r["bundle"]))
     for x in r["steps"]:
+        if x.get("kind") == "launch":
+            print("  holder launch %s at %s on %s (%s: %s): %d open, on the path %s -> %s" % (
+                x["unit"], _pac(x["at"]), x.get("lead"), x.get("lead_side"), x.get("lead_why"), x["open"],
+                ", ".join(x["on"]) or "none", "a fixer start that the repaired rule would not make (the visit goes "
+                "first)" if x["hold"] else "launches"))
+            continue
         print("  restart %s at %s: %d open, on the path %s -> %s" % (
             x["unit"], _pac(x["at"]), x["open"], ", ".join(x["on"]) or "none", "NOT STARTED (the visit goes first)"
             if x["hold"] else "restarts"))
