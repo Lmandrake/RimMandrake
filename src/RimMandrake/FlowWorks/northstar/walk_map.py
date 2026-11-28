@@ -598,24 +598,38 @@ HEAVY_KIT = ("Apparel_BasicShirt", "Apparel_FlakPants", "Apparel_FlakJacket", "A
 RIFLE = "Gun_ChargeRifle"
 
 
+LOAD = (("ChunkGranite", 1), ("ChunkGranite", 1))   # 25 kg each in the pack: with armor and rifle, 124 kg (a chunk stacks to 1)
+STRONG_ARM = "ArchotechArm"                          # one shoulder: Manipulation up, so CarryingCapacity 75 -> 94
+
+
 def row_ladder_weight(s, o):
     """RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (owner 2026-11-28): a 2 m pit with a portable ladder on its
-    north wall, a colonist in full flak armor on the ground beside it, one in plain clothes and a flak vest on the pit floor.
-    Retuned by the owner the same day: a normal-sized man in battle armor does not break a ladder (the limit is 95 kg), so
-    the station shows the ladder holding him, and the break only after the owner lowers the limit in Mod Settings."""
+    north wall, a colonist in plain clothes and a flak vest on the pit floor, and beside it on the ground a colonist in full
+    flak armor and a loaded colonist (the same armor, an archotech arm that raises his carrying capacity, two granite chunks
+    in his pack: about 124 kg). East of it a 3 m pit with a steel wall ladder and a second loaded colonist. The limit is 95 kg
+    and the steel ladder never breaks from weight (owner: "Armored normal men or a man carrying a stone should not break it",
+    "The Steel Ladder should NOT BREAK from weight. Period.", "Just use an extremely heavy and strong colonist of normal size").
+    No step changes a Mod Setting."""
     ox, oz = o
-    s.say("ROW ladder weight: a ladder, a colonist in heavy armor beside it, one in plain clothes in the pit")
+    s.say("ROW ladder weight: a ladder, an armored and a loaded colonist beside it, one in plain clothes in the pit; a steel ladder")
     s.pit((ox, oz), 3, 4)
     s.place("RM_LadderPortable", (ox + 1, oz + 2), rot=0)
+    s.pit((ox + 6, oz), 3, 6)                        # 3 m: a colonist climbs no 3 m wall by himself, so he takes the ladder
+    s.place("RM_LadderSteel", (ox + 7, oz + 2), rot=0)
     s.kitted((ox, oz), "plain clothes and a flak vest, on the pit floor", PLAIN_KIT, RIFLE)
     s.kitted((ox + 2, oz + 4), "full flak armor and a helmet, on the ground", HEAVY_KIT, RIFLE)
-    s.station("ladder_weight", (ox, oz, 3, 5), "A 2 m pit with a portable ladder on its north wall, a colonist in full flak "
-              "armor on the ground beside it, and one in plain clothes on the pit floor.", short="ladder vs armor",
+    s.kitted((ox, oz + 4), "armor and two chunks in the pack, on the ground", HEAVY_KIT, RIFLE, pack=LOAD, arm=STRONG_ARM)
+    s.kitted((ox + 7, oz + 4), "armor and two chunks in the pack, at the steel ladder", HEAVY_KIT, RIFLE, pack=LOAD,
+             arm=STRONG_ARM)
+    s.station("ladder_weight", (ox, oz, 9, 5), "A 2 m pit with a portable ladder on its north wall: a colonist in plain "
+              "clothes on the pit floor, and on the ground beside it a colonist in full flak armor and a loaded colonist "
+              "(armor and two granite chunks in his pack). East of it a 3 m pit with a steel ladder and a second loaded "
+              "colonist.", short="ladder vs weight",
               shows="ladder_weight_limit",
               do="Order the colonist in plain clothes up to the ground and unpause: she climbs the ladder. Then order the "
-                 "armored colonist down to the pit floor and up again: the ladder holds him. Then set 'A ladder holds' in "
-                 "the FlowWorks Mod Settings to 70 kg and order him down once more: the ladder breaks with a crunch and a "
-                 "letter names him, and he stays on top.")
+                 "armored colonist down to the pit floor and up again: the ladder holds him. Then order the loaded "
+                 "colonist beside him down: the ladder breaks with a crunch, a letter names him, and he stays on top. Then "
+                 "order the loaded colonist at the steel ladder down and up again: the steel ladder holds him.")
 
 
 # ------------------------------------------------------------------ the plan: (row, group, origin, stager)

@@ -5124,9 +5124,9 @@
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
-   "observes": "on the fixture FLOWWORKS_LADDER_WEIGHT_FIXTURE: a colonist in plain clothes climbs out of a pit and the ladder stays; a colonist in full flak armor climbs down a ladder and the ladder stays (retuned by the owner 2026-11-28: the limit is 95 kg); a colony elephant starts down a ladder, the ladder breaks and the elephant stays on top; one 'Ladder broken' letter names the elephant",
+   "observes": "on the fixture FLOWWORKS_LADDER_WEIGHT_FIXTURE, four adult colonists of normal size, each weight read off the pawn (no elephant, owner 2026-11-28): a colonist in plain clothes (69 kg) climbs out of a pit and the portable ladder stays; a colonist in full flak armor (78 kg) climbs down a portable ladder and the ladder stays; a loaded colonist (armor, an archotech arm that raises carrying capacity 75 to 94, two granite chunks in the pack: 124 kg) starts down a wooden wall ladder, the ladder breaks, he stays on top and one 'Ladder broken' letter names him; a second loaded colonist of the same weight climbs down a steel wall ladder and the steel ladder stays (it never breaks from weight)",
    "claims": [
-    "a ladder breaks under a creature too heavy for it and holds a normal-sized colonist, in plain clothes or in battle armor"
+    "a wooden ladder breaks under a loaded colonist and holds a normal-sized colonist in plain clothes or in battle armor; a steel ladder holds the loaded colonist"
    ],
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
@@ -5140,11 +5140,11 @@
     "ran": true,
     "result": "PASS",
     "outcome": "SUCCESS",
-    "at": "2026-11-28T19:26:09Z",
-    "build": "71c2a1cc460d26b8dc1cc60f6e72eb4d78d14f42",
+    "at": "2026-11-28T21:42:15Z",
+    "build": "916d1a2459c522d0f1d28028a4444d029ea1539e",
     "game": "ArchSmall",
-    "run": "scn_4455c7c97f3e:run_0ef170aa21",
-    "red_seen": "--plant weight_off on the same build: MOD FAILURE at tick 479 (the armored colonist entered his pit), no letters",
+    "run": "scn_2fa8f2febc65:run_6399c463ce",
+    "red_seen": "--plant limit_low (limit 60 kg) on the same build: run scn_56277a4c80de:run_f98d48a5b7 MOD FAILURE at tick 29 (ladder C gone under the armored colonist); 3 letters (plain, armored and wooden-ladder colonist); the steel ladder held",
     "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_ladder_weight.py"
    },
    "fast_add": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH"
