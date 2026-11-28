@@ -1,0 +1,3 @@
+A cache keyed by (commit, path) keeps one copy per commit of every file that did not change: the change relation held 3,290 C# parses of 489 distinct contents (830 MB) when FlowWorks' rows stood on 9 commits. Key content reads by git blob id (one ls-tree per commit), and empty a process-wide cache where its one caller's use ends, or a cache added for one caller (the forecast) holds memory in another (the tick). A close promise on a page's age does not see such a relapse: promise a reading that is rewritten only while the outcome check holds.
+item: RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG
+home: skills/efficient-subagents or design/specs/2026-11-21-rerun-only-related/boundary.md
