@@ -72,6 +72,7 @@ LOOKS = ("Futuristic", "Industrial", "Modern", "Scrapper")
 PULSE = 2500
 NOTCH_M = 0.5                      # one fill notch = 0.5 m of water over a square (RM_LevelSolve.MetresPerUnit * U)
 SHALLOWS = ((0.5, 1), (1.0, 2), (1.5, 3), (2.0, 4), (5.0, 10))   # (metres, notches)
+SLUICE_HIGH_M, SLUICE_LOW_M = 0.5, 0.2   # his two heights across a shut sluice: the full 0.5 m canal and a shallow side
 STRIP_M = 0.2                      # station 17 "0.2 m": the metres its sign names, read back on every strip square
 BARS_ROWS = ("bars_joint", "bars_dry", "bars_trench", "bars_access", "bars_bridges", "bars_bridge_kinds", "bars_bridges_ns")
 ALL_ROWS = ("ladders", "spikes", "gates", "shallows", "sprinklers") + BARS_ROWS
@@ -561,18 +562,27 @@ GATE_POSES = (("EW", 1), ("EW", 3), ("NS", 0), ("NS", 2), ("EW", 1))   # last on
 def row_gates(s, L, door, key, stuff):
     ox, oz = L[key]
     s.say("ROW gates: %s (E-W and N-S canals, four facings closed + one held open)" % door)
-    cap = []
+    cap, sluice_sides = [], []
     for k, (axis, rot) in enumerate(GATE_POSES):
         held = k == 4
         x0 = ox + k * 7
         cells = [(x0 + i, oz + 3) for i in range(5)] if axis == "EW" else [(x0 + 1, oz + i) for i in range(5)]
         for c in cells:
             s.dig(c, 1)
-        for i in (0, 1, 3, 4):
-            s.fill(cells[i], 1)
         mid = cells[2]
-        r = s.place(door, mid, rot=rot, stuff=stuff)
-        label = "%s canal, %s, facing %s%s" % (axis, door, ROT[rot], ", HELD OPEN" if held else ", closed")
+        two = door == "RM_Sluice" and not held      # his ask: two water heights across the closed sluices (stations 9, 10)
+        if two:
+            # a fill sets the whole connected BODY, so the shut gate stands first and each side is filled on its own
+            r = s.place(door, mid, rot=rot, stuff=stuff)
+            s.fill_m(cells[0], SLUICE_HIGH_M)
+            s.fill_m(cells[4], SLUICE_LOW_M)
+            sluice_sides.append((cells[0], cells[4]))
+        else:
+            for i in (0, 1, 3, 4):
+                s.fill(cells[i], 1)
+            r = s.place(door, mid, rot=rot, stuff=stuff)
+        label = "%s canal, %s, facing %s%s" % (axis, door, ROT[rot], ", HELD OPEN" if held else ", closed") + (
+            ", %.1f m against %.1f m of water" % (SLUICE_HIGH_M, SLUICE_LOW_M) if two else "")
         if held:
             s.say("  hold open %s (Hold open button + a colonist walks in)" % (mid,))
             if not s.dry:
@@ -586,6 +596,16 @@ def row_gates(s, L, door, key, stuff):
                     s.notes.append("hold-open of %s at %s skipped: %s" % (door, mid, ex))
                     label += " [hold-open FAILED: closed]"
         cap.append(s.station(key, (x0, oz, 5, 5), label, short="%s %s%s" % (axis, ROT[rot][0], " OPEN" if held else "")))
+    if sluice_sides and not s.dry:
+        # one flow pulse, then each side must still read its own height: a gate that leaks levels the two (the same
+        # read-after-a-pulse as the 0.2 m strip)
+        s.ticks(s.w.interval())
+        for hi, lo in sluice_sides:
+            got = [(s.w.readout(c) or {}).get("water_m") for c in (hi, lo)]
+            s.notes.append("closed sluice sides %s / %s read water m %s" % (hi, lo, got))
+            if any(g is None for g in got) or abs(got[0] - SLUICE_HIGH_M) > 0.005 or abs(got[1] - SLUICE_LOW_M) > 0.005:
+                s.notes.append("closed sluice NOT AS SIGNED after 1 pulse: %s / %s read %s, the sign says %.1f / %.1f m"
+                               % (hi, lo, got, SLUICE_HIGH_M, SLUICE_LOW_M))
     return cap
 
 
@@ -936,7 +956,17 @@ def row_bars_access(s, L):
     for i in range(3):          # every square of the 3x3 pit: one 1x1 lid in the centre left the pit plainly open (visit 1)
         for j in range(3):
             s.place("RM_PitCover_PlankLattice", (pc[0] + 3 + i, pc[1] + j))
-    cap.append(s.station("bars_access", (pc[0] + 3, pc[1], 3, 3), "concealed pit (planks) over a 2 m pit", short="planks"))
+    # his walk 2026-11-22 "Station 47 has nothing prepared for me": a whole pit under the lattice draws as plain ground (its
+    # point: RM_PitCovers.xml), so the sign says so, and a twin beside it keeps one square open so the planks show plainly
+    cap.append(s.station("bars_access", (pc[0] + 3, pc[1], 3, 3), "concealed pit (planks) over a 2 m pit: it reads as plain "
+                         "ground, which is the point", short="planks hidden"))
+    s.pit((pc[0] + 8, pc[1]), 3, 4)
+    for i in range(3):
+        for j in range(3):
+            if (i, j) != (2, 0):        # the open south-east square: while any of the pit is open, the cover shows
+                s.place("RM_PitCover_PlankLattice", (pc[0] + 8 + i, pc[1] + j))
+    cap.append(s.station("bars_access", (pc[0] + 8, pc[1], 3, 3), "the same planks with one square of the pit open: "
+                         "nothing to hide, so they show", short="planks shown"))
     return cap
 
 

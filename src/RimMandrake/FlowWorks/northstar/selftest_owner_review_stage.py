@@ -7,6 +7,7 @@ import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_owner_review_stage_")
 _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -520,6 +521,70 @@ _shut = [t for t in gates_labels(True) if "hold-open" in t]
 check("can-fail: a gate that did not open is never captioned HELD OPEN", _shut and not any("HELD OPEN" in t for t in _shut), _shut)
 _open = gates_labels(False)
 check("a gate that opened is captioned HELD OPEN", any("HELD OPEN" in t for t in _open), _open)
+
+
+# His ask (RIMMANDRAKE_RESTAGE_FLOWWORKS_REVIEW_SIGNS_OVER_UNBUILT_SCENES): two water heights across the closed sluices at 9
+# and 10. A fill sets the whole connected BODY, so the gate must stand before the two sides are filled, and the two sides get
+# different metres. Read from the dry plan: per closed sluice station, its place line comes before its fills, and its fills
+# name two different heights.
+def closed_sluice_plans(rows=("ladders", "spikes", "gates")):
+    dd, _c, _o = dry_stage(list(rows))
+    out, ops = {}, []
+    for line in dd.plan:
+        m = re.match(r"\s*station (\d+) \((gates_sluice)\) .*: (.*)$", line)
+        if m:
+            if "closed" in m.group(3):
+                out[int(m.group(1))] = ops
+            ops = []
+        elif re.match(r"\s*station \d+ ", line):
+            ops = []
+        else:
+            ops.append(line.strip())
+    return out
+
+
+def two_heights_ok(plan_ops):
+    place = next((i for i, o in enumerate(plan_ops) if o.startswith("place RM_Sluice")), None)
+    fills = [i for i, o in enumerate(plan_ops) if o.startswith("fill ")]
+    heights = {re.search(r"= ([0-9.]+)", plan_ops[i]).group(1) for i in fills}
+    return place is not None and fills and place < min(fills) and len(heights) == 2
+
+
+_cs = closed_sluice_plans()
+check("stations 9 and 10 are the closed N-S sluices", {9, 10} <= set(_cs), sorted(_cs))
+check("two water heights across the closed sluices at 9 and 10 (gate placed first, two metres)",
+      all(two_heights_ok(_cs.get(n, [])) for n in (9, 10)), {n: _cs.get(n) for n in (9, 10)})
+check("can-fail: a plan that fills before the gate is refused",
+      not two_heights_ok(["fill body at (1, 1) = 0.50 m", "place RM_Sluice at (1, 2) rot=0(North)", "fill body at (1, 3) = 0.20 m"]))
+
+
+# His walk 2026-11-22: "Station 47 has nothing prepared for me." Station 47 was a 2 m pit with every square under a plank
+# lattice, which by design draws as plain ground (RM_PitCovers.xml: "looks like plain ground once the whole pit is covered"),
+# so its sign stood over nothing to see. The row must also stage a twin pit with a square left open (the planks then show
+# plainly), and the concealed station's sign must say the plain ground is the point.
+def planks_stations(plan, stations):
+    out, ops = [], []
+    for line in plan:
+        if re.match(r"\s*station \d+ ", line):
+            out.append((line, ops))
+            ops = []
+        else:
+            ops.append(line.strip())
+    return [(l, o) for l, o in out if "planks" in l.lower() or "concealed" in l.lower()]
+
+
+def planks_ok(plan, stations):
+    ps = planks_stations(plan, stations)
+    full = [l for l, o in ps if sum(x.startswith("place RM_PitCover_PlankLattice") for x in o) == 9]
+    part = [l for l, o in ps if 0 < sum(x.startswith("place RM_PitCover_PlankLattice") for x in o) < 9]
+    return bool(full) and bool(part) and all("plain ground" in l for l in full)
+
+
+_dp, _c2, _o2 = dry_stage(["bars_access"])
+check("station 47: a fully concealed pit is staged beside a twin with a square open, and its sign says it reads as plain ground",
+      planks_ok(_dp.plan, _dp.stations), [l for l, _o in planks_stations(_dp.plan, _dp.stations)])
+check("can-fail: a lone fully covered pit is refused",
+      not planks_ok(["  place RM_PitCover_PlankLattice at (1, 1) rot=-"] * 9 + ["  station 1 (bars_access) (1, 1, 3, 3): concealed pit (planks)"], []))
 
 
 print("selftest_owner_review_stage: %d failure(s)" % len(FAILS))

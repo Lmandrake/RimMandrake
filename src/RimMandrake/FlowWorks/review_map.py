@@ -199,6 +199,9 @@ def _perimeter(x0, z0, x1, z1, gaps=()):
 # side (south-east short way, north-east long way) round an inner chamber whose door faces west; the reel sits inside it
 MAZE = _perimeter(0, 0, 12, 10, gaps=[(12, 1), (12, 2), (12, 8), (12, 9)]) + _perimeter(4, 3, 8, 7, gaps=[(4, 5)]) + \
     [(x, 5) for x in range(9, 12)]
+# the maze reel faces West, out of the inner chamber's door: facing its hose's free end (east, the default) it faced the
+# chamber's east wall and every lay was refused "no room for the straight lead-out" (REVIEW_MAP_FIX_STATIONS_NO_LEAD_OUT)
+MAZE_REEL = ("RM_HoseReel", 6, 5, 3, None)
 HOSE_TRANSITION_TICKS = 30          # HoseSettings.transitionTicks default (GimmeSomeSlack/northstar_matrix/placer.py, same value)
 TANK = "RimMandrake.FlowWorks.RM_NorthstarProofs"
 BIOME_MC = "RimMandrake.CrackedLands.MapControls.RM_BiomeMapControls"   # Baroque Biomes' flood trigger / soak zone
@@ -749,7 +752,7 @@ SETUPS = {
     "hose_maze": dict(short="A hose out of a maze", notice="a hose laid from a reel deep in a small walled maze to a free "
                       "end outside; two ways out: the short one (south-east gap) and a longer one (north-east gap)",
                       s="carry", after="hose_grid", caps=["K09"],
-                      build=[("Wall", x, z, None, "Steel") for x, z in MAZE] + [("RM_HoseReel", 6, 5, None, None)],
+                      build=[("Wall", x, z, None, "Steel") for x, z in MAZE] + [MAZE_REEL],
                       hose=[(6, 5, 15, 2, None)], hose_flow=[(6, 5, "Plump")],
                       try_=["reel it in and lay it again to the same free end: does it pick the same route?"],
                       look="weak spot: not the SHORT route (out the inner chamber's west door, down, out the south-east "
@@ -757,7 +760,7 @@ SETUPS = {
     "hose_maze_walled": dict(short="Maze, short way walled after", notice="the same maze; after the hose was laid, a wall "
                              "was built across the short (south-east) gap and the hose given 60 ticks to answer",
                              s="carry", after="hose_maze", caps=["K09"],
-                             build=[("Wall", x, z, None, "Steel") for x, z in MAZE] + [("RM_HoseReel", 6, 5, None, None)],
+                             build=[("Wall", x, z, None, "Steel") for x, z in MAZE] + [MAZE_REEL],
                              hose=[(6, 5, 15, 2, None)], hose_flow=[(6, 5, "Plump")],
                              build_after=[("Wall", 12, 1, None, "Steel"), ("Wall", 12, 2, None, "Steel")],
                              marks=[(13, 0, "walled")],
@@ -837,11 +840,11 @@ SETUPS = {
                           try_=["zoom in on the top run and pan along it, then compare the industrial run below"],
                           look="weak spot: the green verdigris dashes reading as an even, woven or candy-stripe rhythm "
                                "instead of random patina; the same patch repeating every cell"),
-    "pipe_adapter": dict(short="Pipe-net adapters", notice="the chemfuel and propane adapters next to a tank", s="carry",
+    # the propane adapter left with the Alpha Biomes patch (fb60e8df92): chemfuel is the one adapter now
+    "pipe_adapter": dict(short="Pipe-net adapter", notice="the chemfuel pipe-net adapter next to a tank", s="carry",
                          after="pipe_styles", caps=["K10"], needs_def="RM_PipeAdapter_Chemfuel",
-                         build=[("RM_LiquidTank", 1, 6, None, None), ("RM_PipeAdapter_Chemfuel", 6, 6, None, None),
-                                ("RM_PipeAdapter_Propane", 10, 6, None, None)],
-                         try_=["select an adapter: its mode button cycles Send, Take and Shut"],
+                         build=[("RM_LiquidTank", 1, 6, None, None), ("RM_PipeAdapter_Chemfuel", 6, 6, None, None)],
+                         try_=["select the adapter: its mode button cycles Send, Take and Shut"],
                          look="weak spot: the adapters exist only with Vanilla Chemfuel Expanded loaded; without it "
                               "(the release test list) this pad is empty and the build notes say so"),
     # walk 2026-10-15: on Soil (filthAcceptanceMask Unnatural) BOTH filths are refused, the Natural spill and the

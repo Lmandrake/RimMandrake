@@ -4,7 +4,7 @@ Load the save in RimWorld (Load game > (no keeper saved yet: build, then --save)
 
 Each station is labelled in the world with its number, a short name, its status and what to look at. Status colours: green = works in game, blue = built, not yet seen, gold = partly built, rust = not built.
 
-91 stations: 0 works in game, 81 built, not yet seen, 10 partly built, 0 not built yet.
+91 stations: 0 works in game, 80 built, not yet seen, 11 partly built, 0 not built yet.
 
 ## V - pits: what they look like (south-west block)
 
@@ -36,7 +36,7 @@ A canal that runs off the edge of the map drains away. A canal ending inside the
 
 **Look for:** weak spot: the upper canal draining too; water standing in the lower one
 
-### 2. Liquid spreads along the canal - built, not yet seen
+### 2. Liquid spreads along the canal - partly built
 
 Liquid spreads along a canal from its pond, in every direction, and stays inside the dug channel. It moves in steady pulses, the same way every time; two canals off one pond both fill. Switching the engine off in settings freezes every canal where it is.
 
@@ -48,6 +48,8 @@ Liquid spreads along a canal from its pond, in every direction, and stays inside
 - unpause: it moves in pulses, not every tick
 
 **Look for:** weak spot: liquid outside the dug cells; one branch left dry
+
+**Not built yet in this feature:** a canal filling from its source in every direction; two canals off one source both filling
 
 ### 3. Tar crawls, water runs - built, not yet seen
 
@@ -811,15 +813,15 @@ Four pipe looks
 
 **Look for:** weak spot: the tees (middle of the bottom run and the third run up) breaking the joins; a run that changes look half way
 
-### 62. Pipe-net adapters - built, not yet seen
+### 62. Pipe-net adapter - built, not yet seen
 
-Pipe-net adapters
+Pipe-net adapter
 
-**Look at:** the chemfuel and propane adapters next to a tank
+**Look at:** the chemfuel pipe-net adapter next to a tank
 
 **Poke it:**
 
-- select an adapter: its mode button cycles Send, Take and Shut
+- select the adapter: its mode button cycles Send, Take and Shut
 
 **Look for:** weak spot: the adapters exist only with Vanilla Chemfuel Expanded loaded; without it (the release test list) this pad is empty and the build notes say so
 

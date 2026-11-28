@@ -289,6 +289,51 @@ else:
     check(longest >= 20 and len(runs) == 1 and clear and edge and lr["row"] is None and lr["n"] == len(S)
           and not lr["placeholder"], "long run: scrapper straight %d cells (rows %s), clear %s, buildable %s, n %s/%d"
           % (longest, sorted(runs), clear, edge, lr["n"], len(S)))
+# REVIEW_MAP_FIX_STATIONS_NO_LEAD_OUT (live 2026-11-28, ArchBig): a staged reel faces its hose's free end unless the setup
+# names its rot; the maze reel faced East into the inner chamber's wall and every lay was refused "no room for the straight
+# lead-out" (turned West it laid). No staged reel may have a wall of its own setup on the squares in front of its nozzle.
+_FRONT = {3: ((-1, 0), (-1, 1)), 1: ((2, 0), (2, 1)), 0: ((0, 2), (1, 2)), 2: ((0, -1), (1, -1))}
+
+
+def reels_facing_walls(stations):
+    out = []
+    for t in stations:
+        u = t["setup"]
+        walls = {(c[1], c[2]) for c in u.get("build", []) if c[0] == "Wall"}
+        for d, x, z, rot, _st in u.get("build", []):
+            if d != "RM_HoseReel":
+                continue
+            r = rot if rot is not None else R.V.reel_facing((x, z), R.reel_target(u, (x, z)))
+            hit = [(x + dx, z + dz) for dx, dz in _FRONT[r % 4] if (x + dx, z + dz) in walls]
+            if hit:
+                out.append((t["n"], t["id"], (x, z), r, hit))
+    return out
+
+
+_rf = reels_facing_walls(S)
+check(not _rf, "a staged reel faces a wall of its own setup (its hose cannot leave): %s" % _rf[:4])
+_maze = next((t for t in S if t["id"] == "hose_maze"), None)
+_planted = dict(_maze, setup=dict(_maze["setup"], build=[c if c[0] != "RM_HoseReel" else (c[0], c[1], c[2], 1, c[4])
+                                                         for c in _maze["setup"]["build"]])) if _maze else None
+check(_planted is not None and reels_facing_walls([_planted]), "reels_facing_walls cannot see a planted East-facing maze reel")
+# live 2026-11-28 (ArchBig): station 62 built RM_PipeAdapter_Propane, a def deleted with the Alpha Biomes patch (fb60e8df92), so a
+# sign named an adapter that was never built. Every RM_ def a station builds must be a defName in this mod's Defs or Patches.
+_ours = set()
+for _root, _d, _fs in os.walk(HERE):
+    if os.sep + "Defs" in _root or os.sep + "Patches" in _root:
+        for _f in _fs:
+            if _f.endswith(".xml"):
+                _ours |= set(re.findall(r"<defName>(RM_[A-Za-z0-9_]+)</defName>", open(os.path.join(_root, _f), encoding="utf-8").read()))
+
+
+def unknown_built_defs(stations, known):
+    return sorted({(t["n"], c[0]) for t in stations for c in t["setup"].get("build", [])
+                   if str(c[0]).startswith("RM_") and c[0] not in known})
+
+
+_ub = unknown_built_defs(S, _ours)
+check(len(_ours) > 100 and not _ub, "a station builds an RM_ def this mod does not define (%d defs read): %s" % (len(_ours), _ub[:6]))
+check(unknown_built_defs(S, _ours - {"RM_LiquidTank"}), "unknown_built_defs cannot see a planted missing RM_LiquidTank")
 pl = [(st_, None, dict(label=(20 + 30 * i, 40))) for i, st_ in enumerate(RV.STATIONS)]
 check(len(RV.sign_ops(pl)) == len(RV.STATIONS), "map R: one sign book a river station")
 

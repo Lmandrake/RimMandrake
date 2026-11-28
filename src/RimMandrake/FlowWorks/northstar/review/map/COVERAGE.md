@@ -24,7 +24,7 @@ Every river mechanic reads the river current, which is copied from the map's riv
 
 ## Counts
 
-Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 1607 items, grouped into 272 features. Stations: 91 on the main map + 8 on map R + the V block (39 plots). Uncovered items: **0**. Rule targets that name no station: **0**.
+Inventory: 563 defs, 396 Mod Settings fields, 57 gizmo labels, 1078 textures = 2094 items, grouped into 291 features. Stations: 91 on the main map + 8 on map R + the V block (39 plots). Uncovered items: **0**. Rule targets that name no station: **0**.
 
 ## Feature inventory -> station
 
@@ -33,9 +33,9 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 | 1 | Dig-canal order | def | 13 | RM_DigCanal, RM_DigCanalJob, RM_DigCanalWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
 | 2 | Four dug depths (channel grounds D1-D4) | def | 13 | RM_Channel_Deep, RM_Channel_Empty, RM_Channel_Mid, RM_Channel_Superdeep | Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml |
 | 3 | Fill-in order | def | 14 | RM_FillInCanal, RM_FillInCanalJob, RM_FillInCanalWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
-| 4 | Dig canal designator | gizmo | 13 | "Dig canal" | Source/Designator_DigCanal.cs |
+| 4 | Dig pit designator (once Dig canal) | gizmo | 13 | "Dig pit" | Source/Designator_DigCanal.cs |
 | 5 | Dig to depth designator (dig to N m) | gizmo | 13 | "Dig to depth" | Source/Designator_DigCanal.cs |
-| 6 | Fill in canal designator | gizmo | 14 | "Fill in canal" | Source/Designator_FillInCanal.cs |
+| 6 | Fill in pit designator (once Fill in canal) | gizmo | 14 | "Fill in pit" | Source/Designator_FillInCanal.cs |
 | 7 | Tank look art | tex | 56 | RM_LiquidTank.png, RM_LiquidTank.png, RM_LiquidTank.png, RM_LiquidTank.png, RM_LiquidTankTall.png, RM_LiquidTankTall.png, RM_LiquidTankTall.png, RM_LiquidTankTall.png, RM_UniversalCargoTank.png, RM_UniversalCargoTank.png, RM_UniversalCargoTank.png, RM_UniversalCargoTank.png, RM_UniversalCargoTankXTa ... (16 in all) | Textures |
 | 8 | Dig canal icon | tex | 13 | RM_DigCanal.png | Textures |
 | 9 | Fill in icon | tex | 14 | RM_FillInCanal.png | Textures |
@@ -50,51 +50,51 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 | 18 | Map controls: meter, level holder, timer, map-edge setter, current painter, thermostat | gizmo | - | "Fast", "Flows " + CompassNames[direction & 7], "Hold at " + setpoint.ToStringPercent(), "Hold at " + targetC.ToStringTemperature(), "Invert", "Radius: " + get().ToString("0.#"), "Read now", "Schedule...", EdgeNames[edge] + ": " + RM_MapControlMath.EdgeModeLabel(modes[edge]) | Source/MapControls/Building_RM_MapControl.cs, Source/MapControls/RM_CurrentPainter.cs, Source/MapControls/RM_EdgeSetter. |
 | 19 | Map-control stone art (stand-in copy of vanilla ChunkStone) | tex | - | RockLowA.png, RockLowB.png, RockLowC.png, RockLowD.png | Textures |
 | 20 | The flow engine and its pulse | set | 2 | depthEngineEnabled, flowPerPulse, pulseIntervalTicks | Source/RimMandrakeFlowWorksMod.cs |
-| 21 | Viscosity: tar crawls | set | 3 | levelBySurfaceEnabled, levelSetEnabled, thickCreepEnabled, viscosityEnabled, waterFrontCreepEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 21 | Viscosity: tar crawls | set | 3 | viscosityEnabled | Source/RimMandrakeFlowWorksMod.cs |
 | 22 | Ponds pay out; map-edge lakes never run dry | set | 5 | minLimitlessBodyCells, sourceBudgetEnabled, stickyLimitlessEnabled, wetnessCutoffEnabled | Source/RimMandrakeFlowWorksMod.cs |
 | 23 | A pond visibly recedes | set | 6 | recedeKeepsLastCell, recedeSparesOutflow, recessionEnabled | Source/RimMandrakeFlowWorksMod.cs |
 | 24 | A drying pond shallows all over, then mud | set | 6 | pondDepthEnabled, pondMudDays, pondStageWritesPerPulse | Source/RimMandrakeFlowWorksMod.cs |
 | 25 | Pond stage waters (still chest-deep, thin) | def | 6 | RM_WaterChestDeepStill, RM_WaterThin, RM_WaterVeryShallow | Defs/Canals/TerrainDefs/FlowWorks_PondStageTerrain.xml |
 | 26 | Thin water art (provisional, owner judges in situ) | tex | 6 | RM_WaterThin.png, RM_WaterVeryShallow.png | Textures |
-| 27 | A pond feeds a canal only while its surface is higher | set | 5 | pondHeadRuleEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 28 | A drained pond leaves a hollow bed | set | 7 | deepBedMaxDepth, deepBedsEnabled, drainableLakeMaxCells, dugBedLeavesPondEnabled, lakeDepthScale, lakeFloorRoughness, lakeShoreShelfMetres, lakeWayOutMetres, mouseoverDepthEnabled, pondBedHollowEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 29 | Lakebed ground | def | 7 | RM_Lakebed_Abyss, RM_Lakebed_Deep, RM_Lakebed_Shallow | Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml |
-| 30 | Lakebed art | tex | 7 | RM_Lakebed_Deep.png, RM_Lakebed_Shallow.png | Textures |
-| 31 | Refill, and waiting for occupants | set | 8 | refillEnabled, refillRateMultiplier, refillWaitsForOccupants | Source/RimMandrakeFlowWorksMod.cs |
-| 32 | Filled-in water returns to its pond | set | 9 | pondReturnLegEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 33 | Rain fills open trenches | set | 10 | rainFillPerPulse, rainFillsExcavationsEnabled, rainPocketApproxEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 34 | Map-edge sinks | set | 1 | edgeSinksEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 35 | Floods released into canals (canyon flood, belch) | def | 11 | RM_FluidCanalFlood | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
-| 36 | Old-save repair and legacy fallbacks | set | - | excavationLoadRepairEnabled, legacyFillFallbackEnabled, legacyFloodViaEngineEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 37 | Canal overflow: spilt water spreads as a thin sheet | set | - | cropDrownPulses, cropsDrownEnabled, doorLeakPercent, dryCmPerDayAt20C, fuelSpillsBurnEnabled, irrigateEnabled, maxWetSquares, otherLiquidsSpillEnabled, pawnEffectsEnabled, putsOutFireEnabled, retentionCm, roofedDryPercent, sheetCapCm, sheetOverflowEnabled, sheetPathCost, soakCmPerDayGravel, soakCmPe ... (24 in all) | Source/Sheet/RM_SheetSettings.cs |
-| 38 | Flow network bounds | set | - | maxNetworkCells, networkSeamsMoveEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 39 | Canal liquids in the V block | def | V | RM_Fluid_Astrofuel, RM_Fluid_Blood, RM_Fluid_Chemfuel, RM_Fluid_Oil, RM_Fluid_SlimeGreen, RM_Fluid_SlimeRed, RM_Fluid_SlimeWhite, RM_Fluid_Tar, RM_Fluid_Water | Defs/Canals/FluidDefs/FlowWorks_Fluids.xml, Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml |
-| 40 | Four more canal liquids | def | 43 | RM_Fluid_AcidWater, RM_Fluid_BoilingWater, RM_Fluid_IcyWater, RM_Fluid_Poison, RM_Fluid_Propane, RM_Fluid_ReactionLiquor, RM_Fluid_SlimeYellow | Defs/Canals/FluidDefs/FlowWorks_Fluids.xml, Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml |
-| 41 | Per-liquid on/off list | set | - | disabledFluids | Source/RimMandrakeFlowWorksMod.cs |
-| 42 | Canal fill grounds, brim and pit | def | V | RM_Fill_Astrofuel_Brim, RM_Fill_Astrofuel_Superdeep, RM_Fill_Blood_Brim, RM_Fill_Blood_Superdeep, RM_Fill_Chemfuel_Brim, RM_Fill_Chemfuel_Superdeep, RM_Fill_Oil_Brim, RM_Fill_Oil_Superdeep, RM_Fill_SlimeGreen_Brim, RM_Fill_SlimeGreen_Superdeep, RM_Fill_SlimeRed_Brim, RM_Fill_SlimeRed_Superdeep, RM_F ... (18 in all) | Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_SlimeTerrain.xml, Defs/Canals/T |
-| 43 | Partial fills (trace, half) | def | 42 | RM_Fill_Water_Half, RM_Fill_Water_Trace | Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml |
-| 44 | Fill grounds of the four more | def | 43 | RM_Fill_BoilingWater_Brim, RM_Fill_IcyWater_Brim, RM_Fill_Poison_Brim, RM_Fill_SlimeYellow_Brim | Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_SlimeTerrain.xml |
-| 45 | Trace/half/pit fill grounds of the other liquids | def | - | RM_Fill_AcidWater_Brim, RM_Fill_AcidWater_Half, RM_Fill_AcidWater_Superdeep, RM_Fill_AcidWater_Trace, RM_Fill_Astrofuel_Half, RM_Fill_Astrofuel_Trace, RM_Fill_Blood_Half, RM_Fill_Blood_Trace, RM_Fill_BoilingWater_Half, RM_Fill_BoilingWater_Superdeep, RM_Fill_BoilingWater_Trace, RM_Fill_Chemfuel_Half ... (40 in all) | Defs/Canals/TerrainDefs/FlowWorks_AcidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/Te |
-| 46 | Liquid catches fire and the front travels | set | 17 | canalFireEnabled, explosionIgnitesLiquidEnabled, fireFrontSpeedMultiplier, liquidIgnitionEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 47 | Burning liquid | def | 17 | RM_LiquidFlame | Defs/Canals/ThingDefs/FlowWorks_LiquidFire.xml |
-| 48 | Burns for days, back into the pond | set | 18 | burnDaysPerNotch, sourceFireReach | Source/RimMandrakeFlowWorksMod.cs |
-| 49 | Foam and rain put it out | set | 19 | foamSmothersLiquidFireEnabled, rainDousesLiquidFireEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 50 | Corrosion | set | 20 | liquidCorrosionEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 51 | Chemfuel burns like gasoline | set | 21 | chemfuelBurnRate, chemfuelInfernoEnabled, chemfuelIntensity, chemfuelSpreadSpeed | Source/RimMandrakeFlowWorksMod.cs |
-| 52 | Big chemfuel flame | def | 21 | RM_LiquidFlame_Inferno | Defs/Canals/ThingDefs/FlowWorks_LiquidFire.xml |
-| 53 | Astrofuel detonates | set | 22 | astrofuelBlastScale, astrofuelDetonationEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 54 | A burnt-out pit stays scorched | set | 48 | pitScorchEnabled, pitScorchFadeDays | Source/RimMandrakeFlowWorksMod.cs |
-| 55 | Scorch art | tex | 48 | RM_ScorchDebris_Ash0.png, RM_ScorchDebris_Ash1.png, RM_ScorchDebris_Ash10.png, RM_ScorchDebris_Ash11.png, RM_ScorchDebris_Ash2.png, RM_ScorchDebris_Ash3.png, RM_ScorchDebris_Ash4.png, RM_ScorchDebris_Ash5.png, RM_ScorchDebris_Ash6.png, RM_ScorchDebris_Ash7.png, RM_ScorchDebris_Ash8.png, RM_ScorchDeb ... (27 in all) | Textures |
-| 56 | A pit holds | set | 23 | superdeepCaptureEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 57 | Pit must be as wide as the creature | set | 24 | pitWidthBodySizeMultiplier | Source/RimMandrakeFlowWorksMod.cs |
-| 58 | Climbing by relative height | set | 25 | pitClimbAbilityMultiplier, pitRelativeClimbEnabled, pitSlowClimbFactor | Source/RimMandrakeFlowWorksMod.cs |
-| 59 | Ramps | set | 29 | pitRampMaxSpan, pitRampsEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 60 | Pit ramp | def | 29 | RM_PitRamp | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
-| 61 | Pit ramp art | tex | 29 | RM_PitRamp_east.png, RM_PitRamp_north.png, RM_PitRamp_south.png, RM_PitRamp_west.png | Textures |
-| 62 | Own colonists are not captured; falling hurts | set | 26 | fallDamageCap, fallDamageEnabled, fallDamageMultiplier, fallDamagePerMetrePast2, fallDeathCertainMetres, fallDeathEnabled, fallDeathFromMetres, superdeepCapturesOwnFaction | Source/RimMandrakeFlowWorksMod.cs |
-| 63 | Jump into pit button | gizmo | 28 | "RMFlow_JumpIntoPit".Translate() | Source/Superdeep/RM_SuperdeepTrap.cs |
-| 64 | Alert: dig orders past the colonist limit wait for a machine (DEEP_DIG_EXPLAIN_WAITING_ON_NO_DROID) | gizmo | - | "Deep dig waiting for a machine" | Source/RM_DeepDigAlert.cs |
-| 65 | Red alert: a colonist stuck in a pit (PIT_ALERT_BUILD_RED_MEANS_HELP) | gizmo | 28 | "Colonist stuck in a pit" | Source/Superdeep/RM_PitStuckAlert.cs |
+| 27 | A drained pond leaves a hollow bed | set | 7 | deepBedMaxDepth, deepBedsEnabled, drainableLakeMaxCells, dugBedLeavesPondEnabled, lakeDepthScale, lakeFloorRoughness, lakeShoreShelfMetres, lakeWayOutMetres, mouseoverDepthEnabled, pondBedHollowEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 28 | Lakebed ground | def | 7 | RM_Lakebed_Abyss, RM_Lakebed_Deep, RM_Lakebed_Shallow | Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml |
+| 29 | Lakebed art | tex | 7 | RM_Lakebed_Deep.png, RM_Lakebed_Shallow.png | Textures |
+| 30 | Refill, and waiting for occupants | set | 8 | refillEnabled, refillRateMultiplier, refillWaitsForOccupants | Source/RimMandrakeFlowWorksMod.cs |
+| 31 | Filled-in water returns to its pond | set | 9 | pondReturnLegEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 32 | Rain fills open trenches | set | 10 | rainFillPerPulse, rainFillsExcavationsEnabled, rainPocketApproxEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 33 | Map-edge sinks | set | 1 | edgeSinksEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 34 | Floods released into canals (canyon flood, belch) | def | 11 | RM_FluidCanalFlood | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
+| 35 | Old-save repair and legacy fallbacks | set | - | excavationLoadRepairEnabled, legacyFillFallbackEnabled, legacyFloodViaEngineEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 36 | Canal overflow: spilt water spreads as a thin sheet | set | - | cropDrownPulses, cropsDrownEnabled, doorLeakPercent, dryCmPerDayAt20C, fuelSpillsBurnEnabled, irrigateEnabled, maxWetSquares, otherLiquidsSpillEnabled, pawnEffectsEnabled, putsOutFireEnabled, retentionCm, roofedDryPercent, sheetCapCm, sheetOverflowEnabled, sheetPathCost, soakCmPerDayGravel, soakCmPe ... (24 in all) | Source/Sheet/RM_SheetSettings.cs |
+| 37 | Flow network bounds | set | - | maxNetworkCells, networkSeamsMoveEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 38 | Canal liquids in the V block | def | V | RM_Fluid_Astrofuel, RM_Fluid_Blood, RM_Fluid_Chemfuel, RM_Fluid_Oil, RM_Fluid_SlimeGreen, RM_Fluid_SlimeRed, RM_Fluid_SlimeWhite, RM_Fluid_Tar, RM_Fluid_Water | Defs/Canals/FluidDefs/FlowWorks_Fluids.xml, Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml |
+| 39 | Four more canal liquids | def | 43 | RM_Fluid_AcidWater, RM_Fluid_BoilingWater, RM_Fluid_IcyWater, RM_Fluid_Poison, RM_Fluid_Propane, RM_Fluid_ReactionLiquor, RM_Fluid_SlimeYellow | Defs/Canals/FluidDefs/FlowWorks_Fluids.xml, Defs/Canals/FluidDefs/FlowWorks_PitFluids.xml |
+| 40 | Per-liquid on/off list | set | - | disabledFluids | Source/RimMandrakeFlowWorksMod.cs |
+| 41 | Canal fill grounds, brim and pit | def | V | RM_Fill_Astrofuel_Brim, RM_Fill_Astrofuel_Superdeep, RM_Fill_Blood_Brim, RM_Fill_Blood_Superdeep, RM_Fill_Chemfuel_Brim, RM_Fill_Chemfuel_Superdeep, RM_Fill_Oil_Brim, RM_Fill_Oil_Superdeep, RM_Fill_SlimeGreen_Brim, RM_Fill_SlimeGreen_Superdeep, RM_Fill_SlimeRed_Brim, RM_Fill_SlimeRed_Superdeep, RM_F ... (18 in all) | Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_SlimeTerrain.xml, Defs/Canals/T |
+| 42 | Partial fills (trace, half) | def | 42 | RM_Fill_Water_Half, RM_Fill_Water_Trace | Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml |
+| 43 | Fill grounds of the four more | def | 43 | RM_Fill_BoilingWater_Brim, RM_Fill_IcyWater_Brim, RM_Fill_Poison_Brim, RM_Fill_SlimeYellow_Brim | Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_SlimeTerrain.xml |
+| 44 | Trace/half/pit fill grounds of the other liquids | def | - | RM_Fill_AcidWater_Brim, RM_Fill_AcidWater_Half, RM_Fill_AcidWater_Superdeep, RM_Fill_AcidWater_Trace, RM_Fill_Astrofuel_Half, RM_Fill_Astrofuel_Trace, RM_Fill_Blood_Half, RM_Fill_Blood_Trace, RM_Fill_BoilingWater_Half, RM_Fill_BoilingWater_Superdeep, RM_Fill_BoilingWater_Trace, RM_Fill_Chemfuel_Half ... (40 in all) | Defs/Canals/TerrainDefs/FlowWorks_AcidTerrain.xml, Defs/Canals/TerrainDefs/FlowWorks_PitFluidTerrain.xml, Defs/Canals/Te |
+| 45 | Liquid catches fire and the front travels | set | 17 | canalFireEnabled, explosionIgnitesLiquidEnabled, fireFrontSpeedMultiplier, liquidIgnitionEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 46 | Burning liquid | def | 17 | RM_LiquidFlame | Defs/Canals/ThingDefs/FlowWorks_LiquidFire.xml |
+| 47 | Burns for days, back into the pond | set | 18 | burnDaysPerNotch, sourceFireReach | Source/RimMandrakeFlowWorksMod.cs |
+| 48 | Foam and rain put it out | set | 19 | foamSmothersLiquidFireEnabled, rainDousesLiquidFireEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 49 | Corrosion | set | 20 | liquidCorrosionEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 50 | Chemfuel burns like gasoline | set | 21 | chemfuelBurnRate, chemfuelInfernoEnabled, chemfuelIntensity, chemfuelSpreadSpeed | Source/RimMandrakeFlowWorksMod.cs |
+| 51 | Big chemfuel flame | def | 21 | RM_LiquidFlame_Inferno | Defs/Canals/ThingDefs/FlowWorks_LiquidFire.xml |
+| 52 | Astrofuel detonates | set | 22 | astrofuelBlastScale, astrofuelDetonationEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 53 | A burnt-out pit stays scorched | set | 48 | pitScorchEnabled, pitScorchFadeDays | Source/RimMandrakeFlowWorksMod.cs |
+| 54 | Scorch art | tex | 48 | RM_ScorchDebris_Ash0.png, RM_ScorchDebris_Ash1.png, RM_ScorchDebris_Ash10.png, RM_ScorchDebris_Ash11.png, RM_ScorchDebris_Ash2.png, RM_ScorchDebris_Ash3.png, RM_ScorchDebris_Ash4.png, RM_ScorchDebris_Ash5.png, RM_ScorchDebris_Ash6.png, RM_ScorchDebris_Ash7.png, RM_ScorchDebris_Ash8.png, RM_ScorchDeb ... (27 in all) | Textures |
+| 55 | A pit holds | set | 23 | superdeepCaptureEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 56 | Pit must be as wide as the creature | set | 24 | pitWidthBodySizeMultiplier | Source/RimMandrakeFlowWorksMod.cs |
+| 57 | Climbing by relative height | set | 25 | pitClimbAbilityMultiplier, pitRelativeClimbEnabled, pitSlowClimbFactor | Source/RimMandrakeFlowWorksMod.cs |
+| 58 | Ramps | set | 29 | pitRampMaxSpan, pitRampsEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 59 | Pit ramp | def | 29 | RM_PitRamp | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
+| 60 | Pit ramp art | tex | 29 | RM_PitRamp_east.png, RM_PitRamp_north.png, RM_PitRamp_south.png, RM_PitRamp_west.png | Textures |
+| 61 | Own colonists are not captured; falling hurts | set | 26 | fallDamageCap, fallDamageEnabled, fallDamageMultiplier, fallDamagePerMetrePast2, fallDeathCertainMetres, fallDeathEnabled, fallDeathFromMetres, superdeepCapturesOwnFaction | Source/RimMandrakeFlowWorksMod.cs |
+| 62 | Jump into pit button | gizmo | 28 | "RMFlow_JumpIntoPit".Translate() | Source/Superdeep/RM_SuperdeepTrap.cs |
+| 63 | Alert: dig orders past the colonist limit wait for a machine (DEEP_DIG_EXPLAIN_WAITING_ON_NO_DROID) | gizmo | - | "Deep dig waiting for a machine" | Source/RM_DeepDigAlert.cs |
+| 64 | Red alert: a colonist stuck in a pit (PIT_ALERT_BUILD_RED_MEANS_HELP) | gizmo | 28 | "Colonist stuck in a pit" | Source/Superdeep/RM_PitStuckAlert.cs |
+| 65 | Red alert: rain filling a pit with someone in it (RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD) | gizmo | - | "Pit filling with rain" | Source/Superdeep/RM_PitRainAlert.cs |
 | 66 | Shooting only from the lip | set | 27 | shootingCliffMetres, superdeepShootingRuleEnabled | Source/RimMandrakeFlowWorksMod.cs |
 | 67 | Covers give way | set | 32 | blastsBreakPitCovers, trapSensitivityMultiplier, trapTriggerEnabled | Source/RimMandrakeFlowWorksMod.cs |
 | 68 | Three pit covers | def | 32 | RM_PitCover_PlankLattice, RM_PitCover_ReinforcedFrame, RM_PitCover_WovenScrap | Defs/Pits/ThingDefs/RM_PitCovers.xml |
@@ -125,183 +125,202 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 | 93 | Tower cost | set | - | towerCostMultiplier | Source/Pits/Suspension/RM_SuspensionSettings.cs |
 | 94 | Steel fire-escape ladder | def | 37 | RM_LadderSteel | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
 | 95 | Ice melter and crushed ice | def | 79 | RM_CrushedIce, RM_IceMelter, RM_MeltCrushedIce | Defs/Pits/ThingDefs/RM_CrushedIce.xml |
-| 96 | Operate-ladder order (raise from above or below, lower from above) | def | 36 | RM_OperateLadder, RM_OperateLadderJob, RM_OperateLadderWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
-| 97 | Raiders cross a trench with a ladder, fill it, take a standing ladder down, or fell a tree to make one | def | - | RM_RaiderChopForLadder, RM_RaiderFetchFill, RM_RaiderFillTrench, RM_RaiderSetLadder, RM_RaiderTakeLadder | Defs/Canals/JobDefs/FlowWorks_RaiderTrench.xml |
-| 98 | Tank debug: fill to max / empty (TANK_DEBUG_BUILD_FILL_AT_WILL) | gizmo | - | "Dev: empty", "Dev: fill" | Source/Debug/FlowWorksTankDebug.cs |
-| 99 | Orders > Repair breach (dig a raider-filled square back out) | gizmo | - | "Repair breach" | Source/Superdeep/RM_LadderParity.cs |
-| 100 | Climbing over a wall | def | - | RM_ClimbOverWall | Defs/Canals/JobDefs/FlowWorks_WallClimb.xml |
-| 101 | Portable ladder (carried, set down by hand) | def | - | RM_LadderPortable | Defs/Canals/ThingDefs/FlowWorks_PitAccess.xml |
-| 102 | Climbing gear (apparel that speeds a climb) | def | - | RM_ClimbingGear | Defs/Canals/ThingDefs/FlowWorks_PitAccess.xml |
-| 103 | Suspension bridges: four tiers, anchors, railings | def | - | RM_SuspensionAnchor_Heavy, RM_SuspensionAnchor_Rope, RM_SuspensionAnchor_Steel, RM_SuspensionAnchor_Timber, RM_SuspensionDeck_Heavy, RM_SuspensionDeck_Rope, RM_SuspensionDeck_Steel, RM_SuspensionDeck_Timber, RM_SuspensionRailing | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
-| 104 | Grated decks and jetties | def | - | RM_SuspensionDeck_HeavyGrated, RM_SuspensionDeck_SteelGrated, RM_SuspensionJetty_Heavy, RM_SuspensionJetty_Steel | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
-| 105 | Bridge tower | def | - | RM_SuspensionTower | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
-| 106 | Bridge wreck | def | - | RM_SuspensionWreck | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
-| 107 | Bridge look picker category | def | - | RM_SuspensionBridge | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
-| 108 | Bridge parts in four looks (Scrapper, Industrial, Modern, Futuristic) | def | - | RM_SuspensionAnchor_Heavy_Futuristic, RM_SuspensionAnchor_Heavy_Industrial, RM_SuspensionAnchor_Heavy_Modern, RM_SuspensionAnchor_Heavy_Scrapper, RM_SuspensionAnchor_Steel_Futuristic, RM_SuspensionAnchor_Steel_Industrial, RM_SuspensionAnchor_Steel_Modern, RM_SuspensionAnchor_Steel_Scrapper, RM_Suspe ... (52 in all) | Defs/Pits/ThingDefs/RM_SuspensionStyles.xml |
-| 109 | Suspension bridge art | tex | - | RM_SuspensionAnchor_Heavy.png, RM_SuspensionAnchor_Heavy_east.png, RM_SuspensionAnchor_Heavy_east.png, RM_SuspensionAnchor_Heavy_east.png, RM_SuspensionAnchor_Heavy_east.png, RM_SuspensionAnchor_Heavy_east.png, RM_SuspensionAnchor_Heavy_north.png, RM_SuspensionAnchor_Heavy_north.png, RM_SuspensionAn ... (180 in all) | Textures |
-| 110 | Bridge railings toggle | gizmo | - | "Railings: " + (r.railings ? "on" : "off") | Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs |
-| 111 | Where bridges may be built and walked | set | - | sunkenBridges, suspensionBridgesBuildable, suspensionOverSea, suspensionOverWater, suspensionWalkUnder, vanillaBridgeRefusedOverDug | Source/Pits/Suspension/RM_SuspensionSettings.cs |
-| 112 | Bridge load, collapse and flood damage | set | - | floodsDamageLightBridges, suspensionAnchorLossFalls, suspensionLengthMultiplier, suspensionLoadMultiplier, suspensionOwnPeopleFall, suspensionWeightCollapse | Source/Pits/Suspension/RM_SuspensionSettings.cs |
-| 113 | Grated decks pass fire and drain spills | set | - | grateDrainsSpills, grateFirePasses | Source/Pits/Suspension/RM_SuspensionSettings.cs |
-| 114 | Drawbridges: timber/steel winch house and gate leaf | def | - | RM_DrawbridgeGate, RM_DrawbridgeWinch_Steel, RM_DrawbridgeWinch_Timber | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
-| 115 | Work-drawbridge order (raise/lower at the winch) | def | - | RM_WorkDrawbridge, RM_WorkDrawbridgeGiver | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
-| 116 | Raid planks raiders lay across a trench | def | - | RM_LayRaidPlank, RM_RaidPlank, RM_RaidPlank_Laid | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
-| 117 | Drawbridge switches, speed, leaf length, raid planks, gates with the drag | set | - | drawbridgesEnabled, gatesWithDrag, maxLeafSteel, maxLeafTimber, raidPlankChance, raidsBringPlanks, raiseSpeed | Source/Pits/Drawbridge/RM_DrawbridgeSettings.cs |
-| 118 | Drawbridge raise/lower/hold/place-winch buttons | gizmo | - | "Hold raised", "Lower drawbridge", "Place winch house", "Raise drawbridge" | Source/Pits/Drawbridge/RM_DrawbridgePackage.cs, Source/Pits/Drawbridge/RM_Drawbridges.cs |
-| 119 | Drawbridge god-mode buttons (make drawbridge, raise/lower leaf N) | gizmo | - | "DEV: " + (l.targetRaised ? "lower" : "raise") + " leaf " + (k + 1), "DEV: make drawbridge" | Source/Pits/Drawbridge/RM_Drawbridges.cs |
-| 120 | Drawbridge winch, gate and raised-leaf art (per material and look) | tex | - | RM_DrawbridgeGate_Closed_Futuristic_east.png, RM_DrawbridgeGate_Closed_Futuristic_south.png, RM_DrawbridgeGate_Closed_Industrial_east.png, RM_DrawbridgeGate_Closed_Industrial_south.png, RM_DrawbridgeGate_Closed_Modern_east.png, RM_DrawbridgeGate_Closed_Modern_south.png, RM_DrawbridgeGate_Closed_Scra ... (78 in all) | Textures |
-| 121 | Drawbridge lower/hold-raised button icons | tex | - | RM_DrawbridgeHoldRaised.png, RM_DrawbridgeLower.png | Textures |
-| 122 | Drawbridge build buttons (Designator_Drawbridge's label argument) | gizmo | - | label | Source/Pits/Suspension/Designator_SuspensionBridge.cs |
-| 123 | Pipes run under to the centre | set | - | pipesUnderToCentre | Source/Machinery/RM_MachinerySettings.cs |
-| 124 | Flexible power cord (lies on any bridge deck and a drawbridge leaf) | def | - | RM_PowerCord | Defs/Machinery/RM_PowerCord.xml |
-| 125 | Pipe pole (overhead pipe across pits on Gimme Some Slack's span machinery) | def | - | RM_PipePole | Defs/Machinery/RM_PipePoles.xml |
-| 126 | Pipe pole looks (stand-in: the GSS mast of the same look) | def | - | RM_PipePole_Futuristic, RM_PipePole_Industrial, RM_PipePole_Modern, RM_PipePole_Scrapper | Defs/Machinery/RM_PipePoles.xml |
-| 127 | Pipe poles: switch, longest span, sag | set | - | pipePoleMaxSpan, pipePoleSag, pipePolesEnabled | Source/Machinery/RM_MachinerySettings.cs |
-| 128 | Rigid pipe and conduit need solid ground | set | - | lineCrossingRulesEnabled | Source/Machinery/RM_MachinerySettings.cs |
-| 129 | Trench cover | set | - | trenchAiAvoidsCages, trenchCoverCap, trenchCoverEnabled, trenchCoverStrength | Source/RimMandrakeFlowWorksMod.cs |
-| 130 | Portable ladder and climbing gear | set | - | climbingGearEnabled, climbingGearSlowness, pitRescueLadderEnabled, portableLadderEnabled, portableLadderMaxLevels | Source/RimMandrakeFlowWorksMod.cs |
-| 131 | Walls and pillars stand in flooded cuts | set | - | buildInDugWaterEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 132 | Jumping or teleporting into a pit lands safe | set | - | pitJumpLandsSafe, pitTeleportLandsSafe | Source/RimMandrakeFlowWorksMod.cs |
-| 133 | Climbing over walls | set | - | wallClimbAutoRoute, wallClimbEnabled, wallClimbSlowFactor | Source/Superdeep/RM_WallClimbSettings.cs |
-| 134 | Raiders climb walls and carry gear | set | - | breacherSapperGearChance, raiderGearChanceScale, raidersCarryClimbingGear, raidersMayClimbWalls | Source/Superdeep/RM_WallClimbSettings.cs |
-| 135 | Climbing gear art | tex | - | RM_ClimbingGear.png | Textures |
-| 136 | Sluice and grate side-facing art | tex | 46 | RM_SecurityGrateDoor_east.png, RM_SecurityGrateDoor_south.png, RM_Sluice_east.png, RM_Sluice_south.png | Textures |
-| 137 | Ladder up / down button | gizmo | 36 | (wantRaised ? "RMFlow_LadderUp" : "RMFlow_LadderDown").Translate().ToString() | Source/Superdeep/RM_LadderUtility.cs |
-| 138 | Ladder art, lowered and raised | tex | 36 | RM_Ladder.png, RM_LadderPortable.png, RM_LadderPortableFlat.png, RM_LadderPortable_east.png, RM_LadderPortable_north.png, RM_LadderPortable_south.png, RM_LadderPortable_west.png, RM_LadderRaised.png, RM_LadderRaised_east.png, RM_LadderRaised_north.png, RM_LadderRaised_south.png, RM_LadderRaised_west ... (24 in all) | Textures |
-| 139 | A pit prison run from the lip | set | 38 | captureDownEnabled, pitRoomMinDepthMetres, pitStuckAlertEnabled, superdeepRoomsEnabled, wardenFromLipEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 140 | Capture down from the lip | def | 38 | RM_CaptureDown | Defs/Canals/JobDefs/FlowWorks_JobDefs.xml |
-| 141 | Exposure in an open pit | set | 39 | pitExposureEnabled, pitExposureNarrowing, pitResistanceLossMultiplier, pitTemperatureCoupling | Source/RimMandrakeFlowWorksMod.cs |
-| 142 | Exposure and its thought | def | 39 | RM_ExposedPrisoner, RM_PitExposure | Defs/Pits/HediffDefs/Pit_Hediffs.xml, Defs/Pits/HediffDefs/Pit_Thoughts.xml |
-| 143 | Sluice and grate doors | set | 40 | flowDoorsSealedFromPitEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 144 | Sluice and security grate | def | 40 | RM_SecurityGrateDoor, RM_Sluice | Defs/Canals/ThingDefs/FlowWorks_Doors.xml |
-| 145 | Operate-sluice order (lift or lower from the bank or the canal beside it) | def | 40 | RM_OperateGate, RM_OperateGateJob, RM_OperateGateWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
-| 146 | Sluice lift / lower button and god-mode force open / close | gizmo | 40 | "RMFlow_GateForceClose".Translate(), "RMFlow_GateForceOpen".Translate(), (wantOpen ? "RMFlow_GateLifted" : "RMFlow_GateLowered").Translate().ToString() | Source/Superdeep/RM_FlowDoors.cs |
-| 147 | Gate frame and lifting panel layers | tex | 40 | RM_SecurityGrateDoor_Frame_east.png, RM_SecurityGrateDoor_Frame_south.png, RM_SecurityGrateDoor_Panel_east.png, RM_SecurityGrateDoor_Panel_south.png, RM_Sluice_Frame_east.png, RM_Sluice_Frame_south.png, RM_Sluice_Panel_east.png, RM_Sluice_Panel_south.png | Textures |
-| 148 | Door leaves (open/shut) | tex | 46 | RM_SecurityGrateDoor_Mover.png, RM_Sluice_Mover.png | Textures |
-| 149 | Door menu icons | tex | F | RM_SecurityGrateDoor_MenuIcon.png, RM_Sluice_MenuIcon.png | Textures |
-| 150 | Sluice and grate art | tex | 46 | RM_SecurityGrateDoor.png, RM_Sluice.png | Textures |
-| 151 | People sink with depth | set | 41 | pitDepthDrawOffsetEnabled, pitSinkClampEnabled, pitSinkPerLevel | Source/RimMandrakeFlowWorksMod.cs |
-| 152 | Wall faces and their material | set | 45 | excavationWallFacesEnabled, excavationWallMaterialEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 153 | Wall face art | tex | 45 | RM_WallFace_North.png, RM_WallFace_Side.png | Textures |
-| 154 | A pit reads as one dark hole | set | 44 | pitHidesShadowEnabled, pitLipOcclusion, pitLipOcclusionEnabled, pitLipOccupantCutEnabled, pitLipOccupantCutWidth, pitOutlineEnabled, pitWalkNormalEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 155 | Liquid surfaces: motion, wakes, bubbles | set | 47 | liquidBubbleDensity, liquidBubblesEnabled, liquidLooksEnabled, liquidSeeThroughEnabled, liquidSurfaceMotionEnabled, liquidWakesEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 156 | Liquid bubbles | def | 47 | RM_Fleck_LiquidBubble | Defs/LiquidTypes/FleckDefs/RM_LiquidBubble.xml |
-| 157 | Slime pools | def | 47 | RM_SlimeGreenDeep, RM_SlimeWhiteDeep, RM_SlimeYellowDeep | Defs/LiquidTypes/TerrainDefs/RM_SlimeGreen.xml, Defs/LiquidTypes/TerrainDefs/RM_SlimeWhite.xml, Defs/LiquidTypes/Terrain |
-| 158 | Station signboard (the review map's own signs) | def | - | RM_StationSign | Defs/DevProps/RM_StationSign.xml |
-| 159 | Station signboard art | tex | - | RM_StationSign.png | Textures |
-| 160 | The bottle loop | set | 49 | bottleDirtyStageEnabled, bottleLoopEnabled, bottleRevertEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 161 | Bottles, buckets, barrels | def | 49 | RM_BarrelEmpty, RM_BottleDirty, RM_BottleEmpty, RM_Bottle_FreshWater, RM_Bottle_Tar, RM_BucketEmpty, RM_FillBottleJob, RM_FillBottleWorkGiver, RM_LiquidBottleItems, RM_WashBottleJob, RM_WashBottleWorkGiver | Defs/LiquidTypes/JobDefs/RM_LiquidBottleJobs.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidBottles.xml, Defs/LiquidTypes/Thin |
-| 162 | Every liquid in every container | def | 50 | RM_BarrelDirty, RM_Barrel_AcidWater, RM_Barrel_AmberWater, RM_Barrel_BoilingWater, RM_Barrel_Brine, RM_Barrel_ChalkWater, RM_Barrel_FreshWater, RM_Barrel_IcyWater, RM_Barrel_Propane, RM_Barrel_RustWater, RM_Barrel_SaltWater, RM_Barrel_SlimeGreen, RM_Barrel_SlimeRed, RM_Barrel_SlimeWhite, RM_Barrel_S ... (54 in all) | Defs/LiquidTypes/ThingDefs/RM_LiquidBottles.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidBottles_Base.xml |
-| 163 | Containers in the four looks | def | 52 | RM_Barrel_Futuristic, RM_Barrel_Industrial, RM_Barrel_Modern, RM_Barrel_Scrapper, RM_Bottle_Futuristic, RM_Bottle_Industrial, RM_Bottle_Modern, RM_Bottle_Scrapper, RM_Bucket_Futuristic, RM_Bucket_Industrial, RM_Bucket_Modern, RM_Bucket_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidContainerStyles.xml |
-| 164 | Container art in the four looks | tex | 52 | RM_Barrel.png, RM_Barrel.png, RM_Barrel.png, RM_Barrel.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bucket.png, RM_Bucket.png, RM_Bucket.png, ... (24 in all) | Textures |
-| 165 | Coloured water bottle art | tex | 83 | RM_WaterBottle.png | Textures |
-| 166 | Container art | tex | 49 | RM_Barrel.png, RM_Bottle.png, RM_Bucket.png | Textures |
-| 167 | Container recipes in each material | def | 51 | RM_Make_Barrel_Metal, RM_Make_Barrel_Plasteel, RM_Make_Barrel_Wood, RM_Make_Bottle_Glass, RM_Make_Bottle_Leather, RM_Make_Bottle_Metal, RM_Make_Bucket_Leather, RM_Make_Bucket_Metal, RM_Make_Bucket_Wood | Defs/LiquidTypes/RecipeDefs/RM_ContainerRecipes.xml |
-| 168 | Tank capacity | set | 55 | tankCapacityMultiplier, tankLoopEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 169 | Tall and extra-tall tanks | def | 55 | RM_LiquidTankTall, RM_UniversalCargoTankXTall | Defs/LiquidTypes/ThingDefs/RM_LiquidTank.xml, Defs/Machinery/RM_LiquidLogistics.xml |
-| 171 | Tank, cargo tank, pump | def | 53 | RM_LiquidPump, RM_LiquidTank, RM_UniversalCargoTank | Defs/LiquidTypes/ThingDefs/RM_LiquidPump.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidTank.xml, Defs/Machinery/RM_LiquidLogi |
-| 172 | Tank and pump art | tex | 53 | RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png | Textures |
-| 173 | Pumps | set | 53 | liquidPumpEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 174 | A pump pours into canals | set | 54 | pumpFedSpreadEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 175 | Pump Draw / Pour button | gizmo | 54 | pourMode ? "RMFlow_PumpModePour".Translate() : "RMFlow_PumpModeDraw".Translate() | Source/LiquidTypes/Building_LiquidPump.cs |
-| 176 | Tank jobs | def | 58 | RM_EmptyIntoTankJob, RM_EmptyIntoTankWorkGiver, RM_FillFromTankJob, RM_FillFromTankWorkGiver | Defs/LiquidTypes/JobDefs/RM_LiquidBottleJobs.xml, Defs/LiquidTypes/WorkGiverDefs/RM_LiquidBottleWorkGivers.xml |
-| 177 | Tank mode button | gizmo | 58 | ("RMFlow_TankMode_" + mode).Translate() | Source/LiquidTypes/Building_LiquidTank.cs |
-| 178 | Hoses on; tank modes | set | 58 | enabled, tankLitresPerCycle, tankModesEnabled | Source/Hose/RM_HoseSettings.cs |
-| 179 | Tank looks | def | 56 | RM_LiquidTankTall_Futuristic, RM_LiquidTankTall_Industrial, RM_LiquidTankTall_Modern, RM_LiquidTankTall_Scrapper, RM_LiquidTank_Futuristic, RM_LiquidTank_Industrial, RM_LiquidTank_Modern, RM_LiquidTank_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidTankStyles.xml |
-| 180 | Cargo tank looks | def | 57 | RM_UniversalCargoTankXTall_Futuristic, RM_UniversalCargoTankXTall_Industrial, RM_UniversalCargoTankXTall_Modern, RM_UniversalCargoTankXTall_Scrapper, RM_UniversalCargoTank_Futuristic, RM_UniversalCargoTank_Industrial, RM_UniversalCargoTank_Modern, RM_UniversalCargoTank_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidTankStyles.xml |
-| 181 | Hose reel looks | def | 60 | RM_HoseReel_Futuristic, RM_HoseReel_Industrial, RM_HoseReel_Modern, RM_HoseReel_Scrapper | Defs/Hose/RM_HoseReelStyles.xml |
-| 182 | Default hose reel look | set | 60 | defaultLook | Source/Hose/RM_HoseSettings.cs |
-| 183 | Hose reel look art | tex | 60 | Binding.png, Binding.png, Binding.png, Coupling_Bare.png, Coupling_Bare.png, Coupling_Bare.png, EndCap_Bare.png, EndCap_Bare.png, EndCap_Bare.png, Mouth.png, Mouth.png, Mouth.png, Nozzle_Bare.png, Nozzle_Bare.png, Nozzle_Bare.png, Reel_Deployed.png, Reel_Deployed.png, Reel_Deployed.png, Reel_Deploye ... (39 in all) | Textures |
-| 184 | Hose reel and its jobs | def | 59 | RM_CarryHoseEnd, RM_HoseOrders, RM_HoseReel, RM_RetractHose | Defs/Hose/RM_HoseJobs.xml, Defs/Hose/RM_HoseReel.xml |
-| 185 | Hose, reel and fitting art | tex | 59 | Binding.png, Coupling_Bare.png, Coupling_Brass.png, EndCap.png, EndCap_Bare.png, Mouth.png, Nozzle.png, Nozzle_Bare.png, Reel_Deployed.png, Reel_Deployed_north.png, Reel_Deployed_south.png, Reel_PumpHookup.png, Reel_PumpHookup_north.png, Reel_PumpHookup_south.png, Strand_Flat.png, Strand_Plump.png,  ... (17 in all) | Textures |
-| 186 | Choose style button | gizmo | 61 | "Choose style" | Source/Hose/CompHoseReel.cs |
-| 187 | Hose reel buttons | gizmo | 59 | "Cancel hose order", "DEV: flow through hose", "DEV: ladder " + (raised ? "down" : "up") + " now", "DEV: lay hose instantly", "DEV: reel in instantly", "Deploy hose", "Free end: " + freeEndRole, "Hose reeled in", "Move hose end", "Retract hose", end == HoseEnd.Nozzle ? "End look: nozzle" : end == Ho ... (11 in all) | Source/Hose/CompHoseReel.cs, Source/Hose/RM_MapComponent_Hoses.cs, Source/Superdeep/RM_LadderUtility.cs |
-| 188 | Hose behaviour and look | set | 59 | autoResumeDroppedHose, couplingSpacing, dumpLitresPerCycle, fillWobble, freeEndRolesEnabled, handlingTime, maxLength, maxLengthDefaults, minBendRadius, minPlumpDwell, plumpAmount, releaseTicks, slack, thickness, tintByContents, transitionTicks, windCellsPerSecond | Source/Hose/RM_HoseSettings.cs |
-| 189 | Pipe-to-machine joins and connector fittings | set | - | joinFittings, pipeLinksIntoMachines | Source/Machinery/RM_MachinerySettings.cs |
-| 190 | Pipe join fittings art (flange, coupler, saddle per look) | tex | - | Coupler.png, Coupler.png, Coupler.png, Coupler.png, Flange.png, Flange.png, Flange.png, Flange.png, Saddle.png, Saddle.png, Saddle.png, Saddle.png, UnderCollar.png, UnderCollar.png, UnderCollar.png, UnderCollar.png, UnderPipe.png, UnderPipe.png, UnderPipe.png, UnderPipe.png | Textures |
-| 191 | Pipe pole span art per look | tex | - | PipeSpan.png, PipeSpan.png, PipeSpan.png, PipeSpan.png | Textures |
-| 192 | Pump looks | def | - | RM_LiquidPump_Futuristic, RM_LiquidPump_Industrial, RM_LiquidPump_Modern, RM_LiquidPump_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidPumpStyles.xml |
-| 193 | Water looks redraw flag | def | - | RM_WaterLooks | Defs/ManyWaters/MapMeshFlagDefs/RM_WaterLooks.xml |
-| 194 | Water-body count fix | set | - | waterBodyTypeFlipFixEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 195 | A hose holds liquid and spills it | set | 63 | hoseHoldsLiquid, hoseLitresPerCell, litresPerFilth | Source/Hose/RM_HoseSettings.cs, Source/Machinery/RM_MachinerySettings.cs |
-| 196 | Hoses level two bodies of the same liquid by gravity | set | - | gravityLevellingEnabled, levellingLitresPerCycle | Source/Hose/RM_HoseSettings.cs |
-| 197 | Spilled liquid and tracked tar | def | 63 | RM_Filth_LiquidSpill, RM_Filth_Tar | Defs/LiquidTypes/ThingDefs/RM_Filth_LiquidSpill.xml, Defs/LiquidTypes/ThingDefs/RM_Filth_Tar.xml |
-| 198 | Tar filth art | tex | 63 | RM_FilthTar_a.png, RM_FilthTar_b.png, RM_FilthTar_c.png, RM_FilthTar_d.png | Textures |
-| 199 | Rigid pipe, its looks and its menu tab | def | 61 | RM_UniversalPipe, RM_UniversalPipe_Futuristic, RM_UniversalPipe_Industrial, RM_UniversalPipe_Modern, RM_UniversalPipe_Scrapper, VCHE_PipeNetworks | Defs/Machinery/RM_LiquidLogistics.xml, Defs/Machinery/RM_PipeNetworksTab.xml, Defs/Machinery/RM_UniversalPipeStyles.xml |
-| 200 | Pipe look art | tex | 61 | UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_Straights.png | Textures |
-| 201 | Pipes and their default look | set | 61 | pipeDefaultLook, universalPipesEnabled | Source/Machinery/RM_MachinerySettings.cs |
-| 202 | Pipe-net adapters | def | 62 | RM_PipeAdapter_Chemfuel | Patches/Machinery/RM_PipeNetAdapters.xml |
-| 203 | Adapter art | tex | 62 | RM_PipeAdapter_Chemfuel.png, RM_PipeAdapter_Propane.png | Textures |
-| 204 | Adapter mode button | gizmo | 62 | Mode == RM_AdapterMode.Shut ? "RMFlow_AdapterModeShut".Translate() : feedNet ? "RMFlow_AdapterModeFeed".Translate() : "RMFlow_AdapterModeDraw".Translate() | Source/Machinery/CompLiquidPipeAdapter.cs |
-| 205 | Adapters | set | 62 | pipeAdaptersEnabled | Source/Machinery/RM_MachinerySettings.cs |
-| 206 | Liquid theft | set | - | liquidTheftEnabled, liquidTheftGoodwillPerDay, liquidTheftSightRange | Source/Machinery/RM_MachinerySettings.cs |
-| 207 | Liquid theft caught | def | - | RM_LiquidTheftCaught | Defs/Machinery/RM_LiquidTheft.xml |
-| 208 | Drills, bleed wells and stills | def | 74 | RM_DripFilter, RM_FueledStill, RM_LiquidDrill, RM_LiquidTap, RM_SunPanStill | Defs/Drilling/ThingDefs/RM_LiquidDrill.xml, Defs/Machinery/RM_LiquidStills.xml |
-| 209 | Drill and still art | tex | 74 | RM_DripFilter.png, RM_FueledStill.png, RM_LiquidDrill.png, RM_LiquidTap.png, RM_SunPanStill.png | Textures |
-| 210 | Drilling | set | 74 | drillUnitsPerCycle, drillYieldChanceMultiplier, liquidDrillingEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 211 | Per-machine on/off list | set | - | disabledMachines | Source/Machinery/RM_MachinerySettings.cs |
-| 212 | Four wrecked liquid plants | def | 76 | RM_DesalPlant_Wrecked, RM_DetoxWorks_Wrecked, RM_PumpingStation_Wrecked, RM_TarRefinery_Wrecked | Defs/Machinery/RM_IndustrialLiquidWorks.xml, Defs/Machinery/RM_PumpingStation.xml |
-| 213 | Wreck art | tex | 76 | RM_DesalPlant_Wrecked.png, RM_DetoxWorks_Wrecked.png, RM_PumpingStation_Wrecked.png, RM_TarRefinery_Wrecked.png | Textures |
-| 214 | Desal plant stages | def | 77 | RM_DesalPlant_Kludged, RM_DesalPlant_Repaired | Defs/Machinery/RM_IndustrialLiquidWorks.xml |
-| 215 | Desal stage art | tex | 77 | RM_DesalPlant_Kludged.png, RM_DesalPlant_Repaired.png | Textures |
-| 216 | The other plants, mended | def | 78 | RM_DetoxWorks_Kludged, RM_DetoxWorks_Repaired, RM_PumpingStation_Kludged, RM_PumpingStation_Repaired, RM_TarRefinery_Kludged, RM_TarRefinery_Repaired | Defs/Machinery/RM_IndustrialLiquidWorks.xml, Defs/Machinery/RM_PumpingStation.xml |
-| 217 | Mended plant art | tex | 78 | RM_DetoxWorks_Kludged.png, RM_DetoxWorks_Repaired.png, RM_PumpingStation_Kludged.png, RM_PumpingStation_Repaired.png, RM_TarRefinery_Kludged.png, RM_TarRefinery_Repaired.png | Textures |
-| 218 | Liquid works ruins and converters | set | 76 | converterRateMultiplier, industrialWorksBuildAnywhere, liquidWorksRuinStockEnabled, liquidWorksRuinsEnabled | Source/Machinery/RM_MachinerySettings.cs |
-| 219 | Ruins scattered on new maps | def | - | RM_DesalPlant_RuinScatter, RM_DetoxWorks_RuinScatter, RM_PumpingStation_RuinScatter, RM_TarRefinery_RuinScatter | Defs/Machinery/RM_LiquidWorksScatter.xml |
-| 220 | Reaction vat | def | 75 | RM_ReactionVat, RM_Reaction_TarAcid | Defs/Machinery/Kits/RM_LiquidKits.xml |
-| 221 | Vat art | tex | 75 | RM_ReactionVat.png | Textures |
-| 222 | Liquid kits | set | 75 | fluidResidueEnabled, hotLiquidBurnMultiplier, hotLiquidEnabled, liquidBathRecipesEnabled, liquidReactionsEnabled, reactionRateMultiplier | Source/Machinery/Kits/RM_KitSettings.cs |
-| 223 | Legacy machinery migration | set | - | legacy | Source/Machinery/RM_MachinerySettings.cs |
-| 224 | Hose settings import flag | set | - | hoseSettingsImported | Source/Hose/RM_HoseSettings.cs |
-| 225 | Liquid grounds | def | 80 | RM_AcidDeep, RM_PropaneDeep, RM_SlimeRedDeep, RM_TarDeep, RM_WaterBoilingDeep, RM_WaterBrineDeep | Defs/LiquidTypes/TerrainDefs/RM_AcidWater.xml, Defs/LiquidTypes/TerrainDefs/RM_Propane.xml, Defs/LiquidTypes/TerrainDefs |
-| 226 | Six more liquid grounds | def | 81 | RM_AmmoniaDeep, RM_CoolantDeep, RM_WaterBrackishDeep, RM_WaterFrigidDeep, RM_WaterMineralDeep, RM_WaterPoisonedDeep | Defs/LiquidTypes/TerrainDefs/RM_Ammonia.xml, Defs/LiquidTypes/TerrainDefs/RM_Coolant.xml, Defs/LiquidTypes/TerrainDefs/R |
-| 227 | Odd grounds | def | 82 | RM_Churnmud, RM_FuelSapDeep, RM_IchorDeep, RM_OozeDeep, RM_ReactionLiquorDeep, RM_TarGlass | Defs/LiquidTypes/TerrainDefs/RM_Churnmud.xml, Defs/LiquidTypes/TerrainDefs/RM_FuelSap.xml, Defs/LiquidTypes/TerrainDefs/ |
-| 228 | Boiling shallows | def | 85 | RM_WaterBoilingShallow | Defs/LiquidTypes/TerrainDefs/RM_WaterBoiling.xml |
-| 229 | Shallow slime edges | def | 47 | RM_SlimeGreenShallow, RM_SlimeWhiteShallow, RM_SlimeYellowShallow | Defs/LiquidTypes/TerrainDefs/RM_SlimeGreen.xml, Defs/LiquidTypes/TerrainDefs/RM_SlimeWhite.xml, Defs/LiquidTypes/Terrain |
-| 230 | Shallow rims | def | 80 | RM_AcidShallow, RM_PropaneShallow, RM_SlimeRedShallow, RM_TarShallow, RM_WaterBrineShallow | Defs/LiquidTypes/TerrainDefs/RM_AcidWater.xml, Defs/LiquidTypes/TerrainDefs/RM_Propane.xml, Defs/LiquidTypes/TerrainDefs |
-| 231 | Shallow rims | def | 81 | RM_AmmoniaShallow, RM_CoolantShallow, RM_WaterBrackishShallow, RM_WaterFrigidShallow, RM_WaterMineralShallow, RM_WaterPoisonedShallow | Defs/LiquidTypes/TerrainDefs/RM_Ammonia.xml, Defs/LiquidTypes/TerrainDefs/RM_Coolant.xml, Defs/LiquidTypes/TerrainDefs/R |
-| 232 | Shallow rims | def | 82 | RM_FuelSapShallow, RM_IchorShallow, RM_OozeShallow, RM_ReactionLiquorShallow | Defs/LiquidTypes/TerrainDefs/RM_FuelSap.xml, Defs/LiquidTypes/TerrainDefs/RM_Ichor.xml, Defs/LiquidTypes/TerrainDefs/RM_ |
-| 233 | Liquid registry and named world bodies (the Scald, the Grey Sea...) | def | - | RM_Body_GreySea, RM_Body_TheChill, RM_Body_TheScald, RM_Body_TwilightSea, RM_Liquid_AcidWater, RM_Liquid_AmberWater, RM_Liquid_BoilingWater, RM_Liquid_Brine, RM_Liquid_ChalkWater, RM_Liquid_Chemfuel, RM_Liquid_FreshWater, RM_Liquid_IcyWater, RM_Liquid_Lava, RM_Liquid_LivingSlime, RM_Liquid_NotDrinka ... (27 in all) | Defs/LiquidTypes/LiquidBodyDefs/RM_LiquidBodyRegistry.xml, Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml |
-| 234 | Liquid registry rows added by a patch (astrofuel) | def | - | RM_Liquid_Astrofuel | Patches/LiquidTypes/RM_LiquidDef_AstrofuelAdoption.xml |
-| 235 | Typed liquid shores | def | - | RM_LiquidShores | Defs/LiquidTypes/GenStepDefs/RM_GenStep_LiquidShores.xml |
-| 236 | Typed shores | set | - | typedLiquidShoresEnabled | Source/RimMandrakeFlowWorksMod.cs |
-| 237 | Hot liquid warms the air | set | 85 | liquidHeatPushEnabled, liquidHeatStrength | Source/RimMandrakeFlowWorksMod.cs |
-| 238 | Coloured waters and slimes | def | 83 | RM_Water_Amber, RM_Water_Chalk, RM_Water_Rust, RM_Water_Verdigris, RM_Water_Violet | Defs/ManyWaters/TerrainDefs/RM_ColoredWater.xml |
-| 239 | River colours | set | - | contagionColor, miasmaColor, riverColorsEnabled, rustCathedralColor, wastesColor, waterColor | Source/RiverColors/RM_RiverColorsSettings.cs |
-| 240 | Thirst (need, dehydration, drinking jobs) | def | - | RM_AdministerWater, RM_AdministerWater, RM_AdministerWaterPrisoner, RM_Dehydration, RM_DrinkFromTank, RM_DrinkFromTerrain, RM_Thirst, RM_ThirstAnimal, RM_ThirstHumanlike, RM_ThirstPackBottles, RM_Thought_Dehydrated, RM_Thought_DrankDistilled, RM_Thought_Parched, RM_Thought_Thirsty | Defs/Thirst/RM_Dehydration.xml, Defs/Thirst/RM_Thirst_Jobs.xml, Defs/Thirst/RM_Thirst_Need.xml, Defs/Thirst/RM_Thirst_Th |
-| 241 | Thirst rules (slime last resort, salt break, rough drinking, buckets, snow) | def | - | RM_Break_DrinkBrine, RM_BucketSnow, RM_DouseFireWithBucket, RM_DouseFireWithBucket, RM_DrinkBrine, RM_DrinkFromContainer, RM_DrinkWaterItem, RM_GatherSnow, RM_GatherSnow, RM_MeltBlueIceIntoBucket, RM_MeltSnowBucket, RM_MeltStonewaterIceIntoBucket, RM_SaltPoisoning, RM_SlimeNausea, RM_SlimePurge, RM_ ... (18 in all) | Defs/Thirst/RM_Thirst_Jobs.xml, Defs/Thirst/RM_Thirst_LastResort.xml, Defs/Thirst/RM_Thirst_SaltBreak.xml, Defs/Thirst/R |
-| 242 | Thirst | set | - | animalsGetThirst, bucketFirefighting, drinkFromTerrain, drinkingReserveLitres, filledBottlesPerColonist, lastResortDrinking, pipeFaucetsEnabled, roughDrinkPenalty, saltBreakEnabled, sanguophageBloodQuenches, snowGathering, thirstEnabled, thirstHeatScaling, thirstRateMultiplier, waterQualityEffects | Source/Thirst/RM_ThirstSettings.cs |
-| 243 | Pipe faucet | def | - | RM_DrinkFromFaucet, RM_FillAtFaucet, RM_FillAtFaucetWorkGiver, RM_PipeFaucet, RM_PipeFaucet_Futuristic, RM_PipeFaucet_Industrial, RM_PipeFaucet_Modern, RM_PipeFaucet_Scrapper | Defs/Thirst/RM_PipeFaucet.xml |
-| 244 | Pipe faucet | tex | - | RM_PipeFaucet.png, RM_PipeFaucet.png, RM_PipeFaucet.png, RM_PipeFaucet.png | Textures |
-| 245 | Sprinkler heads on pipes | def | - | RM_SprinklerHead, RM_SprinklerHead_Futuristic, RM_SprinklerHead_Industrial, RM_SprinklerHead_Modern, RM_SprinklerHead_Scrapper | Defs/Sprinklers/RM_Sprinklers.xml |
-| 246 | Sprinkler heads on pipes | set | - | sprinklerLitresPerCellHour, sprinklerNativeRadius, sprinklerNonWaterEffects, sprinklersEnabled, vfeSprinklerAdapterEnabled, vfeThirstValve | Source/Sprinklers/RM_SprinklerSettings.cs |
-| 247 | Sprinkler heads on pipes | gizmo | - | "Daily budget: " + (budgetLitresPerDay > 0 ? budgetLitresPerDay + " L" : "none"), "Reserve floor: " + (reserveLitres > 0 ? reserveLitres + " L" : "none") | Source/Sprinklers/CompRM_SmartSprinkler.cs |
-| 248 | Sprinkler heads on pipes | tex | - | RM_SprinklerHead.png, RM_SprinklerHead.png, RM_SprinklerHead.png, RM_SprinklerHead.png | Textures |
-| 249 | Coloured river steam | def | - | RM_Fleck_Steam_Amber, RM_Fleck_Steam_Chalk, RM_Fleck_Steam_Rust, RM_Fleck_Steam_Verdigris, RM_Fleck_Steam_Violet | Defs/ManyWaters/FleckDefs/RM_ColoredSteam.xml |
-| 250 | River steam | set | - | puffRateMultiplier, riverSteamEnabled | Source/ManyWaters/RiverSteamSettings.cs |
-| 251 | Deep sand | def | 84 | RM_DeepSand | Defs/ManyWaters/TerrainDefs/RM_DeepSand.xml |
-| 252 | Swale | def | 86 | RM_Swale | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
-| 253 | Swale art | tex | 86 | RM_Swale.png | Textures |
-| 254 | Swale | set | 86 | swaleEnabled, swaleRateMultiplier | Source/RimMandrakeFlowWorksMod.cs |
-| 255 | Ford stones | def | 89 | RM_FordStones, RM_Fordable | Defs/Rivers/RM_FordStones.xml |
-| 256 | Ford stone art | tex | 89 | RM_FordStones.png | Textures |
-| 257 | Ferry rope art (drawn only between paired posts) | tex | R7 | RM_FerryRope.png | Textures |
-| 258 | Sluice box and panning art | tex | 87 | RM_PanningSpot.png, RM_SluiceBox.png | Textures |
-| 259 | Bank works art | tex | 90 | RM_BankStake.png, RM_BankStake.png, RM_BankStake.png, RM_BankStake.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_FerryPost.png, RM_SiltTra ... (18 in all) | Textures |
-| 260 | Weir art: four looks, per heading, joined wall, water overlay | tex | 90 | RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirSpill_east.png, RM_BankWeirSpill_east.png, RM_BankWeirSpill_east.png, RM_BankWeirSpill_east.png, RM_BankWeirSpill_north.png, RM_BankWeirSpill_north.png, RM_BankWeirSpill_north.png, RM_BankWeirSpill_north.png,  ... (84 in all) | Textures |
-| 261 | Weir looks | def | 90 | RM_BankWeir_Futuristic, RM_BankWeir_Industrial, RM_BankWeir_Modern, RM_BankWeir_Scrapper | Defs/Rivers/RM_BankWeirStyles.xml |
-| 262 | Bank works | def | 90 | RM_BankStake, RM_BankWeir, RM_FerryPost, RM_SiltTrap | Defs/Rivers/RM_BankWorks.xml |
-| 263 | Sluice box and panning | def | 87 | RM_PanForPlacer, RM_PanForPlacerJob, RM_PanningSpot, RM_SluiceBox | Defs/Rivers/RM_PlacerWorks.xml |
-| 264 | River placer minerals | def | R8 | RM_PlacerPool_Vanilla | Defs/Rivers/RM_PlacerWorks.xml |
-| 265 | Placer mining | set | R8 | panningEnabled, panningYieldMultiplier, placerFloodRefill, placerStockPercent, sluiceBoxEnabled, sluiceYieldMultiplier | Source/Quarry/RM_QuarrySettings.cs |
-| 266 | River drift by biome | def | R3 | RM_RiverDriftFish_Desert, RM_RiverDriftFish_Lowland, RM_RiverDriftFish_Northern, RM_RiverDriftFish_Rainforest, RM_RiverDriftFish_Shrubland, RM_RiverDriftFish_Temperate, RM_RiverDriftFish_TropicalSwamp, RM_RiverDrift_Arid, RM_RiverDrift_Cold, RM_RiverDrift_Temperate, RM_RiverDrift_Tropical, RM_RiverD ... (12 in all) | Defs/Rivers/RM_RiverDrift_Vanilla.xml |
-| 267 | The current carries and sweeps away | set | R1 | bruiseChancePerStep, carryAnimals, carryItems, carryStrangers, centreTicksPerCell, crossingHazardsEnabled, currentStrength, dropChancePerStep, itemDriftFactor, marginTicksPerCell, riverWorksEnabled, scaleWithRiverSize, surfaceCurrentEnabled, takenByLandTraceEnabled, washOffMapEdge, washedAwayMaxDays ... (17 in all) | Source/Rivers/RM_RiversSettings.cs |
-| 268 | Fords and route-finding round currents | set | R2 | fordsEnabled, pathfinderAvoidsCurrents | Source/Rivers/RM_RiversSettings.cs |
-| 269 | Weir pool and catch | set | R3 | bankWorksEnabled, flotsamEnabled, flotsamPerDay, wearRateMultiplier, weirCapturesFloating, weirHeldCatchCap, weirPoolLength, weirWhiteWater | Source/Rivers/RM_RiversSettings.cs |
-| 270 | Floods and breaches | set | R4 | breachEnabled, breachHpFraction, breachWashCells, breachWashesCatch, countSeasonalFloods, countTorrentialRainFloods, floodSurgeEnabled | Source/Rivers/RM_RiversSettings.cs |
-| 271 | Stake-line levee | set | R5 | stakeLineLevee, stakeSnapTicksPerCell | Source/Rivers/RM_RiversSettings.cs |
-| 272 | Silt trap | set | R6 | siltIntervalDays, siltRichening | Source/Rivers/RM_RiversSettings.cs |
-| 273 | Ferry rope | set | R7 | ferryEnabled, ferryMaxSpan, ferryRopeGuidesColonists | Source/Rivers/RM_RiversSettings.cs |
+| 96 | Ice melter art | tex | 79 | RM_IceMelter_east.png, RM_IceMelter_north.png, RM_IceMelter_south.png | Textures |
+| 97 | Operate-ladder order (raise from above or below, lower from above) | def | 36 | RM_OperateLadder, RM_OperateLadderJob, RM_OperateLadderWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
+| 98 | Raiders cross a trench with a ladder, fill it, take a standing ladder down, or fell a tree to make one | def | - | RM_RaiderChopForLadder, RM_RaiderFetchFill, RM_RaiderFillTrench, RM_RaiderSetLadder, RM_RaiderTakeLadder | Defs/Canals/JobDefs/FlowWorks_RaiderTrench.xml |
+| 99 | Tank debug: fill to max / empty (TANK_DEBUG_BUILD_FILL_AT_WILL) | gizmo | - | "Dev: empty", "Dev: fill" | Source/Debug/FlowWorksTankDebug.cs |
+| 100 | Orders > Repair breach (dig a raider-filled square back out) | gizmo | - | "Repair breach" | Source/Superdeep/RM_LadderParity.cs |
+| 101 | Raiders carry their fallen out of a pit | def | - | RM_RaiderFetchFallen | Defs/Canals/JobDefs/FlowWorks_RaiderTrench.xml |
+| 102 | Toss-a-flame order from the rim | def | - | RM_TossFlame | Defs/Canals/JobDefs/FlowWorks_JobDefs.xml |
+| 103 | Climbing over a wall | def | - | RM_ClimbOverWall | Defs/Canals/JobDefs/FlowWorks_WallClimb.xml |
+| 104 | Portable ladder (carried, set down by hand) | def | - | RM_LadderPortable | Defs/Canals/ThingDefs/FlowWorks_PitAccess.xml |
+| 105 | Climbing gear (apparel that speeds a climb) | def | - | RM_ClimbingGear | Defs/Canals/ThingDefs/FlowWorks_PitAccess.xml |
+| 106 | Suspension bridges: four tiers, anchors, railings | def | - | RM_SuspensionAnchor_Heavy, RM_SuspensionAnchor_Rope, RM_SuspensionAnchor_Steel, RM_SuspensionAnchor_Timber, RM_SuspensionDeck_Heavy, RM_SuspensionDeck_Rope, RM_SuspensionDeck_Steel, RM_SuspensionDeck_Timber, RM_SuspensionRailing | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
+| 107 | Grated decks and jetties | def | - | RM_SuspensionDeck_HeavyGrated, RM_SuspensionDeck_SteelGrated, RM_SuspensionJetty_Heavy, RM_SuspensionJetty_Steel | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
+| 108 | Bridge tower | def | - | RM_SuspensionTower | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
+| 109 | Bridge wreck | def | - | RM_SuspensionWreck | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
+| 110 | Bridge look picker category | def | - | RM_SuspensionBridge | Defs/Pits/ThingDefs/RM_SuspensionBridges.xml |
+| 111 | Bridge parts in four looks (Scrapper, Industrial, Modern, Futuristic) | def | - | RM_SuspensionAnchor_Heavy_Futuristic, RM_SuspensionAnchor_Heavy_Industrial, RM_SuspensionAnchor_Heavy_Modern, RM_SuspensionAnchor_Heavy_Scrapper, RM_SuspensionAnchor_Steel_Futuristic, RM_SuspensionAnchor_Steel_Industrial, RM_SuspensionAnchor_Steel_Modern, RM_SuspensionAnchor_Steel_Scrapper, RM_Suspe ... (52 in all) | Defs/Pits/ThingDefs/RM_SuspensionStyles.xml |
+| 112 | Suspension bridge art | tex | - | RM_Cable_Black.png, RM_Cable_Chain.png, RM_Cable_Cyan.png, RM_Cable_Galv.png, RM_Cable_Rope.png, RM_Rail_Timber.png, RM_Rail_Timber_Futuristic.png, RM_Rail_Timber_Industrial.png, RM_Rail_Timber_Modern.png, RM_Rail_Timber_Scrapper.png, RM_SuspensionAnchor_Heavy.png, RM_SuspensionAnchor_Heavy_east.png ... (430 in all) | Textures |
+| 113 | Choose style on a built bridge (CompBridgeLook) | gizmo | - | = CompBridgeLook.Label)), Label | Source/Pits/Suspension/RM_SuspensionPatches.cs, Source/Pits/Suspension/RM_SuspensionProofs.cs |
+| 114 | Bridge railings toggle | gizmo | - | "Railings: " + (r.railings ? "on" : "off") | Source/Pits/Suspension/RM_MapComponent_SuspensionBridges.cs |
+| 115 | Where bridges may be built and walked | set | - | sunkenBridges, suspensionBridgesBuildable, suspensionOverSea, suspensionOverWater, suspensionWalkUnder, vanillaBridgeRefusedOverDug | Source/Pits/Suspension/RM_SuspensionSettings.cs |
+| 116 | Bridge load, collapse and flood damage | set | - | floodsDamageLightBridges, suspensionAnchorLossFalls, suspensionLengthMultiplier, suspensionLoadMultiplier, suspensionOwnPeopleFall, suspensionWeightCollapse | Source/Pits/Suspension/RM_SuspensionSettings.cs |
+| 117 | Grated decks pass fire and drain spills | set | - | grateDrainsSpills, grateFirePasses | Source/Pits/Suspension/RM_SuspensionSettings.cs |
+| 118 | Drawbridges: timber/steel winch house and gate leaf | def | - | RM_DrawbridgeGate, RM_DrawbridgeWinch_Steel, RM_DrawbridgeWinch_Timber | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
+| 119 | Work-drawbridge order (raise/lower at the winch) | def | - | RM_WorkDrawbridge, RM_WorkDrawbridgeGiver | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
+| 120 | Raid planks raiders lay across a trench | def | - | RM_LayRaidPlank, RM_RaidPlank, RM_RaidPlank_Laid | Defs/Pits/ThingDefs/RM_Drawbridge.xml |
+| 121 | Drawbridge switches, speed, leaf length, raid planks, gates with the drag | set | - | drawbridgesEnabled, gatesWithDrag, maxLeafSteel, maxLeafTimber, raidPlankChance, raidsBringPlanks, raiseSpeed | Source/Pits/Drawbridge/RM_DrawbridgeSettings.cs |
+| 122 | Drawbridge raise/lower order button (its label from RM_DrawbridgeMath.OrderButton) | gizmo | - | RM_DrawbridgeMath.OrderButton(up, l.pendingOrder, l.targetRaised, l.progress, full) | Source/Pits/Drawbridge/RM_Drawbridges.cs |
+| 123 | Drawbridge raise/lower/hold/place-winch buttons | gizmo | - | "Hold raised", "Place winch house" | Source/Pits/Drawbridge/RM_DrawbridgePackage.cs, Source/Pits/Drawbridge/RM_Drawbridges.cs |
+| 124 | Drawbridge god-mode buttons (make drawbridge, raise/lower leaf N) | gizmo | - | "DEV: " + (l.targetRaised ? "lower" : "raise") + " leaf " + (k + 1), "DEV: make drawbridge" | Source/Pits/Drawbridge/RM_Drawbridges.cs |
+| 125 | Drawbridge winch, gate and raised-leaf art (per material and look) | tex | - | RM_DrawbridgeGate_Closed_Futuristic_east.png, RM_DrawbridgeGate_Closed_Futuristic_south.png, RM_DrawbridgeGate_Closed_Industrial_east.png, RM_DrawbridgeGate_Closed_Industrial_south.png, RM_DrawbridgeGate_Closed_Modern_east.png, RM_DrawbridgeGate_Closed_Modern_south.png, RM_DrawbridgeGate_Closed_Scra ... (78 in all) | Textures |
+| 126 | Drawbridge lower/hold-raised button icons | tex | - | RM_DrawbridgeHoldRaised.png, RM_DrawbridgeLower.png | Textures |
+| 127 | Drawbridge build buttons (Designator_Drawbridge's label argument) | gizmo | - | label | Source/Pits/Suspension/Designator_SuspensionBridge.cs |
+| 128 | Pipes run under to the centre | set | - | pipesUnderToCentre | Source/Machinery/RM_MachinerySettings.cs |
+| 129 | Flexible power cord (lies on any bridge deck and a drawbridge leaf) | def | - | RM_PowerCord | Defs/Machinery/RM_PowerCord.xml |
+| 130 | Pipe pole (overhead pipe across pits on Gimme Some Slack's span machinery) | def | - | RM_PipePole | Defs/Machinery/RM_PipePoles.xml |
+| 131 | Pipe pole looks (stand-in: the GSS mast of the same look) | def | - | RM_PipePole_Futuristic, RM_PipePole_Industrial, RM_PipePole_Modern, RM_PipePole_Scrapper | Defs/Machinery/RM_PipePoles.xml |
+| 132 | Pipe poles: switch, longest span, sag | set | - | pipePoleMaxSpan, pipePoleSag, pipePolesEnabled | Source/Machinery/RM_MachinerySettings.cs |
+| 133 | Rigid pipe and conduit need solid ground | set | - | lineCrossingRulesEnabled | Source/Machinery/RM_MachinerySettings.cs |
+| 134 | Trench cover | set | - | trenchAiAvoidsCages, trenchCoverCap, trenchCoverEnabled, trenchCoverStrength | Source/RimMandrakeFlowWorksMod.cs |
+| 135 | Portable ladder and climbing gear | set | - | climbingGearEnabled, climbingGearSlowness, pitRescueLadderEnabled, portableLadderEnabled, portableLadderMaxLevels | Source/RimMandrakeFlowWorksMod.cs |
+| 136 | Walls and pillars stand in flooded cuts | set | - | buildInDugWaterEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 137 | Jumping or teleporting into a pit lands safe | set | - | pitJumpLandsSafe, pitTeleportLandsSafe | Source/RimMandrakeFlowWorksMod.cs |
+| 138 | Climbing over walls | set | - | wallClimbAutoRoute, wallClimbEnabled, wallClimbSlowFactor | Source/Superdeep/RM_WallClimbSettings.cs |
+| 139 | Raiders climb walls and carry gear | set | - | breacherSapperGearChance, raiderGearChanceScale, raidersCarryClimbingGear, raidersMayClimbWalls | Source/Superdeep/RM_WallClimbSettings.cs |
+| 140 | Climbing gear art | tex | - | RM_ClimbingGear.png | Textures |
+| 141 | Sluice and grate side-facing art | tex | 46 | RM_SecurityGrateDoor_east.png, RM_SecurityGrateDoor_south.png, RM_Sluice_east.png, RM_Sluice_south.png | Textures |
+| 142 | Ladder up / down button | gizmo | 36 | (wantRaised ? "RMFlow_LadderUp" : "RMFlow_LadderDown").Translate().ToString() | Source/Superdeep/RM_LadderUtility.cs |
+| 143 | Ladder art, lowered and raised | tex | 36 | RM_Ladder.png, RM_LadderPortable.png, RM_LadderPortableFlat.png, RM_LadderPortable_east.png, RM_LadderPortable_north.png, RM_LadderPortable_south.png, RM_LadderPortable_west.png, RM_LadderRaised.png, RM_LadderRaised_east.png, RM_LadderRaised_north.png, RM_LadderRaised_south.png, RM_LadderRaised_west ... (24 in all) | Textures |
+| 144 | A pit prison run from the lip | set | 38 | captureDownEnabled, pitRainFillAlertEnabled, pitRoomMinDepthMetres, pitStuckAlertEnabled, superdeepRoomsEnabled, wardenFromLipEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 145 | Capture down from the lip (and the pinned prisoner's job) | def | 38 | RM_CaptureDown, RM_CaptureDownPinned | Defs/Canals/JobDefs/FlowWorks_JobDefs.xml |
+| 146 | Exposure in an open pit | set | 39 | pitExposureEnabled, pitExposureNarrowing, pitResistanceLossMultiplier, pitTemperatureCoupling | Source/RimMandrakeFlowWorksMod.cs |
+| 147 | Exposure and its thought | def | 39 | RM_ExposedPrisoner, RM_PitExposure | Defs/Pits/HediffDefs/Pit_Hediffs.xml, Defs/Pits/HediffDefs/Pit_Thoughts.xml |
+| 148 | Sluice and grate doors | set | 40 | flowDoorsSealedFromPitEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 149 | Sluice and security grate | def | 40 | RM_SecurityGrateDoor, RM_Sluice | Defs/Canals/ThingDefs/FlowWorks_Doors.xml |
+| 150 | Operate-sluice order (lift or lower from the bank or the canal beside it) | def | 40 | RM_OperateGate, RM_OperateGateJob, RM_OperateGateWorkGiver | Defs/Canals/DesignationDefs/FlowWorks_Designations.xml, Defs/Canals/JobDefs/FlowWorks_JobDefs.xml, Defs/Canals/WorkGiver |
+| 151 | Sluice lift / lower button and god-mode force open / close | gizmo | 40 | "RMFlow_GateForceClose".Translate(), "RMFlow_GateForceOpen".Translate(), (wantOpen ? "RMFlow_GateLifted" : "RMFlow_GateLowered").Translate().ToString() | Source/Superdeep/RM_FlowDoors.cs |
+| 152 | Gate frame and lifting panel layers | tex | 40 | RM_SecurityGrateDoor_Frame_east.png, RM_SecurityGrateDoor_Frame_south.png, RM_SecurityGrateDoor_Panel_east.png, RM_SecurityGrateDoor_Panel_south.png, RM_Sluice_Frame_east.png, RM_Sluice_Frame_south.png, RM_Sluice_Panel_east.png, RM_Sluice_Panel_south.png | Textures |
+| 153 | Door leaves (open/shut) | tex | 46 | RM_SecurityGrateDoor_Mover.png, RM_Sluice_Mover.png | Textures |
+| 154 | Door menu icons | tex | F | RM_SecurityGrateDoor_MenuIcon.png, RM_Sluice_MenuIcon.png | Textures |
+| 155 | Sluice and grate art | tex | 46 | RM_SecurityGrateDoor.png, RM_Sluice.png | Textures |
+| 156 | People sink with depth | set | 41 | pitDepthDrawOffsetEnabled, pitSinkClampEnabled, pitSinkPerLevel | Source/RimMandrakeFlowWorksMod.cs |
+| 157 | A pawn or thing in liquid drawn cut at the surface, dimmed below it; shadows in a pit | set | - | pitSubmergeCutEnabled, pitThingShadowAlpha, underLiquidDarken, underLiquidDeepOpacity, underLiquidFullMetres, underLiquidShallowOpacity | Source/RimMandrakeFlowWorksMod.cs |
+| 158 | The pit water look (wet ground, ripple light), the stepped pit relief, a pit floor of its own ground | set | - | pitFloorCarriesGroundEnabled, pitSteppedReliefEnabled, pitWaterRippleLight, pitWaterRippleLightEnabled, pitWaterWetGroundEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 159 | Melee across a pit edge needs reach; a body never straddles a pit edge | set | - | pitEdgeStraddleRefusedEnabled, pitLipMeleeDeniedEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 160 | Lit chemfuel explodes and throws | set | - | chemfuelIgnitionBlastEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 161 | Toss a flame from the rim (the order's switch) | set | - | tossFlameOrderEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 162 | Toss a flame from the rim (the order's button) | gizmo | - | "Toss a flame" | Source/RM_TossFlame.cs |
+| 163 | The shovel's art | tex | - | RM_Shovel.png, RM_Shovel_m.png | Textures |
+| 164 | Wall faces and their material | set | 45 | excavationWallFacesEnabled, excavationWallMaterialEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 165 | Wall face art | tex | 45 | RM_WallFace_North.png, RM_WallFace_Side.png | Textures |
+| 166 | A pit reads as one dark hole | set | 44 | pitHidesShadowEnabled, pitLipOcclusion, pitLipOcclusionEnabled, pitLipOccupantCutEnabled, pitLipOccupantCutWidth, pitOutlineEnabled, pitWalkNormalEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 167 | Liquid surfaces: motion, wakes, bubbles | set | 47 | liquidBubbleDensity, liquidBubblesEnabled, liquidLooksEnabled, liquidSeeThroughEnabled, liquidSurfaceMotionEnabled, liquidWakesEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 168 | Liquid bubbles (and a sunk geyser's plume) | def | 47 | RM_Fleck_LiquidBubble, RM_Fleck_VentBubble, RM_Fleck_VentFroth | Defs/LiquidTypes/FleckDefs/RM_LiquidBubble.xml |
+| 169 | A geyser sunk into a pit: the bubbling hot tub and its baths (RM_GeyserPitSettings) | set | - | geyserBathBloodEnabled, geyserBathFilthEnabled, geyserBathMoodCostEnabled, geyserBathOilEnabled, geyserBathSlimeEnabled, geyserBathSlipEnabled, geyserBathTarEnabled, geyserGeneratorOnSunkEnabled, geyserPlumeDensity, geyserPlumeEnabled, geyserPoolAfterglowEnabled, geyserPoolEnabled, geyserPoolHealing ... (18 in all) | Source/Superdeep/RM_GeyserPitSettings.cs |
+| 170 | A sunk geyser's vent and its froth art | tex | - | RM_SunkVent.png, RM_VentFroth.png | Textures |
+| 171 | A pawn coated by a staining liquid (oil, tar, blood) and washed clean | def | - | RM_LiquidCoat | Defs/Pits/HediffDefs/Pit_Hediffs.xml |
+| 172 | Liquid coating on and its fade time | set | - | liquidCoatEnabled, liquidCoatFadeDays | Source/RimMandrakeFlowWorksMod.cs |
+| 173 | A soak in a geyser pool (the joy job) and the thoughts of a bath in tar or blood | def | - | RM_BathedInBlood, RM_BathedInTar, RM_SoakInGeyserPool, RM_SoakInGeyserPool | Defs/Pits/GeyserPool/RM_GeyserPool.xml |
+| 174 | A soak in a geyser pool and its afterglow | def | - | RM_HotPoolAfterglow, RM_HotPoolSoak | Defs/Pits/GeyserPool/RM_GeyserPool.xml |
+| 175 | A sunk geyser's plume bubble art | tex | 47 | RM_VentBubble.png | Textures |
+| 176 | Slime pools | def | 47 | RM_SlimeGreenDeep, RM_SlimeWhiteDeep, RM_SlimeYellowDeep | Defs/LiquidTypes/TerrainDefs/RM_SlimeGreen.xml, Defs/LiquidTypes/TerrainDefs/RM_SlimeWhite.xml, Defs/LiquidTypes/Terrain |
+| 177 | Station signboard (the review map's own signs) | def | - | RM_StationSign | Defs/DevProps/RM_StationSign.xml |
+| 178 | Station signboard art | tex | - | RM_StationSign.png | Textures |
+| 179 | The bottle loop | set | 49 | bottleDirtyStageEnabled, bottleLoopEnabled, bottleRevertEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 180 | Bottles, buckets, barrels | def | 49 | RM_BarrelEmpty, RM_BottleDirty, RM_BottleEmpty, RM_Bottle_FreshWater, RM_Bottle_Tar, RM_BucketEmpty, RM_FillBottleJob, RM_FillBottleWorkGiver, RM_LiquidBottleItems, RM_WashBottleJob, RM_WashBottleWorkGiver | Defs/LiquidTypes/JobDefs/RM_LiquidBottleJobs.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidBottles.xml, Defs/LiquidTypes/Thin |
+| 181 | Every liquid in every container | def | 50 | RM_BarrelDirty, RM_Barrel_AcidWater, RM_Barrel_AmberWater, RM_Barrel_BoilingWater, RM_Barrel_Brine, RM_Barrel_ChalkWater, RM_Barrel_FreshWater, RM_Barrel_IcyWater, RM_Barrel_Propane, RM_Barrel_RustWater, RM_Barrel_SaltWater, RM_Barrel_SlimeGreen, RM_Barrel_SlimeRed, RM_Barrel_SlimeWhite, RM_Barrel_S ... (54 in all) | Defs/LiquidTypes/ThingDefs/RM_LiquidBottles.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidBottles_Base.xml |
+| 182 | Containers in the four looks | def | 52 | RM_Barrel_Futuristic, RM_Barrel_Industrial, RM_Barrel_Modern, RM_Barrel_Scrapper, RM_Bottle_Futuristic, RM_Bottle_Industrial, RM_Bottle_Modern, RM_Bottle_Scrapper, RM_Bucket_Futuristic, RM_Bucket_Industrial, RM_Bucket_Modern, RM_Bucket_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidContainerStyles.xml |
+| 183 | Container art in the four looks | tex | 52 | RM_Barrel.png, RM_Barrel.png, RM_Barrel.png, RM_Barrel.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Barrel_m.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bottle_m.png, RM_Bucket.png, RM_Bucket.png, RM_Bucket.png, ... (24 in all) | Textures |
+| 184 | Coloured water bottle art | tex | 83 | RM_WaterBottle.png | Textures |
+| 185 | Container art | tex | 49 | RM_Barrel.png, RM_Bottle.png, RM_Bucket.png, RM_CrushedIce_a.png, RM_CrushedIce_b.png, RM_CrushedIce_c.png | Textures |
+| 186 | Container recipes in each material | def | 51 | RM_Make_Barrel_Metal, RM_Make_Barrel_Plasteel, RM_Make_Barrel_Wood, RM_Make_Bottle_Glass, RM_Make_Bottle_Leather, RM_Make_Bottle_Metal, RM_Make_Bucket_Leather, RM_Make_Bucket_Metal, RM_Make_Bucket_Wood | Defs/LiquidTypes/RecipeDefs/RM_ContainerRecipes.xml |
+| 187 | Tank capacity | set | 55 | tankCapacityMultiplier, tankLoopEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 188 | Tall and extra-tall tanks | def | 55 | RM_LiquidTankTall, RM_UniversalCargoTankXTall | Defs/LiquidTypes/ThingDefs/RM_LiquidTank.xml, Defs/Machinery/RM_LiquidLogistics.xml |
+| 190 | Tank, cargo tank, pump | def | 53 | RM_LiquidPump, RM_LiquidTank, RM_UniversalCargoTank | Defs/LiquidTypes/ThingDefs/RM_LiquidPump.xml, Defs/LiquidTypes/ThingDefs/RM_LiquidTank.xml, Defs/Machinery/RM_LiquidLogi |
+| 191 | Tank and pump art | tex | 53 | RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png, RM_LiquidPump.png | Textures |
+| 192 | Pumps | set | 53 | liquidPumpEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 193 | Pump Draw / Pour button | gizmo | 54 | pourMode ? "RMFlow_PumpModePour".Translate() : "RMFlow_PumpModeDraw".Translate() | Source/LiquidTypes/Building_LiquidPump.cs |
+| 194 | Tank jobs | def | 58 | RM_EmptyIntoTankJob, RM_EmptyIntoTankWorkGiver, RM_FillFromTankJob, RM_FillFromTankWorkGiver | Defs/LiquidTypes/JobDefs/RM_LiquidBottleJobs.xml, Defs/LiquidTypes/WorkGiverDefs/RM_LiquidBottleWorkGivers.xml |
+| 195 | Tank mode button | gizmo | 58 | ("RMFlow_TankMode_" + mode).Translate() | Source/LiquidTypes/Building_LiquidTank.cs |
+| 196 | Hoses on; tank modes | set | 58 | enabled, tankLitresPerCycle, tankModesEnabled | Source/Hose/RM_HoseSettings.cs |
+| 197 | Tank looks | def | 56 | RM_LiquidTankTall_Futuristic, RM_LiquidTankTall_Industrial, RM_LiquidTankTall_Modern, RM_LiquidTankTall_Scrapper, RM_LiquidTank_Futuristic, RM_LiquidTank_Industrial, RM_LiquidTank_Modern, RM_LiquidTank_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidTankStyles.xml |
+| 198 | Cargo tank looks | def | 57 | RM_UniversalCargoTankXTall_Futuristic, RM_UniversalCargoTankXTall_Industrial, RM_UniversalCargoTankXTall_Modern, RM_UniversalCargoTankXTall_Scrapper, RM_UniversalCargoTank_Futuristic, RM_UniversalCargoTank_Industrial, RM_UniversalCargoTank_Modern, RM_UniversalCargoTank_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidTankStyles.xml |
+| 199 | Hose reel looks | def | 60 | RM_HoseReel_Futuristic, RM_HoseReel_Industrial, RM_HoseReel_Modern, RM_HoseReel_Scrapper | Defs/Hose/RM_HoseReelStyles.xml |
+| 200 | Default hose reel look | set | 60 | defaultLook | Source/Hose/RM_HoseSettings.cs |
+| 201 | Hose reel look art | tex | 60 | Binding.png, Binding.png, Binding.png, Coupling_Bare.png, Coupling_Bare.png, Coupling_Bare.png, EndCap_Bare.png, EndCap_Bare.png, EndCap_Bare.png, Mouth.png, Mouth.png, Mouth.png, Nozzle_Bare.png, Nozzle_Bare.png, Nozzle_Bare.png, Reel_Deployed.png, Reel_Deployed.png, Reel_Deployed.png, Reel_Deploye ... (39 in all) | Textures |
+| 202 | Hose reel and its jobs | def | 59 | RM_CarryHoseEnd, RM_HoseOrders, RM_HoseReel, RM_RetractHose | Defs/Hose/RM_HoseJobs.xml, Defs/Hose/RM_HoseReel.xml |
+| 203 | Hose, reel and fitting art | tex | 59 | Binding.png, Coupling_Bare.png, Coupling_Brass.png, EndCap.png, EndCap_Bare.png, Mouth.png, Nozzle.png, Nozzle_Bare.png, Reel_Deployed.png, Reel_Deployed_north.png, Reel_Deployed_south.png, Reel_PumpHookup.png, Reel_PumpHookup_north.png, Reel_PumpHookup_south.png, Strand_Flat.png, Strand_Plump.png,  ... (17 in all) | Textures |
+| 204 | Choose style button | gizmo | 61 | "Choose style" | Source/Machinery/PipeLook.cs |
+| 205 | Hose reel buttons | gizmo | 59 | "Cancel hose order", "DEV: flow through hose", "DEV: ladder " + (raised ? "down" : "up") + " now", "DEV: lay hose instantly", "DEV: reel in instantly", "Deploy hose", "Free end: " + freeEndRole, "Hose reeled in", "Move hose end", "Retract hose", end == HoseEnd.Nozzle ? "End look: nozzle" : end == Ho ... (11 in all) | Source/Hose/CompHoseReel.cs, Source/Hose/RM_MapComponent_Hoses.cs, Source/Superdeep/RM_LadderUtility.cs |
+| 206 | Hose behaviour and look | set | 59 | autoResumeDroppedHose, couplingSpacing, dumpLitresPerCycle, fillWobble, freeEndRolesEnabled, handlingTime, maxLength, maxLengthDefaults, minBendRadius, minPlumpDwell, plumpAmount, releaseTicks, slack, thickness, tintByContents, transitionTicks, windCellsPerSecond | Source/Hose/RM_HoseSettings.cs |
+| 207 | Pipe-to-machine joins and connector fittings | set | - | joinFittings, pipeLinksIntoMachines | Source/Machinery/RM_MachinerySettings.cs |
+| 208 | Pipe join fittings art (flange, coupler, saddle per look) | tex | - | Coupler.png, Coupler.png, Coupler.png, Coupler.png, Flange.png, Flange.png, Flange.png, Flange.png, Saddle.png, Saddle.png, Saddle.png, Saddle.png, UnderCollar.png, UnderCollar.png, UnderCollar.png, UnderCollar.png, UnderPipe.png, UnderPipe.png, UnderPipe.png, UnderPipe.png | Textures |
+| 209 | Pipe pole span art per look | tex | - | PipePole.png, PipePole.png, PipePole.png, PipePole.png, PipeSpan.png, PipeSpan.png, PipeSpan.png, PipeSpan.png | Textures |
+| 210 | Pump looks | def | - | RM_LiquidPump_Futuristic, RM_LiquidPump_Industrial, RM_LiquidPump_Modern, RM_LiquidPump_Scrapper | Defs/LiquidTypes/ThingDefs/RM_LiquidPumpStyles.xml |
+| 211 | Pit sun redraw flag (the relief rebakes when the sun moves) | def | - | RM_PitSun | Defs/ManyWaters/MapMeshFlagDefs/RM_PitSun.xml |
+| 212 | Water looks redraw flag | def | - | RM_WaterLooks | Defs/ManyWaters/MapMeshFlagDefs/RM_WaterLooks.xml |
+| 213 | Water-body count fix | set | - | waterBodyTypeFlipFixEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 214 | A hose holds liquid and spills it | set | 63 | hoseHoldsLiquid, hoseLitresPerCell, litresPerFilth | Source/Hose/RM_HoseSettings.cs, Source/Machinery/RM_MachinerySettings.cs |
+| 215 | Hoses level two bodies of the same liquid by gravity | set | - | gravityLevellingEnabled, levellingLitresPerCycle | Source/Hose/RM_HoseSettings.cs |
+| 216 | Spilled liquid and tracked tar | def | 63 | RM_Filth_LiquidSpill, RM_Filth_Tar | Defs/LiquidTypes/ThingDefs/RM_Filth_LiquidSpill.xml, Defs/LiquidTypes/ThingDefs/RM_Filth_Tar.xml |
+| 217 | Tar filth art | tex | 63 | RM_FilthTar_a.png, RM_FilthTar_b.png, RM_FilthTar_c.png, RM_FilthTar_d.png | Textures |
+| 218 | Rigid pipe, its looks and its menu tab | def | 61 | RM_UniversalPipe, RM_UniversalPipe_Futuristic, RM_UniversalPipe_Industrial, RM_UniversalPipe_Modern, RM_UniversalPipe_Scrapper, VCHE_PipeNetworks | Defs/Machinery/RM_LiquidLogistics.xml, Defs/Machinery/RM_PipeNetworksTab.xml, Defs/Machinery/RM_UniversalPipeStyles.xml |
+| 219 | Pipe look art | tex | 61 | UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_Atlas.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_MenuIcon.png, UniversalPipe_Straights.png, UniversalPipe_Straights.png | Textures |
+| 220 | Pipes and their default look | set | 61 | pipeDefaultLook, universalPipesEnabled | Source/Machinery/RM_MachinerySettings.cs |
+| 221 | Pipe-net adapters | def | 62 | RM_PipeAdapter_Chemfuel | Patches/Machinery/RM_PipeNetAdapters.xml |
+| 222 | Adapter art | tex | 62 | RM_PipeAdapter_Chemfuel.png, RM_PipeAdapter_Propane.png | Textures |
+| 223 | Adapter mode button | gizmo | 62 | Mode == RM_AdapterMode.Shut ? "RMFlow_AdapterModeShut".Translate() : feedNet ? "RMFlow_AdapterModeFeed".Translate() : "RMFlow_AdapterModeDraw".Translate() | Source/Machinery/CompLiquidPipeAdapter.cs |
+| 224 | Adapters | set | 62 | pipeAdaptersEnabled | Source/Machinery/RM_MachinerySettings.cs |
+| 225 | Liquid theft | set | - | liquidTheftEnabled, liquidTheftGoodwillPerDay, liquidTheftSightRange | Source/Machinery/RM_MachinerySettings.cs |
+| 226 | Liquid theft caught | def | - | RM_LiquidTheftCaught | Defs/Machinery/RM_LiquidTheft.xml |
+| 227 | Drills, bleed wells and stills | def | 74 | RM_DripFilter, RM_FueledStill, RM_LiquidDrill, RM_LiquidTap, RM_SunPanStill | Defs/Drilling/ThingDefs/RM_LiquidDrill.xml, Defs/Machinery/RM_LiquidStills.xml |
+| 228 | Drill and still art | tex | 74 | RM_DripFilter.png, RM_FueledStill.png, RM_LiquidDrill.png, RM_LiquidTap.png, RM_SunPanStill.png | Textures |
+| 229 | Drilling | set | 74 | drillUnitsPerCycle, drillYieldChanceMultiplier, liquidDrillingEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 230 | Per-machine on/off list | set | - | disabledMachines | Source/Machinery/RM_MachinerySettings.cs |
+| 231 | Four wrecked liquid plants | def | 76 | RM_DesalPlant_Wrecked, RM_DetoxWorks_Wrecked, RM_PumpingStation_Wrecked, RM_TarRefinery_Wrecked | Defs/Machinery/RM_IndustrialLiquidWorks.xml, Defs/Machinery/RM_PumpingStation.xml |
+| 232 | Wreck art | tex | 76 | RM_DesalPlant_Wrecked.png, RM_DetoxWorks_Wrecked.png, RM_PumpingStation_Wrecked.png, RM_TarRefinery_Wrecked.png | Textures |
+| 233 | Desal plant stages | def | 77 | RM_DesalPlant_Kludged, RM_DesalPlant_Repaired | Defs/Machinery/RM_IndustrialLiquidWorks.xml |
+| 234 | Desal stage art | tex | 77 | RM_DesalPlant_Kludged.png, RM_DesalPlant_Repaired.png | Textures |
+| 235 | The other plants, mended | def | 78 | RM_DetoxWorks_Kludged, RM_DetoxWorks_Repaired, RM_PumpingStation_Kludged, RM_PumpingStation_Repaired, RM_TarRefinery_Kludged, RM_TarRefinery_Repaired | Defs/Machinery/RM_IndustrialLiquidWorks.xml, Defs/Machinery/RM_PumpingStation.xml |
+| 236 | Mended plant art | tex | 78 | RM_DetoxWorks_Kludged.png, RM_DetoxWorks_Repaired.png, RM_PumpingStation_Kludged.png, RM_PumpingStation_Repaired.png, RM_TarRefinery_Kludged.png, RM_TarRefinery_Repaired.png | Textures |
+| 237 | Liquid works ruins and converters | set | 76 | converterRateMultiplier, industrialWorksBuildAnywhere, liquidWorksRuinStockEnabled, liquidWorksRuinsEnabled | Source/Machinery/RM_MachinerySettings.cs |
+| 238 | Ruins scattered on new maps | def | - | RM_DesalPlant_RuinScatter, RM_DetoxWorks_RuinScatter, RM_PumpingStation_RuinScatter, RM_TarRefinery_RuinScatter | Defs/Machinery/RM_LiquidWorksScatter.xml |
+| 239 | Reaction vat | def | 75 | RM_ReactionVat, RM_Reaction_TarAcid | Defs/Machinery/Kits/RM_LiquidKits.xml |
+| 240 | Vat art | tex | 75 | RM_ReactionVat.png | Textures |
+| 241 | Liquid kits | set | 75 | fluidResidueEnabled, hotLiquidBurnMultiplier, hotLiquidEnabled, liquidBathRecipesEnabled, liquidReactionsEnabled, reactionRateMultiplier | Source/Machinery/Kits/RM_KitSettings.cs |
+| 242 | Legacy machinery migration | set | - | legacy | Source/Machinery/RM_MachinerySettings.cs |
+| 243 | Hose settings import flag | set | - | hoseSettingsImported | Source/Hose/RM_HoseSettings.cs |
+| 244 | Liquid grounds | def | 80 | RM_AcidDeep, RM_PropaneDeep, RM_SlimeRedDeep, RM_TarDeep, RM_WaterBoilingDeep, RM_WaterBrineDeep | Defs/LiquidTypes/TerrainDefs/RM_AcidWater.xml, Defs/LiquidTypes/TerrainDefs/RM_Propane.xml, Defs/LiquidTypes/TerrainDefs |
+| 245 | Six more liquid grounds | def | 81 | RM_AmmoniaDeep, RM_CoolantDeep, RM_WaterBrackishDeep, RM_WaterFrigidDeep, RM_WaterMineralDeep, RM_WaterPoisonedDeep | Defs/LiquidTypes/TerrainDefs/RM_Ammonia.xml, Defs/LiquidTypes/TerrainDefs/RM_Coolant.xml, Defs/LiquidTypes/TerrainDefs/R |
+| 246 | Odd grounds | def | 82 | RM_Churnmud, RM_FuelSapDeep, RM_IchorDeep, RM_OozeDeep, RM_ReactionLiquorDeep, RM_TarGlass | Defs/LiquidTypes/TerrainDefs/RM_Churnmud.xml, Defs/LiquidTypes/TerrainDefs/RM_FuelSap.xml, Defs/LiquidTypes/TerrainDefs/ |
+| 247 | Boiling shallows | def | 85 | RM_WaterBoilingShallow | Defs/LiquidTypes/TerrainDefs/RM_WaterBoiling.xml |
+| 248 | Shallow slime edges | def | 47 | RM_SlimeGreenShallow, RM_SlimeWhiteShallow, RM_SlimeYellowShallow | Defs/LiquidTypes/TerrainDefs/RM_SlimeGreen.xml, Defs/LiquidTypes/TerrainDefs/RM_SlimeWhite.xml, Defs/LiquidTypes/Terrain |
+| 249 | Shallow rims | def | 80 | RM_AcidShallow, RM_PropaneShallow, RM_SlimeRedShallow, RM_TarShallow, RM_WaterBrineShallow | Defs/LiquidTypes/TerrainDefs/RM_AcidWater.xml, Defs/LiquidTypes/TerrainDefs/RM_Propane.xml, Defs/LiquidTypes/TerrainDefs |
+| 250 | Shallow rims | def | 81 | RM_AmmoniaShallow, RM_CoolantShallow, RM_WaterBrackishShallow, RM_WaterFrigidShallow, RM_WaterMineralShallow, RM_WaterPoisonedShallow | Defs/LiquidTypes/TerrainDefs/RM_Ammonia.xml, Defs/LiquidTypes/TerrainDefs/RM_Coolant.xml, Defs/LiquidTypes/TerrainDefs/R |
+| 251 | Shallow rims | def | 82 | RM_FuelSapShallow, RM_IchorShallow, RM_OozeShallow, RM_ReactionLiquorShallow | Defs/LiquidTypes/TerrainDefs/RM_FuelSap.xml, Defs/LiquidTypes/TerrainDefs/RM_Ichor.xml, Defs/LiquidTypes/TerrainDefs/RM_ |
+| 252 | Liquid registry and named world bodies (the Scald, the Grey Sea...) | def | - | RM_Body_GreySea, RM_Body_TheChill, RM_Body_TheScald, RM_Body_TwilightSea, RM_Liquid_AcidWater, RM_Liquid_AmberWater, RM_Liquid_BoilingWater, RM_Liquid_Brine, RM_Liquid_ChalkWater, RM_Liquid_Chemfuel, RM_Liquid_FreshWater, RM_Liquid_IcyWater, RM_Liquid_Lava, RM_Liquid_LivingSlime, RM_Liquid_NotDrinka ... (27 in all) | Defs/LiquidTypes/LiquidBodyDefs/RM_LiquidBodyRegistry.xml, Defs/LiquidTypes/LiquidDefs/RM_LiquidDefRegistry.xml |
+| 253 | Liquid registry rows added by a patch (astrofuel) | def | - | RM_Liquid_Astrofuel | Patches/LiquidTypes/RM_LiquidDef_AstrofuelAdoption.xml |
+| 254 | Typed liquid shores | def | - | RM_LiquidShores | Defs/LiquidTypes/GenStepDefs/RM_GenStep_LiquidShores.xml |
+| 255 | Typed shores | set | - | typedLiquidShoresEnabled | Source/RimMandrakeFlowWorksMod.cs |
+| 256 | Hot liquid warms the air | set | 85 | liquidHeatPushEnabled, liquidHeatStrength | Source/RimMandrakeFlowWorksMod.cs |
+| 257 | Coloured waters and slimes | def | 83 | RM_Water_Amber, RM_Water_Chalk, RM_Water_Rust, RM_Water_Verdigris, RM_Water_Violet | Defs/ManyWaters/TerrainDefs/RM_ColoredWater.xml |
+| 258 | River colours | set | - | contagionColor, miasmaColor, riverColorsEnabled, rustCathedralColor, wastesColor, waterColor | Source/RiverColors/RM_RiverColorsSettings.cs |
+| 259 | Thirst (need, dehydration, drinking jobs) | def | - | RM_AdministerWater, RM_AdministerWater, RM_AdministerWaterPrisoner, RM_Dehydration, RM_DrinkFromTank, RM_DrinkFromTerrain, RM_Thirst, RM_ThirstAnimal, RM_ThirstHumanlike, RM_ThirstPackBottles, RM_Thought_Dehydrated, RM_Thought_DrankDistilled, RM_Thought_Parched, RM_Thought_Thirsty | Defs/Thirst/RM_Dehydration.xml, Defs/Thirst/RM_Thirst_Jobs.xml, Defs/Thirst/RM_Thirst_Need.xml, Defs/Thirst/RM_Thirst_Th |
+| 260 | Thirst rules (slime last resort, salt break, rough drinking, buckets, snow) | def | - | RM_Break_DrinkBrine, RM_BucketSnow, RM_DouseFireWithBucket, RM_DouseFireWithBucket, RM_DrinkBrine, RM_DrinkFromContainer, RM_DrinkWaterItem, RM_GatherSnow, RM_GatherSnow, RM_MeltBlueIceIntoBucket, RM_MeltSnowBucket, RM_MeltStonewaterIceIntoBucket, RM_SaltPoisoning, RM_SlimeNausea, RM_SlimePurge, RM_ ... (18 in all) | Defs/Thirst/RM_Thirst_Jobs.xml, Defs/Thirst/RM_Thirst_LastResort.xml, Defs/Thirst/RM_Thirst_SaltBreak.xml, Defs/Thirst/R |
+| 261 | Thirst | set | - | animalsGetThirst, bucketFirefighting, drinkFromTerrain, drinkingReserveLitres, filledBottlesPerColonist, lastResortDrinking, pipeFaucetsEnabled, roughDrinkPenalty, saltBreakEnabled, sanguophageBloodQuenches, snowGathering, thirstEnabled, thirstHeatScaling, thirstRateMultiplier, waterQualityEffects | Source/Thirst/RM_ThirstSettings.cs |
+| 262 | Pipe faucet | def | - | RM_DrinkFromFaucet, RM_FillAtFaucet, RM_FillAtFaucetWorkGiver, RM_PipeFaucet, RM_PipeFaucet_Futuristic, RM_PipeFaucet_Industrial, RM_PipeFaucet_Modern, RM_PipeFaucet_Scrapper | Defs/Thirst/RM_PipeFaucet.xml |
+| 263 | Pipe faucet | tex | - | RM_PipeFaucet.png, RM_PipeFaucet.png, RM_PipeFaucet.png, RM_PipeFaucet.png | Textures |
+| 264 | Sprinkler heads on pipes | def | - | RM_SprinklerHead, RM_SprinklerHead_Futuristic, RM_SprinklerHead_Industrial, RM_SprinklerHead_Modern, RM_SprinklerHead_Scrapper | Defs/Sprinklers/RM_Sprinklers.xml |
+| 265 | Sprinkler heads on pipes | set | - | sprinklerLitresPerCellHour, sprinklerNativeRadius, sprinklerNonWaterEffects, sprinklersEnabled, vfeSprinklerAdapterEnabled, vfeThirstValve | Source/Sprinklers/RM_SprinklerSettings.cs |
+| 266 | Sprinkler heads on pipes | gizmo | - | "Daily budget: " + (budgetLitresPerDay > 0 ? budgetLitresPerDay + " L" : "none"), "Reserve floor: " + (reserveLitres > 0 ? reserveLitres + " L" : "none") | Source/Sprinklers/CompRM_SmartSprinkler.cs |
+| 267 | Sprinkler heads on pipes | tex | - | RM_SprinklerHead.png, RM_SprinklerHead.png, RM_SprinklerHead.png, RM_SprinklerHead.png | Textures |
+| 268 | Coloured river steam | def | - | RM_Fleck_Steam_Amber, RM_Fleck_Steam_Chalk, RM_Fleck_Steam_Rust, RM_Fleck_Steam_Verdigris, RM_Fleck_Steam_Violet | Defs/ManyWaters/FleckDefs/RM_ColoredSteam.xml |
+| 269 | River steam | set | - | puffRateMultiplier, riverSteamEnabled | Source/ManyWaters/RiverSteamSettings.cs |
+| 270 | Deep sand | def | 84 | RM_DeepSand | Defs/ManyWaters/TerrainDefs/RM_DeepSand.xml |
+| 271 | Swale | def | 86 | RM_Swale | Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml |
+| 272 | Swale art | tex | 86 | RM_Swale.png | Textures |
+| 273 | Swale | set | 86 | swaleEnabled, swaleRateMultiplier | Source/RimMandrakeFlowWorksMod.cs |
+| 274 | Ford stones | def | 89 | RM_FordStones, RM_Fordable | Defs/Rivers/RM_FordStones.xml |
+| 275 | Ford stone art | tex | 89 | RM_FordStones.png | Textures |
+| 276 | Ferry rope art (drawn only between paired posts) | tex | R7 | RM_FerryRope.png | Textures |
+| 277 | Sluice box and panning art | tex | 87 | RM_PanningSpot.png, RM_SluiceBox.png | Textures |
+| 278 | Bank works art | tex | 90 | RM_BankStake.png, RM_BankStake.png, RM_BankStake.png, RM_BankStake.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_h.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_BankStakeRidge_v.png, RM_FerryPost.png, RM_SiltTra ... (18 in all) | Textures |
+| 279 | Weir art: four looks, per heading, joined wall, water overlay | tex | 90 | RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirCap.png, RM_BankWeirSpill_east_00.png, RM_BankWeirSpill_east_00.png, RM_BankWeirSpill_east_00.png, RM_BankWeirSpill_east_00.png, RM_BankWeirSpill_east_01.png, RM_BankWeirSpill_east_01.png, RM_BankWeirSpill_east_01.png, RM_BankWei ... (260 in all) | Textures |
+| 280 | Weir looks | def | 90 | RM_BankWeir_Futuristic, RM_BankWeir_Industrial, RM_BankWeir_Modern, RM_BankWeir_Scrapper | Defs/Rivers/RM_BankWeirStyles.xml |
+| 281 | Bank works | def | 90 | RM_BankStake, RM_BankWeir, RM_FerryPost, RM_SiltTrap | Defs/Rivers/RM_BankWorks.xml |
+| 282 | Sluice box and panning | def | 87 | RM_PanForPlacer, RM_PanForPlacerJob, RM_PanningSpot, RM_SluiceBox | Defs/Rivers/RM_PlacerWorks.xml |
+| 283 | River placer minerals | def | R8 | RM_PlacerPool_Vanilla | Defs/Rivers/RM_PlacerWorks.xml |
+| 284 | Placer mining | set | R8 | panningEnabled, panningYieldMultiplier, placerFloodRefill, placerStockPercent, sluiceBoxEnabled, sluiceYieldMultiplier | Source/Quarry/RM_QuarrySettings.cs |
+| 285 | River drift by biome | def | R3 | RM_RiverDriftFish_Desert, RM_RiverDriftFish_Lowland, RM_RiverDriftFish_Northern, RM_RiverDriftFish_Rainforest, RM_RiverDriftFish_Shrubland, RM_RiverDriftFish_Temperate, RM_RiverDriftFish_TropicalSwamp, RM_RiverDrift_Arid, RM_RiverDrift_Cold, RM_RiverDrift_Temperate, RM_RiverDrift_Tropical, RM_RiverD ... (12 in all) | Defs/Rivers/RM_RiverDrift_Vanilla.xml |
+| 286 | The current carries and sweeps away | set | R1 | bruiseChancePerStep, carryAnimals, carryItems, carryStrangers, centreTicksPerCell, crossingHazardsEnabled, currentStrength, dropChancePerStep, itemDriftFactor, marginTicksPerCell, riverWorksEnabled, scaleWithRiverSize, surfaceCurrentEnabled, takenByLandTraceEnabled, washOffMapEdge, washedAwayMaxDays ... (17 in all) | Source/Rivers/RM_RiversSettings.cs |
+| 287 | Fords and route-finding round currents | set | R2 | fordsEnabled, pathfinderAvoidsCurrents | Source/Rivers/RM_RiversSettings.cs |
+| 288 | Weir pool and catch | set | R3 | bankWorksEnabled, flotsamEnabled, flotsamPerDay, wearRateMultiplier, weirCapturesFloating, weirHeldCatchCap, weirPoolLength, weirWhiteWater | Source/Rivers/RM_RiversSettings.cs |
+| 289 | Floods and breaches | set | R4 | breachEnabled, breachHpFraction, breachWashCells, breachWashesCatch, countSeasonalFloods, countTorrentialRainFloods, floodSurgeEnabled | Source/Rivers/RM_RiversSettings.cs |
+| 290 | Stake-line levee | set | R5 | stakeLineLevee, stakeSnapTicksPerCell | Source/Rivers/RM_RiversSettings.cs |
+| 291 | Silt trap | set | R6 | siltIntervalDays, siltRichening | Source/Rivers/RM_RiversSettings.cs |
+| 292 | Ferry rope | set | R7 | ferryEnabled, ferryMaxSpan, ferryRopeGuidesColonists | Source/Rivers/RM_RiversSettings.cs |
 
 ## Features with no station (and why)
 
@@ -317,6 +336,7 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 - **Per-liquid on/off list** (1 items): a Mod Settings list; every liquid it can switch off is shown on in the V block and canal_fluids_more
 - **Trace/half/pit fill grounds of the other liquids** (40 items): the same tier drawing as water's, tinted per liquid; every tier is shown once for water (look_canal) and every liquid once at brim (V, canal_fluids_more)
 - **Alert: dig orders past the colonist limit wait for a machine (DEEP_DIG_EXPLAIN_WAITING_ON_NO_DROID)** (1 items): alert; needs a dig order past the colonist cap on a map with no mining mech or droid, no frozen station stages one
+- **Red alert: rain filling a pit with someone in it (RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD)** (1 items): an alert, raised only while rain is landing on an occupied open pit; the live scene northstar/live_pit_rain_alert.py
 - **Flyers, jumpers and floaters cross pits freely, no fall** (1 items): no frozen station stages a flyer or jumper over a pit; proved by the functional script
 - **Reach map sees built walls and cliffs, agreeing with the depth engine** (1 items): no frozen station stages a walled-off reach; proved by the functional script reach_map_proof.py (REACH_MAP_BUILD_WALLS_AND_DEPTH_AGREE)
 - **Gravel and the shovel (items)** (3 items): inventory items with no frozen station; their rules are proved live (shovel and spoil rows in validation.py)
@@ -329,16 +349,19 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 - **Raiders cross a trench with a ladder, fill it, take a standing ladder down, or fell a tree to make one** (5 items): raider AI jobs; proved by the functional script (RaiderTrenchChecks), no frozen station stages a raid
 - **Tank debug: fill to max / empty (TANK_DEBUG_BUILD_FILL_AT_WILL)** (2 items): god-mode debug gizmos on universal containers; no frozen station shows dev gizmos
 - **Orders > Repair breach (dig a raider-filled square back out)** (1 items): an order designator on squares raiders filled; proved by raid_trench_proof.py and LadderParityChecks, no frozen station stages a breach
+- **Raiders carry their fallen out of a pit** (1 items): raider AI job; proved by selftest_stage3_owed.py fetch_fallen and the live scene sc_fetch_fallen, no frozen station stages a raid
+- **Toss-a-flame order from the rim** (1 items): pawn job; proved by selftest_stage3_owed.py toss_flame and the live scene sc_toss_flame, no frozen station stages a fire
 - **Climbing over a wall** (1 items): pawn job; proved by WallClimbChecks, no frozen station stages a wall climb
 - **Portable ladder (carried, set down by hand)** (1 items): an inventory item with no frozen station; proved by PitAccessChecks
 - **Climbing gear (apparel that speeds a climb)** (1 items): apparel with no frozen station; proved by PitAccessChecks
 - **Suspension bridges: four tiers, anchors, railings** (9 items): staged by northstar/owner_review_stage.py bars_bridges (rope/timber/steel/heavy, railings on and off)
-- **Grated decks and jetties** (4 items): staged by northstar/owner_review_stage.py bars_bridge_kinds (grated steel/heavy, steel/heavy jetty)
+- **Grated decks and jetties** (4 items): staged by northstar/owner_review_stage.py bars_bridge_kinds (grated steel/heavy, steel/heavy jetty); north/south twins and jetties reaching north and south in bars_bridges_ns
 - **Bridge tower** (1 items): staged by northstar/owner_review_stage.py bars_bridge_kinds / bars_bridges, drawn where a span needs one; no separate pose
 - **Bridge wreck** (1 items): appears only when a loaded bridge collapses; state-read by ProofFell, not a staged scene
 - **Bridge look picker category** (1 items): staged by northstar/owner_review_stage.py bars_bridge_kinds (the four looks via ProofLook)
 - **Bridge parts in four looks (Scrapper, Industrial, Modern, Futuristic)** (52 items): staged by northstar/owner_review_stage.py bars_bridge_kinds (steel bridge in each look); pixel-checked by selftest_flowworks_suspension_art
-- **Suspension bridge art** (180 items): staged by northstar/owner_review_stage.py bars_bridges / bars_bridge_kinds; pixel-checked by selftest_flowworks_suspension_art
+- **Suspension bridge art** (430 items): staged by northstar/owner_review_stage.py bars_bridges / bars_bridge_kinds; pixel-checked by selftest_flowworks_suspension_art
+- **Choose style on a built bridge (CompBridgeLook)** (2 items): the live scene northstar/live_bridge_choose_style.py (click, gizmo, menu)
 - **Bridge railings toggle** (1 items): staged by northstar/owner_review_stage.py bars_bridges (railings on north lane, off south lane)
 - **Where bridges may be built and walked** (6 items): build-rule switches, state-read by ProofBuild/ProofUnderPath; no extra scene
 - **Bridge load, collapse and flood damage** (6 items): state-read by ProofSpan/ProofFell/ProofFloodHours; a collapse is not a scene to stage
@@ -347,7 +370,8 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 - **Work-drawbridge order (raise/lower at the winch)** (2 items): pawn job; proved by drawbridge_proof.py, no frozen station
 - **Raid planks raiders lay across a trench** (3 items): raider AI; proved by drawbridge_proof.py, no frozen station stages a raid
 - **Drawbridge switches, speed, leaf length, raid planks, gates with the drag** (7 items): state-read by drawbridge_proof.py (RM_DrawbridgeSettings)
-- **Drawbridge raise/lower/hold/place-winch buttons** (4 items): winch gizmos; driven by drawbridge_proof.py
+- **Drawbridge raise/lower order button (its label from RM_DrawbridgeMath.OrderButton)** (1 items): winch gizmos; driven by drawbridge_proof.py
+- **Drawbridge raise/lower/hold/place-winch buttons** (2 items): winch gizmos; driven by drawbridge_proof.py
 - **Drawbridge god-mode buttons (make drawbridge, raise/lower leaf N)** (2 items): dev-mode gizmos on a bridge anchor; drawbridge_proof.py drives the same calls through RM_DrawbridgeProofs
 - **Drawbridge winch, gate and raised-leaf art (per material and look)** (78 items): no frozen station stages a drawbridge; judged on the bridge_art_redraw sheets, drawn by drawbridge_proof.py scenes
 - **Drawbridge lower/hold-raised button icons** (2 items): winch gizmo icons; driven by drawbridge_proof.py
@@ -365,12 +389,26 @@ Inventory: 550 defs, 367 Mod Settings fields, 54 gizmo labels, 636 textures = 16
 - **Climbing over walls** (3 items): pawn job; no pose call exists (owner_review_stage header), proved by WallClimbChecks
 - **Raiders climb walls and carry gear** (4 items): raid-run state read; no frozen station stages a raid
 - **Climbing gear art** (1 items): staged by northstar/owner_review_stage.py bars_access (gear on the ground and worn)
+- **A pawn or thing in liquid drawn cut at the surface, dimmed below it; shadows in a pit** (6 items): look switches and tuning; the look is on every wet-pit station, no frozen station flips them; the pawn matrix (northstar/pawn_in_liquid_matrix.py) reads them
+- **The pit water look (wet ground, ripple light), the stepped pit relief, a pit floor of its own ground** (5 items): look switches and tuning; the look is on every pit station, no frozen station flips them
+- **Melee across a pit edge needs reach; a body never straddles a pit edge** (2 items): state reads (RM_PitReach, the under-liquid law); nothing of its own to look at
+- **Lit chemfuel explodes and throws** (1 items): a blast; proved live by northstar/live_chemfuel_blast.py (LCB_LIT_CHEMFUEL_BLAST_THROWS)
+- **Toss a flame from the rim (the order's switch)** (1 items): an order; proved by the live scene sc_toss_flame
+- **Toss a flame from the rim (the order's button)** (1 items): an order; proved by the live scene sc_toss_flame
+- **The shovel's art** (2 items): an inventory item with no frozen station (the shovel and gravel row above)
+- **A geyser sunk into a pit: the bubbling hot tub and its baths (RM_GeyserPitSettings)** (18 items): no review-map station digs a pit on a geyser; proved by the geyser tub selftests (T_GEYSER_TUB, PY_FLOWWORKS_GEYSER_TUB) and the live scene sc_geyser_tub
+- **A sunk geyser's vent and its froth art** (2 items): no review-map station digs a pit on a geyser; seen in sc_geyser_tub
+- **A pawn coated by a staining liquid (oil, tar, blood) and washed clean** (1 items): a pawn condition; proved by T_LIQUID_COATING_OFFLINE and the live scene sc_coating_wash
+- **Liquid coating on and its fade time** (2 items): a pawn condition; proved by T_LIQUID_COATING_OFFLINE and the live scene sc_coating_wash
+- **A soak in a geyser pool (the joy job) and the thoughts of a bath in tar or blood** (4 items): a pawn's joy job and its thoughts; proved by the geyser tub selftests and the live scene sc_geyser_tub, no frozen station stages a soaking pawn
+- **A soak in a geyser pool and its afterglow** (2 items): pawn conditions; proved by the geyser tub selftests and the live scene sc_geyser_tub, no frozen station stages a soaking pawn
 - **Station signboard (the review map's own signs)** (1 items): the signs themselves: jawa/review_sign places one at every station
 - **Station signboard art** (1 items): the signs themselves: jawa/review_sign places one at every station
 - **Pipe-to-machine joins and connector fittings** (2 items): art only (joinFittings ON by owner card 2026-10-22, art installed for the four looks); no frozen station frames a pipe joining a tank or machine yet
 - **Pipe join fittings art (flange, coupler, saddle per look)** (20 items): as pipe-to-machine joins
-- **Pipe pole span art per look** (4 items): as pipe poles; pixel-checked by selftest_flowworks_pipe_pole_art
+- **Pipe pole span art per look** (8 items): as pipe poles; pixel-checked by selftest_flowworks_pipe_pole_art
 - **Pump looks** (4 items): no frozen station styles a pump (carry_tanks and pump_pour show the default Scrapper pump)
+- **Pit sun redraw flag (the relief rebakes when the sun moves)** (1 items): internal mesh-redraw flag; nothing of its own to look at
 - **Water looks redraw flag** (1 items): internal mesh-redraw flag; nothing of its own to look at
 - **Water-body count fix** (1 items): fixes vanilla bookkeeping when water changes type; nothing on the map to look at
 - **Hoses level two bodies of the same liquid by gravity** (2 items): PIPE_LEVELLING: live rows owed; no frozen station stages two linked bodies yet
