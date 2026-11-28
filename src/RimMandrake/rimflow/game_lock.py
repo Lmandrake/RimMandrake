@@ -494,6 +494,19 @@ def _heartbeat_every_s():
         return 600.0
 
 
+def _data_root(env):
+    """-> the data root CMD is to get: the caller's RM_DATA_ROOT, else this machine's (rmpaths), else None (CMD runs
+    as before; a CMD that needs the root then names its own cause). Imported here only: `query` keeps its 100 ms."""
+    have = (env.get("RM_DATA_ROOT") or "").strip()
+    if have:
+        return have
+    try:
+        import rmpaths
+        return str(rmpaths.rm_data_root())
+    except Exception:  # noqa: BLE001  (RmDataRootUnset or a helper that failed: no root to hand on)
+        return None
+
+
 def run(g, purpose, cmd, seat=None, force=None, flyer=False):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
@@ -545,12 +558,19 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False):
             # refused CMD's own hold NOT TAKEABLE (RIMMANDRAKE_CLASS_DROID_AND_JAWA_GONE_IN_SHALLOW_TAR, 2026-11-25)
             env["RM_DRIVER_PID"] = str(me["pid"])
             passed.append("RM_DRIVER_PID")
+        # the data root crosses too: on SteveDesktop the helpers have no RM_DATA_ROOT, Windows has none, and Windows
+        # python cannot run Lodestar's helper, so every python.exe live check died RmDataRootUnset on a free Steve1
+        # (RIMMANDRAKE_ROUTE_STEVEDESKTOP_BUNDLE_LIVE_PASS_LANE_UNREACHABLE, measured 2026-11-28)
+        root = _data_root(env)
+        if root:
+            env["RM_DATA_ROOT"] = root
+            passed.append("RM_DATA_ROOT/p")
         # a name CMD does not get leaves WSLENV: a python.exe CMD's wsl.exe children get each named-but-unset variable as
         # "", and an empty RIMFLOW_DRIVER_LOCK reads as "no lock path", so modcheck's owns_game() read False and never
         # restarted the game onto its list (LAUNCH_HELD_COLONIST_WARNING_1, measured 2026-11-26)
         wslenv = ":".join(w for w in env.get("WSLENV", "").split(":") if w and w.split("/")[0] in env)
         for k in passed:
-            if k not in [w.split("/")[0] for w in wslenv.split(":")]:
+            if k.split("/")[0] not in [w.split("/")[0] for w in wslenv.split(":")]:
                 wslenv = (wslenv + ":" if wslenv else "") + k
         env["WSLENV"] = wslenv
         sys.stderr.write("%s: held for `%s` (gen %s%s)\n" % (game_names.show(g), " ".join(cmd), gen,

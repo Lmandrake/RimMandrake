@@ -87,6 +87,10 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   hold. A wsl.exe child of a python.exe CMD gets a named-but-unset variable as `""`, and an empty `RIMFLOW_DRIVER_LOCK`
   reads as "no lock path": modcheck's `owns_game` then read 1 and never restarted the game onto its list (measured
   2026-11-26). A name CMD does get stays, a deliberately empty one included.
+- **run-passes-the-data-root-to-cmd.** `run` gives CMD the caller's `RM_DATA_ROOT`, else this machine's root
+  (`rmpaths`), named once as `RM_DATA_ROOT/p` in WSLENV. Windows python cannot run Lodestar's helper, and SteveDesktop's
+  helpers and Windows user environment have no `RM_DATA_ROOT`: there every python.exe live check died `RmDataRootUnset`
+  on a free Steve1 (measured 2026-11-28). When no root resolves, CMD runs as before.
 - **his-hold-refuses-with-exit-3.** `pipe off game:<g>`, his OWNER lock (live, or with its process gone, which a query
   cannot measure), and a flyer's flight each make `query` or `claim` exit 3 by name. His own claim for a flight passes.
   `claim --despite-hold WHY` with a nonempty reason passes the pipe hold, reports the hold and the reason on stderr,

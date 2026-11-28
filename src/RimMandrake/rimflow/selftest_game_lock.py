@@ -877,6 +877,40 @@ def t_run_aims_cmd_at_the_game_it_holds():
           "run a from a shell that names a: CMD's environment is left as it is", (r.returncode, r.stdout, r.stderr[-300:]))
 
 
+def t_run_passes_the_data_root_to_cmd():
+    """`run <g> -- python.exe CHECK` on SteveDesktop: the helpers there have no RM_DATA_ROOT, Windows has none in its user
+    environment, and Windows python cannot run Lodestar's helper, so every live check (rimbridge_client logs under the
+    root at import) died RmDataRootUnset on a free Steve1 (measured 2026-11-28 5:40 AM PST, work_bundle.py live; with the
+    root passed by hand the same check read Steve1's 593 bridge tools). CMD gets the caller's root, named /p in WSLENV."""
+    bx = Box()
+    probe = "import os,json; print(json.dumps({k: os.environ.get(k) for k in ('RM_DATA_ROOT','WSLENV')}))"
+    env = dict(bx.env)
+    env.pop("RM_DATA_ROOT", None)
+    want = subprocess.run([sys.executable, os.path.join(os.path.dirname(HERE), "Utils", "rmpaths.py")], env=env,
+                          capture_output=True, text=True, timeout=60).stdout.strip()
+    r = subprocess.run([sys.executable, GL, "run", "a", "--for", "root probe", "--", sys.executable, "-c", probe],
+                       env=env, capture_output=True, text=True, timeout=60)
+    try:
+        d = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        d = {}
+    wsl = (d.get("WSLENV") or "").split(":")
+    check(r.returncode == 0 and want and d.get("RM_DATA_ROOT") == want and "RM_DATA_ROOT/p" in wsl,
+          "run from a shell with no RM_DATA_ROOT: CMD gets this machine's data root, named RM_DATA_ROOT/p in WSLENV",
+          (r.returncode, want, d, r.stderr[-300:]))
+    given = os.path.join(TMP, "given_root")
+    r = subprocess.run([sys.executable, GL, "run", "a", "--for", "root probe 2", "--", sys.executable, "-c", probe],
+                       env=dict(env, RM_DATA_ROOT=given), capture_output=True, text=True, timeout=60)
+    try:
+        d = json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        d = {}
+    wsl = [w.split("/")[0] for w in (d.get("WSLENV") or "").split(":")]
+    check(r.returncode == 0 and d.get("RM_DATA_ROOT") == given and wsl.count("RM_DATA_ROOT") == 1,
+          "run from a shell with its own RM_DATA_ROOT (the test centre's): CMD keeps that root, named once in WSLENV",
+          (r.returncode, d, r.stderr[-300:]))
+
+
 def main():
     t_a_query_answers_under_100_ms()        # first: the cases below spawn and kill dozens of processes
     t_one_record_per_game()
@@ -887,6 +921,7 @@ def main():
     t_mine_says_whether_this_process_drives_the_game()
     t_run_aims_cmd_at_the_game_it_holds()
     t_run_names_in_wslenv_only_what_it_hands_on()
+    t_run_passes_the_data_root_to_cmd()
     t_his_hold_refuses_with_exit_3()
     t_the_flight_guard_refuses_creature_flyers_only()
     t_an_old_style_hold_is_seen_and_an_old_style_release_frees_it()

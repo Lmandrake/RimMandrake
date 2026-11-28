@@ -1,6 +1,7 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
+  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
   "src/RimMandrake/rimflow/ticket_preflight.py::_split_def::or-empty": 1,
   "src/RimMandrake/Utils/door_reads.py::records::except-returns-empty": 1,
   "src/RimMandrake/rimflow/check_once.py::kept::except-returns-empty": 1,
@@ -317,6 +318,9 @@
   "src/RimMandrake/rimflow/maturation.py::ledger_fold_ended::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
+   "NOT A COLLAPSE: None is \"no data root to hand on\": run then starts CMD with the environment it had before, and a CMD that needs the root raises RmDataRootUnset by name itself (design/specs/2026-11-21-one-game-lock/boundary.md run-passes-the-data-root-to-cmd)"
+  ],
   "src/RimMandrake/rimflow/control.py::_extra::except-returns-empty": [
    "NOT A COLLAPSE: {} is \"this switch row carries no extra\": a row whose extra cannot be parsed carries no design-only allowance, so the Designer is refused like every other run of the mod (the safe side, as an off switch with no allowance reads) (design/specs/2026-11-18-pipeline-control-surface/boundary.md a-design-only-switch-admits-the-designer-alone)"
   ],
