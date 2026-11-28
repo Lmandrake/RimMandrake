@@ -182,6 +182,15 @@ def test_write_safety():
         time.sleep(0.05)        # widen the read-to-write window so an unlocked writer would lose updates every time
         return doc
     OH.json = types.SimpleNamespace(load=slow_load, dump=real.dump)
+    # This check guards that concurrent writers lose no allowance (the store serialises them, and the mirror is
+    # rendered from the store: with the file's flock planted away it still reads 8 of 8, 2026-11-28). It does not
+    # guard the store's 3 s lock wait. Eight threads of one process share the GIL, and on a loaded machine (./publish,
+    # load average 12, 2026-11-28) one store transaction outlasted 3 s: 4 of 6 parallel runs read 6 or 7 of 8 kept, or
+    # crashed `control.db: locked`. Real writers are separate short processes. So the store waits 60 s here, a hang
+    # guard only.
+    import control as C
+    waits = (C.connect.__defaults__, C.txn.__init__.__defaults__)
+    C.connect.__defaults__, C.txn.__init__.__defaults__ = (None, 60.0), (None, 60.0)
     try:
         ts = [threading.Thread(target=OH.allow_design, args=(m, "design " + m), kwargs={"date": "2026-11-16"})
               for m in mods]
@@ -191,6 +200,7 @@ def test_write_safety():
             t.join()
     finally:
         OH.json = real
+        C.connect.__defaults__, C.txn.__init__.__defaults__ = waits
     hs = OH.load()
     got = sum(1 for m in mods if OH.design_allowed(hs[m]))
     check(got == len(mods), "8 writers at once: %d of %d allowances kept (worst case read: 8 rows)" % (got, len(mods)))
