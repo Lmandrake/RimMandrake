@@ -18,7 +18,7 @@ A reached row of a scene out of the table is RED: take the call out of the chain
 selftest rows that assert it) when nothing else names it.
 
 What it leaves alone, on purpose:
-  - a chain function that is itself a scene's entry point (scenes.json `entry_point`): the designer stage requires
+  - a chain function that is itself the entry point of a scene out of the table, and that no in-table test names (scenes.json `entry_point`): the designer stage requires
     that entry point to exist (designer_stage.entry_point_exists), so taking it out is a design change of scenes.json,
     not a row move. Such a chain is reported as a NOTE only; if it fails on the filler, write a polish line that
     names the chain (operations.md);
@@ -110,11 +110,17 @@ def check_mod(repo, mod):
     sj, tt = os.path.join(cdir, "scenes.json"), os.path.join(cdir, "version", "test_table.json")
     if not (os.path.isfile(sj) and os.path.isfile(tt)):
         return [], []
-    by_id, out = scenes_out_of_table(_load_json(sj), _load_json(tt))
+    table = _load_json(tt)
+    by_id, out = scenes_out_of_table(_load_json(sj), table)
     if not out:
         return [], []
     sdir = os.path.join(repo, "src", "RimMandrake", mod)
     reds, notes = [], []
+    tests = table.get("tests") or {}
+    named = set()   # chains an in-table test still runs: its chain is no NOTE (its out-of-table rows still are RED)
+    for v in (tests.values() if isinstance(tests, dict) else tests):
+        if isinstance(v, dict):
+            named |= set((v.get("testq") or {}).get("chains") or []) | ({v["entry"]} if v.get("entry") else set())
     entry_chains = {}
     for sid in sorted(out):
         ep = str(by_id[sid].get("entry_point") or "")
@@ -137,6 +143,8 @@ def check_mod(repo, mod):
                             "names it" % (mod, chain, fn, row, rel, line, sid,
                                           os.path.relpath(tt, repo), row))
         for chain, fn in sorted(chains.items()):
+            if chain in named:
+                continue
             for sid in entry_chains.get(fn, []) + (entry_chains.get(chain, []) if chain != fn else []):
                 notes.append("%s: chain `%s` is the entry point of %s, which is not in the test table (left alone: "
                              "scenes.json names it; a polish line names the chain if it fails on the filler)"

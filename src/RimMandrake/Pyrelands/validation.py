@@ -1764,8 +1764,6 @@ def ground_deep_ash(t):
             if ring["WaterShallow"] and not (ring["RM_FE_Ground_SoilRich"] or ring["Mud"]):
                 _fail("standing water with no rich-soil / mud ring: %r" % ring)
         t.screenshot(rect=_whole_rect(t))   # the subject is the fresh map itself
-    _ten_ground_deep_ash(t)
-    _r6_ground_deep_ash(t)
 
 
 ASH_STRIP_W, ASH_STRIP_H = 12, 3
@@ -2998,7 +2996,6 @@ def furnace_sleep(t):
             if verdict != "PASS":
                 _unmeasured(t, "no verdict in %d ticks: %s" % (waited, why))
         t.screenshot(rect=(plots["A"][0] - 1, plots["A"][1] - 1, 18, 7))
-    _ten_furnace_sleep(t)
 
 
 @suite.chain("burrowers")
@@ -3504,7 +3501,6 @@ def ullai_and_giant(t):
     _independent(t)
     with _comp(t, "herd_follows_two_day_old_burn"):
         herd_follows_drive(t)
-    _r6_ullai_and_giant(t)
 
 
 # --------------------------------------------------------------------------- GPT pre-release hunt: PLAUSIBLE findings
@@ -4730,7 +4726,6 @@ TEN_WET_STEP = 10000
 TEN_HOUR = 2500
 TEN_PAD_SENSE = (30, 160)      # fire_sense: free of every other pad (nearest PAD_HERD_OLD, 60 cells)
 TEN_PAD_ROOF = (95, 30)        # walk_season's roofed room on ember grass
-TEN_PAD_BED = (190, 160)       # furnace_sleep's beast A2 and the muffalo
 TEN_PAD_WET = (95, 95)         # ash_fertility_watered's wet and dry potato strips
 TEN_PAD_GRASS = (160, 225)     # embergrass_regrow's three sown patches
 TEN_PAD_HAWK_FIRE = (30, 60)   # firehawk: the far burn; the second hawk starts TEN_HAWK_OFFSET cells east of it
@@ -5254,76 +5249,6 @@ def _ten_walk_season(t):
                 _fail("over a day: %r" % sorted(set(bad)))
 
 
-def _ten_ground_deep_ash(t):
-    """sc_ash_ground: at noon (asserted) save ashground_noon; AshFall locked, light (glow_at skyGlow) and ProbeAsh each
-    hour; reload ashground_noon, Clear over the same hours; ash-fall light below and ash gain above at every hour.
-    Shore ring: every land cell beside standing water reads Mud or RM_FE_Ground_SoilRich."""
-    _independent(t)
-    with _comp(t, "ash_fall_vs_clear_by_hour"):
-        _ten_noon_hour(t)
-        t.bridge_call("rimworld/save_game", saveName="ashground_noon")
-        runs = {}
-        for w in (ASHFALL, "Clear"):
-            _load_site_save(t, "ashground_noon")
-            _on_site(t)
-            t.bridge_call("jawa/weather_set", weather=w, lockWeather=True)
-            rows = []
-            a0 = _ash(t).get("depthSum")
-            for _ in range(4):
-                _wait(t, TEN_HOUR)
-                gr = t.bridge_call("jawa/glow_at", cells="%d,%d" % tuple(t.anchor)) or {}
-                g = {"hour": gr.get("hour"), "skyGlow": gr.get("skyGlow")}
-                a = _ash(t).get("depthSum")
-                rows.append({"hour": g.get("hour"), "skyGlow": g.get("skyGlow"),
-                             "gain": None if a is None or a0 is None else a - a0})
-            runs[w] = rows
-        t.bridge_call("jawa/weather_set", unlock=True)
-        if _live(t):
-            _note(t, "ash fall vs clear from ashground_noon, hour by hour", runs)
-            for af, cl in zip(runs[ASHFALL], runs["Clear"]):
-                if af["hour"] != cl["hour"]:
-                    _fail("the two runs read different clock hours: %r / %r" % (af["hour"], cl["hour"]))
-                if not af["skyGlow"] < cl["skyGlow"]:
-                    _fail("at hour %r ash-fall light %r is not below clear %r" % (af["hour"], af["skyGlow"], cl["skyGlow"]))
-                if not af["gain"] > cl["gain"]:
-                    _fail("at hour %r ash-fall gain %r is not above clear %r" % (af["hour"], af["gain"], cl["gain"]))
-    _independent(t)
-    with _comp(t, "shore_ring"):
-        r = t.bridge_call("jawa/get_terrain_batch", rects=_whole(t))
-        if _live(t):
-            _ok(r, "get_terrain_batch(whole map)")
-            cells = {}
-            for op in str(r.get("ops") or "").split(";"):
-                d, _, rr = op.partition(":")
-                try:
-                    ox, oz, ow, oh = (int(v) for v in rr.split(","))
-                except ValueError:
-                    continue
-                for cx in range(ox, ox + ow):
-                    for cz in range(oz, oz + oh):
-                        cells[(cx, cz)] = d
-            # standing water only: is_water_family also holds Mud (the ash sweep's radius), and a mud relic with no water
-            # beside it rings nothing (MEASURED 2026-11-20 visit 2: 0 water cells, 8 'shore' cells beside mud failed)
-            water = set(c for c, d in cells.items() if is_standing_water(d))
-            if not water:
-                _unmeasured(t, "this map rolled no standing water, so there is no shore ring to read")
-            ring = {}
-            for (cx, cz) in water:
-                for dx in (-1, 0, 1):
-                    for dz in (-1, 0, 1):
-                        n = (cx + dx, cz + dz)
-                        if n in cells and n not in water:
-                            ring[n] = cells[n]
-            off = dict((c, d) for c, d in ring.items() if d not in TEN_WATER_RING)
-            tally = {}
-            for d in ring.values():
-                tally[d] = tally.get(d, 0) + 1
-            _note(t, "shore ring terrain (Mud / RM_FE_Ground_SoilRich expected)", tally)
-            if off:
-                _fail("%d of %d shore-ring cells are neither Mud nor RM_FE_Ground_SoilRich: %r"
-                      % (len(off), len(ring), sorted(off.items())[:8]))
-
-
 def _ten_cinderfall(t):
     """sc_three_skies: each sky (AshFall, Cinderfall, BlackRain, Rain) from a reload of skies_noon, the capture hour
     asserted 10h-14h, a screenshot each; then two equal LayAsh patches from reloads, Clear vs BlackRain, wash_verdict."""
@@ -5556,58 +5481,6 @@ PLANT_VENOM_TEND_WRONG_ENV = "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT"   # planted s
 def regrow_growth(t):
     """sc_grass_regreens' sown-patch row alone (the embergrass_regrow chain runs it too)."""
     _ten_embergrass_regrow(t)
-
-
-def _ten_furnace_sleep(t):
-    """sc_furnace_bed: beast A2 (RM_FurnaceBeast) asleep on its ember-grass plot, a Muffalo asleep on a like plot; per poll
-    ProbeSleep and a Fire count on each sleeper's own cell (x,z,1,1); the muffalo's plot is lit once A2's burns. Health
-    (health=True) before and after: A2 takes no burns, the muffalo does."""
-    _independent(t)
-    with _comp(t, "bed_fire_beast_vs_muffalo"):
-        _pad(t, TEN_PAD_BED)
-        t.clear_area(size=TEST_SIZE)
-        x, z = t.anchor
-        plots = {"A2": (x - 8, z - 2, 5, 5), "muffalo": (x + 3, z - 2, 5, 5)}
-        beds = dict((k, (r[0] + 2, r[1] + 2)) for k, r in plots.items())
-        _set(t, {"furnaceThermalEnabled": True})
-        _firebreak(t, (x - 8, z - 2, 16, 5))
-        for r in plots.values():
-            _soil(t, r)
-            _plants(t, "RM_FE_Plant_EmberGrass", r)
-        ids = {"A2": _spawn_wild(t, "RM_FurnaceBeast", *beds["A2"]), "muffalo": _spawn_wild(t, "Muffalo", *beds["muffalo"])}
-        before = dict((k, _pawn_row(t, pid, health=True)) for k, pid in ids.items())
-        for k, pid in ids.items():
-            t.bridge_call("jawa/pawn_need", pawn=pid, action="need", need="Food", level=1.0)
-            t.bridge_call("jawa/pawn_need", pawn=pid, action="need", need="Rest", level=0.05)
-            t.bridge_call("jawa/ordered_job", pawnId=pid, jobDef="LayDown", targetAX=beds[k][0], targetAZ=beds[k][1],
-                          waitTicks=0)
-        polls, lit = [], False
-        for i in range(SLEEP_WAIT_TICKS // SLEEP_POLL_TICKS):
-            _wait(t, SLEEP_POLL_TICKS)
-            row = {"tick": (i + 1) * SLEEP_POLL_TICKS}
-            for k, pid in ids.items():
-                kv = parse_kv(_ten_static(t, FURNACE_BED, "ProbeSleep", pid) or "")
-                c = xz_of(kv.get("cell")) or beds[k]
-                row[k] = {"awake": kv.get("awake"), "cell": kv.get("cell"),
-                          "fireOnOwnCell": _count(t, "Fire", "%d,%d,1,1" % tuple(c))}
-            polls.append(row)
-            if not lit and _count(t, "Fire", _rs(plots["A2"])):
-                _fire(t, plots["muffalo"])
-                lit = True
-            if lit and len(polls) > 1 and not _count(t, "Fire", "%d,%d,16,5" % (x - 8, z - 2)):
-                break
-        _extinguish(t)
-        after = dict((k, _pawn_row(t, pid, health=True)) for k, pid in ids.items())
-        if _live(t):
-            _note(t, "per poll: ProbeSleep and the Fire on each sleeper's own cell (1,1)", polls[-24:])
-            if not lit:
-                _unmeasured(t, "A2's plot never lit in %d ticks asleep" % SLEEP_WAIT_TICKS)
-            new = dict((k, len(burn_injuries(after[k])) - len(burn_injuries(before[k]))) for k in ids)
-            _note(t, "new burn injuries, A2 vs muffalo", new)
-            if new["A2"] > 0:
-                _fail("the furnace-beast A2 took %d burn injuries in its own bed fire" % new["A2"])
-            if new["muffalo"] <= 0:
-                _fail("the Muffalo in a like bed fire took no burns (the control did not bite)")
 
 
 def tended_rises_less(tended, untended):
@@ -6038,7 +5911,6 @@ R6_DRINK_CELLS = 2
 R6_HERD_RADIUS = 10              # MapComponent_PyrelandsHerdThirst.HerdRadius
 R6_HERD_STAGGER_TICKS = 2600     # one CheckIntervalTicks (2500) and a little: spawned animals are staggered first
 R6_HERD_THIRST = "MapComponent_PyrelandsHerdThirst"   # jawa/map_comp_read matches a substring of the SHORT type name; a namespaced name never matches (visit 2)
-R6_ROSTER_MIN = 9                # inv_animal_roster's nine native kinds: fewer is a blind read
 R6_CENSUS_MUTATORS = ("jawa/set_plants", "jawa/spawn_pawn", "jawa/spawn_batch", "jawa/set_terrain",
                       "jawa/set_terrain_batch", "jawa/spawn_fill_area", "rimworld/spawn_thing")
 R6_WITHER_LINE = "Withering: it needs open sky."   # Languages/English/Keyed/Pyrelands.xml RM_WithersUnderRoof
@@ -6453,137 +6325,6 @@ def _r6_ops_cells(ops):
     return cells
 
 
-def is_standing_water(name):
-    """A shore's water: any def named *Water* / *Marsh*. Not is_water_family: that also holds Mud and Riverbank (the ash
-    sweep's radius), and a mud relic with no water beside it rings nothing (MEASURED 2026-11-20 visit 2: 0 water cells,
-    the water assert passed on 372 mud cells)."""
-    return bool(name) and ("Water" in name or "Marsh" in name)
-
-
-def _r6_shore_ring(cells):
-    """Pure. {(x, z): terrain} -> (standing-water cells, {land cell next to water: terrain})."""
-    water = set(c for c, d in cells.items() if is_standing_water(d))
-    ring = {}
-    for (cx, cz) in water:
-        for dx in (-1, 0, 1):
-            for dz in (-1, 0, 1):
-                n = (cx + dx, cz + dz)
-                if n in cells and n not in water:
-                    ring[n] = cells[n]
-    return water, ring
-
-
-def _r6_ash_run(t, weather, hours, settings):
-    """From ashground_noon: `settings` flipped, `weather` locked, ProbeAsh depthSum gain each hour -> [gain]."""
-    _load_site_save(t, "ashground_noon")
-    _on_site(t)
-    _set(t, settings)
-    t.bridge_call("jawa/weather_set", weather=weather, lockWeather=True)
-    a0 = _ash(t).get("depthSum")
-    gains = []
-    for _ in range(hours):
-        _wait(t, TEN_HOUR)
-        a = _ash(t).get("depthSum")
-        gains.append(None if a is None or a0 is None else a - a0)
-    t.bridge_call("jawa/weather_set", unlock=True)
-    return gains
-
-
-def _r6_ground_deep_ash(t):
-    """sc_ash_ground (g4, g6, g7): water asserted on the site before the other reads (none: regenerate the fixture on the
-    next seed, never a pass); a vanilla AridShrubland control map's shore read (no rich-soil ring); from ashground_noon the ash fall with
-    ashfallAccumulationEnabled off banks no more than clear weather, and a clear half-day with ambientAshEnabled off banks
-    none; at noon a play-zoom capture pair of ten ash-laden ember-grass cells, as they lie and after ClearAsh. The same-seed
-    gate-off regeneration is removed (RIMMANDRAKE_BUILD_PYRE_CONTROLS_NO_BRIDGE_TOOL_CAN_RUN, polish.md): sc_ash_ground
-    left the test table (no bar needs it)."""
-    _independent(t)
-    with _comp(t, "ash_ground_water_asserted"):
-        cells = _r6_terrain_cells(t, _whole(t))
-        water, ring = _r6_shore_ring(cells)
-        if _live(t):
-            _note(t, "site water cells and shore ring size", {"water": len(water), "ring": len(ring)})
-            if not water:
-                _unmeasured(t, "the site rolled no standing water: regenerate the fixture on the next seed (the scene "
-                               "never passes a map with none)")
-    _independent(t)
-    with _comp(t, "ash_ground_vanilla_shore"):
-        ctl = _ten_control_map(t, "AridShrubland")
-        try:
-            cells = _r6_terrain_cells(t, "0,0,%d,%d" % (TEN_CONTROL_SIZE, TEN_CONTROL_SIZE))
-            ash = _ash(t) if _live(t) else {}
-        except ExpectationFailed:
-            ash = {"unread": True}
-        finally:
-            _ten_control_map_drop(t, ctl)
-        water, ring = _r6_shore_ring(cells)
-        if _live(t):
-            tally = {}
-            for d in ring.values():
-                tally[d] = tally.get(d, 0) + 1
-            _note(t, "vanilla AridShrubland control: shore ring terrain, deep ash", {"ring": tally, "ash": ash,
-                                                                                    "deepAsh": sum(1 for d in cells.values() if d == DEEP_ASH)})
-            if not water:
-                _unmeasured(t, "the vanilla control map rolled no water, so its shore cannot be read")
-            if tally.get("RM_FE_Ground_SoilRich"):
-                _fail("the vanilla control's shore carries RM_FE_Ground_SoilRich (%d cells)" % tally["RM_FE_Ground_SoilRich"])
-            if ring and all(d in TEN_WATER_RING for d in ring.values()):
-                _fail("every vanilla shore cell reads the Pyrelands ring terrain: %r" % tally)
-            if any(d == DEEP_ASH for d in cells.values()):
-                _fail("deep ash on the vanilla control map")
-    _independent(t)
-    with _comp(t, "ash_fall_accumulation_off"):
-        _ten_noon_hour(t)
-        t.bridge_call("rimworld/save_game", saveName="ashground_noon")
-        clear = _r6_ash_run(t, "Clear", 4, {"ashfallAccumulationEnabled": True})
-        off = _r6_ash_run(t, ASHFALL, 4, {"ashfallAccumulationEnabled": False})
-        _set(t, {"ashfallAccumulationEnabled": True})
-        if _live(t):
-            _note(t, "ProbeAsh gain by hour: clear vs ash fall with accumulation off", {"clear": clear, "off": off})
-            if None in clear or None in off:
-                _unmeasured(t, "ProbeAsh unread at an hour: %r / %r" % (clear, off))
-            if off[-1] > clear[-1] + R6_ASH_EPS:
-                _fail("with ashfallAccumulationEnabled off the ash fall banked %.3f, clear weather %.3f" % (off[-1], clear[-1]))
-    _independent(t)
-    with _comp(t, "ambient_ash_off_half_day"):
-        hours = R6_HALF_DAY // TEN_HOUR
-        off = _r6_ash_run(t, "Clear", hours, {"ambientAshEnabled": False})
-        _set(t, {"ambientAshEnabled": True})
-        if _live(t):
-            _note(t, "clear half-day with ambientAshEnabled off: ProbeAsh gain by hour", off)
-            if None in off:
-                _unmeasured(t, "ProbeAsh unread at an hour: %r" % off)
-            if off[-1] > R6_ASH_EPS:
-                _fail("with ambientAshEnabled off a clear half-day banked %.3f ash" % off[-1])
-    _independent(t)
-    with _comp(t, "ash_drawing_capture_pair"):
-        _load_site_save(t, "ashground_noon")
-        _on_site(t)
-        _pad(t, R6_PAD_ASH_DRAW)
-        x, z = t.anchor
-        strip = (x - 5, z, 10, 1)
-        _plants(t, "RM_FE_Plant_EmberGrass", strip)
-        t.bridge_call("jawa/static_call", type=ASH_SAND, method="LayAsh", args="%s|%s" % (_rs(strip), WASH_DEPTH))
-        h = _ten_noon_hour(t)
-        depth = [(_ash(t, "%d,%d,1,1" % (x - 5 + i, z)).get("depthSum")) for i in range(10)]
-        grass = _count(t, "RM_FE_Plant_EmberGrass", _rs(strip))
-        lie = _r6_shot(t, (x - 7, z - 2, 14, 5), "ash_as_they_lie")
-        _clear_ash(t)            # PyrelandsAsh.ClearAsh: the sand-grid depth of every cell
-        cleared = (_ash(t, _rs(strip)).get("depthSum"))
-        bare = _r6_shot(t, (x - 7, z - 2, 14, 5), "ash_cleared")
-        if _live(t):
-            _note(t, "capture pair for a judge (unlabelled at the sitting)",
-                  {"hour": h, "depth": depth, "emberGrass": grass, "asTheyLie": lie, "cleared": bare,
-                   "depthAfterClear": cleared})
-            if grass < 10:
-                _unmeasured(t, "only %d of the ten cells carry ember grass" % grass)
-            if any(d is None or d <= 0 for d in depth):
-                _fail("a cell of the ten reads no ash depth before the capture: %r" % depth)
-            if cleared:
-                _fail("ClearAsh left %.3f ash depth on the ten cells" % cleared)
-            if not lie or not bare:
-                _fail("the capture pair is incomplete: %r / %r" % (lie, bare))
-
-
 def _r6_fresh_burn_bonus(t):
     """sc_burn_compounds (g14): three deep-ash pads (A fresh burn under a roof, kept dry; B fresh burn in the open; C old
     ash, never burned this run, in the open); vitals and pending incidents read before the seven-day wait; black rain
@@ -6811,66 +6552,6 @@ def _r6_heat_dome(t):
                 _fail("after the hold the body still draws the dome or nothing: %r" % up)
             if not domed_shot or not up_shot:
                 _fail("the capture pair is incomplete: %r / %r" % (domed_shot, up_shot))
-
-
-def _r6_floats(v):
-    return [float(m) for m in re.findall(r"-?\d+(?:\.\d+)?", str(v))]
-
-
-def giant_margin(sizes, beast="RM_FurnaceBeast", ratio=2.0):
-    """Pure. sizes {kind: (bodySize, adult drawSize)} -> (ok, why): the beast's body size at least `ratio` times every other
-    kind's and its adult draw size above each of theirs."""
-    if beast not in sizes:
-        return False, "%s not among the sizes read" % beast
-    bs, draw = sizes[beast]
-    low = sorted(k for k, (b, _) in sizes.items() if k != beast and bs < ratio * b)
-    if low:
-        return False, "%s body size %.2f is under %.0fx of %r" % (beast, bs, ratio, low)
-    big = sorted(k for k, (_, d) in sizes.items() if k != beast and draw <= d)
-    if big:
-        return False, "%s adult draw size %.2f is not above %r" % (beast, draw, big)
-    return True, "body size %.2f over %d kinds, adult draw %.2f above each" % (bs, len(sizes) - 1, draw)
-
-
-def _r6_ullai_and_giant(t):
-    """sc_furnace_giant (g10): furnaceBeastGiant on at load; every resolved RM_Pyrelands roster kind (biome_probe, the
-    patch-added cast included, at least R6_ROSTER_MIN kinds or the read is blind) read live: race baseBodySize and the
-    last life stage's drawSize; giant_margin over every other kind (relational only: no bar pins a size, owner 2026-11-16,
-    bar_rule). The classic-restore control is removed (RIMMANDRAKE_BUILD_PYRE_CONTROLS_NO_BRIDGE_TOOL_CAN_RUN, polish.md):
-    the giant switch's off state is a Mod Settings check (inv_settings_gate, T_SETTINGS_SWEEP_OFFLINE), not the giant bar."""
-    _independent(t)
-    with _comp(t, "giant_margin_over_roster"):
-        on = _live_setting(t, "furnaceBeastGiant")
-        probe = t.bridge_call("jawa/biome_probe", biomes="RM_Pyrelands", animals=True, plants=False, topN=200)
-        sizes, why = {}, None
-        if _live(t):
-            roster, why = biome_probe_animals(probe, "RM_Pyrelands")
-            if roster is None:
-                _unmeasured(t, why)
-            if len(roster) < R6_ROSTER_MIN:
-                _unmeasured(t, "biome_probe resolved %d roster kinds, under the %d native kinds: a blind read"
-                            % (len(roster), R6_ROSTER_MIN))
-            kinds = _get_defs(t, ";".join("PawnKindDef/%s" % k for k in sorted(roster)), "race", deep=False)
-            stages = _get_defs(t, ";".join("PawnKindDef/%s" % k for k in sorted(roster)), "lifeStages")
-            races = dict((k, str((kinds.get(k) or {}).get("race") or k).split("/")[-1].strip()) for k in roster)
-            bodies = _get_defs(t, ";".join("ThingDef/%s" % r for r in sorted(set(races.values()))), "race")
-            for k in roster:
-                b = _r6_floats(((bodies.get(races[k]) or {}).get("race") or {}).get("baseBodySize")
-                               if isinstance((bodies.get(races[k]) or {}).get("race"), dict) else None)
-                ls = (stages.get(k) or {}).get("lifeStages") or []
-                draws = [(_r6_floats((s.get("bodyGraphicData") or {}).get("drawSize")) or [None])[0]
-                         for s in ls if isinstance(s, dict)]
-                sizes[k] = (b[0] if b else None, draws[-1] if draws else None, draws)
-            _note(t, "live roster sizes (bodySize, adult drawSize, by life stage)", {"giantSwitch": on, "sizes": sizes})
-            if str(on).lower() != "true":
-                _unmeasured(t, "furnaceBeastGiant reads %r at load" % on)
-            blind = sorted(k for k, v in sizes.items() if v[0] is None or v[1] is None)
-            if blind:
-                _unmeasured(t, "body or draw size unread for %r" % blind)
-            ok, why = giant_margin(dict((k, (v[0], v[1])) for k, v in sizes.items()))
-            if not ok:
-                _fail(why)
-
 
 
 FOIL_BIOME = "RM_Pyrelands"

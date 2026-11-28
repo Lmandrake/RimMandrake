@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T_ROUND6_PARTS (RIMMANDRAKE_BUILD_PYRELANDS_ROUND_SIX_PARTS_AFTER_THE_TEN): the thirteen scenes the round-6 gap fixes
+"""T_ROUND6_PARTS (RIMMANDRAKE_BUILD_PYRELANDS_ROUND_SIX_PARTS_AFTER_THE_TEN): the scenes still in the test table that the round-6 gap fixes
 owe parts to have them in validation.py (and firehawk_rewards_live.py).
 
 Static, offline, in the shape of selftest_pyrelands_ten_scenes_parts. Per scene: its entry point is a registered
@@ -34,10 +34,8 @@ SCENES = (
      ("pyrelandsEnabled", "ProbeBurnHistory", "_ash(", "ProbeSleep", "fireOnCell", "RM_FurnaceBeast", "PYRE_WALK")),
     ("sc_scorchfruit", "scorchfruit_fire_born", False,
      ("scorchFruitEnabled", "FRUIT_PLANT", "_fire(")),
-    ("sc_ash_ground", "ground_deep_ash", False,
-     ("ashfallAccumulationEnabled", "ambientAshEnabled", "ashground_noon", "R6_HALF_DAY", "is_standing_water(",
-      "AridShrubland", "_ten_control_map(", "ClearAsh", "LayAsh", "_ten_noon_hour(", "ppc=", "PyrelandsMechanicsGate",
-      "_unmeasured(")),
+    # sc_ash_ground and sc_furnace_giant left the test table (in-game visit 2, polish.md); their parts left their chains
+    # with them (RIMMANDRAKE_DROP_OFF_TABLE_SCENE_ROWS_WITH_THEIR_TABLE, selftest_chain_rows_left_table.py)
     ("sc_roof_withers", "roof_withers", True,
      ("RoofConstructed", "jawa/get_roof_batch", "RM_FE_Plant_EmberGrass", "hitPoints", "RM_WithersUnderRoof",
       "jawa/inspect_string", "R6_WITHER_HOURS", "R6_WITHER_GONE_BY", "pyrelandsEnabled", "_ten_gate_on(", "Fire",
@@ -53,9 +51,6 @@ SCENES = (
       "jawa/weather_get", "Rain", "pyrelandsEnabled", "_unmeasured(")),
     ("sc_heat_dome", "heat_dome", False,
      ("bodyGraphic", "domeTexPath", "domeArt", "ppc=", "Burn", "DOME_HOLD_TICKS")),
-    ("sc_furnace_giant", "ullai_and_giant", False,
-     ("jawa/biome_probe", "biome_probe_animals(", "baseBodySize", "lifeStages", "drawSize",
-      "R6_ROSTER_MIN", "giant_margin(", "_unmeasured(")),
     ("sc_burn_line_walks", "burn_line", False,
      ("ProbeOpeningFront", "R6_FRONT_HOURS", "_ten_hour(", "ppc=", "burn_line_walking", "rimworld/save_game",
       "front_walks(", "burnLineEnabled", "_r6_guard(",
@@ -137,12 +132,6 @@ def pure_checks():
         out.append(("one_herd_level: an unstaggered herd (FlowWorks' 0.8 start) fails",
                     V.one_herd_level([0.8, 0.8, 0.8, 0.8])[0] is False))
         out.append(("one_herd_level: an unreadable animal is None", V.one_herd_level([0.5, None])[0] is None))
-        ok, _ = V.giant_margin({"RM_FurnaceBeast": (9.0, 7.5), "RM_Ullai": (1.8, 3.0), "RM_Flamefang": (2.0, 2.5)})
-        out.append(("giant_margin passes bs 9 over every kind", ok))
-        bad, _ = V.giant_margin({"RM_FurnaceBeast": (9.0, 7.5), "RM_Ullai": (4.6, 3.0)})
-        out.append(("giant_margin refuses a kind over half the beast", not bad))
-        bad, _ = V.giant_margin({"RM_FurnaceBeast": (9.0, 3.0), "RM_Ullai": (1.8, 3.5)})
-        out.append(("giant_margin refuses a draw size not above another kind's", not bad))
         walk = [{"hour": h, "fires": 5, "cx": 10 + h, "cz": 10} for h in range(24)]
         out.append(("front_walks: a moving centroid walks", V.front_walks(walk)[0] is True))
         still = [{"hour": h, "fires": 5, "cx": 10, "cz": 10} for h in range(24)]
@@ -165,13 +154,6 @@ def pure_checks():
                     V.burned_share_verdict(flood, flood)[0] is False))
         out.append(("burned_share: a trail that never grows fails",
                     V.burned_share_verdict([0.02, 0.02, 0.02, 0.02, 0.02], flood)[0] is False))
-        # _r6_shore_ring: standing water only (visit 2, 2026-11-20: a mud relic with no water passed the water assert)
-        relic = {(0, 0): "Mud", (1, 0): "RM_FE_Ground_Soil", (2, 0): "RM_FE_Ash_Deep"}
-        out.append(("shore ring: mud with no water beside it is no water", V._r6_shore_ring(relic)[0] == set()))
-        pond = {(0, 0): "WaterShallow", (1, 0): "Mud", (2, 0): "RM_FE_Ground_SoilRich", (0, 1): "Marsh"}
-        w, ring = V._r6_shore_ring(pond)
-        out.append(("shore ring: shallow water and marsh are water, mud is their ring",
-                    w == {(0, 0), (0, 1)} and ring.get((1, 0)) == "Mud" and (2, 0) not in ring))
         out.append(("burned_share: an unread day is not judged", V.burned_share_verdict([0.01, None, 0.02, 0.03, 0.05], flood)[0] is None))
         out.append(("burned_share: arms of different lengths are not judged", V.burned_share_verdict(line, flood[:3])[0] is None))
         out.append(("burned_share: no reads is not judged", V.burned_share_verdict([], [])[0] is None))

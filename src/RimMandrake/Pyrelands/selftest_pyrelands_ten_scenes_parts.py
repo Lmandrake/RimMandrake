@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T_TEN_SCENES_PARTS (RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED): the twelve scenes whose owed parts
+"""T_TEN_SCENES_PARTS (RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED): the ten scenes still in the test table whose owed parts
 that item builds have them in validation.py.
 
 Static, offline. Per scene: its entry point is a registered @suite.chain; for an existing chain, the chain body calls its
@@ -31,16 +31,13 @@ SCENES = (
     ("sc_walk", "walk_season", False,
      ("jawa/make_empty_room", "RoofConstructed", "RM_FE_Plant_EmberGrass", "RM_Thirst", "RM_Dehydration", "Burn",
       "Malnutrition", "PyrelandsMechanicsGate", "_unmeasured(")),
-    ("sc_ash_ground", "ground_deep_ash", False,
-     ("ashground_noon", "rimworld/save_game", "_load_site_save(", "jawa/glow_at", "skyGlow", "_ash(", "ASHFALL",
-      "RM_FE_Ground_SoilRich", "Mud")),
+    # sc_ash_ground and sc_furnace_bed left the test table (in-game visit 2, polish.md); their parts left their chains
+    # with them (RIMMANDRAKE_DROP_OFF_TABLE_SCENE_ROWS_WITH_THEIR_TABLE, selftest_chain_rows_left_table.py)
     ("sc_three_skies", "cinderfall", False,
      ("skies_noon", "_load_site_save(", "_ten_noon_hour(", "ASHFALL", "CINDERFALL", "BLACKRAIN", '"Rain"',
       "wash_verdict(", "screenshot")),
     ("sc_grass_regreens", "embergrass_regrow", False,
      ("RM_FE_Plant_EmberGrass", "Plant_Grass", "WaterShallow", "burnTick", "watered", "jawa/thing_read", "burst")),
-    ("sc_furnace_bed", "furnace_sleep", False,
-     ("RM_FurnaceBeast", "Muffalo", "ProbeSleep", "health=True", "burn_injuries(", "1,1")),
     ("sc_flamefang_venom", "flamefang_venom", False,
      ("TendPatient", "VENOM", "hediff_severity(", "immunity", "_unmeasured(")),
     ("sc_fire_sense", "fire_sense", True,

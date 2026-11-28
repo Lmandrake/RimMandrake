@@ -144,6 +144,9 @@ This file is unbudgeted, like everything in `facts/`.
     `furnace_sleep`, 3 retires). Both scenes had left the table.
   - When a scene leaves the table, take its rows out of the chain in the same change. If you cannot take them out,
     write a polish line that names the chain.
+  - `./publish` refuses a chain that still calls a row of a scene out of the table
+    (`src/RimMandrake/Utils/selftest_chain_rows_left_table.py`). A row is a function whose docstring opens with the
+    scene id. A scene's own entry-point chain is only a NOTE, because `scenes.json` names it.
 
 ## Supervisor designs need an executor
 - **Build and 48 h-prove an unattended executor before any supervisor (auditor, COO, producer, board, inspector) gets authority.**
