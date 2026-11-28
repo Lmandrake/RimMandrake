@@ -18,7 +18,10 @@
      AnimalTolerances_Ashkarr.xml (Doctrine/Patches, thousands of lines,
      generated) still key their tuning to these exact defNames, so renaming
      would silently orphan that tuning rather than move it. RSW_OpeeSeaKiller
-     (this file's other creature) is genuine canon and is untouched/unmoved. -->
+     (this file's other creature) is genuine canon and is untouched/unmoved.
+     Texture: RSW_CrimsonOpee reads its own path, SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee.
+     The path SeaBeasts/CrimsonOpee/CrimsonOpee is shipped by TerminalBiomes only, the mod
+     that ships RM_CrimsonOpee (RIMMANDRAKE_INSTALL_THREE_FACING_SETS_HE_PICKED_BY_CARD). -->
 <Defs>
 
   <ThingDef ParentName="AnimalThingBase" Name="RSW_OpeeSeaKiller">
@@ -277,36 +280,36 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>4.94</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>4.94</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>7.19</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>7.19</drawSize>
         </swimmingGraphicData>
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>9</drawSize>
         </bodyGraphicData>
         <swimmingGraphicData>
-          <texPath>Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee</texPath>
+          <texPath>Things/Pawn/Animal/SeaBeasts/RSW_CrimsonOpee/RSW_CrimsonOpee</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>9</drawSize>
         </swimmingGraphicData>
