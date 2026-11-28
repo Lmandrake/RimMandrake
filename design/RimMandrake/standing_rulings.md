@@ -2126,12 +2126,14 @@ He ordered the work started at once (about 9:20 AM PST). The design below is the
 
 - **A joint walk is one sitting.** A joint walk has one game, one savegame and one mod list, and it covers two or more
   mods. A walk of one mod is the same as before.
-- **The joint mod list is the union of the small lists of the walked mods.** It holds each mod once. It keeps the rules
-  of one small list: all five expansions, an advanced-zoom mod and Character Editor. It is not the full mod list. The
+- **The joint mod list is the union of the small lists of the walked mods.** The joint mod list holds each mod once.
+  The joint mod list keeps the rules of one small list: all five expansions, an advanced-zoom mod and Character Editor.
+  The joint mod list is not the full mod list. The
   tier is `joint__<tier of mod 1>__<tier of mod 2>...` (`src/RimMandrake/Utils/modset_builder.py`), and
   `small_list.py check-joint <Mod> <Mod>...` checks it against the needs of each walked mod.
 - **Each mod keeps its own stations.** The joint savegame holds the walk stations of each mod, and the stations of one
-  mod stay together. The grid key of a joint savegame names the mod of each station. No station number of a mod
+  mod stay together. The grid key is the file `grid_key.md` that `walk_stage.py` writes beside the walk captures: one
+  row for each station, with its mod, its number and its cells. No station number of a mod
   changes because another mod joined: the number is the station's place in that mod's own `walk_stage.json`.
 - **Each mod keeps its own verdict.** His pass or fail is recorded per mod (`maturation.py joint-walk`). A fail of one
   mod does not fail, stop or send back another mod of the same walk.
@@ -2140,11 +2142,13 @@ He ordered the work started at once (about 9:20 AM PST). The design below is the
 - **A joint walk is allowed, never required.** A mod that is ready alone walks alone. No mod waits for another mod so
   that a joint walk can form. The pipeline offers a joint walk only when two or more mods stand at `his_walk` at the
   same time (`walk_stage.py joint-offer`).
-- **A fast add rides on the walk of its mod.** A station that a fast add made for a mod is a station of that mod.
+- **A fast add rides on the walk of its mod.** A fast add is one idea built for a mod outside the whole pipeline (item
+  `RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE`). A station that a fast add made for a mod is a station
+  of that mod.
 - **How to build one.** `python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game <free game>`. Each
   mod's `walk_stage.json` gives its stations and rebuild steps. The joint rebuild runs the mods' steps in the order
-  named. It is refused when two mods' stations overlap on the map, or when a later mod's step makes a fresh map (that
-  would erase the stations of the mods before it).
+  named. `walk_stage.py` refuses the joint rebuild when two mods' stations overlap on the map, or when a later mod's step
+  makes a fresh map, because a fresh map erases the stations of the mods before it.
 - **What this does not change.** The walk is one of his five acts, per mod. Each mod still reaches `his_walk` through its
   own stages, and its own Stage 6 exit reads its own walk savegame on its own small list.
 

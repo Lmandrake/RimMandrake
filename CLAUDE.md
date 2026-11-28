@@ -258,14 +258,19 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 ## One walk may cover several mods
 
 - A joint walk is one sitting: one game, one savegame and one mod list for two or more mods.
-- The joint mod list is the union of the small lists of the walked mods, with each mod once. It keeps the rules of one
-  small list. It is not the full mod list. Check: `small_list.py check-joint <Mod> <Mod>...`.
-- Each mod keeps its own stations, its own verdict and its own build check. The grid key names the mod of each station.
-  No station number of a mod changes because another mod joined.
+- The joint mod list is the union of the small lists (`design/concepts/<Mod>/version/small_list.json`) of the walked
+  mods, with each mod once. The joint mod list keeps the rules of one small list. The joint mod list is not the full mod
+  list. Check: `small_list.py check-joint <Mod> <Mod>...`.
+- Each mod keeps its own stations, its own verdict and its own build check. A station is one place on the walk map that
+  the owner looks at, listed in `design/concepts/<Mod>/version/walk_stage.json`.
+- The grid key is the file `grid_key.md` beside the walk captures. The grid key names the mod, the number and the cells
+  of each station. No station number of a mod changes because another mod joined.
 - A fail of one mod does not fail, stop or send back another mod of the same walk.
 - A joint walk is allowed, never required. No mod waits for another mod. The pipeline offers a joint walk only when two
   or more mods stand at `his_walk` at the same time.
-- A station that a fast add made for a mod is a station of that mod.
+- A fast add is one idea built for a mod outside the whole pipeline (item
+  `RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE`). A station that a fast add made for a mod is a station
+  of that mod.
 - Build one: `python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game <free game>`. Record the
   verdicts: `maturation.py joint-walk <file>`.
 - Full text: `design/RimMandrake/standing_rulings.md` §One walk may cover several mods.
