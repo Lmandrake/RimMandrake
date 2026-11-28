@@ -22,7 +22,7 @@ The model is the game's own code (RimWorld 1.6, read 2026-11-24):
     python3 flight_frames.py audit [<KindDefName> ...]     every frame texture of our flyers exists, per facing
     python3 flight_frames.py judge <trace.jsonl> <pawn>=<KindDefName> ...   judge a kept trace (scene_judge.Trace)
 
-Promises: design/specs/2026-11-23-bridge-v2/boundary.md §flight_frames. Selftest: selftest_flight_frames.py.
+Promises: design/specs/2026-11-24-flight-frames/boundary.md. Selftest: selftest_flight_frames.py.
 """
 import json
 import os
@@ -257,13 +257,15 @@ def _mod_root(path):
 
 def audit(kind, textures_roots):
     """-> the frame textures the game will ask for and no root holds: '<prefix><i>_<facing>.png', every frame, every
-    facing the generator makes (east, north, south; west mirrors east), and the female set when there is one."""
+    facing the generator makes (east, north, south; west mirrors east), and the female set when there is one. A file
+    that is committed but not checked out (a slim clone's skip-worktree PNG) is held, not missing."""
     missing = []
     for prefix in [kind["prefix"]] + ([kind["female"]] if kind.get("female") else []):
         for i in range(1, kind["frames"] + 1):
             for facing in ("east", "north", "south"):
                 rel = "%s%d_%s.png" % (prefix, i, facing)
-                if not any(os.path.isfile(os.path.join(r, rel)) for r in textures_roots):
+                if not any(os.path.isfile(os.path.join(r, rel)) or os.path.abspath(os.path.join(r, rel))
+                           in _not_checked_out(r) for r in textures_roots):
                     missing.append(rel)
     if kind["frames"] < 1 or kind.get("tpf", 1) < 1:
         missing.append("%s: flyingAnimationFrameCount %s, ticksPerFrame %s" % (kind["prefix"], kind["frames"], kind.get("tpf")))
@@ -271,11 +273,36 @@ def audit(kind, textures_roots):
 
 
 def textures_roots(mod):
+    """-> every Textures folder under mod: on disk, or committed and left off disk by a slim checkout."""
     out = []
     for root, dirs, _f in os.walk(mod):
         if "Textures" in dirs:
             out.append(os.path.join(root, "Textures"))
+    for p in sorted(_not_checked_out(mod)):
+        head, sep, _rest = p.partition(os.sep + "Textures" + os.sep)
+        if sep and head + os.sep + "Textures" not in out:
+            out.append(head + os.sep + "Textures")
     return out
+
+
+_SKIPPED = {}
+
+
+def _not_checked_out(d):
+    """-> the absolute paths under d that git holds as skip-worktree ('S' of `git ls-files -t`): committed, not on disk
+    (scratch_clone.py --slim leaves out every PNG). Outside a git work tree: none."""
+    import subprocess
+    import time_budget
+    d = os.path.abspath(d)
+    top = d
+    while not os.path.isdir(top) and os.path.dirname(top) != top:
+        top = os.path.dirname(top)
+    if top not in _SKIPPED:
+        r = subprocess.run(["git", "-C", top, "ls-files", "-t", "-z", "--", "."], capture_output=True, text=True,
+                           timeout=time_budget.CALL_S)
+        _SKIPPED[top] = {os.path.join(top, e[2:]) for e in r.stdout.split("\0")
+                         if e.startswith("S ")} if r.returncode == 0 else set()
+    return {p for p in _SKIPPED[top] if p.startswith(d + os.sep)}
 
 
 def main(argv):

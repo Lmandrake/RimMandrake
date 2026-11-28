@@ -4,11 +4,12 @@
 The `model_check` of that row in infrastructure/state/judge_calibration.json: run only by `refusal_contract.py calibrate
 --model guiding_prose_reader` (it spends: one Opus call per case, about 6 s each), never on a schedule. Each case is one
 section, put to the real brief (guiding_prose_reader.md), the real glossary and the real model by guiding_prose.read_faults.
-A `refuse` case came out as planted when the reader names the planted term; a `pass` case when the reader names nothing.
+A `refuse` case came out as planted when the reader names the planted term (as whole words: `names`); a `pass` case when the reader names nothing.
 One {id, expect, got} row per case goes to $RM_CALIBRATION_RESULTS. A case that the reader could not answer writes no row.
 """
 import json
 import os
+import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -74,6 +75,14 @@ CASES = [
 ]
 
 
+def names(planted, term):
+    """-> True when the reader's `term` holds the planted term as whole words ("the kennel" names "kennel"; "a stage
+    ceiling" does not name "N"). Case, `*`/`_` and runs of white space do not count."""
+    def norm(s):
+        return " ".join(re.sub(r"[*_]+", " ", s).split()).lower()
+    return re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(norm(planted)), norm(term)) is not None
+
+
 def run(ask=None):
     G.lint()
     lex = G.glossary()
@@ -86,7 +95,7 @@ def run(ask=None):
         if fs is None:
             return {"id": cid, "why": why}
         if expect == "refuse":
-            got = "refuse" if any(G.squash(term).lower() in G.squash(f["term"]).lower() for f in fs) else "pass"
+            got = "refuse" if any(names(term, f["term"]) for f in fs) else "pass"
         else:
             got = "refuse" if fs else "pass"
         return {"id": cid, "expect": expect, "got": got, "named": [f["term"] for f in fs]}

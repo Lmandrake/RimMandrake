@@ -151,10 +151,36 @@ def t_the_asset_audit_names_a_missing_texture():
         full = F.audit(kind, [tmp])
         os.remove(os.path.join(tmp, kind["prefix"] + "3_north.png"))
         miss = F.audit(kind, [tmp])
+    sparse_miss = _audit_in_a_clone_without_pictures(kind)
     real = F.kind_of("RM_Skiralim")
     real_miss = F.audit(real, F.textures_roots(real["mod"])) if real else ["RM_Skiralim not found"]
-    check(full == [] and miss == ["Things/Pawn/Animal/RM_Test/RM_Test_Flying_3_north.png"] and real_miss == [],
-          "the asset audit names a missing texture", (full, miss, real_miss))
+    want = ["Things/Pawn/Animal/RM_Test/RM_Test_Flying_3_north.png"]
+    check(full == [] and miss == want and sparse_miss == want and real_miss == [],
+          "the asset audit names a missing texture", (full, miss, sparse_miss, real_miss))
+
+
+def _audit_in_a_clone_without_pictures(kind):
+    """A helper's pool clone is a slim checkout: every committed PNG is skip-worktree, not on disk
+    (scratch_clone.py --slim). A committed frame is no missing frame there; a frame never committed still is."""
+    import subprocess
+    with tempfile.TemporaryDirectory() as repo:
+        def git(*a):
+            subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@t"] + list(a),
+                           check=True, capture_output=True)
+        git("init", "-q")
+        tex = os.path.join(repo, "Mod", "Textures")
+        for i in range(1, kind["frames"] + 1):
+            for d in ("east", "north", "south"):
+                if (i, d) == (3, "north"):
+                    continue
+                p = os.path.join(tex, "%s%d_%s.png" % (kind["prefix"], i, d))
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                open(p, "wb").close()
+        open(os.path.join(repo, "a.txt"), "w").close()
+        git("add", ".")
+        git("commit", "-q", "-m", "t")
+        git("sparse-checkout", "set", "--no-cone", "/*", "!*.png")
+        return F.audit(kind, F.textures_roots(os.path.join(repo, "Mod")))
 
 
 def main():
