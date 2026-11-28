@@ -165,6 +165,12 @@ def t_repeats_collapse():
     assert len(held) == 1 and "one planted reason" in held[0], "one hold on three stages is %d lines: %s" % (
         len(held), held)
     assert len([x for x in co if "stale_clone" in x]) == 1 and "×2" in joined(co), co
+    # three runs of one stage that ended the same way: one need line, the newest run's
+    runs = [run("u-r%d" % k, NOW - (30 - 10 * k) * H, "3", outcome="killed at its time limit") for k in range(3)]
+    co, _, _ = needs([mod("FooMod", "3", runs)], reading(klass={"FooMod": "wait"}))
+    ended = [x for x in co if "killed at its time limit" in x]
+    assert len(ended) == 1 and runs[-1]["start"] in ended[0], "three ended runs of one stage are %d lines: %s" % (
+        len(ended), ended)
 
 
 def t_answered_journal_question_is_not_a_need():

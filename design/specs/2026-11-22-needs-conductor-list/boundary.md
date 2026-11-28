@@ -49,8 +49,9 @@ card (its stage box, the "Runs on no stage" row, or the "Records (not needs)" ro
   an intervention line, and the page ignores it. A line that starts with it and cannot be parsed is a page defect: it
   goes on the mod's "Could not read" row and in the page's list of what it cannot see, never under Needs Conductor.
   Tested by `t_unreadable_intervention_is_a_page_defect`.
-- **repeats-collapse.** Ended runs of one stage with one outcome collapse to one line with the count and the newest
-  time. Two equal lines collapse to one with "(×N)". Tested by `t_repeats_collapse`.
+- **repeats-collapse.** Ended runs of one stage give one line: the newest run's (each earlier one is history, by
+  ended-run-superseded-is-history). One hold on several stages is one line. Two equal lines collapse to one with
+  "(×N)". Tested by `t_repeats_collapse`.
 - **answered-journal-question-is-not-a-need.** A journal question whose item carries its own answer is not listed under
   "Needs Mandrake" or "Needs Conductor". The answer forms read: "answers question N" elsewhere in the journal, a
   struck-through title followed by "answered", and a line "**Answered DATE by WHO:** text" with text after it. An
