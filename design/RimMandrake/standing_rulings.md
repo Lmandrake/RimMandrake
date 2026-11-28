@@ -2132,7 +2132,7 @@ He ordered the work started at once (about 9:20 AM PST). The design below is the
   tier is `joint__<tier of mod 1>__<tier of mod 2>...` (`src/RimMandrake/Utils/modset_builder.py`), and
   `small_list.py check-joint <Mod> <Mod>...` checks it against the needs of each walked mod.
 - **Each mod keeps its own stations.** The joint savegame holds the walk stations of each mod, and the stations of one
-  mod stay together. The grid key is the file `grid_key.md` that `walk_stage.py` writes beside the walk captures: one
+  mod stay together. The grid key is the file `grid_key.md` that `walk_stage.py` writes into its capture folder (the folder that its READY line names): one
   row for each station, with its mod, its number and its cells. No station number of a mod
   changes because another mod joined: the number is the station's place in that mod's own `walk_stage.json`.
 - **Each mod keeps its own verdict.** His pass or fail is recorded per mod (`maturation.py joint-walk`). A fail of one

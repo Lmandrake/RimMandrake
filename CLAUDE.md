@@ -263,8 +263,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   list. Check: `small_list.py check-joint <Mod> <Mod>...`.
 - Each mod keeps its own stations, its own verdict and its own build check. A station is one place on the walk map that
   the owner looks at, listed in `design/concepts/<Mod>/version/walk_stage.json`.
-- The grid key is the file `grid_key.md` beside the walk captures. The grid key names the mod, the number and the cells
-  of each station. No station number of a mod changes because another mod joined.
+- The grid key is the file `grid_key.md` that `walk_stage.py` writes into its capture folder (the folder that its READY
+  line names). The grid key names the mod, the number and the cells of each station. No station number of a mod changes because another mod joined.
 - A fail of one mod does not fail, stop or send back another mod of the same walk.
 - A joint walk is allowed, never required. No mod waits for another mod. The pipeline offers a joint walk only when two
   or more mods stand at `his_walk` at the same time.
