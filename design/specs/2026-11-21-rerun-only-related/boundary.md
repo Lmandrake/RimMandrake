@@ -68,7 +68,9 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 - **rebuilt-dll-relates-by-its-srchash.** A `.cs` file whose hash in a `.srchash` differs between the two commits
   changed in the DLL, though its text may have landed in an earlier commit: it relates whole to the checks that reach
   that file, and by the promise above to the live checks that name no C#. (FlowWorks 4e3323090718, a DLL-only commit:
-  1 of 30 touched.)
+  1 of 30 touched.) The one exception: when the file's text at each commit is the text that commit's DLL was built from
+  (each `.srchash` hash is the SHA-256 of that text), the text diff is the DLL's change, and the file relates by its
+  members.
 - **unreadable-relation-reruns-alone.** A check with no declared path, a row with no commit, or a commit git cannot
   resolve: that check reruns and is listed as unreadable; the other checks keep their own answers.
 - **whole-mod-check-reruns-on-any-change.** A check that declares `"*"`, the mod folder itself, or is a full-list check

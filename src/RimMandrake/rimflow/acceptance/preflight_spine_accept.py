@@ -190,10 +190,10 @@ def main():
         check(len(got) == 1, "the CLI run wrote exactly one timing line")
         # "No door is touched" was ticket 1's alone: ticket 3 wires claim, file, start and detached_helper.launch in
         # shadow, and preflight_shadow_accept.py holds those doors (RIMMANDRAKE_AMEND_SPINE_DOOR_CLAUSE_TICKET_THREE_MUST_BREAK).
-        # What still holds from ticket 1: no relentless*.py file calls the preflight.
+        # What still holds from ticket 1: no relentless*.py file calls the preflight (none exists since Relentless retired).
         rel = sorted(glob.glob(os.path.join(RIMFLOW, "relentless*.py")))
         hit = [os.path.basename(f) for f in rel if "ticket_preflight" in open(f).read()]
-        check(rel and not hit, "no relentless*.py file calls ticket_preflight (%d read%s)" % (
+        check(not hit, "no relentless*.py file calls ticket_preflight (%d read%s)" % (
             len(rel), "; calls in " + ", ".join(hit) if hit else ""))
 
     for fn in cases:
