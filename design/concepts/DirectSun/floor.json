@@ -1,0 +1,99 @@
+{
+ "lines": {
+  "tick_cost": {
+   "status": "applicable",
+   "evidence_mode": "measured",
+   "note": "the mountain layer is built at load and on a roof change only (rule R_mountain_layer); the light share adds one grid read per plant per long tick and per panel output (rule R_light_share); check C_tick_cost reads it on the small list, with every row on and with every row off"
+  },
+  "long_stall": {
+   "status": "applicable",
+   "evidence_mode": "measured",
+   "note": "the mountain layer's build on map load and on a large roof change (a collapse) is the one new burst; read on a mountainous quicktest map"
+  },
+  "latency": {
+   "status": "applicable",
+   "evidence_mode": "measured",
+   "note": "the shade overlay button and the cell readout are the clicks; the overlay must show at once"
+  },
+  "memory": {
+   "status": "applicable",
+   "evidence_mode": "inferred",
+   "establishes": "a heap read before and after sc_whole_mountain_camp establishes no growth across several days with a save and a reload; flatness over a long colony stays inferred from the absence of per-tick state: the new state is two float arrays per map (mountain height and band), sized by the map"
+  },
+  "load_time": {
+   "status": "applicable",
+   "evidence_mode": "measured",
+   "note": "no new defs beyond the settings rows; read on the small list"
+  },
+  "save_size": {
+   "status": "applicable",
+   "evidence_mode": "measured",
+   "note": "the band and the mountain height are derived from the saved roof grid and save nothing (rule R_mountain_layer); the new rows are mod settings, not save data"
+  },
+  "save_compat": {
+   "status": "applicable",
+   "note": "old defs and saves load without the removed per-biome sun fields (the strip patch, selftest_direct_sun.py removed-fields-are-stripped-at-load); a save made before the mountain layer loads and builds its band from its roof grid. Removal of Direct Sun from a save: Creature Behaviors carries it, so removal is removal of Creature Behaviors and Environmental Hazards, with the usual missing-def messages for shade tents, parasols and shade lessons; a removal test runs only when asked"
+  },
+  "load_order": {
+   "status": "applicable",
+   "note": "a member of mandrake.rm.biomes (Creature Behaviors, Environmental Hazards); loads after Harmony and the DLC; Solar Mirrors reads the shade grid's light layer if present (rule R_mirror_light)"
+  },
+  "log": {
+   "status": "applicable"
+  },
+  "mod_settings": {
+   "status": "applicable",
+   "note": "bar switches_off_cleanly; the two new rows (rule R_new_rows); the decoy and smoke-haze rows ship off"
+  },
+  "multiplayer": {
+   "status": "applicable"
+  },
+  "art": {
+   "status": "applicable",
+   "note": "no new picture; the drawn band reuses the rendered-shadow layer's material. The art judge reads the band's capture beside the greatbole's drawn shadow (bar mountain_band_drawn)"
+  },
+  "reads_as": {
+   "status": "applicable",
+   "note": "bars mountain_band_drawn and shade_readable"
+  },
+  "clickable": {
+   "status": "applicable",
+   "note": "the shade tent is drawn over its footprint, and a click on its art selects it; the band is ground drawing and is never selectable"
+  },
+  "order_taken": {
+   "status": "applicable",
+   "note": "the overlay button shows its state at once; a Mod Settings row says when it acts only on a new map (bar switches_off_cleanly)"
+  },
+  "motion": {
+   "status": "applicable",
+   "note": "a creature's moving lee (sc_creature_lee_moves) and the animals' dash (sc_animals_dash)"
+  },
+  "text": {
+   "status": "applicable",
+   "note": "bar shade_readable: every readout names its cause in a plain word; no name of a story setting"
+  },
+  "dlc": {
+   "status": "applicable"
+  },
+  "worldgen": {
+   "status": "applicable",
+   "note": "the mod reads the planet's fixed sun and a map's roof grid; it makes and changes no world"
+  },
+  "biome_scope": {
+   "status": "applicable",
+   "note": "bar one_rule_every_map: every mechanic reads the sun's height, the casters, the roof grid and the terrain, never the biome; the mirage, which a biome names, is Stillsand's (record.json inv_mirage)"
+  },
+  "flight": {
+   "status": "not_applicable",
+   "evidence": "Direct Sun defines no creature: its defs are shade gear buildings and research (src/RimMandrake/EnvironmentalHazards/Defs/ThingDefs_Buildings/RM_ShadeGear.xml, ResearchProjectDefs/RM_ShadeLessons_Research.xml); the creatures that cast moving shade belong to their own mods, and their flight is those mods' bars"
+  },
+  "naming": {
+   "status": "applicable",
+   "note": "RM_ prefix, namespace RimMandrake.CreatureBehaviors, packageId mandrake.rm.biomes (member); the new rows follow the existing settings names"
+  },
+  "test_isolation": {
+   "status": "applicable",
+   "note": "the small list design/concepts/DirectSun/version/small_list.json is owed before the first in-game visit: it must hold Creature Behaviors, Environmental Hazards, Long Shade (masts, harrok), Pyrelands (the ullai fixture), Solar Mirrors, all five expansions, an advanced-zoom mod and Character Editor"
+  }
+ }
+}

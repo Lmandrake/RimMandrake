@@ -1,0 +1,634 @@
+{
+ "scenes": [
+  {
+   "id": "sc_sun_by_height",
+   "kind": "acceptance",
+   "requirement": [
+    "sun_felt_by_height"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_sun_by_height",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "two quicktest maps on two tiles whose E differ widely, one near the substellar point and one near the terminator (asserted by the E read)",
+    "an adult colonist with apparel cleared in an open cell whose exposure reads full on each map (asserted)"
+   ],
+   "action": "read SunOffsetFor of the colonist on each map in clear weather, then force overcast on the near-terminator map and read it again",
+   "expect": "the colonist near the substellar point reads the larger offset; each offset follows 55 x sin E at the shipped zenith within the reading's rounding; overcast reads lower than clear on the same map",
+   "control": {
+    "case": "the same reads with the sun-heat master off",
+    "expect": "both colonists read zero offset",
+    "rules_out": "a felt heat that is a constant of the map or of the biome, not of the sun's height"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_sun_stands_still",
+   "kind": "acceptance",
+   "requirement": [
+    "sun_stands_still"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py::still_sun_row",
+   "start": [
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "a quicktest map on a tile whose E is above 0 (asserted)"
+   ],
+   "action": "read the sun elevation and bearing, and the map's sky glow, at hours apart over a game day",
+   "expect": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour",
+   "control": {
+    "case": "the game clock read at the same moments, and the glow of a second tile near the terminator",
+    "expect": "the ticks advance between the reads, and the terminator tile's glow is lower than this tile's",
+    "rules_out": "an instrument that returns one cached number, or a clock that did not run"
+   },
+   "restore": "nothing persistent changes; close the quicktest map",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_cover_at_two_heights",
+   "kind": "acceptance",
+   "requirement": [
+    "cover_takes_sun"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_cover_at_two_heights",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "a staged square of open ground asserted open by shadegrid_read before staging, on two tiles of different E",
+    "four adult colonists with apparel cleared: one in the open, one under a constructed roof, one inside a shade tent, one wearing a parasol (asserted worn)"
+   ],
+   "action": "build the roof and the tent (the staging of live_direct_sun_angle.py stage_and_read), read exposure and cause of each cell and SunOffsetFor of each colonist on both tiles; then walk the tent colonist out into the open and read again",
+   "expect": "on both tiles the roof colonist reads no offset, the tent and parasol colonists read far less than the open colonist, and the colonist who walked out reads the open offset",
+   "control": {
+    "case": "the open colonist on the same tick, and the parasol carrier with parasolShadeEnabled off",
+    "expect": "the open colonist reads the full offset; the parasol carrier with the row off reads as the open colonist",
+    "rules_out": "a map-wide drop of the sun, or a parasol that shades by a label and not by the wearer"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_lee_of_solids",
+   "kind": "acceptance",
+   "requirement": [
+    "solid_things_cast_lee"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_lee_of_solids",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "a staged square asserted open, on two tiles of different E",
+    "a wall, an unroofed natural rock, a Long Shade shade mast and a lure awning built and asserted present"
+   ],
+   "action": "read shadegrid_read along the down-sun line from each caster and count the lee cells until the first open cell, on both tiles; place a colonist in a wall's lee and one a step past its end and read SunOffsetFor",
+   "expect": "every lee points the same way; each lee is longer on the lower-sun tile; the taller mast's lee is longer than the wall's; the rock's lee equals the wall's; the colonist in the lee reads no offset and the one past it reads the full offset",
+   "control": {
+    "case": "the mirror cells up-sun of each caster, and the mast with sunShieldEnabled off",
+    "expect": "the up-sun cells read no shade; with the row off the mast casts nothing while the wall still does",
+    "rules_out": "a grid that shades the whole square, or a mast that casts through the shade-gear path"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_creature_lee_moves",
+   "kind": "acceptance",
+   "requirement": [
+    "solid_things_cast_lee"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_creature_lee_moves",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "a staged open strip asserted open",
+    "a harrok (Long Shade, RM_Comp_ShadowCaster) spawned and asserted walking-capable, not a flyer"
+   ],
+   "action": "order the harrok along the strip and read shadegrid_read of the cells down-sun of it at two ticks",
+   "expect": "the shaded cells move with the harrok along the shared shadow direction; the cells it has left read open again",
+   "control": {
+    "case": "the same reads with movingShadeEnabled off",
+    "expect": "no cell near the harrok reads shade at either tick",
+    "rules_out": "a shade that was cast once at spawn and never moved"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_crown_disc_and_felling",
+   "kind": "acceptance",
+   "requirement": [
+    "crowns_shade_ground"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_tree_crowns.py::main",
+   "start": [
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "cleared ground asserted open",
+    "a grown shade tree planted and asserted mature"
+   ],
+   "action": "read the disc cells and their cause, then fell the tree and read the same cells",
+   "expect": "the disc lies down-sun by the crown height x cot E and reads the tree's canopy; after the felling it reads open",
+   "control": {
+    "case": "the mirror cell up-sun of the tree",
+    "expect": "it reads canopy 0 before and after the felling",
+    "rules_out": "a grid that shades the ground around every tree whatever the sun"
+   },
+   "restore": "the tree is felled and the square left clear; the harness reloads the starting save",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_mountain_bulk_and_height",
+   "kind": "acceptance",
+   "requirement": [
+    "mountain_long_shadow"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_mountain_bulk_and_height",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "a quicktest map on a mountainous tile with a massif and a lone ridge both under natural mountain roof (asserted by a roof-grid read), and an open plain down-sun of each (asserted open); the same on a second tile of lower E",
+    "an unroofed rock outcrop on the plain (asserted: rock, no roof)"
+   ],
+   "action": "read shadegrid_read along lines down-sun from the massif, the ridge and the outcrop on both tiles; place one colonist in the massif's band and one past its edge and read SunOffsetFor",
+   "expect": "the massif's band is longer than the ridge's on each tile; both are longer on the lower-sun tile; the outcrop's lee equals a wall's; a band cell's cause names the mountain; the colonist in the band reads no offset and the one past its edge reads the full offset",
+   "control": {
+    "case": "the same lines with 'Mountains cast long shadows' off, and the up-sun side of the massif",
+    "expect": "with the row off each mountain edge throws only a wall's lee; the up-sun side reads no band",
+    "rules_out": "a grid that shades all ground near rock, or a band that does not follow the mountain's bulk"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_mountain_mined_and_unroofed",
+   "kind": "acceptance",
+   "requirement": [
+    "mountain_long_shadow"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_mountain_mined_and_unroofed",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "the mountain map of sc_mountain_bulk_and_height at its starting save, the band read (asserted)"
+   ],
+   "action": "mine out a block of rock under the massif's roof and read the band; then remove the mountain roof over a strip of the massif's edge cells and read the band again",
+   "expect": "after the mining the band reads as before, cell by cell; after the roof is removed the band behind that strip is shorter and the rest is unchanged",
+   "control": {
+    "case": "a save of the mined map reloaded",
+    "expect": "the reloaded band equals the band before the reload, cell by cell (check C_band_rebuild_equal)",
+    "rules_out": "a band that is cached at load and never follows the roof, or one that is lost on reload"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_mountain_band_drawn",
+   "kind": "acceptance",
+   "requirement": [
+    "mountain_band_drawn"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_mountain_band_drawn",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "the mountain map of sc_mountain_bulk_and_height, the band read (asserted)",
+    "the camera over the massif's foot at play zoom (asserted by a camera read), the overlay off (asserted), the game neither fullscreen nor focused"
+   ],
+   "action": "read the rendered-shadow layer's band cells and compare them with shadegrid_read's band cells; take one zoomed capture of the massif's foot for the art judge beside the greatbole capture of CROWN_SHADOW_GREATBOLE_REVIEW",
+   "expect": "the layer's band cells equal the grid's band cells within the soft edge; the judge reads a soft dark band of the same kind as the greatbole's drawn shadow, the ground readable through it",
+   "control": {
+    "case": "the same capture and read with 'Drawn shadows on the ground' off",
+    "expect": "the layer holds no band cell and the capture shows the bare ground, while shadegrid_read still reads the band",
+    "rules_out": "a drawing that is the overlay left on, or a band drawn from a rule of its own"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_crops_in_shade",
+   "kind": "acceptance",
+   "requirement": [
+    "shade_takes_light"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_crops_in_shade",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "rows of sown rice on one terrain (asserted by a terrain read) in the sun, in a wall's lee, in a shade tent's footprint, under a tree's crown and in a mountain's band (each asserted by shadegrid_read), and one shaded row under a sun lamp",
+    "a wild tree whose own crown shades its own cell (asserted)"
+   ],
+   "action": "advance a long-tick span and read Plant.GrowthRate of each row and of the wild tree, and the glow grid at a shaded and an open cell",
+   "expect": "every shaded row grows slower than the sun row and none stops; the lamp row grows as the sun row; the tree's growth reads no loss from its own crown; the glow grid reads the same in the lee as in the open",
+   "control": {
+    "case": "the same reads with 'Shade takes light from plants and solar panels' off",
+    "expect": "every row reads the sun row's growth, while shadegrid_read still reads each shade",
+    "rules_out": "a slower growth from soil, temperature or a roof"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_panels_in_shade",
+   "kind": "acceptance",
+   "requirement": [
+    "shade_takes_light"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_panels_in_shade",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "three solar panels connected (asserted): one wholly in sun, one with part of its cells in a wall's lee, one wholly in a mountain's band (each asserted by shadegrid_read)"
+   ],
+   "action": "read the power output of each panel",
+   "expect": "the panel in the band makes less than the panel in sun, and the partly shaded panel makes an amount between the two",
+   "control": {
+    "case": "the same reads with 'Shade takes light' off",
+    "expect": "the three panels read the same output",
+    "rules_out": "an output difference from the panels' own build or from a roof"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_readouts_name_cause",
+   "kind": "acceptance",
+   "requirement": [
+    "shade_readable"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_readouts_name_cause",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "one of each cause staged and asserted in the grid: roof, shade tent, a worn parasol, a wall's lee, a mast's lee, a tree canopy, a mountain band, a harrok's moving lee; a shaded crop and a shaded panel"
+   ],
+   "action": "open the overlay and read its cells; read the cell readout of one cell of each cause; read the sun-load gizmo of a colonist in the open and in a lee; read the inspect text of the shaded crop and panel; one capture of each readout",
+   "expect": "the overlay's shaded cells equal shadegrid_read's; each readout names its cause in a plain word; the gizmo's value follows SunOffsetFor; the crop's and the panel's text name the shade and its cause",
+   "control": {
+    "case": "an open cell, and the shaded crop with 'Shade takes light' off",
+    "expect": "the open cell's readout names no cause and the overlay shows it unshaded; the crop's text names no loss of light",
+    "rules_out": "a readout that prints one fixed word, or an overlay drawn by a rule of its own"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_animals_dash",
+   "kind": "acceptance",
+   "requirement": [
+    "animals_dash_shade"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_animals_dash",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "the Pyrelands ullai fixture of live_shade_spread.py: a herd of wild animals asserted in shade, E high, hot open ground between two patches asserted by shadegrid_read",
+    "a second fixture on a forest map with a vanilla herd and crown shade"
+   ],
+   "action": "advance a span of ticks and read each animal's cell and job at intervals; count dash jobs between two patches",
+   "expect": "animals rest in shade, pause at its edge and dash to the next patch, on both maps",
+   "control": {
+    "case": "the same fixtures with shadeHopEnabled off",
+    "expect": "no dash job is seen and the herd wanders as vanilla animals do",
+    "rules_out": "a herd that moves for another reason (a predator, hunger, a wander); a run with no dash is COULD NOT LOOK, never PASS"
+   },
+   "restore": "the fixture is reloaded; a run saves under a new name",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_colonist_shade_path",
+   "kind": "acceptance",
+   "requirement": [
+    "colonists_keep_to_shade"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_colonist_shade_path",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "a staged straight open route and a shaded route beside it (asserted by shadegrid_read), E high",
+    "an adult colonist, undrafted, and a second colonist drafted"
+   ],
+   "action": "give the undrafted colonist a haul between the two ends and trace its cells; order the drafted colonist across the same span",
+   "expect": "the undrafted colonist walks the shaded route; the drafted colonist walks straight",
+   "control": {
+    "case": "the same haul with sunPathingEnabled off",
+    "expect": "the undrafted colonist walks the straight route",
+    "rules_out": "a route chosen by terrain, a blocked cell or the haul's own target"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_sand_glare",
+   "kind": "acceptance",
+   "requirement": [
+    "sand_glare"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_sand_glare",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "natural sand and a paved patch on one map (asserted by a terrain read), E high",
+    "three adult colonists held: one on sunlit sand, one on sunlit paving, one on sunlit sand wearing goggles; a wall with its lee on sand and a wall with its lee on paving"
+   ],
+   "action": "advance a span of ticks; read RM_GlareBlind on each colonist and the exposure of the shaded sand cell and the shaded paved cell",
+   "expect": "the bare colonist on sand gains glare; the colonist with goggles and the colonist on paving gain none; the shaded sand cell reads a little exposure and the shaded paved cell none",
+   "control": {
+    "case": "the same reads with sandGlareEnabled off",
+    "expect": "no colonist gains glare and the shaded sand cell reads no exposure",
+    "rules_out": "a dazzle from heat or mood that is not the sand's glare"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_same_numbers_every_biome",
+   "kind": "acceptance",
+   "requirement": [
+    "one_rule_every_map"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py::same_numbers_row",
+   "start": [
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "one tile; the map regenerated with each biome in turn (asserted by a biome read)"
+   ],
+   "action": "on each biome, stage the same wall and read E, the open exposure, the lee length and SunOffsetFor",
+   "expect": "every biome reads the same E, the same exposure, the same lee and the same offset",
+   "control": {
+    "case": "the roof, tent and parasol reads against the open read on each biome",
+    "expect": "each cover differs from the open read in the same way on every biome",
+    "rules_out": "an instrument blind to a biome's difference"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_air_heat_not_cooled",
+   "kind": "acceptance",
+   "requirement": [
+    "one_rule_every_map"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py::air_heat_row",
+   "start": [
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "the Forge regenerated on one tile (asserted by a biome read)"
+   ],
+   "action": "read the outdoor temperature and a colonist's felt temperature in the open and in shade, with the Forge's air heat on and then off",
+   "expect": "with air heat on the air is hotter; shade lowers the sun's part only, so the colonist in shade still feels the hot air",
+   "control": {
+    "case": "air heat off",
+    "expect": "the exposure and the sun offset read unchanged, and only the air changes",
+    "rules_out": "shade that cools the air, or an air heat that rides the sun"
+   },
+   "restore": "restore the Forge's air heat and remove the weather lock; the harness reloads the starting save",
+   "hold": "immediate"
+  },
+  {
+   "id": "sc_settings_each_off",
+   "kind": "acceptance",
+   "requirement": [
+    "switches_off_cleanly"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_settings_each_off",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "the staging map of sc_whole_mountain_camp at its starting save",
+    "every Direct Sun row at its default (asserted by a settings read)"
+   ],
+   "action": "switch each row off in turn and read the part that the row's own bar names, then the parts it does not own; then switch every row off and advance a game day; read Player.log for errors of this mod",
+   "expect": "each row removes only its own part; every row off plays a day with no sun heat, no shade and no error of this mod; the decoy and the smoke-haze rows read off as shipped and the decoy tarp is not in the build menu",
+   "control": {
+    "case": "each row's part read before the row is switched",
+    "expect": "the part reads present before and gone after, and the parts the row does not own read unchanged",
+    "rules_out": "a row that is saved but changes nothing, or one that takes another row's part with it"
+   },
+   "restore": "write the defaults back and read them; the harness reloads the starting save",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_whole_mountain_camp",
+   "kind": "acceptance",
+   "requirement": [
+    "whole_camp_under_the_mountain"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_whole_mountain_camp",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "a quicktest map on a mountainous tile with a massif under natural mountain roof (asserted by a roof-grid read), E low; the same on a mid-E tile and on a cold tile",
+    "every Direct Sun row at its shipped value (asserted)",
+    "weather Clear at the start"
+   ],
+   "action": "found the camp: sow rice half in the band, build panels half in the band, raise a wall, plant a shade tree, spawn a wild herd near; play several game days with reads at intervals; save mid-way and reload; then play the run again in the second order of the main actions (panels and tree first, field and wall after)",
+   "expect": "colonists rest in the band and the tent; the rice in the band ripens later; the panels in the band make less; the herd dashes from the band to the crowns; the drawn band and the overlay agree with the grid; after the reload every shade cell's value and cause read as before; the second order ends with the same shade over the same cells; the log holds no error of this mod",
+   "control": {
+    "case": "the reload compared cell by cell against the reads before it, and the second order of the main actions",
+    "expect": "every cell's shade value and cause match; pawn positions may differ",
+    "rules_out": "a pass that holds only for one order of building, or a band that is cached and lost on reload"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_band_takes_heat_and_light",
+   "kind": "interaction",
+   "features": [
+    "mountain_long_shadow",
+    "shade_takes_light",
+    "mountain_band_drawn"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_band_takes_heat_and_light",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "weather held Clear (asserted by a weather read)",
+    "the mountain map of sc_mountain_bulk_and_height with a rice row and a panel half in the band (asserted by shadegrid_read)"
+   ],
+   "action": "read the drawn band, a colonist's offset and the rice and panel halves in and out of the band",
+   "expect": "the drawn band covers the half that reads the loss of light, and a colonist on that half reads no offset: what the player sees is what the colony loses",
+   "control": {
+    "case": "'Mountains cast long shadows' off",
+    "expect": "no band is drawn, and the halves read alike",
+    "rules_out": "a band whose drawing, felt heat and light loss come from three different rules"
+   },
+   "restore": "the harness reloads the starting save; the quicktest map is disposable",
+   "hold": "immediate",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL"
+  },
+  {
+   "id": "sc_greatbole_review",
+   "kind": "exploration",
+   "staged_by": "hand",
+   "question": "How does the greatbole's drawn crown shadow read beside the flat tint of other trees? His trial (ITEM:RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE) waits for his keep, change or drop; the save CROWN_SHADOW_GREATBOLE_REVIEW (32 greatboles at a 15-degree sun) is staged on ArchSmall for his look. It accepts no bar; the mountain band uses the same drawing (rule R_drawn_band_one_layer).",
+   "hold": "owner_review"
+  },
+  {
+   "id": "sc_low_sun_flood",
+   "kind": "exploration",
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_low_sun_flood",
+   "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
+   "question": "On a mountainous map near the terminator, what share of the open ground lies in a mountain's band? It informs his planning case (d_mountain_reach_geometry) and the diffuse-share tuning; it decides no bar."
+  }
+ ],
+ "showcases": [
+  {
+   "id": "mountain_over_the_camp",
+   "scenes": [
+    "sc_whole_mountain_camp",
+    "sc_mountain_bulk_and_height",
+    "sc_mountain_band_drawn",
+    "sc_crops_in_shade",
+    "sc_panels_in_shade",
+    "sc_band_takes_heat_and_light"
+   ],
+   "exercises": [
+    "inv_mountain_shade",
+    "inv_shade_takes_light",
+    "inv_direct_sun_heat",
+    "inv_fixed_sun",
+    "inv_shade_readable",
+    "inv_wall_lee",
+    "inv_tree_crowns",
+    "inv_shade_hop"
+   ],
+   "source": [
+    "CONDUCTOR:1795885910202288514"
+   ],
+   "decision": "d_flagship_mountain_over_the_camp",
+   "what_he_sees": "A camp beside a massif under a low sun: the band drawn on the ground, colonists resting in it, a wall's and an outcrop's short lee beside it, rice and panels half in the band giving less than their halves in the sun, and a herd dashing from the band to tree shade."
+  },
+  {
+   "id": "cover_and_casters_high_sun",
+   "scenes": [
+    "sc_cover_at_two_heights",
+    "sc_lee_of_solids",
+    "sc_creature_lee_moves",
+    "sc_colonist_shade_path",
+    "sc_sand_glare"
+   ],
+   "exercises": [
+    "inv_cover",
+    "inv_standing_lee_casters",
+    "inv_moving_shade",
+    "inv_sun_pathing",
+    "inv_sand_glare",
+    "inv_direct_sun_heat"
+   ],
+   "what_he_sees": "Under a high sun on sand: colonists under a roof, in a tent and with a parasol; masts and an awning throwing lees like the walls; a harrok's shade sliding with it; a colonist walking a row of shade instead of the straight way; a colonist dazzled on the sand beside one in goggles."
+  }
+ ],
+ "coverage_rest": [
+  {
+   "capability": "inv_air_heat",
+   "by": [
+    "sc_air_heat_not_cooled",
+    "one_rule_every_map"
+   ],
+   "why": "air heat is the biome's vanilla temperature condition; one read with it on and off on the Forge decides that shade never cools it, and selftest_direct_sun.py's hot-air-is-a-vanilla-condition covers the defs"
+  },
+  {
+   "capability": "inv_settings",
+   "by": [
+    "switches_off_cleanly",
+    "sc_settings_each_off"
+   ],
+   "why": "settings are not a face; one pass of each row off on the camp's starting save decides them"
+  },
+  {
+   "capability": "inv_legacy_strip",
+   "by": [
+    "one_rule_every_map"
+   ],
+   "why": "an offline read of the strip patch (selftest_direct_sun.py removed-fields-are-stripped-at-load) decides that old defs and saves load without the removed fields"
+  },
+  {
+   "capability": "inv_sky_light",
+   "by": [
+    "sun_stands_still",
+    "sc_sun_stands_still"
+   ],
+   "why": "the sky's light is the fixed sun drawn; selftest_planet_fixed_sun.py and one still-sun read decide it"
+  },
+  {
+   "capability": "inv_drawn_crown_shadow",
+   "by": [
+    "sc_greatbole_review",
+    "mountain_band_drawn"
+   ],
+   "why": "his own trial, open: its look is his, and the drawing layer it shares with the band is read by the band's scene"
+  },
+  {
+   "capability": "inv_mirage",
+   "by": [
+    "switches_off_cleanly"
+   ],
+   "why": "Stillsand's content (held), started only by a biome that names it; Direct Sun owes only that its row switches it off and that it changes no shade; its offline cases stay in selftest_sun_heat.py"
+  },
+  {
+   "capability": "inv_shade_haze",
+   "by": [
+    "sc_settings_each_off",
+    "one_rule_every_map"
+   ],
+   "why": "recommended for retiring and switched off as shipped; the settings pass reads it off, and check C_no_condition_lengthens reads that no condition lengthens a shadow at defaults"
+  },
+  {
+   "capability": "inv_decoy_tarp",
+   "by": [
+    "sc_settings_each_off"
+   ],
+   "why": "next version, switched off: the settings pass reads its row off and the tarp absent from the build menu"
+  },
+  {
+   "capability": "inv_shade_lessons",
+   "by": [
+    "cover_takes_sun"
+   ],
+   "why": "the lessons are the colony's route to the parasol and the tent; selftest_shade_lessons.py decides the research graph offline, and the cover bar uses what they unlock"
+  }
+ ]
+}

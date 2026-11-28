@@ -197,6 +197,19 @@
    ],
    "text": "Design detail of d_shade_takes_light, the design's to refine at stage 3: (1) shade lowers only the sun's share that sun-fed things read (plant growth, solar panel output, sun-powered work tables); it does not lower the glow grid that pawns see and work by, so a parasol's shade never counts as darkness (GUIDING_PRINCIPLES entry 2: a visible effect with no meaning is removed); (2) shade leaves the sky's diffuse light, so a crop in shade grows slower and never stops from shade alone, each plant's own light needs decide how much, and a lamp's glow still feeds it in full; (3) every plant reads it, wild plants and trees included, and a tree never shades itself; (4) a solar panel's output follows the share of its cells in sun; (5) the plant's and the panel's inspect lines name the shade and its cause, so the loss is readable; (6) Mod Settings: a plain on/off 'Shade takes light from plants and solar panels', default on, and the diffuse share as tuning; (7) in-world brake (entry 3): the player builds out of the band, fells trees, mines, or adds lamps; load on every map (entry 5): one shade-grid read per plant per long tick and per panel output, and one new readout line, no second sun model.",
    "why": "Each follows from his answer plus standing rules with no evidence against: his card says 'grow slower', not stop; one geometry admits no crop-versus-wild exception; darkness in a lee would be a visible effect with no meaning."
+  },
+  {
+   "id": "d_flagship_mountain_over_the_camp",
+   "date": "2026-11-28",
+   "kind": "call",
+   "speaker": "conductor",
+   "delegated": "evidence-for-ask",
+   "flagship": "mountain_over_the_camp",
+   "run": "rm-role-designer-1795885290",
+   "source": [
+    "CONDUCTOR:1795885910202288514"
+   ],
+   "what": "The flagship, showcase 1 of the mod, is mountain_over_the_camp: a colony site beside a mountain under a low fixed sun; the mountain's band is drawn on the ground; colonists feel the sun in the open and are spared in the band; a wall's and an unroofed outcrop's short lee lie beside it; a field and solar panels half in the band give less than their halves in the sun; animals dash from the band to tree shade. A delegated pick under the Evidence-for-Ask rule, recorded on the ledger for his digest; not his words. Why nothing argues against it: the mountain's long shadow is the new part he asked for by name, and his two later cards made where it falls a planning concern and made shade take the light. He can change the pick; a word from him reopens stage 2."
   }
  ],
  "asks": [
@@ -467,7 +480,8 @@
     "OWNER:1792410159136516913",
     "OWNER:1795293953410606974"
    ],
-   "proof_note": "no offline or live row found that reads a mast's or skeleton's lee; Stillsand is held by the owner"
+   "proof_note": "no offline or live row found that reads a mast's or skeleton's lee; Stillsand is held by the owner",
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): kept, signature: standing masts, awnings and skeletons are solid casters by the one geometry; settled as casters, not shade gear (rule R_casters_not_gear, contradiction c_lee_mode_vs_parasols_only)."
   },
   {
    "id": "inv_tree_crowns",
@@ -588,7 +602,8 @@
    "source": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_MovingShadeLayer.cs"
    ],
-   "proof_note": "no case in src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs names MovingShade; no live row found"
+   "proof_note": "no case in src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs names MovingShade; no live row found",
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): kept, signature: the root says everything solid casts shade by one geometry; a large creature is solid, and its lee moving with it is the same geometry (bar solid_things_cast_lee)."
   },
   {
    "id": "inv_shade_hop",
@@ -646,20 +661,23 @@
    "proof_evidence": [
     "src/RimMandrake/Utils/selftest_sun_heat.py"
    ],
-   "proof_note": "C# SelfTest cases name Mirage, MirageActive, MirageEdge (offline only)"
+   "proof_note": "C# SelfTest cases name Mirage, MirageActive, MirageEdge (offline only)",
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): not Direct Sun's: the mirage starts only on a biome whose RM_SunHeatExtension names a mirage condition (RM_CreatureBehaviorsMod.cs, row 45), which is Stillsand's content riding the sun height. Stillsand is held, so no switch-off ticket is written on it; its move to conditions (GUIDING_PRINCIPLES entry 1) is Stillsand's next version. No Direct Sun bar reads it; bar switches_off_cleanly reads its switch."
   },
   {
    "id": "inv_shade_haze",
-   "what": "Shade haze: a visual haze at the shade's edge.",
+   "what": "Shade haze: while the Long Shade's smoke condition runs on a map, every cast shadow is made longer by a factor (RM_ShadeHaze.ShadowLengthFactor) and the camera heat sound is muffled; gated by smokeHazeEffectsEnabled. Corrected at stage 3: the stage 0 line called it a visual haze at the shade's edge.",
    "impl": "present",
    "impl_evidence": [
-    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs"
+    "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs",
+    "src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs"
    ],
    "proof": "missing",
    "scope": "not_opened",
    "source": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeHaze.cs"
-   ]
+   ],
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): extra; recommend retiring: it fights the standing ruling that shade is a pure function of geometry (RM_MapComponent_ShadeGrid.cs multiplies every shadow length by RM_ShadeHaze.ShadowLengthFactor while the Long Shade smoke condition runs). Until his or the Conductor's act, a switch-off ticket sets smokeHazeEffectsEnabled off by default (RIMMANDRAKE_SWITCH_OFF_SMOKE_HAZE_SHADOWS_STAY_GEOMETRY)."
   },
   {
    "id": "inv_sun_pathing",
@@ -673,7 +691,8 @@
    "scope": "not_opened",
    "source": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs"
-   ]
+   ],
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): kept, signature: the root says colonists live by the shade; without the shade path an undrafted colonist crosses a hot map in the sun beside shade it could have used (bar colonists_keep_to_shade)."
   },
   {
    "id": "inv_decoy_tarp",
@@ -688,7 +707,8 @@
    "source": [
     "ITEM:DECOY_SHADE_TARP_1"
    ],
-   "proof_note": "item validated before the Direct Sun unification; not re-read here"
+   "proof_note": "item validated before the Direct Sun unification; not re-read here",
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): extra; next version, switched off: a lure that reads as shade to shade-seekers and cools no one is a clever touch, not the sun felt or the shade cast; switch-off ticket RIMMANDRAKE_SWITCH_OFF_DECOY_TARP_UNTIL_NEXT_VERSION."
   },
   {
    "id": "inv_shade_lessons",
@@ -707,7 +727,8 @@
    "proof_evidence": [
     "src/RimMandrake/Utils/selftest_shade_lessons.py"
    ],
-   "proof_note": "measured 2026-11-27 by rm-role-designer-1795846532 at a5b2593271: PASS (0 fail), offline"
+   "proof_note": "measured 2026-11-27 by rm-role-designer-1795846532 at a5b2593271: PASS (0 fail), offline",
+   "scope_note": "stage 3 fate (rm-role-designer-1795885290): kept, needed_by inv_cover: as built, the lessons are the colony's only route to the parasol and the shade tent; a switch-off would leave no cover gear and defeat bar cover_takes_sun. A plain research route for the two, with the herd-watching study and the further shade ideas as a later option, is on the next-version list (sheet, later)."
   },
   {
    "id": "inv_sky_light",
@@ -864,13 +885,16 @@
   },
   {
    "id": "c_lee_mode_vs_parasols_only",
-   "status": "open",
+   "status": "resolved",
    "core": false,
    "source": [
     "OWNER:1792410159136516913",
     "src/RimMandrake/CreatureBehaviors/Source/RM_ShadeGear.cs"
    ],
-   "text": "His 2026-10-19 words keep only parasols and tents as shade gear; the masts and skeletons cast through a third shade-gear comp mode (lee). In play they are standing buildings that cast a lee like a wall, which his geometry rule covers. Settle at stage 3 by writing them as casters, not gear; no question for him."
+   "text": "His 2026-10-19 words keep only parasols and tents as shade gear; the masts and skeletons cast through a third shade-gear comp mode (lee). In play they are standing buildings that cast a lee like a wall, which his geometry rule covers. Settle at stage 3 by writing them as casters, not gear; no question for him.",
+   "resolved": true,
+   "resolved_by": "rm-role-designer-1795885290",
+   "resolution": "Written as casters, not gear: rule R_casters_not_gear in tree.json; the masts, the lure awning and the skeletons are in bar solid_things_cast_lee. Shade gear stays the parasol and the shade tent."
   },
   {
    "id": "c_pipeline_spans_members",
@@ -879,7 +903,8 @@
    "source": [
     "design/concepts/DirectSun/admission_proposal.md"
    ],
-   "text": "UNMEASURED: whether a pipeline record and test table can span a mod whose code is in Creature Behaviors, whose defs are in Environmental Hazards and three biome mods. A readiness question for the build stages, not a design fork."
+   "text": "UNMEASURED: whether a pipeline record and test table can span a mod whose code is in Creature Behaviors, whose defs are in Environmental Hazards and three biome mods. A readiness question for the build stages, not a design fork.",
+   "routed": "plan.md, risks: a readiness question for the build stages; the test table and the small list must span Creature Behaviors and Environmental Hazards."
   }
  ],
  "script_audit": [
@@ -1007,5 +1032,16 @@
    "a_shade_takes"
   ],
   "note": "His answer makes the root's 'take the sun from ... a field' true; no ask stays sent; c_lee_mode_vs_parasols_only and c_pipeline_spans_members are not core and settle at stage 3 and the build stages."
+ },
+ "turn_stage3": {
+  "run": "rm-role-designer-1795885290",
+  "wrote": [
+   "root.md",
+   "sheet.md",
+   "tree.json",
+   "plan.md",
+   "scenes.json",
+   "floor.json"
+  ]
  }
 }
