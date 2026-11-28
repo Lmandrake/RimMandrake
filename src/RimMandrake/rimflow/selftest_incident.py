@@ -824,9 +824,9 @@ def test_revisits_batched():
     r = Rig("revbatch")
     dst = {"roles": {}}
     D.incident_execute(dict(res), r.sch, dst, "/nonexistent", now, lambda *x: None, lambda *x: None)
-    req = dst["roles"]["Operations"]["run_now"]
+    req = (dst["roles"].get("Operations") or {}).get("run_now") or {}   # no ask is a FAIL below, not a crash
     check("batch: they are ONE Operations run naming both, one counted against the hour",
-          req["ids"] == ["a-1", "b-1"] and len(dst["incident"]["runs"]) == 1 and "a-1" in req["why"] and "b-1" in req["why"], req)
+          req.get("ids") == ["a-1", "b-1"] and len(dst.get("incident", {}).get("runs", [])) == 1 and "a-1" in str(req.get("why")) and "b-1" in str(req.get("why")), req)
     incs = IN.fold(rows + res["rows"])[0]
     check("batch: they stay in step, both next due together",
           IN.next_due(table, incs["a-1"]) == IN.next_due(table, incs["b-1"]) == now + rev * M, incs)
@@ -1299,7 +1299,7 @@ def test_batch_text_and_quiet_pulls_nothing():
     def why(rings):
         dst = {"roles": {}}
         D.incident_execute(dict(res, rings=rings, rows=[]), r.sch, dst, "/nonexistent", now, lambda *x: None, lambda *x: None)
-        return dst["roles"]["Operations"]["run_now"]["why"]
+        return str(((dst["roles"].get("Operations") or {}).get("run_now") or {}).get("why"))
     check("batch text: all revisits say so and name the ack", "revisits due together" in why(res["rings"]) and "rimflow ack" in why(res["rings"]), res["rings"])
     check("batch text: a revisit among other rings keeps the plain text",
           "all reach him next" in why([res["rings"][0], dict(res["rings"][1], revisit=False)]), res["rings"])
