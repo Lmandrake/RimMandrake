@@ -538,8 +538,8 @@ and read the newest lines of `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md` wh
 **Tell him in time when the system account needs his full reset** (owner, 2026-11-27: the full reset of system is
 available, and he uses it when needed). At each wake, run `./acct status` (on Archmagi; one pure read, no poll). When the
 live account is system, no account can take over, and system has 15% left or less, your next reply to him says that his
-full reset of system is owed before system's stop line. The stop line is the percent left at which `./acct status`
-(block `END OF system`) says that no new run starts and each live run is told to save and end. Give the percent left,
+full reset of system is owed before system's stop line. The stop line is a percent left. `./acct status` gives it in
+block `END OF system`: there no new run starts, and each live run is told to save and end. Give the percent left,
 the stop line and the estimated time of the stop. A headless run writes the same line in the Conductor log, headed
 `NEEDS CONDUCTOR`. Item
 `RIMMANDRAKE_TELL_HIM_AT_FIFTEEN_LEFT_HE_HOLDS_RESET`; its check is
