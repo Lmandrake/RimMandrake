@@ -164,7 +164,8 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   Archmagi takes the run otherwise, and the row says why the host did not (`on Archmagi: ...`). A host that cannot be
   read takes no run. Archmagi's clone pool does not stop a run placed on a host. Measured 2026-11-25 10:53 PM PST:
   SteveDesktop at load 0.04 with no run while every lane run started on Archmagi.
-- **a-ready-row-says-which-host-would-take-it.** Each row that reaches the host gate carries `host_no`: for each host of
+- **a-ready-row-says-which-host-would-take-it.** Each row that reaches the bundle hold or the host gate carries
+  `host_no`: for each host of
   `hosts`, None when the host would take the ticket once it has room, or the words of why it never takes it (the
   ticket's `needs`, a home that runs on Archmagi only, or the host's work switch, `switch_refuses`). Room is not in
   `host_no`. The page counts from it how many ready tickets SteveDesktop can take; a row without the field reads could

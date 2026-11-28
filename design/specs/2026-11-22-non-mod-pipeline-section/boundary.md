@@ -173,8 +173,8 @@ not started, in groups, and the only count it shows as work to start is the grou
   reads "could not look" with its cause.
 - **open-tickets-in-groups-by-why-not-started.** `work_groups` places each open non-mod ticket in exactly one group,
   by one rule: the lane tick's decision on it when the tick lists it, else its stage (`stage_of`). The groups, in this
-  order: ready to start now (a decision of `READY`: nothing holds it but room, a bundle to join or an account); being
-  worked now; closing by its check; held by the owner's game work pause (with the pause's reason and the date of his
+  order: ready to start now (a decision of `READY`: nothing holds it but room, a bundle to join or an account);
+  taken by a run, a bundle or a holder; closing by its check; held by the owner's game work pause (with the pause's reason and the date of his
   order); switched off or held otherwise; routed to the owner; routed to the Conductor; waiting for its mod's Maturation
   Pipeline run; waiting for a date, a run or another ticket; no outcome check yet (Shape); stuck, needs a hand; could not
   look. Each group has its count, its reason in plain words and one example; the counts sum to the open total. The

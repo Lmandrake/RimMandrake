@@ -2242,6 +2242,12 @@ def t_a_ready_row_says_which_host_would_take_it():
         "a ticket that needs Archmagi: host_no says so (%s)" % r["A"].get("host_no"))
     r, l, _ = run({"A": it(blocked=True, blocked_reason="x")}, cfg=hcfg, hosts=full)
     chk(lambda: "host_no" not in r["A"], "a row decided before the host gate carries no host_no")
+    # a ready row that a home's bundle hold keeps is ready too: it says which host would take it (seen live 2026-11-28
+    # 11:21 AM PST: three bundle_hold rows read UNMEASURED on SteveDesktop's line)
+    facts = {"items": {"A": it()}, "runs": {}, "other_live": 0, "hosts": full, "systems": {"A": "pipeline:read-x"}}
+    rows, _l = LD()._decide(dict(hcfg), {"items": {}}, facts, NOW, (True, ""), {"pipeline:read-x": "holds for a larger bundle"})
+    chk(lambda: rows[0]["decision"] == "bundle_hold" and rows[0].get("host_no") == {"SteveDesktop": None},
+        "a bundle_hold row says which host would take it (%s, %s)" % (rows[0]["decision"], rows[0].get("host_no")))
 
 
 def main():

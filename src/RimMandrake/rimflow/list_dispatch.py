@@ -847,6 +847,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     "; the clear of %s was spent by run %s" % (pac(spent_by), done[-1].get("unit"))
                     if spent_by and done else ""))
                 continue
+        only = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))   # its tools are on Archmagi only
+        if game:
+            only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
+        gated = dict(it, needs="archmagi (%s)" % only) if only else it
+        if cfg.get("hosts"):
+            row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         hs = (facts.get("systems") or {}).get(iid)
         if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
@@ -855,12 +861,6 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if ocnl:
             row["load_could_not_look"] = ocnl
         # a host with room first (boundary a-ready-ticket-goes-to-a-host-with-room-first); Archmagi takes the rest
-        only = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))   # its tools are on Archmagi only
-        if game:
-            only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
-        gated = dict(it, needs="archmagi (%s)" % only) if only else it
-        if cfg.get("hosts"):
-            row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         host, hwhy = host_first(cfg, facts.get("hosts"), placed, gated)
         if host:
             free, full = True, None

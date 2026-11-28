@@ -76,7 +76,7 @@ READY = ("launch", "would_launch", "judge", "shape", "slots_full", "machine_load
 WORK_GROUPS = (
     ("ready", "ready to start now",
      "nothing holds it but room: a free run slot on Archmagi or SteveDesktop, a bundle to join, or an account"),
-    ("running", "being worked now", "a run, a bundle or a holder is on it"),
+    ("running", "taken by a run, a bundle or a holder", "someone is on it, so it starts no new run"),
     ("closing", "closing by its check", "its outcome check holds; the tick closes it"),
     ("game_pause", "held by the owner's game work pause", "the game work pause holds it"),
     ("off", "switched off or held", "the code review pause, a hold on its mod, or a switch in the control store"),
