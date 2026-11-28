@@ -452,7 +452,7 @@ def p9_cycles():
           sum(1 for i in box["1"]["ivs"] if i.get("derived")) == 1, "%r" % box.get("1"))
     m["boxes"] = box
     lines = [t for _, t in M.box_lines(m, "1", box["1"])]
-    check("9 the box says CYCLED with the count", any("CYCLED: this stage has run 2 times" in x for x in lines), "%r" % lines)
+    check("9 the box says CYCLED with the count", any("CYCLED: 2 helper launches" in x for x in lines), "%r" % lines)
     # a-killed-run-is-no-cycle-on-the-page: a run that died of a cause outside the work is in the box and no cycle
     dead = [dict(recs[0], unit="u-k%d" % k, result="killed: signal (exited 143)", status="finished") for k in range(3)]
     rk = M.runs_for_mods(["FooMod"], dead + [dict(recs[1])], [], {"FooMod": j}, now,
@@ -462,7 +462,7 @@ def p9_cycles():
     mk["boxes"] = M.stage_boxes(mk, rk, [], "1")
     said = M.conductor_needs([mk], {}, now)["conductor"]
     check("9 a-killed-run-is-no-cycle-on-the-page: three killed runs and one real one raise no line",
-          mk["boxes"]["1"]["cycled"] == 4 and not any("has run" in x for x in said), "%r" % said)
+          mk["boxes"]["1"]["cycled"] == 4 and not any("helper launch" in x for x in said), "%r" % said)
     check("9 the live run is in Stage 3's box", box["3"]["cycled"] == 1 and box["3"]["runs"][0]["live"])
     check("9 item names: GSS initials, KNOCKBACK word, a tie names none",
           M.item_mod("RIMMANDRAKE_PROVE_GSS_SWITCHBOARD", ["GimmeSomeSlack", "FlowWorks"]) == "GimmeSomeSlack"
@@ -520,7 +520,7 @@ def p10_reactions():
     for x in r3:
         x["stages"] = ["3"]
     m["boxes"] = M.stage_boxes(m, r3, [], "3")
-    check("10 a current stage run 3+ times is listed", any("has run 4 times" in x for x in M.reactions([m], now)["conductor"]))
+    check("10 a current stage run 3+ times is listed", any("4 helper launches" in x for x in M.reactions([m], now)["conductor"]))
 
 
 def p11_unmeasured(d_nolive_page):

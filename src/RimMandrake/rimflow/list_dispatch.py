@@ -591,6 +591,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if isinstance(mw, dict) and mw.get("unreadable"):
             put("blind", "could not look whether it is mod work: %s; nothing launches it" % mw["unreadable"])
             continue
+        if isinstance(mw, dict) and mw.get("mod") and it.get("walk_wait"):
+            # the visit goes first (visit_first.py): an off-path ticket of a mod with an owed visit waits for the walk
+            put("walk_wait", it["walk_wait"])
+            if run.get("live") or run.get("bundle"):
+                row["live_run"] = True
+            continue
         if isinstance(mw, dict) and mw.get("mod"):
             put("mod_work", "waits for the Maturation Pipeline run of %s (%s); the Workshop Pipeline does not work it"
                 % (mw["mod"], mw.get("why") or "it is that mod's work"))
@@ -1895,6 +1901,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     adopt_ok = os.path.isdir(LM.ITEMS)
     cfg = _shipped()
     items = {}
+    vfw = None      # visit_first.Waits, made at the first mod ticket (the visit goes first)
     for iid, x in open_.items():
         acc = None
         sf = LS.facts(x)
@@ -1931,6 +1938,17 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
              # a Shape split is a naming: the run that wrote it read the old item against now (old-work filter)
              "second_look": bool(sf["named"] or sf["shape_at"] or (sf["filed"] and cfg.get("shape_from")
                                                  and sf["filed"] >= LS._epoch(cfg["shape_from"])))}
+        if isinstance(mw, dict) and mw.get("mod") and not mw.get("unreadable"):
+            try:
+                if vfw is None:
+                    import visit_first as VF
+                    vfw = VF.Waits(w.items)
+                ww = vfw.of(mw["mod"], iid)
+            except Exception as e:  # noqa: BLE001 - could not look: it waits as a mod ticket does, and says so
+                ww = "could not look whether it is on the path of %s's owed visit (%s: %s), so it waits and holds no " \
+                     "visit" % (mw["mod"], type(e).__name__, e)
+            if ww:
+                d["walk_wait"] = ww
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
         if x.wait_until:
@@ -2660,7 +2678,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
 
 def _mod_fields(it, row):
     """A mod_work row names its mod and the ticket's own dated wait (conductor_stops: a resting mod's tickets)."""
-    if row.get("decision") != "mod_work" or not isinstance(it, dict):
+    if row.get("decision") not in ("mod_work", "walk_wait") or not isinstance(it, dict):
         return {}
     mw = it.get("mod_work") if isinstance(it.get("mod_work"), dict) else {}
     return {"mod": mw.get("mod"), "wait_until": it.get("wait_until")}

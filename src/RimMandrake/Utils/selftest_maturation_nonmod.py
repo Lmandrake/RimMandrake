@@ -453,14 +453,14 @@ def t_page_four_answers_differ():
 
 def t_needs_short_and_his_first():
     need()
-    co = ["FlowWorks: Stage 6 has run 25 times", "Pyrelands: Stage 6 has run 45 times",
+    co = ["FlowWorks: Stage 3: 25 helper launches (25 fixers)", "Pyrelands: Stage 3: 45 helper launches (45 fixers)",
           "Dispatch step, 2026-11-23 1:00 PM PST: FlowWorks Stage 6 (In-game) DIVERGING, open rising: open 15 -> 13",
           "Dispatch step, 2026-11-23 1:00 PM PST: FlowWorks: the ceiling, ≈19.8M weighted tokens spent at In-game "
           "acceptance (Stage 6) plus the next run's cap; release it: python3 x.py",
           "run rm-x ended success; item X_Y is still doing: close it", "Pyrelands: a run has been live 2.4 h (Stage 3, since 10)"]
     short = M.conductor_short(co, [{"name": "FlowWorks", "label": "FlowWorks"}])
     assert len(short) == 5, short
-    assert "Repeating a stage: FlowWorks Stage 6 (25 times), Pyrelands Stage 6 (45 times)" in short, short
+    assert "Repeating a stage: FlowWorks Stage 3 (25 helper launches), Pyrelands Stage 3 (45 helper launches)" in short, short
     assert "Not converging, decide what changes: FlowWorks Stage 6" in short, short
     assert not any("python3" in x or "weighted" in x or "rm-x" in x for x in short), short
     view = {"his": [{"item": "X_LOOK", "q": "Look at the drawbridges in game (save A): do they work? 10 minutes"}],

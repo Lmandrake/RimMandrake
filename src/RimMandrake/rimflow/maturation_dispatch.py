@@ -375,7 +375,8 @@ def gather(root, cfg, live=True):
         # the tick relates each mod once: its parsed C# must not stay beside the next mod's whole-ledger fold
         # (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG); the forecast gathers once, then shares its reads
         M.BM.RR.forget()
-    return out
+    # the visit goes first (visit_first.py, line 5): what else changes a mod at in_game, and what is read-only
+    return add_visit_writers(root, out) if live else out
 
 
 def _takes(fn, name):
@@ -839,6 +840,89 @@ def lane_on_mod_files(unit, mod, record=None, run=None):
             ln = ln[3:] if a[0] == "status" else ln
             paths += [x for x in ln.split(" -> ") if x.strip()]
     return PR.value(bool(_mod_paths(paths, mod)))
+
+
+def _read_only(rec):
+    return str(((rec or {}).get("env") or {}).get("RM_READ_ONLY") or "").strip() not in ("", "0")
+
+
+def visit_writers(mod, placed, records, home_of, fast_adds, probe=None):
+    """The visit-launch reading of a mod at in-game acceptance (visit_first.py, line 5). -> {"writers": [unit],
+    "why": {unit: words}, "read_only": [unit], "unread": {unit: cause}}. A live run that the page placed on no mod is a
+    writer of `mod` when its item is a fast add of the mod, its item's home is the mod (home_of), or its clone touches
+    the mod's files (probe: lane_on_mod_files); a run declared read-only at launch (RM_READ_ONLY) is no writer, and one
+    the page placed on the mod is listed in read_only. A probe that could not look is unread: named, never a writer (an
+    unrelated run with no clone must not hold a visit for good)."""
+    import maturation_nonmod as MNM
+    probe = probe or lane_on_mod_files
+    out = {"writers": [], "why": {}, "read_only": [], "unread": {}}
+    placed = set(placed or ())
+    for rec in records or []:
+        unit = rec.get("unit")
+        if not unit or (rec.get("live_state") or rec.get("status")) not in ("launching", "running"):
+            continue
+        if _read_only(rec):
+            if unit in placed:
+                out["read_only"].append(unit)
+            continue
+        if unit in placed or MNM.lane_launched(rec):
+            continue        # placed already, or the lane's: gather reads those on the mod's files
+        said = str((rec.get("env") or {}).get("RM_CONTROL_MOD") or "").strip()
+        if said and said.lower() != "none":
+            continue        # its launch placed it on its own mod
+        item = str(rec.get("item") or "")
+        if item in fast_adds:
+            why = "%s is a fast add of %s" % (item, mod)
+        elif home_of(item) == mod:
+            why = "the home of %s is mod:%s" % (item, mod)
+        else:
+            r = probe(unit, mod)
+            if r is None:
+                continue
+            if not r.ok:
+                out["unread"][unit] = getattr(r, "why", None) or "could not look"
+                continue
+            if not r.value:
+                continue
+            why = "its clone changes %s's files" % mod
+        out["writers"].append(unit)
+        out["why"][unit] = why
+    return out
+
+
+def add_visit_writers(root, out, records=None, ledger=None):
+    """gather's step for the advancing mods at in_game: f["visit_writers"], f["visit_writer_why"],
+    f["read_only_units"], f["visit_unread"]. A reading that could not be made is said on the mod (visit_unread_all)
+    and adds no writer: the visit then waits only for what the page placed, as before."""
+    ing = [m for m, f in out.items() if isinstance(f, dict) and f.get("stage") == "in_game"
+           and isinstance(f.get("live_units"), list)]
+    if not ing:
+        return out
+    import visit_first as VF
+    try:
+        recs = DH.all_records() if records is None else records
+        cache = {}
+
+        def home_of(item, _c=cache):
+            if "items" not in _c:
+                import mod_work as MW
+                _c["items"] = (ledger or VF.ledger)()[0]
+                _c["mods"] = MW.mods()
+            if item not in _c:
+                import mod_work as MW
+                it = _c["items"].get(item)
+                _c[item] = (MW.reading(it, _c["mods"]) or {}).get("mod") if it is not None else None
+            return _c[item]
+        for mod in ing:
+            f = out[mod]
+            st = VF.mod_state(root, mod)
+            vw = visit_writers(mod, f["live_units"], recs, home_of, st["fast_adds"])
+            f.update(visit_writers=vw["writers"], visit_writer_why=vw["why"], read_only_units=vw["read_only"],
+                     visit_unread=vw["unread"])
+    except Exception as e:  # noqa: BLE001 - said, never a launch on a reading that raised
+        for mod in ing:
+            out[mod]["visit_unread_all"] = "%s: %s" % (type(e).__name__, e)
+    return out
 
 
 def occupancy(facts):
@@ -2468,9 +2552,17 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
         return False
+    # the visit waits for every run that changes the mod's files, and for no read-only run (visit_first.py, line 5)
+    ro = set(f.get("read_only_units") or ())
+    writers = [u for u in f.get("visit_writers") or [] if u not in live]
+    live = [u for u in live if u not in ro] + writers
     if live:
-        put("live", "%s is live on it (in-game visit %s)" % (", ".join(live), n))
+        wy = f.get("visit_writer_why") or {}
+        put("live", "%s is live on it (in-game visit %s)" % (", ".join(
+            "%s (%s)" % (u, wy[u]) if u in wy else u for u in live), n))
         return False
+    if ro:
+        row["read_only_beside"] = sorted(ro)
     gd = game_deploy_running(s)
     if gd:      # its game copy is half written: no exit is read from it, and nothing launches
         row["waits_on"] = "%s (zero-token deploy of its game copy)" % gd["unit"]

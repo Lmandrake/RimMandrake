@@ -2875,6 +2875,19 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
     return r.returncode if r.returncode else (0 if unit else 5)
 
 
+READ_ONLY_ENV = "RM_READ_ONLY"   # a run declared read-only at launch holds no in-game visit (visit_first.py, line 5)
+
+
+def env_of(args):
+    """-> the launch's RM_ variables: each --env, --agent's name, and RM_READ_ONLY=1 for --read-only."""
+    env = dict(kv.partition("=")[::2] for kv in args.env or [])
+    if getattr(args, "agent", None):
+        env[AGENT_ENV] = args.agent
+    if getattr(args, "read_only", False):
+        env[READ_ONLY_ENV] = "1"
+    return env
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -2894,6 +2907,9 @@ def main(argv=None):
     a.add_argument("--clone", help="an existing clone to run in (default: a pool clone <ITEM>.det)")
     a.add_argument("--env", action="append", default=[], metavar="RM_KEY=VALUE",
                    help="an RM_ variable the run's unit carries (a pilot holder's RM_MODLEDGER_WRITER, say)")
+    a.add_argument("--read-only", action="store_true",
+                   help="declare the run read-only (a census, a report): it changes no mod file, so it holds no "
+                        "in-game visit of the mod it reads (records RM_READ_ONLY=1; visit_first.py)")
     a.add_argument("--skip-launch-checks", metavar="WHY",
                    help="the Conductor's bypass of the item's ## launch-checks block; WHY is recorded on the run record")
     a.add_argument("--resume", metavar="SESSION", help="resume this claude session (a mod's holder; its transcript is "
@@ -2935,9 +2951,7 @@ def main(argv=None):
         if args.brief_file:
             with open(args.brief_file, encoding="utf-8") as fh:
                 brief = fh.read()
-        env = dict(kv.partition("=")[::2] for kv in args.env)
-        if args.agent:
-            env[AGENT_ENV] = args.agent
+        env = env_of(args)
         bad = [k for k in env if not re.match(r"^RM_[A-Z0-9_]+$", k)]
         if args.effort:
             try:

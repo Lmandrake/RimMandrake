@@ -658,6 +658,8 @@ def run_view(rec, now, spend=read_spend):
             "said_usd": said, "lane": rec.get("next_act_owner"),     # the lane that launched it (list_dispatch), or None
             "cap": rec.get("budget_usd") if isinstance(rec.get("budget_usd"), (int, float)) else UNM, "over_cap": over,
             "stages": [], "placed": "",
+            "bundle": bool((rec.get("env") or {}).get("RM_WORK_BUNDLE")),      # a work-bundle (ticket) session
+            "read_only": str((rec.get("env") or {}).get("RM_READ_ONLY") or "").strip() not in ("", "0"),
             # not the mod's own outcome (failure_class): killed, timed out or never started; no outcome reads as before
             "died": not live and (st == "dead" or bool(res) and not FC.of_run(dict(rec, status="finished")).counts)}
 
@@ -856,6 +858,73 @@ def journal_questions(text):
     return out
 
 
+JOBS = (("driver", "visit driver", "visit drivers"), ("steward", "steward", "stewards"), ("fixer", "fixer", "fixers"),
+        ("session", "ticket session", "ticket sessions"), ("died", "died", "died"))
+
+
+def launch_job(r, folder):
+    """-> the job of one helper launch (JOBS): died (its end was not the work's own), a ticket session (a work bundle's),
+    a visit driver, a steward (route, confirm, steward, advance), else a fixer. By the launch record and the item id."""
+    if r.get("died"):
+        return "died"
+    if r.get("bundle"):
+        return "session"
+    w = re.sub(r"[^A-Z0-9]", "", str(folder or "").upper())
+    item = str(r.get("item") or "")
+    if re.search(r"(?:^|_)DRIVE_%s_IN_GAME(?:_|$)" % w, item):
+        return "driver"
+    if re.search(r"(?:^|_)(?:ROUTE|CONFIRM|STEWARD|ADVANCE)_%s(?:_|$)" % w, item):
+        return "steward"
+    return "fixer"
+
+
+def launches_line(runs, folder):
+    """'52 helper launches (14 visit drivers, 11 stewards, 10 fixers, 12 ticket sessions, 5 died)': the unit named."""
+    n = {}
+    for r in runs:
+        j = launch_job(r, folder)
+        n[j] = n.get(j, 0) + 1
+    parts = ["%d %s" % (n[k], one if n[k] == 1 else many) for k, one, many in JOBS if n.get(k)]
+    return "%d helper launch%s (%s)" % (len(runs), "" if len(runs) == 1 else "es", ", ".join(parts) or "none")
+
+
+def visit_head(root, folder, runs, now):
+    """-> the in-game stage's headline facts {"n", "state": owed | running | ended, "since", "since_t"}, None when the
+    mod is not at in_game, or UNM when its record cannot be read. A visit is running while a live run's item is the
+    mod's visit driver; owed while visit N has no Exit section; ended when it has one."""
+    rec, _ = read_json(os.path.join(root, "design", "concepts", folder, "version", "stage_record.json"))
+    if not isinstance(rec, dict):
+        return UNM if os.path.exists(os.path.join(root, "design", "concepts", folder, "version",
+                                                  "stage_record.json")) else None
+    if rec.get("stage") != "in_game":
+        return None
+    ins = [m for m in rec.get("moves") or [] if isinstance(m, dict) and m.get("to") == "in_game"]
+    n = max(1, len(ins))
+    at = ins[-1].get("at") if ins else rec.get("since")
+    try:
+        t = dt.datetime.fromisoformat(str(at).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        t = None
+    summ = os.path.join(root, "design", "concepts", folder, "version", "in_game", "visit_%d" % n, "SUMMARY.md")
+    try:
+        with open(summ, encoding="utf-8", errors="replace") as fh:
+            ended = any(re.match(r"^##\s+Exit\b", ln) for ln in fh)
+    except OSError:
+        ended = False
+    live = [r for r in runs if isinstance(runs, list) and r.get("live") and launch_job(r, folder) == "driver"] \
+        if isinstance(runs, list) else []
+    state = "ended" if ended else "running" if live else "owed"
+    return {"n": n, "state": state, "since_t": t, "since": pac_time(t, now) if t is not None else UNM,
+            "driver": live[0]["unit"] if live else None}
+
+
+def visit_words(vh):
+    """'in-game visit 14 owed since 4:48 PM PST' (running since, ended) for the headline."""
+    return "in-game visit %d %s" % (vh["n"], {"owed": "owed since %s" % vh["since"],
+                                             "running": "running (%s)" % vh.get("driver"),
+                                             "ended": "ended: its record has an Exit section"}[vh["state"]])
+
+
 def stage_boxes(m, runs, ivs, cur):
     """-> {col: {"runs": [...], "ivs": [...], "cycled": n, "held": iv|None, "unplaced_live": [...]}} for every column
     with something in it, plus the current one."""
@@ -962,10 +1031,22 @@ def conductor_needs(mods, rd, now, owed=(), closed=None, stale=()):
             if x["held"]:
                 held.setdefault((x["held"]["when"], x["held"]["what"]), []).append(sname)
             ran = [r for r in x["runs"] if not r.get("died") and r.get("unit") not in voided]
-            if len(ran) >= CYCLE_ALARM and order.get(c, -1) >= cur:
-                (co.append if runnable else (lambda t: rec(name, t)))("%s: %s has run %d times%s" % (
-                    L, sname, len(ran), " (%d more did not count: killed or void)" % (x["cycled"] - len(ran))
-                    if x["cycled"] > len(ran) else ""))
+            vh = m.get("visit_head") if c == "6" and m.get("column") == "6" else None
+            say = co.append if runnable else (lambda t: rec(name, t))
+            if isinstance(vh, dict):
+                # the in-game stage's headline is the visit, never a count of launches (visit_first.py, line 6)
+                say("%s: Stage 6, %s; %s" % (L, visit_words(vh), launches_line(x["runs"], name)))
+                live = [r for r in (m.get("runs") if isinstance(m.get("runs"), list) else [])
+                        if r.get("live") and not r.get("read_only")]
+                if vh["state"] == "owed" and not live:
+                    h = (now - vh["since_t"]) / 3600.0 if isinstance(vh.get("since_t"), (int, float)) else None
+                    say("%s: %s (%s) and nothing that changes %s is live: the visit goes first, so the Dispatch step "
+                        "starts it; a visit that does not start now is a pipeline defect" % (
+                            L, visit_words(vh), "%d h" % h if h is not None else "for an unknown time", L))
+            elif len(ran) >= CYCLE_ALARM and order.get(c, -1) >= cur:
+                say("%s: %s: %s%s" % (L, sname, launches_line(x["runs"], name),
+                                      "; %d did not count: killed or void" % (x["cycled"] - len(ran))
+                                      if x["cycled"] > len(ran) else ""))
         for (when, what), st in held.items():
             t = "%s: %s %s HELD (since %s): %s" % (L, ", ".join(st), "is" if len(st) == 1 else "are", when, clip(what, 160))
             co.append(t) if runnable else rec(name, t)
@@ -1186,6 +1267,7 @@ def _gather(root, live):
             m["ivs"] += g
             m["iv_bad"] += b
         m["boxes"] = stage_boxes(m, m["runs"], m["ivs"], m["column"])
+        m["visit_head"] = visit_head(root, m["name"], m["runs"], now)
         if isinstance(m["runs"], list):
             if lf["notes"] is None:
                 for r in m["runs"]:
@@ -1352,7 +1434,7 @@ def picture(d):
     x += 30 + 15 * 5.6
     p.append(t_(x, 56.5, "⚑ his questions   ⚠ files disagree", 10.5, ALERT, 600))
     p.append(arrow_mark(14, 64) + t_(32, 74.5, "the Conductor stepped in at this stage (count beside it)", 10.5, YELLOW, 700))
-    p.append(t_(390, 74.5, "×N  the stage ran N times (cycled when N > 1)", 10.5, TEXT, 700))
+    p.append(t_(390, 74.5, "×N  helper launches at the stage (cycled when N > 1)", 10.5, TEXT, 700))
     p.append(t_(700, 74.5, "●  a run is live on it now", 10.5, STATUS["helper"][0], 700))
     p.append(t_(880, 74.5, "HELD  a hold stands", 10.5, YELLOW, 700))
     # column heads with arrows
@@ -1647,8 +1729,8 @@ def box_lines(m, c, x):
         out.append(("runs", "Runs at this stage: UNMEASURED (the run records were not read)"))
     else:
         n = x["cycled"]
-        out.append(("cycle" if n > 1 else "runs", ("CYCLED: this stage has run %d times" % n) if n > 1 else
-                    ("Runs at this stage: %d" % n)))
+        out.append(("cycle" if n > 1 else "runs", ("CYCLED: %s at this stage" % launches_line(x["runs"], m.get("name")))
+                    if n > 1 else ("Helper launches at this stage: %d" % n)))
         for k, r in enumerate(x["runs"], 1):
             out.append(("run", run_line(r, k)))
         if x["runs"]:
@@ -1760,9 +1842,12 @@ def conductor_short(lines, mods=()):
     def label(folder):
         return labels.get(folder) or spaced(folder)
     for x in lines:
-        m = re.match(r"(.+?): (Stage \S+) has run (\d+) times$", x)
+        m = re.match(r"(.+?): (Stage \S+): (\d+) helper launch", x)
         if m:
-            rep.append("%s %s (%s times)" % m.groups())
+            rep.append("%s %s (%s helper launches)" % m.groups())
+            continue
+        if re.match(r".+?: Stage 6, in-game visit \d+ ", x):
+            seen.append(x)      # the visit headline and its launch split, whole (the unit is named)
             continue
         y = re.sub(r"^Dispatch step, [^:]*\d:\d\d [AP]M P[SD]T: ", "", x)
         m = re.match(r"(\w+) (Stage \S+)(?: \([^)]*\))? DIVERGING", y)
@@ -2516,7 +2601,8 @@ def phone_overview(d, now, fonts=None):
             if x["held"]:
                 P.text("HELD at %s: %s" % (stage_title(c), clip(x["held"]["what"], 110)), "body", True, fill=YELLOW, gap=8)
             if x["cycled"] > 1:
-                P.text("%s ran %d times (cycled)" % (stage_title(c), x["cycled"]), "body", fill=YELLOW, gap=8)
+                P.text("%s: %s (cycled)" % (stage_title(c), launches_line(x["runs"], m.get("name"))), "body",
+                       fill=YELLOW, gap=8)
         if m["runs"] == UNM:
             P.text("Runs: UNMEASURED (the run records were not read)", "body", fill=ALERT, gap=8)
         P.text("Waits on: " + clip(waits_text(m), 200), "small", fill=DIM, gap=10)

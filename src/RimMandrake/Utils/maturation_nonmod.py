@@ -83,6 +83,9 @@ WORK_GROUPS = (
     ("owner", "routed to the owner", "a part waits for his act, his look or his answer"),
     ("conductor", "routed to the Conductor", "a part waits for the Conductor's ruling"),
     ("mod", "waiting for its mod's Maturation Pipeline run", "it is one mod's work; the Workshop Pipeline does not work it"),
+    ("walk", "waiting for its mod's walk",
+     "it decides no bar of its mod's locked version: the mod's owed in-game visit goes first, and it returns after his "
+     "walk (visit_first.py)"),
     ("waiting", "waiting for a date, a run or another ticket", "a wait, a block or a live bundle that has not ended"),
     ("shape", "no outcome check yet (Shape)",
      "a Shape run gives it a check: one filed in the last 24 h first gets its filer's day; an older one waits to be named"),
@@ -94,7 +97,7 @@ GROUP_OF = dict([(d, "ready") for d in READY] +
                 [(d, "closing") for d in ("close", "would_close", "closed_by_check", "closed", "adopt", "would_adopt",
                                           "adopted")] +
                 [(d, "off") for d in ("off", "held", "disabled", "pipeline_paused")] +
-                [("mod_work", "mod")] +
+                [("mod_work", "mod"), ("walk_wait", "walk")] +
                 [(d, "waiting") for d in ("waiting", "blocked", "waits_on", "bundle_live", "waits_game",
                                           "judge_waits_game", "system_wait")] +
                 [(d, "shape") for d in ("no_effect", "reshape", "adopt_too_heavy")] +
@@ -1069,7 +1072,7 @@ STAGE_COL = {"shape": "#8f8470", "waiting": "#c98536", "ready": "#e6c34e", "work
              "trouble": "#d8694a", "review": "#e0803a", "conflict": "#d8694a", "unmeasured": "#6d6252"}
 TOP = 4              # rows drawn per list; the heading carries the full count and MATURATION_DETAIL the rest
 GROUP_COL = {"ready": GOLD, "running": OLIVE, "closing": STAGE_COL["verify"], "game_pause": RUST,
-             "off": STAGE_COL["shape"], "owner": STAGE_COL["review"], "conductor": GOLD, "mod": "#62b0a4",
+             "off": STAGE_COL["shape"], "owner": STAGE_COL["review"], "conductor": GOLD, "mod": "#62b0a4", "walk": "#4f8f86",
              "waiting": STAGE_COL["waiting"], "shape": STAGE_COL["shape"], "trouble": STAGE_COL["trouble"],
              "unmeasured": STAGE_COL["unmeasured"]}
 

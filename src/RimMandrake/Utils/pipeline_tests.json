@@ -120,7 +120,7 @@
     "src/RimMandrake/rimflow/roles/quiet_scan.md",
     "src/RimMandrake/Utils/systemd/rm-quiet-scan.*",
     "src/RimMandrake/rimflow/list_home.py",
-    "src/RimMandrake/rimflow/work_bundle*.py", "src/RimMandrake/rimflow/selftest_work_bundle.py",
+    "src/RimMandrake/rimflow/work_bundle*.py", "src/RimMandrake/rimflow/visit_first.py", "src/RimMandrake/rimflow/selftest_visit_first.py", "src/RimMandrake/rimflow/selftest_work_bundle.py",
     "src/RimMandrake/rimflow/host_work_switch*.py", "src/RimMandrake/rimflow/selftest_host_work_switch.py",
     "src/RimMandrake/rimflow/selftest_work_bundle_monitor.py",
     "src/RimMandrake/rimflow/roles/builder.md",
@@ -226,6 +226,7 @@
     "src/RimMandrake/Utils/clone_pack.py", "src/RimMandrake/Utils/selftest_clone_pack.py", "src/RimMandrake/Utils/systemd/rm-clone-pack.*"
   ],
   "tests": [
+    {"test": "src/RimMandrake/rimflow/selftest_visit_first.py", "inputs": ["design/specs/2026-11-28-visit-first/boundary.md", "src/RimMandrake/rimflow/visit_first.py", "src/RimMandrake/rimflow/work_bundle.py", "src/RimMandrake/rimflow/list_dispatch.py", "src/RimMandrake/rimflow/list_pipeline.py", "src/RimMandrake/rimflow/maturation_dispatch.py", "src/RimMandrake/rimflow/detached_helper.py", "src/RimMandrake/Utils/maturation_now.py", "src/RimMandrake/Utils/maturation_nonmod.py"], "seconds": 1, "_why": "RIMMANDRAKE_RUN_OWED_VISIT_BEFORE_OLD_TICKETS_WAITED_DAY: FlowWorks visit 14 waited a day behind 12 bundle sessions on old tickets (2026-11-27/28)"},
     {
       "test": "src/RimMandrake/rimflow/selftest_conductor_authority.py",
       "seconds": 64,

@@ -1479,6 +1479,8 @@ def loc_plan(rec, facts, now, gates, base, gate_no):
     except Exception as e:  # noqa: BLE001 - a store that cannot be read sees no stop; the guard then holds, and says so
         unread = "%s: %s" % (type(e).__name__, _one(str(e), 200))
     q = plan_restart(b, facts, rec, now, stop=stop, stop_unread=unread)
+    if q["act"] == "restart":       # the visit goes first (visit_first.py; a-bundle-restart-waits-for-the-visit)
+        q = restart_order(q, visit_reading(b, q["open"], now))
     out = dict(base, bundle=bid, bundle_plan=q, state_file=b["state_file"], open_lane=q["open"], kind="bundle")
     if q["act"] == "end":
         return dict(out, act="none", why=q["why"])
@@ -1496,6 +1498,43 @@ def loc_plan(rec, facts, now, gates, base, gate_no):
     return dict(out, act="continue", target=q["target"], capped=LOC.capped(rec), note=None, progress=[],
                 bundle_ended_now=q["ended_now"],     # the restart's progress guard (at_finish drops bundle_plan)
                 n=int(rec.get("continue_n") or 0) + 1, why="work bundle %s: %s" % (bid, q["why"]))
+
+
+def visit_reading(rec, open_ids, now=None):
+    """-> visit_first.gate over a mod bundle's open members, None for a bundle that is no mod's or a mod outside the
+    window, or {"unread": cause} when the mod's files or the ledger could not be read."""
+    system = str(rec.get("system") or "")
+    if not system.startswith("mod:"):
+        return None
+    mod = system[len("mod:"):]
+    import visit_first as VF
+    try:
+        st = VF.mod_state(REPO, mod, now)
+        if not st["window"]:
+            return None
+        items, by = VF.ledger()
+        return VF.gate(list(open_ids), st, items, by, VF.prose_reader(), VF.road_back(mod))
+    except Exception as e:  # noqa: BLE001 - could not look: the restart is raised, never decided on a blind reading
+        return {"unread": "%s: %s" % (type(e).__name__, _one(str(e), 300))}
+
+
+def restart_order(q, vg):
+    """The restart that plan_restart decided, under the visit-first rule. Pure. vg None: unchanged. In the window with
+    no on-path member open: the bundle ends (`walk_wait`), its open members wait for the walk (line 1). With one: the
+    restart targets an on-path member first, and the off-path ones ride along (line 2)."""
+    if not vg:
+        return q
+    if vg.get("unread"):
+        return dict(q, act="raise", why="could not look whether its open members are on the path of the owed visit "
+                                        "(%s); nothing is decided on a blind reading" % vg["unread"])
+    if vg.get("hold"):
+        first = next(iter(vg["held"].values()), "")
+        why = re.sub(r"; on the path: `[^`]*`$", "", first)
+        return dict(q, act="end", walk_wait=True, why="the visit goes first: its open members (%s) %s; the Conductor "
+                    "puts one on the path with `python3 src/RimMandrake/rimflow/visit_first.py on-path <ID> --why ...`"
+                    % (", ".join(q["open"]), why))
+    on = [m for m in q["open"] if m in (vg.get("on") or [])]
+    return dict(q, target=on[0]) if on else q
 
 
 def members_of_run(rec):
