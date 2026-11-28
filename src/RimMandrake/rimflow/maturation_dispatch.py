@@ -2561,6 +2561,9 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         wy = f.get("visit_writer_why") or {}
         put("live", "%s is live on it (in-game visit %s)" % (", ".join(
             "%s (%s)" % (u, wy[u]) if u in wy else u for u in live), n))
+        # the live runs are the named wait: a writer is not in live_units, so unnamed, the classifier read 'waiting on
+        # nothing running' and called the mod stalled while a fast add worked (OPS_MATURATION_MOD_STALLED_KHOT_RRON)
+        row["waits_on"] = ", ".join(live)
         return False
     if ro:
         row["read_only_beside"] = sorted(ro)

@@ -290,6 +290,16 @@ def t_a_writer_on_the_mod_holds_the_visit():
     MD.decide_ingame({"ingame_enabled": True, "ingame_cap_tokens": 1000}, {}, f, row,
                      lambda d, why, need=None: row.update(decision=d, why=why), NOW, (True, "ok"), 0, [], None)
     check("7 the tick starts no visit beside a writer", row.get("decision") == "live" and "u-fast" in row["why"], row)
+    # OPS_MATURATION_MOD_STALLED_KHOT_RRON (2026-11-28 22:03Z): FlowWorks read maturation.stalled 1 while a fast add,
+    # a writer that is not in live_units, held its visit: the live row named no wait, so the classifier read 'waiting
+    # on nothing running' and called the mod stalled after 10 min
+    import maturation_autonomy as AUT
+    ks = {}
+    for dt_min in (0, 30):
+        r = dict(row, live=f["live_units"])
+        AUT._klass({}, ks, r, NOW + dt_min * 60, {})
+    check("7 the writer is the named wait: 30 min on is no stall", "u-fast" in str(r.get("waits_on"))
+          and not r.get("stalled"), r)
 
 
 def t_a_read_only_run_holds_no_visit():

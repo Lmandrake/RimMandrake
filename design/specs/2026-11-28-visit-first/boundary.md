@@ -101,6 +101,7 @@ read-only.
   `gate` holds it and names the cause; the visit reading does not count it.
 - **a-writer-on-the-mod-holds-the-visit.** At `in_game`, a live run with no mod in its launch record holds the visit
   when its item is a fast add of the mod, its item's home is the mod, or its clone touches the mod's files (line 5).
+  The row names those runs as its wait (`waits_on`), so a held visit never reads as stalled.
 - **a-read-only-run-holds-no-visit.** A run launched with `--read-only` (env `RM_READ_ONLY=1`) is not live on the mod
   for the visit launch, wherever the record places it (line 5).
 - **the-page-names-the-unit.** For the in-game stage, the page's line says the visit number and its state (owed since,
