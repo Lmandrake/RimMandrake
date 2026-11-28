@@ -587,5 +587,32 @@ check("can-fail: a lone fully covered pit is refused",
       not planks_ok(["  place RM_PitCover_PlankLattice at (1, 1) rot=-"] * 9 + ["  station 1 (bars_access) (1, 1, 3, 3): concealed pit (planks)"], []))
 
 
+# RIMMANDRAKE_RESTAGE_FLOWWORKS_REVIEW_SIGNS_OVER_UNBUILT_SCENES (visit of 2026-11-21): stations 59-60 dragged their jetties 4
+# squares out, past RM_SuspensionMath.JettyMaxCells, and every one was refused. Each ProofJetty the plan calls drags at most
+# JettyMaxCells squares, read from the C# source the game runs.
+_src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Source", "RM_SuspensionMath.cs"),
+            encoding="utf-8").read()
+_jm = re.search(r"JettyMaxCells\s*=\s*(\d+)", _src)
+JETTY_MAX = int(_jm.group(1)) if _jm else None
+
+
+def jetty_drags(plan):
+    out = []
+    for line in plan:
+        m = re.search(r"ProofJetty\((\d+),(\d+);(\d+),(\d+);", line)
+        if m:
+            x1, z1, x2, z2 = map(int, m.groups())
+            out.append(max(abs(x2 - x1), abs(z2 - z1)))
+    return out
+
+
+_dj, _cj, _oj = dry_stage(ORS.ALL_ROWS)
+_drags = jetty_drags(_dj.plan)
+check("every staged jetty drags at most JettyMaxCells (%s) squares (%d jetties, longest %s)" % (JETTY_MAX, len(_drags), max(_drags or [0])),
+      JETTY_MAX is not None and len(_drags) >= 4 and max(_drags) <= JETTY_MAX, _drags)
+check("can-fail: the visit-11 4-square drag is caught",
+      max(jetty_drags(["  proof RM_SuspensionProofs.ProofJetty(178,152;182,152;steel;god)"])) > (JETTY_MAX or 0))
+
+
 print("selftest_owner_review_stage: %d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)
