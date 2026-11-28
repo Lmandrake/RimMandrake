@@ -1,0 +1,1 @@
+A FlowWorks quicktest map can roll a spore biome: RM_ChokingSpores hurts a colonist and the extension harness voids the whole chain as UNMEASURED (a surprise), twice in a row on the same map. Before a live chain, read jawa/map_info's mapBiome and start a new map when it is a spore or rot biome.

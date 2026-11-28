@@ -1,0 +1,1 @@
+./game --why <reason> down only stamps the ledger (game -> DOWN recorded); RimWorld keeps running and keeps its mod DLLs locked, so deploy_custom_mods.py --apply writes nothing. Stop the game with game_instance.py stop <pid> (the pid from game_instance.py status), then deploy and launch.
