@@ -1,0 +1,3 @@
+The Workshop lane (list_dispatch.gather) gives a row only to an open item that has an outcome check, an acceptance script, a Shape due, a route or a lane cause. A state that you show only as a lane row misses most old mod tickets, because most carry no check (32 FlowWorks tickets had none on 2026-11-28). Make the state itself a reason to list the item (list_dispatch.listed). Also: a detached run that the Conductor launches by hand on an owner order carries no RM_CONTROL_MOD unless the launch passes --env, and an item with no home and no mod path is placed on no mod, so the tick does not see it as live on that mod.
+item: RIMMANDRAKE_RUN_OWED_VISIT_BEFORE_OLD_TICKETS_WAITED_DAY
+home: design/specs/2026-11-28-visit-first/boundary.md
