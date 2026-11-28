@@ -216,7 +216,7 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `t_deadline_is_wall_clock`.
 - **undo-disarms-escalation.** `pipe undo` of a write-now stop withdraws its order and disarms that order's timer,
   including when creation of the timer crosses the undo. Other orders keep their timers. If stopping the timer
-  fails, the command reports it and the withdrawn order stays ineligible for escalation.
+  fails, the command reports it and the withdrawn order stays ineligible for escalation. Tested by `t_undo_disarms_escalation`.
 - **next-fits-a-screen.** `pipe next` prints fewer than 1,500 characters: each start with its time and rule (five at
   most, then a count), one line per reason the other mods wait naming every mod, and each UNMEASURED part and role cut
   to one short line. `pipe next --full` prints the dispatch tree's text whole. An unreadable forecast is a failure

@@ -2785,6 +2785,23 @@ def t_undo_disarms_escalation():
         during_arm = True
         pipe_cli("stop", unit, "--write-now", "--why", "undo during timer creation")
         check(armed == keep, "a timer armed concurrently with undo is disarmed", sorted(armed - keep))
+    # the timer stop fails: undo says so, and the withdrawn order still is not escalated at its deadline
+    unit = "rm-probe-stop-undo-fail"
+    fresh()
+    during_arm = False
+    with patch.object(C, "schedule_escalation", lambda *args: schedule(*args, runner=arm)), \
+            patch.object(C, "_systemctl", lambda args, timeout=10: (1, "Failed to stop: boom")):
+        pipe_cli("stop", unit, "--write-now", "--why", "a stop whose timer will not stop")
+        order = C._q("SELECT * FROM stops ORDER BY id DESC LIMIT 1", one=True)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = C.main(["undo", order["act"], "--why", "withdraw the stop"])
+        check(rc == 0 and "NOT disarmed" in out.getvalue(), "pipe undo reports a timer it could not disarm",
+              out.getvalue())
+        killed = []
+        line = C.escalate(unit, now=order["deadline"] + 1, killer=lambda units: killed.extend(units) or [])
+        check("nothing to do" in line and not killed,
+              "a withdrawn order whose timer could not be disarmed is still not escalated", line)
+
 
 def t_an_off_over_a_live_switch_names_the_one_it_replaces():
     """2026-11-23 4:02 AM PST: a helper's proof ran `pipe off family:list_dispatch` over the Conductor's live switch
@@ -2827,6 +2844,19 @@ def t_a_write_now_order_says_write_then_end():
     check("./publish only" not in t and "commit and ./publish" not in t,
           "the write-now order asks for no publish of code before the note", t[:200])
     check("then end your turn" in t and "now" in t.lower(), "the order says write the note now, then end")
+    check("--publish" in t, "the order's note command carries --publish, so the note lands", t)
+    # the account end keeps its own deadline (the page's 300 s), not pipe stop's: run the account end's stop act
+    # (account_plan_machines.REMOTE_STEP, the code each machine runs for it) with control.stop read back
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(C.__file__))), "Utils"))
+    import account_plan_machines as AM
+    from unittest.mock import patch
+    got = []
+    with patch.object(C, "stop", lambda u, kind, why, **kw: got.append((kind, kw.get("deadline_s"))) or {"units": []}), \
+            patch.object(sys, "argv", ["-", json.dumps({"do": "stop", "units": ["rm-probe-acct"], "why": "w"})]), \
+            patch.object(sys, "path", list(sys.path)), contextlib.redirect_stdout(io.StringIO()):
+        exec(compile(AM.REMOTE_STEP, "REMOTE_STEP", "exec"), {"__name__": "__main__"})
+    check(C.ACCOUNT_STOP_DEADLINE_S == 300 and got == [("write_now", C.ACCOUNT_STOP_DEADLINE_S)],
+          "the account end's write-now stop keeps its own 300 s deadline, not pipe stop's", (C.ACCOUNT_STOP_DEADLINE_S, got))
     src = open(os.path.join(os.path.dirname(os.path.abspath(C.__file__)), "control.py")).read()
     m = re.search(r"((?:^# budget: .*\n)+)WRITE_NOW_DEADLINE_S = (.+)", src, re.M)
     check(m and "longest=599s" in m.group(1) and C.WRITE_NOW_DEADLINE_S >= 10 * 599,
