@@ -1,3 +1,5 @@
 # Polish: the door's read records (page: boundary.md beside this file)
 
 - `src/RimMandrake/Utils/publish.py` `_changed_since_origin`: `git diff --name-only` follows renames, so a `git mv a.py b.py` names only `b.py` (measured 2026-11-27, git 2.53). risk: a test whose code still imports `a` goes red on main, and the door leaves it out: the import closure, read on the new tree, cannot resolve `a`, so it names neither path. `--no-renames` alone does not close it (the read records only narrow what the closure names); the closure would also have to keep a test whose import no longer resolves.
+- `design/specs/2026-11-26-door-reads/boundary.md` names `src/RimMandrake/Utils/selftest_boundary_check.py` only in its PROOF section, not on its `Code:` line, so the selftest reads NO PAGE.
+- `src/RimMandrake/Utils/pipeline_tests.json`: the `selftest_tick_names.py` input `design/concepts` is a directory; publish matches inputs against changed files with fnmatch, so it never matches (it should be `design/concepts/*`). `selftest_game_watch_tick.py` and `selftest_game_watcher.py` have no `seconds`.
