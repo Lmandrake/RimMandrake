@@ -89,11 +89,17 @@ def _shared(kind, root, runner, sha, key):
     return _SHARED, (kind, root, runner, sha, key)
 
 
+def forget():
+    """Empty the shared store: a caller whose reads are over (the tick, after each mod's facts) frees them."""
+    _SHARED.clear()
+
+
 class Git:
     """Reads one repository at given commits. Every read is cached; a read that fails is None (never empty text)."""
 
     def __init__(self, root, runner=subprocess.run):
         self.root, self.run, self._show, self._rev, self._diff = root, runner, {}, {}, {}
+        self._tree, self._blob_at, self._text = {}, {}, {}     # trees read; (sha, path) -> blob id; blob id -> text
 
     def _git(self, *args):
         try:
@@ -111,18 +117,51 @@ class Git:
             self._rev[sha] = out.decode().strip() if out else None
         return self._rev[sha]
 
+    def tree(self, sha, prefix):
+        """{path: blob id} of every file under `prefix` at the commit, read once; None when git cannot say. After it, a
+        file under `prefix` is read once per content (blob), however many commits hold the same content."""
+        k = (sha, prefix)
+        if k not in self._tree:
+            store, sk = _shared("tree", self.root, self.run, sha, prefix)
+            if store is not None and sk in store:
+                m = store[sk]
+            else:
+                out = self._git("ls-tree", "-r", "-z", sha, "--", prefix) if sha else None
+                m = None if out is None else {}
+                for ent in (out or b"").decode("utf-8", "replace").split("\0"):
+                    meta, tab, p = ent.partition("\t")
+                    f = meta.split()
+                    if tab and len(f) == 3 and f[1] == "blob" and FULL_SHA.match(f[2]):
+                        m[p] = f[2]
+                if store is not None and m is not None:
+                    store[sk] = m
+            self._tree[k] = m
+            for p, b in (m or {}).items():
+                self._blob_at[(sha, p)] = b
+        return self._tree[k]
+
+    def blob(self, sha, path):
+        """The blob id of the file at the commit when a tree read holds it, else None (then the file is read by commit)."""
+        return self._blob_at.get((sha, path))
+
     def show(self, sha, path):
         """The file's text at the commit, or None when the commit lacks it."""
         k = (sha, path)
         if k not in self._show:
+            bid = self.blob(sha, path)
+            if bid is not None and bid in self._text:       # the same content at another commit: no second read
+                self._show[k] = self._text[bid]
+                return self._show[k]
             store, sk = _shared("show", self.root, self.run, sha, path)
             if store is not None and sk in store:
                 self._show[k] = store[sk]
-                return self._show[k]
-            out = self._git("show", "%s:%s" % (sha, path))
-            self._show[k] = out.decode("utf-8", "replace") if out is not None else None
-            if store is not None and out is not None:       # a failed read is not shared: it may be a passing fault
-                store[sk] = self._show[k]
+            else:
+                out = self._git("show", "%s:%s" % (sha, path))
+                self._show[k] = out.decode("utf-8", "replace") if out is not None else None
+                if store is not None and out is not None:   # a failed read is not shared: it may be a passing fault
+                    store[sk] = self._show[k]
+            if bid is not None and self._show[k] is not None:
+                self._text[bid] = self._show[k]
         return self._show[k]
 
     def changed(self, old, new, paths):
@@ -1163,17 +1202,27 @@ class Relation:
         return self._py[k]
 
     def _cs(self, sha, path):
-        """The C# units of a file at a commit, read once per relation; None when absent or unreadable."""
+        """The C# units of a file at a commit, parsed once per file content (git blob) in a relation, so the units held
+        follow the distinct contents, not the commits the rows stand on; None when absent or unreadable."""
         k = ("cs", sha, path)
         if k not in self._py:
+            if sha and path.startswith(mod_root(self.mod) + "/"):
+                self.git.tree(sha, mod_root(self.mod) + "/")    # one read of the mod's tree names each file's blob
+            bid = self.git.blob(sha, path)
+            bk = ("csblob", bid)
+            if bid is not None and bk in self._py:
+                self._py[k] = self._py[bk]
+                return self._py[k]
             store, sk = _shared("cs", self.root, self.git.run, sha, path)
             if store is not None and sk in store:
                 self._py[k] = store[sk]
-                return self._py[k]
-            txt = self.git.show(sha, path)
-            self._py[k] = cs_units(txt) if txt is not None else None
-            if store is not None and txt is not None:
-                store[sk] = self._py[k]
+            else:
+                txt = self.git.show(sha, path)
+                self._py[k] = cs_units(txt) if txt is not None else None
+                if store is not None and txt is not None:
+                    store[sk] = self._py[k]
+            if bid is not None and self._py[k] is not None:
+                self._py[bk] = self._py[k]
         return self._py[k]
 
     def _owned(self):

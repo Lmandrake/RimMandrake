@@ -2,7 +2,9 @@
 
 Code: `src/RimMandrake/rimflow/own_cgroup.py`; its callers `detached_helper.take_clone`,
 `maturation_dispatch.land_spend`, `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
-`testq/ingest.rimflow`. Item `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN`.
+`testq/ingest.rimflow`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
+Items `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN` and
+`RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG`.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_own_cgroup.py`. The live outcome check is
 `src/RimMandrake/rimflow/acceptance/tick_peak_accept.py`.
 
@@ -44,3 +46,9 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
 - **history-reads-and-the-filing-use-it.** `_git_log`, `read_nudges`, `source_sha` and the ledger write of `ingest.rimflow`
   go through `run`; `_git_log` names `--since` to git, so git does not walk older history, and its answer stays that of a
   whole walk when a commit's clock is up to a day back. A test's own runner is used as given.
+- **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
+  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. On a HOLDS
+  verdict it rewrites `tick_peak_holds.json` in the ops_watch store; on a failing verdict it leaves the file as it was;
+  a journal it cannot read, or one with too few ticks, is UNMEASURED and writes nothing. So a live promise on the file's
+  age (`rimflow close --live`) reopens the item when the peak comes back. (2026-11-25 to 2026-11-28: the earlier item's
+  promise watched only the status page's age, and the tick sat at its 1 GB limit for days unseen.)

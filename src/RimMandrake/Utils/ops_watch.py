@@ -3600,6 +3600,36 @@ def list_gate_blind(now):
         return U("%s: %s" % (type(e).__name__, e), "passes")
 
 
+# The Dispatch tick's memory peak (rm-maturation-dispatch.service, MemoryMax=1G), read by the tick's outcome check from
+# the user journal (item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). The holds file is rewritten only on a
+# HOLDS verdict, so a live promise on its age reopens the item when the peak comes back (rm-deadman).
+TICK_PEAK_KEY = "maturation.tick_peak_mb"
+TICK_PEAK_HOLDS = "tick_peak_holds.json"
+
+
+def tick_peak_reading(now, read=None):
+    """-> the highest memory peak of the newest Dispatch ticks (MB) with the outcome check's verdict; on a HOLDS verdict,
+    the holds file in ops_dir() is rewritten. A journal it cannot read, or one with too few ticks, is UNMEASURED and
+    writes nothing."""
+    acc = str(HERE.parent / "rimflow" / "acceptance")
+    if acc not in sys.path:
+        sys.path.insert(0, acc)
+    import tick_peak_accept as TPA
+    try:
+        rows = TPA.ticks((read or TPA.journal)())
+    except OSError as e:
+        return U("the tick journal: %s" % e, "MB")
+    code, lines = TPA.verdict(rows)
+    if code == 2:
+        return U(lines[0], "MB")
+    recent, launch = rows[-TPA.RECENT:], [r for r in rows if r[3]][-TPA.LAUNCHES:]
+    if code == 0:
+        atomic_json(ops_dir() / TICK_PEAK_HOLDS, {"at": iso(now), "t": now, "line": lines[0]})
+    return M(round(max(r[1] for r in recent)), "MB, the highest memory peak of the newest %d Dispatch ticks" % len(recent),
+             verdict="holds" if code == 0 else "fails", lines=lines[:3], limit_mb=TPA.LIMIT_MB,
+             launch_peaks_mb=[round(r[1]) for r in launch])
+
+
 def c_maturation(now, rules, ctx):
     """RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE: the longest an advancing mod at the offline build has
     had work owed (build, a hand step, ready to advance) with nothing running on it, from maturation_dispatch.py's
@@ -3646,6 +3676,10 @@ def c_maturation(now, rules, ctx):
         except (ValueError, KeyError, AttributeError, TypeError) as e:
             out[INGAME_VISIT_OWED_KEY] = U("in-game visit reading unreadable: %s: %s" % (type(e).__name__, e))
     out[LIST_BLIND_KEY] = list_gate_blind(now)      # its own reading: a fault of the mod step's reading never blanks it
+    try:                                            # its own reading too: the journal, not the step's reading.json
+        out[TICK_PEAK_KEY] = tick_peak_reading(now)
+    except Exception as e:  # noqa: BLE001  one point's fault never stops the family
+        out[TICK_PEAK_KEY] = U("%s: %s" % (type(e).__name__, e), "MB")
     return out
 
 

@@ -163,10 +163,21 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   2026-11-23: the tick's three relations parsed 1166 files for 107 checks, 86 s of a 204 s profiled tick; item
   RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN.)
 - **commit-reads-shared-across-relations.** In one process, a file read at a full commit id, and the C# units parsed
-  from it, are read once for every relation built with the same runner: a blob at a full commit id never changes. A
+  from it, are read once for every relation built with the same runner, until a caller empties the store (`forget`): a
+  blob at a full commit id never changes. A
   name that can move (`HEAD`, a branch) is resolved by each relation. (Measured 2026-11-25: `maturation_dispatch.py
   next --within 30m` builds the relations again on each of its 31 simulated ticks, 62 s of git reads each, and did
   not finish in 30 minutes; item RIMMANDRAKE_FIND_SLOW_PIPELINE_COMMANDS_HE_ASKED_FOR_INSTANT_ONES.)
+- **csharp-held-once-per-file-content.** In one relation, a C# file of the mod is read and parsed once per file content
+  (its git blob, from one `ls-tree` of the mod at each commit), however many commits the rows stand on; a file outside
+  the mod is read once per commit. The answer is the same as a read per commit. Ten times the commits raise the
+  relation's peak by under half (the margin is the added checks and rows). (Measured 2026-11-28: FlowWorks' rows stood on
+  9 commits, and one tick's relation held 3,290 parsed (commit, file) pairs of 489 distinct contents, about 830 MB; every
+  tick reached its 1 GB limit with up to 1 GB of swap; item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG.)
+- **tick-frees-the-shared-store-after-each-mod.** The tick's `gather` empties the shared store (`forget`) after each mod's
+  facts: the live tick relates each mod once, so one mod's reads never stay beside the next mod's whole-ledger fold. The
+  forecast gathers once and then shares its reads across its simulated ticks. (Measured 2026-11-28: 170 MB of
+  FlowWorks' parses were held while GimmeSomeSlack's certificate read and replayed the whole ledger, 215 MB more.)
 - **tick-uses-deploy-build-without-walking.** A compose apply replaces the build stamp with the hash of the actual
   deployed folder, including held or extra files. Dispatch reuses a valid stamp for that installation and folder
   without enumerating its tree. Missing or invalid stamps, including older installs before their first stamped apply,

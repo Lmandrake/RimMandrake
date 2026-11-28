@@ -266,6 +266,46 @@ def t_outcome_check():
        and TPA.mb("512K") == .5, (TPA.secs("1h 2min 993ms"), TPA.mb("1.5G")))
 
 
+
+def t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds():
+    """ops_watch's maturation.tick_peak_mb reads the newest ticks' peaks through this check, and rewrites its holds file
+    only on a HOLDS verdict: a live promise on that file's age reopens the item when the peak comes back."""
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import ops_watch as OW
+    d = os.path.join(TMP, "ops")
+    os.makedirs(d)
+    keep = os.environ.get("RM_OPS_WATCH_DIR")
+    os.environ["RM_OPS_WATCH_DIR"] = d
+    holds = os.path.join(d, OW.TICK_PEAK_HOLDS)
+
+    def journal(ticks):
+        return "\n".join(sum((tick_lines(*t, n=i) for i, t in enumerate(ticks)), []))
+    det = "rm-detached-bench-x-1"
+    good = [("600M", "1min 2s", det)] * 3 + [("500M", "50.2s")] * 19 + [("520M", "50s")]
+    try:
+        p = OW.tick_peak_reading(1000.0, read=lambda: journal(good))
+        ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: a holding journal reads the newest peak "
+           "and writes the file", p["m"] == "MEASURED" and p["v"] == 520 and p["x"]["launch_peaks_mb"] == [600] * 3 and p["x"]["verdict"] == "holds"
+           and os.path.exists(holds), (p, os.listdir(d)))
+        os.utime(holds, (5, 5))
+        p = OW.tick_peak_reading(2000.0, read=lambda: journal(good[:-1] + [("1G", "50s")]))
+        ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: a tick at the limit reads 1024 MB, fails, "
+           "and leaves the file as it was", p["m"] == "MEASURED" and p["v"] == 1024 and p["x"]["verdict"] == "fails"
+           and os.path.getmtime(holds) == 5, (p, os.path.getmtime(holds)))
+
+        def blind():
+            raise OSError("journalctl: no such file")
+        p = OW.tick_peak_reading(3000.0, read=blind)
+        p2 = OW.tick_peak_reading(3000.0, read=lambda: journal(good[3:]))
+        ok("tick-peak-reading-rewrites-its-holds-file-only-while-it-holds: a journal it cannot read, or one with too "
+           "few ticks, is UNMEASURED and writes nothing", p["m"] == "UNMEASURED" and p2["m"] == "UNMEASURED"
+           and os.path.getmtime(holds) == 5, (p, p2))
+    finally:
+        if keep is None:
+            os.environ.pop("RM_OPS_WATCH_DIR", None)
+        else:
+            os.environ["RM_OPS_WATCH_DIR"] = keep
+
 def main():
     t_child_leaves_the_service_cgroup()
     t_child_dies_with_its_service()
@@ -274,6 +314,7 @@ def main():
     t_clone_and_landing_children_use_it()
     t_history_reads_and_the_filing_use_it()
     t_outcome_check()
+    t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds()
     shutil.rmtree(TMP, ignore_errors=True)
     print("%d of %d checks failed" % (len(FAILS), len(SEEN)))
     return 1 if FAILS else 0

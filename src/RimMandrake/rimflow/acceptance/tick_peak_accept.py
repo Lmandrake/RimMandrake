@@ -62,17 +62,26 @@ def verdict(rows):
         LAUNCHES, ", ".join("%.0f" % r[1] for r in launch), RECENT, max(r[1] for r in recent), med)]
 
 
-def main():
+def journal():
+    """-> the unit's journal text over LOOK; raises OSError when journalctl cannot give it."""
     try:
         r = subprocess.run(["journalctl", "--user", "-u", UNIT, "--since", LOOK, "--no-pager", "-o", "short-iso"],
-                           capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL, errors="replace")
+                           capture_output=True, text=True, timeout=1800, stdin=subprocess.DEVNULL,  # budget: class=call
+                           errors="replace")
     except (OSError, subprocess.SubprocessError) as e:
+        raise OSError(str(e)) from e
+    if r.returncode:
+        raise OSError("journalctl exit %d: %s" % (r.returncode, r.stderr.strip()))
+    return r.stdout
+
+
+def main():
+    try:
+        text = journal()
+    except OSError as e:
         print("COULD NOT LOOK: %s" % e)
         return 2
-    if r.returncode:
-        print("COULD NOT LOOK: journalctl exit %d: %s" % (r.returncode, r.stderr.strip()))
-        return 2
-    code, lines = verdict(ticks(r.stdout))
+    code, lines = verdict(ticks(text))
     print("\n".join(lines))
     return code
 

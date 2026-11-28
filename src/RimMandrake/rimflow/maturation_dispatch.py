@@ -372,6 +372,9 @@ def gather(root, cfg, live=True):
             add_cert(root, mod, f)
         out[mod]["killed"] = killed_runs(runs if isinstance(runs, list) else [])
         out[mod]["ingame_live_other"] = list(other)
+        # the tick relates each mod once: its parsed C# must not stay beside the next mod's whole-ledger fold
+        # (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG); the forecast gathers once, then shares its reads
+        M.BM.RR.forget()
     return out
 
 

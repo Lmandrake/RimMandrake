@@ -9,6 +9,9 @@ main() checks that infrastructure/state/ledger/events/ is byte-for-byte unchange
   --mutate relation_ignored   plants the fault "the build match ignores the relation" (the rule before 2026-11-21:
                               any change to the mod reruns every row); the run must go red
   --mutate parts_untouched    plants "a declared part is never touched"; the run must go red
+  --mutate per_commit_reads   plants "a C# file is read and parsed once per commit, not once per content" (the tick's
+                              memory grew with the commits its rows stand on, 2026-11-28); the run must go red
+  --mutate store_kept         plants "the tick never empties the shared store"; the run must go red
   --mutate all_untouched      plants "the relation says untouched for every check"; the run must go red
 """
 import hashlib
@@ -1172,6 +1175,102 @@ def t_commit_reads_shared_across_relations():
         tr.close()
 
 
+def _filler_cs(i):
+    """A C# file of one type with forty members, which no edit of the scenario below changes."""
+    body = "".join("        public static int M%d_%d(int x) { int y = x + %d; return y * %d; }\n" % (i, j, j, i)
+                   for j in range(40))
+    return "namespace Planted\n{\n    public static class Fill%d\n    {\n%s    }\n}\n" % (i, body)
+
+
+def _held_per_content(builds, fillers=30, trace=True):
+    """relate() of a mod whose checks' last rows stand on `builds` distinct commits; each commit changes one member of
+    Deep.cs (the last one a member no check reaches), and `fillers` other C# files stay the same at every commit. -> (the parses of a C# text, the tracemalloc
+    peak of the relate call in bytes, the touched checks). The shared store is emptied first: a fresh process."""
+    import tracemalloc
+    tr = Tree()
+    try:
+        src = "src/RimMandrake/Planted/Source/"
+        tr.write(src + "Proof.cs", PROOF_CS.replace("s.a = Helper(1);", "s.a = Helper(1) + Verd.Off(1);"))
+        tr.write(src + "Other.cs", PROOF_OTHER_CS)
+        tr.write(src + "Verd.cs", VERD_CS)
+        tr.write(src + "Deep.cs", DEEP_CS)
+        for i in range(fillers):
+            tr.write(src + "Fill%d.cs" % i, _filler_cs(i))
+        base = _proof_tests()["sc_alpha"]
+        tests = {"sc_alpha_%d" % i: dict(base, id="sc_alpha_%d" % i) for i in range(builds)}
+        tr.set_table(tests)
+        shas = [tr.commit("proof base")]
+        for i in range(1, builds):      # a member case alpha reaches through Verd.cs, then one it does not reach
+            tr.edit(src + "Deep.cs", "int y) => y + %d;" % (i - 1) if i > 1 else "int y) => y;", "int y) => y + %d;" % i)
+            shas.append(tr.commit("build %d" % i))
+        tr.edit(src + "Deep.cs", "int Out() => 4;", "int Out() => 5;")
+        shas.append(tr.commit("build %d" % builds))
+        rows = {"sc_alpha_%d" % i: {"mod_sha": shas[i]} for i in range(builds)}
+        RR._SHARED.clear()
+        parses, real = [0], RR.cs_units
+
+        def counting(text):
+            parses[0] += 1
+            return real(text)
+        RR.cs_units = counting
+        if trace:
+            tracemalloc.start()
+        try:
+            res = relate(tr, rows, tests)
+            peak = tracemalloc.get_traced_memory()[1] if trace else 0
+        finally:
+            if trace:
+                tracemalloc.stop()
+            RR.cs_units = real
+            RR._SHARED.clear()
+        return parses[0], peak, sorted(res["touched"])
+    finally:
+        tr.close()
+
+
+def t_csharp_held_once_per_file_content():
+    """The C# text and units of a file are read and held once per file content (git blob), not once per commit: the
+    memory of one relation follows the distinct file contents, not the number of commits its rows stand on. Measured
+    2026-11-28: one tick's relation of FlowWorks held 3,290 parsed (commit, file) pairs of 489 distinct contents, about
+    830 MB, and every tick reached its 1 GB limit (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)."""
+    p2, m2, t2 = _held_per_content(2)
+    p20, m20, t20 = _held_per_content(20)
+    # 33 C# files that never change and Deep.cs at 21 contents: about 60 parses; once per commit is over 600
+    ok("csharp-held-once-per-file-content: rows on 20 commits parse each unchanged file once (case 1)",
+       p20 <= 33 + 21 + 10, {"parses at 20 commits": p20, "at 2": p2})
+    # budget: the margin is the 18 checks and rows more at 20 commits, and one Deep.cs per commit; once per commit is 8x
+    ok("csharp-held-once-per-file-content: ten times the commits raise the relation's peak by under half (case 2)",
+       m20 < 1.5 * m2, {"peak MB at 2": round(m2 / 1e6, 2), "at 20": round(m20 / 1e6, 2)})
+    ok("csharp-held-once-per-file-content: the relation answers the same (case 3)",
+       t20 == sorted("sc_alpha_%d" % i for i in range(19)) and t2 == ["sc_alpha_0"], (t2, t20))
+
+
+
+def t_tick_frees_the_shared_store_after_each_mod():
+    """The tick's gather empties the shared store after each mod's facts: the live tick relates each mod once, so the
+    reads of one mod never stay in memory beside the next mod's whole-ledger fold. Measured 2026-11-28: 170 MB of
+    FlowWorks' parses were still held when GimmeSomeSlack's certificate read and replayed the whole ledger (215 MB)."""
+    import maturation_dispatch as MD
+    seen = []
+
+    def blind(root, mod, f, runs):
+        seen.append((mod, len(RR._SHARED)))
+        return f
+
+    def ingame(root, mod, f, runs):
+        RR._SHARED[("planted", mod)] = "reads of %s" % mod
+        return f
+    RR._SHARED.clear()
+    with patch.object(MD.MN, "gather", lambda root, live=True: {"mods": []}), \
+            patch.object(MD.M, "build_facts", lambda root, mod: {"stage": "offline_build"}), \
+            patch.object(MD.M, "load", lambda root, mod: {}), \
+            patch.object(MD, "add_blind", blind), patch.object(MD, "add_ingame", ingame):
+        MD.gather(tempfile.gettempdir(), {"advancing": ["A", "B"]})
+    left = dict(RR._SHARED)
+    RR._SHARED.clear()
+    ok("tick-frees-the-shared-store-after-each-mod: the next mod starts with an empty store, and none is left",
+       seen == [("A", 0), ("B", 0)] and not left, {"seen": seen, "left": left})
+
 HUB_CS = """namespace P {
 class Fire {
     static int Roll() { return Spot() + Settings.alpha; }
@@ -1358,6 +1457,10 @@ def _mutate(kind):
         RR.Relation.touches = lambda self, tid, old: ("untouched", "planted", [])
     elif kind == "parts_untouched":
         RR.Relation.part_hits = lambda self, tid, f, o: (False, "planted", set(), set())
+    elif kind == "per_commit_reads":
+        RR.Git.blob = lambda self, sha, path: None
+    elif kind == "store_kept":
+        RR.forget = lambda: None
     else:
         raise SystemExit("unknown mutation %s" % kind)
 
@@ -1409,6 +1512,8 @@ def main():
     t_a_path_outside_the_repo_is_not_in_the_change()
     t_python_imports_read_once_per_commit()
     t_commit_reads_shared_across_relations()
+    t_csharp_held_once_per_file_content()
+    t_tick_frees_the_shared_store_after_each_mod()
     t_csharp_part_relates_by_its_members()
     t_unknown_part_relates_whole()
     t_reached_part_follows_the_declared_csharp()
