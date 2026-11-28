@@ -582,7 +582,9 @@ RIFLE = "Gun_ChargeRifle"
 
 def row_ladder_weight(s, o):
     """RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (owner 2026-11-28): a 2 m pit with a portable ladder on its
-    north wall, a colonist in full flak armor on the ground beside it, one in plain clothes and a flak vest on the pit floor."""
+    north wall, a colonist in full flak armor on the ground beside it, one in plain clothes and a flak vest on the pit floor.
+    Retuned by the owner the same day: a normal-sized man in battle armor does not break a ladder (the limit is 95 kg), so
+    the station shows the ladder holding him, and the break only after the owner lowers the limit in Mod Settings."""
     ox, oz = o
     s.say("ROW ladder weight: a ladder, a colonist in heavy armor beside it, one in plain clothes in the pit")
     s.pit((ox, oz), 3, 4)
@@ -593,8 +595,9 @@ def row_ladder_weight(s, o):
               "armor on the ground beside it, and one in plain clothes on the pit floor.", short="ladder vs armor",
               shows="ladder_weight_limit",
               do="Order the colonist in plain clothes up to the ground and unpause: she climbs the ladder. Then order the "
-                 "armored colonist down to the pit floor: the ladder breaks with a crunch and a letter names him, and he "
-                 "stays on top.")
+                 "armored colonist down to the pit floor and up again: the ladder holds him. Then set 'A ladder holds' in "
+                 "the FlowWorks Mod Settings to 70 kg and order him down once more: the ladder breaks with a crunch and a "
+                 "letter names him, and he stays on top.")
 
 
 # ------------------------------------------------------------------ the plan: (row, group, origin, stager)

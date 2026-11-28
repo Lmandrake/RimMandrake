@@ -84,8 +84,10 @@ PRINCIPLES = (
          see="In the 2 m pit it leans on the wall; in the 4 m pit it is too short and lies flat.",
          bars=("ways_in_and_out", "inv_pit_access")),
     dict(id="ladder_weight_limit", group="pits", title="A ladder breaks under a creature that is too heavy for it",
-         do="Order the colonist in plain clothes up out of the pit, then the armored colonist down into it. Unpause.",
-         see="She climbs the ladder. Under him the ladder breaks with a crunch, a letter names him, and he stays on top.",
+         do="Order the colonist in plain clothes up out of the pit, then the armored colonist down into it and up again. "
+            "Unpause. Then set 'A ladder holds' in the FlowWorks Mod Settings to 70 kg and order him down once more.",
+         see="The ladder holds both of them. At 70 kg the ladder breaks under him with a crunch, a letter names him, and he "
+             "stays on top.",
          bars=("inv_ladder_breaks_under_heavy", "ways_in_and_out")),
     dict(id="climbing_gear", group="pits", title="Climbing gear gets a colonist out of a sheer pit",
          do="Order each colonist out to the ground beside the pit. Unpause.",

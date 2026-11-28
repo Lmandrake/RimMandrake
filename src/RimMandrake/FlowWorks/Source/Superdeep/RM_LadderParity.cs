@@ -85,11 +85,23 @@ namespace RimMandrake.FlowWorks
 			{
 				return false;
 			}
-			ClimberTraits t = TraitsOf(p.def);
 			// RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH: a creature too heavy for a ladder tries one anyway, and
 			// breaks it (the owner's elephant)
+			return ClimbEligibleByBody(p) || RM_LadderWeight.HeavyTries(p, TraitsOf(p.def).over);
+		}
+
+		/// <summary>Can this creature climb a ladder by its body alone (the weight rule's "tries it anyway" left out)? The steel
+		/// ladder never breaks from weight (owner 2026-11-28), so it gives a way only to such a creature
+		/// (RM_LadderRules.LadderLetsOut): an elephant never climbs one.</summary>
+		public static bool ClimbEligibleByBody(Pawn p)
+		{
+			if (p == null)
+			{
+				return false;
+			}
+			ClimberTraits t = TraitsOf(p.def);
 			return RM_LadderParityMath.ClimbEligible(p.BodySize, RM_LadderParitySettings.ladderMaxClimberBodySize, t.wheeled, t.arms,
-				t.jumps, t.slithers, t.over) || RM_LadderWeight.HeavyTries(p, t.over);
+				t.jumps, t.slithers, t.over);
 		}
 
 		// ── owner Q2 2026-10-23: chop a tree for the wood, then build ───────
@@ -908,19 +920,21 @@ namespace RimMandrake.FlowWorks
 				"How many of the climber's own steps the climb takes (climbing gear: see Climbing over walls).");
 			wallLadderSlowFactor = Mathf.Round(list.Slider(wallLadderSlowFactor, 1f, 20f));
 			list.CheckboxLabeled("Ladders break under heavy climbers", ref ladderWeightLimitOn,
-				"A creature heavier than the limit below breaks any ladder the moment it starts up or down it (or over a wall): a "
-			  + "crunch, a letter, and the creature stays where it was. Weight is the creature's Mass on its info card: body, worn "
-			  + "armor and clothes, weapons and inventory. Heavy armor counts; an elephant breaks one. Off: no ladder ever breaks.");
+				"A creature heavier than the limit below breaks a wooden or portable ladder the moment it starts up or down it (or "
+			  + "over a wall): a crunch, a letter, and the creature stays where it was. Weight is the creature's Mass on its info "
+			  + "card: body, worn armor and clothes, weapons and inventory. An elephant breaks one. The steel ladder never breaks "
+			  + "from weight. Off: no ladder ever breaks.");
 			list.Label("  A ladder holds: " + ladderWeightLimitKg.ToString("0") + " kg", tooltip:
 				"An unarmored person is about 60 kg, 68 with a flak vest and a rifle; marine armor with a helmet and rifle makes 78, "
-			  + "cataphract 81. A muffalo is 144 kg, an elephant 240.");
+			  + "cataphract 81; a colonist who hauls a 25 kg stone chunk is about 93 with the hands counted. The default, 95, holds "
+			  + "all of them and breaks under a larger body in armor. A muffalo is 144 kg, an elephant 240.");
 			ladderWeightLimitKg = Mathf.Round(list.Slider(ladderWeightLimitKg, RM_LadderWeightMath.MinLimitKg, RM_LadderWeightMath.MaxLimitKg));
 			list.CheckboxLabeled("  What a climber carries in its hands counts", ref ladderWeightCountsCarried,
 				"Off (default): a hauled stack or a rescued colonist adds nothing, so hauling out of a dig and pit rescues go on. On: "
-			  + "it counts, and a rescuer carrying a colonist (about 120 kg) breaks most ladders.");
+			  + "it counts, and a rescuer carrying a colonist (about 120 kg) breaks a wooden or portable ladder.");
 			list.CheckboxLabeled("  Heavy creatures try ladders anyway", ref ladderHeavyCreaturesTry,
-				"On: a creature too big or without arms to climb a ladder still tries one when it is too heavy for it, and breaks "
-			  + "it. Off: such creatures leave ladders alone, as before.");
+				"On: a creature too big or without arms to climb a ladder still tries a wooden or portable one when it is too "
+			  + "heavy for it, and breaks it. It leaves a steel ladder alone. Off: such creatures leave every ladder alone.");
 		}
 	}
 }

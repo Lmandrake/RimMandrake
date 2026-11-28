@@ -16,14 +16,20 @@ namespace RimMandrake.FlowWorks
 	/// a colonist hauling a 25 kg rock chunk out of a dig weighs more than a soldier in cataphract armor (93 against 81 kg), so
 	/// with the hands counted no single limit lets the rescue and the dig go on and still breaks a ladder under heavy armor.
 	///
-	/// The default limit, from the 1.6 defs (a pawn is 60 kg x its body size): an ordinary colonist (T-shirt, pants, flak vest,
-	/// assault rifle) is 68.25 kg; the lightest armored soldier, marine armor and helmet with a rifle, is 77.75 kg (cataphract
-	/// 81.25). 75 kg lies between them. An elephant or thrumbo is 240 kg, a muffalo 144 kg; a husky 52 kg, a human child 21 kg.
+	/// The default limit, retuned by the owner, 2026-11-28 about 12:45 PM PST: <i>"an armored human should not break it; an
+	/// armored GIANT human should. Set the weight limit above any normal sized human in battle gear, or a human carrying a
+	/// stone."</i> and <i>"The Steel Ladder should NOT BREAK from weight. Period. The wooden ladder should break at the limits
+	/// I specified: a giant human. Armored normal men or a man carrying a stone should not break it."</i>
+	/// From the 1.6 defs (a pawn is 60 kg x its body size): the heaviest normal-sized soldier, cataphract armor and helmet with
+	/// a rifle, is 81.25 kg (marine 77.75); an ordinary colonist with a flak vest and a rifle who hauls a 25 kg stone chunk is
+	/// 93.25 kg with the hands counted. 95 kg holds all of them. A human of body size 1.25 in cataphract armor is 96.25 kg and
+	/// breaks the ladder. An elephant or thrumbo is 240 kg, a muffalo 144 kg; a husky 52 kg, a human child 21 kg.
+	/// The steel ladder never breaks from weight (LadderCanBreak); the wooden and the portable ladder have the one limit.
 	/// </summary>
 	public static class RM_LadderWeightMath
 	{
-		/// <summary>The most a ladder holds, in kg (Mod Setting; the same for every ladder FlowWorks adds).</summary>
-		public const float DefaultLimitKg = 75f;
+		/// <summary>The most a wooden or portable ladder holds, in kg (Mod Setting). The steel ladder has no limit.</summary>
+		public const float DefaultLimitKg = 95f;
 
 		/// <summary>The Mod Setting slider's range.</summary>
 		public const float MinLimitKg = 30f;
@@ -51,6 +57,13 @@ namespace RimMandrake.FlowWorks
 		public static bool Breaks(bool on, float limitKg, float climberKg)
 		{
 			return on && climberKg > limitKg;
+		}
+
+		/// <summary>Can this ladder break from weight at all? The steel ladder never does (the owner, 2026-11-28: "The Steel
+		/// Ladder should NOT BREAK from weight. Period."); the wooden and the portable ladder can.</summary>
+		public static bool LadderCanBreak(bool steelLadder)
+		{
+			return !steelLadder;
 		}
 
 		/// <summary>A creature that could not climb a ladder by its body (too big, no arms) still TRIES one when it is too heavy

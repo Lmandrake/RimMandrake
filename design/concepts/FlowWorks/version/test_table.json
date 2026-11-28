@@ -5099,7 +5099,7 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-   "observes": "a ladder breaks under a climber over the limit (at the limit it holds), gear and inventory count, the hands only by setting, the switch off never breaks, a break destroys the ladder, keeps the pawn on its side and asks one crunch and one letter (fogged: no letter), a heavy creature tries a ladder; the wiring (7 C# cases)",
+   "observes": "a ladder breaks under a climber over the limit (at the limit it holds); the default limit (95 kg, retuned by the owner 2026-11-28) holds every normal-sized human in battle gear and a colonist carrying a stone, and breaks under an armored giant; the steel ladder never breaks; gear and inventory count, the hands only by setting, the switch off never breaks, a break destroys the ladder, keeps the pawn on its side and asks one crunch and one letter (fogged: no letter), a heavy creature tries a ladder; the wiring (8 C# cases)",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/SelfTest/LadderWeightChecks.cs",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs",
@@ -5124,15 +5124,15 @@
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
-   "observes": "on the fixture FLOWWORKS_LADDER_WEIGHT_FIXTURE: a colonist in plain clothes climbs out of a pit and the ladder stays; a colonist in full flak armor and a colony elephant each start down a ladder, the ladder breaks and each stays on top; two 'Ladder broken' letters name them",
+   "observes": "on the fixture FLOWWORKS_LADDER_WEIGHT_FIXTURE: a colonist in plain clothes climbs out of a pit and the ladder stays; a colonist in full flak armor climbs down a ladder and the ladder stays (retuned by the owner 2026-11-28: the limit is 95 kg); a colony elephant starts down a ladder, the ladder breaks and the elephant stays on top; one 'Ladder broken' letter names the elephant",
    "claims": [
-    "a ladder breaks under a creature too heavy for it and holds a colonist in plain clothes"
+    "a ladder breaks under a creature too heavy for it and holds a normal-sized colonist, in plain clothes or in battle armor"
    ],
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
     "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight_stage.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_ladder_weight.py  (ArchSmall, tier flowworks_list; planted: --plant weight_off)",
+   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_ladder_weight.py  (ArchSmall, tier flowworks_list; planted: --plant limit_low)",
    "why_game": "whether a pawn's own path step onto a ladder breaks it, and where the pawn then stands, exist only in a played map",
    "cheaper_why": "the offline cases decide the rule and its numbers (T_LADDER_WEIGHT); only a played map shows that the pather's own step onto a real ladder is where the break happens, that the pawn stays on its side and that the letter reaches the stack, and no cheaper test runs the pather",
    "owed_under": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH",

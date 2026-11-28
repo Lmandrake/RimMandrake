@@ -13,8 +13,9 @@ namespace RimMandrake.FlowWorks
 	/// Two seams, one rule (BreaksUnder): a pit ladder is climbed or descended in ONE path step (pit floor to lip), so the check
 	/// sits where vanilla sets that step up (Pawn_PathFollower.SetupMoveIntoNextCell: the pawn is still on its own side); a
 	/// ladder over a wall is climbed by JobDriver_RM_ClimbOverWall, checked as its climb toil starts. Pathing still treats the
-	/// ladder as usable, so a heavy raider can break his raid's own ladder and strand his raid in a pit. Every ladder FlowWorks
-	/// adds (wooden, steel, portable) has the one limit. No biome in it: it works wherever a ladder stands.
+	/// ladder as usable, so a heavy raider can break his raid's own ladder and strand his raid in a pit. The wooden and the
+	/// portable ladder have the one limit; the steel ladder never breaks from weight (owner 2026-11-28). No biome in it: it
+	/// works wherever a ladder stands.
 	/// </summary>
 	public static class RM_LadderWeight
 	{
@@ -78,6 +79,11 @@ namespace RimMandrake.FlowWorks
 			{
 				return false;
 			}
+			// the owner, 2026-11-28: "The Steel Ladder should NOT BREAK from weight. Period."
+			if (!RM_LadderWeightMath.LadderCanBreak(ladder.def == RimMandrakeFlowWorks_DefOf.RM_LadderSteel))
+			{
+				return false;
+			}
 			Map map = ladder.Map;
 			IntVec3 at = ladder.Position;
 			var sink = new Sink(pawn, ladder, map, at);
@@ -86,13 +92,11 @@ namespace RimMandrake.FlowWorks
 				ladder.def.label, sink);
 		}
 
-		/// <summary>The steel fire-escape ladder crunches as metal; the wooden and portable ones as wood. Base-game sounds.</summary>
+		/// <summary>A broken ladder crunches as wood: only the wooden and the portable ladder break (the steel ladder never
+		/// does, owner 2026-11-28). A base-game sound.</summary>
 		private static SoundDef CrunchFor(Thing ladder)
 		{
-			SoundDef s = ladder.def == RimMandrakeFlowWorks_DefOf.RM_LadderSteel
-				? DefDatabase<SoundDef>.GetNamedSilentFail("BuildingDestroyed_Metal_Medium")
-				: null;
-			return s ?? DefDatabase<SoundDef>.GetNamedSilentFail("BuildingDestroyed_Wood_Medium");
+			return DefDatabase<SoundDef>.GetNamedSilentFail("BuildingDestroyed_Wood_Medium");
 		}
 
 		private sealed class Sink : RM_LadderWeightMath.IBreakSink

@@ -620,6 +620,12 @@ namespace RimMandrake.FlowWorks
 			{
 				return false;
 			}
+			// the owner, 2026-11-28: the steel ladder never breaks from weight. So a creature that only "tries a ladder anyway"
+			// because it is too heavy for one (an elephant) gets no way by a steel ladder: it cannot climb it, and nothing breaks.
+			if (ladder.def == RimMandrakeFlowWorks_DefOf.RM_LadderSteel && !RM_LadderParity.ClimbEligibleByBody(p))
+			{
+				return false;
+			}
 			RM_CompLadder comp = ladder.TryGetComp<RM_CompLadder>();
 			return RM_PitTrapMath.LadderUsable(RimMandrakeFlowWorksSettings.ladderRaiseLowerEnabled,
 				comp != null && comp.raised && !comp.Props.portable, RimMandrakeFlowWorksSettings.ladderPrisonDoorEnabled,

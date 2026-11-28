@@ -51,22 +51,29 @@ namespace RimMandrake.FlowWorks.SelfTest
             Case("LadderWeight_default_lines", () =>
             {
                 float clothes = 0.25f + 0.5f, rifle = 3.5f;
+                // Retuned by the owner, 2026-11-28: "an armored human should not break it; an armored GIANT human should. Set the
+                // weight limit above any normal sized human in battle gear, or a human carrying a stone." (was 75 kg: marine and
+                // cataphract armor broke a ladder)
                 // an ordinary colonist: T-shirt, pants, flak vest, assault rifle, hauling a granite chunk in the hands
                 Assert(!Breaks(60f, clothes + 4f + rifle, 25f), "an ordinary colonist with a rifle and a flak vest, carrying a chunk, climbs");
+                Assert(!Breaks(60f, clothes + 4f + rifle, 25f, countCarried: true), "the same colonist climbs with the stone in the hands counted (93 kg)");
                 Assert(!Breaks(60f, clothes + 4f + rifle), "the same colonist without the chunk climbs");
-                Assert(Breaks(60f, clothes + 12f + 1.5f + rifle), "can-fail: a human in marine armor and helmet with a rifle breaks it");
-                Assert(Breaks(60f, clothes + 15f + 2f + rifle), "can-fail: a human in cataphract armor and helmet with a rifle breaks it");
+                Assert(!Breaks(60f, clothes + 12f + 1.5f + rifle), "a normal-sized human in marine armor and helmet with a rifle climbs");
+                Assert(!Breaks(60f, clothes + 15f + 2f + rifle), "a normal-sized human in cataphract armor and helmet with a rifle climbs");
+                Assert(Breaks(60f * 1.25f, clothes + 15f + 2f + rifle), "can-fail: a giant human (body size 1.25) in cataphract armor breaks it");
+                Assert(Breaks(60f * 1.5f, clothes + 12f + 1.5f + rifle), "can-fail: a giant human (body size 1.5) in marine armor breaks it");
                 Assert(Breaks(60f * 4f) && Breaks(60f * 2.4f), "can-fail: an elephant or thrumbo (240 kg) and a muffalo (144 kg) break it");
                 Assert(!Breaks(60f * 0.86f), "a husky (51.6 kg) does not");
                 Assert(!Breaks(60f * 0.35f, clothes), "a human child does not");
                 Assert(Breaks(60f * 3f) && !Breaks(60f, 2f), "a mechanoid by the same sum: a centipede breaks it, a lancer does not");
-                Assert(Limit >= 60f + clothes + 4f + rifle && Limit < 60f + clothes + 12f + 1.5f + rifle,
-                    "the default lies between the ordinary colonist and the lightest armored soldier");
+                Assert(Limit >= 60f + clothes + 15f + 2f + rifle && Limit >= 60f + clothes + 4f + rifle + 25f
+                    && Limit < 60f * 1.25f + clothes + 15f + 2f + rifle,
+                    "the default lies above every normal-sized human in battle gear and a colonist carrying a stone, and below an armored giant");
             });
             Case("LadderWeight_gear_and_carried_count", () =>
             {
                 Assert(!Breaks(60f, 10f), "body and light gear climb");
-                Assert(Breaks(60f, 20f), "can-fail: gear and inventory count in the sum");
+                Assert(Breaks(60f, 40f), "can-fail: gear and inventory count in the sum");
                 Assert(Math.Abs(RM_LadderWeightMath.ClimberKg(60f, 20f, 30f, true) - 110f) < 1e-3f, "with the setting on, the carried thing counts");
                 Assert(Breaks(60f, 0.75f, 60.75f, countCarried: true), "can-fail: carried counted, a rescuer carrying a colonist breaks it");
                 Assert(!Breaks(60f, 0.75f, 60.75f, countCarried: false), "by default the thing in the hands does not count (rescues, hauls)");
@@ -83,8 +90,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             Case("LadderWeight_break_outcome", () =>
             {
                 var s = new Sink();
-                Assert(RM_LadderWeightMath.TryBreak(true, Limit, 60f, 20.25f, 0f, false, true, "Hawk", "wooden ladder", s),
-                    "can-fail: the cataphract climber breaks it");
+                Assert(RM_LadderWeightMath.TryBreak(true, Limit, 90f, 20.25f, 0f, false, true, "Hawk", "wooden ladder", s),
+                    "can-fail: the giant in cataphract armor breaks it");
                 Assert(s.destroyed == 1, "the ladder is destroyed once");
                 Assert(s.kept == 1, "the pawn stays on the side it started");
                 Assert(s.sounds == 1, "one crunch");
@@ -105,6 +112,18 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(RM_LadderWeightMath.HeavyTries(true, Limit, 240f, -1), "can-fail: an elephant over the limit tries a ladder");
                 Assert(!RM_LadderWeightMath.HeavyTries(true, Limit, 51.6f, -1), "a dog under the limit does not (it cannot climb)");
                 Assert(!RM_LadderWeightMath.HeavyTries(true, Limit, 240f, 0), "a per-creature never-climbs judgment still stands");
+            });
+            Case("LadderWeight_steel_never_breaks", () =>
+            {
+                // the owner, 2026-11-28: "The Steel Ladder should NOT BREAK from weight. Period."
+                Assert(!RM_LadderWeightMath.LadderCanBreak(true), "can-fail: a steel ladder never breaks from weight");
+                Assert(RM_LadderWeightMath.LadderCanBreak(false), "a wooden or portable ladder can break");
+                string w = Src("Superdeep", "RM_LadderWeight.cs");
+                RiverSwitchFlipChecks.Has(w, @"RM_LadderWeightMath\.LadderCanBreak\(ladder\.def == RimMandrakeFlowWorks_DefOf\.RM_LadderSteel\)",
+                    "the live break asks the rule, with the steel ladder's def");
+                string u = Src("Superdeep", "RM_LadderUtility.cs");
+                RiverSwitchFlipChecks.Has(u, @"RM_LadderSteel && !RM_LadderParity\.ClimbEligibleByBody\(p\)",
+                    "a steel ladder gives no way to a creature that only tries a ladder because it is too heavy");
             });
             Case("LadderWeight_wiring", () =>
             {
