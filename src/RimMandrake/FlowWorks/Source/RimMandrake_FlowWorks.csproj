@@ -108,6 +108,7 @@
     <Compile Include="Hose\HoseCorridorVersions.cs" />
     <Compile Include="Hose\RM_HoseBands.cs" />
     <Compile Include="Hose\HoseRelay.cs" />
+    <Compile Include="Hose\TankDrawnPort.cs" />
     <Compile Include="Hose\HoseCrossShadows.cs" />
     <Compile Include="Hose\ReelIntakeGeometry.cs" />
     <Compile Include="Hose\RM_HoseSettings.cs" />
@@ -372,6 +373,7 @@
     <Compile Include="Machinery\RM_LineLook.cs" />
     <Compile Include="Machinery\LiquidJoinRule.cs" />
     <Compile Include="Machinery\TankArtEdges.cs" />
+    <Compile Include="Machinery\TankDrawnPortTable.cs" />
     <Compile Include="Machinery\RM_LiquidJoins.cs" />
     <Compile Include="Machinery\RM_WreckedLinksProof.cs" />
     <Compile Include="Machinery\PipeStraightVariants.cs" />

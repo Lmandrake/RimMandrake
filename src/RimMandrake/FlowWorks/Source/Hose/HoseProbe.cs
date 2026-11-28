@@ -220,7 +220,7 @@ namespace RimMandrake.FlowWorks.Hose
               .Append(",\"retracts\":").Append(RM_MapComponent_Hoses.Retracts)
               .Append(",\"live\":{\"carryDraws\":").Append(comp.lastCarryDraws).Append(",\"clipDraws\":").Append(comp.lastClipDraws)
               .Append(",\"ghostDraws\":").Append(comp.lastGhostDraws).Append(",\"ghosts\":").Append(comp.GhostCount)
-              .Append(",\"portCouplings\":").Append(comp.lastPortCouplings).Append(",\"pumpSockets\":").Append(RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.lastSockets).Append(",\"prefixBuilds\":").Append(comp.carryPrefixBuilds)
+              .Append(",\"portCouplings\":").Append(comp.lastPortCouplings).Append(",\"spigotCouplings\":").Append(comp.lastSpigotCouplings).Append(",\"pumpSockets\":").Append(RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.lastSockets).Append(",\"prefixBuilds\":").Append(comp.carryPrefixBuilds)
               .Append(",\"far\":").Append(B(comp.lastFar)).Append(",\"placed\":").Append(HoseEvents.Placed).Append(",\"lifted\":").Append(HoseEvents.Lifted).Append('}')
               .Append(",\"hoses\":[");
             bool first = true;
@@ -288,6 +288,8 @@ namespace RimMandrake.FlowWorks.Hose
                   // laid end's coupling sits on (null = the shared edge's midpoint); proof_hose NS_hose_ends_on_ports reads both
                   .Append(",\"nozzleTip\":[").Append(D(r.Rect.NozzleTip.X)).Append(',').Append(D(r.Rect.NozzleTip.Z)).Append(']')
                   .Append(",\"portEnd\":").Append(r.laid && comp.PortEnd(r, out V2 pe, out _) ? "[" + D(pe.X) + "," + D(pe.Z) + "]" : "null")
+                  // RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND: true = this end holds its tank's drawn spigot (TankDrawnPort)
+                  .Append(",\"onDrawnPort\":").Append(comp.OnDrawnPort(r, out _, out _) ? "true" : "false")
                   .Append(",\"relayTo\":").Append(RelayPos(comp.RelayOf(r)))
                   .Append(",\"fedBy\":[").Append(string.Join(",", comp.FeedersOf(r).Select(f => RelayPos(f)))).Append(']')
                   .Append(",\"endPoint\":").Append(r.laid ? EndPos(comp, r) : "null")

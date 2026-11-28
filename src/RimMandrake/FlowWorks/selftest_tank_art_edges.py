@@ -19,6 +19,15 @@ measurement reads 0, the canvas edge). For those three this script rebuilds the 
 art, requires it to equal the installed PNG pixel for pixel (red if not: the art was reinstalled some other way and the
 body under the fittings is UNMEASURED), and measures the outline on that base, i.e. the body without its fittings.
 
+DRAWN HOSE PORTS (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND; owner by card 2026-11-28: "connect a hose to the
+port the first time and just have additional hoses connect "behind" it"): the v4 cargo and extra-tall pictures (Industrial,
+Futuristic) draw ONE hose spigot on the south face, its open bore towards the camera. DRAWN_PORTS names which picture carries
+one and on which side (read by eye; the two tall v4 pictures draw none: Futuristic shows panels only, Industrial a front valve
+with no open bore). This script finds the bore in the installed art -- the darkest 4 % of opaque pixels in a window
++-0.25 cell across and 0.8 cell up from the side's footprint edge, centred on the seed -- and writes its centroid to
+Source/Machinery/TankDrawnPortTable.cs (along = cells from the footprint minimum along the edge, inset = cells from the edge
+inward). A window with no compact dark blob is a FAIL (the art moved its port, or lost it). --write regenerates both files.
+
 Inset = cells from the footprint edge INWARD (along the step from the pipe into the tank) to the drawn edge, on the
 lane's centre line (lane = the pipe cell's index along that side, 0 or 1). Negative = the art overhangs the footprint
 (the tall tanks' tops, drawn up over the pipe cell north of them).
@@ -36,6 +45,15 @@ sys.path.insert(0, os.path.join(HERE, "art_source", "TankPorts"))
 import modern_port_fittings  # noqa: E402  (the fittings overlay: which pictures carry one, and their base art)
 TEX = os.path.join(HERE, "Textures", "RimMandrake", "FlowWorks", "Tank")
 OUT = os.path.join(HERE, "Source", "Machinery", "TankArtEdges.cs")
+PORT_OUT = os.path.join(HERE, "Source", "Machinery", "TankDrawnPortTable.cs")
+# (def, look) -> (side of the tank that carries the drawn spigot, seed along the edge in cells from the footprint minimum)
+DRAWN_PORTS = {
+    ("RM_UniversalCargoTank", "Industrial"): ("south", 1.0),
+    ("RM_UniversalCargoTank", "Futuristic"): ("south", 1.0),
+    ("RM_UniversalCargoTankXTall", "Industrial"): ("south", 1.0),
+    ("RM_UniversalCargoTankXTall", "Futuristic"): ("south", 1.0),
+}
+PORT_WINDOW_ACROSS, PORT_WINDOW_UP, PORT_DARK_PCT, PORT_MIN_PX, PORT_MAX_SPREAD = 0.25, 0.8, 4, 200, 0.15
 DEFS = [os.path.join(HERE, "Defs", "LiquidTypes", "ThingDefs", "RM_LiquidTank.xml"),
         os.path.join(HERE, "Defs", "Machinery", "RM_LiquidLogistics.xml")]
 STYLES = os.path.join(HERE, "Defs", "LiquidTypes", "ThingDefs", "RM_LiquidTankStyles.xml")
@@ -120,6 +138,67 @@ def measure(tank, look, size, ds, off):
     return res
 
 
+def measure_port(tank, look, size, ds, off, side, seed):
+    """The drawn spigot's bore centre (along, inset) in footprint cells, or None (a FAIL is recorded)."""
+    if side != "south":
+        fails.append("%s %s: a drawn port on the %s side is not measured (only south is built)" % (tank, look, side))
+        return None
+    im = np.array(Image.open(os.path.join(TEX, look, tank + ".png")).convert("RGBA")).astype(float)
+    h, w = im.shape[:2]
+    ppx, ppz = w / ds[0], h / ds[1]
+    fw, fh = int(size[0]), int(size[1])
+    ax0 = fw / 2.0 - ds[0] / 2.0 + off[0]
+    az0 = fh / 2.0 - ds[1] / 2.0 + off[2]
+    x0 = int(round((seed - PORT_WINDOW_ACROSS - ax0) * ppx)); x1 = int(round((seed + PORT_WINDOW_ACROSS - ax0) * ppx))
+    y1 = int(round(h - (0 - az0) * ppz)); y0 = int(round(h - (PORT_WINDOW_UP - az0) * ppz))
+    x0, x1, y0, y1 = max(0, x0), min(w, x1), max(0, y0), min(h, y1)
+    win = im[y0:y1, x0:x1]
+    opaque = win[..., 3] > 128
+    if opaque.sum() < PORT_MIN_PX:
+        fails.append("%s %s: no opaque art where the drawn port should be" % (tank, look))
+        return None
+    lum = 0.299 * win[..., 0] + 0.587 * win[..., 1] + 0.114 * win[..., 2]
+    dark = opaque & (lum <= np.percentile(lum[opaque], PORT_DARK_PCT))
+    ys, xs = np.nonzero(dark)
+    spread = max(xs.std(), ys.std()) / ppx if len(xs) else 9
+    if len(xs) < PORT_MIN_PX // 2 or spread > PORT_MAX_SPREAD:
+        fails.append("%s %s: no compact bore in the port window (%d dark px, spread %.3f cell)" % (tank, look, len(xs), spread))
+        return None
+    along = ax0 + (xs.mean() + x0 + 0.5) / ppx
+    inset = az0 + (h - (ys.mean() + y0 + 0.5)) / ppz
+    return along, inset
+
+
+def generate_ports():
+    defs, styles = read_defs()
+    rows = []
+    for (tank, look), (side, seed) in sorted(DRAWN_PORTS.items()):
+        size, (ds, off) = defs[tank]
+        sds, soff = styles.get(tank + "_" + look, (ds, off))
+        m = measure_port(tank, look, size, sds, soff, side, seed)
+        if m is not None:
+            rows.append((tank, look, SIDES.index(side), m[0], m[1]))
+    L = []
+    L.append("// GENERATED by FlowWorks/selftest_tank_art_edges.py --write from the installed tank art; do not edit by hand.")
+    L.append("// Verse-free (the SelfTest compiles this file). RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND.")
+    L.append("namespace RimMandrake.FlowWorks.Machinery")
+    L.append("{")
+    L.append("    /// <summary>The ONE hose port each tank picture draws (the v4 cargo / extra-tall spigot): the bore's centre measured from")
+    L.append("    /// Textures/RimMandrake/FlowWorks/Tank at each def's drawSize/drawOffset. Side: 0 south 1 north 2 west 3 east (the tank side")
+    L.append("    /// that carries it). Along = cells from the footprint minimum along that edge; Inset = cells from the edge inward. A def and")
+    L.append("    /// look with no row draws no hose port. The rule that uses it: Hose/TankDrawnPort.cs.</summary>")
+    L.append("    public static class TankDrawnPortTable")
+    L.append("    {")
+    L.append("        public static readonly string[] Defs = { %s };" % ", ".join('"%s"' % r[0] for r in rows))
+    L.append("        public static readonly string[] Looks = { %s };" % ", ".join('"%s"' % r[1] for r in rows))
+    L.append("        public static readonly int[] Side = { %s };" % ", ".join(str(r[2]) for r in rows))
+    L.append("        public static readonly double[] Along = { %s };" % ", ".join("%.3f" % r[3] for r in rows))
+    L.append("        public static readonly double[] Inset = { %s };" % ", ".join("%.3f" % r[4] for r in rows))
+    L.append("    }")
+    L.append("}")
+    return "\n".join(L) + "\n", rows
+
+
 def generate():
     defs, styles = read_defs()
     rows = []
@@ -176,15 +255,21 @@ def generate():
 
 def main():
     text, rows = generate()
+    ptext, prows = generate_ports()
     if "--write" in sys.argv:
         open(OUT, "w", encoding="utf-8", newline="\n").write(text)
         print("wrote", OUT)
+        open(PORT_OUT, "w", encoding="utf-8", newline="\n").write(ptext)
+        print("wrote", PORT_OUT)
     else:
-        cur = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-        if cur != text:
-            fails.append("Source/Machinery/TankArtEdges.cs differs from the installed art's measurement (run --write)")
-        else:
-            print("ok    TankArtEdges.cs matches the installed art (%d tank x look rows)" % len(rows))
+        for path, t, n, what in ((OUT, text, len(rows), "tank x look rows"), (PORT_OUT, ptext, len(prows), "drawn ports")):
+            cur = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+            if cur != t:
+                fails.append("Source/Machinery/%s differs from the installed art's measurement (run --write)" % os.path.basename(path))
+            else:
+                print("ok    %s matches the installed art (%d %s)" % (os.path.basename(path), n, what))
+    for tank, look, side, along, inset in prows:
+        print("ok    %s %s: drawn port on the %s side, along %.3f, inset %.3f" % (tank, look, SIDES[side], along, inset))
     # sanity: the measurement can see -- the live capture's Scrapper universal tank skid sits ~0.46 cell above its footprint
     sc = [v for t, l, v in rows if t == "RM_LiquidTank" and l == "Scrapper"][0]
     if not (0.40 <= sc[0] <= 0.50):

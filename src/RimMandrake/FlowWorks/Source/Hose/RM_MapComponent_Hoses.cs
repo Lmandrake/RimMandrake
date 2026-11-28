@@ -1621,7 +1621,7 @@ namespace RimMandrake.FlowWorks.Hose
         {
             float y0 = (float)RimMandrake.Shared.Slack.DrawOrder.Alt(RimMandrake.Shared.Slack.DrawOrder.LayerHose) + RimMandrake.Shared.Slack.DrawOrder.HoseBaseLift;
             lastWrapDraws = lastFeedDraws = lastFeedPipeDraws = lastReelEndHidden = lastRelayCouplings = 0;
-            lastCarryDraws = lastClipDraws = lastGhostDraws = lastPortCouplings = 0;
+            lastCarryDraws = lastClipDraws = lastGhostDraws = lastPortCouplings = lastSpigotCouplings = 0;
             lastDepthDraws = 0;
             lastPortStubs = 0;
             lastMateJoins = 0;
@@ -2211,15 +2211,19 @@ namespace RimMandrake.FlowWorks.Hose
                 double size0 = HoseMath.FittingSize(vis, PieceBand, CouplingMax), portSize = size0 * widen;
                 // HOSE_SADDLE_FIX_STOPS_SHORT_OF_PIPE: beside a pipe the coupling runs on past the cell edge to the saddle's spigot
                 bool onSaddle = PipeSaddleFace(fe, out V2 saddleFace);
-                HoseMath.PortFitting(pts, onSaddle ? saddleFace : pts[n - 1] + dp * 0.5, dp, ref portSize, vis, out V2 portFace, out double portWrap);
-                Fitting(hm, hm.CouplingBare, CouplingMax, -JoinerFace, -0.03, portFace, dp, vis, y, wrapTint, (float)(portSize / size0), portWrap, r, "port_end");
+                // RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND: the holder of a tank's drawn spigot couples on its bore,
+                // drawn over the tank like a coupling on a reel's nozzle (HoseJoints.NozzleFittingLayer); every other hose stays behind
+                bool onSpigot = OnDrawnPort(r, out V2 spigot, out _);
+                HoseMath.PortFitting(pts, onSaddle ? saddleFace : onSpigot ? spigot : pts[n - 1] + dp * 0.5, dp, ref portSize, vis, out V2 portFace, out double portWrap);
+                Fitting(hm, hm.CouplingBare, CouplingMax, -JoinerFace, -0.03, portFace, dp, vis, onSpigot ? NozzleTopY(y) : y, wrapTint, (float)(portSize / size0), portWrap, r, "port_end");
                 // HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY: the pipe's own fitting under the coupling (saddle on it, flange beside it)
                 RimMandrake.FlowWorks.Machinery.RM_LiquidJoins.DrawHosePortFitting(fe.Port, fe.PortSide.X, fe.PortSide.Z, y - 0.0006f);
                 // HOSE UNDER-COUPLERS (owner ruling 2026-10-23: "have their art go UNDER the tank or pump or other fixture"): a
                 // collar on the port point and a pipe on beneath the fixture to its centre line, in the hose band (under the
                 // building layer); it replaces the hose's own stub ribbon there. A pipe port keeps the stub path.
                 V2 portAtEdge = pts[n - 1] + dp * 0.5;
-                if (!RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.Draw(fe.Port, portAtEdge.X, portAtEdge.Z, fe.PortSide.X, fe.PortSide.Z, y - 0.001f))
+                if (onSpigot) lastSpigotCouplings++;
+                else if (!RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.Draw(fe.Port, portAtEdge.X, portAtEdge.Z, fe.PortSide.X, fe.PortSide.Z, y - 0.001f))
                     DrawPortStub(r, fe, hm, vis, y - 0.001f, pts[n - 1], onSaddle ? saddleFace : (V2?)null);
                 // owner 2026-11-23: a line joined to a pump's south covers its drawn cap, inside the bolted rim
                 RimMandrake.FlowWorks.Machinery.RM_UnderCouplers.DrawSouthSocket(fe.Port, fe.PortSide.X, fe.PortSide.Z);
@@ -2262,11 +2266,67 @@ namespace RimMandrake.FlowWorks.Hose
             HoseFreeEnd fe = FreeEndOf(r);
             if (fe.Kind != HoseEndKind.Port || fe.PortKind != HosePortKind.Tank || fe.Port == null || !fe.Port.Spawned) return false;
             CellRect rect = fe.Port.OccupiedRect();
+            string look = RimMandrake.FlowWorks.Machinery.PipeLook.LookOfThing(fe.Port);
+            // RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND: the hose that holds the picture's drawn spigot couples on it
+            if (OnDrawnPort(r, fe, rect, look, out port, out axis)) return true;
             // RM_LiquidTank's measured flange, or a lane moved onto the drawn body (OFF_BODY_PORTS, TankPortGeometry.MovedAlong)
-            if (!TankPortGeometry.HosePort(fe.Port.def.defName, RimMandrake.FlowWorks.Machinery.PipeLook.LookOfThing(fe.Port), rect.minX, rect.minZ, rect.Width, rect.Height,
+            if (!TankPortGeometry.HosePort(fe.Port.def.defName, look, rect.minX, rect.minZ, rect.Width, rect.Height,
                     fe.Cell.x, fe.Cell.z, fe.PortSide.X, fe.PortSide.Z, out port)) return false;
             axis = new V2(fe.PortSide.X, fe.PortSide.Z);
             return true;
+        }
+
+        /// <summary>RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND (owner by card 2026-11-28: <i>"connect a hose to the
+        /// port the first time and just have additional hoses connect "behind" it"</i>): true when <paramref name="r"/>'s laid end
+        /// holds its tank's drawn spigot (TankDrawnPort: the lowest reel id in front of it); port = the bore, axis = into the tank.
+        /// Every other hose on that tank keeps its lane port and its under-coupler beneath the tank.</summary>
+        internal bool OnDrawnPort(CompHoseReel r, out V2 port, out V2 axis)
+        {
+            port = axis = default(V2);
+            if (r == null || !r.laid || r.carry == HoseCarryState.Retracting) return false;
+            HoseFreeEnd fe = FreeEndOf(r);
+            if (fe.Kind != HoseEndKind.Port || fe.PortKind != HosePortKind.Tank || fe.Port == null || !fe.Port.Spawned) return false;
+            return OnDrawnPort(r, fe, fe.Port.OccupiedRect(), RimMandrake.FlowWorks.Machinery.PipeLook.LookOfThing(fe.Port), out port, out axis);
+        }
+
+        private bool OnDrawnPort(CompHoseReel r, HoseFreeEnd fe, CellRect rect, string look, out V2 port, out V2 axis)
+        {
+            port = axis = default(V2);
+            string def = fe.Port.def.defName;
+            if (!TankDrawnPort.Faces(def, look, rect.minX, rect.minZ, rect.Width, rect.Height, fe.Cell.x, fe.Cell.z, fe.PortSide.X, fe.PortSide.Z)) return false;
+            if (DrawnPortHolderId(fe.Port, def, look, rect) != r.parent.thingIDNumber) return false;
+            if (!TankDrawnPort.PortPoint(def, look, rect.minX, rect.minZ, rect.Width, rect.Height, out double px, out double pz, out int ax, out int az)) return false;
+            port = new V2(px, pz);
+            axis = new V2(ax, az);
+            return true;
+        }
+
+        // the drawn port's holder per tank, re-read once per tick and frame (a hose wound in while paused frees it at once)
+        private readonly Dictionary<int, int> drawnPortHolder = new Dictionary<int, int>();
+        private int drawnPortTick = -1, drawnPortFrame = -1;
+        private readonly List<TankPortEnd> drawnPortEnds = new List<TankPortEnd>();
+
+        /// <summary>The thing id of the reel whose laid end holds <paramref name="tank"/>'s drawn port, or -1.</summary>
+        internal int DrawnPortHolderId(Thing tank, string def, string look, CellRect rect)
+        {
+            int now = Find.TickManager?.TicksGame ?? 0, frame = Time.frameCount;
+            if (now != drawnPortTick || frame != drawnPortFrame) { drawnPortHolder.Clear(); drawnPortTick = now; drawnPortFrame = frame; }
+            if (drawnPortHolder.TryGetValue(tank.thingIDNumber, out int id)) return id;
+            List<TankPortEnd> ends = drawnPortEnds;
+            ends.Clear();
+            IReadOnlyList<CompHoseReel> rs = OrderedReels();
+            for (int i = 0; i < rs.Count; i++)
+            {
+                CompHoseReel o = rs[i];
+                if (o == null || o.parent == null || !o.parent.Spawned || !o.laid || o.carry == HoseCarryState.Retracting) continue;
+                HoseFreeEnd ofe = FreeEndOf(o);
+                if (ofe.Kind != HoseEndKind.Port || ofe.Port != tank) continue;
+                ends.Add(new TankPortEnd(o.parent.thingIDNumber, ofe.Cell.x, ofe.Cell.z, ofe.PortSide.X, ofe.PortSide.Z));
+            }
+            int h = TankDrawnPort.Holder(def, look, rect.minX, rect.minZ, rect.Width, rect.Height, ends);
+            id = h < 0 ? -1 : ends[h].Id;
+            drawnPortHolder[tank.thingIDNumber] = id;
+            return id;
         }
 
         /// <summary>
@@ -2339,6 +2399,8 @@ namespace RimMandrake.FlowWorks.Hose
         public readonly Dictionary<CompHoseReel, double> lastDrawnLen = new Dictionary<CompHoseReel, double>();
         internal readonly Dictionary<CompHoseReel, V2> lastHand = new Dictionary<CompHoseReel, V2>();
         public int lastCarryDraws, lastClipDraws, lastGhostDraws, lastPortCouplings, carryPrefixBuilds;
+        /// <summary>State read: port couplings drawn on a tank's drawn spigot last frame (TankDrawnPort; probe / live look).</summary>
+        public int lastSpigotCouplings;
 
         // ------------------------------------------------------------------ HOSE_SPLICE_BUILD_MATES_BY_SLOPE
         /// <summary>A coupled pair: A = the lower thing id; the solve (axis, coupling point, each end's cached seed) and its key

@@ -27,6 +27,13 @@ placed by this file's own transform, never by the C# under test -- under the fix
       at least REACH_TOL before the coupler's inner end (no daylight between the coupler and the fixture).
 The fixture-alone gap is still printed (--table, "raw").
 
+DRAWN SPIGOTS (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND, owner by card 2026-11-28): a picture that draws one hose
+port (Source/Machinery/TankDrawnPortTable.cs, measured from the art by selftest_tank_art_edges.py) gives it to the first hose in
+front of it; that hose's coupling face sits on the bore, drawn over the tank. Each row must be opaque art across the hose's
+width at the bore, inside the footprint's front cell row, and within a half-cell slide of a lane's centre (the end cell it is
+laid from). The other hoses keep the under-couplers measured above (Hose/TankDrawnPort.cs; offline cases TankDrawnPort_* in
+the C# SelfTest).
+
 Known reds are listed in KNOWN with the item that owns them: they print KNOWN and keep the suite green; a NEW red, or a
 KNOWN entry that now passes (prune it), is a FAIL. Can-fail: the Modern tall tank art of fb34c9bc2d (before the
 2026-10-22 lane fittings) must measure red on west/east.
@@ -262,6 +269,62 @@ def gap_at(alpha, g, size, pt, side, half_w):
     """The fixture's art alone: largest inward gap from the port to its first opaque pixel over the hose's width."""
     f, step = fixture_opaque(alpha, g, size)
     return gap_fn(f, step, pt, side, half_w)
+
+
+# ------------------------------------------------------------------ drawn spigots (TankDrawnPortTable.cs)
+DRAWN_TABLE = os.path.join(HERE, "Source", "Machinery", "TankDrawnPortTable.cs")
+
+
+def drawn_ports():
+    """[(def, look, side, along, inset)] parsed from the generated table, or None."""
+    try:
+        t = open(DRAWN_TABLE, encoding="utf-8").read()
+    except OSError:
+        return None
+    cols = {}
+    for name in ("Defs", "Looks", "Side", "Along", "Inset"):
+        m = re.search(r"\b%s = \{([^}]*)\}" % name, t)
+        if not m:
+            return None
+        cols[name] = [x.strip().strip('"') for x in m.group(1).split(",") if x.strip()]
+    sides = ["south", "north", "west", "east"]
+    return [(d, l, sides[int(sd)], float(a), float(i)) for d, l, sd, a, i in
+            zip(cols["Defs"], cols["Looks"], cols["Side"], cols["Along"], cols["Inset"])]
+
+
+def check_drawn_ports(defs, half_w, rows=None):
+    """Every drawn spigot sits on opaque art, in the footprint's front row, a half-cell slide from a lane. Returns the misses."""
+    rows = drawn_ports() if rows is None else rows
+    misses = []
+    if rows is None:
+        return ["TankDrawnPortTable.cs not parsed"]
+    by = {b["def"]: b for b in defs}
+    for d, look, side, along, inset in rows:
+        b = by.get(d)
+        g = b["looks"].get(look) if b else None
+        if g is None:
+            misses.append("%s %s: no such tank look in Defs" % (d, look))
+            continue
+        alpha, src = load_alpha(g["texPath"])
+        if alpha is None:
+            misses.append("%s %s: %s" % (d, look, src))
+            continue
+        f, _ = fixture_opaque(alpha, g, b["size"])
+        w, h = b["size"]
+        span = w if side in ("south", "north") else h
+        nx, nz = SIDES[side]
+        # the bore in footprint-local cells: the side's edge, then inset inward (against the side's outward normal)
+        ex = {"south": along, "north": along, "west": 0, "east": w}[side]
+        ez = {"south": 0, "north": h, "west": along, "east": along}[side]
+        px, pz = ex - nx * inset, ez - nz * inset
+        tx, tz = -nz, nx
+        opaque = all(f(px + tx * t, pz + tz * t) for t in np.linspace(-half_w, half_w, 9))
+        lane_ok = any(abs(along - (lane + 0.5)) <= 0.5 + 1e-9 for lane in range(span))
+        front = 0 < inset < 1
+        if not (opaque and lane_ok and front):
+            misses.append("%s %s: drawn port %s along %.3f inset %.3f: opaque %s, within a lane's slide %s, in the front row %s"
+                          % (d, look, side, along, inset, opaque, lane_ok, front))
+    return misses
 
 
 # ------------------------------------------------------------------ the under-coupler, composed here (never by the C#)
@@ -524,6 +587,15 @@ def main():
                          capture_output=True, text=True, timeout=600)
     check(gen.returncode == 0, "UnderCouplerReach.cs is what under_coupler_reach.py measures from the installed art (%s)" % gen.stdout.strip()[-120:])
     can_fail_crossing(defs, dz_table, half_w, geo)
+    dp = drawn_ports()
+    check(dp is not None and len(dp) == 4, "TankDrawnPortTable.cs parsed: %d drawn spigots (the four v4 cargo / extra-tall pictures)" % len(dp or []))
+    for miss in check_drawn_ports(defs, half_w):
+        check(False, "DRAWN SPIGOT " + miss)
+    if dp:
+        # can-fail: a spigot moved up into the tank's body (off the front row) and one moved off the art must both go red
+        planted = [(dp[0][0], dp[0][1], dp[0][2], dp[0][3], 1.4), (dp[0][0], dp[0][1], dp[0][2], 3.9, 0.4)]
+        check(len(check_drawn_ports(defs, half_w, planted)) == 2, "can-fail: a spigot off the front row and one off the art both read red")
+    print("drawn spigots: %s" % ", ".join("%s %s %s (%.3f, %.3f)" % r for r in (dp or [])))
     red, known_seen = {}, set()
     n = raw_red = 0
     for b in sorted(defs, key=lambda x: x["def"]):

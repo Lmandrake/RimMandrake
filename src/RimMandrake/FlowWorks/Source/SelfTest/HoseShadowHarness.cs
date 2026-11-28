@@ -104,7 +104,7 @@ namespace RimMandrake.FlowWorks.SelfTest.HoseShadowHarness
         private static bool LegacyFrame;
         private bool lastFar;
         private int lastWrapDraws, lastFeedDraws, lastFeedPipeDraws, lastReelEndHidden, lastRelayCouplings,
-            lastCarryDraws, lastClipDraws, lastGhostDraws, lastPortCouplings, lastDepthDraws, lastPortStubs,
+            lastCarryDraws, lastClipDraws, lastGhostDraws, lastPortCouplings, lastSpigotCouplings, lastDepthDraws, lastPortStubs,
             lastMateJoins, lastOverDraws, lastCrossShadowDraws, lastDeferredRebuilds, lastDeferredCross, lastDeferredMates;
         private static int DeferredRebuildsTotal, DeferredCrossTotal;
         private long rebuildSpent, crossSpent;

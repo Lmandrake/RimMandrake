@@ -2212,7 +2212,8 @@ namespace RimMandrake.FlowWorks.SelfTest
             HoseRulingTextChecks.Run(Case);    // hose leftovers + ruling #3 text (HoseRulingTextChecks.cs)
             PipeStyleChecks.Run(Case);         // rigid pipe looks + build-menu placement (owner rulings 2026-10-11)
             LineLookChecks.Run(Case);          // a look picked on any FlowWorks part restyles its whole line (owner walk 2026-11-22)
-            LiquidJoinChecks.Run(Case);        // liquid-join draw hooks + hose thickness (HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY)
+            LiquidJoinChecks.Run(Case);
+            TankDrawnPortChecks.Run(Case);     // the first hose on a tank's drawn port, the rest behind (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND)        // liquid-join draw hooks + hose thickness (HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY)
             PumpSouthSocketChecks.Run(Case);   // the pipe end over the pump's south cap
             ReelRiserShadowChecks.Run(Case);   // owner cards 2026-10-22: reel turns, pipe riser onto the tank flange, empty-hose shadow
             HoseEndLipChecks.Run(Case);        // HOSE_MOUTH_FIX_FACE_ON_DISC edge-on open end, HOSE_REEL_SHADOW_FIX_FULL_TILE_SQUARE (HoseEndLipChecks.cs)
