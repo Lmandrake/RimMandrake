@@ -1,0 +1,3 @@
+A stop step (ExecStopPost) of a detached run that runs one ./publish per ledger write can pass TimeoutStopSec=600 (10 reader filings at about 45 s each, 2026-11-28). systemd then skips every later stop step, the clone's return among them, and the clone stands stranded until disk.pool_breach rings. Write the ledger lines with no --publish each and land them with one ./publish --ledger. The hourly clock rm-clone-return (detached_helper.py return --all) is the net for any return that never ran.
+item: OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL
+home: design/specs/2026-11-19-run-return-reap/boundary.md
