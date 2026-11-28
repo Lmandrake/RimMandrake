@@ -96,7 +96,10 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   rotated among themselves, then every other mod.
 - **site-saves-ship-when-the-registry-changes.** The tick copies every registered test-site save
   (`test_site_saves.json`) that SteveDesktop lacks, or holds in another version (sha256), when the registry changed
-  since the last good copy. A failed copy is tried again after 30 min (`SITE_RETRY_S`), never every tick.
+  since the last good copy. A failed copy is tried again after 30 min (`SITE_RETRY_S`), never every tick. The same
+  copy ships ArchBig's def-shaping mod settings (Cherry Picker's removal list), and a new one on ArchBig ships once
+  more. A tick that copies nothing touches `QHOME/site_saves_stage.json`, so its mtime is the last tick that weighed
+  the copy.
 
 ## ROUTING LIMITS
 

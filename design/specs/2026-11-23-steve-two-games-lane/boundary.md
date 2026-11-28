@@ -77,7 +77,8 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
 - **steve-games-load-archbigs-def-set.** The tick's copy (`sync_test_mods.py --sites`) also puts each file of
   `game_instance.DEF_SHAPING_SETTINGS` (Cherry Picker's removal list) from ArchBig's Config into the Config beside
   each target Saves folder, Steve1's and Steve2's, compared by sha256; a new file on ArchBig moves the tick's key, so
-  the copy runs once more. `--def-settings` alone exits 0 when every game holds ArchBig's file, 1 when one differs,
+  the copy runs once more; a tick that copies nothing touches `QHOME/site_saves_stage.json`, so its mtime is the last
+  tick that weighed the copy. `--def-settings` alone exits 0 when every game holds ArchBig's file, 1 when one differs,
   2 when it could not look. (2026-11-28: Steve1 and Steve2 held no `Mod_3521312241_Mod_CherryPicker.xml`, so they
   removed none of the campaign's defs; ArchSmall's save of the same gap loaded on ArchBig with 132 errors:
   RIMMANDRAKE_CHECK_STEVEDESKTOP_CHERRY_PICKER_SETTINGS_ARCHSMALL_HAD_NONE.)

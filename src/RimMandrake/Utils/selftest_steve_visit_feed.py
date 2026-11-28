@@ -454,7 +454,11 @@ def _site_saves_ship():
     # RIMMANDRAKE_CHECK_STEVEDESKTOP_CHERRY_PICKER_SETTINGS_ARCHSMALL_HAD_NONE: the same copy ships ArchBig's Cherry
     # Picker removal list to the Steve games; a new list on ArchBig ships once more, the registry unchanged
     calls.clear()
+    os.utime(str(stage), (1, 1))
     T.site_stage_step(now=NOW + 7200, run=run_ok)             # the last good copy shipped "cuts-v1": nothing
+    check(os.path.getmtime(str(stage)) > 1 and calls == [],
+          "site-saves-ship-when-the-registry-changes: a tick with nothing to copy still stamps the stage file's mtime, "
+          "the reading of the item's --live promise (%s)" % os.path.getmtime(str(stage)))
     T.def_settings_digest = lambda: "cuts-v2"
     T.site_stage_step(now=NOW + 7260, run=run_ok)
     T.site_stage_step(now=NOW + 7320, run=run_ok)
