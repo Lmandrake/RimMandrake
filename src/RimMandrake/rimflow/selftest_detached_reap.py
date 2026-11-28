@@ -23,6 +23,9 @@ import detached_helper as DH  # noqa: E402
 
 FAILS = []
 KIDS = []
+# --at REV: the clock files as that commit held them (the class guard of OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL: red at
+# da3538472e^, where no clock swept a return that never ran)
+AT = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv[:-1] else None
 N = [0]
 
 
@@ -246,11 +249,22 @@ def t_a_return_that_never_ran_is_swept():
     check("a-return-that-never-ran-is-swept: return --all gives back the clone of a run that ended two hours ago",
           not os.path.exists(clone) and (DH.read_record(unit) or {}).get("returned"), text)
     sd = os.path.join(os.path.dirname(HERE), "Utils", "systemd")
+
+    import time_budget as TB
+
+    def text(name):     # the folder file, or with --at REV the file as that commit held it (the class guard's replay)
+        if not AT:
+            return open(os.path.join(sd, name)).read()
+        r = subprocess.run(["git", "-C", HERE, "show", "%s:src/RimMandrake/Utils/systemd/%s" % (AT, name)],
+                           capture_output=True, text=True, timeout=TB.CALL_S)
+        if r.returncode:
+            raise OSError("%s has no %s" % (AT, name))
+        return r.stdout
     try:
-        svc = open(os.path.join(sd, "rm-clone-return.service")).read()
-        tmr = open(os.path.join(sd, "rm-clone-return.timer")).read()
+        svc = text("rm-clone-return.service")
+        tmr = text("rm-clone-return.timer")
         import json
-        clocks = json.load(open(os.path.join(sd, "ops_clocks.json")))["clocks"]
+        clocks = json.loads(text("ops_clocks.json"))["clocks"]
     except (OSError, ValueError, KeyError) as e:
         svc, tmr, clocks = "", "", {"error": str(e)}
     ex = [ln for ln in svc.splitlines() if ln.startswith("ExecStart=")]
