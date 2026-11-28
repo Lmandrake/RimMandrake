@@ -1831,10 +1831,17 @@ def wiring(tmp, repo):
     la2 = [a for a in acts if a.get("do") == "role_launch"]
     seen.clear()
     st.setdefault("alarms", {})
+    rows_before = len(DS.load_state(d).get("history") or [])
     D.execute(la2, s2, st, xroot, True, now, dict(fx, role_launch=fake_launch(False)))
     check("execute: a launch systemd-run refuses drops the stage's open run, uncharged",
           len(seen) == 1 and seen[0][1] == la2[0]["unit"] and DS.load_state(d)["running"] is None
           and DS.load_state(d)["budget"]["spent"] == spent, (seen, DS.load_state(d)["running"]))
+    # page 2026-11-28-refused-start-leaves-no-stage-entry: the refused launch also leaves its `abort` row, not only an
+    # uncharged drop (a stage_unopen in its place drops the run with no row). Only the rows this execute wrote count:
+    # the abort_run above already left an `abort` row, and both launches may share one unit name
+    new_rows = (DS.load_state(d).get("history") or [])[rows_before:]
+    check("execute: a launch systemd-run refuses records an `abort` row naming the unit",
+          any(r.get("what") == "abort" and la2[0]["unit"] in str(r.get("why", "")) for r in new_rows), new_rows)
     # decide: the role's own run cap reaches the stage machine (min of it and what the task budget leaves)
     rowc = dict(row, run_token_cap=40000)
     dc = os.path.join(tmp, "design/concepts/Capped")
