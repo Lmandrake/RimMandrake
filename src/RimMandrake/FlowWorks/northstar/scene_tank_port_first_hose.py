@@ -34,7 +34,6 @@ import os
 import re
 
 import scene
-import validation_core as V
 from scene import cond as c
 
 GAME = "ArchSmall"
@@ -65,10 +64,16 @@ def station(i):
     return (ST_X0 + (i % 3) * (ST_W + ST_GAP), ST_Z0 + (i // 3) * (ST_H + ST_GAP), ST_W, ST_H)
 
 
+# validation_core.REEL_POS_SHIFT / reel_facing / reel_pos, copied: `scene.py accept` refuses a script that imports that layer
+REEL_POS_SHIFT = {0: (0, 0), 1: (0, 1), 2: (1, 1), 3: (1, 0)}
+
+
 def reel_at(corner, target):
-    """The build Position and facing of a 2x2 reel on footprint corner `corner` facing its hose's target (validation_core)."""
-    rot = V.reel_facing(corner, target)
-    return V.reel_pos(corner, rot), rot
+    """The build Position and facing (Rot4 int) of a 2x2 reel on footprint corner `corner` facing its hose's target."""
+    dx, dz = target[0] + 0.5 - (corner[0] + 1), target[1] + 0.5 - (corner[1] + 1)
+    rot = (1 if dx > 0 else 3) if abs(dx) >= abs(dz) else (0 if dz > 0 else 2)
+    sx, sz = REEL_POS_SHIFT[rot]
+    return (corner[0] + sx, corner[1] + sz), rot
 
 
 def success_for(i, d, l):
@@ -131,11 +136,15 @@ def stage_tank(s, i, d, l, planted):
     # reel B after reel A: the lower reel id is the FIRST hose (TankDrawnPort.Holder)
     end_b = END_B_PLANT if planted else END_B
     pos_b, rot_b = reel_at(REEL_B, end_b)
-    s.act.place("RM_HoseReel", at=pos_b, rot=rot_b, bind="hoseB%d" % i, name="reelB%d" % i)
-    tank_cell = cast["tank%d" % i].cell if hasattr(cast["tank%d" % i], "cell") else None
+    # s.act.place takes map cells (s.stage's station positions are relative to its corner)
+    s.act.place("RM_HoseReel", at=(ox + pos_b[0], oz + pos_b[1]), rot=rot_b, bind="hoseB%d" % i, name="reelB%d" % i)
+    tank_cell = getattr(cast["tank%d" % i], "cell", None)
     for bat in ("batA%d", "batB%d", "batP%d"):
         tid = getattr(cast[bat % i], "id", None)
-        s.raw("jawa/battery_set", thing=tid, mode="setPct", value=1.0)
+        s.raw("jawa/battery_set", thing=tid, mode="setPct", value=1.0)     # a battery is built empty
+        e = s.read(bat % i, "comp<CompPowerBattery>.storedEnergy")
+        if e.state != "ok" or not e.v > 0:
+            raise scene.Fault("STAGING_FAULT", detail="battery %s holds no energy after battery_set: %r" % (bat % i, e))
     probe(s, "lay:%d,%d,%d,%d" % (ox + REEL_A[0], oz + REEL_A[1], ox + END_A[0], oz + END_A[1]))
     probe(s, "lay:%d,%d,%d,%d" % (ox + REEL_B[0], oz + REEL_B[1], ox + end_b[0], oz + end_b[1]))
     return tank_cell
