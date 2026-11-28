@@ -138,8 +138,33 @@ def t_unreadable_run_records_launch_nothing():
     facts.update(mods=None, mod_runs=None, mod_runs_why="OSError: no folder")
     rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
     r = rd["items"]["SELFTEST_FIX_ALPHA_AAAA"]
+    # the real gather, over run records that cannot be listed: detached_runs reads them first, so its OSError must not
+    # crash the tick (a crashed tick writes no reading, and `status` then shows the last one as if it were now)
+    import detached_helper as DH
+    import ops_watch as OW
+    ops = os.path.join(TMP, "ops")
+    os.makedirs(ops, exist_ok=True)
+    with open(os.path.join(ops, "alarms.json"), "w", encoding="utf-8") as f:
+        f.write(__import__("json").dumps({"NIGHTLY_RED:testing.red_000001": alarm("SELFTEST_FIX_ALPHA_AAAA", [PIPE])}))
+
+    def unlistable(*a, **k):
+        raise OSError("the run records folder cannot be listed")
+        yield None
+    saved = (OW.ops_dir, DH.all_records, RD.ledger_items, RD.night_details)
+    OW.ops_dir, DH.all_records = (lambda: ops), unlistable
+    RD.ledger_items = lambda ids: {i: {"state": "proposed", "blocked": False, "owner": "RUNNER"} for i in ids}
+    RD.night_details = lambda: {}
+    reset()
+    fx2 = {k: v for k, v in world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE]})[0].items() if k != "facts"}
+    try:
+        rd2 = RD.tick(CFG, apply=True, fx=fx2, now=NOW)
+        r2 = rd2["items"].get("SELFTEST_FIX_ALPHA_AAAA") or {}
+    except Exception as e:  # noqa: BLE001  the defect: the tick dies, no reading
+        r2 = {"decision": "crashed", "why": "%s: %s" % (type(e).__name__, e)}
+    finally:
+        OW.ops_dir, DH.all_records, RD.ledger_items, RD.night_details = saved
     check("unreadable-run-records-launch-nothing", not calls["launch"] and r["decision"] == "blind"
-          and "OSError" in r["why"], r)
+          and "OSError" in r["why"] and r2.get("decision") == "blind" and "OSError" in (r2.get("why") or ""), (r, r2))
 
 
 def t_one_rerun_a_tick():

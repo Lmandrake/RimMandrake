@@ -234,10 +234,10 @@ def gather():
     alarms = _read(os.path.join(str(OW.ops_dir()), "alarms.json"), None)
     reds = red_alarms(alarms) if isinstance(alarms, dict) else None
     ids = [r["item"] for r in reds or []]
-    facts = {"reds": reds, "items": ledger_items(ids) if ids else {}, "runs": detached_runs(set(ids)) if ids else {},
-             "night": night_details()}
+    facts = {"reds": reds, "items": ledger_items(ids) if ids else {}, "runs": {}, "night": night_details()}
     if ids:
-        try:
+        try:    # the run records are read here first: one that cannot be read reads blind, never a crashed tick
+            facts["runs"] = detached_runs(set(ids))
             mods = concept_mods()
             facts["mods"] = mods
             facts["mod_runs"] = mod_runs(mods)
@@ -331,6 +331,10 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
         if led["blocked"]:
             put("blocked", "the item is blocked")
             continue
+        if "mod_runs" in facts and (mods is None or mruns is None):    # no live run, attempt or mod run is known
+            put("blind", "the run records or the mods cannot be read (%s), so a run could be live on it or in its mod"
+                % (facts.get("mod_runs_why") or "unreadable"))
+            continue
         if run.get("live"):
             put("live", "%s is live on it" % ", ".join(run["live"]))
             continue
@@ -381,10 +385,6 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
         # a red in a mod whose own run is live is that run's work in progress: no second writer in the mod, one note on
         # the run's item (RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING: 3 fixers on Pyrelands 2026-11-27)
         if "mod_runs" in facts:
-            if mods is None or mruns is None:
-                put("blind", "the run records cannot be read (%s), so a red in a mod could be a live run's own work"
-                    % (facts.get("mod_runs_why") or "unreadable"))
-                continue
             in_mods = sorted({m for m in (test_mod(t, mods) for t in red["tests"]) if m})
             live = [r for m in in_mods for r in mruns.get(m) or []]
             if live:
