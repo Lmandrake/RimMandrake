@@ -3,8 +3,8 @@ using Verse;
 
 namespace RimMandrake.CreatureBehaviors
 {
-    // ROT_GUARDIAN_GROVES_1 (rot_kit_spec.md M6, "the mimic-lure"). RUT_FalseFruit
-    // (RotSporeKit) sets this as its thingClass. Lives here rather than in
+    // ROT_GUARDIAN_GROVES_1 (rot_kit_spec.md M6, "the mimic-lure"). RM_FalseFruit
+    // (TheRot) sets this as its thingClass. Lives here rather than in
     // RotSporeKit's own Defs/ (which ships no Source/ of its own): the
     // established precedent for Rot-specific glue classes referencing this
     // assembly's mechanics is RM_CompWoundLink/RM_HediffComp_KinMending
@@ -36,11 +36,11 @@ namespace RimMandrake.CreatureBehaviors
                 if (!matGripLookupDone)
                 {
                     matGripLookupDone = true;
-                    matGripHediffCached = DefDatabase<HediffDef>.GetNamedSilentFail("RUT_MatGrip");
+                    matGripHediffCached = DefDatabase<HediffDef>.GetNamedSilentFail("RM_MatGrip");
                     if (matGripHediffCached == null)
                     {
                         Log.ErrorOnce(
-                            "[RotSporeKit] RM_Plant_FalseFruit could not find HediffDef RUT_MatGrip.",
+                            "[TheRot] RM_Plant_FalseFruit could not find HediffDef RM_MatGrip.",
                             0x52A6710);
                     }
                 }
