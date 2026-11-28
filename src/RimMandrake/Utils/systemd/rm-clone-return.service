@@ -1,0 +1,20 @@
+# Return every finished detached run's pool clone whose own return step never ran (detached_helper.py return --all; page
+# design/specs/2026-11-19-run-return-reap/boundary.md §a-return-that-never-ran-is-swept; item
+# OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL). The return is a run's last ExecStopPost; when an earlier stop step passes
+# TimeoutStopSec, systemd skips it. Measured: 3 stop-post timeouts on 2026-11-27 and 2026-11-28, and one left its clone
+# stranded with unlanded work until disk.pool_breach rang (2026-11-28 2:30 PM PST). return --all skips a run that ended
+# under an hour ago, a clone in use and a clone the caller gave; it bundles anything no remote has before the clone goes back.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-clone-return --apply --enable
+[Unit]
+Description=RimMandrake: return the pool clones of finished detached runs whose return step never ran
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/detached_helper.py return --all
+Nice=10
+# budget: danger=a hung publish or git holds this unit, and systemd starts no second run, so no stray clone is returned
+# budget: again; longest=289 s (one whole return, 1151 return units, 14 days to 2026-11-24); 16 clones at most, 10x
+TimeoutStartSec=46240

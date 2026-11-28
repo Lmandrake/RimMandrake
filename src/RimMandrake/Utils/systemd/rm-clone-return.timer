@@ -1,0 +1,9 @@
+[Unit]
+Description=Return the stray pool clones of finished detached runs every hour (detached_helper.py return --all)
+
+[Timer]
+OnBootSec=25min
+OnUnitInactiveSec=1h
+
+[Install]
+WantedBy=timers.target

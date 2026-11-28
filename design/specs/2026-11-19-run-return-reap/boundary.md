@@ -26,6 +26,11 @@ command still running when the run ends is killed. Each promise has a test of it
 
 - **a-leftover-child-is-ended-and-the-clone-returned.** A finished run whose marked child still runs with its cwd in
   the clone: the return step ends the child (TERM, then KILL) and gives the clone back; its steps name the pids.
+- **a-return-that-never-ran-is-swept.** The return is a run's last ExecStopPost, and systemd skips it when an earlier
+  stop step passes TimeoutStopSec (3 times on 2026-11-27 and 2026-11-28; one clone stood stranded until
+  disk.pool_breach rang). The hourly clock `rm-clone-return` runs `detached_helper.py return --all` from the dispatch
+  deploy: each finished run with no `returned` stamp whose pool clone still stands, and that ended an hour ago or more,
+  gets the same return step (leftovers bundled first).
 - **the-runs-own-stop-step-is-waited-for-never-killed.** A marked process in the run's own service cgroup
   (`.../<unit>.service`) is one of its stop steps, such as the end receipt `control.py ended`. The return step waits for
   it and does not signal it, so the receipt lands and the control store does not keep the run `started`. A stop step that

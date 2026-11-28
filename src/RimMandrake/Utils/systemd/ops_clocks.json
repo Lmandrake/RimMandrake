@@ -38,7 +38,8 @@
     "rm-family-clean": "rm-family-clean.timer",
     "rm-host-facts": "rm-host-facts.timer",
     "rm-defdump-db": "rm-defdump-db.timer",
-    "rm-clone-pack": "rm-clone-pack.timer"
+    "rm-clone-pack": "rm-clone-pack.timer",
+    "rm-clone-return": "rm-clone-return.timer"
   },
   "outside": {
     "rm-relentless": "the Relentless tick: retired by the owner 2026-11-13, unit masked (design/RimMandrake/retired_loops_2026-11-13.md)",

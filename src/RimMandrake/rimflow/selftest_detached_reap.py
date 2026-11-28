@@ -229,13 +229,45 @@ def t_a_reused_det_clone_takes_the_seat_identity():
           "%s | %s" % (email, line))
 
 
+def t_a_return_that_never_ran_is_swept():
+    """A finished run whose own return step never ran (systemd skipped it: an earlier stop step passed TimeoutStopSec,
+    2026-11-28) gets its clone back from the hourly clock rm-clone-return, which runs `detached_helper.py return --all`."""
+    N[0] += 1
+    item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+    clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
+    os.makedirs(clone)
+    now = time.time()
+    unit = DH.unit_name("BENCH", item, now - 7200)
+    DH.write_record({"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone,
+                     "model": "opus", "at": now - 9000, "state": os.environ["RM_DISPATCHER_STATE"], "status": "finished",
+                     "result": "success (exited 0)", "ended": now - 7200, "out": os.path.join(TMP, unit + ".out.json"),
+                     "err": os.path.join(TMP, unit + ".err")})
+    rc, text = DH.return_all(runner=runner, evictor=evictor, busy=lambda c: False, now=now)
+    check("a-return-that-never-ran-is-swept: return --all gives back the clone of a run that ended two hours ago",
+          not os.path.exists(clone) and (DH.read_record(unit) or {}).get("returned"), text)
+    sd = os.path.join(os.path.dirname(HERE), "Utils", "systemd")
+    try:
+        svc = open(os.path.join(sd, "rm-clone-return.service")).read()
+        tmr = open(os.path.join(sd, "rm-clone-return.timer")).read()
+        import json
+        clocks = json.load(open(os.path.join(sd, "ops_clocks.json")))["clocks"]
+    except (OSError, ValueError, KeyError) as e:
+        svc, tmr, clocks = "", "", {"error": str(e)}
+    ex = [ln for ln in svc.splitlines() if ln.startswith("ExecStart=")]
+    check("a-return-that-never-ran-is-swept: the clock rm-clone-return runs return --all from the dispatch deploy, hourly",
+          len(ex) == 1 and ex[0].endswith("/home/mandrake/rm/dispatch/src/RimMandrake/rimflow/detached_helper.py return --all")
+          and "OnUnitInactiveSec=1h" in tmr and clocks.get("rm-clone-return") == "rm-clone-return.timer",
+          "%s | %s | %s" % (ex, tmr.strip()[-60:], clocks.get("rm-clone-return", clocks.get("error"))))
+
+
 def main():
     try:
         for t in (t_a_leftover_child_is_ended_and_the_clone_returned, t_the_runs_own_stop_step_is_waited_for_never_killed,
                   t_an_unmarked_process_in_the_clone_keeps_it,
                   t_another_units_marker_is_not_this_runs, t_a_blind_scan_kills_nothing,
                   t_a_child_of_another_users_process_does_not_blind_the_scan,
-                  t_a_reused_det_clone_takes_the_seat_identity, t_role_launch_scan_rules_out_zombies):
+                  t_a_reused_det_clone_takes_the_seat_identity, t_role_launch_scan_rules_out_zombies,
+                  t_a_return_that_never_ran_is_swept):
             try:
                 t()
             except Exception as e:  # noqa: BLE001
