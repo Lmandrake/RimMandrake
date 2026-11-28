@@ -212,7 +212,8 @@ def gaps_scene(seed):
             elif r < 0.85:
                 lim.append(c)
     ponds = {b: (lw.histogram(list(ss.values())), rng.randint(0, sum(ss.values()) * lw.U), ss) for b, ss in srcs.items() if ss}
-    sealed = {c for c in list(cells) + lim + [s for ss in srcs.values() for s in ss] if rng.random() < 0.08}
+    # each shut sluice's panel edge (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE): {square: 0 N, 1 E, 2 S, 3 W}
+    sealed = {c: rng.randrange(4) for c in list(cells) + lim + [s for ss in srcs.values() for s in ss] if rng.random() < 0.08}
     sf = {s: rng.choice(["w", "w", "m", None]) for ss in srcs.values() for s in ss}
     sf.update({s: rng.choice(["w", "m", None]) for s in lim})
     domain = sorted(cells)
@@ -238,7 +239,8 @@ def encode_gaps(sc):
     for b, (H, dl, _) in ponds.items():
         out += [b, repr(float(lw.pond_surface_height(H, dl)))]
     out.append(len(sealed))
-    out += [idx(c) for c in sorted(sealed)]
+    for c in sorted(sealed):
+        out += [idx(c), sealed[c]]
     out.append(len(domain))
     out += [idx(c) for c in domain]
     return " ".join(map(str, out))

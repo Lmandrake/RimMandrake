@@ -2142,6 +2142,16 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(r.StartsWith("OK"), r);
             });
 
+            Case("Sluice_panel_seals_its_edge_not_its_square", () =>
+            {
+                Assert(RM_PitTrapMath.PanelSealsStep(0, -1, 0) && RM_PitTrapMath.PanelSealsStep(-1, 0, 2)
+                    && !RM_PitTrapMath.PanelSealsStep(0, -1, 2) && !RM_PitTrapMath.PanelSealsStep(0, -1, 1)
+                    && !RM_PitTrapMath.PanelSealsStep(-1, -1, 0), "the panel seals its own edge only, seen from either square");
+                string r = FlowKernelFuzz.SluicePanelSealsItsEdge();
+                Console.WriteLine("      " + r);
+                Assert(r.StartsWith("OK"), r);
+            });
+
             Case("Sealed_sink_does_not_drain", () =>
             {
                 string r = FlowKernelFuzz.SealedSinkHolds();

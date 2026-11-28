@@ -1503,7 +1503,7 @@ namespace RimMandrake.FlowWorks
 			public bool Dug(int i) => depth[i] != 0;
 			public long Water(int i) => depth[i] == 0 ? 0 : water[i];
 			public int Fluid(int i) => fluidKey == null ? fluidId[0] : fluidId[fluidKey[i]];
-			public bool Seals(int i) => RM_FlowDoorRules.SealsLiquid(edifices[i]);
+			public int Panel(int i) => RM_FlowDoorRules.SealPanel(edifices[i]);
 			public int Depth(int i) => depth[i];
 		}
 
@@ -1945,15 +1945,15 @@ namespace RimMandrake.FlowWorks
 			// network past 6000 squares used to stop the walk and destroy liquid its far channel had room for.
 			// FILLIN_DISPLACE_FIX_DRY_POND_SNUB (C5-F8): a dry bed square of a pond is a destination too (the return leg's own
 			// rule), so a fully drained pond takes back the water it has room for instead of it being lost.
-			// A shut sluice seals its cell for displacement exactly as for the pulse (the kernel's sealedCell): liquid is
-			// neither credited into it nor conducted past it (GPT FlowWorks review #7). Pond squares are destinations, never
+			// A shut sluice seals the edge its panel stands on for displacement exactly as for the pulse (the kernel's
+			// sealPanel): liquid is not conducted across it (GPT FlowWorks review #7; RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE). Pond squares are destinations, never
 			// conductors (phase 2).
 			int start = map.cellIndices.CellToIndex(from);
 			bool keyOk = TryPaletteKey(fluid, out byte claimKey);
 			bool Enter(int i)
 			{
 				IntVec3 n = map.cellIndices.IndexToCell(i);
-				return (depthGrid[i] != 0 || IsSourceCell(n) || IsDisplaceBed(n)) && !RM_FlowDoorRules.SealsLiquid(map.edificeGrid[i]);
+				return depthGrid[i] != 0 || IsSourceCell(n) || IsDisplaceBed(n);
 			}
 			bool Pond(int i)
 			{
@@ -1975,7 +1975,7 @@ namespace RimMandrake.FlowWorks
 			var credits = new List<KeyValuePair<int, long>>();
 			var sources = new List<int>();
 			long remaining = dl - RM_LevelPour.Spread(start, dl, false, NeighbourIndex, Enter, Pond, Room, map.cellIndices.NumGridCells,
-				credits, sources);
+				credits, sources, StepSealed);
 			foreach (KeyValuePair<int, long> cr in credits)
 			{
 				int ci = cr.Key;
@@ -2672,6 +2672,10 @@ namespace RimMandrake.FlowWorks
 
 		// ── PUMP_CANAL_FEED_FIX_ONE_NOTCH_ONLY / HOSE_LEFTOVER_FIX_NO_VANISHING_LITRES: pours in decilitres ──
 
+		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: the step from cell index <paramref name="i"/> in direction
+		/// <paramref name="dir"/> crosses a shut sluice's panel (RM_FlowDoorRules.SealsStep).</summary>
+		private bool StepSealed(int i, int dir) => RM_FlowDoorRules.SealsStep(map, i, NeighbourIndex(i, dir), dir);
+
 		private int NeighbourIndex(int i, int dir)
 		{
 			IntVec3 n = map.cellIndices.IndexToCell(i) + GenAdj.CardinalDirections[dir];
@@ -2679,7 +2683,7 @@ namespace RimMandrake.FlowWorks
 		}
 
 		/// <summary>The pour walk (RM_LevelPour.Spread) from <paramref name="c"/> for up to <paramref name="want"/> dL of
-		/// <paramref name="fluid"/>: dug squares not sealed by a shut sluice and holding no other liquid, each up to its room.
+		/// <paramref name="fluid"/>: dug squares reached across no shut sluice panel and holding no other liquid, each up to its room.
 		/// Read-only on the grids; null credits = a refusal (liquid switched off, foreign start, no palette key).</summary>
 		private long PlanPour(IntVec3 c, FluidDef fluid, long want, List<KeyValuePair<int, long>> credits, out byte claimKey)
 		{
@@ -2689,12 +2693,12 @@ namespace RimMandrake.FlowWorks
 				return 0;
 			}
 			int start = map.cellIndices.CellToIndex(c);
-			if (!RM_StockMath.FluidsCompatible(WetDug(start), FluidAt(c), fluid) || RM_FlowDoorRules.SealsLiquid(map.edificeGrid[c]))
+			if (!RM_StockMath.FluidsCompatible(WetDug(start), FluidAt(c), fluid))
 			{
 				return 0;
 			}
 			bool keyOk = TryPaletteKey(fluid, out claimKey);
-			bool Joins(int i) => depthGrid[i] != 0 && !RM_FlowDoorRules.SealsLiquid(map.edificeGrid[i])
+			bool Joins(int i) => depthGrid[i] != 0
 				&& RM_StockMath.FluidsCompatible(WetDug(i), FluidAt(map.cellIndices.IndexToCell(i)), fluid);
 			long Room(int i)
 			{
@@ -2705,7 +2709,7 @@ namespace RimMandrake.FlowWorks
 				long r = depthGrid[i] * (long)RM_LevelSolve.U - WaterDl(i);
 				return r > 0 ? r : 0;
 			}
-			return RM_LevelPour.Spread(start, want, true, NeighbourIndex, Joins, null, Room, RM_LevelPour.PourWalkCap, credits, null);
+			return RM_LevelPour.Spread(start, want, true, NeighbourIndex, Joins, null, Room, RM_LevelPour.PourWalkCap, credits, null, StepSealed);
 		}
 
 		/// <summary>How many of <paramref name="want"/> dL of <paramref name="fluid"/> a pour at <paramref name="c"/> would place
@@ -2994,8 +2998,9 @@ namespace RimMandrake.FlowWorks
 			if (flowKernel == null || flowKernel.width != map.Size.x || flowKernel.height != map.Size.z)
 			{
 				flowKernel = new RM_FlowKernel(map.Size.x, map.Size.z) { world = this, maxComponentCells = MaxComponentCells };
-				// FLOWWORKS_SLUICE_TWO_DOORS_1: a shut sluice seals its cell (one edifice-grid read per probe).
-				flowKernel.sealedCell = idx => RM_FlowDoorRules.SealsLiquid(map.edificeGrid[idx]);
+				// FLOWWORKS_SLUICE_TWO_DOORS_1 / RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: a shut sluice seals the edge
+				// its panel stands on (one edifice-grid read per probe).
+				flowKernel.sealPanel = idx => RM_FlowDoorRules.SealPanel(map.edificeGrid[idx]);
 			}
 			flowKernel.depth = depthGrid;
 			// WATER_LEVEL_BUILD_DECILITRES_NOT_NOTCHES (owner 2026-10-17, ruled exactly level): decilitres, one surface per body.
@@ -3133,9 +3138,9 @@ namespace RimMandrake.FlowWorks
 				// is exactly "the surface (brim minus W) stands above the bed floor"; with no part-notch it is F, as before.
 				long w = System.Math.Min(WaterDl(i), depthGrid[i] * (long)RM_LevelSolve.U);
 				int f = (int)((w + RM_LevelSolve.U - 1) / RM_LevelSolve.U);
-				// A shut sluice seals its cell (the kernel's sealedCell): on the canal square it holds the water in, on the bed
-				// square it keeps the water out (review 2026-10-14: only the canal side was checked).
-				if (f == 0 || RM_FlowDoorRules.SealsLiquid(map.edificeGrid[c]))
+				// A shut sluice seals the edge its panel stands on (the kernel's sealPanel): water runs into a bed square across
+				// any other edge (review 2026-10-14; RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE).
+				if (f == 0)
 				{
 					continue;
 				}
@@ -3143,7 +3148,7 @@ namespace RimMandrake.FlowWorks
 				{
 					IntVec3 n = c + GenAdj.CardinalDirections[k];
 					if (n.InBounds(map) && RM_Volume.RunsIntoBed(depthGrid[i], f, NaturalBedDepthAt(n))
-						&& !RM_FlowDoorRules.SealsLiquid(map.edificeGrid[n]))
+						&& !RM_FlowDoorRules.SealsStep(map, c, k))
 					{
 						if (pours == null) { pours = new List<IntVec3>(); beds = new List<IntVec3>(); }
 						pours.Add(c);
@@ -3344,7 +3349,7 @@ namespace RimMandrake.FlowWorks
 			};
 			return RM_SurfaceGap.Measure(cells, i => depthGrid[i], WaterDl, i => FluidAt(map.cellIndices.IndexToCell(i)),
 				cardinal, pondOf, surf, i => BedLevelsAt(map.cellIndices.IndexToCell(i)),
-				i => RM_FlowDoorRules.SealsLiquid(map.edificeGrid[i]), i => DonorFluid(map.cellIndices.IndexToCell(i), true));
+				StepSealed, i => DonorFluid(map.cellIndices.IndexToCell(i), true));
 		}
 
 
@@ -4048,7 +4053,7 @@ namespace RimMandrake.FlowWorks
 						continue;
 					}
 					int ni = map.cellIndices.CellToIndex(n);
-					if (depthGrid[ni] == 0 || seen.Contains(ni) || RM_FlowDoorRules.SealsLiquid(map.edificeGrid[n])
+					if (depthGrid[ni] == 0 || seen.Contains(ni) || RM_FlowDoorRules.SealsStep(map, c, dir)
 						|| (WetDug(ni) && FluidAt(n) != null && want != null && FluidAt(n) != want))
 					{
 						continue;

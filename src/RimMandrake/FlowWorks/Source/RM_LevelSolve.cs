@@ -587,13 +587,13 @@ namespace RimMandrake.FlowWorks
 		/// <paramref name="fluidOf"/> read a dug cell; <paramref name="cardinal"/> gives neighbour d (0..3) or -1;
 		/// <paramref name="pondOf"/> names the pond behind a source cell (-1 none, -2 limitless); <paramref name="pondSurface"/>
 		/// gives a pond's surface height in dL-per-square; <paramref name="bedOf"/> a source cell's bed notches. As the solve
-		/// (RM_FlowKernel.ExactTouchSource) a body never passes a shut sluice: a <paramref name="sealedCell"/> square, dug or
-		/// source, is skipped; and a run joins a source only when <paramref name="sourceFluidOf"/> (its DonorFluid) is
+		/// (RM_FlowKernel.ExactTouchSource) a body never passes a shut sluice: a square, dug or
+		/// source, is reached only across an edge no shut sluice's panel seals (<paramref name="sealedStep"/>(cell, d)); and a run joins a source only when <paramref name="sourceFluidOf"/> (its DonorFluid) is
 		/// compatible with the run's fluid (RM_StockMath.FluidsCompatible; null = compatible). Ties in gap list in first-cell
 		/// order (SURFACEGAP_PARITY_FIX_TIES_ARE_UNSORTED).</summary>
 		public static List<Body> Measure(IEnumerable<int> cells, Func<int, int> depthOf, Func<int, long> waterOf,
 			Func<int, object> fluidOf, Func<int, int, int> cardinal, Func<int, int> pondOf, Func<int, double> pondSurface,
-			Func<int, int> bedOf, Func<int, bool> sealedCell = null, Func<int, object> sourceFluidOf = null)
+			Func<int, int> bedOf, Func<int, int, bool> sealedStep = null, Func<int, object> sourceFluidOf = null)
 		{
 			var sorted = new List<int>(cells);
 			sorted.Sort();
@@ -612,7 +612,7 @@ namespace RimMandrake.FlowWorks
 			for (int s = 0; s < sorted.Count; s++)
 			{
 				int c0 = sorted[s];
-				if (seen.Contains(c0) || depthOf(c0) <= 0 || waterOf(c0) <= 0 || (sealedCell != null && sealedCell(c0)))
+				if (seen.Contains(c0) || depthOf(c0) <= 0 || waterOf(c0) <= 0)
 				{
 					continue;
 				}
@@ -640,14 +640,14 @@ namespace RimMandrake.FlowWorks
 						if (depthOf(nb) > 0)
 						{
 							if (domain.Contains(nb) && !seen.Contains(nb) && waterOf(nb) > 0 && ReferenceEquals(fluidOf(nb), fl)
-								&& (sealedCell == null || !sealedCell(nb)))
+								&& (sealedStep == null || !sealedStep(a, d)))
 							{
 								seen.Add(nb);
 								run.Add(nb);
 							}
 							continue;
 						}
-						if ((sealedCell != null && sealedCell(nb))
+						if ((sealedStep != null && sealedStep(a, d))
 							|| (sourceFluidOf != null && !RM_StockMath.FluidsCompatible(true, fl, sourceFluidOf(nb))))
 						{
 							continue;

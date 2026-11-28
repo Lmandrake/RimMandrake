@@ -46,7 +46,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				(i, d) => w.k.Cardinal(i, d),
 				i => !w.k.IsSource(i) || w.LevelBodyOf(i) == RM_FlowKernel.LevelBodyDisabled ? -1 : w.LevelBodyOf(i) < 0 ? -2 : w.LevelBodyOf(i),
 				b => RM_LevelSolve.PondSurfaceHeight(w.BodyHistogram(b), w.BodyStockDl(b)),
-				i => w.BedAt(i), w.k.IsSealed, i => w.DonorFluid(i, true));
+				i => w.BedAt(i), w.k.StepSealed, i => w.DonorFluid(i, true));
 			bodies = list.Count;
 			return list.Count == 0 ? 0.0 : list[0].gapM;
 		}
@@ -310,11 +310,11 @@ namespace RimMandrake.FlowWorks.SelfTest
 
 			Case("Exact_surface_gap_shut_sluice_on_a_shore_square_cuts_the_arm_off", () =>
 			{
-				// row A | pond | pond (SHUT) | B: B reaches the pond only through the sealed shore square -> two bodies
+				// row A | pond | pond (SHUT, its panel on the edge toward B) | B: B reaches the pond only across the panel -> two bodies
 				long u = RM_LevelSolve.U;
 				int[] depth = { 4, 0, 0, 4 };
 				long[] water = { 2 * u + 190, 0, 0, 2 * u - 190 };
-				Func<int, bool> shut = i => i == 2;
+				Func<int, int, bool> shut = (i, d) => RM_PitTrapMath.PanelSealsStep(i == 2 ? 1 : -1, (d == 1 ? i + 1 : d == 3 ? i - 1 : -1) == 2 ? 1 : -1, d);
 				var list = RM_SurfaceGap.Measure(new[] { 0, 1, 2, 3 }, i => depth[i], i => water[i], i => ArrayWorld.Water,
 					(i, d) => d == 1 ? (i < 3 ? i + 1 : -1) : d == 3 ? (i > 0 ? i - 1 : -1) : -1,
 					i => i == 1 || i == 2 ? 0 : -1, p => -2.0 * u, i => 4, shut);
@@ -324,7 +324,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				// control: open, one body of 1.9 cm
 				list = RM_SurfaceGap.Measure(new[] { 0, 1, 2, 3 }, i => depth[i], i => water[i], i => ArrayWorld.Water,
 					(i, d) => d == 1 ? (i < 3 ? i + 1 : -1) : d == 3 ? (i > 0 ? i - 1 : -1) : -1,
-					i => i == 1 || i == 2 ? 0 : -1, p => -2.0 * u, i => 4, i => false);
+					i => i == 1 || i == 2 ? 0 : -1, p => -2.0 * u, i => 4, (i, d) => false);
 				Assert(list.Count == 1 && Math.Abs(list[0].gapM - 0.019) < 1e-9, "control, open: " + list.Count);
 			});
 
@@ -388,23 +388,27 @@ namespace RimMandrake.FlowWorks.SelfTest
 					int b = Next();
 					surf[b] = double.Parse(t[k++], inv);
 				}
-				var sealedSet = new HashSet<int>();
+				// each shut sluice: its square and the edge its panel stands on (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)
+				var panel = new Dictionary<int, int>();
 				for (int n = Next(); n > 0; n--)
 				{
-					sealedSet.Add(Next());
+					int i = Next();
+					panel[i] = Next();
 				}
 				var domain = new List<int>();
 				for (int n = Next(); n > 0; n--)
 				{
 					domain.Add(Next());
 				}
-				var list = RM_SurfaceGap.Measure(domain, i => depth[i], i => water[i], i => fl[i],
-					(i, d) =>
-					{
-						int x = i % w + (d == 1 ? 1 : d == 3 ? -1 : 0), z = i / w + (d == 0 ? 1 : d == 2 ? -1 : 0);
-						return x < 0 || z < 0 || x >= w || z >= h ? -1 : z * w + x;
-					},
-					i => srcBody[i], b => surf[b], i => bed[i], i => sealedSet.Contains(i), i => srcFl[i]);
+				Func<int, int, int> card = (i, d) =>
+				{
+					int x = i % w + (d == 1 ? 1 : d == 3 ? -1 : 0), z = i / w + (d == 0 ? 1 : d == 2 ? -1 : 0);
+					return x < 0 || z < 0 || x >= w || z >= h ? -1 : z * w + x;
+				};
+				int PanelOf(int i) => i >= 0 && panel.TryGetValue(i, out int p) ? p : -1;
+				var list = RM_SurfaceGap.Measure(domain, i => depth[i], i => water[i], i => fl[i], card,
+					i => srcBody[i], b => surf[b], i => bed[i], (i, d) => RM_PitTrapMath.PanelSealsStep(PanelOf(i), PanelOf(card(i, d)), d),
+					i => srcFl[i]);
 				// "-" for a scene with no body: a blank line would be dropped by the reader and shift every later answer.
 				output.WriteLine(list.Count == 0 ? "-" : string.Join(";", list.Select(b => b.squares + ":" + b.gapM.ToString("R", inv) + ":"
 					+ b.minM.ToString("R", inv) + ":" + b.maxM.ToString("R", inv))));

@@ -188,13 +188,11 @@ namespace RimMandrake.FlowWorks.Sheet
 			if (e != null && e.IsExcavated(c))
 			{
 				FluidDef held = e.FluidAt(c);
-				bool ok = !RM_FlowDoorRules.SealsLiquid(edifice);
-				world.Kinds[idx] = ok ? Kind.Receiver : Kind.Blocked;
-				if (ok)
-				{
-					world.RoomDl[idx] = int.MaxValue / 4; // the engine's pour decides (World.Credit)
-					world.BodyFluid[idx] = held == null ? (byte)0 : Key(held); // another liquid refuses (the kernel's Compatible)
-				}
+				// a shut sluice's square receives too: its panel seals one edge (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE),
+				// and the engine's pour walk honours that edge
+				world.Kinds[idx] = Kind.Receiver;
+				world.RoomDl[idx] = int.MaxValue / 4; // the engine's pour decides (World.Credit)
+				world.BodyFluid[idx] = held == null ? (byte)0 : Key(held); // another liquid refuses (the kernel's Compatible)
 				return;
 			}
 			// RAIN_REVIEW_FIX_SLUICES_AND_OVERFILL (MED7): a shut sluice on a pond or natural-water square holds the sheet off it
@@ -527,7 +525,7 @@ namespace RimMandrake.FlowWorks.Sheet
 					if (e.IsExcavated(nc))
 					{
 						FluidDef held = e.FluidAt(nc);
-						if (!RM_FlowDoorRules.SealsLiquid(map.edificeGrid[n]) && RM_StockMath.FluidsCompatible(held != null, held, fluid))
+						if (!RM_FlowDoorRules.SealsStep(map, p, n, d) && RM_StockMath.FluidsCompatible(held != null, held, fluid))
 						{
 							queue.Enqueue(n);
 						}

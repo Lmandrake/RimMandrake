@@ -1578,7 +1578,9 @@ def _moat_stage(S, raised=True, raiders=True):
     require(int(b.get('survived') or 0) >= 1, 'the sluice was not built: %s' % b)
     shut = S.sc(DOORS, 'ProofSetGate', 'current|%d,%d|false' % G['sluice'])
     require('lifted=False' in shut, 'the sluice does not read lowered: %s' % shut)
-    S.fill(G['ring'], MOAT_WATER_M, WATER)
+    # RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: the shut gate (turned East between the ring and the pit) seals its
+    # east edge only, so its square is a square of the moat: filled with the ring, or the pulse levels the ring down into it
+    S.fill(G['ring'] + [G['sluice']], MOAT_WATER_M, WATER)
     # site: with more than a metre of wall above its water a moat is a pit no raider enters (the 2026-11-21 sitting); read
     # every square's depth and water back
     q = S.cells(G['ring'])

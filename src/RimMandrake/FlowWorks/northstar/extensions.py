@@ -2062,16 +2062,20 @@ def flow_doors(t):
     with t.component("grate_passes_sluice_seals"):
         _wait(t, 10 * PULSE)
         before = _rep(t, *run[4])
-        far = _rep(t, *run[-1])
+        past = [_rep(t, *c) for c in run[6:]]
+        far = past[-1]
         if t._guard():
             txt = _door_proof(t, "ProofLiquid", gr[0], gr[1])
             _expect("open=False" in txt and "seals=False" in txt and " water 0dL" not in txt,
                     "closed grate did not pass liquid: %s" % txt)
+            # RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (his look 2026-11-14: a dry gate square in a full pit was
+            # "nonsensical"): a shut sluice seals the edge its panel stands on; its own square may hold the upstream body's
+            # water. What it holds back is read on the squares past it, which stay dry.
             txt = _door_proof(t, "ProofLiquid", sl[0], sl[1])
-            _expect("open=False" in txt and "seals=True" in txt and txt.endswith(" water 0dL"),
-                    "closed sluice not sealed: %s" % txt)
+            _expect("open=False" in txt and "seals=True" in txt, "closed sluice not sealed: %s" % txt)
             _expect(levels(before, 0) >= 1, "liquid never reached the shut sluice: waterDl %r" % before.get("waterDl"))
-            _expect((far.get("waterDl") or 0) == 0, "liquid passed the shut sluice: far waterDl %r" % far.get("waterDl"))
+            _expect(all((q.get("waterDl") or 0) == 0 for q in past),
+                    "liquid passed the shut sluice: waterDl past it %r" % [q.get("waterDl") for q in past])
     x0, z0 = _prep_plot(t, "G")
     pit = _pit_cells(x0, z0)
     _dig_run(t, pit, 4)

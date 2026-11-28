@@ -5,6 +5,7 @@
 // two liquids and a small run cap. They also hold the histogram to the old O(sum of depths) loop.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace RimMandrake.FlowWorks.SelfTest
 {
@@ -21,11 +22,11 @@ namespace RimMandrake.FlowWorks.SelfTest
             public byte[] depth;
             public long[] water;
             public int[] fluid;
-            public bool[] seals;
+            public int[] panel;   // a shut sluice's panel edge (0 N, 1 E, 2 S, 3 W), -1 none
             public bool Dug(int i) => depth[i] != 0;
             public long Water(int i) => depth[i] == 0 ? 0 : water[i];
             public int Fluid(int i) => fluid[i];
-            public bool Seals(int i) => seals[i];
+            public int Panel(int i) => panel[i];
             public int Depth(int i) => depth[i];
         }
 
@@ -58,7 +59,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                     int n = nz * w + nx;
                     if (!g.Dug(n) || mark[n] >= cycleFirst) continue;
                     bool nWet = g.Water(n) > 0;
-                    if (nWet != wet || (wet && g.Fluid(n) != fluid) || g.Seals(n)) continue;
+                    if (nWet != wet || (wet && g.Fluid(n) != fluid) || RM_PitTrapMath.PanelSealsStep(g.Panel(c), g.Panel(n), k)) continue;
                     mark[n] = walk;
                     queue.Add(n);
                 }
@@ -77,13 +78,13 @@ namespace RimMandrake.FlowWorks.SelfTest
         private static FakeGrid Random(Random r, int w, int h, double dug, double wet, double seal)
         {
             int n = w * h;
-            var g = new FakeGrid { depth = new byte[n], water = new long[n], fluid = new int[n], seals = new bool[n] };
+            var g = new FakeGrid { depth = new byte[n], water = new long[n], fluid = new int[n], panel = new int[n] };
             for (int i = 0; i < n; i++)
             {
                 if (r.NextDouble() < dug) g.depth[i] = (byte)r.Next(1, r.NextDouble() < 0.05 ? 255 : 12);
                 if (r.NextDouble() < wet) g.water[i] = r.Next(1, 4000);
                 g.fluid[i] = r.NextDouble() < 0.15 ? 2 : 1;
-                g.seals[i] = r.NextDouble() < seal;
+                g.panel[i] = r.NextDouble() < seal ? r.Next(4) : -1;
             }
             return g;
         }
@@ -112,7 +113,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                         for (int s = 0; s < 6; s++)
                         {
                             int start = r.Next(w * h);
-                            if (!g.Dug(start) || g.Seals(start)) continue;
+                            if (!g.Dug(start)) continue;
                             bool walkedAlready = oldMark[start] >= oldFirst;
                             Assert(walkedAlready == scratch.Reached(start), $"case {t}: reached({start}) {scratch.Reached(start)} vs old {walkedAlready}");
                             if (walkedAlready) continue;
@@ -154,7 +155,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             {
                 // the live walk ran on a 325x325 map every 250 ticks; it must not allocate per walk (a GC lands in whoever allocates)
                 int w = 325, h = 325;
-                var g = new FakeGrid { depth = new byte[w * h], water = new long[w * h], fluid = new int[w * h], seals = new bool[w * h] };
+                var g = new FakeGrid { depth = new byte[w * h], water = new long[w * h], fluid = new int[w * h], panel = Enumerable.Repeat(-1, w * h).ToArray() };
                 for (int i = 0; i < w * h; i++) { g.depth[i] = (byte)(1 + i % 9); g.fluid[i] = 1; }
                 var scratch = new RM_LevelRunScratch();
                 scratch.Prepare(w * h);

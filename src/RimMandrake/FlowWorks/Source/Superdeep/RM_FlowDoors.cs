@@ -15,9 +15,11 @@ namespace RimMandrake.FlowWorks
 	///
 	///   • FLOWWORKS_SLUICE_TWO_DOORS_1 (owner 2026-10-06, typed): "There are sealed sluice gates
 	///     (standard) and the ones made of metal grates that always allow liquid (this is just a gate,
-	///     not a sluice gate then)." A SHUT sluice seals its cell: the depth engine moves no liquid into
-	///     or out of it (RM_FlowKernel.sealedCell, fed by SealsLiquid) and the legacy flood walk refuses
-	///     it. Lifted, it passes. The grate passes liquid shut or open.
+	///     not a sluice gate then)." A SHUT sluice seals the edge its panel stands on (its Rot4 facing,
+	///     RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE, his look 2026-11-14): no liquid crosses that edge
+	///     (RM_FlowKernel.sealPanel, fed by SealPanel; RM_PitTrapMath.PanelSealsStep), and the gate square itself is an
+	///     ordinary square of the body behind the panel. The legacy flood walk over open ground still refuses the shut
+	///     sluice's square. Lifted, it passes. The grate passes liquid shut or open.
 	///   • SLUICE_GATE_REBUILD_LIFTS_UP_NOT_SIDEWAYS (owner 2026-10-24): "Needing a colonist to 'walk' through a sluice gate
 	///     to re-open it makes no sense. A colonist should be able to open/close a sluice gate while standing 'next' to it
 	///     and above or below without walking down to it. And there should be a debug/god-mode click button to force open
@@ -612,6 +614,29 @@ namespace RimMandrake.FlowWorks
 		{
 			Building_RM_FlowDoor door = edifice as Building_RM_FlowDoor;
 			return door != null && RM_PitTrapMath.FlowDoorSeals(IsSluice(door.def), door.Open);
+		}
+
+		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: the edge a shut sluice's panel stands on, as a direction
+		/// (its Rot4: 0 N, 1 E, 2 S, 3 W, the order of GenAdj.CardinalDirections and RM_FlowKernel.Cardinal); -1 for any other
+		/// edifice, a lifted sluice, a grate or none.</summary>
+		public static int SealPanel(Building edifice)
+		{
+			return SealsLiquid(edifice) ? edifice.Rotation.AsInt : -1;
+		}
+
+		/// <summary>Is the step from cell index <paramref name="from"/> in direction <paramref name="d"/> to <paramref name="to"/>
+		/// sealed by a shut sluice's panel (RM_PitTrapMath.PanelSealsStep)? Out of bounds (to &lt; 0) reads the leaving square only.</summary>
+		public static bool SealsStep(Map map, int from, int to, int d)
+		{
+			return RM_PitTrapMath.PanelSealsStep(from >= 0 ? SealPanel(map.edificeGrid[from]) : -1, to >= 0 ? SealPanel(map.edificeGrid[to]) : -1, d);
+		}
+
+		/// <summary>The same verdict for a step from cell <paramref name="from"/> to its cardinal neighbour in direction
+		/// <paramref name="d"/> (GenAdj.CardinalDirections[d]).</summary>
+		public static bool SealsStep(Map map, IntVec3 from, int d)
+		{
+			IntVec3 to = from + GenAdj.CardinalDirections[d];
+			return SealsStep(map, from.InBounds(map) ? map.cellIndices.CellToIndex(from) : -1, to.InBounds(map) ? map.cellIndices.CellToIndex(to) : -1, d);
 		}
 
 		/// <summary>The legacy flood walk's edifice verdict: a flow door that is not sealing, or a flow door's frame (ruling

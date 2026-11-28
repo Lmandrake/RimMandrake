@@ -539,7 +539,7 @@ namespace RimMandrake.FlowWorks.Machinery
 				index = run.BodyOf[startIdx];
 				return index >= 0;
 			}
-			if (walked >= WalkBudget || RM_FlowDoorRules.SealsLiquid(start.GetEdifice(map)))
+			if (walked >= WalkBudget)
 			{
 				return false;
 			}
@@ -602,7 +602,7 @@ namespace RimMandrake.FlowWorks.Machinery
 						continue;   // this walk's, or an earlier run's this cycle: runs are disjoint, no square counted twice
 					}
 					bool nWet = ex.WaterDlAt(n) > 0;
-					if (nWet != wet || (wet && (ex.FluidAt(n) ?? ex.ActiveFluid) != fluid) || RM_FlowDoorRules.SealsLiquid(n.GetEdifice(map)))
+					if (nWet != wet || (wet && (ex.FluidAt(n) ?? ex.ActiveFluid) != fluid) || RM_FlowDoorRules.SealsStep(map, c, k))
 					{
 						continue;
 					}

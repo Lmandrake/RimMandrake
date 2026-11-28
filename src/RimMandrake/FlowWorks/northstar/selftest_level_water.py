@@ -145,28 +145,35 @@ def t_solve_basics():
 
 # ───────────────── SURFACEGAP_MERGE_ARMS_THROUGH_POND: one body through a joined pond ─────────────────
 
-def _gaps_reference(cells, ponds, limitless, sealed=(), src_fluid=None):
-    """Brute-force twin of lw.surface_gaps: nodes are wet unsealed squares and ponds, edges the 4-way same-fluid wet
-    adjacency and every JOINED square-to-pond link through an unsealed source of a compatible fluid; a body is a component
-    holding a wet square, its surfaces those of its squares, its ponds, and 0 if a square of it touches a limitless source
-    (unsealed, compatible fluid)."""
-    sealed, src_fluid = set(sealed), src_fluid or {}
+def _gaps_reference(cells, ponds, limitless, sealed=None, src_fluid=None):
+    """Brute-force twin of lw.surface_gaps: nodes are wet squares and ponds, edges the 4-way same-fluid wet adjacency and
+    every JOINED square-to-pond link to a source of a compatible fluid, none across a shut sluice's panel edge (sealed:
+    {square: panel direction}); a body is a component holding a wet square, its surfaces those of its squares, its ponds,
+    and 0 if a square of it touches a limitless source (compatible fluid, no panel between)."""
+    sealed, src_fluid = sealed or {}, src_fluid or {}
+
+    def cut(c, n):
+        # the panel of either square stands on the edge between them (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)
+        d = lw.CARDINAL.index((n[0] - c[0], n[1] - c[1]))
+        return sealed.get(c) == d or sealed.get(n) == (d + 2) % 4
 
     def joins(fl, s):
-        return s not in sealed and (fl is None or src_fluid.get(s) is None or src_fluid[s] == fl)
+        return fl is None or src_fluid.get(s) is None or src_fluid[s] == fl
     pond_of = {s: bid for bid, (_, _, srcs) in ponds.items() for s in srcs}
     psurf = {bid: lw.pond_surface_height(h, dl) for bid, (h, dl, _) in ponds.items()}
     lim = set(limitless)
     adj, touches_lim = {}, set()
-    wet = [c for c in cells if cells[c][1] > 0 and c not in sealed]
+    wet = [c for c in cells if cells[c][1] > 0]
     for c in wet:
         adj.setdefault(("c", c), set())
     for c in wet:
         D, W, fl = cells[c]
         for dx, dz in lw.CARDINAL:
             n = (c[0] + dx, c[1] + dz)
+            if cut(c, n):
+                continue
             if n in cells:
-                if cells[n][1] > 0 and cells[n][2] == fl and n not in sealed:
+                if cells[n][1] > 0 and cells[n][2] == fl:
                     adj[("c", c)].add(("c", n))
             elif n in pond_of:
                 if not joins(fl, n):
@@ -245,7 +252,7 @@ def t_surface_gap_merge(n=3000):
             if ss:
                 ponds[b] = (lw.histogram(list(ss.values())), rng.randint(0, sum(ss.values()) * U), ss)
         # SURFACEGAP_PARITY_FIX_TIES_ARE_UNSORTED: shut sluices on squares and sources; sources of either fluid or none
-        sealed = {c for c in sq if rng.random() < 0.1}
+        sealed = {c: rng.randrange(4) for c in sq if rng.random() < 0.1}   # each shut sluice's panel edge
         sf = {s: rng.choice(["w", "w", "m", None]) for ss in srcs.values() for s in ss}
         sf.update({s: rng.choice(["w", "m", None]) for s in lim})
         ref = _norm_gaps(_gaps_reference(cells, ponds, lim, sealed, sf))
@@ -274,17 +281,18 @@ def t_surface_gap_parity():
     g = _gaps_or_error(arms, pond, src_fluid={(1, 0): "w"})
     check("surface gap: an oil arm beside a water pond is not one body with it (0.95 cm and 0, not 1.9 cm)",
           isinstance(g, list) and sorted((round(x[0], 9), x[1]) for x in g) == [(0.0, 1), (0.0095, 1)], str(g))
-    # sealed source: the arm below joins the pond only through a shut sluice on its shore square -> its own body
+    # sealed source: the arm below joins the pond only through a shut sluice on its shore square, its panel on the edge
+    # toward the arm (east) -> its own body
     pond2 = {0: (lw.histogram([4, 4]), 4 * U, {(1, 0): 4, (3, 0): 4})}
     arms2 = {(0, 0): (4, 2 * U + 190, "w"), (4, 0): (4, 2 * U - 190, "w")}
-    g = _gaps_or_error(arms2, pond2, sealed={(3, 0)})
+    g = _gaps_or_error(arms2, pond2, sealed={(3, 0): 1})
     check("surface gap: a shut sluice on a pond's shore square cuts the arm behind it off the pond",
           isinstance(g, list) and sorted((round(x[0], 9), x[1]) for x in g) == [(0.0, 1), (0.0095, 1)], str(g))
     g = _gaps_or_error(arms2, pond2)
     check("surface gap control: the same sluice open reads one body of 1.9 cm",
           isinstance(g, list) and len(g) == 1 and abs(g[0][0] - 0.019) < 1e-9, str(g))
-    # sealed limitless source: no surface 0 joins
-    g = _gaps_or_error({(0, 0): (4, U, "w")}, None, [(1, 0)], sealed={(1, 0)})
+    # sealed limitless source (its panel on the edge toward the square, west): no surface 0 joins
+    g = _gaps_or_error({(0, 0): (4, U, "w")}, None, [(1, 0)], sealed={(1, 0): 3})
     check("surface gap: a shut sluice on a limitless source square adds no surface 0",
           isinstance(g, list) and len(g) == 1 and g[0][0] == 0, str(g))
     # oracle_gaps reads the oracle's sluices: lake | SHUT gate (wet) | 3 canal squares 0.5 m below ground
@@ -293,11 +301,11 @@ def t_surface_gap_parity():
     for c in canal:
         o.dig(c, 2)
         o.W[c] = U
-    o.sealed = {canal[0]}
+    o.sealed = {canal[0]: 3}   # the panel on the gate square's lake (west) edge: the gate square is the canal's
     g = lw.oracle_gaps(o)
-    check("oracle_gaps: a shut gate between a lake and a canal keeps the canal its own level body (3 squares, gap 0)",
-          len(g) == 1 and g[0][1] == 3 and g[0][0] == 0, str(g))
-    o.sealed = set()
+    check("oracle_gaps: a shut gate between a lake and a canal keeps the canal (gate square included) its own level body (4 squares, gap 0)",
+          len(g) == 1 and g[0][1] == 4 and g[0][0] == 0, str(g))
+    o.sealed = {}
     g = lw.oracle_gaps(o)
     check("oracle_gaps control: the gate open reads the canal 0.5 m below the lake (4 squares)",
           len(g) == 1 and g[0][1] == 4 and abs(g[0][0] - 0.5) < 1e-9, str(g))
@@ -361,17 +369,17 @@ def s4():
     for c in canal:
         o.dig(c, 1)
     gate = canal[3]
-    o.sealed = {gate}
+    o.sealed = {gate: 1}   # an east-west canal: the game turns the gate East, its panel on the square's east edge
     for _ in range(20):
         o.pulse()
     up, down = canal[:3], canal[4:]
-    check("S4.a/b shut: the 3 upstream squares hold 0.5 m, the 4 downstream stay dry",
-          all(o.W[c] == U for c in up) and all(o.W[c] == 0 for c in down + [gate]))
-    o.sealed = set()
+    check("S4.a/b shut: the 3 upstream squares and the gate square hold 0.5 m, the 4 downstream stay dry",
+          all(o.W[c] == U for c in up + [gate]) and all(o.W[c] == 0 for c in down))
+    o.sealed = {}
     for _ in range(20):
         o.pulse()
     check("S4.c opened: all downstream squares hold 0.5 m", all(o.W[c] == U for c in down))
-    o.sealed = {gate}
+    o.sealed = {gate: 1}
     for _ in range(40):
         o.pulse()
     check("S4.d shut again: the upstream squares stay full", all(o.W[c] == U for c in up))

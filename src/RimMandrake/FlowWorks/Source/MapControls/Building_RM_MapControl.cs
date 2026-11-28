@@ -95,10 +95,11 @@ namespace RimMandrake.FlowWorks.MapControls
 			}
 		}
 
-		/// <summary>A dug square in reach that liquid may enter or leave now (not under a shut sluice).</summary>
+		/// <summary>A dug square in reach that liquid may enter or leave now (a shut sluice's square is one: its panel seals one
+		/// edge only, RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE).</summary>
 		protected bool Open(RM_MapComponent_Excavation ex, IntVec3 c)
 		{
-			return ex.IsExcavated(c) && !RM_FlowDoorRules.SealsLiquid(Map.edificeGrid[c]);
+			return ex.IsExcavated(c);
 		}
 
 		protected bool AnyDugInReach(RM_MapComponent_Excavation ex)

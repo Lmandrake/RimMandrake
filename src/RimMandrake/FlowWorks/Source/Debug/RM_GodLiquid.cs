@@ -229,9 +229,10 @@ namespace RimMandrake.FlowWorks
 			bool Joins(int i)
 			{
 				IntVec3 c = ci.IndexToCell(i);
-				return ex.IsExcavated(c) && !RM_FlowDoorRules.SealsLiquid(map.edificeGrid[i]) && (ex.WaterDlAt(c) == 0 || ex.FluidAt(c) == f);
+				return ex.IsExcavated(c) && (ex.WaterDlAt(c) == 0 || ex.FluidAt(c) == f);
 			}
-			return RM_GodLiquidMath.Walk(ci.CellToIndex(cell), Neighbour, Joins, ci.NumGridCells);
+			return RM_GodLiquidMath.Walk(ci.CellToIndex(cell), Neighbour, Joins, ci.NumGridCells,
+				(i, dir) => RM_FlowDoorRules.SealsStep(map, i, Neighbour(i, dir), dir));
 		}
 
 		private static long Room(Map map, RM_MapComponent_Excavation ex, int i)

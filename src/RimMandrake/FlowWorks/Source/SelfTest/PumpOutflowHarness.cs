@@ -139,8 +139,9 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
             return amount;
         }
         public long RoomDlAt(IntVec3 cell) => capacity.GetValueOrDefault(cell.x, long.MaxValue) - WaterDlAt(cell);
+        // as PlanPour: a shut sluice's square takes a pour (its panel seals one edge, RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)
         public long PourRoomDl(IntVec3 cell, FluidDef fluid, long want) =>
-            RM_FlowDoorRules.SealsLiquid(map.edificeGrid[cell]) || !RM_StockMath.FluidsCompatible(WaterDlAt(cell) > 0, FluidAt(cell), fluid)
+            !RM_StockMath.FluidsCompatible(WaterDlAt(cell) > 0, FluidAt(cell), fluid)
                 ? 0 : Math.Min(want, Math.Max(0, RoomDlAt(cell)));
         public bool TryPourLevel(IntVec3 cell, FluidDef fluid) => TryPourDl(cell, fluid, RM_PumpMath.TankUnitsPerLevel);
         public void NoteDriverBackedUp(IntVec3 cell) { }
@@ -384,7 +385,10 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
                     $"300 dL room: tank={p.tank.stored}, channel={p.Map.engine.WaterDlAt(new(0))}, status={p.Status}");
             });
 
-            Case("Pump_pour_skips_shut_sluice_for_next_dump_tank", () =>
+            // RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: was Pump_pour_skips_shut_sluice_for_next_dump_tank (the gate's
+            // square sealed whole). A shut sluice seals its panel edge only; its square is a square of its body, so the pump's
+            // first dump tank pours its tar there and the water tank keeps its level.
+            Case("Pump_pour_takes_a_shut_sluice_square_as_a_square_of_its_body", () =>
             {
                 var p = Site(5000, 5000);
                 p.pourMode = true;
@@ -406,10 +410,10 @@ namespace RimMandrake.FlowWorks.SelfTest.PumpHarness
                 p.connectedTanks.Add(water);
 
                 p.Pulse();
-                Assert(p.Moved == 1 && p.lastMovedUnits == RM_PumpMath.TankUnitsPerLevel
-                    && water.stored == 0 && ex.WaterDlAt(new(1)) == 15000 && ex.deliveredFluid == ex.ActiveFluid,
-                    $"Expected one level of water past the shut tar sluice, moved {p.lastMovedUnits} dL ({p.Status})");
-                Assert(p.tank.stored == 2080 && ex.WaterDlAt(new(0)) == 5000, "The shut sluice and its tar tank retain their tar");
+                long tarMoved = 2080 - p.tank.stored;
+                Assert(tarMoved > 0 && ex.WaterDlAt(new(0)) == 5000 + tarMoved && ex.deliveredFluid == tar,
+                    $"the tar tank pours into the shut sluice's tar square: moved {tarMoved}, square {ex.WaterDlAt(new(0))} dL ({p.Status})");
+                Assert(water.stored == RM_PumpMath.TankUnitsPerLevel && ex.WaterDlAt(new(1)) == 5000, "the water tank keeps its level");
             });
 
             Case("TankTheft_actual_pump_entry_supplies_and_restores_actor", () =>

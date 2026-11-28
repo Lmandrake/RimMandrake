@@ -639,7 +639,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 		}
 
 		/// <summary>FLOWWORKS_SLUICE_TWO_DOORS_1 (owner 2026-10-06): a limitless pond at x=0 feeds a D=2 channel x=1..7
-		/// with a door at x=4. A SHUT sluice (sealed) holds the level at x=1..3 and leaves x=4..7 dry; a grate (never
+		/// with a door at x=4. A SHUT sluice (its panel on the square's east edge) holds the level at x=1..4 and leaves x=5..7 dry; a grate (never
 		/// sealed) and a sluice opened afterwards both let it reach x=7. The ledger balances throughout.</summary>
 		public static string SluiceSealsGrateDoesNot()
 		{
@@ -648,18 +648,18 @@ namespace RimMandrake.FlowWorks.SelfTest
 			var digs = Enumerable.Range(1, 7).ToList();
 			foreach (int c in digs) w.k.depth[c] = 2;
 			bool shut = true;
-			w.k.sealedCell = idx => shut && idx == 4;
+			w.k.sealPanel = idx => shut && idx == 4 ? 1 : -1;   // an east-west canal: the gate turns East
 			float worst = 0f;
 			for (int p = 0; p < 40; p++) { w.Pulse(digs); worst = Math.Max(worst, w.k.worstImbalance); }
 			string held = string.Join(",", digs.Select(c => w.k.Notch(c)));
-			bool holds = digs.All(c => w.k.Notch(c) == (c < 4 ? 2 : 0));
+			bool holds = digs.All(c => w.k.Notch(c) == (c <= 4 ? 2 : 0));   // the gate square is the upstream body's (its panel on its east edge)
 			shut = false;   // the sluice is opened (a pawn passing, or held open)
 			for (int p = 0; p < 40; p++) { w.Pulse(digs); worst = Math.Max(worst, w.k.worstImbalance); }
 			bool opened = digs.All(c => w.k.Notch(c) == 2);
 			var g = new ArrayWorld(8, 1);
 			g.AddBody(true, 0f, new[] { 0 });
 			foreach (int c in digs) g.k.depth[c] = 2;
-			g.k.sealedCell = idx => false;   // a grate: never sealed
+			g.k.sealPanel = idx => -1;   // a grate: never sealed
 			for (int p = 0; p < 40; p++) { g.Pulse(digs); worst = Math.Max(worst, g.k.worstImbalance); }
 			bool grate = digs.All(c => g.k.Notch(c) == 2);
 			return holds && opened && grate && worst < 0.001f
@@ -684,7 +684,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				w.sink[X(len - 1)] = true;
 				w.k.edgeSinksEnabled = true;
 				w.k.viscosityEnabled = true;
-				w.k.sealedCell = idx => idx == X(4);
+				w.k.sealPanel = idx => idx == X(4) ? 1 : -1;
 				for (int p = 0; p < 60; p++) { w.Pulse(digs); Pulses++; }
 				return string.Join(",", Enumerable.Range(1, 3).Select(x => w.k.Notch(X(x))));
 			}
@@ -692,6 +692,67 @@ namespace RimMandrake.FlowWorks.SelfTest
 			return east == "1,1,1" && west == "1,1,1"
 				? "OK: upstream of a shut sluice fills from the source both ways (x=1..3: 1,1,1)"
 				: $"BROKEN: upstream x=1..3 east {east}, west {west} (want 1,1,1 both)";
+		}
+
+		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (his look 2026-11-14: "where the Sluice Gate stands, it kept
+		/// it at water level 0.0 nonsensically"; his walk 2026-11-20: drained on one side, the gate square kept its water). A shut
+		/// sluice seals the edge its panel stands on; its square is an ordinary square of the body behind the panel. For each
+		/// rotation, a 1-wide 5-square trench (depth 2) along the gate's axis, gate in the middle, panel toward "ahead":
+		///  A. both sides full, the gate square emptied: it takes its share of the behind body, at that body's level (the bug: it stayed 0);
+		///  B. behind full, ahead dry, the gate square dry: the behind body spreads over the gate square, ahead stays dry;
+		///  C. ahead full, behind dry, the gate square full: the gate square drains with its own (behind) side, ahead stays full;
+		///  D. a 3x3 pit (depth 2) with the gate in the middle, all dry but one full corner: water goes round, every square at one level.
+		/// Water is conserved to the decilitre throughout.</summary>
+		public static string SluicePanelSealsItsEdge()
+		{
+			long U = RM_LevelSolve.U;
+			var bad = new List<string>();
+			for (int rot = 0; rot < 4; rot++)
+			{
+				int dx = rot == 1 ? 1 : rot == 3 ? -1 : 0, dz = rot == 0 ? 1 : rot == 2 ? -1 : 0;
+				bool alongX = dx != 0;
+				int W = alongX ? 5 : 1, H = alongX ? 1 : 5;
+				// position t (-2..2) along the axis, t > 0 ahead of the panel
+				int At(int t) => alongX ? 2 + t * dx : (2 + t * dz) * W;
+				foreach (char sc in "ABC")
+				{
+					var w = new ArrayWorld(W, H);
+					var digs = new List<int>();
+					for (int t = -2; t <= 2; t++) { int i = At(t); w.k.depth[i] = 2; digs.Add(i); }
+					int gate = At(0);
+					w.k.sealPanel = idx => idx == gate ? rot : -1;
+					void Fill(int t, long dl) { int i = At(t); w.k.water[i] = (int)dl; w.cellFluid[i] = dl > 0 ? ArrayWorld.Water : null; }
+					long full = 2 * U;
+					if (sc == 'A') { Fill(-2, full); Fill(-1, full); Fill(1, full); Fill(2, full); }
+					if (sc == 'B') { Fill(-2, full); Fill(-1, full); }
+					if (sc == 'C') { Fill(0, full); Fill(1, full); Fill(2, full); }
+					long before = w.TotalDl();
+					for (int p = 0; p < 40; p++) w.Pulse(digs);
+					long g = w.k.WaterOf(gate), b1 = w.k.WaterOf(At(-1)), b2 = w.k.WaterOf(At(-2)), a1 = w.k.WaterOf(At(1)), a2 = w.k.WaterOf(At(2));
+					bool ok = w.TotalDl() == before;
+					if (sc == 'A') ok &= Math.Abs(g - 2 * full / 3) <= 1 && Math.Abs(g - b1) <= 1 && Math.Abs(b1 - b2) <= 1 && a1 == full && a2 == full;
+					if (sc == 'B') ok &= g > 0 && Math.Abs(g - b1) <= 1 && Math.Abs(b1 - b2) <= 1 && a1 == 0 && a2 == 0;
+					if (sc == 'C') ok &= Math.Abs(g - full / 3) <= 1 && b1 > 0 && a1 == full && a2 == full;
+					if (!ok) bad.Add($"rot {rot} {sc}: behind {b2},{b1} gate {g} ahead {a1},{a2} (dL; total {before} -> {w.TotalDl()})");
+				}
+				{
+					var w = new ArrayWorld(3, 3);
+					var digs = Enumerable.Range(0, 9).ToList();
+					foreach (int i in digs) w.k.depth[i] = 2;
+					w.k.sealPanel = idx => idx == 4 ? rot : -1;
+					w.k.water[0] = (int)(2 * U); w.cellFluid[0] = ArrayWorld.Water;
+					long before = w.TotalDl();
+					for (int p = 0; p < 60; p++) w.Pulse(digs);
+					long lo = digs.Min(i => w.k.WaterOf(i)), hi = digs.Max(i => w.k.WaterOf(i));
+					if (w.TotalDl() != before || hi - lo > 1 || w.k.WaterOf(4) == 0)
+					{
+						bad.Add($"rot {rot} D: 3x3 pit levels {lo}..{hi} dL, gate {w.k.WaterOf(4)} (total {before} -> {w.TotalDl()})");
+					}
+				}
+			}
+			return bad.Count == 0
+				? "OK: a shut sluice seals its panel edge; its square holds its own body's level (4 rotations x 4 regimes)"
+				: "BROKEN: [a shut sluice gate square does not hold its body's level] " + string.Join("; ", bad);
 		}
 
 		/// <summary>GPT FlowWorks review #10: a shut sluice in the sink band neither drains nor fills.</summary>
@@ -703,7 +764,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				w.sink[0] = true;
 				w.k.edgeSinksEnabled = true;
 				w.k.depth[0] = 2; w.k.SetNotch(0, 2); w.cellFluid[0] = ArrayWorld.Water;
-				w.k.sealedCell = idx => sealedGate && idx == 0;
+				w.k.sealPanel = idx => sealedGate && idx == 0 ? 3 : -1;   // the panel faces the map edge (west)
 				for (int p = 0; p < 10; p++) w.Pulse(new[] { 0 });
 				return w.k.Notch(0);
 			};

@@ -1140,7 +1140,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 aw.cellFluid[i] = row[x].fl; r[i] = row[x].roof; shut[i] = row[x].shut;
                 seeds.Add(i);
             }
-            aw.k.sealedCell = i => shut[i];
+            aw.k.sealPanel = i => shut[i] ? 1 : -1;   // an east-west row: the gate turns East
             roof = r;
             return aw;
         }
@@ -1216,7 +1216,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             Case("Rain_review_pocket_rain_stops_at_a_shut_sluice_and_foreign_liquid", () =>
             {
                 // MED: what a brimming open square cannot hold runs only through squares water can pass: never across a shut
-                // sluice (liquid neither enters nor leaves) or a square of another liquid. The roofed water beyond stays put; the
+                // sluice's panel edge or into a square of another liquid. The roofed water beyond stays put; the
                 // pocket's surplus runs over the lip instead.
                 foreach (bool exact in new[] { true, false })
                     foreach (bool tarWall in new[] { false, true })
@@ -1225,6 +1225,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                             ((byte)1, (byte)1, (ushort)0, ArrayWorld.Water, false, false),
                             ((byte)1, tarWall ? (byte)1 : (byte)0, (ushort)0, tarWall ? ArrayWorld.Tar : null, true, !tarWall),
                             ((byte)2, (byte)1, (ushort)0, ArrayWorld.Water, true, false) }, out var roof, out var seeds);
+                        // the gate's panel stands on its west edge, toward the brimming square (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)
+                        if (!tarWall) aw.k.sealPanel = i => i == seeds[1] ? 3 : -1;
                         long offered = 0;
                         ArmPocketRain(aw, roof, dl => offered += dl);
                         aw.k.rainNotches = 1;
@@ -1251,10 +1253,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                     ArmPocketRain(aw, roof, dl => offered += dl);
                     aw.k.rainNotches = 1;
                     aw.Pulse(seeds);
+                    // RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: the gate's panel stands on its east edge, so the gate square
+                    // is the left run's: the left notch fills it and nothing runs over the lip; the right notch stays right
                     long right = aw.k.WaterOf(seeds[2]) + aw.k.WaterOf(seeds[3]);
                     Assert(right == 2 * U, $"exact {exact}: the right run holds {right} dL, want {2 * U} (its own notch only)");
-                    Assert(aw.k.WaterOf(seeds[0]) == U && aw.k.WaterOf(seeds[1]) == 0, $"exact {exact}: left {aw.k.WaterOf(seeds[0])} dL, sluice {aw.k.WaterOf(seeds[1])} dL");
-                    Assert(offered == U && aw.k.rainLandedDl == U, $"exact {exact}: offered {offered} dL, landed {aw.k.rainLandedDl}");
+                    Assert(aw.k.WaterOf(seeds[0]) == U && aw.k.WaterOf(seeds[1]) == U, $"exact {exact}: left {aw.k.WaterOf(seeds[0])} dL, gate square {aw.k.WaterOf(seeds[1])} dL (want {U}: the left run's)");
+                    Assert(offered == 0 && aw.k.rainLandedDl == 2 * U, $"exact {exact}: offered {offered} dL, landed {aw.k.rainLandedDl}");
                 }
             });
             Case("CsReview_pocket_rain_sealed_square_takes_its_part_notch", () =>

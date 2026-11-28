@@ -164,7 +164,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 // SELFTEST_A2_SOURCE_FIX_STALE_PATTERN: d802da77e8 moved the walk-once marks into RM_LevelRunScratch
                 // (RM_LevelRunWalk.cs); the guard is the same rule, re-anchored there, and must still come before the budget
                 RiverSwitchFlipChecks.Has(src, @"if \(run\.Reached\(startIdx\)\)\s*\{[^}]*index = run\.BodyOf\[startIdx\];", "an end in a run walked this cycle takes its body without walking");
-                int reached = src.IndexOf("if (run.Reached(startIdx))", StringComparison.Ordinal), budget = src.IndexOf("if (walked >= WalkBudget ||", StringComparison.Ordinal);
+                int reached = src.IndexOf("if (run.Reached(startIdx))", StringComparison.Ordinal), budget = src.IndexOf("if (walked >= WalkBudget)", StringComparison.Ordinal);
                 Assert(reached >= 0 && budget > reached, "a run walked this cycle is answered before the walk budget can turn its end away");
                 RiverSwitchFlipChecks.Has(src, @"st\.run\.BeginCycle\(\);", "each cycle opens a new walk generation");
                 string walk = RiverSwitchFlipChecks.Src("RM_LevelRunWalk.cs");

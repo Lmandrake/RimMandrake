@@ -449,6 +449,16 @@ namespace RimMandrake.FlowWorks
 			return isSluice && !open;
 		}
 
+		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: a shut sluice seals the one edge its panel stands on, not
+		/// its square. <paramref name="panelFrom"/> and <paramref name="panelTo"/> are the panel directions (0 N, 1 E, 2 S, 3 W;
+		/// -1 none) of the two squares of a step in direction <paramref name="d"/>: the step is sealed when the panel of the
+		/// square it leaves faces it, or the panel of the square it enters faces back. The gate square is an ordinary square of
+		/// the body on the far side of its panel.</summary>
+		public static bool PanelSealsStep(int panelFrom, int panelTo, int d)
+		{
+			return (panelFrom >= 0 && panelFrom == d) || (panelTo >= 0 && panelTo == ((d + 2) & 3));
+		}
+
 		/// <summary>Ruling #18 (owner card, 2026-10-11: "Sluice doors and grates may be placed on wet canal cells"): may a
 		/// flow door's blueprint, frame or building stand on a cell? Vanilla's terrain verdict, or, for a flow door only, a
 		/// cell somebody dug (<paramref name="dugDepth"/> &gt; 0) that now holds liquid (<paramref name="fill"/> &gt; 0):

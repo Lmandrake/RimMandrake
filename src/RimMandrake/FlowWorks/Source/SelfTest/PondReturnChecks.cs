@@ -200,10 +200,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                 int newD = d - 1;
                 if (bedFloor > 0 && newD <= bedFloor) newD = 0;
                 Assert(d == 3 && newD == 0 && RM_Volume.HollowDepth(newD, bedFloor, true) == 2, "one fill-in returns the 2-deep hollow: d=" + d + " newD=" + newD);
-                // (b) backflow into a bed: a shut sluice on EITHER square stops it
-                RiverSwitchFlipChecks.Has(ex, @"if \(f == 0 \|\| RM_FlowDoorRules\.SealsLiquid\(map\.edificeGrid\[c\]\)\) \{ continue; \}", "a sluice on the canal square holds the water in");
-                RiverSwitchFlipChecks.Has(ex, @"RunsIntoBed\(depthGrid\[i\], f, NaturalBedDepthAt\(n\)\) && !RM_FlowDoorRules\.SealsLiquid\(map\.edificeGrid\[n\]\)\)",
-                    "a sluice on the bed square keeps it out");
+                // (b) backflow into a bed: a shut sluice's panel on the edge between the two squares stops it
+                RiverSwitchFlipChecks.Has(ex, @"if \(f == 0\) \{ continue; \}", "a dry canal square pours nothing");
+                RiverSwitchFlipChecks.Has(ex, @"RunsIntoBed\(depthGrid\[i\], f, NaturalBedDepthAt\(n\)\) && !RM_FlowDoorRules\.SealsStep\(map, c, k\)\)",
+                    "a shut sluice's panel on the edge between the squares keeps it out (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)");
             });
 
             Case("Settings_section_reset_covers_int_fields", () =>

@@ -142,7 +142,12 @@ namespace RimMandrake.FlowWorks.SelfTest.BedHarness
         public Map() => cellIndices = this;
         public int CellToIndex(IntVec3 c) => c.x;
     }
-    internal static class RM_FlowDoorRules { public static bool SealsLiquid(bool edifice) => edifice; }
+    internal static class RM_FlowDoorRules
+    {
+        public static bool SealsLiquid(bool edifice) => edifice;
+        // no shut sluice in this fixture: no panel edge is sealed
+        public static bool SealsStep(Map map, IntVec3 c, int d) => false;
+    }
     internal static class RimMandrakeFlowWorksSettings
     {
         public static bool pondBedHollowEnabled = true, pondReturnLegEnabled = true;

@@ -35,7 +35,8 @@ namespace RimMandrake.FlowWorks
 		/// conducts). Read-only: fills <paramref name="credits"/> (square, dL) and returns the dL placed.
 		/// </summary>
 		public static long Spread(int start, long dl, bool creditStart, Func<int, int, int> neighbour, Func<int, bool> enter,
-			Func<int, bool> isSource, Func<int, long> room, int cap, List<KeyValuePair<int, long>> credits, List<int> sources)
+			Func<int, bool> isSource, Func<int, long> room, int cap, List<KeyValuePair<int, long>> credits, List<int> sources,
+			Func<int, int, bool> stepSealed = null)
 		{
 			credits?.Clear();
 			sources?.Clear();
@@ -77,7 +78,8 @@ namespace RimMandrake.FlowWorks
 				for (int d = 0; d < 4; d++)
 				{
 					int n = neighbour(c, d);
-					if (n < 0 || seen.Contains(n))
+					// RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: a shut sluice's panel seals one edge (stepSealed(c, d))
+					if (n < 0 || seen.Contains(n) || (stepSealed != null && stepSealed(c, d)))
 					{
 						continue;
 					}

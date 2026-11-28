@@ -1,0 +1,40 @@
+{
+ "chains": [
+  {
+   "chain": "flow_doors",
+   "components": [
+    {
+     "name": "grate_passes_sluice_seals",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "sluice_shut_holds_everyone",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "sluice_lifts_and_lowers",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "grate_holds_prisoner",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "sealed_from_pit",
+     "verdict": "PASS",
+     "detail": ""
+    },
+    {
+     "name": "sealed_rule_off",
+     "verdict": "PASS",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "host": "Archmagi"
+}

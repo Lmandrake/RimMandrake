@@ -99,8 +99,9 @@ namespace RimMandrake.FlowWorks
 
 		/// <summary>The squares of the body at <paramref name="start"/>, nearest first (breadth-first over the four cardinal
 		/// <paramref name="neighbour"/>s, -1 = none), each one <paramref name="joins"/> accepts; empty when the start itself is not
-		/// accepted. At most <paramref name="cap"/> squares.</summary>
-		public static List<int> Walk(int start, Func<int, int, int> neighbour, Func<int, bool> joins, int cap)
+		/// accepted. At most <paramref name="cap"/> squares. A step <paramref name="stepSealed"/>(square, dir) refuses (a shut sluice's
+		/// panel edge) is not taken.</summary>
+		public static List<int> Walk(int start, Func<int, int, int> neighbour, Func<int, bool> joins, int cap, Func<int, int, bool> stepSealed = null)
 		{
 			var order = new List<int>();
 			if (start < 0 || cap <= 0 || !joins(start))
@@ -114,7 +115,7 @@ namespace RimMandrake.FlowWorks
 				for (int dir = 0; dir < 4 && order.Count < cap; dir++)
 				{
 					int j = neighbour(order[head], dir);
-					if (j >= 0 && seen.Add(j) && joins(j))
+					if (j >= 0 && !(stepSealed != null && stepSealed(order[head], dir)) && seen.Add(j) && joins(j))
 					{
 						order.Add(j);
 					}

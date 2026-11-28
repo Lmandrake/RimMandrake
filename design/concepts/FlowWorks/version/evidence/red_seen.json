@@ -1,4 +1,17 @@
 {
+ "PY_FLOWWORKS_KERNEL_ORACLE": {
+  "at": "2026-11-28T20:47:44Z",
+  "command": "python3 src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
+  "file": "src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
+  "last": "kernel 5:1.6426:-1.6426:0;4:1.48105:-1.48105:0;2:1.2615500000000002:-1.2615500000000002:0;2:0.6959000000000001:-0.6959000000000001:0;1:0.19065000000000001:-0.19065000000000001:0;1:0.029300000000000003:-0.029300000000000003:0;1:0.0095:-0.0095:0;3:0.0095:-0.0095:0;1:0:0:0;1:0:-0.0974:-0.0974;1:0:0:0;1:0:-0.0",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/level_water.py b/src/RimMandrake/FlowWorks/northstar/level_water.py\nindex 40f2612..4b2a2a9 100644\n--- a/src/RimMandrake/FlowWorks/northstar/level_water.py\n+++ b/src/RimMandrake/FlowWorks/northstar/level_water.py\n@@ -236,7 +236,7 @@ def panel_seals_step(p_from, p_to, d):\n     \"\"\"RM_PitTrapMath.PanelSealsStep (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE): a shut sluice seals the one edge its\n     panel stands on. p_from / p_to: the panel directions (0 N, 1 E, 2 S, 3 W; -1 none) of the two squares of a step in\n     direction d (CARDINAL's index). The gate square is an ordinary square of the body behind its panel.\"\"\"\n-    return (p_from >= 0 and p_from == d) or (p_to >= 0 and p_to == (d + 2) % 4)\n+    return p_from >= 0 and p_from == d\n \n \n def _panel(o, c):\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/level_water.py"
+  ],
+  "patch_sha": "c944229fecce6a17",
+  "rc": 1,
+  "test_blob": "028854fb41c42183fdc99a9ee676463df7299dfc"
+ },
  "PY_FLOWWORKS_NORTHSTAR": {
   "at": "2026-11-27T12:36:15Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
@@ -245,6 +258,19 @@
   "patch_sha": "a950baad103a9a7a",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
+ "T_LEVEL_WATER_OFFLINE": {
+  "at": "2026-11-28T20:40:18Z",
+  "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_level_water.py",
+  "file": "src/RimMandrake/FlowWorks/northstar/selftest_level_water.py",
+  "last": "3 failure(s)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/level_water.py b/src/RimMandrake/FlowWorks/northstar/level_water.py\nindex 40f2612..4b2a2a9 100644\n--- a/src/RimMandrake/FlowWorks/northstar/level_water.py\n+++ b/src/RimMandrake/FlowWorks/northstar/level_water.py\n@@ -236,7 +236,7 @@ def panel_seals_step(p_from, p_to, d):\n     \"\"\"RM_PitTrapMath.PanelSealsStep (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE): a shut sluice seals the one edge its\n     panel stands on. p_from / p_to: the panel directions (0 N, 1 E, 2 S, 3 W; -1 none) of the two squares of a step in\n     direction d (CARDINAL's index). The gate square is an ordinary square of the body behind its panel.\"\"\"\n-    return (p_from >= 0 and p_from == d) or (p_to >= 0 and p_to == (d + 2) % 4)\n+    return p_from >= 0 and p_from == d\n \n \n def _panel(o, c):\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/level_water.py"
+  ],
+  "patch_sha": "c944229fecce6a17",
+  "rc": 1,
+  "test_blob": "7a5520a33980ebedd5603a0a4a6a53bf741f1c00"
  },
  "T_LIQUID_COATING_OFFLINE": {
   "at": "2026-11-23T10:12:38Z",

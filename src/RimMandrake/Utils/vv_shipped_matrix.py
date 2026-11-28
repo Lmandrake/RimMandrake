@@ -119,7 +119,7 @@ def adapter_lines(text):
         field, expr, end = m.groups()
         if field in ("depth", "fill"):
             continue
-        # a line that reads no setting (sealedCell's door lambda) or spans lines (externalInput's driver set) is scene state
+        # a line that reads no setting (sealPanel's door lambda) or spans lines (externalInput's driver set) is scene state
         settings_driven = end == ";" and "RimMandrakeFlowWorksSettings." in expr
         (out if settings_driven else scene).append((field, expr.strip()))
     return out, scene

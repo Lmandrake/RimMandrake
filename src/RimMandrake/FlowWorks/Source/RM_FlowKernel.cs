@@ -169,10 +169,11 @@ namespace RimMandrake.FlowWorks
 		/// <summary>Pulses on which a network over the cap was walked with a moved seam (the selftest reads it).</summary>
 		public int rotatedNetworks;
 		/// <summary>FLOWWORKS_SLUICE_TWO_DOORS_1 (owner 2026-10-06: "sealed sluice gates (standard) and the ones made of
-		/// metal grates that always allow liquid"): true for a cell under a SHUT sluice. Liquid neither enters nor
-		/// leaves a sealed cell and no flow order is walked through it, so the level stops at the gate. Null = no
-		/// cell is sealed (the offline worlds, and every map without a shut sluice).</summary>
-		public Func<int, bool> sealedCell;
+		/// metal grates that always allow liquid") and RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (his look 2026-11-14:
+		/// "where the Sluice Gate stands, it kept it at water level 0.0 nonsensically"): for a square under a SHUT sluice, the
+		/// direction (0 N, 1 E, 2 S, 3 W, as <see cref="Cardinal"/>; the gate's Rot4) of the edge its panel stands on; -1 for every
+		/// other square. Null = nothing is sealed (the offline worlds, and every map without a shut sluice).</summary>
+		public Func<int, int> sealPanel;
 		/// <summary>RIMMANDRAKE_FIX_FLOWWORKS_SINK_STOPS_ON_LAST_DECILITRE_FILM (FlowWorks visit 3, 2026-11-21: an unlimited flow sink
 		/// stopped with 80 pond squares at 1 dL each). True for a dug square a map-control sink draws from this pulse. The solve lays
 		/// a body's remainder dL one each in key order; a flow sink is not an edge sink, so its square was ranked by cell index, and
@@ -256,25 +257,15 @@ namespace RimMandrake.FlowWorks
 					continue;   // rain is water: never on another liquid (step 2b); a dry square that cannot record it stays dry
 				}
 				long roomDl = depth[c] * (long)U - w;
-				long sealedFrac = 0;
 				int room = roomDl <= 0 ? 0 : (int)(roomDl / U);
 				int add = room < n ? room : n;
 				if (add < n)
 				{
-					if (IsSealed(c))
-					{
-						// cs_review F3: water fills a sealed square's part-notch of room too (it cannot run on, so only what that
-						// room cannot hold goes over the lip).
-						long frac = Math.Max(0, roomDl - add * (long)U);
-						stuckDl += (n - add) * (long)U - frac;
-						sealedFrac = frac;
-					}
-					else
-					{
-						owedDl += (n - add) * (long)U;
-						rainBrim.Add(c);
-						rainBrimOwe.Add((n - add) * (long)U);
-					}
+					// a gate square brims as any square (its panel seals one edge, RM_PitTrapMath.PanelSealsStep): its surplus
+					// runs on through its other edges
+					owedDl += (n - add) * (long)U;
+					rainBrim.Add(c);
+					rainBrimOwe.Add((n - add) * (long)U);
 					if (lip < 0)
 					{
 						lip = c;
@@ -288,11 +279,6 @@ namespace RimMandrake.FlowWorks
 					}
 					water[c] += add * U;
 					landed += add * (long)U;
-				}
-				if (sealedFrac > 0)
-				{
-					SetWaterOf(c, WaterOf(c) + sealedFrac);   // w > 0 here (a dry square's room is whole notches)
-					landed += sealedFrac;
 				}
 			}
 			// RAIN_REVIEW_FIX_SLUICES_AND_OVERFILL: the pocket's aggregate runs from the brimming squares through the squares
@@ -336,7 +322,7 @@ namespace RimMandrake.FlowWorks
 						for (int d = 0; d < 4; d++)
 						{
 							int nb = Cardinal(c, d);
-							if (nb < 0 || !rainDomain.TryGetValue(nb, out int state) || state != 1 || IsSealed(nb))
+							if (nb < 0 || !rainDomain.TryGetValue(nb, out int state) || state != 1 || StepSealed(c, d))
 							{
 								continue;
 							}
@@ -442,10 +428,29 @@ namespace RimMandrake.FlowWorks
 			return idx >= 0 && depth[idx] != 0;
 		}
 
-		/// <summary>A square liquid neither enters nor leaves this pulse: a shut sluice.</summary>
-		public bool IsSealed(int idx)
+		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: is the step from <paramref name="idx"/> to its neighbour in
+		/// direction <paramref name="d"/> sealed by a shut sluice's panel (RM_PitTrapMath.PanelSealsStep)? The gate square itself
+		/// is an ordinary square of the body behind its panel.</summary>
+		public bool StepSealed(int idx, int d)
 		{
-			return idx >= 0 && sealedCell != null && sealedCell(idx);
+			if (sealPanel == null || idx < 0)
+			{
+				return false;
+			}
+			int nb = Cardinal(idx, d);
+			return RM_PitTrapMath.PanelSealsStep(sealPanel(idx), nb >= 0 ? sealPanel(nb) : -1, d);
+		}
+
+		/// <summary>A sink square whose shut sluice's panel faces off the map: its water cannot leave over the edge (GPT FlowWorks
+		/// review #10, a shut sluice in the sink band). A gate turned along the edge drains as any sink square.</summary>
+		public bool SinkSealed(int idx)
+		{
+			if (sealPanel == null || idx < 0)
+			{
+				return false;
+			}
+			int p = sealPanel(idx);
+			return p >= 0 && Cardinal(idx, p) < 0;
 		}
 
 
@@ -752,7 +757,7 @@ namespace RimMandrake.FlowWorks
 			for (int s = 0; s < networkExcavated.Count; s++)
 			{
 				int sink = networkExcavated[s];
-				if (netBodySeen.Contains(sink) || visited.Contains(sink) || !world.IsSink(sink) || IsSealed(sink) || WaterOf(sink) <= 0)
+				if (netBodySeen.Contains(sink) || visited.Contains(sink) || !world.IsSink(sink) || SinkSealed(sink) || WaterOf(sink) <= 0)
 				{
 					continue;
 				}
@@ -767,14 +772,14 @@ namespace RimMandrake.FlowWorks
 				for (int head = 0; head < netBody.Count; head++)
 				{
 					int c = netBody[head];
-					if (world.IsSink(c) && !IsSealed(c))
+					if (world.IsSink(c) && !SinkSealed(c))
 					{
 						take += Math.Min(WaterOf(c), per);
 					}
 					for (int d = 0; d < 4; d++)
 					{
 						int nb = Cardinal(c, d);
-						if (nb < 0 || netBodySeen.Contains(nb) || visited.Contains(nb) || !networkVisited.Contains(nb) || !IsExcavated(nb) || IsSealed(nb)
+						if (nb < 0 || netBodySeen.Contains(nb) || visited.Contains(nb) || !networkVisited.Contains(nb) || !IsExcavated(nb) || StepSealed(c, d)
 							|| WaterOf(nb) <= 0 || !SameFluid(world.CellFluid(nb), fl))
 						{
 							continue;
@@ -793,7 +798,7 @@ namespace RimMandrake.FlowWorks
 					for (int i = 0; i < netBody.Count; i++)
 					{
 						int c = netBody[i];
-						if (world.IsSink(c) && !IsSealed(c))
+						if (world.IsSink(c) && !SinkSealed(c))
 						{
 							SetWaterOf(c, WaterOf(c) - Math.Min(WaterOf(c), per));
 						}
@@ -1002,7 +1007,7 @@ namespace RimMandrake.FlowWorks
 				for (int i = 0; i < exDug.Count; i++)
 				{
 					int c = exDug[i];
-					if (!world.IsSink(c) || IsSealed(c))
+					if (!world.IsSink(c) || SinkSealed(c))
 					{
 						continue;
 					}
@@ -1027,7 +1032,7 @@ namespace RimMandrake.FlowWorks
 				for (int i = 0; i < exDug.Count; i++)
 				{
 					int c = exDug[i];
-					if (((edgeSinksEnabled && world.IsSink(c)) || (draw != null && draw(c))) && !IsSealed(c))
+					if ((edgeSinksEnabled && world.IsSink(c) && !SinkSealed(c)) || (draw != null && draw(c)))
 					{
 						exHops[c] = 0;
 						hopFrontier.Add(c);
@@ -1042,7 +1047,7 @@ namespace RimMandrake.FlowWorks
 						for (int d = 0; d < 4; d++)
 						{
 							int nb = Cardinal(c, d);
-							if (nb < 0 || exHops.ContainsKey(nb) || !exComp.Contains(nb) || !IsExcavated(nb) || IsSealed(nb))
+							if (nb < 0 || exHops.ContainsKey(nb) || !exComp.Contains(nb) || !IsExcavated(nb) || StepSealed(c, d))
 							{
 								continue;
 							}
@@ -1063,7 +1068,7 @@ namespace RimMandrake.FlowWorks
 			for (int i = 0; i < exDug.Count; i++)
 			{
 				int c = exDug[i];
-				if (exAssigned.Contains(c) || IsSealed(c))
+				if (exAssigned.Contains(c))
 				{
 					continue;
 				}
@@ -1080,7 +1085,7 @@ namespace RimMandrake.FlowWorks
 					for (int d = 0; d < 4 && fl == null; d++)
 					{
 						int nb = Cardinal(c, d);
-						if (nb >= 0 && exComp.Contains(nb) && IsSource(nb) && !IsSealed(nb))
+						if (nb >= 0 && exComp.Contains(nb) && IsSource(nb) && !StepSealed(c, d))
 						{
 							object df = world.DonorFluid(nb, true);
 							if (world.CanClaim(df) && lw.LevelBodyOf(nb) != LevelBodyDisabled)
@@ -1159,7 +1164,7 @@ namespace RimMandrake.FlowWorks
 				for (int d = 0; d < 4; d++)
 				{
 					int nb = Cardinal(c, d);
-					if (nb < 0 || !exComp.Contains(nb) || !IsExcavated(nb) || IsSealed(nb))
+					if (nb < 0 || !exComp.Contains(nb) || !IsExcavated(nb) || StepSealed(c, d))
 					{
 						continue;
 					}
@@ -1196,9 +1201,11 @@ namespace RimMandrake.FlowWorks
 			return ReferenceEquals(a, b);
 		}
 
-		private void ExactTouchSource(RM_ILevelWorld lw, int cell, int s, object fl)
+		/// <summary><paramref name="d"/>: the direction of the step from <paramref name="cell"/> to the source square
+		/// <paramref name="s"/> (a shut sluice's panel on that edge keeps them apart).</summary>
+		private void ExactTouchSource(RM_ILevelWorld lw, int cell, int s, int d, object fl)
 		{
-			if (!exComp.Contains(s) || !IsSource(s) || IsSealed(s))
+			if (!exComp.Contains(s) || !IsSource(s) || StepSealed(cell, d))
 			{
 				return;
 			}
@@ -1257,7 +1264,7 @@ namespace RimMandrake.FlowWorks
 						}
 						if (IsExcavated(nb))
 						{
-							if (IsSealed(nb) || exInDom.Contains(nb) || exAssigned.Contains(nb))
+							if (StepSealed(c, d) || exInDom.Contains(nb) || exAssigned.Contains(nb))
 							{
 								continue;
 							}
@@ -1275,7 +1282,7 @@ namespace RimMandrake.FlowWorks
 						}
 						else
 						{
-							ExactTouchSource(lw, c, nb, fl);
+							ExactTouchSource(lw, c, nb, d, fl);
 						}
 					}
 				}
@@ -1295,14 +1302,10 @@ namespace RimMandrake.FlowWorks
 					for (int i = 0; i < exSrcScratch.Count; i++)
 					{
 						int s = exSrcScratch[i];
-						if (IsSealed(s))
-						{
-							continue;
-						}
 						for (int d = 0; d < 4; d++)
 						{
 							int nb = Cardinal(s, d);
-							if (nb < 0 || !exComp.Contains(nb) || !IsExcavated(nb) || IsSealed(nb) || exAssigned.Contains(nb))
+							if (nb < 0 || !exComp.Contains(nb) || !IsExcavated(nb) || StepSealed(s, d) || exAssigned.Contains(nb))
 							{
 								continue;
 							}
@@ -1316,7 +1319,7 @@ namespace RimMandrake.FlowWorks
 								continue;
 							}
 							ExactAddCell(nb);
-							ExactTouchSource(lw, nb, s, fl);
+							ExactTouchSource(lw, nb, s, (d + 2) & 3, fl);
 						}
 					}
 				}
@@ -1356,7 +1359,7 @@ namespace RimMandrake.FlowWorks
 				for (int d = 0; d < 2; d++)   // N and E: each undirected edge once (AddEdge adds both directions)
 				{
 					int nb = Cardinal(c, d);
-					if (nb >= 0 && exIndex.TryGetValue(nb, out int j))
+					if (nb >= 0 && exIndex.TryGetValue(nb, out int j) && !StepSealed(c, d))
 					{
 						solve.AddEdge(i, j, Math.Min(depth[c], depth[nb]));
 					}

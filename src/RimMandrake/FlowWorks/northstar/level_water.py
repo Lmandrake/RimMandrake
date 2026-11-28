@@ -232,8 +232,36 @@ def _fluid(o, c):
     return o.fluid.get(c, WATER)
 
 
-def _sealed(o, c):
-    return c in getattr(o, "sealed", ())
+def panel_seals_step(p_from, p_to, d):
+    """RM_PitTrapMath.PanelSealsStep (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE): a shut sluice seals the one edge its
+    panel stands on. p_from / p_to: the panel directions (0 N, 1 E, 2 S, 3 W; -1 none) of the two squares of a step in
+    direction d (CARDINAL's index). The gate square is an ordinary square of the body behind its panel."""
+    return (p_from >= 0 and p_from == d) or (p_to >= 0 and p_to == (d + 2) % 4)
+
+
+def _panel(o, c):
+    """o.sealed: {square: panel direction} of the shut sluices (the kernel's sealPanel); -1 for every other square."""
+    s = getattr(o, "sealed", None)
+    if not s:
+        return -1
+    if not isinstance(s, dict):
+        raise TypeError("o.sealed is {square: panel direction}: a shut sluice seals its panel edge, not its square")
+    return s.get(c, -1)
+
+
+def _step_sealed(o, c, d):
+    """RM_FlowKernel.StepSealed: the step from c in direction d crosses a shut sluice's panel."""
+    dx, dz = CARDINAL[d]
+    return panel_seals_step(_panel(o, c), _panel(o, (c[0] + dx, c[1] + dz)), d)
+
+
+def _sink_sealed(o, c):
+    """RM_FlowKernel.SinkSealed: a sink square whose shut sluice's panel faces off the map."""
+    p = _panel(o, c)
+    if p < 0:
+        return False
+    dx, dz = CARDINAL[p]
+    return not o.inb((c[0] + dx, c[1] + dz))
 
 
 def _limitless(o, src):
@@ -315,7 +343,7 @@ def _exact_component(o, comp):
     drained = 0
     if o.sink_band is not None:
         for c in dug:
-            if o.is_sink(c) and not _sealed(o, c):
+            if o.is_sink(c) and not _sink_sealed(o, c):
                 take = min(o.W[c], o.per * U)
                 o.W[c] -= take
                 drained += take
@@ -324,31 +352,31 @@ def _exact_component(o, comp):
     # reaches a sink lays its remainder dL nearest the sink first, so a draining run empties to the last dL.
     hops = {}
     if o.sink_band is not None:
-        frontier = [c for c in dug if o.is_sink(c) and not _sealed(o, c)]
+        frontier = [c for c in dug if o.is_sink(c) and not _sink_sealed(o, c)]
         for c in frontier:
             hops[c] = 0
         i = 0
         while i < len(frontier):
             c = frontier[i]
             i += 1
-            for dx, dz in CARDINAL:
+            for d, (dx, dz) in enumerate(CARDINAL):
                 n = (c[0] + dx, c[1] + dz)
-                if n in compset and o.exc(n) and not _sealed(o, n) and n not in hops:
+                if n in compset and o.exc(n) and not _step_sealed(o, c, d) and n not in hops:
                     hops[n] = hops[c] + 1
                     frontier.append(n)
     pond_before = {}
     credit = [0]
     assigned = set()
     for c in dug:
-        if c in assigned or _sealed(o, c):
+        if c in assigned:
             continue
         if o.W[c] > 0:
             fl = _fluid(o, c)
         else:
             fl = None
-            for dx, dz in CARDINAL:
+            for d, (dx, dz) in enumerate(CARDINAL):
                 n = (c[0] + dx, c[1] + dz)
-                if n in compset and o.is_source(n) and not _sealed(o, n):
+                if n in compset and o.is_source(n) and not _step_sealed(o, c, d):
                     fl = WATER          # the oracle's sources are water (DonorFluid)
                     break
             if fl is None:
@@ -384,8 +412,9 @@ def _domain(o, seed, fl, compset, assigned, pond_before, credit, hops):
         cells.append(c)
         queue.append(("c", c))
 
-    def touch_source(cell, s):
-        if s not in compset or not o.is_source(s) or _sealed(o, s):
+    def touch_source(cell, s, d):
+        # d: the step's direction from cell to the source square s (a shut sluice's panel on that edge keeps them apart)
+        if s not in compset or not o.is_source(s) or _step_sealed(o, cell, d):
             return
         if WATER != fl:
             return
@@ -408,12 +437,12 @@ def _domain(o, seed, fl, compset, assigned, pond_before, credit, hops):
         if kind == "c":
             c = x
             wet = o.W[c] > 0
-            for dx, dz in CARDINAL:
+            for d, (dx, dz) in enumerate(CARDINAL):
                 n = (c[0] + dx, c[1] + dz)
                 if n not in compset:
                     continue
                 if o.exc(n):
-                    if _sealed(o, n) or n in in_dom or n in assigned:
+                    if _step_sealed(o, c, d) or n in in_dom or n in assigned:
                         continue
                     if o.W[n] > 0:
                         if _fluid(o, n) == fl:
@@ -421,20 +450,18 @@ def _domain(o, seed, fl, compset, assigned, pond_before, credit, hops):
                     elif wet:
                         add_cell(n)          # the dry rim (the oracle can always claim)
                 else:
-                    touch_source(c, n)
+                    touch_source(c, n, d)
         else:
             bid = x
             for s in sorted((s for s in compset if s in o.src and o.src[s] == bid and o.is_source(s)), key=o.idx):
-                if _sealed(o, s):
-                    continue
-                for dx, dz in CARDINAL:
+                for d, (dx, dz) in enumerate(CARDINAL):
                     n = (s[0] + dx, s[1] + dz)
-                    if n not in compset or not o.exc(n) or _sealed(o, n) or n in assigned:
+                    if n not in compset or not o.exc(n) or _step_sealed(o, s, d) or n in assigned:
                         continue
                     if o.W[n] > 0 and _fluid(o, n) != fl:
                         continue
                     add_cell(n)
-                    touch_source(n, s)
+                    touch_source(n, s, (d + 2) % 4)
     # a dry cell is a member only as the rim of a wet one or as a mouth; a dry cell reached as a pond mouth may pull in
     # wet cells (handled above by queueing it); a dry cell reached from another dry cell never is (no "elif wet")
     for c in cells:
@@ -450,10 +477,10 @@ def _cell_edges(o, cells, index):
     edges = {}
     for c in cells:
         i = index[c]
-        for dx, dz in CARDINAL:
+        for d, (dx, dz) in enumerate(CARDINAL):
             n = (c[0] + dx, c[1] + dz)
             j = index.get(n)
-            if j is not None:
+            if j is not None and not _step_sealed(o, c, d):
                 edges.setdefault(i, []).append((j, min(o.D[c], o.D[n])))
     return edges
 
@@ -544,7 +571,7 @@ def _solve_domain(o, cells, ponds, limitless_mouths, mouth_edges, fl, pond_befor
 
 # ───────────────────────────── the per-body surface-gap diagnostic ─────────────────────────────
 
-def surface_gaps(cells, ponds=None, limitless=(), sealed=(), src_fluid=None):
+def surface_gaps(cells, ponds=None, limitless=(), sealed=None, src_fluid=None):
     """cells: {(x, z): (D, W, fluid)} for dug squares; ponds: {bid: (H, dl, {source square: bed})}; limitless: source
     squares of limitless bodies. A body is a 4-way run of wet squares of one fluid plus every limitless source a wet
     square of it touches and every pond JOINED to it below the surface: through a square's link to a pond shore square
@@ -552,7 +579,7 @@ def surface_gaps(cells, ponds=None, limitless=(), sealed=(), src_fluid=None):
     that link's floor (a pond drawn down below a shallow shore is a separate body). Runs joined to the SAME pond are one
     body (SURFACEGAP_MERGE_ARMS_THROUGH_POND: two arms of one pond, one above and one below it, are one gap, not two
     half-gaps), transitively through chains of runs and ponds. As the solve (_domain; RM_FlowKernel.ExactTouchSource) a body
-    never passes a shut sluice: `sealed` squares (dug or source) are skipped, and a run joins a source only when their
+    never crosses a shut sluice's panel edge (`sealed`: {square: panel direction}, panel_seals_step), and a run joins a source only when their
     fluids are compatible (src_fluid: {source square: fluid}; None on either side is compatible). `cells` is the whole
     domain: a run never leaves it (SURFACEGAP_PARITY_FIX_TIES_ARE_UNSORTED). Returns [(gap_m, n_squares, min_surface_m, max_surface_m)] per body, largest gap first:
     the instrument RM_NorthstarProofs.ProofLevelSurface reports live and level_surface_bar.py judges (< 1 cm)."""
@@ -563,16 +590,22 @@ def surface_gaps(cells, ponds=None, limitless=(), sealed=(), src_fluid=None):
             pond_of[s] = bid
     psurf = {bid: pond_surface_height(h, dl) for bid, (h, dl, _) in ponds.items()}
     lim = set(limitless)
-    sealed = set(sealed)
+    sealed = sealed or {}
+    if not isinstance(sealed, dict):
+        raise TypeError("sealed is {square: panel direction}: a shut sluice seals its panel edge, not its square")
     src_fluid = src_fluid or {}
+
+    def step_sealed(a, d):
+        dx, dz = CARDINAL[d]
+        return panel_seals_step(sealed.get(a, -1), sealed.get((a[0] + dx, a[1] + dz), -1), d)
 
     def joins(fl, s):
         sf = src_fluid.get(s)
-        return s not in sealed and (fl is None or sf is None or sf == fl)
+        return fl is None or sf is None or sf == fl
     seen, runs = set(), []
     for c in sorted(cells, key=lambda c: (c[1], c[0])):
         D, W, fl = cells[c]
-        if c in seen or W <= 0 or c in sealed:
+        if c in seen or W <= 0:
             continue
         run, i = [c], 0
         seen.add(c)
@@ -582,13 +615,13 @@ def surface_gaps(cells, ponds=None, limitless=(), sealed=(), src_fluid=None):
             i += 1
             sa = cells[a][1] - cells[a][0] * U
             surfs.append(sa)
-            for dx, dz in CARDINAL:
+            for d, (dx, dz) in enumerate(CARDINAL):
                 n = (a[0] + dx, a[1] + dz)
                 if n in cells:
-                    if n not in seen and cells[n][1] > 0 and cells[n][2] == fl and n not in sealed:
+                    if n not in seen and cells[n][1] > 0 and cells[n][2] == fl and not step_sealed(a, d):
                         seen.add(n)
                         run.append(n)
-                elif not joins(fl, n):
+                elif step_sealed(a, d) or not joins(fl, n):
                     continue
                 elif n in pond_of:
                     bid = pond_of[n]
@@ -641,7 +674,7 @@ def oracle_gaps(o):
             lim += srcs
         else:
             ponds[bid] = (pond_hist(o, bid), pond_dl(o, bid), {s: o.beds.get(s, 4) for s in srcs})
-    return surface_gaps(cells, ponds, lim, getattr(o, "sealed", ()), src_fluid)
+    return surface_gaps(cells, ponds, lim, getattr(o, "sealed", None) or {}, src_fluid)
 
 
 # ───────────── pours and fill-ins in decilitres (PUMP_CANAL_FEED / HOSE_LEFTOVER / CANAL_FILLIN fixes) ─────────────
@@ -660,8 +693,8 @@ def _room(o, c):
     return max(0, o.D[c] * U - o.W.get(c, 0))
 
 
-def spread(o, start, dl, credit_start, enter, is_source, room, cap):
-    """-> (placed, [(cell, dl)], [pond cells in walk order])"""
+def spread(o, start, dl, credit_start, enter, is_source, room, cap, step_sealed=None):
+    """-> (placed, [(cell, dl)], [pond cells in walk order]). step_sealed(c, d): the step crosses a shut sluice's panel."""
     if dl <= 0:
         return 0, [], []
     remaining, credits, ponds = dl, [], []
@@ -678,9 +711,9 @@ def spread(o, start, dl, credit_start, enter, is_source, room, cap):
                 take = min(r, remaining)
                 credits.append((c, take))
                 remaining -= take
-        for dx, dz in CARDINAL:
+        for d, (dx, dz) in enumerate(CARDINAL):
             n = (c[0] + dx, c[1] + dz)
-            if not o.inb(n) or n in seen:
+            if not o.inb(n) or n in seen or (step_sealed is not None and step_sealed(c, d)):
                 continue
             if enter(n):
                 seen.add(n)
@@ -699,8 +732,8 @@ def pour(o, c, dl):
     """Pour up to dl at dug square c; returns the dL placed."""
     if not o.exc(c) or dl <= 0:
         return 0
-    placed, credits, _ = spread(o, c, dl, True, lambda n: o.exc(n) and not _sealed(o, n), None,
-                                lambda n: _room(o, n), POUR_WALK_CAP)
+    placed, credits, _ = spread(o, c, dl, True, lambda n: o.exc(n), None,
+                                lambda n: _room(o, n), POUR_WALK_CAP, lambda a, d: _step_sealed(o, a, d))
     _credit(o, credits)
     return placed
 
@@ -726,8 +759,9 @@ def fill_in(o, c):
     if displaced <= 0:
         return 0
     placed, credits, ponds = spread(o, c, displaced, False,
-                                    lambda n: (o.exc(n) or _natural(o, n)) and not _sealed(o, n),
-                                    lambda n: _natural(o, n), lambda n: _room(o, n), o.w * o.h)
+                                    lambda n: o.exc(n) or _natural(o, n),
+                                    lambda n: _natural(o, n), lambda n: _room(o, n), o.w * o.h,
+                                    lambda a, d: _step_sealed(o, a, d))
     _credit(o, credits)
     remaining = displaced - placed
     for s in ponds:

@@ -160,7 +160,8 @@ class Fake:
             p['x'], p['z'], p['goal'] = nxt[0], nxt[1], None
 
     def flow(self):
-        """One flow pulse of the dug squares that hold no chemfuel (the kernel twin; a shut sluice seals its square)."""
+        """One flow pulse of the dug squares that hold no chemfuel (the kernel twin; a shut sluice seals its panel edge,
+        turned as the game turns it: North across a north-south channel, else East)."""
         g = self.g
         if not any(v for c, v in g['water'].items() if g['fluid'].get(c) == 'RM_Fluid_Water'):
             return
@@ -169,7 +170,11 @@ class Fake:
             if g['fluid'].get(c) != 'RM_Fluid_Chemfuel':
                 o.D[c], o.W[c] = d, g['water'].get(c, 0)
         s = g['built'].get('RM_Sluice')
-        o.sealed = {s} if s and (not g['lifted'] or self.mod == 'nodrain') else set()
+        if s and (not g['lifted'] or self.mod == 'nodrain'):
+            ns = (s[0], s[1] + 1) in g['dug'] or (s[0], s[1] - 1) in g['dug']
+            o.sealed = {s: 0 if ns else 1}
+        else:
+            o.sealed = {}
         o.pulse()
         for c, w in o.W.items():
             g['water'][c] = w

@@ -11,8 +11,8 @@ namespace RimMandrake.FlowWorks
 		long Water(int i);
 		/// <summary>An identity of the square's liquid (its recorded liquid, else the map's active one); compared between wet squares only.</summary>
 		int Fluid(int i);
-		/// <summary>A shut sluice stands on the square.</summary>
-		bool Seals(int i);
+		/// <summary>The edge a shut sluice's panel stands on (0 N, 1 E, 2 S, 3 W), -1 none (RM_FlowDoorRules.SealPanel).</summary>
+		int Panel(int i);
 		/// <summary>The dug depth in notches (1..255).</summary>
 		int Depth(int i);
 	}
@@ -57,8 +57,8 @@ namespace RimMandrake.FlowWorks
 	/// <summary>The 4-way run of dug squares from a start square, in cell-index space, allocation-free. It is the old
 	/// RM_Levelling.DugBody IntVec3 walk exactly (LevelRunWalkChecks holds it to that walk): neighbours in the order
 	/// N, E, S, W; a neighbour joins when it is dug, not reached this cycle, as wet as the start (and, wet, the same liquid)
-	/// and not under a shut sluice; the walk stops counting once more than <c>maxRun</c> squares are queued, and every
-	/// queued square is marked. The caller checks the start square (reached, sealed, budget) before walking.</summary>
+	/// and not across a shut sluice's panel edge; the walk stops counting once more than <c>maxRun</c> squares are queued, and every
+	/// queued square is marked. The caller checks the start square (reached, budget) before walking.</summary>
 	public static class RM_LevelRunWalk
 	{
 		public static RM_LevelRun Walk<G>(ref G g, int width, int height, int start, RM_LevelRunScratch s, int maxRun) where G : struct, RM_IRunGrid
@@ -103,7 +103,7 @@ namespace RimMandrake.FlowWorks
 						continue;
 					}
 					bool nWet = g.Water(n) > 0;
-					if (nWet != wet || (wet && g.Fluid(n) != fluid) || g.Seals(n))
+					if (nWet != wet || (wet && g.Fluid(n) != fluid) || RM_PitTrapMath.PanelSealsStep(g.Panel(c), g.Panel(n), k))
 					{
 						continue;
 					}

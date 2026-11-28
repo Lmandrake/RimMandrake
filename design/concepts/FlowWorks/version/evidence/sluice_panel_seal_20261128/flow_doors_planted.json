@@ -1,0 +1,40 @@
+{
+ "chains": [
+  {
+   "chain": "flow_doors",
+   "components": [
+    {
+     "name": "grate_passes_sluice_seals",
+     "verdict": "FAIL",
+     "detail": "ExpectationFailed: liquid passed the shut sluice: waterDl past it [12500, 12500]"
+    },
+    {
+     "name": "sluice_shut_holds_everyone",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    },
+    {
+     "name": "sluice_lifts_and_lowers",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    },
+    {
+     "name": "grate_holds_prisoner",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    },
+    {
+     "name": "sealed_from_pit",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    },
+    {
+     "name": "sealed_rule_off",
+     "verdict": "UNMEASURED",
+     "detail": "upstream failed -- this chain's state is meaningless"
+    }
+   ]
+  }
+ ],
+ "host": "Archmagi"
+}

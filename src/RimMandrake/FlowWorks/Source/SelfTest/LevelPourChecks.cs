@@ -34,8 +34,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 		public static long PourRoom(ArrayWorld w, int idx, long want)
 		{
 			if (idx < 0 || w.k.depth[idx] == 0 || want <= 0) return 0;
-			return RM_LevelPour.Spread(idx, want, true, w.k.Cardinal, i => w.k.depth[i] != 0 && !w.k.IsSealed(i), null,
-				i => Room(w, i), RM_LevelPour.PourWalkCap, null, null);
+			return RM_LevelPour.Spread(idx, want, true, w.k.Cardinal, i => w.k.depth[i] != 0, null,
+				i => Room(w, i), RM_LevelPour.PourWalkCap, null, null, w.k.StepSealed);
 		}
 
 		/// <summary>Pour up to <paramref name="dl"/> at dug square <paramref name="idx"/> (the square, then the canal it joins,
@@ -46,8 +46,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 			if (idx < 0 || w.k.depth[idx] == 0 || dl <= 0) return 0;
 			EnsurePart(w);
 			var credits = new List<KeyValuePair<int, long>>();
-			long placed = RM_LevelPour.Spread(idx, dl, true, w.k.Cardinal, i => w.k.depth[i] != 0 && !w.k.IsSealed(i), null,
-				i => Room(w, i), RM_LevelPour.PourWalkCap, credits, null);
+			long placed = RM_LevelPour.Spread(idx, dl, true, w.k.Cardinal, i => w.k.depth[i] != 0, null,
+				i => Room(w, i), RM_LevelPour.PourWalkCap, credits, null, w.k.StepSealed);
 			foreach (var cr in credits)
 			{
 				w.k.SetWaterOf(cr.Key, w.k.WaterOf(cr.Key) + cr.Value);
@@ -74,8 +74,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 			var credits = new List<KeyValuePair<int, long>>();
 			var sources = new List<int>();
 			long remaining = displaced - RM_LevelPour.Spread(idx, displaced, false, w.k.Cardinal,
-				i => (w.k.depth[i] != 0 || w.k.IsSource(i)) && !w.k.IsSealed(i), i => w.k.IsSource(i), i => Room(w, i),
-				w.w * w.h, credits, sources);
+				i => w.k.depth[i] != 0 || w.k.IsSource(i), i => w.k.IsSource(i), i => Room(w, i),
+				w.w * w.h, credits, sources, w.k.StepSealed);
 			foreach (var cr in credits)
 			{
 				w.k.SetWaterOf(cr.Key, w.k.WaterOf(cr.Key) + cr.Value);
@@ -100,8 +100,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 		public static long PumpStep(ArrayWorld w, ArrayWorld.Body src, int outlet)
 		{
 			long avail = src.limitless ? U : src.Dl();
-			long room = RM_LevelPour.Spread(outlet, U, true, w.k.Cardinal, i => w.k.depth[i] != 0 && !w.k.IsSealed(i), null,
-				i => Room(w, i), RM_LevelPour.PourWalkCap, null, null);
+			long room = RM_LevelPour.Spread(outlet, U, true, w.k.Cardinal, i => w.k.depth[i] != 0, null,
+				i => Room(w, i), RM_LevelPour.PourWalkCap, null, null, w.k.StepSealed);
 			long amt = Math.Min(U, Math.Min(avail, room));
 			if (amt <= 0) return 0;
 			if (!src.limitless) src.SetDl(src.Dl() - amt);
@@ -250,7 +250,7 @@ namespace RimMandrake.FlowWorks.SelfTest
 				string ex = RiverSwitchFlipChecks.Src("RM_MapComponent_Excavation.cs");
 				string sp = RiverSwitchFlipChecks.Src(System.IO.Path.Combine("Machinery", "RM_LiquidSpill.cs"));
 				string pump = RiverSwitchFlipChecks.Src(System.IO.Path.Combine("LiquidTypes", "Building_LiquidPump.cs"));
-				RiverSwitchFlipChecks.Has(ex, @"return RM_LevelPour\.Spread\(start, want, true, NeighbourIndex, Joins, null, Room, RM_LevelPour\.PourWalkCap, credits, null\);", "the pour walks the canal");
+				RiverSwitchFlipChecks.Has(ex, @"return RM_LevelPour\.Spread\(start, want, true, NeighbourIndex, Joins, null, Room, RM_LevelPour\.PourWalkCap, credits, null, StepSealed\);", "the pour walks the canal");
 				RiverSwitchFlipChecks.Has(ex, @"return TryPourDl\(c, fluid, RM_LevelSolve\.U\); \}", "a whole-level pour spreads as decilitres (water is always exact)");
 				RiverSwitchFlipChecks.Has(pump, @"int amt = \(int\)System\.Math\.Min\(units, System\.Math\.Min\(avail, room\)\);", "the pump moves what the source holds and the canal takes");
 				Assert(!sp.Contains("the liquid left the network anyway"), "no spill leaves the ledger unannounced any more");
