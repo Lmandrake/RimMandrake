@@ -153,6 +153,12 @@ class Rig:
         st = json.load(open(self.root + "/state/state.json"))
         return (st.get("roles", {}).get(role) or {}).get("run_now")
 
+    def conductor_quick(self, iid):
+        """The Conductor rung asked a quick Conductor run naming `iid`: still asked, or already launched (run_now_last).
+        Not `self.runs`: it always holds the opening Operations alarm run, so it would pass with no Conductor ask."""
+        c = json.load(open(self.root + "/state/state.json")).get("roles", {}).get("Conductor") or {}
+        return any(a and a.get("mode") == "quick" and iid in str(a.get("why")) for a in (c.get("run_now"), c.get("run_now_last")))
+
     def snap(self):
         return json.load(open(IN.snapshot_path()))
 
@@ -169,7 +175,7 @@ def test_silent_reader():
     r.tick(T0 + 30 * M, seats__idle_with_work_min=70)
     check("reader silent: Conductor on time at 30 min", r.inc()[0]["rung"] == 1, r.inc())
     log = open(r.log).read()
-    check("the Conductor rung writes its log and asks a quick run", "INCIDENT" in log and (r.asked("Conductor") or r.runs), log)
+    check("the Conductor rung writes its log and asks a quick run", "INCIDENT" in log and r.conductor_quick(r.inc()[0]["id"]), (log, r.asked("Conductor")))
     r.tick(T0 + 60 * M, seats__idle_with_work_min=100)
     check("Operations-read: no fresh Operations rung at 60, the Conductor holds it (same role not asked twice)",
           r.inc()[0]["rung"] == 1 and not [e for e in r.evs("escalated") if e.get("rung") == 2], r.evs("escalated"))
@@ -218,7 +224,7 @@ def test_chain_dedupe():
     check("emergency: Conductor at its ack minute, no fresh Operations rung, not him before 60",
           r.inc()[0]["rung"] == 1 and not r.snap()["owner"] and [e["rung"] for e in r.evs("escalated")] == [1],
           (r.inc(), r.evs("escalated")))
-    check("emergency: the Conductor rung asked for his line", r.asked("Conductor") or r.runs, r.runs)
+    check("emergency: the Conductor rung asked for his line", r.conductor_quick(r.inc()[0]["id"]), r.runs)
     r.tick(T0 + 60 * M, seats__idle_with_work_min=150)
     check("emergency: him at 60, straight from the Conductor", r.inc()[0]["rung"] == IN.OWNER_RUNG and len(r.snap()["owner"]) == 1
           and [e["rung"] for e in r.evs("escalated")] == [1, IN.OWNER_RUNG], (r.snap(), r.evs("escalated")))
@@ -755,11 +761,11 @@ def test_owner_rung_revisited():
     check("revisit: not before owner_revisit_min", not r.evs("revisited"), r.evs("revisited"))
     r.tick(T0 + (240 + rev) * M, seats__idle_with_work_min=100)
     e = r.evs("revisited")
-    ask = r.asked("Operations") or {}
+    ask = r.asked("Operations") or {}       # cleared above: only this revisit's ask can stand here
     check("revisit: unacked at his rung, revisited at owner_revisit_min, still his rung",
           len(e) == 1 and r.inc()[0]["rung"] == IN.OWNER_RUNG and e[0]["revisits"] == 1, (e, r.inc()))
     check("revisit: one fresh Operations run is asked, naming it", x["id"] in str(ask.get("why")) and
-          "revisit 1" in str(ask.get("why")) or any(x["id"] in str(a.get("why")) for a in r.runs), (ask, r.runs[-1:]))
+          "revisit 1" in str(ask.get("why")) and ask.get("ids") == [x["id"]], (ask, r.runs[-1:]))
     clear_ask()
     t1 = T0 + (240 + rev) * M
     IN.ack(x["id"], "OPERATIONS", "pool restore lands at 18:00", now=t1 + 5 * M)          # default recover_min 60
