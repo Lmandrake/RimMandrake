@@ -1,6 +1,5 @@
 {
  "aliases": [],
- "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on DirectSun (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -183,6 +182,17 @@
   "reserve": 60000,
   "spent": 8249631
  },
+ "coverage_releases": [
+  {
+   "at": "2026-11-28T18:14:23Z",
+   "judges_at": [
+    "rm-coverage-judge-1795887741",
+    "rm-coverage-judge-1795889178"
+   ],
+   "rounds_at": 2,
+   "why": "Conductor's act, per ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the fix chain ended after two judge fixes (incident refusals-20261128181123). I read both: the first judge repaired several scenes (02ed30e632); the second verdict (65cb81bf7d) holds one gap only, sc_sun_stands_still never read the world view, and its fix changes 6 lines of one scene. The fix closes a real hole, so one more look validates it. Fold item: RIMMANDRAKE_FOLD_DIRECT_SUN_LOOK_RELEASE_SECOND_FIX_ONE_GAP"
+  }
+ ],
  "coverage_rounds": [
   {
    "at": "2026-11-28T17:42:21Z",
@@ -269,10 +279,6 @@
    "void_system": null
   }
  ],
- "coverage_stop": {
-  "at": "2026-11-28T18:10:04Z",
-  "why": "the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
- },
  "history": [
   {
    "at": "2026-11-28T05:57:35Z",
@@ -753,6 +759,12 @@
    "stage": 5,
    "what": "retry",
    "why": "run rm-role-designer-1795889058 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-11-28T18:14:23Z",
+   "stage": 5,
+   "what": "coverage_release",
+   "why": "Conductor's act, per ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the fix chain ended after two judge fixes (incident refusals-20261128181123). I read both: the first judge repaired several scenes (02ed30e632); the second verdict (65cb81bf7d) holds one gap only, sc_sun_stands_still never read the world view, and its fix changes 6 lines of one scene. The fix closes a real hole, so one more look validates it. Fold item: RIMMANDRAKE_FOLD_DIRECT_SUN_LOOK_RELEASE_SECOND_FIX_ONE_GAP"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -1039,6 +1051,6 @@
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "blocked",
+ "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
