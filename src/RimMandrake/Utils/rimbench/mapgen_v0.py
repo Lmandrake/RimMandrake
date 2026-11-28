@@ -120,12 +120,29 @@ BAN_TABLE = [
     (r"no roads", []),
 ]
 
+# The four sheets below were deleted on 2026-11-28; a copy read from git keeps its file name, so the map still applies.
 SHEET_TO_BIOME = {
-    "desert.md": "Desert",
-    "arid_shrubland.md": "AridShrubland",
-    "deep_desert.md": "ExtremeDesert",
-    "wastes.md": "Wasteland",
+    "desert.md": "Desert",                 # old_biome_files_deleted_2026-11-28.md names its commit
+    "arid_shrubland.md": "AridShrubland",  # old_biome_files_deleted_2026-11-28.md names its commit
+    "deep_desert.md": "ExtremeDesert",     # old_biome_files_deleted_2026-11-28.md names its commit
+    "wastes.md": "Wasteland",              # old_biome_files_deleted_2026-11-28.md names its commit
 }
+# The selftest's sheet: deleted from the tree on 2026-11-28, read whole from git at its last commit.
+SELFTEST_SHEET = ("design/Jawa/worldbuilding/biomes/deep_desert.md",  # old_biome_files_deleted_2026-11-28.md
+                  "4ee2ccfb112989bbbcf8f1538d373177c94a6194")
+
+
+def _selftest_sheet(workdir):
+    """Write the selftest's pinned sheet into workdir under its own file name; return that path."""
+    import subprocess
+    path, commit = SELFTEST_SHEET
+    text = subprocess.run(["git", "show", "%s:%s" % (commit, path)], cwd=_REPO_ROOT,
+                          capture_output=True, check=True,
+                          timeout=120).stdout  # hang guard: one blob reads in under a second, measured 2026-11-28
+    out = os.path.join(workdir, os.path.basename(path))
+    with open(out, "wb") as f:
+        f.write(text)
+    return out
 
 COMMON_NOUN = {
     "DesertPlateau": "plateau", "Badlands": "badlands", "Canyon": "canyon",
@@ -775,7 +792,12 @@ def _terrain_stats(grid_rows, tag):
 
 
 def cmd_selftest(_args):
-    sheet = os.path.join(BIOMES_DIR, "deep_desert.md")
+    import tempfile
+    with tempfile.TemporaryDirectory() as workdir:
+        return _cmd_selftest(_selftest_sheet(workdir))
+
+
+def _cmd_selftest(sheet):
     dump_names = _load_terrain_defnames()
     landforms = set()
     ok_validate = True

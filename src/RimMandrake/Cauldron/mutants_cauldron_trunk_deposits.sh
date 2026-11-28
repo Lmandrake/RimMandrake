@@ -4,7 +4,7 @@
 R=$1; T=$(mktemp -d)
 mk(){ rm -rf $T/w; mkdir -p $T/w/src/RimMandrake $T/w/design/Jawa/worldbuilding $T/w/skills $T/w/infrastructure/state/items/closed
  rsync -a --include="*/" --include="*.cs" --exclude="*" $R/src/ $T/w/src/; cp -r $R/src/RimMandrake/Cauldron $T/w/src/RimMandrake/; cp -r $R/design/Jawa/worldbuilding/biomes $T/w/design/Jawa/worldbuilding/
- cp -r $R/skills/rimworld-art-evaluation $T/w/skills/
+ cp -r $R/skills/rimworld-art-evaluation $T/w/skills/; mkdir -p $T/w/design/concepts/Cauldron; cp $R/design/concepts/Cauldron/rewrite_choices.md $T/w/design/concepts/Cauldron/
  for i in CAULDRON_TRUNK_DEPOSITS_DESIGN_CRYSTAL_FANS CAULDRON_TRUNK_DEPOSITS_BUILD_SWEAT_SHOWS CAULDRON_FLECKS_FIX_NUGGETS_IN_MIDAIR; do cp $R/infrastructure/state/items/$i.md $T/w/infrastructure/state/items/ 2>/dev/null || cp $R/infrastructure/state/items/closed/$i.md $T/w/infrastructure/state/items/closed/ 2>/dev/null || true; done; }   # an item closes into closed/
 run(){ python3 $T/w/src/RimMandrake/Cauldron/selftest_cauldron_trunk_deposits.py > $T/out 2>&1; echo $?; }
 C=$T/w/src/RimMandrake/Cauldron; B=$T/w/design/Jawa/worldbuilding/biomes; D=$B/cauldron_trunk_deposits_design_2026-11-02.md
@@ -16,8 +16,7 @@ declare -A M=(
  [gradefraction_removed]="sed -i 's/ GradeFraction(/ GradeFractionX(/' \$C/Source/RM_CompMetalYield.cs"
  [overlayyoffset_renamed]="sed -i 's/OverlayYOffset/OverlayYOffsetX/g' \$C/Source/RM_CauldronDewfallVisuals.cs"
  [fleckband_renamed]="sed -i 's/ FleckBand(/ FleckBandX(/' \$C/Source/Kernel/RM_YieldKernel.cs"
- [enrichment_spec_deleted]="rm \$B/cauldron_enrichment_audio_visuals_spec_2026-10-02.md"
- [cauldron_md_deleted]="rm \$B/cauldron.md"
+ [choices_page_deleted]="rm \$T/w/design/concepts/Cauldron/rewrite_choices.md"
  [roster_deleted]="rm \$B/rosters/cauldron.json"
  [roster_keep_dropped]="sed -i 's/owner favourite, keep; no leaf-crown/no leaf-crown/' \$B/rosters/cauldron.json"
  [treemartyr_uncut]="sed -i 's#</Defs>#<ThingDef><defName>RM_TreeMartyr</defName></ThingDef></Defs>#' \$C/Defs/ThingDefs_Plants/RM_CauldronFlora.xml"

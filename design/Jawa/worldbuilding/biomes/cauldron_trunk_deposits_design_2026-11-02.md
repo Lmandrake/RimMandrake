@@ -7,7 +7,7 @@ Status: DESIGN. Built by `CAULDRON_TRUNK_DEPOSITS_BUILD_SWEAT_SHOWS`; the flecks
 
 ## 1. The gap
 
-The biome sheet (`design/Jawa/worldbuilding/biomes/cauldron.md` §1): *"The trunks are pale and slick and
+The biome sheet (`design/concepts/Cauldron/rewrite_choices.md` (old Cauldron sheet; deleted 2026-11-28) §1): *"The trunks are pale and slick and
 weep a grey metallic sweat that hardens into scabs and crystal fans, so an old trunk is part tree, part
 slag heap."* The GPT review (T091-T092, both kept) found that coat weakly shown and asked for deposits on
 the EXISTING trees or the growth around them, not one more mineral plant.
@@ -18,7 +18,7 @@ What the game draws today (measured 2026-11-02 against `src/RimMandrake/Cauldron
   `Graphic_Random` over ONE texture, `Textures/Things/Plant/RM_TwistingThornwood/TwistingThornwood_a.png`
   (256×256): a dark corkscrew trunk with grey thorns. It has no scab and no crystal painted on it.
 - The only deposit visual is the assay-flecks overlay (spec V3 in
-  `cauldron_enrichment_audio_visuals_spec_2026-10-02.md`): class `RM_AssayFlecks` in
+  `design/concepts/Cauldron/rewrite_choices.md` (old Cauldron page cauldron enrichment audio visuals spec of 2026-10-02; deleted 2026-11-28)): class `RM_AssayFlecks` in
   `Source/RM_CauldronDewfallVisuals.cs`, a postfix on `Plant.Print`, driven by `RM_AssayFlecksExtension`
   and the tree's assay grade (`RM_CompMetalYield.GradeFraction`). A tree below a third of its lode shows
   nothing, so young and average trees never show the coat.

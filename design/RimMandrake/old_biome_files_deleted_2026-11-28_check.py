@@ -110,7 +110,8 @@ def main():
             body = open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()
         except OSError:
             continue
-        if not rx.search(body):
+        # A line that names the record page pins the path to its commit: it is not a dead reference.
+        if not any(rx.search(line) and MARK not in line for line in body.splitlines()):
             continue
         if re.search(ITEM_PROSE, f):
             if notes is None:

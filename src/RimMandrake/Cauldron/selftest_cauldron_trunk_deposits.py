@@ -204,8 +204,7 @@ EXISTING = {
     "RM_AssayFlecks/Flecks_Light.png": path_under(TEX),
     "Flecks_Light.png": path_under(FLECKS),
     "Flecks_Heavy.png": path_under(FLECKS),
-    "design/Jawa/worldbuilding/biomes/cauldron.md": path_under(REPO),
-    "cauldron_enrichment_audio_visuals_spec_2026-10-02.md": path_under(BIOMES),
+    "design/concepts/Cauldron/rewrite_choices.md": path_under(REPO),   # the old sheet and spec went 2026-11-28
     "rosters/cauldron.json": lambda t: os.path.exists(os.path.join(BIOMES, t)) and roster_keeps_thornwood(t),
     # skills
     "rimworld-art-evaluation": lambda t: os.path.exists(os.path.join(REPO, "skills", t, "SKILL.md")),
