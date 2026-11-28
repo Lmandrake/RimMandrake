@@ -46,7 +46,7 @@ M = [
     ("a name is taken over", WA, "        except FileExistsError:\n            pass\n",
      "        except FileExistsError:\n            shutil.rmtree(d)\n            os.mkdir(d)\n            break\n"),
     ("the same command in another folder is the same job", WA, ' and spec.get("cwd") == cwd and', " and"),
-    ("a live job of the same command is started again", WA, 'if spec.get("cmd") == cmd and', "if False and"),
+    ("a live job of the same command is started again", WA, 'if spec and spec.get("cmd") == cmd and', "if False and"),
     ("an ended job is attached to", WA, "== cwd and running(d):", "== cwd:"),
     ("two runs share a job", WA, 'who = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT") or "window"', 'who = "all"'),
     ("the silent time is not logged", WA, 'facts["silent_s"] = round(silent, 1)', "facts.pop('silent_s', None)"),

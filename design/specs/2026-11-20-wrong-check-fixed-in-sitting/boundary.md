@@ -65,7 +65,8 @@ that selftest also plants a fault in each part of the reader and sees its test g
   when a reader that did not make the fix wrote a `sound` review of it; with no review, an `unsound` one, or a review by
   the fixer's own unit, the visit reads not_met and names the owed reader. A `mod_fix` with no red reads `mod`.
 - **one-build-is-the-last-rows.** Earlier rows on the build before a fix in the sitting do not make the visit read two
-  builds; the last rows of the checks must name one build.
+  builds. Last rows on two builds are not refused for that: the build match judges each row from its own commit (his
+  ruling of 2026-11-21, RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203).
 - **scene-wrong-same-as-check.** A SITE line follows the same rules as a HARNESS line.
 - **unclassed-not-silent.** An UNMEASURED or FAIL last row with no class reads not_met and is named `unclassed`.
 - **wrong-unhandled-not-silent.** A HARNESS or SITE last row neither repaired nor said `unrepaired` reads
