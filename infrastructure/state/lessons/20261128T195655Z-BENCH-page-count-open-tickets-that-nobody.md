@@ -1,0 +1,3 @@
+A page count of open tickets that nobody is on (the trend's 'waiting') reads to the owner as work still to do. On 2026-11-28 it read 48 non-mod while 0 were ready: the game work pause, missing outcome checks (Shape), routes and dates held them all. Show the count of tickets ready to start now, from the lane tick's own decision, and put every other open ticket in a group with its reason. A lane field that is stamped only at one gate (host_no at the host gate) misses the rows decided earlier (bundle_hold): stamp it before the first gate that can end a ready row.
+item: RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WORKABLE
+home: design/specs/2026-11-22-non-mod-pipeline-section/boundary.md
