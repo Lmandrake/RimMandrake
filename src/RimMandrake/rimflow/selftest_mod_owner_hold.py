@@ -263,7 +263,9 @@ def test_stall_reader():
     out1 = OW._q_designer(q, 1794880000, {}, None)
     temp_holds([])
     out0 = OW._q_designer(q, 1794880000, {}, None)
-    check(repr(out) != repr(out0) and repr(out1) != repr(out), "the Designer stall reader leaves held concepts out "
+    # the pending list counts the unheld ready concepts: 0 with both held, 1 with one, 2 with none. Outputs that only
+    # differ would pass a reader that counts the held concepts instead (an inverted filter: 2, 1, 0).
+    check([len(x[0]) for x in (out, out1, out0)] == [0, 1, 2], "the Designer stall reader leaves held concepts out "
           "(all held %r; one held %r; none held %r)" % (out, out1, out0))
 
 
