@@ -438,7 +438,7 @@ def test_accept_refuses_a_dirty_tree_and_an_older_layer():
         must(scene.main(["accept", p("good.py")]) == 3 and len(W.game.log) == n, "a refused script ran")
 
 
-GAME_SAYER = "import scene\nwith scene.open('ArchSmall') as s:\n    print('GAME', s.game)\n"
+GAME_SAYER = "print('SCRIPT STARTED')\nimport scene\nwith scene.open('ArchSmall') as s:\n    print('GAME', s.game)\n"
 
 
 def test_accept_game_names_the_free_game_over_the_script_default():
@@ -455,8 +455,11 @@ def test_accept_game_names_the_free_game_over_the_script_default():
             rc = scene.main(argv)
         must(want in out.getvalue() and (rc == 0) == (want == "GAME ArchSmall"), "%s: rc %s, %s" % (argv[2:], rc, out.getvalue()[-300:]))
         must(scene.LAUNCH.get("game") is None, "accept left its --game in LAUNCH")
-    with contextlib.redirect_stdout(io.StringIO()):
-        must(scene.main(["accept", os.path.join(d, "s", "say.py"), "--game", "Nowhere"]) == 3, "an unknown --game is refused by name")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        rc = scene.main(["accept", os.path.join(d, "s", "say.py"), "--game", "Nowhere"])
+    must(rc == 3 and "SCRIPT STARTED" not in out.getvalue(),
+         "an unknown --game is refused by name before the script runs: rc %s, %s" % (rc, out.getvalue()[-300:]))
 
 
 def test_accept_ignores_the_mod_ledger_a_lease_renews():

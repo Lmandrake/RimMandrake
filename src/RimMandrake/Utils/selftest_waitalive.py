@@ -362,6 +362,13 @@ def t_a_stop_order_ends_the_wait():
     need(rc == 0, "no order: the wait runs to the end (rc %s, %s)" % (rc, last))
     rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_DETACHED_UNIT=unit + "-easy"))
     need(rc == 0, "an at-easy-spot order lets the command in hand finish (rc %s, %s)" % (rc, last))
+    # a store that cannot be read ends nothing: the wait runs to the job's end, with its verdict line last
+    unreadable = os.path.join(TMP, "stop_control_not_a_database.db")
+    with open(unreadable, "wb") as fh:
+        fh.write(b"this file is not a sqlite database " * 200)
+    rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_CONTROL_DB=unreadable))
+    need(rc == 0 and last.startswith("waitalive: FINISHED rc=0"),
+         "a store that cannot be read ended the wait (rc %s, %s)" % (rc, last))
     c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
               (unit, "write_now", "ct_w", "w", T.time(), T.time() + 300, "pending"))
     c.commit()

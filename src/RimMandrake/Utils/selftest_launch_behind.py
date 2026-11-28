@@ -9,8 +9,9 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        (launch, fire_a, main, ...) reaches a launch act outside guarded.
   no_other_starter     no other file under src/RimMandrake starts the game itself (rungameid, a Start-Process of
                        RimWorldWin64, start_script or a WMI Win32_Process Create): every tool goes through game_instance.
-  planted_paths_red    three planted faults turn the two checks above red: the named game's start unguarded, a new
-                       public function that starts the exe directly, and a second file that fires rungameid.
+  planted_paths_red    planted faults turn the two checks above red: the named game's start unguarded, either start
+                       written into guarded's arguments with no lambda (it runs before the guard), a new public function
+                       that starts the exe directly, and a second file that fires rungameid.
   the_guard_is_up_before_the_launch_fires, a_front_reason_starts_no_guard_and_says_why,
   a_guard_that_cannot_start_never_stops_the_launch:
                        guarded() starts the guard before the launch; with a front reason (argument or RM_LAUNCH_FRONT)
@@ -19,6 +20,12 @@ RIMMANDRAKE_LAUNCH_GAME_BEHIND_HIS_WINDOWS_IT_STEALS_FOCUS. Offline, no Windows.
                        the REAL start_guard (the checks above replace it) in a stand-in world: ok only once READY is
                        there, the full READY_S wait then `no READY`, `COULD NOT START` for no pid or an error, the
                        launch fired each time; a copy that does not wait and a copy that calls a timeout ok go red.
+  a_direct_start_shows_the_window_without_activating_it:
+                       start_script's text shows the window without activating it (normal with a front reason); and
+  direct_starts_use_start_script
+                       game_instance's direct starts (_start_direct_a, _launch_named) build their start with
+                       start_script(..., front=front) and nothing writes a Start-Process of GAME_EXE; a planted
+                       Start-Process start and a dropped front reason go red.
 Each check above is part of a promise test of the same name on design/specs/2026-11-27-launch-behind/boundary.md.
 Exit 0 all pass, 1 a check failed.
 """
@@ -69,10 +76,14 @@ def unguarded_starts(source):
             parent[c] = n
 
     def inside_guarded(node):
-        n = node
+        """True when the call is deferred into guarded: inside a lambda that is an argument of guarded(...). A call
+        written straight into guarded's arguments (`guarded(_ps(script), ...)`) runs while they are evaluated, before
+        any guard is up."""
+        n, deferred = node, False
         while n in parent:
             p = parent[n]
-            if _is_guarded_call(p) and n is not p.func:
+            deferred = deferred or isinstance(p, ast.Lambda)
+            if _is_guarded_call(p) and n is not p.func and deferred:
                 return True
             n = p
         return False
@@ -158,6 +169,11 @@ def _planted_paths_red():
     a = src.replace("launch_behind.guarded(lambda: _ps(script), log, front)", "(_ps(script), 'unguarded')")
     check("planted_named_start_unguarded", a != src and bool(unguarded_starts(a)),
           "%s" % (unguarded_starts(a) if a != src else "the plant did not apply"))
+    for what, old in (("named", "launch_behind.guarded(lambda: _ps(script), log, front)"),
+                      ("steam", "launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)")):
+        e = src.replace(old, old.replace("guarded(lambda: ", "guarded(", 1))     # the launch runs before guarded is called
+        check("planted_%s_start_eager" % what, e != src and bool(unguarded_starts(e)),
+              "%s" % (unguarded_starts(e) if e != src else "the plant did not apply"))
     b = src + "\n\ndef quick_start(flags=()):\n    _start_direct_a(list(flags))\n"
     check("planted_public_direct_start", bool(unguarded_starts(b)), "%s" % unguarded_starts(b))
     c = src.replace("launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front)",
@@ -213,6 +229,33 @@ def t_a_front_reason_starts_no_guard_and_says_why():
         check("front_env_no_guard", f.calls == [("fire",)] and "his look" in note, "%s %r" % (f.calls, note))
 
 
+DIRECT_STARTS = ("_start_direct_a", "_launch_named")      # the page: ArchBig's direct start, a named game
+
+
+def direct_start_faults(source):
+    """-> [why] where game_instance's own starts leave the WMI route: a direct start that does not build its script with
+    launch_behind.start_script(..., front=front), or any function that writes a Start-Process of GAME_EXE."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return ["the source does not parse (%s)" % e]
+    funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    bad = []
+    for name in DIRECT_STARTS:
+        fn = funcs.get(name)
+        calls = [c for c in ast.walk(fn) if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute)
+                 and c.func.attr == "start_script"] if fn else []
+        if not calls:
+            bad.append("%s builds no launch_behind.start_script" % name)
+        elif not all(any(k.arg == "front" and isinstance(k.value, ast.Name) and k.value.id == "front" for k in c.keywords)
+                     for c in calls):
+            bad.append("%s does not hand its front reason to start_script" % name)
+    for name, fn in funcs.items():
+        if "GAME_EXE" in _names(fn) and any("Start-Process" in x for x in _strs(fn)):
+            bad.append("%s writes a Start-Process of GAME_EXE" % name)
+    return bad
+
+
 def t_a_direct_start_shows_the_window_without_activating_it():
     os.environ.pop(launch_behind.FRONT_ENV, None)
     plain = launch_behind.start_script(r"C:\Program Files\G\RimWorldWin64.exe", "C:\\G", ["-a", "it's x"],
@@ -222,6 +265,18 @@ def t_a_direct_start_shows_the_window_without_activating_it():
           and "@('GABP_TOKEN','GABP_SERVER_PORT') -notcontains" in plain and "+ @('GABP_TOKEN=t')" in plain
           and "$q + 'it''s x' + $q" in plain and '"' not in plain and "Start-Process" not in plain, plain)
     check("start_front_shows_normal", "ShowWindow=[uint16]1;" in front, front)
+    src = _src()
+    bad = direct_start_faults(src)
+    check("direct_starts_use_start_script", not bad, "; ".join(bad) or "%s build their start with start_script(front=front)"
+          % " and ".join(DIRECT_STARTS))
+    ps = ('script = launch_behind.start_script("%s\\\\%s" % (gdir, GAME_EXE), gdir, args,',
+          'script = _ps_text("Start-Process -FilePath \'%s\\\\%s\'" % (gdir, GAME_EXE), gdir, args,')
+    for what, old, new in (("start_process", ps[0], ps[1]),
+                           ("front_dropped", "env_remove=(\"GABP_SERVER_PORT\", \"GABP_TOKEN\"), front=front)",
+                            "env_remove=(\"GABP_SERVER_PORT\", \"GABP_TOKEN\"))")):
+        planted = src.replace(old, new, 1)
+        check("planted_direct_start_red:" + what, planted != src and bool(direct_start_faults(planted)),
+              "%s" % (direct_start_faults(planted) if planted != src else "the plant did not apply"))
 
 
 def t_a_guard_that_cannot_start_never_stops_the_launch():
