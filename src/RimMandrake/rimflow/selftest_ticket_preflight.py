@@ -44,6 +44,11 @@ check(st("def: RM_Ours\ntier: small", "B5", "RM_Ours", src={"RM_Ours": [["ThingD
 check(st("def: RM_Off", "C2", "RM_Off", proof="live-mods: pkg.a\n")[0] == ["FAIL"], "proof file live-mods is read")
 check(st("this is prose", "P0", "line 2")[0] == ["FAIL"], "a malformed refs line is reported")
 r = TP.run_text("## spec\nsrc/gone.py RM_Gone tier: nosuch\n", **KW)
+_ITS = {"OLD_A": {"state": "superseded", "successor": "MERGED_X"}, "OLD_B": {"state": "superseded", "successor": "OTHER_Y"}}
+check(st("item: OLD_A", "B10", "OLD_A", items=_ITS, item_id="MERGED_X")[0] == ["PASS"],
+      "B10 good: a merged ticket may cite the tickets superseded into it (their successor is the ticket itself)")
+check(st("item: OLD_B", "B10", "OLD_B", items=_ITS, item_id="MERGED_X")[0] == ["FAIL"],
+      "B10 bad: a ticket that cites an item superseded into another ticket still fails")
 check(not r["checks"], "prose is never read")
 
 

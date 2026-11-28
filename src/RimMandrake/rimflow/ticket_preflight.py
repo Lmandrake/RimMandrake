@@ -451,6 +451,8 @@ def _id_checks(obs, decls, ctx):
         if it is None:
             near = difflib.get_close_matches(v, list(items), n=1, cutoff=0.8)
             obs("B10", v, "FAIL", "`%s` is no item the ledger knows" % v, ("did you mean %s?" % near[0]) if near else "", t0=t, origin=org)
+        elif it.get("state") == "superseded" and it.get("successor") and it.get("successor") == ctx.get("item_id"):
+            obs("B10", v, "PASS", "%s (superseded into this item: a merged part)" % v, t0=t, origin=org)
         elif it.get("state") == "superseded":
             suc = it.get("successor")
             obs("B10", v, "FAIL", "`%s` was superseded%s" % (v, " by %s" % suc if suc else ""),
@@ -625,7 +627,7 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
         raise RuntimeError("RIMFLOW_PREFLIGHT_BREAK=1 (test hook)")
     t0 = time.perf_counter()
     decls, bad, live_tiers, live_mods = parse(text, proof_text)
-    ctx = {"kind": kind, "needs": needs, "items": items, "repo": repo, "head": head,
+    ctx = {"kind": kind, "needs": needs, "items": items, "repo": repo, "head": head, "item_id": item_id,
            "asks_full": _asks_full(decls, live_tiers, text),
            "owes_declared": _owes_declared(kind, needs, proof_text)}
     owed = plan(decls, bad, live_tiers, live_mods, ctx["asks_full"], ctx["owes_declared"])
