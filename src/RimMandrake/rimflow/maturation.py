@@ -6950,10 +6950,10 @@ def main(argv=None):
                 with open(txt, encoding="utf-8") as fh:
                     txt = fh.read()
             row = json.loads(txt)
-            if o.identity.strip():
-                row.update(json.loads(o.identity))
             if not isinstance(row, dict):
                 raise ValueError("--row is JSON but not one object")
+            if o.identity.strip():
+                row.update(json.loads(o.identity))
             r = record_early_row(root, o.mod, o.item, row, by=o.by)
         except ValueError as e:     # json.JSONDecodeError is one
             print("REFUSED: %s" % e)
