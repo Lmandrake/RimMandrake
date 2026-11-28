@@ -26,6 +26,19 @@ Four terms in this file:
 - **A letter** is the name of one column of pictures on a sheet. His picks are letters.
 - **Donor art** is art from a mod that is not ours. Vanilla art counts as donor art too.
 
+## Rule 0 — Canon stands beside every creature picture he judges (owner, 2026-11-28)
+
+- A sheet that asks the owner to judge the art of a creature shows the creature's canon pictures beside our
+  pictures, in a labelled row. The canon is the creature's folder in `design/RimStarWars/canon_references/`. When the
+  creature has no folder, the row says "no canon in the library".
+- Before the owner sees a sheet, a judge agent that did not make the art compares each offered picture with canon and
+  with the creature's kept pictures. The judge agent removes each picture that fails. A picture that the judge agent
+  would call bad is never offered to him.
+- A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not
+  invent a new design.
+- The facing-set sheet (`src/RimMandrake/Utils/art/facing_set_sheet.py`) draws the canon row. Full text:
+  `design/RimMandrake/standing_rulings.md` §Canon stands beside every creature picture he judges.
+
 ## Rule 1 — game art is shown at its true in-game size. The tools enforce it.
 
 Owner, 2026-10-04: *"I also need to know the cell size for each of these flora and fauna too, with a
@@ -124,6 +137,8 @@ The other files of this skill:
 ## Before he sees a sheet
 
 - [ ] The seat or a naive judge read every row. No broken row is on the sheet: fix or drop it.
+- [ ] Each creature row shows its canon pictures, or says "no canon in the library". The judge compared each offered
+      picture with canon and with the kept pictures, and removed each picture that failed (Rule 0).
 - [ ] `prereview.py check <html>` reads OK. The one-line `caught` goes to him with the link.
 - [ ] `art_sheet.py` built the sheet. `scaled_review_gate.py check` reads PASS, and `game_art.py deliver <html>` reads OK.
 - [ ] Every row whose def has a world size has a scale panel. A size that was not measured reads FALLBACK, and the row

@@ -93,3 +93,8 @@ not yet assessed
 > "remove both legends references here"
 
 Deleted `womprat/wookieepedia_legends_1.webp` and `womprat/wookieepedia_legends_2.webp`; their candidate lines and brief/Must show mentions removed.
+
+**RULED** (owner, 2026-11-28, by card, on the capped facing-set sheet of RSW_WompRat):
+> "Use canon. I have included another canon image from Wookieepedia. Do not invent new art here, there is plenty of stock, but the canon is hugely varying. I want something closer to that "side view (east) Installed (not kept)". I have also included an image here that is very similar. Base it on that. They are supposed to be hideous, not at all like terrestrial rats."
+
+The image that he attached is `wookieepedia_canon_1.webp` (the *Book of Boba Fett* puppet, sitting, three-quarters to the left, on a transparent ground that his card showed as black). It is the design target for every womp rat picture.

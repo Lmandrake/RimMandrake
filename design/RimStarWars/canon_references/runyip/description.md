@@ -55,4 +55,4 @@ not yet assessed
 - `wookieepedia_canon_2.webp` — CANON, *Star Wars Battlefront II* (2017) photoreal game still, a runyip running through water (motion-blurred). File: `Running runyip-BFII.jpg` — https://static.wikia.nocookie.net/starwars/images/6/62/Running_runyip-BFII.jpg/revision/latest?cb=20170716173816
 
 ## ruling
-(empty — owner has not reviewed this creature yet)
+**RULED** (owner, 2026-11-28, by card, on the capped facing-set sheet of the young runyip): he attached `wookieepedia_legends_1.webp` (the Whitlatch field-guide painting) to the card as the canon to use. It is the design target for every runyip picture, the young one included.

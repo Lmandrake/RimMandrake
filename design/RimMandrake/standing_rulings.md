@@ -1040,6 +1040,38 @@ work that would wire it in often has not happened yet.
   sheet"* and asked for a check across the rest of the missing set. Nothing
   in the workflow up to that point had prompted the check on its own.
 
+## Canon stands beside every creature picture he judges — owner, 2026-11-28, by card
+
+His words, about 10:00 AM PST 2026-11-28, on the picture sheets of the capped facing sets
+(`design/RimMandrake/facing_capped_sets_review_2026-11-28.md`). Those sheets showed no canon, and nobody had judged the
+redraws against canon:
+
+> *"I want you to use the canon much more than you are to help resolve these issues. That offered creature is SO BAD
+> you shouldn't have even shown it to me."*
+>
+> *"I need to see the canon next to these images next time... and so do you. You can do your own judging when you make
+> such a sheet before I see it."*
+>
+> On the Womp Rat: *"Use canon. I have included another canon image from Wookieepedia. Do not invent new art here,
+> there is plenty of stock, but the canon is hugely varying."*
+
+The rule has three parts:
+
+- **A sheet that asks the owner to judge the art of a creature shows the creature's canon pictures beside our
+  pictures.** Canon is the creature's folder in `design/RimStarWars/canon_references/`. When the creature has no
+  folder there, the canon row of the sheet says "no canon in the library". The row is never left out.
+- **Before the owner sees a sheet, a judge agent that did not make the art compares each offered picture with canon and
+  with the creature's kept pictures. The judge agent removes each picture that fails.** A picture that the judge agent
+  would call bad is never offered to him. This is the look of §Nothing reaches the owner unread, made against canon.
+- **A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not invent
+  a new design.** Give the generator the canon pictures and the kept pictures as references. Where canon varies, take
+  the canon picture that he named, or the one nearest to his kept pictures.
+
+The tool that builds a facing-set sheet is `src/RimMandrake/Utils/art/facing_set_sheet.py`. It draws the canon row
+(test: `src/RimMandrake/Utils/art/selftest_facing_set_sheet.py`). The rule also stands in
+`design/RimMandrake/art_judge_brief.md`, `skills/rimworld-review-sheets/SKILL.md` and
+`skills/rimworld-art-evaluation/SKILL.md`, where the makers and judges read it.
+
 ## Spare capacity: finish, then strengthen, then explore — and a conditional pass is a pass (owner, 2026-10-25, by card)
 
 When the planned work runs out, agents spend the rest in that order. His words on the card: *"(4) but

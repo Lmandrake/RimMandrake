@@ -26,6 +26,8 @@ For each subject, you get:
 - the 32 px/cell play-zoom copy;
 - the subject's def facts (drawSize, footprint, kind);
 - its **sibling keeps** (other live slots of the same species or thing);
+- its **canon pictures** (its folder in `design/RimStarWars/canon_references/`), or the statement that the library
+  has no canon for it;
 - any donor or past art;
 - his notes on the subject, verbatim.
 
@@ -43,6 +45,12 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
   A missing gene is a def fix, not an art REDO. — Owner, three defect classes: missing gene, engine limit, rig limit
   (`standing_rulings.md`; the table in `AGENT_BRIEF.md`)
 - A5. The canon grader's score is evidence, never the verdict. — Owner card 2026-10-15 (`art_requirements.md` req 6)
+- A6. Canon stands beside every creature picture he judges. Before he sees a sheet, a judge agent that did not
+  make the art compares each offered picture with canon and with the creature's kept pictures, and removes each
+  picture that fails. A picture that you would call bad is never offered to him. A redraw takes its design from canon
+  and from the kept pictures; a redraw that invents a new design is a REDO. When the creature has a canon folder and
+  you were not given its pictures, answer `UNSURE: not given canon pictures`. — Owner card 2026-11-28
+  (`standing_rulings.md` §Canon stands beside every creature picture he judges)
 
 ### B. Style
 - B1. The painterly vanilla-RimWorld style: real anatomy, legs allowed, high resolution where the player sees it.
