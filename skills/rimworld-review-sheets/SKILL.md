@@ -31,8 +31,8 @@ Four terms in this file:
 - A sheet that asks the owner to judge the art of a creature shows the creature's canon pictures beside our
   pictures, in a labelled row. The canon is the creature's folder in `design/RimStarWars/canon_references/`. When the
   creature has no folder, the row says "no canon in the library".
-- Before the owner sees a sheet, a judge agent that did not make the art compares each offered picture with canon and
-  with the creature's kept pictures. The judge agent removes each picture that fails. A picture that the judge agent
+- Before the owner sees a sheet, a judge agent that did not make the art checks each offered picture. The judge agent
+  compares the picture with canon and with the creature's kept pictures, and removes each picture that fails. A picture that the judge agent
   would call bad is never offered to him.
 - A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not
   invent a new design.

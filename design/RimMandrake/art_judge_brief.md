@@ -45,9 +45,9 @@ If one of these is missing, answer `UNSURE: not given <what>`. Never guess the m
   A missing gene is a def fix, not an art REDO. — Owner, three defect classes: missing gene, engine limit, rig limit
   (`standing_rulings.md`; the table in `AGENT_BRIEF.md`)
 - A5. The canon grader's score is evidence, never the verdict. — Owner card 2026-10-15 (`art_requirements.md` req 6)
-- A6. Canon stands beside every creature picture he judges. Before he sees a sheet, a judge agent that did not
-  make the art compares each offered picture with canon and with the creature's kept pictures, and removes each
-  picture that fails. A picture that you would call bad is never offered to him. A redraw takes its design from canon
+- Canon stands beside every creature picture he judges. Before he sees a sheet, a judge
+  agent that did not make the art checks each offered picture. The judge agent compares the picture with canon and
+  with the creature's kept pictures, and removes each picture that fails. A picture that you would call bad is never offered to him. A redraw takes its design from canon
   and from the kept pictures; a redraw that invents a new design is a REDO. When the creature has a canon folder and
   you were not given its pictures, answer `UNSURE: not given canon pictures`. — Owner card 2026-11-28
   (`standing_rulings.md` §Canon stands beside every creature picture he judges)

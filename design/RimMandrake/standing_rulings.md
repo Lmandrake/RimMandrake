@@ -1060,14 +1060,15 @@ The rule has three parts:
 - **A sheet that asks the owner to judge the art of a creature shows the creature's canon pictures beside our
   pictures.** Canon is the creature's folder in `design/RimStarWars/canon_references/`. When the creature has no
   folder there, the canon row of the sheet says "no canon in the library". The row is never left out.
-- **Before the owner sees a sheet, a judge agent that did not make the art compares each offered picture with canon and
-  with the creature's kept pictures. The judge agent removes each picture that fails.** A picture that the judge agent
-  would call bad is never offered to him. This is the look of §Nothing reaches the owner unread, made against canon.
+- **Before the owner sees a sheet, a judge agent that did not make the art checks each offered picture. The judge
+  agent compares the picture with canon and with the creature's kept pictures, and removes each picture that fails.**
+  A picture that the judge agent would call bad is never offered to him. The judge agent's comparison is the look of
+  §Nothing reaches the owner unread, made against canon.
 - **A redraw of a creature takes its design from canon and from the creature's kept pictures. A redraw does not invent
   a new design.** Give the generator the canon pictures and the kept pictures as references. Where canon varies, take
   the canon picture that he named, or the one nearest to his kept pictures.
 
-The tool that builds a facing-set sheet is `src/RimMandrake/Utils/art/facing_set_sheet.py`. It draws the canon row
+The tool that builds a facing-set sheet is `src/RimMandrake/Utils/art/facing_set_sheet.py`. The tool draws the canon row
 (test: `src/RimMandrake/Utils/art/selftest_facing_set_sheet.py`). The rule also stands in
 `design/RimMandrake/art_judge_brief.md`, `skills/rimworld-review-sheets/SKILL.md` and
 `skills/rimworld-art-evaluation/SKILL.md`, where the makers and judges read it.
