@@ -192,7 +192,7 @@ def wt(tokens):
 
 CFG_PATH = os.path.join(HERE, "maturation_dispatch.json")
 ALARM_NAME = "OPS_MATURATION_IDLE_ADVANCING_MOD"
-CLONE_ALARM_NAME = "OPS_DISPATCH_CLONE_BEHIND_UNSTICK"     # ops_watch_rules.json: maturation.clone_behind_min > 5
+CLONE_ALARM_NAME = "OPS_DISPATCH_CLONE_BEHIND_UNSTICK"     # ops_watch_rules.json: maturation.clone_behind_min > 15
 ITEM = "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE"
 OWED = ("build", "certificate", "hand step", "ready to advance")
 ONES = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN "
@@ -4065,7 +4065,7 @@ def reading(cfg, rows, now):
 CLONE_FETCH_S = 30          # the tick's fetch of its own clone
 # budget: danger=the tick launches from a clone that is behind origin; ends no work: the tick launches nothing and says so; the
 # budget: next tick reads again
-CLONE_STALE_MIN = 5.0     # the OPS_DISPATCH_CLONE_BEHIND_UNSTICK alarm's threshold: past it the tick launches nothing
+CLONE_STALE_MIN = 5.0     # the tick's own launch stop (the alarm's line is 15 min): past it the tick launches nothing
 # budget: danger=a refused fetch read as level with origin; ends no work: the reading says: could not look
 CLONE_BLIND_S = 900         # a refused fetch with origin/main's ref unmoved this long is no reading, not "level"
 
@@ -4635,7 +4635,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             if r["mod"] in launches:
                 r.update(decision="disabled", why="the step is disabled in maturation_dispatch.json")
         launches = []
-    # measured before any launch: a clone behind past the alarm's threshold read an old tree, so it launches nothing
+    # measured before any launch: a clone behind past CLONE_STALE_MIN read an old tree, so it launches nothing
     # (RIMMANDRAKE_HOLD_TICK_LAUNCHES_ON_STALE_CLONE_GHOST_STEWARD: 51 min behind, it launched a steward run for a
     # blind record whose exit block had landed 5 min before)
     # the dry pass (the forecast) gates on the counts the last applying tick measured (fx clone_seen), aged to its own
