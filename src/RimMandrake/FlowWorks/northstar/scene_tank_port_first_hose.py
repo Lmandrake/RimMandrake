@@ -103,16 +103,15 @@ contract = scene.contract(
 
 
 def probe(s, cmd):
-    """HoseProbe.Now through jawa/static_call; the probe's JSON answer, or a STAGING_FAULT."""
+    """HoseProbe.Now through jawa/static_call: the probe's own JSON (the reply's "result" string), or a STAGING_FAULT."""
     r = s.raw("jawa/static_call", type=PROBE, method="Now", args=cmd)
-    text = json.dumps(getattr(r, "v", None) or getattr(r, "reply", None) or r, default=str)
-    m = re.search(r"\{\\?\"success\\?\":.*\}", text)
+    reply = next((x for x in (r, getattr(r, "v", None), getattr(r, "reply", None)) if isinstance(x, dict)), {})
     try:
-        ans = json.loads(m.group(0).replace('\\"', '"')) if m else {}
-    except ValueError:
+        ans = json.loads(reply.get("result") or "{}")
+    except (TypeError, ValueError):
         ans = {}
     if not ans.get("success"):
-        raise scene.Fault("STAGING_FAULT", detail="hose probe %r answered %s" % (cmd, text[:400]))
+        raise scene.Fault("STAGING_FAULT", detail="hose probe %r answered %s" % (cmd, json.dumps(reply, default=str)[:400]))
     return ans
 
 
