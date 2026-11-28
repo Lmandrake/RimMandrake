@@ -1568,7 +1568,13 @@ namespace RimMandrake.FlowWorks.Hose
                 if (HoseCarryLoad.IsLaid(was) && r.carry == HoseCarryState.Carrying) { placedKind.Remove(r); HoseEvents.RaiseLifted(r); }
                 if (!lying) placedKind.Remove(r);
             }
-            if (!lying) return;
+            if (!lying)
+            {
+                // RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND live run 2026-11-28: a hose that stopped lying kept
+                // reading drawnPortHeld (PortEnd, which writes it, runs only for a laid end)
+                r.drawnPortHeld = false;
+                return;
+            }
             bool look = was != r.carry || !placedKind.ContainsKey(r) || (now + r.parent.thingIDNumber) % 60 == 0;
             if (!look) return;
             HoseFreeEnd e = FreeEndOf(r);
@@ -1662,6 +1668,7 @@ namespace RimMandrake.FlowWorks.Hose
                     // strand, so hoses above kept crossing shadows over it and every scan still walked it
                     if (!LegacyFrame && meshes.ContainsKey(r)) DropMeshes(r);
                     lastDraw[r] = "none";
+                    r.drawnPortHeld = false;   // a wound-in hose holds no spigot (its end's port is no longer resolved)
                     continue;
                 }
                 PoseInfo pi = Info(r);

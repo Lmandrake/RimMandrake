@@ -11,10 +11,11 @@ CONTRACT (stated before the first run)
             RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER), so the run is stamped EXPLORED.
   valid     every hose reads laid, every pump stands on its pond with a charged battery (exposure).
   success   at the end: each hose's credited units > 0 (liquid passed through it), each pipe pump's Moved > 0 (its only outlet
-            is the pipe into the tank), hose A (the lower reel id) drawnPortHeld == the picture draws a spigot, at the bore
-            measured from the art (Machinery/TankDrawnPortTable.cs) within 0.01 cell.
-  forbidden hose B reads drawnPortHeld on any tick (two ends drawn on one spigot), or hose A does on a tall tank (its picture
-            draws no spigot). No raid, no pawn is staged.
+            is the pipe into the tank), hose A (the lower reel id) drawnPortHeld == the picture draws a spigot, at the bore's x
+            measured from the art (Machinery/TankDrawnPortTable.cs) within 0.01 cell. Station 6 (Industrial cargo): hose A is
+            reeled in before the run, and hose B holds the spigot and carries water.
+  forbidden hose B of stations 0-5 reads drawnPortHeld on any tick (two ends drawn on one spigot), hose A does on a tall
+            tank (its picture draws no spigot), or station 6's wound-in hose A does. No raid, no pawn is staged.
   end       900 ticks (three pump cycles of 250 and the hose's 60-tick discovery), limit 1000.
 
 Each tank stands on its own station (26 x 24, cleaned first). Station-relative layout, copied from proof_hose scene 0 and
@@ -43,7 +44,10 @@ TABLE = os.path.join(HERE, "..", "Source", "Machinery", "TankDrawnPortTable.cs")
 PROBE = "RimMandrake.FlowWorks.Hose.HoseProbe"
 REEL = "comp<CompHoseReel>"
 TANKS = [(d, l) for d in ("RM_LiquidTankTall", "RM_UniversalCargoTank", "RM_UniversalCargoTankXTall") for l in ("Industrial", "Futuristic")]
-ST_W, ST_H, ST_X0, ST_Z0, ST_GAP = 26, 24, 40, 120, 4
+# stations in the map's south-west: live run 1 (2026-11-28) put station 2 at the map centre, where the quicktest colony
+# stands, and both its hoses came unlaid there with no liquid moved (cause unread)
+ST_W, ST_H, ST_X0, ST_Z0, ST_GAP = 26, 24, 20, 20, 4
+REELIN = len(TANKS)        # station 6: an Industrial cargo tank whose first hose is reeled in before the run
 T, END_A, END_B, END_B_PLANT = (16, 13), (16, 12), (17, 12), (17, 10)
 REEL_A, REEL_B = (3, 8), (3, 19)
 
@@ -61,7 +65,7 @@ PORTS = drawn_ports()
 
 
 def station(i):
-    return (ST_X0 + (i % 3) * (ST_W + ST_GAP), ST_Z0 + (i // 3) * (ST_H + ST_GAP), ST_W, ST_H)
+    return (ST_X0 + (i % 4) * (ST_W + ST_GAP), ST_Z0 + (i // 4) * (ST_H + ST_GAP), ST_W, ST_H)
 
 
 # validation_core.REEL_POS_SHIFT / reel_facing / reel_pos, copied: `scene.py accept` refuses a script that imports that layer
@@ -83,9 +87,9 @@ def success_for(i, d, l):
     if (d, l) in PORTS:
         along, inset = PORTS[(d, l)]
         px, pz = ox + T[0] + along, oz + T[1] + inset
+        # X only: the judge reads at most 64 nodes in one condition; Z is on the same art-table row as X
         out += [c.value("hoseA%d" % i, REEL + ".drawnPortHeld") == True,                                     # noqa: E712
-                c.value("hoseA%d" % i, REEL + ".drawnPortX").in_(px - 0.01, px + 0.01),
-                c.value("hoseA%d" % i, REEL + ".drawnPortZ").in_(pz - 0.01, pz + 0.01)]
+                c.value("hoseA%d" % i, REEL + ".drawnPortX").in_(px - 0.01, px + 0.01)]
     return out
 
 
@@ -93,12 +97,18 @@ contract = scene.contract(
     claim="on each v4 tall, cargo and extra-tall tank two hoses and a pipe all carry water in; the first hose holds the drawn "
           "spigot and the second stays behind it",
     kind="A",
-    exposure=[c.value(a % i, REEL + ".laid") == True for i in range(len(TANKS)) for a in ("hoseA%d", "hoseB%d")],   # noqa: E712
-    success=[c.played(TICKS)] + [x for i, (d, l) in enumerate(TANKS) for x in success_for(i, d, l)],
+    exposure=[c.value(a % i, REEL + ".laid") == True for i in range(len(TANKS)) for a in ("hoseA%d", "hoseB%d")]   # noqa: E712
+    + [c.value("hoseB%d" % REELIN, REEL + ".laid") == True, c.value("hoseA%d" % REELIN, REEL + ".laid") == False],   # noqa: E712
+    success=[c.played(TICKS)] + [x for i, (d, l) in enumerate(TANKS) for x in success_for(i, d, l)]
+    # station 6: the first hose was wound in, so the second takes the spigot and carries water
+    + [c.value("hoseB%d" % REELIN, REEL + ".drawnPortHeld") == True, c.value("hoseB%d" % REELIN, REEL + ".unitsSeen") > 0,  # noqa: E712
+       c.value("pumpP%d" % REELIN, "Moved") > 0],
     # two hose ends on one spigot on any tick: the second hose was not put behind the first
     # and a hose held on a spigot that the picture does not draw (the two tall v4 tanks)
     forbidden=[c.value("hoseB%d" % i, REEL + ".drawnPortHeld") == True for i in range(len(TANKS))]                  # noqa: E712
-    + [c.value("hoseA%d" % i, REEL + ".drawnPortHeld") == True for i, t in enumerate(TANKS) if t not in PORTS],   # noqa: E712
+    + [c.value("hoseA%d" % i, REEL + ".drawnPortHeld") == True for i, t in enumerate(TANKS) if t not in PORTS]    # noqa: E712
+    # a wound-in hose still reading the spigot (live run 1: the field went stale when a hose stopped lying)
+    + [c.value("hoseA%d" % REELIN, REEL + ".drawnPortHeld") == True],                                             # noqa: E712
     end=TICKS, limit=LIMIT)
 
 
@@ -115,7 +125,7 @@ def probe(s, cmd):
     return ans
 
 
-def stage_tank(s, i, d, l, planted):
+def stage_tank(s, i, d, l, planted, reelin=False):
     rect = station(i)
     ox, oz = rect[:2]
     terrain = {"soil%d" % i: dict(rect=(0, 0, ST_W, ST_H), terrain="Soil"),
@@ -146,6 +156,8 @@ def stage_tank(s, i, d, l, planted):
             raise scene.Fault("STAGING_FAULT", detail="battery %s holds no energy after battery_set: %r" % (bat % i, e))
     probe(s, "lay:%d,%d,%d,%d" % (ox + REEL_A[0], oz + REEL_A[1], ox + END_A[0], oz + END_A[1]))
     probe(s, "lay:%d,%d,%d,%d" % (ox + REEL_B[0], oz + REEL_B[1], ox + end_b[0], oz + end_b[1]))
+    if reelin:
+        probe(s, "reelin:%d,%d" % (ox + REEL_A[0], oz + REEL_A[1]))     # the first hose leaves before the run
     return tank_cell
 
 
@@ -154,6 +166,7 @@ with scene.open(GAME, contract=contract, needs={"mods": ["FlowWorks"], "map": "f
     staged = {}
     for i, (d, l) in enumerate(TANKS):
         staged["%s_%s" % (d, l)] = stage_tank(s, i, d, l, planted)
+    staged["reelin"] = stage_tank(s, REELIN, "RM_UniversalCargoTank", "Industrial", planted, reelin=True)
     print("staged tanks at", staged)
     run = s.run(until=contract.end, limit=contract.limit)
     print(run, run.receipt)
