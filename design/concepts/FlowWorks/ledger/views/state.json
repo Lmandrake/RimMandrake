@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "ab1bf13ce2b400021fc2a775225542979ae5565becf2cd82c6b7e215ca1e4d2f",
+  "body_sha256": "498bf1ea7b3380f92fe2798d44c038c7c3ea1b5bc86cbc3aab20ec55ff271ddf",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892849,
@@ -49,7 +49,7 @@
    "HOLDER.run-1795782541": 1037,
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
-   "HOLDER.run-1795831307": 32442,
+   "HOLDER.run-1795831307": 36314,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1307,10 +1307,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795831307",
-   "done": "HOSES_SIX closed at f39986bf8d: over-draw re-cut on a building event (2c979bdf9f, red/green offline and live), H6 reads the G2 length rule, walk map station 83 straight and plump (998517b9b0, f39986bf8d); links and levelports dropped with evidence",
-   "next": "Work RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS (the sluice edge seal), then HARNESS_SEVEN and NINE_LIVE_ROWS",
-   "ruled_out": "links-after-reload is no save loss (lazy re-lay, pump skip, ports = 2 x links); station 83 pump was powered: it draws only from beside it",
-   "ts": "2026-11-28T17:25:52Z"
+   "done": "RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS closed at 2bf9c06be9: a shut sluice seals its panel edge, not its square (C# 1516/1516, oracle, live ArchBig 3 scenes PASS)",
+   "next": "Work RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS, then the NINE_LIVE_ROWS member (bundle state, restart 11)",
+   "ruled_out": "moat fake drop was the gate square taking its share of a moat filled 2 notches below the brim, no leak; flow_doors UNMEASURED twice was a spore-biome map",
+   "ts": "2026-11-28T21:13:54Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1762,7 +1762,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1952,
+  "events": 1964,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7878,7 +7878,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-28T17:25:52Z",
+   "last": "2026-11-28T21:13:54Z",
    "lease": "run-1795831307",
    "released": false,
    "token": 66
