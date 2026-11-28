@@ -384,6 +384,15 @@ def host_first(cfg, hosts, placed, it):
     return host, why
 
 
+def host_refusals(cfg, it):
+    """-> {host: None or why}: for each host of cfg["hosts"], why it never takes ticket IT (its `needs`, or the host's work
+    switch), room aside; None: the host takes it once it has room (a-ready-row-says-which-host-would-take-it). Pure but
+    for the switch file."""
+    needs = it.get("needs") or "offline"
+    return {name: ("the ticket needs %s, which only Archmagi has" % needs) if needs not in HOST_NEEDS
+            else switch_refuses(name, it) for name in sorted(cfg.get("hosts") or {})}
+
+
 def pool_room(host, runner=subprocess.run):
     """-> probe_result: the helper clones the host's disk still holds (rm-pool-room.timer's more_clones), or
     could_not_look(cause) (no door, the file could not be read, or its verdict is COULD_NOT_LOOK). No count is no
@@ -849,7 +858,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         only = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))   # its tools are on Archmagi only
         if game:
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
-        host, hwhy = host_first(cfg, facts.get("hosts"), placed, dict(it, needs="archmagi (%s)" % only) if only else it)
+        gated = dict(it, needs="archmagi (%s)" % only) if only else it
+        if cfg.get("hosts"):
+            row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
+        host, hwhy = host_first(cfg, facts.get("hosts"), placed, gated)
         if host:
             free, full = True, None
         elif over:

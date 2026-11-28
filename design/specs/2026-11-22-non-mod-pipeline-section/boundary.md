@@ -1,4 +1,4 @@
-# BOUNDARY: the "Pipeline for work that is not mod work" section of MATURATION_NOW, Design Version 0.3.0
+# BOUNDARY: the "Pipeline for work that is not mod work" section of MATURATION_NOW, Design Version 0.4.0
 
 Code: `src/RimMandrake/Utils/maturation_nonmod.py` (the reader `read_stores`, the pure builder `section`, the two
 renderers of the whole lists `markdown` and `html_block`, and the picture `panel`) and its calls in
@@ -22,6 +22,12 @@ supposed to be a summary page"*, with *"WAY less log noise"*): MATURATION_NOW dr
 (`panel`). The whole lists, the mods' cards, the Dispatch tick's lines and what the pages cannot say are on
 MATURATION_DETAIL. The promises below from `mod-or-not-by-one-rule` to `four-answers-differ` hold of the lists on
 MATURATION_DETAIL.
+
+Version 0.4.0 (item `RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WORKABLE`; the owner, 2026-11-28 about
+10:00 AM PST: *"Apparently there are 48 non-mod tickets still to work, yet SteveDesktop says it has no non-mod work to
+do... fix the form."*): the 48 was the trend headline's count of open tickets that nobody is on. None of them was ready:
+the game work pause, Shape's missing checks, routes and dates held them. The section now shows why each open ticket has
+not started, in groups, and the only count it shows as work to start is the group "ready to start now".
 
 ## ACCEPTS
 
@@ -163,6 +169,23 @@ MATURATION_DETAIL.
   (`reading.json` fields `pause` and `game_pause`) each read one line on the page and in the detail: on, with the count
   of tickets it holds and its reason, or off (`pause_lines`). A reading that cannot be read, or that lacks the field,
   reads "could not look" with its cause.
+- **open-tickets-in-groups-by-why-not-started.** `work_groups` places each open non-mod ticket in exactly one group,
+  by one rule: the lane tick's decision on it when the tick lists it, else its stage (`stage_of`). The groups, in this
+  order: ready to start now (a decision of `READY`: nothing holds it but room, a bundle to join or an account); being
+  worked now; closing by its check; held by the owner's game work pause (with the pause's reason and the date of his
+  order); switched off or held otherwise; routed to the owner; routed to the Conductor; waiting for its mod's Maturation
+  Pipeline run; waiting for a date, a run or another ticket; no outcome check yet (Shape); stuck, needs a hand; could not
+  look. Each group has its count, its reason in plain words and one example; the counts sum to the open total. The
+  ready count is the count of the section's tickets that the tick offers (`READY`). The lane's ready rows on tickets
+  that the page counts as mod work are counted on their own line, never in a group. A tick reading that cannot be read
+  or is not current reads could not look and every count UNMEASURED. The picture, the detail and the phone show the
+  groups; nothing on the page shows a total of open tickets under words that mean ready or to work. Tested by
+  `t_open_tickets_in_groups_by_why_not_started`.
+- **the-steve-line-says-ready-and-takes.** SteveDesktop's block has one line on ready work: how many Workshop tickets
+  are ready to start now (the section's, and apart the mod-work ones the lane holds), and how many of those SteveDesktop
+  can take (`host_no` of the lane's row: None), with the largest reason it cannot take the rest. With no ready ticket
+  the line says that none is ready and names the largest group that holds tickets, with its count. A row without
+  `host_no` is counted as could not look. Tested by `t_the_steve_line_says_ready_and_takes`.
 
 ## LIFE CYCLES
 

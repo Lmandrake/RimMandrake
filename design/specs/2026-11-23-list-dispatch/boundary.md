@@ -164,6 +164,13 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   Archmagi takes the run otherwise, and the row says why the host did not (`on Archmagi: ...`). A host that cannot be
   read takes no run. Archmagi's clone pool does not stop a run placed on a host. Measured 2026-11-25 10:53 PM PST:
   SteveDesktop at load 0.04 with no run while every lane run started on Archmagi.
+- **a-ready-row-says-which-host-would-take-it.** Each row that reaches the host gate carries `host_no`: for each host of
+  `hosts`, None when the host would take the ticket once it has room, or the words of why it never takes it (the
+  ticket's `needs`, a home that runs on Archmagi only, or the host's work switch, `switch_refuses`). Room is not in
+  `host_no`. The page counts from it how many ready tickets SteveDesktop can take; a row without the field reads could
+  not look there. Item RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WORKABLE: on 2026-11-28 the owner read
+  that SteveDesktop had no non-mod work while the page showed 48 tickets. Tested by
+  `t_a_ready_row_says_which_host_would_take_it`.
 - **the-reading-says-each-machines-room.** Each tick's reading carries `machines`: Archmagi's own live lane runs,
   `max_live`, load, `load_line` and machine line, and each host's facts (live runs, week left, clones its disk holds)
   with its `max_live` and `min_left_pct`. A fact that could not be read stays None, never 0. The Maturation Pipeline

@@ -40,6 +40,12 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   A worked ticket does not wait. With no run records, being worked reads UNMEASURED.
 - **replay-matches-the-ledger.** The open tickets at the end of the replay are the ledger's open tickets: waiting, worked,
   left out and not classed add up to them. A mismatch is counted and printed.
+- **headline-never-reads-as-ready.** The headline names what the waiting count is: open tickets that nobody is on and
+  that are not left out. It never calls that count work to do. When the page gives it the Workshop Pipeline's count of
+  tickets ready to start now (`d["ready"]`, from `maturation_nonmod.work_groups`), the headline leads with that count
+  and its tick time; an unread count reads UNMEASURED. The owner, 2026-11-28: "Apparently there are 48 non-mod tickets
+  still to work, yet SteveDesktop says it has no non-mod work to do... fix the form." Item
+  RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WORKABLE. Tested by `t_headline_never_reads_as_ready`.
 - **graph-is-one-line-with-six-series.** The section is one line of HTML (Typora) with one SVG: waiting in one panel, a
   thin panel for being worked, and one panel per class with opened above zero and closed below it, on one shared scale
   and one time axis. No mark lies off the graph. Same inputs, same graph.

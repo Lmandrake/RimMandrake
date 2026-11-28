@@ -127,7 +127,8 @@ def stores(extra_filed=0, red_at=None):
                 "RIMMANDRAKE_LANE_HOLDS": {"decision": "close", "why": "the check holds"},
                 "RIMMANDRAKE_LANE_STOPPED": {"decision": "stopped", "why": "2 Work runs ended and the check still fails"},
                 "RIMMANDRAKE_LIVE_NO_MOD": {"decision": "live", "why": "u-nomod is live on it"},
-                "RIMMANDRAKE_LANE_READY": {"decision": "slots_full", "why": "2 live Workshop Pipeline runs"}}}}
+                "RIMMANDRAKE_LANE_READY": {"decision": "slots_full", "why": "2 live Workshop Pipeline runs",
+                                           "host_no": {"SteveDesktop": None}}}}}
 
 
 def spend(r):
@@ -636,6 +637,121 @@ def t_the_page_shows_the_lane_pauses():
         assert "code review pause is on" in t and "game work pause is off" in t, "the pauses are not on the page"
 
 
+GP_REASON = ("the owner's order of 2026-11-27: one advancing mod (FlowWorks), pipeline ticket cleanup first; it ends when he "
+             "lifts that order")
+
+
+def group_stores(ready=True):
+    """stores() and a lane tick that holds one ticket of each kind: ready (three, one SteveDesktop can take, one its
+    switch refuses, one with no host_no), held by the game work pause, routed to him and to the Conductor, a mod's
+    ticket, and a ready row on a ticket the page counts as mod work."""
+    s = stores()
+    for iid, title in (("RIMMANDRAKE_GP_HELD", "A ticket the game work pause holds"),
+                       ("RIMMANDRAKE_RT_OWNER", "A ticket routed to him"),
+                       ("RIMMANDRAKE_RT_COND", "A ticket routed to the Conductor"),
+                       ("RIMMANDRAKE_MW_TICKET", "A ticket whose files are in a mod folder"),
+                       ("RIMMANDRAKE_READY_LOAD", "A ready ticket over the load line"),
+                       ("RIMMANDRAKE_READY_STEVE", "A ready ticket SteveDesktop could take")):
+        s["items"][iid] = item(iid, title, days=1.0, effect="cmd:false")
+    rows = dict(s["lane"]["items"])
+    rows["RIMMANDRAKE_LANE_READY"] = {k: v for k, v in rows["RIMMANDRAKE_LANE_READY"].items() if k != "host_no"}
+    rows.update({
+        "RIMMANDRAKE_GP_HELD": {"decision": "off", "why": "game work is paused: %s; its home is game:flight" % GP_REASON},
+        "RIMMANDRAKE_RT_OWNER": {"decision": "routed", "why": "a part is routed to owner: sit for a test; resumes on: x"},
+        "RIMMANDRAKE_RT_COND": {"decision": "routed", "why": "a part is routed to conductor: rule it; resumes on: x"},
+        "RIMMANDRAKE_MW_TICKET": {"decision": "mod_work", "why": "waits for the Maturation Pipeline run of FlowWorks"},
+        "RIMMANDRAKE_READY_LOAD": {"decision": "machine_load", "why": "load average 31.7 on 14 cores; no host has room",
+                                   "host_no": {"SteveDesktop": "SteveDesktop takes no mod work (FlowWorks): his order"}},
+        "RIMMANDRAKE_READY_STEVE": {"decision": "slots_full", "why": "2 live", "host_no": {"SteveDesktop": None}},
+        # a live run beats the tick's row: a hand run on a ticket the pause holds is being worked
+        "RIMMANDRAKE_BUILD_LIVE_THING": {"decision": "off", "why": "game work is paused: %s" % GP_REASON},
+        "RIMMANDRAKE_FIX_FLOWWORKS_PUMP": {"decision": "machine_load", "why": "load 31.7",
+                                           "host_no": {"SteveDesktop": "SteveDesktop takes no mod work (FlowWorks)"}}})
+    if not ready:
+        rows = {k: v for k, v in rows.items() if v["decision"] not in ("slots_full", "machine_load")}
+    s["lane"] = dict(s["lane"], items=rows, game_pause={"on": True, "reason": GP_REASON, "held": 1})
+    return s
+
+
+def t_open_tickets_in_groups_by_why_not_started():
+    """promise open-tickets-in-groups-by-why-not-started. The owner, 2026-11-28: "Apparently there are 48 non-mod tickets
+    still to work, yet SteveDesktop says it has no non-mod work to do... fix the form." On the code before this promise
+    the section has no groups (KeyError work_groups)."""
+    need()
+    x = sec(group_stores())
+    wg = x["work_groups"]
+    assert wg["state"] == "ok", wg
+    by = {g_["key"]: g_ for g_ in wg["groups"]}
+    total = sum(g_["count"] for g_ in wg["groups"])
+    assert total == x["open_total"], "the groups sum to %d, the open total is %d" % (total, x["open_total"])
+    seen = [i for g_ in wg["groups"] for i in g_["ids"]]
+    assert sorted(seen) == sorted(x["stage_of"]), "a ticket is in no group or in two"
+    # the ready count is the count the lane offers on the section's tickets: LANE_READY, READY_LOAD, READY_STEVE
+    assert by["ready"]["count"] == 3, "ready to start now reads %d, the lane offers 3 (%s)" % (
+        by["ready"]["count"], by["ready"]["ids"])
+    assert set(by["ready"]["ids"]) == {"RIMMANDRAKE_LANE_READY", "RIMMANDRAKE_READY_LOAD", "RIMMANDRAKE_READY_STEVE"}
+    for k, iid in (("game_pause", "RIMMANDRAKE_GP_HELD"), ("owner", "RIMMANDRAKE_RT_OWNER"),
+                   ("conductor", "RIMMANDRAKE_RT_COND"), ("mod", "RIMMANDRAKE_MW_TICKET"),
+                   ("running", "RIMMANDRAKE_LIVE_NO_MOD"), ("running", "RIMMANDRAKE_BUILD_LIVE_THING"),
+                   ("closing", "RIMMANDRAKE_LANE_HOLDS"),
+                   ("trouble", "RIMMANDRAKE_LANE_STOPPED"), ("shape", "RIMMANDRAKE_FIX_PAGE_TYPO_NEVER_LAUNCHED"),
+                   ("waiting", "RIMMANDRAKE_WAIT_DATE_FUTURE")):
+        assert iid in by[k]["ids"], "%s is not in the group %s: %s" % (iid, k, {g_["key"]: g_["ids"] for g_ in wg["groups"]})
+    assert "2026-11-27" in by["game_pause"]["reason"] and "his order: the owner's" not in by["game_pause"]["reason"], \
+        by["game_pause"]
+    assert all(g_["reason"] and g_["label"] for g_ in wg["groups"]), "a group without its reason in words"
+    assert wg["mod_ready"] == 1, "the lane's ready row on a mod ticket is counted apart: %s" % wg.get("mod_ready")
+    import html as _html
+    page, detail = _html.unescape(N.panel(x)), "\n".join(N.markdown(x))
+    import re as _re
+    words = _re.findall(r">([^<>]+)</text>", page)
+    k = words.index("ready to start now")
+    assert words[k - 1] == "3", "the picture's ready count is not the group's: %s" % words[k - 2:k + 1]
+    for t in (page, detail):
+        for g_ in wg["groups"]:
+            if g_["count"]:
+                assert g_["label"] in t, "the group %s is not on the page" % g_["label"]
+    assert "Why the %d open tickets have not started" % x["open_total"] in detail, "no group list in the detail"
+    # no total of open tickets under words that mean ready or to work
+    for t in (page, detail):
+        for w in ("%d ready" % x["open_total"], "%d to work" % x["open_total"], "%d still to work" % x["open_total"]):
+            assert w not in t, "a total under words that mean ready: %s" % w
+    # could not look: no lane reading, or an old one
+    for lane in (None, dict(group_stores()["lane"], at=NOW - 3 * H)):
+        s2 = group_stores()
+        s2["lane"] = lane
+        w2 = sec(s2)["work_groups"]
+        assert w2["state"] == "blind" and all(g_["count"] == N.UNM for g_ in w2["groups"]), w2
+
+
+def t_the_steve_line_says_ready_and_takes():
+    """promise the-steve-line-says-ready-and-takes: with ready tickets, how many and how many SteveDesktop can take;
+    with none, that none is ready and the largest group that holds tickets. Red on the code before (no such line)."""
+    need()
+    def line(s):
+        sd = {m["name"]: m for m in sec(s)["machines"]}["SteveDesktop"]["lines"]
+        hit = [x for x in sd if x.startswith("ready work:")]
+        assert len(hit) == 1, "no single ready line in SteveDesktop's block: %s" % sd
+        return hit[0]
+    s = group_stores()
+    s.update({k: v for k, v in machine_stores().items() if k in ("steve", "feed_off")})
+    s["lane"]["machines"] = machine_stores()["lane"]["machines"]
+    ln = line(s)
+    assert "3 ready to start now" in ln and "SteveDesktop can take 1" in ln, ln
+    assert "no mod work" in ln and "UNMEASURED" in ln, "the reasons for the rest are not named: %s" % ln
+    assert "1 more ready" in ln and "mod work" in ln, "the lane's ready mod tickets are not said apart: %s" % ln
+    s = group_stores(ready=False)
+    s.update({k: v for k, v in machine_stores().items() if k in ("steve", "feed_off")})
+    ln = line(s)
+    wg = sec(s)["work_groups"]
+    big = max((g_ for g_ in wg["groups"] if g_["key"] != "ready"), key=lambda g_: (g_["count"], -wg["groups"].index(g_)))
+    assert "no ticket is ready to start now" in ln.lower(), ln
+    assert big["label"] in ln and str(big["count"]) in ln, "the largest group (%s, %d) is not named: %s" % (
+        big["label"], big["count"], ln)
+    s["lane"] = None
+    assert "could not look" in line(s), line(s)
+
+
 def main():
     tests = [t_mod_or_not_by_one_rule, t_stages_from_one_rule, t_launcher_from_records, t_doing_now_rows,
              t_next_names_its_wait, t_closed_last_day, t_open_by_reason_oldest_first, t_escalated_from_run_ends,
@@ -644,7 +760,8 @@ def main():
              t_needs_short_and_his_first, t_trend_on_the_page, t_plain_waits, t_same_inputs_same_section,
              t_each_machine_shows_its_runs_room_games_and_lane, t_an_unreadable_machine_reads_could_not_look,
              t_a_lane_run_on_a_ticket_that_names_a_mod_is_a_pipeline_repair, t_the_page_says_the_size,
-             t_the_page_shows_the_lane_pauses]
+             t_the_page_shows_the_lane_pauses, t_open_tickets_in_groups_by_why_not_started,
+             t_the_steve_line_says_ready_and_takes]
     failed = 0
     for t in tests:
         try:

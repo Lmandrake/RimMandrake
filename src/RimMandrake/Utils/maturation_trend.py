@@ -249,10 +249,16 @@ def _moved(x):
 
 
 def headline(d):
-    """Gaining or losing, first."""
+    """What is ready to start first, when the page gives it (`d["ready"]`, maturation_nonmod.work_groups); then gaining or
+    losing. The waiting count is named for what it is, never as work to do (headline-never-reads-as-ready)."""
     x = {c: d["waiting"][c][-1] - d["waiting"][c][0] for c in CLASSES}
     now = sum(d["waiting"][c][-1] for c in CLASSES)
-    return "%d tickets waiting, %s in five days: %s" % (now, _moved(sum(x.values())), ", ".join(
+    r = d.get("ready")
+    lead = ""
+    if isinstance(r, dict):
+        lead = "Ready to start now: %s (Workshop Pipeline tickets%s). " % (
+            r.get("count"), ", the tick of %s" % r["at"] if r.get("at") else "")
+    return "%s%d open tickets nobody is on (not left out), %s in five days: %s" % (lead, now, _moved(sum(x.values())), ", ".join(
         "%s %d (%s)" % (NAME[c], d["waiting"][c][-1], _moved(x[c])) for c in CLASSES))
 
 

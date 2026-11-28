@@ -166,7 +166,7 @@ def t_graph_is_one_line_with_six_series():
         assert 'fill="%s"/>' % T.MUTED[c] in b, "no closed bars for " + c
         assert re.search(r'<rect [^>]*fill="%s"/>' % T.COL[c], b), "no opened bars for " + c
     for w in ("WAITING at the end of each hour", "NON-MOD: OPENED", "MOD: OPENED", "BEING WORKED", "Mon Nov 23", "1 opened",
-              "tickets waiting"):
+              "open tickets nobody is on"):
         assert w in b, w
     h, P = T.ops(d)
     assert all(-1 <= p[2] <= h for p in P if p[0] in "rt"), "something is drawn off the graph"
@@ -182,15 +182,30 @@ def t_four_answers_differ():
     norec = T.block(run(BASE, runs=None))
     assert "COULD NOT LOOK" in blind and "OSError: gone" in blind and "<svg" not in blind
     assert "FAILED" in failed and "<svg" not in failed, failed
-    assert "0 tickets waiting, level in five days" in zero and "<svg" in zero
+    assert "0 open tickets nobody is on (not left out), level in five days" in zero and "<svg" in zero
     assert "UNMEASURED: the run records could not be read" in norec and "0 now" not in norec
     assert len({blind, failed, zero, norec, T.block(d)}) == 5
+
+
+def t_headline_never_reads_as_ready():
+    """promise headline-never-reads-as-ready. The owner, 2026-11-28: "Apparently there are 48 non-mod tickets still to
+    work, yet SteveDesktop says it has no non-mod work to do... fix the form." The 48 was this headline's waiting count."""
+    d = run(BASE)
+    n = sum(d["waiting"][c][-1] for c in T.CLASSES)
+    h = T.headline(d)
+    assert "tickets waiting" not in h and "to work" not in h, "the count reads as work to do: %s" % h
+    assert ("%d open tickets nobody is on" % n) in h, h
+    r = T.headline(dict(d, ready={"count": 0, "at": "10:11 AM PST"}))
+    assert r.startswith("Ready to start now: 0 ") and "10:11 AM PST" in r and ("%d open tickets nobody is on" % n) in r, r
+    u = T.headline(dict(d, ready={"count": "UNMEASURED", "at": None}))
+    assert u.startswith("Ready to start now: UNMEASURED"), u
+    assert "Ready to start now: 0" in T.block(dict(d, ready={"count": 0, "at": "10:11 AM PST"}))
 
 
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
-             t_graph_is_one_line_with_six_series, t_four_answers_differ]
+             t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready]
     failed = 0
     for t in tests:
         try:

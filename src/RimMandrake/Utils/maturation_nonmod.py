@@ -68,6 +68,148 @@ CANNOT = [
 ]
 
 
+# Why an open ticket has not started (open-tickets-in-groups-by-why-not-started): one group per ticket, by the lane tick's
+# decision on it when the tick lists it, else by its stage. The owner, 2026-11-28: "Apparently there are 48 non-mod
+# tickets still to work, yet SteveDesktop says it has no non-mod work to do... fix the form."
+READY = ("launch", "would_launch", "judge", "shape", "slots_full", "machine_load", "pool_full", "bundle_hold",
+         "account_hold")      # nothing holds it but room, a bundle to join or an account: list_dispatch.READY_ROWS' kind
+WORK_GROUPS = (
+    ("ready", "ready to start now",
+     "nothing holds it but room: a free run slot on Archmagi or SteveDesktop, a bundle to join, or an account"),
+    ("running", "being worked now", "a run, a bundle or a holder is on it"),
+    ("closing", "closing by its check", "its outcome check holds; the tick closes it"),
+    ("game_pause", "held by the owner's game work pause", "the game work pause holds it"),
+    ("off", "switched off or held", "the code review pause, a hold on its mod, or a switch in the control store"),
+    ("owner", "routed to the owner", "a part waits for his act, his look or his answer"),
+    ("conductor", "routed to the Conductor", "a part waits for the Conductor's ruling"),
+    ("mod", "waiting for its mod's Maturation Pipeline run", "it is one mod's work; the Workshop Pipeline does not work it"),
+    ("waiting", "waiting for a date, a run or another ticket", "a wait, a block or a live bundle that has not ended"),
+    ("shape", "no outcome check yet (Shape)",
+     "a Shape run gives it a check: one filed in the last 24 h first gets its filer's day; an older one waits to be named"),
+    ("trouble", "stopped, needs a hand", "its run stopped, its check could not look, or a launch failed"),
+    ("unmeasured", "could not look", "the tick's decision is one this page does not know, or the tick does not list it"),
+)
+GROUP_OF = dict([(d, "ready") for d in READY] +
+                [(d, "running") for d in ("live", "launched", "in_bundle", "bundled", "claimed")] +
+                [(d, "closing") for d in ("close", "would_close", "closed_by_check", "closed", "adopt", "would_adopt",
+                                          "adopted")] +
+                [(d, "off") for d in ("off", "held", "disabled", "pipeline_paused")] +
+                [("mod_work", "mod")] +
+                [(d, "waiting") for d in ("waiting", "blocked", "waits_on", "bundle_live", "waits_game",
+                                          "judge_waits_game", "system_wait")] +
+                [(d, "shape") for d in ("no_effect", "reshape", "adopt_too_heavy")] +
+                [(d, "trouble") for d in ("stopped", "blind", "close_refused", "adopt_refused", "launch_failed", "no_cap",
+                                          "chain_stop", "unseen", "host_left_out")])
+GAME_PAUSED = "game work is paused"       # list_dispatch._game_paused's words
+ROUTED_RE = re.compile(r"routed to (\w+)")
+
+
+def group_of(row, stage, verdict=None):
+    """-> the key of WORK_GROUPS for one open ticket: a live run on it first, then the lane row's decision, else its
+    stage. Pure."""
+    st, why = (stage or {}).get("stage"), str((stage or {}).get("why") or "")
+    if st == "work" or why.startswith("a run is live on it"):
+        return "running"        # a run on it beats the tick's row: a hand run on a ticket a pause holds is worked
+    if isinstance(row, dict) and row.get("decision"):
+        d, why = row["decision"], str(row.get("why") or "")
+        if d == "off" and why.startswith(GAME_PAUSED):
+            return "game_pause"
+        if d == "routed":
+            m = ROUTED_RE.search(why)
+            who = m.group(1) if m else ""
+            return {"owner": "owner", "review": "owner", "conductor": "conductor"}.get(who, "waiting")
+        return GROUP_OF.get(d, "unmeasured")
+    if st == "verify":
+        return "closing" if verdict == "holds" else "waiting"
+    if st == "shape":
+        return "shape"
+    if st == "review":
+        return "owner"
+    if st in ("trouble", "conflict"):
+        return "trouble"
+    if st == "waiting":
+        if why.startswith("routed to the Conductor"):
+            return "conductor"
+        if why.startswith("waits for the Maturation Pipeline run"):
+            return "mod"
+        return "waiting"
+    return "unmeasured"      # a stage of ready the tick does not list, or a stage that could not be read
+
+
+def work_groups(open_ids, lane_rows, stages, verdicts, lane, lane_ok, lane_cause, order_key=None):
+    """-> {"state", "cause", "groups": [{"key", "label", "reason", "count", "ids", "example"}], "mod_ready",
+    "mod_ready_ids"}. open_ids: the section's open non-mod tickets (oldest first); lane_rows: the tick's rows;
+    lane_ok: the tick's reading is current. A reading that is not current: state blind, every count UNMEASURED. Pure."""
+    gp = (lane or {}).get("game_pause") if isinstance(lane, dict) else None
+    gp_reason = clip((gp or {}).get("reason"), 160) if isinstance(gp, dict) and gp.get("reason") else None
+    def reason(k, why):
+        return gp_reason if k == "game_pause" and gp_reason else why
+    if not lane_ok:
+        return {"state": "blind", "cause": lane_cause, "mod_ready": UNM, "mod_ready_ids": [],
+                "groups": [{"key": k, "label": lab, "reason": reason(k, why), "count": UNM, "ids": [], "example": None}
+                           for k, lab, why in WORK_GROUPS]}
+    ids = {k: [] for k, _l, _w in WORK_GROUPS}
+    for i in open_ids:
+        ids[group_of(lane_rows.get(i), stages.get(i), verdicts.get(i))].append(i)
+    mine = set(open_ids)
+    mr = [i for i, r in lane_rows.items() if (r or {}).get("decision") in READY and i not in mine and not str(i).startswith("-")]
+    return {"state": "ok", "cause": None, "mod_ready": len(mr), "mod_ready_ids": sorted(mr),
+            "groups": [{"key": k, "label": lab, "reason": reason(k, why), "count": len(ids[k]), "ids": ids[k],
+                        "example": ids[k][0] if ids[k] else None} for k, lab, why in WORK_GROUPS]}
+
+
+def ready_word(sec):
+    """-> {"count", "at"}: the count of the group ready to start now and the tick's time, for the trend headline; an
+    unbuilt or unread section reads UNMEASURED. Pure."""
+    wg = (sec or {}).get("work_groups") or {}
+    if (sec or {}).get("state") != "ok" or wg.get("state") != "ok":
+        return {"count": UNM, "at": None}
+    return {"count": wg["groups"][0]["count"], "at": (sec.get("lane") or "").split(",")[0] or None}
+
+
+def group_lines(sec, titles=None):
+    """-> the plain lines of the groups, the detail's and the phone's: one per group that holds a ticket, then the lane's
+    ready tickets that the page counts as mod work."""
+    wg = sec.get("work_groups") or {}
+    if wg.get("state") != "ok":
+        return ["Could not look: %s. Every count of the groups is UNMEASURED." % (wg.get("cause") or "no groups")]
+    t = titles or {}
+    out = ["%d %s: %s%s" % (g_["count"], g_["label"], g_["reason"],
+                           "; for example %s" % named(g_["example"], t.get(g_["example"], "")) if g_["example"] else "")
+           for g_ in wg["groups"] if g_["count"]]
+    if wg.get("mod_ready"):
+        out.append("Also ready on the lane: %d ticket(s) that the page counts as mod work (%s)." % (
+            wg["mod_ready"], ", ".join(wg["mod_ready_ids"][:4]) + (" …" if wg["mod_ready"] > 4 else "")))
+    return out or ["none (looked: the tick's reading and the stages)"]
+
+
+def steve_ready_line(wg, lane_rows):
+    """-> SteveDesktop's one line on ready work (the-steve-line-says-ready-and-takes). Pure."""
+    if not wg or wg.get("state") != "ok":
+        return "ready work: could not look (%s)" % ((wg or {}).get("cause") or "no groups")
+    by = {g_["key"]: g_ for g_ in wg["groups"]}
+    mine, mods = by["ready"]["ids"], wg.get("mod_ready_ids") or []
+    if not mine and not mods:
+        big = max((g_ for g_ in wg["groups"] if g_["key"] != "ready"), key=lambda g_: g_["count"], default=None)
+        return "ready work: no ticket is ready to start now%s" % (
+            "; the largest group that holds tickets: %s (%d)" % (big["label"], big["count"]) if big and big["count"] else "")
+    takes, why = 0, {}
+    for i in list(mine) + list(mods):
+        hn = (lane_rows.get(i) or {}).get("host_no")
+        if not isinstance(hn, dict) or "SteveDesktop" not in hn:
+            w = "UNMEASURED (the tick's row has no host_no)"
+        elif hn["SteveDesktop"] is None:
+            takes += 1
+            continue
+        else:
+            w = clip(str(hn["SteveDesktop"]).split(": ")[0], 90)
+        why[w] = why.get(w, 0) + 1
+    rest = "; it cannot take %s" % "; ".join("%d: %s" % (n, w) for w, n in sorted(why.items(), key=lambda kv: (-kv[1], kv[0]))) \
+        if why else ""
+    return "ready work: %d ready to start now%s; SteveDesktop can take %d of them%s" % (
+        len(mine), " (and %d more ready that the page counts as mod work)" % len(mods) if mods else "", takes, rest)
+
+
 # ---- small readers ----------------------------------------------------------------------------------------------
 
 def g(o, k, default=None):
@@ -387,7 +529,7 @@ def _lane_run(r):
     return is_live(r) and not r.get("host") and lane_launched(r)     # a mod's bundle (WB-mod-) is mod work
 
 
-def machines(s, now):
+def machines(s, now, ready_line=None):
     """-> [{"name", "lines"}] for Archmagi and SteveDesktop: the live Workshop runs on each with their tickets, its free
     room as the lane tick measured it, and for SteveDesktop its two games and its test lane. A reading that cannot be
     made reads "could not look" with its cause, never 0 or idle. No token or spend figure. Pure."""
@@ -468,6 +610,8 @@ def machines(s, now):
                                if run_ else ""),
             "queued: could not look (%s)" % (j.get("queued_why") or "no list") if q_ is None else "%d queued" % len(q_),
             "; it takes no mod check now: %s" % s["feed_off"] if s.get("feed_off") else ""))
+    if ready_line:
+        sd.append(ready_line)
     return [{"name": "Archmagi", "lines": a}, {"name": "SteveDesktop", "lines": sd}]
 
 
@@ -757,7 +901,14 @@ def section(s, now, spend=None, stage=None):
     rd.sort(key=lambda x: (-x["at"], x["what"]))
     out["ready"] = rd
     out["his_read"] = his is not None
-    out["machines"] = machines(s, now)
+    lane_ok = lane_at is not None and now - lane_at <= LP.LANE_STALE_S
+    wg = work_groups(open_nm, lane_rows, stage, {i: f.get("verdict") for i, f in facts.items()}, lane, lane_ok,
+                     lane_cause if lane_at is None else "the tick's reading is %d min old: not current" % ((now - lane_at) // 60))
+    out["work_groups"] = wg
+    out["group_titles"] = {i: title(i) for g_ in wg["groups"] for i in g_["ids"][:1]}
+    out["ready_now"] = [{"id": i, "title": title(i)} for i in sorted(
+        (wg["groups"][0]["ids"] if wg["state"] == "ok" else []), key=lambda i: (pos.get(i, 9e9), i))]
+    out["machines"] = machines(s, now, steve_ready_line(wg, lane_rows))
     return out
 
 
@@ -823,6 +974,8 @@ def blocks(sec):
         head.append(sec["bundle_size"]["line"])
     head += sec.get("pauses") or []
     out.append(("", head + looked))
+    out.append(("Why the %s open tickets have not started (one group each; the tick's decision first, else the stage)"
+                % sec["open_total"], group_lines(sec, sec.get("group_titles"))))
     st = ["**%s** · %s · **%d**%s. %s." % (x["stage"].capitalize(), x["who"], x["count"],
                                          (" · oldest: %s" % x["oldest"]) if x["oldest"] else "", x["how"])
           for x in sec["stages"]]
@@ -911,13 +1064,17 @@ BG, CARD, EDGE, TEXT, DIM, FAINT = "#171310", "#211b16", "#4a3d2e", "#efe7d9", "
 ACCENT, OLIVE, GOLD, RUST, INK = "#e0803a", "#8aa24a", "#e6c34e", "#d8694a", "#14100c"
 FONT = "'Segoe UI',Helvetica,Arial,sans-serif"
 PW = 1040
-LINE = (("shape", "Shape", "needs a check"), ("waiting", "Waiting", "on a named event"), ("ready", "Ready", "next to start"),
+LINE = (("shape", "Shape", "needs a check"), ("waiting", "Waiting", "on a named event"), ("ready", "Ready", "its check fails"),
         ("work", "Work", "a run is on it"), ("verify", "Verify", "check runs next"))
 SIDE = (("trouble", "Trouble", "needs a hand"), ("review", "His review", "ready for him"),
         ("conflict", "Conflict", "facts disagree"), ("unmeasured", "Unread", "check not readable"))
 STAGE_COL = {"shape": "#8f8470", "waiting": "#c98536", "ready": "#e6c34e", "work": "#8aa24a", "verify": "#62b0a4",
              "trouble": "#d8694a", "review": "#e0803a", "conflict": "#d8694a", "unmeasured": "#6d6252"}
 TOP = 4              # rows drawn per list; the heading carries the full count and MATURATION_DETAIL the rest
+GROUP_COL = {"ready": GOLD, "running": OLIVE, "closing": STAGE_COL["verify"], "game_pause": RUST,
+             "off": STAGE_COL["shape"], "owner": STAGE_COL["review"], "conductor": GOLD, "mod": "#62b0a4",
+             "waiting": STAGE_COL["waiting"], "shape": STAGE_COL["shape"], "trouble": STAGE_COL["trouble"],
+             "unmeasured": STAGE_COL["unmeasured"]}
 
 
 def plain(s, n=84):
@@ -1058,6 +1215,33 @@ def picture(sec):
         if stage:
             mini(yy, stage, word, fill)
 
+    # why the open tickets have not started (open-tickets-in-groups-by-why-not-started): the one count of work to start
+    wg = sec.get("work_groups") or {}
+    rule(y)
+    y += 26
+    if wg.get("state") != "ok":
+        head(14, y, "ready to start now", UNM, GOLD)
+        y += 12
+        P.append(_t(14, y + 10, plain("Could not look: %s." % (wg.get("cause") or "no groups"), 120), 12, TEXT))
+        y += 22
+    else:
+        gs = {g_["key"]: g_ for g_ in wg["groups"]}
+        head(14, y, "ready to start now", gs["ready"]["count"], GOLD)
+        P.append(_t(PW - 14, y - 2, "why the %d open tickets have not started" % tot, 11, DIM, False, "end"))
+        y += 10
+        rows_ = [g_ for g_ in wg["groups"] if g_["key"] != "ready" and g_["count"]]
+        mx = float(max([g_["count"] for g_ in rows_] or [1]))
+        for g_ in rows_:
+            P.append(_r(14, y + 4, max(2, 116 * g_["count"] / mx), 11, GROUP_COL.get(g_["key"], DIM), 2))
+            P.append(_t(140, y + 14, "%d" % g_["count"], 11.5, TEXT, True))
+            P.append(_t(176, y + 14, g_["label"], 12, TEXT, True))
+            P.append(_t(500, y + 14, plain(g_["reason"], 90), 10.5, DIM))
+            y += 18
+        if wg.get("mod_ready"):
+            P.append(_t(14, y + 14, "Also ready on the lane: %d ticket%s that the page counts as mod work." % (
+                wg["mod_ready"], "" if wg["mod_ready"] == 1 else "s"), 10.5, FAINT))
+            y += 18
+    y += 6
     # being worked now
     rule(y)
     y += 26
@@ -1150,13 +1334,16 @@ def picture(sec):
             yr += 17
     y = max(yl, yr) + 10
     # what starts next
-    rr = sec.get("ready_rows") or []
+    rr = sec.get("ready_now") if wg.get("state") == "ok" else None
     rule(y)
     y += 26
-    head(14, y, "ready: what starts next", len(rr), GOLD)
+    head(14, y, "what starts next: the tickets ready to start now", UNM if rr is None else len(rr), GOLD)
     y += 8
-    if not rr:
-        P.append(_t(14, y + 14, "Nothing is Ready (a failing check, and nothing waited on).", 12, DIM))
+    if rr is None:
+        P.append(_t(14, y + 14, "Could not look: the tick's reading is not current.", 12, TEXT))
+        y += 20
+    elif not rr:
+        P.append(_t(14, y + 14, "Nothing is ready to start now: the groups above say what holds each ticket.", 12, DIM))
         y += 20
     else:
         for t, n, v in alike(rr)[:3]:

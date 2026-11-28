@@ -2223,6 +2223,27 @@ def t_the_tick_runs_the_dead_run_chore():
         % (calls, rd.get("reap")))
 
 
+def t_a_ready_row_says_which_host_would_take_it():
+    """promise a-ready-row-says-which-host-would-take-it: each row that reaches the host gate carries host_no, None for a
+    host that takes the ticket once it has room, else why it never does; room is not in it. Item
+    RIMMANDRAKE_SHOW_NONMOD_COUNT_BY_STATE_FORTY_EIGHT_READ_WORKABLE (2026-11-28: the page could not say how many ready
+    tickets SteveDesktop can take)."""
+    hcfg = dict(CFG, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}})
+    full = {"SteveDesktop": {"live": 2, "left": 50.0}}
+    r, l, _ = run({"A": it(), "B": it(), "C": it()}, cfg=hcfg, hosts=full)
+    chk(lambda: r["C"]["decision"] == "slots_full" and r["C"].get("host_no") == {"SteveDesktop": None},
+        "a ready row on a full host: the host would take it (%s)" % r["C"].get("host_no"))
+    with patch.object(LD(), "switch_refuses", lambda host, i: "SteveDesktop takes no mod work (Pyre)"):
+        r, l, _ = run({"A": it(), "B": it(), "C": it()}, cfg=hcfg, hosts=full)
+    chk(lambda: "no mod work" in str((r["C"].get("host_no") or {}).get("SteveDesktop")),
+        "a ready row its switch refuses: host_no names the switch (%s)" % r["C"].get("host_no"))
+    r, l, _ = run({"A": it(needs="bridge")}, cfg=hcfg, hosts={"SteveDesktop": {"live": 0, "left": 50.0}})
+    chk(lambda: "needs bridge" in str((r["A"].get("host_no") or {}).get("SteveDesktop")),
+        "a ticket that needs Archmagi: host_no says so (%s)" % r["A"].get("host_no"))
+    r, l, _ = run({"A": it(blocked=True, blocked_reason="x")}, cfg=hcfg, hosts=full)
+    chk(lambda: "host_no" not in r["A"], "a row decided before the host gate carries no host_no")
+
+
 def main():
     for t in (t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,
@@ -2236,6 +2257,7 @@ def main():
               t_the_gates_launch_nothing,
               t_the_lane_has_its_own_slots_and_chain_rule,
               t_a_ready_ticket_goes_to_a_host_with_room_first, t_a_ticket_of_an_archmagi_only_home_runs_on_archmagi,
+              t_a_ready_row_says_which_host_would_take_it,
               t_a_chain_counts_only_links_that_a_lane_run_filed,
               t_a_clear_grants_one_run_past_the_chain_stop, t_a_clear_keeps_the_runs_in_the_chain,
               t_a_clear_is_never_lost_to_a_tick,

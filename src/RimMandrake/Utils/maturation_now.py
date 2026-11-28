@@ -1213,10 +1213,13 @@ def _gather(root, live):
     nm_stores = (MNM.read_stores(lf, versioned) if live else MNM.off_stores("live reads off (--no-live)"))
     import list_pipeline as LP  # noqa: E402  the Workshop Pipeline's one stage rule, the one list_dispatch's tick calls
     nonmod = MNM.safe_section(nm_stores, now, spend=read_spend, stage=lambda item, t: LP.stage_of(item, t))
+    tr = trend(lf, versioned, now, live)
+    if tr.get("state") == "ok":     # the trend headline leads with what is ready (headline-never-reads-as-ready)
+        tr["ready"] = MNM.ready_word(nonmod)
     return {"mods": mods, "others": other, "held": held, "needs": needs, "now": now, "nonmod": nonmod,
             "bundles": bundle_page(now), "monitor": monitor_page(),
             "offs": offs_page(lf.get("_items")) if live else None,
-            "trend": trend(lf, versioned, now, live),
+            "trend": tr,
             "view": lf.get("view"),
             "intake": {"count": lf["intake"], "questions_total": UNM if lf["questions"] is None else len(lf["questions"])},
             "concepts": read_concepts(root),
@@ -2433,6 +2436,11 @@ def phone_list(P, sec):
         P.ops.append(("c", x + w / 2, y + 28, name, P.font("small", False), DIM))
         P.ops.append(("c", x + w / 2, y + 76, str(v), big if v != UNM else fs, TEXT))
     P.y += 132 * ((len(boxes) + per - 1) // per) + 12
+    wg = sec.get("work_groups") or {}
+    rg = (wg.get("groups") or [{}])[0] if wg.get("state") == "ok" else {}
+    P.text("Ready to start now: %s" % rg.get("count", UNM), "h3", True, fill="#e6c34e", gap=4)
+    for x in MNM.group_lines(sec)[:8]:
+        P.text(MNM.plain(x, 110), "small", bullet="•", gap=4)
     dn = sec["doing"]
     P.text("Being worked now (%s)" % (UNM if dn == UNM else len(dn)), "h3", True, fill="#a9c25f", gap=4)
     for r in (dn if dn != UNM else [])[:MNM.TOP]:
