@@ -1,5 +1,6 @@
 {
  "aliases": [],
+ "blocked_on": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on DirectSun (coverage_judge.py release <dir> --why ... grants one more look)",
  "budget": {
   "cap": 4000000,
   "charges": [
@@ -156,10 +157,31 @@
     "ref": "run rm-role-designer-1795888776",
     "stage": 4,
     "tokens": 194467
+   },
+   {
+    "at": "2026-11-28T18:08:53Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795889178",
+    "stage": 5,
+    "tokens": 344814
+   },
+   {
+    "at": "2026-11-28T18:10:03Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795889178",
+    "stage": 5,
+    "tokens": 74263
+   },
+   {
+    "at": "2026-11-28T18:11:26Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795889058",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 7830554
+  "spent": 8249631
  },
  "coverage_rounds": [
   {
@@ -211,8 +233,46 @@
    "unplaced": 0,
    "verdict": "not_covered",
    "void_system": null
+  },
+  {
+   "at": "2026-11-28T18:06:18Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": "the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)",
+   "gaps": 1,
+   "ids": [
+    "inv_sky_light",
+    "sun_stands_still"
+   ],
+   "judge": "rm-coverage-judge-1795889178",
+   "judge_fixed": true,
+   "late": [],
+   "new_on_unchanged": 0,
+   "new_unsettled": 0,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": [
+    "scenes.json"
+   ],
+   "tags": {
+    "unfixed": 1
+   },
+   "tokens": 419077,
+   "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "not_covered",
+   "void_system": null
   }
  ],
+ "coverage_stop": {
+  "at": "2026-11-28T18:10:04Z",
+  "why": "the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`)"
+ },
  "history": [
   {
    "at": "2026-11-28T05:57:35Z",
@@ -669,6 +729,30 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 24 scenarios"
+  },
+  {
+   "at": "2026-11-28T18:06:11Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "7830554 of 4000000 spent; run rm-role-designer-1795889058 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-28T18:06:12Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1795889058, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-11-28T18:10:04Z",
+   "stage": 5,
+   "what": "coverage_stop",
+   "why": "REFUSAL_NOTHING_COULD_EVER_PASS: the fix chain ends: judge rm-coverage-judge-1795887741 fixed this concept's scenes, and the fresh judge rm-coverage-judge-1795889178 that checked that fix fixed again; there is no third look: the Conductor reads both fixes and releases one look (`coverage_judge.py release`); judging stopped on DirectSun (coverage_judge.py release <dir> --why ... grants one more look)"
+  },
+  {
+   "at": "2026-11-28T18:11:26Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1795889058 result rejected: no result.json (a closing message is not a result)"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -940,12 +1024,21 @@
    "run": "rm-role-designer-1795888776",
    "stage": 4,
    "summary": "Stage 4 re-entered after stage 3 changed only scenes.json (the coverage judge's own fix). exam_retake.py plan: NONE_TOUCHED, nothing any of the 24 scenarios read changed (tree d390b490, sheet 48325532 as examined). Carried all 24 answers with an empty fresh file, which restamped exam.json's inputs; exam_reads.json re-recorded (24 scenarios over 15 leaves). The exam stands: 24/24 right, accept_where_reject_core 0, control missed e15 and c07 on the removed colonists_keep_to_shade bar. No new Readers spent. Next: stage 5, a fresh coverage judge on the current scenes.json."
+  },
+  {
+   "at": "2026-11-28T18:11:26Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1795889058",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "blocked",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }

@@ -39,12 +39,12 @@
     "a quicktest map on a tile whose E is above 0 (asserted)",
     "a second tile near the west terminator and a third near the east day rim, at like E (asserted by the E read)"
    ],
-   "action": "read the sun elevation and bearing, and the map's sky glow, at hours apart over a game day; at the same hours open the world view and read the drawn sun's direction (the world-view sun that RM_WorldSunPatch sets) and the sun flare's occlusion state; read the glow of the west-terminator tile and of the east day-rim tile",
-   "expect": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow is higher than the east day-rim tile's, as the tidal sun glow lights the west terminator and darkens the east day rim",
+   "action": "read the sun elevation and bearing, and the map's sky glow, at hours apart over a game day; at the same hours open the world view and read the drawn sun's direction (the world-view sun that RM_WorldSunPatch sets) and the sun flare's occlusion state with the world camera once over the day side, the sun in view past the limb, and once over the night side, the planet between the camera and the sun; read the glow of the west-terminator tile and of the east day-rim tile",
+   "expect": "the elevation and the bearing read the same at every hour; the glow reads the same at every hour; the world-view sun reads the same direction at every hour, pointing at the substellar point; the west-terminator tile's glow is higher than the east day-rim tile's, as the tidal sun glow lights the west terminator and darkens the east day rim; the sun flare reads drawn with the camera over the day side and blanked with the camera over the night side, at every hour",
    "control": {
-    "case": "the game clock read at the same moments, the glow of a second tile near the terminator, and the world-view sun with RM_WorldSunPatch's row (worldSunPinned) off",
-    "expect": "the ticks advance between the reads, the terminator tile's glow is lower than this tile's, and with worldSunPinned off the world-view sun's direction changes between the hours",
-    "rules_out": "an instrument that returns one cached number, a clock that did not run, or a world-view read blind to a sun that wheels"
+    "case": "the game clock read at the same moments, the glow of a second tile near the terminator, and the world-view sun with RM_WorldSunPatch's row (worldSunPinned) off, and the flare read on the night side with sunFlareHiddenBehindPlanet off",
+    "expect": "the ticks advance between the reads, the terminator tile's glow is lower than this tile's, and with worldSunPinned off the world-view sun's direction changes between the hours, and with sunFlareHiddenBehindPlanet off the flare reads drawn on the night side",
+    "rules_out": "an instrument that returns one cached number, a clock that did not run, or a world-view read blind to a sun that wheels, or a flare that shines through the planet"
    },
    "restore": "nothing persistent changes; close the quicktest map",
    "hold": "immediate",
