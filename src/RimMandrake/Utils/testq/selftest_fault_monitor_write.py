@@ -127,7 +127,11 @@ def t_a_write_that_fails_every_try_fails_the_unit_with_its_cause(tmp):
         check(isinstance(rc, int) and rc != 0, "the tick that makes %d in a row returns non-zero (got %r)" % (DEAD, rc))
         check("errno 12" in out or "ENOMEM" in out, "its output names the cause (got %r)" % out[-300:])
         check("%d ticks in a row" % DEAD in out, "its output names the count of ticks in a row")
-        check(os.path.exists(T.q("fault_state.json")), "the state file is still written on the failing tick")
+        # the file exists from the earlier ticks: read what the failing tick itself wrote, its time and its count
+        st = T.read_json(T.q("fault_state.json")) or {}
+        check(st.get("at") == FM.stamp(r.now) and (st.get("write_fail") or {}).get("mirror") == DEAD,
+              "the state file is still written on the failing tick (at %r, want %r; write_fail %r)"
+              % (st.get("at"), FM.stamp(r.now), st.get("write_fail")))
     finally:
         r.close()
     # fault_state.json itself: its count is the age of the state that the last good tick left (state_streak), so it dies on
