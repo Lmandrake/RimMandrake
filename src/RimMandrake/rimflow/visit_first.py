@@ -432,6 +432,18 @@ def _ended_at(ev, since, system):
     return None
 
 
+class _OpenAt(object):
+    """An item as it stood at a past restart: open, with today's title and cause (the replay's gate drops no member
+    that closed after the restart)."""
+
+    def __init__(self, it):
+        self._it = it
+        self.state = "proposed"
+
+    def __getattr__(self, k):
+        return _g(self._it, k)
+
+
 def _before(e, t):
     x = _epoch(e.get("ts"))
     return x is not None and x <= t
@@ -472,7 +484,8 @@ def replay(mod, bundle_id=None, settle_s=None, records=None, ledger_fn=None, roo
             t = u.get("at") or 0
             opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]
             then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}     # no word written later
-            g = gate(opened, st, items, then, prose_reader(), rb)
+            then_items = dict(items, **{m: _OpenAt(items.get(m)) for m in opened})   # open then, whatever its state now
+            g = gate(opened, st, then_items, then, prose_reader(), rb)
             steps.append({"at": t, "unit": u.get("unit"), "open": len(opened), "on": g["on"], "hold": g["hold"]})
             if g["hold"] and cut is None:
                 cut = {"at": t, "unit": u.get("unit"), "open": opened}

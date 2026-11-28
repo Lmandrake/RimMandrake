@@ -254,6 +254,7 @@ def t_a_ticket_it_cannot_class_waits_and_holds_no_visit():
         why = g["held"].get("OLD_TICKET_PROSE_GONE", "")
         check("6 a ticket whose prose cannot be read is unread and waits", g["unread"] == ["OLD_TICKET_PROSE_GONE"]
               and "could not look whether it is on the path" in why and "holds no visit" in why, g)
+        check("6 the held row names the cause", "its prose could not be read" in why, why)
         g = VF.gate(list(items), st, items, None, prose())
         check("6 an unread ledger is unread too, never on the path", g["unread"] == ["OLD_TICKET_PROSE_GONE"], g)
         import maturation_dispatch as MD
@@ -377,12 +378,35 @@ def t_an_owed_visit_with_nothing_live_is_a_need():
     check("10 a live read-only run does not hide the need", any("nothing that changes" in x for x in co), co)
 
 
+def t_the_replay_reads_each_restart_at_its_time():
+    root = fake_root()
+    try:
+        fix = It("FAKE_FIX_OF_VISIT_FAULT", state="done", caused_by="RIMMANDRAKE_CONFIRM_FAKEMOD_CYCLE_FIVE")
+        old = It("OLD_TICKET_ONE_HARNESS")
+        items = {fix.id: fix, old.id: old}
+        by = {fix.id: [{"id": fix.id, "event": "close", "ts": "2026-11-28T19:30:00Z"}], old.id: []}
+        t_r = NOW - 3600        # 18:37Z, before the fix closed
+        b = {"id": "WB-mod-FakeMod-1", "system": "mod:%s" % MOD, "members": [old.id, fix.id], "at": NOW - 7200,
+             "units": [{"unit": "u1", "at": NOW - 7200, "kind": "launch"}, {"unit": "u2", "at": t_r, "kind": "restart"}]}
+        keep = VF.road_back
+        VF.road_back = lambda m: set()
+        try:
+            r = VF.replay(MOD, settle_s=0, records=[], ledger_fn=lambda: (items, by), root=root, bundle=b)
+        finally:
+            VF.road_back = keep
+        s = (r.get("steps") or [{}])[0]
+        check("11 a member closed after the restart is open at the restart: the restart goes on",
+              s.get("on") == [fix.id] and not s.get("hold") and r.get("cut") is None, r)
+    finally:
+        shutil.rmtree(root)
+
+
 def main():
     for t in [t_an_off_path_ticket_waits_while_a_visit_is_owed, t_off_path_rides_along_while_an_on_path_fix_is_open,
               t_off_path_work_returns_after_his_walk, t_a_bundle_restart_waits_for_the_visit,
               t_a_waiting_ticket_says_why, t_a_ticket_it_cannot_class_waits_and_holds_no_visit,
               t_a_writer_on_the_mod_holds_the_visit, t_a_read_only_run_holds_no_visit, t_the_page_names_the_unit,
-              t_an_owed_visit_with_nothing_live_is_a_need]:
+              t_an_owed_visit_with_nothing_live_is_a_need, t_the_replay_reads_each_restart_at_its_time]:
         print("-- %s" % t.__name__)
         try:
             t()

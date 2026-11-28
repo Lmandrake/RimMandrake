@@ -79,6 +79,9 @@ read-only.
   `ingame_enabled`, the account or the spend limit.
 - **a-cause-chain-through-an-unrecorded-parent.** A ticket that a visit found but that was filed with no `caused_by`
   and no mention in a walk result is off the path. The Conductor's on-path command puts it on.
+- **an-unreadable-fast-add-record.** One record in `infrastructure/state/fast_adds/` that exists and cannot be read,
+  of any mod, makes the mod's reading unread: every open ticket of the mod waits, and its row says what could not be
+  read.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -105,6 +108,9 @@ read-only.
   line reads "has run N times" (line 6).
 - **an-owed-visit-with-nothing-live-is-a-need.** When a visit is owed and nothing that changes the mod is live, the
   page's "Needs the Conductor" says so with the time since it was owed, with no threshold (line 6).
+- **the-replay-reads-each-restart-at-its-time.** `visit_first.py replay <Mod>` classes each bundle restart on the
+  members open at that restart and the ledger events written by then: a member that closed after the restart still
+  counts as open there, so an on-path fix that was open then lets the restart go on.
 
 ## LIMITS
 
