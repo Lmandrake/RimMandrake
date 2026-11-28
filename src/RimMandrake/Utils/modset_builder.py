@@ -1140,13 +1140,53 @@ def mods_token(pid):
     return pid.lower().replace(".", "_")
 
 
+# `joint__<tier>__<tier>...`: one walk of several mods (owner 2026-11-28, "You may use more than one mod at a time to do
+# a human walk."; design/specs/2026-11-28-joint-walk/boundary.md). Each part is a TIERS key; the joint tier wants the
+# union of their wants, so it resolves to the union of their lists (the dependency closure of a union is the union of
+# the closures). Cherry Picker and the zoom mod come in when any part would take them.
+JOINT_TIER_PREFIX = "joint__"
+
+
+def joint_tier_name(tiers):
+    """[tier, tier, ...] -> `joint__<tier>__<tier>`, in the order given, each tier once."""
+    return JOINT_TIER_PREFIX + "__".join(dict.fromkeys(tiers))
+
+
+def joint_parts(name):
+    """`joint__a__b` -> ["a", "b"] when each part is a TIERS key and there are two or more; else None."""
+    if not str(name or "").startswith(JOINT_TIER_PREFIX) or len(name) > MODS_TIER_MAX:
+        return None
+    parts = name[len(JOINT_TIER_PREFIX):].split("__")
+    if len(parts) < 2 or len(set(parts)) != len(parts) or not all(p in TIERS for p in parts):
+        return None
+    return parts
+
+
+def _joint_def(parts):
+    ts = [TIERS[p] for p in parts]
+    want = list(dict.fromkeys(w for t in ts for w in t.get("want") or []))
+    out = {"why": "a joint walk of the tiers %s (design/RimMandrake/standing_rulings.md §One walk may cover several mods)"
+                  % ", ".join(parts), "want": want, "dlc": any(t.get("dlc") for t in ts)}
+    for k in ("forbid", "forbid_substr"):
+        v = list(dict.fromkeys(x for t in ts for x in t.get(k) or []))
+        if v:
+            out[k] = v
+    for k in ("no_cherry", "no_zoom"):
+        if all(t.get(k) for t in ts):
+            out[k] = True
+    return out
+
+
 def tier_def(name, installed=None):
-    """The tier record for `name`: a TIERS entry, or a mods__ tier built from its name; None for no tier. With
-    `installed` (scan()), each mods__ token decodes to the one installed packageId it spells; one no installed mod
-    spells stays as written, so close_over reports it missing (a loud refusal, never a quieter list); one that two
-    installed packageIds spell raises ValueError."""
+    """The tier record for `name`: a TIERS entry, a joint__ tier of TIERS entries, or a mods__ tier built from its name;
+    None for no tier. With `installed` (scan()), each mods__ token decodes to the one installed packageId it spells; one
+    no installed mod spells stays as written, so close_over reports it missing (a loud refusal, never a quieter list);
+    one that two installed packageIds spell raises ValueError."""
     if name in TIERS:
         return TIERS[name]
+    if str(name or "").startswith(JOINT_TIER_PREFIX):
+        parts = joint_parts(name)
+        return _joint_def(parts) if parts else None
     toks = mods_tier_tokens(name)
     if toks is None:
         return None

@@ -8,7 +8,8 @@ design/specs/2026-11-24-full-list-walk-not-per-mod/boundary.md.
 The one place: design/concepts/<Mod>/version/small_list.json
   {"mod", "tier": a modset_builder tier (its contents are the list), "why",
    "also": {packageId: why}: a mod the C# reaches and no XML names}
-A mod's test may run on a smaller tier of its own; his walk, its walk save and every sitting run on this tier.
+A mod's test may run on a smaller tier of its own; his walk, its walk save and every sitting run on this tier, or, in a
+joint walk of several mods, on the union of their tiers (`joint__<tier>__<tier>`, checked by `check-joint`).
 
 The check. A patch that matches nothing logs nothing, so a list that lacks the patched mod passes every test and proves nothing.
 A mod NEEDS: the modDependencies of its About.xml, each PatchOperationFindMod <mods> name, each MayRequire / MayRequireAnyOf
@@ -21,6 +22,7 @@ packageId (one of an AnyOf is enough), each `also`. A needed mod that Baroque Bi
 
   small_list.py check [--mod M ...]   one line per fault; exit 0 clean, 1 a fault, 2 could not look
   small_list.py show M                the list, in order, with what needs each mod
+  small_list.py check-joint M M ...   the list of one walk of several mods (the union of their lists), the same check
 """
 import argparse
 import contextlib
@@ -245,6 +247,51 @@ def list_faults(root, mod):
     return check(root, mod, scan(), full_list(root), folded())[0]
 
 
+def joint_tier(root, mods):
+    """-> the joint__ tier of the walked mods' small lists, in the order named. Raises CouldNotLook for a mod with no list.
+    One walk may cover several mods (design/RimMandrake/standing_rulings.md §One walk may cover several mods)."""
+    import modset_builder as MB
+    tiers = []
+    for m in mods:
+        sp = load_spec(root, m)
+        if sp is None:
+            raise CouldNotLook("%s has no %s" % (m, os.path.relpath(spec_path(root, m), root)))
+        tiers.append(sp["tier"])
+    return MB.joint_tier_name(tiers)
+
+
+def joint_list(root, mods, installed):
+    """-> (the joint walk's list, faults): the union of the walked mods' small lists, each mod once."""
+    if len(dict.fromkeys(mods)) < 2:
+        return [], ["a joint walk names two or more mods, each once (got %s)" % ", ".join(mods)]
+    name = joint_tier(root, mods)
+    tl, bad = resolve(name, installed)
+    return (tl, []) if not bad else ([], ["tier %s is refused: %s" % (name, "; ".join(bad))])
+
+
+def check_joint(root, mods, installed, full, fold):
+    """-> one line per fault of the joint walk's list: it is the union of the mods' own lists (a rival zoom mod aside), and
+    it holds every mod that each walked mod needs (the judge of `check`). Each line names its mod."""
+    tl, faults = joint_list(root, mods, installed)
+    if faults:
+        return faults
+    union = set()
+    for m in mods:
+        own, bad = resolve(load_spec(root, m)["tier"], installed)
+        if bad:
+            faults.append("%s: its own tier is refused: %s" % (m, "; ".join(bad)))
+        union |= set(own)
+    lack, more = sorted(union - set(tl) - set(ZOOMS)), sorted(set(tl) - union - set(ZOOMS))
+    if lack or more:
+        faults.append("the joint list is not the union of the mods' lists: lacks %s; has also %s" % (
+            ", ".join(lack) or "none", ", ".join(more) or "none"))
+    named = with_our_names(installed, root)
+    for m in mods:
+        sp = load_spec(root, m)
+        faults += ["%s: %s" % (m, x) for x in judge(needs(mod_dir(root, m)), sp.get("also"), tl, named, full, fold)[0]]
+    return faults
+
+
 def mods_with_lists(root=REPO):
     return sorted(os.path.basename(os.path.dirname(os.path.dirname(p))) for p in glob.glob(spec_path(root, "*")))
 
@@ -256,7 +303,22 @@ def main(argv=None):
     c.add_argument("--mod", action="append", default=[])
     s = sub.add_parser("show")
     s.add_argument("mod")
+    j = sub.add_parser("check-joint", help="the list of one walk of several mods: the union of their small lists")
+    j.add_argument("mods", nargs="+")
     a = ap.parse_args(argv)
+    if a.cmd == "check-joint":
+        try:
+            installed = scan()
+            faults = check_joint(REPO, a.mods, installed, full_list(), folded())
+            tl = joint_list(REPO, a.mods, installed)[0] if not faults else []
+        except CouldNotLook as e:
+            print("COULD NOT LOOK: %s" % e)
+            return 2
+        for x in faults:
+            print("FAIL  joint %s: %s" % ("+".join(a.mods), x))
+        if not faults:
+            print("ok    joint %s: tier %s, %d mods" % ("+".join(a.mods), joint_tier(REPO, a.mods), len(tl)))
+        return 1 if faults else 0
     mods = [a.mod] if a.cmd == "show" else (a.mod or mods_with_lists())
     if not mods:
         print("COULD NOT LOOK: no mod has a small_list.json")

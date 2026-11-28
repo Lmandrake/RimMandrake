@@ -341,7 +341,7 @@ The fastest methods:
 |---|---|---|
 | The scripted verdict on each locked in-game bar | Either game: Dispatch takes whichever is free | HIS, by card 2026-11-14 (18a) |
 | Exploring beyond the bars; screenshots looking for strange things | ArchBig or ArchSmall | PROPOSAL: an agent must look, and the looking tools run there |
-| The labelled savegame and his live walk (Stage 8) | ArchBig or ArchSmall, on the mod's small list: the game whose Saves folder holds the savegame | HIS, 2026-11-24 ("go") |
+| The labelled savegame and his live walk (Stage 8) | ArchBig or ArchSmall, on the mod's small list (a joint walk of several mods: the union of their small lists): the game whose Saves folder holds the savegame | HIS, 2026-11-24 ("go"); HIS, 2026-11-28 (one walk may cover several mods) |
 | Re-running a passed version's bars when something it depends on changes | Either game, through the queue (§6, "After a version passes") | HIS, by card 2026-11-14 (18b): built only after one version has passed |
 
 **A verdict counts only on the version and list he walks.** This rule follows from 18a. A pass from a game that ran a different build proves nothing about the build that he walks.
@@ -402,7 +402,7 @@ The fastest methods:
 | Purpose | "Human live-walk of prepared sittings, savegames, maps, etc." | HIS |
 | Who | Mandrake. | HIS |
 | Model tier | None. An agent may sit with him to stage and record. | PROPOSAL |
-| Inputs | The Stage 7 brief; a dense, labelled savegame. For a mod that adds or changes creatures, the savegame holds one pen for each creature kind of the mod, with six animals in each (`src/RimMandrake/Utils/modcheck/walk_pens.py`), and the brief names where the pens are. | CARRIED (rule 5); HIS, 2026-11-24 (the pens) |
+| Inputs | The Stage 7 brief; a dense, labelled savegame. One savegame may hold the stations of several mods that stand at Stage 8 at the same time (a joint walk, `design/RimMandrake/standing_rulings.md` §One walk may cover several mods); each mod keeps its own stations, verdict and build check. For a mod that adds or changes creatures, the savegame holds one pen for each creature kind of the mod, with six animals in each (`src/RimMandrake/Utils/modcheck/walk_pens.py`), and the brief names where the pens are. | CARRIED (rule 5); HIS, 2026-11-24 (the pens) |
 | Outputs | His words, verbatim, in the ledger. Each thing he says becomes one line item with a class: mod fault, test-map fault, test-tool fault, art, new bar, or question. Each pass he gives is pinned. | CARRIED (rules 2a and 2e) |
 | Exit ("ready" means) | He passes the version. The pass record is written: date, git commit, bars, evidence, cost, cycles. | CARRIED (Design Versions draft §3.7); the pass is his alone |
 | Road back | A Problem (a defect, or something a player would reject as strange or disappointing) stays in this version. The Problem goes to the lowest stage that can show it. Polish goes to the mod's Polish list; the Conductor decides each move and tells him after (card 2026-11-23). A Divergent idea goes to the next version. His objection closes only on his own later look, as a labelled cell in the next save he opens anyway. | CARRIED (his cards of 2026-11-13 and 2026-11-12) |

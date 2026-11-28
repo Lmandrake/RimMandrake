@@ -39,6 +39,9 @@ Measured on ArchSmall, 2026-11-26 PST, no model in any run: the save loaded on a
 copied from ArchBig, loaded and re-saved; the map rebuilt (`--rebuild`) from a stopped game, READY in 534 s (deploy plan
 148, launch 39, rebuild 288, captures 21).
 
+A walk of several mods (`walk_stage.py joint <Mod> <Mod>...`, owner 2026-11-28) runs these same steps on the union of
+the mods' small lists and each mod's stations; its own promises are on `design/specs/2026-11-28-joint-walk/boundary.md`.
+
 ## ACCEPTS
 
 - **a-mod-with-two-files.** `<Mod>` with `design/concepts/<Mod>/version/small_list.json` (a modset_builder tier) and

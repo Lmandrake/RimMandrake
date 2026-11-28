@@ -4,6 +4,9 @@ r"""walk_stage.py - stage a mod's walk on a named game in ONE command, with no m
     python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game ArchSmall [--rebuild] [--spec PATH] [--out DIR]
     python3 src/RimMandrake/Utils/walk_stage.py accept <Mod> --game ArchSmall     the item's live acceptance, recorded
     python3 src/RimMandrake/Utils/walk_stage.py verify <Mod>                       read that record (the item's check)
+    python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game ArchSmall [--rebuild] [--save NAME]
+                                       one walk of several mods: the union of their small lists, each mod's stations
+    python3 src/RimMandrake/Utils/walk_stage.py joint-offer                         the mods at his_walk, when two or more
 
 Owner, 2026-11-24, after a model helper took 42 minutes to stage the Gimme Some Slack walk: "Boy it feels like writing a
 testing environment should just be a Python call -> BRIDGE -> done in under a minute. What are all the delays as it
@@ -234,6 +237,72 @@ def first_log_exception(text):
     return None
 
 
+# --- the joint walk: one walk of several mods (owner 2026-11-28; design/specs/2026-11-28-joint-walk/boundary.md) --------
+def joint_spec(specs):
+    """[(mod, small_list.json), ...] -> one spec: the joint__ tier of their tiers, and their `requires` and `also`."""
+    import modset_builder as MB
+    also = {}
+    for _m, sp in specs:
+        also.update(sp.get("also") or {})
+    return {"tier": MB.joint_tier_name([sp["tier"] for _m, sp in specs]), "mods": [m for m, _sp in specs], "also": also,
+            "requires": list(dict.fromkeys(r for _m, sp in specs for r in sp.get("requires") or []))}
+
+
+def grid_key(cfgs):
+    """[(mod, walk_stage.json), ...] -> one row per station, {mod, n, name, rect}: the mods in the order named, the
+    stations of one mod together, and n the station's number in its mod's own walk_stage.json (1 first)."""
+    return [{"mod": m, "n": i + 1, "name": s["name"], "rect": list(s["rect"])}
+            for m, c in cfgs for i, s in enumerate(c["stations"])]
+
+
+def grid_key_md(rows, save):
+    """-> the grid key of a walk save as a page he reads: which station of which mod is where on the map."""
+    L = ["# Grid key of %s" % save, "", "| mod | station | name | cells (x, z, w, h) |", "|---|---|---|---|"]
+    L += ["| %s | %d | %s | %s |" % (r["mod"], r["n"], r["name"], ", ".join(map(str, r["rect"]))) for r in rows]
+    return "\n".join(L) + "\n"
+
+
+def _overlap(a, b):
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+
+def joint_config(cfgs, save=None):
+    """[(mod, walk_stage.json), ...] -> the joint walk's config: {save, stations (each with its mod and n), rebuild,
+    mods}. Raises Stop for fewer than two mods, a mod named twice, stations of two mods that share a cell, or a later
+    mod's rebuild step that makes a fresh map (it would erase the stations of the mods before it)."""
+    mods = [m for m, _c in cfgs]
+    if len(mods) < 2:
+        raise Stop("config", "a joint walk names two or more mods (got %s)" % (", ".join(mods) or "none"))
+    dup = sorted({m for m in mods if mods.count(m) > 1})
+    if dup:
+        raise Stop("config", "a joint walk names each mod once: %s is named twice" % ", ".join(dup))
+    rows = grid_key(cfgs)
+    for i, r in enumerate(rows):
+        for o in rows[i + 1:]:
+            if o["mod"] != r["mod"] and _overlap(r["rect"], o["rect"]):
+                raise Stop("config", "stations overlap on the map: %s %s %s and %s %s %s; move one mod's stations" % (
+                    r["mod"], r["name"], r["rect"], o["mod"], o["name"], o["rect"]))
+    rebuild = None
+    if all(c.get("rebuild") for _m, c in cfgs):
+        steps = []
+        for k, (m, c) in enumerate(cfgs):
+            for s in c["rebuild"]["steps"]:
+                if k and any("fresh-map" in str(x) for x in s.get("args") or []):
+                    raise Stop("config", "%s's rebuild step %s makes a fresh map, which would erase the stations of %s; "
+                                         "name %s first, or stage it without a fresh map" % (
+                                             m, s.get("run"), ", ".join(mods[:k]), m))
+                steps.append(dict(s))
+        rebuild = {"steps": steps, "save_as": "JOINT_%s_REBUILT" % "_".join(mods)}
+    return {"save": save or "JOINT_%s_WALK" % "_".join(mods), "mods": mods, "rebuild": rebuild,
+            "stations": [{"mod": r["mod"], "n": r["n"], "name": r["name"], "rect": r["rect"]} for r in rows]}
+
+
+def joint_offer(stages):
+    """{mod: stage} -> the mods at his_walk when two or more stand there, else []. Nothing waits on it."""
+    at = sorted(m for m, s in stages.items() if s == "his_walk")
+    return at if len(at) >= 2 else []
+
+
 def summary(rows):
     return "\n".join("step %-9s %6.1fs  %s" % (r["step"], r["s"], r["what"]) for r in rows)
 
@@ -244,7 +313,8 @@ def _now():
 
 
 class Run:
-    def __init__(self, mod, game, out, spec_path=None, rebuild=False, config=None):
+    def __init__(self, mod, game, out, spec_path=None, rebuild=False, config=None, mods=None):
+        self.mods = list(mods or [])            # a joint walk: the mods; self.mod is then "A+B"
         self.mod, self.game, self.out = mod, game, out
         self.spec_path, self.rebuild, self.config_path = spec_path, rebuild, config
         self.rows = []
@@ -269,7 +339,14 @@ class Run:
         import small_list as SL
         import modset_builder as MB
         try:
-            spec = json.load(open(self.spec_path, encoding="utf-8")) if self.spec_path else SL.load_spec(REPO, self.mod)
+            if self.mods:
+                specs = [(m, SL.load_spec(REPO, m)) for m in self.mods]
+                none = [m for m, sp in specs if not sp]
+                if none:
+                    raise Stop("list", "%s has no small_list.json with a tier" % ", ".join(none))
+                spec = joint_spec(specs)
+            else:
+                spec = json.load(open(self.spec_path, encoding="utf-8")) if self.spec_path else SL.load_spec(REPO, self.mod)
         except (OSError, ValueError, SL.CouldNotLook) as e:
             raise Stop("list", "the small list cannot be read: %s" % e, EX_BLIND)
         if not spec or not str(spec.get("tier") or "").strip():
@@ -289,7 +366,10 @@ class Run:
 
     # deploy -------------------------------------------------------------------------------------------------------
     def deploy(self):
-        base = [sys.executable, os.path.join(HERE, "deploy_custom_mods.py"), "--mod", self.mod, "--instance", self.game]
+        base = [sys.executable, os.path.join(HERE, "deploy_custom_mods.py")]
+        for m in self.mods or [self.mod]:
+            base += ["--mod", m]
+        base += ["--instance", self.game]
         rc, text = self.sh("deploy", base)
         if rc == 0 and "Everything in sync" in text:
             self.deployed_changed = False
@@ -479,11 +559,18 @@ def stage_main(a):
         env.pop(HELD_ENV, None)
         sys.stdout.flush()
         os.execve(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:], env)
-    out = a.out or os.path.join(_showings(), "walk_stage_%s_%s" % (a.mod, _now()))
-    R = Run(a.mod, game, out, a.spec, a.rebuild, a.config)
+    mods = getattr(a, "mods", None) or []
+    out = a.out or os.path.join(_showings(), "walk_stage_%s_%s" % (re.sub(r"\W+", "_", a.mod), _now()))
+    R = Run(a.mod, game, out, a.spec, a.rebuild, a.config, mods=mods)
     R.letter = letter
     try:
-        cfg = load_config(a.mod, a.config)
+        if mods:
+            cfgs = [(m, load_config(m)) for m in mods]
+            cfg = joint_config(cfgs, getattr(a, "save", None))
+            R.grid = grid_key(cfgs)
+        else:
+            cfg = load_config(a.mod, a.config)
+            R.grid = grid_key([(a.mod, cfg)])
         if os.environ.get(HELD_ENV) != "1":
             R.the_list()
             os.environ[LIST_ENV] = json.dumps({"want": R.want, "spec": R.spec, "rows": R.rows})
@@ -510,8 +597,11 @@ def stage_main(a):
         return e.code
     total = sum(x["s"] for x in R.rows)
     _write_record(out, R, ok=True, result=r)
-    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | %.0f s" % (
-        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), total), flush=True)
+    gk = os.path.join(out, "grid_key.md")
+    with open(gk, "w", encoding="utf-8") as f:
+        f.write(grid_key_md(R.grid, r.get("save")))
+    print("READY %s on %s: save %s | list %d mods (%s) | captures %s | grid key %s | %.0f s" % (
+        a.mod, game, r.get("save"), len(R.want), R.spec["tier"], _win(out), _win(gk), total), flush=True)
     return EX_OK
 
 
@@ -522,7 +612,8 @@ def _showings():
 
 def _write_record(out, R, ok, result=None, why=None):
     os.makedirs(out, exist_ok=True)
-    rec = {"mod": R.mod, "game": R.game, "ok": ok, "why": why, "rows": R.rows, "list": getattr(R, "want", None),
+    rec = {"mod": R.mod, "mods": R.mods or [R.mod], "grid_key": getattr(R, "grid", None), "game": R.game, "ok": ok,
+           "why": why, "rows": R.rows, "list": getattr(R, "want", None),
            "tier": (getattr(R, "spec", None) or {}).get("tier"), "result": result,
            "at": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
     with open(os.path.join(out, "walk_stage.json"), "w", encoding="utf-8") as f:
@@ -631,12 +722,15 @@ def _stage(job, call, res, step):
                      fileName="walkstage_%s_%d" % (re.sub(r"\W+", "_", s["name"]), time.time_ns() // 1000000),
                      suppressMessage=True)
             src = r.get("path") or r.get("filePath")
-            dst = os.path.join(job["out"], re.sub(r"[^\w.-]+", "_", s["name"]) + (os.path.splitext(src)[1] if src else ".png"))
+            folder = os.path.join(job["out"], s["mod"]) if s.get("mod") else job["out"]     # a joint walk: per mod
+            os.makedirs(folder, exist_ok=True)
+            key = "%s/%s" % (s["mod"], s["name"]) if s.get("mod") else s["name"]
+            dst = os.path.join(folder, re.sub(r"[^\w.-]+", "_", s["name"]) + (os.path.splitext(src)[1] if src else ".png"))
             if src and os.path.exists(src):
                 shutil.copyfile(src, dst)
-                shots[s["name"]] = dst
+                shots[key] = dst
             else:
-                missing.append("%s (%s)" % (s["name"], r.get("message") or r.get("error") or "no file: %s" % src))
+                missing.append("%s (%s)" % (key, r.get("message") or r.get("error") or "no file: %s" % src))
         res["captures"] = shots
         if missing:
             fail("capture", "%d station(s) gave no picture: %s" % (len(missing), ", ".join(missing[:6])), blind=True)
@@ -847,6 +941,26 @@ def _read_phase(job, call, res):
                tick=b, hostiles=len([p for p in ps if p.get("hostile") and not p.get("dead")]) if isinstance(ps, list) else None)
 
 
+def joint_offer_main(root=REPO):
+    """Print the joint walk the pipeline offers now: the mods at his_walk when two or more stand there. Exit 0."""
+    import glob
+    stages = {}
+    for p in sorted(glob.glob(os.path.join(root, "design", "concepts", "*", "version", "stage_record.json"))):
+        try:
+            stages[os.path.basename(os.path.dirname(os.path.dirname(p)))] = json.load(open(p, encoding="utf-8")).get("stage")
+        except (OSError, ValueError) as e:
+            print("COULD NOT LOOK: %s: %s" % (p, e))
+            return 2
+    at = joint_offer(stages)
+    if at:
+        print("JOINT WALK OFFERED: %s stand at his_walk: walk_stage.py joint %s --game <free game>" % (
+            ", ".join(at), " ".join(at)))
+    else:
+        print("no joint walk: %d mod(s) at his_walk (a joint walk needs two)" % len(
+            [m for m, s in stages.items() if s == "his_walk"]))
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["--bridge-phase"]:
@@ -864,6 +978,19 @@ def main(argv=None):
             return 0
         bridge_phase(argv[1])
         return 0
+    if argv[:1] == ["joint-offer"]:
+        return joint_offer_main()
+    if argv[:1] == ["joint"]:
+        ap = argparse.ArgumentParser(prog="walk_stage.py joint", description="stage one walk of several mods: the union "
+                                     "of their small lists, each mod's stations (design/specs/2026-11-28-joint-walk/boundary.md)")
+        ap.add_argument("mods", nargs="+")
+        ap.add_argument("--game", required=True, help="ArchBig or ArchSmall (any letter case)")
+        ap.add_argument("--rebuild", action="store_true", help="rebuild the joint map even when the save is on the list")
+        ap.add_argument("--save", default=None, help="the joint save's name (default JOINT_<Mod>_<Mod>_WALK)")
+        ap.add_argument("--out", default=None, help="the capture folder")
+        a = ap.parse_args(argv[1:])
+        a.mod, a.spec, a.config = "+".join(a.mods), None, None
+        return stage_main(a)
     if argv[:1] in (["accept"], ["verify"]):
         ap = argparse.ArgumentParser(prog="walk_stage.py " + argv[0])
         ap.add_argument("mod")

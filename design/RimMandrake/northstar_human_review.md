@@ -195,7 +195,8 @@ Nothing reaches him unread (`standing_rulings.md` §Nothing reaches the owner un
 - **Back up the Saves folder first.** `save_keeper` (`reviewmap.py`) saves the game, refuses to overwrite a save of the
   same name, proves that exactly one save is new, and writes the label sidecar.
 - **The save is on the game where he looks**: ArchBig or ArchSmall, on the mod's small list
-  (`design/concepts/<Mod>/version/small_list.json`, which holds the advanced-zoom mod).
+  (`design/concepts/<Mod>/version/small_list.json`, which holds the advanced-zoom mod). A joint walk of several mods
+  loads the union of their small lists (`walk_stage.py joint`; `standing_rulings.md` §One walk may cover several mods).
 - **Name**: `RM_<tag>_review_<YYYYMMDD>`, with the mod's short tag.
 - **Filing**: the builder writes the key sheet in `Transient/<tag>_human_review/`, then files `KEYSHEET.md` (and
   `COVERAGE.md` where the builder makes one) into the mod's `src/RimMandrake/<Mod>/review/`, held from deploy. The

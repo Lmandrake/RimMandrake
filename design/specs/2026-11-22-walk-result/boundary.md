@@ -15,6 +15,10 @@ FlowWorks walkthrough." It did not pass. The pipeline had no record for a walk t
 - The move to `his_walk` read only the walk brief. So the mod reached his walk again while his findings of 2026-11-20
   were open (walk brief arrival 2, "What I noticed first", point 5).
 
+In a joint walk of several mods (owner 2026-11-28), `maturation.py joint-walk` calls `walk_result` once per mod that did
+not pass, with `joint` = the save and the mods of the sitting; its promises are on
+`design/specs/2026-11-28-joint-walk/boundary.md`.
+
 ## ACCEPTS
 
 - **a-record-at-his-walk.** The stage record stands at `his_walk`. `pre_human_arrivals` is N, the walk brief arrival

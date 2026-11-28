@@ -5465,11 +5465,12 @@ def walk_result_md(mod, ver, n, data, titles, words):
 
 
 def walk_result(root, mod, to, by, why, owner=None, conductor=None, item=None, fix=(), pick=(), scene=(),
-                next_version=(), groups=(), passes=(), walked=None):
+                next_version=(), groups=(), passes=(), walked=None, joint=None):
     """Record a Stage 8 walk that did NOT pass and take the road back in one locked write: writes
     version/walk_brief/walk_<N>_result.json and .md once (N = pre_human_arrivals) and moves the record his_walk -> to.
     -> {ok, why, path, move result}. Refuses, writing nothing, off his_walk, on an id with no ledger event, on a
-    result already written, or with neither his event nor a Conductor decision."""
+    result already written, or with neither his event nor a Conductor decision. joint: {save, mods} of a joint walk
+    (joint_walk), written into the result and the move's `confirmed`."""
     rec = load(root, mod)
     if rec is None or rec.get("stage") != "his_walk":
         return {"ok": False, "why": "%s stands at %s, not his_walk: only a Stage 8 walk has a walk result" % (
@@ -5506,20 +5507,81 @@ def walk_result(root, mod, to, by, why, owner=None, conductor=None, item=None, f
     t = now_ts()
     data = dict(lists, schema=1, mod=mod, version=rec.get("version"), arrival=n, verdict="not_passed", at=iso(t),
                 by=by, why=why, to=to, item=item, walked=walked, passes=list(passes or ()),
-                groups=[list(g) for g in groups or ()], conductor_decision=conductor,
+                groups=[list(g) for g in groups or ()], conductor_decision=conductor, joint_walk=joint,
                 owner_said={"tsn": str(owner).split(":", 1)[-1], "words": str(ev.get("ownerSaid") or ev.get("byCard"))}
                 if ev else None)
     md = walk_result_md(mod, rec.get("version"), n, data, {i: known[i].get("title") for i in known},
                         _owner_words_by_item(root, ids))
     res = advance(root, mod, to, by=by, why="walk %d not passed: %s" % (n, why), conductor=conductor, owner=owner,
                   first_files={p: json.dumps(data, indent=1, sort_keys=True) + "\n", walk_result_rel(n, "md"): md},
-                  confirmed_extra={"walk_result": rel(mod, p)}, expect_stage="his_walk")
+                  confirmed_extra=dict({"walk_result": rel(mod, p)}, **({"joint_walk": joint} if joint else {})),
+                  expect_stage="his_walk")
     res["path"] = rel(mod, p)
     if not res.get("ok"):
         res.setdefault("why", "; ".join("%s: %s" % (r.get("clause"), r.get("observed"))
                                         for r in (res.get("verdict") or {}).get("refusals") or []) or
                        res.get("moved_meanwhile") or "the move was refused")
     return res
+
+
+# --- the joint walk: one walk of several mods (owner 2026-11-28, "You may use more than one mod at a time to do a human
+# walk."; design/specs/2026-11-28-joint-walk/boundary.md). Each mod keeps its own verdict and its own build check.
+JOINT_VERDICTS = ("passed", "not_passed", "pending")
+
+
+def joint_build_why(root, mod, save, identity=None, walk_build=None):
+    """-> None when the mod's build in the joint savegame is the build its own walk identity names (the walk build match,
+    read for this mod alone), else why not."""
+    identity = identity or walk_identity
+    walk_build = walk_build or BM.walk_build
+    rec = load(root, mod)
+    if rec is None:
+        return "%s has no stage record" % mod
+    wid = identity(root, mod, rec)
+    if wid.get("why"):
+        return "%s's walk build is not known: %s" % (mod, "; ".join(wid["why"]))
+    got = walk_build(root, mod, save)
+    if got.get("why"):
+        return "%s's build in the joint savegame %s cannot be read: %s" % (mod, save, "; ".join(got["why"]))
+    if got.get("mod_hash") != wid.get("mod_hash"):
+        return "%s's build in the joint savegame (%s) is not the build that passed its tests (%s)" % (
+            mod, got.get("mod_hash"), wid.get("mod_hash"))
+    return None
+
+
+def joint_walk(root, save, verdicts, by, why, walked=None, advance_fn=None, build_why=None):
+    """Record one walk of several mods: verdicts {mod: {verdict: passed|not_passed|pending, owner, conductor, ...}}.
+    Each mod's verdict is applied by itself (a pass: its build check, then advance to passed; a fail: walk_result); a
+    refusal or an error on one mod never stops, moves or fails another. -> {mod: result}."""
+    advance_fn = advance_fn or advance
+    build_why = build_why or joint_build_why
+    mods = list(verdicts)
+    joint = {"save": save, "mods": mods}
+    out = {}
+    if len(mods) < 2:
+        return {m: {"ok": False, "why": "a joint walk names two or more mods"} for m in mods}
+    for mod in mods:
+        v = dict(verdicts[mod] or {})
+        kind = v.get("verdict")
+        try:
+            if kind not in JOINT_VERDICTS:
+                out[mod] = {"ok": False, "why": "verdict %r is none of %s" % (kind, ", ".join(JOINT_VERDICTS))}
+            elif kind == "pending":
+                out[mod] = {"ok": True, "pending": True, "why": "no verdict yet: the mod stays at his_walk"}
+            elif kind == "passed":
+                bw = build_why(root, mod, save)
+                out[mod] = {"ok": False, "why": bw} if bw else advance_fn(
+                    root, mod, "passed", by, "%s (joint walk of %s)" % (why, ", ".join(mods)), owner=v.get("owner"),
+                    conductor=v.get("conductor"), confirmed_extra={"joint_walk": joint})
+            else:
+                out[mod] = walk_result(root, mod, v.get("to") or "in_game", by, why, owner=v.get("owner"),
+                                       conductor=v.get("conductor"), item=v.get("item"), fix=v.get("fix") or (),
+                                       pick=v.get("pick") or (), scene=v.get("scene") or (),
+                                       next_version=v.get("next_version") or (), groups=v.get("groups") or (),
+                                       passes=v.get("passes") or (), walked=walked or v.get("walked"), joint=joint)
+        except Exception as e:      # noqa: BLE001  one mod's error is that mod's refusal, never the other's
+            out[mod] = {"ok": False, "why": "%s: %s" % (type(e).__name__, e)}
+    return out
 
 
 def evidence_writers(root, mod, rec):
@@ -6704,6 +6766,10 @@ def build_parser():
     w.add_argument("--group", action="append", default=[], help="A+B[+C]: one fixer run for these fix/scene items")
     w.add_argument("--pass", dest="passes", action="append", default=[], help="a pass he stated (repeatable)")
     w.add_argument("--walked", help="when and where he walked")
+    jw = sub.add_parser("joint-walk", help="record one walk of several mods: each mod's verdict by itself "
+                                           "(design/specs/2026-11-28-joint-walk/boundary.md)")
+    jw.add_argument("file", help="{save, walked, by, why, mods: {<Mod>: {verdict: passed|not_passed|pending, owner, "
+                                 "conductor, to, item, fix, pick, scene, next_version, groups, passes}}}")
     lr = sub.add_parser("live-row", help="record one live run of an in-game check that a builder or fixer made outside a "
                         "visit (version/in_game/early_rows.jsonl): Stage 6 reads it as a row of its next visit")
     lr.add_argument("mod")
@@ -6943,6 +7009,19 @@ def main(argv=None):
             return 0
         print("REFUSED: %s" % res.get("why"))
         return 1
+    if o.cmd == "joint-walk":
+        try:
+            with open(o.file, encoding="utf-8") as fh:
+                jd = json.load(fh)
+        except (OSError, ValueError) as e:
+            print("COULD NOT LOOK: %s: %s" % (o.file, e))
+            return 2
+        res = joint_walk(root, jd.get("save"), jd.get("mods") or {}, jd.get("by") or "BENCH", jd.get("why") or "joint walk",
+                         walked=jd.get("walked"))
+        for m, r in res.items():
+            print("%s %s: %s" % ("RECORDED" if r.get("ok") else "REFUSED", m, "pending, stays at his_walk"
+                                 if r.get("pending") else r.get("path") or r.get("why") or "moved"))
+        return 0 if res and all(r.get("ok") for r in res.values()) else 1
     if o.cmd == "live-row":
         try:
             txt = o.row

@@ -1444,7 +1444,7 @@
      "planted (code_review_calibration.py): the 19 claims that are a rare failure the page lists as not handled, or polish, by the same rule; must not be admitted as Problems"
     ]
    },
-   "hash": "7efd8085380bc3f9",
+   "hash": "5fb08f74f39d86fa",
    "last_run": {
     "at": "2026-11-26T03:24:26Z",
     "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 33 of 35 exact labels (a reading)",
@@ -1606,10 +1606,10 @@
      "id": "c4.15"
     }
    ],
-   "reset_at": "2026-11-26T03:08:39Z",
-   "status": "CALIBRATED",
+   "reset_at": "2026-11-28T18:20:43Z",
+   "status": "UNTESTED",
    "timeout_s": 540,
-   "was": "UNTESTED"
+   "was": "CALIBRATED"
   },
   "coverage_judge": {
    "brief": [
@@ -2117,7 +2117,7 @@
    ],
    "hash": "31beefad27fdce77",
    "last_run": {
-    "at": "2026-11-28T11:29:49Z",
+    "at": "2026-11-28T18:20:43Z",
     "cases": "822 planted case(s) ran and came out as planted",
     "exit": 0,
     "out": "evidence corpus: 55 false closes, 55 rejected; 767 valid closes, 767 accepted - OK",
@@ -2481,9 +2481,9 @@
     "src/RimMandrake/rimflow/selftest_maturation.py",
     "--submit"
    ],
-   "hash": "9a4886403a685387",
+   "hash": "670716aa003f6836",
    "last_run": {
-    "at": "2026-11-28T11:29:49Z",
+    "at": "2026-11-28T18:20:43Z",
     "cases": "3 planted case(s) ran and came out as planted",
     "exit": 0,
     "out": "ALL PASS",
@@ -2519,7 +2519,7 @@
      "id": "locked_version_passes"
     }
    ],
-   "reset_at": "2026-11-28T11:29:49Z",
+   "reset_at": "2026-11-28T18:20:43Z",
    "status": "CALIBRATED",
    "was": "CALIBRATED"
   },

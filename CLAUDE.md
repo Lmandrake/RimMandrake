@@ -255,6 +255,21 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The owner walks a mod on the game whose Saves folder holds the walk savegame: ArchBig or ArchSmall.
 - Full text: `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists.
 
+## One walk may cover several mods
+
+- A joint walk is one sitting: one game, one savegame and one mod list for two or more mods.
+- The joint mod list is the union of the small lists of the walked mods, with each mod once. It keeps the rules of one
+  small list. It is not the full mod list. Check: `small_list.py check-joint <Mod> <Mod>...`.
+- Each mod keeps its own stations, its own verdict and its own build check. The grid key names the mod of each station.
+  No station number of a mod changes because another mod joined.
+- A fail of one mod does not fail, stop or send back another mod of the same walk.
+- A joint walk is allowed, never required. No mod waits for another mod. The pipeline offers a joint walk only when two
+  or more mods stand at `his_walk` at the same time.
+- A station that a fast add made for a mod is a station of that mod.
+- Build one: `python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game <free game>`. Record the
+  verdicts: `maturation.py joint-walk <file>`.
+- Full text: `design/RimMandrake/standing_rulings.md` §One walk may cover several mods.
+
 ## A mechanic works by its physical conditions
 
 - By default, a mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof,

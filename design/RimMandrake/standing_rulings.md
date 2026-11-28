@@ -2060,7 +2060,8 @@ The Conductor weighed it. He answered, 2026-11-24 (ledger, 8:40 AM PST): *"go"*.
 
 - **The rule.** Full-list testing is retired until the integration phase. The integration phase starts when he says so, at about
   version 0.3.0 of every mod. World painting and world testing take place on the full list, later.
-- **What runs on the small list.** Mod development, every test, every walk savegame and his walks. No test, stage exit, deploy or
+- **What runs on the small list.** Mod development, every test, every walk savegame and his walks. A joint walk runs on
+  the union of the small lists of the walked mods (§One walk may cover several mods). No test, stage exit, deploy or
   savegame step asks for the full list. `./publish` refuses a test table that does (`src/RimMandrake/rimflow/scene_size.py`).
 - **Each mod's small list has one place:** `design/concepts/<Mod>/version/small_list.json`. The file names a `modset_builder` tier. The list
   holds every mod that the mod patches or requires, all five expansions, the advanced-zoom mod and Character Editor
@@ -2079,6 +2080,41 @@ The Conductor weighed it. He answered, 2026-11-24 (ledger, 8:40 AM PST): *"go"*.
   five expansions. A visit that was live when he ruled keeps its list.
 - **What this replaces.** Three rules: ArchBig only for a check that needs the full list; his walk as the check of a small-list verdict on the full
   list; the full-list smoke scene of §The cheapest test that decides the bar.
+
+## One walk may cover several mods — owner, 2026-11-28
+
+Item `RIMMANDRAKE_ENACT_WALK_MAY_HOLD_SEVERAL_MODS_AT_ONCE`. Page of the code:
+`design/specs/2026-11-28-joint-walk/boundary.md`.
+
+His words, 2026-11-28, 9:05 AM PST (ledger, the item's file event):
+
+> "You may use more than one mod at a time to do a human walk."
+
+He ordered the work started at once (about 9:20 AM PST). The design below is the Conductor's.
+
+- **A joint walk is one sitting.** A joint walk has one game, one savegame and one mod list, and it covers two or more
+  mods. A walk of one mod is the same as before.
+- **The joint mod list is the union of the small lists of the walked mods.** It holds each mod once. It keeps the rules
+  of one small list: all five expansions, an advanced-zoom mod and Character Editor. It is not the full mod list. The
+  tier is `joint__<tier of mod 1>__<tier of mod 2>...` (`src/RimMandrake/Utils/modset_builder.py`), and
+  `small_list.py check-joint <Mod> <Mod>...` checks it against the needs of each walked mod.
+- **Each mod keeps its own stations.** The joint savegame holds the walk stations of each mod, and the stations of one
+  mod stay together. The grid key of a joint savegame names the mod of each station. No station number of a mod
+  changes because another mod joined: the number is the station's place in that mod's own `walk_stage.json`.
+- **Each mod keeps its own verdict.** His pass or fail is recorded per mod (`maturation.py joint-walk`). A fail of one
+  mod does not fail, stop or send back another mod of the same walk.
+- **Each mod keeps its own build check.** The walk build match reads each mod by itself: the mod's build in the joint
+  savegame must be the build that passed that mod's tests.
+- **A joint walk is allowed, never required.** A mod that is ready alone walks alone. No mod waits for another mod so
+  that a joint walk can form. The pipeline offers a joint walk only when two or more mods stand at `his_walk` at the
+  same time (`walk_stage.py joint-offer`).
+- **A fast add rides on the walk of its mod.** A station that a fast add made for a mod is a station of that mod.
+- **How to build one.** `python3 src/RimMandrake/Utils/walk_stage.py joint <Mod> <Mod>... --game <free game>`. Each
+  mod's `walk_stage.json` gives its stations and rebuild steps. The joint rebuild runs the mods' steps in the order
+  named. It is refused when two mods' stations overlap on the map, or when a later mod's step makes a fresh map (that
+  would erase the stations of the mods before it).
+- **What this does not change.** The walk is one of his five acts, per mod. Each mod still reaches `his_walk` through its
+  own stages, and its own Stage 6 exit reads its own walk savegame on its own small list.
 
 ## What Python cannot reach goes into the bridge's C#; tests stay in Python — owner, 2026-11-23
 

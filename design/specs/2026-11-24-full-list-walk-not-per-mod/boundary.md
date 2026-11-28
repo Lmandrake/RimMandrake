@@ -8,6 +8,10 @@ Code: `src/RimMandrake/Utils/small_list.py`, `src/RimMandrake/rimflow/build_matc
 The rule: `design/RimMandrake/standing_rulings.md` §Mod development runs on small lists (owner, 2026-11-24, "go").
 The failure: 65 hours of ArchBig in a week, 31% of it on the full list, and four mods in a line (`proposal.md`).
 
+A joint walk of several mods (owner 2026-11-28) runs on the union of their small lists, a `joint__` tier, checked by
+`small_list.py check-joint`; its promises are on `design/specs/2026-11-28-joint-walk/boundary.md`. Each mod's own Stage 6
+exit still reads its own walk savegame against its own small list.
+
 ## ACCEPTS
 
 - **a-small-list-file.** `design/concepts/<Mod>/version/small_list.json`: `mod`, `tier` (a `modset_builder` tier), `why`, `also`.
