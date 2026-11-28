@@ -27,4 +27,6 @@ clean (or flags it) and closes each ticket whose `fresh_reader.py holds` check h
 
 ## Next
 
-- Publish the selftest_extensions.py fix, flag the file, and close 28C2B903F1, 75A4C57AAE and BDECE401B4.
+- Nothing. All 5 tickets are closed: 0C32EB4ECE and 8CEF3064FC at 8011124dfc, 75A4C57AAE at 894a3e4066, BDECE401B4 at
+  2ca2190624, 28C2B903F1 at 773ebdec09 (selftest_extensions.py FLAGGED). The bundle end files the fresh reader of the
+  two fixes (test_table.json T_PRISON row, selftest_extensions.py). No live pass: both fixes are offline test wiring.
