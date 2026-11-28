@@ -125,8 +125,10 @@ def main():
         probs.append("extension component ids collide with core rows: %s" % sorted(clash))
 
     # sanity probes: the join must be able to fail
-    if floor.uncovered_shows(list(ns["must_show"]) + ["zz_planted_bar"], comps) != ["zz_planted_bar"]:
-        probs.append("sanity: a planted unclaimed bar did not come back uncovered")
+    # read against the real uncovered list `unc`: a bar already uncovered must not make this probe say the join is blind
+    planted = floor.uncovered_shows(list(ns["must_show"]) + ["zz_planted_bar"], comps)
+    if "zz_planted_bar" not in planted or set(planted) - set(unc) != {"zz_planted_bar"}:
+        probs.append("sanity: a planted unclaimed bar did not come back uncovered (%s)" % sorted(set(planted) - set(unc)))
     stripped = [dict(c, toggle=None) if c["toggle"] == "viscosityEnabled" else c for c in comps]
     if "viscosityEnabled" not in floor.uncovered(V.toggles, stripped):
         probs.append("sanity: stripping viscosityEnabled claims did not uncover it")
