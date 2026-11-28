@@ -80,6 +80,22 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(!s.Contains("int got = stock?.Take(want)") && !s.Contains("int got = stock.Take(want)"),
                     "can-fail: no debit before placement");
             });
+            Case("PlacerStock_selfcheck_takes_back_merged_ore", () =>
+            {
+                // PLACER_SELFCHECK_FIX_LEAVES_MERGED_ORE: a washed stack that merged into an item already lying there was left
+                string s = Src("Quarry", "RM_PlacerWorks.cs");
+                string body = Between(s, "private static string SelfCheck(", "\"site=\" + site.x");
+                Assert(At(body, "countWas[t] = t.stackCount;") < At(body, "box.Wash()"), "existing item counts are read before the first wash");
+                Assert(body.Contains("t.SplitOff(extra).Destroy();"), "can-fail: what an existing item gained is taken back");
+                Assert(At(body, "t.SplitOff(extra).Destroy();") < At(body, "box.Destroy();"), "before the box goes");
+            });
+            Case("PlacerStock_sluice_inspect_says_switched_off", () =>
+            {
+                string s = Src("Quarry", "RM_PlacerWorks.cs");
+                string body = Between(s, "public override string GetInspectString()", "return s.NullOrEmpty()");
+                Assert(At(body, "!RM_QuarrySettings.SluiceActive ? \"switched off in Mod Settings\"") < At(body, "\"washing\""),
+                    "can-fail: a switched-off sluice box never says it is washing");
+            });
             Case("RiverCurrent_cheap_test_first_and_no_stack_on_stack", () =>
             {
                 string s = Src("Rivers", "RM_MapComponent_RiverCurrent.cs");

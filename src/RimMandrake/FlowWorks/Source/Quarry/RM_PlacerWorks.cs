@@ -504,7 +504,8 @@ namespace RimMandrake.FlowWorks.Quarry
 		{
 			string s = base.GetInspectString();
 			IntVec3 w = WaterCell;
-			string lane = !w.IsValid ? "no water" : (RM_PlacerWater.LaneAt(Map, w) == RM_RiverMath.LaneMargin ? "washing" : "water too calm to wash");
+			string lane = !RM_QuarrySettings.SluiceActive ? "switched off in Mod Settings"
+				: !w.IsValid ? "no water" : (RM_PlacerWater.LaneAt(Map, w) == RM_RiverMath.LaneMargin ? "washing" : "water too calm to wash");
 			RM_MapComponent_PlacerStock stock = RM_MapComponent_PlacerStock.Of(Map);
 			string line = "Sluice box: " + lane + (stock != null ? ", river stock " + stock.Stock.ToString("F0") + "/" + stock.Cap.ToString("F0") : "");
 			if (!LastResult.NullOrEmpty())
@@ -1052,6 +1053,16 @@ namespace RimMandrake.FlowWorks.Quarry
 			List<string> results = new List<string>();
 			List<Thing> made = new List<Thing>();
 			HashSet<Thing> already = new HashSet<Thing>(map.listerThings.AllThings);
+			// PLACER_SELFCHECK_FIX_LEAVES_MERGED_ORE: a washed or panned stack can merge into an item already lying there, so
+			// the cleanup also takes back what each existing item gained
+			Dictionary<Thing, int> countWas = new Dictionary<Thing, int>();
+			foreach (Thing t in already)
+			{
+				if (t.def.category == ThingCategory.Item)
+				{
+					countWas[t] = t.stackCount;
+				}
+			}
 			for (int i = 0; i < 5; i++)
 			{
 				string res = box.Wash();
@@ -1069,9 +1080,16 @@ namespace RimMandrake.FlowWorks.Quarry
 			}
 			float after = stock.Stock;
 			bool was = RM_QuarrySettings.sluiceBoxEnabled;
-			RM_QuarrySettings.sluiceBoxEnabled = false;
-			string off = box.Wash();
-			RM_QuarrySettings.sluiceBoxEnabled = was;
+			string off;
+			try
+			{
+				RM_QuarrySettings.sluiceBoxEnabled = false;
+				off = box.Wash();
+			}
+			finally
+			{
+				RM_QuarrySettings.sluiceBoxEnabled = was;
+			}
 			string pan = "pan=nocolonist";
 			foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
 			{
@@ -1089,11 +1107,22 @@ namespace RimMandrake.FlowWorks.Quarry
 			{
 				t.Destroy();
 			}
+			int mergedBack = 0;
+			foreach (KeyValuePair<Thing, int> kv in countWas)
+			{
+				Thing t = kv.Key;
+				if (!t.Destroyed && t.stackCount > kv.Value)
+				{
+					int extra = t.stackCount - kv.Value;
+					t.SplitOff(extra).Destroy();
+					mergedBack += extra;
+				}
+			}
 			box.Destroy();
 			return "site=" + site.x + "," + site.z + " rot=" + rot.AsInt + " poolCount=" + pool.Count + " lane=" + RM_PlacerWater.LaneAt(map, site)
 				+ " before=" + before.ToString("F1") + " after=" + after.ToString("F1") + " got=" + got
 				+ " drawMatches=" + (System.Math.Abs(before - after - got) < 0.01f) + " inPool=" + inPool
-				+ " off=" + off + " pan=" + pan + " washes=" + string.Join(";", results);
+				+ " off=" + off + " pan=" + pan + " mergedBack=" + mergedBack + " washes=" + string.Join(";", results);
 		}
 	}
 }
