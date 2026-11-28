@@ -67,44 +67,58 @@ def point(reading):
         C.reading_path = real
 
 
-# a-red-verdict-ends-the-unit-0
-code, rd, path = clock((1, FAIL_OUT))
-check("a-red-verdict-ends-the-unit-0: a measured matrix FAIL exits 0 and the reading says FAIL",
-      code == 0 and rd is not None and rd["matrix_verdict"] == "FAIL", (code, rd and rd["matrix_verdict"]))
-code2, rd2, _ = clock((0, PASS_OUT), (1, LAWS_BAD), ["--prove"])
-check("a-red-verdict-ends-the-unit-0: a law proof that printed its line exits 0, its rc kept in the reading",
-      code2 == 0 and rd2 is not None and rd2["prove_rc"] == 1, (code2, rd2 and rd2.get("prove_rc")))
+def t_a_red_verdict_ends_the_unit_0():
+    code, rd, _ = clock((1, FAIL_OUT))
+    check("a-red-verdict-ends-the-unit-0: a measured matrix FAIL exits 0 and the reading says FAIL",
+          code == 0 and rd is not None and rd["matrix_verdict"] == "FAIL", (code, rd and rd["matrix_verdict"]))
+    code2, rd2, _ = clock((0, PASS_OUT), (1, LAWS_BAD), ["--prove"])
+    check("a-red-verdict-ends-the-unit-0: a law proof that printed its line exits 0, its rc kept in the reading",
+          code2 == 0 and rd2 is not None and rd2["prove_rc"] == 1, (code2, rd2 and rd2.get("prove_rc")))
 
-# no-answer-still-fails-the-unit
-code3, rd3, _ = clock((0, "build log only\n"))
-check("no-answer-still-fails-the-unit: a matrix with no VERDICT line exits non-zero", code3 != 0, code3)
-code4, rd4, _ = clock((124, "timed out after 21600s\n"))
-check("no-answer-still-fails-the-unit: a timed-out matrix exits non-zero", code4 != 0, code4)
-code5, rd5, _ = clock((0, PASS_OUT), (2, "Traceback\n"), ["--prove"])
-check("no-answer-still-fails-the-unit: a law proof with no line exits non-zero", code5 != 0, code5)
 
-# the-red-reaches-its-own-alarm
-p = point(path)
-check("the-red-reaches-its-own-alarm: a FAIL reading reads testing.vv_matrix_red = 1, its reason in said",
-      isinstance(p, dict) and p.get("m") == "MEASURED" and p.get("v") == 1
-      and "AUTHORED suite" in str((p.get("x") or {}).get("said")), p)
-_, _, okpath = clock((0, PASS_OUT))
-p2 = point(okpath)
-check("the-red-reaches-its-own-alarm: a PASS reading reads 0", isinstance(p2, dict) and p2.get("v") == 0, p2)
-_, _, badlaw = clock((0, PASS_OUT), (1, LAWS_BAD), ["--prove"])
-p3 = point(badlaw)
-check("the-red-reaches-its-own-alarm: a law proof short of its families reads 1", isinstance(p3, dict) and p3.get("v") == 1, p3)
-_, _, unm = clock((0, "build log only\n"))
-p4 = point(unm)
-check("the-red-reaches-its-own-alarm: an UNMEASURED reading holds the alarm (UNMEASURED, never 0)",
-      isinstance(p4, dict) and p4.get("m") == "UNMEASURED", p4)
-p5 = point(os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_none_"), "last.json"))
-check("the-red-reaches-its-own-alarm: no reading at all is UNMEASURED", isinstance(p5, dict) and p5.get("m") == "UNMEASURED", p5)
-with open(os.path.join(HERE, "ops_watch_rules.json"), encoding="utf-8") as f:
-    rules = json.load(f)
-rows = [r for r in rules.get("targets") or [] if isinstance(r, dict) and r.get("key") == "testing.vv_matrix_red"]
-check("the-red-reaches-its-own-alarm: an alarm rule files testing.vv_matrix_red under its own item, not OPS_TIMER_REPAIR",
-      len(rows) == 1 and rows[0].get("alarm") is True and rows[0].get("name") not in (None, "OPS_TIMER_REPAIR"), rows)
+def t_no_answer_still_fails_the_unit():
+    code3, rd3, _ = clock((0, "build log only\n"))
+    check("no-answer-still-fails-the-unit: a matrix with no VERDICT line exits non-zero", code3 != 0, code3)
+    code4, rd4, _ = clock((124, "timed out after 21600s\n"))
+    check("no-answer-still-fails-the-unit: a timed-out matrix exits non-zero", code4 != 0, code4)
+    code5, rd5, _ = clock((0, PASS_OUT), (2, "Traceback\n"), ["--prove"])
+    check("no-answer-still-fails-the-unit: a law proof with no line exits non-zero", code5 != 0, code5)
 
-print("vv red is no failed unit: %d failed" % len(FAILS) if FAILS else "vv red is no failed unit: all passed")
-sys.exit(1 if FAILS else 0)
+
+def t_the_red_reaches_its_own_alarm():
+    _, _, path = clock((1, FAIL_OUT))
+    p = point(path)
+    check("the-red-reaches-its-own-alarm: a FAIL reading reads testing.vv_matrix_red = 1, its reason in said",
+          isinstance(p, dict) and p.get("m") == "MEASURED" and p.get("v") == 1
+          and "AUTHORED suite" in str((p.get("x") or {}).get("said")), p)
+    _, _, okpath = clock((0, PASS_OUT))
+    p2 = point(okpath)
+    check("the-red-reaches-its-own-alarm: a PASS reading reads 0", isinstance(p2, dict) and p2.get("v") == 0, p2)
+    _, _, badlaw = clock((0, PASS_OUT), (1, LAWS_BAD), ["--prove"])
+    p3 = point(badlaw)
+    check("the-red-reaches-its-own-alarm: a law proof short of its families reads 1", isinstance(p3, dict) and p3.get("v") == 1, p3)
+    _, _, unm = clock((0, "build log only\n"))
+    p4 = point(unm)
+    check("the-red-reaches-its-own-alarm: an UNMEASURED reading holds the alarm (UNMEASURED, never 0)",
+          isinstance(p4, dict) and p4.get("m") == "UNMEASURED", p4)
+    p5 = point(os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_none_"), "last.json"))
+    check("the-red-reaches-its-own-alarm: no reading at all is UNMEASURED", isinstance(p5, dict) and p5.get("m") == "UNMEASURED", p5)
+    with open(os.path.join(HERE, "ops_watch_rules.json"), encoding="utf-8") as f:
+        rules = json.load(f)
+    rows = [r for r in rules.get("targets") or [] if isinstance(r, dict) and r.get("key") == "testing.vv_matrix_red"]
+    check("the-red-reaches-its-own-alarm: an alarm rule files testing.vv_matrix_red under its own item, not OPS_TIMER_REPAIR",
+          len(rows) == 1 and rows[0].get("alarm") is True and rows[0].get("name") not in (None, "OPS_TIMER_REPAIR"), rows)
+
+
+def main():
+    for t in (t_a_red_verdict_ends_the_unit_0, t_no_answer_still_fails_the_unit, t_the_red_reaches_its_own_alarm):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001  one test's error is its FAIL, the others still run
+            check(t.__name__, False, "%s: %s" % (type(e).__name__, e))
+    print("vv red is no failed unit: %d failed" % len(FAILS) if FAILS else "vv red is no failed unit: all passed")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

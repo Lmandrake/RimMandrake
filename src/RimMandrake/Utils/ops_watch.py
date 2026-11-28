@@ -1390,6 +1390,7 @@ def c_testing(now, rules, ctx):
                                                                               if p["m"] != "MEASURED"))
     out.update(nightly_news(now, ctx))
     out.update(nightly_catchup_reading())
+    out.update(vv_matrix_reading())
     return out
 
 
@@ -1433,6 +1434,29 @@ def nightly_catchup_reading():
         return {"testing.nightly_gave_up": U("%s: %s" % (type(e).__name__, str(e)))}
     return {"testing.nightly_gave_up": M(1 if st in ("gave_up", "start_failed") else 0, "nights the sweep stopped being retried",
                                          night=r.get("night"), said=r.get("why", ""))}
+
+
+def vv_matrix_reading():
+    """The vv matrix clock's last answer (vv_matrix_clock.py, rm-vv-matrix.timer): 1 when its matrix read FAIL or its law
+    proof printed a line with a non-zero exit, so a red verdict reaches its own alarm (VV_MATRIX_RED), never
+    timers.failed_units (OPS_TIMER_REPAIR_PRXC_XKGA). No reading, a torn one or an UNMEASURED verdict holds the alarm.
+    Its age is the deadman's (the clock's --live promise)."""
+    import vv_matrix_clock
+    k = "testing.vv_matrix_red"
+    try:
+        r = json.loads(Path(vv_matrix_clock.reading_path()).read_text(encoding="utf-8"))
+        verdict = str(r["matrix_verdict"])
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return {k: U("%s: %s" % (type(e).__name__, str(e)))}
+    if verdict not in ("PASS", "FAIL"):
+        return {k: U("the matrix gave no answer: %s" % verdict)}
+    line = str(r.get("prove_line") or "")
+    if line.startswith("UNMEASURED"):
+        return {k: U("the law proof gave no answer: %s" % line)}
+    prove_red = r.get("prove_rc") not in (None, 0) and not line.startswith("not run")
+    why = list(r.get("matrix_why") or []) + ([line] if prove_red else [])
+    return {k: M(1 if verdict == "FAIL" or prove_red else 0, "vv matrix runs red", when=r.get("when"),
+                 said="; ".join(str(x) for x in why), results=r.get("results"))}
 
 
 def nightly_news(now, ctx):

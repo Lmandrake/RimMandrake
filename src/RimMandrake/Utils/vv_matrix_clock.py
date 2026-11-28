@@ -7,8 +7,13 @@ Runs vv_shipped_matrix.py at full n (offline: a staged C# build and Windows dotn
 timer passes it on Sundays) vv_laws.py prove as well, so a green matrix is known to be able to go red. Writes ONE
 reading, <agent storage>/rimmandrake/vv_matrix/last.json, AFTER the runs end and never before (a reading written first
 could pass for an answer): {when, matrix_rc, matrix_verdict, matrix_why, prove_rc, prove_line, results}. matrix_verdict is the
-matrix's own VERDICT line; a run that printed none reads UNMEASURED with its exit code. Exit: the matrix's exit code,
-or the prove's when the matrix passed; 3 when a run exited 0 but printed no answer. Unit: src/RimMandrake/Utils/systemd/rm-vv-matrix.{service,timer}.
+matrix's own VERDICT line; a run that printed none reads UNMEASURED with its exit code. Exit 0 whenever each run gave
+its answer, a red one included: a red verdict is a test red, and it reaches its own alarm through the reading
+(ops_watch testing.vv_matrix_red, item OPS_VV_MATRIX_REPAIR). A failed unit means the clock could not answer: the
+matrix's exit code when it printed no VERDICT (124 on a time-out), the prove's when it printed no line, 3 when that run
+exited 0 (OPS_TIMER_REPAIR_PRXC_XKGA: on 2026-11-28 a FAIL verdict exited 1, and TIMER_FAILED sent a timer fixer to a
+code red). Page: design/specs/2026-11-28-vv-red-is-no-failed-unit/boundary.md.
+Unit: src/RimMandrake/Utils/systemd/rm-vv-matrix.{service,timer}.
 """
 import argparse
 import json
@@ -119,14 +124,15 @@ def main(argv=None):
            "matrix_verdict": verdict or "UNMEASURED (no VERDICT line; exit %d)" % mrc,
            "matrix_why": why(mout),
            "results": last(r"^results: (.+)$", mout), "matrix_tail": mout.splitlines()[-15:], "prove_rc": None, "prove_line": "not run (no --prove)"}
-    # an answer that is missing is not a pass: a zero exit with no VERDICT (or no proof line) is an exit of its own (3)
-    rc = mrc if verdict else (mrc or 3)
+    # an answer that is missing fails the unit: a zero exit with no VERDICT (or no proof line) is an exit of its own (3).
+    # An answer that is red does not: it is in the reading, and ops_watch's testing.vv_matrix_red alarms on it
+    rc = 0 if verdict else (mrc or 3)
     if a.prove:
         prc, pout = run(pcmd, 3 * 3600)
         line = last(r"^laws proven: .+$", pout)
         rec["prove_rc"], rec["prove_line"] = prc, line or "UNMEASURED (no line; exit %d)" % prc
-        if rc == 0:
-            rc = prc if line else (prc or 3)
+        if rc == 0 and not line:
+            rc = prc or 3
     rec["wall_s"] = round(time.time() - t0, 1)
     p = reading_path()
     os.makedirs(os.path.dirname(p), exist_ok=True)
