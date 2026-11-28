@@ -2027,7 +2027,7 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-   "observes": "pit-held capture: capture from the rim waits for a held pawn, pit room needs an enclosed pit, prisoners in the current (12 C# cases)",
+   "observes": "pit-held capture: capture from the rim waits for a held pawn, pit room needs an enclosed pit, prisoners in the current, a prisoner at the centre of a drained pit is fed from the rim (24 C# cases)",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/SelfTest/Program.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/RelativeRulesChecks.cs",
