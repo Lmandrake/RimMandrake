@@ -145,6 +145,53 @@ namespace RimMandrake.FlowWorks
 			return settingOn && rainFillsPits && ours && inPit && stays && !roofed && raining && rising;
 		}
 
+		/// <summary>The rain alert's "of ours": a player pawn (colonist or animal), a prisoner or a slave of the colony.</summary>
+		public static bool RainOurs(bool playerFaction, bool prisonerOfColony, bool slaveOfColony)
+		{
+			return playerFaction || prisonerOfColony || slaveOfColony;
+		}
+
+		/// <summary>The rain alert's "will not leave by itself": downed, a prisoner, or held by the pit (with the cliff mask on,
+		/// no way out of its pocket; else the pit's hold).</summary>
+		public static bool RainStays(bool downed, bool prisoner, bool cliffMaskOn, bool noWayOut, bool held)
+		{
+			return downed || prisoner || (cliffMaskOn ? noWayOut : held);
+		}
+
+		/// <summary>The rain alert's "under open sky" is the pit's, not the pawn's square: rain on any open square of the pit
+		/// flows to the pawn (still water has one surface). True when a square of the pit joined to (x, z) by side steps over
+		/// pit squares is unroofed. Walks only the pit, and stops at the first open square.</summary>
+		public static bool PitOpenToSky(int x, int z, int width, int height, System.Func<int, int, bool> inPit,
+			System.Func<int, int, bool> roofed)
+		{
+			if (x < 0 || z < 0 || x >= width || z >= height || !inPit(x, z))
+			{
+				return false;
+			}
+			var seen = new System.Collections.Generic.HashSet<int> { z * width + x };
+			var todo = new System.Collections.Generic.Queue<int>();
+			todo.Enqueue(z * width + x);
+			while (todo.Count > 0)
+			{
+				int i = todo.Dequeue();
+				int cx = i % width, cz = i / width;
+				if (!roofed(cx, cz))
+				{
+					return true;
+				}
+				for (int k = 0; k < 4; k++)
+				{
+					int nx = cx + (k == 0 ? 1 : k == 1 ? -1 : 0), nz = cz + (k == 2 ? 1 : k == 3 ? -1 : 0);
+					if (nx < 0 || nz < 0 || nx >= width || nz >= height || !seen.Add(nz * width + nx) || !inPit(nx, nz))
+					{
+						continue;
+					}
+					todo.Enqueue(nz * width + nx);
+				}
+			}
+			return false;
+		}
+
 		/// <summary>Is a rise seen <paramref name="ticksSinceRise"/> ago still news? Rain lands whole notches, at most one a
 		/// pulse and at the default about one every hundred pulses (the remainder carries, RM_MapComponent_Excavation
 		/// .RainLevelsNow), so a rise counts for two notch intervals at today's rain plus one look of the alert.

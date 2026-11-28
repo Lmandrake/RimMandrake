@@ -8,8 +8,9 @@ namespace RimMandrake.FlowWorks
 	/// <summary>
 	/// RIMMANDRAKE_WARN_WHEN_RAIN_IS_FILLING_AN_OCCUPIED_PIT_KEEP_THE_FLOOD (his card 2026-11-23: "Keep it, add a warning"):
 	/// rain still fills an open pit (physics stays); this red alert names each pawn of ours (colonist, prisoner, slave or
-	/// animal) down a pit it will not leave by itself, under open sky, while it rains and the liquid at its square is
-	/// rising. The decision is RM_PitRoomMath.RainFillAlert / RainRising (selftested); this is its Verse half. The rise is
+	/// animal) down a pit it will not leave by itself, under open sky (any open square of its pit), while it rains and the
+	/// liquid at its square is rising. The decision is RM_PitRoomMath.RainFillAlert / RainRising / RainOurs / RainStays /
+	/// PitOpenToSky (selftested); this is its Verse half. The rise is
 	/// measured (the liquid at the pawn's square grew since the last look), so a pit a drain or pump keeps level raises nothing.
 	/// </summary>
 	public class Alert_PitFillingWithRain : Alert_Critical
@@ -30,7 +31,7 @@ namespace RimMandrake.FlowWorks
 
 		private static bool Ours(Pawn p)
 		{
-			return p.Faction == Faction.OfPlayer || p.IsPrisonerOfColony || p.IsSlaveOfColony;
+			return RM_PitRoomMath.RainOurs(p.Faction == Faction.OfPlayer, p.IsPrisonerOfColony, p.IsSlaveOfColony);
 		}
 
 		private List<Thing> Culprits()
@@ -72,10 +73,15 @@ namespace RimMandrake.FlowWorks
 						lastDl[p] = dl;
 						int rose;
 						int age = riseTick.TryGetValue(p, out rose) ? now - rose : int.MaxValue;
-						bool stays = p.Downed || p.IsPrisonerOfColony
-							|| (RM_CliffMask.On ? RM_SuperdeepTrap.HasNoWayOut(p) : RM_SuperdeepTrap.IsHeld(p));
+						bool stays = RM_PitRoomMath.RainStays(p.Downed, p.IsPrisonerOfColony, RM_CliffMask.On,
+							RM_CliffMask.On && RM_SuperdeepTrap.HasNoWayOut(p), !RM_CliffMask.On && RM_SuperdeepTrap.IsHeld(p));
+						bool rising = RM_PitRoomMath.RainRising(age, perNotch, RecheckTicks);
+						// the pit's sky, not the pawn's square: walked only when the rest already says alert
+						bool openSky = stays && raining && rising && RM_PitRoomMath.PitOpenToSky(p.Position.x, p.Position.z,
+							map.Size.x, map.Size.z, (x, z) => { var c = new IntVec3(x, 0, z); return eng.IsExcavated(c) && eng.DepthAt(c) > 0; },
+							(x, z) => map.roofGrid.Roofed(new IntVec3(x, 0, z)));
 						if (RM_PitRoomMath.RainFillAlert(true, RimMandrakeFlowWorksSettings.rainFillsExcavationsEnabled, true, true,
-							stays, map.roofGrid.Roofed(p.Position), raining, RM_PitRoomMath.RainRising(age, perNotch, RecheckTicks)))
+							stays, !openSky, raining, rising))
 						{
 							culprits.Add(p);
 						}

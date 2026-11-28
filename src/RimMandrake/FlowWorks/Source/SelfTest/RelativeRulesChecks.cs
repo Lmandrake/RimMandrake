@@ -523,10 +523,36 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(!RM_PitRoomMath.RainRising(50251, 25000, 250) && !RM_PitRoomMath.RainRising(int.MaxValue, 25000, 250), "older, or never: not rising");
                 Assert(!RM_PitRoomMath.RainRising(-1, 25000, 250), "a rise in the future (a load): not rising");
                 Assert(!RM_PitRoomMath.RainRising(int.MaxValue, int.MaxValue / 4, 250), "never rose, no rain: no overflow into a yes");
+                // "ours" and "stays" (fresh read of f171e38db5): a downed colonist by a ladder, a prisoner, a slave held by the pit
+                // and a pet held by the pit are each named; a free colonist by a ladder and a raider are not
+                Assert(RM_PitRoomMath.RainOurs(true, false, false) && RM_PitRoomMath.RainOurs(false, true, false)
+                    && RM_PitRoomMath.RainOurs(false, false, true) && !RM_PitRoomMath.RainOurs(false, false, false),
+                    "ours: a player pawn (colonist or animal), a prisoner, a slave; not a raider");
+                Assert(RM_PitRoomMath.RainStays(true, false, true, false, false), "a downed pawn by a lowered ladder stays");
+                Assert(RM_PitRoomMath.RainStays(false, true, true, false, false), "a prisoner stays");
+                Assert(RM_PitRoomMath.RainStays(false, false, true, true, false) && RM_PitRoomMath.RainStays(false, false, false, false, true),
+                    "a pawn (slave, pet) with no way out of its pocket stays; without the cliff mask, one the pit holds");
+                Assert(!RM_PitRoomMath.RainStays(false, false, true, false, true) && !RM_PitRoomMath.RainStays(false, false, false, true, false),
+                    "a free pawn with a way out walks out: each mode reads only its own test");
+                // "under open sky" is the pit's (fresh read of f171e38db5): a 3x3 pit with one roofed square over its centre,
+                // a pawn at the centre: rain on the 8 open squares levels into the centre, so the pit is open to the sky
+                System.Func<int, int, bool> pit3 = (x, z) => x >= 1 && x <= 3 && z >= 1 && z <= 3;
+                Assert(RM_PitRoomMath.PitOpenToSky(2, 2, 6, 6, pit3, (x, z) => x == 2 && z == 2), "one roofed square over the pawn in an open pit: open");
+                Assert(!RM_PitRoomMath.PitOpenToSky(2, 2, 6, 6, pit3, (x, z) => pit3(x, z)), "every pit square roofed, open ground round it: roofed");
+                Assert(RM_PitRoomMath.PitOpenToSky(2, 2, 6, 6, pit3, (x, z) => false), "no roof: open");
+                System.Func<int, int, bool> two = (x, z) => z == 1 && (x == 1 || x == 3);
+                Assert(!RM_PitRoomMath.PitOpenToSky(1, 1, 6, 6, two, (x, z) => x == 1), "a roofed pit beside an open one it does not join: roofed");
+                Assert(!RM_PitRoomMath.PitOpenToSky(0, 0, 6, 6, pit3, (x, z) => false) && !RM_PitRoomMath.PitOpenToSky(9, 9, 6, 6, pit3, (x, z) => false),
+                    "a square off the pit, or off the map: not a pit open to the sky");
                 string a = RiverSwitchFlipChecks.Src(Path.Combine("Superdeep", "RM_PitRainAlert.cs"));
                 Assert(a.Contains("class Alert_PitFillingWithRain : Alert_Critical") && a.Contains("RM_PitRoomMath.RainFillAlert(")
                     && a.Contains("RM_PitRoomMath.RainRising(") && a.Contains("RM_PitRoomMath.RainTicksPerNotch(") && a.Contains("map.roofGrid.Roofed(") && a.Contains(".WaterDlAt("),
                     "the alert is the standard red one, asks the kernel, reads the roof and the measured liquid");
+                string flat = System.Text.RegularExpressions.Regex.Replace(a, @"\s+", " ");
+                Assert(flat.Contains("RM_PitRoomMath.RainOurs(p.Faction == Faction.OfPlayer, p.IsPrisonerOfColony, p.IsSlaveOfColony)")
+                    && flat.Contains("RM_PitRoomMath.RainStays(p.Downed, p.IsPrisonerOfColony, RM_CliffMask.On, RM_CliffMask.On && RM_SuperdeepTrap.HasNoWayOut(p), !RM_CliffMask.On && RM_SuperdeepTrap.IsHeld(p))")
+                    && flat.Contains("RM_PitRoomMath.PitOpenToSky(") && !flat.Contains("Roofed(p.Position)"),
+                    "the alert asks the kernel who is ours and who stays, and reads the roof of the whole pit, not the pawn's square");
                 string set = RiverSwitchFlipChecks.Src("RimMandrakeFlowWorksMod.cs");
                 Assert(set.Contains("public static bool pitRainFillAlertEnabled = true;")
                     && set.Contains("Scribe_Values.Look(ref pitRainFillAlertEnabled, \"pitRainFillAlertEnabled\", true);")
