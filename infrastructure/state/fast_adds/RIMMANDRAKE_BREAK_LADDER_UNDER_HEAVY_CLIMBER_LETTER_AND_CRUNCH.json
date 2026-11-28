@@ -5,7 +5,19 @@
  "idea": "a ladder breaks under a creature that is too heavy for it",
  "mod": "FlowWorks",
  "opened_at": "20261128T185646Z",
- "parts": {},
+ "parts": {
+  "bar_id": "inv_ladder_breaks_under_heavy",
+  "fix_sha": "b049a7c95ab318425b09d7222e715443f06b26a6",
+  "live_rows": [
+   "sc_ladder_weight"
+  ],
+  "offline_rows": [
+   "T_LADDER_WEIGHT"
+  ],
+  "station": "85",
+  "station_file": "src/RimMandrake/FlowWorks/northstar/walk_map.py",
+  "station_mark": "ladder vs armor"
+ },
  "per_ruling": null,
  "said": "To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include gaunt humanoids in heavy armor and gear as well as your elephant example. It's also hilarious so it's a good add. 'Omg my stupid mercenary tried to use the ladder and broke it!' Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting. Just design that appropriate weight parameter, create a pass fail test for it, and go ahead and file the ticket and work it now by modify game code to achieve this in a detached worker. Then insert it as a current FlowWorks item to be included on the human walk through. Fast add mode.",
  "test": "offline C# cases red on the present code (at the limit passes, 1 kg over breaks, gear and carried thing count, switch off never breaks); one kind A live scene (ordinary colonist climbs, cataphract colonist and elephant each break a ladder), PASS on the build and FAIL with the switch off",
