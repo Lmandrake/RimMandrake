@@ -1,0 +1,3 @@
+A run record of a SteveDesktop run can hold status 'dead' as a stored value: remote_live_status copies the host's own end into this machine's record. A reader that passes a record's stored status through as its own reading takes that word for a local death. Read 'dead' only from this machine's unit state on a launching or running record with no host. Measured 2026-11-28: the first build of the lane's dead-run chore started dead clocks on three such SteveDesktop records, and its next tick would have finished them.
+item: RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM
+home: skills/using-rimflow/references/traps.md
