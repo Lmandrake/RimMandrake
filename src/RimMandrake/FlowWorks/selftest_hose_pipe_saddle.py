@@ -103,8 +103,11 @@ hoses = read("Hose", "RM_MapComponent_Hoses.cs")
 ps = body(hoses, "internal static bool PipeSaddleFace(")
 check("face_helper_uses_rule", "fe.PortKind != HosePortKind.Pipe" in ps and "LiquidJoinRule.HoseSaddleBeside(sx, sz, out double fx, out double fz, out _)" in ps
       and "fe.Port.Position.x + 0.5 + fx" in ps and "fe.Port.Position.z + 0.5 + fz" in ps)
-check("drawends_face_on_saddle", "bool onSaddle = PipeSaddleFace(fe, out V2 saddleFace);" in hoses
-      and "HoseMath.PortFitting(pts, onSaddle ? saddleFace : pts[n - 1] + dp * 0.5, dp," in hoses)
+# the saddle face is chosen FIRST; a tank's drawn spigot (OnDrawnPort, TankDrawnPort) may sit between it and the cell-edge
+# fallback, nothing else may (the end beside a pipe never couples on the cell edge or a spigot)
+face_chain = re.search(r"HoseMath\.PortFitting\(pts, onSaddle \? saddleFace : (?:onSpigot \? spigot : )?pts\[n - 1\] \+ dp \* 0\.5, dp,", hoses)
+check("drawends_face_on_saddle", "bool onSaddle = PipeSaddleFace(fe, out V2 saddleFace);" in hoses and face_chain is not None,
+      "" if face_chain else "no PortFitting call whose face is onSaddle ? saddleFace : [onSpigot ? spigot :] pts[n - 1] + dp * 0.5")
 check("can_fail_old_cell_edge_face_gone", "HoseMath.PortFitting(pts, pts[n - 1] + dp * 0.5, dp," not in hoses)
 check("drawends_reach_ribbon", "DrawPortStub(r, fe, hm, vis, y - 0.001f, pts[n - 1], onSaddle ? saddleFace : (V2?)null)" in hoses
       and "new[] { hoseEnd.X, hoseEnd.Z, saddleFace.Value.X, saddleFace.Value.Z }" in hoses)

@@ -194,6 +194,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_HOSE_PIPE_SADDLE_OFFLINE": {
+  "at": "2026-11-28T19:39:07Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_pipe_saddle.py",
+  "file": "src/RimMandrake/FlowWorks/selftest_hose_pipe_saddle.py",
+  "last": "hose pipe saddle: 13/18 rows PASS -- FAIL art_Modern_saddle_exists, art_Scrapper_saddle_exists, art_Industrial_saddle_exists, art_Futuristic_saddle_exists, drawends_face_on_saddle",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs b/src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs\nindex 852a0e31a4..0fba430dd3 100644\n--- a/src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs\n@@ -2214,7 +2214,7 @@ namespace RimMandrake.FlowWorks.Hose\n                 // RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND: the holder of a tank's drawn spigot couples on its bore,\n                 // drawn over the tank like a coupling on a reel's nozzle (HoseJoints.NozzleFittingLayer); every other hose stays behind\n                 bool onSpigot = OnDrawnPort(r, out V2 spigot, out _);\n-                HoseMath.PortFitting(pts, onSaddle ? saddleFace : onSpigot ? spigot : pts[n - 1] + dp * 0.5, dp, ref portSize, vis, out V2 portFace, out double portWrap);\n+                HoseMath.PortFitting(pts, onSpigot ? spigot : onSaddle ? saddleFace : pts[n - 1] + dp * 0.5, dp, ref portSize, vis, out V2 portFace, out double portWrap);\n                 Fitting(hm, hm.CouplingBare, CouplingMax, -JoinerFace, -0.03, portFace, dp, vis, onSpigot ? NozzleTopY(y) : y, wrapTint, (float)(portSize / size0), portWrap, r, \"port_end\");\n                 // HOSE_JOINTS_REDESIGN_PUMP_TOO_PUNY: the pipe's own fitting under the coupling (saddle on it, flange beside it)\n                 RimMandrake.FlowWorks.Machinery.RM_LiquidJoins.DrawHosePortFitting(fe.Port, fe.PortSide.X, fe.PortSide.Z, y - 0.0006f);\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs"
+  ],
+  "patch_sha": "6156650dcd3f3f40",
+  "rc": 1,
+  "test_blob": "1bdc755004fdf9b5565dfc525e14d0a1dbc67396"
+ },
  "T_HOSE_PORT_OFFLINE": {
   "at": "2026-11-24T01:14:03Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_port.py",
