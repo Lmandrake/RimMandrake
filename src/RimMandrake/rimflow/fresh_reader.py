@@ -134,6 +134,9 @@ or tickets that led to it: judge each file against its page and its tests. Read 
 - A significant finding (measured, or a concrete case: this input, this wrong result): write a test and see it fail,
   fix, see it pass, then `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "..."`. There is no
   third read. A nit goes on the page's polish.md, never a ticket.
+- A test gap does not flag a file: when the code keeps the promise and only a test was missing (or could not go red),
+  write the test, see it FAIL on a planted fault and PASS on the real code, then `mark-clean` each file that you read.
+  Flag a file only when you changed it for a broken promise or for a page line or test that read wrong.
 Publish the changed review record shard under `infrastructure/state/code_review/` before closing the reader ticket.
 """.format(maker=maker or "unknown", sha=sha or "?", rows="\n".join(rows) or "   (the title names no file)")
 

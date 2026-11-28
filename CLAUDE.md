@@ -747,6 +747,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   finds nothing significant, the review is over.
 - If that reader also finds a significant thing, the reader fixes it (same test rule). Then the reader flags the file
   with `code_review_status.py flag <path> --why "…"`. Nobody reviews a FLAGGED file again. There is no third read.
+- A test gap does not flag a file. In a test gap the code keeps the promise, but no test would go red if the code broke
+  it. The reader writes the test (red on a planted fault, green on the real code) and marks the files clean.
 - Flagged files are examined about weekly (`code_review_status.py list --flagged`). The question for each file: must
   the definition of significant change, or is this code really unstable?
 - A minor nit, or a claim that is not significant, in a file that the run changed: the run fixes it before the fresh

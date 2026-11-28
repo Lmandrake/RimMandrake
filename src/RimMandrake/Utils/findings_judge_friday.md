@@ -13,6 +13,11 @@ so."; RIMMANDRAKE_WIRE_FRIDAY_JUDGE_TO_EXAMINE_FLAGGED_FILES_WEEKLY):
    say so in your report, examine nothing, and write `flagged=UNREAD`. No flagged file is `flagged=0`.
 2. For each flagged file answer one question: must the definition of significant change, or is this code really
    unstable? Read the flag's why and `git log` of the file since the flag.
+   A flag for a test gap only is answered already: the code kept its promise, and the reader only added or strengthened
+   a test (or the file is a test file that only gained another file's test). Do not file a rule candidate for it. End
+   it with `unflag <path> --why "test gap, not instability (standing_rulings.md §Code is clean when its promises are
+   tested)"`, then `mark-clean <path> --reviewer-seat BENCH --reviewer-agent "<the flag's reader>"` when the file's bytes
+   are still the flag's bytes. A flag where the reader changed the code for a broken promise is not a test gap.
 3. A definition answer: file one rule candidate item (title `Rule candidate: ...`) for all the flags that raise the same
    question, and quote those flags. An
    instability answer: leave the flag and write one line in your report. When the examination ends a flag:

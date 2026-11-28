@@ -55,6 +55,12 @@ works by this same brief.
 - If the reader finds a Problem, the reader fixes it (same test rule). Then the reader flags the file:
   `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. Nobody reviews
   a FLAGGED file again. There is no third read. Flagged files are examined about weekly, not by you.
+- A test gap does not flag a file. A test gap is a Problem for reason 2 below only: the code keeps the promise, and
+  no test would go red if the code broke it. The reader still writes the missing test, and sees it FAIL on a planted
+  fault and PASS on the real code. Then the reader marks each file that it read clean (`mark-clean <path>`), the test
+  file that gained the test included. The reader flags a file only when it changed that file for reason 1 (a broken
+  promise) or reason 3 (a wrong page line, or a test that read wrong on the real code). A test file that only gained
+  the test of another file's fix is not flagged. A flag marks code that may be unstable; a test gap shows correct code.
 
 If you are the reader of a FLAGGED file, stop: `mark-clean` refuses it, and the file waits for its examination.
 

@@ -570,6 +570,16 @@ The rule:
   - If the reader also finds a significant thing, the reader fixes it (same test rule). Then the reader flags the file:
     `code_review_status.py flag <path> --why "…"`.
   - Nobody reviews a FLAGGED file again. There is no third read.
+  - A test gap does not flag a file. In a test gap the code keeps the promise, and no test would go red if the code
+    broke it (reason 2 of `src/RimMandrake/rimflow/roles/code_review.md`). The reader still writes the test, red on a
+    planted fault and green on the real code, and then marks each file that it read clean. The reader flags a file
+    only when it changed that file for a broken promise, or for a page line or a test that read wrong on the real
+    code. A test file that only gained the test of another file's fix is not flagged.
+  - Why: the flag marks code that may be unstable, for the weekly question. A test gap shows correct code. The
+    examination of 2026-11-27 found 11 of 56 flags of this kind (item
+    `RIMMANDRAKE_RULE_UNTESTED_PROMISE_SIGNIFICANT_ELEVEN_FLAGS_ASK`). Their readers quoted "The code itself was
+    correct", "had no test" and "planted mutants green". Decided 2026-11-28 as a delegated evidence-for-ask call:
+    the owner's definition counts a broken promise or a failure, and a missing test is neither.
 - **New pipeline machinery gets a blind Opus review.** A run that adds pipeline machinery files its blind Opus
   review before it ends. After `./publish` prints PUBLISHED <sha>, run `python3 src/RimMandrake/rimflow/new_machinery_review.py file <sha>...`
   with your published commits in order. The ticket lane gives the review to a fresh run under

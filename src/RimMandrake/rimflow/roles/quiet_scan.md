@@ -53,6 +53,8 @@ false answer. Do not write a page.
      `./publish -m "quiet scan: <path> read clean" infrastructure/state/code_review/$AGENT_SEAT.jsonl`, then
      `python3 src/RimMandrake/rimflow/quiet_scan.py end <path> --outcome clean`.
      When the fresh reader read it last, add `--reviewer-seat $AGENT_SEAT --reviewer-agent <its name>` to `mark-clean`.
+   - The fresh reader replied `TEST ADDED` (a test gap, the code kept its promise): publish the test, then do the
+     `mark-clean` line above, with `--reviewer-seat`, and end `--outcome clean`.
    - The fresh reader also found and fixed a Problem, so the file is FLAGGED. Publish the fix and
      `infrastructure/state/code_review/flags/$AGENT_SEAT.jsonl`, then `quiet_scan.py end <path> --outcome flagged`.
    - Anything else: `quiet_scan.py end <path> --outcome noted --reason "<why>"`.
@@ -63,7 +65,9 @@ false answer. Do not write a page.
 > file, its page if it has one, and its tests. Do not read its git history or any earlier finding. When you find no
 > Problem, reply `NO PROBLEM` and stop. A file with no page has a Problem only where a concrete case (this input, this wrong
 > result) causes a failure in ordinary operation. When you find a Problem, write a test, see it FAIL, fix the code, see it PASS,
-> then run `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. Do not
+> then run `python3 src/RimMandrake/Utils/code_review_status.py flag <path> --why "<what was found and fixed>"`. A test gap
+> does not flag the file: when the code keeps the promise and only a test was missing, write the test, see it FAIL on a
+> planted fault and PASS on the real code, do not flag, and reply `TEST ADDED`. Do not
 > publish. Reply `PROBLEM FIXED`, the failure, and the paths that you changed. Use no game and no bridge.
 
 ## The level that is enough, and when to stop
