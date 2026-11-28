@@ -7,7 +7,7 @@
  "opened_at": "20261128T185646Z",
  "parts": {
   "bar_id": "inv_ladder_breaks_under_heavy",
-  "fix_sha": "b049a7c95ab318425b09d7222e715443f06b26a6",
+  "fix_sha": "b049a7c95a",
   "live_rows": [
    "sc_ladder_weight"
   ],
