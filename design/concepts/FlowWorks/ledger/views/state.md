@@ -1,16 +1,16 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":892335,"DISPATCH":98294,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":22055,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"STEWARD":2597} body_sha256=2a0a6e07a79262f4d225f147ed77b5e97a54fdbeb41e3c645069707d6c15f8f9 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod FlowWorks) reducer=1 shards={"BACKFILL":892335,"DISPATCH":98294,"HOLDER.run-1794816885":928,"HOLDER.run-1794848129":1121,"HOLDER.run-1794861652":2822,"HOLDER.run-1795152236":3418,"HOLDER.run-1795160350":1258,"HOLDER.run-1795161691":1067,"HOLDER.run-1795162652":2404,"HOLDER.run-1795164214":1355,"HOLDER.run-1795165115":1137,"HOLDER.run-1795223527":1482,"HOLDER.run-1795235568":2438,"HOLDER.run-1795244678":3570,"HOLDER.run-1795257509":5815,"HOLDER.run-1795260677":3322,"HOLDER.run-1795263747":1891,"HOLDER.run-1795268290":5226,"HOLDER.run-1795285878":924,"HOLDER.run-1795297113":4566,"HOLDER.run-1795304573":2662,"HOLDER.run-1795312089":1009,"HOLDER.run-1795312923":2298,"HOLDER.run-1795315124":1540,"HOLDER.run-1795321038":846,"HOLDER.run-1795325268":1929,"HOLDER.run-1795329869":754,"HOLDER.run-1795330730":1090,"HOLDER.run-1795335550":748,"HOLDER.run-1795338340":3967,"HOLDER.run-1795341097":2076,"HOLDER.run-1795346318":1646,"HOLDER.run-1795396410":1686,"HOLDER.run-1795412632":930,"HOLDER.run-1795427578":1657,"HOLDER.run-1795429371":2915,"HOLDER.run-1795441687":754,"HOLDER.run-1795461568":2159,"HOLDER.run-1795471235":562,"HOLDER.run-1795503470":1774,"HOLDER.run-1795670514":9857,"HOLDER.run-1795693138":26757,"HOLDER.run-1795761255":6260,"HOLDER.run-1795782541":1037,"HOLDER.run-1795783799":859,"HOLDER.run-1795818114":3744,"HOLDER.run-1795831307":25649,"JUDGE.judge-1794833810":53964,"JUDGE.judge-1794849236":35843,"JUDGE.judge-1795134433":11686,"JUDGE.judge-1795794888":4312,"STEWARD":2597} body_sha256=f69666c0955326cf47c28b86416ad8602dbc989e9730c9735ffcd99f6bbea1b5 -->
 # FlowWorks — mod ledger packet
-version 0.1.0 · stage in_game · 1927 events in 52 shards · reducer 1
-holder lease run-1795831307, token 66, last active 2026-11-28T12:02:31Z
+version 0.1.0 · stage in_game · 1934 events in 52 shards · reducer 1
+holder lease run-1795831307, token 66, last active 2026-11-28T13:12:21Z
 holder session c9cbf7ed-3b78-4561-8075-4ee057f3f873, context 413072 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1795831307, 2026-11-28T12:02:31Z)
-- done: rain-filling pit alert built and closed at f171e38db5 (offline red then green, live ArchSmall old FAIL, fix 5/5 PASS); tall/cargo tanks wait on his kept-art act
-- next: Seal a shut sluice at its panel edge, not its square (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE, design in the bundle state file)
-- ruled out: a pulse-sized rise window: at the default rain lands one notch per 100 pulses, so the window scales with the rain rate
+## Last checkpoint (HOLDER.run-1795831307, 2026-11-28T13:12:21Z)
+- done: RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS closed at 813f47f2a3: swept walker re-paths (24e7960ed4), flood refill proven by a real flood edge, sluice/pan/weir capture live PASS on ArchBig, weir look and sluice spin passed by blind judges, river colours to 0.2.0
+- next: Work RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (edge seal in RM_FlowKernel), then the HOSES, HARNESS and NINE_LIVE_ROWS umbrellas
+- ruled out: weir_captures_floating and panning_job_colonist_stays UNMEASURED were SITE (first weir site had no intake; site save keeps colonists drafted), not mod faults
 
 ## Open findings (174)
-(claimed fixes, awaiting a judge, on one line each with the oldest 119 open findings, named without their 'finding:': `modledger.py show --mod FlowWorks finding:<NAME>`)
+(claimed fixes, awaiting a judge, on one line each with the oldest 117 open findings, named without their 'finding:': `modledger.py show --mod FlowWorks finding:<NAME>`)
 - RIMMANDRAKE_ANCHOR_CROP_DROWN_DELAY_IN_DAYS_NOT_PULSES [open, polish · bars inv_overflow_sheet]
 - RIMMANDRAKE_PIN_MACHINE_RATES_A_TENFOLD_STILL_PASSES [open, polish · bars inv_converters]
 - ALL_OFF_FIX_DEPTH_ENGINE_STAYS_ON [open, problem]
@@ -62,7 +62,6 @@ holder session c9cbf7ed-3b78-4561-8075-4ee057f3f873, context 413072 of ceiling 4
 - P5_SITE_FIX_RERUN_DIGS_DEEPER [open, problem]
 - PIT_RAIN_FIX_FRACTIONAL_HEADROOM_FULL [open, problem]
 - PIT_SHOT_PROOF_FIX_OTHER_TARGET_PASSES [open, problem]
-- PLACER_SELFCHECK_FIX_LEAVES_MERGED_ORE [open, problem · bars inv_quarry]
 - POCKET_TRAP_FIX_LADDER_TO_SEALED_POCKET [open, problem · bars ways_in_and_out]
 - REFUSED_HANDOVER_DRAIN_FIX_PUDDLE_OVERSTAYS [open, problem · bars inv_overflow_sheet]
 - REVIEW_MAP_FIX_STATIONS_NO_LEAD_OUT [open, problem · bars hose_reads_as_hose, inv_hoses]
@@ -71,7 +70,6 @@ holder session c9cbf7ed-3b78-4561-8075-4ee057f3f873, context 413072 of ceiling 4
 - RIMMANDRAKE_LAND_RALPH_FLOWWORKS_PIT_FEATURES [open, problem · bars raiders_fetch_their_fallen, inv_raider_fetch_fallen, drained_hole_is_a_prison, inv_prison_no_bed, hung_bridge_spans, pawn_height_follows_depth, pit_reads_as_hole, covered_pit_springs]
 - RIMMANDRAKE_LIGHT_FUEL_SAP_TERRAIN_FIRES_STARTED_ZERO [open, problem · bars inv_fire]
 - RIMMANDRAKE_PROVE_FLOWWORKS_TOGGLES_DENSE [open, problem · bars inv_pits, inv_liquid_roster, inv_fire]
-- RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER [open, problem]
 - SMALL_PUMP_HOSE_FIX_LAYS_UNCONNECTED [open, problem · bars no_impossible_plumbing]
 - SUNKEN_DRAWBRIDGE_FIX_REJECTS_HINGE_BANK [open, problem · bars inv_bridges, hung_bridge_spans]
 - SUSPENSION_BASE_REWIRE_COVERS_STEP_OUT [open, problem]
@@ -185,6 +183,8 @@ holder session c9cbf7ed-3b78-4561-8075-4ee057f3f873, context 413072 of ceiling 4
 - PIT_RESCUE_FIX_UNREACHABLE_SPARE_LADDER on 5d9004b9ce
 - RIMMANDRAKE_COVER_FLOWWORKS_REVIEW_MAP_THIRTY_NINE_STILL_UNSHOWN on f0a9d24739aa
 - RIMMANDRAKE_VETO_DUPLICATE_PICKUP_ACROSS_SEALED_PIT_DROPS_HAUL on a62c932133544ebf09982541ad9d9ed23bc467df
+- PLACER_SELFCHECK_FIX_LEAVES_MERGED_ORE on 813f47f2a3
+- RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER on 24e7960ed4
 
 ## Traps (276) — what a reader would otherwise get wrong (each cut to 60 chars; `modledger.py show --mod FlowWorks <subject>` for the whole)
 - trap:the-inventory-s-proof-field-reads-stale-20
@@ -492,11 +492,11 @@ spend recorded: USD 78.94, 45401435 tokens
 - closed findings: 186, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - closed traps: 2, oldest first (`modledger.py show --mod FlowWorks <subject>`)
 - tests: 49, oldest first (`modledger.py show --mod FlowWorks <subject>`)
-- claimed fixes in brief: 55 on one line (name and sha), their claim, test and fix by `show`
-- open findings in brief: the oldest 119 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
+- claimed fixes in brief: 57 on one line (name and sha), their claim, test and fix by `show`
+- open findings in brief: the oldest 117 on one line, their fix and accept by `modledger.py show --mod FlowWorks <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
 - notes: 11, never printed here (`modledger.py find --mod FlowWorks <words>`)
-- the full history: 1927 events (views/history.md; never read whole)
+- the full history: 1934 events (views/history.md; never read whole)
 
-cursor: t=2026-11-28T12:02:31Z.1795867351679535375 (modledger.py since --mod FlowWorks t=2026-11-28T12:02:31Z.1795867351679535375 prints what changed after this packet)
+cursor: t=2026-11-28T13:12:21Z.1795871541405480603 (modledger.py since --mod FlowWorks t=2026-11-28T13:12:21Z.1795871541405480603 prints what changed after this packet)
