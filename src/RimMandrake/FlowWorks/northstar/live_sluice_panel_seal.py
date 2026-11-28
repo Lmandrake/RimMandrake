@@ -5,7 +5,8 @@ RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (inside RIMMANDRAKE_MEND_FLO
 2026-11-14: "where the Sluice Gate stands, it kept it at water level 0.0 nonsensically"; his walk 2026-11-20: with one side drained
 the gate square kept its water. Before the fix a shut sluice sealed its whole square (RM_FlowKernel.sealedCell): no water ever
 entered or left it. Now it seals one edge (RM_FlowKernel.sealPanel, RM_PitTrapMath.PanelSealsStep) and its square is a square of
-the body behind the panel. Offline: SelfTest FlowKernelFuzz.SluicePanelSealsItsEdge ("Sluice_panel_seals_its_edge_not_its_square").
+the body behind the panel. Offline: SelfTest FlowKernelFuzz.SluicePanelSealsItsEdge ("Sluice_panel_seals_its_edge_not_its_square");
+this scene's own verdicts: selftest_live_sluice_panel_seal.py (a fake bridge, each forbidden effect planted).
 Red on the old build: design/concepts/FlowWorks/version/evidence/sluice_panel_seal_20261128 (the gate square read 0.0 between two
 1.5 m sides; this scene's SLUICE_gate_square_holds_its_body_level row reads exactly that).
 
@@ -17,7 +18,8 @@ Contract.
 - valid opportunity: five dug squares at depth 4 (2 m) read back, the sluice stands on the middle square and reads lowered
   (ProofSetGate), the fill reads back 1.5 m on the four side squares.
 - success: each of (a), (b), (c) within 1 cm (one dL rounding is 0.05 mm).
-- forbidden effects: water lost or made beyond rounding over the five squares in (a) and (c); an exception from a read.
+- forbidden effects: water lost or made beyond TOL_M over the five squares in (a) and (c) (the row FAILs; its detail
+  "water" holds the total, the want and the tolerance). An exception from a read is could-not-look: UNMEASURED.
 - end: rows written to the out file; the plot reset (ProofResetRect) in finally.
 
 Usage (Windows python, a game in Playing or --fresh-map):
@@ -108,6 +110,16 @@ def main(argv=None):
     def same(xs, v):
         return all(x is not None and abs(x - v) <= TOL_M for x in xs)
 
+    def total(lv):
+        """The water over the five squares (metres of one square); None when any square did not read."""
+        xs = lv["south"] + [lv["gate"]] + lv["north"]
+        return None if any(x is None for x in xs) else sum(xs)
+
+    def kept(before, lv):
+        """The contract's forbidden effect: water lost or made beyond TOL_M over the five squares."""
+        t = total(lv)
+        return {"total": t, "want": before, "tol": TOL_M, "kept": t is not None and abs(t - before) <= TOL_M}
+
     worst = 2
     try:
         sc("RimMandrake.FlowWorks.RM_NorthstarProofs", "ProofResetRect", "%d;%d;%d;%d" % rect)
@@ -132,9 +144,11 @@ def main(argv=None):
         for side, other in (("south", "north"), ("north", "south")):
             if same(lv[other], FULL_M) and lv["gate"] is not None and lv["gate"] > TOL_M and same(lv[side], lv["gate"]):
                 joined = side
-        ok_a = joined is not None
+        water_a = kept(4 * FULL_M, lv)       # four side squares filled, the gate emptied
+        ok_a = joined is not None and water_a["kept"]
         row("SLUICE_gate_square_holds_its_body_level", "PASS" if ok_a else "FAIL",
-            {"levels": lv, "joined": joined, "want": "the gate square > 0 and level with one side; the other side 1.5 m"})
+            {"levels": lv, "joined": joined, "water": water_a,
+             "want": "the gate square > 0 and level with one side; the other side 1.5 m; no water lost or made"})
         if not ok_a:
             worst = 1
             return 1
@@ -150,12 +164,14 @@ def main(argv=None):
         row("SLUICE_gate_square_drains_with_its_side", "PASS" if ok_b else "FAIL",
             {"levels": lv2, "gateBefore": before_gate, "want": "the gate square falls level with its drained side; the other 1.5 m"})
         # (c) lifted: one level over the five squares
+        before_lift = total(lv2)
         lift = sc(DOORS, "ProofSetGate", "current|%d,%d|true" % gate)
         call("rimworld/step_game_ticks", ticks=WAIT)
         lv3 = levels()
         allv = lv3["south"] + [lv3["gate"]] + lv3["north"]
-        ok_c = all(x is not None for x in allv) and max(allv) - min(allv) <= TOL_M
-        row("SLUICE_lifted_levels_all_five", "PASS" if ok_c else "FAIL", {"levels": lv3, "gate": lift})
+        water_c = kept(before_lift, lv3) if before_lift is not None else {"total": None, "kept": False}
+        ok_c = all(x is not None for x in allv) and max(allv) - min(allv) <= TOL_M and water_c["kept"]
+        row("SLUICE_lifted_levels_all_five", "PASS" if ok_c else "FAIL", {"levels": lv3, "gate": lift, "water": water_c})
         worst = 0 if ok_b and ok_c else 1
         return worst
     except Exception as ex:   # a read that threw: could not look
