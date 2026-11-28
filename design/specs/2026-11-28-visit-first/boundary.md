@@ -41,7 +41,10 @@ split in `src/RimMandrake/Utils/maturation_now.py` (`launch_job`, `launches_line
   - **a red decider**: its title or prose names a test id of `version/test_table.json` that decides a locked bar
     (`bars[].decides`, the bar in `locked_bars.json`), and that test's newest reading is not PASS (an offline test:
     `runs_today.result`; an in-game check: the newest row of `in_game/visit_*/rows.jsonl` and `early_rows.jsonl`, PASS
-    or SUCCESS). A check that is only owed again after a change is not red.
+    or SUCCESS). The rows are read in the order the stage reads them (`build_match._visit_rows`): for each visit k, the
+    early rows of visit k (`before_visit` k), then visit k's own rows. A spoiled row (COULD NOT LOOK, an apparatus or
+    environment fault) never replaces a real one (`live_kinds.later`). A check that is only owed again after a change
+    is not red.
 - **off the path**: every other ticket of that mod.
 - **cannot class**: the ticket's events, prose or the mod's files cannot be read. Such a ticket **waits** (it is not
   started, as off the path), and it **holds no visit**. Why: "nothing launches on a blind reading" binds the lane, and

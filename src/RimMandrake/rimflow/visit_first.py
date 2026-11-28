@@ -103,22 +103,27 @@ def _row_passed(r):
 
 def red_deciders(vdir, tt, locked_ids):
     """-> {test id: why} for the tests that decide a locked bar and whose newest reading is not PASS. An offline test
-    reads runs_today.result; an in-game check reads its newest row over the visits (numbered order) and early rows."""
+    reads runs_today.result; an in-game check reads its newest row in the order the rows were made, as the stage reads
+    them (build_match._visit_rows): for each visit k, the early rows of visit k (`before_visit` k), then visit k's own
+    rows. A spoiled row (COULD NOT LOOK, an apparatus or environment fault) never replaces a real one (live_kinds.later)."""
+    import live_kinds as LK
     tests = (tt or {}).get("tests") or {}
     deciders = set()
     for b in (tt or {}).get("bars") or []:
         if isinstance(b, dict) and b.get("id") in locked_ids:
             deciders |= {str(x) for x in b.get("decides") or []}
-    newest = {}
-    visits = []
+    visits = {}
     for d in glob.glob(os.path.join(vdir, "in_game", "visit_*")):
         m = re.search(r"visit_(\d+)$", d)
         if m:
-            visits.append((int(m.group(1)), os.path.join(d, "rows.jsonl")))
-    for _n, p in sorted(visits) + [(10 ** 9, os.path.join(vdir, "in_game", "early_rows.jsonl"))]:
-        for r in _jsonl(p):
+            visits[int(m.group(1))] = os.path.join(d, "rows.jsonl")
+    early = [r for r in _jsonl(os.path.join(vdir, "in_game", "early_rows.jsonl"))
+             if isinstance(r, dict) and isinstance(r.get("before_visit"), int) and not isinstance(r["before_visit"], bool)]
+    newest = {}
+    for k in sorted(set(visits) | {r["before_visit"] for r in early}):
+        for r in [r for r in early if r["before_visit"] == k] + (_jsonl(visits[k]) if k in visits else []):
             if isinstance(r, dict) and r.get("test"):
-                newest[str(r["test"])] = r
+                newest[str(r["test"])] = LK.later(newest.get(str(r["test"])), r)
     out = {}
     for t in sorted(deciders):
         x = tests.get(t)

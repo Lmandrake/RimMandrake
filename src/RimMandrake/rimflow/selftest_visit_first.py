@@ -106,6 +106,31 @@ def t_an_off_path_ticket_waits_while_a_visit_is_owed():
             "launch", "bridge_held", "driver_busy"), row)
     finally:
         shutil.rmtree(root)
+    # a red decider is read in the order the rows were made (build_match._visit_rows: the early rows of visit k, then
+    # visit k's own rows), and a spoiled row never replaces a real one (live_kinds.later). Measured 2026-11-28: an early
+    # FAIL of ExplosiveKnockback's visit 1 read as newer than its visit 2 and 3 PASS rows of sc_save_in_air.
+    root = fake_root(rows=[{"test": "sc_red", "outcome": "MOD FAILURE"}, {"test": "sc_green", "outcome": "SUCCESS"},
+                           {"test": "sc_late", "outcome": "COULD NOT LOOK", "verdict": "COULD NOT LOOK"}])
+    try:
+        v = os.path.join(root, "design", "concepts", MOD, "version")
+        tt = json.load(open(os.path.join(v, "test_table.json")))
+        tt["tests"]["sc_late"] = {"kind": "live", "stage": "6"}
+        tt["bars"][0]["decides"].append("sc_late")
+        json.dump(tt, open(os.path.join(v, "test_table.json"), "w"))
+        with open(os.path.join(v, "in_game", "early_rows.jsonl"), "w") as f:
+            for r in ({"test": "sc_green", "outcome": "MOD FAILURE", "verdict": "FAIL", "before_visit": 1},
+                      {"test": "sc_late", "outcome": "SUCCESS", "verdict": "PASS", "before_visit": 2}):
+                f.write(json.dumps(r) + "\n")
+        st = VF.mod_state(root, MOD)
+        check("1 a decider's newest row decides, in the order made: sc_red is red, sc_green and sc_late are not",
+              sorted(st["red"]) == ["sc_red"], st["red"])
+        items, by = ledger(It("OLD_TICKET_NAMES_GREEN", title="re-run sc_green"),
+                           It("OLD_TICKET_NAMES_LATE", title="sc_late flaked"))
+        g = VF.gate(list(items), st, items, by, prose())
+        check("1 a ticket naming a decider that passed since its old early FAIL is off the path and waits",
+              g["hold"] and sorted(g["held"]) == sorted(items), g)
+    finally:
+        shutil.rmtree(root)
 
 
 def t_off_path_rides_along_while_an_on_path_fix_is_open():
