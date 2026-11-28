@@ -65,6 +65,10 @@ namespace RimMandrake.FlowWorks.Hose
             /// <summary>Non-legacy stand-in for overKey: the over-building meshes were built, at this mapVersion.</summary>
             public bool overBuilt;
             public int overVer;
+            /// <summary>HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: the building-version clock when the over-building meshes were cut,
+            /// and the drawn strand's cell box (padded one cell for BuildingMargin) they were cut over.</summary>
+            public long overAt;
+            public int overX0, overZ0, overX1, overZ1;
             public List<double[]> overSpans;
             public List<Mesh> overMeshes = new List<Mesh>();
             /// <summary>HOSE_CROSSING_FIX_FLAT_AS_A_PANCAKE: the stretches over hoses drawn beneath, and their crossing shadow.</summary>
@@ -392,6 +396,7 @@ namespace RimMandrake.FlowWorks.Hose
         {
             CellRect r = b.OccupiedRect();
             Versions().TouchRect(r.minX, r.minZ, r.maxX, r.maxZ);
+            BuildingVersions().TouchRect(r.minX, r.minZ, r.maxX, r.maxZ);
             MarkDirty(r.minX, r.minZ, r.maxX, r.maxZ);
         }
         private void OnThing(Thing t)
@@ -453,6 +458,15 @@ namespace RimMandrake.FlowWorks.Hose
         {
             corridorVersions.Ensure(map.Size.x, map.Size.z);
             return corridorVersions;
+        }
+
+        /// <summary>HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: touched by building spawns and removals only (OnBuilding), read by
+        /// DrawOverBuildings, so a building placed or removed under a hose re-cuts that hose's over-building draw.</summary>
+        private readonly HoseCorridorVersions buildingVersions = new HoseCorridorVersions();
+        private HoseCorridorVersions BuildingVersions()
+        {
+            buildingVersions.Ensure(map.Size.x, map.Size.z);
+            return buildingVersions;
         }
 
         /// <summary>CorridorHashLive(r.lay) != r.corridorHash, skipping the hash when no cell of its rectangle changed since the
@@ -1828,12 +1842,24 @@ namespace RimMandrake.FlowWorks.Hose
             if (c.rp == null || c.rp.Count < 2) return;
             // HOSE_FRAME_SHRINK_PER_FRAME_GARBAGE: a Cached's key never changes, so (built, mapVersion) says what the string did
             string ok = LegacyFrame ? c.key + "#" + mapVersion : null;
-            if (LegacyFrame ? c.overKey != ok : !c.overBuilt || c.overVer != mapVersion)
+            HoseCorridorVersions bv = BuildingVersions();
+            // HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: a building spawned or removed under the strand re-cuts it too
+            if (HoseCorridorVersions.OverDrawStale(LegacyFrame ? c.overKey == ok : c.overBuilt, c.overVer, LegacyFrame ? c.overVer : mapVersion,
+                    bv, c.overAt, c.overX0, c.overZ0, c.overX1, c.overZ1))
             {
                 DestroyOver(c);
                 c.overKey = ok;
                 c.overBuilt = true;
                 c.overVer = mapVersion;
+                c.overAt = bv.Now;
+                double bx0 = double.MaxValue, bz0 = double.MaxValue, bx1 = double.MinValue, bz1 = double.MinValue;
+                foreach (V2 q in c.rp)
+                {
+                    if (q.X < bx0) bx0 = q.X; if (q.X > bx1) bx1 = q.X;
+                    if (q.Z < bz0) bz0 = q.Z; if (q.Z > bz1) bz1 = q.Z;
+                }
+                c.overX0 = (int)Math.Floor(bx0) - 1; c.overZ0 = (int)Math.Floor(bz0) - 1;
+                c.overX1 = (int)Math.Floor(bx1) + 1; c.overZ1 = (int)Math.Floor(bz1) + 1;
                 c.overSpans = HoseOverDraw.Spans(c.rp, OverBuildingCell, HoseOverDraw.BuildingMargin);
                 float yo = (float)(RimMandrake.Shared.Slack.DrawOrder.Alt(HoseOverDraw.OverBuildingLayer) + RimMandrake.Shared.Slack.DrawOrder.HoseBaseLift) + HoseMath.CrossLift(rank);
                 float wf = (float)HoseMath.MeshWidthFlat(vis), wp = (float)HoseMath.MeshWidthPlump(vis), ws = vis * (float)HoseMath.ShadowWidth(e);

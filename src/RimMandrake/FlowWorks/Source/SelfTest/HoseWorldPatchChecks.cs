@@ -101,6 +101,37 @@ namespace RimMandrake.FlowWorks.SelfTest
 
         public static void Run(Action<string, Action> Case)
         {
+            // HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: a building placed or removed under a laid hose that does not re-route must
+            // re-cut its over-building draw. Buildings are patched in (no mapVersion bump), so the old mapVersion-only rule kept
+            // the stretch drawn under the new building's sprite.
+            Case("HOSEPATCH_OVERDRAW_RECUT_WHEN_A_BUILDING_LANDS_UNDER_THE_HOSE", () =>
+            {
+                var bv = new HoseCorridorVersions();
+                bv.Ensure(100, 100);
+                const int mapVer = 7;
+                // the hose's drawn strand box: cells (20,30)..(40,34); its over-draw cut now
+                int x0 = 20, z0 = 30, x1 = 40, z1 = 34;
+                long at = bv.Now;
+                Assert(HoseCorridorVersions.OverDrawStale(false, 0, mapVer, bv, at, x0, z0, x1, z1), "never built: cut it");
+                Assert(!HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer, bv, at, x0, z0, x1, z1), "nothing changed: keep it");
+                bv.TouchRect(30, 32, 30, 33);   // sandbags built on the strand, mapVersion unchanged
+                Assert(HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer, bv, at, x0, z0, x1, z1),
+                    "a building placed under the hose (no mapVersion bump) re-cuts the over-draw");
+                at = bv.Now;                    // re-cut
+                Assert(!HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer, bv, at, x0, z0, x1, z1), "re-cut: fresh again");
+                bv.TouchRect(80, 80, 81, 81);   // a building far from this hose
+                Assert(!HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer, bv, at, x0, z0, x1, z1),
+                    "a building far from the hose does not re-cut it (no rebuild per frame for others' buildings)");
+                bv.TouchRect(30, 32, 30, 33);   // the sandbags removed
+                Assert(HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer, bv, at, x0, z0, x1, z1), "a building removed from under the hose re-cuts it");
+                at = bv.Now;
+                Assert(HoseCorridorVersions.OverDrawStale(true, mapVer, mapVer + 1, bv, at, x0, z0, x1, z1), "a whole-map change re-cuts it");
+                string hoses = RiverSwitchFlipChecks.Src(System.IO.Path.Combine("Hose", "RM_MapComponent_Hoses.cs"));
+                RiverSwitchFlipChecks.Has(hoses, @"BuildingVersions\(\)\.TouchRect\(r\.minX, r\.minZ, r\.maxX, r\.maxZ\);", "OnBuilding touches the building clock");
+                RiverSwitchFlipChecks.Has(hoses, @"HoseCorridorVersions\.OverDrawStale\(", "DrawOverBuildings asks OverDrawStale");
+                RiverSwitchFlipChecks.Has(hoses, @"c\.overAt = bv\.Now;", "the cut stamps the building clock");
+            });
+
             Case("HOSEPATCH_EQUALS_FULL_REBUILD_RANDOM_SPAWNS", () =>
             {
                 var rng = new Random(20261028);

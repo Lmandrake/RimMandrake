@@ -67,6 +67,16 @@ namespace RimMandrake.FlowWorks.Hose
             return false;
         }
 
+        /// <summary>HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: must a laid hose's over-building draw (RM_MapComponent_Hoses
+        /// .DrawOverBuildings) be cut again? Yes when it was never built, when the whole map changed since (mapVersion), or when
+        /// a building was spawned or removed on a chunk of the drawn strand's box since it was built (<paramref name="buildings"/>
+        /// is touched only by building events, so snow and filth never rebuild it). A building is patched into the hose world
+        /// cell by cell and no longer bumps mapVersion (HOSE_TICK_REBUILD_ZERO_ALLOC), so mapVersion alone left the stretch over
+        /// a building placed under a hose that did not re-route drawn beneath its sprite.</summary>
+        public static bool OverDrawStale(bool built, int builtMapVersion, int mapVersion, HoseCorridorVersions buildings, long builtAt,
+            int x0, int z0, int x1, int z1)
+            => !built || builtMapVersion != mapVersion || buildings.ChangedSince(builtAt, x0, z0, x1, z1);
+
         /// <summary>Chunks ChangedSince reads for the rectangle (the op count the replay books).</summary>
         public static long ChunksOf(int x0, int z0, int x1, int z1)
             => (long)(((x1 >> Shift) - (x0 >> Shift)) + 1) * (((z1 >> Shift) - (z0 >> Shift)) + 1);

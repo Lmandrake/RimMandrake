@@ -1,0 +1,136 @@
+{
+ "mod": "FlowWorks",
+ "mode": "overdraw",
+ "script": "validation_hose.py",
+ "tier": "flowworks",
+ "started": "2026-11-28T08:50:07",
+ "rows": [
+  {
+   "id": "OD1_building_under_laid_hose_drawn_over",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "ticksAfterBuild": 0,
+    "lay": null,
+    "before": {
+     "layOk": true,
+     "pathLen": 26.5398,
+     "geometryHash": "aa9780288985f4c0",
+     "bbox": [
+      37.974,
+      88.3191,
+      64.5,
+      88.773
+     ]
+    },
+    "after": {
+     "layOk": true,
+     "pathLen": 26.5398,
+     "geometryHash": "aa9780288985f4c0",
+     "bbox": [
+      37.974,
+      88.3191,
+      64.5,
+      88.773
+     ]
+    },
+    "reel": 42720,
+    "overRowsBefore": [],
+    "overRows": [
+     {
+      "reel": 42720,
+      "at": [
+       36,
+       89
+      ],
+      "rot": 1,
+      "look": "Scrapper",
+      "kind": "over_building",
+      "ok": true,
+      "gap": 0.0,
+      "where": [
+       38.418,
+       88.773
+      ],
+      "note": "20 strand samples on walk-over buildings, all redrawn above them"
+     }
+    ],
+    "probe": {
+     "success": true,
+     "error": null,
+     "total": 3,
+     "bad": 0
+    },
+    "built": {
+     "walls": true,
+     "reel": true,
+     "sandbags": true
+    }
+   }
+  },
+  {
+   "id": "OD1b_drawn_over_after_the_recheck",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "ticksAfterBuild": 300,
+    "lay": null,
+    "before": {
+     "layOk": true,
+     "pathLen": 26.5398,
+     "geometryHash": "aa9780288985f4c0",
+     "bbox": [
+      37.974,
+      88.3191,
+      64.5,
+      88.773
+     ]
+    },
+    "after": {
+     "layOk": true,
+     "pathLen": 26.5398,
+     "geometryHash": "aa9780288985f4c0",
+     "bbox": [
+      37.974,
+      88.3191,
+      64.5,
+      88.773
+     ]
+    },
+    "reel": 42720,
+    "overRowsBefore": [],
+    "overRows": [
+     {
+      "reel": 42720,
+      "at": [
+       36,
+       89
+      ],
+      "rot": 1,
+      "look": "Scrapper",
+      "kind": "over_building",
+      "ok": true,
+      "gap": 0.0,
+      "where": [
+       38.418,
+       88.773
+      ],
+      "note": "20 strand samples on walk-over buildings, all redrawn above them"
+     }
+    ],
+    "probe": {
+     "success": true,
+     "error": null,
+     "total": 3,
+     "bad": 0
+    },
+    "built": {
+     "walls": true,
+     "reel": true,
+     "sandbags": true
+    }
+   }
+  }
+ ],
+ "screenshots": []
+}

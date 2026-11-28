@@ -199,7 +199,7 @@ def run_live(args):
 
     # ---------------------------------------------------------------- flat while nothing flows
     # H5 (flat while nothing flows) is CUT: MX_H Flat scenes assert state Flat + blend 0 on three shapes (doc section 2).
-    # The 300 settle ticks stay: H6 reads "plump is wider and shorter than flat" against this flat pose.
+    # The 300 settle ticks stay: H6 reads "plump is wider than flat and keeps the hose's length" against this flat pose.
     B.ticks(300)
     h1, _ = B.hose(R1)
     res["screenshots"].append(B.shot("hose_01_flat"))
@@ -213,8 +213,7 @@ def run_live(args):
     hm, _ = B.hose(R1)
     B.ticks(tt)
     h1, _ = B.hose(R1)
-    ok6 = hm.get("state") == "Filling" and 0.2 < (hm.get("blend") or 0) < 0.8 and h1.get("state") == "Plump" and h1.get("blend") == 1 \
-        and (h1.get("widthOverWire") or 0) > (flat_ratio or 99) and (h1.get("poseLen") or 99) < (flat_len or 0)
+    ok6 = h6_ok(hm, h1, flat_ratio, flat_len)
     V.row(rows, "H6_plump_within_transition", "PASS" if ok6 else "FAIL", "MOD",
           {"mid": _pick(hm, "state", "blend", "wobbling"), "after": _pick(h1, "state", "blend", "widthOverWire", "poseLen", "history"),
            "flat": {"widthOverWire": flat_ratio, "poseLen": flat_len}, "transitionTicks": tt})
@@ -722,6 +721,22 @@ def _carry_view(h):
             "layOk": h.get("layOk"), "drawMode": (h.get("draw") or {}).get("mode")}
 
 
+# The G2 fit (HoseMath.G2Fit, design flowworks_hose_geometry_g2 R6, owner "hose vanishing when it fills") re-lays the charged
+# pose at the flat pose's own length, so filling re-drapes the slack and never shortens the hose: HoseSelfTest.cs holds
+# |plump - flat| <= 2% of flat offline. The same tolerance here.
+H6_LENGTH_TOL = 0.02
+
+
+def h6_ok(hm, h1, flat_ratio, flat_len):
+    """H6 verdict: mid-transition Filling with a partial blend, then Plump at blend 1, drawn wider than flat, and the
+    charged pose keeps the hose's length (within H6_LENGTH_TOL of the flat pose). The old clause 'poseLen < flat_len'
+    predates the G2 fit and decided on 3e-4 of float noise (findings judge 2026-11-28)."""
+    pl, fl = h1.get("poseLen"), flat_len
+    keeps_len = pl is not None and fl is not None and fl > 0 and abs(pl - fl) <= H6_LENGTH_TOL * fl
+    return bool(hm.get("state") == "Filling" and 0.2 < (hm.get("blend") or 0) < 0.8 and h1.get("state") == "Plump"
+                and h1.get("blend") == 1 and (h1.get("widthOverWire") or 0) > (flat_ratio or 99) and keeps_len)
+
+
 def cr2_ok(a, b):
     """CR2 verdict: the carried trail grew, its last cell is at the carrier, and the hose is drawn live along the trail.
     layOk is NOT a clause: a carried hose has no lay (HOSE_PROOFS_FIX_STALE_LAYOK_AFTER_PEEK)."""
@@ -931,6 +946,95 @@ def run_carry(args):
     return res
 
 
+# ---------------------------------------------------------------- HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT
+# A laid hose in a 3-wide walled corridor (its only way), then sandbags built across the corridor under it, read at once with
+# the game paused (OD1: no tick, so no corridor recheck has re-laid it) and again after the 250-tick recheck (OD1b). The
+# over-building draw must be re-cut for the new building both times. Read by the joint probe's over_building row (every
+# strand sample on a walk-over building drawn above the hose lies in a re-drawn span). Live 2026-11-28 on the old build
+# (ArchSmall): after the recheck the re-lay had rebuilt the meshes (20 samples, all above), so the fault was the window
+# between the building landing and the recheck: up to 250 ticks, or as long as the game stays paused.
+OX0, OZ0 = HX0 - 6, HZ0 + 24
+OSITE = (OX0, OZ0, 36, 9)
+OZC = OZ0 + 4
+OREEL, OEND = (OX0 + 2, OZC), (OX0 + 30, OZC)
+# a closed box: long walls the whole length and both ends capped (live 2026-11-28: with open ends the hose went round the walls)
+OWALLS = [(x, z) for x in range(OX0, OX0 + 34) for z in (OZC - 2, OZC + 2)] + [(x, z) for x in (OX0, OX0 + 33) for z in (OZC - 1, OZC, OZC + 1)]
+OBAGS = [(OX0 + 18, OZC + dz) for dz in (-1, 0, 1)]
+
+
+def _over_rows(ans, reel_id):
+    """The joint probe's over_building rows of one reel (its answer lists them under "joints")."""
+    return [r for r in (ans or {}).get("joints") or [] if r.get("kind") == "over_building" and r.get("reel") == reel_id]
+
+
+def od1_verdict(before, after, over_rows):
+    """OD1: (status, class). PASS = the hose is still laid on the same curve (no re-route took it off the sandbags) and the
+    probe's over_building row says every sample over them is redrawn above; FAIL MOD = a row says samples are drawn under;
+    UNMEASURED SITE = no row (the strand never crossed a building, or was never drawn) or the hose re-routed or dropped."""
+    if not (after or {}).get("layOk"):
+        return "UNMEASURED", "SITE"
+    if (before or {}).get("geometryHash") != after.get("geometryHash"):
+        return "UNMEASURED", "SITE"
+    measured = [r for r in over_rows if r.get("ok") is not None]
+    if not measured:
+        return "UNMEASURED", "SITE"
+    return ("PASS" if all(r.get("ok") for r in measured) else "FAIL"), "MOD"
+
+
+def run_overdraw(args):
+    B = H()
+    rows = []
+    res = {"mod": MOD, "mode": "overdraw", "script": "validation_hose.py", "tier": TIER,
+           "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows, "screenshots": []}
+    d = B.hp("defaults")
+    if not d.get("success"):
+        V.row(rows, "OD0_probe_channel", "FAIL", "HARNESS", d)
+        res["aborted"] = "hose probe dead"
+        return res
+    if refuse_review_site(args, res):
+        return res
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % OSITE, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % OSITE)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % OSITE)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % OSITE)
+    bw = B.call("jawa/build_batch", ops=V.ops("Wall", OWALLS), stuff="Steel", faction="player")
+    br = B.call("jawa/build_batch", ops=V.reel_toward(OREEL, OEND), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    B.ticks(2)
+    lay = B.hp("lay:%d,%d,%d,%d" % (OREEL + OEND))
+    B.ticks(2)
+    h1, _ = B.hose(OREEL)
+    reel_id = h1.get("id") or h1.get("thingId")
+
+    def drawn_joints():
+        # the over-draw is cut in a draw frame: the strand must be on screen for a moment before the probe reads it
+        B.call("jawa/clear_ui", all=True)
+        B.call("rimworld/frame_cell_rect", x=OSITE[0], z=OSITE[1], width=OSITE[2], height=OSITE[3], paddingCells=1)
+        time.sleep(2.0)
+        return B.hp("joints")
+
+    j1 = drawn_joints()
+    site_ok = bool(bw.get("success") and br.get("success") and lay.get("success", True))
+    bb = B.call("jawa/build_batch", ops=V.ops("Sandbags", OBAGS), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    built = {"walls": bw.get("success"), "reel": br.get("success"), "sandbags": bb.get("success")}
+    for rid_name, wait in (("OD1_building_under_laid_hose_drawn_over", 0), ("OD1b_drawn_over_after_the_recheck", RELAY_TICKS)):
+        if wait:
+            B.ticks(wait)         # past the 250-tick corridor recheck: a re-plan, if any, has run
+        h2, _ = B.hose(OREEL, settle=bool(wait))
+        j2 = drawn_joints()
+        over = _over_rows(j2, reel_id)
+        st, cls = od1_verdict(h1, h2, over)
+        if not (site_ok and bb.get("success")) and st != "FAIL":
+            st, cls = "UNMEASURED", "SITE"
+        V.row(rows, rid_name, st, cls,
+              {"ticksAfterBuild": wait, "lay": lay.get("reason"), "before": _pick(h1, "layOk", "pathLen", "geometryHash", "bbox"),
+               "after": _pick(h2, "layOk", "pathLen", "geometryHash", "bbox"), "reel": reel_id,
+               "overRowsBefore": _over_rows(j1, reel_id), "overRows": over, "probe": {k: j2.get(k) for k in ("success", "error", "total", "bad")},
+               "built": built})
+    return res
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -940,6 +1044,7 @@ def main(argv=None):
     ap.add_argument("--maze", action="store_true")
     ap.add_argument("--relay", action="store_true")
     ap.add_argument("--carry", action="store_true")
+    ap.add_argument("--overdraw", action="store_true", help="HOSE_OVERDRAW_FIX_PATCH_FORGOT_REPAINT: sandbags under a laid hose")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.save_load:
@@ -952,6 +1057,8 @@ def main(argv=None):
         res = run_relay(a)
     elif a.carry:
         res = run_carry(a)
+    elif a.overdraw:
+        res = run_overdraw(a)
     elif a.live:
         res = run_live(a)
     else:
