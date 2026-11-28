@@ -1,0 +1,162 @@
+diff --git a/src/RimMandrake/FlowWorks/Source/SelfTest/RaiderTrenchChecks.cs b/src/RimMandrake/FlowWorks/Source/SelfTest/RaiderTrenchChecks.cs
+index 92e86688d8..4f3c39db3d 100644
+--- a/src/RimMandrake/FlowWorks/Source/SelfTest/RaiderTrenchChecks.cs
++++ b/src/RimMandrake/FlowWorks/Source/SelfTest/RaiderTrenchChecks.cs
+@@ -115,6 +115,35 @@ namespace RimMandrake.FlowWorks.SelfTest
+                 Assert(RM_RaiderTrenchMath.LadderSlots(new[] { 6, 0 }, 2, 6, true) == null, "can-fail: never a ladder on the raider's own end");
+                 Assert(RM_RaiderTrenchMath.LadderSlots(new[] { 0, 2 }, 2, 6, true).Count == 0, "a step he climbs needs no ladder");
+             });
++            // RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT (his card 2026-11-21, "Try, and fall short"): at a
++            // 4 m (8 level) prison pit the raiders still set a portable ladder (3 m, 6 levels) for their fallen; it reaches
++            // nothing, so nobody leaves the pit by it. A 3 m pit keeps the working rescue.
++            Case("RaiderFetch_short_ladder_attempt_at_8_levels_no_exit", () =>
++            {
++                Assert(RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, 6), "a 4 m pit, a 3 m ladder: they try");
++                Assert(RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 0, 8 }, 2, 6), "past a walk to the lip, the same");
++                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 6 }, 2, 6), "can-fail: a 3 m pit is the working rescue, no short try");
++                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, 0), "can-fail: a ladder of any depth falls short of nothing");
++                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 8 }, 2, -1), "can-fail: portable ladders off: no ladder to try");
++                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 8, 0 }, 2, 6), "can-fail: never a ladder on the raider's own end");
++                Assert(!RM_RaiderTrenchMath.FetchFallsShort(new[] { 0, 2 }, 2, 6), "can-fail: a step he climbs needs no ladder");
++                var s = RM_RaiderTrenchMath.LadderSlots(new[] { 0, 8 }, 2, 0, true);
++                Assert(s != null && s.Count == 1 && s[0].cell == 1 && s[0].toward == 0 && s[0].drop == 8,
++                    "the try stands where a long enough ladder would: the pit's edge square, hung on the lip");
++                // no exit: the ladder they set spans 8 levels with a 6-level reach, so it frees nobody (LadderLetsOut reads this)
++                Assert(!RM_PitAccessMath.LadderReaches(8, 0, 6), "the 3 m ladder at 4 m reaches nothing: no held raider leaves");
++                Assert(RM_PitAccessMath.LadderReaches(6, 0, 6), "can-fail: the same ladder at 3 m reaches the lip");
++                string f = Src("Superdeep", "RM_RaiderFetchFallen.cs");
++                RiverSwitchFlipChecks.Has(f, @"RM_RaiderTrenchMath\.FetchFallsShort\(plan\.depths, k, reach\)",
++                    "the fetch asks the short-ladder rule when the ladders cannot reach");
++                RiverSwitchFlipChecks.Has(f, @"RM_RaiderTrench\.LadderJob\(p, plan, k, out waiting, true, true\)",
++                    "the short try sets its ladder through the crossing's own ladder job (supply, set, and stop once it stands)");
++                string r = Src("Superdeep", "RM_RaiderTrench.cs");
++                RiverSwitchFlipChecks.Has(r, @"LadderSlots\(plan\.depths, k, fallShort \? 0 : reach, endsInPit\)",
++                    "the try plans its slots at any depth");
++                RiverSwitchFlipChecks.Has(r, @"if \(blocked\)\s*\{\s*return null;",
++                    "a short ladder already standing on the slot blocks it: one try, then they fight");
++            });
+             Case("RaiderTrench_times_and_jump_share", () =>
+             {
+                 Assert(RM_RaiderTrenchMath.LadderTicks(0, 1f) == 600, "10 s");
+diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs
+index b5e39c2c78..dba5c2cbf9 100644
+--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs
++++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderFetchFallen.cs
+@@ -17,6 +17,8 @@ namespace RimMandrake.FlowWorks
+ 	/// it plans the ladder line from its lip to him (RM_RaiderTrench.TryPlan) and sets it the way a trench crossing does
+ 	/// (RM_RaiderTrench.LadderJob: a carried ladder, one it takes, wood it has, or a tree it fells for wood). A way down: it
+ 	/// climbs down, picks up a downed comrade and carries him to the lip; a standing one walks out by the ladder on his own.
++	/// A pit deeper than the portable ladder reaches (4 m against 3 m): they still set one (his card 2026-11-21, "Try, and
++	/// fall short"); it lies flat, too short, nobody climbs it, and they fight on (RM_RaiderTrenchMath.FetchFallsShort).
+ 	///
+ 	/// Under fire it leaves them: a raider harmed in the last UnderFireTicks starts no fetch and drops the one it is on, so the
+ 	/// duty's next giver (FightEnemies) takes over; when the raid's lord breaks and flees, the flee duty holds no fetch giver at
+@@ -150,17 +152,32 @@ namespace RimMandrake.FlowWorks
+ 			{
+ 				return null;
+ 			}
+-			// the plan ends on the pit's edge square (his level): the ladder stands there, the line's last square
+-			Job ladder = RM_RaiderTrench.LadderJob(p, plan, k, out bool waiting, true);
++			Job ladder = LadderFor(p, plan, k, out _, out _);
+ 			if (ladder == null)
+ 			{
+-				return null;   // waiting on another rescuer's ladder, or ladders cannot reach him: fight instead
++				return null;   // waiting on another rescuer's ladder, or the (short) ladder already stands: fight instead
+ 			}
+ 			fetchLips[fallen.thingIDNumber] = (Find.TickManager.TicksGame, plan.cells[0]);
+ 			RM_RaiderTrench.Warn(p, "RMFlow_RaidersFetchFallen");
+ 			return ladder;
+ 		}
+ 
++		/// <summary>The ladder job for this fetch line. The plan ends on the pit's edge square (his level): the ladder stands
++		/// there, the line's last square. A line the portable ladder cannot reach (a 4 m pit, a 3 m ladder) still gets one
++		/// (his card 2026-11-21, "Try, and fall short"): it lies flat against the lip, visibly too short, and frees nobody
++		/// (RM_LadderRules.LadderLetsOut); once it stands, the slot reads blocked and the raiders fight.</summary>
++		internal static Job LadderFor(Pawn p, RM_RaiderTrench.Plan plan, int k, out bool waiting, out bool fallsShort)
++		{
++			Job ladder = RM_RaiderTrench.LadderJob(p, plan, k, out waiting, true);
++			int reach = RM_LadderUtility.MaxLevelsOf(RimMandrakeFlowWorks_DefOf.RM_LadderPortable);
++			fallsShort = ladder == null && !waiting && RM_RaiderTrenchMath.FetchFallsShort(plan.depths, k, reach);
++			if (fallsShort)
++			{
++				ladder = RM_RaiderTrench.LadderJob(p, plan, k, out waiting, true, true);
++			}
++			return ladder;
++		}
++
+ 		private static IntVec3 MemoLip(Pawn p, Pawn fallen, int k)
+ 		{
+ 			if (fetchLips.TryGetValue(fallen.thingIDNumber, out (int tick, IntVec3 lip) e)
+@@ -231,7 +248,7 @@ namespace RimMandrake.FlowWorks
+ 
+ 	/// <summary>Bridge/debug read (jawa/static_call), kept apart from the decision: WHY one raider gets a ladder job for its
+ 	/// fallen or not, step by step (the plan line, its depths, the ladder's reach, the slots, the supply).
+-	/// "PLAN k=K fallen=id cs=A ct=B plan=memo|here|none cells=x,z..x,z depths=0/6 reach=6 slots=N carried=b wood=N job=def|none waiting=b"</summary>
++	/// "PLAN k=K fallen=id cs=A ct=B plan=memo|here|none cells=x,z..x,z depths=0/6 reach=6 slots=N carried=b wood=N job=def|none waiting=b short=b"</summary>
+ 	public static class RM_RaiderFetchFallenProof
+ 	{
+ 		public static string ProofFetchPlan(string pawnId)
+@@ -269,12 +286,12 @@ namespace RimMandrake.FlowWorks
+ 			}
+ 			int reach = RM_LadderUtility.MaxLevelsOf(RimMandrakeFlowWorks_DefOf.RM_LadderPortable);
+ 			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, reach, true);
+-			Job job = RM_RaiderTrench.LadderJob(p, plan, k, out bool waiting, true);
++			Job job = RM_RaiderFetchFallen.LadderFor(p, plan, k, out bool waiting, out bool fallsShort);
+ 			IntVec3 a = plan.cells[0], b = plan.cells[plan.cells.Count - 1];
+ 			return head + " plan=here cells=" + a.x + "," + a.z + ".." + b.x + "," + b.z + " depths=" + string.Join("/", plan.depths)
+ 				+ " reach=" + reach + " slots=" + (slots == null ? "null" : slots.Count.ToString())
+ 				+ " carried=" + (RM_LadderParity.CarriedLadder(p) != null) + " wood=" + RM_LadderParity.WoodCarried(p)
+-				+ " job=" + (job?.def?.defName ?? "none") + " waiting=" + waiting;
++				+ " job=" + (job?.def?.defName ?? "none") + " waiting=" + waiting + " short=" + fallsShort;
+ 		}
+ 	}
+ 
+diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs
+index 529f59eb63..336467e286 100644
+--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs
++++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrench.cs
+@@ -447,8 +447,11 @@ namespace RimMandrake.FlowWorks
+ 
+ 		/// <summary>Null when ladders cannot do this crossing (<paramref name="waiting"/> false: breach instead) or cannot do it
+ 		/// YET (<paramref name="waiting"/> true: the next slot is out of reach or another raider is setting it; think again later);
+-		/// else the next ladder job, or the step down into the trench once every ladder stands.</summary>
+-		internal static Job LadderJob(Pawn p, Plan plan, int k, out bool waiting, bool endsInPit = false)
++		/// else the next ladder job, or the step down into the trench once every ladder stands.
++		/// <paramref name="fallShort"/> (a fetch only; RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT): plan the
++		/// slots at any depth, so a slot past the portable ladder's reach still gets its ladder; it lies flat (it reaches
++		/// nothing), and once it stands the slot reads blocked, so the try is made once and the raider fights.</summary>
++		internal static Job LadderJob(Pawn p, Plan plan, int k, out bool waiting, bool endsInPit = false, bool fallShort = false)
+ 		{
+ 			waiting = false;
+ 			ThingDef def = RimMandrakeFlowWorks_DefOf.RM_LadderPortable;
+@@ -461,7 +464,7 @@ namespace RimMandrake.FlowWorks
+ 			{
+ 				return null;   // portable ladders switched off
+ 			}
+-			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, reach, endsInPit);
++			List<RM_RaiderTrenchMath.LadderSlot> slots = RM_RaiderTrenchMath.LadderSlots(plan.depths, k, fallShort ? 0 : reach, endsInPit);
+ 			if (slots == null || slots.Count == 0)
+ 			{
+ 				return null;
+diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrenchMath.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrenchMath.cs
+index 49ac81dc09..f28c2b0200 100644
+--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrenchMath.cs
++++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaiderTrenchMath.cs
+@@ -200,6 +200,17 @@ namespace RimMandrake.FlowWorks
+ 			return slots;
+ 		}
+ 
++		/// <summary>RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT (his card 2026-11-21, "Try, and fall short"): is
++		/// this fetch line one that ladders could do at any depth but the portable ladder's reach cannot (a 4 m pit, a 3 m
++		/// ladder)? Then the raiders still set one, and it lies flat against a wall it does not reach
++		/// (RM_PitAccessMath.LadderReaches): the try is seen, nobody climbs it. False for a line the ladder does reach (the
++		/// working rescue), for reach 0 (any depth: no shortfall) or -1 (portable ladders off), and for a line no ladder
++		/// could do at any depth (two ladders in one square, a ladder on the raider's own end).</summary>
++		public static bool FetchFallsShort(int[] d, int k, int reach)
++		{
++			return d != null && reach > 0 && LadderSlots(d, k, reach, true) == null && LadderSlots(d, k, 0, true) != null;
++		}
++
+ 		/// <summary>Card Q7's scaling ladder: about 10 s + 1 s a metre (PROVISIONAL), divided by the speed setting. Ticks.</summary>
+ 		public static int LadderTicks(double metres, float speed)
+ 		{

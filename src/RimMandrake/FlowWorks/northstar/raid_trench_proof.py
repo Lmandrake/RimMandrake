@@ -270,8 +270,19 @@ def tree_spots(c, n=6):
     return [(c[0] + 17 + 2 * (i % 3), c[1] - 6 + 4 * (i // 3) + (i % 3)) for i in range(n)]
 
 
-def tree_verdict(planted, standing_after, chop_seen, came_near):
-    """-> (status, why). planted / standing_after: oak counts on the tree squares. Pure."""
+def chop_state(trace):
+    """A ProofJobTrace text -> "running" (the raider's current job is RM_RaiderChopForLadder), "decided" (only the dry-run
+    next= decision is a chop) or None. Pure. RAIDER_CHOP_FIX_AXE_NEVER_LANDS: r55 matched the job name anywhere in the trace,
+    so raiders that stood on their spawn squares with only next=RM_RaiderChopForLadder read as ~8000 ticks of chopping."""
+    if job_of(trace) == "RM_RaiderChopForLadder":
+        return "running"
+    nxt = str(trace).split("next=", 1)
+    return "decided" if len(nxt) == 2 and nxt[1].split(" ", 1)[0] == "RM_RaiderChopForLadder" else None
+
+
+def tree_verdict(planted, standing_after, chop_seen, came_near, chop_decided=False):
+    """-> (status, why). planted / standing_after: oak counts on the tree squares; chop_seen: a raider's current job was
+    the chop; chop_decided: the chop was only TryCross's next decision (chop_state). Pure."""
     if not planted:
         return "UNMEASURED", "no oak stood after planting (terrain refused)"
     if standing_after is None:
@@ -282,6 +293,9 @@ def tree_verdict(planted, standing_after, chop_seen, came_near):
     # r55 PASSed on chopSeen alone, 6 of 6 standing, ~8000 ticks of chop jobs)
     if chop_seen:
         return "FAIL", "RM_RaiderChopForLadder jobs were seen but every oak still stands: chopped, never felled"
+    if chop_decided:
+        return "FAIL", ("TryCross decided RM_RaiderChopForLadder (next=) but no raider's job ever was the chop: "
+                        "decided, never started")
     if came_near < 1:
         return "UNMEASURED", "no raider came within 15 squares"
     return "FAIL", "raiders came near, every oak still stands and no RM_RaiderChopForLadder job was seen"
@@ -750,8 +764,10 @@ def _run(argv, hold):
                         res["ruleLeave"][r_["id"]] = t
         if a.trees and k % 4 == 0:
             for r_ in raiders:
-                if r_.get("spawned") and not r_.get("dead") and "RM_RaiderChopForLadder" in job_trace(B, r_["id"]):
-                    res.setdefault("chopSeen", []).append((t, r_["id"]))
+                if r_.get("spawned") and not r_.get("dead"):
+                    cs_ = chop_state(job_trace(B, r_["id"]))
+                    if cs_:
+                        res.setdefault("chopSeen" if cs_ == "running" else "chopDecided", []).append((t, r_["id"]))
         if k % 8 == 0 or k == 1:
             near = [r_ for r_ in raiders if r_["x"] is not None and cheb((r_["x"], r_["z"]), c) <= NEAR]
             say("  t+%5d  raiders %d (near %d, dead %d, downed %d)  closest %s  colonists down/dead %d" % (
@@ -921,9 +937,11 @@ def _run(argv, hold):
                       limit=5) or {}).get("things") or [] if "stump" in str(t_.get("def") or t_.get("defName")).lower()]
         except Exception as ex:  # noqa: BLE001 - an unknown-outcome client refuses later calls (see jobTrace)
             left, stumps = None, ["unread: %s" % ex]
-        st_t, why_t = tree_verdict(res.get("treesPlanted") or 0, left, bool(res.get("chopSeen")), cameNear)
+        st_t, why_t = tree_verdict(res.get("treesPlanted") or 0, left, bool(res.get("chopSeen")), cameNear,
+                                   bool(res.get("chopDecided")))
         row("LADDER_PARITY_RAIDER_FELLS_TREE", st_t, {"why": why_t, "planted": res.get("treesPlanted"), "standingAfter": left,
-            "stumps": stumps, "chopSeen": res.get("chopSeen"), "raidersWithin15": cameNear, "crossedOtherwise": ways,
+            "stumps": stumps, "chopSeen": res.get("chopSeen"), "chopDecided": res.get("chopDecided"),
+            "raidersWithin15": cameNear, "crossedOtherwise": ways,
             "bar": "a ladderless raider fells an oak within 30 squares of the east bank"})
     if a.jump_packs or a.preladder or a.colony_ladders:
         a2 = "UNMEASURED"       # jump packs come first in the owner's order: ladders/fill are not asked of this run

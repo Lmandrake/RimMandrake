@@ -196,3 +196,37 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   biome. A new capability extends the vision (Divergent). It moves no 0.1.0 bar.
 - **Acceptance test (as filed):** an offline render of the ramp along a real Ash'karr river (the links CSV) at three zooms,
   then his look in game.
+
+## Raiders at a deep pit: the short-ladder try and the chop that never starts (FlowWorks 0.2.0, refused from 0.1.0 by the same work bundle, 2026-11-28)
+- Both come from `RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH`. Its other two faults are fixed in 0.1.0
+  (`LADDER_PARITY_FIX_RAIDERS_SKIP_LEANING` 8d559e4074, `FLOWWORKS_CLIMBERS_REWIRE_NAMES_THAT_LEFT` b64b4353ef).
+- **Why not 0.1.0:** both serve `raiders_fetch_their_fallen` and `inv_raider_fetch_fallen`, which left 0.1.0 by his word of
+  2026-11-23 (the raid proof entry above), and both live checks stage a raid, which the raid pause holds. They move no
+  0.1.0 bar. The 0.1.0 decider `T_FETCH_FALLEN_OFFLINE` (`src/RimMandrake/FlowWorks/selftest_stage3_owed.py`) reads the
+  call that the short try changes, so a 0.1.0 landing would also send that decider back for a red run.
+- `RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT` (his card 2026-11-21: *"Try, and fall short"*): at a 4 m
+  (8 level) prison pit that holds a fallen comrade, free raiders set a portable ladder (3 m reach) on the pit's edge
+  square; it lies flat (the existing short graphic and inspect line), frees nobody (`RM_LadderRules.LadderLetsOut`), and
+  once it stands the slot reads blocked, so they fight and can be driven off. A 3 m pit keeps the working rescue.
+  - **Built and green offline, not landed:** `short_ladder_try_for_0.2.0.patch` beside this file (`git apply` it). It adds
+    the pure `RM_RaiderTrenchMath.FetchFallsShort`, a `fallShort` switch on `RM_RaiderTrench.LadderJob` (slots at any
+    depth), `RM_RaiderFetchFallen.LadderFor` (used by `TryFetch` and `ProofFetchPlan`, which prints `short=`), and the C#
+    case `RaiderFetch_short_ladder_attempt_at_8_levels_no_exit`. Seen 2026-11-28: red 12/13 on the parent (only that case,
+    on its call-site check), green 25/25 with `--only "RaiderFetch_*,RaiderTrench_*,LadderParity_*"`; the mod DLL built
+    with 0 warnings. When it lands, the `T_FETCH_FALLEN_OFFLINE` pattern for the ladder call in
+    `selftest_stage3_owed.py` must follow it to `LadderFor`.
+  - **Live acceptance (UNRUN, raid pause):** `concept_scenes.py` `_pit_trap(depth=8)` with the FETCH rows: a ladder job
+    starts at the 4 m pit, a ladder stands at the lip, no held raider leaves the pit; `sc_fetch_fallen` (3 m) still passes.
+- `RAIDER_CHOP_FIX_AXE_NEVER_LANDS` (his ladder card 2026-10-23: *"They don't carry wood, they look for something to chop
+  down, get the wood, then build it. Destructive."*): the ticket's reading, "ladderless raiders hold RM_RaiderChopForLadder
+  jobs for ~8000 ticks", was the instrument's misread. In r55 (`D:\ClaudeWork\rimmandrake\scratch\br1g_caps\r55.json`)
+  chopSeen matched the job name anywhere in `ProofJobTrace`, which includes the dry-run `next=` decision. Raider
+  Human37258 stood on its spawn square (155,125) from t+250 to t+6500 while chopSeen listed it at every 1000, and the
+  nearest oak stood 9 squares west; all six raiders stood still until t+3000 or later. So the chop was decided and never
+  started (or its walk never began); a slow cut (1400 work at PlantWorkSpeed 0.1 is 14000 ticks) is not shown by r55.
+  - **Instrument repaired (landed with this entry):** `raid_trench_proof.py` `chop_state` counts a chop only on `job=`, a
+    `next=` chop goes to `chopDecided`, and the row says "decided, never started". `selftest_raid_trench.py` read red on the
+    old code and green on the repair.
+  - **Owed in 0.2.0:** the first live run on the repaired instrument tells "decided, never started" from "chopping, never
+    felled", then the fix. Acceptance (as filed): `raid_trench_proof.py --direct --depth 4 --trees 6`:
+    `LADDER_PARITY_RAIDER_FELLS_TREE` PASS (a stump appears).

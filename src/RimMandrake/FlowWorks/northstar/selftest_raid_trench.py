@@ -78,6 +78,21 @@ chk(R.tree_verdict(6, 6, False, 3)[0] == "FAIL", "trees: can-fail, raiders near 
 chk(R.tree_verdict(0, 0, False, 3)[0] == "UNMEASURED", "trees: nothing planted UNMEASURED")
 chk(R.tree_verdict(6, 6, False, 0)[0] == "UNMEASURED", "trees: no raider near UNMEASURED")
 chk(R.tree_verdict(6, None, False, 3)[0] == "UNMEASURED", "trees: uncounted UNMEASURED")
+# RAIDER_CHOP_FIX_AXE_NEVER_LANDS (r55 2026-10-23): ProofJobTrace prints the job the raider RUNS (job=) and the job TryCross
+# WOULD give (next=, a dry run). r55's chopSeen matched the words anywhere, so a raider standing at its spawn square for
+# 6250 ticks with only next=RM_RaiderChopForLadder read as "chopping ~8000 ticks". A chop runs only on job=.
+_TR_NEXT = ("duty=AssaultColony toil=LordToil_AssaultColony job=Wait_Combat giver=JobGiver_AIFightEnemies started=12 exp=-1 "
+            "enemy=none | workEnds n=0 | next=RM_RaiderChopForLadder Thing_Plant_TreeOak37301")
+_TR_RUN = ("duty=AssaultColony toil=LordToil_AssaultColony job=RM_RaiderChopForLadder giver=JobGiver_RM_CrossTrench "
+           "started=900 exp=-1 enemy=none | workEnds n=0 | next=RM_RaiderChopForLadder Thing_Plant_TreeOak37301")
+chk(getattr(R, "chop_state", lambda _t: "running")(_TR_NEXT) == "decided",
+    "chop: a next= chop with another job running is a decision, never a chop (the r55 misread)")
+chk(getattr(R, "chop_state", lambda _t: None)(_TR_RUN) == "running", "chop: can-fail, job=RM_RaiderChopForLadder is a chop")
+chk(getattr(R, "chop_state", lambda _t: "running")("no pawn") is None, "chop: no trace, no chop")
+chk(R.tree_verdict(6, 6, False, 3, True)[0] == "FAIL" and "never started" in R.tree_verdict(6, 6, False, 3, True)[1],
+    "trees: decided but never started names itself (%r)" % (R.tree_verdict(6, 6, False, 3, True),))
+_src = open(R.__file__, encoding="utf-8").read()
+chk('"RM_RaiderChopForLadder" in job_trace(' not in _src, "chop: the sampling loop no longer matches the words anywhere in the trace")
 # CAUSEWAY_DIAGNOSE_WAITS_AT_THE_LIP (live 2026-10-31): a --direct raid gets no shovel from PostProcessSpawnedPawns; the
 # proof hands them out melee first, because a gunner with a sight line is held by vanilla's AIFightEnemies
 chk(R.shovel_order([("g1", "Mercenary_Gunner"), ("s1", "Mercenary_Slasher"), ("g2", "Mercenary_Gunner"),
