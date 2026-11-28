@@ -329,6 +329,11 @@ def swept(t):
                         changed[pid] = d
                 # SWEEP_PRISONER_FIX_NEVER_RETURNS: a prisoner or slave that left the map must be back ON it, still held by us
                 back_ids = _map_pawn_ids(t) if swept_ids else set()
+                # each swept colonist is back, not only one: the river's AliveChance is 1 and a death stops the clock, so
+                # a colonist still off the map after the return (the book at pending=0) is lost without a sign
+                for pid in sorted(swept_ids - set(held_kind)):
+                    if pid not in back_ids:
+                        changed.setdefault(pid, []).append("swept colonist not back on the map after the return")
                 for pid, status in sorted(held_kind.items()):
                     if pid not in swept_ids:
                         _note(t, "%s not swept in the wait" % status.lower(), pid)

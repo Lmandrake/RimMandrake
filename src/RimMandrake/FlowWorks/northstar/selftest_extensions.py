@@ -1745,7 +1745,9 @@ def _new_probes(EXT, RIV, base):
     # home with the rest (False: the live day 3 shape, gone and never back); held_status = the guest status the tool reads back
     # held_escapes: SWEEP_PRISONER_RETURN, the live day 4 shape (back on the map, then gone again before the stay ends)
     def swept(before=0, wash=True, edge_water=True, comes_back=True, turns_npc=False, held_gone=False, held_back=True,
-              held_status="Prisoner", held_escapes=False, blind_list=False):
+              held_status="Prisoner", held_escapes=False, blind_list=False, wash_n=1, back_one=False):
+        # wash_n: how many throwaway colonists the current carries off; back_one: the return walks only the first home
+        # and the rest stay off the map (the book still reads pending=0), a swept colonist lost without a sign
         st = {"pending": before, "spawned": [], "gone": set(), "ticks": 0, "returned": False, "villagers": [], "stayed": False}
 
         def h(tl, p):
@@ -1753,6 +1755,8 @@ def _new_probes(EXT, RIV, base):
                 if p.get("args") == "return":
                     if comes_back:
                         lost = set(st["villagers"][:1]) if (held_gone and not held_back) else set()
+                        if back_one:
+                            lost |= set(st["swept_colonists"][1:])
                         st["gone"] = set(i for i in st["gone"] if i in lost)
                     st["pending"] = 0
                     st["returned"] = True
@@ -1775,7 +1779,8 @@ def _new_probes(EXT, RIV, base):
                         st["gone"].add(st["villagers"][0])
                 elif wash and st["spawned"] and st["ticks"] >= 1:
                     st["pending"] = before + 1
-                    st["gone"].add(st["spawned"][0])
+                    st["swept_colonists"] = [i for i in st["spawned"] if i not in st["villagers"]][:wash_n]
+                    st["gone"].update(st["swept_colonists"])
                     if held_gone and st["villagers"]:
                         st["gone"].add(st["villagers"][0])
                 return {"success": True, "result": "SWEPT pending=%d" % st["pending"]}
@@ -1816,7 +1821,8 @@ def _new_probes(EXT, RIV, base):
                      ({"held_gone": True}, "PASS"), ({"held_gone": True, "held_back": False}, "FAIL"),
                      ({"held_gone": True, "held_status": "Guest"}, "FAIL"),
                      ({"held_gone": True, "held_escapes": True}, "FAIL"), ({"held_escapes": True}, "PASS"),
-                     ({"blind_list": True}, "UNMEASURED")):
+                     ({"blind_list": True}, "UNMEASURED"), ({"wash_n": 2}, "PASS"),
+                     ({"wash_n": 2, "back_one": True}, "FAIL")):
         got, st = swept(**kw)
         if got != want:
             out.append("returns_home %s: %s, want %s" % (kw, got, want))
