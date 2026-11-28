@@ -383,10 +383,21 @@ def read_mod(root, folder, names, live=True):
         m["unread"].append("journal.md: could not be read, so its open questions are not known")
     m["dcycles"] = designer_cycles(s) if s is not None else UNM
     m["_journal"] = j
+    m["fast_adds"] = fast_add_lines(root, folder)
     m["files"] = [os.path.join("design", "concepts", folder, p) for p in
                   ("journal.md", "version/VERSION.json", "stage.json", "version/test_table.md")
                   if os.path.exists(os.path.join(c, p))]
     return m
+
+
+def fast_add_lines(root, folder):
+    """-> the mod's fast add lines, one per fast add of its current version ("Fast add: <idea>: <state>"; fast_add.py,
+    design/specs/2026-11-28-fast-add-lane/boundary.md). A lane that cannot be read is one UNMEASURED line, named."""
+    try:
+        import fast_add as FA
+        return FA.page_lines(root, folder)
+    except Exception as e:      # noqa: BLE001  the page names what it could not read and goes on
+        return ["Fast add: UNMEASURED (fast_add.py: %s: %s)" % (e.__class__.__name__, e)]
 
 
 def disagreements(m, v, s, tt, j):
@@ -2044,15 +2055,17 @@ def one_line_md(d):
         label, _ver, where, _w, needs, last = r
         ver = ("no Design Version named yet" if m.get("versionless") else
                m["version"] + (", locked" if m["state"].startswith("locked") else ", " + m["state"].split(":")[0].strip()))
+        adds = ["  - " + x for x in m.get("fast_adds") or []]
         if folded(m):
             kind = re.match(r"[A-Za-z ]+?(?=:|$)", str(m["waits_on"]))
             off.append("- %s: %s, %s (%s)" % (label, where, ver, (kind.group(0) if kind else "held").lower()))
+            off += adds
             continue
         out += ["- **%s** \u00b7 %s \u00b7 %s \u00b7 last movement %s" % (label, ver, where, last),
                 "  - Waits on: " + waits_text(m),
-                "  - Needs you: " + needs]
+                "  - Needs you: " + needs] + adds
     if off:
-        out += ["", "**Held or off (%d):**" % len(off), ""] + off
+        out += ["", "**Held or off (%d):**" % len([x for x in off if x.startswith("- ")]), ""] + off
     return out + [""]
 
 
@@ -2170,6 +2183,9 @@ def build(d, now):
         "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % (val(c) if c == UNM else esc(c)) for c in r) for r in rows))]
     if off:
         body += ["<p class='m' style='font-size:12.5px'>Held or off (%d): %s.</p>" % (len(off), esc(", ".join(off)))]
+    adds = ["%s: %s" % (m["label"], x) for m in d["mods"] for x in m.get("fast_adds") or []]
+    if adds:    # each open fast add in one line (fast_add.py)
+        body += ["<p class='m'>%s</p>" % "<br>".join(esc(x) for x in adds)]
     if note:
         body += ["<p class='m'>%s</p>" % esc(note)]
     body += ["<p class='m'><a href='%s.html'>Everything behind these numbers</a> (%s): the whole lists, each mod's card, "

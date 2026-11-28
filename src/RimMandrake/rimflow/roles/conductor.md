@@ -474,6 +474,8 @@ python3 src/RimMandrake/rimflow/list_dispatch.py pause off|on [--why "..."]   th
 ./pipe set|add|reset|limit|queue|undo ...     counts, limits and the queue (pipeline_control.py)
 ./pipe model <Mod> fable|default --why "..."  that mod's builders (Designer, build, fixer, steward, holder) on Fable 5.2,
                                              caps x2; judges and the in-game driver keep theirs (mod_model.py)
+python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<his words>" --design-file <F> [--dry-run]   one small idea of his:
+                                             ticket, brief, one worker (standing_rulings.md §A fast add); status <ID> reads its five parts
 python3 src/RimMandrake/rimflow/mod_owner_hold.py lift <Mod> --said "<his words>"   lift his hold (store + mirror)
 python3 src/RimMandrake/rimflow/mod_owner_hold.py lift <Mod> --per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE --why "..."
                                              your own lift (owner 2026-11-19: "Conductor should also be able to lift a Hold.

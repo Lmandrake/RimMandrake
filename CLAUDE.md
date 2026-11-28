@@ -673,6 +673,26 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Detail: `design/RimMandrake/standing_rulings.md` §Mod Design Versions. Draft build plan:
   `design/specs/2026-11-13-mod-design-versions.md`.
 
+## A fast add takes one small idea of his to the game
+
+- A fast add is one small idea of the owner for a mod in the Maturation Pipeline. It goes from his words to a tested
+  change, one bar and one walk station. The mod does not move back a stage. The idea skips the Designer, the blind
+  challenge cycles and the coverage judge.
+- The Conductor opens it with one command: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<his
+  words>" --design-file <F>`. The command files the ticket, writes the brief from `roles/fast_add.md` and launches one
+  detached worker. `--dry-run` does nothing.
+- The lane refuses a mod that is not locked in the pipeline, a held mod, a passed version and a bar with a number.
+  Each refusal names its path to pass. The idea for a passed version goes on the mod's next-version list.
+- An idea is small when it is one mechanic or change, with one new bar, no new art, and no change to the check of
+  another bar. A count of lines or files never decides it. A worker that finds the idea is not small runs
+  `fast_add.py stop`, and the idea goes to the Designer.
+- A fast add keeps the tests: offline cases red first, one live scene PASS on the build and FAIL on a planted fault,
+  one fresh reader. His look at his walk decides it.
+- Two writers on one mod are expected. The worker does not wait for the other run.
+- `fast_add.py status <ID>` closes the ticket when its five parts hold. A note does not close it.
+- Full text: `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game. Page:
+  `design/specs/2026-11-28-fast-add-lane/boundary.md`.
+
 ## The test is built with the item, offline and live
 
 - The run that builds an item also writes its offline selftest and its live bridge test. Later these join the formal

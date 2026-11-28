@@ -3400,3 +3400,59 @@ Crystallize is the consolidation pass (the `crystallize` skill of MandrakeWorkfl
 ## 🔴 Never send him to a computer you can reach yourself — owner, 2026-10-31
 
 The rule is a user-level rule. Here, reach the other machine over Tailscale.
+
+## A fast add takes one small idea of his to the game — owner, 2026-11-28
+
+His words, 9:05 AM PST 2026-11-28, at the end of his order for the FlowWorks ladder weight limit
+(`RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH`): "Fast add mode. Let's develop this capability for
+simple tickets like this to not clog the whole pipeline up for a single idea." He ordered the work started at once
+(about 9:20 AM PST). The lane: `src/RimMandrake/rimflow/fast_add.py`, its worker template
+`src/RimMandrake/rimflow/roles/fast_add.md`, and its page `design/specs/2026-11-28-fast-add-lane/boundary.md`. Item
+`RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE`.
+
+- A fast add is one small idea of the owner for a mod that is in the Maturation Pipeline. The lane takes the idea from
+  his words to a tested change in the mod and one station on his walk. The mod does not move back a stage. The idea
+  does not pass through the Designer, the blind challenge cycles or the coverage judge.
+- The Conductor writes a design file: header lines `Name:`, `Idea:`, `Bar:`, `Test:` and `Said-at:`, then one design
+  paragraph (what the player sees, the one parameter and its default, what must pass and what must fail). Then one
+  command opens the fast add: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<his words>"
+  --design-file <F>`. With no words of his, `--why "<reason>"` makes it the Conductor's own act. `--dry-run` prints
+  the ticket, the brief and the launch, and does nothing.
+- `open` writes the lane's record (`infrastructure/state/fast_adds/<ID>.json`) and lands it. It files the ticket with
+  his words and the outcome check `fast_add.py status <ID>`. It writes the worker's brief from the template and
+  launches one detached worker (`detached_helper.py`). It prints the ticket, the brief path and the run.
+- `open` refuses, and each refusal names its path to pass:
+  - a mod that is not in the pipeline, or whose version is not locked: the idea goes to the Designer by the ordinary
+    route;
+  - a mod that his hold or a `pipe off` row holds: the refusal quotes the hold and names its lift;
+  - a mod whose current version is passed: the lane writes the idea, with his words, on the mod's
+    `version/next_version/README.md`;
+  - a bar sentence that holds a number, or that `bar_rule.py` reads as a tuning number: write what the player sees,
+    and put the number in the design as the Mod Setting's default.
+  - A fault of form in the design file is repaired in the call (a missing idea or time) or handed back in the same
+    call with the form that passes. It never stops the work.
+- An idea is small when it is one mechanic or one change, with one new bar, and it needs no new art and changes the
+  check of no other bar. No count of lines or files decides it. The worker can find in the build that the idea needs
+  new art, changes another bar, or reaches into a second mod. Then the worker runs `fast_add.py stop <ID> --why "..."`:
+  the reason goes on the ticket, and the idea, with his words, goes on the mod's next-version list for the Designer.
+- A fast add keeps the tests: the offline cases are written first and seen to fail; the live scene is seen to PASS on
+  the build and to FAIL on a planted fault; one fresh reader reads the change once (`fresh_reader.py file`). His look
+  at his walk decides the idea, as for every bar.
+- A fast add adds to the mod's records: one bar on the locked current version, recorded as his words
+  (`maturation.py lock-bars --add --source OWNER:<tsn>`, then `designer_stage.py repin`); rows in `test_table.json`
+  that carry `"fast_add": "<ID>"`; one station at the end of the mod's walk map, so that no station number moves.
+  Stage 6 counts the fast add's live row like any other row. Only the checks that the change touches run again.
+- Two writers on one mod are expected. The worker does not wait for a live run on the same mod and does not join it.
+  The brief names the other runs that `open` saw on the mod, and five rules: stay out of the files that the live run's
+  state file names; run `./sync` before the last build; build the DLL from the merged sources; never merge a DLL by
+  hand; when a record refuses a write because the other run holds it, write the refusal on the ticket and do that
+  paperwork last.
+- The Maturation Pipeline page shows, under each mod, one line for each fast add of the mod's current version: the idea
+  in plain words and its state (building, tested offline, tested in game, at your walk as station N, or stopped). The
+  line holds no token or spend figure.
+- The lane ends a fast add by a check. `fast_add.py status <ID>` reads five parts from the mod's own records: the
+  offline rows pass on their present build; the live row is recorded, or UNRUN with its command; the bar is on the
+  locked version; the station is on the walk map; the fresh reader is filed. The ticket closes when the check reads
+  done. A note does not close it.
+- A ticket that a hand opened before the lane joins its record with `fast_add.py adopt <ID> <Mod> --idea "..." --bar
+  "..."`. The ladder weight limit is the first fast add, adopted on 2026-11-28.
