@@ -1,0 +1,26 @@
+07:19:34 fresh quicktest map
+07:19:47 calm world (peaceful=True)
+07:20:46 cleared
+07:22:03 visuals: 39 stations placed
+07:25:03 gallery: 91 stations placed
+07:25:16 visuals verified: 39 of 39 stations as built
+07:25:29 gallery verified: 90 of 91 stations as built (0 placeholders or absent-def stations not read)
+07:25:30 DONE in 356.2s; visuals 39/39, gallery 90/91; 10 notes (Transient/fw_review_map_verify.json)
+[bridge split] 356.3 s wall: load 6.3 / ticks 2.3 / reads 30.3 / other 170.7 / outside calls 146.7 s
+[bridge split] WARN 1611 calls of jawa/flowworks_excavation_drive (65.5 s): batch them
+[bridge split] WARN 501 calls of jawa/static_call (19.8 s): batch them
+[bridge split] WARN 396 calls of jawa/build_batch (16.8 s): batch them
+[bridge split] WARN 271 calls of jawa/list_things (10.2 s): batch them
+[bridge split] WARN 235 calls of jawa/list_pawns (8.8 s): batch them
+[bridge split] WARN 234 calls of jawa/flowworks_excavation_rect (8.9 s): batch them
+[bridge split] WARN 208 calls of jawa/paint_area (7.8 s): batch them
+[bridge split] WARN 179 calls of jawa/set_terrain_batch (7.6 s): batch them
+[bridge split] WARN 178 calls of jawa/set_thing_props (7.1 s): batch them
+[bridge split] WARN 105 calls of jawa/destroy_batch (22.4 s): batch them
+[bridge split] WARN 105 calls of jawa/set_roof_batch (4.1 s): batch them
+[bridge split] WARN 104 calls of jawa/set_fog (4.1 s): batch them
+[bridge split] WARN 86 calls of jawa/mod_settings_fields (4.2 s): batch them
+[bridge split] WARN 75 calls of jawa/spawn_batch (3.0 s): batch them
+[bridge split] WARN 71 calls of jawa/spawn_pawn (2.8 s): batch them
+[bridge split] WARN 71 calls of rimworld/spawn_thing (0.5 s): batch them
+[bridge split] WARN 52 calls of jawa/set_draft (2.1 s): batch them

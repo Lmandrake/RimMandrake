@@ -1,0 +1,338 @@
+OWNER REVIEW MAP FLOWWORKS_OWNER_REVIEW_20261128_0759  origin (28, 100)  rect (25, 94, 64, 70)  rows ['gates', 'shallows', 'bars_access']
+ROW gates: RM_Sluice (E-W and N-S canals, four facings closed + one held open)
+  dig (28, 119) depth 1
+  dig (29, 119) depth 1
+  dig (30, 119) depth 1
+  dig (31, 119) depth 1
+  dig (32, 119) depth 1
+  place RM_Sluice at (30, 119) rot=1(East) stuff=WoodLog
+  fill body at (28, 119) = 0.50 m
+  fill body at (32, 119) = 0.20 m
+  station 1 (gates_sluice) (28, 116, 5, 5): EW canal, RM_Sluice, facing East, closed, 0.5 m against 0.2 m of water
+  dig (35, 119) depth 1
+  dig (36, 119) depth 1
+  dig (37, 119) depth 1
+  dig (38, 119) depth 1
+  dig (39, 119) depth 1
+  place RM_Sluice at (37, 119) rot=3(West) stuff=WoodLog
+  fill body at (35, 119) = 0.50 m
+  fill body at (39, 119) = 0.20 m
+  station 2 (gates_sluice) (35, 116, 5, 5): EW canal, RM_Sluice, facing West, closed, 0.5 m against 0.2 m of water
+  dig (43, 116) depth 1
+  dig (43, 117) depth 1
+  dig (43, 118) depth 1
+  dig (43, 119) depth 1
+  dig (43, 120) depth 1
+  place RM_Sluice at (43, 118) rot=0(North) stuff=WoodLog
+  fill body at (43, 116) = 0.50 m
+  fill body at (43, 120) = 0.20 m
+  station 3 (gates_sluice) (42, 116, 5, 5): NS canal, RM_Sluice, facing North, closed, 0.5 m against 0.2 m of water
+  dig (50, 116) depth 1
+  dig (50, 117) depth 1
+  dig (50, 118) depth 1
+  dig (50, 119) depth 1
+  dig (50, 120) depth 1
+  place RM_Sluice at (50, 118) rot=2(South) stuff=WoodLog
+  fill body at (50, 116) = 0.50 m
+  fill body at (50, 120) = 0.20 m
+  station 4 (gates_sluice) (49, 116, 5, 5): NS canal, RM_Sluice, facing South, closed, 0.5 m against 0.2 m of water
+  dig (56, 119) depth 1
+  dig (57, 119) depth 1
+  dig (58, 119) depth 1
+  dig (59, 119) depth 1
+  dig (60, 119) depth 1
+  fill (56, 119) = 1 notches (0.5 m)
+  fill (57, 119) = 1 notches (0.5 m)
+  fill (59, 119) = 1 notches (0.5 m)
+  fill (60, 119) = 1 notches (0.5 m)
+  place RM_Sluice at (58, 119) rot=1(East) stuff=WoodLog
+  hold open (58, 119) (Hold open button + a colonist walks in)
+  station 5 (gates_sluice) (56, 116, 5, 5): EW canal, RM_Sluice, facing East, HELD OPEN [DOOR RM_Sluice open=True seals=False | depth 1 water 10000dL]
+  advance 250 ticks
+ROW gates: RM_SecurityGrateDoor (E-W and N-S canals, four facings closed + one held open)
+  dig (28, 128) depth 1
+  dig (29, 128) depth 1
+  dig (30, 128) depth 1
+  dig (31, 128) depth 1
+  dig (32, 128) depth 1
+  fill (28, 128) = 1 notches (0.5 m)
+  fill (29, 128) = 1 notches (0.5 m)
+  fill (31, 128) = 1 notches (0.5 m)
+  fill (32, 128) = 1 notches (0.5 m)
+  place RM_SecurityGrateDoor at (30, 128) rot=1(East) stuff=Steel
+  station 6 (gates_grate) (28, 125, 5, 5): EW canal, RM_SecurityGrateDoor, facing East, closed
+  dig (35, 128) depth 1
+  dig (36, 128) depth 1
+  dig (37, 128) depth 1
+  dig (38, 128) depth 1
+  dig (39, 128) depth 1
+  fill (35, 128) = 1 notches (0.5 m)
+  fill (36, 128) = 1 notches (0.5 m)
+  fill (38, 128) = 1 notches (0.5 m)
+  fill (39, 128) = 1 notches (0.5 m)
+  place RM_SecurityGrateDoor at (37, 128) rot=3(West) stuff=Steel
+  station 7 (gates_grate) (35, 125, 5, 5): EW canal, RM_SecurityGrateDoor, facing West, closed
+  dig (43, 125) depth 1
+  dig (43, 126) depth 1
+  dig (43, 127) depth 1
+  dig (43, 128) depth 1
+  dig (43, 129) depth 1
+  fill (43, 125) = 1 notches (0.5 m)
+  fill (43, 126) = 1 notches (0.5 m)
+  fill (43, 128) = 1 notches (0.5 m)
+  fill (43, 129) = 1 notches (0.5 m)
+  place RM_SecurityGrateDoor at (43, 127) rot=0(North) stuff=Steel
+  station 8 (gates_grate) (42, 125, 5, 5): NS canal, RM_SecurityGrateDoor, facing North, closed
+  dig (50, 125) depth 1
+  dig (50, 126) depth 1
+  dig (50, 127) depth 1
+  dig (50, 128) depth 1
+  dig (50, 129) depth 1
+  fill (50, 125) = 1 notches (0.5 m)
+  fill (50, 126) = 1 notches (0.5 m)
+  fill (50, 128) = 1 notches (0.5 m)
+  fill (50, 129) = 1 notches (0.5 m)
+  place RM_SecurityGrateDoor at (50, 127) rot=2(South) stuff=Steel
+  station 9 (gates_grate) (49, 125, 5, 5): NS canal, RM_SecurityGrateDoor, facing South, closed
+  dig (56, 128) depth 1
+  dig (57, 128) depth 1
+  dig (58, 128) depth 1
+  dig (59, 128) depth 1
+  dig (60, 128) depth 1
+  fill (56, 128) = 1 notches (0.5 m)
+  fill (57, 128) = 1 notches (0.5 m)
+  fill (59, 128) = 1 notches (0.5 m)
+  fill (60, 128) = 1 notches (0.5 m)
+  place RM_SecurityGrateDoor at (58, 128) rot=1(East) stuff=Steel
+  hold open (58, 128) (Hold open button + a colonist walks in)
+  station 10 (gates_grate) (56, 125, 5, 5): EW canal, RM_SecurityGrateDoor, facing East, HELD OPEN [DOOR RM_SecurityGrateDoor open=True seals=False | depth 1 wa]
+ROW shallows: 0.2 / 0.5 / 1 / 1.5 / 2 / 5 m
+  dig (28, 135) depth 1
+  dig (29, 135) depth 1
+  dig (30, 135) depth 1
+  dig (31, 135) depth 1
+  dig (32, 135) depth 1
+  fill body at (28, 135) = 0.20 m
+  station 11 (shallows) (28, 135, 5, 1): 0.2 m: 5-square strip, 0.2 m of water (2,000 L) in 0.5 m holes
+  dig (35, 134) depth 1
+  dig (35, 135) depth 1
+  dig (35, 136) depth 1
+  dig (36, 134) depth 1
+  dig (36, 135) depth 1
+  dig (36, 136) depth 1
+  dig (37, 134) depth 1
+  dig (37, 135) depth 1
+  dig (37, 136) depth 1
+  fill (35, 134) = 1 notches (0.5 m)
+  fill (35, 135) = 1 notches (0.5 m)
+  fill (35, 136) = 1 notches (0.5 m)
+  fill (36, 134) = 1 notches (0.5 m)
+  fill (36, 135) = 1 notches (0.5 m)
+  fill (36, 136) = 1 notches (0.5 m)
+  fill (37, 134) = 1 notches (0.5 m)
+  fill (37, 135) = 1 notches (0.5 m)
+  fill (37, 136) = 1 notches (0.5 m)
+  station 12 (shallows) (35, 134, 3, 3): 0.5 m: pit 1 deep, 1 notches
+  dig (40, 134) depth 2
+  dig (40, 135) depth 2
+  dig (40, 136) depth 2
+  dig (41, 134) depth 2
+  dig (41, 135) depth 2
+  dig (41, 136) depth 2
+  dig (42, 134) depth 2
+  dig (42, 135) depth 2
+  dig (42, 136) depth 2
+  fill (40, 134) = 2 notches (1.0 m)
+  fill (40, 135) = 2 notches (1.0 m)
+  fill (40, 136) = 2 notches (1.0 m)
+  fill (41, 134) = 2 notches (1.0 m)
+  fill (41, 135) = 2 notches (1.0 m)
+  fill (41, 136) = 2 notches (1.0 m)
+  fill (42, 134) = 2 notches (1.0 m)
+  fill (42, 135) = 2 notches (1.0 m)
+  fill (42, 136) = 2 notches (1.0 m)
+  station 13 (shallows) (40, 134, 3, 3): 1.0 m: pit 2 deep, 2 notches
+  dig (45, 134) depth 3
+  dig (45, 135) depth 3
+  dig (45, 136) depth 3
+  dig (46, 134) depth 3
+  dig (46, 135) depth 3
+  dig (46, 136) depth 3
+  dig (47, 134) depth 3
+  dig (47, 135) depth 3
+  dig (47, 136) depth 3
+  fill (45, 134) = 3 notches (1.5 m)
+  fill (45, 135) = 3 notches (1.5 m)
+  fill (45, 136) = 3 notches (1.5 m)
+  fill (46, 134) = 3 notches (1.5 m)
+  fill (46, 135) = 3 notches (1.5 m)
+  fill (46, 136) = 3 notches (1.5 m)
+  fill (47, 134) = 3 notches (1.5 m)
+  fill (47, 135) = 3 notches (1.5 m)
+  fill (47, 136) = 3 notches (1.5 m)
+  station 14 (shallows) (45, 134, 3, 3): 1.5 m: pit 3 deep, 3 notches
+  dig (50, 134) depth 4
+  dig (50, 135) depth 4
+  dig (50, 136) depth 4
+  dig (51, 134) depth 4
+  dig (51, 135) depth 4
+  dig (51, 136) depth 4
+  dig (52, 134) depth 4
+  dig (52, 135) depth 4
+  dig (52, 136) depth 4
+  fill (50, 134) = 4 notches (2.0 m)
+  fill (50, 135) = 4 notches (2.0 m)
+  fill (50, 136) = 4 notches (2.0 m)
+  fill (51, 134) = 4 notches (2.0 m)
+  fill (51, 135) = 4 notches (2.0 m)
+  fill (51, 136) = 4 notches (2.0 m)
+  fill (52, 134) = 4 notches (2.0 m)
+  fill (52, 135) = 4 notches (2.0 m)
+  fill (52, 136) = 4 notches (2.0 m)
+  station 15 (shallows) (50, 134, 3, 3): 2.0 m: pit 4 deep, 4 notches
+  dig (55, 134) depth 10
+  dig (55, 135) depth 10
+  dig (55, 136) depth 10
+  dig (56, 134) depth 10
+  dig (56, 135) depth 10
+  dig (56, 136) depth 10
+  dig (57, 134) depth 10
+  dig (57, 135) depth 10
+  dig (57, 136) depth 10
+  fill (55, 134) = 10 notches (5.0 m)
+  fill (55, 135) = 10 notches (5.0 m)
+  fill (55, 136) = 10 notches (5.0 m)
+  fill (56, 134) = 10 notches (5.0 m)
+  fill (56, 135) = 10 notches (5.0 m)
+  fill (56, 136) = 10 notches (5.0 m)
+  fill (57, 134) = 10 notches (5.0 m)
+  fill (57, 135) = 10 notches (5.0 m)
+  fill (57, 136) = 10 notches (5.0 m)
+  station 16 (shallows) (55, 134, 3, 3): 5.0 m: pit 10 deep, 10 notches
+  dig (60, 134) depth 2
+  dig (60, 135) depth 2
+  dig (60, 136) depth 2
+  dig (61, 134) depth 2
+  dig (61, 135) depth 2
+  dig (61, 136) depth 2
+  dig (62, 134) depth 2
+  dig (62, 135) depth 2
+  dig (62, 136) depth 2
+  station 17 (shallows) (60, 134, 3, 3): dry: 1 m hole, no water
+  advance 250 ticks
+ROW bars_access: portable ladder (2 m pit, 4 m wall), climbing gear on the ground and worn, a concealed pit
+  dig (178, 130) depth 4
+  dig (178, 131) depth 4
+  dig (178, 132) depth 4
+  dig (179, 130) depth 4
+  dig (179, 131) depth 4
+  dig (179, 132) depth 4
+  dig (180, 130) depth 4
+  dig (180, 131) depth 4
+  dig (180, 132) depth 4
+  place RM_LadderPortable at (179, 132) rot=0(North)
+  station 18 (bars_access) (178, 130, 3, 3): portable ladder leaning in a 2 m pit
+  dig (183, 130) depth 8
+  dig (183, 131) depth 8
+  dig (183, 132) depth 8
+  dig (184, 130) depth 8
+  dig (184, 131) depth 8
+  dig (184, 132) depth 8
+  dig (185, 130) depth 8
+  dig (185, 131) depth 8
+  dig (185, 132) depth 8
+  place RM_LadderPortable at (184, 132) rot=0(North)
+  station 19 (bars_access) (183, 130, 3, 3): portable ladder against a 4 m wall (too short: lies flat)
+  dig (188, 130) depth 8
+  dig (188, 131) depth 8
+  dig (188, 132) depth 8
+  dig (189, 130) depth 8
+  dig (189, 131) depth 8
+  dig (189, 132) depth 8
+  dig (190, 130) depth 8
+  dig (190, 131) depth 8
+  dig (190, 132) depth 8
+  colonist at (189, 131) (WEARS climbing gear, 4 m sheer pit) wearing RM_ClimbingGear
+  station 20 (bars_access) (188, 130, 3, 3): climbing gear worn: colonist in a 4 m sheer pit
+  dig (193, 130) depth 8
+  dig (193, 131) depth 8
+  dig (193, 132) depth 8
+  dig (194, 130) depth 8
+  dig (194, 131) depth 8
+  dig (194, 132) depth 8
+  dig (195, 130) depth 8
+  dig (195, 131) depth 8
+  dig (195, 132) depth 8
+  colonist at (194, 131) (no gear, 4 m sheer pit (control))
+  station 21 (bars_access) (193, 130, 3, 3): no gear: control colonist in a 4 m sheer pit
+  item RM_ClimbingGear at (198, 131) (spawn_batch)
+  station 22 (bars_access) (198, 131, 1, 1): climbing gear item on the ground
+  dig (201, 130) depth 4
+  dig (201, 131) depth 4
+  dig (201, 132) depth 4
+  dig (202, 130) depth 4
+  dig (202, 131) depth 4
+  dig (202, 132) depth 4
+  dig (203, 130) depth 4
+  dig (203, 131) depth 4
+  dig (203, 132) depth 4
+  place RM_PitCover_PlankLattice at (201, 130) rot=-
+  place RM_PitCover_PlankLattice at (201, 131) rot=-
+  place RM_PitCover_PlankLattice at (201, 132) rot=-
+  place RM_PitCover_PlankLattice at (202, 130) rot=-
+  place RM_PitCover_PlankLattice at (202, 131) rot=-
+  place RM_PitCover_PlankLattice at (202, 132) rot=-
+  place RM_PitCover_PlankLattice at (203, 130) rot=-
+  place RM_PitCover_PlankLattice at (203, 131) rot=-
+  place RM_PitCover_PlankLattice at (203, 132) rot=-
+  station 23 (bars_access) (201, 130, 3, 3): concealed pit (planks) over a 2 m pit
+  review_label clear tag=owner_review_stage; add 23 station labels
+    label 30|121|1|EW E|#ffd27f|small|owner_review_stage
+    label 37|121|2|EW W|#ffd27f|small|owner_review_stage
+    label 44|121|3|NS N|#ffd27f|small|owner_review_stage
+    label 51|121|4|NS S|#ffd27f|small|owner_review_stage
+    label 58|121|5|EW E OPEN|#ffd27f|small|owner_review_stage
+    label 30|130|6|EW E|#ffd27f|small|owner_review_stage
+    label 37|130|7|EW W|#ffd27f|small|owner_review_stage
+    label 44|130|8|NS N|#ffd27f|small|owner_review_stage
+    label 51|130|9|NS S|#ffd27f|small|owner_review_stage
+    label 58|130|10|EW E OPEN|#ffd27f|small|owner_review_stage
+    label 30|136|11|0.2 m|#ffd27f|small|owner_review_stage
+    label 36|137|12|0.5 m|#ffd27f|small|owner_review_stage
+    label 41|137|13|1.0 m|#ffd27f|small|owner_review_stage
+    label 46|137|14|1.5 m|#ffd27f|small|owner_review_stage
+    label 51|137|15|2.0 m|#ffd27f|small|owner_review_stage
+    label 56|137|16|5.0 m|#ffd27f|small|owner_review_stage
+    label 61|137|17|dry|#ffd27f|small|owner_review_stage
+    label 179|133|18|ladder 2m|#ffd27f|small|owner_review_stage
+    label 184|133|19|ladder 4m|#ffd27f|small|owner_review_stage
+    label 189|133|20|gear worn|#ffd27f|small|owner_review_stage
+    label 194|133|21|no gear|#ffd27f|small|owner_review_stage
+    label 198|132|22|gear item|#ffd27f|small|owner_review_stage
+    label 202|133|23|planks|#ffd27f|small|owner_review_stage
+  review_sign clear prefix 'SIGN '; place 23 station sign books
+SWATCH: vanilla WaterShallow (26, 95, 3, 3), photographed and measured before the save (water must read blue over red)
+FINISH: kill hostiles, Clear weather, step toward midday, frame, shoot, save 'FLOWWORKS_OWNER_REVIEW_20261128_0759'
+NOTE: origin moved to (28, 100) to fit the 250x250 map
+NOTE: map biome RM_TheRot
+NOTE: closed sluice sides (28, 119) / (32, 119) read water m [0.5, 0.2]
+NOTE: closed sluice sides (35, 119) / (39, 119) read water m [0.5, 0.2]
+NOTE: closed sluice sides (43, 116) / (43, 120) read water m [0.5, 0.2]
+NOTE: closed sluice sides (50, 116) / (50, 120) read water m [0.5, 0.2]
+NOTE: 0.2 m strip (28, 135) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (29, 135) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (30, 135) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (31, 135) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: 0.2 m strip (32, 135) readout {'kind': 'water', 'hole_m': 0.5, 'water_m': 0.2, 'litres': 400, 'dl': 4000, 'text': 'Hole 0.5 m � Water 0.20 m (400 L)'}
+NOTE: approx hour 10.3 (ticksAbs mod day, longitude ignored)
+NOTE: water swatch (26, 95, 3, 3) mean RGB [86.4, 92.9, 91.4] -> reads as water
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\row_gates_sluice_labelled.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\row_gates_grate_labelled.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\row_shallows_labelled.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\row_bars_access_labelled.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\overview.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\water_swatch.png
+[bridge split] 88.9 s wall: load 0.0 / ticks 13.3 / reads 1.5 / other 23.4 / outside calls 50.6 s
+[bridge split] WARN 423 calls of jawa/destroy_batch (13.1 s): batch them
+[bridge split] WARN 232 calls of jawa/flowworks_excavation_drive (3.4 s): batch them
+[bridge split] WARN 60 calls of jawa/list_things (1.2 s): batch them

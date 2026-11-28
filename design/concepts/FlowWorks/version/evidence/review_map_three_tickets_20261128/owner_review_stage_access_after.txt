@@ -1,0 +1,102 @@
+OWNER REVIEW MAP FLOWWORKS_OWNER_REVIEW_20261128_0802  origin (28, 100)  rect (25, 94, 64, 70)  rows ['bars_access']
+ROW bars_access: portable ladder (2 m pit, 4 m wall), climbing gear on the ground and worn, a concealed pit
+  dig (178, 130) depth 4
+  dig (178, 131) depth 4
+  dig (178, 132) depth 4
+  dig (179, 130) depth 4
+  dig (179, 131) depth 4
+  dig (179, 132) depth 4
+  dig (180, 130) depth 4
+  dig (180, 131) depth 4
+  dig (180, 132) depth 4
+  place RM_LadderPortable at (179, 132) rot=0(North)
+  station 1 (bars_access) (178, 130, 3, 3): portable ladder leaning in a 2 m pit
+  dig (183, 130) depth 8
+  dig (183, 131) depth 8
+  dig (183, 132) depth 8
+  dig (184, 130) depth 8
+  dig (184, 131) depth 8
+  dig (184, 132) depth 8
+  dig (185, 130) depth 8
+  dig (185, 131) depth 8
+  dig (185, 132) depth 8
+  place RM_LadderPortable at (184, 132) rot=0(North)
+  station 2 (bars_access) (183, 130, 3, 3): portable ladder against a 4 m wall (too short: lies flat)
+  dig (188, 130) depth 8
+  dig (188, 131) depth 8
+  dig (188, 132) depth 8
+  dig (189, 130) depth 8
+  dig (189, 131) depth 8
+  dig (189, 132) depth 8
+  dig (190, 130) depth 8
+  dig (190, 131) depth 8
+  dig (190, 132) depth 8
+  colonist at (189, 131) (WEARS climbing gear, 4 m sheer pit) wearing RM_ClimbingGear
+  station 3 (bars_access) (188, 130, 3, 3): climbing gear worn: colonist in a 4 m sheer pit
+  dig (193, 130) depth 8
+  dig (193, 131) depth 8
+  dig (193, 132) depth 8
+  dig (194, 130) depth 8
+  dig (194, 131) depth 8
+  dig (194, 132) depth 8
+  dig (195, 130) depth 8
+  dig (195, 131) depth 8
+  dig (195, 132) depth 8
+  colonist at (194, 131) (no gear, 4 m sheer pit (control))
+  station 4 (bars_access) (193, 130, 3, 3): no gear: control colonist in a 4 m sheer pit
+  item RM_ClimbingGear at (198, 131) (spawn_batch)
+  station 5 (bars_access) (198, 131, 1, 1): climbing gear item on the ground
+  dig (201, 130) depth 4
+  dig (201, 131) depth 4
+  dig (201, 132) depth 4
+  dig (202, 130) depth 4
+  dig (202, 131) depth 4
+  dig (202, 132) depth 4
+  dig (203, 130) depth 4
+  dig (203, 131) depth 4
+  dig (203, 132) depth 4
+  place RM_PitCover_PlankLattice at (201, 130) rot=-
+  place RM_PitCover_PlankLattice at (201, 131) rot=-
+  place RM_PitCover_PlankLattice at (201, 132) rot=-
+  place RM_PitCover_PlankLattice at (202, 130) rot=-
+  place RM_PitCover_PlankLattice at (202, 131) rot=-
+  place RM_PitCover_PlankLattice at (202, 132) rot=-
+  place RM_PitCover_PlankLattice at (203, 130) rot=-
+  place RM_PitCover_PlankLattice at (203, 131) rot=-
+  place RM_PitCover_PlankLattice at (203, 132) rot=-
+  station 6 (bars_access) (201, 130, 3, 3): concealed pit (planks) over a 2 m pit: it reads as plain ground, which is the point
+  dig (206, 130) depth 4
+  dig (206, 131) depth 4
+  dig (206, 132) depth 4
+  dig (207, 130) depth 4
+  dig (207, 131) depth 4
+  dig (207, 132) depth 4
+  dig (208, 130) depth 4
+  dig (208, 131) depth 4
+  dig (208, 132) depth 4
+  place RM_PitCover_PlankLattice at (206, 130) rot=-
+  place RM_PitCover_PlankLattice at (206, 131) rot=-
+  place RM_PitCover_PlankLattice at (206, 132) rot=-
+  place RM_PitCover_PlankLattice at (207, 130) rot=-
+  place RM_PitCover_PlankLattice at (207, 131) rot=-
+  place RM_PitCover_PlankLattice at (207, 132) rot=-
+  place RM_PitCover_PlankLattice at (208, 131) rot=-
+  place RM_PitCover_PlankLattice at (208, 132) rot=-
+  station 7 (bars_access) (206, 130, 3, 3): the same planks with one square of the pit open: nothing to hide, so they show
+  review_label clear tag=owner_review_stage; add 7 station labels
+    label 179|133|1|ladder 2m|#ffd27f|small|owner_review_stage
+    label 184|133|2|ladder 4m|#ffd27f|small|owner_review_stage
+    label 189|133|3|gear worn|#ffd27f|small|owner_review_stage
+    label 194|133|4|no gear|#ffd27f|small|owner_review_stage
+    label 198|132|5|gear item|#ffd27f|small|owner_review_stage
+    label 202|133|6|planks hidden|#ffd27f|small|owner_review_stage
+    label 207|133|7|planks shown|#ffd27f|small|owner_review_stage
+  review_sign clear prefix 'SIGN '; place 7 station sign books
+FINISH: kill hostiles, Clear weather, step toward midday, frame, shoot, save 'FLOWWORKS_OWNER_REVIEW_20261128_0802'
+NOTE: origin moved to (28, 100) to fit the 250x250 map
+NOTE: map biome RM_TheRot
+NOTE: approx hour 10.3 (ticksAbs mod day, longitude ignored)
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\row_bars_access_labelled.png
+SHOT: \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL.det\Transient\owner_review_stage\overview.png
+[bridge split] 14.0 s wall: load 0.0 / ticks 0.1 / reads 0.8 / other 2.2 / outside calls 10.9 s
+[bridge split] WARN 54 calls of jawa/flowworks_excavation_drive (1.4 s): batch them
