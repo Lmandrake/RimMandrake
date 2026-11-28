@@ -2157,8 +2157,12 @@ def t_a_dead_lane_run_is_finished_and_its_clone_returned():
     recs = [_lane_rec("rm-a", "launching"), _lane_rec("rm-b", "running"),
             _lane_rec("rm-m", "running", next_act_owner="maturation_dispatch"),
             _lane_rec("rm-h", "running", host="SteveDesktop"),
+            # the host's own end, copied into this machine's record (remote_live_status): three such records read
+            # `dead` on 2026-11-28 and the first build of this chore started their dead clocks
+            _lane_rec("rm-hd", "dead", host="SteveDesktop"),
             _lane_rec("rm-k", "finished", result="killed: pipe stop --kill", finish_owed=True)]
-    states = {"rm-a": "not-found", "rm-b": "failed", "rm-m": "inactive", "rm-h": "inactive", "rm-k": "inactive"}
+    states = {"rm-a": "not-found", "rm-b": "failed", "rm-m": "inactive", "rm-h": "inactive", "rm-hd": "inactive",
+              "rm-k": "inactive"}
     st = {}
     first, _ = _reap_pass(recs, states, st, NOW)
     chk(lambda: first == [], "dead lane run: nothing is finished the first time it is seen dead (its own finish may run)")
@@ -2166,6 +2170,8 @@ def t_a_dead_lane_run_is_finished_and_its_clone_returned():
     chk(lambda: sorted(later) == ["rm-a", "rm-b"],
         "dead lane run: a launching record past the grace and a running record with dead units are finished and "
         "returned; no other owner's, host's or killed run (%s)" % later)
+    chk(lambda: sorted(st["reap"]["seen"]) == ["rm-a", "rm-b"],
+        "dead lane run: only this machine's launching or running records get a dead clock (%s)" % st["reap"]["seen"])
     chk(lambda: any("reaped rm-a" in x for x in said) and (st.get("reap") or {}).get("said"),
         "dead lane run: the tick says what it reaped (%s)" % said)
 

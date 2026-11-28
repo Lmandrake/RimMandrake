@@ -369,13 +369,13 @@ UNIT_COULD_NOT_LOOK = "could not look"
 
 
 def unit_reading(rec, runner=subprocess.run, now=None):
-    """What this machine can say of a record's unit: the record's own status when it is not "launching" or "running";
-    "young" (a "launching" record inside LAUNCH_GRACE_S: its unit may not exist yet), "remote" (a run on another host,
+    """What this machine can say of a record's unit: "ended" when the record is not "launching" or "running" (a status
+    copied from another host's end, `dead` included, is the host's word, never this machine's reading); "young" (a "launching" record inside LAUNCH_GRACE_S: its unit may not exist yet), "remote" (a run on another host,
     run_host.py: this machine does not judge it), "dead" (its unit is inactive, failed or not found: finish never ran),
     UNIT_COULD_NOT_LOOK (systemd cannot be read: no proof of death) or "live"."""
     st = rec.get("status")
     if st not in ("launching", "running"):
-        return st
+        return "ended"
     if st == "launching" and (now or time.time()) - (rec.get("at") or 0) < LAUNCH_GRACE_S:
         return "young"
     if rec.get("host"):

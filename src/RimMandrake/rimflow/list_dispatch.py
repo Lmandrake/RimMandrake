@@ -2344,7 +2344,7 @@ def reap_dead_lane_runs(st, now, fx=None):
                     % (type(e).__name__, e))
         recs = None
     for rec in recs or []:
-        if rec.get("next_act_owner") != FAMILY:
+        if rec.get("next_act_owner") != FAMILY or rec.get("host"):     # another host's run is its host's to end
             continue
         r = DH.unit_reading(rec, runner, now)
         if r == "dead":

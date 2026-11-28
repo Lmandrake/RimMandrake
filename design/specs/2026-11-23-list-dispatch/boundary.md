@@ -332,8 +332,8 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   `running`, and whose unit is inactive, failed or not found (`detached_helper.unit_reading` "dead") gets a dead clock
   in `state.json` (`reap.seen`). Once it has been dead `maturation_dispatch.DEAD_WAIT_S`, `maturation_dispatch.reap_dead`
   finishes it and starts its return (`reap_run`), the same rule as the Maturation tick's `slow_chores`; the next tick
-  then offers its ticket again. A record of another owner, a run on another host (it is not judged from this machine)
-  and a finished record (`pipe stop --kill` records its kill as finished, which keeps its own path) are not touched.
+  then offers its ticket again. A record of another owner, a run on another host (it is not judged from this machine,
+  even when its record holds the host's own `dead`, copied by `remote_live_status`) and a finished record (`pipe stop --kill` records its kill as finished, which keeps its own path) are not touched.
   Measured 2026-11-28: the launch of 2:05 AM PST left its record `launching` with no unit, which held its clone and its
   ticket until the Conductor ran finish and return by hand at 2:57 AM PST
   (RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM).
