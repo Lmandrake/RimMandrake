@@ -232,7 +232,9 @@ def t_next_version_sets_aside_numbered_evidence():
     root = rollover_root("roll_taken")
     M.write_text(root, MOD, "version/previous/0.1.0/blind_challenge/cycle_1/SUMMARY.md", "already here\n")
     r = M.next_version(root, MOD, "BENCH", "selftest")
-    check(not r.get("ok") and M.load(root, MOD).get("version") == "0.1.0" and M.cycle_numbers(root, MOD) == [1, 2],
+    check(not r.get("ok") and M.load(root, MOD).get("version") == "0.1.0" and M.cycle_numbers(root, MOD) == [1, 2]
+          and M.visit_numbers(root, MOD) and os.path.exists(os.path.join(M.mod_dir(root, MOD),
+                                                                          "version/walk_brief/arrival_1.md")),
           "an archive path already taken refuses the move, and nothing moves", r)
 
 
