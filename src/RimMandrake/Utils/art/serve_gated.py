@@ -8,6 +8,9 @@ that route refuses any sheet whose PICTURES are game art (game_art.classify), wh
 Same arguments as the review-sheets skill's serve_sheet.py (it is exec'd after the check). A sheet that never passed
 `scaled_review_gate` (no stamp), or was edited after it (stamp mismatch), is REFUSED with exit 4 and nothing starts.
 Stamp: `python3 scaled_review_gate.py check <sheet> --stamp` (stamps only a passing sheet).
+NOT FROM A HELPER'S CLONE (RIMMANDRAKE_SERVE_HELPER_SHEETS_OFF_POOL_CLONES_TWO_PINNED_TODAY): first of all, a sheet in
+a pool or rm/scratch clone is REFUSED with exit 4, naming the seat-clone route; the picks would pin that clone. Page:
+design/specs/2026-11-28-serve-off-helper-clones/boundary.md.
 NOTHING REACHES THE OWNER UNREAD (owner, 2026-10-22; standing_rulings.md): after the stamp / non-art check, a sheet is
 served only with a complete pre-review record beside it (prereview.py: who looked at every row, per-row verdicts, what
 was dropped); missing or incomplete is REFUSED with exit 4 and the refusal names how to produce it.
@@ -223,6 +226,35 @@ def off_tree_gate(p: Path) -> int:
     return 4
 
 
+def helper_clone_roots() -> list[Path]:
+    """The roots that hold helpers' clones, read at call time: the pool, its retired path (the same directory reached by a
+    second path) and rm/scratch."""
+    if str(HERE.parent) not in sys.path:
+        sys.path.insert(0, str(HERE.parent))
+    import scratch_clone as SC  # noqa: E402
+    return [SC.pool_root(), SC.RM / "relentless" / "clones", SC.scratch_root()]
+
+
+def pool_clone_gate(p: Path) -> int:
+    """0 = not in a helper's clone; 4 = refused: serving it would pin that clone for as long as the owner may click (his
+    picks write the tracked decisions.json there, which disk.pool_breach reads as unlanded work); 5 = the roots could not
+    be read. Page: design/specs/2026-11-28-serve-off-helper-clones/boundary.md."""
+    try:
+        roots = helper_clone_roots()
+    except Exception as e:
+        print(f"REFUSED serve_gated: could not read the helper clone roots (scratch_clone.py): {e}", file=sys.stderr)
+        return 5
+    here = [p.absolute(), p.resolve()]
+    for r in roots:
+        if any(q.is_relative_to(r) or q.is_relative_to(r.resolve()) for q in here):
+            print(f"REFUSED serve_gated: {p} is in a helper's clone under {r}. A sheet served there pins that clone while the "
+                  f"owner may click. Publish the sheet's source with ./publish, then serve it from your seat clone: "
+                  f"cd /home/mandrake/rm/bench && ./sync, rebuild it (refresh_sheets.py --force --only <sheet>, or "
+                  f"art_sheet.py) and run serve_gated.py there.", file=sys.stderr)
+            return 4
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if any(a in READ_ONLY for a in argv):
         os.execv(sys.executable, [sys.executable, str(SERVE)] + argv)
@@ -239,6 +271,9 @@ def main(argv: list[str]) -> int:
     if not p.is_file():
         print(f"REFUSED serve_gated: {p} does not exist", file=sys.stderr)
         return 4
+    rc = pool_clone_gate(p)
+    if rc:
+        return rc
     ok, msg = SG.verify_stamp(p.read_text())
     if not ok and NA.declares_nonart(p.read_text()):
         # Non-art route (owner card 2026-10-09): only a sheet that DECLARES non-art, carries no art stamp, is not a biome_ffar

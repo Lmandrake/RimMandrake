@@ -278,5 +278,6 @@
   "design/specs/2026-11-28-seal-steward-section/boundary.md": "src/RimMandrake/rimflow/selftest_seal_steward_section.py",
   "design/specs/2026-11-28-visit-first/boundary.md": "src/RimMandrake/rimflow/selftest_visit_first.py",
   "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py",
-  "design/specs/2026-11-28-fast-add-lane/boundary.md": "src/RimMandrake/rimflow/selftest_fast_add.py"
+  "design/specs/2026-11-28-fast-add-lane/boundary.md": "src/RimMandrake/rimflow/selftest_fast_add.py",
+  "design/specs/2026-11-28-serve-off-helper-clones/boundary.md": "src/RimMandrake/Utils/art/selftest_serve_pool_clone_gate.py"
 }
