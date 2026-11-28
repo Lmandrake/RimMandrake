@@ -580,7 +580,7 @@ def main():
     stnh = {r["id"]: r["status"] for r in resnh["rows"]}
     check("SL2/SL3 with no hose on the map at the save are UNMEASURED (site), not a MOD FAIL",
           stnh.get("SL2_save_names_no_class_of_ours") == "UNMEASURED" and stnh.get("SL3_hoses_and_reel_styles_survive") == "UNMEASURED", stnh)
-    # H0_probe_channel (review S7): a failing matrix probe channel turns every hose scene row FAIL (ids stay declared)
+    # H0_probe_channel (review S7): a failing matrix probe channel turns every hose scene row UNMEASURED (ids stay declared)
     import types
     spec = PH.hose_matrix_spec()
     if spec is None:
@@ -740,9 +740,19 @@ def main():
     tmp = tempfile.mkdtemp(prefix="ph_ns_")
     vm.NS = tmp
     good = {"mode": "live", "certifiable": True, "mod_hash": "H1", "rows": [{"id": "NS_hose_carries_real_units", "status": "PASS", "class": "MOD"}]}
-    for name, d in (("proof_hose_20261011T000001.json", dict(good, mod_hash="OLD")),            # stale
-                    ("proof_hose_20261011T000002.json", dict(good, mode="partial")),           # partial
-                    ("proof_hose_20261011T000003.json", dict(good, certifiable=False))):       # not certifiable
+    # each refused result carries the matching DLL identity and differs from a readable one in ONE field, and is read
+    # alone (its own folder): else the missing identity or a newer file decides, and a reader that drops the mode,
+    # certifiable or mod_hash test stays green
+    dll_ok = {"assembly_sha256": "AB12"}
+    for what, d in (("stale (an older mod hash)", dict(good, mod_hash="OLD", env=dll_ok)),
+                    ("partial", dict(good, mode="partial", env=dll_ok)),
+                    ("not certifiable", dict(good, certifiable=False, env=dll_ok))):
+        one = tempfile.mkdtemp(prefix="ph_ns1_")
+        json.dump(d, open(os.path.join(one, "proof_hose_20261011T000001.json"), "w"))
+        check("a %s result is refused" % what, vm.latest_hose_result("H1", dll_sha="ab12", ns=one) is None)
+    for name, d in (("proof_hose_20261011T000001.json", dict(good, mod_hash="OLD", env=dll_ok)),
+                    ("proof_hose_20261011T000002.json", dict(good, mode="partial", env=dll_ok)),
+                    ("proof_hose_20261011T000003.json", dict(good, certifiable=False, env=dll_ok))):
         json.dump(d, open(os.path.join(tmp, name), "w"))
     check("stale, partial and non-certifiable results are refused", vm.latest_hose_result("H1", dll_sha="ab12") is None)
     json.dump(good, open(os.path.join(tmp, "proof_hose_20261011T000004.json"), "w"))       # no deployed-DLL identity (GPT 7.1)
