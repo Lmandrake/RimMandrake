@@ -911,8 +911,7 @@ def visit_head(root, folder, runs, now):
             ended = any(re.match(r"^##\s+Exit\b", ln) for ln in fh)
     except OSError:
         ended = False
-    live = [r for r in runs if isinstance(runs, list) and r.get("live") and launch_job(r, folder) == "driver"] \
-        if isinstance(runs, list) else []
+    live = [r for r in runs if r.get("live") and launch_job(r, folder) == "driver"] if isinstance(runs, list) else []
     state = "ended" if ended else "running" if live else "owed"
     return {"n": n, "state": state, "since_t": t, "since": pac_time(t, now) if t is not None else UNM,
             "driver": live[0]["unit"] if live else None}

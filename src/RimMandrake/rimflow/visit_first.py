@@ -194,7 +194,7 @@ def mod_state(root, mod, now=None):
     return out
 
 
-def _chain(iid, items, limit_seen=None):
+def _chain(iid, items):
     """-> [iid, its cause, the cause's cause, ...]: each id once (a loop ends the walk)."""
     seen, out, cur = set(), [], iid
     while cur and cur not in seen:
