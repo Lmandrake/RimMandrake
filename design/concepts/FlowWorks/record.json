@@ -923,6 +923,26 @@
     "design/RimMandrake/validation_holding/owner_look_defects_2026-11-13.md#10"
    ],
    "speaker": "owner by card 2026-11-14"
+  },
+  {
+   "id": "inv_ladder_breaks_under_heavy",
+   "what": "A ladder breaks under a creature that is too heavy for the ladder, with a crunch and a letter that names the creature.",
+   "text": "Ladder weight: a ladder breaks under a creature too heavy for it",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeight.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs",
+    "src/RimMandrake/FlowWorks/Source/SelfTest/LadderWeightChecks.cs"
+   ],
+   "proof": "live",
+   "scope": "opened_by_owner",
+   "scope_source": [
+    "OWNER:1795885368822394245"
+   ],
+   "source": [
+    "OWNER:1795885368822394245"
+   ],
+   "speaker": "owner 2026-11-28"
   }
  ],
  "contradictions": [

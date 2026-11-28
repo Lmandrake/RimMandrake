@@ -68,6 +68,34 @@ class WalkStage(R.Stage):
             return
         self.proof(NPROOF, "ProofStageBasin", "%d;%d;%d;%d;%d;0;none" % (x, z, w, h, levels))
 
+    def kitted(self, cell, label, wear=(), equip=None, kind="Colonist", draft=True):
+        """A player pawn of `kind` at cell wearing exactly `wear` and holding `equip` (all its own gear cleared first), so its
+        weight is known (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH). A person is a baseliner. Returns the id."""
+        self.say("  %s at %s (%s)%s%s" % (kind, cell, label, " wearing %s" % ", ".join(wear) if wear else "", " holding %s" % equip if equip else ""))
+        if self.dry:
+            return 0
+        person = kind == "Colonist"
+        r = self.w.call("jawa/spawn_pawn", kindDef=kind, x=cell[0], z=cell[1], faction="player", count=1,
+                        **({"xenotype": "Baseliner"} if person else {})) or {}
+        pid = ((r.get("pawns") or [{}])[0]).get("id")
+        if pid is None:
+            self.notes.append("%s at %s NOT spawned (%s)" % (kind, cell, str(r)[:100]))
+            return None
+        if person:
+            self.chk("clear gear of %s" % pid, self.w.call("jawa/pawn_gear", pawn=pid, action="clear", clearWhat="all"))
+            for d in wear:
+                g = self.w.call("jawa/pawn_gear", pawn=pid, action="wear", **{"def": d}) or {}
+                if not g.get("success"):
+                    self.notes.append("%s NOT worn by %s at %s (%s)" % (d, pid, cell, str(g)[:100]))
+            if equip:
+                g = self.w.call("jawa/pawn_gear", pawn=pid, action="equip", **{"def": equip}) or {}
+                if not g.get("success"):
+                    self.notes.append("%s NOT equipped by %s at %s (%s)" % (equip, pid, cell, str(g)[:100]))
+            m = re.search(r"(\d+)$", str(pid))
+            if draft and m:
+                self.w.hp("pawn:%d=draft" % int(m.group(1)))
+        return pid
+
     def fluid(self, c, metres, fluid):
         """One square holding `metres` of `fluid` (RM_FluidIdentityProof.ProofFillWithFluid)."""
         self.proof(R.FLUIDID, "ProofFillWithFluid", "%d,%d,%g,%s" % (c[0], c[1], metres, fluid))
@@ -537,6 +565,31 @@ def row_geyser(s, o):
               short="geyser hot tub", shows="geyser_tub", do="Mouse over the water: it reads Hot Tub, and the vent bubbles.")
 
 
+# The FlowWorks list's Cherry Picker removes vanilla's marine, cataphract and recon armor and the vanilla guns (Player.log, ArchSmall
+# 2026-11-28), so the kits use what that list keeps. A person is 60 kg; the 1.6 masses: T-shirt 0.25, pants 0.5, flak vest 4,
+# flak pants 4, flak jacket 7, simple helmet 2, charge rifle 4.6. Plain: 69.35 kg; heavy: 77.85 kg; the default limit is 75 kg.
+PLAIN_KIT = ("Apparel_BasicShirt", "Apparel_Pants", "Apparel_FlakVest")
+HEAVY_KIT = ("Apparel_BasicShirt", "Apparel_FlakPants", "Apparel_FlakJacket", "Apparel_SimpleHelmet")
+RIFLE = "Gun_ChargeRifle"
+
+
+def row_ladder_weight(s, o):
+    """RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH (owner 2026-11-28): a 2 m pit with a portable ladder on its
+    north wall, a colonist in full flak armor on the ground beside it, one in plain clothes and a flak vest on the pit floor."""
+    ox, oz = o
+    s.say("ROW ladder weight: a ladder, a colonist in heavy armor beside it, one in plain clothes in the pit")
+    s.pit((ox, oz), 3, 4)
+    s.place("RM_LadderPortable", (ox + 1, oz + 2), rot=0)
+    s.kitted((ox, oz), "plain clothes and a flak vest, on the pit floor", PLAIN_KIT, RIFLE)
+    s.kitted((ox + 2, oz + 4), "full flak armor and a helmet, on the ground", HEAVY_KIT, RIFLE)
+    s.station("ladder_weight", (ox, oz, 3, 5), "A 2 m pit with a portable ladder on its north wall, a colonist in full flak "
+              "armor on the ground beside it, and one in plain clothes on the pit floor.", short="ladder vs armor",
+              shows="ladder_weight_limit",
+              do="Order the colonist in plain clothes up to the ground and unpause: she climbs the ladder. Then order the "
+                 "armored colonist down to the pit floor: the ladder breaks with a crunch and a letter names him, and he "
+                 "stays on top.")
+
+
 # ------------------------------------------------------------------ the plan: (row, group, origin, stager)
 def reuse(fn, texts, key, offset=(0, 0)):
     """A kept owner_review_stage row placed with its south-west corner at `origin`: L maps its own key to the origin less
@@ -580,6 +633,8 @@ ROWS = [
     ("hose", (100, 150), row_hose),
     # fire, alone
     ("fire", (205, 205), row_fire),
+    # pits, added last so that no station number moves (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH)
+    ("ladder_weight", (76, 92), row_ladder_weight),
 ]
 
 
@@ -605,7 +660,8 @@ def group_of(row):
     return {"bigpit": "holes", "depth": "holes", "dig": "holes", "shallows": "water", "joint": "water", "liquids": "water",
             "geyser": "water", "pond": "water", "slime": "water", "gates": "gates", "moat": "gates", "ladders": "pits",
             "spikes": "pits", "access": "pits", "covers": "pits", "trench": "pits", "bridges": "bridges", "kinds": "bridges",
-            "bridges_ns": "bridges", "bridge_walk": "bridges", "sprinklers": "pipes", "hose": "pipes", "fire": "fire"}[row]
+            "bridges_ns": "bridges", "bridge_walk": "bridges", "sprinklers": "pipes", "hose": "pipes", "fire": "fire",
+            "ladder_weight": "pits"}[row]
 
 
 def plan(rows=None):

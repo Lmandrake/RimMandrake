@@ -5093,6 +5093,51 @@
     "entry_exists": true,
     "why": "PASS 4/4 on ArchBig 2026-11-27 02:31 PST (FlowWorks 9f8c5d6de9, EK proof build). Red readings by hand (red-seen cannot plant in the scene or in game-loaded C#): the parent scene on planted leftover colonists FAIL (A1 blocked, A3 moved), the repaired scene on the same PASS; chemfuelIgnitionBlastEnabled off FAIL on every row (evidence: design/concepts/FlowWorks/version/in_game/chemfuel_blast_20261127/)"
    }
+  },
+  "T_LADDER_WEIGHT": {
+   "id": "T_LADDER_WEIGHT",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "observes": "a ladder breaks under a climber over the limit (at the limit it holds), gear and inventory count, the hands only by setting, the switch off never breaks, a break destroys the ladder, keeps the pawn on its side and asks one crunch and one letter (fogged: no letter), a heavy creature tries a ladder; the wiring (7 C# cases)",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/SelfTest/LadderWeightChecks.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs",
+    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeight.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "last": "--only LadderWeight_*,LadderParity_*: 19 case(s) ran, 19/19 passed",
+    "at": "2026-11-28T18:20:00Z",
+    "result": "PASS",
+    "red_seen": "the stub (no ladder ever breaks) 1/7; planted gear-not-counted red on 3 cases; planted switch-ignored red on LadderWeight_switch_off",
+    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*"
+   }
+  },
+  "sc_ladder_weight": {
+   "id": "sc_ladder_weight",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
+   "observes": "on the fixture FLOWWORKS_LADDER_WEIGHT_FIXTURE: a colonist in plain clothes climbs out of a pit and the ladder stays; a colonist in full flak armor and a colony elephant each start down a ladder, the ladder breaks and each stays on top; two 'Ladder broken' letters name them",
+   "claims": [
+    "a ladder breaks under a creature too heavy for it and holds a colonist in plain clothes"
+   ],
+   "reads": [
+    "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight_stage.py"
+   ],
+   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_ladder_weight.py  (ArchSmall, tier flowworks_list; planted: --plant weight_off)",
+   "why_game": "whether a pawn's own path step onto a ladder breaks it, and where the pawn then stands, exist only in a played map",
+   "cheaper_why": "the offline cases decide the rule and its numbers (T_LADDER_WEIGHT); only a played map shows that the pather's own step onto a real ladder is where the break happens, that the pawn stays on its side and that the letter reaches the stack, and no cheaper test runs the pather",
+   "owed_under": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "UNRUN at writing; the run is recorded with maturation.py live-row"
+   }
   }
  },
  "bars": [
@@ -6615,6 +6660,24 @@
    ],
    "offline_decides": [
     "T_LIQUID_COATING_OFFLINE"
+   ],
+   "offline_green_today": true,
+   "every_decider_runnable_today": true,
+   "any_test_runnable_today": true
+  },
+  {
+   "id": "inv_ladder_breaks_under_heavy",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LADDER_WEIGHT",
+    "sc_ladder_weight"
+   ],
+   "supports": [],
+   "held": [],
+   "offline_decides": [
+    "T_LADDER_WEIGHT"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,

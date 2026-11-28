@@ -58,7 +58,8 @@
   "walk_moat_season",
   "inv_geyser_tub",
   "inv_liquid_coating",
-  "moat_drains_and_burns"
+  "moat_drains_and_burns",
+  "inv_ladder_breaks_under_heavy"
  ],
  "history": [
   {
@@ -86,6 +87,18 @@
     "inv_raider_fetch_fallen"
    ],
    "count": 55
+  },
+  {
+   "at": "2026-11-28T18:51:24Z",
+   "by": "BENCH",
+   "why": "his word 2026-11-28 (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH): 'Then insert it as a current FlowWorks item to be included on the human walk through.' The bar: A ladder breaks under a creature that is too heavy for the ladder, with a crunch and a letter that names the creature.",
+   "how": "changed by his card",
+   "source": "OWNER:1795885368822394245",
+   "added": [
+    "inv_ladder_breaks_under_heavy"
+   ],
+   "removed": [],
+   "count": 56
   }
  ]
 }

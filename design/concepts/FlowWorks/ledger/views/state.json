@@ -1,9 +1,9 @@
 {
  "_view": {
-  "body_sha256": "9341b9d2fc4a22b1c755b4eb00325ca7ed69e9b65d382fa8e8ecae3515475e63",
+  "body_sha256": "ab1bf13ce2b400021fc2a775225542979ae5565becf2cd82c6b7e215ca1e4d2f",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 892335,
+   "BACKFILL": 892849,
    "DISPATCH": 98294,
    "HOLDER.run-1794816885": 928,
    "HOLDER.run-1794848129": 1121,
@@ -622,6 +622,12 @@
     "text": "inventory bar from record.json, proves at stage 6",
     "ts": "2026-11-16T07:16:23Z",
     "verdict": "UNMEASURED"
+   },
+   "bar:inv_ladder_breaks_under_heavy": {
+    "status": "locked",
+    "text": "locked for 0.1.0 in version/locked_bars.json (record 3 of 2026-11-28T18:51:24Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-11-28T18:51:25Z",
+    "verdict": null
    },
    "bar:inv_liquid_coating": {
     "status": "locked",
@@ -1756,7 +1762,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1951,
+  "events": 1952,
   "exit_claims": [],
   "fenced": [],
   "findings": {
