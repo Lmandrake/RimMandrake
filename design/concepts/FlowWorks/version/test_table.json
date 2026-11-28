@@ -5110,10 +5110,12 @@
     "ran": true,
     "rc": 0,
     "last": "--only LadderWeight_*,LadderParity_*: 19 case(s) ran, 19/19 passed",
-    "at": "2026-11-28T18:20:00Z",
+    "at": "2026-11-28T17:38:29Z",
     "result": "PASS",
     "red_seen": "the stub (no ladder ever breaks) 1/7; planted gear-not-counted red on 3 cases; planted switch-ignored red on LadderWeight_switch_off",
-    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*"
+    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*",
+    "build": "9c0de4054ec807666eaf",
+    "note": "green on these bytes of its reads (judge_certificate.test_build 9c0de4054ec807666eaf; none changed since b049a7c95a). Since 7b87855fe7 the shared SelfTest project does not build (HoseShadow.g.cs: CompHoseReel has no drawnPortHeld), reported on RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND; a run of the command now reads BUILD FAILED, not a verdict"
    },
    "fast_add": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH"
   },
