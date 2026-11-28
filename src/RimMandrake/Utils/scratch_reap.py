@@ -350,7 +350,7 @@ def candidates() -> list[tuple[str, Path]]:
                 seen.add(p)
         for c in find_clones(r):
             if not any(s == c or s in c.parents for s in c.parents if s in seen) and c not in seen \
-                    and not inside_selftest_litter(r, c):
+                    and not inside_selftest_litter(r, c) and not in_runner_dir(r, c):
                 cands.append(("clone", c))
         for f in glob.glob(str(r / "*" / "enact_*")):                  # rm/scratch/<SEAT>/enact_*: art.py enact test fixtures
             fp = Path(f)
@@ -2347,6 +2347,23 @@ def apply_rows(rows: list[dict], ctx: Ctx, max_s: float, failures: list[str], st
 
 
 CHECK_TREE = re.compile(r"(publish_check|wrong_check)_[a-z0-9_]{8}")     # their mkdtemp prefixes before 2026-11-27
+# A test runner's TMPDIR for one test: run_selftests.py's selftest_run_*, store_write_census.py's census_tmp_* (a killed
+# census strands them: 321 of a selftest's 28 KB repos stood under ~/.seat-tmp/BENCH/census_tmp_* on 2026-11-28).
+RUNNER_TMP = re.compile(r"census_tmp_[a-z0-9_]{8}")
+
+
+def runner_named(p: Path) -> bool:
+    """A fixture dir whose name is a runner's or a selftest's own prefix (selftest_*, census_tmp_*, a check tree)."""
+    return p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name)) or bool(RUNNER_TMP.fullmatch(p.name))
+
+
+def in_runner_dir(root: Path, c: Path) -> bool:
+    """A clone inside a runner-named dir at ~/.seat-tmp/<SEAT>/<name>: the fixture sweep removes that dir whole, a day
+    untouched and unused, so its repos are not clone rows too. As clone rows each took a full re-judgment, a bundle and
+    two /proc scans: 135 such rows made the 10:02 AM PST 2026-11-28 run 5,534 s long (LIVE_RESTORE_RM_SCRATCH_REAP)."""
+    if root.name != ".seat-tmp":
+        return False
+    return any(d.parent.parent == root and runner_named(d) for d in c.parents if root in d.parents)
 
 
 def own_dirs():
@@ -2365,6 +2382,8 @@ def fixture_dirs() -> list[Path]:
     # of them held 1.13 M entries under ~/.seat-tmp/BENCH on 2026-11-27 (check-tree-owner boundary).
     found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "*_check_*"))
               if CHECK_TREE.fullmatch(os.path.basename(s))]
+    found += [Path(s) for r in roots() if r.name == ".seat-tmp" for s in glob.glob(str(r / "*" / "census_tmp_*"))
+              if RUNNER_TMP.fullmatch(os.path.basename(s))]
     tr = tmp_root()
     if tr is not None:                  # a selftest run without the runner's TMPDIR makes them straight in /tmp
         found += [Path(s) for s in glob.glob(str(tr / "selftest_*"))]
@@ -2426,10 +2445,10 @@ def keeps_work(p: Path) -> bool:
 
 def handed_over(p: Path) -> bool:
     """A fixture dir sweep_fixtures leaves to the clone judgment: a git repo or a save inside a name that proves nothing.
-    A selftest_ name under ~/.seat-tmp is the runner's own prefix, and a check tree's name is publish's or a selftest's
-    own (CHECK_TREE); in /tmp anyone can pick it."""
+    A selftest_ or census_tmp_ name under ~/.seat-tmp is a runner's own prefix, and a check tree's name is publish's or a
+    selftest's own (CHECK_TREE); in /tmp anyone can pick it."""
     tr = tmp_root()
-    named = p.name.startswith("selftest_") or bool(CHECK_TREE.fullmatch(p.name))
+    named = runner_named(p)
     return (not named or (tr is not None and p.parent == tr)) and keeps_work(p)
 
 
