@@ -19,17 +19,17 @@ namespace RimMandrake.FlowWorks.Machinery
             new[] { 0.383, 0.391, 0.516, 0.516, 0.059, 0.457, 0.176, 0.465 },   // RM_LiquidTank Modern
             new[] { 0.531, 0.531, 0.559, 0.559, 0.352, 0.273, 0.352, 0.273 },   // RM_LiquidTank Futuristic
             new[] { 0.242, 0.238, -0.633, -0.699, 0.332, 0.273, 0.324, 0.270 },   // RM_LiquidTankTall Scrapper
-            new[] { 0.238, 0.238, -0.570, -0.641, 0.316, 0.273, 0.320, 0.270 },   // RM_LiquidTankTall Industrial
+            new[] { 0.238, 0.238, -0.637, -0.703, 0.348, 0.293, 0.344, 0.289 },   // RM_LiquidTankTall Industrial
             new[] { 0.391, 0.387, -0.781, -0.777, 0.359, 0.273, 0.352, 0.270 },   // RM_LiquidTankTall Modern
-            new[] { 0.238, 0.238, -0.641, -0.715, 0.328, 0.270, 0.324, 0.270 },   // RM_LiquidTankTall Futuristic
+            new[] { 0.238, 0.238, -0.590, -0.594, 0.348, 0.273, 0.344, 0.270 },   // RM_LiquidTankTall Futuristic
             new[] { 0.180, 0.180, 0.395, 0.395, 0.160, 0.367, 0.160, 0.363 },   // RM_UniversalCargoTank Scrapper
-            new[] { 0.176, 0.176, 0.391, 0.391, 0.156, 0.359, 0.156, 0.359 },   // RM_UniversalCargoTank Industrial
+            new[] { 0.176, 0.176, 0.395, 0.395, 0.152, 0.391, 0.160, 0.395 },   // RM_UniversalCargoTank Industrial
             new[] { 0.180, 0.180, 0.023, 0.023, 0.223, 0.230, 0.223, 0.230 },   // RM_UniversalCargoTank Modern
-            new[] { 0.176, 0.176, 0.395, 0.395, 0.156, 0.387, 0.152, 0.387 },   // RM_UniversalCargoTank Futuristic
+            new[] { 0.176, 0.176, 0.434, 0.434, 0.152, 0.414, 0.152, 0.418 },   // RM_UniversalCargoTank Futuristic
             new[] { 0.152, 0.152, -1.707, -1.707, 0.254, 0.250, 0.250, 0.246 },   // RM_UniversalCargoTankXTall Scrapper
-            new[] { 0.152, 0.152, -1.703, -1.707, 0.254, 0.250, 0.250, 0.242 },   // RM_UniversalCargoTankXTall Industrial
+            new[] { 0.156, 0.156, -1.625, -1.629, 0.355, 0.262, 0.336, 0.242 },   // RM_UniversalCargoTankXTall Industrial
             new[] { 0.293, 0.281, -1.836, -1.836, 0.367, 0.367, 0.352, 0.352 },   // RM_UniversalCargoTankXTall Modern
-            new[] { 0.152, 0.152, -1.695, -1.695, 0.254, 0.254, 0.250, 0.250 },   // RM_UniversalCargoTankXTall Futuristic
+            new[] { 0.156, 0.156, -1.492, -1.500, 0.320, 0.246, 0.305, 0.227 },   // RM_UniversalCargoTankXTall Futuristic
         };
 
         /// <summary>The drawn edge's inset for a pipe on the side the unit step (sx, sz) (pipe -> tank) enters, on lane
