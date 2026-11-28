@@ -65,6 +65,7 @@ namespace RimMandrake.FlowWorks.SelfTest.HoseShadowHarness
         public HoseCarryState carry = HoseCarryState.Laid;
         public List<Cell> trail = new();
         public bool laid = true;
+        public bool drawnPortHeld;   // RM_MapComponent_Hoses.DrawAll clears it on a wound-in hose
         public string layKey = "fixture";
         public HoseDrawKeyMemo drawKeyMemo;
         public double wound;

@@ -61,8 +61,9 @@ namespace RimMandrake.FlowWorks.SelfTest
                             {
                                 if (lane == 0) withPort++;
                                 Assert(atDrawn, $"{def} {look}: the first hose (south lane {lane}) is not on the drawn port");
-                                Assert(Math.Abs(at.X - (Bx + along)) < 1e-9 && Math.Abs(at.Z - (Bz + inset)) < 1e-9,
-                                    $"{def} {look}: the first hose couples at {P(at)}, the drawn port is ({Bx + along:0.000},{Bz + inset:0.000})");
+                                double iz = Math.Min(inset, TankDrawnPort.MaxInset);   // a bore set higher: its lower lip
+                                Assert(Math.Abs(at.X - (Bx + along)) < 1e-9 && Math.Abs(at.Z - (Bz + iz)) < 1e-9,
+                                    $"{def} {look}: the first hose couples at {P(at)}, the drawn port is ({Bx + along:0.000},{Bz + iz:0.000})");
                             }
                             else
                             {
@@ -77,13 +78,30 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(withPort == 4, $"the four v4 cargo / extra-tall pictures each draw one port in the art table, found {withPort}");
             });
 
+            // live run 2 on ArchSmall (2026-11-28): on the Industrial cargo tank (bore 0.573 cell inside the footprint) each hose
+            // that took the spigot was reeled in the next tick: its lay ends half a cell short of the port point (HoseMath's
+            // port - axis x 0.5), which fell inside the tank, a square no lay may end on, so the 250-tick recheck replanned it
+            // away. Every drawn port must leave the lay's end outside the footprint.
+            Case("TankDrawnPort_lay_end_stays_outside_the_tank", () =>
+            {
+                for (int k = 0; k < TankDrawnPortTable.Defs.Length; k++)
+                {
+                    string def = TankDrawnPortTable.Defs[k], look = TankDrawnPortTable.Looks[k];
+                    Assert(TankDrawnPort.PortPoint(def, look, Bx, Bz, Bw, Bh, out double px, out double pz, out int ax, out int az),
+                        $"{def} {look}: no port point");
+                    double ex = px - ax * 0.5, ez = pz - az * 0.5;
+                    bool inside = ex > Bx && ex < Bx + Bw && ez > Bz && ez < Bz + Bh;
+                    Assert(!inside, $"{def} {look}: the lay would end at ({ex:0.000},{ez:0.000}), inside the tank's footprint");
+                }
+            });
+
             Case("TankDrawnPort_second_and_third_hose_behind_all_coupled", () =>
             {
                 foreach (string def in new[] { "RM_UniversalCargoTank", "RM_UniversalCargoTankXTall" })
                     foreach (string look in Looks)
                     {
                         Assert(TableRow(def, look, out double along, out double inset), $"{def} {look}: no drawn port in the table");
-                        V2 drawn = new V2(Bx + along, Bz + inset);
+                        V2 drawn = new V2(Bx + along, Bz + Math.Min(inset, TankDrawnPort.MaxInset));
                         // laid in the order: lane 0 south (id 5), lane 1 south (id 9), west lane 0 (id 7)
                         var ends = new List<TankPortEnd>
                         {
@@ -120,7 +138,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                         Assert(TankDrawnPort.Holder(def, look, Bx, Bz, Bw, Bh, ends) == 1,
                             $"{def} {look}: the hose must take the spigot (a pipe runs on cell centres and joins the outline behind it)");
                         V2 h = TankDrawnPort.PortOf(def, look, Bx, Bz, Bw, Bh, ends, 1, out bool hAt);
-                        Assert(hAt && V2.Dist(h, new V2(Bx + along, Bz + inset)) < 1e-9, $"{def} {look}: the hose is at {P(h)}, not the port");
+                        Assert(hAt && V2.Dist(h, new V2(Bx + along, Bz + Math.Min(inset, TankDrawnPort.MaxInset))) < 1e-9, $"{def} {look}: the hose is at {P(h)}, not the port");
                         TankDrawnPort.PortOf(def, look, Bx, Bz, Bw, Bh, ends, 0, out bool pAt);
                         Assert(!pAt, $"{def} {look}: the pipe is put on the hose spigot");
                         Assert(Couples(ends[0]) && Couples(ends[1]), $"{def} {look}: the pipe or the hose is not coupled");

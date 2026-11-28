@@ -81,11 +81,19 @@ namespace RimMandrake.FlowWorks.Hose
             return best;
         }
 
-        /// <summary>The drawn port's point (the bore's centre, map cells) and the unit axis INTO the tank there.</summary>
+        /// <summary>The deepest a coupling face may sit inside the footprint (cells). A hose's lay ends half a cell short of its
+        /// port point (HoseMath: port - axis x 0.5) and must end outside the tank, a square no lay may end on; live run 2 on
+        /// ArchSmall (2026-11-28): the Industrial cargo bore at 0.573 put the end 0.073 inside, the lay failed, and the
+        /// 250-tick recheck reeled the hose in. 0.05 cell of clearance keeps the end off the edge itself.</summary>
+        public const double MaxInset = 0.5 - 0.05;
+
+        /// <summary>The drawn port's point (the bore's centre, map cells; no deeper than <see cref="MaxInset"/>, so on a bore set
+        /// higher the coupling meets the spigot's lower lip) and the unit axis INTO the tank there.</summary>
         public static bool PortPoint(string def, string look, int bx, int bz, int bw, int bh, out double px, out double pz, out int ax, out int az)
         {
             px = pz = 0; ax = az = 0;
             if (!TryGet(def, look, out int side, out double along, out double inset)) return false;
+            inset = Math.Min(inset, MaxInset);
             switch (side)
             {
                 case 0: px = bx + along; pz = bz + inset; az = 1; return true;
