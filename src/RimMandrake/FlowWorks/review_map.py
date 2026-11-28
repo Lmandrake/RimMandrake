@@ -648,15 +648,23 @@ SETUPS = {
                       tank=[(8, 6, "Store", "RM_Liquid_FreshWater", 16000)], pump=[(3, 6, "pour")], charge=[(4, 9)],
                       try_=["unpause: the tank empties back into the pond", "the pump's button flips Draw and Pour"],
                       look="weak spot: pouring with no power; water poured onto dry ground"),
-    "tank_sizes": dict(short="Four tank sizes", notice="a short, a tall, a cargo and an extra-tall tank, each half full",
+    "tank_sizes": dict(short="Four tank sizes", notice="a short, a tall, a cargo and an extra-tall tank, each half full; "
+                       "the cargo tank (Industrial) has two hoses: the first on its drawn spigot, the second behind it",
                        s="carry", after="pump_pour",
                        probes=["xml:defName>RM_LiquidTankTall<", "xml:defName>RM_UniversalCargoTankXTall<",
                                "tex:RM_LiquidTankTall", "tex:RM_UniversalCargoTankXTall"],
+                       # RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND: reel (0, 2) is built first (the lower id), so
+                       # its hose holds the cargo tank's drawn south spigot; reel (0, 0)'s hose couples behind it
                        build=[("RM_LiquidTank", 1, 5, None, None), ("RM_LiquidTankTall", 5, 5, None, None),
-                              ("RM_UniversalCargoTank", 9, 5, None, None), ("RM_UniversalCargoTankXTall", 13, 5, None, None)],
+                              ("RM_UniversalCargoTank", 9, 5, None, None), ("RM_UniversalCargoTankXTall", 13, 5, None, None),
+                              ("RM_HoseReel", 0, 2, None, None), ("RM_HoseReel", 0, 0, None, None)],
+                       style=[("RM_UniversalCargoTank", 9, 5, "RM_UniversalCargoTank_Industrial")],
                        tank=[(1, 5, "Store", "RM_Liquid_FreshWater", 8000), (5, 5, "Store", "RM_Liquid_FreshWater", 16000),
                              (9, 5, "Store", "RM_Liquid_FreshWater", 16000), (13, 5, "Store", "RM_Liquid_FreshWater", 32000)],
-                       try_=["select each: 16, 32, 32 and 64 kL, every fill bar at half (8 / 16 / 16 / 32 kL held)"],
+                       hose=[(0, 2, 9, 4, None), (0, 0, 10, 4, None)],
+                       try_=["select each: 16, 32, 32 and 64 kL, every fill bar at half (8 / 16 / 16 / 32 kL held)",
+                             "the cargo tank: one hose on its drawn spigot, the other coupled behind; reel in the first "
+                             "(dev: reel in instantly) and the second takes the spigot"],
                        look="weak spot: both tall tanks are placeholder art (a drum stacked twice); a tall top cut off or "
                             "hidden behind the label"),
     "tank_styles": dict(short="Tank looks: short and tall", notice="the short tank (bottom) and the tall tank (top) in "

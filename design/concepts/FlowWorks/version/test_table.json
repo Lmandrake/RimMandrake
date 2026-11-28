@@ -4927,7 +4927,7 @@
   "T_TANK_ART_EDGES_OFFLINE": {
    "stage": "4-5",
    "file": "src/RimMandrake/FlowWorks/selftest_tank_art_edges.py",
-   "observes": "TANK_FLANGE_FIX_HOVERS_MID_PIPE -- where each tank's DRAWN edge is, per pipe lane, measured from the installed art.",
+   "observes": "TANK_FLANGE_FIX_HOVERS_MID_PIPE -- where each tank's DRAWN edge is, per pipe lane, measured from the installed art. Also writes and pins TankDrawnPortTable.cs: the drawn hose spigot of each picture, measured from the art.",
    "reads": [],
    "id": "T_TANK_ART_EDGES_OFFLINE",
    "kind": "offline",
@@ -5137,6 +5137,63 @@
     "ran": false,
     "entry_exists": true,
     "why": "UNRUN at writing; the run is recorded with maturation.py live-row"
+   }
+  },
+  "T_TANK_DRAWN_PORT_OFFLINE": {
+   "id": "T_TANK_DRAWN_PORT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "observes": "the first hose in front of a tank picture's drawn spigot couples on it; a second and third hose and a pipe stay coupled behind; the next hose takes the spigot when the first leaves (4 C# cases TankDrawnPort_*, ports from the art table)",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/SelfTest/TankDrawnPortChecks.cs",
+    "src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs",
+    "src/RimMandrake/FlowWorks/Source/Machinery/TankDrawnPortTable.cs",
+    "src/RimMandrake/FlowWorks/Source/Hose/HoseMath.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankDrawnPort_*",
+   "owed_under": "RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "last": "--only TankDrawnPort_*: 4 case(s) ran, 4 ok",
+    "at": "2026-11-28T19:25:24Z",
+    "result": "PASS",
+    "build": "7b87855fe76b44b785a7",
+    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankDrawnPort_*",
+    "red_seen": "4/4 FAIL on the stub (every hose behind, the code before this change); planted 'every hose end drawn on the port' turns TankDrawnPort_second_and_third_hose_behind_all_coupled red"
+   }
+  },
+  "sc_tank_port_first_hose": {
+   "id": "sc_tank_port_first_hose",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py",
+   "observes": "six v4 tanks, each with two hoses and one pipe fed by pumps: every line carries water in; hose A holds the drawn spigot at the measured bore on the four pictures that draw one; hose B never does",
+   "claims": [
+    "on each v4 tall, cargo and extra-tall tank two hoses and a pipe all carry water in; the first hose holds the drawn spigot and the second stays behind it"
+   ],
+   "reads": [
+    "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py",
+    "src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs",
+    "src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs",
+    "src/RimMandrake/FlowWorks/Source/Machinery/TankDrawnPortTable.cs"
+   ],
+   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_tank_port_first_hose.py  (ArchSmall; planted: --plant second_hose_uncoupled must FAIL)",
+   "why_game": "liquid moving through a real hose and pipe into a tank, and the port the drawn frame resolves, exist only on a running map",
+   "cheaper_why": "the offline cases decide the rule on cell geometry (T_TANK_DRAWN_PORT_OFFLINE) but not that the game feeds it real coupled ends: FreeEndOf, the reel ids, the net's credits and the pump's flow are Verse state no offline model holds",
+   "owed_under": "RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "UNRUN: written 2026-11-28; ArchSmall held by the ladder weight run all through this run, ArchBig held for the owner by the brief; contract built offline (CONDITION_TOO_LARGE repaired), never the game"
+   },
+   "testq": {
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
+    "by": "testq_blocks.py"
    }
   }
  },
@@ -5499,7 +5556,9 @@
     "PY_HOSE_PORTS",
     "PY_HOSE_LAY_SETTLE",
     "PY_HOSE_FITTINGS",
-    "sc_hose_look"
+    "sc_hose_look",
+    "T_TANK_DRAWN_PORT_OFFLINE",
+    "sc_tank_port_first_hose"
    ],
    "supports": [
     "T_FREEZE_BIG_MAP_OFFLINE",
@@ -5513,7 +5572,8 @@
     "PY_HOSE_OFFLINE",
     "PY_HOSE_PORTS",
     "PY_HOSE_LAY_SETTLE",
-    "PY_HOSE_FITTINGS"
+    "PY_HOSE_FITTINGS",
+    "T_TANK_DRAWN_PORT_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -5536,7 +5596,8 @@
     "T_REVIEW1022_LIQUIDNET_OFFLINE",
     "T_FREEZE_BIG_MAP_OFFLINE",
     "T_THERMOSTAT_SUBNOTCH_OFFLINE",
-    "sc_sprinkler_pump"
+    "sc_sprinkler_pump",
+    "sc_tank_port_first_hose"
    ],
    "held": [],
    "offline_decides": [
@@ -6243,7 +6304,9 @@
     "PY_HOSE_LAY_SETTLE",
     "PY_HOSE_FITTINGS",
     "sc_hose_look",
-    "LOOK_BLIND_READER"
+    "LOOK_BLIND_READER",
+    "T_TANK_DRAWN_PORT_OFFLINE",
+    "sc_tank_port_first_hose"
    ],
    "supports": [
     "T_HOSE_PIPE_SADDLE_OFFLINE",
@@ -6255,7 +6318,8 @@
     "PY_HOSE_OFFLINE",
     "PY_HOSE_PORTS",
     "PY_HOSE_LAY_SETTLE",
-    "PY_HOSE_FITTINGS"
+    "PY_HOSE_FITTINGS",
+    "T_TANK_DRAWN_PORT_OFFLINE"
    ],
    "offline_green_today": true,
    "every_decider_runnable_today": true,
@@ -6276,7 +6340,8 @@
    "supports": [
     "T_REVIEW1022_LIQUIDNET_OFFLINE",
     "T_PUMP_STATION_PORTS_COMPILED_OFFLINE",
-    "sc_sprinkler_pump"
+    "sc_sprinkler_pump",
+    "sc_tank_port_first_hose"
    ],
    "held": [],
    "offline_decides": [
