@@ -2263,6 +2263,7 @@ namespace RimMandrake.FlowWorks.Hose
         internal bool PortEnd(CompHoseReel r, out V2 port, out V2 axis)
         {
             port = axis = default(V2);
+            r.drawnPortHeld = false;
             HoseFreeEnd fe = FreeEndOf(r);
             if (fe.Kind != HoseEndKind.Port || fe.PortKind != HosePortKind.Tank || fe.Port == null || !fe.Port.Spawned) return false;
             CellRect rect = fe.Port.OccupiedRect();
@@ -2298,6 +2299,9 @@ namespace RimMandrake.FlowWorks.Hose
             if (!TankDrawnPort.PortPoint(def, look, rect.minX, rect.minZ, rect.Width, rect.Height, out double px, out double pz, out int ax, out int az)) return false;
             port = new V2(px, pz);
             axis = new V2(ax, az);
+            r.drawnPortHeld = true;
+            r.drawnPortX = (float)px;
+            r.drawnPortZ = (float)pz;
             return true;
         }
 

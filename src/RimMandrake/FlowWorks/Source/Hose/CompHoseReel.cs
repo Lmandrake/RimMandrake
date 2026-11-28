@@ -102,6 +102,11 @@ namespace RimMandrake.FlowWorks.Hose
         internal bool restoringLay;
         /// <summary>State read: transfers credited to this hose this session (the probe's real-flow rows).</summary>
         public int creditsSeen, unitsSeen;
+        /// <summary>State read (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND): true while this laid end holds its tank's
+        /// drawn spigot (TankDrawnPort), with the spigot's bore in map cells; written each time the end's port is resolved
+        /// (RM_MapComponent_Hoses.PortEnd, every drawn frame). Not saved.</summary>
+        public bool drawnPortHeld;
+        public float drawnPortX = -1f, drawnPortZ = -1f;
 
         /// <summary>A successful transfer moved <paramref name="units"/> of <paramref name="liquid"/> through this hose.</summary>
         public void CreditFlow(RimMandrake.FlowWorks.LiquidTypes.LiquidDef liquid, int units, int now, int cadence)

@@ -49,6 +49,17 @@ namespace RimMandrake.FlowWorks.Hose
             serial++;
         }
 
+        /// <summary>One probe command run at once on the current map (jawa/static_call, main thread), the same answer as a request
+        /// serviced by the next frame. For a scene that has no frame to wait on (RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND).</summary>
+        public static string Now(string cmd)
+        {
+            Map map = Find.CurrentMap;
+            RM_MapComponent_Hoses comp = map?.GetComponent<RM_MapComponent_Hoses>();
+            if (map == null || comp == null) return "{\"success\":false,\"error\":\"no current map with hoses\"}";
+            try { return Run(map, comp, (cmd ?? "").Trim()); }
+            catch (Exception ex) { return "{\"success\":false,\"cmd\":" + S(cmd) + ",\"error\":" + S(ex.ToString()) + "}"; }
+        }
+
         private static int[] Ints(string s) => s.Split(',').Select(x => int.Parse(x.Trim(), CultureInfo.InvariantCulture)).ToArray();
 
         private static CompHoseReel ReelAt(RM_MapComponent_Hoses comp, int x, int z) =>
