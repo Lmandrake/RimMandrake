@@ -2,10 +2,10 @@
 # "offline randomized validation scripts with sanity checks and conservation laws/principles outlined that must be
 # obeyed. Keep it in please. Especially since it's offline."). Offline: a staged C# build and Windows dotnet.exe, no game.
 # Runs from the ops deploy (ops_clocks.json "deploy"). Reading: <agent storage>/rimmandrake/vv_matrix/last.json.
-# NOT INSTALLED (lane brief: write it, record it UNRUN). Install, then add "rm-vv-matrix": "rm-vv-matrix.timer" to
-# ops_clocks.json "clocks" and close its item with --live "unit=rm-vv-matrix.timer reading=<last.json> max_age=30h":
-#   cp src/RimMandrake/Utils/systemd/rm-vv-matrix.{service,timer} ~/.config/systemd/user/
-#   systemctl --user daemon-reload && systemctl --user enable --now rm-vv-matrix.timer
+# Installed: a clock in ops_clocks.json "clocks", installed only by `ops_clocks.py install`. Its live promise
+# (RIMMANDRAKE_INSTALL_VV_MATRIX_CLOCK_WRITTEN_NOT_RUNNING): unit=rm-vv-matrix.timer reading=<last.json> max_age=26h.
+# A red VERDICT exits 0 and alarms as testing.vv_matrix_red; a failed unit means no answer
+# (design/specs/2026-11-28-vv-red-is-no-failed-unit/boundary.md).
 [Unit]
 Description=RimMandrake shipped-settings fuzz matrix with its laws (offline)
 
