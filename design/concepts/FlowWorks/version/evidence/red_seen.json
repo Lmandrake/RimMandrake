@@ -415,6 +415,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_TANK_DRAWN_PORT_OFFLINE": {
+  "at": "2026-11-28T20:25:02Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankDrawnPort_*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "RM_UniversalCargoTank Industrial: hose id 9 is drawn on the port too (it must go behind the first)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs b/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\nindex fc66895a6f..c51bae4225 100644\n--- a/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\n@@ -111,7 +111,7 @@ namespace RimMandrake.FlowWorks.Hose\n         {\n             atDrawn = false;\n             TankPortEnd e = ends[i];\n-            if (Holder(def, look, bx, bz, bw, bh, ends) == i && PortPoint(def, look, bx, bz, bw, bh, out double px, out double pz, out _, out _))\n+            if (!e.Pipe && Faces(def, look, bx, bz, bw, bh, e.X, e.Z, e.Sx, e.Sz) && PortPoint(def, look, bx, bz, bw, bh, out double px, out double pz, out _, out _))\n             {\n                 atDrawn = true;\n                 return new V2(px, pz);\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs"
+  ],
+  "patch_sha": "174533f8a1e658d3",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_TOSS_FLAME_OFFLINE": {
   "at": "2026-11-23T10:12:34Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only toss_flame",

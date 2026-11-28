@@ -5154,7 +5154,7 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-   "observes": "the first hose in front of a tank picture's drawn spigot couples on it; a second and third hose and a pipe stay coupled behind; the next hose takes the spigot when the first leaves (4 C# cases TankDrawnPort_*, ports from the art table)",
+   "observes": "the first hose in front of a tank picture's drawn spigot couples on it; a second and third hose and a pipe stay coupled behind; the next hose takes the spigot when the first leaves (5 C# cases TankDrawnPort_*: also the lay end of every drawn port stays outside the tank, ports from the art table)",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/SelfTest/TankDrawnPortChecks.cs",
     "src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs",
@@ -5166,12 +5166,12 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "last": "--only TankDrawnPort_*: 4 case(s) ran, 4 ok",
-    "at": "2026-11-28T19:25:24Z",
+    "last": "--only TankDrawnPort_*: 5 case(s) ran, 5 ok",
+    "at": "2026-11-28T20:02:00Z",
     "result": "PASS",
-    "build": "7b87855fe76b44b785a7",
+    "build": "7b154783448c192222f8247774d77c82abf22ae6",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankDrawnPort_*",
-    "red_seen": "4/4 FAIL on the stub (every hose behind, the code before this change); planted 'every hose end drawn on the port' turns TankDrawnPort_second_and_third_hose_behind_all_coupled red"
+    "red_seen": "4/4 FAIL on the stub (every hose behind, the code before this change); planted 'every hose end drawn on the port' turns TankDrawnPort_second_and_third_hose_behind_all_coupled red; TankDrawnPort_lay_end_stays_outside_the_tank red on 7b87855fe7's port point (Industrial cargo lay end 0.073 inside), green at 7b15478344; red_seen.json records the planted fault"
    }
   },
   "sc_tank_port_first_hose": {
@@ -5194,9 +5194,17 @@
    "cheaper_why": "the offline cases decide the rule on cell geometry (T_TANK_DRAWN_PORT_OFFLINE) but not that the game feeds it real coupled ends: FreeEndOf, the reel ids, the net's credits and the pump's flow are Verse state no offline model holds",
    "owed_under": "RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND",
    "runs_today": {
-    "ran": false,
-    "entry_exists": true,
-    "why": "UNRUN: written 2026-11-28; ArchSmall held by the ladder weight run all through this run, ArchBig held for the owner by the brief; contract built offline (CONDITION_TOO_LARGE repaired), never the game"
+    "ran": true,
+    "result": "PASS",
+    "outcome": "SUCCESS",
+    "at": "2026-11-28T20:09:23Z",
+    "game": "ArchSmall",
+    "build": "7b154783448c192222f8247774d77c82abf22ae6",
+    "run": "scn_b8b782784134:run_1dc2e608b1",
+    "planted": "--plant second_hose_uncoupled: scn_06441b9d4205:run_ae96635593 MOD FAILURE",
+    "counts_for_bar": false,
+    "why_not_counted": "stamped EXPLORED: the hoses are laid by HoseProbe.Now through jawa/static_call because the scene library's order verb is not built (RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER)",
+    "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_tank_port_first_hose.py  (ArchSmall; planted: --plant second_hose_uncoupled must FAIL)"
    },
    "testq": {
     "check": {
