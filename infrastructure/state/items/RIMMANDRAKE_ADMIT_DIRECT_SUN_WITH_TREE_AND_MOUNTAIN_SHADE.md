@@ -31,3 +31,12 @@
 **Picked:** Draw a soft dark band on the ground
 **Its description:** Why: the player should see the shade without opening the overlay. Buys a map that reads at a glance. Costs: the same drawing work as the tree shadow at a larger scale, and it commits before you have judged the tree trial.
 **Other options:** Overlay now, decide after the tree look (Recommended) · Overlay and square readout only
+
+## What the card said
+
+<!-- answered 2026-11-28T16:50:02Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** Direct Sun design, from the Designer after your answers last night. A mountain throws a long shadow band over a colony: its rice field, its solar panels, and the yard where colonists cut stone. Today no shade touches crops or solar panels; shade only makes people cooler and slows sun-powered work tables. You asked that unwanted mountain shade be 'a major concern'. There are only two answers, because Direct Sun has one shade rule for every kind of shade. What does shade take?
+**Picked:** Warmth and light (Recommended)
+**Its description:** Why: makes mountain shade a real planning problem, as you asked. Crops in any shade grow slower and solar panels make less power: under mountains, walls, parasols, roof edges and tree crowns. Costs: a new mechanic on every sunlit map; more to build, test and balance. Recommended: warmth alone is solved by a coat.
+**Other options:** Warmth only
