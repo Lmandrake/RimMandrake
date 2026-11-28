@@ -192,6 +192,48 @@ def main() -> int:
     tall.paste(legged(60, 190), (0, -5))                 # spans rows 0..190: cannot rise to 0.70
     rt = F.silhouette(F.reseat(tall, {"bottom": 0.97})[0])
     check(abs(rt["bottom"] - 0.97) < 0.006, "reseat seats a tall picture on the dropped row", rt)
+    # ground rows: a front view whose lowest pixels are feelers dangling toward the camera is seated on its rigid
+    # body's ground row (annotation bound to the file's sha256); no annotation, or a changed file, falls back to the
+    # silhouette bottom
+    import hashlib, json, tempfile
+    from PIL import Image, ImageDraw
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        east_png = td / "Beast_east.png"
+        legged(120, 90).save(east_png)                      # claws end on row 189 (bottom 190/200 = 0.95)
+
+        def front(dy):                                       # same beast, claws on row 189+dy, a feeler 20 px lower
+            im = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+            d = ImageDraw.Draw(im)
+            d.rectangle([60, 60 + dy, 139, 189 + dy], fill=(120, 80, 40, 255))
+            d.rectangle([98, 150 + dy, 101, 189 + dy + 20], fill=(200, 120, 120, 255))      # the feeler
+            return im
+        south_png, north_png = td / "Beast_south.png", td / "Beast_north.png"
+        legged(120, 90).save(north_png)
+        gpath = td / "ground.json"
+        real_g = F.GROUND
+        F.GROUND = gpath
+        try:
+            gpath.write_text("{}")
+            files = {"east": str(east_png), "south": str(south_png), "north": str(north_png)}
+            front(0).save(south_png)                         # claws on east's row, feeler 20 px below
+            t1 = F.truth(files, "elevation", None)
+            check("south" in t1["feet_off"], "ground rows: unannotated, the feeler tip counts as the feet row (offset seen)", t1["feet_off"])
+            sha = hashlib.sha256(south_png.read_bytes()).hexdigest()
+            gpath.write_text(json.dumps({"Beast_south.png": {"sha256": sha, "ground_row": 189, "why": "claws"}}))
+            t2 = F.truth(files, "elevation", None)
+            check(not t2["feet_off"], "ground rows: an annotated rigid-body row replaces the feeler tip", t2["feet_off"])
+            front(-5).save(south_png)                        # a changed file: the annotation no longer applies (feeler to the canvas edge)
+            t3 = F.truth(files, "elevation", None)
+            check("south" in t3["feet_off"], "ground rows: a file whose sha256 changed ignores the annotation", t3["feet_off"])
+            front(-30).save(south_png)                       # claws 30 px above east's row: moved too far, annotation true
+            sha = hashlib.sha256(south_png.read_bytes()).hexdigest()
+            gpath.write_text(json.dumps({"Beast_south.png": {"sha256": sha, "ground_row": 159, "why": "claws"}}))
+            t4 = F.truth(files, "elevation", None)
+            check("south" in t4["feet_off"],
+                  "ground rows: an annotated picture whose claws stand off east's row stays flagged (planted fault)", t4["feet_off"])
+        finally:
+            F.GROUND = real_g
     print(f"\n{'FAIL' if FAILS else 'OK'}: {len(FAILS)} failure(s)")
     return 1 if FAILS else 0
 

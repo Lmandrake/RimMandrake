@@ -59,6 +59,7 @@ sys.path.insert(0, str(HERE.parent))
 import flier_guard as FG  # noqa: E402
 
 CAL = HERE / "facing_scale_calibration.json"
+GROUND = HERE / "facing_ground_rows.json"      # file suffix -> {sha256, ground_row, why}: see ground_row_of
 WAIVERS = HERE / "facing_scale_waivers.json"   # texPath -> why it may stay flagged; gate fails on a stale row
 GAME_DATA = Path("/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Data")
 ALPHA = 128
@@ -98,13 +99,38 @@ def silhouette(img) -> dict | None:
             "bottom": (y1 + 1) / H, "cx": (x0 + x1 + 1) / 2 / W}
 
 
+def ground_row_of(path) -> int | None:
+    """The row (inclusive) of the rigid body's lowest pixel, for a picture whose silhouette bottom is a feeler, lure,
+    tail or tongue (a front view whose feelers reach toward the camera), from facing_ground_rows.json. Keyed by the
+    file path's tail and bound to the file's sha256: a changed file ignores its row, so a stale row never applies."""
+    import hashlib
+    try:
+        rows = json.loads(GROUND.read_text()) if GROUND.exists() else {}
+    except (OSError, ValueError):
+        return None
+    p = str(path).replace("\\", "/")
+    for key, row in rows.items():
+        if p.endswith("/" + key) or p == key:
+            try:
+                ok = hashlib.sha256(Path(path).read_bytes()).hexdigest() == row["sha256"]
+            except OSError:
+                return None
+            return int(row["ground_row"]) if ok else None
+    return None
+
+
 def measure_file(path) -> dict | None:
     from PIL import Image
     try:
         with Image.open(path) as im:
-            return silhouette(im)
+            m = silhouette(im)
     except OSError:
         return None
+    if m:
+        g = ground_row_of(path)
+        if g is not None:
+            m["ground"] = (g + 1) / m["H"]
+    return m
 
 
 def ratios(m: dict, coef: dict | None = None) -> dict:
@@ -651,8 +677,10 @@ def kind_plan(kind: str) -> tuple[str, str]:
 
 def feet_offsets(m: dict) -> dict:
     """{facing: feet-row offset from east's (canvas fraction)} for each ground-camera S/N standing more than FEET_TOL off."""
-    return {f: round(m[f]["bottom"] - m["east"]["bottom"], 4) for f in ("south", "north")
-            if f in m and "east" in m and abs(m[f]["bottom"] - m["east"]["bottom"]) > FEET_TOL}
+    def row(v):           # the rigid body's ground row when annotated (ground_row_of), else the silhouette bottom
+        return v.get("ground", v["bottom"])
+    return {f: round(row(m[f]) - row(m["east"]), 4) for f in ("south", "north")
+            if f in m and "east" in m and abs(row(m[f]) - row(m["east"])) > FEET_TOL}
 
 
 def truth(files: dict, view: str, plan: str | None) -> dict:
