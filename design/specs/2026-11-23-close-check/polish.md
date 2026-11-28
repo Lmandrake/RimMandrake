@@ -1,0 +1,1 @@
+- src/RimMandrake/rimflow/close_check.py: `item_files` greps `HEAD` only while the commit list reads HEAD and origin/main, so a named source that landed on origin/main but is not yet in the clone's HEAD can read as named_source_not_in_commits (form only; no case seen)

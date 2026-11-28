@@ -44,8 +44,8 @@ MUTANTS = [
      'return _r("ready", "routed to the owner: %s" % ask, res)'),
     ("LP", "a dead promise reads kept", 'd["promise"] = "dead" if g(it, "live_broken") else "kept"',
      'd["promise"] = "kept"'),
-    ("LD", "the tick drops the stage", 'stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now))',
-     "stage=None)"),
+    ("LD", "the tick drops the stage", 'stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now),',
+     "stage=None,"),
     ("NH", "a source that cannot be read counts zero", "            unm.append(name)\n            continue",
      "            by[name] = 0\n            continue"),
     ("NH", "no readable source reads 0", '"no_home": sum(by.values()) if by else None', '"no_home": sum(by.values())'),
@@ -68,7 +68,10 @@ MUTANTS = [
      '    return "a test process does not write the shared view (test_process.under_test)" if test_process.under_test() else None',
      "    return None"),
     ("OQ", "a stale shared view is shown", "or not (0 <= now - v[\"at\"] < fresh_s):", "or False:"),
-    ("NM", "a run recorded for mod none makes its item mod work", 'not in ("", "none"):', 'not in ("",):'),
+    # the rule lives twice since c8e4277a57 (run_mods_of, and lane_items_of's no-mod run), so a plant at one alone
+    # changes no output (measured 2026-11-28: each alone green, both red 4 of 26)
+    ("NM", "a run recorded for mod none makes its item mod work",
+     ('.lower() not in ("", "none")\n', '.lower() in ("", "none") \\\n'), ('.lower() not in ("",)\n', '.lower() in ("",) \\\n')),
     ("NM", "who is his is not read", "his=bool(his and i in his)", "his=False"),
     ("NM", "the tick's rows are ignored", "lane_row=lane_rows.get(i)", "lane_row=None"),
     ("PR", "a card a hook refused reads answered", 'elif b.get("type") == "tool_result" and not b.get("is_error"):',
@@ -97,12 +100,15 @@ def main():
     missed = []
     try:
         for fk, name, old, new in MUTANTS:
-            src = orig[fk]
-            if src.count(old) != 1:
-                print("NOT APPLIED  %s: its anchor is %s" % (name, "absent" if not src.count(old) else "not unique"))
+            src, mut = orig[fk], orig[fk]
+            pairs = list(zip(old, new)) if isinstance(old, tuple) else [(old, new)]    # a fault held at two places
+            bad = [src.count(o) for o, _ in pairs if src.count(o) != 1]
+            if bad:
+                print("NOT APPLIED  %s: its anchor is %s" % (name, "absent" if not bad[0] else "not unique"))
                 missed.append(name)
                 continue
-            mut = src.replace(old, new, 1)
+            for o, n in pairs:
+                mut = mut.replace(o, n, 1)
             assert mut != src
             with open(F[fk], "w", encoding="utf-8") as f:
                 f.write(mut)

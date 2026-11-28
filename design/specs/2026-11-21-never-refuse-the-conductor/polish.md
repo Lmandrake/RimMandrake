@@ -11,3 +11,4 @@
 - selftest_never_refuse_conductor.py t_real_ledger_unchanged: risk: a real-ledger write by another seat during the run
   turns this check red although the test wrote nothing (a false red, never a false green); compare only the shards'
   lines that carry this test's probe ids.
+- src/RimMandrake/rimflow/principal.py: who() reads RIMFLOW_SEAT before AGENT_SEAT while conductor_window() reads AGENT_SEAT first, and the page says conductor_window answers through who (it does not call it).

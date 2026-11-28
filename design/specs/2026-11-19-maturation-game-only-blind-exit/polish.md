@@ -1,0 +1,1 @@
+- src/RimMandrake/rimflow/acceptance/game_only_exit_guards_break_accept.py: any nonzero rc of a mutant counts as caught, so a mutant that crashes the reader reads caught; ask for the guard's own exit code.

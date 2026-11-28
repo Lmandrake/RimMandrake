@@ -1,0 +1,2 @@
+- src/RimMandrake/rimflow/wake_words.py: home_of counts "half of the 5-word runs" over the union of the events, where the page says "an event"; it matches probe_his_words.py, so say union on the page or count per event in both.
+- src/RimMandrake/rimflow/wake_words.py: the said filter drops an OWNER event with no ts; every writer stamps ts today.

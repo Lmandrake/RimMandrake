@@ -1,0 +1,1 @@
+- src/RimMandrake/Utils/small_list.py: 207 enforces Character Editor on every list and selftest_walk_small_list.py has `t_every_list_holds_character_editor`, but boundary.md PROMISES has no `every-list-holds-character-editor` entry (owner 2026-11-25); the page owner adds the line.
