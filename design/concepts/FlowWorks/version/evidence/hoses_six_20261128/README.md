@@ -8,4 +8,7 @@
   build: 26 of 26 PASS (H6 reads plump 23.6669 against flat 23.6668: equal length by the G2 rule).
 - `station83_*`: walk map station 83 staged alone (`walk_map.row_hose`). Old facing (North): pathLen 14.69, bbox up to 4.6
   squares north of the line. New facing (toward the tank): pathLen 8.55, straight. Both read Flat: the pump moved nothing
-  in 2,500 ticks (filed apart).
+  in 2,500 ticks. Its inspect line said why: "Drawing into the tank: nothing beside it the tank can take" (a pump draws
+  from liquid beside it, never from a tank down a pipe; it was powered: power_net connected, powerOn true).
+- `station83_pool_census.txt`, `station83_plump_after_pool.jpg`: with a 2x2 pool beside the pump and the pipe tank full
+  (160,000), the same station reads Plump, tinted fresh water, east tank 19,568 units after the row's 700 ticks.

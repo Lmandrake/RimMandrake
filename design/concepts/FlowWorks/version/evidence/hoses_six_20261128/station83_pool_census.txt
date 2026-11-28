@@ -1,0 +1,58 @@
+ROW hose: a pump drawing from a pool beside it, a pipe to a full tank, a hose from its reel to a tank 11 squares east
+  place RM_LiquidPump at (106, 155) rot=-
+  place PowerConduit at (106, 154) rot=-
+  place PowerConduit at (106, 153) rot=-
+  place Battery at (106, 151) rot=-
+  place RM_UniversalPipe at (105, 155) rot=-
+  place RM_UniversalPipe at (104, 155) rot=-
+  place RM_UniversalPipe at (103, 155) rot=-
+  place RM_UniversalPipe at (102, 155) rot=-
+  place RM_LiquidTank at (100, 155) rot=-
+  fill tank (100, 155) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_HoseReel at (107, 156) rot=1(East)
+  place RM_LiquidTank at (118, 155) rot=-
+  proof RM_NorthstarProofs.ProofStageBasin(105;156;2;2;4;0;none)
+  fill body at (105, 156) = 1.50 m
+  fill tank (100, 155) with RM_Liquid_FreshWater 160000 dL (ProofTank)
+  advance 2 ticks
+  battery_set charge battery at (106, 151) to 100%
+  hose probe lay:107,155,117,155
+  advance 700 ticks
+  station 1 (hose) (100, 150, 21, 11): a hose beside a pipe
+  hose probe census
+[
+{
+"reel": [
+107,
+156
+],
+"far": [
+117,
+155
+],
+"laid": true,
+"layOk": true,
+"state": "Plump",
+"pathLen": 8.5464,
+"straight": 8.5296,
+"bbox": [
+108.974,
+155.4618,
+117.5,
+156.021
+],
+"netLink": {
+"a": "RM_LiquidPump@106,155",
+"b": "RM_LiquidTank@118,155"
+},
+"tintLiquid": "RM_Liquid_FreshWater",
+"credits": 2,
+"provider": "net"
+}
+]
+notes []
+shot D:\ClaudeWork\rimmandrake\instances\b\Screenshots\st83_fixed_1795886275.png
+inspect [{"id": "RM_LiquidPump10585", "defName": "RM_LiquidPump", "label": "liquid pump", "x": 106, "z": 155, "className": "RimMandrake.FlowWorks.LiquidTypes.Building_LiquidPump", "inspect": ["Power needed: 150 W", "Grid excess: -150 W (599 Wd stored)", "Drawing into the tank: drew fresh water"]}]
+  hose probe net:106,155
+net [{"tank": [100, 155], "units": 160000, "liquid": "RM_Liquid_FreshWater", "route": []}, {"tank": [118, 155], "units": 19568, "liquid": "RM_Liquid_FreshWater", "route": [[107, 156]]}]
+[bridge split] 7.6 s wall: load 0.0 / ticks 0.9 / reads 0.5 / other 0.8 / outside calls 5.4 s

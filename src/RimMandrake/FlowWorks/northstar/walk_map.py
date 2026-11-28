@@ -501,16 +501,24 @@ def row_fire(s, o):
 
 def row_hose(s, o):
     ox, oz = o
-    s.say("ROW hose: a pump fed by a pipe from a full tank, a hose from its reel to a tank 11 squares east")
+    s.say("ROW hose: a pump drawing from a pool beside it, a pipe to a full tank, a hose from its reel to a tank 11 squares east")
     pump = (ox + 6, oz + 5)
     n = R.hose_pump(s, pump, "W", "pipe", "E", "hose", pipe_len=4)
+    # the pump draws from liquid on the squares beside it, never from a tank down a pipe (rev 2 section 3.3, the pump as world
+    # mover): live 2026-11-28 the station's pump read "nothing beside it the tank can take" and its hose never plumped. A pool on
+    # its free north side is what it draws from (the realflow proof's channel, proof_hose.Rig.water)
+    s.basin(pump[0] - 1, pump[1] + 1, 2, 2, 4)
+    s.fill_m((pump[0] - 1, pump[1] + 1), 1.5)
+    # and the pipe's tank truly full (a 2x2 tank holds 160,000 units): the pump pours into the net's first tank with room, so a
+    # tank staged at 100,000 took the pool's water and the hose carried none (live 2026-11-28)
+    s.store(n["tanks"][0], 160000)
     s.ticks(2)
     R.hose_lay_all(s, [n])
     s.ticks(700)
     # the reel faces its tank (owner_review_stage.reel_build), so the hose lies along its line (it arced about 3 squares north
     # on 2026-11-25, when the reel faced North)
-    s.station("hose", (ox, oz, 21, 11), "A powered pump: a pipe brings water from a full tank on the west; a hose runs from "
-              "its reel to a tank on the east.", short="a hose beside a pipe", shows="hose",
+    s.station("hose", (ox, oz, 21, 11), "A powered pump draws from the pool beside it; a pipe runs west to a full tank, and a hose "
+              "runs from its reel to a tank on the east.", short="a hose beside a pipe", shows="hose",
               do="Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows.")
 
 

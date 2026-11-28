@@ -123,5 +123,14 @@ check("the walk map's joint row stages both swimmers (placed after the staging's
 _cut = [(st["n"], st["text"][:40]) for st in W.plan(None).stations if not (str(st.get("text") or "")[:1].isupper() or str(st.get("text") or "")[:1].isdigit())]
 check("every station's LOOK text starts a sentence (none cut by an inline comment)", not _cut, _cut)
 
+# station 83 (2026-11-28): a pump draws only from liquid beside it, so the hose station stages a pool touching its pump and
+# its pipe tank full; live, without them the pump moved nothing and the hose never plumped
+_hp = W.plan(["hose"]).plan
+_pump = (100 + 6, 150 + 5)
+_basin = [ln for ln in _hp if "ProofStageBasin(%d;%d;" % (_pump[0] - 1, _pump[1] + 1) in ln]
+check("the hose station digs a pool touching its pump and fills it", bool(_basin)
+      and any("fill body at (%d, %d)" % (_pump[0] - 1, _pump[1] + 1) in ln for ln in _hp), _hp[-6:])
+check("the hose station's pipe tank is staged full (160000)", any("fill tank" in ln and " 160000 dL" in ln for ln in _hp), _hp[-6:])
+
 print("SELFTEST walk_map: %d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

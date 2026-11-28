@@ -829,7 +829,10 @@ def row_hoses(s, L):
     scenes["pipe_beside_hose_6"] = (pe, (hx - 6, ez - 4, 24, 9), (hx + 3, ez - 2, 12, 5), (hx + 7, ez + 3), "6 squares of pipe (south) beside 6 of hose (north)")
     s.ticks(2)
     hose_lay_all(s, nets)
-    s.ticks(700)                    # a pump cycle + discovery + settle: hoses plump, pipes tint
+    # a pump draws only from liquid on the squares beside it, never from a tank down its input pipe (live 2026-11-28, walk map
+    # station 83: "nothing beside it the tank can take"), so these hoses stay flat: this row shows girth, not flow. The walk
+    # map's hose station (walk_map.row_hose) stages a pool beside its pump and a full pipe tank, and its hose plumps
+    s.ticks(700)                    # a pump cycle + discovery + settle
     if not s.dry:
         cen = s.hp("census")
         s.notes.append("hose census after settle: %s" % str(cen)[:300])
