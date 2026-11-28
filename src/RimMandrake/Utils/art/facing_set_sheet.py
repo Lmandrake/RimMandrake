@@ -157,7 +157,10 @@ def true_scale_row(items, ds, title, n_slots=None):
         d.text((x + 2, base + 4), lab, font=f(20, True), fill=c)
         x += max(round((max(dx, 1.0) + 0.25) * ppc), round(d.textlength(lab, font=f(20, True))) + 24)
     head = Image.new("RGBA", (W - 40, 40), BG)
-    ImageDraw.Draw(head).text((0, 6), title + f"  ({ppc} px per cell)", font=f(24, True), fill=COLOURS["text"])
+    hd = ImageDraw.Draw(head)
+    text = title + f"  ({ppc} px per cell)"
+    size = next((s for s in range(24, 13, -1) if hd.textlength(text, font=f(s, True)) <= W - 40), 14)
+    hd.text((0, 6), text, font=f(size, True), fill=COLOURS["text"])
     out = Image.new("RGBA", (W - 40, head.height + sc.height), BG)
     out.alpha_composite(head, (0, 0))
     out.alpha_composite(sc, (0, head.height))
