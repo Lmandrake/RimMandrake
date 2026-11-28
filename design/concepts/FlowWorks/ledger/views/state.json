@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "94791a2d194fe5b0ea9530bbf3f4060ec2cf710e882b16a85a58fc302588d5a3",
+  "body_sha256": "9341b9d2fc4a22b1c755b4eb00325ca7ed69e9b65d382fa8e8ecae3515475e63",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892335,
@@ -49,7 +49,7 @@
    "HOLDER.run-1795782541": 1037,
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
-   "HOLDER.run-1795831307": 30487,
+   "HOLDER.run-1795831307": 32442,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1301,10 +1301,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795831307",
-   "done": "RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL closed at 1de2b5a88e: review map 91/91 live with every hose laid (maze reels face their door), station 62 adapter, stager two sluice heights, 47 twin; preflight B10 merged-ticket fix 730d788c03",
-   "next": "Work RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS (sluice edge seal) and the three other open bundle members",
-   "ruled_out": "the 67/68 hose refusals were not a mod fault: a West-facing reel lays through the same 1-square door",
-   "ts": "2026-11-28T16:12:00Z"
+   "done": "HOSES_SIX closed at f39986bf8d: over-draw re-cut on a building event (2c979bdf9f, red/green offline and live), H6 reads the G2 length rule, walk map station 83 straight and plump (998517b9b0, f39986bf8d); links and levelports dropped with evidence",
+   "next": "Work RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS (the sluice edge seal), then HARNESS_SEVEN and NINE_LIVE_ROWS",
+   "ruled_out": "links-after-reload is no save loss (lazy re-lay, pump skip, ports = 2 x links); station 83 pump was powered: it draws only from beside it",
+   "ts": "2026-11-28T17:25:52Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1756,7 +1756,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1946,
+  "events": 1951,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7872,7 +7872,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-28T16:12:00Z",
+   "last": "2026-11-28T17:25:52Z",
    "lease": "run-1795831307",
    "released": false,
    "token": 66
