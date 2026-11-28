@@ -55,25 +55,21 @@ weight = scene.contract(
     end=c.all_(gone("ladders[1]"), gone("ladders[2]"), z_of("plain") > LIP), limit=TICKS)
 
 planted = scene.plant() == "weight_off"
+# the plant goes in as the session's settings overlay (a raw set of the field while a session is open is refused without its
+# driver, and the run then played the shipped setting: live ArchSmall 2026-11-28, run_cd8c0ff782)
+overlay = {"name": "weight_off", "entries": [{"typeName": SETTINGS, "field": "ladderWeightLimitOn", "value": "False"}]} if planted else "none"
 
-with scene.open(GAME, contract=weight, needs={"mods": ["FlowWorks"], "map": SAVE, "calm": "standard"}) as s:
+with scene.open(GAME, contract=weight, needs={"mods": ["FlowWorks"], "map": SAVE, "calm": "standard", "overlay": overlay}) as s:
     s.stage(cast={"plain": dict(take=PLAIN), "heavy": dict(take=HEAVY), "eleph": dict(take=ELEPH), "ladders": dict(take=LADDERS)})
-    prior = (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="ladderWeightLimitOn") or {}).get("value") if planted else None
-    try:
-        if planted:
-            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="ladderWeightLimitOn", value="False")
-        # one act each (a batch stops at the first act that is not done): out of pit A to the ground, down into C, down into B
-        for who, cell, what in (("plain", (100, LIP + 1), "climb out"), ("heavy", (106, 100), "climb down"), ("eleph", (112, 100), "climb down")):
-            e = s.act.job(who, "Goto", cell=cell, name="%s %s" % (who, what))
-            reply = (e.observed or {}).get("reply") or {}
-            if not getattr(e, "accepted", False) and reply.get("accepted") is not True:
-                raise scene.Fault("ACT_NOT_DONE", detail="the %s order was not taken: %r %s" % (who, e, str(e.observed)[:300]))
-        run = s.run(until=weight.end, limit=weight.limit)
-        print(run, run.receipt)
-        letters = s.raw("jawa/letter_list") or {}
-    finally:
-        if planted:   # the setting back to what it read before the plant, on every exit path
-            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="ladderWeightLimitOn", value=str(prior) if prior is not None else "True")
+    # one act each (a batch stops at the first act that is not done): out of pit A to the ground, down into C, down into B
+    for who, cell, what in (("plain", (100, LIP + 1), "climb out"), ("heavy", (106, 100), "climb down"), ("eleph", (112, 100), "climb down")):
+        e = s.act.job(who, "Goto", cell=cell, name="%s %s" % (who, what))
+        reply = (e.observed or {}).get("reply") or {}
+        if not getattr(e, "accepted", False) and reply.get("accepted") is not True:
+            raise scene.Fault("ACT_NOT_DONE", detail="the %s order was not taken: %r %s" % (who, e, str(e.observed)[:300]))
+    run = s.run(until=weight.end, limit=weight.limit)
+    print(run, run.receipt)
+    letters = s.raw("jawa/letter_list") or {}
     folder = s.run_dir
 broke = [lt for lt in (letters.get("letters") or []) if (lt.get("label") or {}).get("RawText") == "Ladder broken"]
 named = sorted({i for lt in broke for i in (lt.get("lookTargetIds") or [])})
