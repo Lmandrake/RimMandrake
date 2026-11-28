@@ -323,8 +323,10 @@ def _runs_52():
         r("RIMMANDRAKE_TRACE_FAKEMOD_FAULT_%d" % k)
     for k in range(12):
         r("OLD_TICKET_%d" % k, bundle=True)
-    for k in range(5):
+    for k in range(4):
         r("RIMMANDRAKE_DRIVE_FAKEMOD_IN_GAME_ACCEPTANCE_VISIT_X%d" % k, died=True)
+    r("RIMMANDRAKE_TRACE_FAKEMOD_MODEL_ERROR")      # a model error: counted by the page, still no result of the work
+    out[-1].update(ok=False, outcome="ended in a model error")
     return out
 
 

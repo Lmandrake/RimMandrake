@@ -858,14 +858,16 @@ def journal_questions(text):
     return out
 
 
+NO_RESULT = ("ended in a model error", "ended with no exit status", "its unit died and its finish never ran")
 JOBS = (("driver", "visit driver", "visit drivers"), ("steward", "steward", "stewards"), ("fixer", "fixer", "fixers"),
         ("session", "ticket session", "ticket sessions"), ("died", "died", "died"))
 
 
 def launch_job(r, folder):
-    """-> the job of one helper launch (JOBS): died (its end was not the work's own), a ticket session (a work bundle's),
-    a visit driver, a steward (route, confirm, steward, advance), else a fixer. By the launch record and the item id."""
-    if r.get("died"):
+    """-> the job of one helper launch (JOBS): died (its end was not the work's own, or it ended with no result of the
+    work: a model error, no exit status, its unit died), a ticket session (a work bundle's), a visit driver, a steward
+    (route, confirm, steward, advance), else a fixer. By the launch record and the item id."""
+    if r.get("died") or (r.get("ok") is False and r.get("outcome") in NO_RESULT):
         return "died"
     if r.get("bundle"):
         return "session"
