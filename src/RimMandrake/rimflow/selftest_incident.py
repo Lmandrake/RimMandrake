@@ -1570,7 +1570,10 @@ ROLE_INCIDENT_SUFFIXES = {"supervise", "unit", "overtime", "stop_failed", "stage
                           # a run the machine killed is void_system (4fe2af3f9e): stage_void says one was voided or could not
                           # be marked; system_fault says SYSTEM_FAULT_LIMIT runs on one concept died of a system cause and
                           # nothing chains until it is read. Both name a machinery fault, none a self-retrying doorbell
-                          "stage_void", "system_fault"}
+                          "stage_void", "system_fault",
+                          # the stage-5 judge's look (b9b7c121bb): judge_look is its role_stage note, as stage_rejected's ok
+                          # path is; stage_judge_look says the look could not be marked, a machinery fault
+                          "judge_look", "stage_judge_look"}
 
 
 def test_role_relapse_kinds_do_not_reopen():
