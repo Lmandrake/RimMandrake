@@ -245,9 +245,20 @@ def t_a_return_that_never_ran_is_swept():
                      "model": "opus", "at": now - 9000, "state": os.environ["RM_DISPATCHER_STATE"], "status": "finished",
                      "result": "success (exited 0)", "ended": now - 7200, "out": os.path.join(TMP, unit + ".out.json"),
                      "err": os.path.join(TMP, unit + ".err")})
+    N[0] += 1      # and one that ended ten minutes ago: its own return step may still run, its launcher still read it
+    item_r = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+    clone_r = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item_r + ".det")
+    os.makedirs(clone_r)
+    unit_r = DH.unit_name("BENCH", item_r, now - 600)
+    DH.write_record({"unit": unit_r, "seat": "BENCH", "item": item_r, "clone": clone_r, "clone_how": "made " + clone_r,
+                     "model": "opus", "at": now - 1200, "state": os.environ["RM_DISPATCHER_STATE"], "status": "finished",
+                     "result": "success (exited 0)", "ended": now - 600, "out": os.path.join(TMP, unit_r + ".out.json"),
+                     "err": os.path.join(TMP, unit_r + ".err")})
     rc, text = DH.return_all(runner=runner, evictor=evictor, busy=lambda c: False, now=now)
     check("a-return-that-never-ran-is-swept: return --all gives back the clone of a run that ended two hours ago",
           not os.path.exists(clone) and (DH.read_record(unit) or {}).get("returned"), text)
+    check("a-return-that-never-ran-is-swept: return --all leaves the clone of a run that ended ten minutes ago",
+          os.path.isdir(clone_r) and not (DH.read_record(unit_r) or {}).get("returned"), text)
     sd = os.path.join(os.path.dirname(HERE), "Utils", "systemd")
 
     import time_budget as TB
