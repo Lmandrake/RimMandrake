@@ -152,7 +152,7 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
   (`fresh_reader.owed_paths`: READ-CLEAN or FLAGGED owes none; a file that an open reader ticket names owes none), the end files one `fresh_reader` ticket per fix sha,
   each over the files whose newest bundle commit is that sha, and the ticket lane launches the reader. A reader ticket
   that exists already for that fix and those files (the worker filed it, `fresh_reader.resolve`) counts as filed: no
-  second filing and no "by hand" line. The bundle records `reader` (with `tickets`, one per fix sha); a second end files none. A bundle with no code
+  second filing and no "by hand" line. The filings carry no publish each; one `./publish --ledger` lands them all (`land_readers`), so ten readers no longer hold finish past its stop bound (measured 2026-11-28: ten publishes of about 45 s each passed TimeoutStopSec=600, systemd killed finish, and the run's clone stood stranded). A landing that fails is recorded (`landed`) and goes to the Conductor log; the run's return step publishes its shards. The bundle records `reader` (with `tickets`, one per fix sha); a second end files none. A bundle with no code
   change, or one already read, files none. Commits that cannot be read file nothing, record nothing, and reach the
   Conductor log. Measured 2026-11-26: three bundle fixes ended unread (c7dd53c26a, 062867f85d, e283fe2c2d62).
 - **a-refused-member-is-stopped-with-its-reason.** In the lane, an open member refused in an ended bundle reads

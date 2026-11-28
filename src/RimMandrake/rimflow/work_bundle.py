@@ -1879,10 +1879,35 @@ def bundle_commits(rec, root, run=None):
 
 
 def file_reader(argv, root):
-    """Run the `rimflow file` line of fresh_reader.file_argv in `root` (its own cli.py and ledger). -> exit code."""
-    argv = [argv[0], os.path.join(root, "src", "RimMandrake", "rimflow", "cli.py")] + list(argv[2:])
+    """Run the `rimflow file` line of fresh_reader.file_argv in `root` (its own cli.py and ledger), with no publish of its
+    own: land_readers lands every filing of the step at once. -> exit code."""
+    argv = [argv[0], os.path.join(root, "src", "RimMandrake", "rimflow", "cli.py")] + [a for a in argv[2:] if a != "--publish"]
     return subprocess.run(argv, cwd=root, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                           timeout=6 * 3600).returncode    # budget: danger=a publish that never returns; longest=1800s (a publish in the door's line, 2026-11-26)
+
+
+# One publish lands every reader that a bundle's end filed. Measured 2026-11-28 (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL): ten
+# readers, each with its own --publish (about 45 s each), held finish past TimeoutStopSec=600; systemd killed finish, the
+# return step never ran, and the run's clone stood stranded until the pool alarm rang.
+def land_readers(root, ids):
+    """`./publish --ledger` of every ledger shard that `root` has changed (the filings of `ids` among them). -> (rc, line).
+    Never raises. A failed landing leaves the lines in the clone, where the return step's own shard publish lands them."""
+    import detached_helper as DH
+    shards = DH.dirty_shards(root, "BENCH")
+    if not shards:
+        return 0, "nothing to land (no ledger shard changed)"
+    argv = [sys.executable, os.path.join(root, "src", "RimMandrake", "Utils", "publish.py"), "--ledger",
+            "-m", "ledger: fresh readers filed: %s" % " ".join(ids)] + shards
+    try:
+        r = subprocess.run(argv, cwd=root, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                           timeout=6 * 3600)    # budget: danger=a publish that never returns; longest=1800s (a publish in the door's line, 2026-11-26)
+    except (OSError, subprocess.SubprocessError) as e:
+        return 4, "%s: %s" % (type(e).__name__, _one(str(e), 200))
+    said = (r.stdout or "") + (r.stderr or "")
+    line = next((ln for ln in said.splitlines() if ln.startswith("PUBLISHED ")), None)
+    if r.returncode == 0 and line:
+        return 0, line
+    return r.returncode or 4, "publish exited %d: %s" % (r.returncode, _one(" | ".join(said.strip().splitlines()[-3:]), 300))
 
 
 def reader_tickets(root):
@@ -1903,11 +1928,11 @@ print(json.dumps(FR.reader_tickets()))
 """
 
 
-def reader_step(bid, root, now, say=None, commits=None, owed=None, filer=None, tickets=None):
+def reader_step(bid, root, now, say=None, commits=None, owed=None, filer=None, tickets=None, lander=None):
     """At a bundle's end: file its fresh readers, one per fix sha that plan_reader plans (fresh_reader.file_argv), and
     record them on the bundle (`reader`), so a second end files none. A reader ticket that exists already (the worker
-    filed it) counts as filed (fresh_reader.resolve): no second filing, no "by hand" line. -> one line. Never raises:
-    the end is written already.
+    filed it) counts as filed (fresh_reader.resolve): no second filing, no "by hand" line. The filings carry no publish
+    each; `lander` (land_readers) lands them all with one publish. -> one line. Never raises: the end is written already.
     Under a selftest with no injected reads it looks at nothing (a test never fetches or files from the real clone)."""
     say = say or (lambda line: conductor_say(line, now))
     if os.environ.get("RM_UNDER_SELFTEST") and commits is None and filer is None:
@@ -1956,21 +1981,37 @@ def reader_step(bid, root, now, say=None, commits=None, owed=None, filer=None, t
             done.append({"ticket": tid, "sha": g["sha"], "paths": g["paths"], "rc": "exists"})
             continue
         try:
-            rc = (filer or file_reader)(FR.file_argv(g["sha"], rest, maker, tid=tid), root)
+            argv = [a for a in FR.file_argv(g["sha"], rest, maker, tid=tid) if a != "--publish"]
+            rc = (filer or file_reader)(argv, root)
         except Exception as e:  # noqa: BLE001
             rc = "%s: %s" % (type(e).__name__, _one(str(e), 200))
         done.append({"ticket": tid, "sha": g["sha"], "paths": rest, "rc": rc})
         if rc != 0:
             bad.append(done[-1])
+    new = [d["ticket"] for d in done if d["rc"] == 0]
+    landed, said = None, ""
+    if new and lander is None and os.environ.get("RM_UNDER_SELFTEST"):
+        said = "not landed (a selftest with no injected lander)"
+    elif new:
+        try:
+            landed, said = (lander or land_readers)(root, new)
+        except Exception as e:  # noqa: BLE001 - the filings stand in the clone; the return step publishes its shards
+            landed, said = 4, "%s: %s" % (type(e).__name__, _one(str(e), 200))
     _reader_record(bid, {"at": now, "ticket": done[0]["ticket"], "sha": q["sha"], "paths": q["paths"],
-                         "commits": q["commits"], "rc": bad[0]["rc"] if bad else 0, "tickets": done})
+                         "commits": q["commits"], "rc": bad[0]["rc"] if bad else 0, "tickets": done,
+                         "landed": landed, "landing": said})
+    if landed not in (None, 0):
+        _say(say, "work bundle %s: its fresh readers %s were filed but not landed (%s); the run's return step publishes "
+                  "its shards, else in %s run `./publish --ledger -m \"ledger: fresh readers\" "
+                  "infrastructure/state/ledger/events/BENCH.jsonl`" % (bid, " ".join(new), said, root))
     for b in bad:
         _say(say, "work bundle %s: its fresh reader %s was NOT filed (%s); file it by hand: `fresh_reader.py file "
                   "--fix %s %s`" % (bid, b["ticket"], b["rc"], b["sha"], " ".join(b["paths"])))
+    tail = "; NOT landed (%s)" % said if landed not in (None, 0) else ""
     if bad:
-        return "reader: NOT filed (%s)" % ", ".join("%s %s" % (b["ticket"], b["rc"]) for b in bad)
+        return "reader: NOT filed (%s)%s" % (", ".join("%s %s" % (b["ticket"], b["rc"]) for b in bad), tail)
     return "reader: %s" % "; ".join("%s %s over %d file(s)" % ("filed" if d["rc"] == 0 else "filed already", d["ticket"],
-                                                               len(d["paths"])) for d in done)
+                                                               len(d["paths"])) for d in done) + tail
 
 
 def _say(say, line):

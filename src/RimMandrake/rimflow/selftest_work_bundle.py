@@ -1766,6 +1766,38 @@ def t_a_code_bundle_gets_one_fresh_read():
                                                                    FR0.ticket_id("fa9a5f4176")],
         "reader: the worker's own reader ticket is filed already (no refusal, no 'by hand' line); the other fix sha "
         "gets its own reader over the files it changed (%s / %s / %s)" % (out8, lines8, r8))
+    # many fix shas land with ONE publish, never one each (OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL, 2026-11-28: 10 readers
+    # filed one by one, each with its own --publish, about 45 s each, held finish past TimeoutStopSec=600; systemd killed
+    # it, the return step never ran, and the run's clone stood stranded until the pool alarm rang)
+    many = [{"sha": "%07x9" % (0xabc0000 + i), "ts": NOW + 30 + i, "msg": "R9: fix %d\n" % i,
+             "files": ["src/y/f%d.py" % i]} for i in range(10)]
+    rec9 = W.store_write(dict(bundle_rec(W, ["R9"], at=NOW + 7), state="ended"))
+    filed9, landed9, lines9 = [], [], []
+    try:
+        out9 = W.reader_step(rec9["id"], TMP, NOW + 100, say=lines9.append, commits=lambda r, root: list(reversed(many)),
+                             owed=lambda sha, ps: ps, filer=lambda argv, root: filed9.append(argv) or 0,
+                             tickets=lambda: {}, lander=lambda root, ids: landed9.append(list(ids)) or (0, "PUBLISHED x"))
+    except TypeError as e:      # the step before the fix took no lander: it published once per ticket
+        out9 = "TypeError: %s" % e
+    r9 = W.store_read(rec9["id"]).get("reader") or {}
+    chk(lambda: len(filed9) == 10 and not any("--publish" in a for a in filed9) and len(landed9) == 1
+        and len(landed9[0]) == 10 and r9.get("landed") == 0 and r9.get("rc") == 0,
+        "reader: ten fix shas file ten readers with no --publish each, then land them with ONE publish (%s / %d filed, "
+        "%s with --publish / landings %s / %s)" % (out9, len(filed9), sum("--publish" in a for a in filed9),
+                                                  [len(x) for x in landed9], {k: r9.get(k) for k in ("rc", "landed")}))
+    rec10 = W.store_write(dict(bundle_rec(W, ["R10"], at=NOW + 8), state="ended"))
+    lines10 = []
+    try:
+        out10 = W.reader_step(rec10["id"], TMP, NOW + 100, say=lines10.append, commits=lambda r, root: [dict(c3, msg="R10: x\n")],
+                              owed=lambda sha, ps: ps, filer=lambda argv, root: 0, tickets=lambda: {},
+                              lander=lambda root, ids: (4, "publish exited 1: the line is jammed"))
+    except TypeError as e:
+        out10 = "TypeError: %s" % e
+    r10 = W.store_read(rec10["id"]).get("reader") or {}
+    chk(lambda: r10.get("landed") == 4 and "NOT landed" in out10
+        and any("not landed" in x and "./publish --ledger" in x for x in lines10),
+        "reader: a landing that fails is recorded, said to the Conductor with the publish that passes, and the return "
+        "step's own shard publish is the second chance (%s / %s / %s)" % (out10, lines10, r10.get("landed")))
     # the wiring: at_finish's end and the Conductor's end both call the step
     import left_open_continue as LOC
     import detached_helper as DH
