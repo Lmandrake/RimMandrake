@@ -6,7 +6,7 @@ North/South is larger than East/West. This perhaps can be corrected by a scaling
 necessary. Please programmatically detect this problem and then determine the best way to fix it."
 
     python3 facing_scale_lint.py calibrate                 vanilla ratios -> facing_scale_calibration.json
-    python3 facing_scale_lint.py lint [DEF ...] [--repo] [--json OUT] [--md OUT] [--all]
+    python3 facing_scale_lint.py lint [DEF ...] [--repo] [--json OUT] [--md OUT] [--all]   exit 1: a row FLAGs or is UNMEASURED
     python3 facing_scale_lint.py gate [--repo] [--json OUT]    exit 0: no picture of ours flags (bar facing_scale_waivers.json)
     python3 facing_scale_lint.py fix --json ROWS --defs D1,D2 --out DIR [--owner-said "..."] [--dry-run]
 
@@ -26,7 +26,8 @@ WHAT MAY LEGITIMATELY DIFFER. East shows body LENGTH, south/north show body WIDT
 comparison is HEIGHT (vertical extent) of south and north against east — and, as a second check, the width each
 side view would have after its height is made right. The acceptable spread is not a guess: `calibrate` measures
 every vanilla Core/DLC animal's facings (ludeon.* textures from the AssetBundle extract), and the band per ratio is
-vanilla's 2.5..97.5 percentile (swimming poses excluded: not a standing silhouette). A hand-drawn _west is compared with east (it should match).
+vanilla's observed envelope (min..max) for the body plan, widened by a margin (plan_stats; swimming poses excluded: not
+a standing silhouette). A hand-drawn _west is compared with east (it should match).
 
 THE FIX RULE. When south AND north are both too small, east is the odd one out and east is shrunk instead. Otherwise
 a flagged facing is RESCALED about its ground-contact point (bottom-centre of its silhouette), canvas
@@ -371,7 +372,7 @@ def judge(m: dict, cal: dict, view: str = "topdown", plan: str | None = None) ->
     r = ratios(m, cal["coef"])
     views = {}
     for f in ("south", "north"):
-        feet_ok = (plan in FEET_PLANS or plan is None) and m.get(f, {}).get("feet", 0) >= 2 and m["east"].get("feet", 0) >= 2
+        feet_ok = (plan in FEET_PLANS or plan is None) and (m.get(f) or {}).get("feet", 0) >= 2 and m["east"].get("feet", 0) >= 2
         if f in m and view == "elevation" and (feet_ok or (plan is not None and plan not in FEET_PLANS)):
             views[f] = "elevation"
             if f"e_{f}" in r:
@@ -652,7 +653,7 @@ def repo_copy(path: str) -> str | None:
     return str(hits[0]) if len(hits) == 1 else None
 
 
-def faces_of(texpath: str, use_repo: bool) -> tuple[dict, str]:
+def faces_of(texpath: str, use_repo: bool) -> tuple[dict, str, str]:
     import gametex as G
     r = G.resolve_res(texpath)
     win = next((c for c in r["copies"] if c.get("winner")), r["copies"][0] if r["copies"] else None)
