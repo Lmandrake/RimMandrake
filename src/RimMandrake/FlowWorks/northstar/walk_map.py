@@ -68,10 +68,16 @@ class WalkStage(R.Stage):
             return
         self.proof(NPROOF, "ProofStageBasin", "%d;%d;%d;%d;%d;0;none" % (x, z, w, h, levels))
 
-    def kitted(self, cell, label, wear=(), equip=None, kind="Colonist", draft=True):
+    def kitted(self, cell, label, wear=(), equip=None, kind="Colonist", draft=True, pack=(), arm=None):
         """A player pawn of `kind` at cell wearing exactly `wear` and holding `equip` (all its own gear cleared first), so its
-        weight is known (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH). A person is a baseliner. Returns the id."""
-        self.say("  %s at %s (%s)%s%s" % (kind, cell, label, " wearing %s" % ", ".join(wear) if wear else "", " holding %s" % equip if equip else ""))
+        weight is known (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH). A person is a baseliner. `pack` is
+        ((ThingDef, count), ...) put in the pack; `arm` is an arm HediffDef put on the first shoulder, which raises the
+        pawn's CarryingCapacity through Manipulation (owner 2026-11-28: "Modify their carrying capacity and give them heavy
+        things"). Prints the pawn's Mass and CarryingCapacity as the game reads them. Returns the id."""
+        self.say("  %s at %s (%s)%s%s%s%s" % (kind, cell, label, " wearing %s" % ", ".join(wear) if wear else "",
+                                          " holding %s" % equip if equip else "",
+                                          " carrying %s" % ", ".join("%d %s" % (n, d) for d, n in pack) if pack else "",
+                                          " with an %s" % arm if arm else ""))
         if self.dry:
             return 0
         person = kind == "Colonist"
@@ -96,11 +102,23 @@ class WalkStage(R.Stage):
                 g = self.w.call("jawa/pawn_gear", pawn=pid, action="equip", **{"def": equip}) or {}
                 if not g.get("success"):
                     self.notes.append("%s NOT equipped by %s at %s (%s)" % (equip, pid, cell, str(g)[:100]))
+            for d, n in pack:
+                g = self.w.call("jawa/pawn_gear", pawn=pid, action="inventory", count=n, **{"def": d}) or {}
+                if not g.get("success"):
+                    self.notes.append("%d %s NOT put in the pack of %s at %s (%s)" % (n, d, pid, cell, str(g)[:100]))
+            if arm:
+                g = self.w.call("jawa/pawn_health", pawn=pid, action="bionic", hediff=arm, bodyPart="Shoulder",
+                                confirmDestructive=True) or {}
+                if g.get("success") is False:
+                    self.notes.append("%s NOT installed on %s at %s (%s)" % (arm, pid, cell, str(g)[:100]))
             m = re.search(r"(\d+)$", str(pid))
             if draft and m:
                 self.w.hp("pawn:%d=draft" % int(m.group(1)))
-        st = (self.w.call("jawa/pawn_stats", pawn=pid, stats="Mass") or {}).get("stats") or [{}]
-        self.say("  %s weighs %s (its Mass stat: body, gear and inventory)" % (pid, st[0].get("valueString")))
+        rows = (self.w.call("jawa/pawn_stats", pawn=pid, stats="Mass,CarryingCapacity") or {}).get("stats") or []
+        got = {r.get("defName"): r.get("valueString") for r in rows}
+        self.say("  %s weighs %s (its Mass stat: body, gear and inventory); carrying capacity %s" % (
+            pid, got.get("Mass"), got.get("CarryingCapacity")))
+        self.__dict__.setdefault("weights", {})[pid] = got
         return pid
 
     def fluid(self, c, metres, fluid):
