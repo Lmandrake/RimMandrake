@@ -176,6 +176,19 @@ def save_decision(want, saves_dir, save, rebuild=False):
     return "rebuild", None, why
 
 
+def resave_name(save):
+    """-> the one name a load_resave saves under: <save>_SMALL of the config's save, never of the loaded file (a
+    <save>_SMALL that lacks a harness mod is saved again as itself, not as <save>_SMALL_SMALL)."""
+    return save + "_SMALL"
+
+
+def stage_job(cfg, action, name, mod):
+    """-> the stage phase's job for save_decision's (action, name)."""
+    return {"do": "stage", "action": action, "save": name, "resave": resave_name(cfg["save"]),
+            "rebuild": cfg.get("rebuild"), "stations": cfg["stations"], "mod": mod,
+            "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now())}
+
+
 def userdata(letter):
     """-> a game's save-data folder (Saves, JawaBenchReviewSigns, Player.log of a named game)."""
     import game_instance as G
@@ -479,9 +492,7 @@ class Run:
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
-        job = {"do": "stage", "action": action, "save": name, "resave": (name or "") + "_SMALL",
-               "rebuild": cfg.get("rebuild"), "stations": cfg["stations"], "mod": self.mod,
-               "save_as": "%s_%s" % ((cfg.get("rebuild") or {}).get("save_as") or cfg["save"], _now())}
+        job = stage_job(cfg, action, name, self.mod)
         t0 = time.time()
         r = self.phase(job)
         self.phase_result = r

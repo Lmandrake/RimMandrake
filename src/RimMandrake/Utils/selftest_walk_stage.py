@@ -73,6 +73,13 @@ def t_the_save_is_loaded_only_on_the_list():
         check("save_with_an_extra_mod_rebuilds", a == "rebuild" and "other.mod" in why, why)
         save(d, "WALK_SMALL", LIST)
         check("resaved_copy_is_loaded_first", W.save_decision(LIST, S, "WALK")[:2] == ("load", "WALK_SMALL"))
+        save(d, "WALK_SMALL", [m for m in LIST if m != "void.charactereditor"])   # the tier gained a harness mod later
+        a, n, why = W.save_decision(LIST, S, "WALK")
+        name = getattr(W, "resave_name", None)
+        check("resaved_copy_lacking_a_harness_mod_is_saved_once_as_save_small",
+              (a, n) == ("load_resave", "WALK_SMALL") and name is not None and name("WALK") == "WALK_SMALL"
+              and W.stage_job({"save": "WALK", "stations": []}, a, n, "M")["resave"] == "WALK_SMALL",
+              "%s %s %s" % (a, n, name and W.stage_job({"save": "WALK", "stations": []}, a, n, "M")["resave"]))
         with open(os.path.join(S, "BROKEN.rws"), "w") as f:
             f.write("not a save")
         check("unreadable_header_rebuilds", W.save_decision(LIST, S, "BROKEN")[0] == "rebuild")
@@ -182,7 +189,11 @@ def t_the_acceptance_verdict_needs_every_row():
                       ("hostile_left", dict(good, read=dict(good["read"], hostiles=1))),
                       ("hostiles_unread", dict(good, read=dict(good["read"], hostiles=None))),
                       ("capture_missing", dict(good, captures={"a": "x.png", "b": None})),
-                      ("model_ran", dict(good, real=dict(good["real"], model_processes=[(1, "claude")])))):
+                      ("model_ran", dict(good, real=dict(good["real"], model_processes=[(1, "claude")]))),
+                      ("planted_model_ran", dict(good, planted=dict(good["planted"], model_processes=[(1, "claude")]))),
+                      ("save_unread", dict(good, read=dict(good["read"], save=None))),
+                      ("not_playing", dict(good, read=dict(good["read"], programState="Entry"))),
+                      ("capture_count_short", dict(good, captures={"a": "x.png"}))):
         check("verdict_fails_" + name, W.verdict(bad, cfg)["result"] == "FAIL")
 
 
