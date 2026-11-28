@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "2265884ab8a630b74f6322ab0682a878a9528ee663b0b36d492c229fc17a95c7",
+  "body_sha256": "94791a2d194fe5b0ea9530bbf3f4060ec2cf710e882b16a85a58fc302588d5a3",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892335,
@@ -49,7 +49,7 @@
    "HOLDER.run-1795782541": 1037,
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
-   "HOLDER.run-1795831307": 27723,
+   "HOLDER.run-1795831307": 30487,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1301,10 +1301,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795831307",
-   "done": "RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH closed at 75a4c57aae: chop probe misread repaired; short-ladder try built green offline and kept as next_version/short_ladder_try_for_0.2.0.patch (bars moved to 0.2.0 2026-11-23)",
-   "next": "Work RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL",
-   "ruled_out": "RAIDER_CHOP is not a slow cut shown by r55: the raiders never started the chop (positions still); the C# short try cannot land in 0.1.0 without sending T_TRENCH and T_FETCH_FALLEN_OFFLINE back",
-   "ts": "2026-11-28T13:50:12Z"
+   "done": "RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL closed at 1de2b5a88e: review map 91/91 live with every hose laid (maze reels face their door), station 62 adapter, stager two sluice heights, 47 twin; preflight B10 merged-ticket fix 730d788c03",
+   "next": "Work RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS (sluice edge seal) and the three other open bundle members",
+   "ruled_out": "the 67/68 hose refusals were not a mod fault: a West-facing reel lays through the same 1-square door",
+   "ts": "2026-11-28T16:12:00Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1756,7 +1756,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1938,
+  "events": 1946,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7872,7 +7872,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-28T13:51:08Z",
+   "last": "2026-11-28T16:12:00Z",
    "lease": "run-1795831307",
    "released": false,
    "token": 66
