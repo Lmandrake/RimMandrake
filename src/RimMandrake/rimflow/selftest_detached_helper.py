@@ -1507,6 +1507,46 @@ def test_launch_timeout():
             check(not any(h[0] == unit for h in later), "timeout: the failed launch holds no clone (%d other holder(s))" % len(later))
 
 
+def t_a_launch_that_raises_records_its_cause_and_holds_no_clone():
+    """RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM (2:05 AM PST 2026-11-28): the launch raised past its record
+    (a traceback, cut to 300 characters on the lane's row, and no control row), so the record stayed `launching` with
+    no unit and held its clone. Now an exception of any kind after the record exists asks systemd: no unit ->
+    `launch_failed` with the exception in `why`, the clone free; a unit up -> `running`; systemd unreadable -> the
+    record stays `launching`, said as unconfirmed (the lane's dead-run chore resolves it)."""
+    for n, (state, want_rc, want_status) in enumerate((("inactive", 1, "launch_failed"), ("active", 0, "running"),
+                                                       ("unknown", 1, "launching"))):
+        calls = []
+
+        def run(argv, **kw):
+            if argv[:2] in (["git", "fetch"], ["git", "grep"]):
+                return fake_origin_git(argv, kw)
+            calls.append(list(argv))
+            if argv and argv[0].endswith("systemd-run"):
+                raise RuntimeError("planted: the launch broke past its record")
+            if argv[:3] == ["systemctl", "--user", "show"]:
+                if state == "unknown":
+                    return R(1, "")
+                return R(0, state + "\n") if "ActiveState" in argv else R(0, ("not-found" if state == "inactive"
+                                                                                else "loaded") + "\n")
+            return R(0, "")
+        try:
+            rc, text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "b", "sonnet", 600, 5, now=T0 + 960 + n, runner=run,
+                                 known=KNOWN, clone=CLONE)
+        except Exception as e:  # noqa: BLE001
+            check(False, "raised launch: unit %s: the exception left launch (%s: %s)" % (state, type(e).__name__, e))
+            continue
+        unit = next(c[c.index("--unit") + 1] for c in calls if c[0].endswith("systemd-run"))
+        rec = DH.read_record(unit)
+        check(rc == want_rc and rec["status"] == want_status,
+              "raised launch: unit %s -> rc %s, record %s (%s)" % (state, rc, rec["status"], text[:120]))
+        if state == "inactive":
+            check("planted: the launch broke" in (rec.get("why") or "") and "RuntimeError" in (rec.get("why") or ""),
+                  "raised launch: the record keeps the exception (%s)" % (rec.get("why") or "")[:160])
+            later = DH.clone_holders(CLONE, run, now=T0 + 960 + DH.LAUNCH_GRACE_S + 60)
+            check(not any(h[0] == unit for h in later), "raised launch: the failed launch holds no clone")
+        DH.write_record(dict(rec, status="finished", returned=T0))     # no holder for the next case
+
+
 def test_long_brief():
     """2026-11-16: Gimme Some Slack's in-game brief (94.5 KB) plus its holder packet passed Linux's 128 KB cap on one
     argument, so systemd-run failed with E2BIG on every launch. A brief that long goes in by file on stdin."""
@@ -2002,6 +2042,7 @@ def main():
     test_result_kept_whole()
     test_scope_quiet_when_gone()
     test_launch_timeout()
+    t_a_launch_that_raises_records_its_cause_and_holds_no_clone()
     test_long_brief()
     t_a_brief_never_rides_in_a_wrappers_argv()
     test_owed_close()

@@ -9,7 +9,8 @@ and `maturation_nonmod.section`,
 `src/RimMandrake/Utils/ops_watch_rules.json`,
 `src/RimMandrake/Utils/systemd/rm-list-dispatch.{service,timer}`, the `list_dispatch` family in
 `src/RimMandrake/rimflow/control.py`, `detached_helper.py launch --next-act-owner` and the one line in
-`left_open_continue.plan` that reads it.
+`left_open_continue.plan` that reads it, and the lane's dead-run chore (`reap_dead_lane_runs`, with
+`maturation_dispatch.reap_dead`, `reap_run` and `detached_helper.unit_reading`).
 Item: `RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST`, step 2 of
 `design/specs/2026-11-22-coordination-every-agent-must-use/plan.md`. Why: on 2026-11-23 about 918 open list items
 waited for the Conductor's hand, because no program launched them. Each promise has a test of its name in
@@ -326,5 +327,23 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   advancing mods and the count of tickets that the last applied tick held (`game_pause` in `reading.json`), or
   UNMEASURED when no reading holds that count. Shipped on, by the owner's order of 2026-11-27 (one advancing mod,
   FlowWorks; pipeline ticket cleanup first); only the owner or the Conductor window switches it off.
+- **a-dead-lane-run-is-finished-and-its-clone-returned.** Each applied full tick runs `reap_dead_lane_runs` after its
+  launches. A run record of this lane (`next_act_owner` list_dispatch) that reads `launching` past `LAUNCH_GRACE_S`, or
+  `running`, and whose unit is inactive, failed or not found (`detached_helper.unit_reading` "dead") gets a dead clock
+  in `state.json` (`reap.seen`). Once it has been dead `maturation_dispatch.DEAD_WAIT_S`, `maturation_dispatch.reap_dead`
+  finishes it and starts its return (`reap_run`), the same rule as the Maturation tick's `slow_chores`; the next tick
+  then offers its ticket again. A record of another owner, a run on another host (it is not judged from this machine)
+  and a finished record (`pipe stop --kill` records its kill as finished, which keeps its own path) are not touched.
+  Measured 2026-11-28: the launch of 2:05 AM PST left its record `launching` with no unit, which held its clone and its
+  ticket until the Conductor ran finish and return by hand at 2:57 AM PST
+  (RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM).
+- **a-young-launching-record-is-not-touched.** A `launching` record inside `LAUNCH_GRACE_S` may not have its unit yet:
+  the chore does not finish it and starts no dead clock for it, whatever clock an older tick left.
+- **a-unit-that-cannot-be-read-finishes-nothing.** A unit whose state systemd cannot read (`unit_state` "unknown") is no
+  proof of death: the chore finishes nothing for it, drops its dead clock and says "could not look" with the unit in
+  `reading.json` (`reap`). A run-record folder that cannot be listed finishes nothing and is said the same way.
+- **the-tick-runs-the-dead-run-chore.** The applied full tick calls the chore once, after its launches, and its lines are
+  `reap` in `reading.json` and on the tick's printout. A dry tick and a run-now (`--only`) tick reap nothing
+  (`reap` None). A chore that raises is a could-not-look line, never a lost tick.
 
 Later lists beside this page: `polish.md`.

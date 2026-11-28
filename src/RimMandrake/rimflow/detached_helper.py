@@ -365,18 +365,34 @@ def origin_gate(item, runner=subprocess.run, repo=None, seat=None, env=None):
     return again
 
 
-def live_status(rec, runner=subprocess.run, now=None):
-    """The record's status as its unit sees it: "launching" or "running" whose unit is inactive, failed or not found is
-    "dead" (finish never ran: the 2026-11-14 stale records). A young "launching" record and an unreadable unit keep theirs."""
+UNIT_COULD_NOT_LOOK = "could not look"
+
+
+def unit_reading(rec, runner=subprocess.run, now=None):
+    """What this machine can say of a record's unit: the record's own status when it is not "launching" or "running";
+    "young" (a "launching" record inside LAUNCH_GRACE_S: its unit may not exist yet), "remote" (a run on another host,
+    run_host.py: this machine does not judge it), "dead" (its unit is inactive, failed or not found: finish never ran),
+    UNIT_COULD_NOT_LOOK (systemd cannot be read: no proof of death) or "live"."""
     st = rec.get("status")
     if st not in ("launching", "running"):
         return st
     if st == "launching" and (now or time.time()) - (rec.get("at") or 0) < LAUNCH_GRACE_S:
-        return st
-    if rec.get("host"):     # a run on another host (run_host.py): its live state and its end are the host's own
-        return remote_live_status(rec, runner)
+        return "young"
+    if rec.get("host"):
+        return "remote"
     import role_launch as RL
-    return "dead" if RL.unit_state(rec["unit"], runner=runner) in DEAD_STATES else st
+    us = RL.unit_state(rec["unit"], runner=runner)
+    return "dead" if us in DEAD_STATES else UNIT_COULD_NOT_LOOK if us == "unknown" else "live"
+
+
+def live_status(rec, runner=subprocess.run, now=None):
+    """The record's status as its unit sees it (unit_reading): "launching" or "running" whose unit is inactive, failed
+    or not found is "dead" (finish never ran: the 2026-11-14 stale records). A young "launching" record and an
+    unreadable unit keep theirs. A run on another host reads its host's status (remote_live_status)."""
+    r = unit_reading(rec, runner, now)
+    if r == "remote":       # a run on another host (run_host.py): its live state and its end are the host's own
+        return remote_live_status(rec, runner)
+    return "dead" if r == "dead" else rec.get("status")
 
 
 def remote_live_status(rec, runner=subprocess.run, root=None):
@@ -1892,86 +1908,117 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     if getattr(pf, "run_id", None):
         rec["preflight_run"] = pf.run_id
     unit = reserve_record(rec, root)    # a name no other run's record holds; never overwrites one
-    try:    # the brief as given, so a run a fleet stop killed can be relaunched without its transcript (stop_resume)
-        rec["brief_src"] = os.path.join(runs_dir(root), unit + ".brief.src.md")
-        with open(rec["brief_src"], "w", encoding="utf-8") as fh:
-            fh.write(brief)
+    try:    # past its record a launch never leaves it `launching` unasked (raised_launch)
+        try:    # the brief as given, so a run a fleet stop killed can be relaunched without its transcript (stop_resume)
+            rec["brief_src"] = os.path.join(runs_dir(root), unit + ".brief.src.md")
+            with open(rec["brief_src"], "w", encoding="utf-8") as fh:
+                fh.write(brief)
+            write_record(rec, root)
+        except OSError:
+            rec.pop("brief_src", None)
+        msg = brief_message(brief, item, seat, clone, max_s, rec.get("env"))
+        if runner is subprocess.run:        # a test's fake runner never reads the live switching notice
+            warned = account_warning(now)
+            if warned:                      # the live account is in its warning zone: this run starts warned
+                msg += "\n\n---\n" + warned + "\n"
+        if runner is subprocess.run:        # its own TMPDIR, deleted by run_tmp.sweep when the unit is gone
+            rec["tmp"] = run_tmp.prepare(unit)
+            write_record(rec, root)
+        # every brief, of any length, goes in by file on stdin: a phrase of it in a wrapper's argv let the run's own
+        # `pgrep -f <phrase>` match spend_watchdog.py and kill it (RIMMANDRAKE_STOP_KILLING_WORKING_JUDGE_AT_FORTY_FIVE_MIN)
+        rec["brief_file"] = os.path.join(runs_dir(root), unit + ".brief.md")
+        with open(rec["brief_file"], "w", encoding="utf-8") as fh:
+            fh.write(msg)
+        shared_start_plan(rec, root)
         write_record(rec, root)
-    except OSError:
-        rec.pop("brief_src", None)
-    msg = brief_message(brief, item, seat, clone, max_s, rec.get("env"))
-    if runner is subprocess.run:        # a test's fake runner never reads the live switching notice
-        warned = account_warning(now)
-        if warned:                      # the live account is in its warning zone: this run starts warned
-            msg += "\n\n---\n" + warned + "\n"
-    if runner is subprocess.run:        # its own TMPDIR, deleted by run_tmp.sweep when the unit is gone
-        rec["tmp"] = run_tmp.prepare(unit)
-        write_record(rec, root)
-    # every brief, of any length, goes in by file on stdin: a phrase of it in a wrapper's argv let the run's own
-    # `pgrep -f <phrase>` match spend_watchdog.py and kill it (RIMMANDRAKE_STOP_KILLING_WORKING_JUDGE_AT_FORTY_FIVE_MIN)
-    rec["brief_file"] = os.path.join(runs_dir(root), unit + ".brief.md")
-    with open(rec["brief_file"], "w", encoding="utf-8") as fh:
-        fh.write(msg)
-    shared_start_plan(rec, root)
-    write_record(rec, root)
-    import control as C     # the one admission point (control.py): a switch, his hold or a duplicate refuses here
-    cenv = rec.get("env") or {}
-    cspec = {"family": "detached", "unit": unit, "item": item, "model": model, "mod": cenv.get("RM_CONTROL_MOD"),
-             "stage": cenv.get("RM_CONTROL_STAGE"), "extra_units": [scope_name(seat, unit)],
-             # the game it drives (`pipe off game:a` keeps every run off ArchBig)
-             "game": run_game(item, cenv)}
-    try:
-        r = C.launch_unit(launch_argv(rec, msg, claude_bin()), cspec, runner=runner, clone=rec.get("clone"),
-                          # budget: danger=a hung launch holds its caller; longest=1.3s (admission to start of 1057 runs,
-                          # budget: control.db)
-                          capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
-    except OSError as e:                # it never ran (E2BIG, ENOENT): no unit can exist, nothing to ask systemd
-        rec["status"] = "launch_failed"
-        rec["why"] = "systemd-run could not be started: %s" % e
-        write_record(rec, root)
-        return 1, "LAUNCH FAILED %s: %s" % (unit, rec["why"])
-    except subprocess.SubprocessError as e:
-        # systemd-run did not answer (2026-11-16: the launch raised and its record stayed "launching" with no unit,
-        # holding the clone; the next two launches were refused on it). Ask systemd.
-        import role_launch as RL
-        st = RL.unit_state(unit, runner=runner)
-        if st in DEAD_STATES:
-            try:    # no unit now: make sure a start still queued in systemd never runs behind a launch_failed record
-                runner(["systemctl", "--user", "stop", "--no-block", unit], capture_output=True, text=True, timeout=30,
-                       stdin=subprocess.DEVNULL)
-            except (subprocess.SubprocessError, OSError):
-                pass
+        import control as C     # the one admission point (control.py): a switch, his hold or a duplicate refuses here
+        cenv = rec.get("env") or {}
+        cspec = {"family": "detached", "unit": unit, "item": item, "model": model, "mod": cenv.get("RM_CONTROL_MOD"),
+                 "stage": cenv.get("RM_CONTROL_STAGE"), "extra_units": [scope_name(seat, unit)],
+                 # the game it drives (`pipe off game:a` keeps every run off ArchBig)
+                 "game": run_game(item, cenv)}
+        try:
+            r = C.launch_unit(launch_argv(rec, msg, claude_bin()), cspec, runner=runner, clone=rec.get("clone"),
+                              # budget: danger=a hung launch holds its caller; longest=1.3s (admission to start of 1057 runs,
+                              # budget: control.db)
+                              capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL)
+        except OSError as e:                # it never ran (E2BIG, ENOENT): no unit can exist, nothing to ask systemd
             rec["status"] = "launch_failed"
-            rec["why"] = "systemd-run did not answer (%s); systemd reads the unit %s" % (type(e).__name__, st)
+            rec["why"] = "systemd-run could not be started: %s" % e
             write_record(rec, root)
             return 1, "LAUNCH FAILED %s: %s" % (unit, rec["why"])
-        if st == "unknown":
-            return 1, ("LAUNCH UNCONFIRMED %s: systemd-run did not answer (%s) and systemd cannot be read; the record "
-                       "stays 'launching' (`detached_helper.py status` resolves it)" % (unit, type(e).__name__))
-        r = subprocess.CompletedProcess([], 0, "", "")      # the unit is up after all: recorded running below
-    if getattr(r, "refused", False):    # control refused it: nothing ran, nothing is charged, no failed-launch alarm
-        rec["status"] = "refused"
-        rec["why"] = r.why
-        write_record(rec, root)
-        return 2, "REFUSED %s by control: %s" % (unit, r.why)
-    if r.returncode:
-        rec["status"] = "launch_failed"
-        rec["why"] = ((r.stdout or "") + (r.stderr or "")).strip()
-        write_record(rec, root)
-        return 1, "LAUNCH FAILED %s: %s" % (unit, rec["why"])
-    now_rec = read_record(unit, root) or {}
-    if now_rec.get("status") not in (None, "launching"):
-        # a helper that ended at once was recorded by its finish step before this line: never `running` over it
-        # (RIMMANDRAKE_KEEP_FINISHED_RECORD_LAUNCH_WROTE_RUNNING)
-        rec = now_rec
-    else:
-        rec["status"] = "running"
-        write_record(rec, root)
-    return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
-               "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
-               % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
-                  "".join("\n  " + n for n in notes + (["launch checks skipped: " + skip_launch_checks]
-                                                       if skip_launch_checks else []))))
+        except subprocess.SubprocessError as e:
+            # systemd-run did not answer (2026-11-16: the launch raised and its record stayed "launching" with no unit,
+            # holding the clone; the next two launches were refused on it). Ask systemd.
+            import role_launch as RL
+            st = RL.unit_state(unit, runner=runner)
+            if st in DEAD_STATES:
+                try:    # no unit now: make sure a start still queued in systemd never runs behind a launch_failed record
+                    # budget: danger=a hung systemctl stop holds the launch; ends no work: the stop is best
+                    # budget: effort, the record already reads launch_failed
+                    runner(["systemctl", "--user", "stop", "--no-block", unit], capture_output=True, text=True, timeout=30,
+                           stdin=subprocess.DEVNULL)
+                except (subprocess.SubprocessError, OSError):
+                    pass
+                rec["status"] = "launch_failed"
+                rec["why"] = "systemd-run did not answer (%s); systemd reads the unit %s" % (type(e).__name__, st)
+                write_record(rec, root)
+                return 1, "LAUNCH FAILED %s: %s" % (unit, rec["why"])
+            if st == "unknown":
+                return 1, ("LAUNCH UNCONFIRMED %s: systemd-run did not answer (%s) and systemd cannot be read; the record "
+                           "stays 'launching' (`detached_helper.py status` resolves it)" % (unit, type(e).__name__))
+            r = subprocess.CompletedProcess([], 0, "", "")      # the unit is up after all: recorded running below
+        if getattr(r, "refused", False):    # control refused it: nothing ran, nothing is charged, no failed-launch alarm
+            rec["status"] = "refused"
+            rec["why"] = r.why
+            write_record(rec, root)
+            return 2, "REFUSED %s by control: %s" % (unit, r.why)
+        if r.returncode:
+            rec["status"] = "launch_failed"
+            rec["why"] = ((r.stdout or "") + (r.stderr or "")).strip()
+            write_record(rec, root)
+            return 1, "LAUNCH FAILED %s: %s" % (unit, rec["why"])
+        now_rec = read_record(unit, root) or {}
+        if now_rec.get("status") not in (None, "launching"):
+            # a helper that ended at once was recorded by its finish step before this line: never `running` over it
+            # (RIMMANDRAKE_KEEP_FINISHED_RECORD_LAUNCH_WROTE_RUNNING)
+            rec = now_rec
+        else:
+            rec["status"] = "running"
+            write_record(rec, root)
+        return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
+                   "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
+                   % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
+                      "".join("\n  " + n for n in notes + (["launch checks skipped: " + skip_launch_checks]
+                                                           if skip_launch_checks else []))))
+    except Exception as e:  # noqa: BLE001
+        return raised_launch(rec, unit, root, runner, e)
+
+
+def raised_launch(rec, unit, root, runner, e):
+    """A launch raised after its record exists (2:05 AM PST 2026-11-28: a traceback, no control row, and the record held
+    its clone `launching` for 52 minutes; RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM). Ask systemd, as for a
+    silent systemd-run: no unit -> `launch_failed`, the exception and its last frames in `why`; a unit up -> `running`;
+    systemd unreadable -> the record stays `launching`, said as unconfirmed. -> (rc, text)."""
+    import traceback
+    import role_launch as RL
+    tb = traceback.format_exception(type(e), e, e.__traceback__)
+    why = "%s: %s (at %s)" % (type(e).__name__, e, " <- ".join(
+        ln.strip().splitlines()[0] for ln in reversed(tb[1:-1][-3:])))
+    cur = read_record(unit, root) or rec
+    if cur.get("status") not in (None, "launching"):     # its finish already wrote it: keep that
+        return 1, "LAUNCH RAISED %s after its record read %s: %s" % (unit, cur.get("status"), why)
+    st = RL.unit_state(unit, runner=runner)
+    if st in DEAD_STATES:
+        cur.update(status="launch_failed", why="the launch raised: %s; systemd reads the unit %s" % (why, st))
+        write_record(cur, root)
+        return 1, "LAUNCH FAILED %s: %s" % (unit, cur["why"])
+    if st == "unknown":
+        return 1, ("LAUNCH UNCONFIRMED %s: the launch raised (%s) and systemd cannot be read; the record stays "
+                   "'launching' (`detached_helper.py status` resolves it)" % (unit, why))
+    cur["status"] = "running"
+    write_record(cur, root)
+    return 0, "DETACHED %s\n  the launch raised after its unit started (%s); recorded running" % (unit, why)
 
 
 LEFT_OPEN = "LEFT OPEN:"    # a run's note saying what it left (RIMMANDRAKE_FLAG_DETACHED_SUCCESS_LEAVING_ITEM_OPEN)

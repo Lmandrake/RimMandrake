@@ -4025,14 +4025,23 @@ def slow_chores(st, facts, now, fx=None):
         said.append(str((fx.get("backfill") or (lambda: DH.backfill_cost(apply=True)[1].splitlines()[0]))()))
     except Exception as e:      # noqa: BLE001
         said.append("backfill-cost failed: %s: %s" % (e.__class__.__name__, str(e)))
-    for u, since in sorted(c["dead"].items()):
+    said += reap_dead(c["dead"], now, fx.get("reap"))
+    c["said"] = said[-8:]
+    return said
+
+
+def reap_dead(seen, now, reap=None):
+    """The one rule that ends a dead run, for this tick and the ticket lane's (list_dispatch.reap_dead_lane_runs):
+    each unit of `seen` ({unit: when first seen dead}) dead for DEAD_WAIT_S or more is finished and returned
+    (reap_run). -> the lines said. One reap that raises is a line, never the caller's crash."""
+    said = []
+    for u, since in sorted(seen.items()):
         if now - since < DEAD_WAIT_S:
             continue
         try:
-            said.append(str((fx.get("reap") or reap_run)(u)))
+            said.append(str((reap or reap_run)(u)))
         except Exception as e:  # noqa: BLE001
             said.append("finishing dead run %s failed: %s: %s" % (u, e.__class__.__name__, e))
-    c["said"] = said[-8:]
     return said
 
 

@@ -2115,6 +2115,108 @@ def dec_row(items, iid="A", **kw):
     return rows[iid]
 
 
+# ---- the dead lane run chore (RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM) ---------------------------------
+
+def _lane_rec(unit, status="launching", age=1000, **kw):
+    d = {"unit": unit, "item": "ITEM_" + unit, "status": status, "at": NOW - age, "next_act_owner": "list_dispatch",
+         "clone": "/pool/%s.det" % unit}
+    d.update(kw)
+    return d
+
+
+def _systemctl(states):
+    """A fake systemctl: ActiveState per unit from `states`; a unit not named reads 'active'. "unknown" is a bus
+    error (rc 1, no not-found words), which unit_state reads as "unknown"."""
+    from subprocess import CompletedProcess
+
+    def run(argv, **kw):
+        u = argv[-1]
+        st = states.get(u, "active")
+        if st == "unknown":
+            return CompletedProcess(argv, 1, "", "Failed to connect to bus: No such file or directory")
+        if "LoadState" in argv:
+            return CompletedProcess(argv, 0, ("not-found" if st == "not-found" else "loaded") + "\n", "")
+        return CompletedProcess(argv, 0, ("inactive" if st == "not-found" else st) + "\n", "")
+    return run
+
+
+def _reap_pass(recs, states, st, now):
+    reaped = []
+    fx = {"records": lambda: list(recs), "runner": _systemctl(states),
+          "reap": lambda u: reaped.append(u) or "reaped %s: finish exit 0, return started exit 0" % u}
+    said = LD().reap_dead_lane_runs(st, now, fx)
+    return reaped, said
+
+
+def t_a_dead_lane_run_is_finished_and_its_clone_returned():
+    """Case 1 (red on the base: no program ended the record, 2:05 to 2:57 AM PST 2026-11-28). A lane run's record reads
+    launching past the launch grace, or running, and its unit is dead: the tick finishes it and returns its clone
+    (maturation_dispatch.reap_run), once it has been seen dead DEAD_WAIT_S. A run of another owner, a run on another
+    host and a finished (killed on purpose) run are not touched."""
+    import maturation_dispatch as MD
+    recs = [_lane_rec("rm-a", "launching"), _lane_rec("rm-b", "running"),
+            _lane_rec("rm-m", "running", next_act_owner="maturation_dispatch"),
+            _lane_rec("rm-h", "running", host="SteveDesktop"),
+            _lane_rec("rm-k", "finished", result="killed: pipe stop --kill", finish_owed=True)]
+    states = {"rm-a": "not-found", "rm-b": "failed", "rm-m": "inactive", "rm-h": "inactive", "rm-k": "inactive"}
+    st = {}
+    first, _ = _reap_pass(recs, states, st, NOW)
+    chk(lambda: first == [], "dead lane run: nothing is finished the first time it is seen dead (its own finish may run)")
+    later, said = _reap_pass(recs, states, st, NOW + MD.DEAD_WAIT_S)
+    chk(lambda: sorted(later) == ["rm-a", "rm-b"],
+        "dead lane run: a launching record past the grace and a running record with dead units are finished and "
+        "returned; no other owner's, host's or killed run (%s)" % later)
+    chk(lambda: any("reaped rm-a" in x for x in said) and (st.get("reap") or {}).get("said"),
+        "dead lane run: the tick says what it reaped (%s)" % said)
+
+
+def t_a_young_launching_record_is_not_touched():
+    """Case 2: a launching record younger than LAUNCH_GRACE_S may not have its unit yet: it is not finished, and its dead
+    clock does not start."""
+    import detached_helper as DH
+    import maturation_dispatch as MD
+    recs = [_lane_rec("rm-y", "launching", age=DH.LAUNCH_GRACE_S // 4)]
+    st = {"reap": {"seen": {"rm-y": NOW - MD.DEAD_WAIT_S - 1}}}     # even a clock an older tick left
+    reaped, _ = _reap_pass(recs, {"rm-y": "not-found"}, st, NOW)
+    chk(lambda: reaped == [] and "rm-y" not in (st["reap"].get("seen") or {}),
+        "young launching record: not finished, no dead clock (reaped %s, seen %s)" % (reaped, st["reap"].get("seen")))
+
+
+def t_a_unit_that_cannot_be_read_finishes_nothing():
+    """Case 3: systemd cannot be read for the unit: that is no proof of death. Nothing is finished, and the tick says
+    could not look."""
+    import maturation_dispatch as MD
+    recs = [_lane_rec("rm-u", "running")]
+    st = {"reap": {"seen": {"rm-u": NOW - MD.DEAD_WAIT_S - 1}}}
+    reaped, said = _reap_pass(recs, {"rm-u": "unknown"}, st, NOW)
+    chk(lambda: reaped == [] and any("could not look" in x and "rm-u" in x for x in said),
+        "unreadable unit: nothing finished, the tick says could not look (reaped %s, said %s)" % (reaped, said))
+
+    def unlisted():
+        raise OSError(5, "Input/output error")
+    reaped, st = [], {"reap": {"seen": {"rm-u": NOW - MD.DEAD_WAIT_S - 1}}}
+    said = LD().reap_dead_lane_runs(st, NOW, {"records": unlisted, "runner": _systemctl({}),
+                                             "reap": lambda u: reaped.append(u) or "reaped"})
+    chk(lambda: reaped == [] and any("could not look" in x for x in said),
+        "unlistable record folder: nothing finished on an older tick's clock (reaped %s, said %s)" % (reaped, said))
+
+
+def t_the_tick_runs_the_dead_run_chore():
+    """The applied tick calls the chore after its launches, so the next tick offers the ticket again; a dry tick and a
+    run-now (--only) tick reap nothing."""
+    calls = []
+    fx = {"facts": lambda st: {"items": {}, "runs": {}, "other_live": 0}, "account": lambda: (True, ""),
+          "reap_chore": lambda st, now, fx: calls.append(now) or ["reaped rm-x: finish exit 0"]}
+    with patch.object(LD(), "old_step", lambda *a, **k: {}):
+        import codex_lane as CL
+        with patch.object(CL, "step", lambda cfg, st, facts, now, fx, apply, account: (facts, [])):
+            rd = LD().tick(dict(CFG), True, fx=fx, now=NOW)
+            LD().tick(dict(CFG), False, fx=fx, now=NOW + 1)
+    chk(lambda: calls == [NOW] and rd.get("reap") == ["reaped rm-x: finish exit 0"],
+        "the applied tick reaps once and the reading says it; the dry tick does not (calls %s, reading %s)"
+        % (calls, rd.get("reap")))
+
+
 def main():
     for t in (t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,
@@ -2164,7 +2266,11 @@ def main():
               t_the_game_work_pause_holds_every_route_of_game_work,
               t_the_game_work_pause_never_holds_pipeline_work,
               t_the_game_pause_command_sets_one_line_and_counts_the_held,
-              t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run):
+              t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
+              t_a_dead_lane_run_is_finished_and_its_clone_returned,
+              t_a_young_launching_record_is_not_touched,
+              t_a_unit_that_cannot_be_read_finishes_nothing,
+              t_the_tick_runs_the_dead_run_chore):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash

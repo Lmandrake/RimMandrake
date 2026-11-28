@@ -2322,6 +2322,43 @@ def launch(item, model, cap, brief, seat, mod, host=None, env=None):
     return r.returncode, out, (m.group(1) if m and not r.returncode else None)
 
 
+def reap_dead_lane_runs(st, now, fx=None):
+    """The chore that ends a dead lane run (RIMMANDRAKE_REAP_DEAD_LANE_RUN_HOLDS_CLONE_AND_ITEM: a launch at 2:05 AM PST
+    2026-11-28 left its record `launching` with no unit; the record held its pool clone and its ticket for 52 minutes,
+    until a hand ran finish and return). Each record of this lane (next_act_owner list_dispatch) whose unit reads dead
+    (detached_helper.unit_reading: past the launch grace, on this machine, inactive, failed or not found) gets its dead
+    clock in st["reap"]["seen"]; maturation_dispatch.reap_dead finishes and returns it once dead DEAD_WAIT_S, the same
+    rule as the Maturation tick's. A young record, another host's run, a finished run (`pipe stop --kill` records its
+    kill as finished) and a live unit are not touched. A unit systemd cannot read finishes nothing and is said as could
+    not look. -> the lines said (also st["reap"]["said"])."""
+    import detached_helper as DH
+    import maturation_dispatch as MD
+    fx = fx or {}
+    runner = fx.get("runner") or subprocess.run
+    c = st.setdefault("reap", {})
+    seen, said, dead = c.get("seen") or {}, [], {}
+    try:
+        recs = list(fx["records"]() if "records" in fx else DH.all_records())
+    except OSError as e:
+        said.append("could not look: the run-record folder could not be listed (%s: %s); no dead run is finished"
+                    % (type(e).__name__, e))
+        recs = None
+    for rec in recs or []:
+        if rec.get("next_act_owner") != FAMILY:
+            continue
+        r = DH.unit_reading(rec, runner, now)
+        if r == "dead":
+            dead[rec["unit"]] = seen.get(rec["unit"], now)
+        elif r == DH.UNIT_COULD_NOT_LOOK:
+            said.append("could not look: systemd cannot read the unit of %s (record %s): it is not finished"
+                        % (rec["unit"], rec.get("status")))
+    if recs is not None:    # an unlisted folder keeps the clocks and finishes nothing on them
+        c["seen"] = dead
+        said += MD.reap_dead(dead, now, fx.get("reap"))
+    c.update(at=now, said=said[-8:])
+    return said
+
+
 def attach(iid, check, why):
     """`rimflow effect <iid> --check <check> --publish` as the pipeline's act. -> (rc, output)."""
     argv = [sys.executable, os.path.join(HERE, "cli.py"), "effect", iid, "--check", check, "--seat", "BENCH",
@@ -2546,6 +2583,14 @@ def tick(cfg, apply, fx=None, now=None, only=None):
             execute(cfg, st, rows, launches, facts, now, fx)
             if not only and facts.get("systems") is not None:
                 (fx.get("bundle_waits") or _bundle_waits)(rows, facts, now)
+        # after the launches: a run it finishes now gives its clone back by its -return unit, and the next tick offers
+        # its ticket again (a launch on this tick would wait inside the tick for that return)
+        reaped = None
+        if apply and not only:
+            try:
+                reaped = (fx.get("reap_chore") or reap_dead_lane_runs)(st, now, fx)
+            except Exception as e:  # noqa: BLE001 - the chore never costs the lane its rows; the reading says it
+                reaped = ["could not look: the dead-run chore raised %s: %s" % (type(e).__name__, _one(e, 300))]
         else:
             for r in rows:
                 r["decision"] = {"launch": "would_launch", "close": "would_close", "adopt": "would_adopt",
@@ -2580,6 +2625,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
               "old": old, "pause": _held_by(facts.get("pause"), rows, PAUSE_PREFIX),
               "game_pause": _held_by(facts.get("game_pause"), rows, GAME_PAUSE_PREFIX),
               "checks": facts.get("checks"),       # the outcome checks' batch (check_once.run_many)
+              "reap": reaped,                      # the dead-run chore's lines (reap_dead_lane_runs); None: it did not run
               "machines": machine_reading(cfg, facts),
               "launched": [{"item": r["item"], "unit": r.get("unit"), "model": r.get("model")} for r in rows
                            if r.get("decision") == "launched"],
@@ -2693,6 +2739,8 @@ def _print(rd):
     print(_game_pause_line(rd.get("game_pause")))
     for iid, r in rd["items"].items():
         print("%-64s %-16s %s" % (iid, r["decision"], _one(r.get("why"), 170)))
+    for line in rd.get("reap") or []:
+        print("dead-run chore: %s" % _one(line, 300))
     print("list_dispatch %s at %s: %d item(s); %s" % ("tick" if rd.get("apply") else "dry tick", rd["at_pac"],
                                                      len(rd["items"]),
                                                      ", ".join("%s %d" % kv for kv in sorted(rd["counts"].items()))))
