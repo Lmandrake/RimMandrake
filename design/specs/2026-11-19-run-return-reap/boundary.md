@@ -26,6 +26,10 @@ command still running when the run ends is killed. Each promise has a test of it
 
 - **a-leftover-child-is-ended-and-the-clone-returned.** A finished run whose marked child still runs with its cwd in
   the clone: the return step ends the child (TERM, then KILL) and gives the clone back; its steps name the pids.
+- **the-runs-own-stop-step-is-waited-for-never-killed.** A marked process in the run's own service cgroup
+  (`.../<unit>.service`) is one of its stop steps, such as the end receipt `control.py ended`. The return step waits for
+  it and does not signal it, so the receipt lands and the control store does not keep the run `started`. A stop step that
+  outlives the wait (TimeoutStopSec and 30 s more) is ended as a leftover.
 - **an-unmarked-process-in-the-clone-keeps-it.** A process in the clone that does not carry the run's marker is never
   signalled, and the clone is kept with "a process is working in it".
 - **another-units-marker-is-not-this-runs.** A process marked with another unit (a prefix of this unit's name or one

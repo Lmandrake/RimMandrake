@@ -99,6 +99,7 @@
   "src/RimMandrake/rimflow/detached_helper.py::_epoch::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::_launch_locked::or-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::context_tokens::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/detached_helper.py::_cgroup_of::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::dirty_shards::except-returns-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::keep_off_result::or-empty": 1,
   "src/RimMandrake/rimflow/detached_helper.py::local_shards::except-returns-empty": 1,
@@ -629,6 +630,9 @@
   ],
   "src/RimMandrake/rimflow/detached_helper.py::_launch_locked::or-empty": [
    "unread by owner's card 2026-11-19: only files that failed before are read"
+  ],
+  "src/RimMandrake/rimflow/detached_helper.py::_cgroup_of::except-returns-empty": [
+   "NOT A COLLAPSE: \"\" is \"in no unit\": a pid gone between the scan and the read is in no cgroup, and the reap checks it alive before it signals; an unreadable cgroup of this uid falls on the old side (ended as a leftover, as before this wait) (design/specs/2026-11-19-run-return-reap/boundary.md the-runs-own-stop-step-is-waited-for-never-killed)"
   ],
   "src/RimMandrake/rimflow/detached_helper.py::context_tokens::except-returns-empty": [
    "unread by owner's card 2026-11-19: only files that failed before are read"

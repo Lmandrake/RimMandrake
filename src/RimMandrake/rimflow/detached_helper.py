@@ -870,6 +870,28 @@ def clone_busy(clone):
 # (and so the clone) for good; the return unit's own RuntimeMaxSec=3600 is the only other bound.
 # budget: danger=a process that never exits holds the return, and so the clone; its reach leaves no record; no record of its run
 REAP_TERM_WAIT_S = 5
+# A marked process in the run's own service cgroup is one of its stop steps (systemd killed every other process there
+# before ExecStopPost ran): its last, `control.py ended`, was TERMed by this step and its end receipt never landed
+# (RIMMANDRAKE_END_GHOST_RUN_RECEIPT_NEVER_RAN_LUVL, 20 of 26 ghosts on SteveDesktop). The step is waited for, never
+# signalled. Danger the wait guards: a stop step that never exits would hold the return; systemd ends it at
+# TimeoutStopSec (STOP_S), so the wait is STOP_S and a little more, then it is ended as a leftover.
+# budget: danger=a hung stop step holds the return and so the clone; longest=systemd's own TimeoutStopSec bound (STOP_S)
+OWN_STOP_STEP_WAIT_S = None     # None: STOP_S + 30, read at call time
+
+
+def _cgroup_of(pid):
+    """-> the text of /proc/<pid>/cgroup, or "" when it cannot be read (a gone process is in no unit)."""
+    try:
+        with open("/proc/%d/cgroup" % pid, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def in_own_unit(pid, unit, cgroup_of=None):
+    """True when the pid sits in the run's own service cgroup (`.../<unit>.service`), where only its stop steps run."""
+    want = "/%s.service" % unit
+    return any(ln.rstrip().endswith(want) for ln in (cgroup_of or _cgroup_of)(pid).splitlines())
 
 
 def _proc_state(pid):
@@ -954,11 +976,13 @@ def scan_marked_live(marker, since=None, proc="/proc"):
     return out, why
 
 
-def reap_leftovers(rec, scan=None, kill=os.kill, alive=_alive, sleep=time.sleep):
+def reap_leftovers(rec, scan=None, kill=os.kill, alive=_alive, sleep=time.sleep, cgroup_of=None):
     """End every process a finished run left running: each carries the run's RM_ROLE_UNIT=<unit> marker, whatever
     cgroup it is in (run_selftests.py puts each test in a scope of rm-harness.slice, outside the run's own cgroup, so
     stop_scope never reached it: RIMMANDRAKE_REAP_SELFTEST_CHILD_ENDED_RUN_LEFT_HOLDING_CLONE). TERM, then KILL after
-    REAP_TERM_WAIT_S. A blind scan ends nothing. -> one step line, or "" when the run left nothing running."""
+    REAP_TERM_WAIT_S. A process in the run's own service cgroup is a stop step: it is waited for (OWN_STOP_STEP_WAIT_S),
+    and ended only if it outlives the wait. A blind scan ends nothing. -> one step line, or "" when the run left nothing
+    running."""
     try:
         pids, blind = (scan or scan_marked_live)(rec["unit"], since=rec.get("at"))
     except Exception as e:  # noqa: BLE001
@@ -966,8 +990,19 @@ def reap_leftovers(rec, scan=None, kill=os.kill, alive=_alive, sleep=time.sleep)
     if blind:
         return "leftover scan blind (%s): no process ended" % blind
     pids = [p for p in pids if p != os.getpid()]
+    own = [p for p in pids if in_own_unit(p, rec["unit"], cgroup_of)]
+    waited_own = ""
+    if own:
+        bound = OWN_STOP_STEP_WAIT_S if OWN_STOP_STEP_WAIT_S is not None else STOP_S + 30
+        waited = 0.0
+        while waited < bound and any(alive(p) for p in own):
+            sleep(0.1)
+            waited += 0.1
+        waited_own = "waited %.1f s for %d stop step(s) of the run's own unit (pids %s)" % (
+            waited, len(own), ", ".join(map(str, own)))
+        pids = [p for p in pids if p not in own or alive(p)]
     if not pids:
-        return ""
+        return waited_own
     for p in pids:
         try:
             kill(p, signal.SIGTERM)
@@ -983,7 +1018,7 @@ def reap_leftovers(rec, scan=None, kill=os.kill, alive=_alive, sleep=time.sleep)
             kill(p, signal.SIGKILL)
         except OSError:
             pass
-    return "ended %d leftover process(es) of the run (pids %s%s)" % (
+    return (waited_own + "; " if waited_own else "") + "ended %d leftover process(es) of the run (pids %s%s)" % (
         len(pids), ", ".join(str(p) for p in pids), "; KILL after TERM: %s" % ", ".join(map(str, hard)) if hard else "")
 
 
@@ -1026,7 +1061,7 @@ def kept_why(rec, reason, root=None):
 
 
 def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, log_path=None,
-                 scan=None):
+                 scan=None, cgroup_of=None):
     """The run's last step. -> (exit code, text). Gives the pool clone back after landing what can land and bundling the
     rest; keeps it (exit 1) when a bundle cannot be made. Once per run: a second call changes nothing."""
     now = now or time.time()
@@ -1047,7 +1082,7 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
         rec.update(returned=now, return_steps=["clone already gone"])
         write_record(rec, root)
         return 0, "returned %s: the clone was already gone" % unit
-    reaped = reap_leftovers(rec, scan)       # the run's own leftovers first: they are not "a process working in it"
+    reaped = reap_leftovers(rec, scan, cgroup_of=cgroup_of)       # the run's own leftovers first: they are not "a process working in it"
     if (busy or clone_busy)(clone):
         return 0, kept_why(rec, "a process is working in it%s" % ("; " + reaped if reaped else ""), root)
     steps = [reaped] if reaped else []

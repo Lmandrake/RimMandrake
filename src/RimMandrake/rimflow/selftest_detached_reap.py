@@ -89,6 +89,38 @@ def t_a_leftover_child_is_ended_and_the_clone_returned():
           str(child.pid) in " ".join(rec.get("return_steps") or []), str(rec.get("return_steps")))
 
 
+def t_the_runs_own_stop_step_is_waited_for_never_killed():
+    """Instance (SteveDesktop, 2026-11-25..28): the run's last ExecStopPost, `control.py ended`, carries the unit's
+    RM_ROLE_UNIT marker and runs in the unit's own cgroup while the return unit (started --no-block one step before)
+    scans. The return TERMed it, its end receipt never landed, and the control store kept the run `started` for good:
+    20 of the 26 ghosts there had a return that "ended 1 leftover process". A process in the unit's own service cgroup
+    is a stop step systemd bounds (it killed every other process there before ExecStopPost ran): wait for it, never
+    signal it. One that outlives the wait is still ended."""
+    unit, clone, child = run_with_child()
+    child.kill()
+    child.wait()
+    step = subprocess.Popen(["sleep", "1.5"], cwd=clone, env=dict(os.environ, RM_ROLE_UNIT=unit))
+    KIDS.append(step)
+    time.sleep(0.2)
+    own = lambda pid: "0::/user.slice/user@1001.service/app.slice/%s.service" % unit if pid == step.pid else ""
+    rc, text = DH.return_clone(unit, runner=runner, evictor=evictor, publish_ledger=False, cgroup_of=own)
+    rec = DH.read_record(unit) or {}
+    check("the-runs-own-stop-step-is-waited-for-never-killed: the stop step ends by itself (exit 0)",
+          step.wait(5) == 0, "rc %s | %s" % (step.returncode, text))
+    check("the-runs-own-stop-step-is-waited-for-never-killed: the clone is returned",
+          rc == 0 and rec.get("returned") and not os.path.isdir(clone), text)
+    unit, clone, child = run_with_child()
+    own = lambda pid: "0::/user.slice/user@1001.service/app.slice/%s.service" % unit if pid == child.pid else ""
+    old = DH.OWN_STOP_STEP_WAIT_S
+    DH.OWN_STOP_STEP_WAIT_S = 1
+    try:
+        rc, text = DH.return_clone(unit, runner=runner, evictor=evictor, publish_ledger=False, cgroup_of=own)
+    finally:
+        DH.OWN_STOP_STEP_WAIT_S = old
+    check("the-runs-own-stop-step-is-waited-for-never-killed: one that outlives the wait is ended",
+          gone(child) and not os.path.isdir(clone), text)
+
+
 def t_an_unmarked_process_in_the_clone_keeps_it():
     unit, clone, child = run_with_child(marker_of=lambda unit: None)
     rc, text = DH.return_clone(unit, runner=runner, evictor=evictor, publish_ledger=False)
@@ -199,7 +231,8 @@ def t_a_reused_det_clone_takes_the_seat_identity():
 
 def main():
     try:
-        for t in (t_a_leftover_child_is_ended_and_the_clone_returned, t_an_unmarked_process_in_the_clone_keeps_it,
+        for t in (t_a_leftover_child_is_ended_and_the_clone_returned, t_the_runs_own_stop_step_is_waited_for_never_killed,
+                  t_an_unmarked_process_in_the_clone_keeps_it,
                   t_another_units_marker_is_not_this_runs, t_a_blind_scan_kills_nothing,
                   t_a_child_of_another_users_process_does_not_blind_the_scan,
                   t_a_reused_det_clone_takes_the_seat_identity, t_role_launch_scan_rules_out_zombies):
