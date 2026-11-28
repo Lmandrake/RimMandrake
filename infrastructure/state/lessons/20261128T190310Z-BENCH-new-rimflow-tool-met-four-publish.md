@@ -1,0 +1,3 @@
+A new rimflow tool met four ./publish tree checks that its own selftest does not run: could_not_look_lint.py (an except or 'or' that returns an empty value), selftest_bench_word_prose.py (the word BENCH in role prose, e.g. '--by BENCH'), selftest_conductor_authority.py (a parser that takes --owner-said must also take --per-ruling) and selftest_no_bare_cuts.py (a bare out[-300:] slice). Each refusal undoes the commit and costs one more ~16 min publish. Run the four by hand before the first ./publish of a new tool.
+item: RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE
+home: skills/clone-landing-commits/SKILL.md
