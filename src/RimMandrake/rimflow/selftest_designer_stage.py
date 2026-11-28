@@ -1779,6 +1779,28 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
           after.get("running") is None and after["budget"]["spent"] == before["budget"]["spent"] + 5000
           and [c.get("kind") for c in after["budget"]["charges"][len(before["budget"]["charges"]):]] == ["unmeasured"],
           (after.get("running"), after["budget"]))
+    # a lifted block stays: the open lifts a block whose item closed (its `unblock` row) before it writes this run's
+    # rows, and a refused start takes back only this open's rows, never the lift
+    d4 = os.path.join(tmp, "design/concepts/Wire4")
+    DS.init(d4, "Wire4", "WIRE4_ITEM", cap=100000, reserve=10000)
+    s0 = DS.load_state(d4)
+    s0["status"], s0["blocked_on"] = "blocked", "WIRE4_BLOCKER_ITEM: waits on it"
+    DS.write_json(DS.state_path(d4), s0)
+    before = DS.load_state(d4)
+    req4 = RL.run_now_request(s2, {"role": row["name"], "by": "BENCH", "why": "w", "concept": "design/concepts/Wire4"},
+                              1.0)
+    real_closed = DS.closed_items
+    DS.closed_items = lambda repo: {"WIRE4_BLOCKER_ITEM": "done"}
+    try:
+        la = one_launch(d4, req4, lambda r, unit, msg, root_, claude: (
+            False, "REFUSED by control: OFF (mod:Wire4, act ct_9 at now): off", {}))
+    finally:
+        DS.closed_items = real_closed
+    after = DS.load_state(d4)
+    new = [h.get("what") for h in after.get("history")[len(before.get("history")):]]
+    check("a refused start keeps the block lift its open made (its unblock row), and only that",
+          len(la) == 1 and new == ["unblock"] and after.get("status") == "ready" and after.get("running") is None
+          and after["budget"] == before["budget"], (new, after.get("status"), after.get("running")))
     # a launch systemd-run itself refused still drops the open run uncharged and records an `abort` row
     d3 = os.path.join(tmp, "design/concepts/Wire3")
     DS.init(d3, "Wire3", "WIRE3_ITEM", cap=100000, reserve=10000)
