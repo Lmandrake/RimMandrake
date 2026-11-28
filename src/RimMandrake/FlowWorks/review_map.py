@@ -1359,6 +1359,18 @@ def visual_verdict(p, want_f, scorched, rows, strength, n_player_pawns, want_flu
     return built and (strength > 0) == bool(scorched)
 
 
+def turned_itself(r, ops):
+    """A build_batch reply whose only fault is the rotation of a thing built with no rot asked (one op, no ",rot"): a ladder
+    turns to face its wall (RM_LadderUtility.WallRotAt), the read-back then wants rot 0 and answers success=false with the
+    thing placed. That is the mod's rule, not a refused build. Anything lost, failed or read wrong on another key is not."""
+    if not isinstance(r, dict) or r.get("success") is not False or str(ops).count(",") != 1 or "\n" in str(ops):
+        return False
+    rb = r.get("readBack") or {}
+    keys = [w.get("key") for row in rb.get("wrong") or [] for w in row.get("wrong") or []]
+    return (r.get("failedCount") == 0 and (r.get("placed") or 0) > 0 and r.get("survived") == r.get("placed")
+            and rb.get("faults") == ["read_back_wrong"] and keys and set(keys) == {"rot"})
+
+
 def ladder_plan(gizmos, op):
     """-> ("done", None) when the player's ladder button reads exactly the wanted state with no order pending,
     ("press", <the DEV "ladder up/down now" gizmo>) when that would set it, (None, None) when neither is there."""
@@ -1398,6 +1410,8 @@ class Review(object):
 
     def call(self, tool, **kw):
         r = self.B.call(tool, **kw)
+        if tool == "jawa/build_batch" and turned_itself(r, kw.get("ops", "")):
+            return r
         if not isinstance(r, dict) or r.get("success") is False:
             self.notes.append("%s %s refused: %s" % (tool, json.dumps(kw)[:120], json.dumps(r)[:200]))
         return r if isinstance(r, dict) else {}

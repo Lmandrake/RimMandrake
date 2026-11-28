@@ -334,6 +334,32 @@ def unknown_built_defs(stations, known):
 _ub = unknown_built_defs(S, _ours)
 check(len(_ours) > 100 and not _ub, "a station builds an RM_ def this mod does not define (%d defs read): %s" % (len(_ours), _ub[:6]))
 check(unknown_built_defs(S, _ours - {"RM_LiquidTank"}), "unknown_built_defs cannot see a planted missing RM_LiquidTank")
+# live 2026-11-28 (ArchBig): a ladder built with no rot turns to face its wall (the mod's rule), the bridge read-back then flags
+# rot "want 0 got 3" and answers success=false with the ladder placed; the build logged that as "refused" four times a build.
+_turned = {"success": False, "placed": 1, "survived": 1, "failedCount": 0, "failed": [],
+           "readBack": {"ok": False, "faults": ["read_back_wrong"], "rowsWrong": 1,
+                        "wrong": [{"op": "thing", "wrong": [{"key": "rot", "want": "0", "got": "3"}]}]}}
+_lost = dict(_turned, survived=0, failedCount=1, failed=[{"op": "RM_Ladder:1,1", "why": "blocked"}])
+_other = dict(_turned, readBack=dict(_turned["readBack"], wrong=[{"op": "thing", "wrong": [{"key": "def", "want": "A", "got": "B"}]}]))
+
+
+class _OneReply(object):
+    def __init__(self, r):
+        self.r = r
+
+    def call(self, tool, **kw):
+        return self.r
+
+
+def _notes_for(reply, rot_asked=False):
+    rv = R.Review(_OneReply(reply), None)
+    rv.call("jawa/build_batch", ops="RM_Ladder:1,1" + (",0" if rot_asked else ""), faction="player")
+    return rv.notes
+
+
+check(not _notes_for(_turned), "a ladder that turned itself to its wall is logged as a refused build: %s" % _notes_for(_turned)[:1])
+check(_notes_for(_lost) and _notes_for(_other) and _notes_for(_turned, rot_asked=True),
+      "can-fail: a build that lost its thing, read a wrong def, or turned against an asked rot must still be noted")
 pl = [(st_, None, dict(label=(20 + 30 * i, 40))) for i, st_ in enumerate(RV.STATIONS)]
 check(len(RV.sign_ops(pl)) == len(RV.STATIONS), "map R: one sign book a river station")
 
