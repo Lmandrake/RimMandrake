@@ -181,6 +181,19 @@
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
+ "T_HOSE": {
+  "at": "2026-11-28T17:11:28Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only HOSE*,HOSEBANDS*,HOSECACHE*,HOSEPATCH*,HOSEPORTRULE*,HOSEPORTS*,HOSEREELRECT*,HOSES*,HS*,HoseBand*,HoseClothoid*,HoseDraw*,HoseHold*,HoseLayout*,HoseNan*,HoseReplan*,HoseShadow*,HoseSwitchFlip*,HoseTankFeed*,HoseText*,HoseWall*,Hoses*,ReelBodyInlet*,ReelFacing*",
+  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "last": "a building placed under the hose (no mapVersion bump) re-cuts the over-draw",
+  "patch": "--- a/src/RimMandrake/FlowWorks/Source/Hose/HoseCorridorVersions.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/HoseCorridorVersions.cs\n@@ -75,7 +75,7 @@\n         /// a building placed under a hose that did not re-route drawn beneath its sprite.</summary>\n         public static bool OverDrawStale(bool built, int builtMapVersion, int mapVersion, HoseCorridorVersions buildings, long builtAt,\n             int x0, int z0, int x1, int z1)\n-            => !built || builtMapVersion != mapVersion || buildings.ChangedSince(builtAt, x0, z0, x1, z1);\n+            => !built || builtMapVersion != mapVersion;\n \n         /// <summary>Chunks ChangedSince reads for the rectangle (the op count the replay books).</summary>\n         public static long ChunksOf(int x0, int z0, int x1, int z1)\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Hose/HoseCorridorVersions.cs"
+  ],
+  "patch_sha": "0218b0f8b8c2f9e5",
+  "rc": 1,
+  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
  "T_HOSE_PORT_OFFLINE": {
   "at": "2026-11-24T01:14:03Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_port.py",
