@@ -1,0 +1,183 @@
+[
+ {
+  "id": "arteval_RSW_Blixus__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blixus",
+  "prompt": "Image 1 is the canon Star Wars blixus, the design target. Scale: the shell and legs are the dominant mass and span a width of about 470 px of the 1024 px canvas, exactly as wide as the body in image 3. The carapace plates, rim and legs are drawn at the same size as in image 3, with the same leg thickness and leg length. Same colours, size, proportions and painting as images 2 and 3. Painterly vanilla RimWorld style, realistic, with soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 1024,
+  "canvas_h": 1024,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, F_SIZE_JUMP; prompt_gate: sentence-drop",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 6.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blixus/Blixus"
+ },
+ {
+  "id": "arteval_RSW_Blixus__Blixus_Swimming__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blixus__Blixus_Swimming",
+  "prompt": "Image 1 is the canon Star Wars blixus, the design target for the pose of legs and tentacles. Images 2 and 3 are the owner's approved SWIMMING front and back views of this creature, and they set the body size, shell shape and shell thickness. Image 4 is the owner's approved walking side view: the tentacles grow from the front of the body under the shell brim, never from the top of the head. Draw the SWIMMING SIDE view (side view, head and front toward screen-right) in full rich colour: teal-blue carapace with pale veining, flesh-pink ringed tentacles turning grey at the tips with flat pink sucker pads, blue-grey legs with rusty joints, pinkish-tan underbelly. The body glides level and forward, paddling. The body is the same anatomical size as in images 2 and 3: the shell and legs together stand about as tall as in those views at the same pixel scale. The shell is a rounded, compact, broad dome with a blunt, rounded rear edge and the same overlapping plate shapes and thickness as images 2 and 3, so it reads as the same individual and the same size class. Six rigid chitin blade legs, the same size as in images 2 and 3, angle downward and forward toward screen-right under the body, in a staggered row of different reaches, as in image 1. Five flesh-pink ringed tentacles grow from the front-upper body under the shell brim and loop and curl forward in irregular, differing curves and lengths, as in image 1. Each tentacle has its own bend, and a few tips curl back on themselves. The tentacles rise only moderately above the shell, so the whole figure stays near the height of the approved front and rear views. Single creature, centred, transparent background, painterly vanilla RimWorld style, realistic. Soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_SIZE_JUMP, CANON_MISS, SIBLING_MISMATCH, F_SIZE_JUMP, CANON_MISS, SIBLING_MISMATCH",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 2.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blixus/Blixus_Swimming"
+ },
+ {
+  "id": "arteval_RM_CrimsonOpee_ns__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_CrimsonOpee_ns",
+  "prompt": "Image 1 is the canon opee sea killer. The crimson opee is its rust-red, barnacled warm-water morph. Image 2 is the game's approved SIDE view of the crimson opee and image 3 its approved FRONT view. Use them only for colours, body plan, barnacle detail and painting style. Draw the BACK view (north): the same animal seen from directly BEHIND, as when it swims straight away from the viewer up the screen. Camera: RimWorld's game camera, a low three-quarter view from a little above the animal, the same oblique angle as images 2 and 3. The tail end is nearest the viewer. The broad finned tail FAN from image 2 is spread wide, large and facing the viewer, and fills the lower half of the picture. Behind the fan the segmented, armoured back rises away from the viewer in overlapping barnacled plates, strongly foreshortened, each plate partly covering the next as the body recedes into depth. The oversized anglerfish-like head mass looms dark and far away above the end of the back. Its face and eyes are turned away and hidden. The glowing lure stalks and the tip of the extended tongue lure show over the top of the back. The short clawed legs reach out to both sides as in image 3, and only their tips peek out beside the body. Rust-red, barnacled, the same colours, the same dense fine dark ink-like detail in the barnacle clusters, plate seams and fan rays, and the same painterly brush texture as images 2 and 3, at the same body width as image 3. Soft painted edges; value and colour contrast against the ground carry the silhouette. Transparent background, painterly vanilla RimWorld style, realistic. Square 512 px canvas, creature centred.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_TOPDOWN, OWNER_NOTE_IGNORED, F_NORTH_FACE, SIBLING_MISMATCH, STYLE_EARTHLY",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "drawsize": 2.48,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/SeaBeasts/CrimsonOpee/CrimsonOpee"
+ },
+ {
+  "id": "arteval_RSW_Blarth__Blarth_Swimming_n__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Blarth__Blarth_Swimming_n",
+  "prompt": "Image 1 is the canon Star Wars blarth, the design target: look at the scattered small round concentric-ring dimples over its back and flanks. Image 2 is the owner's approved SWIMMING SIDE view; image 4 is the same picture, cropped: copy its skin exactly. The skin is smooth, softly wrinkled and rubbery, in cool pale powder blue-grey, with small round concentric-ring dimples distinctly scattered across the back and flanks, a cream belly, and soft, restrained peach highlights on the highest curves only. Image 3 is an older front view: it is drawn too big and too wide, so use it only for the proportions of the wide flat head. The animal swims with its body low and level in the water. Draw the swimming BACK view (north), seen from behind: the rounded rump toward us, the long thick tail trailing toward the viewer and curling, the short hind legs paddling under the body; the back of the wide flat head just showing beyond the shoulders, with the eyes hidden on the far side of the head. One or two thin glistening strands of drool hang from the lower jaw edge where it shows beside the shoulder. The stout body is narrow: the whole animal is no wider than about one and a quarter times its height. The hide on the back, haunches and tail copies image 4's surface: continuous smooth rubbery cool powder blue-grey skin with soft rounded wrinkles and distinct, evenly spread concentric-ring dimples across the rump, haunches, flanks and the base of the tail, lit evenly with the same gentle peach glow as in image 4. This is a GROUND-CAMERA back view, as RimWorld shows a creature walking away: the eye is at about the height of the animal's back, a little above it, so we see the rear end square-on and only a thin sliver of the back's top surface. Transparent background, painterly vanilla RimWorld style, realistic, soft painted edges; value and colour contrast against the ground carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, F_INCONSISTENT, CANON_MISS, CANON_MISS, F_INCONSISTENT",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 2.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Blarth/Blarth_Swimming"
+ },
+ {
+  "id": "arteval_RM_Iliss__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RM_Iliss",
+  "prompt": "Image 1 is the owner's approved SIDE view of the iliss: a wire-thin black eel, as thin as a wire, with a narrow pointed armoured head, small dark eyes, small swept fins, and a silver segmented mineral spine strip along its back. Draw the same creature from image 1: the same thin body, head shape, fin size, spine plates and shading, in the same realistic painterly rendering. Draw it seen HEAD-ON, swimming straight toward the viewer: the narrow pointed armoured head is nearest us and faces us, with both small dark eyes set into a textured, armoured snout; the body is as thin as a wire, no wider than the head, and curves away behind the head into the distance, so we see a short stack of its first thin coils, the small swept fins at the sides, and the silver segmented spine strip running back along the dorsal line. Painterly black skin with natural uneven texture and a mineral spine. The whole picture is about as wide as it is tall: a compact head-on view of a whip-thin eel.\n\nCamera: RimWorld's game camera, a low three-quarter view from a little above the animal's back, the same camera as the approved reference views, with the animal seen at an angle. Style: realistic painterly creature art as in the approved reference views: natural texture, soft painted edges, value and colour contrast against the ground carry the silhouette, transparent background. | Image 1 is the owner's approved SIDE view of the iliss: a wire-thin black eel, as thin as a wire, with a narrow pointed armoured head, small dark eyes, small swept fins, and a silver segmented mineral spine strip along its back. Draw the same creature from image 1: the same thin body, fin size, spine plates and shading, in the same realistic painterly rendering. Draw it seen from directly BEHIND, swimming straight away from the viewer: the thin tail end is large and nearest us at the bottom of the picture, curling toward the camera; the body is as thin as in image 1, foreshortened, running away and upward from the tail in one gentle S-curve, showing a short stack of coils with the small swept fins and the silver segmented spine strip down the back; the head end is far away at the top of the picture, hidden behind the body. The rear view shows back, tail and coils, with the head out of sight. The whole picture is about as wide as it is tall: a compact rear view of a whip-thin eel.\n\nCamera: RimWorld's game camera, a low three-quarter view from a little above the animal's back, the same camera as the approved reference views, with the animal seen at an angle and receding in depth. Style: realistic painterly creature art as in the approved reference views: natural texture, soft painted edges, value and colour contrast against the ground carry the silhouette, transparent background.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: F_INCONSISTENT, DEPARTURE_MISSING, STYLE_CARTOON, SIBLING_MISMATCH, F_INCONSISTENT, F_TOPDOWN",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 0.55,
+  "module": "swimmer",
+  "target_texpath": "Things/Pawn/Animal/RM_Iliss/RM_Iliss"
+ },
+ {
+  "id": "arteval_RSW_Fambaa__Fambaa_j__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Fambaa__Fambaa_j",
+  "prompt": "A young fambaa calf with no howdah or machine on its back: a broad, heavy, low-slung quadruped with a deep, wide chest, a short thick neck held low, and four thick pillar legs. The legs have wrinkled skin folds at the joints and end in broad, elephant-like feet with short blunt dark claws. A long tapering tail curves gently behind it. It stands still with all four feet planted square on the ground. As a calf, it has a big head and big feet for its body. The hide is natural reptile skin: olive-khaki pebbly scales with darker olive mottling over the back and flanks, and a pale grey-cream underside, throat, chest, lower flanks and inner thighs, all at one steady hue and saturation. The head is broad, blunt and heavy-browed, with a wide lipless mouth held closed or slightly open and yellow-amber eyes. A distinct short pale ivory tusk grows from each corner of the lower jaw, standing clear of the olive upper lip, and small blunt fangs sit at the tip of the upper jaw. The rump is broad and heavy, as wide as the chest. The mood is calm and sturdy. The image has a transparent background and a painterly, realistic vanilla RimWorld style with soft painted edges, and value and colour contrast carry the silhouette.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, CANON_MISS, F_INCONSISTENT; prompt_gate: sonnet",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 2.0,
+  "module": "swimmer",
+  "target_texpath": "swanimals/Fambaa/Fambaa_j"
+ },
+ {
+  "id": "arteval_RSW_Klorslug__Klorslug_j__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_Klorslug__Klorslug_j",
+  "prompt": "Image 1 is a canon klorslug. Draw the SIDE view of the YOUNG klorslug, facing right. It is a poisonous swamp vermiform with a thick ringed, segmented worm body in dusky rose-magenta pink skin, with softer pink bands between the rings and a slightly paler belly. The FRONT THIRD of the body rears up in a TALL HUNCHED ARCH, and the round toothed sucker maw sits at the top of the arch, well above the line of the body. The rear two thirds trail low along the ground and taper to a pointed tail. Rows of curved claws run along the lower sides of the body. The claws are a darker, glossier tone than the skin: deep plum-brown with a wet shine. Camera: RimWorld's game camera, a low three-quarter view from a little above the animal's back. Style: realistic painterly creature art, natural skin texture with a moist sheen, soft painted edges in a deeper shade of the local colour, light from the upper left, full saturated colour, transparent background. Exactly ONE creature, whole body visible. | Image 1 is a canon klorslug. Draw the FRONT view of the YOUNG klorslug: it faces the viewer, with its round toothed sucker maw toward us. The thick ringed, segmented worm body is dusky rose-magenta pink skin with softer pink bands. The front third of the body rears up in a TALL HUNCHED ARCH, so the circular maw sits high on top of the arch, well above the low body trailing behind it. Rows of curved claws run along both sides of the body, in a darker, glossier tone than the skin: deep plum-brown with a wet shine. Camera: RimWorld's game camera, a low three-quarter view from a little above the animal's back. Style: realistic painterly creature art, natural skin texture with a moist sheen, soft painted edges in a deeper shade of the local colour, light from the upper left, full saturated colour, transparent background. Exactly ONE creature, whole body visible. | Image 1 is a canon klorslug. Draw the BACK view of the YOUNG klorslug, moving away up the screen, seen from behind. The long banded tail is nearest us and curls gently upward, tapering to a point. Behind it the thick ringed, segmented body, in dusky rose-magenta pink skin with softer pink bands, rises toward the far end in a TALL HUNCHED ARCH, with the raised front third towering above the low rear. Rows of curved claws run along both sides of the body, in a darker, glossier tone than the skin: deep plum-brown with a wet shine. This is a ground-camera back view, as RimWorld shows a creature walking away: the eye is at about the height of the animal's back, a little above it, so we see the rear end square-on and only a thin sliver of the top of the back. The body runs away from us into the picture, so it is foreshortened, short and wide. Style: realistic painterly creature art, natural skin texture with a moist sheen, soft painted edges in a deeper shade of the local colour, light from the upper left, full saturated colour, transparent background. Exactly ONE creature, whole body visible.",
+  "canvas_w": 256,
+  "canvas_h": 256,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, CANON_MISS, CANON_MISS, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 1.0,
+  "module": "walker",
+  "target_texpath": "swanimals/Klorslug/Klorslug_j"
+ },
+ {
+  "id": "arteval_RSW_PekoPeko__PekoPeko_m_ns__canon_r2_r1",
+  "rimflow_item_id": "ART_EVAL_PIPELINE_BUILD_OPUS_GRADES_FIRST",
+  "target_def": "RSW_PekoPeko__PekoPeko_m_ns",
+  "prompt": "Images 1 and 2 are the canon peko-peko, the design target: follow image 1 closely, and take the small wing claws from image 2. Image 3 is our last attempt: keep its painting, colours, beak and crest. Draw the SIDE view (east, facing right) of a male peko-peko standing on the ground: a HEAVY, STRONG, HOOKED nut-cracking beak like a parrot's or a macaw's, deep at the base; ONE dark crest plume swept back from the crown of the head; a yellow-gold throat patch; a long S-curved neck; long slate-blue wings folded close to the body, with a small dark curved claw projecting forward from the wrist bend of the folded wing; very long trailing tail feathers lying out behind along the ground, each feather a plain slate-blue vane with a pale gold edge along both sides, the same blue-and-gold arrangement as the back view's tail. A smooth back line along the back. Camera: RimWorld's game camera, a low three-quarter view from a little above the animal's back, the same camera as the approved reference views. Style: realistic painterly creature art as in the approved reference views, transparent background, soft painted edges; value and colour contrast carry the silhouette. | Images 1 and 2 are the canon peko-peko, the design target. Image 3 is the approved new SIDE view of this exact bird: copy its colours, beak, crest, wing claw and tail. Draw the FRONT view (south): the bird faces us: the heavy hooked beak in the middle, the yellow-gold throat patch, the same single dark crest plume swept back behind the head, the long S-curved neck, the folded slate-blue wings at both sides of the body, each with a small dark curved claw at the wrist bend where the wing folds, the feet standing; the long tail, plain slate-blue feathers edged pale gold, trails away behind, out of sight. The body is as wide as in the back view. This is a GROUND-CAMERA front view, as RimWorld shows a creature walking toward the viewer: the eye is at about the height of the animal's back, a little above it, so we see the face and chest square-on and only a thin sliver of the top of the back; the body is FORESHORTENED: it runs away from us into the picture, so it looks short and wide. The legs stand under the body on the ground. Style: realistic painterly creature art as in the approved reference views, transparent background, soft painted edges; value and colour contrast carry the silhouette. | Images 1 and 2 are the canon peko-peko, the design target. Image 3 is the approved new SIDE view of this exact bird: copy its colours, crest, wing claw and tail. Draw the BACK view (north): the bird walks away from us: its back and folded slate-blue wings from behind, as wide as the front view's body, each folded wing showing a small dark curved claw at the wrist bend, the very long tail feathers trailing toward the viewer along the ground, each feather a plain slate-blue vane with a pale gold edge along both sides, the same blue-and-gold arrangement as the side view's tail; the neck and the head rising beyond, the head's rear showing the same single dark crest plume as the side view, one solid plume rising from the back of the head and sweeping back along the nape, centred on the head. This is a GROUND-CAMERA back view, as RimWorld shows a creature walking away: the eye is at about the height of the animal's back, a little above it, so we see the rear end square-on and only a thin sliver of the top of the back; the body is FORESHORTENED: it runs away from us into the picture, so it looks short and wide. The legs stand under the body on the ground, seen from behind. Style: realistic painterly creature art as in the approved reference views, transparent background, soft painted edges; value and colour contrast carry the silhouette.",
+  "canvas_w": 512,
+  "canvas_h": 512,
+  "facings": [
+   "south",
+   "east",
+   "north"
+  ],
+  "style_notes": "art_eval regen round 1; fixes: CANON_MISS, F_INCONSISTENT, F_INCONSISTENT, CANON_MISS",
+  "reference": "",
+  "priority": 40,
+  "source_run": "rfc_canon_r2",
+  "replaces_kept": true,
+  "install_by_card": "Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after",
+  "style_notes_kept": "replaces owner-kept art: install with art.py install --by-card \"Kept art judged really bad: may the pipeline redraw it on its own? \u2192 Yes, but show me after\"; revert record in the run's decisions.jsonl",
+  "drawsize": 3.5,
+  "module": "flyer",
+  "target_texpath": "RimStarWars/SWBestiary/PekoPeko/PekoPeko_m"
+ }
+]

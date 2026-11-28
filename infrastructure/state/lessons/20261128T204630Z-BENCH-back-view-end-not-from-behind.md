@@ -1,0 +1,3 @@
+The image model draws the back view of a long or flat creature (an opee, an eel, a swimming blarth) as a top-down plan view. Words like 'from behind, low camera' do not fix it. Describe what the eye sees end-on instead: 'as a fish seen from its tail: the tail fin is a tall thin vertical blade edge-on in the middle, the round body is an oval mass behind it, the legs reach out low at both sides'. That prompt gave the crimson opee its first true back view in three rounds (Opus: good).
+item: RIMMANDRAKE_REDRAW_FACINGS_FROM_CANON_AND_SHOW_CANON_BESIDE
+home: skills/generating-rimworld-sprites/SKILL.md

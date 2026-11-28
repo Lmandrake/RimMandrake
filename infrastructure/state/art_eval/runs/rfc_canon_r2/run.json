@@ -1,0 +1,19 @@
+{
+ "run_id": "rfc_canon_r2",
+ "test": true,
+ "started": "2026-11-28T11:50:49-08:00",
+ "subjects": [
+  "RSW_Blixus",
+  "RSW_Blixus__Blixus_Swimming",
+  "RM_CrimsonOpee_ns",
+  "RSW_Blarth__Blarth_Swimming_n",
+  "RSW_WompRat",
+  "RSW_Runyip__Runyip_j",
+  "SWPotF_RaceDef_ysalamir__ysalamiri",
+  "RM_Iliss",
+  "RSW_Fambaa__Fambaa_j",
+  "RSW_Klorslug__Klorslug_j",
+  "RSW_PekoPeko__PekoPeko_m_ns"
+ ],
+ "versions_key": "departures_brief@v3#50b472+gpt_targeted_second_look@v2#4640d0+opus_first_pass@v3#d22c47+preamble@v4#815246+regen_prompt_edit@v2#209449+severity@v6#6f57c5+creature@v5#78b1be"
+}
