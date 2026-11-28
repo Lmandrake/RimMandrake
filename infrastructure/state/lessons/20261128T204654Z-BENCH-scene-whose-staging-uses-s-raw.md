@@ -1,0 +1,3 @@
+A scene whose staging uses s.raw('jawa/static_call', ...) (for example a hose lay through HoseProbe.Now) is stamped EXPLORED, and scene.judge then gives counts_for_bar False even on SUCCESS. Hose laying has no library verb yet (the order verb is RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER). Also: s.stage positions are relative to a rectangle station's corner, s.act.place positions are map cells, and scene.py accept must run under python.exe (WSL python cannot reach the bridge).
+item: RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND
+home: design/specs/2026-11-23-scene-library/boundary.md
