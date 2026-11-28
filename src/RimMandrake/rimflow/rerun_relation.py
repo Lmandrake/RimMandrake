@@ -1062,11 +1062,14 @@ class Relation:
 
     def declare(self, d):
         self.extra, self.left_out_why, self.scene_check_off = d
+        self._scope = {}                # the change is listed under what the checks declare, exercises.json included
 
     def _scope_for(self, old):
         if old not in self._scope:
-            self._scope[old] = sorted(set(scope(self.git, self.mod, self.new, self.tests)) |
-                                      set(scope(self.git, self.mod, old, self.tests)))
+            # exercises.json declares too: FlowWorks' 22 in-game checks name the bridge file there, outside the mod
+            specs = {t: dict(s or {}, exercises=self._declared_exercises(t, s or {})) for t, s in self.tests.items()}
+            self._scope[old] = sorted(set(scope(self.git, self.mod, self.new, specs)) |
+                                      set(scope(self.git, self.mod, old, specs)))
         return self._scope[old]
 
     def change(self, old):

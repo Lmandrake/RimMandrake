@@ -191,6 +191,24 @@ def t_touched_check_reruns():
            "(and the whole-mod ones)", touched == ["sc_a", "sc_b", "sc_full", "sc_whole"], touched)
     finally:
         tr.close()
+    # a path declared beside the table (version/exercises.json) outside the mod's folders is in the change too:
+    # FlowWorks, 2026-11-28, 22 in-game checks declare the bridge file JawaBenchFlowWorksTools.cs there, and its change
+    # c9c9f55530 read untouched for 20 of them, because the change was listed under the table's own paths only
+    tr = Tree()
+    try:
+        bridge = "src/RimMandrake/bridgetools/Bench/BenchTools.cs"
+        tr.write(bridge, "class BenchTools { int v = 0; }\n")
+        tr.write(RR.DECLARATIONS % MOD, json.dumps({"checks": {"sc_c": [bridge]}}))
+        tr.commit("bridge tool")
+        old = tr.git("rev-parse", "HEAD")
+        tr.edit(bridge, "v = 0", "v = 1")
+        tr.commit("bridge tool changed")
+        res = relate(tr, all_rows(old))
+        ok("touched-check-reruns: a change to a file only exercises.json declares, outside the mod, reruns its check",
+           res["rows"]["sc_c"]["state"] == "touched" and res["rows"]["sc_a"]["state"] == "untouched",
+           (res["rows"]["sc_c"], res["rows"]["sc_a"]["state"]))
+    finally:
+        tr.close()
 
 
 def t_undeclared_change_reruns_nothing_and_is_listed():

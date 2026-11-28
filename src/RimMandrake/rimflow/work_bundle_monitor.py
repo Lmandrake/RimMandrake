@@ -552,7 +552,7 @@ NOTES = {
             "closes). 'no close' is no ratio. Under 1 the list shrinks by closes; dropped (drop/supersede) shrink it "
             "further and are not in the ratio.",
     "regress": "measure 2: per file a bundle changed (not a tool's record: infrastructure/state/, Transient/, *.jsonl, "
-               "DEPLOYED_SHA), in the 3 days after that change: later fix commits (the item's verb or the first six "
+               "DEPLOYED_SHA, *.srchash, *.dll; a bundle record with no unit never ran and has no change), in the 3 days after that change: later fix commits (the item's verb or the first six "
                "words of the description is fix/repair/mend/regression/broke; never a polish: commit), reverts (a subject that starts 'Revert' or a revert word among "
                "the same lead words), reopened member tickets whose commit named the "
                "file, and nightly reds of the file or its selftest_<stem>.py. column: polish (the bundle's change held a "
@@ -938,8 +938,11 @@ def read_published(runs, bundles, since, projects=PROJECTS):
 
 def bundle_commits(b, runs, published, commits, now):
     """The commits of one bundle: a sha one of its units printed as PUBLISHED, or a commit in the bundle's life (launch
-    to 5 minutes after its last unit ended) whose subject names a member. Ledger and sweep commits are not its changes."""
+    to 5 minutes after its last unit ended) whose subject names a member. Ledger and sweep commits are not its changes.
+    A record with no unit never ran (launch_failed, replaced, NO BUNDLE): it has no life and no commit."""
     units = [u.get("unit") for u in b.get("units") or [] if isinstance(u, dict)]
+    if not units:
+        return []
     shas = {x for u in units for x in (published or {}).get(u) or []}
     ends = [ep(((runs or {}).get(u) or {}).get("ended")) for u in units]
     hi = now if (not ends or any(e is None for e in ends)) else max(ends) + 300

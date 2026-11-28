@@ -414,6 +414,17 @@ def t_polish_then_fix_one_regression():
         "polish-then-fix-one-regression: the polish column counts exactly one regression (%s)" % s["polish"])
     chk(s["no_polish"]["ripe"] == 1 and s["no_polish"]["ripe_regressed"] == 0,
         "polish-then-fix-one-regression: the bundle's other file is a clean no-polish row (%s)" % s["no_polish"])
+    # A bundle record with no unit never ran (launch_failed, replaced, NO BUNDLE: 155 of the 359 records on 2026-11-28,
+    # 11 of one cause re-filed ten minutes apart). It has no life and no commit: the reading of 2026-11-27 gave each such
+    # record every later commit naming a member, 832 of the day's 1944 no-polish rows and 175 of its 272 regressed.
+    by, runs, pub, cs, nights, closes = _pw_world(tb, commits)
+    for i in range(3):
+        by["WB-never-%d" % i] = bundle("WB-never-%d" % i, [MEMBER], [], tb - 600 * (i + 1), state="launch_failed")
+    rows = M.regress_rows(by, runs, pub, cs, nights, closes, t_lo=tb, t_hi=tb + M.DAY, now=NP)
+    s = M.regress_summary(rows)
+    chk(s["polish"]["files"] == 1 and s["polish"]["ripe_regressed"] == 1 and s["no_polish"]["files"] == 1,
+        "polish-then-fix-one-regression: three never-run records of the same member add no row (polish %s, no_polish "
+        "%s files)" % (s["polish"], s["no_polish"]["files"]))
 
 
 def t_no_polish_fix_counts_no_polish():
