@@ -612,13 +612,13 @@ def measure(S, t0, t1, now, projects=PROJECTS, transcripts=True):
         running = sum(1 for rec in runs.values() if ep(rec.get("ended")) is None and rec.get("status") == "running")
         share = {"state": "measured", "still_running": running}
         for pl in ("maturation", "workshop"):
-            share[pl] = {k: {"runs": sum(1 for r in rows if r["pipeline"] == pl and r["kind"] == k),
-                             "closes": len({c["item"] for r in rows if r["pipeline"] == pl and r["kind"] == k
-                                            for c in r["closes"]}),
-                             "tokens": sum(r["tokens"] or 0 for r in rows if r["pipeline"] == pl and r["kind"] == k),
-                             "unpriced": sum(1 for r in rows if r["pipeline"] == pl and r["kind"] == k
-                                             and r["tokens"] is None)}
-                         for k in ("bundle", "bundle_of_one", "single")}
+            share[pl] = {}
+            for k in ("bundle", "bundle_of_one", "single"):
+                g = [r for r in rows if r["pipeline"] == pl and r["kind"] == k]
+                priced = [r["tokens"] for r in g if r["tokens"] is not None]
+                share[pl][k] = {"runs": len(g), "closes": len({c["item"] for r in g for c in r["closes"]}),
+                                "tokens": sum(priced) if priced or not g else UNM,   # all unpriced: never 0
+                                "unpriced": len(g) - len(priced)}
         R["share"] = share
         ripe = day_rows(t0 - STAY_DAYS * DAY, t1 - STAY_DAYS * DAY)
         R["efficiency"] = {
@@ -630,7 +630,8 @@ def measure(S, t0, t1, now, projects=PROJECTS, transcripts=True):
                                 "bundle": kind_numbers([r for r in ripe if r["kind"] == "bundle"], now),
                                 "single": kind_numbers([r for r in ripe if r["kind"] != "bundle"], now)},
             "baseline": baseline(S, rows, bundles, ub, titles, closes, now),
-            "first_bundle": iso(min(b.get("at") for b in bundles.values())) if bundles else None}
+            "first_bundle": iso(min(multi)) if (multi := [b["at"] for b in bundles.values() if b.get("at")
+                                                          and len(b.get("members") or []) >= 2]) else None}
         R["runs"] = [{k: v for k, v in r.items() if k != "closes"} | {"closes": [c["item"] for c in r["closes"]]}
                      for r in rows]
     rows_prev = day_rows(t0 - DAY, t0) if runs is not None and closes is not None else None
@@ -695,7 +696,11 @@ def baseline(S, rows, bundles, ub, titles, closes, now):
     homes = homes_of(S["ledger"]["value"])
     systems = sorted({r["system"] for r in rows if r["kind"] == "bundle" and r["system"]})
     for sysname in systems:
-        first = min(b.get("at") or 0 for b in bundles.values() if b.get("system") == sysname)
+        first = min((b["at"] for b in bundles.values() if b.get("system") == sysname and b.get("at")
+                     and len(b.get("members") or []) >= 2), default=None)   # its first bundle: 2+ members
+        if first is None:
+            out[sysname] = {"state": CNL, "cause": "no bundle record of %s with 2+ members has an `at`" % sysname}
+            continue
         mod = sysname[4:] if sysname.startswith("mod:") else None
         sel = []
         for u, rec in runs.items():
@@ -1656,7 +1661,8 @@ def answers(L, now=None):
         out.append((ANSWER_LABELS[2], "Could not look: the day's new tickets could not be counted.", None))
     elif ln.get("crossed"):
         out.append((ANSWER_LABELS[2], "Yes, and the alarm is on: bundle runs filed more new tickets than they closed "
-                    "two days running.", "%s new tickets for each ticket closed" % bk.get("ratio")))
+                    "two days running.", "%s new tickets for each ticket closed" % bk["ratio"]
+                    if isinstance(bk.get("ratio"), (int, float)) else "%s new tickets, none closed" % bk.get("born")))
     elif not isinstance(bk.get("ratio"), (int, float)):
         out.append((ANSWER_LABELS[2], "Not known: bundle runs closed no ticket today.", None))
     elif bk["ratio"] > 1:

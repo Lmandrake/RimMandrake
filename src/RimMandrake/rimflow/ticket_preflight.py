@@ -659,8 +659,8 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
         else:
             checks, cut = _supervise((decls, bad, live_tiers, live_mods, paths, defs, src, tiers, ctx), deadline_s)
     except Exception as e:                                   # the guard that cannot run says so and lets work through
-        checks = [{"id": "CHILD", "ref": None, "status": "UNMEASURED", "ms": 0.0, "fix": "",
-                   "evidence": "preflight did not run: %s: %s" % (type(e).__name__, e)}]
+        checks.append({"id": "CHILD", "ref": None, "status": "UNMEASURED", "ms": 0.0, "fix": "",   # inline: keep what ran
+                       "evidence": "preflight did not run: %s: %s" % (type(e).__name__, e)})
     if cut or not checks or checks[-1].get("id") == "CHILD":
         seen = {}
         for c in checks:
@@ -675,7 +675,7 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
     rep = {"item": item_id, "trigger": trigger, "run_id": run_id or uuid.uuid4().hex[:12],
            "total_ms": round((time.perf_counter() - t0) * 1000, 1), "cut_off": cut, "checks": checks}
     if record:
-            _append_run(runs_path, {"run_id": rep["run_id"], "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "item": item_id,
+        _append_run(runs_path, {"run_id": rep["run_id"], "at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "item": item_id,
                                 "trigger": trigger, "total_ms": rep["total_ms"], "cut_off": cut,
                                 "checks": [{"id": c["id"], "ms": c.get("ms", 0.0), "status": c["status"]} for c in checks]})
     return rep
@@ -953,9 +953,11 @@ def timing(runs_path=None, last=200):
         with open(path, encoding="utf-8") as fh:
             for l in fh:
                 try:
-                    rows.append(json.loads(l))
+                    r = json.loads(l)
                 except ValueError:
                     continue
+                if isinstance(r, dict):
+                    rows.append(r)
     except OSError as e:
         return {"path": path, "error": str(e), "doors": {}}
     rows = rows[-last:] if last else rows
