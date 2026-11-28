@@ -118,5 +118,10 @@ finally:
 _spawned = {tuple(p) for p in _games[-1].pawns.values()} if _games else set()
 check("the walk map's joint row stages both swimmers (placed after the staging's clock steps)",
       _rc == 0 and {(143, 19), (143, 25)} <= _spawned, (_rc, sorted(_spawned)))
+# station 83 (2026-11-28): an inline comment after the rect swallowed the first half of the sign's LOOK text, so the sign read
+# "its reel to a tank on the east." A sign that starts mid-sentence (lower case) lost its start. Seen red on the parent of the fix.
+_cut = [(st["n"], st["text"][:40]) for st in W.plan(None).stations if not (str(st.get("text") or "")[:1].isupper() or str(st.get("text") or "")[:1].isdigit())]
+check("every station's LOOK text starts a sentence (none cut by an inline comment)", not _cut, _cut)
+
 print("SELFTEST walk_map: %d failed" % len(FAILS))
 sys.exit(1 if FAILS else 0)

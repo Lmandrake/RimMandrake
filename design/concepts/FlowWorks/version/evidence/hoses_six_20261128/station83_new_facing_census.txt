@@ -1,0 +1,52 @@
+ROW hose: a pump fed by a pipe from a full tank, a hose from its reel to a tank 11 squares east
+  place RM_LiquidPump at (106, 155) rot=-
+  place PowerConduit at (106, 154) rot=-
+  place PowerConduit at (106, 153) rot=-
+  place Battery at (106, 151) rot=-
+  place RM_UniversalPipe at (105, 155) rot=-
+  place RM_UniversalPipe at (104, 155) rot=-
+  place RM_UniversalPipe at (103, 155) rot=-
+  place RM_UniversalPipe at (102, 155) rot=-
+  place RM_LiquidTank at (100, 155) rot=-
+  fill tank (100, 155) with RM_Liquid_FreshWater 100000 dL (ProofTank)
+  place RM_HoseReel at (107, 156) rot=1(East)
+  place RM_LiquidTank at (118, 155) rot=-
+  advance 2 ticks
+  battery_set charge battery at (106, 151) to 100%
+  hose probe lay:107,155,117,155
+  advance 700 ticks
+  station 1 (hose) (100, 150, 21, 11): a hose beside a pipe
+  hose probe census
+[
+{
+"reel": [
+107,
+156
+],
+"rot": null,
+"far": [
+117,
+155
+],
+"laid": true,
+"layOk": true,
+"state": "Flat",
+"pathLen": 8.5464,
+"straight": 8.5296,
+"bbox": [
+108.974,
+155.417,
+117.5,
+156.021
+],
+"netLink": {
+"a": "RM_LiquidPump@106,155",
+"b": "RM_LiquidTank@118,155"
+},
+"tintLiquid": null,
+"fellBack": false
+}
+]
+notes []
+shot D:\ClaudeWork\rimmandrake\instances\b\Screenshots\st83_fixed_1795884933.png
+[bridge split] 8.2 s wall: load 0.0 / ticks 0.7 / reads 0.2 / other 0.7 / outside calls 6.4 s

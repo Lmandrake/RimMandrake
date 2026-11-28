@@ -614,5 +614,18 @@ check("can-fail: the visit-11 4-square drag is caught",
       max(jetty_drags(["  proof RM_SuspensionProofs.ProofJetty(178,152;182,152;steel;god)"])) > (JETTY_MAX or 0))
 
 
+# walk map station 83: each hose reel beside a pump faces away from it, its 2x2 footprint still touching the pump on that side
+_ADJ = {0: (0, 0), 1: (0, -1), 2: (-1, -1), 3: (-1, 0)}     # Position -> footprint corner, per rot (inverse of REEL_POS_SHIFT)
+for _side, _d in ORS.DIRS.items():
+    _pos, _rot = ORS.reel_build((50, 50), _side)
+    _fc = (_pos[0] + _ADJ[_rot][0], _pos[1] + _ADJ[_rot][1])
+    _cells = {(_fc[0] + i, _fc[1] + j) for i in (0, 1) for j in (0, 1)}
+    check("reel on the pump's %s side faces %s and touches the pump" % (_side, _side),
+          _rot == {"N": 0, "E": 1, "S": 2, "W": 3}[_side] and _fc == ORS._reel_anchor((50, 50), _d)
+          and any(abs(x - 50) + abs(z - 50) == 1 for x, z in _cells) and (50, 50) not in _cells, (_pos, _rot, sorted(_cells)))
+_reels = [ln for ln in dry_stage(["hoses"])[0].plan if "place RM_HoseReel" in ln]
+check("every staged hose reel of the hoses row is placed with a facing (%d reels; none at the default North)" % len(_reels),
+      len(_reels) >= 4 and all(re.search(r"place RM_HoseReel at \(\d+, \d+\) rot=\d", ln) for ln in _reels), _reels[:4])
+
 print("selftest_owner_review_stage: %d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

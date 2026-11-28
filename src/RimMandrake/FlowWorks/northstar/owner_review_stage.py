@@ -714,6 +714,21 @@ def _reel_anchor(pump, d):
             pump[1] + 1 if d[1] > 0 else pump[1] - 2 if d[1] < 0 else pump[1])
 
 
+# A 2x2 reel built at rot sits at Position + this shift's inverse (GenAdj.AdjustForRotation: N +0, E z+1, S x+1 z+1, W x+1;
+# the same table as validation_core.REEL_POS_SHIFT).
+REEL_ROT = {"N": 0, "E": 1, "S": 2, "W": 3}
+REEL_POS_SHIFT = {0: (0, 0), 1: (0, 1), 2: (1, 1), 3: (1, 0)}
+
+
+def reel_build(pump, side):
+    """(build Position, rot) of the 2x2 reel on the pump's `side`, its nozzle facing away from the pump toward the hose's end.
+    Walk map station 83 (2026-11-25): built at the default facing (North), a reel east of its pump sent its hose out north and
+    round in an arc about 3 squares high to a tank due east, though nothing stood in the way."""
+    c, rot = _reel_anchor(pump, DIRS[side]), REEL_ROT[side]
+    sx, sz = REEL_POS_SHIFT[rot]
+    return (c[0] + sx, c[1] + sz), rot
+
+
 def hose_pump(s, pump, side_in, kind_in, side_out, kind_out, pipe_len=6, out_target=None, out_size=2):
     """One RM_LiquidPump with its INPUT (kind_in = pipe|hose) on side_in and OUTPUT (kind_out) on side_out, powered from a free
     side. Input: a filled 2x2 tank at the far end. Output: a 2x2 tank at the far end, or `out_target` (cell) when the caller
@@ -743,7 +758,8 @@ def hose_pump(s, pump, side_in, kind_in, side_out, kind_out, pipe_len=6, out_tar
                     s.store(tk)
         else:
             reel = _reel_anchor(pump, d)
-            s.place("RM_HoseReel", reel)
+            pos, rot = reel_build(pump, side_out if out else side_in)
+            s.place("RM_HoseReel", pos, rot=rot)
             end = (pump[0] + d[0] * HOSE_REACH, pump[1] + d[1] * HOSE_REACH)
             if not consumer:
                 tk = _edge_anchor(end, d)

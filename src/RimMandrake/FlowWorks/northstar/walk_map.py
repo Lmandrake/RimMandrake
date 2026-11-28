@@ -507,7 +507,9 @@ def row_hose(s, o):
     s.ticks(2)
     R.hose_lay_all(s, [n])
     s.ticks(700)
-    s.station("hose", (ox, oz, 21, 11),           # 11 tall: the laid hose arcs about 3 squares north of its line (live 2026-11-25) "A powered pump: a pipe brings water from a full tank on the west; a hose runs from "
+    # the reel faces its tank (owner_review_stage.reel_build), so the hose lies along its line (it arced about 3 squares north
+    # on 2026-11-25, when the reel faced North)
+    s.station("hose", (ox, oz, 21, 11), "A powered pump: a pipe brings water from a full tank on the west; a hose runs from "
               "its reel to a tank on the east.", short="a hose beside a pipe", shows="hose",
               do="Compare the hose with the pipe: thicker, with fittings at the reel, plump while water flows.")
 
