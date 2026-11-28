@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "f60ea11df9af4676e8e8b7534520c65ac9c787adfefcf0caba8cd0238516d833",
+  "body_sha256": "2265884ab8a630b74f6322ab0682a878a9528ee663b0b36d492c229fc17a95c7",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892335,
@@ -49,7 +49,7 @@
    "HOLDER.run-1795782541": 1037,
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
-   "HOLDER.run-1795831307": 25649,
+   "HOLDER.run-1795831307": 27723,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1301,10 +1301,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795831307",
-   "done": "RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS closed at 813f47f2a3: swept walker re-paths (24e7960ed4), flood refill proven by a real flood edge, sluice/pan/weir capture live PASS on ArchBig, weir look and sluice spin passed by blind judges, river colours to 0.2.0",
-   "next": "Work RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE (edge seal in RM_FlowKernel), then the HOSES, HARNESS and NINE_LIVE_ROWS umbrellas",
-   "ruled_out": "weir_captures_floating and panning_job_colonist_stays UNMEASURED were SITE (first weir site had no intake; site save keeps colonists drafted), not mod faults",
-   "ts": "2026-11-28T13:12:21Z"
+   "done": "RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH closed at 75a4c57aae: chop probe misread repaired; short-ladder try built green offline and kept as next_version/short_ladder_try_for_0.2.0.patch (bars moved to 0.2.0 2026-11-23)",
+   "next": "Work RIMMANDRAKE_FIX_FLOWWORKS_REVIEW_MAP_THREE_TICKETS_ONE_TOOL",
+   "ruled_out": "RAIDER_CHOP is not a slow cut shown by r55: the raiders never started the chop (positions still); the C# short try cannot land in 0.1.0 without sending T_TRENCH and T_FETCH_FALLEN_OFFLINE back",
+   "ts": "2026-11-28T13:50:12Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1756,7 +1756,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1934,
+  "events": 1938,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7872,7 +7872,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-28T13:12:21Z",
+   "last": "2026-11-28T13:51:08Z",
    "lease": "run-1795831307",
    "released": false,
    "token": 66
@@ -9335,6 +9335,14 @@
     "ts": "2026-11-16T11:41:23Z",
     "version": "0.1.0",
     "where": "liquid_pump/pump_pours_back"
+   },
+   "trap:r55-chopseen-counted-the-next-decision-not-a-running-chop": {
+    "by": "HOLDER.run-1795831307",
+    "status": "noted",
+    "text": "r55's chopSeen counted the chop job named anywhere in ProofJobTrace, the dry-run next= included; Human37258 stood on its spawn square t+250..6500 while listed as chopping. RAIDER_CHOP's '~8000 ticks of chop jobs' is that misread. Repaired 75a4c57aae.",
+    "ts": "2026-11-28T13:51:08Z",
+    "version": "0.1.0",
+    "where": "src/RimMandrake/FlowWorks/northstar/raid_trench_proof.py chop_state; r55.json samples"
    },
    "trap:ramp-steps-are-hex-sized-because-one-tile": {
     "by": "BACKFILL",

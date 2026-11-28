@@ -1,0 +1,1 @@
+A probe that greps a whole ProofJobTrace for a job name also matches the dry-run next= decision, so a raider that never moved reads as running that job (r55 chopSeen). Read the job= token (job_of) for what runs; read next= only as a decision.
