@@ -911,7 +911,8 @@ def add_visit_writers(root, out, records=None, ledger=None):
             if item not in _c:
                 import mod_work as MW
                 it = _c["items"].get(item)
-                _c[item] = (MW.reading(it, _c["mods"]) or {}).get("mod") if it is not None else None
+                r = MW.reading(it, _c["mods"]) if it is not None else None
+                _c[item] = r.get("mod") if isinstance(r, dict) else None
             return _c[item]
         for mod in ing:
             f = out[mod]

@@ -316,7 +316,11 @@
   "src/RimMandrake/rimflow/designer_stage.py::fanout_line::except-returns-empty": 1,
   "src/RimMandrake/Utils/maturation_now.py::image_stamp::except-returns-empty": 1,
   "src/RimMandrake/rimflow/maturation_read_cache.py::load::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/maturation.py::ledger_fold_ended::except-returns-empty": 1
+  "src/RimMandrake/rimflow/maturation.py::ledger_fold_ended::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/visit_first.py::_epoch::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/visit_first.py::_json::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/visit_first.py::_jsonl::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
@@ -1326,6 +1330,18 @@
   ],
   "src/RimMandrake/rimflow/maturation.py::ledger_fold_ended::except-returns-empty": [
    "NOT A COLLAPSE: the empty set is \"the fold ends no item beyond what the event scan read\": a ledger the fold cannot read (a torn line the scan skips) leaves the scan's own answer, so an item stays open and holds, the safe side of every gate that reads it (design/specs/2026-11-25-road-back-holds-stage-exit/boundary.md closed-or-dropped-items-do-not-hold)"
+  ],
+  "src/RimMandrake/rimflow/visit_first.py::_epoch::except-returns-empty": [
+   "NOT A COLLAPSE: None is \"no time\": mod_state drops a move with no time from the last walk end, and side() then counts every word of his (the on-path side, never a hold); design/specs/2026-11-28-visit-first/boundary.md"
+  ],
+  "src/RimMandrake/rimflow/visit_first.py::_json::except-returns-empty": [
+   "NOT A COLLAPSE: FileNotFoundError is \"no such file\" (a looked answer: no version, no record, no locked bars); any other error raises Unreadable, the could-not-look of design/specs/2026-11-28-visit-first/boundary.md"
+  ],
+  "src/RimMandrake/rimflow/visit_first.py::_jsonl::except-returns-empty": [
+   "NOT A COLLAPSE: FileNotFoundError is \"no rows\" (a visit with no rows yet), and one torn line is skipped, not the file; any other error raises Unreadable (design/specs/2026-11-28-visit-first/boundary.md)"
+  ],
+  "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": [
+   "NOT A COLLAPSE: no SUMMARY.md is \"no Exit section\", as maturation.read_ingame_exit reads an absent visit record; any other error raises Unreadable (design/specs/2026-11-28-visit-first/boundary.md)"
   ]
  }
 }

@@ -161,7 +161,7 @@ def mod_state(root, mod, now=None):
     ends = [e for e in ends if e is not None]
     out["last_walk_end"] = max(ends) if ends else None
     ins = [m for m in moves if m.get("to") == "in_game"]
-    out["visit"] = max(1, len(ins)) if out["stage"] == "in_game" else (len(ins) or None)
+    out["visit"] = max(1, len(ins)) if out["stage"] == "in_game" else len(ins) if ins else None
     if rec.get("version") not in (None, v.get("version")) or out["stage"] not in WINDOW_STAGES:
         return dict(out, why="%s stands at %s, outside the window (in-game visit to his walk)" % (mod, out["stage"]))
     out["window"] = True
@@ -184,7 +184,7 @@ def mod_state(root, mod, now=None):
             raise Unreadable("%s: %s" % (p, e))
     tt = _json(os.path.join(vdir, "test_table.json"))
     lb = _json(os.path.join(vdir, "locked_bars.json"))
-    out["red"] = red_deciders(vdir, tt, set((lb or {}).get("ids") or []))
+    out["red"] = red_deciders(vdir, tt, set(lb.get("ids") or []) if isinstance(lb, dict) else set())
     for p in glob.glob(os.path.join(root, "infrastructure", "state", "fast_adds", "*.json")):
         fa = _json(p)
         if isinstance(fa, dict) and fa.get("mod") == mod and fa.get("id"):
@@ -359,11 +359,10 @@ def mod_tickets(mod, items):
 
 
 def road_back(mod):
+    """-> the ids the stage record's road back holds open. Raises when the hold cannot be read: each caller says
+    could-not-look (work_bundle.visit_reading raises the restart; the lane's row says it), never an empty road back."""
     import work_bundle as WB
-    try:
-        return set(WB.road_back_ids(mod))
-    except Exception:       # noqa: BLE001  an unread road back adds no on-path ticket; the others still class
-        return set()
+    return set(WB.road_back_ids(mod))
 
 
 # ---- the command line -----------------------------------------------------------------------------------------------
@@ -389,7 +388,8 @@ def cmd_on_path(o):
     if o.dry_run:
         print(" ".join(argv))
         return 0
-    return subprocess.run(argv, stdin=subprocess.DEVNULL).returncode
+    import time_budget as TB
+    return subprocess.run(argv, stdin=subprocess.DEVNULL, timeout=TB.LAUNCH_S).returncode   # hang guard (class launch)
 
 
 def main(argv=None):
@@ -432,7 +432,12 @@ def _ended_at(ev, since, system):
     return None
 
 
-def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, root=REPO, bundle=None):
+def _before(e, t):
+    x = _epoch(e.get("ts"))
+    return x is not None and x <= t
+
+
+def replay(mod, bundle_id=None, settle_s=None, records=None, ledger_fn=None, root=REPO, bundle=None):
     """Read-only: when would the owed visit have started under the rule? -> {"opened", "cut", "visit_at", "steps",
     "held_by"}. The visit is owed from the move that opened it. Under the rule a mod bundle is not restarted once none
     of its open members is on the path; the visit starts `settle_s` after the last end of the runs that still change
@@ -440,6 +445,9 @@ def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, ro
     are read with today's files (a walk result or fast add written later can move a ticket on the path)."""
     import detached_helper as DH
     import work_bundle as WB
+    if settle_s is None:
+        import maturation_dispatch as MD
+        settle_s = float(MD.load_cfg()["settle_s"])     # the tick's own settle (maturation_dispatch.json)
     st = mod_state(root, mod)
     if st["stage"] != "in_game":
         return {"error": "%s stands at %s, not in_game" % (mod, st["stage"])}
@@ -447,8 +455,9 @@ def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, ro
     items, by = (ledger_fn or ledger)()
     recs = DH.all_records() if records is None else records
     if bundle is None:
-        bs = [b for b in (WB.all_bundles() or {}).values() if isinstance(b, dict) and b.get("system") == "mod:%s" % mod and (b.get("at") or 0) >= t0 - 86400]
-        bundle = (WB.store_read(bundle_id) if bundle_id else (max(bs, key=lambda b: b.get("at") or 0) if bs else None))
+        bs = [b for b in WB.all_bundles().values() if isinstance(b, dict) and b.get("system") == "mod:%s" % mod
+              and isinstance(b.get("at"), (int, float)) and b["at"] >= t0 - 86400]
+        bundle = WB.store_read(bundle_id) if bundle_id else max(bs, key=lambda b: b["at"]) if bs else None
     steps, cut = [], None
     rb = road_back(mod)
     if bundle:
@@ -462,13 +471,14 @@ def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, ro
                 continue
             t = u.get("at") or 0
             opened = [m for m in bundle["members"] if done[m] is None or done[m] > t]
-            then = {i: [e for e in by.get(i, []) if (_epoch(e.get("ts")) or 0) <= t] for i in by}   # no later words
+            then = {i: [e for e in by.get(i, []) if _before(e, t)] for i in by}     # no word written later
             g = gate(opened, st, items, then, prose_reader(), rb)
             steps.append({"at": t, "unit": u.get("unit"), "open": len(opened), "on": g["on"], "hold": g["hold"]})
             if g["hold"] and cut is None:
                 cut = {"at": t, "unit": u.get("unit"), "open": opened}
     cut_at = cut["at"] if cut else None
-    bunits = {u.get("unit") for u in (bundle or {}).get("units") or []}
+    bunits = {u.get("unit") for u in bundle.get("units") or []} if bundle else set()
+    first = (bundle.get("units") or [{}])[0] if bundle else {}
     live = []
     for r in recs:
         env = r.get("env") or {}
@@ -479,8 +489,7 @@ def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, ro
         writer = str(r.get("item") or "") in st["fast_adds"] or str(r.get("item") or "") in WRITER_ITEMS.get(mod, ())
         if not (placed or writer) or str(env.get("RM_READ_ONLY") or "") not in ("", "0"):
             continue
-        first = (bundle or {}).get("units") or [{}]
-        if unit == first[0].get("unit") and isinstance((bundle or {}).get("at"), (int, float)):
+        if bundle and unit == first.get("unit") and isinstance(bundle.get("at"), (int, float)):
             at = bundle["at"]       # the tick chose the holder at the bundle's record time, before its unit started
         if unit in bunits and cut_at is not None and at >= cut_at:
             continue        # the rule does not start this restart
@@ -501,7 +510,7 @@ def replay(mod, bundle_id=None, settle_s=180.0, records=None, ledger_fn=None, ro
         t = max(x["end"] for x in on) + settle_s
         held_by = on
     return {"opened": t0, "cut": cut, "visit_at": t, "steps": steps, "held_by": held_by,
-            "bundle": (bundle or {}).get("id")}
+            "bundle": bundle.get("id") if bundle else None}
 
 
 # the runs on owner orders of 2026-11-28 that landed the mod's code with no mod in their launch record (measured from
