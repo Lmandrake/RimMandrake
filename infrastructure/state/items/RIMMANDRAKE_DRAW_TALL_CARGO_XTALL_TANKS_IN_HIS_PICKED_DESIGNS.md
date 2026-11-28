@@ -1,0 +1,9 @@
+# RIMMANDRAKE_DRAW_TALL_CARGO_XTALL_TANKS_IN_HIS_PICKED_DESIGNS
+
+## What the card said
+
+<!-- answered 2026-11-28T17:28:58Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** Sat Nov 28, 9:24 AM PST. The tank picture is open on your desktop (D:\ClaudeWork\rimmandrake\showings\RIMMANDRAKE_DRAW_TALL_CARGO_XTALL_TANKS_IN_HIS_PICKED_DESIGNS\PICK_tall_cargo_tanks.png). FlowWorks tanks come in two looks, Industrial and Futuristic. For each look you picked a base tank design on Nov 22. The three bigger sizes (tall liquid tank, cargo tank, extra-tall cargo tank) still ship the six pictures you kept on Oct 15, which are in an older design. Six new pictures are drawn in your picked design; each is marked NEW beside the one that ships now. A fresh art judge rated all six worth keeping. What I saw: the new Industrial three sit very close to your base tank; the new Futuristic three are smoother and plainer (fewer pipes and gauges), and the new Futuristic extra-tall stands about 0.2 cell shorter than the old one. Replacing a picture you kept is yours alone to decide. (Hard to read? Type STE, Binding or Both for a rewrite.) Which tank pictures should the game use?
+**His words:** The new tanks are good. Please make sure to test pipe & hose connectivity to them, since you included ports for them to attach to. We want to make sure that all gets supported properly. It's a bit dangerous to do that, since more than one pipe and hose can connect to them at the same time, but you only show a single one. That's ok, but then you need logic to connect a hose to the port the first time and just have additional hoses connect "behind" it as per the trick we've used before.
+**Other options:** All six new (Recommended) · New Industrial only · All new, taller redraw · Keep the six shipped
