@@ -4,9 +4,9 @@ You are a detached worker of the Conductor. The Conductor speaks with the owner'
 (`CLAUDE.md` §The Conductor speaks with the owner's authority). Your item is `{ID}`. Claim the item first. Read it with
 `python3 src/RimMandrake/rimflow/cli.py show {ID}`.
 
-This is a fast add (`design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game). One
-small idea of his goes from his words to a tested change in {MOD}, one bar on the locked current version and one
-station on his walk. {MOD} stays at its stage ({STAGE}). The idea does not pass through the Designer, the blind
+Your item is a fast add (`design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game).
+A fast add takes one small idea of his to a tested change in {MOD}. The change adds one bar on the locked current
+version and one station on his walk. {MOD} stays at its stage ({STAGE}). The idea does not pass through the Designer, the blind
 challenge cycles or the coverage judge. The lane's record of this fast add is
 `infrastructure/state/fast_adds/{ID}.json`; `python3 src/RimMandrake/rimflow/fast_add.py status {ID}` reads its five
 parts.
@@ -52,7 +52,8 @@ parts.
    game can take the test before you end, record the row UNRUN with its command (`maturation.py unrun {MOD} --item
    {ID} --check <the row id> ...`), and name the game that you tried and why it could not take the test.
 7. Make the idea a current {MOD} {VERSION} item:
-   - Add the bar to `design/concepts/{MOD}/version/bars.md`, word for word as above, with a bar id of your choice. The
+   - Add the bar to `design/concepts/{MOD}/version/bars.md`, word for word as "The bar" in §The design, with a bar id
+     of your choice. The
      bar holds no number (`python3 src/RimMandrake/rimflow/bar_rule.py`). Add the id to the locked version with
      `python3 src/RimMandrake/rimflow/maturation.py lock-bars {MOD} --by <your seat, as your claim line names it> --add <bar id> --source {SOURCE}
      --why "fast add {ID}"` (it writes `version/locked_bars.json`). Then re-pin the Designer's record for the changed
@@ -77,8 +78,8 @@ into a second mod. Then stop the fast add:
 
 `python3 src/RimMandrake/rimflow/fast_add.py stop {ID} --why "<what you found, with the file or bar>" --publish`
 
-The stop writes the reason on the ticket and puts the idea, with his words, on `design/concepts/{MOD}/version/next_version/README.md`,
-where the Designer takes it by the ordinary route. Land what you built only if it is complete and tested; else leave it
+The stop writes the reason on the ticket. The stop also puts the idea, with his words, on
+`design/concepts/{MOD}/version/next_version/README.md`. The Designer takes the idea from there by the ordinary route. Land what you built only if it is complete and tested; else leave it
 in your clone and name it in your note. A count of lines or files never decides the size.
 
 ## Acceptance test
@@ -90,7 +91,8 @@ in your clone and name it in your note. A count of lines or files never decides 
 - Plant one fault in your own change and see its case go red
   (`~/dev/MandrakeWorkflows/skills/mutate-your-checker/SKILL.md`).
 - `python3 src/RimMandrake/rimflow/fast_add.py status {ID}` reads done: the offline rows pass, the live row is
-  recorded or UNRUN with its command, the bar is on the version, the station is on the map, the fresh reader is filed.
+  recorded or UNRUN with its command, the bar is on the version, the station is on the map, and the fresh reader
+  ticket of your fix is filed (`fresh_reader.py file --fix <sha> <path>...`, §Rules that bind this job).
 
 ## Another run may work {MOD} at this time
 

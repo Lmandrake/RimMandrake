@@ -3419,9 +3419,9 @@ simple tickets like this to not clog the whole pipeline up for a single idea." H
   command opens the fast add: `python3 src/RimMandrake/rimflow/fast_add.py open <Mod> --owner-said "<his words>"
   --design-file <F>`. With no words of his, `--why "<reason>"` makes it the Conductor's own act. `--dry-run` prints
   the ticket, the brief and the launch, and does nothing.
-- `open` writes the lane's record (`infrastructure/state/fast_adds/<ID>.json`) and lands it. It files the ticket with
-  his words and the outcome check `fast_add.py status <ID>`. It writes the worker's brief from the template and
-  launches one detached worker (`detached_helper.py`). It prints the ticket, the brief path and the run.
+- `open` writes the lane's record (`infrastructure/state/fast_adds/<ID>.json`) and lands it. `open` files the ticket
+  with his words and the outcome check `fast_add.py status <ID>`. `open` writes the worker's brief from the template
+  and launches one detached worker (`detached_helper.py`). `open` prints the ticket, the brief path and the run.
 - `open` refuses, and each refusal names its path to pass:
   - a mod that is not in the pipeline, or whose version is not locked: the idea goes to the Designer by the ordinary
     route;
@@ -3431,7 +3431,7 @@ simple tickets like this to not clog the whole pipeline up for a single idea." H
   - a bar sentence that holds a number, or that `bar_rule.py` reads as a tuning number: write what the player sees,
     and put the number in the design as the Mod Setting's default.
   - A fault of form in the design file is repaired in the call (a missing idea or time) or handed back in the same
-    call with the form that passes. It never stops the work.
+    call with the form that passes. A fault of form never stops the work.
 - An idea is small when it is one mechanic or one change, with one new bar, and it needs no new art and changes the
   check of no other bar. No count of lines or files decides it. The worker can find in the build that the idea needs
   new art, changes another bar, or reaches into a second mod. Then the worker runs `fast_add.py stop <ID> --why "..."`:
