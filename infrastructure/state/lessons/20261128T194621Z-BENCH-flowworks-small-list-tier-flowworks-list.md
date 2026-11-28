@@ -1,0 +1,2 @@
+The FlowWorks small list (tier flowworks_list) loads Cherry Picker, which removes vanilla marine, cataphract and recon armor and every vanilla gun (Player.log lists them). jawa/pawn_gear wear of a removed def answers success false with read_back_wrong. Stage gear from what the list keeps: flak vest, flak pants, flak jacket, simple helmet, charge rifle.
+item: RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH

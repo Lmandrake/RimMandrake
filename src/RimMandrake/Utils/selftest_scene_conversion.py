@@ -82,7 +82,7 @@ def world(**launch):
     g.saves += ["TP_MOAT_HELD_A", "EK_SITTING_STATION1_STOREROOM_PIT_20261112"]
     W = DiskWorld(g)
     g.tools.append({"name": "jawa/mod_settings_field", "description": "Read or write ANY public field of a ModSettings class",
-                    "parameters": [{"name": n, "required": False} for n in ("typeName", "action", "field", "value")]})
+                    "parameters": [{"name": n, "required": False} for n in ("typeName", "action", "field", "value", "driver")]})
     W.wanted_rows = {m: (m, "mandrake.rm.%s" % m.lower(), None, {"rimmandrake%s.dll" % m.lower(): ["x"]})
                      for m in ("FlowWorks", "ExplosiveKnockback", "GimmeSomeSlack")}
     scene.WORLD = W

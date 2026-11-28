@@ -1,0 +1,2 @@
+In a scene-library session, s.raw('jawa/mod_settings_field', action='set', ...) without the session's driver is refused by the companion (JawaBenchHands.SettingsDriver) and the scene does not check the reply, so a planted fault silently does not take and the planted run plays the shipped setting. Plant a setting through scene.open needs['overlay'] instead. Measured 2026-11-28, scene_ladder_weight run_cd8c0ff782: the planted run read SUCCESS.
+item: RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH

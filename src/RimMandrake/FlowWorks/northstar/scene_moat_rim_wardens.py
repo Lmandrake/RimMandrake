@@ -61,7 +61,11 @@ with scene.open(GAME, contract=moat, needs={"mods": ["FlowWorks"], "map": SAVE, 
     prior = (s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="get", field="pitLipMeleeDeniedEnabled") or {}).get("value") if planted else None
     try:
         if planted:
-            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="pitLipMeleeDeniedEnabled", value="False")
+            # the session's driver: inside an open session the companion refuses a set without it, and the run then plays the
+            # shipped rule (RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH, live ArchSmall 2026-11-28)
+            r = s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="pitLipMeleeDeniedEnabled", value="False", driver=s.id) or {}
+            if r.get("success") is False:
+                raise scene.Fault("STAGING_FAULT", detail="the plant did not take: %s" % str(r)[:300])
         with s.act.batch() as b:                        # both orders on one tick
             for w, r, a in zip(WARDEN, RAIDER, at):
                 b.job(w, CAPTURE, target=r, cell=lip(a), name="capture")
@@ -69,6 +73,6 @@ with scene.open(GAME, contract=moat, needs={"mods": ["FlowWorks"], "map": SAVE, 
         print(run, run.receipt)
     finally:
         if planted:   # the setting back to what it read before the plant, on every exit path
-            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="pitLipMeleeDeniedEnabled", value=str(prior) if prior is not None else "True")
+            s.raw("jawa/mod_settings_field", typeName=SETTINGS, action="set", field="pitLipMeleeDeniedEnabled", value=str(prior) if prior is not None else "True", driver=s.id)
     folder = s.run_dir
 print(scene.judge(folder))

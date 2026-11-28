@@ -1,0 +1,2 @@
+A spawned 'Colonist' (jawa/spawn_pawn kindDef Colonist) can be a teenager: body size 0.8, so the Mass stat is 48 kg, not 60. A test that needs a known weight sets the age (jawa/set_pawn_age biologicalYears 30; it refuses to age down, which is fine) and reads the Mass back with jawa/pawn_stats. Measured 2026-11-28 on ArchSmall: a flak-armored teenager weighed 65.85 kg and the live ladder-weight scene read MOD FAILURE for a staging fault.
+item: RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH
