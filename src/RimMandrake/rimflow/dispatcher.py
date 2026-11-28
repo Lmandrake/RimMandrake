@@ -1706,8 +1706,7 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
     publish's seconds go into it (tick_steps.jsonl)."""
     fx = fx or {}
     began = time.time()                 # a ring's rung_at is moved by the real time spent here (the ingest.lock wait)
-    # ring_clock: the live tick's clock (now is its reading), the moment a ring is written. Never put in fx: an empty
-    # fx is what says "live" to the owed-sources sync below.
+    # ring_clock: the live tick's clock (now is its reading), the moment a ring is written.
     timing = {} if timing is None else timing
     deadline = deadline if deadline is not None else time.time() + sch.get("tick_budget_s", 420)
     beat = act_deadline is not None
