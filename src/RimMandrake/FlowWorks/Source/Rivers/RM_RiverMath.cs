@@ -694,6 +694,14 @@ namespace RimMandrake.FlowWorks.Rivers
 
 		/// <summary>A carried thing that reaches the map edge: river flotsam floats on off the map (no clutter); anything
 		/// else stops there as before (pawns keep their own washOffMapEdge rule).</summary>
+		/// <summary>RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER: after one shove of the current, a pawn that was walking to
+		/// a destination walks on to it from its new square (design §3.1, "dragged and re-path, repeatedly"). A pawn that
+		/// stood still, a dead pawn and a downed pawn are left as they are.</summary>
+		public static bool RepathAfterShove(bool wasMoving, bool hasDestination, bool dead, bool downed)
+		{
+			return wasMoving && hasDestination && !dead && !downed;
+		}
+
 		public static bool FlotsamLeavesAtEdge(bool isPawn, bool isFlotsam)
 		{
 			return !isPawn && isFlotsam;

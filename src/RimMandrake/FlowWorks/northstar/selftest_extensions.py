@@ -1302,8 +1302,8 @@ def _new_probes(EXT, RIV, base):
         out.append("fire_reach_capped_at_source passed pond cells beyond reach")
     if _declared_toggles(RIV, "taken_by_land").get("service_has_river_policy_and_trace_setting"):
         out.append("taken_by_land still claims takenByLandTraceEnabled")
-    if _declared_toggles(RIV, "placer").get("flood_refill"):
-        out.append("flood_refill still claims placerFloodRefill")
+    if _declared_toggles(RIV, "placer_flood").get("flood_refill") != "placerFloodRefill":
+        out.append("flood_refill does not claim placerFloodRefill (PLACER_STOCK_PROVE_FLOOD_REFILL)")
 
     # fill-in displacement: no fill-in happened (D stays 1) used to PASS at after == before
     def disp(depth_after, fill=1, ov=0.0):
@@ -1968,9 +1968,35 @@ def _new_probes(EXT, RIV, base):
         if got != want or st["cleaned"] != cleaned:
             out.append("panning_job_colonist_stays on %s: %s (cleaned %d), want %s (cleaned %d): %s"
                        % (kw, got, st["cleaned"], want, cleaned, st["why"]))
-    got, st = placer(["pan=RM_Goldx3"])
-    if got.get("flood_refill") != "UNMEASURED":
-        out.append("flood_refill (forced refill ignores the setting) must be owed: %s" % got)
+    # flood_refill (PLACER_STOCK_PROVE_FLOOD_REFILL): one "floodpair" reading, a real flood edge with the setting on, then off
+    good = {"flood": "True", "on_refilled": "True", "on_refills": "+1", "on_stock": "56.0",
+            "off_refilled": "False", "off_refills": "+0", "off_stock": "0.0", "cap": "56.0"}
+
+    def flood_run(over=None, raw=None):
+        kv = dict(good, **(over or {}))
+        line = raw if raw is not None else "FLOODPAIR " + " ".join("%s=%s" % i for i in kv.items()) + " at=(3,0,4) | PLACER stock=9.0"
+
+        def h(tl, p):
+            if tl == "jawa/mod_settings_field":
+                return {"success": True, "value": "1"}
+            if p.get("args") == "floodpair":
+                return {"success": True, "result": line}
+            if p.get("args") == "selfcheck":
+                return {"success": True, "result": "site=1,1 rot=0 poolCount=3 lane=1 before=60.0 after=53.0 got=3 "
+                        "drawMatches=True inPool=True off=sluice=off pan=pan=RM_Goldx3 washes="}
+            return {"success": True, "result": "PLACER stock=50.0 cap=56.0 sluiced=0 panned=3 refills=1 pool=Jade:3,"}
+        return run(RIV, "placer_flood", h).get("flood_refill")
+    for over, raw, want in ((None, None, "PASS"),
+                            ({"off_refilled": "True", "off_refills": "+1", "off_stock": "56.0"}, None, "FAIL"),  # setting ignored
+                            ({"on_refilled": "False", "on_refills": "+0", "on_stock": "0.0"}, None, "FAIL"),    # edge never fires
+                            ({"on_refills": "+2"}, None, "FAIL"),                                                 # refilled twice
+                            ({"on_stock": "30.0"}, None, "FAIL"),                                                 # not to the cap
+                            ({"flood": "False"}, None, "UNMEASURED"), ({"cap": "0.0", "on_stock": "0.0"}, None, "UNMEASURED"),
+                            (None, "UNMEASURED: no SeasonalFlood def (Odyssey) | PLACER stock=9.0", "UNMEASURED"),
+                            (None, "FLOODPAIR flood=True | PLACER stock=9.0", "UNMEASURED")):
+        got = flood_run(over, raw)
+        if got != want:
+            out.append("flood_refill on %s %s: %s, want %s" % (over, raw, got, want))
     return out
 
 

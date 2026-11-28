@@ -23,13 +23,12 @@
   },
   {
    "group": "PICTURE_SPIN",
-   "item": "GRAVSHIP_SPUN_ART_REDRAW_LYING_SIDEWAYS",
+   "item": "RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS",
    "defs": [
     "RM_AttarStill",
     "RM_DeepfirePress",
     "RM_HospiceCradle",
     "RM_LensBench",
-    "RM_SluiceBox",
     "RM_SummGreatBone",
     "RM_WringingStill",
     "RUT_AncientWargamingTable",
@@ -52,6 +51,7 @@
   }
  ],
  "row_ok": {
+  "RM_SluiceBox": "plan-view chute (rails, riffles, gravel bed, hopper seen from above): spinning the picture is the right turn; a blind rm-judge read the four spun facings SPINS_OK on 2026-11-28 (item RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS); only the post caps read side-on, about 5 px each at ordinary zoom",
   "GS_Carpet_Star": "top-down carpet: spinning the picture is the right turn",
   "GS_Carpet_cult": "top-down carpet: spinning the picture is the right turn",
   "GS_Carpet_forge": "top-down carpet: spinning the picture is the right turn",

@@ -1,0 +1,8 @@
+{
+ "weir_capture_setting_off": "CAPTURE sitesTried=3 intake=1 lifted=0 onDry=True unitsBefore=10 unitsAfter=10 created=0 at=(130, 0, 115)",
+ "weir_capture_restored_to": "True",
+ "weir_capture_real": "CAPTURE sitesTried=3 intake=1 lifted=1 onDry=True unitsBefore=10 unitsAfter=10 created=0 at=(130, 0, 115)",
+ "pan_jobstart_setting_off": "jobstart pawn=Maverick spot=129,115 dist=0.0 mining=4 ticksWanted=9615 undrafted=True shouldSkip=True hasJob=False started=False | PLACER stock=4.0 cap=4.0 sluiced=19 panned=6 refills=4 pool=Silver:5,",
+ "pan_jobclean": "jobclean removed=0 panTicks=9614 onSpot=9614 offSpot=0 sessions=1 result=pan=Silverx3 fell=3.00 bookPanned=3 ends=Succeeded | PLACER stock=4.0 cap=4.0 sluiced=19 panned=6 refills=4 pool=Silver:5,",
+ "pan_restored_to": "True"
+}

@@ -1674,7 +1674,7 @@ import extensions_rivers as RIV  # noqa: E402
 # Rivers toggles no component claims. Named so the hole is visible and fixed-size: selftest_extensions fails if it grows
 # OR shrinks without this list changing. rivers_switch_flips (above) claims eleven offline; these two had components
 # that could not fail (review 2026-10-11: forced refill ignores the setting; the trace read held for any bool).
-RIVER_TOGGLES_OWED = ["placerFloodRefill", "takenByLandTraceEnabled"]
+RIVER_TOGGLES_OWED = ["takenByLandTraceEnabled"]
 suite.toggles += [t for t in RIV.suite.toggles if t not in suite.toggles]
 # hose port (2026-10-11): the flexible hose's player-facing switches join the toggle floor. No row flips them yet (the hose
 # live rows flip minBendRadius / maxLength, numbers), so they are owed, named and fixed-size like the rivers' list.
@@ -1922,7 +1922,7 @@ suite.live_drivers = [
     # (river cells, no vent) runs on the river site too, moved last below; its ON/OFF half needs a Pyrelands map
     # (the chain toggle_river_steam_pyrelands below) runs on the same site re-tiled to the Pyrelands biome.
     {"name": "river_site", "script": "northstar/river_site.py", "args": [], "stage": "chain",
-     "chains": ["works", "current", "swept", "placer", "taken_by_land", "toggle_river_steam"], "timeout_s": 900},
+     "chains": ["works", "current", "swept", "placer", "placer_flood", "taken_by_land", "toggle_river_steam"], "timeout_s": 900},
     # RIVER_STEAM_BUILD_PYRELANDS_SWEEP_SITE: river_site.py --biome re-tiles the chosen river tile to the Pyrelands (an
     # edit of the existing world's tile, the way biome_site.retile does; no worldgen) before it founds and generates the map.
     {"name": "river_site_pyrelands", "script": "northstar/river_site.py", "args": ["--biome", "RM_Pyrelands"],

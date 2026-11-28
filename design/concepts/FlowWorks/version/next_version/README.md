@@ -183,3 +183,16 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - The gap: a corpse that is fully under tar shows nothing, so the player cannot find the body.
 - For the next version: a sign for a hidden corpse that reads different from the living sign (a still shape or a stain,
   no froth and no bubbles). It moves no 0.1.0 bar.
+
+## World river colours by tile and the source ramp (FlowWorks next version, refused from 0.1.0 by the same work bundle, 2026-11-28)
+- `RIVER_COLORS_WIDEN_RED_BLUE_GREEN_DEATH` (merged into `RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS`):
+  any colour on any world-map river tile (a per-tile override over today's biome rule in
+  `src/RimMandrake/FlowWorks/Source/RiverColors/RM_RiverColors.cs`), and the source ramp of his card of 2026-10-24: red in
+  the mountains, then bluish, then a quick fade to thick green, then the river dies; a ramp on/off switch in the "River
+  colours" settings section.
+- **Who, when:** his card of 2026-10-24: *"FlowWorks is supposed to allow world rivers to be in any color as well. We have
+  need for that in some places."*
+- **Why not 0.1.0:** no locked 0.1.0 bar names a river colour (`../locked_bars.json`); 0.1.0 colours a river by its tile's
+  biome. A new capability extends the vision (Divergent). It moves no 0.1.0 bar.
+- **Acceptance test (as filed):** an offline render of the ramp along a real Ash'karr river (the links CSV) at three zooms,
+  then his look in game.

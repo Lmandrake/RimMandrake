@@ -105,6 +105,94 @@ namespace RimMandrake.FlowWorks.Rivers
 			}
 		}
 
+		private static Pawn sweptWalker;
+
+		/// <summary>RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER (live northstar/live_swept_pawn_repaths.py). arg "stage":
+		/// spawns a drafted throwaway colonist on an edge-lane cell with river downstream, orders it (an ordered Goto, the
+		/// player's route) to the nearest dry standable cell 4-12 cells away that it can reach, applies ONE shove of the current
+		/// while it walks, and reads its walk before and after. arg "read": the walker's square, job and walk now. arg "clean":
+		/// destroys the walker. "SWEPTWALK id=N start=x,z target=x,z shoved=x,z movingBefore=B movingAfter=B destAfter=x,z
+		/// job=J". The scene's mod decision is the repath in RM_MapComponent_RiverCurrent.Move; the shove is forced once so the
+		/// opportunity is certain.</summary>
+		public static string ProofSweptWalker(string arg)
+		{
+			RM_MapComponent_RiverCurrent comp = Comp(out Map map);
+			string mode = (arg ?? "").Trim().ToLowerInvariant();
+			if (mode == "clean")
+			{
+				string was = sweptWalker == null ? "none" : sweptWalker.ThingID;
+				// statics outlive a game load: touch only a walker still spawned on THIS map
+				if (sweptWalker != null && !sweptWalker.Destroyed && sweptWalker.Spawned && sweptWalker.Map == map)
+				{
+					sweptWalker.Destroy();
+				}
+				sweptWalker = null;
+				return "SWEPTWALK cleaned=" + was;
+			}
+			if (mode == "read")
+			{
+				Pawn w = sweptWalker;
+				if (w == null || w.Destroyed || !w.Spawned || w.Map != map)
+				{
+					return "UNMEASURED no swept walker on the map";
+				}
+				return "SWEPTWALK id=" + w.thingIDNumber + " at=" + w.Position.x + "," + w.Position.z
+					+ " moving=" + w.pather.Moving + " dest=" + Cell(w.pather.Destination)
+					+ " job=" + (w.CurJobDef?.defName ?? "none") + " carried=" + (comp != null && comp.IsCarried(w))
+					+ " lane=" + (comp != null ? comp.LaneAt(w.Position) : -1) + " drafted=" + w.Drafted;
+			}
+			if (comp == null || !comp.AnyCurrent)
+			{
+				return "UNMEASURED no river current on the current map";
+			}
+			if (sweptWalker != null && !sweptWalker.Destroyed && sweptWalker.Spawned && sweptWalker.Map == map)
+			{
+				return "UNMEASURED a swept walker is already staged (clean it first)";
+			}
+			IntVec3 cell = FindRun(comp, map, RM_RiverMath.LaneMargin, 2);
+			if (!cell.IsValid)
+			{
+				return "UNMEASURED no edge-lane run of 2 cells on this map";
+			}
+			IntVec3 target = IntVec3.Invalid;
+			foreach (IntVec3 c in GenRadial.RadialCellsAround(cell, 12f, false))
+			{
+				if (c.DistanceTo(cell) < 4f || !c.InBounds(map) || !c.Standable(map) || comp.HasCurrent(c)
+					|| c.GetFirstPawn(map) != null || c.GetTerrain(map).IsWater
+					|| !map.reachability.CanReach(cell, c, Verse.AI.PathEndMode.OnCell, TraverseParms.For(TraverseMode.PassDoors)))
+				{
+					continue;
+				}
+				target = c;
+				break;
+			}
+			if (!target.IsValid)
+			{
+				return "UNMEASURED no dry standable cell 4-12 cells from the edge lane at " + cell;
+			}
+			Pawn p = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+			GenSpawn.Spawn(p, cell, map);
+			sweptWalker = p;
+			p.drafter.Drafted = true;
+			Verse.AI.Job job = JobMaker.MakeJob(JobDefOf.Goto, target);
+			bool took = p.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.DraftedOrder);
+			bool movingBefore = p.pather.Moving;
+			bool carried = comp.IsCarried(p);
+			if (carried)
+			{
+				comp.StepOne(p);
+			}
+			return "SWEPTWALK id=" + p.thingIDNumber + " start=" + cell.x + "," + cell.z + " target=" + target.x + "," + target.z
+				+ " took=" + took + " carried=" + carried + " shoved=" + p.Position.x + "," + p.Position.z
+				+ " movingBefore=" + movingBefore + " movingAfter=" + p.pather.Moving + " destAfter=" + Cell(p.pather.Destination)
+				+ " job=" + (p.CurJobDef?.defName ?? "none");
+		}
+
+		private static string Cell(LocalTargetInfo t)
+		{
+			return t.IsValid ? t.Cell.x + "," + t.Cell.z : "none";
+		}
+
 		/// <summary>"EXEMPT building=B" — a wall is never carried.</summary>
 		public static string ProofExemptions(string arg)
 		{

@@ -3,6 +3,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace RimMandrake.FlowWorks.Rivers
 {
@@ -569,13 +570,28 @@ namespace RimMandrake.FlowWorks.Rivers
 			nextMoveTick[t] = Find.TickManager.TicksGame + CadenceFor(t, next);
 		}
 
+		/// <summary>The path end mode of the walk in progress (Pawn_PathFollower.peMode is private).</summary>
+		private static readonly HarmonyLib.AccessTools.FieldRef<Pawn_PathFollower, PathEndMode> PatherPeMode =
+			HarmonyLib.AccessTools.FieldRefAccess<Pawn_PathFollower, PathEndMode>("peMode");
+
 		private static void Move(Thing t, IntVec3 next)
 		{
 			if (t is Pawn pawn)
 			{
+				// RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER: StopDead clears the path and keeps the job, so a goto toil
+				// waited for an arrival that never came (live 2026-11-12: a colonist swept 58 cells south stood frozen until
+				// drafted). Read the walk before the stop; after the teleport, walk on to the same destination.
+				bool wasMoving = pawn.pather != null && pawn.pather.Moving;
+				LocalTargetInfo dest = pawn.pather != null ? pawn.pather.Destination : LocalTargetInfo.Invalid;
+				PathEndMode peMode = pawn.pather != null ? PatherPeMode(pawn.pather) : PathEndMode.OnCell;
 				pawn.pather?.StopDead();
 				pawn.Position = next;
 				pawn.Notify_Teleported(false);
+				if (RM_RiverMath.RepathAfterShove(wasMoving, dest.IsValid && !(dest.HasThing && dest.ThingDestroyed),
+					pawn.Dead, pawn.Downed))
+				{
+					pawn.pather.StartPath(dest, peMode);
+				}
 			}
 			else
 			{

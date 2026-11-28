@@ -2204,6 +2204,7 @@ namespace RimMandrake.FlowWorks.SelfTest
             AdapterChecks.Run(Case);           // liquid networks L10: adapter modes and the boundary (AdapterChecks.cs)
             TakenIdentityChecks.Run(Case);     // RIVER_SWEEP_FIX_COLONISTS_RETURN_AS_NPCS (TakenIdentityChecks.cs)
             RiverWashChecks.Run(Case);         // FlowWorks P10: breach wash drop-failed path (RiverWashChecks.cs)
+            RiverSweptRepathChecks.Run(Case);  // RIMMANDRAKE_RESUME_SWEPT_PAWN_STUCK_MID_RIVER: a swept walker walks on (RiverSweptRepathChecks.cs)
             WeirPoolChecks.Run(Case);          // WEIR_POOL_DIAGNOSE_DAMMED_AT_THE_EDGE: bank-edge slack pool (WeirPoolChecks.cs)
             GateAcidChecks.Run(Case);          // VEXXITH_USES_1: a gate sees acid in a canal fill, on the shipped defs (GateAcidChecks.cs)
             ImmersionChecks.Run(Case);         // IMMERSION_DAMAGE_WIRE_NEVER_APPLIED: depth selects damageOnImmersion, on the shipped defs (ImmersionChecks.cs)

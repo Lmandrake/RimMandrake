@@ -524,11 +524,32 @@ def _setting_get(t, type_name, field):
     return r.get("value") if r.get("success") is not False else None
 
 
+def flood_refill_fault(kv):
+    """The flood_refill verdict on one "floodpair" reading: None when a flood edge refilled a drained stock to its cap
+    with the setting on (one refill) and left it drained with the setting off (no refill); else the fault, in words."""
+    try:
+        cap = float(kv["cap"])
+        on_stock, off_stock = float(kv["on_stock"]), float(kv["off_stock"])
+        on_n, off_n = int(kv["on_refills"].lstrip("+")), int(kv["off_refills"].lstrip("+"))
+    except (KeyError, ValueError, AttributeError):
+        return "UNMEASURED: the floodpair reading was unreadable: %r" % (kv,)
+    if kv.get("flood") != "True":
+        return "UNMEASURED: no flood was active for the edge: %r" % (kv,)
+    if cap <= 0:
+        return "UNMEASURED: the river's stock cap is 0: %r" % (kv,)
+    if kv.get("on_refilled") != "True" or on_n != 1 or abs(on_stock - cap) > 0.05:
+        return ("a flood with placerFloodRefill ON did not refill the drained stock to its cap once (refills +%d, stock %.1f"
+                " of %.1f): %r" % (on_n, on_stock, cap, kv))
+    if kv.get("off_refilled") != "False" or off_n != 0 or off_stock > 0.05:
+        return ("a flood with placerFloodRefill OFF refilled the stock (refills +%d, stock %.1f): %r" % (off_n, off_stock, kv))
+    return None
+
+
 @suite.chain("placer")
 def placer(t):
     """FLOWWORKS_QUARRY_DIGGING_1 river half (design 2b-2c): a sluice box on the site's own shallow river washes only
     pool minerals out of the shared stock, does nothing with its setting off, and a panning session draws the same
-    stock; the flood refill is owed (no flood edge staged). One probe (RM_PlacerProof 'selfcheck') builds and removes its own box."""
+    stock; a real flood edge refills the stock only with placerFloodRefill on. One probe (RM_PlacerProof 'selfcheck') builds and removes its own box."""
     def _placer(arg):
         r = t.bridge_call("jawa/static_call", type=PLACER, method="ProofReport", args=arg)
         if not isinstance(r, dict) or r.get("success") is False:
@@ -661,8 +682,28 @@ def placer(t):
             if book != n or abs(fell - n) > 0.05:
                 raise ExpectationFailed("the session landed %d but the book says panned +%d, stock fell %.2f: %r"
                                         % (n, book, fell, rd))
-    # Owed (review 2026-10-11): "refill" calls RM_MapComponent_PlacerStock.Refill(), which sets stock = cap whatever
-    # placerFloodRefill says (the setting is read only by the flood-edge detector), so drain + refill could not fail.
-    # A real pair raises a flood edge with the setting on and off; placerFloodRefill is in validation.RIVER_TOGGLES_OWED.
-    with _owed(t, "flood_refill", "placerFloodRefill: no flood edge staged; the forced refill ignores the setting"):
-        pass
+
+
+@suite.chain("placer_flood")
+def placer_flood(t):
+    """PLACER_STOCK_PROVE_FLOOD_REFILL: a flood refills the river's placer stock only with placerFloodRefill on. Its own
+    chain, so a pan or sluice row that cannot read on this site does not blind it."""
+    def _placer(arg):
+        r = t.bridge_call("jawa/static_call", type=PLACER, method="ProofReport", args=arg)
+        if not isinstance(r, dict) or r.get("success") is False:
+            raise ExpectationFailed("UNMEASURED: static_call RM_PlacerProof did not answer: %r" % (r,))
+        res = str(r.get("result", ""))
+        if res.startswith("UNMEASURED") or res.startswith("REFUSED"):
+            raise ExpectationFailed(res)
+        return res
+    with t.component("flood_refill", toggle="placerFloodRefill"):
+        if t._guard():
+            # PLACER_STOCK_PROVE_FLOOD_REFILL: RM_PlacerProof "floodpair" spawns a vanilla SeasonalFlood on the river and
+            # runs the stock's own flood edge (CheckFloodEdge, which MapComponentTick calls every 2500 ticks) from a drained
+            # stock with placerFloodRefill on, then off; it destroys the flood before it spreads and restores the setting
+            # and the stock. The old "refill" poke set stock = cap whatever the setting said, so it could not fail.
+            kv = _kv(_placer("floodpair"))
+            _note(t, "floodpair", kv)
+            bad = flood_refill_fault(kv)
+            if bad:
+                raise ExpectationFailed(bad)

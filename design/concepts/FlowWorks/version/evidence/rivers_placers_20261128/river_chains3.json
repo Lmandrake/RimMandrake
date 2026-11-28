@@ -1,0 +1,1319 @@
+{
+ "chains": [
+  {
+   "name": "placer",
+   "components": [
+    {
+     "name": "sluice_washes_pool_from_stock",
+     "toggle": "sluiceBoxEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "site=237,115 rot=2 poolCount=1 lane=1 before=4.0 after=0.0 got=4 drawMatches=True inPool=True off=sluice=off pan=pan=nothing mergedBack=0 washes=sluice=Silverx3 lane=1;sluice=Silverx1 lane=1;sluice=stockspent;sluice=stockspent;sluice=stockspent",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_bf13e1a213b2441da8559d34f1a786b9",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 71
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "panning_draws_stock",
+     "toggle": "panningEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/mod_settings_field",
+       "result": {
+        "success": true,
+        "action": "get",
+        "field": "panningYieldMultiplier",
+        "fieldKind": "static",
+        "value": "1",
+        "typeIdentity": {
+         "resolvedVia": "GenTypes",
+         "copiesInAppDomain": 1,
+         "assembly": "RimMandrakeFlowWorks"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_ce6f65e5ec464b49a07a0f5d2df92743",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 36
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/mod_settings_field",
+       "result": {
+        "success": true,
+        "action": "get",
+        "field": "placerStockPercent",
+        "fieldKind": "static",
+        "value": "2",
+        "typeIdentity": {
+         "resolvedVia": "GenTypes(cached)",
+         "copiesInAppDomain": 1,
+         "assembly": "RimMandrakeFlowWorks"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_a03855ece6e24e6e963a97e130566452",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "set_setting(RimMandrake.FlowWorks.Quarry.RM_QuarrySettings, {'panningYieldMultiplier': 10, 'placerStockPercent': 10})",
+       "result": true
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "PLACER stock=0.0 cap=20.0 sluiced=4 panned=0 refills=1 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_991dcf8b3eeb4a9795147ba1fe089978",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "site=237,115 rot=2 poolCount=1 lane=1 before=20.0 after=5.0 got=15 drawMatches=True inPool=True off=sluice=off pan=pan=nothing mergedBack=0 washes=sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_d825b3aef41d46feb4885baa823ed62d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "PLACER stock=5.0 cap=20.0 sluiced=19 panned=0 refills=2 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_c03158cc678d4f1bb20c72ce3db64b24",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "PLACER stock=5.0 cap=20.0 sluiced=19 panned=0 refills=2 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_6bde39f3c9d44ffe8b1ce0b7b7d54918",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 49
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "site=237,115 rot=2 poolCount=1 lane=1 before=20.0 after=5.0 got=15 drawMatches=True inPool=True off=sluice=off pan=pan=Silverx3 mergedBack=0 washes=sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1;sluice=Silverx3 lane=1",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_1ec4b1abe5224139ba612a265c49c43f",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 50
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "PLACER stock=2.0 cap=20.0 sluiced=34 panned=3 refills=3 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_87be8fae366c48479ead762b5231f2a6",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 36
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "set_setting(RimMandrake.FlowWorks.Quarry.RM_QuarrySettings, {'panningYieldMultiplier': '1', 'placerStockPercent': '2'})",
+       "result": true
+      },
+      {
+       "call": "note: pan tries",
+       "result": [
+        "pan=nothing",
+        "pan=Silverx3"
+       ]
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "panning_job_colonist_stays",
+     "toggle": "panningEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/mod_settings_field",
+       "result": {
+        "success": true,
+        "action": "get",
+        "field": "panningYieldMultiplier",
+        "fieldKind": "static",
+        "value": "1",
+        "typeIdentity": {
+         "resolvedVia": "GenTypes(cached)",
+         "copiesInAppDomain": 1,
+         "assembly": "RimMandrakeFlowWorks"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_7a45c20ec7394b249dc6d8668ac1db8c",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 35
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/mod_settings_field",
+       "result": {
+        "success": true,
+        "action": "get",
+        "field": "placerStockPercent",
+        "fieldKind": "static",
+        "value": "2",
+        "typeIdentity": {
+         "resolvedVia": "GenTypes(cached)",
+         "copiesInAppDomain": 1,
+         "assembly": "RimMandrakeFlowWorks"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_1b49ab955c9e497f949dba3b79f4a104",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 50
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "set_setting(RimMandrake.FlowWorks.Quarry.RM_QuarrySettings, {'panningYieldMultiplier': 10, 'placerStockPercent': 10})",
+       "result": true
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobstart pawn=Maverick spot=129,115 dist=85.1 mining=4 ticksWanted=9615 undrafted=True shouldSkip=False hasJob=True started=True | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_ff306fbd17244a43a35c09b0a8c6417e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 82
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "note: jobstart",
+       "result": {
+        "pawn": "Maverick",
+        "spot": "129,115",
+        "dist": "85.1",
+        "mining": "4",
+        "ticksWanted": "9615",
+        "undrafted": "True",
+        "shouldSkip": "False",
+        "hasJob": "True",
+        "started": "True",
+        "stock": "20.0",
+        "cap": "20.0",
+        "sluiced": "34",
+        "panned": "3",
+        "refills": "4",
+        "pool": "Silver:5,"
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=False panTicks=0 onSpot=0 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 1002,
+        "operation": {
+         "OperationId": "op_41e3459944e24585b9eb97317479f8ac",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 33
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 1002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=633 onSpot=633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 2002,
+        "operation": {
+         "OperationId": "op_4cd4a4c4ead24e3cb4718f632dcf4718",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 35
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=1633 onSpot=1633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 3002,
+        "operation": {
+         "OperationId": "op_afe7ff50ad684d54bc34a27d83494a2e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 35
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 3002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=2633 onSpot=2633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 4002,
+        "operation": {
+         "OperationId": "op_8ae1a1411dbc4f85a56128e46e522947",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 4002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=3633 onSpot=3633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 5002,
+        "operation": {
+         "OperationId": "op_b55e2495c9994ca1a6cb147ab1e9251e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 46
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 5002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=4633 onSpot=4633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 6002,
+        "operation": {
+         "OperationId": "op_1e17904047424595bf603a3b1faafc7f",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 34
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 6002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=5633 onSpot=5633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 7002,
+        "operation": {
+         "OperationId": "op_e153e00a58cb4a83a412f6e16bc596ad",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 44
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 7002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=6633 onSpot=6633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 8002,
+        "operation": {
+         "OperationId": "op_823365c5f67a4c36a2b58f691e735546",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 37
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 8002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=7633 onSpot=7633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 9002,
+        "operation": {
+         "OperationId": "op_7c88339049714c598d2de704415bf142",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 36
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 9002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=8633 onSpot=8633 offSpot=0 sessions=0 result=none fell=NaN bookPanned=-1 ends=- | PLACER stock=20.0 cap=20.0 sluiced=34 panned=3 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 10002,
+        "operation": {
+         "OperationId": "op_c94197c2d2bc43d0942ad6992b1acc63",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 33
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 10002
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(1000) [watched] -> 1000 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 1000,
+        "requested": 1000
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobread curJob=RM_PanForPlacerJob onSpotNow=True panTicks=9614 onSpot=9614 offSpot=0 sessions=1 result=pan=Silverx2 fell=2.00 bookPanned=2 ends=Succeeded | PLACER stock=18.0 cap=20.0 sluiced=34 panned=5 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 11002,
+        "operation": {
+         "OperationId": "op_73e7150ebed64402bae59955076ba64c",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 48
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 11002
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "jobclean removed=1 panTicks=9614 onSpot=9614 offSpot=0 sessions=1 result=pan=Silverx2 fell=2.00 bookPanned=2 ends=Succeeded | PLACER stock=18.0 cap=20.0 sluiced=34 panned=5 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 11002,
+        "operation": {
+         "OperationId": "op_139e39ee51604033adc833dfd364857a",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 48
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 11002
+        }
+       }
+      },
+      {
+       "call": "set_setting(RimMandrake.FlowWorks.Quarry.RM_QuarrySettings, {'panningYieldMultiplier': '1', 'placerStockPercent': '2'})",
+       "result": true
+      },
+      {
+       "call": "note: jobread after 11000 ticks (session 9615)",
+       "result": {
+        "curJob": "RM_PanForPlacerJob",
+        "onSpotNow": "True",
+        "panTicks": "9614",
+        "onSpot": "9614",
+        "offSpot": "0",
+        "sessions": "1",
+        "result": "pan=Silverx2",
+        "fell": "2.00",
+        "bookPanned": "2",
+        "ends": "Succeeded",
+        "stock": "18.0",
+        "cap": "20.0",
+        "sluiced": "34",
+        "panned": "5",
+        "refills": "4",
+        "pool": "Silver:5,"
+       }
+      },
+      {
+       "call": "note: jobclean",
+       "result": "jobclean removed=1 panTicks=9614 onSpot=9614 offSpot=0 sessions=1 result=pan=Silverx2 fell=2.00 bookPanned=2 ends=Succeeded | PLACER stock=18.0 cap=20.0 sluiced=34 panned=5 refills=4 pool=Silver:5,"
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    }
+   ],
+   "situational": {
+    "bland": true,
+    "companion": true,
+    "bland_problems": [],
+    "bland_notes": [
+     "restore_colonists acted 12 time(s) incl. resurrections of colonists a previous chain lost: those deaths belong to THAT chain's evidence, not this one"
+    ],
+    "policy": "abort",
+    "chunk": 600,
+    "sweeps": 23,
+    "fed": 0,
+    "ticks_spent": 11000,
+    "surprises": [],
+    "hits_seen": [
+     {
+      "tick": 602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 1002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 1602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 2002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 2602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 3002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 3602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 4002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 4602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 5002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 5602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 6002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 6602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 7002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 7602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 8002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 8602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 9002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 9602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 10002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 10602,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 11002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     },
+     {
+      "tick": 11002,
+      "detector": "log_errors",
+      "severity": "WARN",
+      "summary": "1 new error message(s) in the log"
+     }
+    ],
+    "close_problems": [],
+    "runValidity": {
+     "verdict": "CLEAN",
+     "note": "CLEAN: no visitor observed",
+     "visitors": [],
+     "letters": [],
+     "disruptions": [],
+     "observationFailures": [],
+     "abortedBy": null
+    },
+    "receipts": [],
+    "receiptProblems": [],
+    "baselineScene": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS.det\\Transient\\modcheck\\surprises\\20261128T045142\\FlowWorksExtensions_placer_scene_baseline.json"
+   },
+   "modal_check": {
+    "found_open": false,
+    "dialogs": {
+     "Dialog_NamePlayerFactionAndSettlement": 0,
+     "Dialog_ModSettings": 0,
+     "Dialog_NodeTree": 0
+    },
+    "errors": []
+   },
+   "site_hold": null,
+   "site_reload": null,
+   "setup_records": [
+    {
+     "call": "restore_touched_settings [('placerStockPercent', '2'), ('panningYieldMultiplier', '1')]",
+     "result": true
+    }
+   ],
+   "env_reset": {
+    "log_reset": "ok",
+    "weather": "ok",
+    "map_info": "ok",
+    "unroof": "ok",
+    "gas_ToxGas": "ok",
+    "gas_BlindSmoke": "ok",
+    "gas_RotStink": "ok",
+    "gas_DeadlifeDust": "ok",
+    "gas_things": "ok"
+   },
+   "phase_s": {
+    "hold": 8.24,
+    "body": 54.882,
+    "teardown": 1.256
+   }
+  },
+  {
+   "name": "placer_flood",
+   "components": [
+    {
+     "name": "flood_refill",
+     "toggle": "placerFloodRefill",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofReport(System.String)",
+        "result": "FLOODPAIR flood=True on_refilled=True on_refills=+1 on_stock=4.0 off_refilled=False off_refills=+0 off_stock=0.0 cap=4.0 at=(237, 0, 114) | PLACER stock=4.0 cap=4.0 sluiced=34 panned=5 refills=4 pool=Silver:5,",
+        "thingArgs": [],
+        "ticksGame": 11002,
+        "operation": {
+         "OperationId": "op_a9368e48e3844dc0ba767d295f61da99",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 1393
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 11002
+        }
+       }
+      },
+      {
+       "call": "note: floodpair",
+       "result": {
+        "flood": "True",
+        "on_refilled": "True",
+        "on_refills": "+1",
+        "on_stock": "4.0",
+        "off_refilled": "False",
+        "off_refills": "+0",
+        "off_stock": "0.0",
+        "cap": "4.0",
+        "at": "(237,",
+        "stock": "4.0",
+        "sluiced": "34",
+        "panned": "5",
+        "refills": "4",
+        "pool": "Silver:5,"
+       }
+      }
+     ],
+     "screenshots": [],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    }
+   ],
+   "situational": {
+    "bland": true,
+    "companion": true,
+    "bland_problems": [],
+    "bland_notes": [
+     "restore_colonists acted 9 time(s) incl. resurrections of colonists a previous chain lost: those deaths belong to THAT chain's evidence, not this one"
+    ],
+    "policy": "abort",
+    "chunk": 600,
+    "sweeps": 1,
+    "fed": 0,
+    "ticks_spent": 0,
+    "surprises": [
+     {
+      "sidecar": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS.det\\Transient\\modcheck\\surprises\\20261128T045142\\FlowWorksExtensions__placer_flood__letter_unexpected__t11002__001.json",
+      "png": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS.det\\Transient\\modcheck\\surprises\\20261128T045142\\FlowWorksExtensions__placer_flood__letter_unexpected__t11002__001.png",
+      "notes": []
+     }
+    ],
+    "hits_seen": [
+     {
+      "tick": 11002,
+      "detector": "letter_unexpected",
+      "severity": "SURPRISE",
+      "summary": "new letter [ThreatSmall] Seasonal flooding"
+     }
+    ],
+    "close_problems": [],
+    "runValidity": {
+     "verdict": "CLEAN",
+     "note": "CLEAN: no visitor observed",
+     "visitors": [],
+     "letters": [],
+     "disruptions": [],
+     "observationFailures": [],
+     "abortedBy": null
+    },
+    "receipts": [],
+    "receiptProblems": [],
+    "baselineScene": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS.det\\Transient\\modcheck\\surprises\\20261128T045142\\FlowWorksExtensions_placer_flood_scene_baseline.json"
+   },
+   "modal_check": {
+    "found_open": false,
+    "dialogs": {
+     "Dialog_NamePlayerFactionAndSettlement": 0,
+     "Dialog_ModSettings": 0,
+     "Dialog_NodeTree": 0
+    },
+    "errors": []
+   },
+   "site_hold": null,
+   "site_reload": null,
+   "setup_records": [
+    {
+     "call": "restore_touched_settings []",
+     "result": true
+    }
+   ],
+   "env_reset": {
+    "log_reset": "ok",
+    "weather": "ok",
+    "map_info": "ok",
+    "unroof": "ok",
+    "gas_ToxGas": "ok",
+    "gas_BlindSmoke": "ok",
+    "gas_RotStink": "ok",
+    "gas_DeadlifeDust": "ok",
+    "gas_things": "ok"
+   },
+   "phase_s": {
+    "hold": 7.209,
+    "body": 3.576,
+    "teardown": 1.245
+   }
+  }
+ ],
+ "all_green": true,
+ "findings": [],
+ "refused": "",
+ "walk": null,
+ "acceptance": {
+  "overall": "GREEN",
+  "rows": [
+   {
+    "row": "placer/sluice_washes_pool_from_stock",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": []
+   },
+   {
+    "row": "placer/panning_draws_stock",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": []
+   },
+   {
+    "row": "placer/panning_job_colonist_stays",
+    "verdict": "PASS",
+    "class": "job",
+    "grade": "PASS",
+    "notes": []
+   },
+   {
+    "row": "placer_flood/flood_refill",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": []
+   }
+  ],
+  "spoils": [],
+  "counts": {
+   "PASS": 4,
+   "FAIL": 0,
+   "INDETERMINATE": 0,
+   "UNMEASURED": 0,
+   "NOT_RUN": 0
+  },
+  "classes": []
+ },
+ "reuse": {
+  "reused": [],
+  "reusable": []
+ },
+ "host": "Archmagi",
+ "offline_chains": [],
+ "fresh_green": true,
+ "invalid": [],
+ "leads": [],
+ "modal_check_final": {
+  "found_open": false,
+  "dialogs": {
+   "Dialog_NamePlayerFactionAndSettlement": 0,
+   "Dialog_ModSettings": 0,
+   "Dialog_NodeTree": 0
+  },
+  "errors": []
+ },
+ "run_validity": "CLEAN",
+ "anchor": [
+  113,
+  118
+ ],
+ "site_save": {
+  "site": "river",
+  "save": "RM_TestSite_river_v3",
+  "load_s": 8.2,
+  "ready_s": 10.5,
+  "verified": true
+ },
+ "wall_s": 105.1,
+ "chains_run": [
+  "placer",
+  "placer_flood"
+ ],
+ "chains_declared": [
+  "current",
+  "swept",
+  "taken_by_land",
+  "works",
+  "placer",
+  "placer_flood",
+  "plot_A_dug_channel",
+  "plot_B_fill_tiers",
+  "plot_C_limitless_canal",
+  "plot_C2_tar_and_fluids",
+  "plot_D_limited_pond",
+  "plot_E_fire",
+  "plot_F_slime",
+  "plot_H_depth_ladder",
+  "plot_G_pit",
+  "toggle_fill_in",
+  "toggle_fill_in_displacement",
+  "toggle_recession",
+  "toggle_refill",
+  "toggle_liquid_ignition",
+  "all_off_still_digs",
+  "toggle_canal_fire",
+  "toggle_liquid_corrosion",
+  "toggle_superdeep_capture",
+  "toggle_ladder_required",
+  "ladder_prison_door",
+  "pit_cover_fall",
+  "canal_spikes",
+  "flow_doors",
+  "toggle_superdeep_shooting",
+  "toggle_pit_exposure",
+  "toggle_pit_depth_draw",
+  "pit_fill_effects",
+  "toggle_pit_fill_effects",
+  "slime_slip",
+  "toggle_bottle_loop",
+  "toggle_bottle_dirty",
+  "toggle_tank_loop",
+  "toggle_liquid_drilling",
+  "toggle_typed_shores",
+  "toggle_trap_trigger",
+  "toggle_fall_damage",
+  "toggle_river_steam",
+  "fluid_identity_recorded",
+  "swale_enrichment",
+  "fire_explosion",
+  "fire_foam",
+  "fire_rain",
+  "fire_queue_origin",
+  "fuel_moat_chemfuel",
+  "fuel_moat_astrofuel",
+  "fuel_moat_propane",
+  "pit_prison_room",
+  "liquid_pump",
+  "bottle_revert",
+  "wall_faces",
+  "dig_finds",
+  "machinery_pipes",
+  "machinery_found_works",
+  "liquid_heat"
+ ],
+ "script": "extension_proof",
+ "mod": "FlowWorks",
+ "mode": "live",
+ "mod_hash": "2f1e14b7ff34af15d93839400fc45140f68629999a370af6d8852688079ea362",
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.biomes",
+   "mandrake.rm.patches"
+  ],
+  "running_sha256": "9bfa9cd9f1105637581b4914b2629d528ec5e977b9563cd012b2f714bb1b07e1",
+  "assembly_sha256": "ce256435bc5c35a421846a2a25336b522506346b3a710051da7ac5c8ae3ebd56",
+  "assembly_matches": 1
+ },
+ "aborted": null,
+ "site": "river"
+}

@@ -25,6 +25,20 @@ namespace RimMandrake.FlowWorks.Rivers
 		/// <summary>First bank-edge site with a surface current on its wet end and a free footprint.</summary>
 		public static bool FindWeirSite(Map map, out IntVec3 loc, out Rot4 rot)
 		{
+			foreach (KeyValuePair<IntVec3, Rot4> site in WeirSites(map))
+			{
+				loc = site.Key;
+				rot = site.Value;
+				return true;
+			}
+			loc = IntVec3.Invalid;
+			rot = Rot4.North;
+			return false;
+		}
+
+		/// <summary>Every bank-edge site with a surface current on its wet end and a free footprint, in cell order.</summary>
+		public static IEnumerable<KeyValuePair<IntVec3, Rot4>> WeirSites(Map map)
+		{
 			RM_MapComponent_RiverCurrent comp = map.GetComponent<RM_MapComponent_RiverCurrent>();
 			// Away from the map edge: the first site in AllCells order sat on row 0, where the river ENTERS the map, so it
 			// had no upstream to pool (MEASURED 2026-10-06, Desert river tile 162: "POOL cells=0 ... at=(79, 0, 0)").
@@ -57,15 +71,10 @@ namespace RimMandrake.FlowWorks.Rivers
 					}
 					if (free && wetHasFlow)
 					{
-						loc = c;
-						rot = tr;
-						return true;
+						yield return new KeyValuePair<IntVec3, Rot4>(c, tr);
 					}
 				}
 			}
-			loc = IntVec3.Invalid;
-			rot = Rot4.North;
-			return false;
 		}
 
 		private static RM_Building_BankWeir SpawnWeir(Map map, out string why)
@@ -284,19 +293,43 @@ namespace RimMandrake.FlowWorks.Rivers
 			{
 				return "UNMEASURED no map or no current component";
 			}
-			RM_Building_BankWeir w = SpawnWeir(map, out string why);
+			// WEIR_CATCH_FIX_NO_FREE_FISH, visit 2026-11-28 (ArchBig, river site v3): the FIRST bank-edge site in cell order had
+			// no current running onto its wall (intake=0), so the row read UNMEASURED and blinded the chain behind it. The probe
+			// now tries sites in order until a weir there has a free intake cell (at most MaxCaptureSites), and says how many.
+			const int MaxCaptureSites = 60;
+			RM_Building_BankWeir w = null;
+			List<IntVec3> intake = null;
+			int tried = 0;
+			foreach (KeyValuePair<IntVec3, Rot4> site in WeirSites(map))
+			{
+				if (tried >= MaxCaptureSites)
+				{
+					break;
+				}
+				tried++;
+				Thing wt = ThingMaker.MakeThing(RM_RiverWorksDefOf.RM_BankWeir);
+				wt.SetFaction(Faction.OfPlayer);
+				w = GenSpawn.Spawn(wt, site.Key, map, site.Value) as RM_Building_BankWeir;
+				if (w == null)
+				{
+					continue;
+				}
+				intake = w.IntakeCells().FindAll(c => c.InBounds(map) && c.Standable(map) && c.GetFirstItem(map) == null);
+				if (intake.Count > 0)
+				{
+					break;
+				}
+				w.Destroy();
+				w = null;
+			}
 			if (w == null)
 			{
-				return why;
+				return tried == 0 ? "UNMEASURED no bank-edge weir site with a current on this map"
+					: "UNMEASURED intake=0: none of " + tried + " bank-edge weir sites has a free cell whose current runs onto the weir";
 			}
 			Thing stack = null;
 			try
 			{
-				List<IntVec3> intake = w.IntakeCells().FindAll(c => c.InBounds(map) && c.Standable(map) && c.GetFirstItem(map) == null);
-				if (intake.Count == 0)
-				{
-					return "UNMEASURED intake=0: no free cell whose current runs onto this weir at=" + w.Position;
-				}
 				HashSet<Thing> before = new HashSet<Thing>();
 				foreach (Thing t in GenRadial.RadialDistinctThingsAround(w.Position, map, 4f, true))
 				{
@@ -313,7 +346,7 @@ namespace RimMandrake.FlowWorks.Rivers
 				{
 					if (t.def.category == ThingCategory.Item && t != stack && !before.Contains(t)) created++;
 				}
-				return "CAPTURE intake=" + intake.Count + " lifted=" + lifted + " onDry=" + onDry + " unitsBefore=10 unitsAfter="
+				return "CAPTURE sitesTried=" + tried + " intake=" + intake.Count + " lifted=" + lifted + " onDry=" + onDry + " unitsBefore=10 unitsAfter="
 					+ unitsAfter + " created=" + created + " at=" + w.Position;
 			}
 			finally

@@ -264,12 +264,38 @@ namespace RimMandrake.FlowWorks.Quarry
 			Ensure();
 			stock = RM_PlacerMath.Regrow(stock, CapNow, now - lastTick);
 			lastTick = now;
+			CheckFloodEdge();
+		}
+
+		/// <summary>The flood edge (PLACER_STOCK_PROVE_FLOOD_REFILL): a flood that has just begun refills the stock to its
+		/// cap, when "A flood refills the river's stock" is on. Called every 2500 ticks; the proof calls it at once.
+		/// Returns true when it refilled.</summary>
+		public bool CheckFloodEdge()
+		{
 			bool flood = RM_RiverWorks.FloodActive(map);
-			if (flood && !floodWas && RM_QuarrySettings.placerFloodRefill)
+			bool refill = flood && !floodWas && RM_QuarrySettings.placerFloodRefill;
+			if (refill)
 			{
 				Refill();
 			}
 			floodWas = flood;
+			return refill;
+		}
+
+		/// <summary>The proof's read and restore of the stock's state (stock, flood memory, refill count).</summary>
+		internal void ProofState(out float stockNow, out bool floodWasNow, out int refillsNow)
+		{
+			Ensure();
+			stockNow = stock;
+			floodWasNow = floodWas;
+			refillsNow = Refills;
+		}
+
+		internal void ProofRestore(float stockWas, bool floodWasWas, int refillsWas)
+		{
+			stock = stockWas;
+			floodWas = floodWasWas;
+			Refills = refillsWas;
 		}
 
 		public void Refill()
@@ -727,6 +753,8 @@ namespace RimMandrake.FlowWorks.Quarry
 				case "refill":
 					stock.Refill();
 					break;
+				case "floodpair":
+					return FloodPair(map, stock);
 				case "drain":
 					stock.Take(int.MaxValue / 2);
 					break;
@@ -755,6 +783,7 @@ namespace RimMandrake.FlowWorks.Quarry
 		private static Pawn jobPawn;
 		private static Thing jobSpot;
 		private static int jobPriorityWas;
+		private static bool jobDraftedWas;
 		private static HashSet<Thing> jobAlready;
 
 		/// <summary>"jobstart": the live pan job (GOLD_PANNING_PROVE_THE_COLONIST_STAYS). Picks the nearest legal bank
@@ -778,10 +807,17 @@ namespace RimMandrake.FlowWorks.Quarry
 			Pawn pawn = null;
 			IntVec3 site = IntVec3.Invalid;
 			int best = int.MaxValue;
+			// GOLD_PANNING_PROVE_THE_COLONIST_STAYS, visit 2026-11-28 (ArchBig, river site v3): the site save keeps its colonists
+			// drafted on dry ground, and a drafted colonist was skipped, so the row read UNMEASURED "no free colonist". A drafted
+			// colonist is now a candidate: the probe undrafts the one it picks (the player's own act) and "jobclean" drafts it
+			// again. Each colonist passed over is named with its reason.
+			List<string> passed = new List<string>();
 			foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
 			{
-				if (p.Downed || p.Drafted || p.InMentalState || p.WorkTypeIsDisabled(WorkTypeDefOf.Mining) || p.workSettings == null)
+				if (p.Downed || p.InMentalState || p.WorkTypeIsDisabled(WorkTypeDefOf.Mining) || p.workSettings == null)
 				{
+					passed.Add(p.LabelShort.Replace(' ', '_') + ":" + (p.Downed ? "downed" : p.InMentalState ? "mental"
+						: p.workSettings == null ? "noworksettings" : "nomining"));
 					continue;
 				}
 				foreach (IntVec3 c in map.AllCells)
@@ -802,10 +838,17 @@ namespace RimMandrake.FlowWorks.Quarry
 				{
 					break;
 				}
+				passed.Add(p.LabelShort.Replace(' ', '_') + ":nobankcell");
 			}
 			if (pawn == null)
 			{
-				return "UNMEASURED: no free colonist able to mine reaches a legal panning bank cell | " + stock.Report();
+				return "UNMEASURED: no free colonist able to mine reaches a legal panning bank cell (passed over: "
+					+ (passed.Count == 0 ? "no free colonists" : string.Join(",", passed)) + ") | " + stock.Report();
+			}
+			jobDraftedWas = pawn.Drafted;
+			if (pawn.Drafted)
+			{
+				pawn.drafter.Drafted = false;
 			}
 			jobAlready = new HashSet<Thing>(map.listerThings.AllThings);
 			Thing spot = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
@@ -830,7 +873,7 @@ namespace RimMandrake.FlowWorks.Quarry
 			string head = "jobstart pawn=" + pawn.LabelShort.Replace(' ', '_') + " spot=" + site.x + "," + site.z
 				+ " dist=" + Mathf.Sqrt(best).ToString("F1") + " mining=" + (pawn.skills?.GetSkill(SkillDefOf.Mining)?.Level ?? 0)
 				+ " ticksWanted=" + RM_PlacerMath.PanTicks(pawn.GetStatValue(StatDefOf.MiningSpeed))
-				+ " shouldSkip=" + skip + " hasJob=" + has;
+				+ " undrafted=" + jobDraftedWas + " shouldSkip=" + skip + " hasJob=" + has;
 			if (!has)
 			{
 				return head + " started=False | " + stock.Report();
@@ -869,6 +912,10 @@ namespace RimMandrake.FlowWorks.Quarry
 					jobPawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
 				}
 				jobPawn.workSettings?.SetPriority(WorkTypeDefOf.Mining, jobPriorityWas);
+				if (jobDraftedWas && jobPawn.drafter != null && !jobPawn.Downed)
+				{
+					jobPawn.drafter.Drafted = true;
+				}
 			}
 			if (jobAlready != null && jobSpot != null && jobSpot.Spawned && jobSpot.Map == map)
 			{
@@ -893,12 +940,79 @@ namespace RimMandrake.FlowWorks.Quarry
 			jobPawn = null;
 			jobSpot = null;
 			jobAlready = null;
+			jobDraftedWas = false;
 			return "jobclean removed=" + removed + " " + watch + " | " + stock.Report();
 		}
 
 		/// <summary>The first script's one probe: find a legal bank-edge site on the map's own river, spawn a sluice box
 		/// there, refill, force five washes, check every output is in the pool and the stock fell by exactly what
 		/// came out, wash once with the setting off, pan once with the first free colonist, then remove what it made.</summary>
+		/// <summary>"floodpair" (PLACER_STOCK_PROVE_FLOOD_REFILL): spawns a vanilla SeasonalFlood on the river and runs the
+		/// stock's own flood edge twice from a drained stock, once with "A flood refills the river's stock" on and once off.
+		/// The flood is destroyed before it spreads a square, and the setting and the stock's state are put back.
+		/// "FLOODPAIR flood=B on_refilled=B on_refills=+N on_stock=X off_refilled=B off_refills=+N off_stock=X cap=X".</summary>
+		private static string FloodPair(Map map, RM_MapComponent_PlacerStock stock)
+		{
+			ThingDef floodDef = DefDatabase<ThingDef>.GetNamedSilentFail("SeasonalFlood");
+			if (floodDef == null)
+			{
+				return "UNMEASURED: no SeasonalFlood def (Odyssey) | " + stock.Report();
+			}
+			if (!RM_RiversSettings.countSeasonalFloods)
+			{
+				return "UNMEASURED: 'Spring (seasonal) floods count' is off, so no flood can count | " + stock.Report();
+			}
+			if (RM_RiverWorks.FloodActive(map))
+			{
+				return "UNMEASURED: a flood is already active on this map, so no flood edge can be staged | " + stock.Report();
+			}
+			if (stock.Cap <= 0f)
+			{
+				return "UNMEASURED: the river's stock cap is 0 (no placer rock), so a refill cannot be seen | " + stock.Report();
+			}
+			if (!RM_RiverWorksProofWorks.FindWeirSite(map, out IntVec3 site, out _))
+			{
+				return "UNMEASURED: no river bank on this map to start a flood | " + stock.Report();
+			}
+			stock.ProofState(out float stockWas, out bool floodWasWas, out int refillsWas);
+			bool settingWas = RM_QuarrySettings.placerFloodRefill;
+			Thing flood = null;
+			StringBuilder sb = new StringBuilder("FLOODPAIR");
+			try
+			{
+				stock.CheckFloodEdge();   // the edge memory reads "no flood" before the flood comes
+				flood = GenSpawn.Spawn(ThingMaker.MakeThing(floodDef), site, map);
+				bool active = flood != null && !flood.Destroyed && RM_RiverWorks.FloodActive(map);
+				sb.Append(" flood=").Append(active);
+				if (!active)
+				{
+					return "UNMEASURED: the SeasonalFlood found no cells to open from " + site + " | " + stock.Report();
+				}
+				foreach (bool on in new[] { true, false })
+				{
+					RM_QuarrySettings.placerFloodRefill = on;
+					stock.ProofRestore(0f, false, refillsWas);   // drained, and the last reading said "no flood"
+					bool refilled = stock.CheckFloodEdge();
+					stock.ProofState(out float after, out _, out int refills);
+					string k = on ? "on" : "off";
+					sb.Append(' ').Append(k).Append("_refilled=").Append(refilled)
+						.Append(' ').Append(k).Append("_refills=+").Append(refills - refillsWas)
+						.Append(' ').Append(k).Append("_stock=").Append(after.ToString("F1"));
+				}
+				sb.Append(" cap=").Append(stock.Cap.ToString("F1")).Append(" at=").Append(site);
+			}
+			finally
+			{
+				RM_QuarrySettings.placerFloodRefill = settingWas;
+				if (flood != null && !flood.Destroyed)
+				{
+					flood.Destroy();
+				}
+				stock.ProofRestore(stockWas, floodWasWas, refillsWas);
+			}
+			return sb + " | " + stock.Report();
+		}
+
 		private static string SelfCheck(Map map, RM_MapComponent_PlacerStock stock)
 		{
 			ThingDef def = RM_QuarryDefOf.RM_SluiceBox;

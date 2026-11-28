@@ -68,6 +68,7 @@ REVIEWED = {
     "src/RimMandrake/FlowWorks/Source/Hose/HoseReplanQueue.cs::quotaTick": "per-tick quota dedupe; resets whenever tick != quotaTick, ResetQuota() on replay start; a reload landing on the same tick number costs one partial quota, harmless",
     "src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs::jobPawn": "bridge-probe handle; every use is guarded by Spawned and Map == the probed map, cleared by the probe's teardown",
     "src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs::jobSpot": "bridge-probe handle; every use is guarded by Spawned and Map == the probed map, cleared by the probe's teardown",
+    "src/RimMandrake/FlowWorks/Source/Rivers/RM_RiverWorksProof.cs::sweptWalker": "bridge-probe handle (live_swept_pawn_repaths.py); every use is guarded by Spawned and Map == the current map, cleared by the probe's clean",
     "src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs::jobAlready": "bridge-probe snapshot, rebuilt on each jobstart and nulled at teardown; only read when jobSpot is spawned on the probed map",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitLipOcclusion.cs::artPieces": "render mesh cache keyed by piece int, no game reference; cleared when alpha changes or past 4096 entries",
     # GimmeSomeSlack

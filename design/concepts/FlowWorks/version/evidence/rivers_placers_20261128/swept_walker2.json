@@ -1,0 +1,45 @@
+{
+ "script": "live_swept_pawn_repaths.py",
+ "started": "2026-11-28T04:41:18",
+ "rows": [
+  {
+   "id": "SW_walks_on_after_shove",
+   "status": "PASS",
+   "detail": {
+    "probe": {
+     "id": "474259",
+     "start": "237,115",
+     "target": "237,111",
+     "took": "True",
+     "carried": "True",
+     "shoved": "238,115",
+     "movingBefore": "True",
+     "movingAfter": "True",
+     "destAfter": "237,111",
+     "job": "Goto"
+    },
+    "why": "after the shove the colonist still walks to its target"
+   }
+  },
+  {
+   "id": "SW_reaches_its_target",
+   "status": "PASS",
+   "detail": {
+    "after_ticks": 250,
+    "read": {
+     "id": "474259",
+     "at": "237,111",
+     "moving": "False",
+     "dest": "237,111",
+     "job": "Wait_Combat",
+     "carried": "True",
+     "lane": "0",
+     "drafted": "True"
+    },
+    "target": "237,111",
+    "why": "the colonist stands on its target"
+   }
+  }
+ ],
+ "clean": "SWEPTWALK cleaned=Human474259"
+}
