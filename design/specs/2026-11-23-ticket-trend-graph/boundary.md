@@ -55,7 +55,8 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   reads UNMEASURED. Tested by `t_waiting_non_mod_count_shows_its_split`.
 - **graph-says-what-it-leaves-out-of-the-block.** Beside the split, one sentence: the block counts N open non-mod
   tickets, the line holds W of them, and the graph leaves out the rest, with the count of each reason (being worked,
-  and each left-out group). A ticket that one counts and the other does not see is counted as a disagreement. Tested by
+  and each left-out group), and how many of those left out are ready to start now, so the headline's ready count and
+  the split's agree in words. A ticket that one counts and the other does not see is counted as a disagreement. Tested by
   `t_graph_says_what_it_leaves_out_of_the_block`.
 - **worked-is-run-or-lease.** A ticket is being worked at the end of an hour when a run was live on it or its lease was.
   A worked ticket does not wait. With no run records, being worked reads UNMEASURED.

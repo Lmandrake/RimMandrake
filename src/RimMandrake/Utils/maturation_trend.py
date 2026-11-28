@@ -322,8 +322,11 @@ def split_lines(d):
         why[k] = why.get(k, 0) + 1
     order = ["being worked"] + [GROUP_WORDS[k] for k in GROUPS] + ["that the block counts and the graph does not"]
     out = " · ".join("%d %s" % (why[k], k) for k in order if why.get(k))
-    second = "The block below counts %d open non-mod tickets; this line holds %d of them and leaves out %d%s." % (
-        len(block_ids), held, len(block_ids) - held, (": " + out) if out else "")
+    first_g = gs[0] if gs else None           # the block's first group: ready to start now
+    gone = sum(1 for i in (first_g or {}).get("ids", ()) if where.get(i) != ("nonmod", "waiting"))
+    second = "The block below counts %d open non-mod tickets; this line holds %d of them and leaves out %d%s%s." % (
+        len(block_ids), held, len(block_ids) - held, " (%d of them %s)" % (gone, first_g["label"]) if gone else "",
+        (": " + out) if out else "")
     if lone:
         second += " Also on this line: %d that the graph counts and the block does not." % lone
     return [first, second]

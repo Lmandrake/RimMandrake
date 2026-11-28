@@ -277,6 +277,12 @@ def t_graph_says_what_it_leaves_out_of_the_block():
     lone = [dict(g_, ids=[i for i in g_["ids"] if i != "RIMMANDRAKE_NO_CHECK_YET_ONE"]) for g_ in SPLIT_GROUPS]
     L2 = T.split_lines(dict(d, ready=ready_of(lone)))[1]
     assert "1 that the graph counts and the block does not" in L2 and "that the block counts and the graph" not in L2, L2
+    # a ready ticket that the graph leaves out is named, so the headline's ready count and the split's agree in words
+    rdy = [dict(g_, ids=g_["ids"] + ["RIMMANDRAKE_STALE_ONE_NOBODY_TOUCHED"]) if g_["key"] == "ready" else
+           dict(g_, ids=[i for i in g_["ids"] if i != "RIMMANDRAKE_STALE_ONE_NOBODY_TOUCHED"]) for g_ in SPLIT_GROUPS]
+    L4 = T.split_lines(dict(d, ready=ready_of(rdy, count=2)))[1]
+    assert "leaves out 2 (1 of them ready to start now)" in L4, L4
+    assert "of them ready" not in L, "a sentence names ready tickets that the graph does not leave out: %s" % L
     extra = SPLIT_GROUPS + [{"key": "trouble", "label": "stopped, needs a hand", "ids": ["RIMMANDRAKE_NOT_IN_LEDGER"]}]
     L3 = T.split_lines(dict(d, ready=ready_of(extra)))[1]
     assert "1 that the block counts and the graph does not" in L3 and "counts 7 open" in L3, L3
