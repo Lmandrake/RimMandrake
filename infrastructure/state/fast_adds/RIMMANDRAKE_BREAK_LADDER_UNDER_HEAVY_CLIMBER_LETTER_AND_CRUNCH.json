@@ -1,0 +1,13 @@
+{
+ "adopted": true,
+ "bar": "A ladder breaks under a creature that is too heavy for the ladder, with a crunch and a letter that names the creature.",
+ "id": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH",
+ "idea": "a ladder breaks under a creature that is too heavy for it",
+ "mod": "FlowWorks",
+ "opened_at": "20261128T185646Z",
+ "parts": {},
+ "per_ruling": null,
+ "said": "To help avoid absurdities ladders should have max weight supported. Any creature attempting to use a ladder above this weight destroys the ladder with a letter and a crunching noise. This should include gaunt humanoids in heavy armor and gear as well as your elephant example. It's also hilarious so it's a good add. 'Omg my stupid mercenary tried to use the ladder and broke it!' Or another way for raiders to accidentally strand themselves in a pit. It's all good. Implement that right now. No waiting. Just design that appropriate weight parameter, create a pass fail test for it, and go ahead and file the ticket and work it now by modify game code to achieve this in a detached worker. Then insert it as a current FlowWorks item to be included on the human walk through. Fast add mode.",
+ "test": "offline C# cases red on the present code (at the limit passes, 1 kg over breaks, gear and carried thing count, switch off never breaks); one kind A live scene (ordinary colonist climbs, cataphract colonist and elephant each break a ladder), PASS on the build and FAIL with the switch off",
+ "version": "0.1.0"
+}
