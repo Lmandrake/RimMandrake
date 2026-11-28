@@ -95,6 +95,8 @@ def load_config(mod, path=None, root=REPO):
         raise Stop("config", "%s has no walk_stage.json (%s): write one (its save, rebuild steps and stations)" % (mod, p))
     except (OSError, ValueError) as e:
         raise Stop("config", "%s: %s" % (p, e), EX_BLIND)
+    if not isinstance(c, dict):
+        raise Stop("config", "%s: holds %s, not a JSON object {save, rebuild, stations}" % (p, type(c).__name__))
     bad = []
     if not str(c.get("save") or "").strip():
         bad.append("no `save`")
@@ -118,7 +120,7 @@ def load_config(mod, path=None, root=REPO):
             bad.append("`rebuild` needs steps and save_as")
         else:
             for i, s in enumerate(steps):
-                if not isinstance(s, dict) or not (("run" in s and isinstance(s.get("args", []), list)) or
+                if not isinstance(s, dict) or not ((isinstance(s.get("run"), str) and isinstance(s.get("args", []), list)) or
                                                    isinstance(s.get("ticks"), int)):
                     bad.append("rebuild step %d is neither {run, args} nor {ticks}" % i)
     if bad:
@@ -134,7 +136,8 @@ def list_verdict(spec, ordered, missing, refusals):
     have = [norm(x) for x in ordered or []]
     named = list(spec.get("requires") or []) + list((spec.get("also") or {}).keys())
     for pid in named:
-        if norm(pid) not in have and not any(norm(pid) in f for f in faults):
+        word = re.compile(r"(?<![\w.])%s(?![\w.])" % re.escape(norm(pid)))     # x.a is not named by a fault on x.abc
+        if norm(pid) not in have and not any(word.search(f) for f in faults):
             faults.append("%s is named by small_list.json but is not on the resolved list (not installed, or not in "
                           "tier %s)" % (norm(pid), spec.get("tier")))
     return ([], faults) if faults else (have, [])

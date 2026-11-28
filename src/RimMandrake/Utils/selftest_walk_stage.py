@@ -48,6 +48,8 @@ def t_a_missing_mod_is_named():
     want, bad = W.list_verdict(spec, LIST, [], [])
     check("named_mod_off_the_list_is_named", not want and any("mandrake.rm.planted" in b for b in bad)
           and any("some.other" in b for b in bad), str(bad))
+    want, bad = W.list_verdict({"tier": "t", "requires": ["x.a"]}, LIST, ["x.abc"], [])
+    check("a_named_mod_is_not_hidden_by_a_longer_id", any(b.startswith("x.a is named") for b in bad), str(bad))
     want, bad = W.list_verdict({"tier": "t", "requires": ["Ludeon.RimWorld"]}, LIST, [], [])
     check("clean_list_passes", want == LIST and not bad, str(bad))
     want, bad = W.list_verdict({"tier": "t"}, LIST, [], ["tier t is refused: x"])
@@ -111,7 +113,9 @@ def t_a_bad_config_is_refused_by_name():
         for name, bad in (("no_save", dict(good, save="")),
                           ("bad_rect", dict(good, stations=[{"name": "a", "rect": [1, 2, 0, 4]}])),
                           ("dup_station", dict(good, stations=[{"name": "a", "rect": [1, 2, 3, 4]}] * 2)),
-                          ("bad_step", dict(good, rebuild={"steps": [{"go": 1}], "save_as": "R"}))):
+                          ("bad_step", dict(good, rebuild={"steps": [{"go": 1}], "save_as": "R"})),
+                          ("run_not_a_string", dict(good, rebuild={"steps": [{"run": 7}], "save_as": "R"})),
+                          ("not_an_object", [good])):
             json.dump(bad, open(p, "w"))
             e = raises_stop(W.load_config, "M", p)
             check("config_refuses_" + name, e is not None and e.code == W.EX_FAULT, str(e))
