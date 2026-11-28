@@ -458,6 +458,7 @@
     {"test": "src/RimMandrake/rimflow/selftest_mod_next.py", "inputs": ["design/specs/2026-11-22-mod-next/boundary.md"], "seconds": 3.0},
     {"test": "src/RimMandrake/rimflow/selftest_mod_next_equivalence.py", "inputs": ["design/specs/2026-11-22-mod-next/recorded_inputs.json", "infrastructure/state/control/acts.jsonl"], "seconds": 30},
     {"test": "src/RimMandrake/rimflow/selftest_red_dispatch.py", "seconds": 0.3},
+    {"test": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py", "inputs": ["design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md", "src/RimMandrake/rimflow/red_dispatch.py"], "seconds": 1},
     {"test": "src/RimMandrake/rimflow/selftest_list_effect.py", "seconds": 4},
     {"test": "src/RimMandrake/rimflow/selftest_check_once.py", "inputs": ["design/specs/2026-11-27-check-once/boundary.md", "src/RimMandrake/rimflow/check_reads_hook/sitecustomize.py", "src/RimMandrake/rimflow/list_effect.py", "src/RimMandrake/rimflow/list_dispatch.py", "src/RimMandrake/rimflow/list_shape.py"], "seconds": 12},
     {"test": "src/RimMandrake/rimflow/selftest_close_remainder.py", "inputs": ["design/specs/2026-11-24-close-files-its-remainder/boundary.md", "src/RimMandrake/rimflow/cli.py", "src/RimMandrake/rimflow/detached_helper.py"], "seconds": 12},

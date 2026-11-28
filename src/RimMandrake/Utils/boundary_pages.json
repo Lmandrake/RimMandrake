@@ -271,5 +271,6 @@
   "design/specs/2026-11-26-look-notes-moved-pins/boundary.md": "src/RimMandrake/Utils/selftest_look_notes.py",
   "design/specs/2026-11-26-tick-clone-sync/boundary.md": "src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py",
   "design/specs/2026-11-27-maturation-convergence-asks/boundary.md": "src/RimMandrake/Utils/selftest_maturation_convergence_asks.py",
-  "design/specs/2026-11-28-seal-steward-section/boundary.md": "src/RimMandrake/rimflow/selftest_seal_steward_section.py"
+  "design/specs/2026-11-28-seal-steward-section/boundary.md": "src/RimMandrake/rimflow/selftest_seal_steward_section.py",
+  "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py"
 }

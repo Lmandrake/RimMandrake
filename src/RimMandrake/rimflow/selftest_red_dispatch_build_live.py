@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""selftest_red_dispatch_build_live.py: red_dispatch's rerun before a fixer and its deference to a live mod run, over fake
+facts in a temp state dir. Fake rerun, close, note and launch: nothing is spawned, published or written outside the
+temp tree. Offline, no model.
+
+Item RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING. Page: design/specs/2026-11-28-red-dispatch-rerun-and-
+live-build/boundary.md (each promise has a t_<name> below). The instance, 2026-11-27 3:29 to 3:59 AM PST: the nightly
+ran Pyrelands' tests while its 0.2.0 build run was live; three fixers started, two found their red already fixed by
+the build's commit, and the third wrote in the mod while the build held ArchBig."""
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TMP = tempfile.mkdtemp(prefix="selftest_red_dispatch_build_live_")
+os.environ["RM_RED_DISPATCH_DIR"] = TMP
+sys.path.insert(0, HERE)
+import red_dispatch as RD  # noqa: E402
+
+FAILS = []
+NOW = 1795780000.0      # 2026-11-27 ~03:46 PST: night 2026-11-27
+MODS = ["FlowWorks", "Pyrelands"]
+PYR = "src/RimMandrake/Pyrelands/selftest_pyrelands_wind_burn_rows.py"
+PIPE = "src/RimMandrake/rimflow/selftest_alpha.py"
+BUILD = {"unit": "rm-detached-bench-rimmandrake-autobuild-pyrelands-seven-ba-1795745935",
+         "item": "RIMMANDRAKE_AUTOBUILD_PYRELANDS_SEVEN_BARS_LEFT"}
+CFG = dict(RD.load_cfg(), enabled=True, max_live=9, max_launches_per_night=9, sonnet_cap_usd=5, opus_cap_usd=12)
+
+
+def check(name, ok, got=None):
+    print("%s %s" % ("PASS" if ok else "FAIL", name))
+    if not ok:
+        FAILS.append(name)
+        if got is not None:
+            print("    got: %r" % (got,))
+
+
+def reset():
+    for p in ("state.json", "reading.json", "ticks.jsonl"):
+        if os.path.exists(os.path.join(TMP, p)):
+            os.remove(os.path.join(TMP, p))
+
+
+def alarm(item, tests):
+    return {"state": "OPEN", "item": item, "name": item, "title": "Ops alarm NIGHTLY_RED: 1 red: FAIL x",
+            "filed": "2026-11-27T11:22:58Z", "noted": ["%s (due 2026-11-30T11:00:00Z)" % t for t in tests]}
+
+
+def world(reds, mod_runs=None, rerun=None):
+    """-> (fx, calls) for one tick over these red groups ({item: [tests]})."""
+    calls = {"launch": [], "close": [], "note": [], "rerun": [], "need": []}
+    rd = RD.red_alarms({"NIGHTLY_RED:testing.red_%06d" % k: alarm(i, t) for k, (i, t) in enumerate(sorted(reds.items()))})
+    facts = {"reds": rd, "items": {i: {"state": "proposed", "blocked": False, "owner": "RUNNER"} for i in reds},
+             "runs": {}, "night": {}, "mods": MODS, "mod_runs": {} if mod_runs is None else mod_runs}
+
+    def f_rerun(tests):
+        calls["rerun"].append(list(tests))
+        return rerun(tests) if rerun else ("red", "abc123", "RESULT: RED")
+
+    fx = {"facts": lambda: facts, "account": lambda: (True, "ok"), "held": lambda: False, "rerun": f_rerun,
+          "launch": lambda item, model, cap, brief, seat: (calls["launch"].append(item) or
+                                                           (0, "DETACHED u-%s" % item, "u-%s" % item)),
+          "close": lambda item, text: (calls["close"].append((item, text)) or (0, "closed")),
+          "note": lambda item, text: (calls["note"].append((item, text)) or (0, "noted")),
+          "need": lambda text, now: calls["need"].append(text)}
+    return fx, calls, facts
+
+
+def t_a_red_green_on_rerun_starts_no_fixer_and_closes_its_item():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_PYRELANDS_ROUND6_GAPS_YLCL": [PYR]},
+                         rerun=lambda t: ("green", "1c58ae0e15aa", "PASS 1/1; RESULT: GREEN"))
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"]["SELFTEST_FIX_PYRELANDS_ROUND6_GAPS_YLCL"]
+    check("a-red-green-on-rerun-starts-no-fixer-and-closes-its-item",
+          not calls["launch"] and len(calls["close"]) == 1 and calls["rerun"] == [[PYR]]
+          and r["decision"] == "closed_by_rerun" and "1c58ae0e15aa" in calls["close"][0][1], (r, calls))
+
+
+def t_a_red_in_a_mod_with_a_live_build_run_starts_no_fixer_and_notes_the_run():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH": [PYR]}, mod_runs={"Pyrelands": [BUILD]})
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"]["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"]
+    check("a-red-in-a-mod-with-a-live-build-run-starts-no-fixer-and-notes-the-run",
+          not calls["launch"] and not calls["rerun"] and r["decision"] == "in_build"
+          and len(calls["note"]) == 1 and calls["note"][0][0] == BUILD["item"]
+          and "SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH" in calls["note"][0][1] and PYR in calls["note"][0][1],
+          (r, calls))
+
+
+def t_the_run_is_noted_once_not_once_per_tick():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH": [PYR]}, mod_runs={"Pyrelands": [BUILD]})
+    for k in range(3):
+        RD.tick(CFG, apply=True, fx=fx, now=NOW + 600 * k)
+    check("the-run-is-noted-once-not-once-per-tick", len(calls["note"]) == 1 and not calls["launch"], calls["note"])
+
+
+def t_a_red_in_a_finished_mod_with_no_live_run_still_starts_its_fixer():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH": [PYR]},
+                         mod_runs={"FlowWorks": [{"unit": "u-fw", "item": "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_TWO_BARS_LEFT"}]})
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"]["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"]
+    check("a-red-in-a-finished-mod-with-no-live-run-still-starts-its-fixer",
+          calls["launch"] == ["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"] and r["decision"] == "launched"
+          and not calls["note"] and calls["rerun"] == [[PYR]], (r, calls))
+
+
+def t_the_run_ended_the_fixer_starts():
+    reset()
+    fx, calls, facts = world({"SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH": [PYR]}, mod_runs={"Pyrelands": [BUILD]})
+    RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    facts["mod_runs"] = {}
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW + 600)
+    check("the-run-ended-the-fixer-starts",
+          calls["launch"] == ["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"]
+          and rd["items"]["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"]["decision"] == "launched", calls)
+
+
+def t_a_red_or_unmeasured_rerun_still_launches():
+    out = []
+    for v in ("red", "unmeasured"):
+        reset()
+        fx, calls, _ = world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE]}, rerun=lambda t, v=v: (v, "abc", "said %s" % v))
+        rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+        r = rd["items"]["SELFTEST_FIX_ALPHA_AAAA"]
+        out.append(calls["launch"] == ["SELFTEST_FIX_ALPHA_AAAA"] and not calls["close"]
+                   and r["rerun"]["verdict"] == v)
+    check("a-red-or-unmeasured-rerun-still-launches", all(out), out)
+
+
+def t_unreadable_run_records_launch_nothing():
+    reset()
+    fx, calls, facts = world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE]})
+    facts.update(mods=None, mod_runs=None, mod_runs_why="OSError: no folder")
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"]["SELFTEST_FIX_ALPHA_AAAA"]
+    check("unreadable-run-records-launch-nothing", not calls["launch"] and r["decision"] == "blind"
+          and "OSError" in r["why"], r)
+
+
+def t_one_rerun_a_tick():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE], "SELFTEST_FIX_BETA_BBBB": [PIPE.replace("alpha", "beta")]})
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    dec = sorted(v["decision"] for v in rd["items"].values())
+    rd2 = RD.tick(CFG, apply=True, fx=fx, now=NOW + 600)
+    check("one-rerun-a-tick", len(calls["rerun"]) == 2 and dec == ["launched", "rerun_next"]
+          and calls["launch"] == ["SELFTEST_FIX_ALPHA_AAAA", "SELFTEST_FIX_BETA_BBBB"]
+          and rd2["items"]["SELFTEST_FIX_BETA_BBBB"]["decision"] == "launched", (dec, calls))
+
+
+def t_a_refused_close_is_not_sent_again():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE]}, rerun=lambda t: ("green", "abc", "PASS 1/1"))
+    fx["close"] = lambda item, text: (calls["close"].append(item) or (2, "close refused (a guard): x"))
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    first = rd["items"]["SELFTEST_FIX_ALPHA_AAAA"]["decision"]
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW + 600)
+    check("a-refused-close-is-not-sent-again", first == "close_refused" and len(calls["close"]) == 1
+          and len(calls["rerun"]) == 1 and calls["launch"] == ["SELFTEST_FIX_ALPHA_AAAA"], (first, calls))
+
+
+def t_a_dry_or_held_pass_reruns_nothing():
+    reset()
+    fx, calls, _ = world({"SELFTEST_FIX_ALPHA_AAAA": [PIPE]}, rerun=lambda t: ("green", "abc", "PASS 1/1"))
+    RD.tick(CFG, apply=False, fx=fx, now=NOW)
+    fx["held"] = lambda: True
+    RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    check("a-dry-or-held-pass-reruns-nothing", not calls["rerun"] and not calls["close"] and not calls["launch"], calls)
+
+
+def t_a_red_fix_run_is_no_mods_run():
+    recs = [dict(BUILD, env={"RM_CONTROL_MOD": "Pyrelands", "RM_CONTROL_STAGE": "build"}),
+            {"unit": "u-fix", "item": "SELFTEST_FIX_PYRELANDS_FIREFOAM_SCENE_CTWJ"},
+            {"unit": "u-lane", "item": "RIMMANDRAKE_FIX_PYRELANDS_PAGE_TYPO", "next_act_owner": "list_dispatch"},
+            {"unit": "u-said", "item": "RIMMANDRAKE_ODD_NAME", "env": {"RM_CONTROL_MOD": "FlowWorks",
+                                                                      "RM_CONTROL_STAGE": "blind"}},
+            {"unit": "u-ended", "item": "RIMMANDRAKE_AUTOBUILD_FLOWWORKS_ONE_BAR_LEFT"}]
+    got = RD.mod_runs(MODS, records=recs, status=lambda r: "finished" if r["unit"] == "u-ended" else "running")
+    check("a-red-fix-run-is-no-mods-run",
+          got == {"Pyrelands": [BUILD], "FlowWorks": [{"unit": "u-said", "item": "RIMMANDRAKE_ODD_NAME"}]}, got)
+
+
+def t_a_test_belongs_to_the_mod_nightly_scope_names():
+    got = [RD.test_mod(t, MODS) for t in (PYR, "src/RimMandrake/Pyrelands/deep/selftest_x.py", PIPE,
+                                          "src/RimMandrake/Utils/selftest_flowworks_lint.py",
+                                          "src/RimMandrake/Utils/selftest_flowworks.py",
+                                          "src/RimMandrake/Utils/selftest_flowworksx.py",
+                                          "src/RimMandrake/Utils/selftest_run_selftests.py")]
+    check("a-test-belongs-to-the-mod-nightly-scope-names",
+          got == ["Pyrelands", "Pyrelands", None, "FlowWorks", "FlowWorks", None, None], got)
+
+
+class _R:
+    def __init__(self, rc, out):
+        self.returncode, self.stdout, self.stderr = rc, out, ""
+
+
+def fake_runner(head, main, rc, out):
+    def run(argv, **kw):
+        if argv[0] == "git":
+            return _R(0, (head if argv[-1] == "HEAD" else main) + "\n")
+        return _R(rc, out)
+    return run
+
+
+def t_a_rerun_green_needs_every_test_pass_on_origin_main():
+    two = ["a.py", "b.py"]
+    cases = [
+        (fake_runner("s1", "s1", 0, "PASS 2/2  FAIL 0/2  (wall 3s)\nRESULT: GREEN (green = FAIL 0 and CRASH 0)"), "green"),
+        (fake_runner("s1", "s1", 0, "PASS 1/2  FAIL 0/2  UNMEASURED 1/2\nRESULT: GREEN (green = FAIL 0 and CRASH 0)"),
+         "unmeasured"),
+        (fake_runner("s0", "s1", 0, "PASS 2/2\nRESULT: GREEN (green = FAIL 0 and CRASH 0)"), "unmeasured"),
+        (fake_runner("s1", "s1", 1, "PASS 1/2  FAIL 1/2\nRESULT: RED (green = FAIL 0 and CRASH 0)"), "red"),
+        (fake_runner("s1", "s1", 2, "usage"), "unmeasured"),
+    ]
+    got = [RD.rerun(two, root="/nowhere", runner=r)[0] for r, _ in cases]
+
+    def hang(argv, **kw):
+        if argv[0] == "git":
+            return _R(0, "s1\n")
+        raise subprocess.TimeoutExpired(argv, kw.get("timeout"))
+    got.append(RD.rerun(two, root="/nowhere", runner=hang)[0])
+    check("a-rerun-green-needs-every-test-pass-on-origin-main",
+          got == [w for _, w in cases] + ["unmeasured"], got)
+
+
+def t_the_older_decisions_hold():
+    # budget: danger=a hung selftest_red_dispatch.py holds this test with no end; longest=0.3s (pipeline_tests.json)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_red_dispatch.py")], capture_output=True, text=True,
+                       timeout=600, stdin=subprocess.DEVNULL)
+    check("the-older-decisions-hold", r.returncode == 0, (r.stdout or "")[-400:])
+
+
+
+
+def main():
+    tests = (t_a_red_green_on_rerun_starts_no_fixer_and_closes_its_item,
+             t_a_red_in_a_mod_with_a_live_build_run_starts_no_fixer_and_notes_the_run,
+             t_the_run_is_noted_once_not_once_per_tick,
+             t_a_red_in_a_finished_mod_with_no_live_run_still_starts_its_fixer,
+             t_the_run_ended_the_fixer_starts,
+             t_a_red_or_unmeasured_rerun_still_launches,
+             t_unreadable_run_records_launch_nothing,
+             t_one_rerun_a_tick,
+             t_a_refused_close_is_not_sent_again,
+             t_a_dry_or_held_pass_reruns_nothing,
+             t_a_red_fix_run_is_no_mods_run,
+             t_a_test_belongs_to_the_mod_nightly_scope_names,
+             t_a_rerun_green_needs_every_test_pass_on_origin_main,
+             t_the_older_decisions_hold)
+    for t in tests:
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001  a test that raises is a FAIL, named
+            check(t.__name__[2:].replace("_", "-"), False, "%s: %s" % (type(e).__name__, e))
+    print("RESULT: %s (%d fail)" % ("GREEN" if not FAILS else "RED", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

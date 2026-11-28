@@ -24,7 +24,14 @@ Per red item, in due order, one decision:
   stopped       an attempt since the item's last close ended on its own merits and the item is still open: nothing, ever, until `clear`; one Needs Conductor line in
                 the Conductor log, once. There is no automatic reject-and-retry loop (the owner's condition, 2026-11-14).
   held          no mod has a passed Design Version yet (nightly_scope.py; owner by card 2026-11-15): no fixer at all
+  in_build      a test of the group is in a mod whose own run (a build, a blind cycle, a visit; never a red fix) is live:
+                the red is that run's work in progress. No fixer while it lives; one note on the run's item, once a run
+                (item RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING). Unreadable run records: blind.
   night_cap | slots_full | account_hold | disabled   caps: max_launches_per_night, max_live, the Dispatcher's account pick
+  rerun_green   before a launch, the tests run again (run_selftests.py --only) at this clone's HEAD, which must be
+                origin/main; every test PASS closes the item with no model (`rimflow close --no-code`, seat BENCH,
+                role_unit rm-red-dispatch.service). A red or unmeasured rerun goes on to launch. One rerun a tick
+                (rerun_next); a refused close is not sent again: the next tick launches the fixer.
   launch        write the brief, detached_helper.py launch it (sonnet when the red selftest proves the fix, opus when an
                 opus_if rule matches; that model's cap). The fixer's first step is `rimflow start <item> --seat BENCH`
                 (RUNNER, this step's filing seat, may not `start`: model.RUNNER_VERBS).
@@ -178,13 +185,106 @@ def night_details():
         return None
 
 
+def concept_mods(root=REPO):
+    """-> the mod names: the folders of design/concepts (a `_` folder is no mod)."""
+    croot = os.path.join(root, "design", "concepts")
+    return sorted(f for f in os.listdir(croot) if not f.startswith("_") and os.path.isdir(os.path.join(croot, f)))
+
+
+def test_mod(test, mods):
+    """-> the mod a selftest belongs to, by nightly_scope.mod_tests' rule (src/<tier>/<Mod>/..., or
+    src/RimMandrake/Utils/selftest_<mod>.py and selftest_<mod>_*.py), else None (pipeline machinery is no mod's)."""
+    t = str(test or "").replace("\\", "/")
+    m = re.match(r"src/[^/]+/([^/]+)/", t)
+    if m and m.group(1) in mods:
+        return m.group(1)
+    if t.startswith("src/RimMandrake/Utils/"):
+        base = os.path.basename(t)
+        for mod in mods:
+            low = mod.lower()
+            if base == "selftest_%s.py" % low or base.startswith("selftest_%s_" % low):
+                return mod
+    return None
+
+
+def mod_runs(mods, records=None, status=None):
+    """-> {mod: [{"unit", "item"}]}: the live runs of each mod's own work (a build, a blind cycle, a visit), placed as
+    maturation_now places a run (its launch's RM_CONTROL_MOD, else the mod its item id names; a ticket-lane run is on
+    no mod). A red-fix run is never a mod's run: it is this step's own. An OSError when the records cannot be read."""
+    import detached_helper as DH
+    import maturation_nonmod as MNM
+    from item_identity import item_mod
+    records = DH.all_records() if records is None else records
+    status = status or DH.live_status
+    out = {}
+    for rec in records:
+        item = str(rec.get("item") or "")
+        if item.startswith(PREFIXES) or MNM.lane_launched(rec):
+            continue
+        said = (rec.get("env") or {}).get("RM_CONTROL_MOD")
+        mod = (said if said in mods else None) if said else item_mod(item, mods)
+        if not mod or status(rec) not in ("launching", "running"):
+            continue
+        out.setdefault(mod, []).append({"unit": rec.get("unit"), "item": item})
+    return out
+
+
 def gather():
     import ops_watch as OW
     alarms = _read(os.path.join(str(OW.ops_dir()), "alarms.json"), None)
     reds = red_alarms(alarms) if isinstance(alarms, dict) else None
     ids = [r["item"] for r in reds or []]
-    return {"reds": reds, "items": ledger_items(ids) if ids else {}, "runs": detached_runs(set(ids)) if ids else {},
-            "night": night_details()}
+    facts = {"reds": reds, "items": ledger_items(ids) if ids else {}, "runs": detached_runs(set(ids)) if ids else {},
+             "night": night_details()}
+    if ids:
+        try:
+            mods = concept_mods()
+            facts["mods"] = mods
+            facts["mod_runs"] = mod_runs(mods)
+        except Exception as e:  # noqa: BLE001  could not look: no fixer launches on a mod's red (decide: blind)
+            facts["mods"], facts["mod_runs"] = None, None
+            facts["mod_runs_why"] = "%s: %s" % (type(e).__name__, e)
+    return facts
+
+
+# The rerun: before a fixer starts, its red tests run again at the dispatch clone's HEAD, which must be origin/main.
+# budget: danger=a hung run_selftests holds the tick until systemd kills it (TimeoutStartSec 1920 s) and a killed tick
+# budget: writes no state; longest=47.3s (three Pyrelands red tests rerun, SteveDesktop, 2026-11-28)
+RERUN_S = 1500
+# One rerun a tick: two reruns of tests that carry a 900 s timeout tag would pass the service's 1920 s (the danger above).
+RERUNS_PER_TICK = 1
+
+
+def _git_head(root, ref, runner=subprocess.run):
+    r = runner(["git", "-C", root, "rev-parse", ref], capture_output=True, text=True, timeout=1800,  # budget: class=call
+                       stdin=subprocess.DEVNULL)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def rerun(tests, root=REPO, runner=subprocess.run):
+    """-> (verdict, sha, text): verdict green | red | unmeasured. Runs `run_selftests.py --only` on the red tests here.
+    Green only when the run's RESULT line reads GREEN, it exits 0, and HEAD is origin/main (a clone that lags could have
+    a green the main line lacks); anything else that is not a RESULT: RED line with exit 1 is unmeasured."""
+    head, main = _git_head(root, "HEAD", runner), _git_head(root, "origin/main", runner)
+    if not head or head != main:
+        return "unmeasured", head, "this clone's HEAD %s is not origin/main %s" % (head, main)
+    argv = [sys.executable, os.path.join(root, "src", "RimMandrake", "Utils", "run_selftests.py"), "--only"] + list(tests)
+    try:
+        r = runner(argv, cwd=root, capture_output=True, text=True, errors="replace", timeout=RERUN_S,
+                   stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return "unmeasured", head, "the rerun ran past its %d s hang guard" % RERUN_S
+    except OSError as e:
+        return "unmeasured", head, "the rerun could not start: %s" % e
+    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    res = next((ln for ln in reversed(out.splitlines()) if ln.startswith("RESULT:")), "")
+    tally = next((m for m in (re.match(r"PASS (\d+)/(\d+)\s", ln) for ln in reversed(out.splitlines())) if m), None)
+    passed = tally is not None and int(tally.group(1)) == int(tally.group(2)) == len(tests)
+    if r.returncode == 0 and res.startswith("RESULT: GREEN") and passed:   # GREEN alone lets an UNMEASURED test through
+        return "green", head, "%s; %s" % (tally.group(0).strip(), res)
+    if r.returncode == 1 and res.startswith("RESULT: RED"):
+        return "red", head, res
+    return "unmeasured", head, "exit %s, %s" % (r.returncode, res or "no RESULT line")
 
 
 def account_gate():
@@ -194,9 +294,12 @@ def account_gate():
 
 # ---- the decision ---------------------------------------------------------------------------------------------------
 
-def decide(cfg, st, facts, now, account=(True, "")):
-    """-> (rows, launches). Pure over (cfg, st, facts); mutates st. One row per OPEN red item."""
+def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
+    """-> (rows, launches). Pure over (cfg, st, facts) and rerun_fn (the rerun, or None: none runs); mutates st. One row
+    per OPEN red item."""
     rows, launches = [], []
+    reruns = 0
+    mods, mruns = facts.get("mods"), facts.get("mod_runs")
     night = night_of(now)
     items = st.setdefault("items", {})
     reds = facts.get("reds")
@@ -275,6 +378,22 @@ def decide(cfg, st, facts, now, account=(True, "")):
         if paused:      # the pipeline's pause (pipeline_pause.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED)
             put("pipeline_paused", paused)
             continue
+        # a red in a mod whose own run is live is that run's work in progress: no second writer in the mod, one note on
+        # the run's item (RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING: 3 fixers on Pyrelands 2026-11-27)
+        if "mod_runs" in facts:
+            if mods is None or mruns is None:
+                put("blind", "the run records cannot be read (%s), so a red in a mod could be a live run's own work"
+                    % (facts.get("mod_runs_why") or "unreadable"))
+                continue
+            in_mods = sorted({m for m in (test_mod(t, mods) for t in red["tests"]) if m})
+            live = [r for m in in_mods for r in mruns.get(m) or []]
+            if live:
+                told = s.setdefault("told_runs", [])
+                row["notes"] = [(r["item"], r["unit"], note_text(red, iid, r)) for r in live
+                                if r.get("unit") not in told and r.get("item")]
+                put("in_build", "%s is live in %s: the red is its work in progress; no fixer while it lives" % (
+                    ", ".join(r["unit"] for r in live), ", ".join(in_mods)))
+                continue
         if tonight >= int(cfg.get("max_launches_per_night", 6)):
             put("night_cap", "%d launches tonight, the most is %s" % (tonight, cfg.get("max_launches_per_night")))
             continue
@@ -289,10 +408,26 @@ def decide(cfg, st, facts, now, account=(True, "")):
         if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
             put("no_cap", "red_dispatch.json has no positive %s_cap_usd; nothing launches without a cap" % model)
             continue
+        # the red runs again on origin/main first: a green closes the item with no model (two of 2026-11-27's three
+        # fixers found their red already fixed). A close refused once is not sent again: the fixer takes the item.
+        refused = s.get("close_refused") or {}
+        if rerun_fn is not None and red["tests"] and not (refused and (since_close is None
+                                                                       or (refused.get("at") or 0) > since_close)):
+            if reruns >= RERUNS_PER_TICK:
+                put("rerun_next", "this tick's one rerun is spent (RERUNS_PER_TICK); it reruns on the next tick")
+                continue
+            reruns += 1
+            verdict, sha, said = rerun_fn(red["tests"])
+            row["rerun"] = {"verdict": verdict, "sha": sha, "said": said}
+            if verdict == "green":
+                put("rerun_green", "its tests rerun GREEN at %s (%s): the item closes, no fixer" % (
+                    (sha or "?")[:12], said))
+                continue
         live_total += 1
         tonight += 1
         row.update(model=model, cap=cap, model_why=mwhy, said=red["said"])
-        put("launch", "%s at USD %g: %s" % (model, cap, mwhy))
+        put("launch", "%s at USD %g: %s%s" % (model, cap, mwhy, "; its rerun read %s (%s)" % (
+            row["rerun"]["verdict"], row["rerun"]["said"]) if row.get("rerun") else ""))
         launches.append(iid)
     return rows, launches
 
@@ -330,6 +465,48 @@ Steps:
            only=" ".join(os.path.basename(t) for t in tests))
 
 
+def note_text(red, iid, run):
+    """The one note on a live mod run's item about a red in its mod."""
+    return ("red_dispatch: the nightly red %s (tests: %s; alarm: %s) is in this run's mod, where %s is live. No separate "
+            "fixer starts while this run lives: when the red is this run's work in progress, make the tests green before "
+            "the run lands. When the run ends and the red stays, red_dispatch reruns the tests and then starts a fixer."
+            % (iid, ", ".join(red["tests"][:5]), red.get("said") or "-", run.get("unit")))
+
+
+ROLE_UNIT = "rm-red-dispatch.service"
+
+
+def _rimflow(argv):
+    """One rimflow write as this step's act: seat BENCH, role_unit rm-red-dispatch.service, never a window's session.
+    -> (rc, output)."""
+    env = dict(os.environ)
+    env["RM_ROLE_UNIT"] = os.environ.get("RM_ROLE_UNIT") or ROLE_UNIT
+    env["RIMFLOW_SEAT"] = "BENCH"
+    for k in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):
+        env.pop(k, None)
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "cli.py")] + argv, cwd=REPO, env=env, capture_output=True,
+                           text=True, errors="replace", timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return 99, "%s: %s" % (type(e).__name__, e)
+    return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
+
+
+def close_item(item, text):
+    """`rimflow close ITEM --no-code TEXT` on a rerun's green. An item already done reads closed (rc 0)."""
+    rc, said = _rimflow(["close", item, "--no-code", text, "--seat", "BENCH", "--reason", text,
+                         "--why", "red_dispatch: the red tests rerun GREEN on origin/main; no fixer", "--publish"])
+    if rc and ("%s is already `done`" % item) in said:
+        return 0, said
+    return rc, said
+
+
+def note_item(item, text):
+    """`rimflow note ITEM --text TEXT`. -> (rc, output)."""
+    return _rimflow(["note", item, "--text", text, "--seat", "BENCH", "--why", "red_dispatch: a red in a live run's mod",
+                     "--publish"])
+
+
 def launch(item, model, cap, brief, seat):
     d = os.path.join(sdir(), "briefs")
     os.makedirs(d, exist_ok=True)
@@ -363,9 +540,27 @@ def execute(cfg, st, rows, launches, now, details, fx=None):
     fx = fx or {}
     do_launch = fx.get("launch", launch)
     do_need = fx.get("need", conductor_need)
+    do_close = fx.get("close", close_item)
+    do_note = fx.get("note", note_item)
     night = night_of(now)
     for row in rows:
         s = (st.get("items") or {}).get(row["item"])
+        for run_item, unit, text in row.get("notes") or []:
+            rc, said = do_note(run_item, text)
+            if rc in (0, 4):        # 4: written, its landing failed; the note stands (ledger_landing.py)
+                s.setdefault("told_runs", []).append(unit)
+            else:
+                row.setdefault("note_failed", []).append("%s: rc %s: %s" % (run_item, rc, said))
+        if row.get("decision") == "rerun_green" and s is not None:
+            r = row["rerun"]
+            rc, said = do_close(row["item"], "red_dispatch rerun: %s GREEN at %s (%s)" % (
+                ", ".join(row["tests"]), r.get("sha"), r.get("said")))
+            if rc in (0, 4):
+                row.update(decision="closed_by_rerun")
+            else:
+                s["close_refused"] = {"at": now, "sha": r.get("sha"), "said": said}
+                row.update(decision="close_refused", why="rimflow close refused (rc %s): %s; the next tick starts "
+                                                         "the fixer" % (rc, said))
         if row.get("need") and s is not None:
             try:
                 do_need(row["need"], now)
@@ -417,7 +612,9 @@ def tick(cfg, apply, fx=None, now=None):
     st = _read(os.path.join(d, "state.json"), {})
     facts = fx["facts"]() if "facts" in fx else gather()
     account = fx["account"]() if "account" in fx else account_gate()
-    rows, launches = decide(cfg, st, facts, now, account)
+    # the rerun runs only on a pass that may act (--apply, not held); injected facts with no rerun run none
+    rerun_fn = (fx["rerun"] if "rerun" in fx else (None if fx else rerun)) if apply and not held else None
+    rows, launches = decide(cfg, st, facts, now, account, rerun_fn)
     if held:
         for r in rows:
             if r["item"] in launches:
@@ -432,6 +629,10 @@ def tick(cfg, apply, fx=None, now=None):
     else:
         execute(cfg, st, rows, launches, now, facts.get("night"), fx)
     rd = reading(rows, now, night_of(now))
+    for r in rows:      # what the rerun and the notes did, on the reading
+        for k in ("rerun", "note_failed"):
+            if r.get(k):
+                rd["items"][r["item"]][k] = r[k]
     if apply:
         st.setdefault("live_since", now)     # acceptance B counts only items filed after this step went live
         _write(os.path.join(d, "state.json"), st)
