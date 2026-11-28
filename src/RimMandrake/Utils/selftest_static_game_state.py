@@ -280,7 +280,7 @@ def scan():
 def main() -> int:
     fails = []
     found = scan()
-    if len(found) < 20:   # the instrument must be able to see: today's census is 44 rows
+    if len(found) < 20:   # the instrument must be able to see: the census (REVIEWED) is far above 20 rows
         fails.append("scan found only %d per-game statics; the regex has gone blind" % len(found))
     for key, (ln, ftype) in sorted(found.items()):
         if key not in REVIEWED:
