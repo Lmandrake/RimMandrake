@@ -1060,6 +1060,21 @@ def run_checks():
         check("build_card: source shas cover wall and living pictures",
               {"wall_context", "living_reference_south", "south"} <= set(card["source_sha256"]), card["source_sha256"])
         check("card_sha stable for the same inputs", CD.build_card(spec, td / "card")["card_sha"] == card["card_sha"])
+        # canon stands beside every creature picture he judges (owner, 2026-11-28): the judge sees the canon pictures
+        canon_pic = spr("canon_1.png", 110)
+        cspec = dict(spec, images=dict(spec["images"], canon_pictures=[canon_pic]))
+        check("source_files names the canon pictures", CD.source_files(cspec).get("canon_pictures_canon_1") == canon_pic,
+              CD.source_files(cspec))
+        ccard = CD.build_card(cspec, td / "card_canon")
+        check("build_card writes panel canon_pictures", "canon_pictures" in ccard["panels"]
+              and (td / "card_canon" / "canon_pictures.png").is_file(), ccard["panels"])
+        cmd = (td / "card_canon/card.md").read_text()
+        check("build_card: card.md tells the judge that canon_pictures.png is the design target",
+              "canon_pictures.png" in cmd and "design target" in cmd, cmd[-600:])
+        import runner as RN0
+        check("runner sends the canon pictures to the judge", "canon_pictures.png" in RN0.image_list(ccard),
+              RN0.image_list(ccard))
+        check("a canon picture is a reference panel, never a candidate", not RN0._candidate_panel("canon_pictures_canon_1"))
         try:
             CD.build_card(dict(spec, subject="RM_X", images={"south": s_}), td / "card2")
         except Exception as ex:   # a one-facing creature card must still build (gates skip the spread)

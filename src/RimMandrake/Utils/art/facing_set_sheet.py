@@ -128,10 +128,11 @@ def text_band(title, lines, colour="red"):
     return b.crop((0, 0, W, y + 10))
 
 
-def true_scale_row(items, ds, title):
-    """human | each picture, at one ppc, the full canvas mapped onto the drawSize quad (as the engine draws it)."""
+def true_scale_row(items, ds, title, n_slots=None):
+    """human | each picture, at one ppc, the full canvas mapped onto the drawSize quad (as the engine draws it).
+    n_slots: the widest row of the sheet, so every true-size row of one sheet has the same px per cell."""
     dx, dy = ds
-    n = len(items)
+    n = max(len(items), n_slots or 0)
     cells_w = 1.0 + n * max(dx, 1.0) + 0.25 * n
     ppc = max(int(min(128, (W - 40) / cells_w)), 8)
     hum, hm, hoff = SP.human_sprite(ppc)
@@ -307,6 +308,7 @@ def build(spec, canon_root=None):
     facts["bands"].append(cfacts)
 
     side = 373
+    n_slots = max([len(r.get("tiles") or []) for r in spec.get("rows") or [] if r.get("true_size")] or [0])
     for row in spec.get("rows") or []:
         tiles, items = [], []
         for t in row.get("tiles") or []:
@@ -319,7 +321,7 @@ def build(spec, canon_root=None):
         facts["bands"].append({"kind": "pictures", "title": row["title"],
                                "images": [t.get("path") for t in row.get("tiles") or []]})
         if row.get("true_size") and ds:
-            r, ppc = true_scale_row(items, ds, f"True size: {row['title'].lower()}, beside a vanilla human")
+            r, ppc = true_scale_row(items, ds, f"True size: {row['title'].lower()}, beside a vanilla human", n_slots)
             parts.append(r)
             facts["bands"].append({"kind": "true_size", "title": row["title"], "ppc": ppc})
 

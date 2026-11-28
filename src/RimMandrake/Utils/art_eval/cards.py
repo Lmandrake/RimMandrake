@@ -36,8 +36,9 @@ PILOT = ROOT / "Transient/art_eval_pilot_20261023/bundle"
 BRIEFS = ROOT / "infrastructure/state/art_eval/briefs"
 FACINGS = ("south", "east", "north", "west")
 VISIBLE_ALPHA = 16          # rimworld-sprite-facings: never measure at alpha > 0 (sub-visible export halo)
-# composite reference panels: (catch items) the living animal, the owner-kept siblings, (head attachments) the head
-COMPOSITES = ("living_reference", "siblings", "head_reference")
+# composite reference panels: (catch items) the living animal, the owner-kept siblings, (head attachments) the head,
+# the creature's canon source pictures (owner, 2026-11-28: canon stands beside every creature picture he judges)
+COMPOSITES = ("living_reference", "siblings", "head_reference", "canon_pictures")
 # numbered picture sets (<set>_<n>.png); `parts` is a cut-out flyer's parts sheet (flyer_eye_checks.py parts), one per set
 PICTURE_SETS = ("assembled", "flight", "variants", "parts")
 SPREAD_FLAG = 0.15          # cross-facing height spread that flags F_SIZE_JUMP for a look (sprite-facings audit)
@@ -261,6 +262,11 @@ def card_md(card: dict) -> str:
         L += ["", "## Canon — Must show (yes/no each)", ""] + [f"- {x}" for x in card["canon"].get("must_show", [])]
         if card["canon"].get("engine_limits"):
             L += ["", "Engine limits (never a reason): " + "; ".join(card["canon"]["engine_limits"])]
+    if card.get("panels", {}).get("canon_pictures"):
+        L += ["", "## Canon pictures", "",
+              "`canon_pictures.png` shows the creature's canon source pictures (design/RimStarWars/canon_references/). "
+              "They are the design target, not a candidate. Compare each candidate with them and with the owner's kept "
+              "pictures (`siblings.png`, when present). A candidate that invents a design that neither shows fails."]
     if card.get("owner_notes"):
         L += ["", "## Owner notes on this subject (verbatim, each is a requirement)", ""]
         L += [f"- {n}" for n in card["owner_notes"]]

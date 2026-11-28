@@ -159,7 +159,8 @@ def codes_table(policy: dict, items: list) -> str:
 
 
 def image_list(card: dict) -> list:
-    order = ["facings", "south", "east", "north", "west", "single", "scale", "wall_context", "living_reference", "head_reference", "siblings"]
+    order = ["facings", "south", "east", "north", "west", "single", "scale", "wall_context", "living_reference", "head_reference", "siblings",
+             "canon_pictures"]
     out = [card["panels"][k] for k in order if isinstance(card["panels"].get(k), str)]
     out += [card["panels"][k] for k in card["panels"].get("parts", [])]   # a sheet each, never tiled smaller
     for many in ("flight", "variants", "assembled"):
@@ -285,7 +286,7 @@ def ask_validated(ask, validate, retry_note):
 
 
 # ------------------------------------------------------------------ the pipeline for one subject
-_REFERENCE_PANELS = ("scale", "wall_context", "living_reference_", "head_reference_", "siblings_")
+_REFERENCE_PANELS = ("scale", "wall_context", "living_reference_", "head_reference_", "siblings_", "canon_pictures_")
 
 
 def _candidate_panel(panel: str) -> bool:

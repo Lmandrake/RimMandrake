@@ -89,6 +89,14 @@ def main():
         n1 = magenta_px(out1)
         check("canon_row_shows_canon_pictures: the PNG shows the canon pictures", n1 > 5000, f"magenta px={n1}")
 
+        two = spec_for("RSW_TestBeast", views, root / "two_rows.png")
+        two["drawSize"] = [6, 6]   # large enough that a one-picture row would get a bigger scale on its own
+        two["rows"].append({"title": "One view only", "true_size": True,
+                            "tiles": [{"view": "north", "path": views["north"], "tag": "redraw", "colour": "red"}]})
+        ppcs = [b["ppc"] for b in FS.build(two, canon_root=canon)["bands"] if b["kind"] == "true_size"]
+        check("one_scale_per_sheet: every true-size row of a sheet has the same px per cell",
+              len(ppcs) == 2 and len(set(ppcs)) == 1, ppcs)
+
         out2 = root / "no_canon.png"
         facts2 = FS.build(spec_for("RM_NoSuchBeast", views, out2), canon_root=canon)
         b2 = band(facts2, "canon")
