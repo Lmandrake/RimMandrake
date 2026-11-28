@@ -78,11 +78,11 @@ def t_a_red_verdict_ends_the_unit_0():
 
 def t_no_answer_still_fails_the_unit():
     code3, rd3, _ = clock((0, "build log only\n"))
-    check("no-answer-still-fails-the-unit: a matrix with no VERDICT line exits non-zero", code3 != 0, code3)
+    check("no-answer-still-fails-the-unit: a matrix with no VERDICT line that exited 0 exits 3", code3 == 3, code3)
     code4, rd4, _ = clock((124, "timed out after 21600s\n"))
-    check("no-answer-still-fails-the-unit: a timed-out matrix exits non-zero", code4 != 0, code4)
+    check("no-answer-still-fails-the-unit: a timed-out matrix exits with its own code, 124", code4 == 124, code4)
     code5, rd5, _ = clock((0, PASS_OUT), (2, "Traceback\n"), ["--prove"])
-    check("no-answer-still-fails-the-unit: a law proof with no line exits non-zero", code5 != 0, code5)
+    check("no-answer-still-fails-the-unit: a law proof with no line exits with its own code", code5 == 2, code5)
 
 
 def t_the_red_reaches_its_own_alarm():
@@ -103,6 +103,11 @@ def t_the_red_reaches_its_own_alarm():
           isinstance(p4, dict) and p4.get("m") == "UNMEASURED", p4)
     p5 = point(os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_none_"), "last.json"))
     check("the-red-reaches-its-own-alarm: no reading at all is UNMEASURED", isinstance(p5, dict) and p5.get("m") == "UNMEASURED", p5)
+    torn = os.path.join(tempfile.mkdtemp(prefix="selftest_vv_red_torn_"), "last.json")
+    with open(torn, "w", encoding="utf-8") as f:
+        f.write('{"matrix_verdict": "FA')
+    p6 = point(torn)
+    check("the-red-reaches-its-own-alarm: a torn reading is UNMEASURED", isinstance(p6, dict) and p6.get("m") == "UNMEASURED", p6)
     with open(os.path.join(HERE, "ops_watch_rules.json"), encoding="utf-8") as f:
         rules = json.load(f)
     rows = [r for r in rules.get("targets") or [] if isinstance(r, dict) and r.get("key") == "testing.vv_matrix_red"]
