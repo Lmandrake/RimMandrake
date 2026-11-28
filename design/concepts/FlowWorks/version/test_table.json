@@ -5114,7 +5114,8 @@
     "result": "PASS",
     "red_seen": "the stub (no ladder ever breaks) 1/7; planted gear-not-counted red on 3 cases; planted switch-ignored red on LadderWeight_switch_off",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*"
-   }
+   },
+   "fast_add": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH"
   },
   "sc_ladder_weight": {
    "id": "sc_ladder_weight",
@@ -5143,7 +5144,8 @@
     "run": "scn_4455c7c97f3e:run_0ef170aa21",
     "red_seen": "--plant weight_off on the same build: MOD FAILURE at tick 479 (the armored colonist entered his pit), no letters",
     "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_ladder_weight.py"
-   }
+   },
+   "fast_add": "RIMMANDRAKE_BREAK_LADDER_UNDER_HEAVY_CLIMBER_LETTER_AND_CRUNCH"
   },
   "T_TANK_DRAWN_PORT_OFFLINE": {
    "id": "T_TANK_DRAWN_PORT_OFFLINE",
