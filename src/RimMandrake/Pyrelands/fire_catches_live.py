@@ -435,6 +435,13 @@ def register(suite, V):
         V._set(t, dict(HOLD_OFF, windCarriesFireEnabled=True, **({} if pace is None else {"firePacePercent": pace})))
         wind = call(t, BURN, "SetWindForTest", BEARING)
         size = V._map_size(t) if V._live(t) else (250, 250)
+        if V._live(t) and callable(getattr(t, "_clear_pawns", None)):
+            # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, the registered site): a corridor is 150 by 61 cells, and wild animals
+            # wander through most of them: fire_catches_7 and _9 found 0 clean rows of 17-18, and _8's shipped pass found the
+            # baseline's row taken, each UNMEASURED. In both passes the wild
+            # animals in the corridors' band are taken off the map first (suite._clear_pawns: never the site's colonists); the
+            # fire's spread over plants is the claim, not the animals.
+            p["clearedPawns"] = t._clear_pawns(V._rs((SPARK_X, 0, min(DAY_REACH + 1, size[0] - SPARK_X), size[1])))
         reads = []
         for z in candidate_rows(size) if row is None else [row]:
             reads.append((z, kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, z, BEARING, DAY_REACH, HALF_W)))))
