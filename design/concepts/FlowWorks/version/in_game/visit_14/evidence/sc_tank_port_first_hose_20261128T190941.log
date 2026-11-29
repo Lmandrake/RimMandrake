@@ -1,0 +1,9 @@
+ACCEPT src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py at 5706affdce12
+ACCEPT src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py: REFUSED WRONG_BUILD: FlowWorks: rimmandrakeflowworks.dll: the loaded code (MVID 10958d1d-7c8c-4341-a650-f19e73c457ea) is not in the deployed or the committed file. Deploy it and restart the game: python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod FlowWorks --instance ArchSmall --apply
+lock      done        took the driver lock of ArchSmall | put back: driver lock: released
+identify  refused     nothing changed
+load      not reached nothing changed
+settle    not reached nothing changed
+calm      not reached nothing changed
+arm       not reached nothing changed. For a kept run, use scene.py judge.
+[bridge split] 4.3 s wall: load 0.0 / ticks 0.0 / reads 0.2 / other 0.0 / outside calls 4.2 s
