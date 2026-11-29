@@ -4,12 +4,14 @@ tests selftest_stage6_checks.py; the contract: design/specs/2026-11-23-stevedesk
 count_visit_rows_accept.py).
 
   rows_of(rec, table, identity) -> [row], one per check that the job decided whole
-  write(visit_dir, rows) -> how many were new; a row of the same (job, test) is never written twice
+  write(visit_dir, rows) -> how many were new; a row of the same (job, test) is never written twice; each new row is
+    stamped `at`, the ISO time it was written (design/specs/2026-11-29-check-rows-carry-time/boundary.md)
   ingest(rec, root) -> {"visit_rows": n, ...} | {"visit_rows": 0, "why": ...}; never raises for a bad record
 
 PASS reads SUCCESS; FAIL reads UNRESOLVED until someone classes it; all else reads COULD NOT LOOK, which speaks for nobody
 and never replaces a row (live_kinds.later). A row with no readable identity reads COULD NOT LOOK: which build it ran on
 is unknown. The build match decides later whether a row counts."""
+import datetime as dt
 import fcntl
 import json
 import os
@@ -86,7 +88,7 @@ def rows_of(rec, table, identity):
 
 
 def write(visit_dir, rows):
-    """Append the new rows, under a lock file of the visit's own."""
+    """Append the new rows, each stamped `at` (the time it was written), under a lock file of the visit's own."""
     os.makedirs(visit_dir, exist_ok=True)
     path = os.path.join(visit_dir, "rows.jsonl")
     with open(path, "a+", encoding="utf-8") as f:
@@ -101,7 +103,8 @@ def write(visit_dir, rows):
                 continue
             if isinstance(r, dict):
                 have.add((r.get("job"), r.get("test")))
-        new = [r for r in rows if (r.get("job"), r.get("test")) not in have]
+        at = dt.datetime.now(dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+        new = [dict(r, at=r.get("at") or at) for r in rows if (r.get("job"), r.get("test")) not in have]
         if new:
             f.write(("\n" if text and not text.endswith("\n") else "") + "".join(json.dumps(r, sort_keys=True) + "\n"
                                                                                for r in new))

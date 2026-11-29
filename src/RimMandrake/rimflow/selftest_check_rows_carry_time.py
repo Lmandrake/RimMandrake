@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""selftest_check_rows_carry_time.py: the promises of design/specs/2026-11-29-check-rows-carry-time/boundary.md, one test
+of each name (item RIMMANDRAKE_STAMP_CHECK_ROWS_WITH_TIME_STALL_READ_LIVE). Each test writes one in-game check row through
+a real row writer (maturation.py visit-row and live-row, testq/visit_rows.py write) in a throwaway tree and reads a time on
+it. FlowWorks visit 14 sat 25 h with no driver, and its untimed rows could not show the stall after the fact. Offline."""
+import datetime as dt
+import io
+import json
+import os
+import sys
+import traceback
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.append(os.path.join(HERE, "..", "Utils", "testq"))
+import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots (owned, removed at exit) and rows
+import visit_rows as VR  # noqa: E402
+
+M, MOD = S.M, S.MOD
+IDENT = {"mod_hash": "h1", "game_build": "1.6.4871 rev590", "active_mods": ["ludeon.rimworld"], "tier": "wmod"}
+N = [0]
+
+
+def root_at_visit_1():
+    N[0] += 1
+    return S.visit("t%d" % N[0], [])
+
+
+def timed(r):
+    """-> the row's `at` as epoch seconds, or None when it holds none that reads."""
+    try:
+        return dt.datetime.fromisoformat(str(r.get("at"))).timestamp() if r.get("at") else None
+    except ValueError:
+        return None
+
+
+def rows_of(root, n=1):
+    return M._jsonl(os.path.join(M.mod_dir(root, MOD), M.INGAME_DIR, "visit_%d" % n, "rows.jsonl")) or []
+
+
+def cli(*argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        try:
+            rc = M.main(list(argv))
+        except SystemExit as e:      # argparse: an unknown command exits 2
+            rc = e.code
+    return rc, buf.getvalue()
+
+
+def t_a_driver_row_carries_its_time():
+    root = root_at_visit_1()
+    t0 = M.now_ts()
+    rc, out = cli("--root", root, "visit-row", MOD, "--visit", "1", "--row", json.dumps(S.row("c1")),
+                  "--identity", json.dumps(IDENT), "--by", "BENCH")
+    rows = rows_of(root)
+    t = timed(rows[-1]) if rows else None
+    kept = None
+    if rc == 0:
+        cli("--root", root, "visit-row", MOD, "--visit", "1", "--row",
+            json.dumps(S.row("c2", at="2026-11-20T11:00:00-08:00")))
+        kept = rows_of(root)[-1].get("at")
+    ok = (rc == 0 and len(rows) == 1 and t is not None and abs(t - t0) < 600 and rows[-1].get("by") == "BENCH"
+          and rows[-1].get("mod_hash") == "h1" and kept == "2026-11-20T11:00:00-08:00")
+    return ok, (rc, out.strip()[-300:], rows, kept)
+
+
+def t_a_driver_row_names_an_open_visit():
+    root = root_at_visit_1()
+    got = {}
+    for name, argv in (("visit 2 not opened", ["--visit", "2", "--row", json.dumps(S.row("c1"))]),
+                       ("no test", ["--visit", "1", "--row", json.dumps({"verdict": "PASS"})]),
+                       ("no verdict", ["--visit", "1", "--row", json.dumps({"test": "c1"})]),
+                       ("not an object", ["--visit", "1", "--row", "[1]"])):
+        rc, out = cli("--root", root, "visit-row", MOD, *argv)
+        got[name] = (rc, out.strip()[-200:])
+    nothing = not rows_of(root) and not rows_of(root, 2)
+    names = ("2" in got["visit 2 not opened"][1] and "test" in got["no test"][1]
+             and "verdict" in got["no verdict"][1])
+    return all(rc == 2 and out.startswith("REFUSED") for rc, out in got.values()) and nothing and names, got
+
+
+def t_a_lane_row_carries_its_time():
+    root = root_at_visit_1()
+    d = os.path.join(M.mod_dir(root, MOD), M.INGAME_DIR, "visit_1")
+    t0 = M.now_ts()
+    rows = [dict(S.row("c1"), job="j1", attempt=1, by="testq/visit_rows.py")]
+    n = VR.write(d, rows)
+    again = VR.write(d, [dict(S.row("c1"), job="j1", attempt=1, by="testq/visit_rows.py")])
+    got = rows_of(root)
+    t = timed(got[-1]) if got else None
+    return n == 1 and again == 0 and len(got) == 1 and t is not None and abs(t - t0) < 600, (n, again, got)
+
+
+def t_an_early_row_carries_its_time():
+    root = root_at_visit_1()
+    r = dict(S.row("c1"), outcome="SUCCESS", evidence="Transient/x.log", held=[], **IDENT)
+    w = M.record_early_row(root, MOD, "RIMMANDRAKE_FIX_SELFTEST_LINE_ONE_OF_ONE", r)
+    return timed(w) is not None, w.get("at")
+
+
+def t_the_briefs_name_the_writer_that_stamps():
+    root = root_at_visit_1()
+    drv = " ".join(M.ingame_brief_text(root, MOD)[0].split())
+    share = " ".join(" ".join(M.share_lines(MOD, 1, ["c1"], "b", ["rm-driver"])).split())
+    lacks = [(n, w) for n, txt in (("driver", drv), ("share", share))
+             for w in ("maturation.py visit-row", "stamps") if w not in txt]
+    return not lacks, lacks
+
+
+TESTS = [t_a_driver_row_carries_its_time, t_a_driver_row_names_an_open_visit, t_a_lane_row_carries_its_time,
+         t_an_early_row_carries_its_time, t_the_briefs_name_the_writer_that_stamps]
+
+
+def main():
+    bad = 0
+    for t in TESTS:
+        try:
+            ok, why = t()
+        except Exception:
+            ok, why = False, traceback.format_exc()[-800:]
+        print("%s %s%s" % ("PASS" if ok else "FAIL", t.__name__[2:], "" if ok else ": %s" % (why,)))
+        bad += not ok
+    print("%d of %d passed" % (len(TESTS) - bad, len(TESTS)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

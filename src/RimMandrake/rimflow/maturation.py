@@ -2317,8 +2317,10 @@ def share_lines(mod, n, checks, game, beside):
             "- Run ONLY these %d checks, in this order: %s." % (len(checks), ", ".join("`%s`" % c for c in checks)),
             "- Before each, read `%s/rows.jsonl`: skip a check that already has a PASS or FAIL row of this visit (the "
             "driver or the lane reached it first)." % vdir,
-            "- Append one row per run to `%s/rows.jsonl` (the row form below; `game` names %s), commit it by explicit "
-            "path and land it with `./publish` after each check, so the driver sees it." % (vdir, GN.show(game)),
+            "- Append one row per run to `%s/rows.jsonl` (the row form below; `game` names %s) with `python3 "
+            "src/RimMandrake/rimflow/maturation.py visit-row %s --visit %s --row <a file holding the row's JSON>`, which "
+            "stamps the row with the time it was written; commit it by explicit path and land it with `./publish` after "
+            "each check, so the driver sees it." % (vdir, GN.show(game), mod, n),
             "- Never write `SUMMARY.md`, the exit block, the savegame for his walk, `strange.jsonl` or any other file of "
             "the visit folder; never run `maturation.py advance`. The visit's driver writes those.",
             "- A mod fault you find: file it as the brief says, with its evidence; fix it only when the fix touches no "
@@ -6258,6 +6260,40 @@ def record_early_row(root, mod, item, row, by="BENCH", tt=None):
     return r
 
 
+def record_visit_row(root, mod, n, row, by="BENCH"):
+    """Appends one run of a Stage 6 driver or a share run to version/in_game/visit_<n>/rows.jsonl, stamped with `at` (the
+    ISO time it was written, unless the row holds a readable one) and `by` (design/specs/2026-11-29-check-rows-carry-time/
+    boundary.md: an untimed row cannot show a stalled visit after the fact). -> the stamped row. Refuses (ValueError) a
+    row that is not one object or lacks `test` or `verdict`, and a visit the stage record has not opened; a refused row
+    writes nothing."""
+    import fcntl
+    if not isinstance(row, dict):
+        raise ValueError("the row is not one JSON object")
+    rec, why = read_json(root, mod, RECORD)
+    if not isinstance(rec, dict):
+        raise ValueError("%s cannot be read (%s): which visits are open is unknown" % (RECORD, why))
+    opened = ingame_openings(rec)
+    if n not in opened:
+        raise ValueError("visit %s is not opened (the stage record opened %s)" % (
+            n, ", ".join("visit %d" % k for k in sorted(opened)) or "no visit"))
+    bad = [k for k in ("test", "verdict") if not str(row.get(k) or "").strip()]
+    if bad:
+        raise ValueError("a visit row needs: %s" % ", ".join(bad))
+    r = dict(row)
+    if _ts(r.get("at")) is None:
+        r["at"] = iso(now_ts())
+    r.setdefault("by", by)
+    p = os.path.join(mod_dir(root, mod), INGAME_DIR, "visit_%d" % n, "rows.jsonl")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        text = fh.read()
+        fh.write(("\n" if text and not text.endswith("\n") else "") + json.dumps(r, ensure_ascii=False, sort_keys=True)
+                 + "\n")
+    return r
+
+
 def read_unrun(root, mod):
     """-> the UNRUN rows of version/in_game/unrun.jsonl (record_unrun), oldest first; [] when there is none."""
     rows = _jsonl(os.path.join(mod_dir(root, mod), UNRUN_FILE)) or []
@@ -6760,7 +6796,10 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "game build equals the build he walks (on the game that holds the labelled savegame below), its list is the "
           "list modset_builder.py builds for its tier, and its mod hash equals the walk's or the change since its `mod_sha` touches nothing its check reads or "
           "exercises. A row without the fields, or one the change touches, runs again; no other row does. Redeploying "
-          "changes the hash: identity again after every deploy." % mod,
+          "changes the hash: identity again after every deploy. Write each row with `python3 "
+          "src/RimMandrake/rimflow/maturation.py visit-row %s --visit %d --row <a file holding the row's JSON> --identity "
+          "\"<that line>\"`, never by hand or with a script of your own: it stamps the row with the time it was written "
+          "(`at`), so a stalled visit can be told from a working one." % (mod, mod, n),
           "- `strange.jsonl`: as above; an empty file when nothing strange was seen.",
           "- the labelled savegame for his walk (dense, labelled scenes; spec rule 5), its path in the block. Stage it on the "
           "mod's small list, never the full list (`python3 src/RimMandrake/Utils/small_list.py show %s` prints the tier and "
@@ -6891,6 +6930,14 @@ def build_parser():
     lr.add_argument("--identity", default="", help="the JSON line `build_match.py identity --mod M --tier T` prints "
                     "after the deploy (merged into the row)")
     lr.add_argument("--by", default="BENCH")
+    vr = sub.add_parser("visit-row", help="record one run of a Stage 6 driver or share run in its visit's rows.jsonl, "
+                        "stamped with the time it was written")
+    vr.add_argument("mod")
+    vr.add_argument("--visit", type=int, required=True, help="the visit number (version/in_game/visit_<N>)")
+    vr.add_argument("--row", required=True, help="the row (the visit brief's row form): its JSON, or a file that holds it")
+    vr.add_argument("--identity", default="", help="the JSON line `build_match.py identity --mod M --tier T` prints "
+                    "after the deploy (merged into the row)")
+    vr.add_argument("--by", default="BENCH")
     u = sub.add_parser("unrun", help="record a road-back item's in-game check UNRUN for Stage 6 (it closed offline and "
                        "no free game could take it)")
     u.add_argument("mod")
@@ -7134,7 +7181,7 @@ def main(argv=None):
             print("%s %s: %s" % ("RECORDED" if r.get("ok") else "REFUSED", m, "pending, stays at his_walk"
                                  if r.get("pending") else r.get("path") or r.get("why") or "moved"))
         return 0 if res and all(r.get("ok") for r in res.values()) else 1
-    if o.cmd == "live-row":
+    if o.cmd in ("live-row", "visit-row"):
         try:
             txt = o.row
             if os.path.isfile(txt):
@@ -7145,10 +7192,17 @@ def main(argv=None):
                 raise ValueError("--row is JSON but not one object")
             if o.identity.strip():
                 row.update(json.loads(o.identity))
-            r = record_early_row(root, o.mod, o.item, row, by=o.by)
+            if o.cmd == "visit-row":
+                r = record_visit_row(root, o.mod, o.visit, row, by=o.by)
+            else:
+                r = record_early_row(root, o.mod, o.item, row, by=o.by)
         except ValueError as e:     # json.JSONDecodeError is one
             print("REFUSED: %s" % e)
             return 2
+        if o.cmd == "visit-row":
+            print("VISIT ROW %s %s: %s on %s at %s; visit %d, %s/visit_%d/rows.jsonl" % (
+                o.mod, r["test"], r["verdict"], r.get("game"), r["at"], o.visit, INGAME_DIR, o.visit))
+            return 0
         print("LIVE ROW %s %s: %s (%s) on %s at %s; a row of visit %d in %s" % (
             o.mod, r["test"], r["verdict"], r["outcome"], r["game"], r["mod_sha"], r["before_visit"], EARLY_FILE))
         return 0
