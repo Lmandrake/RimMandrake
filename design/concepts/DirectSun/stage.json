@@ -177,10 +177,17 @@
     "ref": "run rm-role-designer-1795889058",
     "stage": 5,
     "tokens": 0
+   },
+   {
+    "at": "2026-11-29T08:11:42Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795939747",
+    "stage": 3,
+    "tokens": 244414
    }
   ],
   "reserve": 60000,
-  "spent": 8249631
+  "spent": 8494045
  },
  "coverage_releases": [
   {
@@ -765,6 +772,30 @@
    "stage": 5,
    "what": "coverage_release",
    "why": "Conductor's act, per ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: the fix chain ended after two judge fixes (incident refusals-20261128181123). I read both: the first judge repaired several scenes (02ed30e632); the second verdict (65cb81bf7d) holds one gap only, sc_sun_stands_still never read the world view, and its fix changes 6 lines of one scene. The fix closes a real hole, so one more look validates it. Fold item: RIMMANDRAKE_FOLD_DIRECT_SUN_LOOK_RELEASE_SECOND_FIX_ONE_GAP"
+  },
+  {
+   "at": "2026-11-29T08:09:15Z",
+   "stage": 3,
+   "what": "invalidated",
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-11-29T08:09:15Z",
+   "stage": 3,
+   "what": "over_budget",
+   "why": "8249631 of 4000000 spent; run rm-role-designer-1795939747 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-29T08:09:15Z",
+   "stage": 3,
+   "what": "open",
+   "why": "run rm-role-designer-1795939747, stage 3, budget 3940000"
+  },
+  {
+   "at": "2026-11-29T08:11:42Z",
+   "stage": 4,
+   "what": "close",
+   "why": "run rm-role-designer-1795939747: stage 3 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -979,13 +1010,28 @@
    "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
   },
   {
-   "at": "2026-11-28T17:59:44Z",
+   "at": "2026-11-28T18:11:26Z",
+   "outcome": "rejected",
+   "run": "rm-role-designer-1795889058",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
+  },
+  {
+   "at": "2026-11-29T08:09:15Z",
+   "outcome": "invalidated",
+   "stage": 3,
+   "why": "inputs changed since stage 3 was accepted: scenes; back to stage 3"
+  },
+  {
+   "at": "2026-11-29T08:11:42Z",
    "inputs": {
-    "exam": "669ccf2bfe78e05f26ac34ecc730964237058bf632637fdf4f2610403b930344",
+    "exam": "3b813d346db62264bb948f3098a4c095f3a01fe710b93cccfd3f5c1277e3e78a",
     "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
     "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
-    "scenes": "91a5ffb3a2641a16130dc71557ddbb38bde60c9f8fe6e4bb1f01762f8ec2c1ad",
+    "scenes": "b03e6c32d2e9e2d7910458daff7a090571a15ba0622c24179b9b148f0b75484b",
     "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
     "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
    },
@@ -997,60 +1043,22 @@
    "outcome": "done",
    "owner_uncited": [],
    "pinned_at": {
-    "exam": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
-    "floor": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
-    "root": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
-    "scenes": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
-    "sheet": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3",
-    "tree": "dfbd6e9f89d64be2e2c06efe34b1d99e878a38f3"
+    "exam": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a",
+    "floor": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a",
+    "root": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a",
+    "scenes": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a",
+    "sheet": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a",
+    "tree": "e5f7f8bf9efd3ab37bd857b3a22159214c152f6a"
    },
-   "run": "rm-role-designer-1795888403",
+   "run": "rm-role-designer-1795939747",
    "stage": 3,
-   "summary": "Stage 3 reopened only because the coverage judge rm-coverage-judge-1795887741 fixed scenes.json itself (11 gaps, all in scenes.json; judge_fixed in coverage_verdict.json). Re-read the judge's scenes against the tree: every requirement names one of the 15 bars, every live-only bar keeps an acceptance scene, the new acceptance scene sc_forest_floor (crowns_shade_ground) names its build item. Gate A lint PASS, showcase set accepted unchanged (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). Tree, sheet, plan and floor unchanged. The build item RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL got a note correcting its counts (missing 17 now, the new scene_forest_floor and the extended still_sun_row and live_tree_crowns main), published 18ac47be51. Next: a fresh coverage judge look at stage 5."
-  },
-  {
-   "at": "2026-11-28T18:04:23Z",
-   "inputs": {
-    "exam": "3b813d346db62264bb948f3098a4c095f3a01fe710b93cccfd3f5c1277e3e78a",
-    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
-    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
-    "scenes": "91a5ffb3a2641a16130dc71557ddbb38bde60c9f8fe6e4bb1f01762f8ec2c1ad",
-    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
-    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
-   },
-   "manifest": {
-    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
-    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
-   },
-   "outcome": "done",
-   "owner_uncited": [],
-   "pinned_at": {
-    "exam": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
-    "floor": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
-    "root": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
-    "scenes": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
-    "sheet": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4",
-    "tree": "d9d34e9cdd29e10e70fadb06d066ddeb4023f6a4"
-   },
-   "run": "rm-role-designer-1795888776",
-   "stage": 4,
-   "summary": "Stage 4 re-entered after stage 3 changed only scenes.json (the coverage judge's own fix). exam_retake.py plan: NONE_TOUCHED, nothing any of the 24 scenarios read changed (tree d390b490, sheet 48325532 as examined). Carried all 24 answers with an empty fresh file, which restamped exam.json's inputs; exam_reads.json re-recorded (24 scenarios over 15 leaves). The exam stands: 24/24 right, accept_where_reject_core 0, control missed e15 and c07 on the removed colonists_keep_to_shade bar. No new Readers spent. Next: stage 5, a fresh coverage judge on the current scenes.json."
-  },
-  {
-   "at": "2026-11-28T18:11:26Z",
-   "outcome": "rejected",
-   "run": "rm-role-designer-1795889058",
-   "stage": 5,
-   "why": [
-    "no result.json (a closing message is not a result)"
-   ]
+   "summary": "Stage 3 reopened only because the second coverage judge (run rm-role-designer-1795889058, commit 65cb81bf7d) edited scenes.json itself: sc_sun_stands_still now reads the sun flare's occlusion with the world camera over the day side and the night side, with a sunFlareHiddenBehindPlanet-off control. I read the edit against the code: sunFlareHiddenBehindPlanet and worldSunPinned are real settings (src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs:445-446, RM_SunFlareOcclusionPatch.cs:76), the flare read serves the bar sun_stands_still and inventory inv_sky_light ('the sun flare hides behind the planet'), and its script work is already on RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL. The edit is sound, so I changed nothing: tree, sheet, plan and floor are as accepted, and the exam's tree and sheet hashes still hold. Gate A lint PASS; showcases accepted (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). The released coverage look (6670ac2d24) is the next stage's work: a fresh judge validates the judge's own fix as a repair."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 5,
+ "stage": 4,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
