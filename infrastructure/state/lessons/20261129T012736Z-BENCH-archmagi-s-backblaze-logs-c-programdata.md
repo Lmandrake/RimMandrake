@@ -1,0 +1,3 @@
+Archmagi's Backblaze logs (C:\ProgramData\Backblaze\bzdata\bzlogs\bzserv and bztransmit) stamp times 7 h ahead of PST (measured 2026-11-28: the midnight once-per-day spawn logs as 07:00:03; bztransmit28.log's last line 23:56 has file mtime 4:56 PM PST), and each bz*NN.log rolls at about 5 PM PST. Convert before you compare a log line with a change time. Also, a case-insensitive grep for 'claudework' in those logs also hits D:\Luke\dev paths whose filenames contain 'claudework'; match 'd:.claudework.' instead. The Selected for Backup count is totnumfilesforbackup in bzreports\bzstat_totalbackup.xml.
+item: RIMMANDRAKE_READ_BACKBLAZE_FIRST_NIGHTLY_RUN_COUNT_WAS_5M
+home: infrastructure/state/facts/instrument_traps.md
