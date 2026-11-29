@@ -107,6 +107,22 @@ def t_records_what_a_test_reads(tmp):
     sg = DR.parse(sub)
     check({"lib/mod_b.py", "data/shown.txt", "lib/here.py"} <= sg["files"] and "mod_b.py" not in sg["files"],
           "records-what-a-test-reads: a git child in a subfolder reads its `-- paths` and `rev:./path` under it (%s)" % sorted(sg["files"]))
+    # a child that reads only the machine's state, never a file of the tree: systemctl's query verbs, journalctl
+    st = os.path.join(tmp, "staterec")
+    with open(st, "w", encoding="utf-8") as f:
+        for argv in (["systemctl", "--user", "show", "-p", "ActiveState", "--value", "rm-x.service"],
+                     ["systemctl", "--user", "is-active", "rm-x.timer"], ["journalctl", "--user", "-u", "rm-x", "-n", "5"]):
+            f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))
+    check(not DR.parse(st)["unknown"], "records-what-a-test-reads: systemctl show/is-active and journalctl read no file of "
+          "the tree (%s)" % DR.parse(st)["unknown"])
+    for argv in (["systemctl", "--user", "start", "rm-x.service"], ["systemctl", "--user", "link", "./rm-x.service"],
+                 ["systemctl", "--user", "show", "./rm-x.service"], ["journalctl", "--file", "logs/x.journal"], ["journalctl", "-D", "logs"],
+                 ["journalctl", "--directory=logs"]):
+        one = os.path.join(tmp, "onerec")
+        with open(one, "w", encoding="utf-8") as f:
+            f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))
+        check(DR.parse(one)["unknown"], "a-read-the-hook-cannot-see-is-unknown: %s may read or run the tree (%s)"
+              % (" ".join(argv), DR.parse(one)))
     top = os.path.join(tmp, "toprec")
     with open(top, "w", encoding="utf-8") as f:
         f.write("C %s\n" % json.dumps({"cwd": ".", "argv": ["git", "log", "--", "."]}))

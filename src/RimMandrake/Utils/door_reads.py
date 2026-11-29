@@ -37,6 +37,23 @@ PYC = re.compile(r"^(?:(.*)/)?__pycache__/([^/.]+)\.[^/]+\.pyc$")
 # children that read no file of the tree whatever folder they start in
 NO_READ = frozenset(("true", "false", "sleep", "systemd-cat", "wslpath", "date", "echo", "nproc", "uname", "id",
                      "hostname", "kill", "touch", "mkdir", "printf"))
+# children that read only the machine's state (units, the journal), never a file of the tree, when no argument is a
+# path: systemctl's query verbs (start, link and the like may run or read the tree: they stay unknown), journalctl
+PATH_OPTS = ("--file", "-D", "--directory", "--root", "--image", "-i", "--cursor-file", "--output-fields")
+SYSTEMCTL_QUERY = frozenset(("show", "status", "is-active", "is-enabled", "is-failed", "list-units", "list-timers",
+                             "list-unit-files"))
+
+
+def _reads_state_only(exe, argv):
+    """True when the child `exe argv` reads the machine's state and no file of the tree (SYSTEMCTL_QUERY, journalctl)."""
+    if exe not in ("systemctl", "journalctl") or any("/" in str(a) or str(a).startswith(PATH_OPTS) for a in argv[1:]):
+        return False
+    if exe == "journalctl":
+        return True
+    verb = next((str(a) for a in argv[1:] if not str(a).startswith("-")), None)
+    return verb in SYSTEMCTL_QUERY
+
+
 # git verbs whose reads are their `rev:path` arguments and `-- paths`, never the whole tree
 GIT_NAMED = frozenset(("rev-parse", "config", "remote", "symbolic-ref", "merge-base", "rev-list", "init", "cat-file", "hash-object", "update-ref", "cherry", "for-each-ref", "show",
                        "check-ignore", "var", "version"))
@@ -166,7 +183,7 @@ def parse(rec):
             if len(argv) == 1 and " " in exe:       # a shell string
                 argv = shlex.split(argv[0]) if argv[0] else argv
                 exe = os.path.basename(argv[0]) if argv else ""
-            if exe in NO_READ:
+            if exe in NO_READ or _reads_state_only(exe, argv):
                 continue
             if exe == "git":
                 got, why = _git_reads([str(x) for x in argv], c.get("cwd"), lists)

@@ -1,0 +1,11 @@
+PLANT every systemctl verb reads only state: rc=1, 1 red
+  FAIL a-read-the-hook-cannot-see-is-unknown: systemctl --user start rm-x.service may read or run the tree ({'files': set(), 'dirs': set(), 'lists': set(), 'unknown': []})
+PLANT a path argument is ignored: rc=1, 4 red
+  FAIL a-read-the-hook-cannot-see-is-unknown: systemctl --user show ./rm-x.service may read or run the tree ({'files': set(), 'dirs': set(), 'lists': set(), 'unknown': []})
+  FAIL a-read-the-hook-cannot-see-is-unknown: journalctl --file logs/x.journal may read or run the tree ({'files': set(), 'dirs': set(), 'lists': set(), 'unknown': []})
+  FAIL a-read-the-hook-cannot-see-is-unknown: journalctl -D logs may read or run the tree ({'files': set(), 'dirs': set(), 'lists': set(), 'unknown': []})
+  FAIL a-read-the-hook-cannot-see-is-unknown: journalctl --directory=logs may read or run the tree ({'files': set(), 'dirs': set(), 'lists': set(), 'unknown': []})
+PLANT state-only children are unknown (the parent): rc=1, 1 red
+  FAIL records-what-a-test-reads: systemctl show/is-active and journalctl read no file of the tree (['a systemctl child aimed at the tree', 'a systemctl child aimed at the tree', 'a journalctl child aimed at the tree'])
+PLANT no plant: rc=0, 0 red
+

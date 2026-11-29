@@ -28,7 +28,8 @@ most pipeline files, so the time falls less than the count.
 - **a-read-steered-by-data.** A record decides while the `.py` files the test ran are unchanged at the change's base.
   Data (ledger shards, items, mod records, configs) may move on main meanwhile. A test whose data steers it into code
   that its last run did not load can then be left out when that code changes. A pipeline test is built on fixtures,
-  so this needs a test that reads live state (`live_excluded` holds the known ones).
+  so this needs a test that reads live state (`live_excluded` holds the known ones). The machine's state is such data
+  too: a `systemctl` query or `journalctl` reads no file of the tree, so it does not stop a record from deciding.
 - **a-new-module-that-shadows-an-import.** The import system's own folder listings are not recorded. A new module that
   would shadow one the test imports from a later `sys.path` folder is not seen.
 - **a-reader-that-is-not-python.** A non-Python child aimed at the tree (other than `git` with named paths, a `git
@@ -46,13 +47,17 @@ most pipeline files, so the time falls less than the count.
 ## PROMISES (each one is owed a test of the same name)
 
 - **records-what-a-test-reads.** Under the hook, a test's record holds the repo files that its Python processes
-  open or import, in any thread (a hooked child's too, and `git show <rev>:<path>`), and the folders that they list. Without
-  `RM_DOOR_READS` the hook does nothing.
+  open or import, in any thread (a hooked child's too, and `git show <rev>:<path>`), and the folders that they list. A
+  child that reads only the machine's state adds nothing: `systemctl` with a query verb (`show`, `status`, `is-active`,
+  `is-enabled`, `is-failed`, `list-units`, `list-timers`, `list-unit-files`) and `journalctl`, each with no argument
+  that is a path (a `/`, or `--file`, `-D`, `--directory`, `--root`, `--image`). Without `RM_DOOR_READS` the hook does
+  nothing.
 - **a-read-the-hook-cannot-see-is-unknown.** A Python child that drops or skips the hook, a git child that reads the
   tree as a whole (`status`, `clone`, `ls-files -s`, `ls-files --others`), and any other child aimed at the tree make
   the record answer "unknown", and so does a git child that takes its paths on its input (`cat-file --batch`,
   `hash-object --stdin-paths`), names the whole tree after `--` (nothing, or `.`), or takes a magic pathspec
-  (`:(exclude)a.txt` reads every path but one). A git child in a subfolder reads its `-- paths`
+  (`:(exclude)a.txt` reads every path but one). So does a `systemctl` with any other verb (`start` runs a unit, `link`
+  reads a unit file) or a path argument. A git child in a subfolder reads its `-- paths`
   under that subfolder. Then the door runs the test whenever its import closure names it.
 - **an-untouched-test-is-left-out.** With a record that decides, a change touches the test when it edits the test, a
   file that the test read, or a folder that the test listed. A file in a folder that is new inside a listed folder
@@ -108,3 +113,8 @@ most pipeline files, so the time falls less than the count.
   `git log -- ':(exclude)a.txt'` recorded a read of a file of that name and left the test out); `relation` does not
   count a rename's old path as changed; the door passes no deleted path. Acceptance: `acceptance_ls_files_listing.py` beside this page. Records
   of format 2 still decide; a plain `git ls-files` record answers "unknown" until its test is green once under the fix.
+- 2026-11-28, the same item: `systemctl` queries and `journalctl` (10 of the 57 newest records with an unseen read had
+  a `systemctl` child first, 2 `journalctl`; hooked runs of `selftest_pipeline_pause.py` and `selftest_lane_sweep.py`
+  show only `systemctl --user show -p ActiveState --value <unit>`). The new checks of `records-what-a-test-reads` and
+  `a-read-the-hook-cannot-see-is-unknown` red on the parent (the three query lines answered "a systemctl child aimed
+  at the tree"), green on the fix; three planted faults each red (`evidence/plants_state_children.txt`).
