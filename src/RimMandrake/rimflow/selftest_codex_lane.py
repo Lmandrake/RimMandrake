@@ -21,6 +21,9 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 os.environ.setdefault("RM_UNDER_SELFTEST", "1")
 _TMP = tempfile.mkdtemp(prefix="selftest_codex_lane_")
 os.environ["RM_LIST_DISPATCH_DIR"] = os.path.join(_TMP, "list_dispatch")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher")   # the tick's dead-run chore reads every run
+# record of the state folder: on the live one, 58,000 opens a run on Archmagi (census 2026-11-28, wsl_move.md)
+os.environ["RM_OPS_WATCH_DIR"] = os.path.join(_TMP, "ops_watch")   # a refused Codex call appends to codex_refusals.jsonl there
 
 import codex_lane as CL  # noqa: E402
 import fresh_reader as FR  # noqa: E402

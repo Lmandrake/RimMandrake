@@ -20,6 +20,8 @@ sys.dont_write_bytecode = True
 os.environ["RM_UNDER_SELFTEST"] = "1"
 os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_selftest_")
 os.environ["RM_WORK_BUNDLE_DIR"] = tempfile.mkdtemp(prefix="ld_bundles_")     # gather reads the work-bundle store
+os.environ["RM_DISPATCHER_STATE"] = tempfile.mkdtemp(prefix="ld_state_")   # the tick's dead-run chore reads every run record
+# of the state folder: on the live one, 58,000 opens a run on Archmagi (census 2026-11-28, wsl_move.md)
 
 FAILS = []
 CFG = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
