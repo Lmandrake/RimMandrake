@@ -371,16 +371,19 @@ def t_idle_clone_levelled():
         behind = RL.concepts_behind(clone, repo) if hasattr(RL, "concepts_behind") else None
         check(isinstance(behind, dict) and sorted(behind) == ["ModNew", "ModOne"],
               "concepts_behind names a concept whose state differs and one the role clone lacks: %r" % (behind,))
-        synced = []
+        synced, order = [], []
 
         def sync(c):
             synced.append(c)
+            order.append("sync")
             return True, "SYNCED"
         reading = {"diff": {"ModOne": ["a", "b"]}}
         extra = {"clone_sync": sync, "concepts_behind": lambda c: reading["diff"]}
         cfg = {"clone": clone}
-        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over=cfg), [], extra)
+        sweep_reads = lambda: (order.append("sweep"), [])[1]  # noqa: E731 - the orphan sweep's concepts reader
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over=cfg), sweep_reads, extra)
         check(synced == [clone], "an idle role clone behind the tick clone is levelled by the decide tick: %r" % synced)
+        check(order[:2] == ["sync", "sweep"], "the clone is levelled before the orphan sweep reads it: %r" % order)
         st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 120), [], extra)
         check(synced == [clone], "the same difference is not levelled again on the next tick: %r" % synced)
         reading["diff"] = {"ModOne": ["a", "c"]}
@@ -408,8 +411,10 @@ def t_idle_clone_levelled():
         n = len(synced)
         st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 360), [], extra)
         check(len(synced) == n, "a level clone is not synced")
-        st, acts, opened = sweep_decide([], cfg_over={"clone": os.path.join(tmp, "seat")})
-        check(len(synced) == n, "a clone that is not a role clone is never synced by the tick")
+        reading["diff"] = {"ModOne": ["s", "t"]}     # behind: only the clone's kind keeps the sync away
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over={"clone": os.path.join(tmp, "seat")}),
+                                      [], extra)
+        check(len(synced) == n, "a clone that is not a role clone is never synced by the tick: %r" % synced[n:])
     finally:
         RL.role_clones.ROOT = old_root
         shutil.rmtree(tmp, ignore_errors=True)
