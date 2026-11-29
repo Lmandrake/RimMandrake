@@ -1,7 +1,8 @@
 # BOUNDARY: ./publish's door checks queue for a per-machine slot, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/treecheck_slots.py` (`Gate`), used by `src/RimMandrake/Utils/publish.py` (`_publish`,
-`tree_checks`, `pipeline_checks`). Item: `RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE`,
+Code: `src/RimMandrake/Utils/treecheck_slots.py` (`Gate`, `check_slot`, `checks_n`), used by
+`src/RimMandrake/Utils/publish.py` (`_publish`, `tree_checks`, `pipeline_checks`, and `_run_tree_checks`, through which
+every door check runs). Item: `RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE`,
 written 2026-11-24. On SteveDesktop, 2026-11-24 5:49 PM to 9:41 PM PST, nine detached runs each ended with `./publish`.
 Up to six door checks ran at once on one disk: the disk read 100% busy, load reached 47, one publish was starved for
 148 minutes, and hang guards fired on healthy git calls. Each promise has a test of its name in
@@ -23,6 +24,10 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   live on, the slot frees, and the next publisher starts beside the orphans.
 - **a-gate-directory-that-cannot-be-opened.** Then the publish says so in one line and runs its checks without the
   gate, as before this page. Could not look is not a refusal.
+- **the-children-of-one-check.** The check line counts door checks, not their children. A check that starts many
+  children of its own (`selftest_scene_library.py` had over 15 copies live on 2026-11-29) still loads the machine past
+  its one slot.
+- **checks-outside-the-door.** `run_selftests.py` and a test that a helper runs by hand do not take a check slot.
 - **other-disk-load.** The gate counts only door checks. The pool monitor's `find` scans, builds and live games are
   not in it.
 - **a-check-that-starts-to-read-text.** The `"reads_text": false` mark is a measurement of 2026-11-26. A marked check
@@ -78,7 +83,31 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   (with `selftest_conductor_authority.py`, 64.5 s, for `standing_rulings.md`). The two code publishes of the same
   run waited 443 s and 638 s for a slot.
 
+- **live-checks-never-exceed-the-machine-bound.** Item: `RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY`.
+  Each door check holds one of the machine's `checks_n()` check slots while it runs (`treecheck_slots.check_slot`,
+  under `RM_ROOT/.check-slots/`). The bound is across every publish on the machine: the two slot holders, the text
+  door, and the re-runs of a red test (`split_pre_existing`). When three publishes start their checks at once, at most
+  the bound are live at any moment, and every check runs. A waiting check waits first come first served, with no time
+  limit. No check is left out: the bound slows the door, it never narrows it.
+- **a-check-inside-a-held-check-slot-never-waits.** A door check carries `RM_PUBLISH_CHECK_SLOT_HELD` in its
+  environment. A fixture publish that the check runs passes the check line at once, so no set of checks can wait on
+  each other.
+- **a-waiting-check-says-so-once-per-interval.** The checks of one publish share one `Throttle`. While they wait, the
+  publish says so at once and again every `SAY_S` seconds, on one line for all its waiting checks:
+  `waiting <s> s for a check slot, <N> ahead, <K> running (<holders>)`.
+- **the-bound-is-sized-from-the-cores.** With no setting, `checks_n()` is half the machine's cores, at least 2 (7 on
+  Archmagi's 14 cores). `RM_PUBLISH_CHECK_SLOTS` sets another number for one machine.
+
 ## LIMITS
+
+- **`checks_n()`: half the cores, at least 2** (`RM_PUBLISH_CHECK_SLOTS` sets another). Danger: past the load line
+  (28 on Archmagi's 14 cores, `src/RimMandrake/rimflow/list_dispatch.json` `_load_line_doc`), timing tests read false
+  reds. Evidence: on Archmagi, 2026-11-29 from about 4:18 to 4:40 AM PST, the load stayed over 28; at 4:33 AM it was
+  47.1 (1 min) and 41.2 (5 min), with 39 selftest processes under 3 publishes beside two games and 9 detached runs. The
+  two slot holders ran 6 checks each and the text door 6 beside them: 18 checks at once, with nothing to bound them
+  across publishes. Two publishes that night read a flaky test. Half the cores leaves the other half for the games,
+  the detached runs and the checks' own children. The door's throughput at 7 against 12 or 18 is UNMEASURED; the
+  2026-11-24 measurement below found the machine's throughput flat from 2 publishes (12 checks) up.
 
 - **`SLOTS = 2`** (`RM_TREECHECK_SLOTS` sets another number for one machine). Danger: the 2026-11-24 SteveDesktop
   failure above. Evidence, measured on Archmagi 2026-11-24 9:47 to 10:01 PM PST at load 10 to 15

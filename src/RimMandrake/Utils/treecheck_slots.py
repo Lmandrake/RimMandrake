@@ -6,13 +6,20 @@ wait first come first served, and a dead holder frees its slot at once (a slot i
         g.take("tree checks")  # waits for a slot (no-op when held already, or inside a held slot); prints while it waits
         ...                    # the slot is dropped when the with block ends
 
-Page: design/specs/2026-11-24-treecheck-slots/boundary.md (LIMITS names the danger and the measurement of SLOTS).
+The same line, per check: check_slot(root, what) holds one of checks_n() machine-wide slots for the life of one door
+check, so the checks of every publish on the machine (the slot holders', the text door's, a red test's re-runs) are
+live at most checks_n() at a time. One publish's checks share one Throttle, so its waiting line is said once per SAY_S.
+
+Page: design/specs/2026-11-24-treecheck-slots/boundary.md (LIMITS names the danger and the measurement of SLOTS and of
+checks_n).
 Layout of `root`: slot.<i> (flocked by its holder; holds "pid argv"), queue/<time_ns>-<pid> (a waiter's ticket,
 flocked by the waiter; one with no lock is a dead waiter's and is removed).
 """
+import contextlib
 import fcntl
 import os
 import sys
+import threading
 import time
 
 # budget: danger=six door checks at once saturated SteveDesktop's disk (2026-11-24 5:49-9:41 PM PST: 100% busy, load 47, a
@@ -24,6 +31,12 @@ HELD_ENV = "RM_TREECHECK_SLOT_HELD"     # set while a slot is held: a child of a
 SAY_S = 30.0        # budget: ends no work: the waiting line repeats this often; the wait goes on
 POLL_S = 0.2        # budget: ends no work: how often a waiter looks at the line
 
+# budget: danger=past the load line (28 on Archmagi's 14 cores, list_dispatch.json _load_line_doc) timing tests read false
+# budget: reds; evidence=Archmagi 2026-11-29 4:18-4:40 AM PST: load over 28, 47.1 at 4:33, 39 selftest processes under 3
+# budget: publishes (2 slot holders at 6 checks each, the text door's 6 beside them): nothing bounded the checks across them
+CHECKS_ENV = "RM_PUBLISH_CHECK_SLOTS"
+CHECK_HELD_ENV = "RM_PUBLISH_CHECK_SLOT_HELD"   # in a check's env: its own door checks (a fixture publish) pass at once
+
 
 def slots_n():
     v = os.environ.get(SLOTS_ENV, "").strip()
@@ -32,6 +45,31 @@ def slots_n():
     except ValueError:
         print("treecheck_slots: %s=%r is not a number; using %d" % (SLOTS_ENV, v, SLOTS), file=sys.stderr, flush=True)
         return SLOTS
+
+
+def checks_n():
+    """The machine's bound on live door checks: RM_PUBLISH_CHECK_SLOTS, else half the cores, at least 2."""
+    dflt = max(2, (os.cpu_count() or 4) // 2)
+    v = os.environ.get(CHECKS_ENV, "").strip()
+    try:
+        return max(1, int(v)) if v else dflt
+    except ValueError:
+        print("treecheck_slots: %s=%r is not a number; using %d" % (CHECKS_ENV, v, dflt), file=sys.stderr, flush=True)
+        return dflt
+
+
+class Throttle:
+    """Shared by the threads of one publish: ok() is True at most once per say_s, so six waiting checks say one line."""
+    def __init__(self, say_s=SAY_S):
+        self.say_s, self.last, self.lock = say_s, None, threading.Lock()
+
+    def ok(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.last is None or now - self.last >= self.say_s:
+                self.last = now
+                return True
+            return False
 
 
 HELD, FREE = -2, -1      # _try_lock's two answers that are not a kept fd
@@ -53,13 +91,21 @@ def _try_lock(path, keep):
 
 
 class Gate:
-    def __init__(self, root, n=None, say_s=SAY_S, poll_s=POLL_S, out=None):
+    def __init__(self, root, n=None, say_s=SAY_S, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
+                 throttle=None):
+        """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
+        thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
+        shared by the gates of one publish, so they say one line between them."""
         self.root, self.n = root, n if n is not None else slots_n()
         self.say_s, self.poll_s, self.out = say_s, poll_s, out or sys.stderr
+        self.held_env, self.noun, self.throttle = held_env, noun, throttle
         self.fd, self.ours = None, False
 
     def say(self, text):
-        print("publish: " + text, file=self.out, flush=True)
+        if self.throttle is None or self.throttle.ok():
+            print("publish: " + text, file=self.out, flush=True)
+            return True
+        return False
 
     def _slot_paths(self):
         return [os.path.join(self.root, "slot.%d" % i) for i in range(self.n)]
@@ -100,18 +146,18 @@ class Gate:
         return out
 
     def take(self, what="tree checks"):
-        if self.fd is not None or os.environ.get(HELD_ENV):
+        if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):
             return
         qdir = os.path.join(self.root, "queue")
         try:
             os.makedirs(qdir, exist_ok=True)
-            tmp = os.path.join(qdir, ".new-%d-%d" % (os.getpid(), time.time_ns()))
+            tmp = os.path.join(qdir, ".new-%d-%d-%d" % (os.getpid(), threading.get_ident(), time.time_ns()))
             tfd = os.open(tmp, os.O_CREAT | os.O_RDWR, 0o644)
             fcntl.flock(tfd, fcntl.LOCK_EX)              # locked before it is visible, so no live ticket reads as dead
-            mine = "%020d-%d" % (time.time_ns(), os.getpid())
+            mine = "%020d-%d-%d" % (time.time_ns(), os.getpid(), threading.get_ident())
             os.rename(tmp, os.path.join(qdir, mine))
         except OSError as e:
-            self.say("could not open the tree-check line %s (%s); running the %s without it" % (self.root, e, what))
+            self.say("could not open the %s line %s (%s); running the %s without it" % (self.noun, self.root, e, what))
             return
         began, said = time.monotonic(), None
         try:
@@ -125,7 +171,7 @@ class Gate:
                             self.fd = fd
                             try:
                                 os.ftruncate(fd, 0)
-                                os.write(fd, ("%d %s\n" % (os.getpid(), " ".join(sys.argv)[:200])).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
+                                os.write(fd, ("%d %s\n" % (os.getpid(), (what + " " + " ".join(sys.argv))[:200])).encode())   # cut-ok: the lock-holder line (pid and command), not stored text
                             except OSError:
                                 pass
                             break
@@ -133,13 +179,13 @@ class Gate:
                     break
                 now = time.monotonic() - began
                 if said is None or now >= said + self.say_s:
-                    said = now if said is None else said + self.say_s
                     h = self._holders()
-                    self.say("waiting %d s for a tree-check slot, %d ahead, %d running (%s); the %s start when one frees"
-                             % (now, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what))
+                    if self.say("waiting %d s for a %s, %d ahead, %d running (%s); the %s start when one frees"
+                                % (now, self.noun, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what)):
+                        said = now if said is None else said + self.say_s
                 time.sleep(self.poll_s)
         except OSError as e:                             # the line could not be read: could not look, not a refusal
-            self.say("could not read the tree-check line %s (%s); running the %s without it" % (self.root, e, what))
+            self.say("could not read the %s line %s (%s); running the %s without it" % (self.noun, self.root, e, what))
         finally:
             try:
                 os.unlink(os.path.join(qdir, mine))
@@ -148,17 +194,18 @@ class Gate:
             os.close(tfd)
         if self.fd is None:
             return
-        os.environ[HELD_ENV] = str(os.getpid())
-        self.ours = True
-        if said is not None:
-            self.say("took a tree-check slot after %d s" % (time.monotonic() - began))
+        if self.held_env:
+            os.environ[self.held_env] = str(os.getpid())
+            self.ours = True
+        if said is not None and self.throttle is None:
+            self.say("took a %s after %d s" % (self.noun, time.monotonic() - began))
 
     def drop(self):
         if self.fd is not None:
             os.close(self.fd)                            # closing releases the flock
             self.fd = None
         if self.ours:
-            os.environ.pop(HELD_ENV, None)
+            os.environ.pop(self.held_env, None)
             self.ours = False
 
     def __enter__(self):
@@ -167,3 +214,19 @@ class Gate:
     def __exit__(self, *exc):
         self.drop()
         return False
+
+
+@contextlib.contextmanager
+def check_slot(root, what, throttle=None):
+    """Hold one of the machine's checks_n() check slots under `root` for the with block (one door check). Waits first
+    come first served, with no time limit; passes at once inside a held check slot (CHECK_HELD_ENV set: a check's own
+    fixture publish). The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
+    if os.environ.get(CHECK_HELD_ENV):
+        yield
+        return
+    g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle)
+    try:
+        g.take("checks of this publish (next: %s)" % what)
+        yield
+    finally:
+        g.drop()

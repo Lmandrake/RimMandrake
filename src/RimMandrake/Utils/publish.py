@@ -1020,6 +1020,7 @@ def landing_rev(top):
 
 PIPELINE_TESTS = os.path.join("src", "RimMandrake", "Utils", "pipeline_tests.json")
 TREECHECK_GATE = ".treecheck-slots"      # under RM_ROOT: one line per machine (treecheck_slots.py)
+CHECK_GATE = ".check-slots"              # under RM_ROOT: the machine's bound on live door checks (treecheck_slots.check_slot)
 
 
 def door_checks(top, changed):
@@ -1859,6 +1860,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
     for the whole-tree checks, which refuse on any red."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import progress_guard       # a hung check ends on no progress; a slow one on a loaded machine does not
+    import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
     from selftest_own_dirs import own_dir   # a check tree that names its owner (its name is historical: not only tests)
     limit = cfg.get("timeout_s", CHECK_CAP_S)
     env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE}
@@ -1876,7 +1878,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
         if recorded[tree] is not None:
             DR.keep(os.path.join(RM_ROOT, DOOR_READS), c["test"], rec, recorded[tree])
 
+    check_gate, say_once = os.path.join(RM_ROOT, CHECK_GATE), treecheck_slots.Throttle()
+
     def one(c, tree=top):
+        # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
+        # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
+        with treecheck_slots.check_slot(check_gate, c["test"], say_once):
+            return _one(c, tree)
+
+    def _one(c, tree):
         t0 = time.monotonic()
         # a TMPDIR of the check's own, gone after: every publish ran selftest_alpha_biomes_census.py in ours, and its
         # five git repos a run were 2,236 of the scratch cleaner's 3,836 waiting clones (2026-11-18). It carries this
@@ -1886,7 +1896,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
             try:
                 argv = [sys.executable, os.path.join(tree, c["test"])] + [str(x) for x in c.get("args") or []]
                 rec = os.path.join(tdir, "door_reads.rec") if base is not None else None
-                e = dict(env, TMPDIR=tdir)
+                e = dict(env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
                 r = progress_guard.run(argv, cwd=tree, cap_s=limit,
                                        env=_door_reads().hook_env(e, tree, rec) if rec else e)
                 if rec and r.returncode == 0:

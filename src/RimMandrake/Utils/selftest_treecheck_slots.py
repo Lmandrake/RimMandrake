@@ -38,6 +38,8 @@ assert os.path.realpath(TS.__file__) == os.path.realpath(UNDER), "imported %s, n
 BASE = tempfile.mkdtemp(prefix="tcslots-", dir=os.path.expanduser("~/.cache"))
 os.environ["PUBLISH_RM_ROOT"] = BASE
 os.environ.pop(TS.HELD_ENV, None)
+CHECK_HELD = "RM_PUBLISH_CHECK_SLOT_HELD"   # set in a door check's env: this selftest may itself run as one
+os.environ.pop(CHECK_HELD, None)
 import publish as P  # noqa: E402  (after treecheck_slots is in sys.modules: publish uses the module under test)
 import time_budget  # noqa: E402
 P.RM_ROOT = BASE
@@ -231,8 +233,8 @@ def t_one_publish_holds_one_slot_across_both_checks(tmp):
     def counted(self, what="tree checks"):
         had = self.fd
         real(self, what)
-        if had is None and self.fd is not None:
-            takes.append(what)
+        if had is None and self.fd is not None and getattr(self, "noun", "tree-check slot") == "tree-check slot":
+            takes.append(what)          # a tree-check slot; each check's own check slot is not counted here
     TS.Gate.take = counted
     try:
         buf = io.StringIO()
@@ -448,11 +450,147 @@ def t_a_text_publish_passes_held_slots(tmp):
             h.communicate()
 
 
+# a publish's check runner in its own process: _run_tree_checks of `n` probes in a plain folder, green or red
+RUNNER = r'''
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
+sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
+sys.path.insert(0, sys.argv[2])
+import publish as P
+n, hold = int(sys.argv[4]), sys.argv[5]
+try:
+    P._run_tree_checks(sys.argv[3], {"timeout_s": 120, "checks": [{"test": "probe.py", "args": [hold], "fix": "f"}
+                                                                  for _ in range(n)]})
+    print("RUNNER GREEN")
+except P.Refuse as e:
+    print("RUNNER RED %s" % e)
+'''
+
+
+def probe_dir(tmp):
+    d = os.path.join(tmp, "plain")
+    os.makedirs(d)
+    open(os.path.join(d, "probe.py"), "w").write(PROBE)
+    return d
+
+
+def runner(d, n, hold, env):
+    return subprocess.Popen([sys.executable, "-c", RUNNER, UNDER, HERE, d, str(n), str(hold)], env=env,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+def t_live_checks_never_exceed_the_machine_bound(tmp):
+    """Three publishes' check runners start at once, six checks each, with the machine's check bound at 3: at most 3
+    checks are live at any moment, and all 18 run and go green."""
+    d = probe_dir(tmp)
+    log = os.path.join(tmp, "bound.log")
+    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="3")
+    env.pop(TS.HELD_ENV, None)
+    env.pop(CHECK_HELD, None)
+    ps = [runner(d, 6, 0.6, env) for _ in range(3)]
+    outs = [p.communicate(timeout=time_budget.CALL_S)[0] for p in ps]
+    evs = events(log)
+    starts, ends = sum(1 for e in evs if e[1] == "start"), sum(1 for e in evs if e[1] == "end")
+    check(starts == 18 and ends == 18 and sum("RUNNER GREEN" in o for o in outs) == 3,
+          "live-checks-never-exceed-the-machine-bound: all 18 checks ran and all three runners went green "
+          "(%d started, %d ended; %s)" % (starts, ends, [o.strip().splitlines()[-1:] for o in outs]))
+    top = max_overlap(evs)
+    check(top <= 3 and starts == 18, "live-checks-never-exceed-the-machine-bound: at most 3 checks live at once (%d)"
+          % top)
+
+
+def hold_check_slots(tmp, root, n, log):
+    """n planted holders of the check line at `root` (each a live process holding one slot for 60 s); -> their Popens
+    once every one is in."""
+    hs = [drive(root, n, "H%d" % i, 60, log) for i in range(n)]
+    deadline = time.time() + 20
+    while sum(1 for _t, k, _n in events(log) if k == "in") < n and time.time() < deadline:
+        time.sleep(0.05)
+    return hs
+
+
+def t_a_check_inside_a_held_check_slot_never_waits(tmp):
+    """While every check slot is held, a check runner started inside a held check slot (a fixture publish run by a door
+    check) runs its checks at once: no set of checks can wait on each other."""
+    d = probe_dir(tmp)
+    hlog, log = os.path.join(tmp, "holders.log"), os.path.join(tmp, "nested.log")
+    root = os.path.join(tmp, getattr(P, "CHECK_GATE", ".check-slots"))
+    hs = hold_check_slots(tmp, root, 2, hlog)
+    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2",
+               **{CHECK_HELD: str(hs[0].pid)})
+    env.pop(TS.HELD_ENV, None)
+    t0 = time.time()
+    p = runner(d, 2, 0.1, env)
+    try:
+        # budget: danger=a nested runner that waits on its own parent's slot (the plant) holds the test with no end;
+        # budget: evidence=the plant; longest=0.4s (two 0.1 s probes, 2026-11-29), 50x
+        o = p.communicate(timeout=20)[0]
+    except subprocess.TimeoutExpired:
+        p.kill()
+        o = p.communicate()[0] + " (still waiting after 20 s)"
+    took = time.time() - t0
+    for h in hs:
+        h.kill()
+        h.communicate()
+    check("RUNNER GREEN" in o and took < 10, "a-check-inside-a-held-check-slot-never-waits: the nested runner ended "
+          "in %.1f s past held slots, reading %s" % (took, o.strip().splitlines()[-1:]))
+
+
+def t_a_waiting_check_says_so_once_per_interval(tmp):
+    """While every check slot is held, a runner of six checks says that it waits at once, on one line for the whole
+    publish (not one per check), and goes green when the holders leave."""
+    d = probe_dir(tmp)
+    hlog, log = os.path.join(tmp, "holders.log"), os.path.join(tmp, "say.log")
+    root = os.path.join(tmp, getattr(P, "CHECK_GATE", ".check-slots"))
+    hs = hold_check_slots(tmp, root, 2, hlog)
+    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="2")
+    env.pop(TS.HELD_ENV, None)
+    env.pop(CHECK_HELD, None)
+    p = runner(d, 6, 0.1, env)
+    time.sleep(1.5)
+    started = sum(1 for _t, k, _n in events(log) if k == "start")
+    for h in hs:
+        h.kill()
+        h.communicate()
+    try:
+        # budget: danger=a runner whose slots never free after the holders die (the dead-holder-never-freed plant) holds
+        # budget: the test with no end; evidence=that plant, 2026-11-29; longest=0.5s (six 0.1 s probes after the kill), 60x
+        o = p.communicate(timeout=30)[0]
+    except subprocess.TimeoutExpired:
+        p.kill()
+        o = p.communicate()[0] + "\n(still waiting 30 s after the holders died)"
+    lines = [ln for ln in o.splitlines() if "waiting" in ln and "for a check slot" in ln]
+    check(started == 0, "a-waiting-check-says-so-once-per-interval: no check ran while every slot was held (%d ran)"
+          % started)
+    check(len(lines) == 1 and "RUNNER GREEN" in o, "a-waiting-check-says-so-once-per-interval: %d waiting line(s) in "
+          "1.5 s for six waiting checks, then %s" % (len(lines), o.strip().splitlines()[-1:]))
+
+
+def t_the_bound_is_sized_from_the_cores(tmp):
+    """With no setting, the machine's check bound is half its cores, at least 2; RM_PUBLISH_CHECK_SLOTS sets another."""
+    f = getattr(TS, "checks_n", None)
+    if f is None:
+        check(False, "the-bound-is-sized-from-the-cores: treecheck_slots has no checks_n")
+        return
+    saved = os.environ.pop("RM_PUBLISH_CHECK_SLOTS", None)
+    try:
+        want = max(2, (os.cpu_count() or 4) // 2)
+        check(f() == want, "the-bound-is-sized-from-the-cores: %s with %s cores (want %d)" % (f(), os.cpu_count(), want))
+        os.environ["RM_PUBLISH_CHECK_SLOTS"] = "5"
+        check(f() == 5, "the-bound-is-sized-from-the-cores: the setting 5 reads %s" % f())
+    finally:
+        os.environ.pop("RM_PUBLISH_CHECK_SLOTS", None)
+        if saved is not None:
+            os.environ["RM_PUBLISH_CHECK_SLOTS"] = saved
+
+
 def main():
     for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served, t_a_dead_holder_frees_its_slot,
               t_a_waiter_shows_progress, t_one_publish_holds_one_slot_across_both_checks,
               t_a_check_under_a_held_slot_never_waits_again, t_a_publish_with_no_door_checks_takes_no_slot,
-              t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots):
+              t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots,
+              t_live_checks_never_exceed_the_machine_bound, t_a_check_inside_a_held_check_slot_never_waits,
+              t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -467,7 +605,7 @@ def main():
 
 PLANTS = [
     ("gate-ignored", "at-most-the-limit-run-at-once",
-     '        if self.fd is not None or os.environ.get(HELD_ENV):\n            return\n',
+     '        if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):\n            return\n',
      '        return\n'),
     ("dead-holder-never-freed", "a-dead-holder-frees-its-slot",     # a slot is a file that exists, not a held lock
      '                        fd = _try_lock(p, keep=True)\n',
@@ -475,9 +613,17 @@ PLANTS = [
      '                        if fd != HELD:\n                            open(p + ".held", "w").close()\n'
      '                            self.mpath = p + ".held"\n'),
     ("no-waiting-line", "a-waiter-shows-progress",
-     '                    self.say("waiting %d s', '                    0 and self.say("waiting %d s'),
+     '                    if self.say("waiting %d s', '                    if 0 and self.say("waiting %d s'),
     ("held-env-ignored", "a-check-under-a-held-slot-never-waits-again",
-     'if self.fd is not None or os.environ.get(HELD_ENV):', 'if self.fd is not None:'),
+     'if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):', 'if self.fd is not None:'),
+    ("check-line-ignored", "live-checks-never-exceed-the-machine-bound",
+     '    g = Gate(root, n=checks_n(), held_env=None,', '    yield\n    return\n    g = Gate(root, n=checks_n(), held_env=None,'),
+    ("check-held-env-ignored", "a-check-inside-a-held-check-slot-never-waits",
+     '    if os.environ.get(CHECK_HELD_ENV):\n        yield\n        return\n', ''),
+    ("check-waiters-say-per-check", "a-waiting-check-says-so-once-per-interval",
+     '        if self.throttle is None or self.throttle.ok():', '        if True:'),
+    ("bound-not-from-cores", "the-bound-is-sized-from-the-cores",
+     '    dflt = max(2, (os.cpu_count() or 4) // 2)', '    dflt = 32'),
 ]
 UNPLANT_DROP = ('            os.close(self.fd)                            # closing releases the flock\n',
                 '            os.close(self.fd)\n            os.unlink(self.mpath)\n')
