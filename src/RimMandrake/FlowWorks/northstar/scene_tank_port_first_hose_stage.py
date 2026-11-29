@@ -116,11 +116,6 @@ def stage_tank(s, i, d, l, planted, reelin=False):
     return ids, (ox + pos_b[0], oz + pos_b[1])
 
 
-# the stage session plays no tick: its contract is only the form the library asks for
-STAGE = scene.contract(claim="stage the tank port fixture (no run)", kind="A", exposure=c.played(1), success=[c.played(1)],
-                       forbidden=[], end=1, limit=1)
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", default=os.environ.get("RM_GAME_NAME") or "ArchBig")
@@ -129,7 +124,11 @@ def main(argv=None):
     which = a.plant or "real"
     planted = a.plant == "second_hose_uncoupled"
     ids = {}
-    with scene.open(a.game, contract=STAGE, needs={"mods": ["FlowWorks"], "map": "fresh:quicktest", "calm": "standard"}) as s:
+    # the stage session plays no tick: its contract is only the form the library asks for (made here, so that the scene,
+    # which imports this module for its layout, holds one contract)
+    stage = scene.contract(claim="stage the tank port fixture (no run)", kind="A", exposure=c.played(1), success=[c.played(1)],
+                           forbidden=[], end=1, limit=1)
+    with scene.open(a.game, contract=stage, needs={"mods": ["FlowWorks"], "map": "fresh:quicktest", "calm": "standard"}) as s:
         reels_b = {}
         for i, (d, l) in enumerate(TANKS):
             got, reels_b[i] = stage_tank(s, i, d, l, planted)

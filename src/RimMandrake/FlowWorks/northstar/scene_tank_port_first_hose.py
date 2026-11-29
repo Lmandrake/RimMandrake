@@ -38,14 +38,18 @@ The plant is staged in its own fixture save; the scene loads that save instead.
 import json
 import os
 import re
+import sys
 
 import scene
 from scene import cond as c
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:                  # `scene.py accept` runs the file by path: its folder is not on sys.path
+    sys.path.insert(0, HERE)
 from scene_tank_port_first_hose_stage import REELIN, T, TANKS, station   # one copy of the layout: the stage that saved the fixture
 
 GAME = "ArchBig"
 TICKS, LIMIT = 900, 1000
-HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "Source", "Machinery", "TankDrawnPortTable.cs")
 REEL = "comp<CompHoseReel>"
 FIXTURE = json.load(open(os.path.join(HERE, "scene_tank_port_first_hose_fixture.json"), encoding="utf-8"))
