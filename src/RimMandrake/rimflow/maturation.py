@@ -819,27 +819,34 @@ def owner_override(root, mod, owner, opened, base, what):
     return ev, ohow
 
 
-def his_word_line(rec):
-    """-> one line naming the checks that nobody ran on the walked build, because a move of this arrival (the last move
-    into pre_human, or the move from it into his_walk) passed the build match or walk_checks_stand on his word
-    (move-records-checks-standing-on-his-word, move-records-walk-checks-standing-on-his-word); the newest such move
-    speaks. None when no move of this arrival did, or the record stands before pre_human again."""
+def his_word_move(rec):
+    """-> the newest move of this arrival (the last move into pre_human, or the move from it into his_walk) that passed
+    the build match or walk_checks_stand on his word, or None (no such move, or the record stands before pre_human)."""
     if (rec or {}).get("stage") not in ("pre_human", "his_walk", "passed"):
         return None
     moves = rec.get("moves") or []
     at = [k for k, m in enumerate(moves) if m.get("to") == "pre_human"]
     mv = [m for m in moves[at[-1]:] if m.get("to") in ("pre_human", "his_walk") and m.get("build_match_on_his_word")
           ] if at else []
-    if not mv:
+    return mv[-1] if mv else None
+
+
+def his_word_line(rec):
+    """-> one line naming the checks that nobody ran on the walked build, because a move of this arrival (the last move
+    into pre_human, or the move from it into his_walk) passed the build match or walk_checks_stand on his word
+    (move-records-checks-standing-on-his-word, move-records-walk-checks-standing-on-his-word); the newest such move
+    speaks. None when no move of this arrival did, or the record stands before pre_human again."""
+    mv = his_word_move(rec)
+    if mv is None:
         return None
-    hw = mv[-1]["build_match_on_his_word"]
+    hw = mv["build_match_on_his_word"]
     runs = hw.get("to_run") or []
     what = "%d check(s) nobody ran on the walked build: %s" % (len(runs), ", ".join(runs) or "none listed")
     if not runs and hw.get("unread"):
         what = "the checks owed on the walked build could not be read"
     clause = hw.get("clause") or "build_match"
     return "%s on his word (%s, %s): %s; reading: %s" % (
-        "build match" if clause == "build_match" else clause, hw.get("owner_event"), mv[-1].get("at"), what,
+        "build match" if clause == "build_match" else clause, hw.get("owner_event"), mv.get("at"), what,
         hw.get("reading"))
 
 
@@ -1248,10 +1255,15 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                        "folder hash, the active mod list in order and the game build (build_match.py)", not wid["why"],
                        ["walk_build", rec_ref], observed="; ".join(wid["why"]) or "walk build: %s" % ", ".join(
                            "%s %s" % (k, str(wid.get(k))[:40]) for k in WALK_FIELDS),
-                       would_pass="the last in-game visit's rows name one mod_sha and build_match.py reads the walk "
-                                  "savegame's mod hash, game build and mod list on %s" % BM.WALK_HOST,
-                       fix="read the walk build on the walk machine (build_match.py check --mod %s); a visit whose rows "
-                           "name no single build is re-run" % mod, cost="rerun",
+                       would_pass=("the walk reading %s names one build with %s (his word passed this arrival's "
+                                   "build match, so no visit names it)" % (wid["walk_reading"], ", ".join(WALK_FIELDS))
+                                   if wid.get("walk_reading") else
+                                   "the last in-game visit's rows name one mod_sha and build_match.py reads the walk "
+                                   "savegame's mod hash, game build and mod list on %s" % BM.WALK_HOST),
+                       fix=("write the walk reading of the staged walk: %s" % (WALK_READING_CMD % mod)
+                            if wid.get("walk_reading") else
+                            "read the walk build on the walk machine (build_match.py check --mod %s); a visit whose "
+                            "rows name no single build is re-run" % mod), cost="rerun",
                        why_sound="RIMMANDRAKE_BIND_STAGE_EVIDENCE_TO_ONE_BUILD: a pass record names the build it passed "
                                  "(skeptical review 2026-11-15, claims_checked.md A12)")
                 tt6, _ = read_json(root, mod, "version/test_table.json")
@@ -4787,12 +4799,54 @@ def _is_savegame(path):
 WALK_FIELDS = ("mod_sha", "mod_hash", "game_build", "active_mods")
 
 
+WALK_READING = "version/walk_brief/walk_build_arrival_%d.json"     # under WALK_BRIEF_DIR; build_match.py walk-reading
+WALK_READING_CMD = ("python3 src/RimMandrake/rimflow/build_match.py walk-reading --mod %s --savegame <the walk savegame> "
+                    "(on the walk machine; it reads files only, never the bridge)")
+
+
+def walk_reading_identity(root, mod, rec, mv, out):
+    """walk_identity when his word passed the build match of this arrival (mv, his_word_move): the walk build is the
+    walk reading of this arrival (WALK_READING, written by build_match.py walk-reading from the staged walk's files),
+    which must name one build with all of WALK_FIELDS; a reading absent, unreadable or of two builds names none.
+    design/specs/2026-11-29-his-word-passes-build-match/boundary.md, his-word-walk-build-reads-the-walk-reading."""
+    p = WALK_READING % (rec.get("pre_human_arrivals") or 0)
+    out.update(walk_reading=rel(mod, p), on_his_word=(mv.get("build_match_on_his_word") or {}).get("owner_event"))
+    cmd = WALK_READING_CMD % mod
+    d, err = read_json(root, mod, p)
+    if d is None:
+        out["why"].append("his word passed this arrival's build match, and no walk reading names the walk build (%s: "
+                          "%s): write it with %s" % (rel(mod, p), err, cmd))
+        return out
+    rs = d.get("readings") if isinstance(d, dict) else None
+    if not isinstance(rs, list) or not rs or not all(isinstance(r, dict) for r in rs):
+        out["why"].append("the walk reading %s holds no readings: write one with %s" % (rel(mod, p), cmd))
+        return out
+    builds = {json.dumps([r.get(k) for k in WALK_FIELDS], sort_keys=True) for r in rs}
+    if len(builds) > 1:
+        out["why"].append("the walk reading %s names %d builds, so which one he walked is not known: delete it and "
+                          "write one reading of the staged walk with %s" % (rel(mod, p), len(builds), cmd))
+        return out
+    r = rs[-1]
+    for k in WALK_FIELDS + ("game", "deployed_folder", "savegame", "standin"):
+        if r.get(k) is not None:
+            out[k] = r[k]
+    out["walk_reading_at"] = r.get("at")
+    out["why"].extend("the walk reading %s: %s" % (rel(mod, p), w) for w in r.get("why") or [])
+    out["why"].extend("the walk reading %s names no %s: write it again with %s" % (rel(mod, p), k, cmd)
+                      for k in WALK_FIELDS if not out.get(k))
+    return out
+
+
 def walk_identity(root, mod, rec):
     """The build he walked, for the pass record: the last in-game visit's one mod_sha (read_ingame_exit's `build`) and
-    the walk savegame's mod hash, game build and mod list in order (build_match.walk_build). -> {fields..., visit,
+    the walk savegame's mod hash, game build and mod list in order (build_match.walk_build); when his word passed this
+    arrival's build match (his_word_move), the walk reading instead (walk_reading_identity). -> {fields..., visit,
     visit_record, savegame, game, standin, why[]}; why non-empty: no build identity, so no pass."""
     n = max(1, len(ingame_openings(rec)))
     out = {"visit": n, "visit_record": rel(mod, "%s/visit_%d" % (INGAME_DIR, n)), "why": []}
+    mv = his_word_move(rec)
+    if mv is not None:
+        return walk_reading_identity(root, mod, rec, mv, out)
     try:
         ex = read_ingame_exit(root, mod, n)
     except Exception as e:      # a reading that cannot run names no build

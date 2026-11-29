@@ -5,6 +5,8 @@ by name, offline, in a temp tree (selftest_maturation.py's in-game fixture: Pyre
 Item RIMMANDRAKE_LET_HIS_WORD_PASS_BUILD_MATCH_HE_WALKS_ON_HIS_OK. On 2026-11-29 his card "My ok: walk the current build"
 could not move FlowWorks to the walk brief: `maturation.py advance` refused on build_match ("visit 15 has no Exit block
 to read"), a clause with no owner override. Watched red on the base c898247f2a (14 FAIL), then green.
+Item RIMMANDRAKE_RECORD_WALK_BUILD_SO_HIS_PASS_NOT_REFUSED (walk_build reads the walk reading on his word): watched red on
+the base 186283c985 (13 FAIL), then green.
 
     python3 src/RimMandrake/rimflow/selftest_his_word_build_match.py      exit 0: every check passes
 """
@@ -30,6 +32,12 @@ CASES = ((True, "rows on another build"), (False, "a visit with no Exit block"))
 RESULTS = {}        # promise -> [(cond, what)], filled once by scenario()
 WALK = ("his-newer-word-passes-walk-checks-stand", "older-or-launched-word-leaves-walk-checks-stand-refused",
         "his-word-passes-no-other-walk-clause", "move-records-walk-checks-standing-on-his-word")
+PASS = ("his-word-walk-build-reads-the-walk-reading", "no-walk-reading-refuses-and-names-its-command",
+        "two-builds-in-the-walk-reading-refuse", "without-his-word-walk-build-reads-the-visit",
+        "his-word-passes-no-other-pass-clause", "walk-reading-command-writes-the-walk-build")
+BUILD = {"mod_sha": "abc1234", "mod_hash": "sha256:" + "a" * 64, "game_build": "1.6.4871 rev590",
+         "active_mods": ["ludeon.rimworld", "mandrake.rm.pyrelands"]}
+WRITER = getattr(BM, "write_walk_reading", None)
 
 
 def clauses(res):
@@ -51,7 +59,7 @@ def scenario():
     if RESULTS:
         return
     for k in ("his-newer-word-passes-build-match", "older-or-launched-word-leaves-build-match-refused",
-              "move-records-checks-standing-on-his-word") + WALK:
+              "move-records-checks-standing-on-his-word") + WALK + PASS:
         RESULTS[k] = []
     root = tempfile.mkdtemp(prefix="his_word_build_match_")
     keys = (BM.STANDIN_ENV, "MATURATION_CLOCK")
@@ -186,6 +194,122 @@ def run_walk_case(root, what):
                      "%s: the his_walk move's journal entry carries it" % what))
     finally:
         os.remove(wb)
+    run_pass_case(root, what)
+
+
+def reading_path(root):
+    rp = getattr(M, "WALK_READING", "version/walk_brief/walk_build_arrival_%d.json")
+    return os.path.join(root, "design", "concepts", P, rp % M.load(root, P)["pre_human_arrivals"])
+
+
+def put_reading(root, readings):
+    p = reading_path(root)
+    if readings is None:
+        if os.path.exists(p):
+            os.remove(p)
+        return
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump({"mod": P, "readings": readings}, f)
+
+
+def refusal(res, clause):
+    return " ".join("%s %s %s" % (r.get("observed"), r.get("would_pass"), (r.get("smallest_fix") or {}).get("what"))
+                    for r in res["verdict"]["refusals"] if r["clause"] == clause)
+
+
+def run_pass_case(root, what):
+    """At his_walk (moved there on his word): the clause walk_build of the move to passed reads the walk reading."""
+    reads, none_, two, visit, other, writer = (RESULTS[k] for k in PASS)
+    rec = M.load(root, P)
+    at = rec.get("stage") == "his_walk"
+    reads.append((at, "%s: the fixture stands at his_walk (%s)" % (what, rec.get("stage"))))
+    if not at:
+        return
+    try:
+        put_reading(root, None)
+        r = M.evaluate(root, P, "passed", owner=NEWER)
+        none_.append((refused_on(r, "walk_build") and "build_match.py walk-reading" in refusal(r, "walk_build"),
+                      "%s, no walk reading: walk_build refuses and names the command (%s)"
+                      % (what, refusal(r, "walk_build")[:200])))
+        put_reading(root, [dict(BUILD), dict(BUILD, mod_hash="sha256:" + "b" * 64)])
+        r = M.evaluate(root, P, "passed", owner=NEWER)
+        two.append((refused_on(r, "walk_build") and "2 builds" in refusal(r, "walk_build"),
+                    "%s, a reading of two builds: walk_build refuses (%s)" % (what, refusal(r, "walk_build")[:200])))
+        put_reading(root, [dict(BUILD, game_build=None)])
+        r = M.evaluate(root, P, "passed", owner=NEWER)
+        two.append((refused_on(r, "walk_build") and "game_build" in refusal(r, "walk_build"),
+                    "%s, a reading that names no game build: walk_build refuses" % what))
+        put_reading(root, [dict(BUILD), dict(BUILD)])
+        # without his word on the arrival's moves, the clause reads the visit as before (the reading is ignored)
+        bare = json.loads(json.dumps(rec))
+        for m in bare.get("moves") or []:
+            m.pop("build_match_on_his_word", None)
+        wid = M.walk_identity(root, P, bare)
+        visit.append((bool(wid["why"]) and "visit" in wid["why"][0] and not wid.get("walk_reading")
+                      and wid.get("mod_hash") != BUILD["mod_hash"],
+                      "%s, no move on his word, a walk reading on disk: walk_identity reads the visit (%s)"
+                      % (what, wid["why"][:1])))
+        r = M.evaluate(root, P, "passed", owner=NEWER)
+        reads.append(("walk_build" in [p["clause"] for p in r["verdict"]["passed"]],
+                      "%s, a reading of one build: walk_build passes (%s)" % (what, clauses(r))))
+        other.append((refused_on(M.evaluate(root, P, "passed"), "owner_said"),
+                      "%s, a reading of one build, no OWNER event: owner_said still refuses" % what))
+        prp = os.path.join(root, "design", "concepts", P, M.PASS_RECORD_DIR, "%s.json" % rec.get("version"))
+        os.makedirs(os.path.dirname(prp), exist_ok=True)
+        with open(prp, "w") as f:
+            f.write("{}\n")
+        other.append((refused_on(M.evaluate(root, P, "passed", owner=NEWER), "pass_record_new"),
+                      "%s, a reading of one build, a pass record on disk: pass_record_new still refuses" % what))
+        os.remove(prp)
+        tt = os.path.join(root, "design", "concepts", P, "version", "test_table.json")
+        with open(tt, encoding="utf-8") as f:
+            was = f.read()
+        other.append((r["ok"] or refused_on(r, "raid_bars_decided"),
+                      "%s: raid_bars_decided reads as before (%s)" % (what, clauses(r))))
+        res = M.advance(root, P, "passed", by="CONDUCTOR", why="his pass", owner=NEWER) if r["ok"] else r
+        b = {}
+        if res["ok"]:
+            with open(prp, encoding="utf-8") as f:
+                b = json.load(f).get("build") or {}
+            os.remove(prp)      # the next case starts with no pass record
+        reads.append((res["ok"] and all(b.get(k) == v for k, v in BUILD.items()) and bool(b.get("walk_reading")),
+                      "%s, his pass: the pass record names the walk reading's build (%s)" % (what, b)))
+        with open(tt, "w", encoding="utf-8") as f:
+            f.write(was)
+    finally:
+        put_reading(root, None)
+    run_writer_case(root, what, writer)
+
+
+def run_writer_case(root, what, writer):
+    """build_match.write_walk_reading writes the reading walk_identity reads (the walk build from files, here the
+    MATURATION_WALK_BUILD stand-in)."""
+    if WRITER is None:
+        writer.append((False, "build_match.write_walk_reading exists"))
+        return
+    sp = os.path.join(root, "_walk_standin.json")
+    with open(sp, "w") as f:
+        json.dump({k: v for k, v in BUILD.items() if k != "mod_sha"}, f)
+    was = os.environ.get(BM.STANDIN_ENV)
+    os.environ[BM.STANDIN_ENV] = sp
+    rec = M.load(root, P)
+    try:
+        out = WRITER(root, P, "selftest.rws", mod_sha=BUILD["mod_sha"], rec=dict(rec, stage="his_walk"))
+        with open(reading_path(root), encoding="utf-8") as f:
+            got = json.load(f)["readings"]
+        writer.append((len(got) == 1 and all(got[0].get(k) == v for k, v in BUILD.items()) and not out.get("why"),
+                       "%s: the writer writes one reading of the walk build (%s)" % (what, got)))
+        WRITER(root, P, "selftest.rws", mod_sha=BUILD["mod_sha"], rec=dict(rec, stage="his_walk"))
+        with open(reading_path(root), encoding="utf-8") as f:
+            got = json.load(f)["readings"]
+        writer.append((len(got) == 2, "%s: a second reading is added, never written over (%d)" % (what, len(got))))
+    finally:
+        put_reading(root, None)
+        if was is None:
+            os.environ.pop(BM.STANDIN_ENV, None)
+        else:
+            os.environ[BM.STANDIN_ENV] = was
 
 
 def report(promise):
@@ -222,6 +346,30 @@ def t_move_records_walk_checks_standing_on_his_word():
     report("move-records-walk-checks-standing-on-his-word")
 
 
+def t_his_word_walk_build_reads_the_walk_reading():
+    report("his-word-walk-build-reads-the-walk-reading")
+
+
+def t_no_walk_reading_refuses_and_names_its_command():
+    report("no-walk-reading-refuses-and-names-its-command")
+
+
+def t_two_builds_in_the_walk_reading_refuse():
+    report("two-builds-in-the-walk-reading-refuse")
+
+
+def t_without_his_word_walk_build_reads_the_visit():
+    report("without-his-word-walk-build-reads-the-visit")
+
+
+def t_his_word_passes_no_other_pass_clause():
+    report("his-word-passes-no-other-pass-clause")
+
+
+def t_walk_reading_command_writes_the_walk_build():
+    report("walk-reading-command-writes-the-walk-build")
+
+
 def main():
     t_his_newer_word_passes_build_match()
     t_older_or_launched_word_leaves_build_match_refused()
@@ -230,6 +378,12 @@ def main():
     t_older_or_launched_word_leaves_walk_checks_stand_refused()
     t_his_word_passes_no_other_walk_clause()
     t_move_records_walk_checks_standing_on_his_word()
+    t_his_word_walk_build_reads_the_walk_reading()
+    t_no_walk_reading_refuses_and_names_its_command()
+    t_two_builds_in_the_walk_reading_refuse()
+    t_without_his_word_walk_build_reads_the_visit()
+    t_his_word_passes_no_other_pass_clause()
+    t_walk_reading_command_writes_the_walk_build()
     print("%s: %d failed" % ("FAIL" if S.FAILS else "PASS", len(S.FAILS)))
     return 1 if S.FAILS else 0
 

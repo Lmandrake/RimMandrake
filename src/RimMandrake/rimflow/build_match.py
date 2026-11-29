@@ -20,6 +20,10 @@ spec design/specs/2026-11-13-maturation-pipeline.md, Stage 6 exit and Stage 7):
       reads each check's last row (visit N's, else the latest earlier visit's) against the walk build (the labelled
       savegame its Exit block names, read on Archmagi): one line per check, then cases read, how many count, the checks
       to run by name, and the worst; exit 0 only when every one counts and the walk folder is the current source
+  python3 src/RimMandrake/rimflow/build_match.py walk-reading --mod M --savegame PATH
+      when his word passed the build match (no visit names the walk build): appends the staged walk's build, read from
+      files only (the deployed folder, Version.txt, the save's and ModsConfig's lists), to the arrival's walk reading
+      that maturation.py's walk_build clause reads; exit 0 when the reading names one whole build
 
 Owner, 2026-11-21 (item RIMMANDRAKE_RERUN_ONLY_CHECKS_THE_CHANGE_TOUCHES_NOT_ALL_203), narrowing the 2026-11-17 ruling
 to the checks a change touches: "No all 203 checks should NOT have to be rerun it should only be the ones pertaining to
@@ -1245,6 +1249,55 @@ def check_visit(root, mod, n, tt, savegame, cache_dir=CACHE_DIR, runner=None, *,
     return compare(tests, last, walk, tier_lister(walk, cache_dir), relation=rel, deploy=deploy)
 
 
+def write_walk_reading(root, mod, savegame, mod_sha=None, rec=None, cache_dir=None):
+    """The walk reading of the staged walk, for a pass whose build match his word passed (no visit names the walk
+    build): walk_build's mod hash, game build and the walk savegame's mod list, the source sha whose .srchash stamps
+    the deployed folder holds (walk_source), and, on ArchBig, ModsConfig's list (the one the game loaded) against the
+    save's. Files only, never the bridge. Appended to maturation.WALK_READING of the record's arrival, never written
+    over: two readings of two builds name no walk build. -> the reading ({fields..., why[]}).
+    design/specs/2026-11-29-his-word-passes-build-match/boundary.md, walk-reading-command-writes-the-walk-build."""
+    import maturation as M
+    rec = rec if rec is not None else M.load(root, mod)
+    walk = walk_build(root, mod, savegame, cache_dir=cache_dir)
+    why = list(walk.get("why") or [])
+    deploy, sha = walk_source(root, mod, walk) if not why else (None, None)
+    if deploy:
+        why.append(deploy)
+    r = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "mod_sha": mod_sha or sha, "savegame": savegame,
+         "by": os.environ.get("RM_ROLE_UNIT") or "hand"}
+    for k in ("mod_hash", "game_build", "active_mods", "game", "walk_game", "deployed_folder", "standin"):
+        if walk.get(k) is not None:
+            r[k] = walk[k]
+    if not r["mod_sha"]:
+        why.append("no source sha read for src/RimMandrake/%s" % mod)
+    if not walk.get("standin") and walk.get("walk_game") == "a" and r.get("active_mods"):
+        cfg = _paths()[1]
+        mc = active_mods(cfg)
+        r["modsconfig"] = cfg
+        if mc is None:
+            why.append("no activeMods read from %s, so the list the game loaded is not known" % cfg)
+        elif not same_list(mc, r["active_mods"]):
+            why.append("%s and the walk savegame list different mods (ModsConfig as the row, the save as the "
+                       "reference: %s), so the list the game loaded is not known to be the save's" % (
+                           cfg, _first_diff(mc, r["active_mods"])))
+    r["why"] = why
+    p = os.path.join(M.mod_dir(root, mod), M.WALK_READING % (rec.get("pre_human_arrivals") or 0))
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+    except FileNotFoundError:
+        d = {"mod": mod, "arrival": rec.get("pre_human_arrivals") or 0, "readings": []}
+    d.setdefault("readings", []).append(r)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, indent=1, sort_keys=True)
+        f.write("\n")
+    os.replace(tmp, p)
+    r["path"] = p
+    return r
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1264,7 +1317,18 @@ def main(argv=None):
     c.add_argument("--mod", required=True)
     c.add_argument("--visit", type=int)
     c.add_argument("--root", default=REPO)
+    w = sub.add_parser("walk-reading", help="append the staged walk's build (files only) to the walk reading of the "
+                                            "record's arrival, for a pass whose build match his word passed")
+    w.add_argument("--mod", required=True)
+    w.add_argument("--savegame", required=True, help="the walk savegame he loaded (Windows or WSL path)")
+    w.add_argument("--root", default=REPO)
     args = ap.parse_args(argv)
+    if args.cmd == "walk-reading":
+        sys.path.insert(0, HERE) if HERE not in sys.path else None
+        r = write_walk_reading(args.root, args.mod, args.savegame, cache_dir=CACHE_DIR)
+        print(json.dumps({k: v for k, v in r.items() if k != "active_mods"}, sort_keys=True))
+        print("%s: %s" % ("WROTE" if not r["why"] else "WROTE, NAMES NO WALK BUILD", r["path"]))
+        return 1 if r["why"] else 0
     if args.cmd == "loaded":
         sys.path.insert(0, HERE) if HERE not in sys.path else None
         import game_names
