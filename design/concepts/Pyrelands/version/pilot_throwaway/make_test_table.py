@@ -59,25 +59,28 @@ off('T_ASH_PROBE_OFFLINE', SRC + 'selftest_pyrelands_ash_probe.py', 'PyrelandsAs
 # the offline rows of sc_fire_walks_with_wind at the shipped pace (Conductor ruling 2026-11-27 4:36 AM PST: rows in distance walked,
 # peak against burning depth); built and seen red on its two planted faults by RIMMANDRAKE_AUTOBUILD_PYRELANDS_SEVEN_BARS_LEFT_RUN_TWO
 off('T_WIND_BURN_ROWS_OFFLINE', SRC + 'selftest_pyrelands_wind_burn_rows.py', "sc_fire_walks_with_wind's rows driven by pyre_burn_sim.py's model of the shipped carry over the pace range and 40 seeds: the burn leans downwind at both bearings, the outer lanes stay unburnt, no lane and no strip holds more fires at once than one fire-life deep; a planted flood and a planted fire that ignores the wind are both red", [SRC + 'selftest_pyrelands_wind_burn_rows.py', SRC + 'wind_burn_live.py', SRC + 'pyre_burn_sim.py', K + 'RM_BurnKernel.cs'])
+# a live row's command: the northstar driver (da329b53fd; validation.py --live dies at import, and modcheck run rewrites the
+# live ModsConfig.xml): RIMMANDRAKE_REPAIR_PYRE_TABLE_COMMANDS_REMAKE_REVERTED_THEM_AGAIN, selftest_pyrelands_table_commands.py
+DRIVER = 'python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains '
 GAME = 'a running Pyrelands map with the biome\'s clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s'
 for c in scn['scenes']:
     ef, fn = c['entry_point'].split('::'); full = c['id'] == 'sc_walk'
     reqs = c.get('requirement') or []
     T[c['id']] = dict(id=c['id'], kind='live_full' if full else 'live_minimal', stage='6', file=ef, entry=fn,
         observes=c['expect'] if isinstance(c['expect'], str) else json.dumps(c['expect']), reads=[ef] + ([VAL] if ef != VAL else []) + [P + 'scenes.json'],
-        command='python.exe src\\RimMandrake\\Pyrelands\\validation.py --live %s   (%s)' % (fn, 'full list' if full else 'minimal list + mandrake.rm.biomes'),
+        command=(DRIVER + fn) if ef == VAL else 'python.exe ' + ef, command_note='full list' if full else 'minimal list + mandrake.rm.biomes',
         why_game='two weeks of ordinary play with a mid-way reload: clocks, saves and the whole list together' if full else GAME,
         why_full_list='the walk is ordinary play on his list (leaf walk_season_on_the_pyre, tier live_full)' if full else None,
         entry_exists=fn in entries(ef), item=c.get('entry_point_item'))
 for fn in ['startup_and_def_wiring', 'mapgen_log', 'grass_cover', 'animal_census', 'ambient_ash_drift', 'opening_front', 'scorchfruit_produces', 'scorchfruit_spoils', 'furnace_room', 'ashfall_weather_accumulation', 'ashfall_drifts', 'blackrain']:
     T['P_' + fn] = dict(id='P_' + fn, kind='live_minimal', stage='6', file=VAL, entry=fn, observes='older north-star proof function cited by record.json proof_evidence', reads=[VAL],
-        command='python.exe src\\RimMandrake\\Pyrelands\\validation.py --live %s' % fn, why_game=GAME, why_full_list=None, entry_exists=fn in valdefs)
+        command=DRIVER + fn, why_game=GAME, why_full_list=None, entry_exists=fn in valdefs)
 for fn, f in [('P_firefoam_aim', SRC + 'firefoam_aim_live_proof.py'), ('P_gate', SRC + 'gate_live_proof.py')]:
-    T[fn] = dict(id=fn, kind='live_minimal', stage='6', file=f, observes='live proof script cited by record.json proof_evidence', reads=[f], command='python.exe ' + f.replace('/', '\\'), why_game=GAME, why_full_list=None, entry_exists=True)
+    T[fn] = dict(id=fn, kind='live_minimal', stage='6', file=f, observes='live proof script cited by record.json proof_evidence', reads=[f], command='python.exe ' + f, why_game=GAME, why_full_list=None, entry_exists=True)
 FHL = SRC + 'firehawk_rewards_live.py'; fhdefs = set(re.findall(r'^    def (\w+)\(', open(FHL).read(), re.M))
 for fn, obs in [('firehawk_first_sighting_letter', 'a staged hawk carrying an ember on the home map, unfogged: exactly one letter pointing at it; a second carrying hawk: still one; toggle off and re-armed: none'),
                 ('firehawk_crestfeather_yield', '400 fire-hawks butchered through the patched Pawn.ButcherProducts under a fixed seed: the 35 % yield within 4 sigma; the trophy\'s Beauty and MarketValue in the running game equal the def\'s')]:
-    T[fn] = dict(id=fn, kind='live_minimal', stage='6', file=FHL, entry=fn, observes=obs, reads=[FHL], command='modcheck run Pyrelands --chains ' + fn + '   (minimal list + mandrake.rm.biomes; state reads only, flight never watched)',
+    T[fn] = dict(id=fn, kind='live_minimal', stage='6', file=FHL, entry=fn, observes=obs, reads=[FHL], command=DRIVER + fn, command_note='minimal list + mandrake.rm.biomes; state reads only, flight never watched',
         why_game=GAME, why_full_list=None, entry_exists=fn in fhdefs)
 T['RECORD_ART_SHEET'] = dict(id='RECORD_ART_SHEET', kind='record', stage='2', file='infrastructure/state/ledger/events/', observes='his approval of the shipped art sheet exists on the ledger (OWNER:1792122659817386516)', reads=['infrastructure/state/ledger/events/'])
 T['LOOK_STAGE8'] = dict(id='LOOK_STAGE8', kind='look', stage='8', file='(his walk)', observes='his walk of a fresh map: the burn line walking across deep ash, scorch-fruit right behind it, the grass greening a few days later (vision line 9)', reads=[], runs_today={'ran': False, 'why': 'Stage 8'})
@@ -273,3 +276,6 @@ for c in out['corrections']: md.append('| %s | %s | %s |' % (c['gap'], c['where'
 md += ['', '## The settings move', '', out['settings_move'], '', '## Held look statements', '', out['held_note'] + '.', '']
 open(V + 'test_table.md', 'w').write('\n'.join(md))
 print(json.dumps(cnt))
+# every in-game row keeps a command that can run (a remake put the dead validation.py --live form back twice)
+_g = subprocess.run([sys.executable, SRC + 'selftest_pyrelands_table_commands.py'], capture_output=True, text=True)
+if _g.returncode: print(_g.stdout[-3000:]); sys.exit('test_table.json written with a dead in-game command: selftest_pyrelands_table_commands.py')

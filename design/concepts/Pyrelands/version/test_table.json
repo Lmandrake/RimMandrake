@@ -601,7 +601,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live burn_line   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -631,7 +631,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live main   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Pyrelands/wind_burn_live.py",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -653,7 +653,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live ash_fertility_watered   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains ash_fertility_watered",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -681,7 +681,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live fresh_burn_bonus   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fresh_burn_bonus",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -710,7 +710,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live embergrass_regrow   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains grass_cover,embergrass_regrow",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -739,7 +739,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live scorchfruit_fire_born   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains plant_census,scorchfruit_fire_born",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -767,7 +767,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live plant_census   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains plant_census",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -795,7 +795,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live ruins   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains ruins",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -823,7 +823,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live firehawk   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -851,7 +851,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live furnace_warmth   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains furnace_warmth",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -879,7 +879,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live burrowers   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burrowers",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -935,7 +935,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live cinderfall   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains cinderfall",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -963,7 +963,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live no_ordinary_rain   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains no_ordinary_rain",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -992,7 +992,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live reload_keeps_the_burn   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains reload_keeps_the_burn",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1023,7 +1023,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live fire_sense   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_sense",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1055,7 +1055,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live firefoam_sprayer   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firefoam_sprayer",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1083,7 +1083,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live sand_shovel   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains sand_shovel",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1111,7 +1111,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live rite_hook_alone   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains rite_hook_alone",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1139,7 +1139,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live heat_dome   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains heat_dome",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1168,7 +1168,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live fire_tick_effects   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_tick_effects",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1196,7 +1196,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live flamefang_venom   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains flamefang_venom",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1224,7 +1224,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live foreign_arrivals   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains foreign_arrivals",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1253,7 +1253,7 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live firehawk_first_sighting_letter   (minimal list + mandrake.rm.biomes)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk_first_sighting_letter",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1280,7 +1280,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live startup_and_def_wiring",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains startup_and_def_wiring",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1305,7 +1305,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live mapgen_log",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains mapgen_log",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1330,7 +1330,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live grass_cover",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains grass_cover",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1355,7 +1355,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live animal_census",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains animal_census",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1380,7 +1380,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live ambient_ash_drift",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains ambient_ash_drift",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1405,7 +1405,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live scorchfruit_produces",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains scorchfruit_produces",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1430,7 +1430,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live scorchfruit_spoils",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains scorchfruit_spoils",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1455,7 +1455,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live furnace_room",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains furnace_room",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1480,7 +1480,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live ashfall_weather_accumulation",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains ashfall_weather_accumulation",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1505,7 +1505,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live ashfall_drifts",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains ashfall_drifts",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1530,7 +1530,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\validation.py --live blackrain",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains blackrain",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1554,7 +1554,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/firefoam_aim_live_proof.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\firefoam_aim_live_proof.py",
+   "command": "python.exe src/RimMandrake/Pyrelands/firefoam_aim_live_proof.py",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1579,7 +1579,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/gate_live_proof.py"
    ],
-   "command": "python.exe src\\RimMandrake\\Pyrelands\\gate_live_proof.py",
+   "command": "python.exe src/RimMandrake/Pyrelands/gate_live_proof.py",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1605,7 +1605,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/firehawk_rewards_live.py"
    ],
-   "command": "modcheck run Pyrelands --chains firehawk_first_sighting_letter   (minimal list + mandrake.rm.biomes; state reads only, flight never watched)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk_first_sighting_letter",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
@@ -1631,7 +1631,7 @@
    "reads": [
     "src/RimMandrake/Pyrelands/firehawk_rewards_live.py"
    ],
-   "command": "modcheck run Pyrelands --chains firehawk_crestfeather_yield   (minimal list + mandrake.rm.biomes; state reads only, flight never watched)",
+   "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk_crestfeather_yield",
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
