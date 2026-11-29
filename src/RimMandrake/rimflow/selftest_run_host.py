@@ -360,13 +360,66 @@ def t_host_ends_reach_the_conductor_log():
         assert rc == 2 and open(log).read() == before, (rc, text)
 
 
+def t_host_end_wakes_the_conductor_here_once():
+    """A Conductor-seat run that ended on the host, whose own finish found no live window there, posts ONE run-end wake
+    on this machine, carrying the host's WHOLE last message (its result file is not on this machine); a second beat
+    posts none, and a scan run or a run whose host window took the wake posts none
+    (RIMMANDRAKE_WAKE_CONDUCTOR_ON_STEVEDESKTOP_RUN_END_FOUR_UNSEEN: four SteveDesktop ends, 2026-11-29, unseen by the wake)."""
+    import tempfile
+    import run_end_wake as RW
+    now = 2000000.0
+    whole = "LAST MESSAGE " + "x" * 5000 + " END OF IT"
+    ends = [{"unit": "rm-a", "item": "IT_A", "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
+             "result": "success (exited 0)", "out": "/h/rm-a.out.json", "conductor_text": "rm-a on IT_A (BENCH seat): ok",
+             "wake_step": "wake none: no live Conductor window (the log line stands)", "owed_close": "close IT_A"},
+            {"unit": "rm-scan", "item": "IT_S", "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
+             "result": "success (exited 0)", "conductor_text": "rm-scan on IT_S (BENCH seat): ok",
+             "wake_step": "wake: none for a scan run (the log line stands)"},
+            {"unit": "rm-other", "item": "IT_O", "seat": "SKETCH", "status": "finished", "at": now - 900,
+             "ended": now - 60, "result": "success (exited 0)", "conductor_text": "rm-other on IT_O (SKETCH seat): ok",
+             "wake_step": "wake: not the Conductor's seat"},
+            {"unit": "rm-stale", "item": "IT_T", "seat": "BENCH", "status": "finished", "at": now - 90000,
+             "ended": now - R.WAKE_WINDOW_S - 60, "result": "success (exited 0)", "conductor_text": "rm-stale: ok",
+             "wake_step": "wake none: no live Conductor window (the log line stands)"}]
+    reports = {"rm-a": {"status": "value", "text": whole, "why": ""}}
+    with tempfile.TemporaryDirectory() as d:
+        log, state = os.path.join(d, "log.md"), os.path.join(d, "state")
+        host = Fake([(r"report_of", json.dumps(reports)), (r"all_records", json.dumps(ends))])
+
+        def waker(unit, st, out, item, owed, report=None):
+            return RW.post(unit, st, out, item, owed, root=state, alive=lambda pid: True, now=now, report=report)
+        os.makedirs(RW.wake_dir(state))
+        with open(RW.armed_path(state), "w") as f:
+            json.dump({"pid": 1, "window_pid": 2}, f)
+        rc, text = R.relay_ends("stevedesktop", now=now, runner=host, log_path=log, waker=waker)
+        pend = os.path.join(RW.wake_dir(state), "pending")
+        got = sorted(os.listdir(pend)) if os.path.isdir(pend) else []
+        assert rc == 0 and got == ["rm-a.json"], (rc, text, got)
+        assert "rm-stale" in open(log).read(), "an end too old to wake still gets its log line"
+        rec = json.load(open(os.path.join(pend, "rm-a.json")))
+        shown = RW.render([rec], state_block="")
+        assert whole in shown and "SteveDesktop" in shown and "close IT_A" in shown, shown[:600]
+        assert "COULD NOT LOOK" not in shown, shown[:600]
+        os.remove(os.path.join(pend, "rm-a.json"))      # the window took it
+        rc, text = R.relay_ends("SteveDesktop", now=now, runner=host, log_path=log, waker=waker)
+        assert rc == 0 and os.listdir(pend) == [], ("a second beat posts no wake", text, os.listdir(pend))
+        # the host's report cannot be read: the wake still goes, and says COULD NOT LOOK with the host's path
+        ends2 = [dict(ends[0], unit="rm-b", conductor_text="rm-b on IT_B (BENCH seat): ok")]
+        blind = Fake([(r"report_of", (255, "")), (r"all_records", json.dumps(ends2))])
+        rc, text = R.relay_ends("SteveDesktop", now=now, runner=blind, log_path=log, waker=waker)
+        assert rc == 0 and os.listdir(pend) == ["rm-b.json"], (text, os.listdir(pend))
+        shown = RW.render([json.load(open(os.path.join(pend, "rm-b.json")))], state_block="")
+        assert "COULD NOT LOOK" in shown and "SteveDesktop:/h/rm-a.out.json" in shown, shown[:600]
+
+
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
              t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
              t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_host_room_for_the_lane, t_host_room_reads_the_hosts_own_account_gate,
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
-             t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log)
+             t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
+             t_host_end_wakes_the_conductor_here_once)
     bad = 0
     for f in tests:
         try:

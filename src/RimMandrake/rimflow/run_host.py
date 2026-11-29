@@ -190,6 +190,11 @@ def host_gate(host, runner=subprocess.run):
 # budget: older than this is still in the host's record and `rimflow show`
 RELAY_WINDOW_S = 7 * 86400
 RELAY_HEAD = "DETACHED RUN ENDED"
+# budget: danger=a trimmed or new Conductor log has every host end of RELAY_WINDOW_S relayed again as new, and each one's
+# budget: wake carries its whole message: 240 ends, 607,448 characters in one wake, measured 2026-11-29 on SteveDesktop's
+# budget: real records against a log that lacked them; ends no work: an older end still gets its log line (the record),
+# budget: and the beat that relays a fresh end runs every 5 min (rm-run-alive.timer), 72 beats inside this window
+WAKE_WINDOW_S = 6 * 3600
 # The host's finished records since a time, with the run's report tail for a record that holds no line text (records
 # from before conductor_text). The host's own code reads them: one ssh, no model.
 _ENDS_PY = (
@@ -199,6 +204,7 @@ _ENDS_PY = (
     "    if r.get('status')!='finished' or not isinstance(r.get('ended'),(int,float)) or r['ended']<%r: continue\n"
     "    x={k:r.get(k) for k in ('unit','item','seat','status','at','ended','result','tokens','out','owed_close',"
     "'filing_refusals','conductor_text')}\n"
+    "    x['wake_step']=next((s for s in (r.get('steps') or []) if isinstance(s,str) and s.startswith('wake')),None)\n"
     "    if not x['conductor_text']:\n"
     "        try: x['tail']=' '.join(D.run_report(r, RL.read_result({'out':r.get('out') or '','err':r.get('err') or ''})).split())\n"
     "        except Exception as e: x['tail']='report UNMEASURED (%%s: %%s)'%%(type(e).__name__,e)\n"
@@ -221,6 +227,78 @@ def host_ends(host, since, runner=subprocess.run):
     return d if isinstance(d, list) else None
 
 
+# The whole last message of named host runs, read by the host's own run-end wake reader (run_end_wake.report_of), so
+# the wake here carries what its result file there says. One ssh, no model; a unit that it cannot read says why.
+_REPORTS_PY = (
+    "import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D, run_end_wake as W\n"
+    "out={}\n"
+    "for u in %r:\n"
+    "    try:\n"
+    "        r=D.read_record(u) or {}\n"
+    "        out[u]=W.report_of({'unit':u,'result':r.get('out')})\n"
+    "    except Exception as e: out[u]={'status':'could_not_look','text':'','why':'%%s: %%s'%%(type(e).__name__,e)}\n"
+    "print(json.dumps(out))\n")
+
+
+def host_reports(host, units, runner=subprocess.run):
+    """-> {unit: run_end_wake report} for the host's runs, or None when the host cannot be read."""
+    target = door(host)
+    if not target:
+        return None
+    if not units:
+        return {}
+    try:
+        r = runner(_ssh(target, "cd %s && python3 -c %s" % (BENCH, shlex.quote(_REPORTS_PY % list(units)))),
+                   capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=ssh (hang guard)
+        d = json.loads((r.stdout or "").strip().splitlines()[-1]) if r.returncode == 0 else None
+    except Exception:  # noqa: BLE001
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def wakes_here(x):
+    """A host run whose end wakes the Conductor window on this machine: a run of the Conductor's seat whose host finish
+    wanted a wake and found no live window there (its wake step), or a record from before the wake step was kept. A scan
+    run, a run that reports to its launching run, another seat's run, or one that the host's own window took: no wake."""
+    step = x.get("wake_step")
+    return x.get("seat") == "BENCH" and (step is None or step.startswith("wake none: no live")
+                                         or step.startswith("wake FAILED"))
+
+
+def _default_waker():
+    import conductor_log_guard
+    if conductor_log_guard.under_test():
+        return None
+    import run_end_wake
+    return run_end_wake.post
+
+
+def relay_wakes(host, ends, runner=subprocess.run, waker=None):
+    """Post the run-end wake here for each of the host's ended runs, with its whole last message read on the host
+    (host_reports). A report that cannot be read still wakes the window, saying COULD NOT LOOK with the host's path.
+    Never raises. -> its lines."""
+    waker = waker or _default_waker()
+    if waker is None:
+        return "\n  wake: skipped under a selftest"
+    got = host_reports(host, [x["unit"] for x in ends], runner)
+    out = []
+    for x in ends:
+        u = x["unit"]
+        where = "%s:%s" % (host, x.get("out") or "UNMEASURED (no result path in the host record)")
+        rep = (got or {}).get(u)
+        if not isinstance(rep, dict) or rep.get("status") not in ("value", "empty", "failed", "could_not_look"):
+            rep = {"status": "could_not_look", "text": "",
+                   "why": "%s: the host's report of this run could not be read over ssh (%s)" % (
+                       where, "the host could not be read" if got is None else "no report for this unit")}
+        owed = "\n".join(y for y in [x.get("owed_close") or ""] + list(x.get("filing_refusals") or []) if y)
+        try:
+            p = waker(u, x.get("result") or "UNMEASURED", where, x.get("item"), owed, report=rep)
+            out.append("wake %s: %s" % (u, p or "none: no live Conductor window (the log line stands)"))
+        except Exception as e:  # noqa: BLE001 - the log line is the record
+            out.append("wake %s FAILED: %s: %s" % (u, type(e).__name__, e))
+    return "".join("\n  " + y for y in out)
+
+
 def end_line(host, x):
     """The Conductor log text for a host run's end: the host's own line text (its finish keeps it in conductor_text),
     else one made from its record, in the shape detached_helper.finish writes."""
@@ -238,10 +316,13 @@ def end_line(host, x):
                x.get("item"), owed, refused))
 
 
-def relay_ends(host, now=None, runner=subprocess.run, log_path=None):
+def relay_ends(host, now=None, runner=subprocess.run, log_path=None, waker=None):
     """Each run that ended on `host` in the last RELAY_WINDOW_S and has no DETACHED RUN ENDED line in this machine's
-    Conductor log gets one (the host's own finish cannot write it: the log is on this machine). -> (rc, text): 0 looked
-    (n written, maybe none), 2 unknown host, 5 could not look (nothing written)."""
+    Conductor log gets one (the host's own finish cannot write it: the log is on this machine). A new line of a run that
+    wakes here (wakes_here) and ended inside WAKE_WINDOW_S also posts ONE run-end wake on this machine (relay_wakes,
+    run_end_wake.post or `waker`) with the host's whole last message: the host's finish posts to the host's own wake
+    folder, where no Conductor window waits (RIMMANDRAKE_WAKE_CONDUCTOR_ON_STEVEDESKTOP_RUN_END_FOUR_UNSEEN). -> (rc, text): 0 looked (n written, maybe
+    none), 2 unknown host, 5 could not look (nothing written)."""
     import detached_helper as D
     now = time.time() if now is None else now
     if not door(host):
@@ -258,7 +339,7 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None):
     ends = host_ends(host, now - RELAY_WINDOW_S, runner)
     if ends is None:
         return 5, "relay ends: COULD NOT LOOK at %s's run records (ssh)" % host
-    wrote = []
+    wrote, woke = [], []
     for x in sorted(ends, key=lambda y: y.get("ended") or 0):
         u = x.get("unit")
         if not u or any(u in ln for ln in seen):
@@ -266,8 +347,11 @@ def relay_ends(host, now=None, runner=subprocess.run, log_path=None):
         D.conductor_line(end_line(host, x), now, path, head=RELAY_HEAD)
         seen.append(u)
         wrote.append(u)
-    return 0, "relay ends: %s: %d ended in %d days, %d new line(s) in %s%s" % (
-        host, len(ends), RELAY_WINDOW_S // 86400, len(wrote), path, "".join("\n  " + u for u in wrote))
+        if wakes_here(x) and now - (x.get("ended") or 0) <= WAKE_WINDOW_S:
+            woke.append(x)
+    return 0, "relay ends: %s: %d ended in %d days, %d new line(s) in %s%s%s" % (
+        host, len(ends), RELAY_WINDOW_S // 86400, len(wrote), path, "".join("\n  " + u for u in wrote),
+        relay_wakes(host, woke, runner, waker) if woke else "")
 
 
 def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False):

@@ -89,14 +89,18 @@ def live_window(root=None, alive=None):
     return rec if (alive or doorbell._alive)(int(rec["window_pid"])) else None
 
 
-def post(unit, state, result_path, item=None, owed="", root=None, alive=None, now=None):
-    """-> the pending file written for a live Conductor window, or None (no live window: nothing is pending)."""
+def post(unit, state, result_path, item=None, owed="", root=None, alive=None, now=None, report=None):
+    """-> the pending file written for a live Conductor window, or None (no live window: nothing is pending). report:
+    the run's report as report_of read it on the host that ran it (run_host.relay_wakes), for a result file that is not
+    on this machine; the wake shows it instead of reading result_path."""
     if not live_window(root, alive):
         return None
     d = os.path.join(wake_dir(root), "pending")
     path = os.path.join(d, "%s.json" % unit)
-    doorbell._write_json_atomic(path, {"unit": unit, "state": state, "result": result_path, "item": item,
-                                       "owed": owed or "", "at": now or time.time()})
+    rec = {"unit": unit, "state": state, "result": result_path, "item": item, "owed": owed or "", "at": now or time.time()}
+    if report is not None:
+        rec["report"] = report
+    doorbell._write_json_atomic(path, rec)
     return path
 
 
@@ -132,6 +136,9 @@ _CAP_FIGURE = re.compile(r"\s*\([^()]*(?:\$\s?\d|weighted tokens)[^()]*\)")
 def report_of(rec):
     """-> {"status", "text", "why"}. value: the run's whole last message. empty: the file was read and its last message is
     empty. failed: an error result, its text kept. could_not_look: no result could be read; why names the path and cause."""
+    carried = rec.get("report")
+    if isinstance(carried, dict) and carried.get("status") in _HEADS:      # read on the host that ran it (post)
+        return {"status": carried["status"], "text": str(carried.get("text") or ""), "why": str(carried.get("why") or "")}
     path = rec.get("result")
     if not path:
         return {"status": "could_not_look", "text": "", "why": "no result path was recorded"}

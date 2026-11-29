@@ -25,7 +25,9 @@ wake writes no side file and cuts nothing.
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-pending-record.** `{"unit", "state", "result", "item", "at"}` as `post` writes it, and an optional `owed` line
-  (`detached_helper.owed_close`'s text, or "").
+  (`detached_helper.owed_close`'s text, or ""), and an optional `report`: `report_of`'s answer as the host that ran the
+  run read it (`run_host.relay_wakes`), for a result file that is not on this machine. `report_of` gives it back as it
+  is, and reads no file.
 - **a-result-file.** Claude's result JSON (`<unit>.out.json`): an object with `result`, and `is_error`, `subtype`,
   `result_index`, `session_id` when Claude wrote them. Its run record `<unit>.json` and its stderr `<unit>.err` stand
   beside it, or are absent.
