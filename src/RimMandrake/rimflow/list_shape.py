@@ -333,13 +333,54 @@ def holds_main(iid):
 
 # ---- the Shape run's brief ------------------------------------------------------------------------------------------
 
+PAUSED_MARK = "<!-- PAUSED -->"
+
+
 def brief_text(iid, it, row):
+    """-> the Shape brief of `iid`. When the lane's row carries shape_only (list_dispatch.shape_only: the game work pause
+    is on and the item has no home), the paused part of the brief goes in at {pause}; else {pause} is empty."""
     with open(BRIEF, encoding="utf-8") as f:
         text = f.read()
     text = text.split("<!-- BRIEF -->", 1)[-1]
+    text, _m, paused = text.partition(PAUSED_MARK)
+    only = (row or {}).get("shape_only")
+    if only:
+        paused = (paused.strip().replace("{pause_reason}", str(only.get("reason") or "no reason written"))
+                  .replace("{advancing}", ", ".join(only.get("advancing_mods") or []) or "none"))
+        text = text.replace("{pause}\n", paused + "\n")
+    else:
+        text = text.replace("{pause}\n", "")
     return (text.replace("{item}", iid).replace("{title}", str((it or {}).get("title") or "-"))
             .replace("{why_due}", str((it or {}).get("shape_why") or (row or {}).get("why") or "-"))
             .replace("{routes}", ", ".join(ROUTES)).strip() + "\n")
+
+
+def game_pause():
+    """-> the game work pause setting (list_dispatch._game_pause_setting) of RM_LIST_DISPATCH_CFG, else of the shipped
+    list_dispatch.json. Raises when it cannot be read."""
+    import list_dispatch as LD
+    return LD._game_pause_setting(os.environ.get("RM_LIST_DISPATCH_CFG") or None)
+
+
+def home_first(iid, home, pause=game_pause, unit=None):
+    """-> None when a split of `iid` may be written now, else the refusal with its repair. In a helper run (`unit`, its
+    RM_ROLE_UNIT) while the game work pause is on, an item with no home is refused: the home decides whether the pause
+    holds the work, so it is written before the split (event 2026-11-29: a Shape run built game work on a homeless
+    ticket during the pause). A pause that cannot be read refuses: could not look is never "off". A hand passes."""
+    if not unit or str(home or "").strip():
+        return None
+    line = ('python3 src/RimMandrake/rimflow/cli.py home %s --home <mod:<folder>|pipeline:<part>|game:<need>|'
+            'machine:<name>> --group <slug> --flag "LOOKS CURRENT" --seat BENCH --why "its home" --publish' % iid)
+    try:
+        s = pause()
+    except Exception as e:  # noqa: BLE001
+        return ("could not look whether game work is paused (%s: %s), and %s has no home. Repair: give it its home "
+                "first, then write the split again: %s" % (type(e).__name__, e, iid, line))
+    if not s or not s.get("on"):
+        return None
+    return ("game work is paused (%s) and %s has no home, so the pause cannot tell whether its work is game work. "
+            "Repair: give it its home first, then write the split again: %s" % (s.get("reason") or "no reason written",
+                                                                           iid, line))
 
 
 # ---- status ---------------------------------------------------------------------------------------------------------

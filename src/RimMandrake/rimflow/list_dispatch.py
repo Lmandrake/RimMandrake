@@ -1008,7 +1008,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 len(work) + 1, model, mwhy, pac(cwu), _one(it.get("wait_reason"), 160)))
         elif shape:
             row.update(model=model, cap=cap, run_n=1, kind="shape")
-            put("shape", "Shape run: %s (%s); %s" % (model, mwhy, it.get("shape_why") or "due for Shape"))
+            only = shape_only(it, facts.get("game_pause"))
+            if only:    # its brief: give the home first, and only shape game work (list_shape.brief_text)
+                row["shape_only"] = only
+            put("shape", "Shape run: %s (%s); %s%s" % (
+                model, mwhy, it.get("shape_why") or "due for Shape",
+                "; game work is paused and it has no home: the run gives its home first, and only shapes game work"
+                if only else ""))
         else:
             row.update(model=model, cap=cap, run_n=len(work) + 1)
             if look:
@@ -1339,11 +1345,11 @@ GAME_LIFT = ('python3 src/RimMandrake/rimflow/list_dispatch.py pause game off --
              'window), then ./publish src/RimMandrake/rimflow/list_dispatch.json')
 
 
-def _game_pause_setting():
-    """-> the game work pause of list_dispatch.json: None when the file is readable and has no such key, else {"on": bool,
-    "reason": str, "advancing_mods": [str]} as written. Raises when the file cannot be read or the setting is malformed:
-    a pause that cannot be read is never "off"."""
-    with open(CFG_PATH, encoding="utf-8") as f:
+def _game_pause_setting(path=None):
+    """-> the game work pause of list_dispatch.json (or of `path`): None when the file is readable and has no such key,
+    else {"on": bool, "reason": str, "advancing_mods": [str]} as written. Raises when the file cannot be read or the
+    setting is malformed: a pause that cannot be read is never "off"."""
+    with open(path or CFG_PATH, encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))
@@ -1419,6 +1425,21 @@ def _game_paused(iid, work):
     if not game:
         return None, None
     return "%s%s; %s; lift: %s" % (GAME_PAUSE_PREFIX, s.get("reason") or "no reason written", why, GAME_LIFT), None
+
+
+def shape_only(it, gp):
+    """-> {"reason", "advancing_mods"} when the Shape run of ticket `it` may only shape game work, else None. Pure. True
+    while the game work pause is on (or could not be read: never "off") and the ticket has no home, or is unplaced: its
+    home is not known, so the pause cannot yet tell whether it is game work (event 2026-11-29: the Shape run of a
+    homeless ticket that named no mod's files drew ten pictures and rewired five defs of held mods during the pause)."""
+    gp = gp or {}
+    if str((it or {}).get("home") or "") not in ("", "unplaced"):
+        return None
+    if gp.get("could_not_look"):
+        return {"reason": gp["could_not_look"], "advancing_mods": []}
+    if gp.get("on"):
+        return {"reason": gp.get("reason") or "no reason written", "advancing_mods": list(gp.get("advancing_mods") or [])}
+    return None
 
 
 def game_pause_reading(items):
@@ -2895,6 +2916,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                            if r.get("decision") == "launched"],
               "items": {r["item"]: dict({k: r.get(k) for k in ("decision", "why", "model", "unit", "need", "hold_until")
                                          + (("onboard",) if r.get("onboard") else ())
+                                         + (("shape_only",) if r.get("shape_only") else ())
                                          + (("host_no",) if "host_no" in r else ())},
                                         stage=row_stage((facts.get("items") or {}).get(r["item"]), r, now),
                                         since=ks[r["item"]][1], **_mod_fields((facts.get("items") or {}).get(r["item"]), r))

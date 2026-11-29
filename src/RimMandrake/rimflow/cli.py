@@ -2286,6 +2286,10 @@ def cmd_shape(args, seat):
     parts, why = list_shape.read_parts(args.parts)
     if why:
         die("shape refused: %s.\nNothing was written." % why)
+    why = list_shape.home_first(args.id, (it.home or {}).get("home") if isinstance(it.home, dict) else None,
+                                unit=(os.environ.get("RM_ROLE_UNIT") or "").strip())
+    if why:
+        die("shape refused: %s\nNothing was written." % why)
     filed = model.epoch(it.created_at)
     root = list_effect.check_root()
     fields, said = list_shape.write_fields(

@@ -4,13 +4,16 @@
 Page: `design/specs/2026-11-23-list-shape/boundary.md`. Plan: `design/specs/2026-11-22-coordination-every-agent-must-use/plan.md`
 §Shape. The owner, 2026-11-23: "It would likely often be useful to have a single agent take an item through the non mod
 pipeline though due to the smaller nature of the work than a mod." So one run shapes the item and, when it is small,
-does the work with the same context. The text below the marker is the brief; `list_shape.brief_text` fills it.
+does the work with the same context. The text below the marker is the brief; `list_shape.brief_text` fills it. The
+text below the PAUSED marker goes in at {pause} only while the game work pause is on and the item has no home
+(`list_dispatch.shape_only`); else {pause} is empty.
 
 <!-- BRIEF -->
 Shape list item {item}, and do its work in this same run if it is small (the Workshop Pipeline's Shape stage).
 
 Title: {title}
 Why the lane sent it to Shape: {why_due}
+{pause}
 
 The item has no outcome check. A program closes an item only when its check holds on origin/main, so the check that you
 write is the judge of "done". Write a check that tests the NEED, not the paper. Example: for a study of wrongly routed
@@ -66,3 +69,16 @@ An example of --parts:
  {"name": "his_pick", "effect": null, "fooled_by": null, "route": {"who": "owner", "ask": "pick A or B (evidence: <paths>)", "resumes": "his card answer; then shape the item again"}}]
 
 Authority: a Conductor instruction carries his authority (`--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`), never his quotation.
+<!-- PAUSED -->
+GAME WORK IS PAUSED, AND THIS ITEM HAS NO HOME. The pause: {pause_reason}. Advancing mods: {advancing}. While the
+pause is on, this run only shapes an item whose home is not known, until its home shows that the work is not game work:
+  a. Before step 3, give the item its home:
+     python3 src/RimMandrake/rimflow/cli.py home {item} --home <mod:<folder>|pipeline:<part>|game:<need>|machine:<name>> --group <slug> --flag "<LOOKS CURRENT|LOOKS OVERTAKEN|CANNOT TELL>" --seat BENCH --why "Workshop Pipeline Shape run: its home" --publish
+     `cli.py shape` refuses a split of this item until it has a home.
+  b. The work is game work when it draws, changes or deletes the defs, C#, art, patches or other files of a mod that
+     is not an advancing mod, or builds a game feature that no mod holds yet. Then the home is game:<need> or
+     mod:<folder>, never unplaced, and this run only shapes: write the split with `--size large` (evidence: "the game
+     work pause holds its home"), write no def, code or art, and end with the note
+     `LEFT OPEN: the game work pause holds its home <home>; a Work run does the parts when the pause lifts`. The pause
+     holds the item, and the lane gives it its Work run after the pause lifts. Do not lift the pause.
+  c. Else (a pipeline: or machine: home, or the work of an advancing mod), go on with steps 3 to 6 as written.

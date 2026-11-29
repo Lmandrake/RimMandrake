@@ -312,6 +312,7 @@ def t_a_new_ticket_is_due_at_the_first_tick():
     import control as C
     C.init(os.environ["RM_CONTROL_DB"])     # an empty store of this test: no pause, nothing off (read, never "blind")
     g = LD().gather({"items": {}})
+    g["pool"] = None    # this machine's clone pool (its disk floor) is not this test's: it read pool_full on SteveDesktop
     d = (g["items"] or {}).get(iid) or {}
     chk(lambda: d.get("shape_due") is True, "the lane's tick facts: the new ticket is due for Shape (%s)"
         % {k: d.get(k) for k in ("shape_due", "shape_why")})
@@ -634,6 +635,52 @@ def t_the_shape_brief_asks_for_the_need():
     chk(lambda: not re.search(r"\{[a-z_]+\}", b), "the brief has no unfilled placeholder")
 
 
+def t_a_helper_shape_of_a_homeless_item_needs_its_home_while_game_work_is_paused():
+    """Event 2026-11-29: a Shape run on a homeless ticket built game work during the game work pause. In a helper run
+    (RM_ROLE_UNIT) with the pause on, `rimflow shape --parts` of an item with no home is refused, and the refusal names
+    the `rimflow home` line; a home, the pause off, or a hand (no unit) passes; a pause that cannot be read refuses."""
+    hf = LS().home_first
+    on = lambda: {"on": True, "reason": "r", "advancing_mods": ["FlowWorks"]}  # noqa: E731
+    off = lambda: {"on": False, "reason": "r", "advancing_mods": []}  # noqa: E731
+
+    def bad():
+        raise ValueError("unreadable")
+    why = hf("RIMMANDRAKE_X", None, on, "rm-detached-x")
+    chk(lambda: why and "cli.py home RIMMANDRAKE_X" in why and "game work is paused" in why,
+        "pause on, helper run, no home: refused with the home line (%s)" % why)
+    chk(lambda: hf("RIMMANDRAKE_X", "game:art", on, "rm-detached-x") is None
+        and hf("RIMMANDRAKE_X", "pipeline:list-dispatch", on, "rm-detached-x") is None,
+        "an item with a home passes")
+    chk(lambda: hf("RIMMANDRAKE_X", None, off, "rm-detached-x") is None and hf("RIMMANDRAKE_X", None, lambda: None,
+                                                                              "rm-detached-x") is None,
+        "the pause off, or no pause key: passes")
+    chk(lambda: hf("RIMMANDRAKE_X", None, on, "") is None, "a hand shape (no role unit) passes")
+    w = hf("RIMMANDRAKE_X", None, bad, "rm-detached-x")
+    chk(lambda: w and "could not look" in w and "cli.py home" in w, "a pause that cannot be read refuses (%s)" % w)
+    # the cli: a helper run's split of a homeless item is refused while the pause is on; the home line repairs it
+    iid = "RIMMANDRAKE_TEST_SHAPE_HOMELESS_IN_GAME_PAUSE"
+    file_item(iid)
+    page("sh/page.md", "nothing yet\n")
+    cfgp = os.environ["RM_LIST_DISPATCH_CFG"]
+    with open(cfgp, "w", encoding="utf-8") as f:
+        json.dump({"game_work_pause": {"on": True, "reason": "test pause", "advancing_mods": ["FlowWorks"]}}, f)
+    try:
+        n0 = len(events())
+        rc, out = cli("shape", iid, "--parts", json.dumps([part("a")]), "--why", "selftest", unit="rm-detached-x")
+        chk(lambda: rc != 0 and len(events()) == n0 and "cli.py home %s" % iid in out,
+            "cli: pause on, helper run, no home: the split is refused with the home line, nothing written (rc %d: %s)"
+            % (rc, out[-300:]))
+        rc, out = cli("home", iid, "--home", "game:art-canon", "--group", "pictures", "--flag", "LOOKS CURRENT",
+                      "--why", "selftest")
+        rc2, out2 = cli("shape", iid, "--parts", json.dumps([part("a")]), "--size", "large", "--why", "selftest",
+                        unit="rm-detached-x")
+        chk(lambda: rc == 0 and rc2 == 0 and "shaped" in out2, "cli: after its home, the same split is written "
+            "(home rc %d, shape rc %d: %s)" % (rc, rc2, (out + out2)[-300:]))
+    finally:
+        with open(cfgp, "w", encoding="utf-8") as f:
+            f.write("{}")
+
+
 def t_each_limit_names_its_danger():
     with open(os.path.join(HERE, "list_dispatch.json"), encoding="utf-8") as f:
         cfg = json.load(f)
@@ -671,13 +718,17 @@ def main():
     X.update(root=os.path.join(top, "root"))
     os.makedirs(X["root"])
     keys = ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS", "RIMFLOW_GITINDEX", "RIMFLOW_PROBE", "RM_LIST_EFFECT_ROOT",
-            "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT", "RM_WORK_BUNDLE_DIR")
+            "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT", "RM_WORK_BUNDLE_DIR",
+            "RM_LIST_DISPATCH_CFG")
     saved = {k: os.environ.get(k) for k in keys}
     os.environ.update(RIMFLOW_LEDGER=os.path.join(top, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(top, "items"),
                       RIMFLOW_GITINDEX="off", RIMFLOW_PROBE="no-reading", RM_LIST_EFFECT_ROOT=X["root"],
                       RM_CONTROL_DB=os.path.join(top, "control.db"),
                       RM_PIPELINE_PAUSE_FILE=os.path.join(top, "pause.json"),
-                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_WORK_BUNDLE_DIR=os.path.join(top, "wb"))
+                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_WORK_BUNDLE_DIR=os.path.join(top, "wb"),
+                      RM_LIST_DISPATCH_CFG=os.path.join(top, "list_dispatch.json"))
+    with open(os.environ["RM_LIST_DISPATCH_CFG"], "w", encoding="utf-8") as f:
+        f.write("{}")       # no game work pause: the shipped pause never decides a test's shape write
     os.environ.pop("RM_ROLE_UNIT", None)
     os.makedirs(os.environ["RIMFLOW_ITEMS"])
     try:
@@ -702,6 +753,7 @@ def main():
                   t_a_reshape_by_another_party_starts_the_run_count_again,
                   t_status_lists_every_item_due_for_shape,
                   t_the_shape_brief_asks_for_the_need,
+                  t_a_helper_shape_of_a_homeless_item_needs_its_home_while_game_work_is_paused,
                   t_a_named_item_of_an_onboard_home_joins_its_onboarding_run,
                   t_each_limit_names_its_danger):
             try:

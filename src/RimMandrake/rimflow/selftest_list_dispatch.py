@@ -1976,9 +1976,10 @@ GAME_TICKETS = {
  G_OLD_PIPE_HOME, G_MODHOME) = list(GAME_TICKETS)
 
 
-def _game_world(setting):
-    """The game work pause fixture: GAME_TICKETS in a fake ledger, the real `_off` over a settings file that holds
-    `game_work_pause: setting` (None: no such key, the parent's file), onboard_classes all on. -> (tick, gather)."""
+def _game_world(setting, extra=None, extra_events=()):
+    """The game work pause fixture: GAME_TICKETS (and `extra`, of the same form) in a fake ledger, then `extra_events`,
+    the real `_off` over a settings file that holds `game_work_pause: setting` (None: no such key, the parent's file),
+    onboard_classes all on. -> (tick, gather)."""
     import contextlib
     import control
     import detached_helper as DH
@@ -1988,7 +1989,7 @@ def _game_world(setting):
     import work_bundle as WB
     ld = LD()
     evs = []
-    for iid, (home, title, effect, filed) in GAME_TICKETS.items():
+    for iid, (home, title, effect, filed) in dict(GAME_TICKETS, **(extra or {})).items():
         e = {"id": iid, "event": "file", "for": "BENCH", "seat": "BENCH", "kind": "task", "title": title, "ts": filed}
         if effect:
             e["effect"] = effect
@@ -2000,6 +2001,7 @@ def _game_world(setting):
              "ts": "2026-11-27T01:00:00Z"},
             {"id": G_LIVE, "event": "live", "result": "broken", "detail": "the timer died", "seat": "RUNNER",
              "ts": "2026-11-27T02:00:00Z"}]
+    evs += list(extra_events)
     world = LM.replay(evs)
     d = tempfile.mkdtemp(prefix="ld_game_")
     cfgp = os.path.join(d, "list_dispatch.json")
@@ -2129,6 +2131,56 @@ def t_the_game_work_pause_never_holds_pipeline_work():
     facts = gather()
     mem, _left = _onboard_members(facts, "pipeline:list-dispatch")
     chk(lambda: G_OLD_PIPE_HOME in mem, "pause on: a pipeline home's old ticket still joins its onboarding run (%s)" % sorted(mem))
+
+
+G_HOMELESS = "RIMMANDRAKE_JUDGE_SPUN_PICTURES_NO_HOME_YET"
+G_HOMED = "RIMMANDRAKE_FIX_LANE_ROW_PIPELINE_HOME_NEW"
+HOMELESS_TICKETS = {G_HOMELESS: (None, "judge nine spun pictures: draw sides or plan view", None, "2026-12-01T00:00:00Z"),
+                    G_HOMED: ("pipeline:list-dispatch", "fix a lane row", None, "2026-12-01T00:00:00Z")}
+
+
+def t_a_homeless_ticket_only_shapes_while_game_work_is_paused():
+    """Event 2026-11-29: a Shape run on a homeless ticket that named no mod's files drew ten pictures and rewired five
+    building defs of held mods while game work was paused. With the pause on, the Shape row of a ticket with no home
+    carries shape_only and its brief says that the run gives the home first and only shapes game work; once that run
+    wrote a game: home and a split, the ticket gets no Work run and reads held by the pause."""
+    import re
+    import list_shape as LSm
+    tick, gather = _game_world(GAME_ON, extra=HOMELESS_TICKETS)
+    rd = tick()
+    r = rd["items"].get(G_HOMELESS) or {}
+    chk(lambda: r.get("decision") == "would_shape" and r.get("shape_only"),
+        "pause on: a homeless ticket's Shape row carries shape_only (%s: %s; %s)" % (r.get("decision"), r.get("why"),
+                                                                                  r.get("shape_only")))
+    it = (gather().get("items") or {}).get(G_HOMELESS) or {}
+    b = LSm.brief_text(G_HOMELESS, it, r)
+    for w in ("GAME WORK IS PAUSED", "this run only shapes", "cli.py home %s" % G_HOMELESS, "--size large", GAME_WHY,
+              "FlowWorks", "LEFT OPEN: the game work pause holds its home"):
+        chk(lambda w=w: w in b, "pause on: the Shape brief of a homeless ticket says %r" % w)
+    chk(lambda: not re.search(r"\{[a-z_]+\}", b), "the paused brief has no unfilled placeholder")
+    h = rd["items"].get(G_HOMED) or {}
+    chk(lambda: h.get("decision") in ("would_shape", "bundled") and not h.get("shape_only")
+        and "only shapes" not in LSm.brief_text(G_HOMED, {}, h),
+        "pause on: a ticket with a pipeline: home shapes and works as before (%s: %s)" % (h.get("decision"), h.get("why")))
+    tick0, _g0 = _game_world(dict(GAME_ON, on=False), extra=HOMELESS_TICKETS)
+    r0 = tick0()["items"].get(G_HOMELESS) or {}
+    b0 = LSm.brief_text(G_HOMELESS, {}, r0)
+    chk(lambda: r0.get("decision") == "would_shape" and not r0.get("shape_only") and "only shapes" not in b0
+        and "GAME WORK IS PAUSED" not in b0, "pause off: the homeless ticket's Shape brief lets the run do the work (%s)"
+        % r0.get("decision"))
+    # the Shape run gave a game: home and a split with a check: the lane reads that home, and the pause holds the ticket
+    shaped = [{"id": G_HOMELESS, "event": "home", "home": "game:art-canon", "group": "pictures", "flag": "LOOKS CURRENT",
+               "seat": "BENCH", "ts": "2026-12-01T01:00:00Z"},
+              {"id": G_HOMELESS, "event": "shape", "size": "large", "check": "cmd:false",
+               "parts": [{"name": "sides", "effect": "cmd:false", "fooled_by": "x", "route": None}],
+               "seat": "BENCH", "ts": "2026-12-01T01:00:01Z"}]
+    tick2, _g2 = _game_world(GAME_ON, extra=HOMELESS_TICKETS, extra_events=shaped)
+    rd2 = tick2()
+    dcs, why = _dec(rd2, G_HOMELESS)
+    chk(lambda: dcs == "off" and "game work is paused" in why and "game:art-canon" in why
+        and not any(x["item"] == G_HOMELESS for x in rd2["launched"]),
+        "after its Shape run gave a game: home, the ticket gets no Work run and reads held by the pause (%s: %s)"
+        % (dcs, why))
 
 
 def t_the_game_pause_command_sets_one_line_and_counts_the_held():
@@ -2554,6 +2606,7 @@ def main():
               t_the_game_work_pause_holds_every_route_of_game_work,
               t_the_game_work_pause_never_holds_pipeline_work,
               t_the_game_pause_command_sets_one_line_and_counts_the_held,
+              t_a_homeless_ticket_only_shapes_while_game_work_is_paused,
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
               t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
               t_a_dead_lane_run_is_finished_and_its_clone_returned,

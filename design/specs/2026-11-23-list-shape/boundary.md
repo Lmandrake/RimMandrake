@@ -138,6 +138,14 @@ skills or models, or the run needs help. Asking for help (a `LEFT OPEN:` note, a
   or due, by age too.
 - **the-shape-brief-asks-for-the-need.** The brief names the item, the worth-the-touch test, the four routes, the
   `fooled_by` line, the size rule, and the `rimflow shape` command.
+- **a-helper-shape-of-a-homeless-item-needs-its-home-while-game-work-is-paused.** In a helper run (`RM_ROLE_UNIT`)
+  while `game_work_pause.on` is true, `rimflow shape --parts` of an item with no home writes nothing, and its refusal
+  names the `rimflow home` line that repairs it (`list_shape.home_first`). An item with a home, the pause off or no
+  pause key, and a hand shape (no role unit) pass. A pause that cannot be read refuses, with the same repair. The Shape
+  brief of such an item carries the paused part: give the home first; when the work is game work, write the split
+  `large`, build nothing, and end with `LEFT OPEN: the game work pause holds its home`. Why: on 2026-11-29 the Shape
+  run of RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS, a homeless ticket that named no mod's files, drew ten
+  pictures and rewired five building defs of non-advancing mods (Stillsand on his hold list) during the pause.
 - **each-limit-names-its-danger.** `shape_from` in `list_dispatch.json` has a `_shape_from_doc` that names the danger
   it guards. No `shape_grace_h` key is set, in the file or as a default in code.
 

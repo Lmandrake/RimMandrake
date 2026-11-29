@@ -363,6 +363,14 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   item (`OPS_*`), a live promise item (it holds a `--live` promise, or its promise broke), and a ticket of an advancing
   mod are never game work: they launch as before with the pause on, and the pause's own setting is not read for them,
   so even a setting that cannot be read holds no pipeline repair.
+- **a-homeless-ticket-only-shapes-while-game-work-is-paused.** While `game_work_pause.on` is true (or the setting could
+  not be read), the Shape row of a ticket with no home (or `unplaced`) carries `shape_only` (`shape_only`, pure), in the
+  reading too, and its brief (`list_shape.brief_text`) holds the paused part: the run gives the home first and, when
+  the work is game work, only shapes. A ticket with a home, and every row with the pause off, is as before. Once that
+  run wrote a `game:` home and a split with a check, the ticket's row reads `off`, "game work is paused", and no Work
+  run starts: the lane reads the home that the Shape run wrote before any Work run. Why: on 2026-11-29 a homeless
+  ticket read "it names no mod's files", went to Shape, and its Shape run judged it small and built game work in the
+  pause (RIMMANDRAKE_HOLD_HOMELESS_GAME_TICKET_SHAPE_RUN_BUILT_DURING_PAUSE).
 - **the-game-pause-command-sets-one-line-and-counts-the-held.** `list_dispatch.py pause game on|off|status [--why ...]`
   sets the one `game_work_pause` line of `list_dispatch.json` and leaves every other line byte for byte;
   `pause on|off|show` keeps its present words for the code review pause. `status` prints the pause, its reason, its
