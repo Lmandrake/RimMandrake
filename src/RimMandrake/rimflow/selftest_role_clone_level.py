@@ -310,6 +310,13 @@ def t_a_twin_held_by_dirt_is_stranded_with_its_fix():
           and "code.txt" in (got.get("why") or "") and not res["ok"] and "seat_sync.py" in (res.get("why") or ""),
           "a-twin-held-by-dirt-is-stranded-with-its-fix",
           "state=%s why=%s fix=%s land ok=%s" % (got.get("state"), (got.get("why") or "")[:160], fix[-120:], res["ok"]))
+    # the printed fix, run as printed from outside the clone once the dirt is dealt with, levels it
+    git(clone, "checkout", "--", "code.txt")
+    ran = subprocess.run(["sh", "-c", fix], cwd=TMP, capture_output=True, text=True, timeout=300,  # budget: class=call
+                         stdin=subprocess.DEVNULL) if fix else None
+    check(ran is not None and ran.returncode == 0 and level_after(clone),
+          "a-twin-held-by-dirt-is-stranded-with-its-fix (its fix, run from outside, levels the clone)",
+          "rc=%s %s" % (ran and ran.returncode, ((ran.stdout + ran.stderr).strip()[-200:]) if ran else "no fix"))
 
 
 def t_could_not_look_is_unmeasured_not_level():
