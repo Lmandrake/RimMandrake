@@ -7,3 +7,10 @@ DONE flamefang_venom reload_rc=0 rc=1 180s 06:14:43
 DONE foreign_arrivals reload_rc=0 rc=1 50s 06:15:33
 DONE firehawk_first_sighting_letter reload_rc=0 rc=1 60s 06:16:33
 END b1 2026-11-29 06:16:33
+START b2 2026-11-29 06:46:47
+DONE mapgen_log reload_rc=0 rc=1 28s 06:47:15
+DONE grass_cover reload_rc=0 rc=1 28s 06:47:43
+DONE animal_census reload_rc=0 rc=1 31s 06:48:14
+DONE ambient_ash_drift reload_rc=0 rc=1 42s 06:48:56
+DONE scorchfruit_produces reload_rc=0 rc=1 64s 06:50:00
+END b2 2026-11-29 06:50:00
