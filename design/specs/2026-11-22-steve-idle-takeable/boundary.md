@@ -59,8 +59,9 @@ test of its name in `src/RimMandrake/Utils/selftest_steve_visit_feed.py`; the si
   SteveDesktop (hosts `stevedesktop` and `stevedesktop.b`): on 2026-11-23 the visit's jobs ran on Steve2 and the point,
   reading Steve1 only, counted their checks as waiting.
 - **could-not-look-is-unmeasured.** The point reads UNMEASURED when the dispatch reading is missing, stale or has no
-  block, when the owner's hold could not be read, when a queue directory cannot be read, or when an in-game mod is
-  missing from the reading and no other waiting check is known.
+  block, or when a queue directory cannot be read. It also reads UNMEASURED when no other waiting check is known and an
+  in-game mod's owner hold could not be read or the mod is missing from the reading. When another mod's check waits,
+  the point reads MEASURED `waiting` and names the unread mods (`unread`): the waiting count is real.
 - **the-rule-alarms-to-the-conductor-log.** `ops_watch_rules.json` holds the target on `steve.idle_with_takeable_min`:
   over 30, an alarm with a fixed name, the Conductor log, and a why that names the danger and the 5.5 h.
 
