@@ -105,6 +105,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "the verdict decides the rotation");
                 RiverSwitchFlipChecks.Has(src, @"eng\.IsExcavated\(c\) \|\| eng\.IsSourceCell\(c\)", "a channel side is dug or natural liquid");
                 RiverSwitchFlipChecks.Has(src, @"return edifice is Building_RM_FlowDoor;", "only flow doors are re-scored");
+                // RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_FOURTEEN_FAILURES_BACK (fresh read of d72a515be5): the walls layer rebuilds before a
+                // new or unseen sluice is drawn, and vanilla writes a 1x1 door's turn into Rotation only when it draws the door, so
+                // Window reading door.Rotation laid the sheet over a drained side; it reads the drawn turn, as SealPanel does
+                string walls = RiverSwitchFlipChecks.Src("Superdeep/RM_ExcavationWalls.cs");
+                RiverSwitchFlipChecks.Has(walls, @"int rot = RM_FlowDoorRules\.SealPanel\(door\);",
+                    "can-fail: a shut sluice's sheet window reads the turn the door is drawn with (SealPanel), not its stored Rotation");
             });
         }
     }

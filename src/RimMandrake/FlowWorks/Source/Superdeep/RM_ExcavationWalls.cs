@@ -1128,7 +1128,9 @@ namespace RimMandrake.FlowWorks
 			{
 				return;
 			}
-			int rot = door.Rotation.AsInt;
+			// the turn the door is drawn with (SealPanel: DoorUtility.DoorRotationAt): this layer can rebuild before a new or
+			// unseen sluice is drawn, while its stored Rotation still holds its spawn turn
+			int rot = RM_FlowDoorRules.SealPanel(door);
 			bool sideView = rot == 1 || rot == 3;
 			IntVec3 lo = c + (sideView ? IntVec3.West : IntVec3.South), hi = c + (sideView ? IntVec3.East : IntVec3.North);
 			RM_PitReliefMath.SluiceHalf(rot, !DrainedDug(map, eng, lo), !DrainedDug(map, eng, hi), out wx0, out wx1, out wz0, out wz1);
