@@ -19,6 +19,7 @@ guess: its observations carry origin "auto" (declared lines "declared"), and onl
 `items` is {id: {"state", "successor"}} or a callable (None: the ledger replay); `repo` is the checkout sha checks run in.
 """
 import difflib
+import gc
 import json
 import os
 import re
@@ -564,7 +565,16 @@ def _declared_check(obs, decls, bad, ctx):
 def _supervise(args, deadline_s):
     """Fork one child, read its observations as they arrive, kill it at the deadline. -> (observations, cut_off)."""
     r, w = os.pipe()
-    pid = os.fork()
+    # the child inherits the caller's whole heap (the Dispatch tick: about 430 MB under a 1 GB limit); frozen, the
+    # inherited objects are never traversed by a collection in the child, so their pages are not copied
+    # (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG: a bench child copied 260 of 597 MB, frozen 45 MB)
+    pid = None
+    gc.freeze()
+    try:
+        pid = os.fork()
+    finally:
+        if pid != 0:
+            gc.unfreeze()
     if pid == 0:
         code = 0
         try:

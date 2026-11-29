@@ -96,6 +96,37 @@ check(ln["door"] == "claim" and ln["run_id"] == f["preflight_run"] and {"E1", "E
 check("E1" in txt and "pickup stops a wrong declared fact" in txt and f["preflight"].startswith("fail"),
       "shadow: the FAILs print, the door's mode is said, verdict on the event")
 
+# the fork copies none of the parent's heap when the child collects (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG:
+# a launch's preflight forks the Dispatch tick, about 430 MB, inside its 1 GB limit; a cyclic collection in the child
+# writes every inherited object's header, so a bench child copied 260 of 597 MB, and with gc.freeze 45 MB)
+import gc  # noqa: E402
+
+
+def _private_dirty_mb():
+    with open("/proc/self/smaps_rollup") as f:
+        return sum(int(ln.split()[1]) for ln in f if ln.startswith("Private_Dirty")) / 1024.0
+
+
+_heap = [{"k%d" % i: [i, str(i)]} for i in range(600000)]     # about 200 MB the child inherits
+_real_child = TP._child
+
+
+def _collecting_child(*a):
+    emit = a[-1]
+    _mine = [{"y": i} for i in range(50000)]
+    gc.collect()
+    emit({"id": "COW", "ref": None, "status": "PASS", "ms": 0.0, "fix": "", "evidence": "%.1f" % _private_dirty_mb()})
+
+
+TP._child = _collecting_child
+try:
+    _got, _cut = TP._supervise((None,) * 9, 60)
+finally:
+    TP._child = _real_child
+_mb = [float(o["evidence"]) for o in _got if o.get("id") == "COW"]
+check(_mb and _mb[0] < 60, "fork: a child that collects copies under 60 MB of a 200 MB parent heap (read %s MB)" % _mb)
+del _heap
+
 # ticket 4 (the stop at claim and start) is tested in selftest_preflight_enforce.py
 os.environ["RIMFLOW_PREFLIGHT_BREAK"] = "1"
 sb = TP.Shadow("start", "X", runs_path=SRUNS).run()
