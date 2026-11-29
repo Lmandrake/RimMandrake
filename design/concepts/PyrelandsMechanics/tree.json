@@ -283,7 +283,7 @@
    ],
    "leaf_kind": "walk",
    "clause_kind": "change",
-   "experience": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit. In ordinary play a rite party comes on its own, lights the grass and picks behind the front.",
+   "experience": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit.",
    "scenario": "Script: force a rite, save mid-harvest, reload and compare; sc_walk_scar_warning sends a colonist to pick in the scar of a forced rite; sc_rite_second_order repeats the rite in a second order, with the colonist picking before the party comes; a switch off under a rite; the roll offline.",
    "false_pass": [
     "the reload is from a save made before the party arrived"

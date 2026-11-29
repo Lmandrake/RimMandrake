@@ -639,7 +639,7 @@
    ],
    "leaf_kind": "walk",
    "clause_kind": "preserve",
-   "experience": "The player walks a lived-in Contagion colony through a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story.",
+   "experience": "On a prepared Contagion colony the player sees a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story.",
    "scenario": "Script: touch a colonist, inject a host, jump the Burn clock to mid-tells, save, reload and compare; sc_walk_natural_burn_dash lets the Burn clock start a natural Burn and orders one dash; then, from one checkpoint, a Repulsor Burn and a birth, and the same two repeated in a second order.",
    "false_pass": [
     "a reload compared with itself",

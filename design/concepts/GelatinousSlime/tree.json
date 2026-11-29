@@ -348,7 +348,7 @@
    ],
    "leaf_kind": "walk",
    "clause_kind": "preserve",
-   "experience": "At ordinary play zoom, the player can resume a mid-journey save, repeat the chosen-gene rescue and carry on with a prepared colony. The body stays useful and its costs stay legible through a different order of the main actions.",
+   "experience": "At ordinary play zoom, the player can resume a mid-journey save and repeat the chosen-gene rescue with a fresh dose. After the reload the body keeps its gains, and its gains and costs stay legible through a different order of the main actions.",
    "scenario": "walk_reload_repeat: one patient saved mid-absorption and reloaded. repeat_with_fresh_dose repeats the core action. production_and_expedition_order: one order, then the second order from the same checkpoint.",
    "false_pass": [
     "Only a fresh two-pawn save works",

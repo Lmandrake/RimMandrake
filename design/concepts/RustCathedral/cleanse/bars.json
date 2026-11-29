@@ -308,7 +308,7 @@
     },
     {
       "id": "B7",
-      "says": "Across a full-map season with the complete shipped biome active, a colony can repeat the route, salvage, disturbance, withdrawal and repayment cycle after a midway reload and changed action order without losing readable choices to a flood, a barren map, a stall or an error storm.",
+      "says": "On a full map with the complete shipped biome active, a colony can repeat the route, salvage, disturbance, withdrawal and repayment cycle after a midway reload and changed action order without losing readable choices to a flood, a barren map, a stall or an error storm.",
       "meant": {
         "intent": "Reject a system that only works in isolated demonstrations: land, life and temper must remain playable together over their own cycle.",
         "source": "Whole-bar requirement in this cleanse brief; owner-selected salvage/temper experience; delegated failure regimes and repeated-visit story from all kept mechanics.",
