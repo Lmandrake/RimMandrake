@@ -50,4 +50,4 @@ folder.
 - **the-door-names-the-paths-publish-checks.** On the real `pipeline_tests.json`, `land_door.pipeline_hits` names the
   same paths as the two conditions of `publish.pipeline_checks`.
 
-Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).
+Later lists beside this page: `polish.md`; `next_version.md` (none yet).
