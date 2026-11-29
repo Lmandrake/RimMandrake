@@ -47,6 +47,25 @@ for _p in (HERE, UTILS, os.path.join(UTILS, "modcheck")):
 
 import extensions as EXT  # noqa: E402
 import extensions_rivers as RIV  # noqa: E402  (River Works merge 409d1f57c: its chains run here too)
+import clockgate as CG  # noqa: E402
+
+# In-game visit 14 (2026-11-28): Pyrelands (in mandrake.rm.biomes, on flowworks_list) sends one ThreatSmall letter "No water
+# here" per player home with no open water (MapComponent_BurnLine.WarnIfDry); the dry calm site has none. Beside a chain's own
+# declared hostile it voided plot_G_pit (is_fixture_arrival refuses any threat letter). The suite runs inside this expected
+# disturbance: exactly that letter, and the arrival of a hostile the test declared, resume; nothing else does
+# (selftest_extension_proof_site_letter.py).
+DRY_LAND_LETTER = "No water here"
+
+
+def _site_noise(t):
+    if t.get("critical"):
+        return False
+    if t.get("kind") == "letter":
+        return t.get("subject") == DRY_LAND_LETTER
+    return t.get("kind") == "hostile_arrival" and CG._thing_number(t.get("subjectId")) in CG.FIXTURE_IDS
+
+
+SITE_NOISE = ("Pyrelands' one-time dry-land letter beside the test's own fixture", _site_noise)
 
 
 def declared():
@@ -218,7 +237,8 @@ def main(argv=None):
         # anchor put plot row 2 (G/H/T) inside the 10-cell edge-sink band, which drained every pit and channel there
         # (pump channel F 0, pit_fill_effects "nobody in liquid").
         anchor = (int(mi.get("sizeX", 250)) // 2 - 12, int(mi.get("sizeZ", 250)) // 2 - 7)
-        summ = runner.run_suite(sub, s, anchor=anchor, mod=None, situational=True, policy="abort")
+        with CG.expected_disturbance(*SITE_NOISE):
+            summ = runner.run_suite(sub, s, anchor=anchor, mod=None, situational=True, policy="abort")
         summ["anchor"] = anchor
         summ["site_save"] = None if loaded is None else {k: loaded.get(k) for k in ("site", "save", "load_s", "ready_s", "verified")}
     summ["wall_s"] = round(time.time() - t0, 1)
