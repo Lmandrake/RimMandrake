@@ -198,10 +198,26 @@ def state_dir():
     return doorbell.state_dir()
 
 
+# Folders runs_dir made in this process. A mkdir of a folder that exists is one round trip to the Windows drive: one
+# dry tick of 2026-11-28 made 3,983 of them, one for each record it read (design/specs/2026-11-28-record-reads-make-no-
+# folder/boundary.md). So each folder is made once per process; the writers here make it again if it went since.
+_RUNS_DIRS = set()
+
+
 def runs_dir(root=None):
     d = os.path.join(root or state_dir(), "detached")
-    os.makedirs(d, exist_ok=True)
+    if d not in _RUNS_DIRS:
+        os.makedirs(d, exist_ok=True)
+        _RUNS_DIRS.add(d)
     return d
+
+
+def _remade(path):
+    """The folder of path, made again after a write found it gone; forgets it from _RUNS_DIRS first."""
+    d = os.path.dirname(path)
+    _RUNS_DIRS.discard(d)
+    os.makedirs(d, exist_ok=True)
+    _RUNS_DIRS.add(d)
 
 
 def record_path(unit, root=None):
@@ -220,7 +236,12 @@ def write_record(rec, root=None):
     # a temp name of its own: two writers sharing <record>.tmp could publish a half-written file
     # (RIMMANDRAKE_UNIQUE_TEMP_PER_RECORD_WRITE_SHARED_TMP)
     tmp = "%s.%d.%d.tmp" % (p, os.getpid(), time.monotonic_ns())
-    with open(tmp, "w", encoding="utf-8") as f:
+    try:
+        f = open(tmp, "w", encoding="utf-8")
+    except FileNotFoundError:
+        _remade(tmp)
+        f = open(tmp, "w", encoding="utf-8")
+    with f:
         json.dump(rec, f, indent=1)
     os.replace(tmp, p)
 
@@ -240,8 +261,13 @@ def reserve_record(rec, root=None, tries=100):
     its launch_failed record overwrote the RUNNING helper's (DETACHED_LAUNCH_FIX_SAME_SECOND_CLOBBER)."""
     for n in range(1, tries + 1):
         unit = unit_name(rec["seat"], rec["item"], rec["at"], n)
+        p = record_path(unit, root)
         try:
-            fd = os.open(record_path(unit, root), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            try:
+                fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+            except FileNotFoundError:
+                _remade(p)
+                fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
         except FileExistsError:
             continue
         d = runs_dir(root)
