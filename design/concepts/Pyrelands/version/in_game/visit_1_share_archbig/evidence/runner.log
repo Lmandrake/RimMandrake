@@ -14,3 +14,11 @@ DONE animal_census reload_rc=0 rc=1 31s 06:48:14
 DONE ambient_ash_drift reload_rc=0 rc=1 42s 06:48:56
 DONE scorchfruit_produces reload_rc=0 rc=1 64s 06:50:00
 END b2 2026-11-29 06:50:00
+START b3 2026-11-29 06:51:37
+DONE furnace_room reload_rc=0 rc=1 69s 06:52:46
+DONE ashfall_weather_accumulation reload_rc=0 rc=1 39s 06:53:25
+DONE ashfall_drifts reload_rc=0 rc=1 63s 06:54:28
+DONE blackrain reload_rc=0 rc=1 142s 06:56:50
+DONE firehawk_crestfeather_yield reload_rc=0 rc=1 24s 06:57:14
+DONE scorchfruit_spoils reload_rc=0 rc=1 606s 07:07:20
+END b3 2026-11-29 07:07:20
