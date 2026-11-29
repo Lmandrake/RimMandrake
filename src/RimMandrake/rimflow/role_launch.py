@@ -1073,12 +1073,22 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                 else {"state": "none", "why": "the role names no clone"}
             run.update(state="failed", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="sync_refused",
                        sync_refused=refusal, parked=pk)
+            fixed = pk.get("state") == "parked"
+            back = []
+            if fixed and run.get("slot"):
+                # repaired: the slot it used and any slot it covered are due again (a-parked-repair-gives-the-slot-
+                # back); an unrepaired refusal gives nothing back, so the same refused launch is not sent again
+                dn = rs.setdefault("done", {})
+                back = sorted(k for k, v in dn.items() if (k == run["slot"] and v == "launch")
+                              or v == "covered by " + run["slot"])
+                for k in back:
+                    dn.pop(k)
             act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
-                why="%s %s run %s never started: its clone's ./sync refused (%s); no model ran, 0 tokens" % (
-                    name, run.get("mode"), run["unit"], refusal),
+                why="%s %s run %s never started: its clone's ./sync refused (%s); no model ran, 0 tokens%s" % (
+                    name, run.get("mode"), run["unit"], refusal,
+                    "; slot(s) due again: %s" % ", ".join(back) if back else ""),
                 blind=blind(name, "failed", run.get("mode"), run["unit"]))
             finish_slot_alarms(rs, run)
-            fixed = pk.get("state") == "parked"
             act(do="alarm", kind="role:%s:not_running" % name, ticket=run.get("item"), note=True, conductor_log=True,
                 raise_first="%s run never started: its clone's ./sync refused%s." % (
                     name, "; the blocking files are parked and the next run syncs" if fixed else

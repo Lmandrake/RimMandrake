@@ -97,5 +97,10 @@ PST. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_ro
   each such file into `<clone>/.git/rm-untracked-parked-<stamp>-<pid>-<hex>/<path>` (kept, never deleted) and names the
   park in the alarm; the clone's next `./sync` then passes. A clone that is not a role clone (`is_role_clone` false)
   is never touched, and any other refusal moves nothing.
+- **a-parked-repair-gives-the-slot-back.** When the park repaired the clone, the scheduled slot that the void run
+  used (its `done` mark `launch`) and any slot it covered (`covered by <its slot>`) are due again, so the role's
+  scheduled run and the Conductor's check that waits for it still happen (2026-11-24: the Conductor's 08:00 check was
+  missed because the Operations 07:30 slot was covered by a sync-refused run). A refusal that nothing repaired gives
+  nothing back: the same refused launch is never sent again unchanged.
 
 Later lists beside this page: `polish.md`, and `next_version.md` (none yet).

@@ -403,15 +403,19 @@ REFUSAL = ("REFUSED: 1 untracked file(s) sit where upstream adds a DIFFERENT fil
            "then sync\n")
 
 
-def _supervise_ended(RL, clone, err_text, concept=None):
+def _supervise_ended(RL, clone, err_text, concept=None, slot=None, done=None, keep=None):
     """One Operations run whose unit ended with no claude result and `err_text` as its stderr, through
-    supervise_roles with fake observers. -> (acts, run)."""
+    supervise_roles with fake observers. -> (acts, run); `keep` gets the role state."""
     now = 1795500000.0
     run = {"state": "running", "unit": "rm-role-operations-1", "at": now - 60, "mode": "alarm", "budget": 480000,
            "item": "I", "seat": "BENCH", "run_max_s": 1800, "day": RL.day_of(now), "scope": "sc"}
     if concept:
         run["concept"] = concept
-    st = {"roles": {"Operations": {"done": {}, "runs": [run]}}}
+    if slot:
+        run.update(slot=slot, mode="run")
+    st = {"roles": {"Operations": {"done": dict(done or {}), "runs": [run]}}}
+    if keep is not None:
+        keep.append(st["roles"]["Operations"])
 
     def result(r):
         r["err_tail"] = err_text        # read_result's own move when the out file holds no result
@@ -496,6 +500,26 @@ def t_an_untracked_file_that_blocks_the_sync_is_parked():
           "an-untracked-file-that-blocks-the-sync-is-parked (another refusal moves nothing)", str(got2))
 
 
+def t_a_parked_repair_gives_the_slot_back():
+    RC, RL = mods()
+    clone = _blocked_clone(RC)
+    first = _sync(clone)
+    own, cov = "2026-11-24 07:30", "2026-11-24 19:30"
+    rs = []
+    _supervise_ended(RL, clone, first.stdout, slot=own, done={own: "launch", cov: "covered by " + own,
+                                                             "2026-11-23 19:30": "launch"}, keep=rs)
+    d = rs[0]["done"]
+    check(own not in d and cov not in d and d.get("2026-11-23 19:30") == "launch",
+          "a-parked-repair-gives-the-slot-back", "done=%s" % d)
+    # must stay green: a refusal that nothing repaired gives nothing back (no loop of the same refused launch)
+    clone2, _p, _o = fixture()
+    rs2 = []
+    _supervise_ended(RL, clone2, "REFUSED: local commit abc is NOT on origin/main\n", slot=own,
+                     done={own: "launch", cov: "covered by " + own}, keep=rs2)
+    check(rs2[0]["done"] == {own: "launch", cov: "covered by " + own},
+          "a-parked-repair-gives-the-slot-back (an unrepaired refusal keeps its marks)", "done=%s" % rs2[0]["done"])
+
+
 def main():
     t_a_level_clone_launches_without_a_fetch()
     t_a_stranded_ledger_commit_is_landed_and_the_clone_levelled()
@@ -514,6 +538,7 @@ def main():
     t_a_run_now_on_a_concept_the_clone_lacks_levels_it_first()
     t_a_sync_refused_run_is_charged_nothing_and_told_by_name()
     t_an_untracked_file_that_blocks_the_sync_is_parked()
+    t_a_parked_repair_gives_the_slot_back()
     print("%d check(s) failed" % len(FAILS) if FAILS else "all checks passed")
     return 1 if FAILS else 0
 
