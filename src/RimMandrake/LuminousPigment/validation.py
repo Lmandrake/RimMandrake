@@ -63,7 +63,7 @@ suite.toggles = [
 SETTINGS = "RimMandrake.LuminousPigment.LuminousPigmentSettings"
 MOD_ID = "mandrake.rm.luminouspigment"
 LIT = 0.3                       # GlowGrid.GameGlowLitThreshold
-PREFIXES = ("Floor:", "FirstCoat:", "Proxy:", "WornGlow:", "Status:", "GodDeltas:", "Health:")
+PREFIXES = ("Floor:", "FirstCoat:", "Proxy:", "WornGlow:", "Status:", "GodDeltas:", "Health:", "Lacquer bill:")
 TAGS = ("[DeepfireFloor] ", "[DeepfireFirstCoat] ", "[DeepfireProxy] ", "[DeepfireWorn] ",
         "[DeepfireStatus] ", "[DeepfireGods] ", "[DeepfireHealth] ", "[DeepfireLacquerBill] ")
 GODS = ("Ishko", "Ohm", "Oomo", "MobUnloo", "Rekko", "TaBaa", "Zizzik", "Shkaar", "Ozzik")

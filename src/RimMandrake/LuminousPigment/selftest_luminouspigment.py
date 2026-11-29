@@ -536,7 +536,18 @@ def main():
     check("settings: live round-trip probe uses the real settings file (Write + ReadModSettings)",
           "LuminousPigmentMod.settings.Write()" in probe and "LoadedModManager.ReadModSettings<LuminousPigmentSettings>" in probe)
 
-    print("\n%s" % ("ALL OK" if not FAILS else "FAILED: %s" % FAILS))
+    # --- 7 every Deepfire debug action in the C# is reachable by _find_actions: 1.6 flattens the category and the
+    # suite keeps only labels that contain a PREFIXES entry (RIMMANDRAKE_FIX_LACQUER_ROW_PREFIX_LIST_FORGOT_THE_BILL)
+    labels = [m for f in glob.glob(os.path.join(HERE, "Source", "*.cs"))
+              for m in re.findall(r'DebugAction\("Deepfire", "([^"]*)"', open(f, encoding="utf-8").read())]
+    vtree = ast.parse(open(os.path.join(HERE, "validation.py"), encoding="utf-8").read())
+    prefixes = next(ast.literal_eval(n.value) for n in vtree.body if isinstance(n, ast.Assign)
+                    and getattr(n.targets[0], "id", "") == "PREFIXES")
+    unreached = [lbl for lbl in labels if not any(p in lbl for p in prefixes)]
+    check("sanity probe: the debug-action label scan saw >= 40 labels", len(labels) >= 40, str(len(labels)))
+    check("every Deepfire debug action label matches a PREFIXES entry", not unreached, str(unreached))
+
+    print("\n%s" %("ALL OK" if not FAILS else "FAILED: %s" % FAILS))
     return 1 if FAILS else 0
 
 
