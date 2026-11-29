@@ -145,3 +145,7 @@ DONE roofed_grass_declines@rgd_7 reload_rc=0 rc=1 594s 12:57:15
 DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_read.py@job_trace_read_3 reload_rc=skipped rc=0 0s 12:57:15
 DONE burn_line@burn_line_r6 reload_rc=0 rc=1 1176s 13:16:51
 END b11 2026-11-29 13:16:51
+START b12 2026-11-29 13:21:58
+DONE fire_catches_and_runs@fire_catches_13 reload_rc=0 rc=1 231s 13:25:49
+DONE fire_catches_and_runs@fire_catches_14 reload_rc=0 rc=1 232s 13:29:41
+END b12 2026-11-29 13:29:41

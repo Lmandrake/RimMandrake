@@ -416,13 +416,23 @@
   "test": "sc_burn_line_walks",
   "label": "burn_line_r2",
   "outcome": "UNRESOLVED",
-  "note": "clean settings: present, hourly walk and burned share PASS; burn_line_off_control FAIL 49 fires with burnLineEnabled, fire clock, hawk spread and furnace bed fire held off; the tracer on the map the chain left read 0 fires in the same window (evidence/offctl_source_2.log)"
+  "note": "clean settings: present, hourly walk and burned share PASS; burn_line_off_control FAIL 49 fires with burnLineEnabled, fire clock, hawk spread and furnace bed fire held off; the tracer on the map the chain left read 0 fires in the same window (evidence/offctl_source_2.log)",
+  "classed": {
+   "outcome": "APPARATUS FAULT",
+   "why": "sparks in flight from the burned share's last fires landed after the control's extinguish and spread by vanilla rules: jawa/fire_journal named Spark.Impact as the window's igniter (burn_line_r4), and the repaired control caught 5 such spark fires before its window (burn_line_r5); the scene was wrong, not the burn line",
+   "by": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-acce-1795951238"
+  }
  },
  {
   "test": "sc_burn_line_walks",
   "label": "burn_line_r3",
   "outcome": "UNRESOLVED",
-  "note": "present, hourly walk and burned share PASS; off-control 21 fires: the map read 0 after the extinguish, then one cluster at the east edge (233-240, 28-34) grew 6, 8, 17, 21 per quarter of the window, sky Clear, no condition but WeatherController, no pawn within 6 cells at the end; every Pyrelands igniter is gated by a held switch (read in source). The generic bridge instrument jawa/fire_journal (80f925d17b) now records who makes each Fire in the window; the next run names the igniter."
+  "note": "present, hourly walk and burned share PASS; off-control 21 fires: the map read 0 after the extinguish, then one cluster at the east edge (233-240, 28-34) grew 6, 8, 17, 21 per quarter of the window, sky Clear, no condition but WeatherController, no pawn within 6 cells at the end; every Pyrelands igniter is gated by a held switch (read in source). The generic bridge instrument jawa/fire_journal (80f925d17b) now records who makes each Fire in the window; the next run names the igniter.",
+  "classed": {
+   "outcome": "APPARATUS FAULT",
+   "why": "sparks in flight from the burned share's last fires landed after the control's extinguish and spread by vanilla rules: jawa/fire_journal named Spark.Impact as the window's igniter (burn_line_r4), and the repaired control caught 5 such spark fires before its window (burn_line_r5); the scene was wrong, not the burn line",
+   "by": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-acce-1795951238"
+  }
  },
  {
   "test": "sc_grass_seen_under_ash",
@@ -727,7 +737,21 @@
     "want": "verdict: PASS"
    }
   ],
-  "judge_note": "blind GPT judge (grass_under_ash_judge.py score): light PASS, deep PASS at G median 0.6465"
+  "judge_note": "blind GPT judge (grass_under_ash_judge.py score): light PASS, deep PASS at G median 0.6465",
+  "mod_fix": {
+   "commit": "e9c73fc708",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-acce-1795951238",
+   "red": {
+    "cmd": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py (and live: python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains grass_seen_under_ash, deep pair judged FAIL at median ash 0.748 and 0.589)",
+    "rc": 1,
+    "on": "80f925d17b^ (defs of d000fa2a50)"
+   },
+   "green": {
+    "cmd": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py (and live: this run, deep pair judged PASS at median ash 0.584)",
+    "rc": 0,
+    "on": "e9c73fc708"
+   }
+  }
  },
  {
   "test": "sc_roofed_grass_declines",
@@ -758,5 +782,31 @@
  {
   "test": "sc_burn_line_walks",
   "label": "burn_line_r6"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_13",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_13.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs the same-session pace-100 head 46; blind GPT judge YES, high; kind B: 2 SUCCESS of 2 valid opportunities on the walk build (x_of_y 2 of 3)"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_14",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_14.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs the same-session pace-100 head 45; blind GPT judge YES, high; kind B: 2 SUCCESS of 2 valid opportunities on the walk build (x_of_y 2 of 3)"
  }
 ]

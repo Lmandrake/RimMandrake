@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Small, concentrated flame cluster amid dense grass.
+Frame 2: Burning area has expanded, with flames toward the upper-right edge and a broad burned clearing behind.
+Frame 3: A narrow flame front occupies the far-right edge of a long, dark burned trail.
+Frame 4: Flames remain along the rightmost boundary, with an extensive burned swath behind.
+WHY: The sequence shows fire advancing across the field, leaving burned ground behind. The later frames clearly show a narrow active front rather than simultaneous burning or scattered spot fires.

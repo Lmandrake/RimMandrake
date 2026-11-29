@@ -16,7 +16,7 @@ STARTS = json.load(open(os.path.join(E, "run_starts.json")))
 # repairs were often run before their publish, so a run names the commit that published the code it ran
 CODE = [("00:00:00", "dbb0c4d0de"), ("04:41:30", "494ce0c1f0"), ("05:02:00", "bdcc91f756"), ("07:05:00", "f0e290da47"),
         ("07:22:00", "231efb63af"), ("08:19:00", "b31b1a0bf9"), ("09:10:00", "d000fa2a50"), ("09:55:00", "80f925d17b"),
-        ("10:58:00", "f6b8b4e3b1"), ("11:40:00", "fab6bdea91"), ("12:25:00", "720a3efbce")]
+        ("10:58:00", "f6b8b4e3b1"), ("11:40:00", "fab6bdea91"), ("12:25:00", "720a3efbce"), ("13:20:00", "20ef023591")]
 FIX_DEPLOYED = "09:55:00"   # e9c73fc708 (grass hide depth) deployed and ArchSmall relaunched
 FIX2_DEPLOYED = "12:25:00"  # 720a3efbce (fire-hawk carry ends from initAction) deployed and relaunched: the walk build
 

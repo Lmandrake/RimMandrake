@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+1: Small central flame cluster with a localized burned patch.
+2: Burned area expands behind flames concentrated toward its upper-right edge.
+3: A narrow flame front occupies the far-right edge of a long burned swath.
+4: Flames remain along the advancing right edge, with an extensive burned trail behind.
+WHY: The sequence shows a moving flame front leaving burned ground behind it. The later frames clearly concentrate active flames along the leading edge.
