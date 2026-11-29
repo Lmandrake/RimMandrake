@@ -316,6 +316,83 @@ def t_alarm_crosses_and_reopens():
           "alarm-crosses-and-reopens: opening and reopening write the temporary Conductor log")
 
 
+STUCK = "maturation.ingame_visit_stuck_h"
+STUCK_AID = "INGAME_VISIT_STUCK:" + STUCK
+
+
+def visit_rd(at, owed=("sc_river", "PIT_LOOK"), ran=("sc_ice",), visit=14, held=False, blocked=(), exit_met=False):
+    return {"at": at, "ingame_testq": {"FlowWorks": {
+        "visit": visit, "opened": OW.iso(NOW - 86400), "owed": "exit met" if exit_met else "exit not met",
+        "blocked": list(blocked), "held": held, "hold_unreadable": False, "ran_in_visit": list(ran),
+        "bridge_checks": list(owed)}}}
+
+
+def stuck(now, rd):
+    return OW.ingame_visit_stuck(now, rd)
+
+
+def t_visit_stuck_clock():
+    """2026-11-27 4:48 PM PST to 2026-11-28 4:18 PM PST: FlowWorks visit 14 owed 6 to 8 bridge checks with both Arch
+    games free for hours, and the no-driver clock never passed 30 min, because a run on the mod read busy every hour."""
+    (OW.ops_dir() / OW.VISIT_PROGRESS).unlink(missing_ok=True) if (OW.ops_dir() / OW.VISIT_PROGRESS).exists() else None
+    t0 = NOW
+    first = stuck(t0, visit_rd(t0))
+    check(first.get("m") == "MEASURED" and first.get("v") == 0, "visit-stuck-clock: the first sight starts at 0 (%s)" % first)
+    for k in range(1, 110):                         # 20 h of 11-minute passes; owed checks grow, none runs
+        p = stuck(t0 + k * 660, visit_rd(t0 + k * 660, owed=("sc_river", "PIT_LOOK", "A%d" % (k % 3))))
+    check(p.get("m") == "MEASURED" and 19.5 < p.get("v", 0) < 20.5,
+          "visit-stuck-clock: 20 h with no check run reads about 20 h, whatever drives the mod (%s)" % p.get("v"))
+    rules = OW.load_rules()
+    check(OW.target_state({STUCK: p}, rules).get(STUCK_AID) is True, "visit-stuck-clock: 20 h crosses the alarm line")
+    check(OW.target_state({STUCK: dict(p, v=3.5)}, rules).get(STUCK_AID) is False, "visit-stuck-clock: 3.5 h is clear")
+    tg = next((t for t in rules["targets"] if t.get("key") == STUCK), {})
+    check(tg.get("name") == "OPS_INGAME_VISIT_NO_PROGRESS" and tg.get("conductor_log"),
+          "visit-stuck-clock: one fixed alarm name and a Conductor log line (%s)" % tg.get("name"))
+    t1 = t0 + 110 * 660
+    p = stuck(t1, visit_rd(t1, ran=("sc_ice", "sc_river"), owed=("PIT_LOOK", "A1", "A2")))
+    check(p.get("v") == 0, "visit-stuck-clock: a check that ran restarts the clock (%s)" % p.get("v"))
+    p = stuck(t1 + 3600, visit_rd(t1 + 3600, ran=("sc_ice", "sc_river"), owed=("A1",)))
+    check(p.get("v") == 0, "visit-stuck-clock: a shorter owed list restarts the clock (%s)" % p.get("v"))
+    p = stuck(t1 + 7200, visit_rd(t1 + 7200, ran=("sc_ice", "sc_river"), owed=("A1", "B", "C")))
+    check(abs(p.get("v", -1) - 1.0) < 0.01, "visit-stuck-clock: a check added to the list is no progress (%s)" % p.get("v"))
+
+
+def t_visit_stuck_quiet_resets():
+    t = NOW + 200000
+    stuck(t, visit_rd(t))
+    stuck(t + 7200, visit_rd(t + 7200))
+    for name, rd in (("held", visit_rd(t + 7300, held=True)), ("blocked", visit_rd(t + 7300, blocked=["x"])),
+                     ("exit met", visit_rd(t + 7300, exit_met=True)), ("no owed checks", visit_rd(t + 7300, owed=()))):
+        stuck(t, visit_rd(t))
+        stuck(t + 7200, visit_rd(t + 7200))
+        p = stuck(t + 7300, rd)
+        q = stuck(t + 7400, visit_rd(t + 7400))
+        check(p.get("m") == "MEASURED" and p.get("v") == 0 and q.get("v") == 0,
+              "visit-stuck-quiet-resets: a %s visit reads 0 and the clock starts again after it (%s, %s)" % (
+                  name, p.get("v"), q.get("v")))
+    stuck(t + 9000, visit_rd(t + 9000))
+    p = stuck(t + 9000 + 7200, visit_rd(t + 9000 + 7200, visit=15))
+    check(p.get("v") == 0, "visit-stuck-quiet-resets: a new visit starts its own clock (%s)" % p.get("v"))
+
+
+def t_visit_stuck_unmeasured():
+    t = NOW + 400000
+    stuck(t, visit_rd(t))
+    p = stuck(t + 3600, visit_rd(t + 3600 - 2 * 3600))
+    check(p.get("m") == "UNMEASURED", "visit-stuck-unmeasured: a stale dispatch reading is UNMEASURED (%s)" % p.get("m"))
+    p = stuck(t + 3600, {"at": t + 3600})
+    check(p.get("m") == "UNMEASURED", "visit-stuck-unmeasured: no visit block is UNMEASURED (%s)" % p.get("m"))
+    rd = visit_rd(t + 3600)
+    del rd["ingame_testq"]["FlowWorks"]["bridge_checks"]
+    check(stuck(t + 3600, rd).get("m") == "UNMEASURED", "visit-stuck-unmeasured: no owed-check list is UNMEASURED")
+    p = stuck(t + 7200, visit_rd(t + 7200))
+    check(abs(p.get("v", -1) - 2.0) < 0.01, "visit-stuck-unmeasured: an UNMEASURED pass keeps the clock (%s)" % p.get("v"))
+    (OW.ops_dir() / OW.VISIT_PROGRESS).write_text("{torn", encoding="utf-8")
+    p = stuck(t + 7300, visit_rd(t + 7300))
+    check(p.get("m") == "MEASURED" and p.get("v") == 0,
+          "visit-stuck-unmeasured: a torn clock file starts the clock again, never a false age (%s)" % p)
+
+
 def main():
     t_only_owed_bridge_checks_wait()
     t_either_game_driving_the_mod_is_busy()
@@ -325,6 +402,11 @@ def main():
     t_visit_writer_wait_is_busy()
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
+    for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):
+        try:
+            t()
+        except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+            check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
     print("modules: %s %s" % (OW.__file__, MD.__file__))
     print("selftest_ingame_visit_owed: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return bool(FAILS)

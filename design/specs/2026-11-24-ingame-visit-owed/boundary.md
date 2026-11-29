@@ -34,3 +34,23 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   on the sense beat.
 - **alarm-crosses-and-reopens.** Over 30 minutes raises one fixed alarm. A repeat reopens that item and writes a line
   in the Conductor log, as on the first crossing.
+
+## A visit that makes no progress (`ingame_visit_stuck`, key `maturation.ingame_visit_stuck_h`)
+
+Why: FlowWorks in-game visit 14 opened 4:48 PM PST 2026-11-27 and owed 6 to 8 bridge checks until the evening of
+2026-11-28. The no-driver clock above read `busy` every hour or so (a certificate rerun, a fixer run, a lock that
+named the mod), so it never passed 30 min until 3:45 PM PST 2026-11-28. The Conductor found the visit by hand at
+2:17 PM PST, about 21 h after it opened, with ArchBig and ArchSmall free. Item:
+`RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS`. The clock lives in `visit_progress.json` beside
+`status.json`, so an UNMEASURED pass does not reset it.
+
+- **visit-stuck-clock.** For each open visit with owed bridge checks, the point reads the hours since a check of that
+  visit last ran (its `ran_in_visit` list grew, or its owed list got shorter). A run that drives the mod without running
+  a check does not restart the clock. A check added to the owed list is no progress. The first sight of a visit starts
+  at 0. Over 4 h raises one fixed alarm, `OPS_INGAME_VISIT_NO_PROGRESS`, with a line in the Conductor log. The line:
+  a check takes minutes and the longest wait on a live rerun measured 1.5 h (5325 s); visit 14 sat 21 h.
+- **visit-stuck-quiet-resets.** A held, blocked or exit-met visit, or one with no owed bridge checks, reads measured 0
+  `quiet` and forgets its clock. A new visit number starts its own clock.
+- **visit-stuck-unmeasured.** A stale or unreadable dispatch reading, a missing visit block or a missing owed-check
+  list reads UNMEASURED and leaves the clock as it was. A torn clock file starts the clock again; it never gives an age
+  that it did not see.

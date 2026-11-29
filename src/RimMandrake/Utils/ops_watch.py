@@ -3595,6 +3595,59 @@ def ingame_visit_owed(now, rd, last, rules):
              said="%s visit %s has %d bridge check(s) owed and no driver (waiting %d min)" % (mod, visit, n, minutes))
 
 
+INGAME_VISIT_STUCK_KEY = "maturation.ingame_visit_stuck_h"
+VISIT_PROGRESS = "visit_progress.json"
+
+
+def ingame_visit_stuck(now, rd):
+    """INGAME_VISIT_STUCK_KEY: the hours since a check of an open in-game visit with owed bridge checks last ran (its
+    ran_in_visit grew or its owed list got shorter), the longest over the mods. The no-driver clock above restarts on any
+    run that touches the mod; this one restarts only on progress (design/specs/2026-11-24-ingame-visit-owed/boundary.md,
+    visit-stuck-*). The clock lives in ops_dir()/VISIT_PROGRESS, so an UNMEASURED pass keeps it; a torn file starts
+    it again."""
+    unit = "h since a check of an open visit last ran"
+    at = epoch(rd.get("at"))
+    if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
+        return U("the dispatch reading has no current timestamp", unit)
+    entries = rd.get("ingame_testq")
+    if not isinstance(entries, dict):
+        return U("no in-game visit block: %s" % (rd.get("ingame_testq_error") or "dispatch has not written it"), unit)
+    owed = {}
+    for mod, e in entries.items():
+        if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
+            return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
+        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met":
+            continue
+        checks = e.get("bridge_checks")
+        if not isinstance(checks, list):
+            return U("%s: %s" % (mod, e.get("bridge_checks_error") or "no bridge checks reading"), unit)
+        if checks:
+            ran = e.get("ran_in_visit")
+            owed[mod] = {"visit": e.get("visit"), "n": len(checks), "ran": len(ran) if isinstance(ran, list) else 0}
+    path = ops_dir() / VISIT_PROGRESS
+    try:
+        prior = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        prior = prior if isinstance(prior, dict) else {}
+    except (OSError, ValueError):
+        prior = {}                                  # a torn clock starts again: never an age it did not see
+    clock = {}
+    for mod, cur in owed.items():
+        old = _obj(prior.get(mod))
+        start = epoch(old.get("at"))
+        moved = (old.get("visit") != cur["visit"] or start is None or start > now
+                 or cur["n"] < (old.get("n") if isinstance(old.get("n"), int) else 0)
+                 or cur["ran"] > (old.get("ran") if isinstance(old.get("ran"), int) else 0))
+        clock[mod] = dict(cur, at=now if moved else start)
+    atomic_json(path, clock)
+    if not clock:
+        return M(0, unit, state="quiet")
+    mod = min(clock, key=lambda m: clock[m]["at"])
+    hours = round((now - clock[mod]["at"]) / 3600, 2)
+    return M(hours, unit, state="owed", mods=",".join(sorted(clock)),
+             said="%s visit %s: %d bridge check(s) owed and none run for %.1f h" % (
+                 mod, clock[mod]["visit"], clock[mod]["n"], hours))
+
+
 # danger: a dead list tick whose last streak still reads as now. rm-list-dispatch.timer ticks every 10 min; 6 missed ticks
 # is a dead tick. It ends no work: the metric reads UNMEASURED.
 LIST_READING_MAX_AGE_S = 3600
@@ -3734,6 +3787,7 @@ def c_maturation(now, rules, ctx):
             "the dispatch clone: %s" % (c.get("why") or "no clone reading in %s" % p))
     except Exception as e:  # noqa: BLE001
         out[INGAME_VISIT_OWED_KEY] = U("%s: %s" % (type(e).__name__, e))
+        out[INGAME_VISIT_STUCK_KEY] = U("%s: %s" % (type(e).__name__, e), "h since a check of an open visit last ran")
         out["maturation.clone_behind_min"] = U("%s: %s" % (type(e).__name__, str(e)))
         out["maturation.hand_acts_overdue"] = U("%s: %s" % (type(e).__name__, str(e)))
         out["maturation.idle_owed_max_min"] = U("%s: %s" % (type(e).__name__, str(e)))
@@ -3745,6 +3799,10 @@ def c_maturation(now, rules, ctx):
             out[INGAME_VISIT_OWED_KEY] = ingame_visit_owed(now, rd, ctx.get("last_record") or {}, rules)
         except (ValueError, KeyError, AttributeError, TypeError) as e:
             out[INGAME_VISIT_OWED_KEY] = U("in-game visit reading unreadable: %s: %s" % (type(e).__name__, e))
+        try:                                        # its own clock: a fault of the no-driver reading never blanks it
+            out[INGAME_VISIT_STUCK_KEY] = ingame_visit_stuck(now, rd)
+        except Exception as e:  # noqa: BLE001  one point's fault never stops the family
+            out[INGAME_VISIT_STUCK_KEY] = U("in-game visit progress unreadable: %s: %s" % (type(e).__name__, e))
     out[LIST_BLIND_KEY] = list_gate_blind(now)      # its own reading: a fault of the mod step's reading never blanks it
     out[LIST_IDLE_KEY] = list_idle_room(now)        # the same reading.json, its idle_room block
     try:                                            # its own reading too: the journal, not the step's reading.json
