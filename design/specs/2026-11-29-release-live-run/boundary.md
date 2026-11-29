@@ -30,6 +30,9 @@ live runs; the test drives the real code on fixtures with a fake clock.
 - **a-reading-from-another-tick.** The release command compares the read with the last reading only. A read that
   matches an old reading is consistent with that reading's per-run numbers, so the gate stays exact; nothing checks
   the reading's age.
+- **an-offline-build-release-while-the-builder-spends.** The offline build's gate passes no `units` and its row carries
+  no `stage_live`, so a release there names no live run and reads as a record with no `live`: past `READ_SLACK` of
+  later spend it is stale (`next_version.md`).
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -42,11 +45,11 @@ live runs; the test drives the real code on fixtures with a fake clock.
   read as before.
 - **a-release-with-no-live-record-keeps-the-slack.** A record with no `live` reads exactly as before this page: within
   `READ_SLACK` of the spend now it releases, past it it is stale.
-- **the-reading-names-the-live-runs.** A row that reaches the ceiling gate carries `stage_live`, and the reading keeps
-  it, with the live runs only (an ended run is not named).
+- **the-reading-names-the-live-runs.** A row that `reserve_refused` gates (the blind challenge and in-game acceptance)
+  carries `stage_live`, and the reading keeps it, with the live runs only (an ended run is not named).
 - **the-release-records-the-live-runs-it-read.** The `release` command records `live` and `seen_tokens` from the
   reading only when its `--read-tokens` is within `READ_SLACK` of the reading's `stage_tokens` at that stage: the
   releaser proves that the number read was the current one. A read that does not match records no `live`, and the gate
   refuses it stale.
 
-Later lists beside this page: `polish.md` and `next_version.md` (none yet).
+Later lists beside this page: `polish.md` (none yet) and `next_version.md`.
