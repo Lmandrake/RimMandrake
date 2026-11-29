@@ -45,6 +45,7 @@ row whose commit git cannot resolve, has no readable relation: it alone runs aga
 """
 import argparse
 import ast
+import copy
 import hashlib
 import json
 import os
@@ -163,6 +164,32 @@ class Git:
             if bid is not None and self._show[k] is not None:
                 self._text[bid] = self._show[k]
         return self._show[k]
+
+    def drop(self, sha, keep=()):
+        """Forget the reads made at commit `sha` (its trees, blob ids, texts and diffs), here and in the shared store, and
+        every held text whose blob is not in `keep`: a relation done with an old commit holds none of its contents."""
+        for d in (self._show, self._tree, self._blob_at):
+            for k in [k for k in d if k[0] == sha]:
+                del d[k]
+        for k in [k for k in self._diff if k[0] == sha]:
+            del self._diff[k]
+        for b in [b for b in self._text if b not in keep]:
+            del self._text[b]
+        for k in [k for k in _SHARED if isinstance(k, tuple) and len(k) == 5 and k[1] == self.root and k[2] is self.run
+                  and k[3] == sha]:
+            del _SHARED[k]
+
+    def by_date(self, shas):
+        """The commits oldest first (git's commit dates), so that neighbours, which share most contents, come together;
+        in sorted order when git cannot say. The order changes no answer, only what a read can reuse."""
+        shas = sorted(set(s for s in shas if s))
+        out = self._git("log", "--no-walk", "--format=%H %ct", *shas) if shas else None
+        when = {}
+        for ln in (out or b"").decode("utf-8", "replace").splitlines():
+            h, _, t = ln.partition(" ")
+            if t.strip().isdigit():
+                when[h] = int(t)
+        return sorted(shas, key=lambda h: (when.get(h, 0), h))
 
     def changed(self, old, new, paths):
         """Repo-relative paths that differ between the commits under `paths`, or None when git cannot say."""
@@ -968,6 +995,9 @@ def cs_units(text):
         u.refs = {w for a, b in own for w in CS_WORD.findall(code[a:b])}
         u.calls = calls(own, u.head)
         u.strs = {v for p, v in strings if any(a <= p < b for a, b in own)}
+    # the nested helpers reach each other through their cells, a cycle that held the text and every unit until a cyclic
+    # collection: emptied here, the parse is freed by its last reference (a relation drops each old commit's parses)
+    del add, flat, items, body, switches, args, params_range, falls_out, lone_top, plain_tail
     return units
 
 
@@ -1104,6 +1134,22 @@ class Relation:
     def declare(self, d):
         self.extra, self.left_out_why, self.scene_check_off = d
         self._scope = {}                # the change is listed under what the checks declare, exercises.json included
+
+    def drop(self, o, nxt=None):
+        """Forget what was read and parsed at old commit `o` once every row on it is related, keeping the contents that
+        the commit now or the next old commit `nxt` also holds: the relation then holds the commit now and one old commit,
+        never one copy of each content its rows' commits hold (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG:
+        FlowWorks' rows on 19 old commits held 406 MB of parsed C# and texts)."""
+        if not o or o == self.new:
+            return
+        keep = set()
+        for sha in (self.new, nxt):
+            m = self.git.tree(sha, mod_root(self.mod) + "/") if sha else None
+            if m is not None:       # a tree git cannot list keeps nothing: a later read of its files asks git again
+                keep.update(m.values())
+        for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] == "csblob" and k[1] not in keep))]:
+            del self._py[k]
+        self.git.drop(o, keep)
 
     def _scope_for(self, old):
         if old not in self._scope:
@@ -1750,23 +1796,64 @@ def relate(root, mod, tests, last_rows, new=None, runner=subprocess.run, old_tes
     """tests: {id: spec}; last_rows: {id: row or None}. -> {rows: {id: {state, why, files, old}}, touched, unreadable,
     untouched, norow, undeclared, new}. compare_mod_lists means the caller judges live tier changes by list membership."""
     rel = Relation(root, mod, tests, new=new, runner=runner, old_tests=old_tests, compare_mod_lists=compare_mod_lists)
+    try:
+        key = _answer_key(rel, tests, last_rows, old_tests, compare_mod_lists)
+    except (TypeError, ValueError):     # an answer that cannot be keyed is related each time, never shared
+        key = None
+    if key is not None and key in _SHARED:         # the forecast relates the same rows on each simulated tick
+        return copy.deepcopy(_SHARED[key])
+    out = _relate(rel, tests, last_rows)
+    if key is not None:
+        _SHARED[key] = copy.deepcopy(out)
+    return out
+
+
+def _answer_key(rel, tests, last_rows, old_tests, compare_mod_lists):
+    """-> the shared store's key of one relate()'s answer, or None when it may not be shared: the answer follows the
+    commit now (a full id), the table, the rows' commits, the declarations file and the flags, and nothing else. A
+    6-tuple, so that dropping an old commit's reads (Git.drop) never drops an answer."""
+    if not (isinstance(rel.new, str) and FULL_SHA.match(rel.new)):
+        return None
+    p = os.path.join(rel.root, DECLARATIONS % rel.mod)
+    try:
+        with open(p, "rb") as f:
+            decl = f.read()
+    except OSError:
+        decl = None if not os.path.exists(p) else "unreadable"
+    if decl == "unreadable":
+        return None
+    blob = json.dumps([tests, {t: (r or {}).get("mod_sha") if r else None for t, r in last_rows.items()}, old_tests,
+                       bool(compare_mod_lists)], sort_keys=True, default=repr)
+    h = hashlib.sha256(blob.encode("utf-8") + b"\0" + (decl or b"<absent>")).hexdigest()
+    if len(_SHARED) > SHARED_MAX:
+        _SHARED.clear()
+    return ("relate", rel.root, rel.git.run, rel.new, rel.mod, h)
+
+
+def _relate(rel, tests, last_rows):
     out = {"rows": {}, "touched": [], "unreadable": [], "untouched": [], "norow": [], "undeclared": [],
            "new": rel.new}
-    olds = set()
+    # the rows are related one old commit at a time, and each commit's reads are dropped after its rows: the relation's
+    # memory follows one old commit, not how many its rows stand on; the answers and their order are the table's
+    by = {}
     for t in tests:
-        r = last_rows.get(t)
-        if not r:
+        if last_rows.get(t):
+            by.setdefault(rel.git.rev(last_rows[t].get("mod_sha")), []).append(t)
+    order = rel.git.by_date(by) + ([None] if None in by else [])
+    got, und = {}, set()
+    for i, o in enumerate(order):
+        for t in by[o]:
+            got[t] = rel.touches(t, last_rows[t].get("mod_sha"))
+        if o and any(got[t][0] != "unreadable" for t in by[o]):
+            und.update(rel.undeclared(o))
+        rel.drop(o, order[i + 1] if i + 1 < len(order) else None)
+    for t in tests:
+        if not last_rows.get(t):
             out["norow"].append(t)
             continue
-        old = r.get("mod_sha")
-        st, why, files = rel.touches(t, old)
-        out["rows"][t] = {"state": st, "why": why, "files": files, "old": old}
+        st, why, files = got[t]
+        out["rows"][t] = {"state": st, "why": why, "files": files, "old": last_rows[t].get("mod_sha")}
         out[st].append(t)
-        if st != "unreadable" and rel.git.rev(old):
-            olds.add(rel.git.rev(old))
-    und = set()
-    for o in olds:
-        und.update(rel.undeclared(o))
     out["undeclared"] = sorted(und)
     return out
 

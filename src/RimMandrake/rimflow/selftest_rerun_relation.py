@@ -1165,17 +1165,55 @@ def t_commit_reads_shared_across_relations():
         tr.close()
 
 
-def _filler_cs(i):
-    """A C# file of one type with forty members, which no edit of the scenario below changes."""
-    body = "".join("        public static int M%d_%d(int x) { int y = x + %d; return y * %d; }\n" % (i, j, j, i)
+def t_repeated_relation_reads_nothing_again():
+    """The forecast relates the same rows on each simulated tick: a second relate() in the process with the same rows,
+    table, declarations and commit now answers from the first, with no git read but the one that resolves HEAD, and as
+    a copy (a caller that edits its answer changes no later one). A new commit now, or a changed declarations file,
+    relates again (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG: the relation drops each old commit's reads,
+    so the forecast would read them again 31 times)."""
+    tr = Tree()
+    try:
+        calls = []
+
+        def counting(argv, *a, **k):
+            calls.append(list(argv))
+            return subprocess.run(argv, *a, **k)
+        RR._SHARED.clear()
+        tests = table()
+        tr.edit("src/RimMandrake/Planted/Source/A.cs", "int v = 0;", "int v = 9;")
+        tr.commit("a change")
+        rows = all_rows(tr.base, tests)
+        a1 = RR.relate(tr.root, MOD, tests, rows, runner=counting)
+        n1 = len(calls)
+        a1["planted"] = "edited by its caller"
+        a2 = RR.relate(tr.root, MOD, tests, rows, runner=counting)
+        again = calls[n1:]
+        ok("repeated-relation-reads-nothing-again: the same relate() a second time asks git only to resolve HEAD, and "
+           "answers the same", n1 > 5 and len(again) <= 1 and all("rev-parse" in c for c in again)
+           and a2 == {k: v for k, v in a1.items() if k != "planted"}, {"first": n1, "again": again})
+        tr.write("design/concepts/Planted/version/exercises.json", json.dumps({"checks": {}}))
+        n2 = len(calls)
+        RR.relate(tr.root, MOD, tests, rows, runner=counting)
+        ok("repeated-relation-reads-nothing-again: a changed declarations file relates again", len(calls) - n2 > 1,
+           {"calls": len(calls) - n2})
+    finally:
+        RR._SHARED.clear()
+        tr.close()
+
+
+def _filler_cs(i, gen=0):
+    """A C# file of one type with forty members; `gen` gives every member a new body (another content of the file)."""
+    body = "".join("        public static int M%d_%d(int x) { int y = x + %d; return y * %d; }\n" % (i, j, j + 1000 * gen, i)
                    for j in range(40))
     return "namespace Planted\n{\n    public static class Fill%d\n    {\n%s    }\n}\n" % (i, body)
 
 
-def _held_per_content(builds, fillers=30, trace=True):
+def _held_per_content(builds, fillers=30, trace=True, churn=False):
     """relate() of a mod whose checks' last rows stand on `builds` distinct commits; each commit changes one member of
-    Deep.cs (the last one a member no check reaches), and `fillers` other C# files stay the same at every commit. -> (the parses of a C# text, the tracemalloc
-    peak of the relate call in bytes, the touched checks). The shared store is emptied first: a fresh process."""
+    Deep.cs (the last one a member no check reaches), and `fillers` other C# files stay the same at every commit, or with
+    `churn` get a new content at every commit. -> (the parses of a C# text, the tracemalloc peak of the relate call in
+    bytes, the touched checks, the relation's rows; with churn also each row related alone). The shared store is emptied
+    first: a fresh process."""
     import tracemalloc
     tr = Tree()
     try:
@@ -1192,6 +1230,8 @@ def _held_per_content(builds, fillers=30, trace=True):
         shas = [tr.commit("proof base")]
         for i in range(1, builds):      # a member case alpha reaches through Verd.cs, then one it does not reach
             tr.edit(src + "Deep.cs", "int y) => y + %d;" % (i - 1) if i > 1 else "int y) => y;", "int y) => y + %d;" % i)
+            for k in range(fillers if churn else 0):
+                tr.write(src + "Fill%d.cs" % k, _filler_cs(k, i))
             shas.append(tr.commit("build %d" % i))
         tr.edit(src + "Deep.cs", "int Out() => 4;", "int Out() => 5;")
         shas.append(tr.commit("build %d" % builds))
@@ -1213,7 +1253,11 @@ def _held_per_content(builds, fillers=30, trace=True):
                 tracemalloc.stop()
             RR.cs_units = real
             RR._SHARED.clear()
-        return parses[0], peak, sorted(res["touched"])
+        alone = {}
+        for t in (rows if churn else ()):   # the oracle: each row in its own relation, which holds one old commit only
+            alone.update(relate(tr, {t: rows[t]}, {t: tests[t]})["rows"])
+            RR._SHARED.clear()
+        return parses[0], peak, sorted(res["touched"]), res["rows"], alone
     finally:
         tr.close()
 
@@ -1223,8 +1267,8 @@ def t_csharp_held_once_per_file_content():
     memory of one relation follows the distinct file contents, not the number of commits its rows stand on. Measured
     2026-11-28: one tick's relation of FlowWorks held 3,290 parsed (commit, file) pairs of 489 distinct contents, about
     830 MB, and every tick reached its 1 GB limit (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)."""
-    p2, m2, t2 = _held_per_content(2)
-    p20, m20, t20 = _held_per_content(20)
+    p2, m2, t2, _, _ = _held_per_content(2)
+    p20, m20, t20, _, _ = _held_per_content(20)
     # 33 C# files that never change and Deep.cs at 21 contents: about 60 parses; once per commit is over 600
     ok("csharp-held-once-per-file-content: rows on 20 commits parse each unchanged file once (case 1)",
        p20 <= 33 + 21 + 10, {"parses at 20 commits": p20, "at 2": p2})
@@ -1234,6 +1278,43 @@ def t_csharp_held_once_per_file_content():
     ok("csharp-held-once-per-file-content: the relation answers the same (case 3)",
        t20 == sorted("sc_alpha_%d" % i for i in range(19)) and t2 == ["sc_alpha_0"], (t2, t20))
 
+
+
+def t_relation_holds_no_copy_per_old_commit():
+    """One relation holds the parsed C# of the commit now and of the old commit it relates, never one copy of every
+    content that its rows' commits hold: its peak does not grow with the number of old commits whose files differ.
+    Measured 2026-11-29 on Archmagi: a dry tick's two FlowWorks relations stood on 13 and 19 old commits and held 406 MB
+    of parsed units and texts at the tick's peak (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)."""
+    _, m2, _, _, _ = _held_per_content(2, churn=True)
+    p12, m12, _, rows, alone = _held_per_content(12, churn=True)
+    # budget: one old commit's contents beside the commit now is about 2x the 2-commit peak; a copy per commit is 6x+
+    ok("relation-holds-no-copy-per-old-commit: rows on 12 commits whose 30 C# files all differ peak under twice the "
+       "peak of 2 commits (case 1)", m12 < 2 * m2, {"peak MB at 2": round(m2 / 1e6, 2), "at 12": round(m12 / 1e6, 2),
+                                                    "parses at 12": p12})
+    ok("relation-holds-no-copy-per-old-commit: each row answers as it does in a relation of its own (case 2)",
+       rows == alone and len(rows) == 12, {t: (rows.get(t), alone.get(t)) for t in set(rows) | set(alone)
+                                          if rows.get(t) != alone.get(t)})
+
+
+def t_csharp_parse_leaves_no_cycle():
+    """A file's parse is freed when its last reference goes: cs_units leaves no reference cycle (its nested helpers held
+    the text and the units through their cells), so a relation that drops an old commit's parses frees them at once, not
+    at a later cyclic collection that a large heap seldom runs (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG:
+    one parse left 580 objects for the collector)."""
+    import gc
+    gc.collect()
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        u = RR.cs_units(_filler_cs(3) + HUB_CS)
+        n = len(u)
+        del u
+        left = gc.collect()
+    finally:
+        if was:
+            gc.enable()
+    ok("csharp-parse-leaves-no-cycle: a parse that is let go leaves nothing for the cyclic collector", n > 40 and left == 0,
+       {"units": n, "objects the collector freed": left})
 
 
 def t_tick_frees_the_shared_store_after_each_mod():
@@ -1503,6 +1584,9 @@ def main():
     t_python_imports_read_once_per_commit()
     t_commit_reads_shared_across_relations()
     t_csharp_held_once_per_file_content()
+    t_relation_holds_no_copy_per_old_commit()
+    t_repeated_relation_reads_nothing_again()
+    t_csharp_parse_leaves_no_cycle()
     t_tick_frees_the_shared_store_after_each_mod()
     t_csharp_part_relates_by_its_members()
     t_unknown_part_relates_whole()

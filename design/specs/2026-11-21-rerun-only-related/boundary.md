@@ -165,8 +165,9 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   2026-11-23: the tick's three relations parsed 1166 files for 107 checks, 86 s of a 204 s profiled tick; item
   RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN.)
 - **commit-reads-shared-across-relations.** In one process, a file read at a full commit id, and the C# units parsed
-  from it, are read once for every relation built with the same runner, until a caller empties the store (`forget`): a
-  blob at a full commit id never changes. A
+  from it, are read once for every relation built with the same runner, until a caller empties the store (`forget`) or
+  `relate` drops an old commit whose rows it has related (relation-holds-no-copy-per-old-commit): a blob at a full
+  commit id never changes. A
   name that can move (`HEAD`, a branch) is resolved by each relation. (Measured 2026-11-25: `maturation_dispatch.py
   next --within 30m` builds the relations again on each of its 31 simulated ticks, 62 s of git reads each, and did
   not finish in 30 minutes; item RIMMANDRAKE_FIND_SLOW_PIPELINE_COMMANDS_HE_ASKED_FOR_INSTANT_ONES.)
@@ -177,9 +178,25 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   9 commits, and one tick's relation held 3,290 parsed (commit, file) pairs of 489 distinct contents, about 830 MB; every
   tick reached its 1 GB limit with up to 1 GB of swap; item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG.)
 - **tick-frees-the-shared-store-after-each-mod.** The tick's `gather` empties the shared store (`forget`) after each mod's
-  facts: the live tick relates each mod once, so one mod's reads never stay beside the next mod's whole-ledger fold. The
-  forecast gathers once and then shares its reads across its simulated ticks. (Measured 2026-11-28: 170 MB of
+  facts, so one mod's reads never stay beside the next mod's whole-ledger fold. The forecast gathers once and then
+  shares its answers across its simulated ticks (repeated-relation-reads-nothing-again). (Measured 2026-11-28: 170 MB of
   FlowWorks' parses were held while GimmeSomeSlack's certificate read and replayed the whole ledger, 215 MB more.)
+- **relation-holds-no-copy-per-old-commit.** `relate` relates the rows one old commit at a time (oldest first, so that
+  neighbours share their contents) and then drops that commit's reads and parses, in the relation and in the shared
+  store, keeping the contents that the commit now or the next old commit holds: a relation holds the commit now and one
+  old commit, so its peak does not grow with the number of old commits whose files differ. Each row answers as it does
+  in a relation of its own, and the answer lists keep the table's order. (Measured 2026-11-29 on Archmagi: a dry tick's
+  two FlowWorks relations stood on 13 and 19 old commits and held 406 MB of parsed units and texts at the tick's peak;
+  launching ticks reached the 1 GB limit again; with the drop, the dry tick's largest RSS went from 581 to 436 MB at the
+  same wall time; item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG.)
+- **csharp-parse-leaves-no-cycle.** A C# file's parse (`cs_units`) leaves no reference cycle, so a dropped parse is freed
+  by its last reference, not at a later cyclic collection that a large heap seldom runs. (Measured 2026-11-29: the
+  nested helpers held the text and every unit through their cells; one parse left 580 objects for the collector.)
+- **repeated-relation-reads-nothing-again.** A second `relate` in the process with the same commit now (a full id), the
+  same table, the same rows' commits, the same declarations file and the same flags answers from the first, as a copy,
+  with no git read but the one that resolves HEAD. A changed declarations file or a new commit now relates again. (The
+  forecast relates the same rows on each of its simulated ticks; without this, the drop above would make it read every
+  old commit again on each.)
 - **tick-uses-deploy-build-without-walking.** A compose apply replaces the build stamp with the hash of the actual
   deployed folder, including held or extra files. Dispatch reuses a valid stamp for that installation and folder
   without enumerating its tree. Missing or invalid stamps, including older installs before their first stamped apply,
