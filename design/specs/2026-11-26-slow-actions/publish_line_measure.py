@@ -37,9 +37,11 @@ def main(n=25):
         if not sel:
             continue
         blobs = DR.tree_blobs(lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True), sha + "^")
+        st = git("diff", "--no-renames", "--name-status", "-z", sha + "^", sha).split("\0")
+        listed = {st[i + 1] for i in range(0, len(st) - 1, 2) if st[i] in ("A", "D")}   # as publish._gained_or_lost
         c = collections.Counter()
         for t in sel:
-            ans, why = DR.relation(store, t["test"], set(changed), blobs)
+            ans, why = DR.relation(store, t["test"], set(changed), blobs, listed)
             k = ("touched" if ans == "touched" else "left out" if ans == "not touched" else
                  "no record" if why.startswith("no record") else "another version" if "another version" in why else
                  "other unknown")

@@ -67,4 +67,9 @@ base); the newest commits read 74 to 77 of about 250 (30 %).
    `git cat-file` on its input 3, `git fetch` 2, and 10 kinds once each. `git ls-files`, `clone` and `fetch` do read
    the whole tree; a narrower record for them (the file list, not the contents) is a design per child. Filed as its
    own item.
+   BUILT 2026-11-28 for a plain `git ls-files` (2667998448, promise `a-listing-is-touched-only-by-a-path-it-gains-or-loses`,
+   `design/specs/2026-11-26-door-reads/boundary.md`): it records the listing of its pathspec, which only an added or
+   deleted path touches. SteveDesktop's store, newest record per test: 68 of 265 held an unseen read before (18 with
+   `git ls-files` first), 57 after that publish's door run (none with `git ls-files` first; 26 records hold a
+   listing). `git clone`, `fetch`, `systemctl`, `claude-account` and the shells are not built.
 4. Measure the line again after 2 and 3 with this script and the slot waits of a day.
