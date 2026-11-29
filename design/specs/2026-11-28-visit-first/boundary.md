@@ -91,8 +91,11 @@ read-only.
 ## DOES NOT SURVIVE (not promised)
 
 - **a-run-before-its-first-edit.** A detached run on a ticket with no home, no fast-add record and no mod in its launch
-  record counts as live on the mod only once its clone touches the mod's files (`lane_on_mod_files`). Before its
-  first edit the tick can start the visit beside it. Launch such a run with `--env RM_CONTROL_MOD=<Mod>`.
+  record, whose ticket title (and, for a work bundle, each member's title) names no file of the mod, counts as live on
+  the mod only once its clone touches the mod's files (`lane_on_mod_files`). Before its first edit the tick can start
+  the visit or the certificate rerun beside it. Launch such a run with `--env RM_CONTROL_MOD=<Mod>`.
+- **a-remote-bundles-members.** A work bundle launched on another machine has no record in this store: only its lead
+  ticket's title is read for the files that it names.
 - **a-read-only-run-that-writes.** A run declared read-only at launch holds no visit, even if it edits the mod.
 - **a-session-that-works-on-past-its-last-on-path-member.** The rule acts at a bundle's restart. A session that
   closes its last on-path member and works on off-path members until its own end holds the visit until that end.
@@ -131,6 +134,17 @@ read-only.
 - **a-writer-on-the-mod-holds-the-visit.** At `in_game`, a live run with no mod in its launch record holds the visit
   when its item is a fast add of the mod, its item's home is the mod, or its clone touches the mod's files (line 5).
   The row names those runs as its wait (`waits_on`), so a held visit never reads as stalled.
+- **a-run-that-changes-or-names-the-mods-files-holds-its-rerun-and-visit.** A live run that the page placed on no
+  mod, whatever its home (a Workshop Pipeline run or a work bundle such as a fresh-reader bundle of home
+  `pipeline:read-other` included), is a writer of the mod when its clone touches the mod's files or its ticket title,
+  or a title of its bundle's members (`work_bundle.store_read`), names a file of the mod (`title_paths`). A lane run's
+  `RM_CONTROL_MOD` is a title word and places it on no mod. A writer holds the owed visit (`decide_ingame`) and the
+  zero-token certificate rerun at every gate (`cert_rerun_decide`: offline build, blind challenge, in-game visit);
+  the row is `live` and names the run in `waits_on`. `gather` reads the writers of each mod at `in_game` and of each mod
+  whose certificate refuses only stale stamps. A lane run that neither touches nor names the mod's files is no writer.
+  Why: on 2026-11-28 the certificate rerun `rm-cert-rerun-flowworks-1795907916` ran 3:18 to 5:12 PM PST while bundle
+  `WB-pipeline-read-other-20261128-214105` landed FlowWorks commits 464e69c624 and dabe3e0b12; 6 tests were stale again
+  at once (item `RIMMANDRAKE_HOLD_CERTIFICATE_WHILE_READER_CHANGES_MOD_FILES`).
 - **a-read-only-run-holds-no-visit.** A run launched with `--read-only` (env `RM_READ_ONLY=1`) is not live on the mod
   for the visit launch, wherever the record places it (line 5).
 - **the-page-names-the-unit.** For the in-game stage, the page's line says the visit number and its state (owed since,

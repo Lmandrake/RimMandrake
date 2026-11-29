@@ -878,17 +878,32 @@ def _read_only(rec):
     return str(((rec or {}).get("env") or {}).get("RM_READ_ONLY") or "").strip() not in ("", "0")
 
 
-def visit_writers(mod, placed, records, home_of, fast_adds, probe=None):
-    """The visit-launch reading of a mod at in-game acceptance (visit_first.py, line 5). -> {"writers": [unit],
+TITLE_PATH_RX = re.compile(r"(?<![\w.-])(?:src|design|infrastructure|skills|world|observed|tools)[/\\][\w./\\-]+")
+
+
+def title_paths(title):
+    """-> the whole repo paths that a ticket title names (the roots of mod_work.PATH_RX), once each, in order; [] for
+    no title. Pure."""
+    return list(dict.fromkeys(m.group(0).rstrip(".") for m in TITLE_PATH_RX.finditer(str(title or ""))))
+
+
+def visit_writers(mod, placed, records, home_of, fast_adds, probe=None, named=None, known_off=()):
+    """The reading of the live runs that change a mod (visit_first.py, line 5): it holds the mod's owed visit
+    (decide_ingame) and its certificate rerun at every gate (cert_rerun_decide). -> {"writers": [unit],
     "why": {unit: words}, "read_only": [unit], "unread": {unit: cause}}. A live run that the page placed on no mod is a
-    writer of `mod` when its item is a fast add of the mod, its item's home is the mod (home_of), or its clone touches
-    the mod's files (probe: lane_on_mod_files); a run declared read-only at launch (RM_READ_ONLY) is no writer, and one
-    the page placed on the mod is listed in read_only. A probe that could not look is unread: named, never a writer (an
+    writer of `mod` when its item is a fast add of the mod, its item's home is the mod (home_of), its item or a member
+    of its work bundle names the mod's files (named(rec) -> paths), or its clone touches the mod's files (probe:
+    lane_on_mod_files), whatever its home: a Workshop Pipeline run too (a fresh-reader bundle, home pipeline:read-other,
+    landed FlowWorks commits 464e69c624 and dabe3e0b12 under a certificate rerun, 2026-11-28 3:18 to 5:12 PM PST;
+    RIMMANDRAKE_HOLD_CERTIFICATE_WHILE_READER_CHANGES_MOD_FILES). A lane run's RM_CONTROL_MOD is a title word, so it
+    places nothing (maturation_nonmod.lane_launched); `known_off` are the units gather's own probe read off the mod's
+    files (lane_beside): no second probe. A run declared read-only at launch (RM_READ_ONLY) is no writer, and one the
+    page placed on the mod is listed in read_only. A probe that could not look is unread: named, never a writer (an
     unrelated run with no clone must not hold a visit for good)."""
     import maturation_nonmod as MNM
     probe = probe or lane_on_mod_files
     out = {"writers": [], "why": {}, "read_only": [], "unread": {}}
-    placed = set(placed or ())
+    placed, known_off = set(placed or ()), set(known_off or ())
     for rec in records or []:
         unit = rec.get("unit")
         if not unit or (rec.get("live_state") or rec.get("status")) not in ("launching", "running"):
@@ -897,16 +912,27 @@ def visit_writers(mod, placed, records, home_of, fast_adds, probe=None):
             if unit in placed:
                 out["read_only"].append(unit)
             continue
-        if unit in placed or MNM.lane_launched(rec):
-            continue        # placed already, or the lane's: gather reads those on the mod's files
+        if unit in placed:
+            continue        # placed already: it is in live_units
+        lane = MNM.lane_launched(rec)
         said = str((rec.get("env") or {}).get("RM_CONTROL_MOD") or "").strip()
-        if said and said.lower() != "none":
+        if not lane and said and said.lower() != "none":
             continue        # its launch placed it on its own mod
         item = str(rec.get("item") or "")
-        if item in fast_adds:
+        hits = []
+        if named is not None:
+            try:
+                hits = _mod_paths(named(rec), mod)      # a list; a names reading that fails raises
+            except Exception as e:      # noqa: BLE001  the names could not be read: the clone probe still decides
+                out.setdefault("names_unread", {})[unit] = "%s: %s" % (type(e).__name__, e)
+        if not lane and item in fast_adds:
             why = "%s is a fast add of %s" % (item, mod)
-        elif home_of(item) == mod:
+        elif not lane and home_of(item) == mod:
             why = "the home of %s is mod:%s" % (item, mod)
+        elif hits:
+            why = "its work names %s's files (%s)" % (mod, ", ".join(hits[:3]))
+        elif unit in known_off:
+            continue
         else:
             r = probe(unit, mod)
             if r is None:
@@ -923,17 +949,38 @@ def visit_writers(mod, placed, records, home_of, fast_adds, probe=None):
 
 
 def add_visit_writers(root, out, records=None, ledger=None):
-    """gather's step for the advancing mods at in_game: f["visit_writers"], f["visit_writer_why"],
-    f["read_only_units"], f["visit_unread"]. A reading that could not be made is said on the mod (visit_unread_all)
-    and adds no writer: the visit then waits only for what the page placed, as before."""
-    ing = [m for m, f in out.items() if isinstance(f, dict) and f.get("stage") == "in_game"
-           and isinstance(f.get("live_units"), list)]
+    """gather's step for the advancing mods at in_game, and for a mod at any stage whose certificate refuses only stale
+    stamps (its zero-token rerun may start): f["visit_writers"], f["visit_writer_why"], f["read_only_units"],
+    f["visit_unread"]. A reading that could not be made is said on the mod (visit_unread_all) and adds no writer: the
+    visit then waits only for what the page placed, as before."""
+    ing = [m for m, f in out.items() if isinstance(f, dict) and isinstance(f.get("live_units"), list)
+           and (f.get("stage") == "in_game" or stale_key(f.get("certificate")))]
     if not ing:
         return out
     import visit_first as VF
     try:
         recs = DH.all_records() if records is None else records
+        recs = list(recs)
         cache = {}
+
+        def title_of(item, _c=cache):
+            if "items" not in _c:
+                _c["items"] = (ledger or VF.ledger)()[0]
+            return getattr(_c["items"].get(item), "title", None)
+
+        def named(rec, _b={}):
+            # the run's own item and, for a work bundle, each member: a bundle on another machine has no record here,
+            # so its lead alone is read
+            ids = [rec.get("item")]
+            bid = str((rec.get("env") or {}).get("RM_WORK_BUNDLE") or "")
+            if bid:
+                if bid not in _b:
+                    import work_bundle as WB
+                    got = WB.store_read(bid)    # None: no record in this store (a remote bundle); raises when unreadable
+                    _b[bid] = list(got["members"]) if isinstance(got, dict) and isinstance(got.get("members"), list) \
+                        else []
+                ids += _b[bid]
+            return [p for i in dict.fromkeys(x for x in ids if x) for p in title_paths(title_of(i))]
 
         def home_of(item, _c=cache):
             if "items" not in _c:
@@ -949,9 +996,11 @@ def add_visit_writers(root, out, records=None, ledger=None):
         for mod in ing:
             f = out[mod]
             st = VF.mod_state(root, mod)
-            vw = visit_writers(mod, f["live_units"], recs, home_of, st["fast_adds"])
+            vw = visit_writers(mod, f["live_units"], recs, home_of, st["fast_adds"], named=named,
+                               known_off=f.get("lane_beside"))
             f.update(visit_writers=vw["writers"], visit_writer_why=vw["why"], read_only_units=vw["read_only"],
-                     visit_unread=vw["unread"])
+                     visit_unread=vw["unread"], **({"names_unread": vw["names_unread"]} if vw.get("names_unread")
+                                                   else {}))
     except Exception as e:  # noqa: BLE001 - said, never a launch on a reading that raised
         for mod in ing:
             out[mod]["visit_unread_all"] = "%s: %s" % (type(e).__name__, e)
@@ -1786,6 +1835,16 @@ def cert_rerun_decide(cfg, s, f, row, put, now, to="blind_challenge", what="the 
     elif mine and mine.get("key_after") == key:
         return wait("the certificate rerun %s left its own build stale (a decider that changes what it reads?)"
                     % prior["unit"])
+    ro = set(f.get("read_only_units") or ())
+    writers = [u for u in f.get("visit_writers") or [] if u not in ro]
+    if writers:
+        # a run that changes or names the mod's files would leave the rerun's stamps stale at its first commit: the
+        # rerun waits for its end, whatever the run's home (RIMMANDRAKE_HOLD_CERTIFICATE_WHILE_READER_CHANGES_MOD_FILES)
+        wy = f.get("visit_writer_why") or {}
+        put("live", "%s is live on it; its certificate rerun waits for its end" % ", ".join(
+            "%s (%s)" % (u, wy[u]) if u in wy else u for u in writers))
+        row["waits_on"] = ", ".join(writers)
+        return "decided"
     row["cert_rerun_key"] = key
     if void:
         row["cert_rerun_void"] = void

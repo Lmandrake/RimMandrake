@@ -345,6 +345,104 @@ def t_a_read_only_run_holds_no_visit():
     check("8 --read-only declares it in the launch record", env.get("RM_READ_ONLY") == "1", env)
 
 
+def _stale_cert():
+    """A certificate that refuses only stale stamps: cert_rerun_decide starts its one zero-token rerun on it."""
+    return {"ok": False, "rows": [{"status": "REFUSED", "clause": "ran_on_this_build", "test": "T_KERNEL", "bar": "B1",
+                                   "would_pass": "build 464e69c624", "observed": "last run on dabe3e0b12^",
+                                   "smallest_fix": "maturation.py certificate %s --run" % MOD}]}
+
+
+def t_a_run_that_changes_or_names_the_mods_files_holds_its_rerun_and_visit():
+    """RIMMANDRAKE_HOLD_CERTIFICATE_WHILE_READER_CHANGES_MOD_FILES: on 2026-11-28 the certificate rerun
+    rm-cert-rerun-flowworks-1795907916 ran 3:18 to 5:12 PM PST while the fresh-reader bundle
+    WB-pipeline-read-other-20261128-214105 (home pipeline:read-other, launched by the lane) landed FlowWorks commits
+    464e69c624 and dabe3e0b12; 6 tests were stale again at once. The fixture is that bundle's run record."""
+    import maturation_dispatch as MD
+    import fresh_reader as FR
+    unit = "rm-detached-bench-rimmandrake-read-fix-2bf9c06be9-with-fre-1795901000"
+    lead = "RIMMANDRAKE_READ_FIX_2BF9C06BE9_WITH_FRESH_EYES"
+    bid = "WB-pipeline-read-other-20261128-214105"
+    reader = _rec(unit, lead, {"RM_WORK_BUNDLE": bid}, next_act_owner=None, at=NOW - 5400)
+    kernel = "src/RimMandrake/%s/Source/RM_FlowKernel.cs" % MOD
+    titles = {lead: FR.title("2bf9c06be9", [kernel, "src/RimMandrake/%s/northstar/extensions.py" % MOD], "a run"),
+              "RIMMANDRAKE_READ_FIX_7B87855FE7_WITH_FRESH_EYES": FR.title("7b87855fe7", [
+                  "src/RimMandrake/Utils/x.py"], "a run")}
+
+    def named(rec, members=(lead,)):
+        return [p for i in members for p in MD.title_paths(titles.get(i))]
+    # changed: the bundle's clone holds the mod's files, its title names none
+    vw = MD.visit_writers(MOD, [], [reader], lambda i: None, set(), probe=lambda u, m: _Probe(True, True))
+    check("20 a lane bundle whose clone changes the mod's files is a writer", vw["writers"] == [unit], vw)
+    # names: before its first edit (the probe reads False), its reader ticket names the mod's files
+    vw = MD.visit_writers(MOD, [], [reader], lambda i: None, set(), probe=lambda u, m: _Probe(True, False),
+                          named=named)
+    check("20 a lane bundle whose item names the mod's files is a writer before its first edit",
+          vw["writers"] == [unit] and kernel in vw["why"].get(unit, ""), vw)
+    # a member of the bundle, not its lead, names the files
+    vw = MD.visit_writers(MOD, [], [reader], lambda i: None, set(), probe=lambda u, m: _Probe(True, False),
+                          named=lambda r: named(r, ("RIMMANDRAKE_READ_FIX_7B87855FE7_WITH_FRESH_EYES", lead)))
+    check("20 a bundle member that names the mod's files makes the bundle a writer", vw["writers"] == [unit], vw)
+    # neither: a lane run on pipeline code holds no mod (a-lane-run-on-a-mod-takes-no-mod-slot stays)
+    vw = MD.visit_writers(MOD, [], [reader], lambda i: None, set(), probe=lambda u, m: _Probe(True, False),
+                          named=lambda r: named(r, ("RIMMANDRAKE_READ_FIX_7B87855FE7_WITH_FRESH_EYES",)))
+    check("20 a lane bundle that neither changes nor names the mod's files is no writer", vw["writers"] == [], vw)
+    # the 2026-11-28 tick: FlowWorks at in-game visit 14, its certificate stale only, the reader bundle live
+    cfg = {"ingame_enabled": True, "ingame_cap_tokens": 1000, "game_instances": ["a", "b"]}
+
+    def tick(writers):
+        row, s = {"mod": MOD}, {}
+        f = {"mod": MOD, "visit": 14, "version": "0.1.0", "exit": {"state": "absent"}, "owed": "run",
+             "live_units": [], "visit_writers": writers, "visit_writer_why": {}, "last_end": None, "killed": {},
+             "certificate": _stale_cert()}
+
+        def put(d, why, need=None):
+            row.update(decision=d, why=why)
+        got = MD.decide_ingame(cfg, s, f, row, put, NOW, (True, "ok"), 0, [], None)
+        return got, row
+    got, row = tick([])
+    check("20 control: with nothing live the tick starts the zero-token certificate rerun",
+          got and row.get("cert_rerun_key"), row)
+    vw = MD.visit_writers(MOD, [], [reader], lambda i: None, set(), probe=lambda u, m: _Probe(True, True))
+    got, row = tick(vw["writers"])
+    check("20 with the reader bundle live the tick's decision is wait, naming the run, not a certificate rerun",
+          not got and row.get("decision") == "live" and unit in str(row.get("waits_on")) and not row.get("cert_rerun_key"),
+          row)
+    # the same hold at the blind challenge's and the offline build's certificate gates (cert_rerun_decide)
+    for stage in ("blind_challenge", "offline_build"):
+        row, s = {"mod": MOD}, {}
+        f = {"mod": MOD, "stage": stage, "certificate": _stale_cert(), "live_units": [], "visit_writers": [unit],
+             "visit_writer_why": {unit: "its clone changes %s's files" % MOD}}
+        got = MD.cert_rerun_decide(cfg, s, f, row, lambda d, why, need=None: row.update(decision=d, why=why), NOW)
+        check("20 at %s a writer holds the certificate rerun and is named as the wait" % stage,
+              got == "decided" and row.get("decision") == "live" and unit in str(row.get("waits_on"))
+              and not row.get("cert_rerun_key"), row)
+    # gather's reading covers a mod whose certificate is stale at any stage, not only in-game acceptance
+    root = fake_root(stage="offline_build")
+    try:
+        out = {MOD: {"mod": MOD, "stage": "offline_build", "owed": "certificate", "live_units": [],
+                     "certificate": _stale_cert()}}
+
+        class _It(object):
+            def __init__(self, t):
+                self.title = t
+        led = lambda: ({i: _It(t) for i, t in titles.items()}, {})    # noqa: E731
+        from unittest import mock
+        import work_bundle as WB
+        with mock.patch.dict(os.environ, {"RM_WORK_BUNDLE_DIR": os.path.join(root, "wb")}):
+            # the bundle's lead names only Utils; its second member names the mod's kernel (the real store's record)
+            WB.store_write({"id": bid, "members": ["RIMMANDRAKE_READ_FIX_7B87855FE7_WITH_FRESH_EYES", lead]})
+            MD.add_visit_writers(root, out, records=[dict(reader, item="RIMMANDRAKE_READ_FIX_7B87855FE7_WITH_FRESH_EYES")],
+                                 ledger=led)
+        check("20 gather reads the writers of a mod whose certificate is stale at the offline build, by its bundle's "
+              "members", out[MOD].get("visit_writers") == [unit], out[MOD])
+        out2 = {MOD: dict(out[MOD], certificate={"ok": True, "rows": []}, visit_writers=None)}
+        MD.add_visit_writers(root, out2, records=[reader], ledger=led)
+        check("20 a mod at the offline build with no stale certificate is not read (no probe cost)",
+              out2[MOD].get("visit_writers") is None, out2[MOD])
+    finally:
+        shutil.rmtree(root)
+
+
 def _runs_52():
     """52 stage-6 launches of fixed records: 14 visit drivers, 11 stewards, 10 fixers, 12 ticket sessions, 5 died."""
     out, at = [], NOW - 86400 * 9
@@ -713,7 +811,8 @@ def main():
               t_an_item_that_cannot_start_holds_no_visit, t_an_owed_item_is_no_path_ticket,
               t_a_ticket_that_reads_the_visit_waits_for_its_end, t_a_walk_ticket_goes_after_the_visit_starts,
               t_the_records_of_2_08_pm_pick_the_visit, t_the_replay_names_a_holder_start_the_rule_would_not_make,
-              t_a_walk_ticket_is_worked_before_his_walk]:
+              t_a_walk_ticket_is_worked_before_his_walk,
+              t_a_run_that_changes_or_names_the_mods_files_holds_its_rerun_and_visit]:
         print("-- %s" % t.__name__)
         try:
             t()
