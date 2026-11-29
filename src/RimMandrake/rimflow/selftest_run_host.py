@@ -31,6 +31,16 @@ def t_refused_by_name():
     assert P(dict(GOOD, launcher=False))["verdict"] == "REFUSED"
     assert P(dict(GOOD, clone="~/rm/runner"))["verdict"] == "REFUSED"
     assert P(budget=None)["verdict"] == "REFUSED", "no spend cap is no launch, as on this machine"
+    # the probe's own answer decides "no push route" (measured on SteveDesktop 2026-11-29: an alias that the host's ssh
+    # config lacks prints "Could not resolve hostname <alias>"); only an answer that names neither stays unknown
+    for said, want in (("git@github.com: Permission denied (publickey).", False),
+                       ("ssh: Could not resolve hostname github-rimmandrake-write: Name or service not known", False),
+                       ("ssh: Could not resolve hostname github.com: Temporary failure in name resolution", None)):
+        host = [(p, o) for p, o in HOST if "github-rimmandrake-write" not in p] + [(r"github-rimmandrake-write", said)]
+        facts = R.read_facts("SteveDesktop", "X", None, runner=Fake(host))
+        assert facts["push"] is want, (said, facts["push"])
+        v = R.plan("SteveDesktop", "X", "/b", facts, budget=5)["verdict"]
+        assert v == ("REFUSED" if want is False else "COULD NOT LOOK"), (said, v)
 
 
 def t_could_not_look_named():

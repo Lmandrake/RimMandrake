@@ -23,6 +23,7 @@ LOCAL_NAMES = ("archmagi", "local", "")
 # lower-case name -> ssh target. The bare alias `stevedesktop` lands in Windows PowerShell; WSL is this door.
 HOSTS = {"stevedesktop": "mandrake@stevedesktop-wsl"}
 NAMES = {"stevedesktop": "SteveDesktop"}               # the machine's name, as a line names it
+PUSH_ALIAS = "github-rimmandrake-write"            # the host's ssh alias of the write key (its push route)
 LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude and claude-account are on PATH only in a login shell
 BENCH = "~/rm/bench"                               # the host's own seat clone: its launcher makes the run's clone
 BRIEFS = "~/rm/list_briefs"
@@ -82,7 +83,7 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
         return {"verdict": "REFUSED", "why": "login %s is not the pick %s" % (facts["account"], facts["picked_account"]),
                 "argv": []}
     if not facts["push"]:
-        return {"verdict": "REFUSED", "why": "no push route (github-rimmandrake-write) on %s" % host, "argv": []}
+        return {"verdict": "REFUSED", "why": "no push route (%s) on %s" % (PUSH_ALIAS, host), "argv": []}
     if not facts["launcher"]:
         return {"verdict": "REFUSED", "why": "%s has no %s/%s" % (host, BENCH, LAUNCHER), "argv": []}
     if _lane_clone(facts["clone"]):
@@ -390,6 +391,17 @@ def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False):
                                                                   shlex.quote(why)))
 
 
+def push_route(said):
+    """The host's push probe (`ssh -T git@PUSH_ALIAS`) -> True: GitHub took the key; False: a measured no (the key was
+    refused, or the host's ssh config has no such alias); None: no answer, or one that names neither (a network fault)."""
+    t = (said or "").lower()
+    if "successfully" in t:
+        return True
+    if "permission denied" in t or "could not resolve hostname %s" % PUSH_ALIAS in t:
+        return False
+    return None
+
+
 def read_facts(host, item, picked_account=None, runner=subprocess.run):
     """Facts over ssh; a fact that could not be read stays None. picked_account None: the host's own live login."""
     h = door(host)
@@ -417,8 +429,7 @@ def read_facts(host, item, picked_account=None, runner=subprocess.run):
         return r.returncode, r.stdout
     f["account"] = AL.name_of(AL.read(target=h, run=run_status)) or None
     f["picked_account"] = picked_account or f["account"]
-    f["push"] = (sh("ssh -T -o BatchMode=yes git@github-rimmandrake-write 2>&1; true") or "").lower().count(
-        "successfully") > 0 or None
+    f["push"] = push_route(sh("ssh -T -o BatchMode=yes git@%s 2>&1; true" % PUSH_ALIAS))
     f["launcher"] = {"yes": True, "no": False}.get(sh("test -f %s/%s && echo yes || echo no" % (BENCH, LAUNCHER)))
     free = sh("df -BG --output=avail / | tail -1 | tr -dc 0-9")
     f["free_gb"] = int(free) if free else None
