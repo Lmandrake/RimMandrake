@@ -1,0 +1,3 @@
+A selftest that drives cli.py next as a seat with a restart config (BENCH) inherits the window's restart drain: cli._draining reads the nearest claude process's session and the real Dispatcher state, so inside the Conductor window during its restart the test's next printed DRAINING and reserved nothing (a red that a re-run after the restart turns green). Since b88146c88e a test ledger ignores the drain. A planted drain needs a claude-named shell shim that stays the parent (no exec), its session file under CLAUDE_CONFIG_DIR, and RM_DISPATCHER_STATE / RM_SEAT_RESTART_SCHEDULE.
+item: RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT
+home: NONE
