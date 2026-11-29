@@ -106,6 +106,36 @@ def t_decided_checks_never_shared():
           "decided-checks-never-shared: no decided, lane or full-list check is shared to ArchSmall (%s)" % sh)
 
 
+def t_decided_checks_never_shared_from_the_visit_rows():
+    """The facts half of decided-checks-never-shared: add_share_facts reads a PASS and a FAIL row of this visit as
+    decided, a spoiled row and an earlier visit's carried row as not, and a testq check as the lane's; the share then
+    holds none of the decided or lane checks. A test table that cannot be read leaves visit_decided unset (no share)."""
+    import json
+    root = tempfile.mkdtemp(prefix="visit_share_rows_", dir=ROOT)
+    vd = os.path.join(M.mod_dir(root, F), M.INGAME_DIR)
+    for k, rows in ((13, [{"test": "sc_old", "verdict": "PASS"}]),
+                    (14, [{"test": "sc_pass", "verdict": "PASS"}, {"test": "sc_fail", "verdict": "FAIL"},
+                          {"test": "sc_spoiled", "verdict": "FAIL", "outcome": "APPARATUS FAULT"}])):
+        os.makedirs(os.path.join(vd, "visit_%d" % k))
+        with open(os.path.join(vd, "visit_%d" % k, "rows.jsonl"), "w") as fh:
+            fh.write("".join(json.dumps(r) + "\n" for r in rows))
+    f = MD.add_share_facts(root, F, {"visit": 14})
+    check(f.get("visit_decided") is None and f.get("share_facts_error"),
+          "decided-checks-never-shared: no readable test table -> visit_decided unset, the error said (%s)" % f)
+    with open(os.path.join(M.mod_dir(root, F), "version", "test_table.json"), "w") as fh:
+        json.dump({"tests": {"sc_lane": {"testq": {"check": {"script": "x"}}}, "sc_box": {"testq": {}}}}, fh)
+    f = MD.add_share_facts(root, F, {"visit": 14})
+    check(f.get("visit_decided") == ["sc_fail", "sc_pass"] and f.get("lane_scripts") == ["sc_lane"],
+          "decided-checks-never-shared: a PASS and a FAIL row of this visit are decided, a spoiled or earlier-visit row "
+          "is not, a testq check is the lane's (%s, %s)" % (f.get("visit_decided"), f.get("lane_scripts")))
+    run = ["sc_pass", "sc_fail", "sc_lane", "sc_old", "sc_spoiled", "sc_box", "sc_x", "sc_y"]
+    _, row, _ = decide(f=facts(to_run=run, visit_decided=f.get("visit_decided"), lane_scripts=f.get("lane_scripts"),
+                               full_list=[]))
+    sh = (row.get("share") or {}).get("checks") or []
+    check(sh and not set(sh) & {"sc_pass", "sc_fail", "sc_lane"},
+          "decided-checks-never-shared: the share from those facts holds no decided or lane check (%s)" % sh)
+
+
 def t_one_share_per_game_per_visit():
     s = {"ingame_share": [{"visit_id": "0.1.0#14", "visit": 14, "game": "b", "unit": "rm-share-1", "item": "X",
                            "checks": ["sc_ladder_weight"]}]}
@@ -116,6 +146,13 @@ def t_one_share_per_game_per_visit():
     go, row, _ = decide(s=s2)
     check(go is True and (row.get("share") or {}).get("game") == "b",
           "one-share-per-game-per-visit: a share of an earlier visit does not hold this one")
+    import run_void as RV
+    st = {"mods": {F: {"ingame_share": [dict(s["ingame_share"][0], at=900.0)]}}}
+    RV.sync_dispatch(st, {"rm-share-1": {"act": "void", "unit": "rm-share-1", "id": "void-test", "why": "killed"}})
+    go, row, _ = decide(s=st["mods"][F])
+    check(go is True and (row.get("share") or {}).get("game") == "b" and not st["mods"][F].get("ingame_share"),
+          "one-share-per-game-per-visit: a voided share leaves the book, so ArchSmall takes a share again (%s)" %
+          row.get("why"))
 
 
 def t_off_switch_and_writers():
@@ -267,8 +304,10 @@ def t_a_share_is_no_hand_run():
 
 def main():
     for t in (t_a_free_game_takes_undecided_checks, t_no_free_game_no_share, t_decided_checks_never_shared,
-              t_one_share_per_game_per_visit, t_off_switch_and_writers, t_the_share_launches_with_its_checks,
-              t_the_share_deploys_its_game_first, t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver, t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run):
+              t_decided_checks_never_shared_from_the_visit_rows, t_one_share_per_game_per_visit,
+              t_off_switch_and_writers, t_the_share_launches_with_its_checks, t_the_share_deploys_its_game_first,
+              t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver,
+              t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a raise is that promise's FAIL, the others still run
