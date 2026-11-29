@@ -104,11 +104,15 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
 
 ## What the exit still waits for
 
-- One line of `fix_reviews.jsonl` for the mod fix 1d19197cd4 (sc_one_surface). Its fresh reader,
-  RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES, closed at 51e4cbe739 with nothing significant (all 8 files READ-CLEAN), but
-  that run wrote no line here; the brief gives this file to the steward run that reads this visit, never to the driver.
-  `maturation.py next FlowWorks` (03:44 PST): exit tests passing order, version, hold, build_match, unrun_run; refused only
-  exit_met (this block and that review line).
+- Two lines of `fix_reviews.jsonl`, one for each mod fix made in the sitting, written by the steward run that reads this
+  visit (the brief gives this file to the steward, never to the driver):
+  - 1d19197cd4 (FlowWorks, sc_one_surface): its fresh reader RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES closed at
+    51e4cbe739, nothing significant (all 8 files READ-CLEAN).
+  - cffdcdf2a8 (the Pyrelands ash rule in the composed biomes mod, sc_canal_fire): its fresh reader
+    RIMMANDRAKE_READ_FIX_CFFDCDF2A8_WITH_FRESH_EYES closed at fa38094df1. The sc_canal_fire PASS row carries its `mod_fix`
+    (red: the 00:13 FAIL on the old FireEcologyHook.dll; green: the 02:14 PASS on cffdcdf2a8).
+- `maturation.py next FlowWorks` (03:55 PST): exit tests passing order, version, hold, build_match, unrun_run; refused only
+  exit_met, for this block's false and those two review lines.
 
 ## Exit
 ```
