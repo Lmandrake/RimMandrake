@@ -1,7 +1,8 @@
 # BOUNDARY: a run's clone at its return and its reuse, Design Version 0.1.0
 
 Code: `detached_helper.reap_leftovers` and its call in `detached_helper.return_clone`
-(`src/RimMandrake/rimflow/detached_helper.py`); the marker scan is `role_launch.scan_marked`; SteveDesktop's own copy of the hourly clock is
+(`src/RimMandrake/rimflow/detached_helper.py`); the marker scan is `role_launch.scan_marked`; the hourly clock is
+`src/RimMandrake/Utils/systemd/rm-clone-return.service` and `src/RimMandrake/Utils/systemd/rm-clone-return.timer`; SteveDesktop's own copy of the hourly clock is
 `infrastructure/stevedesktop/clone_return/install.sh`, `infrastructure/stevedesktop/clone_return/rm-clone-return.service`
 and `infrastructure/stevedesktop/clone_return/rm-clone-return.timer`. Item:
 `RIMMANDRAKE_REAP_SELFTEST_CHILD_ENDED_RUN_LEFT_HOLDING_CLONE`, written 2026-11-19. Twice on 2026-11-18 (5:18 PM and

@@ -27,6 +27,10 @@ KIDS = []
 # da3538472e^, where no clock swept a return that never ran)
 AT = sys.argv[sys.argv.index("--at") + 1] if "--at" in sys.argv[:-1] else None
 N = [0]
+# the pid in each item name: the marker scan reads every process of this uid, so two copies of this test at one time (two
+# publishes, or a publish and `code_review_status.py check`) that built the same unit names reaped each other's children
+# (seen 2026-11-28: 11 FAILs in 8 copies at once)
+ITEM = "RIMMANDRAKE_REAP_TEST_ITEM_%d_%%d" % os.getpid()
 
 
 def check(name, ok, detail=""):
@@ -51,7 +55,7 @@ def evictor(item, clone, before=None):
 def run_with_child(marker_of=lambda unit: unit, env_clear=False):
     """-> (unit, clone, child): a finished run record and a sleeping child with its cwd in the run's clone."""
     N[0] += 1
-    item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+    item = ITEM % N[0]
     clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
     os.makedirs(clone)
     now = time.time()
@@ -236,7 +240,7 @@ def t_a_return_that_never_ran_is_swept():
     """A finished run whose own return step never ran (systemd skipped it: an earlier stop step passed TimeoutStopSec,
     2026-11-28) gets its clone back from the hourly clock rm-clone-return, which runs `detached_helper.py return --all`."""
     N[0] += 1
-    item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+    item = ITEM % N[0]
     clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
     os.makedirs(clone)
     now = time.time()
@@ -246,7 +250,7 @@ def t_a_return_that_never_ran_is_swept():
                      "result": "success (exited 0)", "ended": now - 7200, "out": os.path.join(TMP, unit + ".out.json"),
                      "err": os.path.join(TMP, unit + ".err")})
     N[0] += 1      # and one that ended ten minutes ago: its own return step may still run, its launcher still read it
-    item_r = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+    item_r = ITEM % N[0]
     clone_r = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item_r + ".det")
     os.makedirs(clone_r)
     unit_r = DH.unit_name("BENCH", item_r, now - 600)
@@ -295,7 +299,7 @@ def t_a_run_whose_finish_never_ran_is_swept():
     for key, age in (("dead", 7200), ("young", 600), ("live", 7200), ("blind", 7200), ("unfinishable", 7200),
                      ("silent", 7200), ("remote", 7200)):
         N[0] += 1
-        item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+        item = ITEM % N[0]
         clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
         os.makedirs(clone)
         unit = DH.unit_name("BENCH", item, now - age)
