@@ -1280,11 +1280,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 272.93,
-    "last": "--only DeepDig*,DigCanal*,DigProgress*,ExcavationTick*,Fillin*,LineDigBreak*,Plan*: 36 case(s) and 0 hose suite(s) ran, 1495 filtered out",
-    "at": "2026-11-28T23:24:12Z",
+    "seconds": 140.91,
+    "last": "--only DeepDig*,DigCanal*,DigProgress*,ExcavationTick*,Fillin*,LineDigBreak*,Plan*: 36 case(s) and 0 hose suite(s) ran, 1496 filtered out",
+    "at": "2026-11-29T01:15:29Z",
     "result": "PASS",
-    "build": "ba7425d04f85c159ed79",
+    "build": "8cda977a67b5231aaaeb",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DeepDig*,DigCanal*,DigProgress*,ExcavationTick*,Fillin*,LineDigBreak*,Plan*",
     "margins": []
    }
@@ -1379,11 +1379,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 358.44,
-    "last": "--only Exact*,Fuzz*,LEVELLING*,LEVELPOUR*,LEVELPREJIT*,LEVELRUN*,Level*,LevelPour*,Settle*,Volume*: 66 case(s) and 0 hose suite(s) ran, 1465 filtered out",
-    "at": "2026-11-28T23:35:29Z",
+    "seconds": 160.86,
+    "last": "--only Exact*,Fuzz*,LEVELLING*,LEVELPOUR*,LEVELPREJIT*,LEVELRUN*,Level*,LevelPour*,Settle*,Volume*: 67 case(s) and 0 hose suite(s) ran, 1465 filtered out",
+    "at": "2026-11-29T01:18:10Z",
     "result": "PASS",
-    "build": "41147e8c0a7a80e9cc1c",
+    "build": "ba7a39234638aa263ab7",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Exact*,Fuzz*,LEVELLING*,LEVELPOUR*,LEVELPREJIT*,LEVELRUN*,Level*,LevelPour*,Settle*,Volume*",
     "margins": []
    }
@@ -1969,11 +1969,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 326.04,
-    "last": "--only Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*: 107 case(s) and 0 hose suite(s) ran, 1424 filtered out",
-    "at": "2026-11-29T00:19:10Z",
+    "seconds": 147.15,
+    "last": "--only Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*: 107 case(s) and 0 hose suite(s) ran, 1425 filtered out",
+    "at": "2026-11-29T01:20:37Z",
     "result": "PASS",
-    "build": "eb58cbcbd9c898dd0b5b",
+    "build": "a2885a0d5bc8c0dd976d",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*",
     "margins": []
    }
@@ -2629,11 +2629,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 329.38,
-    "last": "--only Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*: 67 case(s) and 0 hose suite(s) ran, 1464 filtered out",
-    "at": "2026-11-29T00:53:52Z",
+    "seconds": 151.59,
+    "last": "--only Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*: 67 case(s) and 0 hose suite(s) ran, 1465 filtered out",
+    "at": "2026-11-29T01:23:09Z",
     "result": "PASS",
-    "build": "8ad9b73f846a397492c1",
+    "build": "42a7effd5f80897fa615",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*",
     "margins": []
    }
@@ -3126,11 +3126,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.45,
+    "seconds": 0.43,
     "last": "PASS",
-    "at": "2026-11-29T01:02:35Z",
+    "at": "2026-11-29T01:23:09Z",
     "result": "PASS",
-    "build": "ebd854cd01a009752246",
+    "build": "6c0d8ea50ae4cf1d517e",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only toss_flame",
     "margins": []
    },
@@ -3152,11 +3152,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.66,
+    "seconds": 0.59,
     "last": "PASS",
-    "at": "2026-11-29T01:02:36Z",
+    "at": "2026-11-29T01:23:10Z",
     "result": "PASS",
-    "build": "ebd854cd01a009752246",
+    "build": "6c0d8ea50ae4cf1d517e",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only fetch_fallen",
     "margins": []
    },
@@ -4150,11 +4150,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.66,
+    "seconds": 0.59,
     "last": "PASS",
-    "at": "2026-11-29T01:02:37Z",
+    "at": "2026-11-29T01:23:10Z",
     "result": "PASS",
-    "build": "ebd854cd01a009752246",
+    "build": "6c0d8ea50ae4cf1d517e",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only coating",
     "margins": []
    },
@@ -4200,11 +4200,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 198.65,
-    "last": "--only PitLook1114*: 7 case(s) and 0 hose suite(s) ran, 1524 filtered out",
-    "at": "2026-11-29T01:05:55Z",
+    "seconds": 133.25,
+    "last": "--only PitLook1114*: 7 case(s) and 0 hose suite(s) ran, 1525 filtered out",
+    "at": "2026-11-29T01:25:24Z",
     "result": "PASS",
-    "build": "b6444aba53d227d782e3",
+    "build": "183229bbdeb5d71d027b",
     "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitLook1114*",
     "margins": []
    }
