@@ -1,0 +1,279 @@
+{
+ "bars": {
+  "locked": [
+   "inv_dig_depth",
+   "inv_flow_level",
+   "inv_stock",
+   "inv_overflow_sheet",
+   "inv_liquid_roster",
+   "inv_fire",
+   "inv_slime",
+   "inv_pits",
+   "inv_pit_access",
+   "inv_doors",
+   "inv_bridges",
+   "inv_trench_cover",
+   "inv_swim",
+   "inv_hoses",
+   "inv_liquid_net",
+   "inv_converters",
+   "inv_bottles_thirst",
+   "inv_drilling",
+   "inv_sprinklers",
+   "inv_rivers",
+   "inv_map_controls",
+   "inv_quarry",
+   "inv_settings",
+   "inv_looks",
+   "inv_prison_no_bed",
+   "inv_toss_flame",
+   "canal_reads_as_dug",
+   "fill_flows_along_canal",
+   "fill_level_legible",
+   "one_still_surface",
+   "source_pays_and_refills",
+   "canal_fire_burns_back",
+   "slime_holds_the_crossing",
+   "pawn_height_follows_depth",
+   "pit_reads_as_hole",
+   "covered_pit_springs",
+   "ways_in_and_out",
+   "sluice_drains_on_command",
+   "hose_reads_as_hose",
+   "one_liquid_network",
+   "trench_gives_cover",
+   "hung_bridge_spans",
+   "ice_cuts_and_melts",
+   "river_flows_endless",
+   "drained_hole_is_a_prison",
+   "toss_flame_from_rim",
+   "island_bridges_trap_and_fail",
+   "no_liquid_on_open_ground",
+   "no_full_source_after_draw",
+   "no_snared_standing",
+   "no_impossible_plumbing",
+   "walk_moat_season",
+   "inv_geyser_tub",
+   "inv_liquid_coating",
+   "moat_drains_and_burns",
+   "inv_ladder_breaks_under_heavy"
+  ],
+  "read": null,
+  "record": "design/concepts/FlowWorks/version/locked_bars.json"
+ },
+ "build": {
+  "active_mods": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.biomes",
+   "mandrake.rm.patches"
+  ],
+  "deployed_folder": "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/Mods/FlowWorks",
+  "game": "archmagi",
+  "game_build": "1.6.4871 rev590",
+  "mod_hash": "sha256:8d77c5acd3bb81868a9ed9124f383fb0206f22609f3b63edde7fcf62035b27f4",
+  "mod_sha": "fa179cafc1",
+  "on_his_word": "OWNER:1795978973839072924",
+  "savegame": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\FLOWWORKS_WALK_VISIT14_20261129.rws",
+  "visit": 15,
+  "visit_record": "design/concepts/FlowWorks/version/in_game/visit_15",
+  "walk_reading": "design/concepts/FlowWorks/version/walk_brief/walk_build_arrival_5.json",
+  "walk_reading_at": "2026-11-29T13:10:08-0800"
+ },
+ "commit": "e4035707f42a81315c810358c8d2387a37d7649c",
+ "cost": {
+  "by_stage": {
+   "blind_challenge": {
+    "entries": 9,
+    "estimates": 0,
+    "tokens": 7712965,
+    "tokens_other": {
+     "weighted_v1": 11387610
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 2,
+    "usd": 60.81218,
+    "wall_s": 64833
+   },
+   "blind_challenge+in_game": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": "UNMEASURED",
+    "tokens_other": {
+     "weighted_v1": 557216
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 1,
+    "usd": "UNMEASURED",
+    "wall_s": 3062
+   },
+   "designer": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": "UNMEASURED",
+    "tokens_other": {
+     "weighted_v1": 3729543
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 2,
+    "usd": "UNMEASURED",
+    "wall_s": "UNMEASURED"
+   },
+   "designer+preflight": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": "UNMEASURED",
+    "tokens_other": {
+     "weighted_v1": 594574
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 6.6,
+    "wall_s": 1720
+   },
+   "in_game": {
+    "entries": 65,
+    "estimates": 0,
+    "tokens": 139856364,
+    "tokens_other": {
+     "weighted_v1": 17691734
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 2,
+    "usd": 602.0539314000002,
+    "wall_s": 309691
+   },
+   "in_game+offline_build": {
+    "entries": 4,
+    "estimates": 0,
+    "tokens": 2142548,
+    "tokens_other": {
+     "weighted_v1": 1118638
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 11.809949799999998,
+    "wall_s": 2827
+   },
+   "in_game+pre_human": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": 409529,
+    "tokens_other": {},
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 1.6381151999999997,
+    "wall_s": 625
+   },
+   "offline_build": {
+    "entries": 19,
+    "estimates": 0,
+    "tokens": 61191134,
+    "tokens_other": {
+     "weighted_v1": 2197664
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 1,
+    "usd": 244.76450820000008,
+    "wall_s": 110512
+   },
+   "offline_build+blind_challenge": {
+    "entries": 2,
+    "estimates": 0,
+    "tokens": "UNMEASURED",
+    "tokens_other": {
+     "weighted_v1": 5302661
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 1,
+    "usd": 3.1069036000000003,
+    "wall_s": 9600
+   },
+   "offline_build+his_walk+in_game": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": "UNMEASURED",
+    "tokens_other": {
+     "weighted_v1": 3447605
+    },
+    "unit": "weighted_v2",
+    "unmeasured": 1,
+    "usd": "UNMEASURED",
+    "wall_s": 1733
+   },
+   "offline_build+in_game": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": 3767603,
+    "tokens_other": {},
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 15.070412,
+    "wall_s": 4764
+   },
+   "pre_human": {
+    "entries": 3,
+    "estimates": 0,
+    "tokens": 2056716,
+    "tokens_other": {},
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 8.226857,
+    "wall_s": 5900
+   },
+   "pre_human+his_walk": {
+    "entries": 1,
+    "estimates": 0,
+    "tokens": 1479719,
+    "tokens_other": {},
+    "unit": "weighted_v2",
+    "unmeasured": 0,
+    "usd": 5.918873000000003,
+    "wall_s": 960
+   }
+  },
+  "entries": 109,
+  "tokens_other": {
+   "weighted_v1": 46027245
+  },
+  "tokens_unmeasured": 1,
+  "unit": "weighted_v2",
+  "weighted_tokens": 218616578
+ },
+ "cycles": {
+  "pre_human_arrivals": 5,
+  "total": 5,
+  "visit": 1
+ },
+ "evidence": [
+  "design/concepts/FlowWorks/version/stage_record.json",
+  "design/concepts/FlowWorks/version/in_game/visit_15",
+  "design/concepts/FlowWorks/version/walk_brief/arrival_5.md",
+  "design/concepts/FlowWorks/version/test_table.json"
+ ],
+ "mod": "FlowWorks",
+ "owner_said": {
+  "event": "OWNER:1795994138661096993",
+  "tsn": "1795994138661096993",
+  "words": "Pass with polish list. The polish should be a new work bundle in the next version."
+ },
+ "passed_on": "2026-11-29T15:15:51-08:00",
+ "version": "0.1.0"
+}

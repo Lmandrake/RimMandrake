@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.1.0",
-  "stage": "his_walk",
-  "stage_label": "His live walk (Stage 8)",
-  "since": "2026-11-29T12:38:08-08:00",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-11-29T15:15:51-08:00",
   "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
@@ -689,6 +689,28 @@
         "deploy": null,
         "reading": "could not look: visit 15 gives no build match (its exit reads absent)"
       }
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-11-29T15:15:51-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of 3:15 PM PST 2026-11-29: 'Pass with polish list. The polish should be a new work bundle in the next version.'",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1795994138661096993"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "owner_said",
+        "walk_build",
+        "raid_bars_decided",
+        "pass_record_new"
+      ]
     }
   ],
   "spend": [
