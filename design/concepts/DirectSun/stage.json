@@ -184,10 +184,17 @@
     "ref": "run rm-role-designer-1795939747",
     "stage": 3,
     "tokens": 244414
+   },
+   {
+    "at": "2026-11-29T08:15:02Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795939899",
+    "stage": 4,
+    "tokens": 219990
    }
   ],
   "reserve": 60000,
-  "spent": 8494045
+  "spent": 8714035
  },
  "coverage_releases": [
   {
@@ -796,6 +803,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1795939747: stage 3 done"
+  },
+  {
+   "at": "2026-11-29T08:12:35Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "8494045 of 4000000 spent; run rm-role-designer-1795939899 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-29T08:12:35Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1795939899, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-11-29T08:15:03Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1795939899: stage 4 done"
+  },
+  {
+   "at": "2026-11-29T08:15:03Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 24 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -1053,12 +1084,45 @@
    "run": "rm-role-designer-1795939747",
    "stage": 3,
    "summary": "Stage 3 reopened only because the second coverage judge (run rm-role-designer-1795889058, commit 65cb81bf7d) edited scenes.json itself: sc_sun_stands_still now reads the sun flare's occlusion with the world camera over the day side and the night side, with a sunFlareHiddenBehindPlanet-off control. I read the edit against the code: sunFlareHiddenBehindPlanet and worldSunPinned are real settings (src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs:445-446, RM_SunFlareOcclusionPatch.cs:76), the flare read serves the bar sun_stands_still and inventory inv_sky_light ('the sun flare hides behind the planet'), and its script work is already on RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL. The edit is sound, so I changed nothing: tree, sheet, plan and floor are as accepted, and the exam's tree and sheet hashes still hold. Gate A lint PASS; showcases accepted (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). The released coverage look (6670ac2d24) is the next stage's work: a fresh judge validates the judge's own fix as a repair."
+  },
+  {
+   "at": "2026-11-29T08:15:03Z",
+   "inputs": {
+    "exam": "3c064e27e2a75d87e7ea218e1395ab5bbdc54dd5fb6b5993dfafafb02d8e778b",
+    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
+    "scenes": "b03e6c32d2e9e2d7910458daff7a090571a15ba0622c24179b9b148f0b75484b",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
+   },
+   "manifest": {
+    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "1ad9face4fd0b4490219fe1a14e4152aa296306f",
+    "floor": "1ad9face4fd0b4490219fe1a14e4152aa296306f",
+    "root": "1ad9face4fd0b4490219fe1a14e4152aa296306f",
+    "scenes": "1ad9face4fd0b4490219fe1a14e4152aa296306f",
+    "sheet": "1ad9face4fd0b4490219fe1a14e4152aa296306f",
+    "tree": "1ad9face4fd0b4490219fe1a14e4152aa296306f"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him at stage 4; the exam is a cold read of tree and sheet, and nothing a look shows changes a Reader's verdict."
+   },
+   "run": "rm-role-designer-1795939899",
+   "stage": 4,
+   "summary": "Stage 4 reopened only because stage 3 reopened on the coverage judge's scenes.json edit; stage 3 changed no tree or sheet. exam_retake.py plan read NONE_TOUCHED (tree d390b490 and sheet 48325532 are the inputs the exam was taken on), so no scenario was re-run: carry restamped exam.json with all 24 answers carried (both Readers 24/24, accept_where_reject_core 0, control on colonists_keep_to_shade missed e15 and c07, no challenger misses) and exam_reads.json was re-recorded. Stage 5 (coverage, with the released look 6670ac2d24 for a fresh judge) is next."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
