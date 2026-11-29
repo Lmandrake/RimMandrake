@@ -1,0 +1,2 @@
+A seat restart's cancel reason prints an attachment-shaped helper notice as 'attachment ' with an empty text (cursor_verdict reads _text, which is empty for an attachment record), so a census of cancel reasons counts mid-turn helper notices apart from task-notification ones. Classify a cancel by _is_helper_notice on the record, not by the reason text.
+item: RIMMANDRAKE_DEFER_HARD_RESTART_ON_HELPER_NOTICE_NOT_CANCEL
