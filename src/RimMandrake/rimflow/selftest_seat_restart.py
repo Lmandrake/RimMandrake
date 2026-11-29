@@ -2499,9 +2499,13 @@ def t_hard_limit_defers_on_a_helper_notice():
             for r in recs:
                 f.write(json.dumps(r) + "\n")
 
+    def note_enqueue(iso):      # Claude Code writes the submit's enqueue before the notice's user record
+        return {"type": "queue-operation", "operation": "enqueue", "timestamp": iso,
+                "content": "<task-notification>helper done</task-notification>"}
+
     # a helper's notice starts a turn; a second notice lands mid-turn as an attachment; the turn ends
     p, sch, st = arm()
-    append(p, note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
+    append(p, note_enqueue(SR._iso(T0 + 4)), note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
     a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 8)
     check("restart_cancel" not in dos(a) and bstate(st) == "pending",
           "HN a helper's notice turn does not cancel the hard-limit restart (%s %s)" % (bstate(st), dos(a)))
