@@ -750,8 +750,8 @@
    ],
    "leaf_kind": "walk",
    "clause_kind": "change",
-   "experience": "The player, playing a colony through a season on the full list, does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it.",
-   "scenario": "Build the flagship map on his full list; fill the moat; save while raiders swim; reload and check level, stock, swim and prisoner state match; turn the FlowWorks master switch off and back on mid-game; repeat the core action (fill, drain, refill) and see the pond pay again; then run the main actions in a second order (pump chemfuel in first and drain water after), and a garden of wetted crops runs the whole time.",
+   "experience": "The player does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it.",
+   "scenario": "Build the flagship map on the small list; fill the moat; save while raiders swim; reload and check level, stock, swim and prisoner state match; turn the FlowWorks master switch off and back on mid-game; repeat the core action (fill, drain, refill) and see the pond pay again; then run the main actions in a second order (pump chemfuel in first and drain water after), and a garden of wetted crops runs the whole time.",
    "false_pass": [
     "the reload is from a save made before the moat was filled",
     "the repeat runs on a fresh map"

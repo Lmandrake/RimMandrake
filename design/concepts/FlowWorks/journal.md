@@ -645,3 +645,16 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-11-29 12:38 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 12:38 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-11-29 3:26 PM PST, re-pin of tree.json (by BENCH)
+
+- The long-play words of `walk_moat_season` are cut ("playing a colony through a season on the full list" leaves the
+  experience; "his full list" becomes "the small list" in the scenario). Ruling `RIMMANDRAKE_RULE_LONG_PLAY_BARS_TWENTY_ARE_CLEANSED`,
+  the Conductor's act `OWNER:1795952062904058362` (all 30 cuts signed), item `RIMMANDRAKE_APPLY_LONG_PLAY_CUTS_PYRELANDS_FLOWWORKS_NEXT`.
+  The bar id is kept. `version/bars.md` re-pins tree.json (re-pin rule, 2026-11-14), was `64b907cb60`, now `ec712d790d`.
+  No `designer_stage.py repin` ran: 0.1.0 has passed, and the next version re-locks the tree.
+- Readings of the recipe page (`design/specs/2026-11-24-oversized-scenes/locked_mods_recipe.md`), before and after, in
+  `version/evidence/long_play_cut_20261129/`: only the tree.json pin, `check_long_play_bars.py` (FAIL 5 of 30 to FAIL 4
+  of 30, FlowWorks gone from the list) and the tree's own content hash moved. The exam errors, the coverage plan (`skip`,
+  locked), the gate, the Designer status, the stage, the tag `mod/FlowWorks/v0.1.0`, the locked bar ids and the nightly
+  set read the same.
