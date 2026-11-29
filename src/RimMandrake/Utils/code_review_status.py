@@ -35,6 +35,8 @@ yet" — it always was.
     python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path> [--sha <sha>]
         [--gpt-job <job> | --reviewer-seat <SEAT> [--reviewer-session <id>] [--reviewer-agent <name>]]
         records WHO reviewed (default: this process, whoami()) apart from the recording seat; see review_identity.py
+        refuses the maker's own mark: the run that ./publish stamped on the file's last commit
+        (design/specs/2026-11-29-reviewer-not-maker/boundary.md)
     python3 src/RimMandrake/Utils/code_review_status.py reopen <path> [<path> ...] --reason "…"
     python3 src/RimMandrake/Utils/code_review_status.py list
     python3 src/RimMandrake/Utils/code_review_status.py list --show-untracked  # + files never entered at all
@@ -1137,7 +1139,15 @@ def cmd_mark_clean(path, sha, reviewer=None, gpt_job=None):
                   "committed file, then mark it with the job id it prints.", file=sys.stderr)
             return 2
         reviewer = {"kind": "external", "tool": "gpt_consult", "job": gpt_job, "model": receipt.get("model")}
-    review = RI.review_block(rel, current_hash, reviewer or {"kind": "self"})
+    reviewer = reviewer or {"kind": "self"}
+    # The maker never marks its own bytes clean (CODE_REVIEW_ENFORCE_REVIEWER_NOT_AUTHOR): the last commit that changed
+    # the file names its run (./publish's Made-in-session / Made-in-unit trailers); the recorder or the named
+    # reviewer's session may not be that run. Page design/specs/2026-11-29-reviewer-not-maker/boundary.md.
+    why = RI.maker_refusal(RI.maker_of(rel, git), RI.maker_marks(), reviewer, rel)
+    if why:
+        print("FAIL: " + why, file=sys.stderr)
+        return 2
+    review = RI.review_block(rel, current_hash, reviewer)
     if "review_mac" not in review:
         print("WARN: no close-evidence key: the reviewer is recorded unsealed and reads 'unknown' to the Arbiter",
               file=sys.stderr)

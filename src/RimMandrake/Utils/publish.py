@@ -1975,6 +1975,34 @@ def with_skip_trailers(top, msg, skips):
     return r.stdout
 
 
+def with_maker_trailers(top, msg):
+    """The message with `Made-in-session:` and `Made-in-unit:` trailers naming the landing run, merged into any trailer
+    block it has, so code_review_status.py mark-clean can refuse the maker's own clean mark
+    (CODE_REVIEW_ENFORCE_REVIEWER_NOT_AUTHOR). A stamp that cannot be written warns and lands the commit unstamped: a
+    missing stamp is a fault of form, and an unstamped commit reads as a commit of unknown maker."""
+    try:
+        import review_identity as RI
+        mine = RI.maker_marks()
+        pairs = [(RI.MAKER_SESSION, mine["session"]), (RI.MAKER_UNIT, mine["unit"])]
+    except Exception as e:  # noqa: BLE001 - a stamp never stops a landing
+        print("WARN: no maker stamp on this commit (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
+        return msg
+    args = [a for k, v in pairs if v for a in ("--trailer", "%s: %s" % (k, " ".join(v.split())))]
+    if not args:
+        return msg
+    try:
+        r = subprocess.run(["git", "interpret-trailers", "--where", "end", "--if-exists", "addIfDifferent",
+                            "--if-missing", "add", *args], cwd=top, input=msg, capture_output=True, text=True,
+                           timeout=60)   # budget: danger=a hung git; longest=well under 1 s (a text filter)
+    except (OSError, subprocess.SubprocessError) as e:
+        print("WARN: no maker stamp on this commit (%s)" % e, file=sys.stderr)
+        return msg
+    if r.returncode:
+        print("WARN: no maker stamp on this commit (%s)" % (r.stderr or r.stdout).strip(), file=sys.stderr)
+        return msg
+    return r.stdout
+
+
 def _undo(top, made, named):
     """Take this run's refused commit back off HEAD, only if HEAD is still that commit: the publish lock does not cover
     a peer's plain `git commit`, and a bare `reset --soft <made>~1` took one made on top of ours during the checks off
@@ -2054,7 +2082,8 @@ def _publish(top, paths, msg, cwd=None):
         if carried:
             print("carried with the ledger shard (rimflow close moved the prose): %s" % ", ".join(carried))
             named = sorted(set(named) | set(carried))
-        made = commit(top, named, with_skip_trailers(top, msg if msg.endswith("\n") else msg + "\n", skips))
+        made = commit(top, named, with_maker_trailers(top, with_skip_trailers(
+            top, msg if msg.endswith("\n") else msg + "\n", skips)))
         if not made:
             print("no change in the named paths; pushing any local commits")
         warn_owner_shard(top, named)

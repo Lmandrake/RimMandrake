@@ -155,3 +155,77 @@ def identity(rec, key=None, find=find_receipt):
     if kind == "agent":
         return ("asserted", rv.get("seat") or rv.get("agent") or "?", rv.get("session"))
     return ("unknown", seat, None)
+
+
+# ------------------------------------------------------------------ the maker of the bytes
+# CODE_REVIEW_ENFORCE_REVIEWER_NOT_AUTHOR (page design/specs/2026-11-29-reviewer-not-maker/boundary.md): the r9 hose fixer
+# marked its own 10 files clean, and fresh_reader.py then owed them no reader. ./publish stamps the landing run on each
+# commit; mark-clean reads the stamp of the last commit that changed the file and refuses the maker's own mark.
+
+MAKER_SESSION = "Made-in-session"
+MAKER_UNIT = "Made-in-unit"
+SESSION_ENVS = ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID")
+UNIT_ENVS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")
+
+
+def _first(env, names):
+    return next((env[n].strip() for n in names if (env.get(n) or "").strip()), None)
+
+
+def maker_marks(env=None) -> dict:
+    """-> {"session", "unit"} of the running process (either may be None)."""
+    env = os.environ if env is None else env
+    return {"session": _first(env, SESSION_ENVS), "unit": _first(env, UNIT_ENVS)}
+
+
+def parse_makers(trailers: str) -> dict:
+    """-> {"session": set, "unit": set} from `git log --format=%(trailers:only,unfold)` text."""
+    out = {"session": set(), "unit": set()}
+    for ln in (trailers or "").splitlines():
+        key, sep, val = ln.partition(":")
+        val = val.strip()
+        if not sep or not val:
+            continue
+        if key.strip() == MAKER_SESSION:
+            out["session"].add(val)
+        elif key.strip() == MAKER_UNIT:
+            out["unit"].add(val)
+    return out
+
+
+def maker_of(rel, git):
+    """-> ("ok", sha, makers) for the last commit at HEAD that changed `rel`; ("none", None, makers) when no commit
+    did; ("could_not_look", None, why) when git failed. git(args) -> a CompletedProcess (code_review_status.git)."""
+    r = git(["log", "-1", "--format=%h%x00%(trailers:only,unfold)", "HEAD", "--", ":(literal)" + rel])
+    if r.returncode != 0:
+        return ("could_not_look", None, (r.stderr or "").strip() or "git log exit %s" % r.returncode)
+    sha, _, trailers = (r.stdout or "").partition("\x00")
+    if not sha.strip():
+        return ("none", None, parse_makers(""))
+    return ("ok", sha.strip(), parse_makers(trailers))
+
+
+def maker_refusal(maker, mine, reviewer, rel):
+    """-> the refusal text when this mark would be the maker's own (or the maker cannot be read), else None.
+    maker: maker_of(); mine: maker_marks() of the recorder; reviewer: the review block's reviewer."""
+    state, sha, makers = maker
+    if state == "could_not_look":
+        return ("git could not say which commit wrote %s (%s), so whether this run made it is unknown. Try again."
+                % (rel, makers))
+    if state != "ok":
+        return None
+    kind = (reviewer or {}).get("kind")
+    hit = None
+    if kind == "self":
+        if mine.get("session") and mine["session"] in makers["session"]:
+            hit = "%s: %s" % (MAKER_SESSION, mine["session"])
+        elif mine.get("unit") and mine["unit"] in makers["unit"]:
+            hit = "%s: %s" % (MAKER_UNIT, mine["unit"])
+    elif kind == "agent" and reviewer.get("session") and reviewer["session"] in makers["session"]:
+        hit = "%s: %s (the named reviewer)" % (MAKER_SESSION, reviewer["session"])
+    if not hit:
+        return None
+    return ("%s was written by this reviewer's own run (commit %s, %s). The maker never marks its own work clean. "
+            "A fresh reader marks it: python3 src/RimMandrake/rimflow/fresh_reader.py file --fix %s %s . If another "
+            "agent read it, record that agent: --reviewer-seat <SEAT> --reviewer-agent <its name>."
+            % (rel, sha, hit, sha, rel))
