@@ -61,7 +61,7 @@ def main(argv=None):
     import scene
     from scene import cond as c
     needs = {"map": a.map} if a.map else None
-    with scene.open(a.game, needs=needs) as s:
+    with scene.open(a.game, needs=needs, with_owner=a.with_owner) as s:
         rep = s.raw("jawa/pawn_flight", action="report", kind=a.kind)
         pawns = [p for p in rep.get("pawns") or [] if p.get("spawned") and not p.get("dead")][:BIRDS_MAX]
         if not pawns:

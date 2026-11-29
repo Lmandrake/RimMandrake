@@ -995,6 +995,14 @@ t_help_equals_the_code = test_help_prints_ten_names_and_each_built_page_matches_
 t_accept_game_names_the_free_game = test_accept_game_names_the_free_game_over_the_script_default
 
 
+def t_with_owner_passes_the_pipe_hold():
+    """The real lock path on a throwaway control store with pipe off game:ArchBig (selftest_scene_lock_with_owner.py)."""
+    import time_budget
+    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_scene_lock_with_owner.py")], capture_output=True,
+                       text=True, timeout=time_budget.CALL_S)
+    must(r.returncode == 0, "selftest_scene_lock_with_owner.py: %s" % (r.stdout[-900:] + r.stderr[-300:]))
+
+
 def run(tests):
     good = 0
     for t in tests:
@@ -1066,7 +1074,8 @@ def main():
             test_attach_pauses_a_running_game, test_attach_then_run_is_refused, test_abort_writes_closing_record,
             test_names_not_built_say_so, test_tools_and_raw_census, test_lock_child_env_names_no_dropped_variable,
             test_load_answers_the_known_load_windows_only,
-            test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge]
+            test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge,
+            t_with_owner_passes_the_pipe_hold]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

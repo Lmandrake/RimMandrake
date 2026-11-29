@@ -57,6 +57,10 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
   map are as before, and the phase report names the phase and what was put back.
 - **owner-hold-refuses-a-new-scene.** `OWNER_HOLD` is checked before inheriting a take. The existing take stays in place
   and the library refuses before connecting (`test_open_refuses_owner_hold_under_an_inherited_take`).
+- **with-owner-passes-the-pipe-hold.** `scene.open(game, with_owner="<his words>")` (a scene's `--with-owner`) takes a
+  game that `pipe off game:<g>` holds, and the lock records his words. The same call without words, or with blank
+  words, is refused `OWNER_HOLD`. A flight scene with his words passes the flyer gate. His OWNER lock and an unreadable
+  control store still refuse (`selftest_scene_lock_with_owner.py`).
 - **build-lines-come-from-the-game.** The build lines of a receipt are the game's own reply; the repo's hash is not in them.
 - **could-not-look-is-not-a-refusal-and-not-clean.** A lock, a tool list, a handshake or a mark that could not be read is a
   Fault or a `could_not_look` line, never "free", "no mods" or "no stamp".

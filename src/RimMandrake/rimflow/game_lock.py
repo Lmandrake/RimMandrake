@@ -14,6 +14,7 @@ an old-style release frees it.
 
     game_lock.py query   [ArchBig|ArchSmall|all] [--json]     who drives it, since when, for what; or FREE
     game_lock.py claim   ArchBig|ArchSmall --for "<what>" [--seat S] [--force WHY] [--flyer] [--despite-hold WHY]
+                         [--with-owner "<his words>"]   (also on run: his sitting passes the pipe hold and a flight)
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] -- CMD [ARGS...]     hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
@@ -340,11 +341,17 @@ def default_seat():
     return (os.environ.get("RIMFLOW_SEAT") or "BENCH").strip().upper()
 
 
-def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None):
+def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
-    host_guard's owner gate, owner_interaction), and a flyer's flight (never claimed but by him)."""
+    host_guard's owner gate, owner_interaction), and a flyer's flight (never claimed but by him).
+    with_owner: his words that he is present (a scene's `--with-owner`). His own sitting passes the pipe hold that
+    guards his look, and a flyer's flight, which is his act with him present; the words go on the lock's purpose. His
+    OWNER lock, another live driver and an unreadable store still refuse."""
     seat = (seat or default_seat()).upper()
+    with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
+    if with_owner:
+        purpose = "%s [with the owner: %s]" % (purpose, with_owner)
     try:
         g = check_game(g)
         path = path or lock_path(g)
@@ -357,11 +364,13 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     if cause:
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: " + cause)
     if hold:
+        if with_owner:
+            despite = despite or "with the owner: %s" % with_owner
         if not despite:
             return _res(False, EX_HIS, g, "HIS HOLD: pipe off game:%s: %s (what passes: `./pipe on game:%s --why "
                         "\"...\"`)" % (game_names.show(g), hold, game_names.show(g)))
         sys.stderr.write("game_lock: %s is held (%s); acting anyway: %s\n" % (game_names.show(g), hold, despite))
-    if (flyer or flight_purpose(purpose)) and seat != "OWNER":
+    if (flyer or flight_purpose(purpose)) and seat != "OWNER" and not with_owner:
         return _res(False, EX_HIS, g, "HIS HOLD: a flyer's flight is his act, never claimed without him present")
     cur, problem = _read_lock(path)
     if problem and not force:
@@ -507,7 +516,7 @@ def _data_root(env):
         return None
 
 
-def run(g, purpose, cmd, seat=None, force=None, flyer=False):
+def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
     reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's."""
@@ -535,7 +544,7 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False):
             if cur and str(cur.get("generation")) == os.environ[GEN_ENV] and driver_lock._alive(cur)[0]:
                 inherited = cur.get("generation")
         if inherited is None:
-            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me)
+            r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, with_owner=with_owner)
             if not r["ok"]:
                 sys.stderr.write(r["line"] + "\n")
                 return r["code"]
@@ -663,6 +672,8 @@ def main(argv=None):
         if name != "release":
             s.add_argument("--for", dest="purpose", required=True)
             s.add_argument("--flyer", action="store_true", help="the work flies a flyer: his act only")
+            s.add_argument("--with-owner", dest="with_owner", metavar="WORDS", default=None,
+                           help="his words that he is present: passes the pipe hold and a flyer's flight; recorded on the lock")
         if name == "claim":
             s.add_argument("--despite-hold", dest="despite", metavar="WHY", help="claim despite the pipe game hold")
     cmd = []
@@ -682,7 +693,7 @@ def main(argv=None):
         print(text)
         return code
     if a.cmd == "claim":
-        r = claim(a.game, a.purpose, seat=a.seat, force=a.force, flyer=a.flyer, despite=a.despite)
+        r = claim(a.game, a.purpose, seat=a.seat, force=a.force, flyer=a.flyer, despite=a.despite, with_owner=a.with_owner)
         _emit(r, a.json)
         return r["code"]
     if a.cmd == "release":
@@ -691,7 +702,7 @@ def main(argv=None):
         return r["code"]
     if not cmd:
         ap.error("run needs a command after --")
-    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer)
+    return run(a.game, a.purpose, cmd, seat=a.seat, force=a.force, flyer=a.flyer, with_owner=a.with_owner)
 
 
 if __name__ == "__main__":

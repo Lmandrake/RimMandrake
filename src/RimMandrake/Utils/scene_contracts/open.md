@@ -12,6 +12,7 @@
 | `needs["calm"]` | the calm profile | `"standard"` |
 | `needs["overlay"]` | named settings entries, or `"none"` to require a clean game | `{"name": "fall", "entries": [{"typeName": "...", "field": "fallDamageMultiplier", "value": "2"}]}` |
 | `contract` | the scene's contract | `moat` |
+| `with_owner` | his words that he is present (a scene's `--with-owner`): his sitting passes the game's `pipe off game:<g>` hold, and the lock records the words. Without them a held game is refused `OWNER_HOLD` | `"I am at the desk"` |
 
 Use it as `with scene.open(...) as s:`. The session closes at the end of the block, also after an error.
 
@@ -40,7 +41,7 @@ changes the mod list, and never puts the game in focus or in fullscreen.
 |---|---|---|
 | `UNKNOWN_GAME` | the name is not one of the four | the message lists the four names |
 | `GAME_HELD` | another process drives that game | the message names the holder; use a free game |
-| `OWNER_HOLD` | his hold is on that game | use ArchSmall or SteveDesktop |
+| `OWNER_HOLD` | his hold is on that game | use ArchSmall or SteveDesktop; for his own sitting, pass `with_owner` with his words |
 | `SESSION_OPEN` | a session is already open on that game | `scene.attach(game)` |
 | `MOD_NOT_LOADED` | a needed mod is not in the loaded list | the message gives the mod list command and `./game` line |
 | `WRONG_BUILD` | a loaded DLL of ours does not match the source at this commit | the message gives the deploy command |

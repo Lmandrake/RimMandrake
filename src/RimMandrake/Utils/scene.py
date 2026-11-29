@@ -111,8 +111,10 @@ def _game_key(game):
                       "from here use ArchSmall" % name)
 
 
-def open(game, contract=None, needs=None):  # noqa: A001 - the name of the contract page
-    """Take one game, check its build, load the map, arm the recorders (scene_contracts/open.md)."""
+def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the name of the contract page
+    """Take one game, check its build, load the map, arm the recorders (scene_contracts/open.md).
+    with_owner: his words that he is present (a scene's `--with-owner`): his sitting passes the game's pipe hold, and
+    the lock records the words. Without them a pipe-held game is refused OWNER_HOLD."""
     W = _world()
     game = LAUNCH.get("game") or game        # `accept --game <name>`: the free game, named at the command line (never the environment)
     name, key, letter = _game_key(game)
@@ -151,7 +153,7 @@ def open(game, contract=None, needs=None):  # noqa: A001 - the name of the contr
         wanted = W.wanted(needs["mods"]) if needs.get("mods") else []
     except KeyError as e:
         raise Refused("BAD_ARGS", "needs['mods']: %s" % (e.args[0],))
-    s = Session(W, name, key, letter, contract)
+    s = Session(W, name, key, letter, contract, with_owner=with_owner)
     report = PhaseReport({"phase": p, "state": "not reached", "did": [], "put_back": []} for p in PHASES)
     s.opened = report
     rec = s._receipt("scene.open")
@@ -184,8 +186,9 @@ class State(object):
 
 
 class Session(object):
-    def __init__(self, W, name, key, letter, contract=None):
+    def __init__(self, W, name, key, letter, contract=None, with_owner=None):
         self.W, self.game, self.key, self.letter, self.contract = W, name, key, letter, contract
+        self.with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None    # his words that he is present (scene.open)
         self.id = "scn_" + uuid.uuid4().hex[:12]
         self.bridge, self.closed, self.opened, self.receipt = None, False, None, None
         self.build, self.pid, self.stamps, self.hand = None, None, [], None
@@ -319,15 +322,20 @@ class Session(object):
         return []
 
     def _lock(self, p):
-        r = self.W.lock_take(self.letter, "scene.open %s (%s)" % (self.id, LAUNCH["script"] or LAUNCH["mode"]))
+        purpose = "scene.open %s (%s)" % (self.id, LAUNCH["script"] or LAUNCH["mode"])
+        r = (self.W.lock_take(self.letter, purpose, with_owner=self.with_owner) if self.with_owner
+             else self.W.lock_take(self.letter, purpose))
         if r["code"] == 75:
             raise Refused("GAME_HELD", "%s; use a free game (game_lock.py query all)" % r["line"])
         if r["code"] == 3:
-            raise Refused("OWNER_HOLD", "%s; use ArchSmall, or SteveDesktop through its lane" % r["line"])
+            raise Refused("OWNER_HOLD", "%s; use ArchSmall, or SteveDesktop through its lane%s" % (
+                r["line"], "" if self.with_owner else "; for his own sitting, pass with_owner (--with-owner \"<his words>\")"))
         if r["code"] != 0:
             raise Fault("COULD_NOT_LOOK", detail="the driver lock of %s could not be read: %s" % (self.game, r["line"]))
         self._locked = not r.get("inherited")
         p["did"].append("took the driver lock of %s" % self.game if self._locked else "drives under a take that was there: %s" % r["line"])
+        if self.with_owner:
+            p["did"].append("with the owner present, his words: %s" % self.with_owner)
 
     def _identify(self, p, wanted, where, rec):
         rec.could_not_look += self._require_game_health()

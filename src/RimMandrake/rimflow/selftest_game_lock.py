@@ -342,6 +342,16 @@ def t_his_hold_refuses_with_exit_3():
     r = bx.gl(*args, "why", RM_CONTROL_DB=bx.d)
     check(r.returncode == 2 and "COULD NOT LOOK" in r.stdout, "--despite-hold needs a readable control store",
           r.stdout + r.stderr)
+    r = bx.gl("claim", "ArchBig", "--for", "his sitting", "--with-owner", "I am here")
+    check(r.returncode == 3 and bx.lock() == owner_lock, "--with-owner leaves his OWNER lock alone", r.stdout + r.stderr)
+    os.remove(bx.a)
+    r = bx.gl("claim", "ArchBig", "--for", "his sitting", "--with-owner", "I am here", pid=s.pid)
+    check(r.returncode == 0 and "I am here" in str((bx.lock() or {}).get("purpose")) and "with the owner" in r.stderr,
+          "claim --with-owner WORDS passes the pipe hold and records his words on the lock", r.stdout + r.stderr)
+    os.remove(bx.a)
+    r = bx.gl("claim", "ArchBig", "--for", "his sitting", "--with-owner", "  ", pid=s.pid)
+    check(r.returncode == 3 and bx.lock() is None, "blank --with-owner words leave the claim refused", r.stdout + r.stderr)
+    write_lock(bx.a, "OWNER", s.pid, "his walk")
     write_lock(bx.b, "OWNER", s.pid, "his walk")
     for verb in (["query", "b"], ["claim", "b", "--for", "x"]):
         r = bx.gl(*verb)
