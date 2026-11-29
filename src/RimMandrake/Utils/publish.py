@@ -1258,6 +1258,28 @@ def door_base(top):
 
 
 FAIL_RX = re.compile(r"\s*(FAIL|RED|BROKEN|STALE)")
+REASON_LINES, REASON_CHARS = 2, 300
+
+
+def red_reading(output, n=3):
+    """-> the first n FAIL lines of a check's output, each followed by the lines under it that are indented deeper (its
+    reason: selftest_lease.py prints "FAIL <case>" and the assertion's text on the next line), at most REASON_LINES of
+    them, REASON_CHARS characters each, joined with " | ". Only what a person reads: red_signature compares whole lines."""
+    lines, out = output.splitlines(), []
+    for i, ln in enumerate(lines):
+        if not FAIL_RX.match(ln):
+            continue
+        depth, why = len(ln) - len(ln.lstrip()), []
+        for nx in lines[i + 1:i + 1 + REASON_LINES]:
+            if not nx.strip() or FAIL_RX.match(nx) or len(nx) - len(nx.lstrip()) <= depth:
+                break
+            why.append(nx.strip()[:REASON_CHARS])
+        out.append(" | ".join([ln.strip()] + why))
+        if len(out) == n:
+            break
+    return out
+
+
 TMP_RX = re.compile(r"(?:/private)?(?:/tmp|/var/folders|%s)/\S*" % re.escape(tempfile.gettempdir()))
 
 
@@ -1891,11 +1913,11 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
     if red and base is not None:
         red, pre = split_pre_existing(top, base, red, one, committed=committed, flaky=flaky)
         for c, o, note in flaky:
-            fails = [ln.strip() for ln in o.splitlines() if FAIL_RX.match(ln)][:3]
+            fails = red_reading(o)
             print("WARNING: FLAKY, not refused: %s %s is %s (%s). A defect of its own to fix and file. rerun: python3 %s"
                   % (what, c["test"], note, "; ".join(fails) or "no FAIL line", c["test"]))
         for c, o, note in pre:
-            fails = [ln.strip() for ln in o.splitlines() if FAIL_RX.match(ln)][:3]
+            fails = red_reading(o)
             print("WARNING: PRE-EXISTING RED, not refused: %s %s is %s (%s). Your change did not make it; it is a defect "
                   "of its own to fix and file. rerun: python3 %s" % (what, c["test"], note,
                                                                    "; ".join(fails) or "no FAIL line", c["test"]))
@@ -1906,7 +1928,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
     if red:
         lines = []
         for c, o in red:
-            fails = [ln.strip() for ln in o.splitlines() if FAIL_RX.match(ln)][:3]
+            fails = red_reading(o)
             lines.append("  %s\n    %s\n%s    fix: %s\n    rerun: python3 %s"
                          % (c["test"], "\n    ".join(fails) or (o.strip().splitlines() or ["(no output)"])[-1],
                             "    %s\n" % notes[c["test"]] if c["test"] in notes else "",

@@ -182,6 +182,12 @@ if "flake" in pipe.FAULTS:     # red on its first run only, green after (the fil
     open(os.environ["PIPE_FLAKE_FILE"], "a").write("run\n")
     print("FAIL a timing row under load (run %d)" % (100000 + os.getpid()) if first else "ok the timing row")
     sys.exit(1 if first else 0)
+if "flakemsg" in pipe.FAULTS:  # as selftest_lease.py prints a red: "FAIL <case>" and its reason on the line under it
+    first = not os.path.exists(os.environ["PIPE_FLAKE_FILE"])
+    open(os.environ["PIPE_FLAKE_FILE"], "a").write("run\n")
+    print("FAIL t_a_case (run %d)\n        the reason line: refused without 'LEASED' (run %d)" % (100000 + os.getpid(), 100000 + os.getpid())
+          if first else "ok the case")
+    sys.exit(1 if first else 0)
 for f in pipe.FAULTS:
     if f not in ("crash", "silent"):
         print("FAIL %s fault (run %d)" % (f, 100000 + os.getpid()))
@@ -400,6 +406,18 @@ def t_a_red_the_commit_makes_is_refused_on_the_landing_tree(tmp):
               "commit undone, nothing pushed (%r)" % ("behind" if behind else "level with", (err or out)[-400:]))
 
 
+def t_a_flaky_red_warning_carries_its_reason(tmp):
+    """RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT: selftest_lease.py read red at this door and green
+    on the re-run, and the warning kept only the "FAIL <case>" line: the reason sat on the line under it."""
+    os.environ["PIPE_FLAKE_FILE"] = os.path.join(tmp, "flake_runs_msg")
+    work, base = pipe_repo(tmp, "flakymsg", [], ["flakemsg"])
+    err, out = pcall(work, ["src/pipe.py"])
+    check(err is None and "FLAKY" in out and "t_a_case" in out and "the reason line: refused without 'LEASED'" in out,
+          "a flaky red's warning carries the reason line under its FAIL line (%r)" % (err or out)[-400:])
+    left = [n for n in os.listdir(os.path.join(tmp, "flakymsg", ".git")) if n.startswith(P.CHECKTREE_PREFIX) and n not in KEPT]
+    check(not left, "no base tree left in the git dir: %s" % left)
+
+
 def t_a_red_origin_has_not_repaired_is_still_refused(tmp):
     work, up = landing_repo(tmp, "unrepaired", origin_repairs=False)
     err, out = publish_call(work, ["src/other.txt"])
@@ -504,7 +522,8 @@ def main():
     measured_readings_cases()
     for t in (t_the_door_judges_the_tree_that_lands, t_a_red_origin_already_repaired_does_not_refuse,
               t_the_landing_tree_sees_origin_main_as_landed,
-              t_a_red_the_commit_makes_is_refused_on_the_landing_tree, t_a_red_origin_has_not_repaired_is_still_refused):
+              t_a_red_the_commit_makes_is_refused_on_the_landing_tree, t_a_red_origin_has_not_repaired_is_still_refused,
+              t_a_flaky_red_warning_carries_its_reason):
         with tempfile.TemporaryDirectory() as tmp:
             t(tmp)
     with tempfile.TemporaryDirectory() as tmp:

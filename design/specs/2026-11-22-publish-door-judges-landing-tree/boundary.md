@@ -43,3 +43,10 @@ has no page.
   traceback measured nothing: it runs once more, alone, and the output says so. The second reading stands, so a red
   one, or a second out of memory, is refused. A check's own FAIL text that names the words is a red and runs once
   (`RIMMANDRAKE_RERUN_DOOR_CHECK_DEAD_ON_ENOMEM_NOT_RED`, a sound landing refused 2026-11-23).
+- **a-flaky-red-warning-carries-its-reason.** The door's FLAKY, PRE-EXISTING RED and refusal lines name each FAIL line of a
+  check's output (the first three) with the lines under it that are indented deeper (at most two, 300 characters each), so
+  a red that is green on its re-run leaves its reason to read. `selftest_lease.py` prints `FAIL <case>` and the assertion's
+  text on the next line, and the door kept only the first: the red of `t_claim_hides_the_item_and_the_view_shows_it_active`
+  at the door of 3d0e552e67 (2026-11-28 11:25 PM PST) has no recorded cause, and 256 runs here under 30-40 CPU burners did not
+  reproduce it (`RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT`). The comparison of a red with its base
+  (`red_signature`) still reads whole FAIL lines only.
