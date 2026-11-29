@@ -34,13 +34,15 @@ whose commits carry the message that publish's own `with_maker_trailers` builds.
 - **publish-stamps-the-maker.** `with_maker_trailers` adds `Made-in-session: <id>` and `Made-in-unit: <unit>` to the
   commit message when the environment names them, keeps any `Door-skipped:` trailer in the same block, and adds nothing
   when the environment names neither.
-- **the-maker-session-mark-is-refused.** `mark-clean` on bytes whose last commit names the recorder's session exits 2,
-  records nothing, and its refusal names the path to pass (`fresh_reader.py file --fix <sha> <path>`).
+- **the-maker-session-mark-is-refused.** `mark-clean` with no named reviewer, on bytes whose last commit names the
+  recorder's session, exits 2, records nothing, and its refusal names the path to pass
+  (`fresh_reader.py file --fix <sha> <path>`).
 - **the-maker-unit-mark-is-refused.** The same, when the last commit names the recorder's unit and another session.
 - **a-named-reviewer-session-of-the-maker-is-refused.** `--reviewer-seat X --reviewer-session <the maker's session>` from
   another run exits 2 and records nothing.
 - **another-run-may-mark.** A recorder whose session and unit differ from the maker's marks the file clean (exit 0), and
-  so does the maker's own run when it names another reviewer with no session (the quiet scan's subagent reader).
+  so does the maker's own run when it names another reviewer with no session (the quiet scan's subagent reader), or a
+  `--gpt-job` whose receipt shows that the job read these bytes (the GPT job is the reviewer, not the recorder's run).
 - **an-unstamped-commit-is-not-refused.** Bytes whose last commit carries no maker trailer are marked as before (exit 0).
 - **a-later-commit-by-another-run-names-the-maker.** The maker is read from the last commit that changed the file, so
   when another run changed the file after the maker, the first maker may mark those bytes.

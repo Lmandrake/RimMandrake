@@ -128,6 +128,19 @@ def t_another_run_may_mark():
     land("e.py", "print('e')\n", **MAKER)
     r = mark("e.py", "--reviewer-seat", "BENCH", "--reviewer-agent", "rm-fixer-reader", **MAKER)
     eq(r.returncode, 0, "the maker records its subagent reader with no session: %s" % r.stderr)
+    land("i.py", "print('i')\n", **MAKER)
+    import review_identity as RI
+    saved = {k: os.environ.get(k) for k in ("RM_CLOSE_EVIDENCE_KEY", "RM_CONSULT_RECEIPTS")}
+    os.environ.update(RM_CLOSE_EVIDENCE_KEY=os.path.join(TMP, "ce.key"),
+                      RM_CONSULT_RECEIPTS=os.path.join(TMP, "receipts.jsonl"))
+    try:
+        RI.write_receipt("job-i", "gpt-test", True, [("i.py", b"print('i')\n")])
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    r = mark("i.py", "--gpt-job", "job-i", **MAKER)
+    eq(r.returncode, 0, "the maker records a gpt_consult job that read these bytes: %s" % r.stderr)
+    eq([x.get("reviewer", {}).get("kind") for x in records("i.py")], ["external"], "the GPT job is the reviewer")
 
 
 def t_an_unstamped_commit_is_not_refused():
