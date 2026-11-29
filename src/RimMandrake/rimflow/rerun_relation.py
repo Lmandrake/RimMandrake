@@ -702,6 +702,14 @@ def _strip_attrs(code, a, b, sq):
             return a, had
 
 
+_ARITIES = {}     # every arity set a parse holds, one object each: a few dozen distinct sets stand for every call word
+
+
+def _shared_arities(ns):
+    fs = frozenset(ns)
+    return _ARITIES.setdefault(fs, fs)
+
+
 def cs_units(text):
     """-> {key: CsUnit} or None when the file cannot be read. Units: each member of each type (by name and signature),
     each nested type's own head, each section of each switch (by its labels; stacked labels are one section), each
@@ -925,8 +933,8 @@ def cs_units(text):
                 if head is not None and q == head:
                     continue
                 n = args(q + 1, pa[q]) if q < len(code) and code[q] == "(" and q in pa else None
-                out.setdefault(m.group(0), set()).add(n)
-        return out
+                out.setdefault(sys.intern(m.group(0)), set()).add(n)
+        return {w: _shared_arities(ns) for w, ns in out.items()}
 
     CONTROL = re.compile(r"\s*(?:else\s+)?(?:if|else|for|foreach|while|do|try|catch|finally|lock|using|checked|unchecked"
                          r"|unsafe|fixed)\b")
@@ -997,7 +1005,7 @@ def cs_units(text):
                 p = max(p, y)
             own.append((p, b))
         u.text = " ".join(" ".join(plain[a:b].split()) for a, b in own)
-        u.refs = {w for a, b in own for w in CS_WORD.findall(code[a:b])}
+        u.refs = {sys.intern(w) for a, b in own for w in CS_WORD.findall(code[a:b])}
         u.calls = calls(own, u.head)
         u.strs = {v for p, v in strings if any(a <= p < b for a, b in own)}
     # the nested helpers reach each other through their cells, a cycle that held the text and every unit until a cyclic

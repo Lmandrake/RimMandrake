@@ -198,6 +198,10 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 - **csharp-parse-leaves-no-cycle.** A C# file's parse (`cs_units`) leaves no reference cycle, so a dropped parse is freed
   by its last reference, not at a later cyclic collection that a large heap seldom runs. (Measured 2026-11-29: the
   nested helpers held the text and every unit through their cells; one parse left 580 objects for the collector.)
+- **csharp-parses-share-their-words.** The parses that a relation holds share each word (one interned string) and each
+  set of call arities (one frozen set), however many units name it. (Measured 2026-11-29: after the drop of old commits,
+  FlowWorks' parses at the commit now still held 261 MB of the dry tick's 422 MB traced peak, 121 MB of it per-unit
+  call sets; the 554 FlowWorks C# files' parses held 124.6 MB before and 56.9 MB after.)
 - **repeated-relation-reads-nothing-again.** A second `relate` in the process with the same commit now (a full id), the
   same table, the same rows' commits, the same declarations file and the same flags answers from the first, as a copy,
   with no git read but the one that resolves HEAD. A changed declarations file or a new commit now relates again. (The
