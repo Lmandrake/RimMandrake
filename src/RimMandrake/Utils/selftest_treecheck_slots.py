@@ -320,7 +320,8 @@ def t_a_close_publish_passes_held_slots(tmp):
     work = landing_clone(tmp)
     root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holders = [drive(root, 2, "H%d" % i, 600, log) for i in (1, 2)]
-    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2")
+    # PUBLISH_INLINE: these promises are about the door; a killed call here must end its publish (publish_job.py)
+    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
     env.pop(TS.HELD_ENV, None)
 
     def pub(args, wait_s):
@@ -400,7 +401,8 @@ def t_a_text_publish_passes_held_slots(tmp):
     g("pull", "-q", "--ff-only", cwd=work)
     root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holders = [drive(root, 2, "H%d" % i, 600, log) for i in (1, 2)]
-    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2")
+    # PUBLISH_INLINE: these promises are about the door; a killed call here must end its publish (publish_job.py)
+    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
     env.pop(TS.HELD_ENV, None)
 
     def pub(args, wait_s):

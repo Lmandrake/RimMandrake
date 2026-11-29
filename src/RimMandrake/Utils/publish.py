@@ -30,6 +30,11 @@ origin's side and then rebuilds each such DLL from the source committed at the n
 `git clone --shared` (never the worktree, so a peer's uncommitted C# cannot leak in), and commits the pair; a
 pre-push DLL_SOURCE_STAMP_GUARD_1 refusal does the same rebuild and retries once (rebuild_dlls()).
 
+The work runs in a worker of its own session that outlives the command that started it (publish_job.py): a caller
+killed by a tool's time limit, `timeout` or a closed terminal leaves the publish running, and the same ./publish called
+again in the clone follows it, or prints its output and PUBLISHED <sha> when it ended unread. PUBLISH_INLINE=1 runs
+it in the calling process.
+
 It REFUSES in the /mnt/d tree: that tree becomes a read-only mirror of origin/main (§2.3), and the
 old plumbing route that published from it (temp index, --catchup, --sync, --commit, --worktrees)
 is deleted, not kept for emergencies. With no owned clone, make one on ext4.
@@ -2174,4 +2179,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # the work runs in a worker that outlives this command (publish_job.py; page
+    # design/specs/2026-11-29-publish-outlives-its-caller/boundary.md); PUBLISH_INLINE=1 runs it here
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import publish_job
+    sys.exit(publish_job.entry(sys.argv[1:], main))

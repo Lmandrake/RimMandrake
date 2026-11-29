@@ -145,6 +145,7 @@
   "design/specs/2026-11-22-disk-sense-reads-only/boundary.md": "src/RimMandrake/Utils/selftest_disk_sense.py",
   "design/specs/2026-11-26-scratch-row-aged-by-write/boundary.md": "src/RimMandrake/Utils/selftest_scratch_reap_row_age.py",
   "design/specs/2026-11-27-check-tree-owner/boundary.md": "src/RimMandrake/Utils/selftest_check_tree_owner.py",
+  "design/specs/2026-11-29-publish-outlives-its-caller/boundary.md": "src/RimMandrake/Utils/selftest_publish_job.py",
   "design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md": "src/RimMandrake/Utils/selftest_scratch_reap_lock_wait.py",
   "design/specs/2026-11-28-reap-preserve-transient/boundary.md": "src/RimMandrake/Utils/selftest_scratch_reap_preserve_enomem.py",
   "design/specs/2026-11-28-reap-runner-tmpdir/boundary.md": "src/RimMandrake/Utils/selftest_scratch_reap_runner_tmp.py",

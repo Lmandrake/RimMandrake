@@ -321,7 +321,12 @@
   "src/RimMandrake/rimflow/visit_first.py::_json::except-returns-empty": 1,
   "src/RimMandrake/rimflow/visit_first.py::_jsonl::except-returns-empty": 1,
   "src/RimMandrake/rimflow/visit_first.py::_has_exit::except-returns-empty": 1,
-  "src/RimMandrake/rimflow/maturation_autonomy.py::_walk_prep::except-returns-empty": 1
+  "src/RimMandrake/rimflow/maturation_autonomy.py::_walk_prep::except-returns-empty": 1,
+  "src/RimMandrake/Utils/publish_job.py::_start_ticks::except-returns-empty": 1,
+  "src/RimMandrake/Utils/publish_job.py::Job.pid::or-empty": 1,
+  "src/RimMandrake/Utils/publish_job.py::Job.result::except-returns-empty": 1,
+  "src/RimMandrake/Utils/publish_job.py::Job.summary::or-empty": 1,
+  "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
@@ -1346,6 +1351,21 @@
   ],
   "src/RimMandrake/rimflow/maturation_autonomy.py::_walk_prep::except-returns-empty": [
    "NOT A COLLAPSE: the could-not-look is said on the row (walk_prep_unread, with the error), and False is \"walk prep decides nothing\": the walk-brief reader runs as before, which reads the open tickets itself (design/specs/2026-11-28-visit-first/boundary.md a-walk-ticket-is-worked-before-his-walk)"
+  ],
+  "src/RimMandrake/Utils/publish_job.py::_start_ticks::except-returns-empty": [
+   "NOT A COLLAPSE: None is \"no such process\": only a missing /proc entry returns it; any other failure to read /proc is raised (design/specs/2026-11-29-publish-outlives-its-caller/boundary.md)"
+  ],
+  "src/RimMandrake/Utils/publish_job.py::Job.pid::or-empty": [
+   "NOT A COLLAPSE: an absent pid file is \"the worker has not started yet\", a real state that the caller waits on for START_S; the file is the same user's own, written by rename (design/specs/2026-11-29-publish-outlives-its-caller/boundary.md)"
+  ],
+  "src/RimMandrake/Utils/publish_job.py::Job.result::except-returns-empty": [
+   "NOT A COLLAPSE: result.json is written by rename, so a file that does not parse is a damaged record; None then reads as \"no exit code\", and the call is run again (the safe side: a local commit is pushed by that run) (design/specs/2026-11-29-publish-outlives-its-caller/boundary.md an-ended-refusal-is-run-again)"
+  ],
+  "src/RimMandrake/Utils/publish_job.py::Job.summary::or-empty": [
+   "NOT A COLLAPSE: a one-line note about another call; an unreadable out.log reads \"ended with exit N\" without the sha, and decides nothing"
+  ],
+  "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": [
+   "NOT A COLLAPSE: None runs the call inline, where publish.py's own toplevel() refuses a folder that git cannot read, by name (design/specs/2026-11-29-publish-outlives-its-caller/boundary.md a-call-in-a-clone)"
   ]
  }
 }
