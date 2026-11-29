@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Selftest for testq/rows_passed.py: each input kind gives its own answer, and a missing queue is UNMEASURED."""
+import atexit
 import json
 import os
 import subprocess
@@ -22,9 +23,16 @@ def rec(jid, mod, sub, outcome, rows):
             "result": {"outcome": outcome, "rows": [{"chain": c, "row": r, "verdict": v} for c, r, v in rows]}}
 
 
+NO_REPORTS = tempfile.mkdtemp(prefix="rows_passed_no_reports_")
+atexit.register(os.rmdir, NO_REPORTS)
+
+
 def run(done, *args):
+    """The tool on a fake done queue. Without --reports it would read this clone's Transient/modcheck, whose pinned
+    UtinniPatches report passed every done-queue case below (red in a clone that holds it, 2026-11-29)."""
     env = dict(os.environ, TESTQ_DONE_DIR=done)
-    p = subprocess.run([sys.executable, TOOL] + list(args), capture_output=True, text=True, env=env)
+    args = list(args) if "--reports" in args else list(args) + ["--reports", NO_REPORTS]
+    p = subprocess.run([sys.executable, TOOL] + args, capture_output=True, text=True, env=env)
     return p.returncode, p.stdout.strip()
 
 
