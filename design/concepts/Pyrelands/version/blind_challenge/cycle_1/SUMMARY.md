@@ -11,45 +11,27 @@ Conductor hold/release/re-pin lines on 0.1.0 (no findings, no test results). Not
 sealed list was opened before lane 1 was committed.
 
 ## Lane 1
-STOPPED at an easy spot by the pipe stop order ct_000271 (2026-11-27 09:48 AM PST), before any lane-1 test was written or run.
-No lane1_rows.jsonl exists yet. Lane 2 has not started; nothing on the sealed list except the brief's own Steward's
-decisions section was opened.
+Resumed 2026-11-29T07:46Z (UTC) after the first run (stopped by pipe stop ct_000271, then killed from outside) left only the
+skeleton; still blind: nothing on the sealed list was opened before this section was committed.
 
-Read so far (lane-1 inputs only): tree.json, sheet.md, plan.md, version/VERSION.json, version/bars.md,
-version/locked_bars.json (ids), record.json inventory rows of the six offline bars that tree.json lacks, scenes.json
-coverage_rest rows of those bars (bar-id grep), design/validation_walks/RimMandrake/Pyrelands.md north star;
-RM_PyrelandsMod.cs, PyrelandsMechanicsGate.cs, PyrelandsTuning.cs (constants), PyrelandsAshField.cs,
-RM_FireEcoKernel.cs, RM_FurnaceKernel.cs, FurnaceWarmthMath.cs, RM_RoofWitherKernel.cs, RM_FoamPathKernel.cs,
-RM_FireHawkRewardsKernel.cs, RM_BurnKernel.cs (pace, WindProbes, CarryPlan), RM_FireHawkKernel.cs (signatures).
-Every kernel file is Verse-free (System only), so each compiles standalone with dotnet.exe as the pilot did.
-
-Plan for the carrying run (lane-1 rows to write):
-- ash_fertility_probe (C#, RM_FireEcoKernel): AshFertility fixed cases (dry 0.70, watered 1.40, dry fresh 1.20, wet
-  fresh 1.90 = "wet plus burn 190%"); BurnBonus fades linearly to 0 at freshBurnDays and has no rain input; ProbeLine
-  parts differ between a wet fresh cell and a dry old cell, consistent=True when the grid agrees, refused= when the
-  gate or ashWaterFertilityEnabled is off; sweep of every ash slider range (dry 0..1, watered 0.4..2, bonus 0..1.5,
-  days 1..20, rain hours 0..72) with cap 2.
-- Lane-1 observations to turn into rows: (a) at the slider top (ashWateredFertility 2.0 = FertilityCap 2) a wet fresh
-  scar no longer out-grows wet old ash: the cap eats the bonus (INFO, a setting's edge, not shipped behaviour);
-  (b) ProbeLine's refusal text still says "or the Baroque Biomes roster toggle", which PyrelandsMechanicsGate no longer
-  reads (text only).
-- mechanics_switch_plain_no_biome (Python, RM_PyrelandsMod.cs): no 'Enable outside' / crossBiome setting; every
-  mechanic switch default on; labels that name a biome: "Only RM_FE grasses grow wild on Pyrelands" (the wild-plant
-  allowlist) and "Pyrelands can generate on new worlds" (worldgen placement, biome data); class each as mechanic or
-  biome data against the bar's words.
-- inv_settings_gate (Python): each field's initializer = Scribe default = shipped snapshot, each scribed once (key
-  scorchFruitChancePerCell is a documented rename), every slider range holds its default, every Masters.Declare name is
-  a real field, every field is either Declared or Independent, biomeGenerationEnabled ships off and labelled unsupported.
-- inv_firebreak_firefoam, inv_lightning_breaker (Python): no Firebreak terrain def, no FirebreakDefName, no breaker or
-  fulgurite def anywhere in the mod; the firefoam sprayer def stays.
-- biome_text_says_engineered (Python): RM_Pyrelands description says genetically engineered.
-- inv_art_and_text, crestfeather_has_its_own_look (Python): every texPath in Defs resolves to a file under Textures
-  (or is a named vanilla path); the crestfeather's texPath is its own folder with a real PNG, no ThrumboHorn, no tint.
-- Stage-6 kernels (C#): FoamPath (target is always in the way, burning and hittable), Furnace (charge step sign, clamp,
-  warmth falls to 0 at the radius, sign threshold), RoofWither (deaths spread over 0.6..1.4 x witherTicks, damage
-  conserved: total dealt = maxHp at death, never above), FireHawkRewards (one letter a game, chance), BurnKernel
-  (CarryTicks(100) = 0.1.0's 1200, faster at the default 200, clamped; WindProbes never sideways or back; CarryPlan
-  merge lights nothing). Every other stage-6 bar: one not_kernel row.
+`lane1/run_lane1.py` (C# `lane1/BlindLane1.cs` against every Verse-free kernel file, plus Python reads of the settings, defs and
+source) wrote `lane1/lane1_rows.jsonl`: **75 rows: 29 PASS, 4 INFO, 42 UNSETTLED, 0 FAIL** [measured].
+- The 8 offline bars: every one has PASS rows and no FAIL (ash probe parts and refusals, the four ash cells, the bonus clock,
+  black-rain watering, the ash-slider sweep; settings scribe defaults, slider ranges, masters, readers, world switch; plain
+  switches and gates on conditions; engineered text; firebreak and breaker cut, sprayer kept; art paths resolve; the
+  crestfeather's own picture and only the hawk dropping it).
+- Stage-6 kernel halves, all PASS: Fire pace sweep, wind probes never sideways or back, carry plan conservation, foam-path
+  target, furnace warmth and charge, roof wither conservation (deaths spread over 24 long ticks, 0.63..1.40 days), hawk
+  letter, trophy and drop rules.
+- 42 UNSETTLED rows are `not_kernel`, one per bar that proves at Stage 6 or later (every locked bar but the 8 offline);
+  each names its kernel-half rows where it has them.
+- INFO: (a) the probe's gate-off refusal text still names "the Baroque Biomes roster toggle", which the gate no longer
+  reads (text only); (b) at slider edges (watered fertility at the cap 2.0, or set below dry) the bar's comparisons lose
+  their sense by the player's own setting, never at shipped values; (c) "a game that still works with every switch off"
+  is a runtime fact, not decidable offline; (d) every labelled def has a description.
+- Three faults of lane 1's own new tests were seen on its first run and fixed before this record (harness, not the mod):
+  a future-dated burn stamp counted as "age"; a `Biome == null` check matched as a biome-name read; the fire-clock
+  label's generic "the biome's" (the standing-burn trait, biome data) matched as naming a biome.
 
 ## Lane 2 reruns
 (not started)
