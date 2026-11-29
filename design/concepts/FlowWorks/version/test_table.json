@@ -3475,13 +3475,13 @@
     "entry_exists": true,
     "why": "offline only: never the game in this run"
    },
+   "cheaper_why": "The bar is a pawn's real crossing time on slime against water, which needs the game's pathing, the slip stun and the walk order; offline RM_SlimeMath cases decide only the slip roll. The six claims are the existing slime_slip chain's components on one staged plot (one map, one chain, about 9,000 ticks, under one game day); splitting them into six scenes would stage the plot six times for the same reads.",
    "testq": {
     "chains": [
      "slime_slip"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "The bar is a pawn's real crossing time on slime against water, which needs the game's pathing, the slip stun and the walk order; offline RM_SlimeMath cases decide only the slip roll. The six claims are the existing slime_slip chain's components on one staged plot (one map, one chain, about 9,000 ticks, under one game day); splitting them into six scenes would stage the plot six times for the same reads."
+   }
   },
   "sc_pawn_height": {
    "id": "sc_pawn_height",
@@ -5207,13 +5207,6 @@
     "counts_for_bar": false,
     "why_not_counted": "stamped EXPLORED: the hoses are laid by HoseProbe.Now through jawa/static_call because the scene library's order verb is not built (RIMMANDRAKE_BUILD_CAST_ASSERTS_AND_ORDER_THROUGH_GIVER)",
     "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_tank_port_first_hose.py  (ArchSmall; planted: --plant second_hose_uncoupled must FAIL)"
-   },
-   "testq": {
-    "check": {
-     "tier": "flowworks",
-     "build": "release"
-    },
-    "by": "testq_blocks.py"
    }
   },
   "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE": {
