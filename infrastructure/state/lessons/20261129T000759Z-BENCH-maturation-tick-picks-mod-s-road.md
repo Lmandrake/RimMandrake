@@ -1,0 +1,3 @@
+The Maturation tick picks a mod's road-back fixer and holder in maturation_autonomy._road_back and maturation_dispatch.pilot_holders, from the dispatcher state's road back (state.json mods.<Mod>.road_back), not from visit_first and not from work_bundle.road_back_ids (which read [] for FlowWorks at the same moment). A fix of visit_first's sides alone does not change what the tick launches; read the tick's row with a dry pass that wraps decide and AUT.resolve before you blame a layer. Also: one item switched off with ./pipe off item: holds the whole mod when the tick's row names that item as fix_item (the control_off gate in _tick).
+item: RIMMANDRAKE_REPAIR_VISIT_FIRST_FIXER_RAN_BEFORE_OWED_VISIT
+home: skills/using-rimflow/references/traps.md
