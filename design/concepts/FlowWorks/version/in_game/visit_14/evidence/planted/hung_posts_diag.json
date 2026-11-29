@@ -1,0 +1,311 @@
+{
+ "script": "suspension_bridge_proof.py",
+ "started": "2026-11-28T19:01:35",
+ "rows": [
+  {
+   "id": "SB_drag_6_timber_builds",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "BUILD ok=True anchors=2 decks=6 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_path_crosses_on_deck",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "PATH found=True cells=10 decked=6",
+    "walls": true
+   }
+  },
+  {
+   "id": "SB_load_over_rating_whole_span_falls",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "empty": "SPAN tier=timber load=0.0 rating=600 state=Ok decks=6 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+    "before": "SPAN tier=timber load=623.3 rating=600 state=Over decks=6 railings=False deckNotches=0 span=1/1 line=Load 623 / 600 kg",
+    "inspect_line": "Load",
+    "after": "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+    "riders": 1,
+    "fell": 1,
+    "hurt": 1,
+    "healthSeen": true,
+    "cells": [
+     [
+      141,
+      140,
+      141,
+      140
+     ]
+    ],
+    "originZ": 140,
+    "ballast": true,
+    "afterSpans": [
+     "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg",
+     "SPAN tier=timber load=0.0 rating=600 state=Ok decks=0 railings=False deckNotches=0 span=1/1 line=Load 0 / 600 kg"
+    ]
+   }
+  },
+  {
+   "id": "SB_drag_9_timber_refused",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "BUILD ok=False anchors=0 decks=0 blueprints=0 records=0 reason=A timber suspension bridge spans at most 8 squares between supports (this span: 9). Fill a ground island back in (cheap) or build a tower on the hole floor (very expensive) to go further."
+   }
+  },
+  {
+   "id": "SB_rails_off_some_fall",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "KNOCK trials=20 fell=2 railed=False edge=True",
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_rails_on_nobody_falls",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "rails": "RAILS on=True railed=4",
+    "read": "KNOCK trials=20 fell=0 railed=True edge=True",
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-"
+   }
+  },
+  {
+   "id": "SB_anchor_lost_swings_from_that_end",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "read": "SWING 141,152@188 142,152@208 143,152@228 144,152@248 141,152@2027 142,152@2047 143,152@2067 144,152@2087",
+    "lane": [
+     [
+      141,
+      188
+     ],
+     [
+      142,
+      208
+     ],
+     [
+      143,
+      228
+     ],
+     [
+      144,
+      248
+     ],
+     [
+      141,
+      2027
+     ],
+     [
+      142,
+      2047
+     ],
+     [
+      143,
+      2067
+     ],
+     [
+      144,
+      2087
+     ]
+    ],
+    "build": "BUILD ok=True anchors=2 decks=4 blueprints=0 records=1 reason=-",
+    "destroy": {
+     "success": true,
+     "message": "Destroyed 1 thing(s) across 1 cell(s).",
+     "destroyed": 1
+    }
+   }
+  },
+  {
+   "id": "SB_vanilla_bridge_refused_over_dug",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": "VANILLA accepted=False reason=Use a suspension bridge over dug ground"
+   }
+  },
+  {
+   "id": "SB_settings_off_no_button_never_breaks",
+   "status": "UNMEASURED",
+   "class": "MOD",
+   "detail": {
+    "owed": true,
+    "why": "OWED: toggle suspensionBridgesBuildable / suspensionWeightCollapse via jawa/mod_settings_field on RimMandrake.FlowWorks.Pits.RM_SuspensionSettings and re-run LOAD; not scripted yet"
+   }
+  }
+ ],
+ "args": {
+  "out": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\design\\concepts\\FlowWorks\\version\\in_game\\visit_14\\evidence\\planted\\hung_posts_diag.json",
+  "origin": "140,140",
+  "fresh_map": false,
+  "river": "",
+  "lake": "",
+  "sea": "",
+  "only": "posts",
+  "mock": false
+ },
+ "mode": "live",
+ "mod": "FlowWorks",
+ "mod_hash": "ed6a8dee8b10a844625f6096dd17f9282c4e7c00c1b1512f88ec8f6ce6f94269",
+ "manifest": {
+  "schema": 1,
+  "script": "northstar/suspension_bridge_proof.py",
+  "runtime": "d3d78efac6013d793aa57242eb6dd09c83a5b29e0a5e6da707344e3f8b0a3a9d",
+  "test": "9c6043983888e52a0c7f1f636ad4894a91a6c71fad56b4f541e943620e057f87",
+  "test_files": [
+   "FlowWorks/northstar/driver_stamp.py",
+   "FlowWorks/northstar/proof_hose.py",
+   "FlowWorks/northstar/suspension_bridge_proof.py",
+   "FlowWorks/validation_hose.py",
+   "FlowWorks/validation_style_hose.py",
+   "Utils/await_lifecycle.py",
+   "Utils/biomes_compose.py",
+   "Utils/close_evidence.py",
+   "Utils/conds.py",
+   "Utils/conds_dsl.py",
+   "Utils/deploy_custom_mods.py",
+   "Utils/deploy_def_guard.py",
+   "Utils/deploy_index.py",
+   "Utils/deploy_listing.py",
+   "Utils/evidence_covers.py",
+   "Utils/focus_heal.py",
+   "Utils/game_focus.py",
+   "Utils/game_instance.py",
+   "Utils/game_paths.py",
+   "Utils/game_watcher.py",
+   "Utils/harness_run.py",
+   "Utils/known_results.py",
+   "Utils/launch_behind.py",
+   "Utils/list_journal.py",
+   "Utils/live_def_check.py",
+   "Utils/load_policy.json",
+   "Utils/load_policy.py",
+   "Utils/modcheck/__init__.py",
+   "Utils/modcheck/biome_site.py",
+   "Utils/modcheck/bland_world.py",
+   "Utils/modcheck/clockgate.py",
+   "Utils/modcheck/contract.py",
+   "Utils/modcheck/detectors.py",
+   "Utils/modcheck/drivers.py",
+   "Utils/modcheck/floor.py",
+   "Utils/modcheck/gate.py",
+   "Utils/modcheck/helpers.py",
+   "Utils/modcheck/jev_questions.py",
+   "Utils/modcheck/jev_triage.py",
+   "Utils/modcheck/judge.py",
+   "Utils/modcheck/launch_gate.py",
+   "Utils/modcheck/northstar.py",
+   "Utils/modcheck/play_zoom.py",
+   "Utils/modcheck/preconditions.py",
+   "Utils/modcheck/quiet_site.py",
+   "Utils/modcheck/report.py",
+   "Utils/modcheck/reuse.py",
+   "Utils/modcheck/run_identity.py",
+   "Utils/modcheck/runner.py",
+   "Utils/modcheck/save_uncompress.py",
+   "Utils/modcheck/scene_report.py",
+   "Utils/modcheck/settings_keep.py",
+   "Utils/modcheck/snapshot.py",
+   "Utils/modcheck/spoil_gate.py",
+   "Utils/modcheck/status.py",
+   "Utils/modcheck/suite.py",
+   "Utils/modcheck/surprise.py",
+   "Utils/modcheck/targeting.py",
+   "Utils/modcheck/test_site_saves.json",
+   "Utils/modcheck/test_site_saves.py",
+   "Utils/modcheck/testenv_guards.py",
+   "Utils/modcheck/validity.py",
+   "Utils/modcheck/walklint.py",
+   "Utils/modcheck/watch.py",
+   "Utils/modset_builder.py",
+   "Utils/nightly_scope.py",
+   "Utils/northstar_driver/__init__.py",
+   "Utils/northstar_driver/session.py",
+   "Utils/northstar_driver/tool_schemas.json",
+   "Utils/northstar_driver/transport.py",
+   "Utils/pipeline_tests.json",
+   "Utils/progress_guard.py",
+   "Utils/retired_mods.py",
+   "Utils/rimbridge_client.py",
+   "Utils/rimdrive/__init__.py",
+   "Utils/rimdrive/session.py",
+   "Utils/rimdrive/verify.py",
+   "Utils/rmpaths.py",
+   "Utils/run_selftests.py",
+   "Utils/selftest_cache.py",
+   "Utils/suite_evidence.py",
+   "Utils/tickburst_step.py",
+   "Utils/time_budget.py",
+   "Utils/tps_record.py",
+   "Utils/validation_core.py",
+   "Utils/waitalive.py",
+   "Utils/winbuild.py",
+   "Utils/wrapup_debt.py",
+   "Utils/zoom_guard.py"
+  ],
+  "unresolved": []
+ },
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.biomes",
+   "mandrake.rm.patches"
+  ],
+  "assembly_sha256": "c85508569feca6ccae725fa5101eb095667e6e3292351f7a0d3ddcf86fbd1a41"
+ },
+ "site_calm": {
+  "ok": true,
+  "storyteller": {
+   "enableStoryteller": false,
+   "enableRandomMentalStates": false,
+   "enableRandomDiseases": false,
+   "logRaidInfo": true,
+   "threatScale": 0.0,
+   "allowBigThreats": false
+  },
+  "wildSpawner": "blocked (read back)",
+  "removed": {
+   "removed": [],
+   "left": []
+  },
+  "threatStructures": {
+   "removed": [],
+   "threatsAfter": 0,
+   "error": null
+  },
+  "fed": [
+   "Human24620",
+   "Human24629",
+   "Human24649",
+   "Human24653",
+   "Human24682",
+   "Human24685"
+  ]
+ },
+ "finished": "2026-11-28T19:02:27"
+}

@@ -15,3 +15,8 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
   here" (dry calm site), and clockgate refused to resume. HARNESS repair in extension_proof.py (SITE_NOISE expected
   disturbance; offline selftest_extension_proof_site_letter.py red then green). Live: real build PASS 7/7; planted
   superdeepCaptureEnabled off: pit_captures_hostile FAIL 0/3.
+- 18:34 PST: sc_canal_fire FAIL: the burned-out tar run leaves no ash. Cause, measured by one change: Pyrelands'
+  Patch_FilthMaker_NoAshOnAsh refuses Filth_Ash on non-floor ground of any sandstorm-free map; pyrelandsEnabled off: ash 6,
+  PASS. Filed RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND (other-mod).
+- 18:44 PST: 12 concept scenes PASS on 0d9afb2923 (fill_front, one_surface, trench_cover_pawns, toss_flame, geyser_tub,
+  islands_walker, coating_wash, source_draws, source_refills, walk_reload, walk_switch, walk_second_order).

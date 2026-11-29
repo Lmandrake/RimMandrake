@@ -1,0 +1,6 @@
+site save calm: CLEAN load 5.7s ready 8.7s 
+extensions: {'FAIL': 1, 'UNMEASURED': 5} in 42.8s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_sluice_20261128T180503.json
+[modcheck] chain flow_doors START 02:05:31Z
+[modcheck] chain flow_doors END 16s PASS=0 FAIL=1 UNMEASURED=5 NOT_RUN=0 hold=5.4s body=9.7s teardown=0.9s
+[bridge split] 42.9 s wall: load 0.0 / ticks 2.9 / reads 1.0 / other 2.5 / outside calls 36.6 s
+[bridge split] WARN 53 calls of jawa/time_clock (0.3 s): batch them
