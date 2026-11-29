@@ -177,6 +177,12 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   name that can move (`HEAD`, a branch) is resolved by each relation. (Measured 2026-11-25: `maturation_dispatch.py
   next --within 30m` builds the relations again on each of its 31 simulated ticks, 62 s of git reads each, and did
   not finish in 30 minutes; item RIMMANDRAKE_FIND_SLOW_PIPELINE_COMMANDS_HE_ASKED_FOR_INSTANT_ONES.)
+- **python-read-once-per-content.** In one relation, a Python file of the mod is parsed once per file content (its git
+  blob) for its symbols and once for its imports, however many old commits the rows stand on, as C# is
+  (csharp-held-once-per-file-content); a file outside the mod is read once per commit. (Measured 2026-11-29 on a dry
+  tick's state: the relations made 4,005 symbol parses and 2,348 import parses for a few dozen scene files, about half
+  of their CPU; their CPU went from 72 to 48 s; item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG, whose
+  outcome check also bounds the tick's median wall.)
 - **csharp-held-once-per-file-content.** In one relation, a C# file of the mod is read and parsed once per file content
   (its git blob, from one `ls-tree` of the mod at each commit), however many commits the rows stand on; a file outside
   the mod is read once per commit. The answer is the same as a read per commit. Ten times the commits raise the

@@ -1333,6 +1333,54 @@ def t_csharp_parses_share_their_words():
        {"words": len(wb), "shared words": sum(w is wa[w] for w in wb), "arity sets": len(sb)})
 
 
+def t_python_read_once_per_content():
+    """A Python file of the mod (a scene script) is parsed once per content (its git blob) in one relation, for its
+    symbols and for its imports, however many old commits the rows stand on. Measured 2026-11-29: a dry tick's three
+    relations made 4,005 symbol parses and 2,348 import parses, about half of the relations' CPU, for a few dozen
+    distinct scene files (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG: the tick's median wall over 120 s)."""
+    seen = {}
+    real_syms, real_parse = RR.py_symbols, RR.ast.parse
+
+    def syms(text):
+        seen["syms"] = seen.get("syms", 0) + 1
+        return real_syms(text)
+
+    def parse(text, *a, **k):
+        seen["parse"] = seen.get("parse", 0) + 1
+        return real_parse(text, *a, **k)
+    got = {}
+    src = "src/RimMandrake/Planted/"
+    for n in (2, 12):
+        tr = Tree()
+        try:
+            tr.write(src + "validation.py", "import helper\n\n\ndef scene_x():\n    return helper.h(1)\n\n\n" + "".join(
+                "def other_%d():\n    return %d\n\n\n" % (i, i) for i in range(40)))
+            tr.write(src + "helper.py", "def h(x):\n    return x\n")
+            tests = {"sc_x_%d" % i: {"id": "sc_x_%d" % i, "kind": "live_minimal", "stage": "6", "tier": "t",
+                                     "file": src + "validation.py", "entry": "scene_x"} for i in range(n)}
+            tr.set_table(tests)
+            shas = [tr.commit("base")]
+            for i in range(1, n + 1):       # the helper the scene imports changes; the scene script never does
+                tr.write(src + "helper.py", "def h(x):\n    return x + %d\n" % i)
+                shas.append(tr.commit("helper %d" % i))
+            rows = {"sc_x_%d" % i: {"mod_sha": shas[i]} for i in range(n)}
+            RR._SHARED.clear()
+            seen.clear()
+            RR.py_symbols, RR.ast.parse = syms, parse
+            try:
+                res = relate(tr, rows, tests)
+            finally:
+                RR.py_symbols, RR.ast.parse = real_syms, real_parse
+                RR._SHARED.clear()
+            got[n] = dict(seen, touched=len(res["touched"]))
+        finally:
+            tr.close()
+    # the contents read at 12 commits: the scene script once and 13 helper contents, each parsed once for its symbols
+    # and once for its imports; a parse per commit reads the scene script 13 times
+    ok("python-read-once-per-content: rows on 12 commits parse the unchanged scene script once, not once per commit",
+       got[12]["touched"] == 12 and got[12].get("syms", 0) <= 1 + 13 and got[12].get("parse", 0) <= 2 * (1 + 13), got)
+
+
 def t_tick_frees_the_shared_store_after_each_mod():
     """The tick's gather empties the shared store after each mod's facts: the live tick relates each mod once, so the
     reads of one mod never stay in memory beside the next mod's whole-ledger fold. Measured 2026-11-28: 170 MB of
@@ -1607,6 +1655,7 @@ def main():
     t_repeated_relation_reads_nothing_again()
     t_csharp_parse_leaves_no_cycle()
     t_csharp_parses_share_their_words()
+    t_python_read_once_per_content()
     t_tick_frees_the_shared_store_after_each_mod()
     t_csharp_part_relates_by_its_members()
     t_unknown_part_relates_whole()

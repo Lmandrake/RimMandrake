@@ -710,6 +710,22 @@ def _shared_arities(ns):
     return _ARITIES.setdefault(fs, fs)
 
 
+def py_imports(txt):
+    """The names a Python text imports (its modules' parts and the names taken from them); none for no text."""
+    names = set()
+    try:
+        tree = ast.parse(txt) if txt else None
+    except (SyntaxError, ValueError):
+        tree = None
+    for n in ast.walk(tree) if tree is not None else ():
+        if isinstance(n, ast.Import):
+            names.update(part for a in n.names for part in a.name.split("."))
+        elif isinstance(n, ast.ImportFrom):
+            names.update((n.module or "").split("."))
+            names.update(a.name for a in n.names)
+    return names
+
+
 def cs_units(text):
     """-> {key: CsUnit} or None when the file cannot be read. Units: each member of each type (by name and signature),
     each nested type's own head, each section of each switch (by its labels; stacked labels are one section), each
@@ -1130,6 +1146,9 @@ def scope(git, mod, sha, specs):
     return sorted(p for p in paths if in_repo(p))
 
 
+BLOB_KINDS = ("csblob", "symsblob", "importsblob")     # a relation's reads kept per file content (git blob)
+
+
 class Relation:
     """The change relation of one mod's test table, read at commit NEW. `touches(id, old)` answers one check."""
 
@@ -1160,7 +1179,7 @@ class Relation:
             m = self.git.tree(sha, mod_root(self.mod) + "/") if sha else None
             if m is not None:       # a tree git cannot list keeps nothing: a later read of its files asks git again
                 keep.update(m.values())
-        for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] == "csblob" and k[1] not in keep))]:
+        for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] in BLOB_KINDS and k[1] not in keep))]:
             del self._py[k]
         self.git.drop(o, keep)
 
@@ -1205,12 +1224,29 @@ class Relation:
             t = {x.get("id"): x for x in t if isinstance(x, dict)}
         return t
 
-    def _syms(self, sha, path):
-        k = (sha, path)
+    def _blob_of(self, sha, path):
+        """The file's blob id at the commit from one `ls-tree` of the mod (None outside the mod or when git cannot say)."""
+        if sha and path.startswith(mod_root(self.mod) + "/"):
+            self.git.tree(sha, mod_root(self.mod) + "/")
+        return self.git.blob(sha, path)
+
+    def _per_blob(self, kind, sha, path, make):
+        """make(text) of the file at the commit, made once per content (git blob) in a relation, as `_cs` is: a scene
+        script that no commit changed is parsed once, however many old commits the rows stand on."""
+        k = (kind, sha, path)
         if k not in self._py:
-            txt = self.git.show(sha, path)
-            self._py[k] = py_symbols(txt) if txt is not None else {}
+            bid = self._blob_of(sha, path)
+            bk = (kind + "blob", bid)
+            if bid is not None and bk in self._py:
+                self._py[k] = self._py[bk]
+            else:
+                self._py[k] = make(self.git.show(sha, path))
+                if bid is not None:
+                    self._py[bk] = self._py[k]
         return self._py[k]
+
+    def _syms(self, sha, path):
+        return self._per_blob("syms", sha, path, lambda txt: py_symbols(txt) if txt is not None else {})
 
     def _mod_py(self, sha):
         """{module stem: [repo paths]} of the mod's Python files at the commit."""
@@ -1243,22 +1279,7 @@ class Relation:
     def _imports(self, sha, f):
         """The names a Python file imports at a commit, parsed once per relation (python-imports-read-once-per-commit:
         every check of a table declares the same scene files, and a blob at a commit never changes)."""
-        k = ("imports", sha, f)
-        if k not in self._py:
-            names = set()
-            txt = self.git.show(sha, f)
-            try:
-                tree = ast.parse(txt) if txt else None
-            except (SyntaxError, ValueError):
-                tree = None
-            for n in ast.walk(tree) if tree is not None else ():
-                if isinstance(n, ast.Import):
-                    names.update(part for a in n.names for part in a.name.split("."))
-                elif isinstance(n, ast.ImportFrom):
-                    names.update((n.module or "").split("."))
-                    names.update(a.name for a in n.names)
-            self._py[k] = names
-        return self._py[k]
+        return self._per_blob("imports", sha, f, py_imports)
 
     def _cs(self, sha, path):
         """The C# units of a file at a commit, parsed once per file content (git blob) in a relation, so the units held
