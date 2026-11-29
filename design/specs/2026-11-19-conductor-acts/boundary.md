@@ -42,5 +42,11 @@ write this page (the helper that wrote it could start none).
   ruling-only OWNER take or release only when it is the Conductor window's act under this ruling with `lost:` and
   `undo:`, and never for a flyer's flight; any other `--per-ruling` refuses (before 2026-11-19 any ruling cut it). The
   cut take is marked, so it does not restart his 45 minutes.
+- **repin-takes-conductor-act.** `designer_stage.repin` (the hand re-pin of a LOCKED concept) takes as a source
+  `OWNER:<tsn>@<commit>` whose event is the Conductor's act of loosening a bar (`is_conductor_event(ev, act="loosen a
+  bar")`: this ruling, a tagged why with `lost:` and `undo:`, hands BENCH or CONDUCTOR, no `role_unit`), tied to its
+  commit as a card is (`change_tied`). It still refuses, stage.json byte-identical, an OWNER event that is neither his
+  word nor that act: another ruling, a why with no `lost:`/`undo:`, an event a launched run wrote. Found 2026-11-29: the
+  Conductor's signed long-play cuts of the locked Gimme Some Slack were refused ("carries no byCard or ownerSaid").
 - **digest-note-written-first.** `digest_note` writes the note through `rimflow note`, and raises when it is not
   written, so a gate that acts after it acts only on a recorded act.

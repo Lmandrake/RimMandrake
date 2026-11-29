@@ -3387,10 +3387,12 @@ def repin_sources(d, repo=None):
 
 
 def repin(d, sources, why, repo=None, dry=False):
-    """His card changed a LOCKED version (version/VERSION.json state locked): re-pin the accepted results' frozen
+    """His card, or the Conductor's recorded act of a looser bar (owner 2026-11-19), changed a LOCKED version
+    (version/VERSION.json state locked): re-pin the accepted results' frozen
     inputs to the current hashes so the stage machine does not reopen stage 1 to re-argue what he decided. `sources`
     are "OWNER:<tsn>@<commit>" (his card and the commit that carried it out) or "OWNER:<tsn>" (his word on the item,
-    taken in with no file change). Every source is his word (byCard or ownerSaid) on the OWNER shard; every commit is
+    taken in with no file change). Every source is his word (byCard or ownerSaid) on the OWNER shard, or the
+    Conductor's act under conductor_acts.RULING (is_conductor_event, act "loosen a bar"); every commit is
     tied to its card (change_tied); every commit since a stage's pin that moved one of its file inputs is cited; every
     owner event on the item new since that pin is cited; no change is uncommitted. Refused otherwise, stage.json
     untouched. -> the re-pinned stages. `dry` runs every check and writes nothing (-> the stages it would re-pin or
@@ -3423,13 +3425,21 @@ def repin(d, sources, why, repo=None, dry=False):
         m = _REPIN_SOURCE.match(str(sv).strip())
         if not m:
             raise Refused("source %r is not OWNER:<tsn>[@<commit>] or TEXT@<commit>: a locked change is his word, or "
-                          "a change of scene test text only (a Conductor instruction is not his quotation)" % sv)
+                          "a change of scene test text only (the Conductor's act is cited by its own OWNER:<tsn>; a CONDUCTOR: "
+                          "instruction is not a source)" % sv)
         tsn, ref = m.group(1), m.group(2)
         ev = owner_ev.get(tsn)
         if not isinstance(ev, dict):
             raise Refused("OWNER:%s is not on the OWNER shard" % tsn)
         if not (CT.txt(ev.get("ownerSaid")) or CT.txt(ev.get("byCard"))):
-            raise Refused("OWNER:%s carries no byCard or ownerSaid: it is not his word" % tsn)
+            # owner 2026-11-19: a looser bar is the Conductor window's act (lost: and undo: in its why), so its recorded
+            # act re-pins the change it carried out as his card does (2026-11-29: the signed long-play cuts of the
+            # locked Gimme Some Slack were refused here; page design/specs/2026-11-19-conductor-acts/boundary.md)
+            import conductor_acts as CA
+            ok, cwhy = CA.is_conductor_event(ev, act="loosen a bar")
+            if not ok:
+                raise Refused("OWNER:%s carries no byCard or ownerSaid and is not the Conductor's act under %s (%s): it "
+                              "is neither his word nor the Conductor's" % (tsn, CA.RULING, cwhy))
         words.add(tsn)
         if ref:
             full = (_git(repo, "rev-parse", "--verify", "%s^{commit}" % ref) or b"").decode().strip()
@@ -3864,7 +3874,8 @@ def main(argv=None):
     x = sub.add_parser("repin", help="a LOCKED version changed by his card: re-pin the accepted stages' inputs")
     x.add_argument("dir")
     x.add_argument("--source", action="append", default=[],
-                   help="OWNER:<tsn>@<commit> (his card and the commit carrying it out), OWNER:<tsn> (his word, no file), or "
+                   help="OWNER:<tsn>@<commit> (his card, or the Conductor's recorded act of a looser bar, and the commit "
+                        "carrying it out), OWNER:<tsn> (his word, no file), or "
                         "TEXT@<commit> (a commit that changed only scene test text: no bar, no card)")
     x.add_argument("--why", required=True)
     for name in ("scene-begin", "scene-end", "scene-hold"):

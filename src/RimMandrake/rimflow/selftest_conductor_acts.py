@@ -169,10 +169,65 @@ def t_bridge_cut_only_mindful():
     check(rc != 0, "his own take still counts: a plain release inside his 45 min is refused again")
 
 
+LOOSER_WHY = ("cut the long-play words of a locked bar, by his rule that season play is play testing; lost: a week of "
+              "play as the proof; undo: git revert of the apply commit")
+
+
+def t_repin_takes_conductor_act():
+    """designer_stage.repin on the scratch-git fixture of selftest_designer_repin (a locked Pyrelands replay): the
+    paving commit cited by the Conductor's recorded act instead of his card re-pins; a Conductor event with no
+    lost:/undo:, one a launched run wrote and one under another ruling are refused, stage.json byte-identical."""
+    import json
+    import shutil
+    import selftest_designer_repin as SR
+    import designer_stage as DS
+    import concept_tree as CT
+    item = "RIMMANDRAKE_CUT_LOCKED_LONG_PLAY_WORDS_SELFTEST"
+    root, d, shas = SR.fixture()
+    try:
+        acts = {"10": dict(_event(id=item, tsn="10"), why=CA.tagged(LOOSER_WHY, "loosen a bar")),
+                "11": dict(_event(id=item, tsn="11"), why=CA.tagged("cut the long-play words of a locked bar, by his "
+                                                                    "rule that season play is play testing",
+                                                                    "loosen a bar")),
+                "12": dict(_event(id=item, tsn="12"), why=CA.tagged(LOOSER_WHY, "loosen a bar"),
+                           role_unit="rm-detached-bench-x-1"),
+                "13": dict(_event(id=item, tsn="13"), why=CA.tagged(LOOSER_WHY, "loosen a bar"),
+                           perRuling="CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM")}
+        with open(os.path.join(root, CT.OWNER_SHARD), "a", encoding="utf-8") as f:
+            for ev in acts.values():
+                f.write(json.dumps(ev) + "\n")
+        with open(os.path.join(root, "infrastructure", "state", "ledger", "events", "BENCH.jsonl"), "a") as f:
+            f.write(json.dumps({"seat": "BENCH", "event": "note", "id": item, "tsn": 20,
+                                "text": "carried out by %s" % shas["paving"][:12]}) + "\n")
+        rest = SR.good(shas)[1:]
+        for tsn, label, want in (("11", "a Conductor event with no lost:/undo:", "lost:"),
+                                 ("12", "a Conductor event a launched run wrote", "launched run"),
+                                 ("13", "an event under another ruling", "his word")):
+            before = SR.stage_bytes(d)
+            try:
+                DS.repin(d, ["OWNER:%s@%s" % (tsn, shas["paving"])] + rest, "selftest", repo=root)
+                got = None
+            except DS.Refused as e:
+                got = str(e)
+            check(got is not None and want in got and SR.stage_bytes(d) == before,
+                  "repin refuses %s, stage.json byte-identical (got %r)" % (label, got))
+        try:
+            out = DS.repin(d, ["OWNER:10@%s" % shas["paving"]] + rest, "selftest: the Conductor's looser bar", repo=root)
+            got = None
+        except DS.Refused as e:
+            out, got = None, str(e)
+        st = DS.load_state(d)
+        row = (st.get("history") or [{}])[-1]
+        check(got is None and DS.stale_stage(d, st, root) == (None, []) and "OWNER:10@" in row.get("why", ""),
+              "repin takes the Conductor's recorded act of a looser bar as its source (out %r, refused %r)" % (out, got))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     for t in (t_five_acts_refused, t_only_the_window, t_why_states_act_and_reason, t_mindful_names_loss_and_undo,
               t_recorded_as_conductor_not_his_words, t_event_check, t_bridge_cut_only_mindful,
-              t_digest_note_written_first):
+              t_digest_note_written_first, t_repin_takes_conductor_act):
         try:
             t()
         except Exception as e:  # noqa: BLE001
