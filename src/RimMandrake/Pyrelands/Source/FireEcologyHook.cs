@@ -47,7 +47,7 @@ namespace RimMandrake.Pyrelands
                   "armed; vanilla's even eight-way spread does not run for a ground fire the wind carries");
             Apply(h, AccessTools.Method(typeof(FilthMaker), nameof(FilthMaker.CanMakeFilth)),
                   typeof(Patch_FilthMaker_NoAshOnAsh), "no-vanilla-ash-on-natural-ground",
-                  "armed; flame leaves no Filth_Ash on natural ground here, the biome's own ash marks a burn");
+                  "armed; flame leaves no Filth_Ash on ground that already carries the biome's own ash");
             Apply(h, AccessTools.Method(AccessTools.TypeByName("RimWorld.WorkGiver_StudyInteract"), "HasJobOnThing"),
                   typeof(Patch_StudyInteract_NotInTheFire), "no-study-in-the-fire",
                   "armed; nobody walks into a live front to study a scorch-fruit unless ordered");
@@ -105,16 +105,19 @@ namespace RimMandrake.Pyrelands
 
     /// <summary>Vanilla's flame drops Filth_Ash (beauty -12) on all it destroys. Here that is every grass plant, so one burn laid
     /// 50,000 of them over 62,500 cells beside our 50,000 loose ash (live, 2026-11-07): ash on deep ash, a cell reading "Ash,
-    /// Loose ash, Deep ash", colonists at "Ugly environment" and cleaning for days after every front. Natural ground takes
-    /// only the biome's own ash (sand depth, PyrelandsAsh); a floor still gets vanilla's.</summary>
+    /// Loose ash, Deep ash", colonists at "Ugly environment" and cleaning for days after every front. Ground that already
+    /// carries the biome's own ash (Pyrelands ground, or a cell under loose ash) takes no vanilla ash; a floor and all other ground
+    /// still get vanilla's (RM_FireEcoKernel.VanillaAshRefused).</summary>
     public static class Patch_FilthMaker_NoAshOnAsh
     {
         public static void Postfix(ref bool __result, IntVec3 cell, Map map, ThingDef filthDef)
         {
-            if (!__result || filthDef != ThingDefOf.Filth_Ash || map == null || !PyrelandsMechanicsGate.On) return;
-            // Where the ash lies as sand depth (an ash map, whatever its biome), vanilla's filth is kept off natural ground.
-            if (!PyrelandsAsh.IsAshMap(map) || !cell.InBounds(map)) return;
-            if (!map.terrainGrid.TerrainAt(cell).IsFloor) __result = false;
+            if (!__result || filthDef != ThingDefOf.Filth_Ash || map == null || !PyrelandsMechanicsGate.On || !cell.InBounds(map)) return;
+            // Only ground that already carries the biome's own ash refuses vanilla's (RM_FireEcoKernel.VanillaAshRefused).
+            TerrainDef terrain = map.terrainGrid.TerrainAt(cell);
+            bool ashMap = PyrelandsAsh.IsAshMap(map);
+            if (RM_FireEcoKernel.VanillaAshRefused(true, ashMap, terrain.IsFloor, terrain.defName, ashMap ? PyrelandsAsh.Depth(map, cell) : 0f))
+                __result = false;
         }
     }
 

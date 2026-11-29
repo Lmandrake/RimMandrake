@@ -77,6 +77,17 @@ namespace RimMandrake.Pyrelands
 
         public const string DeepAshDefName = "RM_FE_Ash_Deep";
 
+        /// <summary>Patch_FilthMaker_NoAshOnAsh's rule (RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND): vanilla's Filth_Ash is
+        /// refused only where the ground already carries the biome's own ash, so a burn never reads "Ash, Loose ash, Deep ash".
+        /// That is Pyrelands ground (an `RM_FE_` terrain: deep ash, or a ground clone that burns to deep ash), or any cell under
+        /// loose ash (sand depth on an ash map; on a sandstorm map the depth is real sand). A floor keeps vanilla's ash. Ordinary
+        /// ground with no ash on it keeps vanilla's ash on every map (GUIDING_PRINCIPLES entries 1 and 2; FlowWorks visit 14,
+        /// sc_canal_fire: the old rule refused it on every non-floor cell of every sandstorm-free map).</summary>
+        public static bool VanillaAshRefused(bool gateOn, bool ashMap, bool isFloor, string terrainDefName, float ashDepth)
+        {
+            return gateOn && !isFloor && (IsPyrelandsGround(terrainDefName) || (ashMap && ashDepth > 0f));
+        }
+
         /// <summary>The burn stamp's gate: master on, the bonus on, a spawned ground fire (not a burning pawn) on scorchable ground.
         /// Independent of the ash-dusting and scorch-fruit toggles.</summary>
         public static bool BurnStampMay(bool pyrelandsEnabled, bool bonusOn, bool spawned, bool attachedToPawn, bool scorchable)

@@ -1179,6 +1179,23 @@ namespace RimMandrake.Pyrelands.Fuzz
                 Check(RM_FireEcoKernel.FireTickMayRoll(true, true, true, true, false, RM_FireEcoKernel.IsScorchableGround("RM_FE_Ash_Deep")), "a ground fire on deep ash does not roll");
                 Check(RM_FireEcoKernel.BurnStampMay(true, true, true, false, RM_FireEcoKernel.IsScorchableGround("RM_FE_Ash_Deep")), "a ground fire on deep ash is not stamped");
                 Check(!RM_FireEcoKernel.IsScorchableGround("Concrete"), "a paved floor counts as scorchable ground");
+                // RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND (FlowWorks visit 14, sc_canal_fire): vanilla's Filth_Ash is kept
+                // off only ground that already is, or lies under, the biome's own ash. Ordinary soil keeps vanilla's ash on any map.
+                Check(!RM_FireEcoKernel.VanillaAshRefused(true, true, false, "Soil", 0f), "a burned square of ordinary soil with no ash on it, on a map with no sandstorm, gets no vanilla ash");
+                Check(!RM_FireEcoKernel.VanillaAshRefused(true, false, false, "Soil", 0f), "ordinary soil on a sandstorm map gets no vanilla ash");
+                Check(RM_FireEcoKernel.VanillaAshRefused(true, true, false, "RM_FE_Ash_Deep", 0f) && RM_FireEcoKernel.VanillaAshRefused(true, true, false, "RM_FE_Ground_Soil", 0f),
+                    "Pyrelands ground takes vanilla ash on top of its own (the shipped default changed)");
+                Check(RM_FireEcoKernel.VanillaAshRefused(true, true, false, "Soil", 0.2f), "ordinary soil under loose ash takes vanilla ash on top of it");
+                Check(!RM_FireEcoKernel.VanillaAshRefused(true, false, false, "Sand", 0.2f), "real sand depth on a sandstorm map is read as ash");
+                for (int m = 0; m < 16; m++)
+                {
+                    bool g = (m & 1) != 0, am = (m & 2) != 0, fl = (m & 4) != 0, dp = (m & 8) != 0;
+                    foreach (string t in new[] { "Soil", "Gravel", "Concrete", "RM_FE_Ash_Deep", "RM_FE_Ground_Sand", null })
+                    {
+                        bool want = g && !fl && (RM_FireEcoKernel.IsPyrelandsGround(t) || (am && dp));
+                        Check(RM_FireEcoKernel.VanillaAshRefused(g, am, fl, t, dp ? 0.3f : 0f) == want, $"VanillaAshRefused table {m} {t ?? "null"}");
+                    }
+                }
                 // gates, exhaustively
                 for (int m = 0; m < 64; m++)
                 {
