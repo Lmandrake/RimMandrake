@@ -1,0 +1,1 @@
+- live_session.py writes its live_session_result_*.json into src/RimMandrake/FlowWorks/northstar even with --out-dir; risk: a stray untracked file there makes `scene.py accept` refuse TREE_NOT_CLEAN for the next scene run (visit 14, 00:06 PST).

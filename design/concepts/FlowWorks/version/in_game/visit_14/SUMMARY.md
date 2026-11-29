@@ -26,43 +26,61 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
   mods), ArchBig restarted 19:28. rerun_relation.py --old 0d9afb2923 --new 13d96efe98: 36 of 40 checks touched, 1 with no
   readable relation; every check runs again on 13d96efe98. scene_tank_port_first_hose and scene_ladder_weight need no edit:
   `scene.py accept --game ArchBig` names the game over the script's GAME.
+- 20:13-21:00 PST: Test Pilot sitting on sc_one_surface's pond fault (RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE).
+  Measured on a no-band DLL: the 1x1 pond's square goes to mud under the 1 cm film (receded 1, active 0) and leaves the flow
+  kernel; return leg on: a 9-pulse cycle 49..445 dL; return leg off: the pond frozen at 198 dL. MOD fix 1d19197cd4, then
+  harness repairs 64fd1f6230 (concept_scenes inside the dry-land letter's expected disturbance), f4f885e56b (covered pit reads
+  a spike kill), add95e7ade (slime lanes scaled by MoveSpeed). Every check ran again on the fixed builds.
+- 00:30 PST: 33 of 40 PASS rows on 64fd1f6230 / add95e7ade (rerun_relation: 64fd1f6230 -> add95e7ade touches only sc_slime
+  and sc_covered_pit, both rerun). Session stops; the item stays open (LEFT OPEN note).
 
 ## What ran, what failed, what was done
 
-- Deployed and loaded: FlowWorks 0d9afb2923 (the sluice fix), ArchBig, tier flowworks_list (21 mods, all five DLC). Five rows
-  (sc_dig_and_read, sc_dig_finds, sc_fill_tiers, sc_slime, sc_covered_pit) ran on dabe3e0b12, before the fix; the fix touches
-  only RM_FlowDoorRules.SealPanel (a shut sluice), which none of those five stages.
-- PASS [measured]: 29. FAIL [measured]: 1 (sc_canal_fire). Not counted: 10.
-- sc_sluice: MOD, fixed in the sitting: 0d9afb2923. Red: flow_doors FAIL twice on dabe3e0b12 (grate_passes_sluice_seals, water
-  12500 dL past a shut sluice). Green: 6/6 on 0d9afb2923. Fresh reader: RIMMANDRAKE_READ_FIX_0D9AFB2923_WITH_FRESH_EYES.
-- sc_pit_reads: HARNESS, repaired: efa489d878 (extension_proof SITE_NOISE). Planted superdeepCaptureEnabled off: FAIL 0/3;
-  real build: PASS 7/7. Offline selftest red then green. Fresh reader: RIMMANDRAKE_READ_FIX_EFA489D878_WITH_FRESH_EYES.
-- sc_canal_fire: MOD FAILURE in Pyrelands, not FlowWorks: no ash on the spent run (ash 0); pyrelandsEnabled off: ash 6, PASS.
-  Filed RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND (other-mod). The bar canal_fire_burns_back stays undecided.
-- sc_hung_bridge: run 1 UNRESOLVED (a rider fell 4 m and read hurt 0, on the map pit_crowd left); the clean run on a fresh calm
-  site PASS. The UNRESOLVED run holds the pass until someone classes it.
-- sc_tank_port_first_hose: APPARATUS FAULT: the scene (and scene_ladder_weight) hard-codes GAME = "ArchSmall", another run's
-  game this visit. Not run here.
-- LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE: PASS 3/3 on both builds, but the scene writes no site read-back (site_checked false).
-- Not run: sc_lake_endless and sc_river (the river site save is on tier fw_gss_sitting), OL_OWNER_LOOK_READS
-  (evening_20261113 tier), LCB_LIT_CHEMFUEL_BLAST_THROWS (explosiveknockback_visit tier), PIT_LOOK_1114_LIVE,
-  WATER_ONE_SURFACE_LIVE (the walk save), sc_ladder_weight.
+- Deployed and loaded on ArchBig, tier flowworks_list (21 mods, all five DLC): FlowWorks 1d19197cd4 (DLL; 64fd1f6230,
+  f4f885e56b and add95e7ade change only northstar scripts, not deployed). ArchBig restarted 19:28, 20:13, 20:41 and 00:20.
+- PASS [measured]: 32 counted (19 concept scenes on 64fd1f6230; 8 extension chains, sc_ways_out, sc_pit_crowd,
+  sc_hung_bridge, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE and sc_ladder_weight on add95e7ade). FAIL: 1 (sc_canal_fire).
+  Not counted: 7.
+- sc_one_surface: MOD, fixed in the sitting, 1d19197cd4. Red: FAIL on 13d96efe98 (ONE_pond_canal_one_surface_dl 367 dL).
+  Green: PASS on 1d19197cd4 and 64fd1f6230. Offline: new C# case Pond_bed_return_leaves_a_pond_with_water_to_the_kernel red
+  on the parent return leg (pond 5198 dL), green on the fix; 464e69c624's band removal and its tests back; kernel oracle
+  3000/3000; twin selftests green. Item RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE closed. Fresh reader:
+  RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES.
+- sc_hole_prison: HARNESS, repaired 64fd1f6230 (site_noise.py, shared with extension_proof). Planted (--abort): FAIL; real:
+  PASS. Offline selftest red on the parent. Fresh reader RIMMANDRAKE_READ_FIX_64FD1F6230_WITH_FRESH_EYES.
+- sc_covered_pit: HARNESS, repaired f4f885e56b. The 22:54 FAIL was a pirate the spikes killed (44 staged falls: 42 held, 2
+  dead in the pit, 0 out). Planted pit_no_spikes: red-seen recorded; real: PASS. selftest_pit_cover_corpse red on a planted
+  reader. Fresh reader RIMMANDRAKE_READ_FIX_ADD95E7ADE_WITH_FRESH_EYES (covers f4f885e56b and add95e7ade).
+- sc_slime: HARNESS, repaired add95e7ade. Its red-seen with slime_is_water stayed green (two random walkers, 1458 vs 1195
+  ticks); now scaled by each colonist's MoveSpeed: planted FAIL (1189 vs 1133), real PASS (8059 vs 1058).
+- sc_dig_finds: red-seen re-recorded (dig_finds_nothing) on the current extensions.py.
+- sc_canal_fire: FAIL, same cause as before (Pyrelands' Patch_FilthMaker_NoAshOnAsh: spent run not ashed), filed
+  RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND; FlowWorks' burn-back itself reads right.
+- sc_ladder_weight: PASS (scene.py accept --game ArchBig, counts_for_bar True, no stamps; fixture save copied from
+  ArchSmall's Saves); --plant limit_low: MOD FAILURE.
+- sc_tank_port_first_hose: SUCCESS but counts for no bar: the scene stages its hoses and batteries with s.raw
+  (HoseProbe.Now, battery_set), so every run is EXPLORED. --plant second_hose_uncoupled: MOD FAILURE. HARNESS, not repaired
+  this session (owed below: stage once into a fixture save, as sc_ladder_weight does).
+- sc_hung_bridge run 1 (UNRESOLVED, 0d9afb2923) classed APPARATUS FAULT: it ran on the map sc_pit_crowd left; two fresh-site
+  runs read hurt 1.
+- sc_moat_walkers 19:49 and sc_slime 23:46: APPARATUS FAULT (WSL could not start python.exe; the bridge client's
+  unknown-outcome refusal). run_row.py now reads a WSL launch failure as UNMEASURED (94079e9058).
+- Not run this session: sc_lake_endless and sc_river (tier fw_gss_sitting, river save), OL_OWNER_LOOK_READS
+  (evening_20261113), LCB_LIT_CHEMFUEL_BLAST_THROWS (explosiveknockback_visit), PIT_LOOK_1114_LIVE, WATER_ONE_SURFACE_LIVE (the
+  walk save), the two unrun.jsonl items. The labelled walk save is not staged.
 
 ## The owed cases
 
-- Blind challenge cycle 5, the planted faults: none was played in a game this visit. PF_SHEETFIRE_* (sc_canal_fire): the check
-  reads the burning front, its reach and the ash on a channel. It stages no tar SHEET, so it would not have seen either
-  sheet-fire plant [guess ~70%]. PF_SHEET_CALLER_CROP_NEVER_KILLED: no check of this visit drowns a crop: not seen [measured
-  by reading the commands]. PF_SPRINK_* and PF_FAUCET_* (the line style): sc_sprinkler_pump and sc_faucet_drink PASS read the
-  net and the drink, not the line look, so they would not have seen them [guess ~80%].
-- Lane-1 UNSETTLED rows: settled by their scenes' rows above where those PASS; not settled for the bars of the 11 checks not
-  counted.
-- The road back (unrun.jsonl): RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH and RIMMANDRAKE_SHIFT_SUNK_BODY_OFF_THE_EAST_PIT_WALL:
-  NOT RUN this visit.
+- Blind challenge cycle 5 plants: not played in a game this visit. PF_SHEETFIRE_* (sc_canal_fire): the check stages a channel,
+  not a tar sheet, so it would not have seen them [guess ~70%]. PF_SHEET_CALLER_CROP_NEVER_KILLED: no check drowns a crop
+  [measured by reading the commands]. PF_SPRINK_* / PF_FAUCET_* (line style): sc_sprinkler_pump and sc_faucet_drink read the
+  net and the drink, not the line look [guess ~80%].
+- Lane-1 UNSETTLED rows: settled by their scenes' PASS rows above; not settled for the bars of the 8 checks not counted.
+- unrun.jsonl: RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH and RIMMANDRAKE_SHIFT_SUNK_BODY_OFF_THE_EAST_PIT_WALL: NOT RUN.
 
 ## Exit
 ```
-ingame_rows: {sc_dig_and_read: pass, sc_dig_finds: pass, sc_fill_front: pass, sc_fill_tiers: pass, sc_one_surface: pass, sc_source_draws: pass, sc_source_refills: pass, sc_lake_endless: unmeasured, sc_canal_fire: fail, sc_slime: pass, sc_pawn_height: pass, sc_pit_reads: pass, sc_covered_pit: pass, sc_ways_out: pass, sc_sluice: pass, sc_hose_look: pass, sc_one_network: pass, sc_trench_cover_pawns: pass, sc_hung_bridge: unmeasured, sc_ice: pass, sc_river: unmeasured, sc_pit_crowd: pass, sc_moat_walkers: pass, sc_hole_prison: pass, sc_toss_flame: pass, sc_islands_walker: pass, sc_walk_reload: pass, sc_walk_switch: pass, sc_walk_second_order: pass, sc_sprinkler_pump: pass, sc_faucet_drink: pass, OL_OWNER_LOOK_READS: unmeasured, sc_geyser_tub: pass, sc_coating_wash: pass, PIT_LOOK_1114_LIVE: unmeasured, WATER_ONE_SURFACE_LIVE: unmeasured, LCB_LIT_CHEMFUEL_BLAST_THROWS: unmeasured, sc_ladder_weight: unmeasured, sc_tank_port_first_hose: unmeasured, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE: unmeasured}
+ingame_rows: {sc_dig_and_read: pass, sc_dig_finds: pass, sc_fill_front: pass, sc_fill_tiers: pass, sc_one_surface: pass, sc_source_draws: pass, sc_source_refills: pass, sc_lake_endless: unmeasured, sc_canal_fire: fail, sc_slime: pass, sc_pawn_height: pass, sc_pit_reads: pass, sc_covered_pit: pass, sc_ways_out: pass, sc_sluice: pass, sc_hose_look: pass, sc_one_network: pass, sc_trench_cover_pawns: pass, sc_hung_bridge: pass, sc_ice: pass, sc_river: unmeasured, sc_pit_crowd: pass, sc_moat_walkers: pass, sc_hole_prison: pass, sc_toss_flame: pass, sc_islands_walker: pass, sc_walk_reload: pass, sc_walk_switch: pass, sc_walk_second_order: pass, sc_sprinkler_pump: pass, sc_faucet_drink: pass, OL_OWNER_LOOK_READS: unmeasured, sc_geyser_tub: pass, sc_coating_wash: pass, PIT_LOOK_1114_LIVE: unmeasured, WATER_ONE_SURFACE_LIVE: unmeasured, LCB_LIT_CHEMFUEL_BLAST_THROWS: unmeasured, sc_ladder_weight: pass, sc_tank_port_first_hose: unmeasured, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE: pass}
 strange_open: 0
 savegame: none yet (not staged this visit)
 exit_met: false
