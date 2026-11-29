@@ -131,6 +131,33 @@
   "rc": 1,
   "test_blob": "9f77d082fb433d4e86a3b19b744edbbaa340d383"
  },
+ "T_GRASS_HIDE_DEPTH_OFFLINE": {
+  "at": "2026-11-29T20:39:18Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
+  "last": "selftest_pyrelands_grass_hide_depth: FAIL ['RM_FE_Plant_EmberGrass', 'RM_FE_Plant_Quickgrass']",
+  "patch": "diff --git b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\nindex 1b574b92d7..21d998cb94 100644\n--- b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n+++ a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml\n@@ -41,13 +41,10 @@\n       <texPath>Things/Plant/RM_FE_EmberGrass</texPath>\n       <graphicClass>Graphic_Random</graphicClass>\n     </graphicData>\n-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth\n-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and\n-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,\n-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same\n-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and\n-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->\n-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>\n+    <!-- No hideAtSnowOrSandDepth (vanilla default 99999, ThingDef.cs:195): ash is stored as sand depth (PyrelandsAshSand.cs), and\n+         at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and stopped grazing it (Plant.cs:193\n+         IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash, so it stays drawn and grazeable\n+         at every ash and snow depth. -->\n     <!-- Open-sky grass: under a roof it wilts, then withers, and each plant dies at its own time about a day in (0.6..1.4 of\n          witherTicks 60000, RM_RoofWitherKernel), leaving dead grass that crumbles (DeadGrass.xml). A room built on the grass\n          carpet clears over most of a day, not on one tick. -->\ndiff --git b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\nindex d4e1b8f73e..c0bc46de61 100644\n--- b/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\n+++ a/src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml\n@@ -57,13 +57,10 @@\n       <texPath>Things/Plant/RM_FE_Quickgrass</texPath>\n       <graphicClass>Graphic_Random</graphicClass>\n     </graphicData>\n-    <!-- hideAtSnowOrSandDepth stated, never left at vanilla's 99999 default (ThingDef.cs:195): ash is stored as sand depth\n-         (PyrelandsAshSand.cs), and at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and\n-         stopped grazing it (Plant.cs:193 IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash,\n-         so it stays drawn and grazeable at every ash and snow depth. It must be STATED: MovingDunes, composed into the same\n-         package, sets every plant still at 99999 to its plantHideDepth 0.55 at startup (MovingDunesMod.ApplyHideDepths), and\n-         live the grass then vanished under 0.75 ash (in-game visit 1, 2026-11-29; selftest_pyrelands_grass_hide_depth.py). -->\n-    <hideAtSnowOrSandDepth>9999</hideAtSnowOrSandDepth>\n+    <!-- No hideAtSnowOrSandDepth (vanilla default 99999, ThingDef.cs:195): ash is stored as sand depth (PyrelandsAshSand.cs), and\n+         at 0.5 vanilla stopped drawing the grass under deep ash (SectionLayer_Things.cs:66) and stopped grazing it (Plant.cs:193\n+         IngestibleNow). Bar grass_still_seen_under_ash: standing grass is drawn under the ash, so it stays drawn and grazeable\n+         at every ash and snow depth. -->\n     <ingestible />\n     <plant>\n       <!-- The taproot is the fertility story: it grows on dry deep ash\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml",
+   "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml"
+  ],
+  "patch_sha": "d9ce9351184b5b47",
+  "rc": 1,
+  "test_blob": "450dbb02b54a1c3d7b054be69ebd1136fd0a1149"
+ },
+ "T_PREINIT_ENDJOB_OFFLINE": {
+  "at": "2026-11-29T20:39:19Z",
+  "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
+  "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
+  "last": "selftest_pyrelands_preinit_endjob: 61 file(s), FAIL",
+  "patch": "diff --git b/src/RimMandrake/Pyrelands/Source/JobDriver_RUT_FireHawkCarryEmber.cs a/src/RimMandrake/Pyrelands/Source/JobDriver_RUT_FireHawkCarryEmber.cs\nindex b9900da77d..2dd0c0084f 100644\n--- b/src/RimMandrake/Pyrelands/Source/JobDriver_RUT_FireHawkCarryEmber.cs\n+++ a/src/RimMandrake/Pyrelands/Source/JobDriver_RUT_FireHawkCarryEmber.cs\n@@ -76,20 +76,13 @@ namespace RimMandrake.Pyrelands\n \n             // No fire left at the source, no ember: the spread-only law expressed as a fail condition rather than a decision.\n             Toil takeEmber = Toils_General.Wait(PyrelandsTuning.FireHawkTakeEmberTicks, SourceCellInd);\n-            // The check ends the job from the toil's initAction, never a pre-init action: vanilla's TryActuallyStartNextToil\n-            // reads CurToil after the pre-init actions with no `ended` check, so a job ended there logged \"tried to get\n-            // CurToil with curToilIndex=1 but only has 0 toils\" each time a hawk reached a burnt-out source (in-game visit 1,\n-            // 2026-11-29: jawa/job_trace; selftest_pyrelands_preinit_endjob.py). After the initAction vanilla checks `ended`.\n-            System.Action waitInit = takeEmber.initAction;\n-            takeEmber.initAction = delegate\n+            takeEmber.AddPreInitAction(delegate\n             {\n                 if (!FireStillBurns(job.GetTarget(SourceCellInd).Cell, pawn.Map))\n                 {\n                     EndJobWith(JobCondition.Incompletable);\n-                    return;\n                 }\n-                waitInit?.Invoke();\n-            };\n+            });\n             takeEmber.tickAction = delegate\n             {\n                 if (pawn.IsHashIntervalTick(15))\n",
+  "patch_files": [
+   "src/RimMandrake/Pyrelands/Source/JobDriver_RUT_FireHawkCarryEmber.cs"
+  ],
+  "patch_sha": "e868d1d56aa9b093",
+  "rc": 1,
+  "test_blob": "c42de89c7d72ef7e68d403f4a08783b11a923da6"
+ },
  "T_ROOF_WITHER_OFFLINE": {
   "at": "2026-11-27T09:15:13Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_roof_wither.py",
@@ -197,7 +224,7 @@
   "test_blob": "2aad6b837255b13fe90032b613d291f4ee3efaeb"
  },
  "T_SITE": {
-  "at": "2026-11-29T15:25:08Z",
+  "at": "2026-11-29T20:39:29Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
@@ -223,7 +250,7 @@
   "test_blob": "e270479f835d3060b681dddbb64fca2b49c22e82"
  },
  "T_VENOM_STAGING": {
-  "at": "2026-11-29T15:25:21Z",
+  "at": "2026-11-29T20:39:39Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_venom_staging.py",
   "last": "selftest_pyrelands_venom_staging: 3 of 53 checks failed",

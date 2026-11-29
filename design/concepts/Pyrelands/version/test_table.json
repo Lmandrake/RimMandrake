@@ -2194,6 +2194,35 @@
     ],
     "by": "testq_blocks.py"
    }
+  },
+  "T_GRASS_HIDE_DEPTH_OFFLINE": {
+   "id": "T_GRASS_HIDE_DEPTH_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
+   "observes": "each Pyrelands grass (ember grass, quickgrass) states a hideAtSnowOrSandDepth of at least 1, so MovingDunes' startup pass (composed into the same package; every plant left at vanilla's 99999 gets its plantHideDepth 0.55) cannot hide it under deep ash; the rule's own cases (stated, unstated with and without MovingDunes) read as the pass does",
+   "reads": [
+    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/EmberGrass.xml",
+    "src/RimMandrake/Pyrelands/Defs/ThingDefs_Plants/Quickgrass.xml",
+    "src/RimMandrake/MovingDunes/Defs/DuneMaterialDefs/Materials.xml",
+    "src/RimMandrake/Biomes.compose.json"
+   ],
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py",
+   "item": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE",
+   "added_by": "in-game visit 1, 2026-11-29: a behaviour no check saw (live, grass under 0.75 ash was not drawn: the hide depth MovingDunes stamped)"
+  },
+  "T_PREINIT_ENDJOB_OFFLINE": {
+   "id": "T_PREINIT_ENDJOB_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
+   "observes": "no Pyrelands job driver ends its job (EndJobWith, EndCurrentJob, ReadyForNextToil) from a toil's pre-init action, where vanilla's TryActuallyStartNextToil then reads the cleared toils and logs 'tried to get CurToil with curToilIndex=N but only has 0 toils'; the rule's own cases",
+   "reads": [
+    "src/RimMandrake/Pyrelands/Source/"
+   ],
+   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py",
+   "item": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE",
+   "added_by": "in-game visit 1, 2026-11-29: jawa/job_trace caught the fire-hawk carry driver ending its job from a pre-init action (an error line in long play)"
   }
  },
  "bars": [
@@ -2822,13 +2851,16 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_firehawk"
+    "sc_firehawk",
+    "T_PREINIT_ENDJOB_OFFLINE"
    ],
    "supports": [
     "T_FUZZ"
    ],
    "held": [],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_PREINIT_ENDJOB_OFFLINE"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
@@ -3289,7 +3321,8 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_grass_seen_under_ash"
+    "sc_grass_seen_under_ash",
+    "T_GRASS_HIDE_DEPTH_OFFLINE"
    ],
    "supports": [
     "sc_three_skies"
@@ -3297,7 +3330,9 @@
    "held": [
     "OWNER.jsonl#OWNER:1795725941299168938"
    ],
-   "offline_decides": [],
+   "offline_decides": [
+    "T_GRASS_HIDE_DEPTH_OFFLINE"
+   ],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
