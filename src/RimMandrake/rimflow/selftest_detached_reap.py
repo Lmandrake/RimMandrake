@@ -292,16 +292,19 @@ def t_a_run_whose_finish_never_ran_is_swept():
     which launches its own runs and has no dispatch deploy, runs the clock too."""
     now = time.time()
     made = {}
-    for key, age in (("dead", 7200), ("young", 600), ("live", 7200), ("blind", 7200), ("unfinishable", 7200)):
+    for key, age in (("dead", 7200), ("young", 600), ("live", 7200), ("blind", 7200), ("unfinishable", 7200),
+                     ("silent", 7200), ("remote", 7200)):
         N[0] += 1
         item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
         clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
         os.makedirs(clone)
         unit = DH.unit_name("BENCH", item, now - age)
-        DH.write_record({"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone,
-                         "model": "opus", "at": now - age, "state": os.environ["RM_DISPATCHER_STATE"],
-                         "status": "running", "out": os.path.join(TMP, unit + ".out.json"),
-                         "err": os.path.join(TMP, unit + ".err")})
+        rec = {"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone,
+               "model": "opus", "at": now - age, "state": os.environ["RM_DISPATCHER_STATE"],
+               "status": "running", "out": os.path.join(TMP, unit + ".out.json"), "err": os.path.join(TMP, unit + ".err")}
+        if key == "remote":     # a run on another host (run_host.py): this machine's systemd never judges its unit
+            rec["host"] = "SteveDesktop"
+        DH.write_record(rec)
         made[key] = (unit, clone)
     state_of = {made["live"][0]: "active", made["blind"][0]: None}
 
@@ -317,6 +320,8 @@ def t_a_run_whose_finish_never_ran_is_swept():
         finished.append(unit)
         if unit == made["unfinishable"][0]:
             return 1, "finish exit 1: it broke"
+        if unit == made["silent"][0]:     # exits 0 but records nothing: the record, not the exit code, decides
+            return 0, "finish exit 0"
         rec = DH.read_record(unit)
         rec.update(status="finished", ended=now, result="killed: its unit died with no result JSON")
         DH.write_record(rec)
@@ -326,14 +331,18 @@ def t_a_run_whose_finish_never_ran_is_swept():
     check("a-run-whose-finish-never-ran-is-swept: return --all finishes the dead run, then gives its clone back",
           u in finished and not os.path.exists(c) and (DH.read_record(u) or {}).get("returned")
           and (DH.read_record(u) or {}).get("status") == "finished", text)
-    left = [k for k in ("young", "live", "blind") if not os.path.isdir(made[k][1]) or made[k][0] in finished]
-    check("a-run-whose-finish-never-ran-is-swept: a young, a live and an unreadable unit are neither finished nor returned",
-          not left, "%s | %s" % (left, text))
+    left = [k for k in ("young", "live", "blind", "remote") if not os.path.isdir(made[k][1]) or made[k][0] in finished]
+    check("a-run-whose-finish-never-ran-is-swept: a young, a live, an unreadable unit and a run on another host are "
+          "neither finished nor returned", not left, "%s | %s" % (left, text))
     check("a-run-whose-finish-never-ran-is-swept: an unreadable unit is said as could not look",
           "could not look" in text and made["blind"][0] in text, text)
     u, c = made["unfinishable"]
     check("a-run-whose-finish-never-ran-is-swept: a finish that fails keeps the clone, is said, and the sweep exits 1",
           os.path.isdir(c) and rc == 1 and u in text and "it broke" in text, "rc=%s %s" % (rc, text))
+    u, c = made["silent"]
+    check("a-run-whose-finish-never-ran-is-swept: a finish that exits 0 but does not record the run finished keeps the "
+          "clone, is said, and the sweep exits 1", os.path.isdir(c) and rc == 1 and ("KEPT " + u) in text,
+          "rc=%s %s" % (rc, text))
     argv = DH.finish_argv("rm-detached-x")
     check("a-run-whose-finish-never-ran-is-swept: the sweep's own finish is detached_helper.py finish --unit",
           argv[1:] == [os.path.join(HERE, "detached_helper.py"), "finish", "--unit", "rm-detached-x"], argv)
