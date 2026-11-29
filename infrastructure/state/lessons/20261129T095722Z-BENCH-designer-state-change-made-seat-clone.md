@@ -1,0 +1,3 @@
+A Designer state change made in a seat clone (coverage_judge.py release, designer_stage.py unblock) reaches the Designer role clone (~/rm/roles/Designer on Archmagi) only when that clone syncs. Before 701891e52c the clone synced only when one of its own units started, and the orphan sweep read the stale copy, so DirectSun read blocked for 14 h after its release. To see what the sweep sees, read stage.json in the role clone, not in your own clone. The decide tick now levels an idle role clone (level_idle_clone).
+item: RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE
+home: skills/using-rimflow
