@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""selftest_repairs_told.py: the promises of repairs_told.py, on fixtures (no ledger, no log, no network).
+
+    python3 design/specs/2026-11-28-pipeline-repairs-told/selftest_repairs_told.py        exit 0 all pass, 1 a failure
+"""
+import datetime as dt
+import os
+import sys
+import types
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repairs_told as R  # noqa: E402
+
+NOW = dt.datetime(2026, 11, 30, 12, 0, tzinfo=dt.timezone.utc).timestamp()
+FAILS = []
+
+
+def it(state="done", kind="task", home=None):
+    return types.SimpleNamespace(state=state, kind=kind, home={"home": home} if home else None, title="t")
+
+
+def world(**over):
+    items = {t: it() for t in R.REPAIR_TICKETS}
+    items.update(over)
+    return items
+
+
+def reading(rows, age_min=5):
+    return {"apply": True, "at": NOW - age_min * 60, "at_pac": "x", "items": rows}
+
+
+def note(part, ts):
+    return {"verb": "note", "id": R.ITEM, "text": R.TOLD[part] + ": x", "ts": ts}
+
+
+def check(name, cond):
+    if not cond:
+        FAILS.append(name)
+    print("%s %s" % ("PASS" if cond else "FAIL", name))
+
+
+def t_a_live_machine_ticket_fails_the_first_part():
+    items = world(STEVE_X=it("doing"))
+    ok, line = R.repairs(items, reading({"STEVE_X": {"decision": "live"}}), NOW)
+    check("a_live_machine_ticket_fails_the_first_part", ok is False and "STEVE_X live" in line)
+
+
+def t_settled_mod_owed_and_closed_rows_do_not_count():
+    items = world(A=it("doing", home="mod:Pyrelands"), B=it("doing", kind="owed"), C=it("done"),
+                  D=it("proposed"), E=it("doing", home="game:direct-sun"))
+    rows = {"A": {"decision": "launch"}, "B": {"decision": "launched"}, "C": {"decision": "live"},
+            "D": {"decision": "waiting"}, "E": {"decision": "stopped"}, "-onboard": {"decision": "onboard"}}
+    ok, _ = R.repairs(items, reading(rows), NOW)
+    check("settled_mod_owed_and_closed_rows_do_not_count", ok is True)
+
+
+def t_an_unknown_decision_counts():
+    items = world(P=it("doing", home="pipeline:lane"))
+    ok, _ = R.repairs(items, reading({"P": {"decision": "something_new"}}), NOW)
+    check("an_unknown_decision_counts", ok is False)
+
+
+def t_an_open_repair_ticket_fails():
+    items = world()
+    items[R.REPAIR_TICKETS[0]] = it("doing")
+    ok, _ = R.repairs(items, reading({}), NOW)
+    check("an_open_repair_ticket_fails", ok is False)
+
+
+def t_a_stale_or_missing_reading_could_not_look():
+    a, _ = R.repairs(world(), reading({}, age_min=R.MAX_AGE_MIN + 1), NOW)
+    b, _ = R.repairs(world(), None, NOW)
+    items = world()
+    del items[R.REPAIR_TICKETS[2]]
+    c, _ = R.repairs(items, reading({}), NOW)
+    check("a_stale_or_missing_reading_could_not_look", a is None and b is None and c is None)
+
+
+def t_complete_raises_once_then_holds_on_the_told_note():
+    lines, st = [], {}
+    rc1, _ = R.decide("first", world(), [], reading({}), None, NOW, st, lines.append)
+    rc2, _ = R.decide("first", world(), [], reading({}), None, NOW + 60, st, lines.append)
+    rc3, _ = R.decide("first", world(), [note("first", NOW + 120)], reading({}), None, NOW + 180, st, lines.append)
+    check("complete_raises_once_then_holds_on_the_told_note",
+          (rc1, rc2, rc3) == (1, 1, 0) and len(lines) == 1 and R.ITEM in lines[0] and R.TOLD["first"] in lines[0])
+
+
+def t_an_unanswered_line_is_raised_again():
+    st2, l2 = {}, []
+    R.decide("first", world(), [], reading({}), None, NOW, st2, l2.append)
+    r2 = {"apply": True, "at": NOW + R.RERAISE_H * 3600, "at_pac": "x", "items": {}}
+    R.decide("first", world(), [], r2, None, NOW + R.RERAISE_H * 3600, st2, l2.append)
+    check("an_unanswered_line_is_raised_again", len(l2) == 2)
+
+
+def t_a_note_older_than_the_reading_does_not_hold():
+    st, lines = {}, []
+    rc, _ = R.decide("first", world(), [note("first", NOW - 3600)], reading({}), None, NOW, st, lines.append)
+    check("a_note_older_than_the_reading_does_not_hold", rc == 1 and len(lines) == 1)
+
+
+def t_not_complete_raises_nothing():
+    lines = []
+    rc, _ = R.decide("first", world(X=it("doing")), [], reading({"X": {"decision": "launch"}}), None, NOW, {},
+                     lines.append)
+    rc2, _ = R.decide("first", world(), [], None, None, NOW, {}, lines.append)
+    check("not_complete_raises_nothing", rc == 1 and rc2 == 2 and not lines)
+
+
+def _size(b, now):
+    sizes = [len(r["members"]) for r in b.values()]
+    if not sizes:
+        return {"ended": 0}
+    sizes.sort()
+    return {"ended": len(sizes), "median": sizes[len(sizes) // 2], "singles": sizes.count(1)}
+
+
+def t_second_waits_for_the_first_and_a_day_with_a_bundle():
+    a28, b28 = R.day_bounds(dt.date(2026, 11, 28))
+    a29, b29 = R.day_bounds(dt.date(2026, 11, 29))
+    bundles = {"W1": {"end": a29 + 100, "members": [1, 2, 3, 4, 5]}, "W2": {"end": a29 + 200, "members": [1]},
+               "W3": {"end": a29 + 300, "members": [1, 2, 3, 4, 5, 6]}}
+    end = lambda r: r["end"]  # noqa: E731
+    lines = []
+    rc0, _ = R.decide("second", world(), [], None, bundles, b29 + 60, {}, lines.append, _size, end)
+    st = {}
+    rc1, _ = R.decide("second", world(), [note("first", a28)], None, bundles, b29 - 60, st, lines.append, _size, end)
+    rc2, _ = R.decide("second", world(), [note("first", a28)], None, bundles, b29 + 60, st, lines.append, _size, end)
+    rc3, _ = R.decide("second", world(), [note("first", a28), note("second", b29 + 120)], None, bundles, b29 + 180,
+                      st, lines.append, _size, end)
+    check("second_waits_for_the_first_and_a_day_with_a_bundle",
+          (rc0, rc1, rc2, rc3) == (1, 1, 1, 0) and len(lines) == 1 and "2026-11-29" in lines[0]
+          and "median 5" in lines[0])
+
+
+def main():
+    for n, f in sorted(globals().items()):
+        if n.startswith("t_") and callable(f):
+            f()
+    print("%d failure(s)" % len(FAILS))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
