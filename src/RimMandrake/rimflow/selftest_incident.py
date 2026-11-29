@@ -1582,7 +1582,11 @@ ROLE_INCIDENT_SUFFIXES = {"supervise", "unit", "overtime", "stop_failed", "stage
                           "judge_look", "stage_judge_look",
                           # an idle role clone that ./sync could not level, or a comparison that could not read its
                           # files (level_idle_clone): once per distinct difference or outage, a machinery fault
-                          "clone_level"}
+                          "clone_level",
+                          # a role run that ended at its clone's ./sync refusal, told by name (e3d695070d): a machinery
+                          # fault; for Operations itself the incident climbs past its dead reader at its ack time
+                          # (an-unread-quiet-event-incident-still-climbs)
+                          "not_running"}
 
 
 def test_role_relapse_kinds_do_not_reopen():

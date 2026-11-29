@@ -673,6 +673,7 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None):
                 f["items"] = sorted(set(inc["items"]) | set(g["items"]))
             if inc.get("sane_since"):
                 f["sane_since"] = None
+                f["sane_quiet"] = None
             if f:
                 emit("joined", inc, **f)
             continue
@@ -741,13 +742,13 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None):
                 states.append(seen.get(m, retired_sane(status, m)) if fresh else None)
         if all(s is True for s in states):
             if not inc.get("sane_since"):
-                emit("sane", inc, sane_since=now)
+                emit("sane", inc, sane_since=now, sane_quiet=quiet)
             need = pol["event_quiet_min"] if quiet else pol["sustain_min"]
             if now - inc["sane_since"] >= need * 60:
                 emit("closed", inc, state="closed", closed_t=now)
                 continue
         elif False in states and inc.get("sane_since"):
-            emit("relapsing", inc, sane_since=None)
+            emit("relapsing", inc, sane_since=None, sane_quiet=None)
         due = next_due(table, inc)
         at_his = inc["rung"] >= OWNER_RUNG and not inc.get("sane_since") and inc["id"] not in looked
         tstate = clerk_trigger(inc, status, now, fresh) if at_his else None     # the incident clerk: its plan's line
@@ -774,7 +775,11 @@ def step(table, rows, status, now, cursor=0, events=None, standing=None):
                      quiet_revisits=inc.get("quiet_revisits", 0) + 1, news=None, clerk=False, still=None, trigger_owed=True,
                      why="readings and plan unchanged since %s: re-armed, no run; no trigger line, so its revisits stay "
                          "model reads until a run acks with --trigger" % iso(inc["revisit_t"]))
-        elif due is not None and now >= due and not inc.get("sane_since"):
+        elif due is not None and now >= due and (not inc.get("sane_since")
+                                                 or (inc.get("sane_quiet") and not inc.get("acked_t")
+                                                     and inc["rung"] < OWNER_RUNG)):
+            # quiet between two events proves nothing: an unacked event incident climbs at its own minute
+            # (an-unread-quiet-event-incident-still-climbs; roles-20261123190118 sat 6.6 h at its dead reader)
             r = next_rung(table, inc)
             f = dict(rung=r, rung_t=now, acked_t=None, ack_by=None, plan=None, recover_by=None, recover_by_t=None)
             was = bool(inc.get("acked_t"))

@@ -61,3 +61,15 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_inciden
   marked seen.
 - **leaving-the-band-gets-its-run.** The same alarm, its reading out of band on a later tick, launches the alarm run
   at once.
+
+## Escalation of a quiet event incident (`step`, the escalation branch)
+
+- **an-unread-quiet-event-incident-still-climbs.** An incident whose metrics are all events (a role launch that
+  failed, a Dispatcher alarm) reads `sane` by quiet between two events, because an event has no reading that can prove
+  it sane. While nobody has acked it, that quiet does not stop it from climbing its ladder at its own minute. An acked
+  incident that stays quiet still waits for `event_quiet_min` to close, as before, and a sane reading (not quiet) still
+  holds it. Why: from 11:01 AM PST 2026-11-23 to 10:24 AM PST 2026-11-24, 26 Operations launches died at the clone
+  sync (`D:\ClaudeWork\rimmandrake\dispatcher\roles\rm-role-operations-*.err`: "REFUSED: 1 untracked file(s) sit
+  where upstream adds a DIFFERENT file"). `roles-20261123190118` opened in 4 min with Operations as its reader, read
+  sane 2 min after each failure, and climbed only when a new failure fell on a due tick: the Conductor's rung after
+  6.6 h, his rung after 13 h (`told.jsonl`; RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS).

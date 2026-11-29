@@ -234,6 +234,39 @@ def t_leaving_the_band_gets_its_run():
           [(a.get("do"), a.get("why")) for a in acts])
 
 
+def run_steps(times, ack_at=None):
+    """A role:Operations:failed event at T0 (its launch died), then quiet ticks at `times`; -> every row emitted."""
+    rows = [{"metric": "role:Operations:failed", "class": "distressed"}]
+    cursor, out = 0, []
+    for now in [T0] + list(times):
+        if ack_at is not None and now >= ack_at and not any(r.get("ev") == "acked" for r in rows):
+            inc = next(r["id"] for r in rows if r.get("ev") == "opened")
+            ack = {"ev": "acked", "id": inc, "at": "x", "t": now, "acked_t": now, "ack_by": "BENCH", "plan": "p",
+                   "recover_by_t": now + 600, "recover_by": "x"}
+            rows.append(ack)
+        res = IN.step(SHIPPED, rows, {"t": now, "points": {}}, now, cursor=cursor)
+        cursor = len(rows)
+        rows.extend(res["rows"])
+        cursor = max(cursor, len(rows) - len(res["rows"]))
+        out.extend(res["rows"])
+    return out
+
+
+def t_an_unread_quiet_event_incident_still_climbs():
+    """2026-11-23 11:01 AM to 2026-11-24 10:24 AM PST: 26 Operations launches died at the clone sync. roles-20261123190118
+    opened in 4 min with Operations as its reader, read 'sane' 2 min after each failure (an event has no reading), and
+    climbed only when a new failure fell on a due tick: the Conductor's rung after 6.6 h, his after 13 h."""
+    ack = SHIPPED["policy"]["ack_within_min"] * 60
+    out = run_steps([T0 + 120, T0 + ack + 60, T0 + ack + 120])
+    evs = [r["ev"] for r in out]
+    check("opened" in evs and "sane" in evs and "escalated" in evs,
+          "an-unread-quiet-event-incident-still-climbs: unacked, quiet between failures, it climbs at its ack time", evs)
+    out = run_steps([T0 + 120, T0 + 180, T0 + ack + 60, T0 + ack + 700], ack_at=T0 + 180)
+    evs = [r["ev"] for r in out]
+    check("escalated" not in evs and "sane" in evs,
+          "an-unread-quiet-event-incident-still-climbs: an acked one that stays quiet waits to close (must stay green)", evs)
+
+
 def main():
     t_a_clock_that_only_aged_is_not_news()
     t_a_clock_reset_is_news()
@@ -245,6 +278,7 @@ def main():
     t_an_unmeasured_reading_calls_the_agent()
     t_a_program_answered_alarm_buys_no_alarm_run_and_is_noted_once()
     t_leaving_the_band_gets_its_run()
+    t_an_unread_quiet_event_incident_still_climbs()
     print("selftest_incident_news: %s (%d fails)" % ("OK" if not FAILS else "FAIL", len(FAILS)))
     return 1 if FAILS else 0
 
