@@ -19,9 +19,13 @@ Names (each check prints the plant it staged in its row detail):
                         slime_holds_the_crossing's red: "a pawn walks straight through the slime canal at water speed")
     dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut
                         (bar inv_quarry's red: "digging uncovers nothing": the cut lands, no find)
+    one_network_hose_laid
+                        concept_scenes.py scene_one_network ONE_dropped_hose_moves_nothing: the hose stays laid where the
+                        scene drops it (bar no_impossible_plumbing's red: liquid still moves through a hose that is not
+                        connected)
 """
 PLANTS = frozenset()
-KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing")
+KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing", "one_network_hose_laid")
 
 
 def on(name):

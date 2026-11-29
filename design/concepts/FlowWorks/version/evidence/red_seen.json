@@ -532,6 +532,19 @@
   "rc": 1,
   "test_blob": "191544795a2e2603e0d17b21cd5465d0188b9fcd"
  },
+ "sc_one_network": {
+  "at": "2026-11-29T10:04:04Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_network --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+  "last": "FAIL D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_20261129T020224.json AssertionError(\"rows not all PASS: [('ONE_pipe_pump_moved_equals_tank_gain', 'PASS'), ('ONE_hose_tank_loss_equals_gain_plus_held', 'PASS'), ('ONE_dropped_hose_moves_nothing', 'FAIL')]\")",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -24,7 +24,7 @@\n                         scene drops it (bar no_impossible_plumbing's red: liquid still moves through a hose that is not\n                         connected)\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"one_network_hose_laid\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\", \"one_network_hose_laid\")\n \n \n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
+  ],
+  "patch_sha": "70a8c361afb6ce7e",
+  "rc": 1,
+  "test_blob": "27eafb0ed47daff46fc453ff54590494e2c2a82c"
+ },
  "sc_slime": {
   "at": "2026-11-29T07:44:36Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains slime_slip --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_$(date +%Y%m%dT%H%M%S).json",

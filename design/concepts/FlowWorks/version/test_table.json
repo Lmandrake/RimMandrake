@@ -3644,25 +3644,27 @@
    "id": "sc_one_network",
    "kind": "live_minimal",
    "stage": "6",
-   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
-   "entry": "machinery_pipes",
-   "observes": "only that a powered pump on a 3-square water channel changes the far tank's inspect text to name water through 5 pipe squares within 800 ticks, and that with universalPipesEnabled off the text stays the same for 600 ticks. It reads no litres: the litre ledger (source loss equals tank gain), the hose leg and the dropped hose are NOT measured by this row. UNMEASURED for the litres (2026-11-28, WB-pipeline-read-other-20261128-214105 stopped at its turn limit before writing it): settled by a scene that reads HoseProbe tank:/pump: units (dL) at each step -- pump lastMovedUnits summed per cycle against the pipe-fed tank's gain, that tank (Job Empty, pump flicked off) against the hose-fed tank's gain plus heldUnits, then settrail dropped and both tanks unchanged for 520 ticks -- with a scene_plants plant that leaves the hose laid, PASS on the build and FAIL on the plant (proof_hose.py _rf_scene0, _rf_scene1 and _rf_scene6 hold each read)",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_one_network",
+   "observes": "the litre ledger of one network, in dL (HoseProbe tank:/pump: units, CompHoseReel.heldUnits): a powered pump on a 3-square water channel feeds tank A through 5 universal-pipe squares, and the sum of the pump's per-cycle moved units equals tank A's gain; with the pump flicked off and tank A on Job Empty, a hose laid from a reel on tank A to tank B, tank A's loss equals tank B's gain plus what the hose took to fill; the hose staged dropped, both tanks stay unchanged for 520 ticks. Red: scene_plants one_network_hose_laid leaves the hose laid, and ONE_dropped_hose_moves_nothing reads FAIL. Offline half: selftest_one_network_scene.py (a fake game; PIPE_LEAK, HOSE_LEAK and the plant each FAIL their row)",
    "reads": [
-    "src/RimMandrake/FlowWorks/northstar/extensions.py",
+    "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains machinery_pipes --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_$(date +%Y%m%dT%H%M%S).json",
-   "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_network --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_$(date +%Y%m%dT%H%M%S).json",
+   "why_game": "the litres that a live pump, tank job and hose move: needs a running map (the calm site save)",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
-    "ran": false,
+    "ran": true,
     "entry_exists": true,
-    "why": "offline only: never the game in this run"
+    "why": "ArchSmall 2026-11-29 01:50 PST PASS (sc_one_network_20261129T015052.json): pump 30000 dL = tank A gain 30000; tank A loss 40000 = tank B gain 39519 + hose 481; dropped hose: both tanks unchanged for 520 ticks"
    },
    "testq": {
-    "chains": [
-     "machinery_pipes"
-    ],
+    "check": {
+     "tier": "flowworks",
+     "build": "release"
+    },
     "by": "testq_blocks.py"
    }
   },
@@ -6821,7 +6823,6 @@
   }
  ],
  "unlisted_suites": {
-  "selftest_hose_explore.py": "review tooling: asserts the offline hose explorer's 'no fit' verdict, a design tool, not the mod (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_b1_pristine_map.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (LIVE_SESSION_FIX_B1_NEEDS_PRISTINE_MAP:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_batch_reads.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest for BATCHREADS_BUILD_ROUND_TRIP_CUT (tickburst_2026-11-06/final.md L-d).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_big_pit_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline test of big_pit_scene.py's pure half:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6843,6 +6844,10 @@
   "selftest_fill_scenes_dig_first.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (RIMMANDRAKE_PIN_FLOWWORKS_FILL_SCENE_FIXES_RED_BEFORE_GREEN:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_fixture_pit_prison_cleanup.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_fixture_pit_prison_cleanup.py -- offline:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_fixture_proofreach_walker.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest for fixture_proofreach_walker.py (PROOFREACH_FIX_PAWNLESS_READ_HAS_NO_WALKER).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_flowworks_driver_rows.py": "proof-harness: asserts validation.py's THIRST_LIVE / SPRINKLER_LIVE rows read the walk drivers' results (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_flowworks_proof_readers.py": "proof-harness: asserts two bridge-callable proof state readers, not the mod's behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_flowworks_readout_proof_parity.py": "proof-harness: asserts the proof readout reads what the player's readout shows, a test of the proof reader (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_flowworks_selftest_requests.py": "proof-harness: asserts every C# SelfTest case a validation.py chain reads is one it asked for (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_fw_walks.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of objects_sheet.py and river_scenes_walk.py (both authored offline, never yet run live) and their shared fw_walk_common.py.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_garden_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_garden (RIMMANDRAKE_REBUILD_FLOWWORKS_GARDEN_SCENE_MACHINES_NEVER_PIPED):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_geyser_pit_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline test of geyser_pit_scene.py's pure half (RIMMANDRAKE_FIX_GEYSER_PIT_G2_SCENE_NEEDS_A_LADDER):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6851,6 +6856,8 @@
   "selftest_gravel_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for gravel_live.py (DIG_SPOIL_BUILD_GRAVEL_PAYS_ITS_WAY + PIT_DIG_FIX_SAND_SLIDES_BACK_IN):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_gravel_stage.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_hole_prison_driver.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Fast acceptance-driver fault controls; combined selftest_hole_prison also runs production C# cases.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_hose_cr2_detail.py": "proof-harness: asserts validation_hose's CR2 row reads its detail right (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_hose_explore.py": "review tooling: asserts the offline hose explorer's 'no fit' verdict, a design tool, not the mod (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_hose_look_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_hose_look (RIMMANDRAKE_REBUILD_FLOWWORKS_HOSE_SCENE_PUMP_HAD_NO_SOURCE):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_human_review.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_human_review.py -- FlowWorks/human_review.py (the capability review sheet) does what it says.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_ice_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_ice (RIMMANDRAKE_REBUILD_FLOWWORKS_ICE_SCENE_BASIN_NEVER_FROZE):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6863,8 +6870,10 @@
   "selftest_moat_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_moat_raid (RIMMANDRAKE_REBUILD_FLOWWORKS_MOAT_SCENE_PASSED_ON_REFUSED):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_mock_dll_identity.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_mock_dll_identity.py -- a clean --mock run never reads its own DLL as stale.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_modern_fittings_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for modern_fittings_live.py (MODERN_FITTINGS_PROBE_FAUCET_NEVER_SEEN).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_one_network_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_one_network (RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE): PIPE_LEAK, HOSE_LEAK and the plant one_network_hose_laid each FAIL their row)",
   "selftest_owner_look_regressions.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline test of owner_look_regressions.py's judges:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_owner_review_stage.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of owner_review_stage.py:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_pause_arg.py": "proof-harness: asserts every bridge call to rimworld/pause_game names its argument correctly (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_pawn_height_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_pawn_height (RIMMANDRAKE_REBUILD_FLOWWORKS_PAWN_HEIGHT_SCENE_ZEROS_PASSED):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_pipe_levelling_perf_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest for pipe_levelling_perf_proof.py:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_pit_escape_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the pit ESCAPE row (pit_rescue_live.py --scene escape; PIT_ESCAPE_PROVE_LADDER_LEFT_DOWN, the live row for LADDER_PARITY_BUILD_NO_KEYS_REQUIRED A6:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6879,12 +6888,14 @@
   "selftest_pond_pump.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of pond_pump.py's verdicts (WSL python3; no bridge).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_preflight_calm.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Every FlowWorks northstar proof that starts a fresh quicktest map must calm the site in its preflight (validation_core .site_calm, or .clear_threat_structures / jawa/quiet_site for the proofs that own their storyteller h) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_proof_hose.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the hose live driver (proof_hose.py) and the FlowWorks manifest contract (hose port step 8, design FINAL \u00a73.10 G5.5).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_proof_read_gaps.py": "proof-harness: asserts the proof readers' fixes for GPT validation-suite findings (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_proof_tar_fire_gate.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline check of proof_tar_fire_gate.py's pure verdicts (SUMP_TAR_FIRE_NETWORK_1):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_propane_pour_sink.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (PROPANE_POUR_DIAGNOSE_DRAINS_TO_NOWHERE:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_pump_return_readback.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Execute the production pour row with real modcheck verdicts; inject only transport/volume readings.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_raid_trench.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of raid_trench_proof.py's storyteller restore (WSL python3; no bridge).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_rail_walk_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline test of rail_walk_live.py's judges (RAIL_WALK_PROVE_NOBODY_WALKS_OFF_ANYWAY):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_reach_map_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for reach_map_proof.py (REACH_MAP_BUILD_WALLS_AND_DEPTH_AGREE):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_review_map.py": "review tooling: asserts review_map.py lays out the owner's review sheet, not the mod (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_river_site.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of river_site:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_s5_third_draft.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_s5_third_draft.py -- scene S5's third draft in the sealed scenes file states the exactly-level numbers.) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_scenarios_map.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_scenarios_map.py -- offline proof that the thirteen composite scenarios are fit to build (no game).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6894,8 +6905,10 @@
   "selftest_sluice_live_binding.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (SLUICE_BOX_PROVE_THE_DAILY_WASH:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_source_pays_scene.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline half of sc_source_pays (RIMMANDRAKE_REBUILD_FLOWWORKS_SOURCE_PAYS_SCENE_POND_NEVER_THERE):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_sprinkler_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the sprinkler live driver (sprinkler_live.py):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_stage_proof_site.py": "proof-harness: asserts stage_proof_site.py against a fake bridge (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_static_call_empty_arg.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_station_port_live_connects.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (selftest_station_port_live_connects -- GAMEENV_FIX_PROOFSITE_6C84B4B3_ITEMS_WAIT:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
+  "selftest_style_readback.py": "proof-harness: asserts the any-building style reader the proofs call, not the mod's behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_suspension_bridge_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (The suspension bridge functional script runs every path offline (suspension_bridge_proof.py --mock, FakeBridge):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_suspension_bridge_reach.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (MIDCHANNEL_ISLAND_FILL_REACH_UNMEASURED:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_thirst_live.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the thirst live driver (thirst_live.py):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
@@ -6910,16 +6923,6 @@
   "selftest_wall_faces_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for wall_faces_proof.py (WATER_DEPTH_RESKIN_HE_LOOKS_FIRST L3):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_water_looks_proof.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for water_looks_proof.py:) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
   "selftest_water_walks.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline selftest of the decilitre / level-water reads of water_scenes_walk.py, its mock, annotate_water_scenes.py and the ACCUMULATING index.html of river_scenes_walk.py / objects_sheet.py (WALKS_FIX, 2026-10-17).) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_work_bar.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for work_bar.py (WORK_PRIORITY_FIX_ZERO_IGNORED_UNMANUAL):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_flowworks_driver_rows.py": "proof-harness: asserts validation.py's THIRST_LIVE / SPRINKLER_LIVE rows read the walk drivers' results (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_flowworks_proof_readers.py": "proof-harness: asserts two bridge-callable proof state readers, not the mod's behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_flowworks_readout_proof_parity.py": "proof-harness: asserts the proof readout reads what the player's readout shows, a test of the proof reader (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_flowworks_selftest_requests.py": "proof-harness: asserts every C# SelfTest case a validation.py chain reads is one it asked for (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_hose_cr2_detail.py": "proof-harness: asserts validation_hose's CR2 row reads its detail right (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_pause_arg.py": "proof-harness: asserts every bridge call to rimworld/pause_game names its argument correctly (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_proof_read_gaps.py": "proof-harness: asserts the proof readers' fixes for GPT validation-suite findings (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_review_map.py": "review tooling: asserts review_map.py lays out the owner's review sheet, not the mod (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_stage_proof_site.py": "proof-harness: asserts stage_proof_site.py against a fake bridge (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
-  "selftest_style_readback.py": "proof-harness: asserts the any-building style reader the proofs call, not the mod's behaviour (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)"
+  "selftest_work_bar.py": "proof-harness: a northstar driver, scene or verdict test, run against fakes (Offline checks for work_bar.py (WORK_PRIORITY_FIX_ZERO_IGNORED_UNMANUAL):) (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)"
  }
 }

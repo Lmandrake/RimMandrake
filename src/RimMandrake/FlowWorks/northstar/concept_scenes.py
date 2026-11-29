@@ -1262,6 +1262,167 @@ def _hose_look(S):
           unmeasured=not states or None in states or C['powered'] is not None)
 
 
+# sc_one_network (RIMMANDRAKE_MEASURE_FLOWWORKS_ONE_NETWORK_LITRES_LIVE): the litre ledger of one network, in dL (tank units).
+# The row read only a tank's inspect text before (extensions.py machinery_pipes), so bars one_liquid_network and
+# no_impossible_plumbing had no live decider that measures litres. Three legs on one plot, each read through HoseProbe:
+#   pipe: a powered pump on a 3-square water channel feeds tank A through 5 universal-pipe squares (machinery_pipes'
+#         layout). Each `moved` step of the pump adds its lastMovedUnits (RM_LiquidPump moves one level a cycle); the sum
+#         must equal tank A's gain, exactly.
+#   hose: the pump flicked off, tank A topped up and set to Job Empty, a reel on tank A's south side lays a hose to tank B.
+#         Tank A's loss must equal tank B's gain plus what the hose took to fill (CompHoseReel.heldUnits), exactly
+#         (proof_hose.py _rf_scene6's read).
+#   dropped: the hose staged dropped (settrail ...=dropped, _rf_scene1's read); both tanks unchanged for ONE_DROP_TICKS.
+# Red: the scene_plants plant one_network_hose_laid leaves the hose laid where the scene drops it, so tank A keeps
+# emptying into tank B and ONE_dropped_hose_moves_nothing reads FAIL.
+# A leg whose staging gives nothing to measure (an unpowered pump, a pump that moved nothing, a tank that never read, a hose
+# that never linked) is UNMEASURED, never PASS.
+ONE_POLL, ONE_PIPE_BOUND, ONE_PIPE_CYCLES = 10, 1300, 3     # 3 pump cycles of 250 ticks, at the pump's own phase
+ONE_HOSE_TICKS, ONE_DROP_TICKS = 520, 520                     # 520 ticks hold 2 or 3 tank settles (proof_hose scene 6)
+ONE_TOPUP = 120000                                            # 12 kL of a 16 kL 2x2 tank (proof_hose FILL_UNITS)
+
+
+def _one_net_plot():
+    ox, oz = O
+    return {'channel': _line(ox + 2, oz + 6, 3), 'pump': (ox + 3, oz + 7), 'battery': (ox + 1, oz + 8),
+            'pipe': _line(ox + 4, oz + 7, 5), 'tankA': (ox + 9, oz + 7), 'reel': (ox + 9, oz + 5),
+            'end': (ox + 20, oz + 5), 'tankB': (ox + 21, oz + 5)}
+
+
+def _one_held(S, hid):
+    """CompHoseReel.heldUnits of hose `hid`; None when it never read (a fault of the read, never a 0)."""
+    r = S.B.call('jawa/comp_read', thing='RM_HoseReel%d' % hid, comp='CompHoseReel', members='heldUnits') or {}
+    S.r['calls'].append({'tool': 'jawa/comp_read', 'args': hid, 'result': r})
+    try:
+        return int((r.get('values') or {}).get('heldUnits'))
+    except (TypeError, ValueError):
+        return None
+
+
+def _one_tank_job(S, cell, job, max_clicks=4):
+    """Cycle the tank's "Job:" gizmo to `job` (proof_hose._set_tank_job: a Store tank, the default, sends nothing)."""
+    out = {'clicks': 0, 'ok': False, 'want': 'Job: ' + job}
+    S.B.call('rimworld/set_god_mode', enabled=True)
+    try:
+        S.B.call('rimworld/clear_selection', _answer=True)
+        S.B.call('rimworld/click_cell', x=cell[0], z=cell[1])
+        for _ in range(max_clicks + 1):
+            gz = (S.B.call('rimworld/list_selected_gizmos') or {}).get('gizmos') or []
+            g = next((q for q in gz if str(q.get('label') or '').startswith('Job:')), None)
+            if g is None:
+                out['labels'] = [q.get('label') for q in gz][:20]
+                return out
+            out['label'] = g.get('label')
+            if g.get('label') == out['want']:
+                out['ok'] = True
+                return out
+            S.B.call('rimworld/execute_gizmo', gizmoId=g.get('gizmoId') or g.get('id'))
+            out['clicks'] += 1
+        return out
+    finally:
+        S.B.call('rimworld/set_god_mode', enabled=False, _answer=True)
+        S.B.call('rimworld/clear_selection', _answer=True)
+        S.r.setdefault('tank_jobs', []).append(out)
+
+
+def _one_network(S):
+    import validation_core as V
+    import scene_plants as SP
+    P = _one_net_plot()
+    ox, oz = O
+    S.call('jawa/destroy_batch', rects='%d,%d,32,14' % (ox - 6, oz), categories='Building,Plant,Item,Filth')
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,32,14' % (ox - 6, oz))
+    S.call('jawa/set_roof_batch', ops='None:%d,%d,32,14' % (ox - 6, oz))
+    S.dig(P['channel'], 2)
+    S.dig(P['channel'], 0, water_m=1.0)
+    ops = ['RM_LiquidPump:%d,%d' % P['pump'], 'RM_LiquidTank:%d,%d' % P['tankA'], 'Battery:%d,%d' % P['battery']] + \
+          ['RM_UniversalPipe:%d,%d' % c for c in P['pipe']]
+    b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    require(int(b.get('survived') or 0) >= len(ops), 'build_batch built less than asked: %s' % b)
+    S.ticks(2)
+    bid = ((S.call('jawa/list_things', defName='Battery', rect='%d,%d,1,2' % P['battery'], limit=2).get('things') or [{}])[0]).get('id')
+    require(bid is not None, 'no battery at %s' % (P['battery'],))
+    S.call('jawa/battery_set', thing=bid, mode='setPct', value=1.0)
+    a_start = _tank_units(S, P['tankA'])
+    require(a_start == 0, 'tank A is not empty at the start: %r' % a_start)
+    powered = _poll_ticks(S, lambda: S.hp('pump:%d,%d' % P['pump']).get('powered'), 400)
+
+    # ---- pipe leg: the pump's moved units against tank A's gain
+    pr = S.hp('pump:%d,%d' % P['pump'])
+    m_prev, moved, cycles, waited, lost_step = pr.get('moved'), 0, 0, 0, False
+    a0 = _tank_units(S, P['tankA'])
+    while cycles < ONE_PIPE_CYCLES and waited < ONE_PIPE_BOUND and m_prev is not None:
+        S.ticks(ONE_POLL)
+        waited += ONE_POLL
+        pr = S.hp('pump:%d,%d' % P['pump'])
+        m = pr.get('moved')
+        if m is None:
+            m_prev = None
+            break
+        if m - m_prev == 1:
+            moved += int(pr.get('lastMovedUnits') or 0)
+            cycles += 1
+        elif m - m_prev > 1:
+            lost_step = True                                  # two moves in one poll: one lastMovedUnits is unread
+        m_prev = m
+    a1 = _tank_units(S, P['tankA'])
+    seen = powered is not None and m_prev is not None and not lost_step and cycles > 0 and None not in (a0, a1)
+    S.row('ONE_pipe_pump_moved_equals_tank_gain', seen and moved > 0 and a1 - a0 == moved,
+          {'pumpMovedDl': moved, 'cycles': cycles, 'tankA': [a0, a1], 'gainDl': None if None in (a0, a1) else a1 - a0,
+           'waited': waited, 'poweredAfter': powered, 'twoMovesInOnePoll': lost_step, 'channelDl': S.dl(P['channel'])},
+          unmeasured=not seen)
+
+    # ---- hose leg: tank A (Job Empty, pump off) against tank B plus the hose's held units
+    fl = S.hp('flick:%d,%d=off' % P['pump'])
+    require(fl.get('success') and fl.get('on') is False, 'the pump would not flick off: %s' % fl)
+    liquid = S.hp('tank:%d,%d' % P['tankA']).get('liquid') or HOSE_LIQUID
+    fill = S.hp('filltank:%d,%d=%s,%d' % (P['tankA'] + (liquid, ONE_TOPUP)))
+    require(fill.get('success') and fill.get('units') == ONE_TOPUP, 'tank A top-up refused: %s' % fill)
+    ops = [V.reel_toward(P['reel'], P['end']), 'RM_LiquidTank:%d,%d' % P['tankB']]
+    b = S.call('jawa/build_batch', ops=';'.join(ops), faction='player', wipeExisting=False)
+    require(int(b.get('survived') or 0) >= len(ops), 'build_batch (reel, tank B) built less than asked: %s' % b)
+    S.ticks(2)
+    require(_tank_units(S, P['tankB']) == 0, 'tank B is not empty at the start')
+    lay = S.hp('lay:%d,%d,%d,%d' % (P['reel'] + P['end']))
+    require(lay.get('success') and lay.get('layOk'), 'the hose would not lay: %s' % lay)
+    job = _one_tank_job(S, P['tankA'], 'Empty')
+    require(job.get('ok'), 'tank A job Empty: %s' % job)
+    at_reel = lambda pos: V.reel_at(pos, P['reel'])  # noqa: E731
+    hose = lambda: next((h for h in S.hp('census').get('hoses') or [] if at_reel(h.get('reel'))), {})  # noqa: E731
+    hid = hose().get('id')
+    require(hid is not None, 'the laid hose is not in the census')
+    a0, b0, q0 = _tank_units(S, P['tankA']), _tank_units(S, P['tankB']), _one_held(S, hid)
+    S.ticks(ONE_HOSE_TICKS)
+    a1, b1, q1 = _tank_units(S, P['tankA']), _tank_units(S, P['tankB']), _one_held(S, hid)
+    h = hose()
+    seen = None not in (a0, b0, q0, a1, b1, q1)
+    loss = gain = took = None
+    if seen:
+        loss, gain, took = a0 - a1, b1 - b0, q1 - q0
+    S.row('ONE_hose_tank_loss_equals_gain_plus_held', seen and loss > 0 and gain > 0 and loss == gain + took,
+          {'tankA': [a0, a1], 'tankB': [b0, b1], 'held': [q0, q1], 'lossDl': loss, 'gainDl': gain, 'hoseTookDl': took,
+           'netLink': h.get('netLink'), 'job': job, 'fill': fill}, unmeasured=not seen or not loss)
+
+    # ---- dropped: nothing moves through a dropped hose
+    if SP.on('one_network_hose_laid'):
+        print('one_network: PLANTED one_network_hose_laid: the hose stays laid where the scene drops it', flush=True)
+        st = {'planted': 'one_network_hose_laid'}
+    else:
+        r0 = P['reel']
+        trail = ';'.join('%d,%d' % c for c in [r0] + [(r0[0] + k, r0[1] + 1) for k in range(1, P['end'][0] - r0[0])] + [P['end']])
+        st = S.hp('settrail:%d,%d=dropped;%s' % (r0 + (trail,)))
+        require(st.get('success'), 'settrail dropped refused: %s' % st)
+    d0, e0 = _tank_units(S, P['tankA']), _tank_units(S, P['tankB'])
+    S.ticks(ONE_DROP_TICKS)
+    d1, e1 = _tank_units(S, P['tankA']), _tank_units(S, P['tankB'])
+    h = hose()
+    seen = None not in (d0, e0, d1, e1) and d0 > 0
+    # the verdict reads the game (the census's carry and link, both tanks), never the staging reply
+    S.row('ONE_dropped_hose_moves_nothing', seen and d0 == d1 and e0 == e1 and not h.get('netLink'),
+          {'staged': st, 'carry': h.get('carry'), 'tankA': [d0, d1], 'tankB': [e0, e1], 'netLink': h.get('netLink'),
+           'ticks': ONE_DROP_TICKS},
+          unmeasured=not seen)
+
+
 # RIMMANDRAKE_REBUILD_FLOWWORKS_TRENCH_SCENE_READ_LID_PROOF (visit 1, 2026-11-15): the draft read ProofCover, the pit-LID
 # probe (covered=True is a lid over a pit), so TR_trench_pawn_covered FAILED on a mod whose combat cover trench_cover_proof.py
 # read PASS the same day, and TR_no_raider_shelters_in_pit PASSED on an empty 2x2 rect while all 11 raiders stood elsewhere.
@@ -3490,6 +3651,7 @@ scene_source_refills = _run('scene_source_refills', _source_refills)
 scene_lake_endless = _run('scene_lake_endless', _src_lake_site)
 scene_pawn_height = _run('scene_pawn_height', _pawn_height)
 scene_hose_look = _run('scene_hose_look', _hose_look)
+scene_one_network = _run('scene_one_network', _one_network)
 scene_trench_cover = _run('scene_trench_cover', _trench_cover)
 scene_trench_cover_pawns = _run('scene_trench_cover_pawns', lambda S: _trench_cover(S, raid=False))
 scene_ice = _run('scene_ice', _ice)
@@ -3520,7 +3682,7 @@ STAGE3_SCENES = {f.__name__: f for f in (scene_fill_front, scene_one_surface, sc
                  scene_fetch_fallen, scene_islands, scene_walk_moat_season, scene_pit_trap_raid, scene_garden,
                  scene_geyser_tub, scene_coating_wash, scene_walk_reload, scene_walk_switch,
                  scene_walk_second_order, scene_source_draws, scene_source_refills, scene_lake_endless,
-                 scene_sprinkler_pump, scene_faucet_drink)}
+                 scene_sprinkler_pump, scene_faucet_drink, scene_one_network)}
 
 
 def _hole_prison_stage(B, snapshot, reload_snapshot, receipt, save_mid=None, load_mid=None):
