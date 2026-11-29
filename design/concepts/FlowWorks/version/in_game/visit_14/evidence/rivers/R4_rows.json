@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R4.a",
+  "scene": "R4",
+  "status": "MATCHES",
+  "game": "place test: PLACE edge=True dry=False wet=False"
+ },
+ {
+  "id": "R4.b",
+  "scene": "R4",
+  "status": "MATCHES",
+  "game": "pool test: POOL cells=16 dropped=16 arrestedWet=True at=(237, 0, 114) wetCell=237,115 wetDir=0 nbr=1,0:0|1,1:0|0,1:0|-1,1"
+ },
+ {
+  "id": "R4.c",
+  "scene": "R4",
+  "status": "MATCHES",
+  "game": "join test: JOIN placeOk=True run=2 headIsBank=True joint=True poolSingle=16 poolJoined=24 poolGap=0 at=(237, 0, 114)+(237, 0, 116)"
+ },
+ {
+  "id": "R4.d",
+  "scene": "R4",
+  "status": "MATCHES",
+  "game": "weir at (125, 117): asked South, game reads South"
+ }
+]

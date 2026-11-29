@@ -46,55 +46,74 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
   Real build: SUCCESS on run 1. Planted DLLs on ArchBig: PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE red on row (a),
   PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK red on row (c); the real DLL redeployed (mod_hash 3a4edf20 again). sc_canal_fire PASS
   on the Pyrelands ash fix (ash 6).
+- 02:26-03:05 PST: tier swaps on ArchBig for the checks his saves and the EK proof build need: evening_20261113 (23 mods):
+  OL_OWNER_LOOK_READS 1629/1629 on the big-pit series, PIT_LOOK_1114_LIVE 19/19 on his sitting save; fw_gss_sitting (16 mods):
+  sc_lake_endless PASS, sc_river R1 MATCHES 3/3 (R3, R4 also read); explosiveknockback_visit (26 mods, EK built with
+  RmProofs=true, the release DLL put back after): LCB 4/4. HARNESS fix 5bf95edd12: four scripts loaded the D: mirror's bridge
+  client, whose changing calls the driver lock refused.
+- 03:05-03:40 PST: back on flowworks_list. The labelled walk save FLOWWORKS_WALK_VISIT14_20261129 staged by walk_map.py on the
+  calm site under save_guard (VERIFIED: no keeper changed, 480 keepers backed up): 85 stations, each with a sign book; every
+  sign leads with its look label (look_changed_labels: no earlier look recorded for FlowWorks, so all 85 read new); walk_twins
+  check ok (0 aftermath). WATER_ONE_SURFACE_LIVE PASS (4/4) on the visit-13 walk save whose squares it reads. sc_one_network
+  rerun on its new litres scene (af880e57d7) PASS. The sunk-body unrun item PASS (east body at 196.25, west at 194.75).
 
 ## What ran, what failed, what was done
 
-- Deployed and loaded on ArchBig, tier flowworks_list (21 mods, all five DLC): FlowWorks 1d19197cd4 (DLL; 64fd1f6230,
-  f4f885e56b and add95e7ade change only northstar scripts, not deployed). ArchBig restarted 19:28, 20:13, 20:41 and 00:20.
-- PASS [measured]: 32 counted (19 concept scenes on 64fd1f6230; 8 extension chains, sc_ways_out, sc_pit_crowd,
-  sc_hung_bridge, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE and sc_ladder_weight on add95e7ade). FAIL: 1 (sc_canal_fire).
-  Not counted: 7.
-- sc_one_surface: MOD, fixed in the sitting, 1d19197cd4. Red: FAIL on 13d96efe98 (ONE_pond_canal_one_surface_dl 367 dL).
-  Green: PASS on 1d19197cd4 and 64fd1f6230. Offline: new C# case Pond_bed_return_leaves_a_pond_with_water_to_the_kernel red
-  on the parent return leg (pond 5198 dL), green on the fix; 464e69c624's band removal and its tests back; kernel oracle
-  3000/3000; twin selftests green. Item RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE closed. Fresh reader:
-  RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES.
-- sc_hole_prison: HARNESS, repaired 64fd1f6230 (site_noise.py, shared with extension_proof). Planted (--abort): FAIL; real:
-  PASS. Offline selftest red on the parent. Fresh reader RIMMANDRAKE_READ_FIX_64FD1F6230_WITH_FRESH_EYES.
-- sc_covered_pit: HARNESS, repaired f4f885e56b. The 22:54 FAIL was a pirate the spikes killed (44 staged falls: 42 held, 2
-  dead in the pit, 0 out). Planted pit_no_spikes: red-seen recorded; real: PASS. selftest_pit_cover_corpse red on a planted
-  reader. Fresh reader RIMMANDRAKE_READ_FIX_ADD95E7ADE_WITH_FRESH_EYES (covers f4f885e56b and add95e7ade).
-- sc_slime: HARNESS, repaired add95e7ade. Its red-seen with slime_is_water stayed green (two random walkers, 1458 vs 1195
-  ticks); now scaled by each colonist's MoveSpeed: planted FAIL (1189 vs 1133), real PASS (8059 vs 1058).
-- sc_dig_finds: red-seen re-recorded (dig_finds_nothing) on the current extensions.py.
-- sc_canal_fire: FAIL, same cause as before (Pyrelands' Patch_FilthMaker_NoAshOnAsh: spent run not ashed), filed
-  RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND; FlowWorks' burn-back itself reads right.
-- sc_ladder_weight: PASS (scene.py accept --game ArchBig, counts_for_bar True, no stamps; fixture save copied from
-  ArchSmall's Saves); --plant limit_low: MOD FAILURE.
-- sc_tank_port_first_hose: SUCCESS but counts for no bar: the scene stages its hoses and batteries with s.raw
-  (HoseProbe.Now, battery_set), so every run is EXPLORED. --plant second_hose_uncoupled: MOD FAILURE. HARNESS, not repaired
-  this session (owed below: stage once into a fixture save, as sc_ladder_weight does).
-- sc_hung_bridge run 1 (UNRESOLVED, 0d9afb2923) classed APPARATUS FAULT: it ran on the map sc_pit_crowd left; two fresh-site
-  runs read hurt 1.
-- sc_moat_walkers 19:49 and sc_slime 23:46: APPARATUS FAULT (WSL could not start python.exe; the bridge client's
-  unknown-outcome refusal). run_row.py now reads a WSL launch failure as UNMEASURED (94079e9058).
-- Not run this session: sc_lake_endless and sc_river (tier fw_gss_sitting, river save), OL_OWNER_LOOK_READS
-  (evening_20261113), LCB_LIT_CHEMFUEL_BLAST_THROWS (explosiveknockback_visit), PIT_LOOK_1114_LIVE, WATER_ONE_SURFACE_LIVE (the
-  walk save), the two unrun.jsonl items. The labelled walk save is not staged.
+- Game: ArchBig (Archmagi). Walk tier flowworks_list (21 mods, all five DLC); FlowWorks deployed 1d19197cd4 (DLL), mod_hash
+  sha256:3a4edf20 on every counted row (the planted DLLs of the tar-sheet red runs were replaced by the real one, hash read
+  back). The Pyrelands ash fix cffdcdf2a8 deployed with the composed biomes mod at 00:58 (the Conductor's deploy had not
+  landed: the running game locked FireEcologyHook.dll).
+- PASS [measured]: 41 of 41 stage-6 checks, the last row of each PASS with the site checked (40 of the table plus the new
+  sc_tar_sheet_fire). FAIL: 0. UNMEASURED: 0. build_match.py check: 41 count, 0 to run.
+- sc_one_surface: MOD, fixed in the sitting, 1d19197cd4 (continuation 1). Red: FAIL on 13d96efe98 (367 dL). Green: PASS on
+  1d19197cd4. Offline case Pond_bed_return_leaves_a_pond_with_water_to_the_kernel red on the parent, green on the fix.
+  Fresh reader: RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES (the exit waits for its fix_reviews.jsonl line).
+- HARNESS repairs, each shown red and green: sc_hole_prison 64fd1f6230 (planted --abort FAIL, real PASS); sc_covered_pit
+  f4f885e56b (pit_no_spikes red-seen, real PASS); sc_slime add95e7ade (slime_is_water FAIL 1189 vs 1133, real PASS);
+  sc_tank_port_first_hose 23327ddc84 + 9d72a529d6 (the staging moved into fixture saves; --plant second_hose_uncoupled MOD
+  FAILURE run_8ac6679197, real SUCCESS counts_for_bar True stamps [] run_925287cea1).
+- New check sc_tar_sheet_fire (a8475a09a1, kind B, budget 3; decides canal_fire_burns_back and inv_fire with sc_canal_fire):
+  real build SUCCESS on run 1; planted DLLs on ArchBig: PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE red on row (a),
+  PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK red on row (c). Offline: selftest_tar_sheet_fire_live.py 7 cases, red on a planted
+  verdict. The Conductor's polish line RIMMANDRAKE_RECORD_TAR_SHEET_FIRE_UNSEEN_OFFLINE removed, as the call asked.
+- sc_canal_fire: PASS on the ash fix (flames 6 -> 6 -> 0, ash 6, nothing alight).
+- APPARATUS fix 5bf95edd12 (no check's criterion changed): big_pit_scene, owner_look_regressions, geyser_pit_scene and
+  pit_look_1114_live now read Utils from their own clone, not the D: mirror.
+- walk_map.py: every station sign carries its look label (rule 2f) and the save records look_cells/<save>.json; a removed-cell
+  note with no notes sign is a NOTE that fails the stage, never dropped.
+- sc_hung_bridge run 1 (UNRESOLVED, 0d9afb2923) classed APPARATUS FAULT (continuation 1). sc_moat_walkers 19:49 and sc_slime
+  23:46: APPARATUS FAULT (WSL could not start python.exe).
+- Tier swaps for the checks bound to other lists (each row carries its tier): OL_OWNER_LOOK_READS and PIT_LOOK_1114_LIVE on
+  evening_20261113 (his look saves were made on it; on flowworks_list the sitting save logged 'Could not resolve cross refs');
+  sc_lake_endless and sc_river on fw_gss_sitting; LCB_LIT_CHEMFUEL_BLAST_THROWS on explosiveknockback_visit with the EK proof
+  build. ArchBig is left on flowworks_list with the walk save loaded.
 
 ## The owed cases
 
-- Blind challenge cycle 5 plants: not played in a game this visit. PF_SHEETFIRE_* (sc_canal_fire): the check stages a channel,
-  not a tar sheet, so it would not have seen them [guess ~70%]. PF_SHEET_CALLER_CROP_NEVER_KILLED: no check drowns a crop
-  [measured by reading the commands]. PF_SPRINK_* / PF_FAUCET_* (line style): sc_sprinkler_pump and sc_faucet_drink read the
-  net and the drink, not the line look [guess ~80%].
-- Lane-1 UNSETTLED rows: settled by their scenes' PASS rows above; not settled for the bars of the 8 checks not counted.
-- unrun.jsonl: RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH and RIMMANDRAKE_SHIFT_SUNK_BODY_OFF_THE_EAST_PIT_WALL: NOT RUN.
+- Blind challenge cycle 5 plants: PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE and PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK: seen by
+  sc_tar_sheet_fire rows (a) and (c) [measured, planted DLLs]; sc_canal_fire (a dug channel) would not have seen them [measured
+  by reading its staging]. PF_SHEET_CALLER_CROP_NEVER_KILLED: no check drowns a crop [measured by reading the commands].
+  PF_SPRINK_* / PF_FAUCET_* (line style): sc_sprinkler_pump and sc_faucet_drink read the net and the drink, not the line look
+  [guess ~80%]; a misspelt comp class would fail the def load, and this visit's loads logged none [guess ~70%: Player.log not
+  searched for it].
+- Lane-1 UNSETTLED rows: each settled by its scene's PASS row on this build.
+- unrun.jsonl: RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH: run as sc_tar_sheet_fire (the strips' race and the fire beside
+  tar), SUCCESS; its check sc_canal_fire PASS on this build. RIMMANDRAKE_SHIFT_SUNK_BODY_OFF_THE_EAST_PIT_WALL: run as
+  sunk_body_pit_walls_live.py, PASS 2/2; pawn_in_liquid_matrix.py stage+read: lying rows 86/94 PASS, the other 8 kinds not on
+  flowworks_list (no pawn staged).
+
+## What the exit still waits for
+
+- One line of `fix_reviews.jsonl` for the mod fix 1d19197cd4 (sc_one_surface). Its fresh reader,
+  RIMMANDRAKE_READ_FIX_1D19197CD4_WITH_FRESH_EYES, closed at 51e4cbe739 with nothing significant (all 8 files READ-CLEAN), but
+  that run wrote no line here; the brief gives this file to the steward run that reads this visit, never to the driver.
+  `maturation.py next FlowWorks` (03:44 PST): exit tests passing order, version, hold, build_match, unrun_run; refused only
+  exit_met (this block and that review line).
 
 ## Exit
 ```
-ingame_rows: {sc_dig_and_read: pass, sc_dig_finds: pass, sc_fill_front: pass, sc_fill_tiers: pass, sc_one_surface: pass, sc_source_draws: pass, sc_source_refills: pass, sc_lake_endless: unmeasured, sc_canal_fire: fail, sc_slime: pass, sc_pawn_height: pass, sc_pit_reads: pass, sc_covered_pit: pass, sc_ways_out: pass, sc_sluice: pass, sc_hose_look: pass, sc_one_network: pass, sc_trench_cover_pawns: pass, sc_hung_bridge: pass, sc_ice: pass, sc_river: unmeasured, sc_pit_crowd: pass, sc_moat_walkers: pass, sc_hole_prison: pass, sc_toss_flame: pass, sc_islands_walker: pass, sc_walk_reload: pass, sc_walk_switch: pass, sc_walk_second_order: pass, sc_sprinkler_pump: pass, sc_faucet_drink: pass, OL_OWNER_LOOK_READS: unmeasured, sc_geyser_tub: pass, sc_coating_wash: pass, PIT_LOOK_1114_LIVE: unmeasured, WATER_ONE_SURFACE_LIVE: unmeasured, LCB_LIT_CHEMFUEL_BLAST_THROWS: unmeasured, sc_ladder_weight: pass, sc_tank_port_first_hose: unmeasured, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE: pass}
+ingame_rows: {sc_dig_and_read: pass, sc_dig_finds: pass, sc_fill_front: pass, sc_fill_tiers: pass, sc_one_surface: pass, sc_source_draws: pass, sc_source_refills: pass, sc_lake_endless: pass, sc_canal_fire: pass, sc_slime: pass, sc_pawn_height: pass, sc_pit_reads: pass, sc_covered_pit: pass, sc_ways_out: pass, sc_sluice: pass, sc_hose_look: pass, sc_one_network: pass, sc_trench_cover_pawns: pass, sc_hung_bridge: pass, sc_ice: pass, sc_river: pass, sc_pit_crowd: pass, sc_moat_walkers: pass, sc_hole_prison: pass, sc_toss_flame: pass, sc_islands_walker: pass, sc_walk_reload: pass, sc_walk_switch: pass, sc_walk_second_order: pass, sc_sprinkler_pump: pass, sc_faucet_drink: pass, OL_OWNER_LOOK_READS: pass, sc_geyser_tub: pass, sc_coating_wash: pass, PIT_LOOK_1114_LIVE: pass, WATER_ONE_SURFACE_LIVE: pass, LCB_LIT_CHEMFUEL_BLAST_THROWS: pass, sc_ladder_weight: pass, sc_tank_port_first_hose: pass, LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE: pass, sc_tar_sheet_fire: pass}
 strange_open: 0
-savegame: none yet (not staged this visit)
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\FLOWWORKS_WALK_VISIT14_20261129.rws
 exit_met: false
 ```

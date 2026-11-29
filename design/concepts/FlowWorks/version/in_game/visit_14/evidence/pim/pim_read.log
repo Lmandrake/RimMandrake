@@ -1,0 +1,57 @@
+FAIL {"row": "COLONIST_ARMOUR_WATER_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21328 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=130.3"}
+FAIL {"row": "COLONIST_ARMOUR_WATER_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21333 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=130.3"}
+FAIL {"row": "COLONIST_ARMOUR_TAR_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21338 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=130.3"}
+FAIL {"row": "COLONIST_ARMOUR_TAR_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21343 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=0.034 drawZ=130.3"}
+FAIL {"row": "COLONIST_ROBE_HAT_WATER_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21372 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=122.3"}
+FAIL {"row": "COLONIST_ROBE_HAT_WATER_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21377 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=122.3"}
+FAIL {"row": "COLONIST_ROBE_HAT_TAR_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21382 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.75 crown=0.633 line=-0.608 drawZ=122.3"}
+FAIL {"row": "COLONIST_ROBE_HAT_TAR_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21387 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=122.3"}
+FAIL {"row": "COLONIST_PACK_WATER_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21408 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=-0.419 drawZ=114.3"}
+FAIL {"row": "COLONIST_PACK_WATER_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21413 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"}
+FAIL {"row": "COLONIST_PACK_TAR_0_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21419 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=114.3"}
+FAIL {"row": "COLONIST_PACK_TAR_1_5_drawn_from_her_tree_not_the_atlas", "verdict": "FAIL", "got": "PAWNCUT Human21424 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"}
+FAIL {"row": "MUFFALO_WATER_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21454 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MUFFALO_WATER_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21455 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MUFFALO_TAR_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21456 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MUFFALO_TAR_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21457 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "THRUMBO_WATER_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21461 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "THRUMBO_WATER_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21462 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "THRUMBO_TAR_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21463 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "THRUMBO_TAR_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21464 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MECH_CENTIPEDE_WATER_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21469 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MECH_CENTIPEDE_WATER_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21471 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MECH_CENTIPEDE_TAR_0_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21473 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "MECH_CENTIPEDE_TAR_1_5_line_inside_her_picture", "verdict": "FAIL", "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21475 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"}
+FAIL {"row": "DROID_T3_DRY_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_WATER_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_WATER_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_TAR_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_TAR_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_LYING_WATER_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "DROID_T3_LYING_TAR_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "JAWA_DRY_present", "verdict": "FAIL", "got": "no pawn staged"}
+[bridge split] 11.5 s wall: load 0.0 / ticks 0.0 / reads 2.1 / other 4.6 / outside calls 4.8 sFAIL {"row": "JAWA_WATER_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+
+[bridge split] WARN 112 calls of jawa/static_call (4.6 s): batch them
+[bridge split] WARN 56 calls of jawa/pawn_get (2.1 s): batch them
+FAIL {"row": "JAWA_WATER_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "JAWA_TAR_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "JAWA_TAR_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "JAWA_LYING_WATER_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "JAWA_LYING_TAR_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_DRY_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_WATER_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_WATER_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_TAR_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_TAR_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_LYING_WATER_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "HUTT_LYING_TAR_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_DRY_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_WATER_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_WATER_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_TAR_0_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_TAR_1_5_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_LYING_WATER_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+FAIL {"row": "ITHORIAN_LYING_TAR_0_25_present", "verdict": "FAIL", "got": "no pawn staged"}
+rows {"rows": 242, "fail": 52, "first_fails": ["COLONIST_ARMOUR_WATER_0_5_drawn_from_her_tree_not_the_atlas", "COLONIST_ARMOUR_WATER_1_5_drawn_from_her_tree_not_the_atlas", "COLONIST_ARMOUR_TAR_0_5_drawn_from_her_tree_not_the_atlas", "COLONIST_ARMOUR_TAR_1_5_drawn_from_her_tree_not_the_atlas", "COLONIST_
+elapsed_s 11.8

@@ -1,0 +1,1669 @@
+{
+ "log": [
+  {
+   "FAIL": {
+    "row": "COLONIST_ARMOUR_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21328 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=130.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ARMOUR_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21333 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=130.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ARMOUR_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21338 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=130.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ARMOUR_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21343 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=0.034 drawZ=130.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ROBE_HAT_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21372 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=122.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ROBE_HAT_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21377 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=122.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ROBE_HAT_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21382 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.75 crown=0.633 line=-0.608 drawZ=122.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_ROBE_HAT_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21387 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=122.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_PACK_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21408 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=-0.419 drawZ=114.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_PACK_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21413 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_PACK_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21419 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=114.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "COLONIST_PACK_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+    "verdict": "FAIL",
+    "got": "PAWNCUT Human21424 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MUFFALO_WATER_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21454 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MUFFALO_WATER_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21455 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MUFFALO_TAR_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21456 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MUFFALO_TAR_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21457 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "THRUMBO_WATER_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21461 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "THRUMBO_WATER_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21462 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "THRUMBO_TAR_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21463 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "THRUMBO_TAR_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21464 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MECH_CENTIPEDE_WATER_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21469 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MECH_CENTIPEDE_WATER_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21471 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MECH_CENTIPEDE_TAR_0_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21473 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "MECH_CENTIPEDE_TAR_1_5_line_inside_her_picture",
+    "verdict": "FAIL",
+    "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21475 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_DRY_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_WATER_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_WATER_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_TAR_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_TAR_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_LYING_WATER_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "DROID_T3_LYING_TAR_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_DRY_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_WATER_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_WATER_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_TAR_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_TAR_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_LYING_WATER_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "JAWA_LYING_TAR_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_DRY_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_WATER_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_WATER_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_TAR_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_TAR_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_LYING_WATER_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "HUTT_LYING_TAR_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_DRY_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_WATER_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_WATER_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_TAR_0_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_TAR_1_5_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_LYING_WATER_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "FAIL": {
+    "row": "ITHORIAN_LYING_TAR_0_25_present",
+    "verdict": "FAIL",
+    "got": "no pawn staged"
+   }
+  },
+  {
+   "rows": {
+    "rows": 242,
+    "fail": 52,
+    "first_fails": [
+     "COLONIST_ARMOUR_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ARMOUR_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ARMOUR_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ARMOUR_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ROBE_HAT_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ROBE_HAT_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ROBE_HAT_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_ROBE_HAT_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_PACK_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_PACK_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_PACK_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+     "COLONIST_PACK_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+     "MUFFALO_WATER_0_5_line_inside_her_picture",
+     "MUFFALO_WATER_1_5_line_inside_her_picture",
+     "MUFFALO_TAR_0_5_line_inside_her_picture",
+     "MUFFALO_TAR_1_5_line_inside_her_picture",
+     "THRUMBO_WATER_0_5_line_inside_her_picture",
+     "THRUMBO_WATER_1_5_line_inside_her_picture",
+     "THRUMBO_TAR_0_5_line_inside_her_picture",
+     "THRUMBO_TAR_1_5_line_inside_her_picture"
+    ]
+   }
+  },
+  {
+   "elapsed_s": 11.8
+  }
+ ],
+ "rows": [
+  {
+   "row": "COLONIST_ARMOUR_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21323 dry"
+  },
+  {
+   "row": "COLONIST_ARMOUR_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21323 selected=Human21323 hits=Human21323 (mode None)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21328 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21328 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.219 cells = about 1.75 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.586 line=-0.461 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21328 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21328 selected=Human21328 hits=Human21328 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21333 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21333 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.231 cells = about 1.77 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.586 line=0.04 crown=0.645"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21333 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21333 selected=Human21333 hits=Human21333 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21338 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21338 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.160 cells = about 1.66 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.527 line=-0.408 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21338 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21338 selected=Human21338 hits=Human21338 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21343 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=0.034 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21343 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=0.034 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.219 cells = about 1.75 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.586 line=0.034 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21343 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=0.034 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21343 selected=Human21343 hits=Human21343 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21348 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=130.241 crown=130.371 line=130.241 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21348 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=130.241 crown=130.371 line=130.241 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_WATER_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21348 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=130.241 crown=130.371 line=130.241 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21348 selected=Human21348 hits=Human21348 (mode Tinted)"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21354 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=130.058 crown=130.632 line=130.058 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21354 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=130.058 crown=130.632 line=130.058 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_TAR_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21354 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=130.058 crown=130.632 line=130.058 drawZ=130.3"
+  },
+  {
+   "row": "COLONIST_ARMOUR_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21354 selected=Human21354 hits=Human21354 (mode Tinted)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21359 dry"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21359 selected=Human21359 hits=Human21359,Apparel_Parka21368 (mode None)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21372 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21372 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.219 cells = about 1.75 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.586 line=-0.461 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21372 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.586 crown=0.633 line=-0.461 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21372 selected=Human21372 hits=Human21372 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21377 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21377 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.172 cells = about 1.68 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.539 line=0.057 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21377 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21377 selected=Human21377 hits=Human21377 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21382 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.75 crown=0.633 line=-0.608 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21382 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.75 crown=0.633 line=-0.608 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.383 cells = about 1.98 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.75 line=-0.608 crown=0.633"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21382 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.75 crown=0.633 line=-0.608 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21382 selected=Human21382 hits=Human21382,Apparel_Parka21383 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21387 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21387 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.231 cells = about 1.77 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.586 line=0.04 crown=0.645"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21387 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.586 crown=0.645 line=0.04 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21387 selected=Human21387 hits=Human21387 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21392 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=122.272 crown=122.331 line=122.272 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21392 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=122.272 crown=122.331 line=122.272 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_WATER_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21392 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=122.272 crown=122.331 line=122.272 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21392 selected=Human21392 hits=Human21392 (mode Tinted)"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21397 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=122.087 crown=122.477 line=122.087 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21397 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=122.087 crown=122.477 line=122.087 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_TAR_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21397 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=122.087 crown=122.477 line=122.087 drawZ=122.3"
+  },
+  {
+   "row": "COLONIST_ROBE_HAT_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21397 selected=Human21397 hits=Human21397 (mode Tinted)"
+  },
+  {
+   "row": "COLONIST_PACK_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21403 dry"
+  },
+  {
+   "row": "COLONIST_PACK_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21403 selected=Human21403 hits=Human21403 (mode None)"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21408 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=-0.419 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21408 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=-0.419 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.172 cells = about 1.68 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.539 line=-0.419 crown=0.633"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21408 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=-0.419 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21408 selected=Human21408 hits=Human21408,Apparel_Parka21410 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21413 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21413 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.172 cells = about 1.68 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.539 line=0.057 crown=0.633"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21413 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0.45 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21413 selected=Human21413 hits=Human21413 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21419 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21419 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.160 cells = about 1.66 m; liquid 0.50 m; mode Cut share 0.103 height 1.75"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.527 line=-0.408 crown=0.633"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21419 mode=Cut share=0.103 tint=1 level=0.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.527 crown=0.633 line=-0.408 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21419 selected=Human21419 hits=Human21419 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21424 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Human21424 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_shows_in_line_with_her_picture",
+   "verdict": "PASS",
+   "got": "picture 1.172 cells = about 1.68 m; liquid 1.50 m; mode Cut share 0.509 height 1.75"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_line_inside_her_picture",
+   "verdict": "PASS",
+   "got": "foot=-0.539 line=0.057 crown=0.633"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_drawn_from_her_tree_not_the_atlas",
+   "verdict": "FAIL",
+   "got": "PAWNCUT Human21424 mode=Cut share=0.509 tint=1 level=1.5 height=1.75 clarity=0 lying=False humanlike=True noCache=False foot=-0.539 crown=0.633 line=0.057 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21424 selected=Human21424 hits=Human21424 (mode Cut)"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21429 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=114.078 crown=114.572 line=114.078 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21429 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=114.078 crown=114.572 line=114.078 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_WATER_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21429 mode=Tinted share=0 tint=0.833 level=0.25 height=1.75 clarity=0.45 lying=True humanlike=True noCache=True foot=114.078 crown=114.572 line=114.078 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21429 selected=Human21429 hits=Human21429 (mode Tinted)"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21434 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=113.98 crown=114.736 line=113.98 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Human21434 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=113.98 crown=114.736 line=113.98 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_TAR_0_25_drawn_from_her_tree_not_the_atlas",
+   "verdict": "PASS",
+   "got": "PAWNCUT Human21434 mode=Tinted share=0 tint=0.5 level=0.25 height=1.75 clarity=0 lying=True humanlike=True noCache=True foot=113.98 crown=114.736 line=113.98 drawZ=114.3"
+  },
+  {
+   "row": "COLONIST_PACK_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Human21434 selected=Human21434 hits=Human21434 (mode Tinted)"
+  },
+  {
+   "row": "HARE_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21439 dry"
+  },
+  {
+   "row": "HARE_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21439 selected=Hare21439 hits=Hare21439 (mode None)"
+  },
+  {
+   "row": "HARE_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21440 mode=Tinted share=0 tint=1 level=0.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Hare21440 mode=Tinted share=0 tint=1 level=0.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21440 selected=Hare21440 hits=Hare21440 (mode Tinted)"
+  },
+  {
+   "row": "HARE_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21441 mode=Tinted share=0 tint=1 level=1.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Hare21441 mode=Tinted share=0 tint=1 level=1.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21441 selected=Hare21441 hits=Hare21441 (mode Tinted)"
+  },
+  {
+   "row": "HARE_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21442 mode=Hidden share=0 tint=1 level=0.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Hidden: PAWNCUT Hare21442 mode=Hidden share=0 tint=1 level=0.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21442 selected=Hare21442 hits=Hare21442 (mode Hidden)"
+  },
+  {
+   "row": "HARE_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21443 mode=Hidden share=0 tint=1 level=1.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Hidden: PAWNCUT Hare21443 mode=Hidden share=0 tint=1 level=1.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "HARE_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21443 selected=Hare21443 hits=Hare21443 (mode Hidden)"
+  },
+  {
+   "row": "HARE_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21444 mode=Tinted share=0 tint=0.833 level=0.25 height=0.5 clarity=0.45 lying=True humanlike=False noCache=True foot=106.148 crown=106.44 line=106.148 drawZ=106.3"
+  },
+  {
+   "row": "HARE_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Hare21444 mode=Tinted share=0 tint=0.833 level=0.25 height=0.5 clarity=0.45 lying=True humanlike=False noCache=True foot=106.148 crown=106.44 line=106.148 drawZ=106.3"
+  },
+  {
+   "row": "HARE_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21444 selected=Hare21444 hits=Hare21444 (mode Tinted)"
+  },
+  {
+   "row": "HARE_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Hare21445 mode=Tinted share=0 tint=0.5 level=0.25 height=0.5 clarity=0 lying=True humanlike=False noCache=True foot=106.242 crown=106.381 line=106.242 drawZ=106.3"
+  },
+  {
+   "row": "HARE_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Hare21445 mode=Tinted share=0 tint=0.5 level=0.25 height=0.5 clarity=0 lying=True humanlike=False noCache=True foot=106.242 crown=106.381 line=106.242 drawZ=106.3"
+  },
+  {
+   "row": "HARE_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Hare21445 selected=Hare21445 hits=Hare21445 (mode Tinted)"
+  },
+  {
+   "row": "COBRA_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21446 dry"
+  },
+  {
+   "row": "COBRA_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21446 selected=Cobra21446 hits=Cobra21446 (mode None)"
+  },
+  {
+   "row": "COBRA_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21447 mode=Tinted share=0 tint=1 level=0.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Cobra21447 mode=Tinted share=0 tint=1 level=0.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21447 selected=Cobra21447 hits=Cobra21447 (mode Tinted)"
+  },
+  {
+   "row": "COBRA_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21448 mode=Tinted share=0 tint=1 level=1.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Cobra21448 mode=Tinted share=0 tint=1 level=1.5 height=0.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21448 selected=Cobra21448 hits=Cobra21448 (mode Tinted)"
+  },
+  {
+   "row": "COBRA_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21449 mode=Hidden share=0 tint=1 level=0.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Hidden: PAWNCUT Cobra21449 mode=Hidden share=0 tint=1 level=0.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21449 selected=Cobra21449 hits=Cobra21449 (mode Hidden)"
+  },
+  {
+   "row": "COBRA_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21450 mode=Hidden share=0 tint=1 level=1.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Hidden: PAWNCUT Cobra21450 mode=Hidden share=0 tint=1 level=1.5 height=0.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "COBRA_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21450 selected=Cobra21450 hits=Cobra21450 (mode Hidden)"
+  },
+  {
+   "row": "COBRA_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21451 mode=Tinted share=0 tint=0.833 level=0.25 height=0.5 clarity=0.45 lying=True humanlike=False noCache=True foot=98.28 crown=98.315 line=98.28 drawZ=98.3"
+  },
+  {
+   "row": "COBRA_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Cobra21451 mode=Tinted share=0 tint=0.833 level=0.25 height=0.5 clarity=0.45 lying=True humanlike=False noCache=True foot=98.28 crown=98.315 line=98.28 drawZ=98.3"
+  },
+  {
+   "row": "COBRA_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21451 selected=Cobra21451 hits=Cobra21451 (mode Tinted)"
+  },
+  {
+   "row": "COBRA_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Cobra21452 mode=Tinted share=0 tint=0.5 level=0.25 height=0.5 clarity=0 lying=True humanlike=False noCache=True foot=98.05 crown=98.6 line=98.05 drawZ=98.3"
+  },
+  {
+   "row": "COBRA_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Cobra21452 mode=Tinted share=0 tint=0.5 level=0.25 height=0.5 clarity=0 lying=True humanlike=False noCache=True foot=98.05 crown=98.6 line=98.05 drawZ=98.3"
+  },
+  {
+   "row": "COBRA_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Cobra21452 selected=Cobra21452 hits=Cobra21452 (mode Tinted)"
+  },
+  {
+   "row": "MUFFALO_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21453 dry"
+  },
+  {
+   "row": "MUFFALO_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21453 selected=Muffalo21453 hits=Muffalo21453 (mode None)"
+  },
+  {
+   "row": "MUFFALO_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21454 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Muffalo21454 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21454 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21454 selected=Muffalo21454 hits=Muffalo21454 (mode Cut)"
+  },
+  {
+   "row": "MUFFALO_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21455 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Muffalo21455 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21455 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21455 selected=Muffalo21455 hits=Muffalo21455 (mode Cut)"
+  },
+  {
+   "row": "MUFFALO_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21456 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Muffalo21456 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21456 mode=Cut share=0.2 tint=1 level=0.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21456 selected=Muffalo21456 hits=Muffalo21456 (mode Cut)"
+  },
+  {
+   "row": "MUFFALO_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21457 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Muffalo21457 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Muffalo21457 mode=Cut share=0.6 tint=1 level=1.5 height=2.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MUFFALO_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21457 selected=Muffalo21457 hits=Muffalo21457 (mode Cut)"
+  },
+  {
+   "row": "MUFFALO_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21458 mode=Tinted share=0 tint=0.833 level=0.25 height=2.5 clarity=0.45 lying=True humanlike=False noCache=True foot=89.803 crown=90.902 line=89.803 drawZ=90.3"
+  },
+  {
+   "row": "MUFFALO_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Muffalo21458 mode=Tinted share=0 tint=0.833 level=0.25 height=2.5 clarity=0.45 lying=True humanlike=False noCache=True foot=89.803 crown=90.902 line=89.803 drawZ=90.3"
+  },
+  {
+   "row": "MUFFALO_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21458 selected=Muffalo21458 hits=Muffalo21458 (mode Tinted)"
+  },
+  {
+   "row": "MUFFALO_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Muffalo21459 mode=Tinted share=0 tint=0.5 level=0.25 height=2.5 clarity=0 lying=True humanlike=False noCache=True foot=89.778 crown=90.933 line=89.778 drawZ=90.3"
+  },
+  {
+   "row": "MUFFALO_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Muffalo21459 mode=Tinted share=0 tint=0.5 level=0.25 height=2.5 clarity=0 lying=True humanlike=False noCache=True foot=89.778 crown=90.933 line=89.778 drawZ=90.3"
+  },
+  {
+   "row": "MUFFALO_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Muffalo21459 selected=Muffalo21459 hits=Muffalo21459 (mode Tinted)"
+  },
+  {
+   "row": "THRUMBO_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21460 dry"
+  },
+  {
+   "row": "THRUMBO_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21460 selected=Thrumbo21460 hits=Thrumbo21460 (mode None)"
+  },
+  {
+   "row": "THRUMBO_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21461 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Thrumbo21461 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21461 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21461 selected=Thrumbo21461 hits=Thrumbo21461 (mode Cut)"
+  },
+  {
+   "row": "THRUMBO_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21462 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Thrumbo21462 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21462 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21462 selected=Thrumbo21462 hits=Thrumbo21462 (mode Cut)"
+  },
+  {
+   "row": "THRUMBO_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21463 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Thrumbo21463 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21463 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21463 selected=Thrumbo21463 hits=Thrumbo21463 (mode Cut)"
+  },
+  {
+   "row": "THRUMBO_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21464 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Thrumbo21464 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Thrumbo21464 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21464 selected=Thrumbo21464 hits=Thrumbo21464 (mode Cut)"
+  },
+  {
+   "row": "THRUMBO_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21465 mode=Tinted share=0 tint=0.833 level=0.25 height=3.5 clarity=0.45 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Thrumbo21465 mode=Tinted share=0 tint=0.833 level=0.25 height=3.5 clarity=0.45 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21465 selected=Thrumbo21465 hits=Thrumbo21465 (mode Tinted)"
+  },
+  {
+   "row": "THRUMBO_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Thrumbo21466 mode=Tinted share=0 tint=0.5 level=0.25 height=3.5 clarity=0 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Thrumbo21466 mode=Tinted share=0 tint=0.5 level=0.25 height=3.5 clarity=0 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "THRUMBO_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Thrumbo21466 selected=Thrumbo21466 hits=Thrumbo21466 (mode Tinted)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_DRY_drawn_whole",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21467 dry"
+  },
+  {
+   "row": "MECH_CENTIPEDE_DRY_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21467 selected=Mech_CentipedeBlaster21467 hits=Mech_CentipedeBlaster21467 (mode None)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21469 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Mech_CentipedeBlaster21469 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21469 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21469 selected=Mech_CentipedeBlaster21469 hits=Mech_CentipedeBlaster21469 (mode Cut)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21471 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Mech_CentipedeBlaster21471 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21471 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0.45 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_WATER_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21471 selected=Mech_CentipedeBlaster21471 hits=Mech_CentipedeBlaster21471 (mode Cut)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_0_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21473 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_0_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Mech_CentipedeBlaster21473 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_0_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21473 mode=Cut share=0.143 tint=1 level=0.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_0_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21473 selected=Mech_CentipedeBlaster21473 hits=Mech_CentipedeBlaster21473 (mode Cut)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_1_5_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21475 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_1_5_mode",
+   "verdict": "PASS",
+   "got": "want Cut: PAWNCUT Mech_CentipedeBlaster21475 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_1_5_line_inside_her_picture",
+   "verdict": "FAIL",
+   "got": "UNMEASURED: no picture extent: PAWNCUT Mech_CentipedeBlaster21475 mode=Cut share=0.429 tint=1 level=1.5 height=3.5 clarity=0 lying=False humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_TAR_1_5_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21475 selected=Mech_CentipedeBlaster21475 hits=Mech_CentipedeBlaster21475 (mode Cut)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_WATER_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21477 mode=Tinted share=0 tint=0.833 level=0.25 height=3.5 clarity=0.45 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_WATER_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Mech_CentipedeBlaster21477 mode=Tinted share=0 tint=0.833 level=0.25 height=3.5 clarity=0.45 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_WATER_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21477 selected=Mech_CentipedeBlaster21477 hits=Mech_CentipedeBlaster21477 (mode Tinted)"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_TAR_0_25_lying_as_staged",
+   "verdict": "PASS",
+   "got": "PAWNCUT Mech_CentipedeBlaster21479 mode=Tinted share=0 tint=0.5 level=0.25 height=3.5 clarity=0 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_TAR_0_25_mode",
+   "verdict": "PASS",
+   "got": "want Tinted: PAWNCUT Mech_CentipedeBlaster21479 mode=Tinted share=0 tint=0.5 level=0.25 height=3.5 clarity=0 lying=True humanlike=False noCache=False"
+  },
+  {
+   "row": "MECH_CENTIPEDE_LYING_TAR_0_25_click_selects_her",
+   "verdict": "PASS",
+   "got": "SELECT first=Mech_CentipedeBlaster21479 selected=Mech_CentipedeBlaster21479 hits=Mech_CentipedeBlaster21479 (mode Tinted)"
+  },
+  {
+   "row": "DROID_T3_DRY_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_WATER_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_WATER_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_TAR_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_TAR_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_LYING_WATER_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "DROID_T3_LYING_TAR_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_DRY_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_WATER_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_WATER_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_TAR_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_TAR_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_LYING_WATER_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "JAWA_LYING_TAR_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_DRY_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_WATER_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_WATER_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_TAR_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_TAR_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_LYING_WATER_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "HUTT_LYING_TAR_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_DRY_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_WATER_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_WATER_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_TAR_0_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_TAR_1_5_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_LYING_WATER_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  },
+  {
+   "row": "ITHORIAN_LYING_TAR_0_25_present",
+   "verdict": "FAIL",
+   "got": "no pawn staged"
+  }
+ ],
+ "pawns": {
+  "COLONIST_ARMOUR|DRY": "Human21323",
+  "COLONIST_ARMOUR|WATER_0_5": "Human21328",
+  "COLONIST_ARMOUR|WATER_1_5": "Human21333",
+  "COLONIST_ARMOUR|TAR_0_5": "Human21338",
+  "COLONIST_ARMOUR|TAR_1_5": "Human21343",
+  "COLONIST_ARMOUR|LYING_WATER_0_25": "Human21348",
+  "COLONIST_ARMOUR|LYING_TAR_0_25": "Human21354",
+  "COLONIST_ROBE_HAT|DRY": "Human21359",
+  "COLONIST_ROBE_HAT|WATER_0_5": "Human21372",
+  "COLONIST_ROBE_HAT|WATER_1_5": "Human21377",
+  "COLONIST_ROBE_HAT|TAR_0_5": "Human21382",
+  "COLONIST_ROBE_HAT|TAR_1_5": "Human21387",
+  "COLONIST_ROBE_HAT|LYING_WATER_0_25": "Human21392",
+  "COLONIST_ROBE_HAT|LYING_TAR_0_25": "Human21397",
+  "COLONIST_PACK|DRY": "Human21403",
+  "COLONIST_PACK|WATER_0_5": "Human21408",
+  "COLONIST_PACK|WATER_1_5": "Human21413",
+  "COLONIST_PACK|TAR_0_5": "Human21419",
+  "COLONIST_PACK|TAR_1_5": "Human21424",
+  "COLONIST_PACK|LYING_WATER_0_25": "Human21429",
+  "COLONIST_PACK|LYING_TAR_0_25": "Human21434",
+  "HARE|DRY": "Hare21439",
+  "HARE|WATER_0_5": "Hare21440",
+  "HARE|WATER_1_5": "Hare21441",
+  "HARE|TAR_0_5": "Hare21442",
+  "HARE|TAR_1_5": "Hare21443",
+  "HARE|LYING_WATER_0_25": "Hare21444",
+  "HARE|LYING_TAR_0_25": "Hare21445",
+  "COBRA|DRY": "Cobra21446",
+  "COBRA|WATER_0_5": "Cobra21447",
+  "COBRA|WATER_1_5": "Cobra21448",
+  "COBRA|TAR_0_5": "Cobra21449",
+  "COBRA|TAR_1_5": "Cobra21450",
+  "COBRA|LYING_WATER_0_25": "Cobra21451",
+  "COBRA|LYING_TAR_0_25": "Cobra21452",
+  "MUFFALO|DRY": "Muffalo21453",
+  "MUFFALO|WATER_0_5": "Muffalo21454",
+  "MUFFALO|WATER_1_5": "Muffalo21455",
+  "MUFFALO|TAR_0_5": "Muffalo21456",
+  "MUFFALO|TAR_1_5": "Muffalo21457",
+  "MUFFALO|LYING_WATER_0_25": "Muffalo21458",
+  "MUFFALO|LYING_TAR_0_25": "Muffalo21459",
+  "THRUMBO|DRY": "Thrumbo21460",
+  "THRUMBO|WATER_0_5": "Thrumbo21461",
+  "THRUMBO|WATER_1_5": "Thrumbo21462",
+  "THRUMBO|TAR_0_5": "Thrumbo21463",
+  "THRUMBO|TAR_1_5": "Thrumbo21464",
+  "THRUMBO|LYING_WATER_0_25": "Thrumbo21465",
+  "THRUMBO|LYING_TAR_0_25": "Thrumbo21466",
+  "MECH_CENTIPEDE|DRY": "Mech_CentipedeBlaster21467",
+  "MECH_CENTIPEDE|WATER_0_5": "Mech_CentipedeBlaster21469",
+  "MECH_CENTIPEDE|WATER_1_5": "Mech_CentipedeBlaster21471",
+  "MECH_CENTIPEDE|TAR_0_5": "Mech_CentipedeBlaster21473",
+  "MECH_CENTIPEDE|TAR_1_5": "Mech_CentipedeBlaster21475",
+  "MECH_CENTIPEDE|LYING_WATER_0_25": "Mech_CentipedeBlaster21477",
+  "MECH_CENTIPEDE|LYING_TAR_0_25": "Mech_CentipedeBlaster21479"
+ }
+}

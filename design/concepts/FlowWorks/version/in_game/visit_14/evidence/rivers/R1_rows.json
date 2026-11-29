@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R1.a",
+  "scene": "R1",
+  "status": "MATCHES",
+  "game": "mod grid: current=7472 fast=3805 edge=3667"
+ },
+ {
+  "id": "R1.b",
+  "scene": "R1",
+  "status": "MATCHES",
+  "game": "moved 3 squares: [(125, 125), (125, 125), (125, 125), (125, 125), (125, 125), (127, 125), (128, 125)]"
+ },
+ {
+  "id": "R1.c",
+  "scene": "R1",
+  "status": "MATCHES",
+  "game": "fast-lane shove test: MOVED 3 from 238,119 to 241,119 lane=2"
+ }
+]

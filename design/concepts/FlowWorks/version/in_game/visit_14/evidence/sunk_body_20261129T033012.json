@@ -1,0 +1,185 @@
+{
+ "script": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\src\\RimMandrake\\FlowWorks\\northstar\\sunk_body_pit_walls_live.py",
+ "started": 1795951813.670658,
+ "pit": [
+  194,
+  200,
+  3
+ ],
+ "bodies": {
+  "east": [
+   196,
+   201
+  ],
+  "west": [
+   194,
+   201
+  ]
+ },
+ "site": {
+  "save": "RM_TestSite_calm_v3",
+  "verified": true,
+  "problems": []
+ },
+ "fill": "FILL applied=9 refused=0 notOwned=0 fluid=default",
+ "pit_read": [
+  {
+   "x": 194,
+   "z": 200,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 195,
+   "z": 200,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 196,
+   "z": 200,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 194,
+   "z": 201,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 195,
+   "z": 201,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 196,
+   "z": 201,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 194,
+   "z": 202,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 195,
+   "z": 202,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  },
+  {
+   "x": 196,
+   "z": 202,
+   "d": 8,
+   "dEff": 8,
+   "dl": 40000,
+   "waterM": 2.0,
+   "fluid": "RM_Fluid_Water",
+   "isExcavated": true,
+   "isSource": false,
+   "isSink": false,
+   "terrain": "WaterDeep"
+  }
+ ],
+ "pawns": {
+  "east": {
+   "id": "Human21169",
+   "cut": "PAWNCUT Human21169 mode=Tinted share=0 tint=1 level=2 height=1.75 clarity=0.45 lying=True humanlike=True noCache=False foot=-0.231 crown=-0.125 line=-0.231 drawZ=201.1",
+   "drawPos": {
+    "x": 196.25,
+    "z": 201.1
+   },
+   "position": {
+    "x": 196,
+    "z": 201
+   }
+  },
+  "west": {
+   "id": "Human21172",
+   "cut": "PAWNCUT Human21172 mode=Tinted share=0 tint=1 level=2 height=1.565 clarity=0.45 lying=True humanlike=True noCache=False foot=-0.226 crown=-0.128 line=-0.226 drawZ=201.1",
+   "drawPos": {
+    "x": 194.75,
+    "z": 201.1
+   },
+   "position": {
+    "x": 194,
+    "z": 201
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "SB_east_body_inside_the_pit",
+   "status": "PASS",
+   "cls": "",
+   "detail": "drawn x 196.250: picture 195.500 .. 197.000, pit 194 .. 197"
+  },
+  {
+   "id": "SB_west_body_inside_the_pit",
+   "status": "PASS",
+   "cls": "",
+   "detail": "drawn x 194.750: picture 194.000 .. 195.500, pit 194 .. 197"
+  }
+ ],
+ "finished": 1795951830.818142
+}

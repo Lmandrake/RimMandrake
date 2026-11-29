@@ -135,8 +135,20 @@ def retext(s, i0, texts, row):
         st.update(short=short, shows=shows, text=look, do=do, group=WP.by_id()[shows]["group"], row=row)
 
 
-def sign_ops(stations):
-    """[place-op] one sign book per station: key = its number, name = its plain short name, LOOK = what it shows, DO = what to do."""
+LOOK_INPUTS = ("src/RimMandrake/FlowWorks/northstar/walk_map.py", "src/RimMandrake/FlowWorks/northstar/owner_review_stage.py")
+
+
+def look_cells(stations):
+    """[cell] one look_changed_labels cell per station (pure): key = its number, name = its short name; its inputs are the two
+    staging scripts and its params its own sign and place, so a station reads changed when its staging or its sign moves
+    (rule 2f, his card of 2026-11-12: "His look, as a labelled cell in the next save")."""
+    return [{"key": str(st["n"]), "name": st["short"], "inputs": list(LOOK_INPUTS),
+             "params": {k: st.get(k) for k in ("short", "shows", "text", "do", "row", "rect")}} for st in stations]
+
+
+def sign_ops(stations, labels=None):
+    """[place-op] one sign book per station: key = its number, name = its plain short name (led by its look label, when it has
+    one: look_changed_labels.sign_name), LOOK = what it shows, DO = what to do."""
     um = os.path.join(HERE, "..", "..", "Utils", "modcheck")
     if um not in sys.path:
         sys.path.insert(0, um)
@@ -144,7 +156,11 @@ def sign_ops(stations):
     out = []
     for st in stations:
         x, z = R.station_label_cell(st)
-        out.append(RMAP.sign_book(x, z, "%d" % st["n"], st["short"], look=st["text"], do=st.get("do", "")))
+        name = st["short"]
+        lab = (labels or {}).get(str(st["n"]))
+        if lab:
+            name = "[%s] %s" % (lab.upper(), name)
+        out.append(RMAP.sign_book(x, z, "%d" % st["n"], name, look=st["text"], do=st.get("do", "")))
     return out
 
 
@@ -861,11 +877,38 @@ def park_colonists(s, w):
 
 
 # ------------------------------------------------------------------ live
+def look_labels(s):
+    """-> {station key: label} from look_changed_labels (his last look, rule 2f); a reading that could not look is a NOTE that
+    says the signs were NOT labelled, never 'every station new'."""
+    um = os.path.join(HERE, "..", "..", "Utils")
+    if um not in sys.path:
+        sys.path.insert(0, um)
+    import look_changed_labels as LC  # noqa: E402
+    res = LC.label_cells("FlowWorks", look_cells(s.stations))
+    if res.get("why"):
+        s.notes.append("look labels NOT set (could not look): %s" % "; ".join(res["why"])[:200])
+        return {}
+    s.look_notes = res.get("notes") or []
+    if s.look_notes:     # no notes sign is built yet: say so loudly, never drop his removed cells silently
+        s.notes.append("%d removed-since-your-last-look line(s) NOT on a notes sign: %s" % (len(s.look_notes), s.look_notes[:3]))
+    s.say("LOOK LABELS: last look %s; %d new, %d changed, %d removed" % (res.get("last_look"),
+          sum(1 for v in res["labels"].values() if v == LC.LABEL_NEW), sum(1 for v in res["labels"].values() if v == LC.LABEL_CHANGED),
+          len(s.look_notes)))
+    return res["labels"]
+
+
+def record_look(s, name):
+    """Write look_cells/<save>.json once the save is on disk: the cells he will look at."""
+    import look_changed_labels as LC  # noqa: E402  (look_labels put Utils on the path)
+    s.say("LOOK CELLS -> %s" % LC.record("FlowWorks", name, look_cells(s.stations)))
+
+
 def place_signs(s, w):
     s.chk("review_label clear", w.call("jawa/review_label", action="clear", tag=R.LABEL_TAG))
     s.chk("review_label add", w.call("jawa/review_label", action="add", ops="\n".join(R.station_label_ops(s.stations)), tag=R.LABEL_TAG))
     w.call("jawa/review_sign", action="clear", prefix="SIGN ")
-    r = w.call("jawa/review_sign", action="place", ops="\n".join(sign_ops(s.stations))) or {}
+    labels = look_labels(s)
+    r = w.call("jawa/review_sign", action="place", ops="\n".join(sign_ops(s.stations, labels))) or {}
     if r.get("refused") or r.get("success") is False:
         s.notes.append("station signs REFUSED: %s" % str(r.get("refused") or r)[:200])
     s.chk("kill_hostiles (final)", w.call("jawa/kill_hostiles"))
@@ -993,6 +1036,10 @@ def main(argv=None):
         if not r.get("path") or r.get("success") is False:
             s.notes.append("save_game gave no path or FAILED: %s" % str(r)[:140])
         s.say("SAVE %s -> %s" % (name, r.get("path")))
+        if r.get("path") and r.get("success") is not False and not a.shots_only:
+            record_look(s, name)
+        for ln in getattr(s, "look_notes", []):
+            s.say("REMOVED SINCE HIS LAST LOOK: %s" % ln)
     if a.out and not a.shots_only:
         with open(os.path.join(out, "stations.md"), "w", encoding="utf-8") as f:
             f.write(stations_md(s.stations, None if a.no_save else name + ".rws"))

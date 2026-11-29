@@ -1,0 +1,4 @@
+PASS design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_one_network_20261129T032536.json 
+[bridge split] 71.2 s wall: load 0.5 / ticks 18.5 / reads 2.8 / other 14.9 / outside calls 34.5 s
+[bridge split] WARN 234 calls of jawa/mod_settings_fields (10.4 s): batch them
+[bridge split] WARN 100 calls of jawa/safe_advance (18.5 s): batch them

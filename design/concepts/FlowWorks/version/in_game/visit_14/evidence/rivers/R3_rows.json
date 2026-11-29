@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R3.a",
+  "scene": "R3",
+  "status": "MATCHES",
+  "game": "pending 0 -> 3 after 250 ticks (6 colonists staged)"
+ },
+ {
+  "id": "R3.b",
+  "scene": "R3",
+  "status": "MATCHES",
+  "game": "walk-home call: SWEPT pending=0"
+ },
+ {
+  "id": "R3.c",
+  "scene": "R3",
+  "status": "MATCHES",
+  "game": "washed away ['Human474139', 'Human474145', 'Human474151']; back on the map after return: ['Human474139', 'Human474145', 'Human474151']"
+ },
+ {
+  "id": "R3.d",
+  "scene": "R3",
+  "status": "UNMEASURED",
+  "game": "the 'Swept away' / 'Back from the river' letters are not read by this walk (the river suite's swept chain reads them)"
+ }
+]

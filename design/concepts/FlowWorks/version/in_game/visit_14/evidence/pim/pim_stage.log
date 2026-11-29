@@ -1,0 +1,132 @@
+companion {"companionSha": "fbc6c2dd7cd787739035dd65fe4dbfdf28c037a2", "companionVersion": "0.1.0+fbc6c2dd7cd787739035dd65fe4dbfdf28c037a2", "companionFileSha256": "008e418987e2e52cbbf5b9283f6e1413483b8e9943b08fce7521891d194e8ccc", "companionPath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld\
+reset "RESET cells=2100 levels=8400 rolled=0 released=0 bodies=0 swim=0 left=0"
+vanished_old_pawns 56
+open_sky_before_stage {"ok": true, "rect": [28, 31, 76, 116], "roofCells": [], "rockCells": [], "why": [], "cleared": {"roofOp": {"success": true, "cellsChanged": 0, "cellsFailedVerify": 0}}}
+open_sky_after_clear {"ok": true, "rect": [28, 31, 76, 116], "roofCells": [], "rockCells": [], "why": [], "cleared": null}
+fill_COLONIST_ARMOUR_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ARMOUR_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ARMOUR_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_ARMOUR_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_ARMOUR_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ARMOUR_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_ROBE_HAT_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ROBE_HAT_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ROBE_HAT_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_ROBE_HAT_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_ROBE_HAT_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_ROBE_HAT_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_PACK_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_PACK_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_PACK_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_PACK_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COLONIST_PACK_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COLONIST_PACK_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HARE_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HARE_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HARE_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HARE_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HARE_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HARE_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COBRA_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COBRA_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COBRA_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COBRA_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_COBRA_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_COBRA_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MUFFALO_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MUFFALO_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MUFFALO_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MUFFALO_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MUFFALO_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MUFFALO_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_THRUMBO_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_THRUMBO_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_THRUMBO_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_THRUMBO_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_THRUMBO_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_THRUMBO_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MECH_CENTIPEDE_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MECH_CENTIPEDE_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MECH_CENTIPEDE_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MECH_CENTIPEDE_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_MECH_CENTIPEDE_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_MECH_CENTIPEDE_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_DROID_T3_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_DROID_T3_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_DROID_T3_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_DROID_T3_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_DROID_T3_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_DROID_T3_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_JAWA_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_JAWA_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_JAWA_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_JAWA_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_JAWA_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_JAWA_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HUTT_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HUTT_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HUTT_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HUTT_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_HUTT_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_HUTT_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_ITHORIAN_WATER_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_ITHORIAN_WATER_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_ITHORIAN_TAR_0_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_ITHORIAN_TAR_1_5 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+fill_ITHORIAN_LYING_WATER_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=default"
+fill_ITHORIAN_LYING_TAR_0_25 "FILL applied=25 refused=0 notOwned=0 fluid=RM_Fluid_Tar"
+lying_COLONIST_ARMOUR_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135024, 'frameReply': 135024, 'sameFrame'"
+lying_COLONIST_ARMOUR_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135054, 'frameReply': 135054, 'sameFrame'"
+lying_COLONIST_ROBE_HAT_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135165, 'frameReply': 135165, 'sameFrame'"
+lying_COLONIST_ROBE_HAT_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135190, 'frameReply': 135190, 'sameFrame'"
+lying_COLONIST_PACK_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135294, 'frameReply': 135294, 'sameFrame'"
+lying_COLONIST_PACK_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135319, 'frameReply': 135319, 'sameFrame'"
+lying_HARE_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135377, 'frameReply': 135377, 'sameFrame'"
+lying_HARE_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135395, 'frameReply': 135395, 'sameFrame'"
+lying_COBRA_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135454, 'frameReply': 135454, 'sameFrame'"
+lying_COBRA_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135470, 'frameReply': 135470, 'sameFrame'"
+lying_MUFFALO_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135528, 'frameReply': 135528, 'sameFrame'"
+lying_MUFFALO_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135545, 'frameReply': 135545, 'sameFrame'"
+lying_THRUMBO_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135607, 'frameReply': 135607, 'sameFrame'"
+lying_THRUMBO_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135623, 'frameReply': 135623, 'sameFrame'"
+lying_MECH_CENTIPEDE_LYING_WATER_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135683, 'frameReply': 135683, 'sameFrame'"
+lying_MECH_CENTIPEDE_LYING_TAR_0_25 "{'success': True, 'action': 'add', 'didWhat': 'added Anesthetic (whole body)', 'readBack': {'ok': True, 'tool': 'jawa/pawn_health', 'faults': [], 'frameOpen': 135699, 'frameReply': 135699, 'sameFrame'"
+FAIL {"row": "DROID_T3_DRY_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_d096ac8e58024ac9b07ce0144c5038ba', 'Status': 'Completed', 'Success': True, 'DurationMs
+FAIL {"row": "DROID_T3_WATER_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_869cff80ce7e4071a4321330be447536', 'Status': 'Completed', 'Success': True, 'Dura
+FAIL {"row": "DROID_T3_WATER_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_1895eb2247f3466198733b250b8c0ce8', 'Status': 'Completed', 'Success': True, 'Dura
+FAIL {"row": "DROID_T3_TAR_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_ad39329d2dba4526b735666d244113e4', 'Status': 'Completed', 'Success': True, 'Durati
+FAIL {"row": "DROID_T3_TAR_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_3810a7937eea4de6b4815250b8933bc6', 'Status': 'Completed', 'Success': True, 'Durati
+FAIL {"row": "DROID_T3_LYING_WATER_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_55ea646e0a384887bf192386681d5d3f', 'Status': 'Completed', 'Success': True
+FAIL {"row": "DROID_T3_LYING_TAR_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_DW_KotORDroidColonist_T3UD'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_270443c4a28544f4a78ec7890edb524e', 'Status': 'Completed', 'Success': True, 
+FAIL {"row": "JAWA_DRY_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_3194092cd98c48109db1ea467bb4d98f', 'Status': 'Completed', 'Success': True, 'DurationMs': 34}, 's
+FAIL {"row": "JAWA_WATER_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_0a09a28bbe26443598838275bdb739e5', 'Status': 'Completed', 'Success': True, 'DurationMs': 3
+FAIL {"row": "JAWA_WATER_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_d9524bc4ecbb4b62aa7e84c6832ef392', 'Status': 'Completed', 'Success': True, 'DurationMs': 5
+FAIL {"row": "JAWA_TAR_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_9c82b135e33942ac8fe92f374d328908', 'Status': 'Completed', 'Success': True, 'DurationMs': 33}
+FAIL {"row": "JAWA_TAR_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_2059d4f81b34420aa202155ae5808078', 'Status': 'Completed', 'Success': True, 'DurationMs': 45}
+FAIL {"row": "JAWA_LYING_WATER_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_176653ca7b444bd3b3fa804d93d16e93', 'Status': 'Completed', 'Success': True, 'Duratio
+FAIL {"row": "JAWA_LYING_TAR_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeJawa_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_132fdc52b7724f57ba939ff9df26a5b2', 'Status': 'Completed', 'Success': True, 'DurationM
+FAIL {"row": "HUTT_DRY_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_e35a8b62a72942fdbc089d1e9a1be30e', 'Status': 'Completed', 'Success': True, 'DurationMs': 48}, 's
+FAIL {"row": "HUTT_WATER_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_a04ffe9718374de18cd11ff5e68f3ffa', 'Status': 'Completed', 'Success': True, 'DurationMs': 4
+FAIL {"row": "HUTT_WATER_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_94b161f1ca254e46b7c059701f5ad7c2', 'Status': 'Completed', 'Success': True, 'DurationMs': 4
+FAIL {"row": "HUTT_TAR_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_e53f2cddd39d41b4b6b4d24ad404591e', 'Status': 'Completed', 'Success': True, 'DurationMs': 49}
+FAIL {"row": "HUTT_TAR_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_829fad4e6c7e4804a707b93dc0ecbc28', 'Status': 'Completed', 'Success': True, 'DurationMs': 45}
+FAIL {"row": "HUTT_LYING_WATER_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_f08807c829cc4c70a6c22e77a6f6835f', 'Status': 'Completed', 'Success': True, 'Duratio
+FAIL {"row": "HUTT_LYING_TAR_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeHutt_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_0f24b3dc7de3453986658f7dc4318cec', 'Status': 'Completed', 'Success': True, 'DurationM
+FAIL {"row": "ITHORIAN_DRY_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_9747294c27344732952433df43e03b65', 'Status': 'Completed', 'Success': True, 'DurationMs':
+FAIL {"row": "ITHORIAN_WATER_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_57e3e34cf4f84a32aa4920fff1496458', 'Status': 'Completed', 'Success': True, 'Durati
+FAIL {"row": "ITHORIAN_WATER_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_aafb78376daf45c6a75dbb840846f275', 'Status': 'Completed', 'Success': True, 'Durati
+FAIL {"row": "ITHORIAN_TAR_0_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_7ba87b5691ab4d0aa1cbb7772f883fdc', 'Status': 'Completed', 'Success': True, 'Duration
+FAIL {"row": "ITHORIAN_TAR_1_5_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_5ac02f4166ab462c9a0211f9532f76e9', 'Status': 'Completed', 'Success': True, 'Duration
+FAIL {"row": "ITHORIAN_LYING_WATER_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_85dd8d0d9c994d119ce0569ea175ffa3', 'Status': 'Completed', 'Success': True, 
+FAIL {"row": "ITHORIAN_LYING_TAR_0_25_spawned", "verdict": "FAIL", "got": "{'success': False, 'message': \"No PawnKindDef named 'RSW_RimMandrakeIthorian_Kind'.\", 'details': {'suggestions': []}, 'operation': {'OperationId': 'op_66c8a8bc9d0c4af4acf23d79e17dda28', 'Status': 'Completed', 'Success': True, 'D
+turned_south 56
+labels {"success": true, "added": 20}
+staged {"pawns": 56}
+elapsed_s 217.6
+[bridge split] 217.3 s wall: load 0.0 / ticks 0.0 / reads 0.5 / other 125.9 / outside calls 90.9 s
+[bridge split] WARN 2100 calls of jawa/flowworks_excavation_drive (107.9 s): batch them
+[bridge split] WARN 98 calls of jawa/pawn_gear (4.0 s): batch them
+[bridge split] WARN 89 calls of jawa/static_call (4.9 s): batch them
+[bridge split] WARN 84 calls of jawa/spawn_pawn (3.4 s): batch them
+[bridge split] WARN 56 calls of jawa/pawn_force_incapacitate (2.2 s): batch them
+[bridge split] WARN 56 calls of jawa/set_pawn_rotation (2.3 s): batch them

@@ -1,0 +1,2 @@
+NOT A RIVER SITE: this map has no moving river water (use --prep or run river_site.py first)
+[bridge split] 1.2 s wall: load 0.0 / ticks 0.0 / reads 0.3 / other 0.1 / outside calls 0.9 s
