@@ -214,7 +214,8 @@ def build_live(out=LIVE_ARRIVALS, root=REPO, lane_dir=None, t0="2026-11-23T08:00
         p = it.caused_by
         f.update(title=it.title, home=WB._home(it), home_at=home_at.get(iid), caused_by=p,
                  parent_home=WB._home(w.items[p]) if p in w.items else None, parent_home_at=home_at.get(p),
-                 mod=(r.get("mod") if isinstance(r, dict) else None), lane_taken=iid in taken, old=False)
+                 mod=(r.get("mod") if isinstance(r, dict) else None), lane_taken=iid in taken, old=False,
+                 kind=getattr(it, "kind", None))
         out_rows.append(f)
     have = {f["id"] for f in out_rows}
     for a in load()["arrivals"]:     # the old tickets that lane bundles took in those days (filed before T0)
@@ -222,14 +223,15 @@ def build_live(out=LIVE_ARRIVALS, root=REPO, lane_dir=None, t0="2026-11-23T08:00
             out_rows.append({"id": a["id"], "filed": a["filed"], "window": None, "check_at": None, "route_at": None,
                              "claim_at": None, "closed_at": None, "title": a["title"], "home": a.get("home"),
                              "home_at": 0, "caused_by": a.get("caused_by"), "parent_home": a.get("parent_home"),
-                             "parent_home_at": 0, "mod": None, "lane_taken": True, "old": True})
+                             "parent_home_at": 0, "mod": None, "lane_taken": True, "old": True,
+                             "kind": getattr(w.items.get(a["id"]), "kind", None)})
     out_rows.sort(key=lambda f: (f["filed"], f["id"]))
     import subprocess
     head = subprocess.run(["git", "-C", root, "rev-parse", "--short=10", "HEAD"], capture_output=True, text=True,
                           timeout=60).stdout.strip() or "UNMEASURED"     # hang guard: rev-parse runs in under 1 s
     doc = ("The arrivals of the ticket lane for bundle_replay.replay_live: each ticket filed %s to %s (the ledger at %s), "
            "with the times of its first check, route, claim and close, its home and its parent's home with the time "
-           "each was first set, its mod (mod_work), whether a lane launch took it (ticks.jsonl, the bundle store), and "
+           "each was first set, its kind (live_route leaves out an owed one), its mod (mod_work), whether a lane launch took it (ticks.jsonl, the bundle store), and "
            "whether a window filed it (no role_unit); lane: the live lane's own figures of each day without the code "
            "review tickets (live_lane); plus each old ticket of arrivals_2026-11-23_to_27.json that an "
            "onboarding run took (old, filed: its first launch). Made by bundle_replay.py build-live for item "

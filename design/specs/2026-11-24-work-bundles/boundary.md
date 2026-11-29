@@ -347,6 +347,11 @@ a Shape run of its own is a bundle of 1.
 | `shape_by_home_cause` (also: a `cause:` home onboards its old tickets) | 4 h | 49 / 1 / 45 | 45 / 1 / 33 | 39 / 1 / 31 | 4.2 h |
 | `shape_by_home_nohold` (Shape rows grouped, not held) | 4 h | 54 / 1 / 51 | 49 / 1 / 38 | 44 / 1 / 41 | 4.7 h |
 
+The table above was measured on a fixture whose arrivals had no kind, so its replay took 181 owed tickets (202 of the
+1291 arrivals are owed). Re-measured 2026-11-29 with each arrival's kind in the fixture and no wait by time (`--live
+--day <day>`, hold 4 h): `live` reads Nov 25 49 / 1 / 47, Nov 26 65 / 1 / 56, Nov 27 41 / 1 / 38; `shape_by_home` reads
+39 / 1 / 35, 48 / 1 / 34, 38 / 1 / 33. Every rule still reads median 1 on each day, so the pick below stands.
+
 Each rule at each hold from 0 to 24 h reads median 1 on each day. The replay reads close to the live lane: on Nov 27,
 with the game work kept in (the game pause began that morning), the `live` rule reads 56 runs, median 1, 53 singles (95%);
 the lane read 70 launches, median 1, 64 singles (91%). The lane's 14 more launches are reruns, judge and lane-cause runs
@@ -381,8 +386,9 @@ checked against the lane of those days; every other use of the replay has no wai
   ticket. Under `shape_by_home` the Shape rows of one `cause:` home are one run held for the hold,
   and an `item:` ticket is never held. An empty tick starts nothing. Seen red on the parent (no `replay_live`) and on
   eight planted faults, each caught: an owed ticket taken, a leased (claimed) ticket taken, the hold on onboarding, no
-  urgent rule, an `item:` hold, no Shape grouping, a filer's claim ignored, the review switch ignored. Test:
-  `t_the_live_replay_models_the_live_routes`.
+  urgent rule, an `item:` hold, no Shape grouping, a filer's claim ignored, the review switch ignored. Each arrival of
+  the frozen fixture carries its kind, and the replay over it takes no owed ticket (seen red on the fixture of
+  2026-11-27, which had no kind: 181 owed tickets taken). Test: `t_the_live_replay_models_the_live_routes`.
 - **an-owed-ticket-joins-no-run.** A ticket of kind `owed` is never an old ticket (`is_old`), never a joiner of a
   lane bundle (`list_dispatch.join_candidates`) and never a member of a mod's road-back bundle (`mod_members`), with or
   without a check. Test: `t_an_owed_ticket_joins_no_run`.

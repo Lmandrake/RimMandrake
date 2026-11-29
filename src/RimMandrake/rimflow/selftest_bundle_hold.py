@@ -297,6 +297,16 @@ def t_the_live_replay_models_the_live_routes():
     chk(b and b["at"] - T0 < R.TICK_S, "shape_by_home: the OPS_ ticket still starts at once: %s" % b)
     empty = _live([])
     chk(empty["bundles"] == [] and empty["held_s"] == {}, "an empty tick: no run, no wait")
+    # the frozen fixture: live_route reads an arrival's kind, so each arrival must carry it, and the replay over the real
+    # arrivals takes no owed ticket (a fixture without kind let 181 owed tickets of Nov 23 to 27 into every replay)
+    fx = R.load(R.LIVE_ARRIVALS)
+    no_kind = [a["id"] for a in fx["arrivals"] if "kind" not in a]
+    owed = {a["id"] for a in fx["arrivals"] if str(a.get("kind") or "").lower() == "owed"}
+    taken = sorted(m for rv in (False, True) for b in R.replay_live(fx, 4 * 3600, 5, review=rv, game=True)["bundles"]
+                   for m in b["members"] if m in owed)
+    chk(not no_kind and owed and not taken,
+        "the frozen fixture: every arrival carries its kind (%d lack it, e.g. %s), %d are owed, and the replay over it "
+        "takes none of them (%d taken, e.g. %s)" % (len(no_kind), no_kind[:2], len(owed), len(taken), taken[:2]))
 
 
 def t_the_live_replay_reads_close_to_the_lane():
