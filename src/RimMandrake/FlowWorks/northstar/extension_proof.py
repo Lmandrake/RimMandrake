@@ -49,23 +49,8 @@ import extensions as EXT  # noqa: E402
 import extensions_rivers as RIV  # noqa: E402  (River Works merge 409d1f57c: its chains run here too)
 import clockgate as CG  # noqa: E402
 
-# In-game visit 14 (2026-11-28): Pyrelands (in mandrake.rm.biomes, on flowworks_list) sends one ThreatSmall letter "No water
-# here" per player home with no open water (MapComponent_BurnLine.WarnIfDry); the dry calm site has none. Beside a chain's own
-# declared hostile it voided plot_G_pit (is_fixture_arrival refuses any threat letter). The suite runs inside this expected
-# disturbance: exactly that letter, and the arrival of a hostile the test declared, resume; nothing else does
-# (selftest_extension_proof_site_letter.py).
-DRY_LAND_LETTER = "No water here"
-
-
-def _site_noise(t):
-    if t.get("critical"):
-        return False
-    if t.get("kind") == "letter":
-        return t.get("subject") == DRY_LAND_LETTER
-    return t.get("kind") == "hostile_arrival" and CG._thing_number(t.get("subjectId")) in CG.FIXTURE_IDS
-
-
-SITE_NOISE = ("Pyrelands' one-time dry-land letter beside the test's own fixture", _site_noise)
+# Pyrelands' dry-land letter beside a chain's own declared hostile: the one expected disturbance (site_noise.py).
+from site_noise import DRY_LAND_LETTER, SITE_NOISE, _site_noise  # noqa: E402,F401
 
 
 def declared():

@@ -3572,14 +3572,18 @@ def main():
             r = T.load_site(B.call, 'calm', name=occupied, check=False, map_controls=('modal_broker',))
             require(r['verified'], 'occupied reload failed: '+str(r))
             return r
-        if a.scene != 'scene_hole_prison':
-            out = STAGE3_SCENES[a.scene](B, snapshot, reload_snapshot, res, save_mid=save_occupied, load_mid=load_occupied)
-            require(out['status'] == 'PASS', 'rows not all PASS: %s' % [(x['id'], x['status']) for x in out['rows']])
-            res['status'] = 'PASS'
-            return 0
-        scene_hole_prison(B, snapshot, reload_snapshot, res, relative=not a.absolute, abort=a.abort,
-                          save_occupied=save_occupied, load_occupied=load_occupied,
-                          expected_sha256=hashlib.sha256((HERE.parent/'Assemblies/RimMandrakeFlowWorks.dll').read_bytes()).hexdigest())
+        # Pyrelands' dry-land letter beside a scene's own declared hostile resumes (site_noise.py; visit 14, sc_hole_prison
+        # 21:50 PST was voided by it); every other stop still stops.
+        from site_noise import SITE_NOISE
+        with CG.expected_disturbance(*SITE_NOISE):
+            if a.scene != 'scene_hole_prison':
+                out = STAGE3_SCENES[a.scene](B, snapshot, reload_snapshot, res, save_mid=save_occupied, load_mid=load_occupied)
+                require(out['status'] == 'PASS', 'rows not all PASS: %s' % [(x['id'], x['status']) for x in out['rows']])
+                res['status'] = 'PASS'
+                return 0
+            scene_hole_prison(B, snapshot, reload_snapshot, res, relative=not a.absolute, abort=a.abort,
+                              save_occupied=save_occupied, load_occupied=load_occupied,
+                              expected_sha256=hashlib.sha256((HERE.parent/'Assemblies/RimMandrakeFlowWorks.dll').read_bytes()).hexdigest())
         res['status'] = 'PASS'
     except Exception as e:
         res['status'], res['error'] = 'FAIL', repr(e)

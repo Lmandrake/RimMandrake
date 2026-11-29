@@ -64,5 +64,33 @@ check(CG.expected_stop_label(stop(dict(LETTER, critical=True)), [(label, pred, N
       "a critical letter still stops")
 CG.FIXTURE_IDS.clear()
 
+# concept_scenes (visit 14, ArchBig, 2026-11-28 21:50 PST): sc_hole_prison stopped on its own two declared Pirates beside the same
+# letter (evidence sc_hole_prison_20261128T214957). The recorded stop resumes under the one shared rule, and concept_scenes.main
+# runs every scene inside it (red before: main had no expected_disturbance).
+HOLE = [{"seq": 43, "kind": "hostile_arrival", "severity": "threat", "tick": 32, "map": 0, "subjectId": 24588, "subject": "Turtle",
+         "critical": False, "declared": False, "detail": "present at arm: Human Pirate (humanlike)"},
+        {"seq": 44, "kind": "hostile_arrival", "severity": "threat", "tick": 32, "map": 0, "subjectId": 24594, "subject": "Hakuja",
+         "critical": False, "declared": False, "detail": "present at arm: Human Pirate (humanlike)"},
+        dict(LETTER, seq=45, tick=63)]
+hole = {"state": "stopped", "stopBy": HOLE[0], "triggers": HOLE}
+CG.FIXTURE_IDS.update({24588, 24594})
+check(CG.expected_stop_label(hole, [(label, pred, None)]) == label, "the sc_hole_prison stop (two declared Pirates + letter) resumes")
+CG.FIXTURE_IDS.discard(24594)
+check(CG.expected_stop_label(hole, [(label, pred, None)]) is None, "one of the two Pirates undeclared: still stops")
+CG.FIXTURE_IDS.clear()
+
+import ast  # noqa: E402
+tree = ast.parse(open(os.path.join(HERE, "concept_scenes.py"), encoding="utf-8").read())
+main = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
+wraps = main is not None and any(
+    isinstance(w, ast.With) and any(isinstance(i.context_expr, ast.Call) and getattr(i.context_expr.func, "attr", "") == "expected_disturbance"
+                                    and any(isinstance(a, ast.Starred) and getattr(a.value, "id", "") == "SITE_NOISE"
+                                            for a in i.context_expr.args) for i in w.items)
+    and any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "scene_hole_prison" for c in ast.walk(w))
+    for w in ast.walk(main))
+check(wraps, "concept_scenes.main runs its scenes (scene_hole_prison included) inside CG.expected_disturbance(*SITE_NOISE)")
+import site_noise as SN  # noqa: E402
+check(EP.SITE_NOISE is SN.SITE_NOISE, "extension_proof and concept_scenes share site_noise.SITE_NOISE (one rule)")
+
 print("selftest_extension_proof_site_letter.py: %d failure(s)" % len(fails))
 sys.exit(1 if fails else 0)
