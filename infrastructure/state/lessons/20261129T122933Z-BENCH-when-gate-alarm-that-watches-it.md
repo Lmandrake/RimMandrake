@@ -1,0 +1,3 @@
+When a gate and the alarm that watches it each count the same room, they must count with the same rule. list_dispatch's slot_free took len(launches) as Archmagi's same-tick runs. That count included bundle joins (which start no run) and runs sent to SteveDesktop, while free_room counted Archmagi runs only. So the gate held a ticket at slots_full that free_room read as fitting a free slot, and LIST_IDLE_ROOM fired (2026-11-29 3:41 AM PST, '5 same-tick launches' with one run started). Count room once, from the counter that changes when a run really starts (live_total - live0).
+item: OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC
+home: design/specs/2026-11-23-list-dispatch/boundary.md
