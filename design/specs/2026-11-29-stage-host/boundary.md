@@ -1,6 +1,8 @@
 # Stage host: a Maturation run that needs no game starts on SteveDesktop while Archmagi is at its load line, boundary page
 
-Version 0.1.0. Code: `src/RimMandrake/rimflow/stage_host.py` (the rule), with its seams in
+Version 0.1.0.
+
+Code: `src/RimMandrake/rimflow/stage_host.py` (the rule), with its seams in
 `src/RimMandrake/rimflow/maturation_dispatch.py` (`placed_kw`, `booked_host`, `execute`, `launch_stage`, `ledger_open`
 `remote`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`_execute_one`, `launch_brief` `host`),
 `src/RimMandrake/rimflow/maturation.py` (`launch_mod` `host`, `seal_steward` `place`),
