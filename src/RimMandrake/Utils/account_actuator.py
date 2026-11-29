@@ -224,6 +224,14 @@ def drained(d: dict, plan: dict, live_runs) -> dict:
                    + str(d.get("why"))}
 
 
+def pull_waits(d: dict, plan: dict, runs) -> bool:
+    """A switch above the line (a pull: `under` false) with a run live, or the runs unread, and a drain bound set:
+    it waits while the runs finish, at most pull_drain_max_s (0 for a `switch --now`: it goes at once)."""
+    bound = plan.get("pull_drain_max_s") or 0
+    return (d.get("do") == "switch" and not d.get("under") and (runs is None or bool(runs))
+            and isinstance(bound, (int, float)) and bound > 0)
+
+
 def lowered(ep: dict, line) -> bool:
     """The account's line fell after its warning (a dated exception opened more of it): the warning no longer stands."""
     return line is not None and ep.get("line") is not None and line < ep["line"]
@@ -682,7 +690,9 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
                 d = pre  # a brake on a spent account is never deferred behind a slow poll (agents keep burning)
             else:
                 if pre["do"] in ACTS:       # a stopped fleet stays a stop; the rest brake soft during the poll
-                    write_notice(pre if pre["do"] == "stopped" else {**pre, "do": "soft"}, now)
+                    # a pull's drain goes on through the poll: its start still bounds the wait, and no launch slips in
+                    write_notice(pre if pre["do"] == "stopped" else {**pre, "do": "soft", **(
+                        {"drain": True} if pull_waits(pre, plan, runs) else {})}, now)
                 state["last_poll"] = iso(now)
                 save_state(state)
                 poll_fn()
@@ -762,14 +772,14 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
             brake.update({**d2, "do": "stop", "key": d2["key"] if d2["do"] == "stop" else stop_key(live, m2.get(live) or {}, n2)})
             return ["fleet-stop"]
         return same
-    if d["do"] == "switch" and not d.get("under") and (runs is None or runs):
+    if pull_waits(d, plan, runs):
         # a switch made above the line (a priority or reset pull, nothing spent) waits while a detached run is live, so
         # it finishes on its own account and keeps its cache (owner 2026-11-20, "live runs finish past"); at most
         # pull_drain_max_s after the first drain notice. A switch at or under the line waits in decide (drained).
-        bound = plan.get("pull_drain_max_s") or 0
+        bound = plan["pull_drain_max_s"]
         nt = read_json(OUT / "notice.json", {}) or {}
         since = epoch(nt.get("since")) if nt.get("state") == "soft" and nt.get("drain") else None
-        if isinstance(bound, (int, float)) and bound > 0 and (since is None or now - since < bound):
+        if since is None or now - since < bound:
             write_notice({**d, "do": "soft", "drain": True,
                           "why": f"the switch to {d['to']} waits while live runs finish: {d.get('why')}"}, now)
             left_s = int(bound - (now - since)) if since is not None else int(bound)

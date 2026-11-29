@@ -139,6 +139,38 @@ def t_a_pull_switch_waits_for_live_runs():
     acts = go(NOW + bound + 800, [])
     check(n + ": with no live run the pull switch goes at once", "use" in acts, acts)
 
+    # a rescue near the warning line: decide asks for a poll at each timed pass (account_plan.decide, `need`, before the
+    # rescue) and the polled decision is the pull. The poll keeps the drain: its start still bounds the wait, and no
+    # launch slips in while the poll runs (the notice is soft with drain true then too).
+    for k in list(ACT.read_markers()):
+        (TMP / "out" / "markers" / f"{k}.json").unlink()
+    (TMP / "out" / "notice.json").unlink()
+    ACT.save_state({})
+    in_poll = []
+
+    def decide_polls(_m, live, _now, _p, _s, _mk, polled=False, **_kw):
+        d = decide(_m, live, _now, _p, _s, _mk)
+        return d if polled else {**d, "do": "poll", "poll": True}
+
+    def poll():
+        in_poll.append(json.loads((TMP / "out" / "notice.json").read_text()))
+
+    def go_poll(now, runs):
+        (TMP / "live.txt").write_text("system")
+        calls.write_text("")
+        ACT.check(decide_polls, lambda: numbers, now=now, meter_fn=lambda: meter, poll_fn=poll, runs_fn=lambda: runs)
+        return [ln.split()[0] for ln in calls.read_text().splitlines() if ln.split() and ln.split()[0] != "--json"]
+    t0, went = NOW + 86400, None
+    for k in range(int(bound / 300) + 3):       # one timed pass each 5 min, the run live throughout
+        if "use" in go_poll(t0 + k * 300, RUN):
+            went = k * 300
+            break
+    check(n + ": a pull whose passes poll still goes at the bound", went is not None and bound <= went <= bound + 300,
+          went)
+    check(n + ": while the poll runs the notice still refuses a new launch (soft, drain true)",
+          bool(in_poll) and all(x.get("state") == "soft" and x.get("drain") is True for x in in_poll[1:]),
+          [(x.get("state"), x.get("drain")) for x in in_poll[:3]])
+
 
 def t_a_new_launch_waits_while_the_account_drains():
     import detached_helper as DH
