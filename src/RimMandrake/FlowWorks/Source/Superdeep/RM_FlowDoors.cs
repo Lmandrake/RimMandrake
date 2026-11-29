@@ -618,10 +618,21 @@ namespace RimMandrake.FlowWorks
 
 		/// <summary>RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE: the edge a shut sluice's panel stands on, as a direction
 		/// (its Rot4: 0 N, 1 E, 2 S, 3 W, the order of GenAdj.CardinalDirections and RM_FlowKernel.Cardinal); -1 for any other
-		/// edifice, a lifted sluice, a grate or none.</summary>
+		/// edifice, a lifted sluice, a grate or none. The direction is the one the door is drawn with
+		/// (DoorUtility.DoorRotationAt, RM_Patch_FlowDoorFacing), read now: vanilla stores a 1x1 door's turn in Rotation only
+		/// when it draws the door, so a sluice nobody has looked at yet kept its spawn rotation and sealed the wrong edge
+		/// (in-game visit 14: a sluice across an east-west canal stayed Rot North and the water ran past it).</summary>
 		public static int SealPanel(Building edifice)
 		{
-			return SealsLiquid(edifice) ? edifice.Rotation.AsInt : -1;
+			if (!SealsLiquid(edifice))
+			{
+				return -1;
+			}
+			if (edifice.Spawned && edifice.def.size == IntVec2.One)
+			{
+				return DoorUtility.DoorRotationAt(edifice.Position, edifice.Map, edifice.def.building?.preferConnectingToFences ?? false).AsInt;
+			}
+			return edifice.Rotation.AsInt;
 		}
 
 		/// <summary>Is the step from cell index <paramref name="from"/> in direction <paramref name="d"/> to <paramref name="to"/>
