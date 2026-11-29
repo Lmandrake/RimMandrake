@@ -113,11 +113,12 @@ def t_records_what_a_test_reads(tmp):
         for argv in (["systemctl", "--user", "show", "-p", "ActiveState", "--value", "rm-x.service"],
                      ["systemctl", "--user", "is-active", "rm-x.timer"], ["journalctl", "--user", "-u", "rm-x", "-n", "5"]):
             f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))
-    check(not DR.parse(st)["unknown"], "records-what-a-test-reads: systemctl show/is-active and journalctl read no file of "
-          "the tree (%s)" % DR.parse(st)["unknown"])
+    st_unknown = DR.parse(st)["unknown"]
+    check(not st_unknown, "records-what-a-test-reads: systemctl show/is-active and journalctl read no file of the tree (%s)"
+          % st_unknown)
     for argv in (["systemctl", "--user", "start", "rm-x.service"], ["systemctl", "--user", "link", "./rm-x.service"],
                  ["systemctl", "--user", "show", "./rm-x.service"], ["journalctl", "--file", "logs/x.journal"], ["journalctl", "-D", "logs"],
-                 ["journalctl", "--directory=logs"]):
+                 ["journalctl", "--directory=logs"], ["journalctl", "--root", "img"], ["journalctl", "--image=x.raw"]):
         one = os.path.join(tmp, "onerec")
         with open(one, "w", encoding="utf-8") as f:
             f.write("C %s\n" % json.dumps({"cwd": ".", "argv": argv}))

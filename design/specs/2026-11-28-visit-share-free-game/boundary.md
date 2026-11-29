@@ -1,5 +1,8 @@
 # A free game takes a share of an open visit's undecided checks
 
+Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (`add_share_facts`, `decide_share`, `share_launch`), and
+`src/RimMandrake/rimflow/maturation.py` (`share_lines`, the `share` argument of `launch_mod`, the driver's skip rule).
+
 Item `RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY`. Tests: `src/RimMandrake/rimflow/selftest_visit_share.py`.
 
 ## The failure
