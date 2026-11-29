@@ -909,7 +909,7 @@ def is_item_heading(token, body_lines):
 def now():
     """UTC, second resolution, sortable. Seconds are enough: ordering inside the file
     is what matters and appends are serialised by the kernel, not by the clock."""
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(_clock()))
 
 
 # ---------------------------------------------------------------------------
@@ -1206,7 +1206,28 @@ def iso_epoch(s):
 
 
 def epoch_now():
-    return int(time.time())
+    return int(_clock())
+
+
+def _clock():
+    """-> the epoch seconds that `now()` and `epoch_now()` read: the wall clock, or `RIMFLOW_TEST_NOW`.
+
+    `RIMFLOW_TEST_NOW` (epoch seconds) is a fake clock for selftests that lay a lease's life out in time
+    (selftest_lease.py): on the wall clock, a CLI start slower than the gap between two steps made a 6 s lease
+    lapse at the ./publish door (RIMMANDRAKE_STEADY_LEASE_RENEW_TEST_WALL_CLOCK_SIX_SECONDS). It is honoured only
+    with a test ledger (`RIMFLOW_LEDGER` outside this checkout's ledger); with the real ledger it raises, so a stray
+    variable can never stamp or judge a real event at a false time."""
+    raw = os.environ.get("RIMFLOW_TEST_NOW")
+    if not raw:
+        return time.time()
+    led = os.environ.get("RIMFLOW_LEDGER")
+    if not led or os.path.realpath(led).startswith(REAL_LEDGER + os.sep):
+        raise RuntimeError("RIMFLOW_TEST_NOW is set, but the ledger in use is not a test ledger "
+                           "(RIMFLOW_LEDGER=%r). Unset RIMFLOW_TEST_NOW, or bind a ledger of the test's own." % led)
+    try:
+        return float(raw)
+    except ValueError:
+        raise RuntimeError("RIMFLOW_TEST_NOW=%r is not epoch seconds." % raw)
 
 
 def stamp(epoch_s, plus=0):

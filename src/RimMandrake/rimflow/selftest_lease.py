@@ -68,10 +68,10 @@ def fresh(name, commits=()):
     return d
 
 
-def env(seat="FOUNDRY", ttl=None, role_unit=None):
+def env(seat="FOUNDRY", ttl=None, role_unit=None, now=None):
     e = {k: v for k, v in os.environ.items()
          if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX",
-                      "RIMFLOW_LEASE_TTL", "RIMFLOW_DISPATCH_LOCK")}
+                      "RIMFLOW_LEASE_TTL", "RIMFLOW_DISPATCH_LOCK", "RIMFLOW_TEST_NOW")}
     e["RIMFLOW_LEDGER"] = os.path.join(CTX["dir"], "events.jsonl")
     e["RIMFLOW_ITEMS"] = os.path.join(CTX["dir"], "items")
     e["RIMFLOW_SCHEDULE"] = os.path.join(CTX["dir"], "no_schedule.json")  # the live seat_focus must not filter fixtures
@@ -80,6 +80,8 @@ def env(seat="FOUNDRY", ttl=None, role_unit=None):
     e["RIMFLOW_GITINDEX"] = os.path.join(CTX["dir"], "gitfixture.json")
     if ttl is not None:
         e["RIMFLOW_LEASE_TTL"] = str(ttl)
+    if now is not None:                              # the fake clock (model._clock): epoch seconds
+        e["RIMFLOW_TEST_NOW"] = str(now)
     if role_unit is not None:                        # "" = no launched run (a principal window); else that run's unit
         e.pop("RM_ROLE_UNIT", None)
         if role_unit:
@@ -89,8 +91,10 @@ def env(seat="FOUNDRY", ttl=None, role_unit=None):
 
 def run(*args, **kw):
     cli = kw.get("cli", CLI)
+    if CTX.get("cli_delay"):            # --cli-delay: a CLI start this much slower, as under the ./publish door's load
+        time.sleep(CTX["cli_delay"])
     p = subprocess.run([sys.executable, cli] + list(args), capture_output=True, cwd=REPO,
-                       env=env(kw.get("seat", "FOUNDRY"), kw.get("ttl"), kw.get("role_unit")))
+                       env=env(kw.get("seat", "FOUNDRY"), kw.get("ttl"), kw.get("role_unit"), kw.get("now")))
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 
 
@@ -230,34 +234,55 @@ def t_wrong_token_refused():
     refused("already released", "release", iid, "--token", tok)
 
 
-def _sleep_until(t):
-    time.sleep(max(0.0, t - time.time()))
-
-
 def t_renew_keeps_it_and_expiry_reoffers_through_the_git_check():
-    """Stamps are whole seconds, so the timing is laid out against S = the take's stamp,
-    which lies in [t0, t1] (before/after the `next` call). TTL 6 s:
-      renew   at t1+3     -> floor >= S+3, so the renewed expiry is >= S+9 (and the renew
-                             lands well before S+6, so it is live)
-      check   at t1+6.05  -> floor >= S+6: the ORIGINAL lease has lapsed; the renewed one
-                             (>= S+9) has not, so nothing may be offered
-      expiry  at t1+11.1  -> past any renewed expiry (<= S+5+6)."""
+    """On the fake clock (RIMFLOW_TEST_NOW), so a slow CLI start cannot move any step in time. It laid a 6 s TTL out on
+    the wall clock before, and a renew that started late under the ./publish door's load found the lease lapsed
+    (RIMMANDRAKE_STEADY_LEASE_RENEW_TEST_WALL_CLOCK_SIX_SECONDS). S = the take; TTL 6 s:
+      renew   at S+3   -> the renewed expiry is S+9
+      check   at S+7   -> the ORIGINAL lease (S+6) has lapsed; the renewed one has not, so nothing may be offered
+      expiry  at S+10  -> past the renewed expiry: renew is refused, and `next` offers it again as LAPSED."""
     fresh("renew_expiry")
     ready("RENEWED_ITEM_HERE_PROBE_FIXTURE")
-    iid, tok = reserved(ok("next", ttl=6))
-    t1 = time.time()
-    _sleep_until(t1 + 3.0)
-    out = ok("renew", iid, "--token", tok, ttl=6)
+    S = int(time.time())
+    iid, tok = reserved(ok("next", ttl=6, now=S))
+    out = ok("renew", iid, "--token", tok, ttl=6, now=S + 3)
     assert "renewed" in out, out
-    _sleep_until(t1 + 6.05)
-    out = ok("next", ttl=6)
+    out = ok("next", ttl=6, now=S + 7)
     assert "nothing offered" in out, "a renewed lease was re-offered:\n" + out
-    _sleep_until(t1 + 11.1)
-    refused("EXPIRED", "renew", iid, "--token", tok, ttl=6)
-    out = ok("next", ttl=6)
+    refused("EXPIRED", "renew", iid, "--token", tok, ttl=6, now=S + 10)
+    out = ok("next", ttl=6, now=S + 10)
     assert reserved(out)[0] == iid, out
     assert "LAPSED LEASE" in out and "was checked: no unjudged commit" in out, out
     assert "rimflow claim %s --token" % iid in out, out
+
+
+def t_the_fake_clock_is_refused_on_the_real_ledger():
+    """RIMFLOW_TEST_NOW stamps and judges at a false time, so it is honoured only on a test ledger (model._clock)."""
+    saved = {k: os.environ.get(k) for k in ("RIMFLOW_TEST_NOW", "RIMFLOW_LEDGER")}
+    try:
+        os.environ["RIMFLOW_TEST_NOW"] = "1000"
+        os.environ.pop("RIMFLOW_LEDGER", None)
+        try:
+            model.epoch_now()
+        except RuntimeError as e:
+            assert "not a test ledger" in str(e), e
+        else:
+            raise AssertionError("RIMFLOW_TEST_NOW was honoured with no test ledger")
+        os.environ["RIMFLOW_LEDGER"] = os.path.join(model.REAL_LEDGER, "events.jsonl")
+        try:
+            model.now()
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("RIMFLOW_TEST_NOW was honoured on the real ledger")
+        os.environ["RIMFLOW_LEDGER"] = os.path.join(CTX["root"], "x", "events.jsonl")
+        assert model.epoch_now() == 1000 and model.now() == "1970-01-01T00:16:40Z", (model.epoch_now(), model.now())
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def t_expired_claim_comes_back_as_reconcile_when_git_names_it():
@@ -463,23 +488,36 @@ def _read():
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="lease selftest")
+    ap.add_argument("--only", action="append", default=[], help="run only this case (repeatable)")
+    ap.add_argument("--cli-delay", type=float, default=0.0,
+                    help="sleep this many seconds before every CLI call: a slow CLI start, as under load")
+    opts = ap.parse_args()
+    CTX["cli_delay"] = opts.cli_delay
     CTX["root"] = tempfile.mkdtemp(prefix="rimflow_lease_")
     try:
-        for fn in (t_peek_callers_race_for_one_item_sanity_probe,
-                   t_concurrent_next_callers_get_different_items,
-                   t_concurrent_claimable_offers_are_reserved_too,
-                   t_another_seats_next_is_a_read,
-                   t_wrong_token_refused,
-                   t_renew_keeps_it_and_expiry_reoffers_through_the_git_check,
-                   t_expired_claim_comes_back_as_reconcile_when_git_names_it,
-                   t_claim_hides_the_item_and_the_view_shows_it_active,
-                   t_start_still_works_and_reclaim_revokes,
-                   t_replay_judges_by_event_timestamps,
-                   t_real_ledger_lock_lives_in_this_clones_git_dir,
-                   t_old_reader_tolerates_leases,
-                   t_a_live_lease_of_another_run_stops_a_drop,
-                   t_a_lapsed_lease_of_another_run_does_not_stop_a_drop):
-            case(fn.__name__, fn)
+        cases = (t_peek_callers_race_for_one_item_sanity_probe,
+                 t_concurrent_next_callers_get_different_items,
+                 t_concurrent_claimable_offers_are_reserved_too,
+                 t_another_seats_next_is_a_read,
+                 t_wrong_token_refused,
+                 t_renew_keeps_it_and_expiry_reoffers_through_the_git_check,
+                 t_the_fake_clock_is_refused_on_the_real_ledger,
+                 t_expired_claim_comes_back_as_reconcile_when_git_names_it,
+                 t_claim_hides_the_item_and_the_view_shows_it_active,
+                 t_start_still_works_and_reclaim_revokes,
+                 t_replay_judges_by_event_timestamps,
+                 t_real_ledger_lock_lives_in_this_clones_git_dir,
+                 t_old_reader_tolerates_leases,
+                 t_a_live_lease_of_another_run_stops_a_drop,
+                 t_a_lapsed_lease_of_another_run_does_not_stop_a_drop)
+        unknown = set(opts.only) - {fn.__name__ for fn in cases}
+        if unknown:
+            sys.exit("no such case: %s" % ", ".join(sorted(unknown)))
+        for fn in cases:
+            if not opts.only or fn.__name__ in opts.only:
+                case(fn.__name__, fn)
         report()
     finally:
         shutil.rmtree(CTX["root"], ignore_errors=True)
