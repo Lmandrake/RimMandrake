@@ -3140,7 +3140,21 @@ def replay(events=None, strict=False, path=None, observe=None):
     if events is None:
         events = read(path)
     world = World()
+    # the notices `_may` makes while folding history describe old events, never the caller's: each is let go as it is
+    # made, or a long-lived reader keeps one copy of every historical override per replay (24 MB of the Dispatch tick,
+    # 2026-11-29; RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). A notice made before the replay stays.
+    before = len(OVERRIDE_NOTICES)
+    try:
+        _fold(events, world, strict, observe, before)
+    finally:
+        del OVERRIDE_NOTICES[before:]
+    return world
+
+
+def _fold(events, world, strict, observe, before):
     for index, ev in enumerate(events):
+        if len(OVERRIDE_NOTICES) > before:
+            del OVERRIDE_NOTICES[before:]
         try:
             try:
                 validate(ev)
@@ -3158,7 +3172,6 @@ def replay(events=None, strict=False, path=None, observe=None):
             continue
         if observe is not None:
             observe(ev, world, True)
-    return world
 
 
 def _tolerate_unknown_fields(ev, index, world):

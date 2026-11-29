@@ -1431,6 +1431,25 @@ def t_check_reports_only_the_candidates_own_override():
         % notices[0])
 
 
+def t_replay_keeps_no_historical_override_notice():
+    """A replay of the whole ledger leaves OVERRIDE_NOTICES as it found it: `_may` appends a notice for every historical
+    OWNER override it folds, and a long-lived reader (the Dispatch tick replays the ledger on each read) kept every one.
+    Measured 2026-11-29 on Archmagi: one replay left 7,386 notices of about 3.3 KB, 24 MB of the tick's peak, one more
+    copy on each replay (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). A notice made before the replay
+    stays, and check() still reports the candidate's own notice (the case above)."""
+    p = os.path.join(TMP, "overrides_replayed.jsonl")
+    model.append(filed("AN_OLD_OVERRIDE_TO_FOLD_1", for_="BUILD"), p)
+    model.append(ev(seat="OWNER", event="claim", id="AN_OLD_OVERRIDE_TO_FOLD_1"), p)
+    del model.OVERRIDE_NOTICES[:]
+    model.OVERRIDE_NOTICES.append("a notice made before the replay")
+    model.replay(path=p)
+    model.replay(path=p)
+    left = list(model.OVERRIDE_NOTICES)
+    del model.OVERRIDE_NOTICES[:]
+    assert left == ["a notice made before the replay"], (
+        "two replays left %d notice(s) on the module list: %r" % (len(left), left[:3]))
+
+
 CASES = [(k[2:], v) for k, v in sorted(globals().items()) if k.startswith("t_")]
 
 if __name__ == "__main__":

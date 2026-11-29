@@ -701,8 +701,11 @@ def origin_shard(repo):
         if (_ORIGIN_SHARD.get(key) or ("",))[0] != sha:          # one entry per clone: its latest origin/main only
             g = subprocess.run(["git", "-C", repo, "show", "%s:%s" % (sha, OWNER_SHARD)], capture_output=True,
                                timeout=60)
-            _ORIGIN_SHARD[key] = (sha, g.stdout.decode("utf-8", "replace") if g.returncode == 0 else None)
-        return _ORIGIN_SHARD[key][1]
+            # kept as bytes: the shard holds emoji, so its text is 4 bytes a character (62 MB of the Dispatch tick for
+            # an 8 MB shard, 2026-11-29; RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)
+            _ORIGIN_SHARD[key] = (sha, g.stdout if g.returncode == 0 else None)
+        held = _ORIGIN_SHARD[key][1]
+        return held.decode("utf-8", "replace") if held is not None else None
     except (OSError, subprocess.SubprocessError):
         return None
 

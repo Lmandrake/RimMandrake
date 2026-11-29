@@ -260,6 +260,13 @@ def stale_clone(tmp):
     sub = os.path.join(bench, "sub")
     os.makedirs(sub)
     check("origin_shard: a folder inside a clone is not that clone (no borrowed origin)", CT.origin_shard(sub) is None, "")
+    got = CT.origin_shard(bench)
+    held = (CT._ORIGIN_SHARD.get(os.path.realpath(bench)) or (None, None))[1]
+    # a shard with one emoji decodes to 4 bytes a character: the cache held 62 MB of the Dispatch tick's peak on
+    # 2026-11-29 for an 8 MB shard (RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG)
+    check("origin_shard: the cache keeps the shard as its bytes, and the reader gets the text",
+          isinstance(got, str) and isinstance(held, bytes) and held.decode("utf-8", "replace") == got,
+          (type(got).__name__, type(held).__name__))
 
 
 def evidence_marks(tmp):
