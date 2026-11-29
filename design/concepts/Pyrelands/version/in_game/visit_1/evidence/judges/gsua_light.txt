@@ -1,0 +1,1 @@
+{"A_grass":false,"B_grass":true,"grass_image":"B","why":"A: Bare ashy ground with rocks and surface marks, no standing blades or tufts.\nB: Dense standing grass with visible blades and plant tufts."}

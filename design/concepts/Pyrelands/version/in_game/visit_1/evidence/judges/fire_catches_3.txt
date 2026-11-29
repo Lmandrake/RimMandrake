@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Small flame cluster with a short darkened patch behind it.
+Frame 2: Flames occupy the far edge of a larger burned clearing.
+Frame 3: A narrow, roughly vertical flame front borders a long burned swath extending left.
+Frame 4: Flames remain at the far-right end of an extended burned corridor.
+WHY: The flames advance across the field while leaving a continuous burned trail behind. They concentrate along the advancing edge rather than filling the whole area or remaining stationary.

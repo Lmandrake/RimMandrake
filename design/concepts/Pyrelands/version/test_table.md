@@ -55,7 +55,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `inv_sand_shovel` | record | 6 | sc_sand_shovel | T_DEFS_OFFLINE | all |
 | `inv_lightning_breaker` | record | 4-5 | T_CUT_STAYS_CUT | - | all |
 | `inv_fire_rite_hook` | record | 6 | sc_rite_hook_alone | - | all |
-| `inv_settings_gate` | record | 4-5 | T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS, T_SITE | sc_fire_sense, P_gate, T_SELF_CONTAINED_OFFLINE | all |
+| `inv_settings_gate` | record | 4-5 | T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS, T_SITE | sc_fire_sense, T_SELF_CONTAINED_OFFLINE | all |
 | `inv_art_and_text` | record | 4-5 | RECORD_ART_SHEET, T_DEFS_OFFLINE | sc_three_skies, T_BARBSLINGER, T_TRACKS, T_REVIEW_MAP, T_FURNACE_ART_OFFLINE | all |
 | `inv_firehawk_hunt_rewards` | record | 6 | T_FH_LETTER, T_FH_CRESTFEATHER, firehawk_first_sighting_letter, firehawk_crestfeather_yield | T_FUZZ, LOOK_STAGE8 | all |
 | `ullai_cross_the_map_as_vanilla_herds` | tree | 6 | T_ULLAI_HERD_MIGRATES, sc_foreign_arrivals, T_CUT_STAYS_CUT | - | all |
@@ -132,7 +132,6 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `P_ashfall_drifts` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ashfall_drifts | live: this run is offline only; entry exists in validation.py |
 | `P_blackrain` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: blackrain | live: this run is offline only; entry exists in validation.py |
 | `P_firefoam_aim` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firefoam_aim_live_proof.py` | live: this run is offline only; entry exists in firefoam_aim_live_proof.py |
-| `P_gate` | live_minimal | 6 | `src/RimMandrake/Pyrelands/gate_live_proof.py` | live: this run is offline only; entry exists in gate_live_proof.py |
 | `firehawk_first_sighting_letter` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firehawk_rewards_live.py` :: firehawk_first_sighting_letter | live: this run is offline only; entry exists in firehawk_rewards_live.py |
 | `firehawk_crestfeather_yield` | live_minimal | 6 | `src/RimMandrake/Pyrelands/firehawk_rewards_live.py` :: firehawk_crestfeather_yield | live: this run is offline only; entry exists in firehawk_rewards_live.py |
 | `RECORD_ART_SHEET` | record | 2 | `infrastructure/state/ledger/events/` | PASS 0.1s |

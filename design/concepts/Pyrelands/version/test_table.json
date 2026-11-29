@@ -950,7 +950,8 @@
      "cinderfall"
     ],
     "by": "testq_blocks.py"
-   }
+   },
+   "cheaper_why": "The five clauses are one forced-weather sequence on one pad at noon: each sky (cinderfall, ash fall, black rain) is forced once and read once, and the lightning count and the black-rain wash are read under the same forced skies. Five scenes would load the site five times and force each sky again to read the same pad; one scene of about 11 minutes (visit 1, 2026-11-29, ArchSmall: 659 s) is the cheaper test of the same bar."
   },
   "sc_no_rain": {
    "id": "sc_no_rain",
@@ -1443,7 +1444,8 @@
      "scorchfruit_spoils"
     ],
     "by": "testq_blocks.py"
-   }
+   },
+   "cheaper_why": "The claim is that an unrefrigerated stack of the yield rots away on its own clock at the biome's heat: CompRottable's progress at the room's live ~55 C is the game's, and the yield's daysToRotStart is 4, so a scene that sees the stack spoil plays past 4 game days; a shorter advance reads only part of the rot and an offline read of the def does not show the live temperature's effect. It decides no bar (record.json cites it); it is not rerun while a row of this build stands (visit 1, 2026-11-29: PASS on ArchBig, 582 s)."
   },
   "P_furnace_room": {
    "id": "P_furnace_room",
@@ -1561,31 +1563,6 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in firefoam_aim_live_proof.py"
-   },
-   "testq": {
-    "check": {
-     "tier": "pyrelands",
-     "build": "release"
-    },
-    "by": "testq_blocks.py"
-   }
-  },
-  "P_gate": {
-   "id": "P_gate",
-   "kind": "live_minimal",
-   "stage": "6",
-   "file": "src/RimMandrake/Pyrelands/gate_live_proof.py",
-   "observes": "live proof script cited by record.json proof_evidence",
-   "reads": [
-    "src/RimMandrake/Pyrelands/gate_live_proof.py"
-   ],
-   "command": "python.exe src/RimMandrake/Pyrelands/gate_live_proof.py",
-   "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
-   "why_full_list": null,
-   "entry_exists": true,
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in gate_live_proof.py"
    },
    "testq": {
     "check": {
@@ -3054,7 +3031,6 @@
    ],
    "supports": [
     "sc_fire_sense",
-    "P_gate",
     "T_SELF_CONTAINED_OFFLINE"
    ],
    "held": [],

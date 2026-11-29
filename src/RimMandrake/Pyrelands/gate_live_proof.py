@@ -6,6 +6,8 @@ Read-only: three getter calls through jawa/static_call, no setting is changed.
   A2  get_ShellOn equals RimMandrake.Biomes.RM_BiomesSettings.Enabled("Pyrelands") (the gate reads the shell's switch).
 Exit 0 = the clause holds, 1 = the game answered and it does not, 2 = UNMEASURED (no bridge, a refusal, no result).
 Runs from WSL as `python.exe <this file> A1|A2`; `--selftest` checks the verdict kernel offline.
+Retired from the 0.2.0 test table (in-game visit 1, 2026-11-29): 0.2.0's gate is pyrelandsEnabled alone and has no
+get_ShellPresent or get_ShellOn, so on a 0.2.0 build this proof reads UNMEASURED by construction. record.json cites it.
 """
 import os
 import sys

@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Compact flame cluster in grass, with a small cleared area behind it.
+Frame 2: Flames occupy the advancing edge of a widening dark, burned swath.
+Frame 3: A narrow front burns at the right end of the swath, with a few trailing flames.
+Frame 4: A thin flame line remains at the far right, with a long burned trail extending left.
+WHY: The flame front moves across the field while the burned area lengthens behind it. The fire does not cover the whole area simultaneously or remain stationary.

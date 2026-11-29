@@ -1,0 +1,313 @@
+[
+ {
+  "test": "P_startup_and_def_wiring",
+  "label": "startup_and_def_wiring"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrowers"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "heat_dome",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "machine rows PASS (ProbeDome: domed at +60, standing after); the judge half void: the surfaced ashwallow walked out of the fixed frame, so the standing capture held no animal (looked at; GPT judge: 'image 1 shows no visible domed animal shape'). Scene repaired to frame the pawn's cell; rerun below."
+ },
+ {
+  "test": "sc_fire_dusts_ash",
+  "label": "fire_tick_effects"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "no_ordinary_rain"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_log"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "label": "ambient_ash_drift"
+ },
+ {
+  "test": "P_blackrain",
+  "label": "blackrain"
+ },
+ {
+  "test": "sc_ullai",
+  "label": "ullai_and_giant"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "label": "reload_keeps_the_burn"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "furnace_warmth"
+ },
+ {
+  "test": "sc_firefoam_sprayer",
+  "label": "firefoam_sprayer",
+  "note": "owed items RIMMANDRAKE_SEAL_PYRE_SPRAYER_RING_BOTH_COLONISTS_WAIT_IT_OUT / ..._DESIGN_PYRE_SPRAYER_CARRIER_NEVER_FOAMS_ITS_PATH: both rows PASS here; with PYRE_PLANT_RING_GAP=1 the control without_sprayer_fire_stops_or_burns read FAIL (design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_firefoam_sprayer_ringgap.json)"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "label": "sand_shovel"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "label": "rite_hook_alone"
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "label": "foreign_arrivals"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "firehawk_first_sighting_letter"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "firehawk_first_sighting_letter"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "firehawk_crestfeather_yield"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_census"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "scorchfruit_produces"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "label": "ashfall_drifts"
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "label": "ashfall_weather_accumulation"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinderfall",
+  "note": "owed item RIMMANDRAKE_TRACE_PYRE_ASHFALL_FIRE_IN_FIRST_LIGHTNING_WINDOW: cinderfall_lightning PASS here; the plant PYRE_PLANT_ASHFALL_STRIKE=DryThunderstorm read cinderfall_lightning FAIL (design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_cinderfall_plant.json)"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover"
+ },
+ {
+  "test": "sc_fire_walks_with_wind",
+  "label": "wind_burn_live",
+  "script": "script_wind_burn_live.log"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "far-hawk plot (28,58,5,5) on this site refused ember grass ('Need more fertile terrain'), map_fire lit none: the fixed plot lay on unplantable ground"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk_r1",
+  "repair": {
+   "class": "SITE",
+   "commit": "494ce0c1f0",
+   "planted": {
+    "plant": "PYRE_PLANT_FARHAWK_NO_SEEK=1",
+    "command": "PYRE_PLANT_FARHAWK_NO_SEEK=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firehawk",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_firehawk_r1_noseek.json"
+   }
+  }
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "fire_sense",
+  "outcome": "APPARATUS FAULT",
+  "class": "HARNESS",
+  "note": "fire_sense_roster_toggle_off asked 0.1.0's coupling (roster toggle off turns the gate off); 0.2.0 (474c9d6807, bar mechanics_switch_plain_no_biome) gates on pyrelandsEnabled alone; the run read roster False, gate True, P stepped away: the 0.2.0 design. The other four rows PASS."
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "fire_sense_r1",
+  "repair": {
+   "class": "HARNESS",
+   "commit": "494ce0c1f0",
+   "planted": {
+    "plant": "PYRE_PLANT_ROSTER_GATES=1 (pyrelandsEnabled off with the roster toggle: 0.1.0's coupling)",
+    "command": "PYRE_PLANT_ROSTER_GATES=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_sense",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fire_sense_r1_coupled.json"
+   }
+  }
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "furnace_room",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "first run: room A's roof lost 15 cells within 60 ticks (vanilla roof-collapse queue from the marble outcrop clear_area removed), so A read the outdoors; the same with no beast (evidence/furnace_roof_probe_cleared_nobeast.log)"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "furnace_room_exp2",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "experiment rerun, unchanged: room A's roof lost 15 cells within 60 ticks (vanilla roof-collapse queue from the marble outcrop clear_area removed), so A read the outdoors; the same with no beast (evidence/furnace_roof_probe_cleared_nobeast.log)"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "furnace_room_r1",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "after _open_ground without the settle: room A's roof lost 15 cells within 60 ticks (vanilla roof-collapse queue from the marble outcrop clear_area removed), so A read the outdoors; the same with no beast (evidence/furnace_roof_probe_cleared_nobeast.log)"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "furnace_room_r2",
+  "repair": {
+   "class": "SITE",
+   "commit": "bdcc91f756",
+   "planted": {
+    "plant": "PYRE_PLANT_FURNACE_COLD=1 (furnaceThermalEnabled off)",
+    "command": "PYRE_PLANT_FURNACE_COLD=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains furnace_room",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_furnace_room_r2_cold.json"
+   }
+  }
+ },
+ {
+  "test": "sc_populations",
+  "label": "plant_census+scorchfruit_fire_born"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "plant_census+scorchfruit_fire_born",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "safe_advance stopped on a site colonist's Burn 840 ticks into the burn; traced: after plant_census's day the site colonists stood ~45 cells off the pad and one took GoSwimming to its edge (evidence/scorch_burn_probe_after_census.json); site colonists are now drafted through the burn"
+ },
+ {
+  "test": "sc_populations",
+  "label": "scorch_r3"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_r3",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "scorchfruit_fire_born PASS (22 fruit in the burn); the off-burn control's fixed rect held a SteamGeyser that destroy_batch cannot remove (_open_ground UNMEASURED)"
+ },
+ {
+  "test": "sc_populations",
+  "label": "scorch_r5"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_r5",
+  "repair": {
+   "class": "SITE",
+   "commit": "bdcc91f756",
+   "planted": {
+    "plant": "PYRE_PLANT_OFFBURN_TOGGLE_IGNORED=1 (scorchFruitEnabled left on)",
+    "command": "PYRE_PLANT_OFFBURN_TOGGLE_IGNORED=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains plant_census,scorchfruit_fire_born",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_scorch_r5_offburn.json"
+   }
+  },
+  "note": "also PYRE_PLANT_SCORCHFRUIT_UNBURNED=1: scorchfruit_fire_born FAIL (design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_scorch_r5_unburned.json)"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "grass_seen_under_ash",
+  "outcome": "APPARATUS FAULT",
+  "note": "the runner loaded the visit's own fixture first; the scene loads the registered site itself, so its first row read the fixture's three colonists as died (RESTART). Runner repaired: these scenes start on the registered site."
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "smoke_weather_chokes",
+  "outcome": "APPARATUS FAULT",
+  "note": "the runner loaded the visit's own fixture first; the scene loads the registered site itself, so its first row read the fixture's three colonists as died (RESTART). Runner repaired: these scenes start on the registered site."
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "roofed_grass_declines",
+  "outcome": "APPARATUS FAULT",
+  "note": "the runner loaded the visit's own fixture first; the scene loads the registered site itself, so its first row read the fixture's three colonists as died (RESTART). Runner repaired: these scenes start on the registered site."
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_1",
+  "outcome": "APPARATUS FAULT",
+  "note": "the runner loaded the visit's own fixture first; the scene loads the registered site itself, so its first row read the fixture's three colonists as died (RESTART). Runner repaired: these scenes start on the registered site."
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_2",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/smoke_sky_2.txt",
+    "want": "WEATHER: smoke",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "judge_note": "blind GPT judge (gpt_consult, one capture smoke_full): smoke, medium"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_2",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_2.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "judge_note": "blind GPT judge on four captures in time order: healthy, wilting, dead, dead: YES, high"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_2",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the baseline (pace 100) stage picked spark row 40; after planting its thin corridor it still walked 5 of 150 (a bare patch 4 cells downwind, as 2026-11-27) and the baseline read UNMEASURED with 10 walkable rows left: no valid opportunity"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_3",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_3.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_4",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_4.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high"
+ }
+]

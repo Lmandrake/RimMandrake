@@ -1,0 +1,1 @@
+FRAMES: 1=healthy, 2=wilting, 3=dead, 4=dead / VERDICT: YES / CONFIDENCE: high / WHY: Frame 1 looks dense and upright; frame 2 shows widespread dulling and browning. Frames 3 and 4 look thinner, flattened, and dominated by dry grey-brown stalks.

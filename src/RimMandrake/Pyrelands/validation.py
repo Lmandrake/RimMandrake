@@ -5586,6 +5586,11 @@ def _ten_flamefang_venom(t):
             if _live(t) and not _has_hediff(row, VENOM):
                 _unmeasured(t, "the %s patient was never envenomed: %r" % (k, (row or {}).get("health")))
         doc = _spawn_colonist(t, x + 12, z)
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): a fresh colonist's Medicine skill is random and the tend
+        # has no medicine, so its quality can roll near zero: the tended patient then rose at the untended rate in every
+        # hour (0.0152 / 0.0140 against 0.0140 / 0.0152), while a run beside it on ArchBig saw the tend cut the rise to
+        # ~0.0105. The bar compares a tend against none, so the doctor is skilled (Contagion's tend scene does the same).
+        t.bridge_call("jawa/set_pawn_skill", pawn=doc, skill="Medicine", level=20)
         _GEN.setdefault("venom_fixtures", []).extend([pts["tended"], pts["untended"], doc])
         wrong = os.environ.get(PLANT_VENOM_TEND_WRONG_ENV) == "1"
         if wrong:
@@ -6631,7 +6636,12 @@ def _r6_heat_dome(t):
         domed_shot = _r6_shot(t, (x - 3, z - 3, 6, 6), "ashwallow_domed")
         domed = _dome_probe(t, g)
         _wait(t, DOME_HOLD_TICKS + 300)
-        up_shot = _r6_shot(t, (x - 3, z - 3, 6, 6), "ashwallow_standing")
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): the surfaced ashwallow walked off its spawn cell before
+        # this capture, so the standing frame held no animal and the judge's pair told nothing (judge: "image 1 shows no
+        # visible domed animal shape"). The standing capture is framed on the pawn's cell now, read just before it.
+        at = _ten_pos(t, g) if _live(t) else (x, z)
+        up_shot = _r6_shot(t, (at[0] - 3, at[1] - 3, 6, 6) if at and None not in at else (x - 3, z - 3, 6, 6),
+                           "ashwallow_standing")
         up = _dome_probe(t, g)
         if _live(t):
             _note(t, "bodyGraphic at +60 and after surfacing, with the captures",
@@ -6646,6 +6656,9 @@ def _r6_heat_dome(t):
                 _fail("after the hold the body still draws the dome or nothing: %r" % up)
             if not domed_shot or not up_shot:
                 _fail("the capture pair is incomplete: %r / %r" % (domed_shot, up_shot))
+            if not at or None in at:
+                _unmeasured(t, "the surfaced ashwallow's cell was unreadable, so the standing capture may not hold it")
+            _note(t, "the standing capture's frame centre (the ashwallow's cell)", at)
 
 
 FOIL_BIOME = "RM_Pyrelands"
