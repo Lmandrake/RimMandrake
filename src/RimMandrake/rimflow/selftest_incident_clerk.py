@@ -85,7 +85,10 @@ def t_a_trigger_line_is_parsed_or_refused():
     check(p, [c[0] for c in cl] == ["metric", "after", "metric"] and cl[0][1:] == ("accounts.system.runway", "<", 10.0)
           and cl[1][1] == IN._epoch("2027-01-15T19:30:00Z") and cl[2][1:] == ("m.x", ">=", 2.5),
           "two metric clauses and a UTC time parse", cl)
-    for bad in ("", " ; ", "m.x ~ 3", "m.x > lots", "after tomorrow", "after 2027-01-15T19:30", "m.x > 3; nonsense"):
+    # a time in the right shape that is no time (hour 24, 30 February) is refused too: kept, it read as an epoch of None
+    # and every tick's step raised TypeError, so the whole incident ledger stopped
+    for bad in ("", " ; ", "m.x ~ 3", "m.x > lots", "after tomorrow", "after 2027-01-15T19:30", "m.x > 3; nonsense",
+                "after 2027-01-15T24:00Z", "after 2027-02-30T10:00Z"):
         try:
             IN.parse_trigger(bad)
             check(p, False, "refuses %r" % bad)
@@ -190,8 +193,14 @@ def t_a_trigger_that_cannot_be_read_calls_the_agent():
             ("a text value", inc_rows(trigger="m.c-1 > 10"), status(now, c_1="high"), "not a number"),
             ("a stale status", inc_rows(trigger="m.c-1 > 10"), status(now, age_s=2 * H, c_1=5), "not fresh"),
             ("a stored line that does not parse", inc_rows(trigger="whenever it looks bad"), status(now, c_1=5),
+             "does not parse"),
+            ("a stored time that is no time", inc_rows(trigger="after 2027-02-30T10:00Z"), status(now, c_1=5),
              "does not parse")):
-        res = IN.step(tb, rows, st, now)
+        try:
+            res = IN.step(tb, rows, st, now)
+        except Exception as e:          # a raise here stops every incident on the tick (dispatcher: incident:step)
+            check(p, False, "%s: step raised" % name, "%s: %s" % (type(e).__name__, e))
+            continue
         e = evs(res, "c-1")
         news = " ".join(e[0]["news"]) if e and e[0].get("news") else ""
         check(p, [x["ev"] for x in e] == ["revisited"] and "could not be read" in news and says in news

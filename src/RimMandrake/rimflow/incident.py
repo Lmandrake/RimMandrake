@@ -419,7 +419,10 @@ def parse_trigger(text):
             out.append(("metric", m.group(1), m.group(2), float(m.group(3))))
         elif a:
             ts = a.group(1) + (":00" if len(a.group(1)) == 16 else "")
-            out.append(("after", _epoch(ts), ts + "Z"))
+            at = _epoch(ts)
+            if at is None:              # the shape of a time that is no time (T24:00, 02-30): kept, trigger_state raised
+                raise ValueError("--trigger: %r is not a real UTC time (after <YYYY-MM-DDTHH:MMZ>)" % part)
+            out.append(("after", at, ts + "Z"))
         else:
             raise ValueError("--trigger: %r is neither <metric> <op> <number> (op one of %s) nor after "
                              "<YYYY-MM-DDTHH:MMZ> (UTC)" % (part, " ".join(TRIGGER_OPS)))
