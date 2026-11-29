@@ -418,7 +418,9 @@ def live_lane(day, lane_dir=None, review=False):
             for x in t.get("launched") or []:
                 if not review and is_rev(x["item"]):
                     continue
-                c = [b for b in lead.get(x["item"], []) if abs((b.get("at") or 0) - t["at"]) < 1200]
+                # the bundle record that this launch led: a record of the same lead whose time is within two lane beats
+                # (2 * TICK_S = 1200 s) of the tick's
+                c = [b for b in lead.get(x["item"], []) if abs((b.get("at") or 0) - t["at"]) < 2 * TICK_S]
                 out.append({"system": c[0]["system"] if c else None, "members": c[0]["members"] if c else [x["item"]],
                             "at": t["at"], "waits": []})
     return day_figures({"bundles": out}, day)
