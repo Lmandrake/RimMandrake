@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.1.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-11-29T07:02:18-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-11-29T11:57:04-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-14T16:02:19-08:00",
@@ -18,7 +18,7 @@
     "visit": 1,
     "total": 5
   },
-  "pre_human_arrivals": 4,
+  "pre_human_arrivals": 5,
   "moves": [
     {
       "from": "offline_build",
@@ -629,6 +629,35 @@
         "version",
         "hold"
       ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T11:57:04-08:00",
+      "by": "CONDUCTOR",
+      "why": "his card of about 11:00 AM PST 2026-11-29: FlowWorks -> My ok: walk the current build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "steward run rm-detached-bench-rimmandrake-route-flowworks-visit-fourte-1795954627 (ended 7:06 AM PST 2026-11-29): visit 14 ended 41 of 41 passing; of the four fixes made in that sitting, three read sound and 049e36e37c was fixed at fa179cafc1 (red then green, 17/17). Visit 15 was not run: his card answer replaces its 35 reruns",
+        "owner_said": "OWNER:1795978973839072924"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1795978973839072924",
+        "to_run": [],
+        "deploy": null,
+        "reading": "visit 15 has no Exit block to read"
+      }
     }
   ],
   "spend": [
