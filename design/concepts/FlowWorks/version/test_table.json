@@ -5184,7 +5184,7 @@
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py",
-   "observes": "six v4 tanks, each with two hoses and one pipe fed by pumps: every line carries water in; hose A holds the drawn spigot at the measured bore on the four pictures that draw one; hose B never does",
+   "observes": "on the fixture FLOWWORKS_TANK_PORT_FIXTURE (scene_tank_port_first_hose_stage.py lays the hoses and charges the batteries once, then saves), six v4 tanks, each with two hoses and one pipe fed by pumps: every line carries water in; hose A holds the drawn spigot at the measured bore on the four pictures that draw one; hose B never does",
    "claims": [
     "on each v4 tall, cargo and extra-tall tank two hoses and a pipe all carry water in; the first hose holds the drawn spigot and the second stays behind it"
    ],
@@ -5192,9 +5192,11 @@
     "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose.py",
     "src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs",
     "src/RimMandrake/FlowWorks/Source/Hose/RM_MapComponent_Hoses.cs",
-    "src/RimMandrake/FlowWorks/Source/Machinery/TankDrawnPortTable.cs"
+    "src/RimMandrake/FlowWorks/Source/Machinery/TankDrawnPortTable.cs",
+    "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose_stage.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_tank_port_first_hose_fixture.json"
    ],
-   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_tank_port_first_hose.py  (ArchSmall; planted: --plant second_hose_uncoupled must FAIL)",
+   "command": "python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\FlowWorks\\northstar\\scene_tank_port_first_hose.py  (ArchBig, whose Saves hold the two fixtures; a fresh game process; planted: --plant second_hose_uncoupled loads FLOWWORKS_TANK_PORT_FIXTURE_PLANT_SECOND_HOSE_UNCOUPLED and must FAIL)",
    "why_game": "liquid moving through a real hose and pipe into a tank, and the port the drawn frame resolves, exist only on a running map",
    "cheaper_why": "the offline cases decide the rule on cell geometry (T_TANK_DRAWN_PORT_OFFLINE) but not that the game feeds it real coupled ends: FreeEndOf, the reel ids, the net's credits and the pump's flow are Verse state no offline model holds",
    "owed_under": "RIMMANDRAKE_CONNECT_HOSES_AT_TANK_PORT_FIRST_THEN_BEHIND",

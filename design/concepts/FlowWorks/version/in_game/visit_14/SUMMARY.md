@@ -33,6 +33,10 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
   a spike kill), add95e7ade (slime lanes scaled by MoveSpeed). Every check ran again on the fixed builds.
 - 00:30 PST: 33 of 40 PASS rows on 64fd1f6230 / add95e7ade (rerun_relation: 64fd1f6230 -> add95e7ade touches only sc_slime
   and sc_covered_pit, both rerun). Session stops; the item stays open (LEFT OPEN note).
+- 00:47 PST (continuation 2): bridge on ArchBig taken 00:54. The Conductor's biomes deploy (ash fix cffdcdf2a8) had not
+  landed: FireEcologyHook.dll was locked by the running game (on disk 11/27). ArchBig stopped, biomes deployed (4 files,
+  VERIFIED in sync), ArchBig relaunched 00:59 on flowworks_list (21 mods), FlowWorks in sync at 1d19197cd4. Next: the tank port
+  fixture (scene_tank_port_first_hose_stage.py), sc_canal_fire on the ash fix, then the owed list.
 
 ## What ran, what failed, what was done
 

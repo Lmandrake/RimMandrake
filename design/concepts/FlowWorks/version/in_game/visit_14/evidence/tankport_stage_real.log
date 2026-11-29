@@ -1,0 +1,48 @@
+FIXTURE real hoseA0 = RM_HoseReel17834[bridge split] 78.1 s wall: load 7.5 / ticks 0.0 / reads 3.6 / other 18.1 / outside calls 48.9 s
+FIXTURE real hoseA1 = RM_HoseReel17845
+FIXTURE real hoseA2 = RM_HoseReel17856
+FIXTURE real hoseA3 = RM_HoseReel17867
+FIXTURE real hoseA4 = RM_HoseReel17878
+FIXTURE real hoseA5 = RM_HoseReel17889
+FIXTURE real hoseA6 = RM_HoseReel17900
+FIXTURE real hoseB0 = RM_HoseReel17835
+FIXTURE real hoseB1 = RM_HoseReel17846
+FIXTURE real hoseB2 = RM_HoseReel17857
+FIXTURE real hoseB3 = RM_HoseReel17868
+FIXTURE real hoseB4 = RM_HoseReel17879
+FIXTURE real hoseB5 = RM_HoseReel17890
+FIXTURE real hoseB6 = RM_HoseReel17901
+FIXTURE real pumpA0 = RM_LiquidPump17826
+FIXTURE real pumpA1 = RM_LiquidPump17837
+FIXTURE real pumpA2 = RM_LiquidPump17848
+FIXTURE real pumpA3 = RM_LiquidPump17859
+[bridge split] WARN 151 calls of rimbridge/get_bridge_status (3.3 s): batch them
+[bridge split] WARN 99 calls of jawa/static_call (4.7 s): batch them
+[bridge split] WARN 94 calls of jawa/session (4.6 s): batch them
+[bridge split] WARN 63 calls of jawa/build_batch (2.7 s): batch them
+
+FIXTURE real pumpA4 = RM_LiquidPump17870
+FIXTURE real pumpA5 = RM_LiquidPump17881
+FIXTURE real pumpA6 = RM_LiquidPump17892
+FIXTURE real pumpB0 = RM_LiquidPump17828
+FIXTURE real pumpB1 = RM_LiquidPump17839
+FIXTURE real pumpB2 = RM_LiquidPump17850
+FIXTURE real pumpB3 = RM_LiquidPump17861
+FIXTURE real pumpB4 = RM_LiquidPump17872
+FIXTURE real pumpB5 = RM_LiquidPump17883
+FIXTURE real pumpB6 = RM_LiquidPump17894
+FIXTURE real pumpP0 = RM_LiquidPump17830
+FIXTURE real pumpP1 = RM_LiquidPump17841
+FIXTURE real pumpP2 = RM_LiquidPump17852
+FIXTURE real pumpP3 = RM_LiquidPump17863
+FIXTURE real pumpP4 = RM_LiquidPump17874
+FIXTURE real pumpP5 = RM_LiquidPump17885
+FIXTURE real pumpP6 = RM_LiquidPump17896
+FIXTURE real tank0 = RM_LiquidTankTall17825
+FIXTURE real tank1 = RM_LiquidTankTall17836
+FIXTURE real tank2 = RM_UniversalCargoTank17847
+FIXTURE real tank3 = RM_UniversalCargoTank17858
+FIXTURE real tank4 = RM_UniversalCargoTankXTall17869
+FIXTURE real tank5 = RM_UniversalCargoTankXTall17880
+FIXTURE real tank6 = RM_UniversalCargoTank17891
+TANK PORT FIXTURE real saved as FLOWWORKS_TANK_PORT_FIXTURE (C:/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios\Saves\FLOWWORKS_TANK_PORT_FIXTURE.rws); restart the game before scene.py accept loads it
