@@ -137,7 +137,15 @@ def t_a_read_the_hook_cannot_see_is_unknown(tmp):
     cases = {
         "a Python child without the hook": "import subprocess, sys\nsubprocess.run([sys.executable, '-c', '1'], env={'PATH': '/usr/bin'})\n",
         "a Python child that skips it (-I)": "import subprocess, sys\nsubprocess.run([sys.executable, '-I', '-c', '1'])\n",
-        "git ls-files in the tree": "import subprocess\nsubprocess.run(['git', 'ls-files'], capture_output=True)\n",
+        # -s prints each file's blob: a listing of the contents, not of the names
+        "git ls-files -s in the tree": "import subprocess\nsubprocess.run(['git', 'ls-files', '-s'], capture_output=True)\n",
+        "git ls-files --others in the tree": "import subprocess\nsubprocess.run(['git', 'ls-files', '--others'], "
+                                             "capture_output=True)\n",
+        "git ls-files with a magic pathspec": "import subprocess\nsubprocess.run(['git', 'ls-files', '--', "
+                                              "':(exclude)a.txt'], capture_output=True)\n",
+        # an exclude pathspec reads every path but the one it names
+        "git log with a magic pathspec": "import subprocess\nsubprocess.run(['git', 'log', '--oneline', '--', "
+                                         "':(exclude)a.txt'], capture_output=True)\n",
         "a shell child in the tree": "import subprocess\nsubprocess.run('cat a.txt', shell=True, capture_output=True)\n",
         "a clone of the tree": "import subprocess, sys, tempfile\nsubprocess.run(['git', 'clone', '-q', '.', tempfile.mkdtemp()])\n",
         # git verbs that take their paths on stdin: the argv names none of what they read
@@ -329,10 +337,88 @@ def t_the_door_runs_only_the_tests_a_change_touches(tmp):
         os.environ.pop("DOOR_PROBE_LOG", None)
 
 
+LISTER = r'''
+import subprocess
+subprocess.run(["git", "ls-files"], capture_output=True)
+'''
+
+
+def t_a_listing_is_touched_only_by_a_path_it_gains_or_loses(tmp):
+    """A test that runs a plain `git ls-files` reads the names of the tracked files, not their contents: a change that
+    only edits a file leaves its listing as it was. Before 2026-11-28 its record answered "unknown" (18 of the 68
+    records with a read the hook cannot see, SteveDesktop's store, 2026-11-28 8:00 PM PST)."""
+    r = repo(tmp)
+    for rel in ("a.txt", "sub/x.txt", "docs/a.md", "other/o.txt"):
+        write(r, rel, "x\n")
+    write(r, "t.py", LISTER)
+    commit(r, "base")
+    blobs = DR.tree_blobs(lambda *a: subprocess.run(["git", "-C", r, *a], capture_output=True, text=True), "HEAD")
+    store, rec = os.path.join(tmp, "store"), os.path.join(tmp, "rec")
+    p = hooked(r, "t.py", rec)
+    DR.keep(store, "t.py", rec, blobs)
+    name = "a-listing-is-touched-only-by-a-path-it-gains-or-loses"
+    for changed, listed, want in (({"a.txt"}, set(), "not touched"),          # an edit: the names are as they were
+                                  ({"new.txt"}, {"new.txt"}, "touched"),        # an added path
+                                  ({"a.txt"}, {"a.txt"}, "touched"),            # a deleted path
+                                  ({"b.txt"}, {"a.txt", "b.txt"}, "touched"),   # a rename, both names
+                                  ({"a.txt"}, None, "touched")):                # the caller cannot tell: as if added
+        ans, why = DR.relation(store, "t.py", changed, blobs, listed=listed)
+        check(p.returncode == 0 and ans == want, "%s: plain git ls-files, a change to %s (gains or loses %s) -> %s (%s)"
+              % (name, sorted(changed)[0], "unknown" if listed is None else sorted(listed), ans, why))
+    # a pathspec narrows the listing: after `--`, bare, a glob, and the folder the child started in
+    recs = {"after --": {"cwd": ".", "argv": ["git", "ls-files", "-z", "--", "sub"]},
+            "bare": {"cwd": ".", "argv": ["git", "ls-files", "sub"]},
+            "a glob": {"cwd": ".", "argv": ["git", "ls-files", "docs/*.md"]},
+            "in a subfolder": {"cwd": "sub", "argv": ["git", "ls-files"]},
+            "-C a subfolder": {"cwd": "sub", "argv": ["git", "-C", "sub", "ls-files", "--error-unmatch", "--", "."]}}
+    for label, c in recs.items():
+        rp = os.path.join(tmp, "rec-" + label.replace(" ", "_"))
+        with open(rp, "w", encoding="utf-8") as f:
+            f.write("C %s\n" % json.dumps(c))
+        test = "t-%s.py" % label.replace(" ", "_")
+        DR.keep(store, test, rp, blobs)
+        gained = "docs/b.md" if label == "a glob" else "sub/new.txt"
+        for changed, want in (({gained}, "touched"), ({"other/new.txt"}, "not touched")):
+            ans, why = DR.relation(store, test, changed, blobs, listed=set(changed))
+            check(ans == want, "%s: git ls-files %s, a change that adds %s -> %s (%s)"
+                  % (name, label, sorted(changed)[0], ans, why))
+        ans, why = DR.relation(store, test, {"sub/x.txt"}, blobs, listed=set())
+        check(ans == "not touched", "%s: git ls-files %s, an edit of sub/x.txt -> %s (%s)" % (name, label, ans, why))
+    # the door hands relation the paths a change adds or deletes, a rename's two names among them
+    cfg = {"timeout_s": 120, "pipeline_files": ["*.py"], "tests": [{"test": "t.py"}]}
+    old_root, P.RM_ROOT = P.RM_ROOT, os.path.join(tmp, "rmroot")
+    try:
+        DR.keep(os.path.join(P.RM_ROOT, P.DOOR_READS), "t.py", rec, blobs)
+        for what, edit, changed, want in (
+                ("an edit of a.txt", lambda: write(r, "a.txt", "y\n"), ["a.txt"], []),
+                ("a new file", lambda: write(r, "new.txt", "n\n"), ["new.txt"], ["t.py"]),
+                ("a deleted file", lambda: g("rm", "-q", "a.txt", cwd=r), ["a.txt"], ["t.py"]),
+                ("a rename of a.txt (git diff --name-only names only b.txt)",
+                 lambda: g("mv", "a.txt", "b.txt", cwd=r), ["b.txt"], ["t.py"])):
+            base = g("rev-parse", "HEAD", cwd=r)
+            edit()
+            commit(r, what)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                sel = P.narrow_by_reads(r, [{"test": "t.py"}], changed, (base, None), cfg)
+            check([c["test"] for c in sel] == want, "%s: the door, %s -> runs %s (%s)"
+                  % (name, what, [c["test"] for c in sel], buf.getvalue().strip()[-160:]))
+            g("reset", "-q", "--hard", base, cwd=r)
+    finally:
+        P.RM_ROOT = old_root
+    # git diff --name-only names only a rename's new path: a test that read the old one runs on the deleted half
+    rrec = os.path.join(tmp, "rrec")
+    with open(rrec, "w", encoding="utf-8") as f:
+        f.write("R a.txt\n")
+    DR.keep(store, "reader.py", rrec, blobs)
+    ans, why = DR.relation(store, "reader.py", {"b.txt"}, blobs, listed={"a.txt", "b.txt"})
+    check(ans == "touched", "%s: a test that read a.txt, a rename of a.txt to b.txt -> %s (%s)" % (name, ans, why))
+
+
 def main():
     for t in (t_records_what_a_test_reads, t_a_read_the_hook_cannot_see_is_unknown, t_an_untouched_test_is_left_out,
               t_a_record_of_other_code_decides_nothing, t_a_tree_that_never_landed_hides_no_record,
-              t_the_door_runs_only_the_tests_a_change_touches):
+              t_the_door_runs_only_the_tests_a_change_touches, t_a_listing_is_touched_only_by_a_path_it_gains_or_loses):
         tmp = tempfile.mkdtemp(prefix="doorreads-")
         try:
             t(tmp)

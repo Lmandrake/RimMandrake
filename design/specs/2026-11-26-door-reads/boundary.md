@@ -31,8 +31,9 @@ most pipeline files, so the time falls less than the count.
   so this needs a test that reads live state (`live_excluded` holds the known ones).
 - **a-new-module-that-shadows-an-import.** The import system's own folder listings are not recorded. A new module that
   would shadow one the test imports from a later `sys.path` folder is not seen.
-- **a-reader-that-is-not-python.** A non-Python child aimed at the tree (other than `git` with named paths, and a
-  short list of programs that read no file) makes the record "unknown": the door keeps the import closure for it.
+- **a-reader-that-is-not-python.** A non-Python child aimed at the tree (other than `git` with named paths, a `git
+  ls-files` that lists only names, and a short list of programs that read no file) makes the record "unknown": the
+  door keeps the import closure for it.
 - **a-read-by-stat-only.** A test that only asks whether a repo file exists (`os.path.exists`, `os.stat`) and never
   opens it or lists its folder does not record that file. A change that adds or deletes only that file leaves the
   test out. No pipeline test was seen to do this (a census of `exists`/`isfile`/`stat` on repo paths, 2026-11-26).
@@ -48,14 +49,23 @@ most pipeline files, so the time falls less than the count.
   open or import, in any thread (a hooked child's too, and `git show <rev>:<path>`), and the folders that they list. Without
   `RM_DOOR_READS` the hook does nothing.
 - **a-read-the-hook-cannot-see-is-unknown.** A Python child that drops or skips the hook, a git child that reads the
-  tree as a whole (`ls-files`, `status`, `clone`), and any other child aimed at the tree make the record answer
-  "unknown", and so does a git child that takes its paths on its input (`cat-file --batch`, `hash-object
-  --stdin-paths`) or names the whole tree after `--` (nothing, or `.`). A git child in a subfolder reads its `-- paths`
+  tree as a whole (`status`, `clone`, `ls-files -s`, `ls-files --others`), and any other child aimed at the tree make
+  the record answer "unknown", and so does a git child that takes its paths on its input (`cat-file --batch`,
+  `hash-object --stdin-paths`), names the whole tree after `--` (nothing, or `.`), or takes a magic pathspec
+  (`:(exclude)a.txt` reads every path but one). A git child in a subfolder reads its `-- paths`
   under that subfolder. Then the door runs the test whenever its import closure names it.
 - **an-untouched-test-is-left-out.** With a record that decides, a change touches the test when it edits the test, a
   file that the test read, or a folder that the test listed. A file in a folder that is new inside a listed folder
   changes that listing too (a glob of `design/specs/*/boundary.md`, or a walk, finds it). Any other change leaves the
   test out.
+- **a-listing-is-touched-only-by-a-path-it-gains-or-loses.** A `git ls-files` aimed at the tree with only the options
+  that print names (`-z`, `-c`, `--cached`, `--full-name`, `--deduplicate`, `-t`, `-v`, `--error-unmatch`) records
+  the listing of its pathspec (none or `.` is its folder; a path after `--` or bare; a glob by its literal head), not
+  "unknown". A change touches that listing only when it adds or deletes a path under it; a rename is both. The door
+  hands `relation` the added and deleted paths (`git diff --no-renames --name-status` against the base), and `relation`
+  counts them as changed for every read too, so a test that read the old path of a rename runs (the door's change set,
+  `git diff --name-only`, names only the new path). A caller that cannot tell counts every changed path as added. A record of format
+  3 holds the listings; a door of format 2 reads it as "another format", so it never decides without them.
 - **a-record-of-other-code-decides-nothing.** A record whose `.py` files differ at the change's base answers
   "unknown", and so do no record and a torn record. Data that moved on main does not stop a record from deciding.
 - **a-tree-that-never-landed-hides-no-record.** A test keeps one record per distinct set of `.py` blobs that its green
@@ -89,3 +99,12 @@ most pipeline files, so the time falls less than the count.
   `t_a_tree_that_never_landed_hides_no_record` red on the parent (the base's record "ran another version of lib.py"
   after another tree's record was kept; no `TREES`), green on the fix. The one-record file of before
   (`<store>/<hash>.json`) is still read, after the per-tree records, and never written.
+- 2026-11-28, `git ls-files` listings (`RIMMANDRAKE_NARROW_DOOR_UNSEEN_READS_SIXTY_EIGHT_RECORDS_TWENTY_KINDS`): on
+  SteveDesktop's store, 18 of the 68 newest records with a read the hook cannot see had `git ls-files` first, and
+  hooked runs of 5 of those 18 tests show a plain `git ls-files` in the tree. `t_a_listing_is_touched_only_by_a_path_it_gains_or_loses`
+  red on the parent (`relation` took no `listed`; the record answered "git ls-files reads the tree as a whole"), green
+  on the fix. Five planted faults, each red (`evidence/plants_ls_files.txt`): `relation` ignores the added and deleted
+  paths; a listing never matches; a magic pathspec after `--` read as a file (a fault of before, found by this test:
+  `git log -- ':(exclude)a.txt'` recorded a read of a file of that name and left the test out); `relation` does not
+  count a rename's old path as changed; the door passes no deleted path. Acceptance: `acceptance_ls_files_listing.py` beside this page. Records
+  of format 2 still decide; a plain `git ls-files` record answers "unknown" until its test is green once under the fix.

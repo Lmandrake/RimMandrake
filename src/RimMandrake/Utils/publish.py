@@ -1206,9 +1206,10 @@ def narrow_by_reads(top, sel, changed, base, cfg):
     except (OSError, subprocess.SubprocessError) as e:
         print("pipeline checks: the read records were not used (the base %s could not be read: %s)" % (sha[:10], e))
         return sel
+    listed = _gained_or_lost(top, sha)
     store, ch, keep, out = os.path.join(RM_ROOT, DOOR_READS), set(changed), [], []
     for c in sel:
-        ans, _why = DR.relation(store, c["test"], ch, blobs)
+        ans, _why = DR.relation(store, c["test"], ch, blobs, listed)
         if ans == "not touched" and not any(fnmatch.fnmatch(p, g) for p in ch for g in c.get("inputs", ())):
             out.append(c)
         else:
@@ -1216,6 +1217,17 @@ def narrow_by_reads(top, sel, changed, base, cfg):
     print("pipeline checks: %d of the %d tests the imports name read a changed path or have no record that decides; "
           "%d left out (their last green run read none of it)" % (len(keep), len(sel), len(out)))
     return keep
+
+
+def _gained_or_lost(top, base):
+    """-> the paths that HEAD adds or deletes against `base` (a rename is both: --no-renames), which a `git ls-files`
+    listing sees, and the old path of a rename, which `changed` (git's rename detection) lacks; None when git cannot
+    say, and then door_reads.relation counts every changed path as added."""
+    r = run(top, "diff", "--no-renames", "--name-status", "-z", base, "HEAD", check=False)
+    if r.returncode:
+        return None
+    f = (r.stdout or "").split("\0")
+    return {f[i + 1] for i in range(0, len(f) - 1, 2) if f[i] in ("A", "D")}
 
 
 def _run_pipeline_checks(top, changed, cfg, base=(None, "not asked"), committed=False):

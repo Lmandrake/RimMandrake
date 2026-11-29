@@ -1,0 +1,31 @@
+# 2026-11-28, selftest_door_reads.py under each planted fault, on the final fix (the earlier run, with a --no-renames
+# change set since reverted, missed two plants before the cases 'git log with a magic pathspec' and 'the door, a deleted
+# file' were added).
+PLANT relation ignores listed (every changed path counts as added): rc=1, 6 red
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: plain git ls-files, a change to a.txt (gains or loses []) -> touched (its git ls-files lists the whole tree, which gains or loses a.txt)
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files after --, an edit of sub/x.txt -> touched (its git ls-files lists sub, which gains or loses sub/x.txt)
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files bare, an edit of sub/x.txt -> touched (its git ls-files lists sub, which gains or loses sub/x.txt)
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files in a subfolder, an edit of sub/x.txt -> touched (its git ls-files lists sub, which gains or loses sub/x.txt)
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files -C a subfolder, an edit of sub/x.txt -> touched (its git ls-files lists sub, which gains or loses sub/x.txt)
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: the door, an edit of a.txt -> runs ['t.py'] (pipeline checks: 1 of the 1 tests the imports name read a changed path or have no record that decides; 0 left out (their last green run read none of it))
+PLANT a listing never matches: rc=1, 12 red
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: plain git ls-files, a change to new.txt (gains or loses ['new.txt']) -> not touched (it read none of the changed paths (1 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: plain git ls-files, a change to a.txt (gains or loses ['a.txt']) -> not touched (it read none of the changed paths (1 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: plain git ls-files, a change to b.txt (gains or loses ['a.txt', 'b.txt']) -> not touched (it read none of the changed paths (1 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: plain git ls-files, a change to a.txt (gains or loses unknown) -> not touched (it read none of the changed paths (1 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files after --, a change that adds sub/new.txt -> not touched (it read none of the changed paths (0 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files bare, a change that adds sub/new.txt -> not touched (it read none of the changed paths (0 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files a glob, a change that adds docs/b.md -> not touched (it read none of the changed paths (0 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files in a subfolder, a change that adds sub/new.txt -> not touched (it read none of the changed paths (0 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: git ls-files -C a subfolder, a change that adds sub/new.txt -> not touched (it read none of the changed paths (0 files, 0 folders, 1 git ls-files listings))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: the door, a new file -> runs [] (pipeline checks: 0 of the 1 tests the imports name read a changed path or have no record that decides; 1 left out (their last green run read none of it))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: the door, a deleted file -> runs [] (pipeline checks: 0 of the 1 tests the imports name read a changed path or have no record that decides; 1 left out (their last green run read none of it))
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: the door, a rename of a.txt (git diff --name-only names only b.txt) -> runs [] (pipeline checks: 0 of the 1 tests the imports name read a changed path or have no record that decides; 1 left out (their last green run read none of it))
+PLANT magic pathspec after -- is a file read: rc=1, 1 red
+  FAIL a-read-the-hook-cannot-see-is-unknown: git log with a magic pathspec -> not touched (it read none of the changed paths (2 files, 0 folders))
+PLANT relation does not count a rename's old path as changed: rc=1, 1 red
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: a test that read a.txt, a rename of a.txt to b.txt -> not touched (it read none of the changed paths (1 files, 0 folders))
+PLANT door passes no deleted paths: rc=1, 1 red
+  FAIL a-listing-is-touched-only-by-a-path-it-gains-or-loses: the door, a deleted file -> runs [] (pipeline checks: 0 of the 1 tests the imports name read a changed path or have no record that decides; 1 left out (their last green run read none of it))
+PLANT no plant: rc=0, 0 red
+

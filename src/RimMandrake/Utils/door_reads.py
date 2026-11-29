@@ -11,10 +11,12 @@ a green run the record is kept, with the git blob of every path it read.
     hook_env(env, tree, rec)          the test's environment with the hook on, writing to the file rec
     keep(store, test, rec, blobs)     keep a green run's record (blobs: path -> blob of the tree the test ran on),
                                       one per distinct set of .py blobs read, the newest TREES of them
-    relation(store, test, changed, blobs) -> ("touched" | "not touched" | "unknown", why); blobs of the change's base
+    relation(store, test, changed, blobs, listed) -> ("touched" | "not touched" | "unknown", why); blobs of the change's
+                                      base; listed: the paths the change adds or deletes (None: any changed path may)
 
 A record decides only while the code it ran is unchanged: every .py file it read must have the same blob at the base;
-the newest such record decides.
+the newest such record decides. A plain `git ls-files` reads the names under its pathspec, not the files: only a path
+that the change adds or deletes there touches it (a rename is both).
 Else, and when there is no record, or the record holds a read the hook cannot see, the answer is "unknown" and the door
 keeps its import closure for that test. Page: design/specs/2026-11-26-door-reads/boundary.md.
 """
@@ -28,7 +30,9 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOK_DIR = os.path.join(HERE, "door_reads_hook")
-FORMAT = 2          # 2 (2026-11-27): a record parsed before git stdin reads and empty `--` were unknown decides nothing
+FORMAT = 3          # 3 (2026-11-28): records may hold "lists" (git ls-files listings), which a door of format 2 cannot
+#                     read, so it must not take them as deciding. A record of format 2 has no "lists" and still decides.
+FORMATS = (2, 3)    # the formats relation reads
 PYC = re.compile(r"^(?:(.*)/)?__pycache__/([^/.]+)\.[^/]+\.pyc$")
 # children that read no file of the tree whatever folder they start in
 NO_READ = frozenset(("true", "false", "sleep", "systemd-cat", "wslpath", "date", "echo", "nproc", "uname", "id",
@@ -37,6 +41,44 @@ NO_READ = frozenset(("true", "false", "sleep", "systemd-cat", "wslpath", "date",
 GIT_NAMED = frozenset(("rev-parse", "config", "remote", "symbolic-ref", "merge-base", "rev-list", "init", "cat-file", "hash-object", "update-ref", "cherry", "for-each-ref", "show",
                        "check-ignore", "var", "version"))
 GIT_PATHSPEC = frozenset(("log", "diff", "ls-tree", "ls-files", "diff-tree", "grep", "blame", "status", "archive"))
+# `git ls-files` options under which it prints only the names in the index (and a tag of index state, -t and -v): its
+# output then changes only when a path under its pathspec is added or deleted. Any other option (-s and --format print
+# blobs, --eol reads contents, -o and -i read the work tree, -x and -X take a value) keeps the old reading.
+LS_NAMES = frozenset(("-z", "-c", "--cached", "--full-name", "--deduplicate", "-t", "-v", "--error-unmatch"))
+GLOB = re.compile(r"[*?\[\\]")
+
+
+def _ls_listing(rest, under):
+    """-> (prefixes, None) when `git ls-files <rest>` lists only names: each prefix is a path under which a gained or lost
+    path changes its output ("" the whole tree; a trailing "*" marks a glob's literal head, matched as a string);
+    (None, None) when an option makes it more than a listing; (None, why) for a pathspec the record cannot narrow."""
+    specs, opts = [], True
+    for x in rest:
+        if opts and x == "--":
+            opts = False
+        elif opts and x.startswith("-"):
+            if x not in LS_NAMES and not (x[1:2] != "-" and len(x) > 2 and set(x[1:]) <= set("zctv")):
+                return None, None
+        else:
+            specs.append(x)
+    if not specs:
+        specs = ["."]
+    out = []
+    for x in specs:
+        if x.startswith(":") or os.path.isabs(x):
+            return None, "git ls-files takes a pathspec the record cannot narrow (%s)" % x
+        m = GLOB.search(x)
+        if m:       # a glob: its literal head, matched as a string ("docs/a" holds "docs/a.md"; git's * crosses "/")
+            raw = under + x[:m.start()]
+            if any(seg in (".", "..") for seg in raw.split("/")[:-1]):
+                return None, "git ls-files takes a glob the record cannot narrow (%s)" % x
+            out.append(raw + "*")
+            continue
+        p = posixpath.normpath(under + x) if x else under.rstrip("/") or "."
+        if p == ".." or p.startswith("../"):
+            return None, "git ls-files names a path above the tree's top (%s)" % x
+        out.append("" if p == "." else p)
+    return out, None
 
 
 def hook_env(env, tree, rec):
@@ -45,11 +87,12 @@ def hook_env(env, tree, rec):
     return dict(env, RM_DOOR_READS=rec, RM_DOOR_READS_ROOT=tree, PYTHONPATH=os.pathsep.join([HOOK_DIR] + pp))
 
 
-def _git_reads(argv, cwd=None):
+def _git_reads(argv, cwd=None, lists=None):
     """-> (paths, None) a git child aimed at the tree reads (relative to the tree), or (None, why) when it reads the tree
-    as a whole (a listing, a status, a clone or fetch of it, a commit in it, an empty pathspec after `--`) or reads
-    paths that its argv does not name (`--batch`, `--stdin-paths`: they come on its input). cwd: the child's folder
-    relative to the tree; its `-- paths` are relative to it, as git reads them."""
+    as a whole (a status, a clone or fetch of it, a commit in it, an empty pathspec after `--`) or reads paths that its
+    argv does not name (`--batch`, `--stdin-paths`: they come on its input). cwd: the child's folder relative to the
+    tree; its `-- paths` are relative to it, as git reads them. lists: a list that gains the prefixes of a `git ls-files`
+    that lists only names (_ls_listing); then the paths are empty."""
     a, i = argv[1:], 0
     while i < len(a) and a[i].startswith("-"):
         if a[i] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") and i + 1 < len(a):
@@ -62,6 +105,13 @@ def _git_reads(argv, cwd=None):
     if any(x == "--stdin-paths" or x.startswith("--batch") for x in rest):
         return None, "git %s reads the paths on its input" % sub
     under = "" if cwd in (None, "", ".") else cwd.strip("/") + "/"
+    if sub == "ls-files" and lists is not None:
+        got, why = _ls_listing(rest, under)
+        if why:
+            return None, why
+        if got is not None:
+            lists.extend(got)
+            return set(), None
     paths = set()
     for x in rest:
         if ":" in x and not x.startswith("-") and not x.startswith(":"):
@@ -73,7 +123,10 @@ def _git_reads(argv, cwd=None):
             p = p.strip("/")
             if p:
                 paths.add(p)
-    named = [posixpath.normpath(under + x) for x in rest[rest.index("--") + 1:] if x] if "--" in rest else []
+    after = [x for x in rest[rest.index("--") + 1:] if x] if "--" in rest else []
+    if any(x.startswith(":") for x in after):     # magic: :(exclude)x, :(glob)..., :/ (the top) read more than x
+        return None, "git %s takes a magic pathspec (%s)" % (sub, next(x for x in after if x.startswith(":")))
+    named = [posixpath.normpath(under + x) for x in after]
     if any(x == "." or x.startswith("../") or x == ".." for x in named):
         return None, "git %s names the tree's top (or above it) after --" % sub
     paths |= set(named)
@@ -85,13 +138,14 @@ def _git_reads(argv, cwd=None):
 
 
 def parse(rec):
-    """-> {"files": set, "dirs": set, "unknown": [why, ...]} from a record file the hook wrote (no file: unknown)."""
-    files, dirs, unknown = set(), set(), []
+    """-> {"files": set, "dirs": set, "lists": set, "unknown": [why, ...]} from a record file the hook wrote (no file:
+    unknown). lists: the prefixes that a `git ls-files` child listed the names under (_ls_listing)."""
+    files, dirs, unknown, lists = set(), set(), [], []
     try:
         with open(rec, encoding="utf-8", errors="replace") as f:
             lines = f.read().splitlines()
     except FileNotFoundError:
-        return {"files": files, "dirs": dirs, "unknown": ["the hook wrote no record"]}
+        return {"files": files, "dirs": dirs, "lists": set(), "unknown": ["the hook wrote no record"]}
     for ln in lines:
         kind, _, text = ln.partition(" ")
         if kind == "R":
@@ -115,7 +169,7 @@ def parse(rec):
             if exe in NO_READ:
                 continue
             if exe == "git":
-                got, why = _git_reads([str(x) for x in argv], c.get("cwd"))
+                got, why = _git_reads([str(x) for x in argv], c.get("cwd"), lists)
                 if why:
                     unknown.append(why)
                 else:
@@ -124,7 +178,7 @@ def parse(rec):
             unknown.append("a %s child aimed at the tree" % (exe or "nameless"))
         elif ln.strip():
             unknown.append("an unreadable record line: %s" % ln[:120])        # cut-ok: names the line, decides nothing
-    return {"files": files, "dirs": dirs, "unknown": unknown}
+    return {"files": files, "dirs": dirs, "lists": set(lists), "unknown": unknown}
 
 
 def tree_blobs(git, rev):
@@ -189,7 +243,8 @@ def keep(store, test, rec, blobs):
     b, names = blobs
     files = {p: b.get(p) for p in sorted(reads["files"])}
     doc = {"format": FORMAT, "test": test, "files": files,
-           "dirs": {d: names.get(d, []) for d in sorted(reads["dirs"])}, "unknown": reads["unknown"][:20]}
+           "dirs": {d: names.get(d, []) for d in sorted(reads["dirs"])}, "lists": sorted(reads["lists"]),
+           "unknown": reads["unknown"][:20]}
     key = hashlib.sha1(json.dumps(sorted((p, v) for p, v in files.items() if p.endswith(".py"))).encode()).hexdigest()
     d = _dir(store, test)
     dest = os.path.join(d, key[:20] + ".json")
@@ -209,10 +264,20 @@ def keep(store, test, rec, blobs):
     return dest, None
 
 
-def relation(store, test, changed, blobs):
+def _in_listing(p, lists):
+    """-> the prefix of `lists` (keep's "lists") under which the path p sits, or None."""
+    for x in lists:
+        if (p.startswith(x[:-1]) if x.endswith("*") else (not x or p == x or p.startswith(x + "/"))):
+            return x
+    return None
+
+
+def relation(store, test, changed, blobs, listed=None):
     """-> (answer, why): does the change touch what `test` read? blobs: tree_blobs() of the change's base commit.
-    The newest kept record whose .py blobs all match the base decides. "unknown" whenever no record can decide; the
-    caller then keeps its own rule."""
+    listed: the paths the change adds or deletes (both names of a rename), which a `git ls-files` listing sees, and
+    which count as changed too (`git diff --name-only` names only a rename's new path); None when the caller cannot
+    tell, and then every changed path counts as added. The newest kept record whose .py blobs
+    all match the base decides. "unknown" whenever no record can decide; the caller then keeps its own rule."""
     paths = records(store, test) + [_path(store, test)]
     b, names = blobs
     first = None
@@ -225,7 +290,7 @@ def relation(store, test, changed, blobs):
         except (OSError, ValueError) as e:
             first = first or "its record cannot be read: %s" % e
             continue
-        if doc.get("format") != FORMAT or doc.get("test") != test:
+        if doc.get("format") not in FORMATS or doc.get("test") != test:
             first = first or "its record is of another format or test"
             continue
         other = next((p for p, blob in (doc.get("files") or {}).items() if p.endswith(".py") and b.get(p) != blob),
@@ -239,6 +304,7 @@ def relation(store, test, changed, blobs):
     if doc.get("unknown"):
         return "unknown", "its record holds a read the hook cannot see (%s)" % doc["unknown"][0]
     files, dirs = doc.get("files") or {}, doc.get("dirs") or {}
+    changed = set(changed) | set(listed or ())
     if test in changed:
         return "touched", "the change edits the test itself"
     for p in changed:
@@ -255,4 +321,10 @@ def relation(store, test, changed, blobs):
             up = "/".join(parts[:k]) or "."
             if up in dirs and parts[k] not in (dirs[up] or ()):
                 return "touched", "it listed %s, which gains %s" % (up, parts[k])
-    return "not touched", "it read none of the changed paths (%d files, %d folders)" % (len(files), len(dirs))
+    lists = doc.get("lists") or []
+    for p in sorted(changed if listed is None else set(listed)):
+        x = _in_listing(p, lists)
+        if x is not None:
+            return "touched", "its git ls-files lists %s, which gains or loses %s" % (x or "the whole tree", p)
+    return "not touched", "it read none of the changed paths (%d files, %d folders%s)" % (
+        len(files), len(dirs), ", %d git ls-files listings" % len(lists) if lists else "")
