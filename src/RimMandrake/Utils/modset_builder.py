@@ -1327,25 +1327,50 @@ def scan(local_mods=None, keep=False):
     if keep and kept and time.time() - kept[0] < SCAN_KEEP_S:
         return {k: dict(v) for k, v in kept[1].items()}
     fails0 = PARSE_FAILS
-    found = _scan(local_mods)
+    found = _scan(local_mods, keep=keep)
     if PARSE_FAILS == fails0:
         SCAN_SEEN[key] = (time.time(), {k: dict(v) for k, v in found.items()})
     return found
 
 
-def _scan(local_mods=None):
+# One folder's clean read, kept for SCAN_KEEP_S like SCAN_SEEN, so that two installs' kept scans (ArchBig's Mods and
+# ArchSmall's) read the shared DLC and workshop folders once (2026-11-28: a tick read the 1,268 workshop About.xml twice,
+# 24 s of a 60 s tick). The danger and evidence of the keep are SCAN_KEEP_S's.
+SCAN_BASE_SEEN = {}      # folder -> (time, {packageId: record})
+
+
+def _scan_base(base, keep=False):
+    """{packageId: record} of one install folder; the first folder name (sorted) that holds a packageId wins. keep: a
+    clean read of the folder made in this process within SCAN_KEEP_S is used again. Every clean read refreshes the
+    kept one; a read that met an unparseable About.xml is not kept."""
+    kept = SCAN_BASE_SEEN.get(base)
+    if keep and kept and time.time() - kept[0] < SCAN_KEEP_S:
+        return kept[1]
+    found = {}
+    if not os.path.isdir(base):
+        return found
+    fails0 = PARSE_FAILS
+    for d in sorted(_wait_out_enomem(lambda: os.listdir(base), base)):
+        about = os.path.join(base, d, "About", "About.xml")
+        if not os.path.isfile(about):
+            continue
+        rec = read_about(about)
+        if rec and rec["packageId"] not in found:
+            rec["dir"] = os.path.join(base, d)
+            found[rec["packageId"]] = rec
+    if PARSE_FAILS == fails0:
+        SCAN_BASE_SEEN[base] = (time.time(), found)
+    else:
+        SCAN_BASE_SEEN.pop(base, None)
+    return found
+
+
+def _scan(local_mods=None, keep=False):
     found = {}
     for base in (DATA, WORKSHOP, local_mods or LOCAL_MODS):
-        if not os.path.isdir(base):
-            continue
-        for d in sorted(_wait_out_enomem(lambda: os.listdir(base), base)):
-            about = os.path.join(base, d, "About", "About.xml")
-            if not os.path.isfile(about):
-                continue
-            rec = read_about(about)
-            if rec and rec["packageId"] not in found:
-                rec["dir"] = os.path.join(base, d)
-                found[rec["packageId"]] = rec
+        for pid, rec in _scan_base(base, keep).items():
+            if pid not in found:
+                found[pid] = dict(rec)
     return found
 
 

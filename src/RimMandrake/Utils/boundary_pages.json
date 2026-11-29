@@ -281,5 +281,6 @@
   "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py",
   "design/specs/2026-11-28-fast-add-lane/boundary.md": "src/RimMandrake/rimflow/selftest_fast_add.py",
   "design/specs/2026-11-28-serve-off-helper-clones/boundary.md": "src/RimMandrake/Utils/art/selftest_serve_pool_clone_gate.py",
-  "design/specs/2026-11-28-sheet-server-hook/boundary.md": ".claude/hooks/selftest_block_sheet_server_start.py"
+  "design/specs/2026-11-28-sheet-server-hook/boundary.md": ".claude/hooks/selftest_block_sheet_server_start.py",
+  "design/specs/2026-11-28-scan-shares-folders/boundary.md": "src/RimMandrake/Utils/selftest_modset_builder_mods_tier.py"
 }

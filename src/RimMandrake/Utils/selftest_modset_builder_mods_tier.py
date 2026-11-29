@@ -144,6 +144,7 @@ def t_scan_read_once_per_process():
         with open(os.path.join(root, "B", "About", "About.xml"), "w") as f:
             f.write("<ModMetaData><packageId>t.b")
         MB.SCAN_SEEN.clear() if hasattr(MB, "SCAN_SEEN") else None
+        MB.SCAN_BASE_SEEN.clear() if hasattr(MB, "SCAN_BASE_SEEN") else None
         MB.scan(keep=True)
         k = len(reads)
         MB.scan(keep=True)
@@ -154,11 +155,74 @@ def t_scan_read_once_per_process():
         shutil.rmtree(root, ignore_errors=True)
 
 
-if __name__ == "__main__":
+def t_scan_shares_folders():
+    """Two kept scans that differ only in the local Mods folder (ArchBig's and ArchSmall's) read the shared DLC and
+    workshop folders once (2026-11-28: one pipeline tick read the 1,268 workshop About.xml twice, 24 s of a 60 s tick).
+    The first folder that holds a packageId still wins, in the order DLC, workshop, local; a folder that met an
+    unparseable About.xml is read again, and the clean folders are not."""
+    import tempfile
+    import shutil
+    root = tempfile.mkdtemp(prefix="mb_scan_share_")
+    was = (MB.DATA, MB.WORKSHOP, MB.LOCAL_MODS, MB.read_about)
+
+    def put(base, d, pid, dep=None):
+        os.makedirs(os.path.join(root, base, d, "About"), exist_ok=True)
+        with open(os.path.join(root, base, d, "About", "About.xml"), "w") as f:
+            f.write("<ModMetaData><packageId>%s</packageId><name>%s</name></ModMetaData>" % (pid, dep or pid))
+    try:
+        put("data", "Core", "t.core")
+        put("ws", "1", "t.w1")
+        put("ws", "2", "t.shared", "from workshop")
+        put("big", "L1", "t.big")
+        put("big", "L2", "t.shared", "from big")
+        put("small", "S1", "t.small")
+        MB.DATA, MB.WORKSHOP, MB.LOCAL_MODS = (os.path.join(root, x) for x in ("data", "ws", "big"))
+        reads = []
+        real = was[3]
+        MB.read_about = lambda path: (reads.append(path), real(path))[1]
+        MB.SCAN_SEEN.clear()
+        MB.SCAN_BASE_SEEN.clear() if hasattr(MB, "SCAN_BASE_SEEN") else None
+        a = MB.scan(keep=True)
+        n1 = len(reads)
+        b = MB.scan(os.path.join(root, "small"), keep=True)
+        second = [os.path.relpath(p, root).split(os.sep)[0] for p in reads[n1:]]
+        ok(n1 == 5 and second == ["small"],
+           "scan-shares-folders: the second install's kept scan reads only its own Mods folder (read %s)" % second)
+        ok(sorted(a) == ["t.big", "t.core", "t.shared", "t.w1"] and sorted(b) == ["t.core", "t.shared", "t.small", "t.w1"],
+           "scan-shares-folders: each scan holds the DLC, the workshop and its own local mods only (%s; %s)"
+           % (sorted(a), sorted(b)))
+        ok(a["t.shared"]["name"] == "from workshop" == b["t.shared"]["name"],
+           "scan-shares-folders: the workshop's copy of a packageId still wins over a local one")
+        b["t.core"]["name"] = "changed by a caller"
+        ok(MB.scan(os.path.join(root, "small"), keep=True)["t.core"]["name"] == "t.core",
+           "scan-shares-folders: a caller that edits its map does not change the kept one")
+        with open(os.path.join(root, "small", "S1", "About", "About.xml"), "w") as f:
+            f.write("<ModMetaData><packageId>t.small")
+        MB.SCAN_SEEN.clear()
+        MB.SCAN_BASE_SEEN.clear() if hasattr(MB, "SCAN_BASE_SEEN") else None
+        MB.scan(os.path.join(root, "small"), keep=True)
+        k = len(reads)
+        MB.scan(os.path.join(root, "small"), keep=True)
+        again = [os.path.relpath(p, root).split(os.sep)[0] for p in reads[k:]]
+        ok(again == ["small"], "scan-shares-folders: only the folder that met an unparseable About.xml is read again "
+           "(read %s)" % again)
+    finally:
+        MB.DATA, MB.WORKSHOP, MB.LOCAL_MODS, MB.read_about = was
+        MB.SCAN_SEEN.clear()
+        MB.SCAN_BASE_SEEN.clear() if hasattr(MB, "SCAN_BASE_SEEN") else None
+        shutil.rmtree(root, ignore_errors=True)
+
+
+def main():
     t_cherry_picker()
     t_scan_read_once_per_process()
+    t_scan_shares_folders()
     t_round_trip()
     t_refusals()
     t_sides_agree()
     print("selftest_modset_builder_mods_tier: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
-    sys.exit(1 if FAILS else 0)
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
