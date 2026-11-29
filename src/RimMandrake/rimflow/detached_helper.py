@@ -433,6 +433,13 @@ def remote_live_status(rec, runner=subprocess.run, root=None):
             rec.update({key: host_rec.get(key, "UNMEASURED") for key in ("model_seconds", "tool_seconds")})
             if "seconds_why" in host_rec:
                 rec["seconds_why"] = host_rec["seconds_why"]
+            # the host's measured spend: without it the backfill wrote UNMEASURED here (no result file on this
+            # machine) and the stage ceiling charged the run at its cap (design/specs/2026-11-29-remote-run-spend)
+            if host_rec.get("token_unit") and _num(host_rec.get("tokens")):
+                rec.update(tokens=host_rec["tokens"], token_unit=host_rec["token_unit"])
+            if _num(host_rec.get("cost_usd")):
+                rec.update(cost_usd=host_rec["cost_usd"],
+                           cost_how="host %s: %s" % (rec.get("host"), host_rec.get("cost_how") or "cost_usd"))
         try:
             write_record(rec, root)
         except OSError:
@@ -2650,6 +2657,15 @@ def backfill_cost(apply=False, root=None, now=None):
     now = now or time.time()
     counts, lines = {}, []
     for rec in all_records(root):
+        host_usd = (rec.get("host_end") or {}).get("cost_usd") if isinstance(rec.get("host_end"), dict) else None
+        if rec.get("status") == "finished" and rec.get("cost_usd") == "UNMEASURED" and _num(host_usd):
+            # a run on another host: its result file is there, its measured cost is in host_end (relayed at its end)
+            counts["measured"] = counts.get("measured", 0) + 1
+            lines.append("%s  %s  host_end" % (rec["unit"], _usd(host_usd)))
+            if apply:
+                rec.update(cost_usd=host_usd, cost_how="host_end: the host's cost_usd (backfilled %s)" % iso(now))
+                write_record(rec, root)
+            continue
         if rec.get("status") != "finished" or "cost_usd" in rec:
             continue
         if now - (rec.get("ended") or 0) < 3600:    # its return step may still be writing this record
