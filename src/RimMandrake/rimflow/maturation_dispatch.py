@@ -46,7 +46,9 @@ Per mod on the advancing list, in order, one decision:
   no_cap        the settings have no positive cap_tokens: nothing launches anywhere
   slots_unknown an advancing mod's live runs cannot be read: no launch anywhere (an unknown occupancy is never 0)
   ceiling       blind or in-game: the stage's tokens plus the run's cap pass stage_ceiling_tokens (the cap is reserved)
-                and no unspent release fits (below)
+                and no unspent release fits (below). In-game, with a check owed and a game free (the visit's driver or a
+                share), the applied tick writes ONE RAISE FIRST line per ceiling to the Conductor log, with the release
+                command (raise_ceilings; RIMMANDRAKE_RAISE_SPENT_STAGE_CEILING_FREE_GAME_SAT_IDLE)
 Ceiling releases (item RIMMANDRAKE_RELEASE_STAGE_CEILING_PER_MOD_ONLY_GLOBAL_KNOB; the owner by card 2026-11-15: the
 Conductor may release a stopped mod without asking, each release in his daily digest with the spend). `release` appends
 one record to <state dir>/releases.jsonl: mod, stage, who (--by, else the seat), the spend read, the tokens released (weighted_v2),
@@ -1234,6 +1236,50 @@ def book_refunds(st, rows, now, path=None):
         s.setdefault("refunds", {})[ref["unit"]] = {"at": now, "tokens": rec["release_tokens"], "release": rec["id"]}
         r["why"] = "%s; killed-run refund %s (%s)" % (r.get("why"), rec["id"], wt(rec["release_tokens"]))
         out.append(rec["id"])
+    return out
+
+
+RAISE_HEAD = "CEILING SPENT, A GAME SITS FREE (RAISE FIRST)"
+
+
+def ceiling_free_game(cfg, row, stage, cap, game, checks, releases):
+    """The ceiling refused a run at `stage` while `game` is free and `checks` are owed: row["ceiling_raise"], which
+    raise_ceilings writes as ONE Conductor log line per key (mod, stage, ceiling, count of release records there). Page
+    design/specs/2026-11-29-ceiling-raise-free-game/boundary.md (RIMMANDRAKE_RAISE_SPENT_STAGE_CEILING_FREE_GAME_SAT_IDLE:
+    the FlowWorks Stage 6 ceiling held its share run for hours on 2026-11-28 while ArchSmall sat free)."""
+    mod = row["mod"]
+    spent, ceiling = stage_spend(cfg, mod, stage, row.get("stage_tokens"))
+    if not (_amount_ok(spent) and _amount_ok(ceiling, True)):
+        return None
+    n = len([r for r in (releases or ([], 0))[0] if r.get("mod") == mod and r.get("stage") == stage])
+    row["ceiling_raise"] = {"mod": mod, "stage": stage, "game": game, "checks": list(checks),
+                            "spent": int(round(spent)), "ceiling": int(round(ceiling)),
+                            "release": release_cmd(mod, stage, spent, cap, ceiling),
+                            "key": "%s|%s|%d|%d" % (mod, stage, int(round(ceiling)), n)}
+    return row["ceiling_raise"]
+
+
+def raise_ceilings(st, rows, now, rd, fx=None):
+    """An applied tick's step: each row's ceiling_raise (ceiling_free_game) is ONE line in the Conductor log, head
+    RAISE_HEAD, with the free game, the owed checks and the release command, once per key (st["ceiling_raised"]); every
+    tick's reading lists the raises that stand (rd["ceiling_raise"])."""
+    raised = st.setdefault("ceiling_raised", {})
+    out = []
+    for r in rows:
+        cr = r.get("ceiling_raise")
+        if not isinstance(cr, dict) or not cr.get("key"):
+            continue
+        out.append(cr)
+        if cr["key"] in raised:
+            continue
+        ch = cr.get("checks") or []
+        text = ("%s at %s: the stage ceiling is spent (%s of %s) and %s is FREE, with %d owed check(s) (%s). Release "
+                "it or say why not: %s" % (cr["mod"], M.label(cr["stage"]), wt(cr["spent"]), wt(cr["ceiling"]),
+                                           _GN.show(cr["game"]), len(ch), ", ".join(ch[:8]) + (", ..." if len(ch) > 8
+                                                                                           else ""), cr["release"]))
+        DH.conductor_line(text, now, path=(fx or {}).get("conductor_log"), head=RAISE_HEAD)
+        raised[cr["key"]] = {"at": now, "game": cr["game"]}
+    rd["ceiling_raise"] = out
     return out
 
 
@@ -2641,6 +2687,7 @@ def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge,
     if reserve_refused(cfg, f, row, lambda d, w, need=None: sink.append(w), cap, "in_game",
                        [x for x in s.get("ingame_auto") or [] if x.get("visit_id") == vid]
                        + [x for x in s.get("ingame_share") or [] if x.get("visit_id") == vid], s, releases):
+        ceiling_free_game(cfg, row, "in_game", cap, game, checks, releases)      # one RAISE FIRST line (raise_ceilings)
         return no("the stage ceiling: %s" % "; ".join(sink))
     sk = "%s@%s" % (vid, game)
     row.update(cap=cap, visit_id=vid, game=game, share={"game": game, "checks": checks, "visit_id": vid, "visit": n,
@@ -2767,14 +2814,19 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
         put("no_cap", "the settings have no positive ingame_cap_tokens; no live driver launches without a cap")
         return False
+    held = {(games_of or {}).get(u, "a"): u for u in drivers}
+    games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
     if reserve_refused(cfg, f, row, put, cap, "in_game", s.get("ingame_auto"), s, releases,
                        killed=retry["unit"] if resume else None):
+        # a free game sits idle behind the spent ceiling: one RAISE FIRST line to the Conductor (raise_ceilings)
+        free, _ = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game acceptance visit %s" % (mod, n), held)
+        if free:
+            ceiling_free_game(cfg, row, "in_game", cap, free, list(f.get("to_run") or []) or ["visit %s" % n],
+                              releases)
         return False
     if not account[0]:
         put("account_hold", account[1])
         return False
-    held = {(games_of or {}).get(u, "a"): u for u in drivers}
-    games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
     if all(g in held for g in games):
         put("driver_busy", "an in-game run is live on every game (%s): one live-game driver per game across all mods; %s"
             % (", ".join("%s: %s" % (_GN.show(g), held[g]) for g in games), steve_takes(f, mod)))
@@ -5003,6 +5055,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             MR.observe(root, cfg, st, facts, rows, now, rd, fx.get("rescue"))
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["rescue_error"] = "%s: %s" % (e.__class__.__name__, e)
+        try:        # a spent ceiling with a free game: the Conductor is asked, once per ceiling (ceiling_free_game)
+            raise_ceilings(st, rows, now, rd, fx)
+        except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
+            rd["ceiling_raise_error"] = "%s: %s" % (e.__class__.__name__, e)
         try:        # a scene short of its X of Y: the Conductor is asked, once (shortfall.py; owner, 2026-11-23)
             import shortfall as SF      # noqa: E402
             SF.observe(facts, st, now, rd, dict({"holds": {OH.key(m) for m in holds}}, **(fx.get("shortfall") or {})))
