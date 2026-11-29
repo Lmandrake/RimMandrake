@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "59734a40e6a122dd8ebe715b8f6447ff013e763d5a7665b328708e932a2a4be1",
+  "body_sha256": "d229a5aac353267ae4f45fe8659f50b65b1deda4a3741fb633632704f11376cb",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892849,
@@ -51,7 +51,7 @@
    "HOLDER.run-1795818114": 3744,
    "HOLDER.run-1795831307": 36314,
    "HOLDER.run-1795915597": 1023,
-   "HOLDER.run-1795916658": 2306,
+   "HOLDER.run-1795916658": 7584,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1309,10 +1309,10 @@
   },
   "checkpoint": {
    "by": "HOLDER.run-1795916658",
-   "done": "visit 14 ArchBig flowworks_list 0d9afb2923: 29/40 PASS; MOD fix 0d9afb2923 (sluice seals the edge it is drawn across); HARNESS fix efa489d878 (Pyrelands dry letter); sc_canal_fire FAIL = Pyrelands ash refusal, filed RIMMANDRAKE_KEEP_VANILLA_ASH_OFF_ONLY_PYRELANDS_GROUND",
-   "next": "Point the two ArchSmall-pinned scenes at RM_GAME_INSTANCE, run the 10 uncounted checks on ArchBig, stage the walk save",
-   "ruled_out": "464e69c624 as the sluice leak (plot H has a limitless source); a leftover fall setting; Character Editor as the ash cause",
-   "ts": "2026-11-29T03:16:45Z"
+   "done": "visit 14: pond fault fixed 1d19197cd4 (film square stays a kernel source); harness repairs 64fd1f6230, f4f885e56b, add95e7ade, each red on a plant and green; 32 of 40 PASS on ArchBig (visit_14/SUMMARY.md)",
+   "next": "Stage sc_tank_port_first_hose from a fixture save, then the tier-swap checks, PIT_LOOK_1114_LIVE, the walk save and WATER_ONE_SURFACE_LIVE",
+   "ruled_out": "RunIntoBeds alone (leg off still stranded the pond at 198 dL); a pirate escape from the spiked pit (0 of 44 left it)",
+   "ts": "2026-11-29T08:39:26Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1764,7 +1764,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1982,
+  "events": 1999,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7880,7 +7880,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-29T03:16:45Z",
+   "last": "2026-11-29T08:39:26Z",
    "lease": "run-1795916658",
    "released": false,
    "token": 69
