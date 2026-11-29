@@ -1,0 +1,4 @@
+# WB-pipeline-read-machinery-20261129-052252 state
+
+- `RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7CF6F963AA_BLIND`: done. Blind read of `infrastructure/stevedesktop/clone_return/` (install.sh, rm-clone-return.service, rm-clone-return.timer): no Problem. Units installed on SteveDesktop match the repo byte for byte; the timer ran 2026-11-28 21:10 PST, exit 0, returned one dead run's clone. Page `design/specs/2026-11-19-run-return-reap/boundary.md` Code: line now names the 3 files (they read CLEAN); records marked clean. Commit 026f30de17.
+- Nothing next. Not done here: `design/specs/2026-11-28-visit-share-free-game/boundary.md` has no `Code:` line (code_review_status reads UNREADABLE for files with no page); written 2026-11-28 21:18 PST by item RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY, possibly a live run, so left to that item.
