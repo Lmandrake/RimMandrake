@@ -167,7 +167,7 @@
    "id": "surface_scene_comes_to_rest",
    "family": "surface_settling",
    "matrix_family": "surface_random",
-   "sentence": "A random 8x8 surface scene comes to rest: its water stops changing by pulse 150 of 200, with no shuttle of any period.",
+   "sentence": "A random 8x8 surface scene comes to rest: its water stops changing by pulse 200 of 250, and no whole state ever recurs (no shuttle of any period).",
    "check": {
     "file": "src/RimMandrake/FlowWorks/Source/SelfTest/FlowKernelFuzz.cs",
     "text": "[a surface scene never came to rest]"
