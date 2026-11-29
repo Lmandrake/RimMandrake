@@ -1788,7 +1788,8 @@ def cursor_verdict(cfg, rs, sc, now, track=True):
     keeps the quiet rule: goodbye_quiet_s of transcript silence on two clocks, the newest record timestamp after the
     cursor and the Dispatcher's own clock since it last saw the file grow (rs seen_size / quiet_since, so a transcript
     clock that runs backwards cannot shorten it, review 2 P0-3); any input or malformed record cancels; a torn last
-    record holds. The owner's machine idle clock is never read (owner 2026-10-30: "I really, really need you to strip
+    record holds. A drain or a hard-limit restart lets a helper's notice through (_is_helper_notice): the notice runs a
+    turn, and the kill waits for that turn's end. The owner's machine idle clock is never read (owner 2026-10-30: "I really, really need you to strip
     "when I come back to the machine" as an event for anything changing.").
     A doorbell seat keeps the old rule: only his input cancels; no cursor -> its tail check alone."""
     if _goodbye(cfg, rs):
@@ -1805,8 +1806,12 @@ def cursor_verdict(cfg, rs, sc, now, track=True):
         r = sc["human"][-1]
         return "cancel", "new input in the window at %s, after the cursor (cursor scan): %s" % (
             _iso(_ts(r.get("timestamp"))), _text(r)[:80])
-    # a drain waits for helpers to finish, so their notices must not void it; every other input still cancels
-    inputs = [r for r in sc.get("inputs") or [] if not (rs.get("deferred") and _is_helper_notice(r))]
+    # a drain waits for helpers to finish, and a hard-limit restart waits for the next ended turn (owner 2026-11-20):
+    # a helper's notice only runs one more turn, so it voids neither; the kill waits for that turn's end (_pending).
+    # Every other input still cancels (RIMMANDRAKE_DEFER_HARD_RESTART_ON_HELPER_NOTICE_NOT_CANCEL: 99 of 184 hard-limit
+    # restarts were cancelled by notices, 2026-11-22..29, and each re-armed and waited its grace again)
+    notice_ok = rs.get("deferred") is True or rs.get("hard") is True
+    inputs = [r for r in sc.get("inputs") or [] if not (notice_ok and _is_helper_notice(r))]
     if conductor and inputs:
         r = inputs[-1]
         return "cancel", "input after the goodbye (any input cancels a Conductor restart): %s %s" % (

@@ -2456,6 +2456,77 @@ def test_conductor_backstop_cursor_is_eof_of_its_read():
     check(verdict[0] == "cancel", "CB cursor: his message after the bind cancels (%s)" % (verdict,))
 
 
+def t_hard_limit_defers_on_a_helper_notice():
+    # RIMMANDRAKE_DEFER_HARD_RESTART_ON_HELPER_NOTICE_NOT_CANCEL: measured 2026-11-22..29, 99 of 184 hard-limit
+    # restarts of the Conductor were cancelled by a helper's notice (78 as a user record, 21 as the queued_command
+    # attachment that a notice delivered mid-turn is), and each re-armed and waited grace again (median 27 min, peak
+    # 521,918 tokens). The owner's rule of 2026-11-20 is "at the next ended turn": a notice only runs a turn, so the
+    # restart goes at that turn's end. His typed input still cancels.
+    def note_user(iso):
+        return {"type": "user", "timestamp": iso, "origin": {"kind": "task-notification"},
+                "message": {"role": "user", "content": "<task-notification>helper done</task-notification>"}}
+
+    def note_attach(iso):
+        return {"type": "attachment", "timestamp": iso, "attachment": {
+            "type": "queued_command", "commandMode": "task-notification", "origin": {"kind": "task-notification"},
+            "prompt": "<task-notification>another helper done</task-notification>"}}
+
+    def tool(iso):
+        return {"type": "assistant", "timestamp": iso, "message": {"role": "assistant", "stop_reason": "tool_use",
+                "content": [{"type": "tool_use", "name": "Bash", "input": {}}], "usage": {"input_tokens": 10}}}
+
+    def arm():
+        p, ends = _bt("sid-old", [_hu("1970-01-12T09:00:00Z", "last thing he said"), _ha("1970-01-12T09:00:10Z")])
+        lh = SR.last_human(p, [])
+        sch, st = _conductor_like_foundry(), fresh()
+        over = {"ctx_tokens": 250_000, "last_kind": "assistant_end", "last_at": T0 - 4000, "last_user_at": T0 - 15_000}
+        o = obs(sessions=[bsess()], tx=over, last_human=(T0 - 15_000, {}, lh[2], lh[3]))
+        o["seat_restart"]["cursor"] = lambda seat, s_, rs: SR.cursor_scan(p, rs.get("tx_offset"), [])
+        a = run(sch, st, o, T0)
+        rs = st["seat_restart"].get("BENCH") or {}
+        check(rs.get("state") == "pending" and rs.get("source") == "backstop_hard" and rs.get("tx_offset") == lh[3],
+              "HN fixture: the hard limit arms a pending restart bound at EOF (%s %s)" % (rs, dos(a)))
+        return p, sch, st
+
+    def tick(sch, st, p, now, status, kind, last_at):
+        tx = {"ctx_tokens": 250_000, "last_kind": kind, "last_at": last_at, "last_user_at": T0 - 15_000}
+        o = obs(sessions=[bsess(status=status)], tx=tx)
+        o["seat_restart"]["cursor"] = lambda seat, s_, rs: SR.cursor_scan(p, rs.get("tx_offset"), [])
+        return run(sch, st, o, now)
+
+    def append(p, *recs):
+        with open(p, "a", encoding="utf-8") as f:
+            for r in recs:
+                f.write(json.dumps(r) + "\n")
+
+    # a helper's notice starts a turn; a second notice lands mid-turn as an attachment; the turn ends
+    p, sch, st = arm()
+    append(p, note_user(SR._iso(T0 + 5)), tool(SR._iso(T0 + 8)))
+    a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 8)
+    check("restart_cancel" not in dos(a) and bstate(st) == "pending",
+          "HN a helper's notice turn does not cancel the hard-limit restart (%s %s)" % (bstate(st), dos(a)))
+    append(p, note_attach(SR._iso(T0 + 40)), tool(SR._iso(T0 + 45)))
+    a = tick(sch, st, p, T0 + 50, "busy", "assistant_tool", T0 + 45)
+    check("restart_cancel" not in dos(a) and "restart_kill" not in dos(a) and bstate(st) == "pending",
+          "HN a notice delivered mid-turn (attachment) neither cancels nor kills the running turn (%s %s)" % (bstate(st), dos(a)))
+    append(p, _ha(SR._iso(T0 + 60)))
+    a = tick(sch, st, p, T0 + 100, "idle", "assistant_end", T0 + 60)
+    check("restart_kill" in dos(a),
+          "HN the restart goes at the end of the notice's turn (%s %s)" % (bstate(st), dos(a)))
+    # his typed input after the bind still cancels
+    p, sch, st = arm()
+    append(p, note_user(SR._iso(T0 + 5)), _hu(SR._iso(T0 + 7), "wait, one more thing"), tool(SR._iso(T0 + 8)))
+    a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 8)
+    check(bstate(st) == "cancelled" and "restart_kill" not in dos(a),
+          "HN his typed input after a notice still cancels the hard-limit restart (%s %s)" % (bstate(st), dos(a)))
+    # a peer's message is not a helper's notice: it still cancels, as before
+    p, sch, st = arm()
+    append(p, {"type": "user", "timestamp": SR._iso(T0 + 5), "origin": {"kind": "peer", "name": "AGENT FOUNDRY"},
+               "message": {"role": "user", "content": "peer says hi"}})
+    a = tick(sch, st, p, T0 + 10, "busy", "assistant_tool", T0 + 5)
+    check(bstate(st) == "cancelled", "HN a peer's message still cancels (only a helper's notice defers) (%s %s)" % (bstate(st), dos(a)))
+
+
 def test_backstop_cursor_from_eligibility_snapshot():
     # blind review 3 P0-2 (item FOUNDRY_BACKSTOP_REPAIR_CURSOR_HIDES_INPUT): the backstop is judged on one tx reading;
     # a message that lands after that reading but before the last_human read must never sit behind the cursor. Real
@@ -3062,7 +3133,7 @@ def _restart_tests():
 
 def main():
     SR.UNFILED = lambda t: None      # fixtures name no real item; test_ticket_that_is_no_item drives the refusal
-    for fn in (*_restart_tests(), t_dispatcher_ticks_use_wall_clock_slots):
+    for fn in (*_restart_tests(), t_dispatcher_ticks_use_wall_clock_slots, t_hard_limit_defers_on_a_helper_notice):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
