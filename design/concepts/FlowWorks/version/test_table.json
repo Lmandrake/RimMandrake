@@ -3233,12 +3233,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "dig_finds",
-   "observes": "each cut yields the local find or spoil and takes game hours",
+   "observes": "with the dig labour forced to 0.25 (DIG_FINDS_LABOUR, so the time a cut takes is NOT measured): a forced cut makes exactly one find and never a made thing (ComponentIndustrial, ComponentSpacer, Plasteel); digFindsEnabled off makes none; the find letter follows digFindLetterEnabled. Spoil and whether a find is local to the ground are not measured here",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry dig_finds; bridge held, minimal list)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains dig_finds --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3462,12 +3462,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "slime_slip",
-   "observes": "slime crossing far slower with slide-backs",
+   "observes": "the slip itself (slime_slips_the_wader: a wader on shallow slime slips; slime_slip_off; natural_slime_slips) and the crossing (slime_crossing_is_slow): two walled 1-wide lanes, each a D2 canal of four squares, one filled with green slime and one with water; a drafted colonist crosses each lane three times (each crossing is order_pawn waits of 500 ticks with stopOnArrival to the same end square, capped at 3000 ticks; a slime crossing that hits the cap counts 3000, a water lane that does not arrive reads UNMEASURED). The slime lane's total ticks must exceed the water lane's by at least one slip stun (120 ticks, DefaultStunSeconds 2 x 60). Kind B (slips are rolled, RM_SlimeMath BaseSlipChance 0.35): budget one run declared before it; a healthy build misses only if no crossing slips at all, about 0.002. Slide-backs are counted (census climbSlips) but not required. Red (scene_plants slime_is_water): the slime lane holds water, both lanes take the same time, the row FAILs",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry slime_slip; bridge held, minimal list)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains slime_slip --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3480,7 +3480,8 @@
      "slime_slip"
     ],
     "by": "testq_blocks.py"
-   }
+   },
+   "cheaper_why": "The bar is a pawn's real crossing time on slime against water, which needs the game's pathing, the slip stun and the walk order; offline RM_SlimeMath cases decide only the slip roll. The six claims are the existing slime_slip chain's components on one staged plot (one map, one chain, about 9,000 ticks, under one game day); splitting them into six scenes would stage the plot six times for the same reads."
   },
   "sc_pawn_height": {
    "id": "sc_pawn_height",
@@ -3543,12 +3544,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "pit_cover_fall",
-   "observes": "it falls onto the spikes and is hurt",
+   "observes": "kind A (the deck's weight tier and the spike hits are fixed: RM_PitTrapMath.SpikeHits, no roll). A 3x3 D4 pit under a woven deck with spikes on its west edge square (where a player can build them, ProofPlacement ACCEPT): a gearless ~70 kg hostile on that square springs the whole deck, ends held in the pit and takes at least one NEW Stab hediff (after minus before; the fall itself is Blunt). On a reinforced twin (220 kg tier) a ~70 kg hostile, then (one at a time: together they fight) a drafted ~70 kg colonist, each read standing on the frame (the hostile pinned there with a Wait job, jawa/pen_pin: unpinned it walks off and the read is vacuous): all nine lids stay, neither is held. Red (scene_plants pit_no_spikes): no spikes staged, the hostile falls with no new Stab, the heavy row FAILs",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry pit_cover_fall; bridge held, minimal list)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3589,12 +3590,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "flow_doors",
-   "observes": "moat litres move to the drain fast",
+   "observes": "the grate passes water and the shut sluice seals the squares past it (plot H); ProofSetGate lifts and lowers the gate with no water behind it, and who it opens for (plot G). It never lifts the sluice with water behind it: that is LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry flow_doors; bridge held, minimal list)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains flow_doors --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_sluice_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3642,7 +3643,7 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "machinery_pipes",
-   "observes": "litres conserved along pipe and hose; nothing through the dropped hose",
+   "observes": "only that a powered pump on a 3-square water channel changes the far tank's inspect text to name water through 5 pipe squares within 800 ticks, and that with universalPipesEnabled off the text stays the same for 600 ticks. It reads no litres: the litre ledger (source loss equals tank gain), the hose leg and the dropped hose are NOT measured by this row",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
@@ -5213,6 +5214,28 @@
     },
     "by": "testq_blocks.py"
    }
+  },
+  "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE": {
+   "id": "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py",
+   "entry": "main",
+   "observes": "kind A (deterministic flow pulses, one valid run decides). A 1-wide D4 trench of five squares, a steel sluice shut in the middle: (a) the gate square stands level with its body while the other side keeps 1.5 m; (b) that side drained, the gate square drains with it; (c) the sluice lifted with 1.5 m behind it, within 1000 ticks (four flow pulses) the full side drains toward the low side until all five squares stand within 1 cm of one level, with no water lost or made beyond 1 cm. Red (scene_plants sluice_nolift): the gate stays lowered, the full side keeps 1.5 m, row (c) FAILs",
+   "reads": [
+    "src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py",
+    "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
+    "src/RimMandrake/FlowWorks/northstar/selftest_live_sluice_panel_seal.py"
+   ],
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sluice_lift_$(date +%Y%m%dT%H%M%S).json",
+   "why_game": "the sluice's lift is a live state change of the mod's flow pulse on a running map",
+   "cheaper_why": "the offline SelfTest FlowKernelFuzz.SluicePanelSealsItsEdge proves the panel math, not that a lifted gate in the game moves a moat's water; five squares are the fewest that hold two sides and a gate",
+   "owed_under": "WB-pipeline-read-other-20261128-214105",
+   "runs_today": {
+    "ran": false,
+    "entry_exists": true,
+    "why": "written 2026-11-28; the live readings sit beside the row in early_rows.jsonl"
+   }
   }
  },
  "bars": [
@@ -5482,7 +5505,9 @@
     "PY_FW_GATE_LIFT",
     "sc_sluice"
    ],
-   "supports": [],
+   "supports": [
+    "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE"
+   ],
    "held": [
     "2026-11-14#11"
    ],
@@ -6295,7 +6320,8 @@
    "decides": [
     "T_DOORS",
     "PY_FW_GATE_LIFT",
-    "sc_sluice"
+    "sc_sluice",
+    "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE"
    ],
    "supports": [],
    "held": [
@@ -6471,7 +6497,8 @@
     "sc_moat_walkers",
     "sc_hole_prison",
     "sc_sluice",
-    "sc_toss_flame"
+    "sc_toss_flame",
+    "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE"
    ],
    "supports": [
     "T_SWIM",

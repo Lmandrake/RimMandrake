@@ -23,8 +23,11 @@ Contract.
 - end: rows written to the out file; the plot reset (ProofResetRect) in finally.
 
 Usage (Windows python, a game in Playing or --fresh-map):
-  python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out.json> [--fresh-map] [--origin X,Z]
+  python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out.json> [--fresh-map] [--origin X,Z] [--plant nolift]
 Exit 0 PASS, 1 FAIL, 2 UNMEASURED (could not look; the reason is in the row).
+--plant nolift (or scene_plants.PLANTS holding "sluice_nolift", the red-seen patch): the known-bad state for bar
+sluice_drains_on_command (its red: "opening the gate changes its sprite but the moat stays full"): step (c) leaves the sluice
+lowered, so the full side keeps 1.5 m and SLUICE_lifted_levels_all_five must FAIL.
 """
 import argparse
 import json
@@ -48,11 +51,15 @@ def main(argv=None):
     ap.add_argument("out")
     ap.add_argument("--fresh-map", action="store_true")
     ap.add_argument("--origin", default="60,100")
+    ap.add_argument("--plant", choices=("nolift",), default=None)
     a = ap.parse_args(argv)
+    import scene_plants as SP    # noqa: E402
+    if SP.on("sluice_nolift"):
+        a.plant = "nolift"
     import proof_hose as PH    # noqa: E402  (bridge-side import on a live run only)
     B = PH.PB()
     rows = []
-    res = {"script": "live_sluice_panel_seal.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "rows": rows}
+    res = {"script": "live_sluice_panel_seal.py", "started": time.strftime("%Y-%m-%dT%H:%M:%S"), "plant": a.plant, "rows": rows}
 
     def save():
         with open(a.out, "w", encoding="utf-8") as f:
@@ -165,7 +172,8 @@ def main(argv=None):
             {"levels": lv2, "gateBefore": before_gate, "want": "the gate square falls level with its drained side; the other 1.5 m"})
         # (c) lifted: one level over the five squares
         before_lift = total(lv2)
-        lift = sc(DOORS, "ProofSetGate", "current|%d,%d|true" % gate)
+        # --plant nolift: the gate stays lowered (the bar's red, staged through the bridge); the row must read FAIL
+        lift = "PLANT nolift: gate left lowered" if a.plant == "nolift" else sc(DOORS, "ProofSetGate", "current|%d,%d|true" % gate)
         call("rimworld/step_game_ticks", ticks=WAIT)
         lv3 = levels()
         allv = lv3["south"] + [lv3["gate"]] + lv3["north"]

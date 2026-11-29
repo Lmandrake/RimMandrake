@@ -1,4 +1,17 @@
 {
+ "LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE": {
+  "at": "2026-11-28T22:58:22Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sluice_lift_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py",
+  "last": "SLUICE_lifted_levels_all_five                FAIL       {\"levels\": {\"south\": [0.33335, 0.33335], \"gate\": 0.3333, \"north\": [1.5, 1.5], \"depth\": [4, 4, 4, 4, 4]}, \"gate\": \"PLANT nolift: gate left lowered\", \"water\": {\"total\": 4.0, \"want\": 4.0, \"tol\": 0.01, \"kept\": true}}",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"sluice_nolift\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
+  ],
+  "patch_sha": "f4e848cbb552a436",
+  "rc": 1,
+  "test_blob": "2a9338328ee23de184f5f6487ae1b84bb6c61c8e"
+ },
  "PY_FLOWWORKS_KERNEL_ORACLE": {
   "at": "2026-11-28T20:47:44Z",
   "command": "python3 src/RimMandrake/FlowWorks/Source/SelfTest/selftest_flowworks_kernel_oracle.py",
@@ -479,5 +492,31 @@
   "patch_sha": "871b194c3142257c",
   "rc": 1,
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+ },
+ "sc_covered_pit": {
+  "at": "2026-11-28T23:29:51Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
+  "last": "extensions: {'FAIL': 1, 'UNMEASURED': 1} in 38.8s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_20261128T152850.json",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"pit_no_spikes\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
+  ],
+  "patch_sha": "bcd117717fce3c61",
+  "rc": 1,
+  "test_blob": "01d7aaccbfb77e1593470ab4cd50509c83a1b099"
+ },
+ "sc_slime": {
+  "at": "2026-11-29T00:45:15Z",
+  "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains slime_slip --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_$(date +%Y%m%dT%H%M%S).json",
+  "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
+  "last": "extensions: {'PASS': 3, 'FAIL': 1} in 125.3s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_20261128T164248.json",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"slime_is_water\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
+  ],
+  "patch_sha": "4b6c7414da51a526",
+  "rc": 1,
+  "test_blob": "b8df9d708f8f9aebc53d50a90bc918b8f08b57e8"
  }
 }

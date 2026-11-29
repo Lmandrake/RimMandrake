@@ -418,6 +418,8 @@ def _ext_run(EXT, chain, handler, keep=None, settings=None, anchor=None):
             if settings is not None and tool == "jawa/mod_settings_field" and params.get("action") == "set":
                 v = params.get("value")
                 settings[params.get("field")] = {"True": True, "False": False}.get(v, v)
+            if tool in getattr(handler, "session_too", ()):   # tools the handler also answers on the guard-free session (clean-up)
+                return handler(tool, params)
             return {"success": True}
 
     class _T(TestContext):
@@ -770,7 +772,43 @@ def _fw_fails_1026_probes(EXT, base):
     where, slips, natural = {}, {}, {}
     strip_z = []
 
+    # slime_crossing_is_slow (WB-pipeline-read-other-20261128-214105): a lane whose canal was filled with slime
+    # (ProofFillWithFluid ... RM_Fluid_SlimeGreen) takes 400 ticks a crossing, a water lane 200; `cross` overrides the ticks
+    # one crossing needs by lane (None: never arrives; "paused" / "stall": the wait ends paused / advances no tick). Each
+    # order_pawn wait of SLIME_CROSS_CHUNK ticks walks that much of the crossing (live: one 3000-tick wait broke the 30 s
+    # client deadline at 60 ticks/s), so a crossing longer than a chunk spans several waits to the same end square.
+    slime_x, cross, left = set(), {}, {}
+    crossers, vanished = set(), set()    # the lane colonists (ordered in chunks) and those the clean-up vanished
+
     def slime_game(tl, p):
+        if tl == "jawa/pawn_force_incapacitate" and p.get("action") == "vanish":
+            if p.get("pawn") in crossers:    # only a vanish after the crossing: the chain-start _SPAWNED sweep of the previous
+                vanished.add(p.get("pawn"))  # case's pawns (the mock's ids repeat) must not stand in for this case's clean-up
+            return {"success": True, "destroyedAfter": True}
+        if tl == "jawa/static_call" and p.get("method") == "ProofFillWithFluid" and "RM_Fluid_SlimeGreen" in str(p.get("args")):
+            slime_x.add(int(str(p["args"]).split(",")[0]))
+        if tl == "jawa/order_pawn" and int(p.get("waitTicks") or 0) == EXT.SLIME_CROSS_CHUNK:
+            crossers.add(p.get("pawnId"))
+            lane = "slime" if int(p.get("x")) in slime_x else "water"
+            need = cross.get(lane, 400 if lane == "slime" else 200)
+            w, key = EXT.SLIME_CROSS_CHUNK, (p.get("pawnId"), int(p.get("z")))
+            if need == "paused":
+                return {"success": True, "waitEnded": "paused", "ticksElapsed": 5}
+            if need == "stall":
+                return {"success": True, "waitEnded": "ticks", "ticksElapsed": 0}
+            if key not in left:
+                left.clear()
+                left[key] = need
+            if left[key] is None or left[key] > w or not p.get("stopOnArrival"):
+                # the real tool ends a wait on arrival only with stopOnArrival=true (JawaBenchTerrainTools OrderPawn,
+                # default false; live 2026-11-28 run 160949: every chunk ran its full 500 ticks): a pawn there waits out the chunk
+                if left[key] is not None and left[key] <= w:
+                    left[key] = 0
+                    return {"success": True, "waitEnded": "ticks", "ticksElapsed": w}
+                left[key] = None if left[key] is None else left[key] - w
+                return {"success": True, "waitEnded": "ticks", "ticksElapsed": w}
+            step = left.pop(key)
+            return {"success": True, "waitEnded": "arrived", "ticksElapsed": step}
         if tl == "jawa/set_terrain_batch" and "RM_SlimeGreenShallow" in str(p.get("ops")):
             strip_z.append(int(str(p["ops"]).split(":")[1].split(",")[1]))
         if tl == "jawa/spawn_pawn":
@@ -800,9 +838,140 @@ def _fw_fails_1026_probes(EXT, base):
                     rows.append("%s@93,%d ground=RM_SlimeGreenShallow slips=1 climbSlips=0" % (pid, strip_z[0]))
             return {"result": "SLIME %d enabled=%s | %s" % (len(rows), sst.get("slimeSlipEnabled"), " | ".join(rows))}
         return base(tl, p)
+    slime_game.session_too = ("jawa/pawn_force_incapacitate",)
     got = _ext_run(EXT, "slime_slip", slime_game, settings=sst)
-    if got != {"slime_slips_the_wader": "PASS", "slime_slip_off": "PASS", "natural_slime_slips": "PASS"}:
+    if got != {"slime_slips_the_wader": "PASS", "slime_slip_off": "PASS", "natural_slime_slips": "PASS",
+               "slime_crossing_is_slow": "PASS"}:
         out.append("slime_slip must put the OFF wader back in the slime and wade the natural strip cell by cell: %s" % got)
+
+    # slime_crossing_is_slow, each way it must not PASS: the plant (the slime lane holds water: both lanes 200 ticks) FAILs;
+    # a slime lane only one stun slower than water is the edge (PASS at exactly SLIME_STUN_TICKS over three crossings,
+    # FAIL one tick under); a water lane that never arrives is UNMEASURED; a slime lane out of ticks counts its wait
+    import scene_plants as SP
+    cases = []
+    for label, plants, ov, want in (
+            ("plant slime_is_water", {"slime_is_water"}, {}, "FAIL"),
+            ("slime one stun slower", set(), {"slime": 200 + EXT.SLIME_STUN_TICKS // 3}, "PASS"),
+            ("slime a tick under one stun", set(), {"slime": 199 + EXT.SLIME_STUN_TICKS // 3}, "FAIL"),
+            ("water never arrives", set(), {"water": None}, "UNMEASURED"),
+            ("water order paused", set(), {"water": "paused"}, "UNMEASURED"),
+            ("water wait advances no tick", set(), {"water": "stall"}, "UNMEASURED"),
+            ("slime out of ticks", set(), {"slime": None}, "PASS"),
+            # crossings longer than one chunk: every chunk's ticks count (a lost chunk would read these wrong)
+            ("both lanes span two chunks, alike", set(), {"slime": 900, "water": 900}, "FAIL"),
+            ("both span chunks, slime one stun slower", set(), {"slime": 900 + EXT.SLIME_STUN_TICKS // 3, "water": 900}, "PASS"),
+            ("slime spans six chunks", set(), {"slime": EXT.SLIME_CROSS_WAIT - 1}, "PASS"),
+            ("slime spans two chunks, water one", set(), {"slime": EXT.SLIME_CROSS_CHUNK + 40, "water": 400}, "PASS"),
+            ("water spans two chunks, slime one", set(), {"slime": 450, "water": EXT.SLIME_CROSS_CHUNK + 20}, "FAIL")):
+        where.clear(); slips.clear(); natural.clear(); del strip_z[:]; slime_x.clear(); cross.clear(); cross.update(ov)
+        left.clear(); crossers.clear(); vanished.clear()
+        sst["slimeSlipEnabled"] = True
+        SP.PLANTS = frozenset(plants)
+        try:
+            v = _ext_run(EXT, "slime_slip", slime_game, settings=sst).get("slime_crossing_is_slow")
+        finally:
+            SP.PLANTS = frozenset()
+        stay = sorted(crossers - vanished)
+        cases.append(v == want and len(crossers) == 2 and not stay)
+        if v != want:
+            out.append("slime_crossing_is_slow %s: %s, want %s" % (label, v, want))
+        if len(crossers) != 2 or stay:
+            out.append("slime_crossing_is_slow %s: lane colonists %s, left on the plot %s (want 2, none left)"
+                       % (label, sorted(crossers), stay))
+    print("slime_crossing_is_slow probes: %d cases, %d wrong (edge: exactly one stun, %d ticks, over %d crossings)"
+          % (len(cases), cases.count(False), EXT.SLIME_STUN_TICKS, EXT.SLIME_CROSSINGS))
+    out += _pit_cover_fall_probes(EXT, base)
+    return out
+
+
+def _pit_cover_fall_probes(EXT, base):
+    """pit_cover_fall (WB-pipeline-read-other-20261128-214105): the woven deck under a hostile gives way and the spikes under
+    it stab on the fall (new Stab hediffs, a generated pawn's old Stab scar does not count); the light colonist and pirate
+    on the reinforced twin do not spring it. Each way it must not PASS: the plant (no spikes staged) FAILs; spikes that
+    never staged without the plant, or a fall square a player could not spike, are UNMEASURED; a fall with only Blunt hurts (the old Stab scar kept) FAILs; a colonist
+    or light hostile that is not on the frame FAILs (a hostile
+    that cannot be pinned there is UNMEASURED); hediffs that do not read are UNMEASURED."""
+    import scene_plants as SP
+    out = []
+
+    def game(spikes_stage=True, stab=True, colonist_off=False, hediffs_read=True, legal=True, pirate_off=False, pin=True):
+        st = {"spiked": False, "n": 0, "pos": {}, "gets": {}, "vanished": 0}
+
+        def h(tl, p):
+            if tl == "jawa/static_call" and p.get("method") == "ProofPlacement":
+                return {"result": "ACCEPT depth 4 drop 4" if legal else "REFUSE depth 4 drop 0"}
+            if tl == "jawa/spawn_batch":
+                if EXT.SPIKES in str(p.get("ops")) and spikes_stage:
+                    st["spiked"] = True
+                return {"success": True}
+            if tl == "jawa/list_things":
+                d = p.get("defName")
+                if d == EXT.SPIKES:
+                    return _things([{"x": 0, "z": 0, "def": d}] if st["spiked"] else [])
+                if d == "RM_PitCover_WovenScrap":
+                    return _things([])
+                return _things([{"x": 0, "z": 0, "def": d}] * 9)
+            if tl == "jawa/spawn_pawn":
+                st["n"] += 1
+                pid = "P%d" % st["n"]
+                st["pos"][pid] = (int(p.get("x")), int(p.get("z")))
+                if colonist_off and p.get("kindDef") == "Colonist":
+                    st["pos"][pid] = (0, 0)
+                if pirate_off and p.get("kindDef") == "Pirate" and st["n"] > 1:    # the light hostile walked off the twin
+                    st["pos"][pid] = (0, 0)
+                return {"pawns": [{"id": pid}]}
+            if tl == "jawa/pawn_get":
+                pid = p.get("pawn")
+                st["gets"][pid] = st["gets"].get(pid, 0) + 1
+                if not hediffs_read:
+                    return {"success": True, "pawns": [{}]}
+                hs = [{"def": "Stab"}]                       # an old scar the generated pawn came with
+                if st["gets"][pid] > 1:
+                    hs = hs + [{"def": "Bruise"}] + ([{"def": "Stab"}] if (stab and st["spiked"]) else [])
+                return {"success": True, "pawns": [{"hediffs": hs}]}
+            if tl == "jawa/flowworks_pit_report":
+                xz = (int(p.get("x")), int(p.get("z")))
+                return {"success": True, "pawns": [{"id": "P1", "held": True}] if st["pos"].get("P1") == xz else []}
+            if tl == "jawa/list_pawns":
+                return {"success": True, "pawns": [{"id": k, "x": v[0], "z": v[1]} for k, v in st["pos"].items()]}
+            if tl == "jawa/pawn_force_incapacitate" and p.get("action") == "vanish":
+                if st["pos"].pop(p.get("pawn"), None) is not None:
+                    st["vanished"] += 1
+                return {"success": True}
+            if tl == "jawa/pen_pin":
+                return {"success": pin, "pinned": 1 if pin else 0, "selected": 1}
+            return base(tl, p)
+        h.st, h.session_too = st, ("jawa/pawn_force_incapacitate",)
+        return h
+
+    both = ("heavy_springs_woven_cover", "light_does_not_spring_reinforced")
+    n = 0
+    for label, plants, kw, want in (
+            ("healthy", set(), {}, ("PASS", "PASS")),
+            # a component that did not PASS ends the chain (modcheck suite._exit: upstream_failed), so the light row after
+            # it reads UNMEASURED, never a verdict
+            ("plant pit_no_spikes", {"pit_no_spikes"}, {}, ("FAIL", "UNMEASURED")),
+            ("spikes never staged", set(), {"spikes_stage": False}, ("UNMEASURED", "UNMEASURED")),
+            ("fall with no spike wound", set(), {"stab": False}, ("FAIL", "UNMEASURED")),
+            ("hediffs unread", set(), {"hediffs_read": False}, ("UNMEASURED", "UNMEASURED")),
+            ("colonist off the frame", set(), {"colonist_off": True}, ("PASS", "FAIL")),
+            ("light hostile off the frame", set(), {"pirate_off": True}, ("PASS", "FAIL")),
+            ("light hostile could not be pinned", set(), {"pin": False}, ("PASS", "UNMEASURED")),
+            ("spikes not buildable on the fall square", set(), {"legal": False}, ("UNMEASURED", "UNMEASURED"))):
+        SP.PLANTS = frozenset(plants)
+        try:
+            g = game(**kw)
+            got = _ext_run(EXT, "pit_cover_fall", g)
+        finally:
+            SP.PLANTS = frozenset()
+        n += 1
+        # whatever the rows read, no pawn the chain spawned is left on the plot (a left hostile fought the next run's fixtures)
+        if g.st["pos"]:
+            out.append("pit_cover_fall %s: pawns left on the plot %s (%d spawned, %d vanished)"
+                       % (label, sorted(g.st["pos"]), g.st["n"], g.st["vanished"]))
+        if tuple(got.get(c) for c in both) != want:
+            out.append("pit_cover_fall %s: %s, want %s" % (label, got, dict(zip(both, want))))
+    print("pit_cover_fall probes: %d cases, %d wrong" % (n, len(out)))
     return out
 
 

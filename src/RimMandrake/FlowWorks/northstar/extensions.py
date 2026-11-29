@@ -1916,30 +1916,110 @@ def ladder_prison_door(t):
 @suite.chain("pit_cover_fall")
 def pit_cover_fall(t):
     """PIT_COVER_FALL_REWIRE_1 verify: a hostile heavier than the tier on a covered pit ends on the D=4
-    cell, held, with the deck gone; one lighter than the tier does not spring it and is not held."""
+    cell, held, with the deck gone, and the spikes under the deck stab it on the real fall (bar covered_pit_springs' oracle:
+    "occupant ends on the D4 cell with spike damage"); one lighter than the tier, and a light colonist beside it, do not
+    spring it and are not held.
+    The spike wound is read as NEW Stab hediffs (after minus before, so a generated pawn's old Stab scars do not count): the
+    hostile's gear is cleared first, so vanilla armor cannot turn a Stab hit Blunt, and the fall itself is Blunt
+    (RM_SuperdeepTrap.OnDescent), so a new Stab can come only from the spikes (RM_SpikesHook -> RM_SpikeUtility.ApplyDescent).
+    Red (scene_plants pit_no_spikes): no spikes staged under the deck; the hostile still falls, no new Stab, the row FAILs."""
+    import scene_plants as SP  # noqa: E402
     x0, z0 = _prep_plot(t, "G")
     pit = _pit_cells(x0, z0)
     twin = [(x + 9, z) for x, z in pit]
     _dig_run(t, pit, 4)
     _dig_run(t, twin, 4)
+    # the hostile and the spikes stand on the pit's west EDGE square pit[1]: spikes need a sheer 2 m drop to a neighbour
+    # (canal_spikes: the edge reads "ACCEPT depth 4 drop 4", the ringed centre "REFUSE depth 4 drop 0"), so the edge is where a
+    # player can build them; the woven deck gives way whole (Building_PitCover.Spring), wherever on it the hostile stands
+    fall = pit[1]
+    made = []    # every pawn this chain spawns, vanished at its end whatever its rows read (live 2026-11-28: a light
+    # component stopped by the governor left its hostile and colonist on the plot, and the next run's fixtures fought them).
+    # t.session.call, not t.bridge_call: after a row that did not PASS the suite's guard turns every bridge_call into a no-op
+    # (suite._guard), and that is exactly when the pawns are left behind
+    try:
+        _pit_cover_rows(t, SP, pit, twin, fall, made)
+    finally:
+        for pid in made:
+            if not pid or getattr(t, "session", None) is None:    # a dry run spawns nothing and has no session
+                continue
+            try:
+                t.session.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish")
+            except Exception as ex:    # a clean-up that could not run is printed, never a verdict
+                print("pit_cover_fall: could not vanish %s: %s" % (pid, ex))
+
+
+def _pit_cover_rows(t, SP, pit, twin, fall, made):
     with t.component("heavy_springs_woven_cover", toggle="trapTriggerEnabled"):
+        planted = SP.on("pit_no_spikes")
+        legal = _spike_proof(t, "ProofPlacement", fall[0], fall[1])
+        if t._guard() and not legal.startswith("ACCEPT"):
+            raise ExpectationFailed("UNMEASURED: a player could not build spikes on the fall square %s: %s" % (fall, legal))
+        if not planted:
+            _stage(t, "jawa/spawn_batch", ops="%s:%d,%d" % (SPIKES, fall[0], fall[1]))
         _stage(t, "jawa/spawn_batch", ops=";".join("RM_PitCover_WovenScrap:%d,%d" % (x, z) for x, z in pit))
-        hid = _spawn_pawn_at(t, "Pirate", pit[4][0], pit[4][1], faction="hostile")
+        if t._guard():
+            sp = t.bridge_call("jawa/list_things", defName=SPIKES, rect=_rect(fall[0], fall[1], 1, 1)) or {}
+            print("pit_cover_fall: spikes under the deck %s (want %d; plant pit_no_spikes %s; placement %s)"
+                  % (sp.get("countMatched"), 0 if planted else 1, planted, legal))
+            if not planted and sp.get("countMatched") != 1:
+                raise ExpectationFailed("UNMEASURED: the spikes under the woven deck did not stage: %r" % sp)
+        hid = _spawn_pawn_at(t, "Pirate", fall[0], fall[1], faction="hostile")
+        made.append(hid)
+        t.bridge_call("jawa/pawn_gear", pawn=hid, action="clear")    # bare skin: armor cannot turn a Stab hit Blunt
+        before = _hediff_defs(t, hid)
         _wait(t, 2 * PULSE)
         if t._guard():
             r = t.bridge_call("jawa/list_things", defName="RM_PitCover_WovenScrap", rect=_rect(pit[0][0] - 1, pit[0][1] - 1, 5, 5))
             _expect((r or {}).get("countMatched") == 0, "woven cover still standing under a ~70 kg hostile: %r" % r)
             _expect(_pit_held(t, hid, pit) is True, "hostile not held after the cover gave way")
+            after = _hediff_defs(t, hid)
+            if before is None or after is None:
+                raise ExpectationFailed("UNMEASURED: the hostile's hediffs did not read (before %r, after %r)" % (before, after))
+            new_stab = after.count("Stab") - before.count("Stab")
+            print("pit_cover_fall: new Stab hediffs %d (want >= 1; hediffs before %d, after %d: %s)"
+                  % (new_stab, len(before), len(after), ",".join(sorted(set(after)))))
+            _expect(new_stab >= 1, "the hostile fell through the deck onto spikes and took no Stab wound (%d new; "
+                    "after: %s)" % (new_stab, after))
     with t.component("light_does_not_spring_reinforced", toggle="trapTriggerEnabled"):
         _stage(t, "jawa/spawn_batch", ops=";".join("RM_PitCover_ReinforcedFrame:%d,%d" % (x, z) for x, z in twin))
+        rect = _rect(twin[0][0] - 1, twin[0][1] - 1, 5, 5)
+        # one pawn at a time: a hostile beside a drafted colonist fights it (live 2026-11-28, sc_covered_pit_PASS_20261128T145928:
+        # the pirate took colonist Cali's toe and safe_advance stopped on the hurt) and nothing here is about a fight
         lid = _spawn_pawn_at(t, "Pirate", twin[4][0], twin[4][1], faction="hostile")
+        made.append(lid)
+        # a hostile walks off the frame (live 2026-11-28, sc_covered_pit_PASS_20261128T151039: it stood at 93,169 when read,
+        # nine squares off the twin), so a pass would not show the deck carried it: it is held on its square by a Wait job
+        # (jawa/pen_pin, the artboard's pin) that outlasts the wait by one pulse
+        pin = t.bridge_call("jawa/pen_pin", pawns=lid, includeHumanlike=True, restore=False, ticks=3 * PULSE) or {}
+        if t._guard() and not pin.get("success"):
+            raise ExpectationFailed("UNMEASURED: the light hostile could not be held on the frame: %r" % (pin,))
         _wait(t, 2 * PULSE)
         if t._guard():
-            r = t.bridge_call("jawa/list_things", defName="RM_PitCover_ReinforcedFrame", rect=_rect(twin[0][0] - 1, twin[0][1] - 1, 5, 5))
-            _expect((r or {}).get("countMatched") == 9, "reinforced cover sprang under one ~70 kg pawn (220 kg tier): %r" % r)
+            r = t.bridge_call("jawa/list_things", defName="RM_PitCover_ReinforcedFrame", rect=rect)
+            _expect((r or {}).get("countMatched") == 9, "reinforced cover sprang under a ~70 kg hostile (220 kg tier): %r" % r)
             # `is not True`: jawa/flowworks_pit_report lists no pawn on a COVERED cell (an intact cover is ground), so
             # _pit_held answers None there, never False (MEASURED 2026-10-06: the pirate stood on the intact frame, free)
             _expect(_pit_held(t, lid, twin) is not True, "pawn on an intact cover reads as held")
+            px, pz = _pawn_xz(t, lid)
+            print("pit_cover_fall: light hostile at %s,%s (want on the frame %s)" % (px, pz, twin[4]))
+            _expect((px, pz) == twin[4], "the light hostile is not standing on the frame (%s,%s): it never loaded the deck"
+                    % (px, pz))
+        _vanish_fixture(t, lid)
+        made.remove(lid)
+        # the bar's scenario: "a light colonist walks a twin": a colonist drafted on the frame's edge square
+        cid = _spawn_pawn_at(t, "Colonist", twin[1][0], twin[1][1])
+        made.append(cid)
+        t.bridge_call("jawa/set_draft", pawnId=cid, drafted=True)
+        _wait(t, 2 * PULSE)
+        if t._guard():
+            r = t.bridge_call("jawa/list_things", defName="RM_PitCover_ReinforcedFrame", rect=rect)
+            _expect((r or {}).get("countMatched") == 9, "reinforced cover sprang under a ~70 kg colonist (220 kg tier): %r" % r)
+            _expect(_pit_held(t, cid, twin) is not True, "the light colonist on an intact cover reads as held")
+            cx, cz = _pawn_xz(t, cid)
+            print("pit_cover_fall: light colonist at %s,%s (want on the frame %s)" % (cx, cz, twin[1]))
+            _expect((cx, cz) == twin[1], "the light colonist is not standing on the frame (%s,%s): it never loaded the deck"
+                    % (cx, cz))
 
 
 def _spike_proof(t, method, x, z):
@@ -2459,7 +2539,103 @@ def slime_slip(t):
                     "colonist not on the natural slime in the census: %r" % row)
             _expect(int(row.get("slips", 0)) > 0, "20 s of walking on natural slime and no slip: %r" % row)
             _expect(int(row.get("climbSlips", 0)) == 0, "a climb-out slip on natural ground (no climb there): %r" % row)
+    with t.component("slime_crossing_is_slow", toggle="slimeSlipEnabled"):
+        _slime_crossing(t, x0, z0)
     t.bridge_call("jawa/destroy_batch", rects=_rect(x0, z0, PW, PH), categories="All")
+
+
+SLIME_CROSSINGS = 3        # crossings per lane: three, so a healthy build reads no slip at all with p ~ 0.13^3 (below)
+SLIME_CROSS_WAIT = 3000    # ticks one crossing may take before it counts as not crossed (a lower bound on its time)
+SLIME_STUN_TICKS = 120     # RM_SlimeMath.DefaultStunSeconds (2 s) x 60: the least time one slip adds to a crossing
+SLIME_CROSS_CHUNK = 500    # ticks per jawa/order_pawn wait: measured live 2026-11-28 (bridge_calls.jsonl, run 153139) the test
+                           # game steps 60 ticks/s (604 ticks took 10.1 s), so one 3000-tick wait (50 s) broke the client's 30 s
+                           # call deadline; 500 ticks is ~8.4 s. SLIME_CROSS_WAIT is a whole number of chunks.
+
+
+def _slime_crossing(t, x0, z0):
+    """Bar slime_holds_the_crossing (scenario: "A D2 slime canal across a corridor and a D2 water canal beside it; order a
+    colonist across each; time both"; red: "a pawn walks straight through the slime canal at water speed"). Two walled,
+    capped 1-wide lanes of 12 squares (the pather has no way round), a 4-square D2 canal brim-full across the middle of
+    each: slime in one, water in the other. A stripped, drafted colonist in each crosses end to end SLIME_CROSSINGS times
+    (jawa/order_pawn waits for arrival and returns the game ticks it took, in SLIME_CROSS_CHUNK waits). PASS: the slime
+    lane's total time exceeds the water lane's by at least SLIME_STUN_TICKS (one slip's stun) -- the ratio and the
+    census' slips are printed.
+    Kind B (the slips are dice, RM_SlimeMath): in-canal rolls at BaseSlipChance 0.35 and the climb out at 0.7 (x the
+    climb-out factor 2), so one crossing with two canal rolls and one climb roll slips not at all with p = 0.65^2 x 0.3
+    ~ 0.13 and three crossings with p ~ 0.002: one run is its budget. A water lane that does not arrive is UNMEASURED.
+    Red (scene_plants slime_is_water): the slime lane holds water; the two lanes time alike and the row FAILs."""
+    import scene_plants as SP  # noqa: E402
+    planted = SP.on("slime_is_water")
+    lanes = {"slime": x0 + 16, "water": x0 + 20}
+    z_lo, z_hi = z0 + 1, z0 + 12
+    walls = []
+    for x in lanes.values():
+        walls += [(x - 1, z) for z in range(z0, z0 + 14)] + [(x + 1, z) for z in range(z0, z0 + 14)]
+        walls += [(x, z0), (x, z0 + 13)]
+    _stage(t, "jawa/spawn_batch", ops=";".join("Wall:%d,%d" % c for c in walls), stuff="Steel")
+    pids = {}
+    # the two lane colonists are this component's own: vanished in finally through t.session.call (suite._guard
+    # no-ops bridge_call after a non-PASS), or each run leaves two more drafted colonists on the plot (live 2026-11-28)
+    try:
+        for name, x in lanes.items():
+            canal = [(x, z) for z in range(z0 + 5, z0 + 9)]
+            _dig_run(t, canal, 2)
+            for cx, cz in canal:
+                if name == "slime" and not planted:
+                    _fill_fluid(t, cx, cz, 2, "RM_Fluid_SlimeGreen")
+                else:
+                    _fill(t, cx, cz, 2)
+            pids[name] = _spawn_pawn_at(t, "Colonist", x, z_lo)
+            t.bridge_call("jawa/pawn_gear", pawn=pids[name], action="clear")
+            t.bridge_call("jawa/set_draft", pawnId=pids[name], drafted=True)
+        _slime_report(t, "reset")
+        took = {}
+        for name, x in lanes.items():
+            total, ends = 0, []
+            for i in range(SLIME_CROSSINGS):
+                z = z_hi if i % 2 == 0 else z_lo
+                # one crossing = order_pawn waits of SLIME_CROSS_CHUNK ticks to the same end square until it
+                # arrives (a slip only stuns: the goto job resumes, RM_SlimeSlip StunFor), at most SLIME_CROSS_WAIT
+                spent, end, o = 0, None, {}
+                while spent < SLIME_CROSS_WAIT:
+                    # stopOnArrival: the tool's default is false, and then every wait runs its full ticks and never
+                    # reads "arrived" (live 2026-11-28 run 160949: 24 chunks of 500 ticks, no crossing timed)
+                    o = t.bridge_call("jawa/order_pawn", pawnId=pids[name], x=x, z=z, waitTicks=SLIME_CROSS_CHUNK,
+                                      draft=True, stopOnArrival=True) or {}
+                    if not t._guard():
+                        return
+                    end, step = o.get("waitEnded"), int(o.get("ticksElapsed") or 0)
+                    if end not in ("arrived", "ticks") or step <= 0 and end == "ticks":
+                        raise ExpectationFailed("UNMEASURED: the %s crossing %d ended %r after %d ticks (not arrived, not out of "
+                                                "ticks, or no tick advanced): %r" % (name, i + 1, end, spent + step, o))
+                    spent += step
+                    if end == "arrived":
+                        break
+                ends.append(end)
+                if end != "arrived" and name == "water":
+                    raise ExpectationFailed("UNMEASURED: the water lane was not crossed in %d ticks, so it times nothing: %r"
+                                            % (SLIME_CROSS_WAIT, o))
+                total += spent if end == "arrived" else max(spent, SLIME_CROSS_WAIT)
+            took[name] = (total, ends)
+        if not t._guard():
+            return
+        row = _fx_row(_slime_report(t), pids["slime"])
+        slime, water = took["slime"][0], took["water"][0]
+        print("slime_crossing_is_slow: slime %d ticks, water %d ticks over %d crossings each; difference %d (want >= %d, one "
+              "slip's stun); ratio %.2f; slime census slips %s climbSlips %s; ends %s; plant slime_is_water %s"
+              % (slime, water, SLIME_CROSSINGS, slime - water, SLIME_STUN_TICKS, slime / float(max(water, 1)),
+                 row.get("slips"), row.get("climbSlips"), {k: v[1] for k, v in took.items()}, planted))
+        _expect(water > 0, "the water lane timed 0 ticks: %r" % (took,))
+        _expect(slime - water >= SLIME_STUN_TICKS, "the slime lane took %d ticks against the water lane's %d over %d crossings: "
+                "a colonist walks the slime at water speed" % (slime, water, SLIME_CROSSINGS))
+    finally:
+        for pid in pids.values():
+            if not pid or getattr(t, "session", None) is None:
+                continue
+            try:
+                t.session.call("jawa/pawn_force_incapacitate", pawn=pid, action="vanish")
+            except Exception as ex:  # noqa: BLE001 - clean-up is best effort; the verdict stands
+                print("slime_crossing_is_slow: could not vanish %s: %s" % (pid, ex))
 
 
 def _count(t, def_name, x, z, w, h):

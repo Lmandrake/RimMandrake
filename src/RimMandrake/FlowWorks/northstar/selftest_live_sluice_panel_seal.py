@@ -10,6 +10,7 @@ RM_FlowDoorFacingMath.FacesNorth), so the gate square joins the south side; each
   - 'leak': the gate square loses 0.2 m to nowhere each wait (water lost): exit 1;
   - 'liftleak': lifted, the five squares level but 0.1 m of water is lost: exit 1;
   - 'noread': the rect read answers nothing: exit 2 (UNMEASURED, never PASS).
+  - 'nolift': the healthy fake run with the scene's own --plant nolift (the gate never lifts): row (c) FAILs, exit 1.
     python3 selftest_live_sluice_panel_seal.py
 """
 import json
@@ -85,14 +86,14 @@ class Bridge:
 
 def run(plant):
     import live_sluice_panel_seal as S
-    b = Bridge(plant)
+    b = Bridge('healthy' if plant == 'nolift' else plant)
     sys.modules['proof_hose'] = types.SimpleNamespace(PB=lambda: b)
     sys.modules['validation_core'] = types.SimpleNamespace(_wait_playing=lambda B, leave_s=0: (True,),
                                                            open_sky_site=lambda B, rect: None)
     fd, out = tempfile.mkstemp(suffix='.json')
     os.close(fd)
     try:
-        rc = S.main([out])
+        rc = S.main([out] + (['--plant', 'nolift'] if plant == 'nolift' else []))
         with open(out, encoding='utf-8') as f:
             rows = {r['id']: r for r in json.load(f)['rows']}
     finally:
@@ -106,7 +107,7 @@ def main():
                'SLUICE_lifted_levels_all_five')
     # each plant: the exit it must give and the row that must read FAIL (None: no row may PASS)
     for plant, want, red in (('healthy', 0, None), ('oldseal', 1, A), ('make', 1, A), ('leak', 1, A), ('liftleak', 1, C),
-                             ('noread', 2, None)):
+                             ('nolift', 1, C), ('noread', 2, None)):
         rc, rows = run(plant)
         n += 1
         statuses = {k: v['status'] for k, v in rows.items()}
