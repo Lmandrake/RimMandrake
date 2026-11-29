@@ -417,7 +417,9 @@ see); each line goes back by one move:*
 - The hush, unseen on unlit floor; the sipper, shrinking lamps; the tapper, draining batteries; the pooler,
   smothering fires and heaters; the slick's fuse trail. (built, unproven; hush and slick failed their last live
   check)
-- The drinker's wrong-blood death; the soulchime's stun and soothe. (built)
+- The drinker's wrong-blood death; the soulchime's stun and soothe. (built, never seen to fire live: on 2026-09-19 a
+  pawn stood beside a wild soulchime for about 2000 ticks and got no stun, and no drinker hit used the draining bite;
+  the 0.2.0 live test starts from that reading, item `DEEPS_FAUNA_MECHANICS_1`)
 - The knocker's drumming before a roof fails, and the tame one's longer warning. (built)
 - The Creep, growing over sleepers; the Cleavers splitting when struck. (built, unproven)
 - The galuush's blast bringing its roof down; formations that explode when damaged. (built)
