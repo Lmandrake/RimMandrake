@@ -287,7 +287,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A mixed-mod ticket has one home: the mod whose code changes. The ticket names each other mod that it touches.
 - A fix on a passed version is a patch version of that mod.
 - The fault holds the pass of the mod where it was seen only if a bar of that mod reads on the fault.
-- The owner sees the fix at a station of the acting mod, on a joint walk.
+- The owner sees the fix on a joint walk, at a walk station of the acting mod. A walk station is one place on the walk
+  map that the owner looks at.
 - Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods.
 
 ## A mechanic works by its physical conditions
