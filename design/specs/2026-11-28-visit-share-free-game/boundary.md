@@ -39,6 +39,9 @@ only.
 - **the-share-launches-with-its-checks.** the share is filed as `RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE`,
   launched on its game with its checks, and booked in `ingame_share`. The visit's own book (`ingame_auto`) is not
   touched. With `_deploy_unit`, its game copy is deployed first, in its own unit (kind `share`).
+- **the-share-deploys-its-game-first.** With `_deploy_unit` (the live tick), the share's game copy is deployed first,
+  in its own unit, booked kind `share` with key `<visit id>@<game>`; the unit runs a deploy that `maturation.py
+  game-repair` accepts (kind `visit`: the mod's copy and the companion).
 - **launch-mod-runs-the-share-beside-its-driver.** `maturation.launch_mod(share=)` launches on an open visit only; the
   driver beside it is no twin; a twin with the share's own item refuses; the brief opens with the share block.
 - **the-share-brief-bounds-the-run.** the share brief names its checks and its game, and forbids `SUMMARY.md`, the exit

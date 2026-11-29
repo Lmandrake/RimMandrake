@@ -2008,7 +2008,7 @@ def game_deploy_sync(root, st, now, fx=None):
                     res = {"unit": gd["unit"], "state": "lost", "game": gd.get("game"), "text":
                            "the deploy unit %s ended and left no result (killed, or it never ran)" % gd["unit"]}
             gd.update(ended=now, result=res)
-        if (gd.get("result") or {}).get("state") == "ok" and gd.get("kind") == "visit":
+        if (gd.get("result") or {}).get("state") == "ok" and gd.get("kind") in ("visit", "share"):
             gd["stale"] = stale(root, gd["result"])
 
 
@@ -2045,7 +2045,8 @@ def game_deploy_live(put, gd, what):
 def game_deploy_launch(cfg, st, row, kind, key, game, purpose, now, fx):
     """Start the deploy unit and book it. A start that failed for a cause that ends by itself is a wait; any other is the
     deploy's failure, which the act it serves reads on the next tick. -> True when up. Tries count the units that were
-    lost or never started, for one act."""
+    lost or never started, for one act. kind share (decide_share) is booked as share and deploys as a visit does (the
+    mod's copy and the companion; `maturation.py game-repair --kind` takes visit or walk)."""
     mod, s = row["mod"], st["mods"][row["mod"]]
     prior = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
     same = (prior.get("kind"), prior.get("key")) == (kind, key)
@@ -2053,7 +2054,8 @@ def game_deploy_launch(cfg, st, row, kind, key, game, purpose, now, fx):
     if same and (prior.get("result") or {}).get("state") == "lost":
         tries += 1
     try:
-        rc, text, unit = (fx.get("game_deploy") or game_deploy_unit)(mod, game, kind, purpose, cfg.get("seat", "BENCH"))
+        rc, text, unit = (fx.get("game_deploy") or game_deploy_unit)(mod, game, "visit" if kind == "share" else kind,
+                                                                     purpose, cfg.get("seat", "BENCH"))
     except Exception as e:      # noqa: BLE001  a start that raised is a start that failed
         rc, text, unit = 1, "%s: %s" % (type(e).__name__, e), None
     unit = unit if rc == 0 else None

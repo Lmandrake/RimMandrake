@@ -160,6 +160,32 @@ def t_the_share_launches_with_its_checks():
     check(not st["mods"][F].get("ingame_auto"), "the-share-launches-with-its-checks: the visit's own run book untouched")
 
 
+def t_the_share_deploys_its_game_first():
+    """With _deploy_unit (the live tick), the share's game copy is deployed in its own unit first, booked kind share,
+    and the unit is asked for a deploy that maturation.py game-repair accepts (its --kind choices)."""
+    import subprocess
+    st = {"mods": {F: {}}}
+    c = dict(cfg(), _deploy_unit=True)
+    go, row, _ = decide(c=c, s=st["mods"][F])
+    asked = []
+
+    def unit(mod, game, kind, purpose, seat="BENCH"):
+        asked.append((mod, game, kind))
+        return 0, "STARTED", "rm-game-deploy-share-1"
+    fx = {"known": lambda: set(), "launch": lambda *a, **k: (2, "no launch in this test", None), "game_deploy": unit,
+          "file": lambda it, title, why, **k: (True, "filed"), "publish": lambda it: (True, "published")}
+    MD.execute(ROOT, c, st, [row], [F], 1000.0, fx)
+    gd = st["mods"][F].get("game_deploy") or {}
+    check(go and row.get("game_deploy_start") and len(asked) == 1 and asked[0][1] == "b" and gd.get("kind") == "share"
+          and gd.get("key") == "0.1.0#14@b",
+          "the-share-deploys-its-game-first: one deploy unit on ArchSmall, booked kind share (%s, %s)" % (asked, gd))
+    kind = asked[0][2] if asked else "?"
+    r = subprocess.run([sys.executable, os.path.join(HERE, "maturation.py"), "game-repair", F, "--game", "b", "--kind",
+                        kind, "--purpose", "x", "--help"], capture_output=True, text=True, timeout=120)
+    check(r.returncode == 0, "the-share-deploys-its-game-first: maturation.py game-repair accepts the unit's kind %r "
+                             "(exit %s: %s)" % (kind, r.returncode, (r.stderr or "").strip()[-160:]))
+
+
 def t_the_share_brief_bounds_the_run():
     lines = "\n".join(M.share_lines(F, 14, ["sc_river", "sc_ladder_weight"], "b", [DRIVER]))
     import game_names as GN
@@ -242,7 +268,7 @@ def t_a_share_is_no_hand_run():
 def main():
     for t in (t_a_free_game_takes_undecided_checks, t_no_free_game_no_share, t_decided_checks_never_shared,
               t_one_share_per_game_per_visit, t_off_switch_and_writers, t_the_share_launches_with_its_checks,
-              t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver, t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run):
+              t_the_share_deploys_its_game_first, t_the_share_brief_bounds_the_run, t_launch_mod_runs_the_share_beside_its_driver, t_the_driver_skips_what_another_game_decided, t_a_share_is_no_hand_run):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a raise is that promise's FAIL, the others still run
