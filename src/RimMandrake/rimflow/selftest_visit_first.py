@@ -684,6 +684,22 @@ def t_a_walk_ticket_is_worked_before_his_walk():
         row = route({}, lambda m: (_ for _ in ()).throw(OSError("ledger gone")))
         check("18 a reading that could not be made is said, and the walk brief runs as before",
               row.get("aut") != "fixer" and "ledger gone" in str(row.get("walk_prep_unread")), row)
+        from unittest import mock     # the real walk_prep_tickets, the reader that the tick passes by default
+
+        fix = Led("FAKE_ROAD_BACK_FIX_ON_PATH")    # on the path by the road back, not a walk ticket
+        its6, by6 = dict(items, **{fix.id: fix}), dict(by, **{fix.id: []})
+
+        def real(switches):
+            with mock.patch.object(VF, "REPO", root), mock.patch.object(VF, "ledger", lambda: (its6, by6)), \
+                    mock.patch.object(VF, "item_switches", lambda: switches), \
+                    mock.patch.object(VF, "mod_tickets", lambda mod, its: sorted(its)), \
+                    mock.patch.object(VF, "prose_reader", prose), \
+                    mock.patch.object(VF, "road_back", lambda m: {fix.id}):
+                return sorted(AUT.walk_prep_tickets(MOD))
+        check("18 walk_prep_tickets gives the walk tickets that can start, and no other ticket of the mod",
+              real({}) == sorted([art.id, wmap.id]), real({}))
+        check("18 walk_prep_tickets leaves out a walk ticket under `pipe off item:`",
+              real({art.id: "act ct_000316"}) == [wmap.id], real({art.id: "act ct_000316"}))
     finally:
         shutil.rmtree(root)
 
