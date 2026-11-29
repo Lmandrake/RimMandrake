@@ -2574,6 +2574,7 @@ def slime_slip(t):
 SLIME_CROSSINGS = 3        # crossings per lane: three, so a healthy build reads no slip at all with p ~ 0.13^3 (below)
 SLIME_CROSS_WAIT = 3000    # ticks one crossing may take before it counts as not crossed (a lower bound on its time)
 SLIME_STUN_TICKS = 120     # RM_SlimeMath.DefaultStunSeconds (2 s) x 60: the least time one slip adds to a crossing
+SLIME_WALKER_SPEED = 4.6   # Human MoveSpeed (Races_Humanlike.xml): the lanes' ticks are scaled to this walker
 SLIME_CROSS_CHUNK = 500    # ticks per jawa/order_pawn wait: measured live 2026-11-28 (bridge_calls.jsonl, run 153139) the test
                            # game steps 60 ticks/s (604 ticks took 10.1 s), so one 3000-tick wait (50 s) broke the client's 30 s
                            # call deadline; 500 ticks is ~8.4 s. SLIME_CROSS_WAIT is a whole number of chunks.
@@ -2615,6 +2616,18 @@ def _slime_crossing(t, x0, z0):
             pids[name] = _spawn_pawn_at(t, "Colonist", x, z_lo)
             t.bridge_call("jawa/pawn_gear", pawn=pids[name], action="clear")
             t.bridge_call("jawa/set_draft", pawnId=pids[name], drafted=True)
+        # In-game visit 14 (ArchBig, 2026-11-28): each lane has its own generated colonist, so the lanes timed two walking
+        # speeds as well as two fluids: with the plant (water in both lanes) the slime lane's colonist took 1458 ticks against
+        # the water lane's 1195 and the row PASSED a crossing with no slime in it. Each lane's ticks are scaled by its own
+        # colonist's live MoveSpeed (jawa/pawn_stats, the info card's value) to a 4.6 c/s walker's ticks.
+        speed = {}
+        for name, pid in pids.items():
+            st = t.bridge_call("jawa/pawn_stats", pawn=pid, stats="MoveSpeed") or {}
+            v = [x.get("value") for x in st.get("stats") or [] if x.get("defName") == "MoveSpeed"]
+            speed[name] = v[0] if v and isinstance(v[0], (int, float)) and v[0] > 0 else None
+        if t._guard() and None in speed.values():
+            raise ExpectationFailed("UNMEASURED: a lane colonist's MoveSpeed did not read, so the lanes cannot be compared: %r"
+                                    % (speed,))
         _slime_report(t, "reset")
         took = {}
         for name, x in lanes.items():
@@ -2647,11 +2660,14 @@ def _slime_crossing(t, x0, z0):
         if not t._guard():
             return
         row = _fx_row(_slime_report(t), pids["slime"])
-        slime, water = took["slime"][0], took["water"][0]
-        print("slime_crossing_is_slow: slime %d ticks, water %d ticks over %d crossings each; difference %d (want >= %d, one "
-              "slip's stun); ratio %.2f; slime census slips %s climbSlips %s; ends %s; plant slime_is_water %s"
-              % (slime, water, SLIME_CROSSINGS, slime - water, SLIME_STUN_TICKS, slime / float(max(water, 1)),
-                 row.get("slips"), row.get("climbSlips"), {k: v[1] for k, v in took.items()}, planted))
+        raw = {k: v[0] for k, v in took.items()}
+        slime, water = (int(round(raw[k] * speed[k] / SLIME_WALKER_SPEED)) for k in ("slime", "water"))
+        print("slime_crossing_is_slow: slime %d ticks, water %d ticks over %d crossings each, scaled to a %.1f c/s walker (raw "
+              "%s, MoveSpeed %s); difference %d (want >= %d, one slip's stun); ratio %.2f; slime census slips %s climbSlips %s; "
+              "ends %s; plant slime_is_water %s"
+              % (slime, water, SLIME_CROSSINGS, SLIME_WALKER_SPEED, raw, speed, slime - water, SLIME_STUN_TICKS,
+                 slime / float(max(water, 1)), row.get("slips"), row.get("climbSlips"), {k: v[1] for k, v in took.items()},
+                 planted))
         _expect(water > 0, "the water lane timed 0 ticks: %r" % (took,))
         _expect(slime - water >= SLIME_STUN_TICKS, "the slime lane took %d ticks against the water lane's %d over %d crossings: "
                 "a colonist walks the slime at water speed" % (slime, water, SLIME_CROSSINGS))
