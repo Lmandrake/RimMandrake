@@ -63,7 +63,6 @@ The 180 homes that were not onboarded (source 2), by kind of home:
 ## 3. What waits for the owner
 
 - His walk of FlowWorks 0.1.0 (act 3): after in-game visit 14 ends (live on ArchBig).
-- His walk of ExplosiveKnockback (act 3): EK at `his_walk` since 2026-11-26 14:44Z.
 - His look at Wrecked Machines as built, the keeper save on ArchSmall (act 3): `RIMMANDRAKE_STAGE_WRECKED_MACHINES_FIRST_LOOK_ONLY_ONE_BUILD_EVER_PLAYED`, to 2026-12-03.
 - His look at DirectSun's design (act 3, theme and look): `RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE`.
 - The joint flyer flight session (act 1): `FLYERFRAMES_PROVE_JOINT_SESSION`.
