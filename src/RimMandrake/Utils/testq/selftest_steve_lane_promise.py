@@ -9,7 +9,7 @@ which only a tick with both games busy rewrites. The deadman reopened the item t
 since d08d5a44a3, and the owner throttled development to one mod). A dry queue, a stop and a pause are not faults of
 the lane. The fault is a Steve game that may take a job and sits idle while a ready job waits.
 
-In process, on a temp queue: plants pending and running records and calls testq.games_reading() (it reads only local
+In process, on a temp queue: plants pending, running, pause and stop records and calls testq.games_reading() (it reads only local
 files: no ssh, no worker). Fast, so the guard rerun at close stays far inside its limit.
 """
 import json
@@ -136,6 +136,13 @@ def t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work():
     pend("J_G1", owner_gate="his look")
     at = stamp()
     check(fresh(at), "%s: only an owner-gated job pending, both idle -> rewritten (%s)" % (name, at))
+    # Steve1 under its lane stop (lane_stop.on_finish: two equal endings in a row), Steve2 off, a job waits: Steve1 is
+    # idle, but steve_lanes lists it not, so it may not take the job and is not free
+    clean()
+    touch("%s_stop.json" % T.STEVE, {"since": T.S.utcnow(), "until": until(), "signature": "REFUSED/SYNC: test"})
+    pend("J_S1")
+    at = stamp()
+    check(fresh(at), "%s: Steve1 under its lane stop, Steve2 off, a job waits -> rewritten (%s)" % (name, at))
     # the fault: Steve1 busy, Steve2 on and idle, a ready job waits
     clean()
     touch("steve2.on")
