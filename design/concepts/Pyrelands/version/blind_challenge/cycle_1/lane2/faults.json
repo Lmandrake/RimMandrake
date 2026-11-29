@@ -1,0 +1,49 @@
+{
+ "faults": [
+  {
+   "id": "RIMMANDRAKE_CATCH_PYRE_SWITCH_LABEL_NAMING_BIOME_DECIDERS_GREEN",
+   "class": "Problem",
+   "against": "check",
+   "bar": "mechanics_switch_plain_no_biome",
+   "criterion": "In Mod Settings ... No switch names a biome (record.json inventory mechanics_switch_plain_no_biome); deciders T_CONDITIONS_NOT_BIOME_OFFLINE, T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS",
+   "evidence": [
+    "design/concepts/Pyrelands/version/blind_challenge/cycle_1/lane2/planted_results.jsonl: PF_LABEL_NAMES_BIOME (the step-away switch labelled '... in the Pyrelands') left all three deciders PASS; only lane-1 row L1_FIXED_SWITCHES_PLAIN_NO_BIOME went red",
+    "the mod itself is right today: no mechanic switch label names a biome (lane-1 L1_FIXED_SWITCHES_PLAIN_NO_BIOME PASS)"
+   ],
+   "would_pass": "a decider goes red when a mechanic switch's label (checkbox text or the kit .Name) names a biome",
+   "smallest_fix": "in T_CONDITIONS_NOT_BIOME_OFFLINE's switches loop, refuse a label of each mechanic switch that matches Pyrelands or biome; two mutants",
+   "verdict_on_criterion": "met by the mod; before the repair no decider could see a breach of the bar's own words",
+   "status": "FIXED 14f90d8f00"
+  },
+  {
+   "id": "RIMMANDRAKE_CATCH_PYRE_BONUSAT_SKIPS_SWITCH_SWEEP_GREEN",
+   "class": "Problem",
+   "against": "check",
+   "bar": "inv_settings_gate",
+   "criterion": "Mod Settings: every mechanic switches off cleanly (sheet.md floor:mod_settings); decider T_SETTINGS_SWEEP_OFFLINE ('read and gated')",
+   "evidence": [
+    "design/concepts/Pyrelands/version/blind_challenge/cycle_1/lane2/planted_results.jsonl: PF_CALLER_BONUS_SWITCH_IGNORED (MapComponent_PyrelandsAshField.BonusAt without its freshBurnBonusEnabled check) left T_SETTINGS_SWEEP_OFFLINE, T_SETTINGS_SCREENS, T_SITE and T_ASH_PROBE_OFFLINE PASS",
+    "effect of that fault: 'A fresh burn feeds the ground' off stops new stamps (BurnStampMay) but every scar already stamped keeps its bonus for up to freshBurnDays (6 days); the switch does not switch off at once",
+    "the mod itself is right today: BonusAt opens with the switch check"
+   ],
+   "would_pass": "the sweep goes red when the cell's fresh-burn bonus does not read its own switch",
+   "smallest_fix": "a sweep fact bonus_switch: BonusAt returns 0f at once with freshBurnBonusEnabled off; one mutant",
+   "verdict_on_criterion": "met by the mod; before the repair the decider could not see this breach",
+   "status": "FIXED 14f90d8f00"
+  },
+  {
+   "id": "RIMMANDRAKE_REWORD_PYRE_PROBE_REFUSAL_STILL_NAMES_ROSTER_TOGGLE",
+   "class": "Polish",
+   "against": "mod",
+   "bar": "ash_fertility_probe",
+   "criterion": "the probe refuses with a reason when the ash field is off (tree.json ash_fertility_probe scenario)",
+   "evidence": [
+    "lane1/lane1_rows.jsonl row L1_INFO_PROBE_REFUSAL_NAMES_ROSTER_TOGGLE: the gate-off reason names 'the Baroque Biomes roster toggle', which PyrelandsMechanicsGate.On no longer reads"
+   ],
+   "would_pass": "the refusal names only causes that can happen",
+   "smallest_fix": "drop 'or the Baroque Biomes roster toggle' from ProbeLine's refusal string",
+   "verdict_on_criterion": "met: the probe refuses with a reason; the reason's text carries one stale cause",
+   "status": "PENDING (polish.md line 2026-11-29 blind cycle 1)"
+  }
+ ]
+}

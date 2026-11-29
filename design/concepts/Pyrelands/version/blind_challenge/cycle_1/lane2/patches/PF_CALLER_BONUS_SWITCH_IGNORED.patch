@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs
+index 84e814cdbf..1af510f0a4 100644
+--- a/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs
++++ b/src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs
+@@ -345,7 +345,7 @@ namespace RimMandrake.Pyrelands
+ 
+         public float BonusAt(IntVec3 c, int now)
+         {
+-            if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;
++            if (burnTick == null || burnTick.Length != map.cellIndices.NumGridCells) return 0f;
+             int i = map.cellIndices.CellToIndex(c);
+             return RM_FireEcoKernel.BurnBonus(burnTick[i], now, RM_PyrelandsSettings.freshBurnBonus,
+                 (int)(RM_PyrelandsSettings.freshBurnDays * GenDate.TicksPerDay));

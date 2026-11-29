@@ -1,0 +1,13 @@
+diff --git a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs
+index 5569e0acf0..61f17b42f4 100644
+--- a/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs
++++ b/src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs
+@@ -642,7 +642,7 @@ namespace RimMandrake.Pyrelands
+             {
+                 using (Dependent(list, "fireSenseEnabled", "mealBeforeFireDutyEnabled", "herdThirstEnabled"))
+                 {
+-    list.CheckboxLabeled("People step away from fire", ref fireSenseEnabled,
++    list.CheckboxLabeled("People step away from fire in the Pyrelands", ref fireSenseEnabled,
+                     "Shipped default: ON. While a fire burns on the map, idle wanders and walks for joy pick spots clear of every fire, and a "
+                   + "person steps off when fire reaches their cell, unless fighting it, carrying someone, drafted or on your order. Any map. "
+                   + "Off: people wander as vanilla, which never looks at fire.");

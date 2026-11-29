@@ -1,0 +1,315 @@
+{
+ "faults": [
+  {
+   "id": "PF_ASH_RAIN_WIPES_BONUS",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+   "old": "float v = (waterOn && isWatered ? watered : dry) + (bonus > 0f ? bonus : 0f);",
+   "new": "float v = waterOn && isWatered ? watered : dry + (bonus > 0f ? bonus : 0f);",
+   "bars": [
+    "ash_fertility_probe",
+    "fresh_burn_compounds_with_black_rain"
+   ],
+   "where": "kernel"
+  },
+  {
+   "id": "PF_ASH_BONUS_FADES_TWICE_AS_FAST",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+   "old": "float f = 1f - (float)(now - burnTick) / durationTicks;",
+   "new": "float f = 1f - 2f * (float)(now - burnTick) / durationTicks;",
+   "bars": [
+    "ash_fertility_probe",
+    "fresh_burn_compounds_with_black_rain"
+   ],
+   "where": "kernel"
+  },
+  {
+   "id": "PF_PROBE_DAYS_LEFT_ALWAYS_ZERO",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+   "old": "BonusDaysLeft(burnTick, now, bonusDurationTicks), blackRainFalling && !roofed",
+   "new": "BonusDaysLeft(burnTick, now, 0), blackRainFalling && !roofed",
+   "bars": [
+    "ash_fertility_probe"
+   ],
+   "where": "kernel"
+  },
+  {
+   "id": "PF_CALLER_PROBECELL_DROPS_BONUS",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "comp?.BonusAt(c, now) ?? 0f, comp?.burnTick",
+   "new": "0f, comp?.burnTick",
+   "bars": [
+    "ash_fertility_probe"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_CALLER_RAIN_WATERS_UNDER_ROOF",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "RM_PyrelandsSettings.blackRainWaterHours, c.Roofed(map));",
+   "new": "RM_PyrelandsSettings.blackRainWaterHours, false);",
+   "bars": [
+    "ash_fertility_probe",
+    "fresh_burn_compounds_with_black_rain"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_CALLER_BONUS_SWITCH_IGNORED",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null",
+   "new": "if (burnTick == null",
+   "bars": [
+    "ash_fertility_probe",
+    "inv_settings_gate"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_CALLER_FERTILITY_IGNORES_MASTER",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
+   "old": "if (___map == null || !PyrelandsMechanicsGate.On) return;",
+   "new": "if (___map == null) return;",
+   "bars": [
+    "ash_fertility_probe",
+    "inv_settings_gate"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_TEXT_NOT_ENGINEERED",
+   "file": "src/RimMandrake/Pyrelands/Defs/BiomeDefs/Pyrelands.xml",
+   "old": "genetically engineered in a forgotten age",
+   "new": "grown wild in a forgotten age",
+   "bars": [
+    "biome_text_says_engineered",
+    "inv_art_and_text"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_TEXT_ABOUT_PROMISES_MIGRATION",
+   "file": "src/RimMandrake/Pyrelands/About/About.xml",
+   "old": "with the plants, weather and creatures that live by the fire.",
+   "new": "with the plants, weather and creatures that live by the fire, and herds that migrate across the world map.",
+   "bars": [
+    "biome_text_says_engineered",
+    "inv_art_and_text"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_HEAT_IMMUNITY_IGNORES_SWITCH",
+   "file": "src/RimMandrake/Pyrelands/Source/Patch_FurnaceBeastHeatImmunity.cs",
+   "old": "if (!PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.furnaceThermalEnabled)",
+   "new": "if (!PyrelandsMechanicsGate.On)",
+   "bars": [
+    "inv_settings_gate",
+    "biome_text_says_engineered"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_HEAT_IMMUNITY_IGNORES_MASTER",
+   "file": "src/RimMandrake/Pyrelands/Source/Patch_FurnaceBeastHeatImmunity.cs",
+   "old": "if (!PyrelandsMechanicsGate.On || !RM_PyrelandsSettings.furnaceThermalEnabled)",
+   "new": "if (!RM_PyrelandsSettings.furnaceThermalEnabled)",
+   "bars": [
+    "inv_settings_gate",
+    "mechanics_switch_plain_no_biome"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_DIG_IGNORES_SWITCH",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_TerrainDig.cs",
+   "old": "if (!RM_PyrelandsSettings.sandShovelEnabled) return false;",
+   "new": "",
+   "bars": [
+    "inv_settings_gate",
+    "biome_text_says_engineered"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_FIREBREAK_DEF_BACK",
+   "file": "src/RimMandrake/Pyrelands/Defs/TerrainDefs/Firebreak.xml",
+   "create": true,
+   "new": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n  <TerrainDef ParentName=\"FloorBase\">\n    <defName>RM_FE_Firebreak</defName>\n    <label>firebreak</label>\n    <description>A strip fire will not cross.</description>\n    <texturePath>Terrain/Surfaces/Gravel</texturePath>\n  </TerrainDef>\n</Defs>\n",
+   "bars": [
+    "inv_firebreak_firefoam"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_FIREBREAK_KERNEL_CASE_BACK",
+   "file": "src/RimMandrake/Pyrelands/Source/Kernel/RM_FireEcoKernel.cs",
+   "old": "public const string DeepAshDefName = \"RM_FE_Ash_Deep\";",
+   "new": "public const string DeepAshDefName = \"RM_FE_Ash_Deep\";\n        public const string FirebreakDefName = \"RM_FE_Firebreak\";",
+   "bars": [
+    "inv_firebreak_firefoam"
+   ],
+   "where": "kernel"
+  },
+  {
+   "id": "PF_SPRAYER_DEF_GONE",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Sprayer/FirefoamSprayer.xml",
+   "old": "<defName>RM_FE_FirefoamSprayer</defName>",
+   "new": "<defName>RM_FE_FoamSprayerRetired</defName>",
+   "bars": [
+    "inv_firebreak_firefoam"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_BREAKER_DEF_BACK",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Buildings/RM_LightningBreaker.xml",
+   "create": true,
+   "new": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n  <ThingDef ParentName=\"BuildingBase\">\n    <defName>RM_LightningBreaker</defName>\n    <label>lightning breaker</label>\n    <description>Draws the strike.</description>\n  </ThingDef>\n</Defs>\n",
+   "bars": [
+    "inv_lightning_breaker"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_FULGURITE_DEF_BACK",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Items/RM_Fulgurite.xml",
+   "create": true,
+   "new": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Defs>\n  <ThingDef ParentName=\"ResourceBase\">\n    <defName>RM_Fulgurite</defName>\n    <label>fulgurite</label>\n    <description>Struck glass.</description>\n  </ThingDef>\n</Defs>\n",
+   "bars": [
+    "inv_lightning_breaker"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_SETTINGS_SCRIBE_DEFAULT_DRIFTS",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "Scribe_Values.Look(ref freshBurnDays, \"freshBurnDays\", 6f);",
+   "new": "Scribe_Values.Look(ref freshBurnDays, \"freshBurnDays\", 7f);",
+   "bars": [
+    "inv_settings_gate"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_SETTINGS_SLIDER_EXCLUDES_DEFAULT",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "list.Slider(firePacePercent, 100f, 250f)",
+   "new": "list.Slider(firePacePercent, 100f, 150f)",
+   "bars": [
+    "inv_settings_gate"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_SETTINGS_WORLD_SWITCH_SHIPS_ON",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "public static bool biomeGenerationEnabled = false;",
+   "new": "public static bool biomeGenerationEnabled = true;",
+   "bars": [
+    "inv_settings_gate"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_SETTINGS_SETTING_NOT_SAVED",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "Scribe_Values.Look(ref sprayerFoamsPathEnabled, \"sprayerFoamsPathEnabled\", true);",
+   "new": "",
+   "bars": [
+    "inv_settings_gate"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_GATE_ALWAYS_ON",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs",
+   "old": "public static bool On => RM_PyrelandsSettings.pyrelandsEnabled;",
+   "new": "public static bool On => true;",
+   "bars": [
+    "inv_settings_gate",
+    "mechanics_switch_plain_no_biome"
+   ],
+   "where": "gate"
+  },
+  {
+   "id": "PF_GATE_READS_BIOME",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs",
+   "old": "public static bool On => RM_PyrelandsSettings.pyrelandsEnabled;",
+   "new": "public static bool On => RM_PyrelandsSettings.pyrelandsEnabled && Find.CurrentMap?.Biome?.defName == \"RM_Pyrelands\";",
+   "bars": [
+    "mechanics_switch_plain_no_biome"
+   ],
+   "where": "gate"
+  },
+  {
+   "id": "PF_SWITCH_SHIPS_OFF",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "public static bool herdThirstEnabled = true;",
+   "new": "public static bool herdThirstEnabled = false;",
+   "bars": [
+    "mechanics_switch_plain_no_biome",
+    "inv_settings_gate"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_MECHANIC_GATES_ON_BIOME",
+   "file": "src/RimMandrake/Pyrelands/Source/PyrelandsFireSense.cs",
+   "old": "return map != null && PyrelandsMechanicsGate.On && RM_PyrelandsSettings.fireSenseEnabled",
+   "new": "return map != null && map.Biome?.defName == \"RM_Pyrelands\" && PyrelandsMechanicsGate.On && RM_PyrelandsSettings.fireSenseEnabled",
+   "bars": [
+    "mechanics_switch_plain_no_biome"
+   ],
+   "where": "caller"
+  },
+  {
+   "id": "PF_LABEL_NAMES_BIOME",
+   "file": "src/RimMandrake/Pyrelands/Source/RM_PyrelandsMod.cs",
+   "old": "list.CheckboxLabeled(\"People step away from fire\", ref fireSenseEnabled,",
+   "new": "list.CheckboxLabeled(\"People step away from fire in the Pyrelands\", ref fireSenseEnabled,",
+   "bars": [
+    "mechanics_switch_plain_no_biome"
+   ],
+   "where": "settings"
+  },
+  {
+   "id": "PF_ART_PATH_BROKEN",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_ScorchFruit/ScorchFruit.xml",
+   "old": "<texPath>Things/Plant/RM_FE_ScorchFruitPod</texPath>",
+   "new": "<texPath>Things/Plant/RM_FE_ScorchFruitPodGone</texPath>",
+   "bars": [
+    "inv_art_and_text"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_CREST_BORROWS_HORN",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Items/RM_PristineFirehawkCrestfeather.xml",
+   "old": "<texPath>Things/Item/Special/RM_PristineFirehawkCrestfeather/RM_PristineFirehawkCrestfeather</texPath>",
+   "new": "<texPath>Things/Item/Special/ThrumboHorn</texPath>",
+   "bars": [
+    "crestfeather_has_its_own_look"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_CREST_TINTED",
+   "file": "src/RimMandrake/Pyrelands/Defs/ThingDefs_Items/RM_PristineFirehawkCrestfeather.xml",
+   "old": "<texPath>Things/Item/Special/RM_PristineFirehawkCrestfeather/RM_PristineFirehawkCrestfeather</texPath>",
+   "new": "<texPath>Things/Item/Special/RM_PristineFirehawkCrestfeather/RM_PristineFirehawkCrestfeather</texPath>\n      <color>(255,140,60)</color>",
+   "bars": [
+    "crestfeather_has_its_own_look"
+   ],
+   "where": "def"
+  },
+  {
+   "id": "PF_CREST_PICTURE_FLAT",
+   "file": "src/RimMandrake/Pyrelands/Textures/Things/Item/Special/RM_PristineFirehawkCrestfeather/RM_PristineFirehawkCrestfeather.png",
+   "png_flat": true,
+   "bars": [
+    "crestfeather_has_its_own_look"
+   ],
+   "where": "art"
+  }
+ ]
+}
