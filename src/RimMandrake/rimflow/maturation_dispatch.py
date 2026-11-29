@@ -1141,9 +1141,22 @@ def stage_spend(cfg, mod, stage, spent):
             PC.limit(mod, PC.SPEND_RES[stage], int(round(ceiling))))
 
 
-def ceiling_gate(cfg, s, mod, stage, spent, cap, where, releases):
+def live_growth(r, units):
+    """-> the weighted tokens that the runs live at release r spent since its read (now, in units: {unit: counted
+    tokens}, less what each held in r["live"]), or 0 when the record names no live run or units is not read. A run
+    live at the release that is counted no more (void) gives its whole read back (a negative growth). Page
+    design/specs/2026-11-29-release-live-run/boundary.md (RIMMANDRAKE_KEEP_CEILING_RELEASE_VALID_WHILE_LIVE_RUN_SPENDS)."""
+    live = r.get("live")
+    if not isinstance(live, dict) or not isinstance(units, dict):
+        return 0
+    return int(round(sum((units.get(u) if _num(units.get(u)) else 0) - t for u, t in live.items() if _num(t))))
+
+
+def ceiling_gate(cfg, s, mod, stage, spent, cap, where, releases, units=None):
     """-> (why the next run may not start, or None; the release record id that lets it start past the ceiling, or
-    None). releases: read_releases()'s (records, malformed); s: the mod's state (its releases_used)."""
+    None). releases: read_releases()'s (records, malformed); s: the mod's state (its releases_used); units: the stage's
+    counted spend by run ({unit: weighted tokens}), which lets a release that names its live runs (r["live"]) stay a
+    reading of the spend while those runs spend on (live_growth): its read and its size are both taken at its read."""
     spent, ceiling = stage_spend(cfg, mod, stage, spent)      # weighted tokens
     over = over_ceiling(spent, cap, ceiling, where)
     if not over:
@@ -1152,8 +1165,9 @@ def ceiling_gate(cfg, s, mod, stage, spent, cap, where, releases):
     used = s.get("releases_used") or {}
     mine = [r for r in recs if r["mod"] == mod and r["stage"] == stage]
     fresh = [r for r in mine if r["id"] not in used]
-    stale = [r for r in fresh if abs(r["read_tokens"] - spent) > READ_SLACK]
-    fit = [r for r in fresh if r not in stale and spent + cap <= ceiling + r["release_tokens"]]
+    at_read = {r["id"]: spent - live_growth(r, units) for r in fresh}     # the spend now, less the live runs' growth
+    stale = [r for r in fresh if abs(r["read_tokens"] - at_read[r["id"]]) > READ_SLACK]
+    fit = [r for r in fresh if r not in stale and at_read[r["id"]] + cap <= ceiling + r["release_tokens"]]
     if fit:
         return None, fit[-1]["id"]
     notes = []
@@ -1195,14 +1209,16 @@ def arrivals(rec):
     return out
 
 
-def _off_ceiling(f, s, spent, stage=None):
+def _off_ceiling(f, s, spent, stage=None, units=False):
     """Drop the void units, and every run started before the mod's latest arrival at the stage (it was spent on an
     earlier pass: RIMMANDRAKE_TRACE_SLACK_STAGE_SIX_SPEND_BEFORE_FIRST_VISIT), from {unit: weighted tokens}; -> (kept,
-    void), each an int. An unread arrival counts every run."""
+    void), each an int, or with units=True the kept {unit: weighted tokens}. An unread arrival counts every run."""
     came, at = (f.get("arrived") or {}).get(stage), {r.get("unit"): r.get("at") for r in f.get("runs_seen") or []}
     if came is not None:
         spent = {u: v for u, v in spent.items() if not (isinstance(at.get(u), (int, float)) and at[u] < came)}
     void = void_units(f, s)
+    if units:
+        return {u: n for u, n in spent.items() if u not in void}
     v = int(round(sum(n for u, n in spent.items() if u in void)))
     return int(round(sum(n for u, n in spent.items() if u not in void))), v
 
@@ -1215,17 +1231,19 @@ def entry_tokens(x):
     return RL.list_usd_to_weighted(x["cap"]) if _num(x.get("cap")) else 0
 
 
-def stage_spent(f, stage, ours, s=None, both=False):
+def stage_spent(f, stage, ours, s=None, both=False, units=False):
     """-> weighted tokens spent at this stage on the mod's merits: every run the status page placed in its box
     (view_tokens: its weighted_v2 tokens, else legacy dollars converted, else its cap), plus this step's own launches
     there not yet placed (at their cap), less every VOID run (void_units; shown apart as void spend).
-    both=True -> (counted, void)."""
+    both=True -> (counted, void); units=True -> the counted {unit: weighted tokens}."""
     spent = dict((f.get("box_runs") or {}).get(M.COL[stage]) or {})
     for x in ours or []:
         # with the killed attempts a retry replaced (counted here, then taken off as void below)
         for u in [x.get("unit")] + list(x.get("killed_before") or []):
             if u and u not in spent:
                 spent[u] = (f.get("run_tokens") or {}).get(u, entry_tokens(x))
+    if units:
+        return _off_ceiling(f, s, spent, stage, units=True)
     kept, void = _off_ceiling(f, s, spent, stage)
     return (kept, void) if both else kept
 
@@ -1341,7 +1359,11 @@ def reserve_refused(cfg, f, row, put, cap, stage, ours, s=None, releases=None, k
     row["stage_tokens"] = spent
     if void:
         row["void_tokens"] = void      # shown apart: off the ceiling by his card of 2026-11-18
-    over, rid = ceiling_gate(cfg, s or {}, row["mod"], stage, spent, cap, M.label(stage), releases)
+    units = stage_spent(f, stage, ours, s, units=True)
+    live = f.get("live_units") if isinstance(f.get("live_units"), list) else []
+    # the live runs' counted spend: a release made from this reading names them (release-live-run boundary page)
+    row["stage_live"] = {u: int(round(n)) for u, n in units.items() if u in live and _num(n)}
+    over, rid = ceiling_gate(cfg, s or {}, row["mod"], stage, spent, cap, M.label(stage), releases, units=units)
     if over:
         ref, why_not = refund(cfg, s or {}, f, stage, spent, cap, killed)
         if ref:
@@ -4448,7 +4470,7 @@ def reading(cfg, rows, now):
                          if r.get("decision") == "launched"],
             "needs_conductor": [r["need"] for r in rows if r.get("need")],
             "mods": {r["mod"]: {k: r.get(k) for k in ("decision", "why", "stage", "owed", "refused", "live",
-                                                       "idle_min", "stage_tokens", "cycle", "visit", "exit", "klass",
+                                                       "idle_min", "stage_tokens", "stage_live", "cycle", "visit", "exit", "klass",
                                                        "stop_lifted", "batch", "launch", "pipeline_paused")}
                      for r in rows}}
 
@@ -5555,15 +5577,20 @@ def main(argv=None):
         if bad:
             print("REFUSED: %s" % bad)
             return 2
-        rec = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "mod": o.mod, "stage": o.stage,
-               "by": by, "read_tokens": o.read_tokens, "release_tokens": o.tokens, "why": o.why.strip()}
-        rec["id"] = "rel-%s" % hashlib.sha1(json.dumps(rec, sort_keys=True).encode()).hexdigest()[:12]
-        with open(releases_path(), "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, sort_keys=True) + "\n")
         last = ((_read(os.path.join(sdir(), "reading.json"), None) or {}).get("mods") or {}).get(o.mod) or {}
         seen = last.get("stage_tokens") if _num(last.get("stage_tokens")) else (    # a reading from before 2026-11-26
             RL.list_usd_to_weighted(last["stage_usd"]) if _num(last.get("stage_usd")) else None)
         seen = seen if last.get("stage") == o.stage else None
+        rec = {"ts": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "mod": o.mod, "stage": o.stage,
+               "by": by, "read_tokens": o.read_tokens, "release_tokens": o.tokens, "why": o.why.strip()}
+        live = last.get("stage_live")
+        if seen is not None and abs(seen - o.read_tokens) <= READ_SLACK and isinstance(live, dict) and live:
+            # the read is the reading's: its live runs' spend then, so their later spend leaves the release a reading
+            # of the spend (ceiling_gate, live_growth); a read that is not the reading's names no live run
+            rec.update(seen_tokens=int(round(seen)), live={u: int(t) for u, t in live.items() if _num(t)})
+        rec["id"] = "rel-%s" % hashlib.sha1(json.dumps(rec, sort_keys=True).encode()).hexdigest()[:12]
+        with open(releases_path(), "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, sort_keys=True) + "\n")
         print("RELEASED %s at %s by %s (read %s, by %s; %s): the next tick may launch on it once%s" % (
             o.mod, o.stage, wt(o.tokens), wt(o.read_tokens), by, rec["id"],
             "" if seen is None or abs(seen - o.read_tokens) <= READ_SLACK else
