@@ -21,11 +21,11 @@ otherwise. The scripts are beside this file (`read_census.py`), and the raw read
 - **Programs read the Windows drive hard on every tick.** In one hour, Python programs opened about 800,000 files on the
   Windows drives and made about 660,000 mkdir, rename and remove calls there. One open on `D:` costs 1.4 to 5.5 ms, and
   on the Linux drive 0.012 ms. Most of these reads are of machine state that no Windows program reads.
-- **Decided (a delegated call, below):** move the machine-only folders (`dispatcher`, `testq`, `metronome`,
-  `ops_watch` and the small ones marked below) to the Linux drive; keep the folders that a Windows program or the owner
-  reads (`instances`, `conductor`, `build`, `Transient`, `showings`, `cards`) on `D:`. He can still read a moved file from Windows at
-  `\\wsl.localhost\Ubuntu\home\mandrake\...` while WSL runs. He may change the pick, because it takes those folders out
-  of `D:`, which Backblaze may back up (see "What he may still want to change").
+- **Decided (a delegated call, below): nothing moves now.** After the three fixes of this run, the drive costs the
+  pipeline tick about 4 to 8 s of its 52 s and the test lane tick about 9 to 35 s of its 359 s; the larger causes are
+  CPU work and readers that read the same files on every run (no item filed: a few seconds a run each). If a move is
+  made later, the machine-only folders (`dispatcher`, `testq`, `metronome`, `ops_watch` and the small ones marked
+  below) go, and `instances`, `conductor`, `build`, `scratch` and the folders of his look stay on `D:`.
 
 ## Did the fixes help: before and after
 
@@ -83,7 +83,7 @@ What it does not see: programs that are not Python (git, `find`, a bash loop, Po
 `os.path.exists` (Python raises no audit event for them; the installed-mod scan makes one stat for each About.xml);
 Python started with `-I` or `-s`; processes started before 4:48:29 PM; processes that ended by a signal.
 
-| folder | opens to read | opens to write | listings | mkdir, rename, remove | main users (events per hour) | a Windows program or the owner reads it | recommendation |
+| folder | opens to read | opens to write | listings | mkdir, rename, remove | main users (events per hour) | a Windows program or the owner reads it | if a move is made |
 |---|---:|---:|---:|---:|---|---|---|
 | `dispatcher` | 454,208 | 1,412 | 2,055 | 654,768 | `rm-codebase-now` 456,676 (two selftests, fixed by `350b3b3a3d`); pipeline tick 276,949; status page 114,201; account-plan 68,644; ticket lane 54,379; `rm-run-alive` 46,711 | the helper briefs and finish logs, when he opens one | **move** |
 |   of it `dispatcher\detached` | 367,428 | 65 | 339 | 56 | the two selftests 228,214; account-plan 33,896; ticket lane 24,811; run-alive 23,241; quiet-scan 11,601; helper launch 12,231 | as above | **move** |
@@ -132,28 +132,40 @@ The full tables, with subfolders and every user: the census report on Archmagi, 
 
 ## Decided: what moves and what stays
 
-A delegated call (evidence-for-ask), 2026-11-28: the folder pick is not one of his five acts, and no measured fact argues
-against the recommendation, so it is taken and he is told in his digest. He may change it.
+A delegated call (evidence-for-ask), 2026-11-28: the folder pick is not one of his five acts, so it is taken here, and he
+is told in his digest. He may change it.
 
-- **Move to the Linux drive, one folder per change, smallest first:** `metronome`, `ops_watch`, `testq`, then
-  `dispatcher`; with them the small machine-only folders `waitalive`, `switching_plan`, `wrapup`, `account_usage` and
-  `streams`.
-- **Stay on D:** `instances` (the ArchSmall game reads it), `conductor` (the Conductor log and the status page), `build`
-  (the Windows build), `scratch` (two Windows-side programs name it), `evidence`, `artpipe`, `showings`, `cards`,
-  `Transient`, and the loose files of the top folder.
-- **How:** each folder's programs name the Linux path (an environment variable and one default, not a link); the
-  folder is copied while the timers that write it are paused; SteveDesktop gets the same change for its own folders.
-- The move is the item `RIMMANDRAKE_MOVE_MACHINE_STATE_OFF_D_FOLDER_BY_FOLDER`; its check is `move_accept.py` (same
-  folder). No C# or PowerShell file in the repo names a folder that moves (searched 2026-11-28).
+**Nothing moves now.** After the three fixes above, what the drive still costs each run is small against the risk of
+moving the pipeline's live state (47 Python files outside the selftests name these folders on `D:`, on two machines,
+with about 40 timers writing them every minute). From the census counts (after removing what the fixes removed) and the
+cost of one open (1.4 to 5.5 ms) and one stat (0.56 ms), each an estimate `[guess ~60%]`:
+
+| run | opens on D: per run | what they cost | the run |
+|---|---:|---|---|
+| pipeline tick | about 1,000 (778 work-bundle files), and about 4,000 stats of run records | about 4 to 8 s | 52 s median |
+| test lane tick (`testq-tick`) | about 6,300 (the `testq\done` jobs) | about 9 to 35 s | 359 s median, 324 s of it CPU |
+| status page | about 840 | about 1 to 5 s | 30 s median |
+
+So the larger causes are elsewhere: the CPU work of the test lane tick and of the pipeline tick's Stage 6 relation, and
+the readers that read the same files again on every run (`testq-tick` reads every `done` job each run; the tick and the
+page each read all 778 work-bundle files). Those are the causes to fix first, as his card of 2026-11-26 picked. This run
+files no item for them: each costs a few seconds a run, and the largest, the test lane tick's CPU, is about 0.8 of a
+core.
+
+If a later census shows the drive as the largest remaining cost of a run, the folders that would move are those marked
+**move** in the table above, one folder per change, each with its programs given the Linux path (a link keeps most of
+the cost) and its writers paused while it is copied. `instances`, `conductor`, `build`, `scratch` and the folders of his
+look stay on `D:` in any case: a Windows program or he reads them.
 
 ## What he may still want to change
 
-- Backblaze runs on Archmagi and reads its drives (`load_users.md`). Whether it backs up `D:\ClaudeWork` and the WSL
-  disk image is UNMEASURED, and so is the large file that it hashes at 114 MB/s. A move can change what is backed up,
-  and his backup coverage is his.
-- He reads some of these files from Windows (the Conductor log, the status page, the briefs). He can name a folder that
-  he wants to keep on `D:` for that.
-- Nothing else here asks for him: the fixes above were made without a question, and the move itself is ordinary work.
+- If he wants the move now anyway: Backblaze runs on Archmagi and reads its drives (`load_users.md`). Whether it backs
+  up `D:\ClaudeWork` and the WSL disk image is UNMEASURED, and so is the large file that it hashes at 114 MB/s. A move
+  can change what is backed up, and his backup coverage is his.
+- He reads some of these files from Windows (the Conductor log, the status page, the briefs). A moved file stays
+  readable at `\\wsl.localhost\Ubuntu\home\mandrake\...` while WSL runs (about 7 ms a read, PowerShell on
+  SteveDesktop).
+- Nothing else here asks for him: the fixes above were made without a question.
 
 ## What this page cannot say
 
