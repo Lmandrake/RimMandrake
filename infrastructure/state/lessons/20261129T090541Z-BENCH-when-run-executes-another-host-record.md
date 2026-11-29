@@ -1,0 +1,3 @@
+When a run executes on another host, the record on the launching machine holds only what the relay copies (host_end). A reader on the launching machine that needs a field the relay did not copy reads UNMEASURED, and a fallback can then charge the worst case. Example: on 2026-11-29 all 84 SteveDesktop runs read cost_usd UNMEASURED on Archmagi, so the stage ceiling charged each at its launch cap; the fix (943658365e) copies tokens and cost at the end. Before you trust a count over run records, check the remote records separately.
+item: RIMMANDRAKE_HUNT_STUCK_WORK_AND_WRONG_WAITS_HE_ASKED_FOR_ALL
+home: design/specs/2026-11-29-remote-run-spend/boundary.md
