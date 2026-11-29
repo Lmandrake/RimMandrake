@@ -1905,6 +1905,14 @@ def t_the_lane_holds_before_its_room_gates():
     _bh("t_the_lane_holds_before_its_room_gates")
 
 
+def t_the_hold_yields_to_idle_room():
+    _bh("t_the_hold_yields_to_idle_room")
+
+
+def t_a_bundle_takes_one_slot():
+    _bh("t_a_bundle_takes_one_slot")
+
+
 def t_fresh_reader_tickets_fold():
     _bh("t_fresh_reader_tickets_fold")
 
@@ -1949,7 +1957,8 @@ def main():
               t_a_code_bundle_gets_one_fresh_read, t_every_lane_ticket_has_a_real_home,
               t_a_home_holds_until_five_or_the_hold_time, t_the_replay_of_nov_27_reads_a_median_of_five,
               t_no_ticket_waits_past_the_hold_time, t_an_urgent_ticket_never_waits,
-              t_the_lane_holds_before_its_room_gates, t_fresh_reader_tickets_fold,
+              t_the_lane_holds_before_its_room_gates, t_the_hold_yields_to_idle_room, t_a_bundle_takes_one_slot,
+              t_fresh_reader_tickets_fold,
               t_the_live_replay_models_the_live_routes, t_the_live_replay_reads_close_to_the_lane]:
         print("-- %s" % t.__name__)
         try:

@@ -510,7 +510,7 @@ def decide(cfg, st, facts, now, account=(True, "")):
         if urgent:
             facts = dict(facts, items=dict([(i, items[i]) for i in items if i in urgent]
                                            + [(i, items[i]) for i in items if i not in urgent]))
-    hold, until = {}, {}
+    hold, until, yielded = {}, {}, {}
     if items is not None and facts.get("systems") is not None:
         import work_bundle as WB
         sti = (st or {}).get("items") or {}
@@ -525,7 +525,15 @@ def decide(cfg, st, facts, now, account=(True, "")):
             if not new:
                 break
             hold.update(new)
+        yielded = yield_to_room(cfg, st, facts, now, account, hold, until)
     rows, launches = _decide(cfg, st, facts, now, account, hold)
+    if yielded:
+        for r in rows:
+            s = (r.get("bundle") or {}).get("system")
+            if s in yielded and r["item"] in launches:
+                r["hold_yielded"] = yielded[s]
+                r["why"] = "%s; the hold yielded: a lane slot was free and no fuller bundle was ready for it (it %s)" % (
+                    r.get("why", ""), _one(yielded[s].replace("holds for", "held for", 1), 200))
     for r in rows:
         if r.get("decision") == "bundle_hold":
             r["hold_until"] = until.get((facts.get("systems") or {}).get(r["item"]))     # lane_sweep: what ends it
@@ -540,6 +548,43 @@ def decide(cfg, st, facts, now, account=(True, "")):
     return rows, launches
 
 
+def yield_to_room(cfg, st, facts, now, account, hold, until):
+    """The hold yields to idle room (boundary design/specs/2026-11-24-work-bundles/boundary.md the-hold-yields-to-idle-
+    room; item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). Pops from hold (and until)
+    each held system whose bundle starts now, as a bundle of what is ready, because a lane slot is free and no fuller
+    bundle is ready for it; -> {system: the hold's why} of those. A system is released when, with its hold lifted, its
+    lead launches and every launch of the tick without it still launches (it took a free slot, not another's). The
+    fuller held bundle is tried first, then the older; a system that found no room is not tried again this tick (room
+    only shrinks as systems are released), so the passes are at most twice the held systems. Writes only hold, until."""
+    import copy
+    out = {}
+    if not hold:
+        return out
+    systems, join = facts.get("systems") or {}, facts.get("join") or {}
+    rows, base = _decide(cfg, copy.deepcopy(st), facts, now, account, hold)
+    base, tried = set(base), set()
+    while True:
+        size = {}
+        for r in rows:
+            if r.get("decision") == "bundle_hold":
+                size[systems.get(r["item"])] = size.get(systems.get(r["item"]), 0) + 1
+        for i, s in join.items():
+            if s in size:
+                size[s] += 1
+        took = None
+        for s in sorted((x for x in hold if x not in tried), key=lambda x: (-size.get(x, 0), until.get(x, 0), x)):
+            trial = dict((k, v) for k, v in hold.items() if k != s)
+            r2, l2 = _decide(cfg, copy.deepcopy(st), facts, now, account, trial)
+            if base <= set(l2) and any((r.get("bundle") or {}).get("system") == s and r["item"] in l2 for r in r2):
+                took, rows, base = s, r2, set(l2)
+                break
+            tried.add(s)
+        if took is None:
+            return out
+        out[took] = hold.pop(took)
+        until.pop(took, None)
+
+
 def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     """-> (rows, launches): one pass of decide. hold: {system: why} of the systems whose rows wait for a larger bundle."""
     items = (facts or {}).get("items")
@@ -551,6 +596,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     runs = facts.get("runs") or {}
     live_total = own_live(facts)
     placed = {}     # this tick's launches per host
+    led = set()     # the systems whose bundle a launch row of this tick leads (work_bundle.group)
     games_taken = set()     # the games this tick's judge launches took: a second judge never takes the same one
     paused, pool = facts.get("paused"), facts.get("pool")
     recent = facts.get("recent")
@@ -860,6 +906,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
+        if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
+                judge or shape or offer or game or repair or close_fix):
+            # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
+            # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
+            put("launch", "joins the bundle of %s" % hs)
+            launches.append(iid)
+            continue
         over, owhy, ocnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
         if ocnl:
             row["load_could_not_look"] = ocnl
@@ -915,6 +968,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
+        if hs is not None and not (judge or shape or offer or game or repair or close_fix):
+            led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
         if judge:
             if game:
                 games_taken.add(game)

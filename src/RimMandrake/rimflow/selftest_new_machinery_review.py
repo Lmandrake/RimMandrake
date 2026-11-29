@@ -169,9 +169,11 @@ def t_the_reviews_of_a_day_fold_into_one_bundle():
     assert len(launches) == 1 and len(leads) == 1, (launches, rows)
     assert sorted(leads[0]["bundle"]["members"]) == sorted(items), leads[0]["bundle"]
     one = {k: items[k] for k in list(items)[:1]}
-    rows1, launches1 = LD.decide(cfg, {}, dict(facts, items=one, systems={i: LH.READ_MACHINERY for i in one}),
-                                 1_800_000_000.0)
-    assert launches1 == [] and rows1[0]["decision"] == "bundle_hold", rows1   # a lone review waits for the others
+    lone = dict(facts, items=one, systems={i: LH.READ_MACHINERY for i in one})
+    rows1, launches1 = LD.decide(dict(cfg, max_live=0), {}, lone, 1_800_000_000.0)
+    assert launches1 == [] and rows1[0]["decision"] in ("bundle_hold", "slots_full"), rows1   # every slot busy: it waits
+    rows1, launches1 = LD.decide(cfg, {}, lone, 1_800_000_000.0)
+    assert launches1 == list(one), rows1     # a free slot: the hold yields to idle room (the-hold-yields-to-idle-room)
     page = "design/specs/example/boundary.md"
     tests = FLOW + "selftest_new_tool.py"
     rec = {"id": "WB-pipeline-read-machinery-1", "system": LH.READ_MACHINERY, "state_file": "s.json",

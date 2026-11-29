@@ -290,8 +290,25 @@ routes (the section below).
   first in the tick, its home is not held, and its bundle takes the home's ready tickets with it. In the replay a planted
   urgent ticket starts in the tick that first sees it, and with the rule off it waits for the hold. Readiness lists that
   cannot be read mark no ticket urgent, said on stderr: such a ticket waits the hold at most.
-- **the-lane-holds-before-its-room-gates.** With one slot, a held home and a home past its hold: the slot goes to the
-  home past its hold; each ready row keeps its first ready tick; an urgent row goes first.
+- **the-lane-holds-before-its-room-gates.** With one slot and no spare load past it, a held home and a home past its
+  hold: the slot goes to the home past its hold; each ready row keeps its first ready tick; an urgent row goes first.
+- **the-hold-yields-to-idle-room.** The hold waits only while every slot is busy (the Conductor's decision of
+  2026-11-28, on the owner's word of 7:43 PM PST that day; item
+  `RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING`). After the hold pass, `list_dispatch.
+  yield_to_room` lifts the hold of each held home whose bundle starts now, as a bundle of what is ready: with its hold
+  lifted its lead launches, on Archmagi's own slots, on spare load, or on a host with room, and every launch of the tick
+  without it still launches (it takes a free slot, not another home's). The fuller held bundle is tried first, then the
+  older. The lead's row says `the hold yielded` and carries `hold_yielded`. Test: two ready tickets of one home, 1 h
+  old, a free slot, nothing else ready, start now as one bundle (red on the parent, 2026-11-28 7:45 PM PST: 7 tickets
+  read `bundle_hold` while both machines had free slots); the machine at its line holds; Archmagi at its line and
+  SteveDesktop idle starts it on SteveDesktop; one free slot and two held homes of 3 and 2: the 3 starts, the 2 holds.
+  The replay above models the busy case only (every arrival waits the hold), so its median is the aim while the
+  machines are busy, not a reading of an idle evening.
+- **a-bundle-takes-one-slot.** A bundle is one run, so its members take one slot between them: a ready row of a home
+  whose bundle a row of this tick leads, or whose bundle is live, reads `launch` with no room gate and takes no slot
+  (`led` in `_decide`); `work_bundle.group` reads it `bundled` or `bundle_live`. Test: two slots, bundles of 3 and 1
+  both start; a host of 2 slots takes both. Red on the parent: each member took a slot (`live_total`, `placed`) before
+  `group` made them one run, so the next home read `slots_full` or `machine_load`.
 - **fresh-reader-tickets-fold.** A bundle's brief lists each file that its reader members name ONCE, with the tickets
   that one read covers (`read_fold`); one read at the present bytes makes each covering ticket's check hold
   (`fresh_reader.holds` reads the present bytes). While the code review pause is on, the reader rows read `off` and no

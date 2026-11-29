@@ -27,7 +27,8 @@ Tests: `src/RimMandrake/rimflow/selftest_new_machinery_review.py`.
   without the writer's history or diff. When the lane cannot read its bundle facts, the review is a run of its own.
 - **the-reviews-of-a-day-fold-into-one-bundle.** A review ticket has the home `pipeline:read-machinery`
   (`work_bundle.system_of`), so the ready reviews start as one work bundle, held like the reader bundles (until 5 are
-  ready or the hold time ends). The bundle brief carries each review's whole blind brief (`review_fold_text`: role,
+  ready or the hold time ends, while every slot is busy; a free slot starts them at once, work bundles boundary
+  the-hold-yields-to-idle-room). The bundle brief carries each review's whole blind brief (`review_fold_text`: role,
   independence check, files, pages, tests, no diff, no member history). The bundle's worker wrote none of the files, so
   each review stays blind. Why: on 2026-11-28, 9 of the lane's 49 runs on Archmagi in 24 h were lone reviews (item
   RIMMANDRAKE_FILL_WORK_BUNDLES_MEDIAN_ONE_THREE_DAYS_RUNNING).

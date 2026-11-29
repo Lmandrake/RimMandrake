@@ -119,8 +119,8 @@ def t_the_lane_holds_before_its_room_gates():
     it = {"state": "proposed", "effect": "cmd:true", "verdict": "fails", "out": "fails", "events": 1, "title": "t",
           "mod_work": {"mod": None}}
     facts = {"items": {"A1": dict(it), "B1": dict(it)}, "runs": {}, "systems": {"A1": "pipeline:a", "B1": "pipeline:b"},
-             "bundles_live": {}, "join": {}, "load": 1.0, "cores": 14, "hosts": {}}
-    cfg = dict(LD.load_cfg(), max_live=1, hosts={})
+             "bundles_live": {}, "join": {}, "load": 27.0, "cores": 14, "hosts": {}}
+    cfg = dict(LD.load_cfg(), max_live=1, hosts={})     # one slot and no spare load past it: every slot is busy
     st = {"items": {"B1": {"ready_at": now - 5 * 3600}}}
     rows, launches = LD.decide(cfg, st, facts, now)
     by = {r["item"]: r["decision"] for r in rows}
@@ -131,6 +131,65 @@ def t_the_lane_holds_before_its_room_gates():
     facts["items"]["A1"]["urgent"] = "an Ops alarm item"
     rows, launches = LD.decide(cfg, {"items": {}}, facts, now)
     chk(launches[:1] == ["A1"], "an urgent ticket's row goes first and starts at once: %s" % launches)
+
+
+def _two_homes(n_a, n_c=0, load=1.0, hosts=None):
+    it = {"state": "proposed", "effect": "cmd:true", "verdict": "fails", "out": "fails", "events": 1, "title": "t",
+          "mod_work": {"mod": None}}
+    ids = ["A%d" % i for i in range(n_a)] + ["C%d" % i for i in range(n_c)]
+    return {"items": {i: dict(it) for i in ids}, "runs": {}, "systems": {i: "pipeline:" + i[0].lower() for i in ids},
+            "bundles_live": {}, "join": {}, "load": load, "cores": 14, "hosts": hosts or {}}
+
+
+def t_the_hold_yields_to_idle_room():
+    """Item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: on 2026-11-28 7:45 PM PST seven
+    ready tickets sat in bundle_hold for up to 4 h while both machines had free lane slots. A held home starts at once,
+    as a bundle of what is ready, when a slot is free and no fuller bundle is ready for it."""
+    import list_dispatch as LD
+    now = 2_000_000_000.0
+    hour = {"items": {"A0": {"ready_at": now - 3600}, "A1": {"ready_at": now - 3600}}}
+    cfg = dict(LD.load_cfg(), max_live=2, hosts={})
+    rows, launches = LD.decide(cfg, {"items": dict(hour["items"])}, _two_homes(2), now)
+    lead = next((r for r in rows if r["item"] == "A0"), {})
+    chk(launches == ["A0"] and (lead.get("bundle") or {}).get("members") == ["A0", "A1"],
+        "two ready tickets of one home, 1 h old, a free slot, nothing else ready: they start now as one bundle: %s %s"
+        % ([(r["item"], r["decision"]) for r in rows], launches))
+    chk("yield" in lead.get("why", ""), "the lead's row says the hold yielded to free room: %s" % lead.get("why", "")[-160:])
+    # the hold stays while every slot is busy: no slot of its own and Archmagi at its machine line
+    rows, launches = LD.decide(cfg, {"items": dict(hour["items"])}, _two_homes(2, load=28.0), now)
+    chk(launches == [] and {r["decision"] for r in rows} <= {"bundle_hold", "machine_load"},
+        "every slot busy (the machine at its line): the hold stays: %s" % [(r["item"], r["decision"]) for r in rows])
+    # a host with room takes it: SteveDesktop idle while Archmagi is at its line
+    hcfg = dict(LD.load_cfg(), max_live=2, hosts={"SteveDesktop": {"max_live": 6, "min_left_pct": 5}})
+    hf = {"SteveDesktop": {"live": 0, "left": 50.0, "gate": True, "pool_more": 9}}
+    rows, launches = LD.decide(hcfg, {"items": dict(hour["items"])}, _two_homes(2, load=28.0, hosts=hf), now)
+    lead = next((r for r in rows if r["item"] == "A0"), {})
+    chk(launches == ["A0"] and lead.get("host") == "SteveDesktop",
+        "Archmagi at its line, SteveDesktop idle: the held bundle starts on SteveDesktop: %s %s"
+        % ([(r["item"], r["decision"], r.get("host")) for r in rows], launches))
+    # one free slot, two held homes: the fuller bundle takes it, the smaller one holds
+    st = {"items": {i: {"ready_at": now - 3600} for i in ("A0", "A1", "C0", "C1", "C2")}}
+    rows, launches = LD.decide(dict(cfg, max_live=1), st, _two_homes(2, 3, load=27.0), now)
+    by = {r["item"]: r["decision"] for r in rows}
+    chk(launches == ["C0"] and by.get("A0") == "bundle_hold",
+        "one free slot: the fuller bundle (3) takes it and the smaller (2) holds: %s %s" % (by, launches))
+
+
+def t_a_bundle_takes_one_slot():
+    """A bundle is one run, so its members take one slot between them: on the parent each member's launch row took a
+    slot (live_total, placed) before work_bundle.group made them one run, and the next home read slots_full."""
+    import list_dispatch as LD
+    now = 2_000_000_000.0
+    st = {"items": {i: {"ready_at": now - 5 * 3600} for i in ("A0", "A1", "A2", "C0")}}
+    rows, launches = LD.decide(dict(LD.load_cfg(), max_live=2, hosts={}), st, _two_homes(3, 1, load=27.0), now)
+    chk(sorted(launches) == ["A0", "C0"], "two slots, a bundle of 3 and a bundle of 1: both start: %s %s"
+        % ([(r["item"], r["decision"]) for r in rows], launches))
+    hcfg = dict(LD.load_cfg(), max_live=0, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}})
+    hf = {"SteveDesktop": {"live": 0, "left": 50.0, "gate": True, "pool_more": 9}}
+    rows, launches = LD.decide(hcfg, dict(st), _two_homes(3, 1, load=28.0, hosts=hf), now)
+    chk(sorted(launches) == ["A0", "C0"] and all(r.get("host") == "SteveDesktop" for r in rows if r["item"] in launches),
+        "a host of 2 slots takes a bundle of 3 and a bundle of 1: %s %s"
+        % ([(r["item"], r["decision"], r.get("host")) for r in rows], launches))
 
 
 def t_fresh_reader_tickets_fold():
@@ -253,7 +312,8 @@ def t_the_live_replay_reads_close_to_the_lane():
 def main():
     for t in [t_every_lane_ticket_has_a_real_home, t_a_home_holds_until_five_or_the_hold_time,
               t_the_replay_of_nov_27_reads_a_median_of_five, t_no_ticket_waits_past_the_hold_time,
-              t_an_urgent_ticket_never_waits, t_the_lane_holds_before_its_room_gates, t_fresh_reader_tickets_fold,
+              t_an_urgent_ticket_never_waits, t_the_lane_holds_before_its_room_gates, t_the_hold_yields_to_idle_room,
+              t_a_bundle_takes_one_slot, t_fresh_reader_tickets_fold,
               t_the_live_replay_models_the_live_routes, t_the_live_replay_reads_close_to_the_lane]:
         print("-- %s" % t.__name__)
         try:
