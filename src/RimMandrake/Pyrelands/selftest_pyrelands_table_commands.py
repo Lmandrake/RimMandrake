@@ -7,10 +7,12 @@ The Stage 6 driver's brief prints each check's `command` from design/concepts/Py
     da329b53fd moved the rows to the northstar driver and the table remake 2d45c52faf put the dead form back;
   - `modcheck run ...`: it rewrites the live ModsConfig.xml (CLAUDE.md, Facts you cannot guess).
 A driver command must name chains that exist: a `.chain("<name>")` or a top-level `def <name>(` in a Pyrelands .py file.
-The table maker (version/pilot_throwaway/make_test_table.py) must not seed either dead form, or a new row gets it.
+The table maker (version/pilot_throwaway/make_test_table.py) must not seed either dead form, or a new row gets it: no
+string in its source (its DRIVER constant included) holds one.
 
   python3 src/RimMandrake/Pyrelands/selftest_pyrelands_table_commands.py     exit 1 on any failure
 Item: RIMMANDRAKE_REPAIR_PYRE_TABLE_COMMANDS_REMAKE_REVERTED_THEM_AGAIN. Offline, reads files only."""
+import ast
 import glob
 import json
 import os
@@ -45,6 +47,20 @@ def dead_reason(cmd):
         if text in cmd:
             return why
     return None
+
+
+def maker_seeds(src):
+    """-> the dead command forms that a string in the table maker's source holds (a docstring or a comment seeds nothing).
+    Every string, not only a `command='...'` literal: the maker seeds each live row from its DRIVER constant."""
+    tree = ast.parse(src)
+    docs = set()
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and body \
+                and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+            docs.add(id(body[0].value))
+    strings = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs]
+    return [text for text, _ in DEAD if any(text in v for v in strings)]
 
 
 def row_faults(tests, chains):
@@ -88,7 +104,14 @@ def main():
         print("      %s: %s" % (tid, why))
     check(not faults, "every in-game row of the table has a command that can run (%d faults)" % len(faults))
     maker = open(MAKER, encoding="utf-8").read()
-    seeds = [text for text, _ in DEAD if re.search(r"command\s*=\s*'[^'\n]*" + re.escape(text), maker)]
+    # the check itself goes red on a maker whose DRIVER constant (every live row's seed) is the dead form, and on a dead
+    # command written in place; a comment that names the dead form seeds nothing
+    for what, src, want in (("DRIVER reverted", "# validation.py --live dies at import\nDRIVER = 'python.exe src\\\\RimMandrake"
+                             "\\\\Pyrelands\\\\validation.py --live '\nT = dict(command=DRIVER + fn)\n", ["validation.py --live"]),
+                            ("a dead command in place", 'T = dict(command="modcheck run Pyrelands --chains " + fn)\n', ["modcheck run"]),
+                            ("a comment only", "# validation.py --live and modcheck run are dead\nDRIVER = 'cli.py run --chains '\n", [])):
+        check(maker_seeds(src) == want, "planted maker, %s: seeds %r (want %r)" % (what, maker_seeds(src), want))
+    seeds = maker_seeds(maker)
     check(not seeds, "the table maker seeds no dead command form (%s)" % (", ".join(seeds) or "none"))
     print("\n%s" % ("ALL PASS" if not FAILS else "%d FAILED" % len(FAILS)))
     return 1 if FAILS else 0
