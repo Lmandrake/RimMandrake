@@ -249,10 +249,16 @@ expensive it requires immediate action for sure. But not starving it or failing 
      that the plan has no account with allowance left when the lent window ends, is `FLEET_STOP_NEAR` on
      `accounts.fleet_stop_h`.
 2. For each open flag older than one run, find its kind: band, run, silent, or target.
-   - A silent series is an instrument gone blind. Find which collector went blind and why (the point's `why`). File
-     an item for the blind collector.
+   - A silent series is an instrument gone blind. Find which collector went blind and why (the point's `why`).
+     Repair the collector in this run, test first. File an item only with the test-2 evidence (Alarm runs,
+     question 4), and write that evidence on the item.
    - For a band or run flag on a production KPI, name the cause in two lines. Take the cause from the ledger or the
      commit log. Or say that the cause is unexplained.
+3. **Look for what no alarm saw.** Work can stop with every reading green. Read the Conductor's hand acts since your
+   last run (`python3 src/RimMandrake/rimflow/maturation_hands.py list`, `./pipe log -n 40`). For each one that repaired
+   a stop, a hold or an idle machine, ask: which reading should have seen it first? If none, build that reading and its
+   alarm in this run (a point in `ops_watch.py`, one fixed item id, a test red on a planted fault). The 2026-11-29
+   review found three such misses in seven days (`design/specs/2026-11-29-operations-grill/one_page.md`).
 
 **Incident runs.**
 
