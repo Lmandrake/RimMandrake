@@ -14,6 +14,8 @@ command still running when the run ends is killed. Each promise has a test of it
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-finished-run-record.** A record with `status` finished, `unit`, `at` and a pool clone it owns (`owns_clone`).
+- **a-dead-run-record.** A record with `status` launching or running, `unit` and `at`, whose unit this machine reads
+  inactive, failed or not found (`detached_helper.unit_reading` "dead"), and a pool clone it owns.
 - **marked-processes.** Processes of this uid whose environ holds `RM_ROLE_UNIT=<unit>` exactly.
 
 ## DOES NOT SURVIVE (not promised)
@@ -31,6 +33,13 @@ command still running when the run ends is killed. Each promise has a test of it
   disk.pool_breach rang). The hourly clock `rm-clone-return` runs `detached_helper.py return --all` from the dispatch
   deploy: each finished run with no `returned` stamp whose pool clone still stands, and that ended an hour ago or more,
   gets the same return step (leftovers bundled first).
+- **a-run-whose-finish-never-ran-is-swept.** A dead run (a-dead-run-record) that started an hour ago or more, whose
+  pool clone still stands, is finished by `return --all` (`detached_helper.py finish --unit`, the same step as
+  `maturation_dispatch.reap_run`'s), then returned as a finished run is. A unit systemd cannot read is said as could not
+  look and left; a run on another host is its host's; a finish that does not record the run finished keeps the clone,
+  is said, and the sweep exits 1. SteveDesktop, which launches its own runs and has no dispatch deploy, runs its own
+  copy of the clock (`infrastructure/stevedesktop/clone_return/`). Seen 2026-11-28: a SteveDesktop clone stood 31 h,
+  its record `running` and its unit gone.
 - **the-runs-own-stop-step-is-waited-for-never-killed.** A marked process in the run's own service cgroup
   (`.../<unit>.service`) is one of its stop steps, such as the end receipt `control.py ended`. The return step waits for
   it and does not signal it, so the receipt lands and the control store does not keep the run `started`. A stop step that
@@ -58,4 +67,4 @@ command still running when the run ends is killed. Each promise has a test of it
   (`RIMMANDRAKE_SKIP_ZOMBIES_IN_MARKER_SCAN_ONE_DEFUNCT_BLINDS`: one `[python3] <defunct>` blinded every scan,
   2026-11-19).
 
-Later lists beside this page: `polish.md` (none yet).
+Later lists beside this page: `polish.md`, `next_version.md`.

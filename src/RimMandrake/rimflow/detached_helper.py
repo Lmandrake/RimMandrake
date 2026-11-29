@@ -1179,21 +1179,64 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     return (1 if kept else 0), "%s %s: %s" % ("KEPT" if kept else "RETURNED", unit, "; ".join(steps))
 
 
+def finish_argv(unit):
+    """-> the argv of a dead run's finish, as its unit's own ExecStopPost runs it (maturation_dispatch.reap_run's too)."""
+    return [sys.executable, os.path.abspath(__file__), "finish", "--unit", unit]
+
+
+def finish_dead(unit):
+    """A dead run's finish in a process of its own (finish writes notes and the Conductor log, and may relaunch).
+    -> (exit code, text)."""
+    # budget: class=publish (finish publishes its notes; the same deadline as maturation_dispatch.reap_run's finish)
+    r = subprocess.run(finish_argv(unit), capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)
+    return r.returncode, "finish exit %d%s" % (r.returncode, (": " + _tail(r, 200)) if r.returncode else "")
+
+
 # budget: danger=a clone is taken from a run whose launcher still reads it; ends no work: the sweep leaves the clone for a later
 # budget: sweep
-def return_all(runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, now=None, grace_s=3600):
-    """Every finished run whose pool .det clone is still standing and not returned (a return step that never ran), except
-    a run that ended less than grace_s ago: whoever launched it may still be reading the clone."""
+def return_all(runner=subprocess.run, evictor=None, busy=None, publish_ledger=True, root=None, now=None, grace_s=3600,
+               finisher=None):
+    """Every run whose pool .det clone is still standing and not returned, except a run that ended (or, for a dead one,
+    started) less than grace_s ago: whoever launched it may still be reading the clone.
+    - a finished run: its return step never ran (systemd skipped it); it gets that step now.
+    - a dead run (recorded launching or running, its unit inactive, failed or not found: unit_reading "dead"): its finish
+      never ran either. It is finished first (finisher, default finish_dead), then returned. A unit systemd cannot read
+      is said as could not look and left; a run on another host is its host's."""
     out, worst = [], 0
     now = now or time.time()
     for u in record_units(root):
         rec = read_record(u, root)
-        if is_record(rec, u) and rec.get("status") == "finished" and not rec.get("returned") and owns_clone(rec) \
-                and os.path.isdir(rec["clone"]) and now - (rec.get("ended") or rec.get("at") or 0) >= grace_s:
-            rc, text = return_clone(rec["unit"], now=now, runner=runner, evictor=evictor, busy=busy, publish_ledger=publish_ledger, root=root)
-            out.append(text)
-            worst = max(worst, rc)
-    return worst, "\n".join(out) or "no finished run holds a pool clone"
+        if not (is_record(rec, u) and not rec.get("returned") and owns_clone(rec) and os.path.isdir(rec["clone"])):
+            continue
+        if rec.get("status") in ("launching", "running"):
+            if now - (rec.get("at") or 0) < grace_s:
+                continue
+            seen = unit_reading(rec, runner, now)
+            if seen == UNIT_COULD_NOT_LOOK:
+                out.append("could not look: systemd cannot read the unit of %s (record %s): not finished, clone kept"
+                           % (u, rec.get("status")))
+                continue
+            if seen != "dead":
+                continue
+            frc, ftext = (finisher or finish_dead)(u)
+            rec = read_record(u, root)
+            if rec is None:
+                out.append("could not look: the record of %s cannot be read after the sweep's finish (%s): clone kept"
+                           % (u, ftext))
+                worst = max(worst, 1)
+                continue
+            if rec.get("status") != "finished":
+                out.append("KEPT %s: its unit is dead and its finish never ran; the sweep's finish did not finish it (%s)"
+                           % (u, ftext))
+                worst = max(worst, 1)
+                continue
+            out.append("finished dead run %s (%s)" % (u, ftext))
+        elif rec.get("status") != "finished" or now - (rec.get("ended") or rec.get("at") or 0) < grace_s:
+            continue
+        rc, text = return_clone(u, now=now, runner=runner, evictor=evictor, busy=busy, publish_ledger=publish_ledger, root=root)
+        out.append(text)
+        worst = max(worst, rc)
+    return worst, "\n".join(out) or "no finished or dead run holds a pool clone"
 
 
 # RIMMANDRAKE_GIVE_DETACHED_UNITS_WINDOWS_PATH_PYTHON_EXE_VANISHED: a launcher started from a timer has no /mnt/c on PATH
@@ -2960,10 +3003,10 @@ def main(argv=None):
     f.add_argument("--unit", required=True)
     b = sub.add_parser("return", help="give the run's pool clone back, bundled (the unit's last step; --all sweeps strays)")
     b.add_argument("--unit")
-    b.add_argument("--all", action="store_true", help="every finished run whose pool .det clone still stands")
+    b.add_argument("--all", action="store_true", help="every finished run, and every dead run (finished first), whose pool .det clone still stands")
     # budget: danger=a clone is taken from a run whose launcher still reads it; ends no work: the sweep leaves the clone for a
     # budget: later sweep
-    b.add_argument("--grace-s", type=int, default=3600, help="with --all: skip a run that ended more recently than this")
+    b.add_argument("--grace-s", type=int, default=3600, help="with --all: skip a run that ended (a dead one: started) more recently than this")
     b.add_argument("--no-publish-ledger", action="store_true",
                    help="do not publish the seat shard from the clone (its dirty lines ride in the bundle instead)")
     s = sub.add_parser("status")

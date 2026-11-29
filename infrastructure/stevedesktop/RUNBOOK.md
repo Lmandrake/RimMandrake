@@ -15,6 +15,8 @@ there has more than 5% of the week left).
 Its run clones are in `~/rm/relentless/clones`, made from `~/rm/mirror.git`, never in the test lane's clones. The global git
 `pushInsteadOf` on that machine sends a RimMandrake push through `github-rimmandrake-write`.
 See the runs: `ssh stevedesktop-wsl 'cd ~/rm/bench; python3 src/RimMandrake/rimflow/detached_helper.py status'`.
+The hourly clock `rm-clone-return` (`clone_return/`, installed by its `install.sh`) gives back the pool clone of a run
+whose return step or finish step never ran, as Archmagi's copy does there.
 
 **Its games:** SteveDesktop runs two games, **Steve1** (lock key `stevedesktop`) and **Steve2** (lock key
 `stevedesktop.b`). Name them so in every line you write; the machine is still SteveDesktop. Every tool takes the names

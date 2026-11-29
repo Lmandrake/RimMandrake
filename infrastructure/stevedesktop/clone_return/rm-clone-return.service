@@ -1,0 +1,20 @@
+# rm-clone-return on SteveDesktop: `detached_helper.py return --all` for the detached runs this machine launches itself
+# (RUNBOOK.md: its own detached_helper.py, records and pool clones). It gives back the pool clone of a finished run whose
+# return step never ran, and finishes, then gives back, the clone of a dead run (recorded running, its unit gone: its
+# finish never ran). Page: design/specs/2026-11-19-run-return-reap/boundary.md §a-run-whose-finish-never-ran-is-swept.
+# Item RIMMANDRAKE_SWEEP_DEAD_RUN_CLONES_FINISH_NEVER_RAN: on 2026-11-28 a clone here stood 31 h with an unlanded ledger
+# commit, because SteveDesktop has no dispatch deploy and so ran no copy of Archmagi's clock.
+# Runs from the runner clone, which the daily runner-selfupgrade keeps on origin/main. Install: install.sh beside this file.
+[Unit]
+Description=RimMandrake on SteveDesktop: return the pool clones of finished and dead detached runs whose return never ran
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/rm/runner
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 %h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all
+Nice=10
+# budget: danger=a hung publish, git or finish holds this unit, and systemd starts no second run, so no stray clone is
+# budget: returned again; longest=289 s (one whole return, Archmagi, 14 days to 2026-11-24); 16 clones at most, 10x
+TimeoutStartSec=46240

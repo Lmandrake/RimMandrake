@@ -1,0 +1,9 @@
+[Unit]
+Description=Return the stray pool clones of finished and dead detached runs on SteveDesktop every hour
+
+[Timer]
+OnBootSec=25min
+OnUnitInactiveSec=1h
+
+[Install]
+WantedBy=timers.target

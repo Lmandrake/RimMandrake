@@ -285,6 +285,72 @@ def t_a_return_that_never_ran_is_swept():
           "%s | %s | %s" % (ex, tmr.strip()[-60:], clocks.get("rm-clone-return", clocks.get("error"))))
 
 
+def t_a_run_whose_finish_never_ran_is_swept():
+    """A run recorded running whose unit is gone (its finish step never ran: SteveDesktop clone
+    RIMMANDRAKE_STEADY_FIRST_PASS_CALIBRATION_SELFTEST_READS_REAL_PICTURES.det stood 31 h, 2026-11-28) is finished, then
+    returned, by `return --all`. A young one, a live one and one whose unit systemd cannot read are left; SteveDesktop,
+    which launches its own runs and has no dispatch deploy, runs the clock too."""
+    now = time.time()
+    made = {}
+    for key, age in (("dead", 7200), ("young", 600), ("live", 7200), ("blind", 7200), ("unfinishable", 7200)):
+        N[0] += 1
+        item = "RIMMANDRAKE_REAP_TEST_ITEM_%d" % N[0]
+        clone = os.path.join(os.environ["RM_DETACHED_POOL"], "clones", item + ".det")
+        os.makedirs(clone)
+        unit = DH.unit_name("BENCH", item, now - age)
+        DH.write_record({"unit": unit, "seat": "BENCH", "item": item, "clone": clone, "clone_how": "made " + clone,
+                         "model": "opus", "at": now - age, "state": os.environ["RM_DISPATCHER_STATE"],
+                         "status": "running", "out": os.path.join(TMP, unit + ".out.json"),
+                         "err": os.path.join(TMP, unit + ".err")})
+        made[key] = (unit, clone)
+    state_of = {made["live"][0]: "active", made["blind"][0]: None}
+
+    def sysd(argv, **kw):       # systemctl --user show: a dead unit reads inactive, a blind one answers nothing
+        r = R()
+        if argv[:3] == ["systemctl", "--user", "show"]:
+            s = state_of.get(argv[-1], "inactive")
+            r.returncode, r.stdout = (0, s + "\n") if s else (1, "")
+        return r
+    finished = []
+
+    def finisher(unit):         # the finish step, as `detached_helper.py finish --unit` writes the record
+        finished.append(unit)
+        if unit == made["unfinishable"][0]:
+            return 1, "finish exit 1: it broke"
+        rec = DH.read_record(unit)
+        rec.update(status="finished", ended=now, result="killed: its unit died with no result JSON")
+        DH.write_record(rec)
+        return 0, "finish exit 0"
+    rc, text = DH.return_all(runner=sysd, evictor=evictor, busy=lambda c: False, now=now, finisher=finisher)
+    u, c = made["dead"]
+    check("a-run-whose-finish-never-ran-is-swept: return --all finishes the dead run, then gives its clone back",
+          u in finished and not os.path.exists(c) and (DH.read_record(u) or {}).get("returned")
+          and (DH.read_record(u) or {}).get("status") == "finished", text)
+    left = [k for k in ("young", "live", "blind") if not os.path.isdir(made[k][1]) or made[k][0] in finished]
+    check("a-run-whose-finish-never-ran-is-swept: a young, a live and an unreadable unit are neither finished nor returned",
+          not left, "%s | %s" % (left, text))
+    check("a-run-whose-finish-never-ran-is-swept: an unreadable unit is said as could not look",
+          "could not look" in text and made["blind"][0] in text, text)
+    u, c = made["unfinishable"]
+    check("a-run-whose-finish-never-ran-is-swept: a finish that fails keeps the clone, is said, and the sweep exits 1",
+          os.path.isdir(c) and rc == 1 and u in text and "it broke" in text, "rc=%s %s" % (rc, text))
+    argv = DH.finish_argv("rm-detached-x")
+    check("a-run-whose-finish-never-ran-is-swept: the sweep's own finish is detached_helper.py finish --unit",
+          argv[1:] == [os.path.join(HERE, "detached_helper.py"), "finish", "--unit", "rm-detached-x"], argv)
+    sd = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "infrastructure", "stevedesktop",
+                      "clone_return")
+    try:
+        svc = open(os.path.join(sd, "rm-clone-return.service")).read()
+        tmr = open(os.path.join(sd, "rm-clone-return.timer")).read()
+        ins = open(os.path.join(sd, "install.sh")).read()
+    except OSError as e:
+        svc, tmr, ins = "", "", str(e)
+    ex = [ln for ln in svc.splitlines() if ln.startswith("ExecStart=")]
+    check("a-run-whose-finish-never-ran-is-swept: SteveDesktop runs the clock hourly from its runner clone",
+          len(ex) == 1 and ex[0].endswith("%h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all")
+          and "OnUnitInactiveSec=1h" in tmr and "rm-clone-return.timer" in ins, "%s | %s | %s" % (ex, tmr[-60:], ins[-80:]))
+
+
 def main():
     try:
         for t in (t_a_leftover_child_is_ended_and_the_clone_returned, t_the_runs_own_stop_step_is_waited_for_never_killed,
@@ -292,7 +358,7 @@ def main():
                   t_another_units_marker_is_not_this_runs, t_a_blind_scan_kills_nothing,
                   t_a_child_of_another_users_process_does_not_blind_the_scan,
                   t_a_reused_det_clone_takes_the_seat_identity, t_role_launch_scan_rules_out_zombies,
-                  t_a_return_that_never_ran_is_swept):
+                  t_a_return_that_never_ran_is_swept, t_a_run_whose_finish_never_ran_is_swept):
             try:
                 t()
             except Exception as e:  # noqa: BLE001

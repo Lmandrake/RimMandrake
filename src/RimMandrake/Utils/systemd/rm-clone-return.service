@@ -2,11 +2,13 @@
 # design/specs/2026-11-19-run-return-reap/boundary.md §a-return-that-never-ran-is-swept; item
 # OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL). The return is a run's last ExecStopPost; when an earlier stop step passes
 # TimeoutStopSec, systemd skips it. Measured: 3 stop-post timeouts on 2026-11-27 and 2026-11-28, and one left its clone
-# stranded with unlanded work until disk.pool_breach rang (2026-11-28 2:30 PM PST). return --all skips a run that ended
-# under an hour ago, a clone in use and a clone the caller gave; it bundles anything no remote has before the clone goes back.
+# stranded with unlanded work until disk.pool_breach rang (2026-11-28 2:30 PM PST). It also finishes, then returns, a dead
+# run (recorded running, its unit gone: its finish never ran; §a-run-whose-finish-never-ran-is-swept). return --all skips a
+# run that ended (a dead one: started) under an hour ago, a clone in use and a clone the caller gave; it bundles anything no
+# remote has before the clone goes back. SteveDesktop runs its own copy: infrastructure/stevedesktop/clone_return/.
 # Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-clone-return --apply --enable
 [Unit]
-Description=RimMandrake: return the pool clones of finished detached runs whose return step never ran
+Description=RimMandrake: return the pool clones of finished and dead detached runs whose return step never ran
 
 [Service]
 Type=oneshot

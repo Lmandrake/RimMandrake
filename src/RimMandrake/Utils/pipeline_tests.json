@@ -225,7 +225,8 @@
     "infrastructure/state/judge_calibration.json",
     "src/RimMandrake/rimflow/evidence_gate_corpus.json",
     "src/RimMandrake/Utils/clone_pack.py", "src/RimMandrake/Utils/selftest_clone_pack.py", "src/RimMandrake/Utils/systemd/rm-clone-pack.*",
-    "src/RimMandrake/Utils/systemd/rm-clone-return.*"
+    "src/RimMandrake/Utils/systemd/rm-clone-return.*",
+    "infrastructure/stevedesktop/clone_return/*"
   ],
   "tests": [
     {"test": "src/RimMandrake/rimflow/selftest_visit_first.py", "inputs": ["design/specs/2026-11-28-visit-first/boundary.md", "src/RimMandrake/rimflow/visit_first.py", "src/RimMandrake/rimflow/work_bundle.py", "src/RimMandrake/rimflow/list_dispatch.py", "src/RimMandrake/rimflow/list_pipeline.py", "src/RimMandrake/rimflow/maturation_dispatch.py", "src/RimMandrake/rimflow/detached_helper.py", "src/RimMandrake/Utils/maturation_now.py", "src/RimMandrake/Utils/maturation_nonmod.py"], "seconds": 1, "_why": "RIMMANDRAKE_RUN_OWED_VISIT_BEFORE_OLD_TICKETS_WAITED_DAY: FlowWorks visit 14 waited a day behind 12 bundle sessions on old tickets (2026-11-27/28)"},
@@ -435,7 +436,7 @@
     {"test": "src/RimMandrake/rimflow/selftest_card_capture.py", "seconds": 2.2},
     {"test": "src/RimMandrake/rimflow/selftest_card_brief_spend.py", "seconds": 0.3},
     {"test": "src/RimMandrake/rimflow/selftest_owner_words_not_refused.py", "seconds": 6},
-    {"test": "src/RimMandrake/rimflow/selftest_detached_reap.py", "inputs": ["src/RimMandrake/Utils/systemd/rm-clone-return.service", "src/RimMandrake/Utils/systemd/rm-clone-return.timer", "src/RimMandrake/Utils/systemd/ops_clocks.json", "src/RimMandrake/rimflow/detached_helper.py", "design/specs/2026-11-19-run-return-reap/boundary.md"], "seconds": 1.5},
+    {"test": "src/RimMandrake/rimflow/selftest_detached_reap.py", "inputs": ["src/RimMandrake/Utils/systemd/rm-clone-return.service", "src/RimMandrake/Utils/systemd/rm-clone-return.timer", "src/RimMandrake/Utils/systemd/ops_clocks.json", "src/RimMandrake/rimflow/detached_helper.py", "design/specs/2026-11-19-run-return-reap/boundary.md", "infrastructure/stevedesktop/clone_return/rm-clone-return.service", "infrastructure/stevedesktop/clone_return/rm-clone-return.timer", "infrastructure/stevedesktop/clone_return/install.sh"], "seconds": 1.5},
     {"test": "src/RimMandrake/rimflow/selftest_answered_asks.py", "seconds": 1.4},
     {"test": "src/RimMandrake/rimflow/selftest_maturation.py", "seconds": 1.2},
     {"test": "src/RimMandrake/rimflow/selftest_build_match.py", "seconds": 0.1},
