@@ -269,16 +269,20 @@ namespace RimMandrake.FlowWorks.SelfTest.VV
 					string r = FlowKernelFuzz.SurfaceRandomScenesSettleAndConserve();
 					FlowKernelFuzz.LevelSet = false;
 					attempted = 1000;
-					var m = System.Text.RegularExpressions.Regex.Match(r, @"(\d+) not at rest by pulse 150, (\d+) unbalanced, (\d+) with a wet step");
+					// one pattern per counted check, so a reworded neighbour never hides the others (VV_MATRIX_RED 2026-11-29)
+					var mRest = System.Text.RegularExpressions.Regex.Match(r, @"(\d+) not at rest");
+					var mCycle = System.Text.RegularExpressions.Regex.Match(r, @"(\d+) with a recurring state");
+					var mBal = System.Text.RegularExpressions.Regex.Match(r, @"(\d+) unbalanced");
+					var mWet = System.Text.RegularExpressions.Regex.Match(r, @"(\d+) with a wet step");
 					// an unreadable answer is UNMEASURED with no completed count, never a measured 0/1000 (Codex review 2026-11-18)
-					if (!m.Success) { errors = 1; unmeasured = true; completed = 0; examples.Add("unparsed: " + r); }
+					if (!mRest.Success || !mCycle.Success || !mBal.Success || !mWet.Success) { errors = 1; unmeasured = true; completed = 0; examples.Add("unparsed: " + r); }
 					else
 					{
 						completed = 1000;
 						// a scene can fail more than one check: the family reports per-check counts, so the union is bounded by the sum
-						int a = int.Parse(m.Groups[1].Value), b = int.Parse(m.Groups[2].Value), c = int.Parse(m.Groups[3].Value);
-						failures = Math.Max(a, Math.Max(b, c));   // lower bound of failing scenes; the per-check split is in the example
-						if (a + b + c > 0) examples.Add(r.Length > 1500 ? r.Substring(0, 1500) : r);
+						int a = int.Parse(mRest.Groups[1].Value), b = int.Parse(mCycle.Groups[1].Value), c = int.Parse(mBal.Groups[1].Value), d = int.Parse(mWet.Groups[1].Value);
+						failures = Math.Max(Math.Max(a, b), Math.Max(c, d));   // lower bound of failing scenes; the per-check split is in the example
+						if (a + b + c + d > 0) examples.Add(r.Length > 1500 ? r.Substring(0, 1500) : r);
 					}
 				}
 				else if (fam == "hose" || fam == "trail")
