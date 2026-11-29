@@ -732,7 +732,7 @@
   },
   {
    "id": "inv_sky_light",
-   "what": "Light follows the fixed sun: tidal sun glow lights the west terminator and darkens the east day rim, the sun flare hides behind the planet, the world view pins the sun.",
+   "what": "Light follows the fixed sun: a map's sky glow is a pure function of the sun's height alone (RM_TidalSunGlowMath), symmetric west and east, and it replaces the lopsided light of the borrowed Alien Worlds tidal lock (west night-side rim lit, east day-side rim dark); the sun flare hides behind the planet; the world view pins the sun. Corrected at stage 3: the stage 0 line said the glow lights the west terminator and darkens the east day rim, which is the borrowed bug that his card removed.",
    "impl": "present",
    "impl_evidence": [
     "src/RimMandrake/CreatureBehaviors/Source/RM_TidalSunGlowMath.cs",
