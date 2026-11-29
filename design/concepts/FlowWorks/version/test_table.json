@@ -5235,6 +5235,31 @@
     "entry_exists": true,
     "why": "written 2026-11-28; the live readings sit beside the row in early_rows.jsonl"
    }
+  },
+  "sc_tar_sheet_fire": {
+   "id": "sc_tar_sheet_fire",
+   "kind": "live_minimal",
+   "stage": "6",
+   "file": "src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py",
+   "observes": "a tar SHEET (a spill on open ground, sheetOverflowEnabled on for the run) beside an equal strip of dry grass: a fire beside unlit tar does not light it at once; a lit tar spill creeps to the tar beside it; the tar strip's fire reaches its tenth square no sooner than the grass strip's",
+   "claims": [
+    "a tar spill catches and creeps like dry grass, never in a whoosh"
+   ],
+   "reads": [
+    "src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py",
+    "src/RimMandrake/FlowWorks/northstar/validation_v2.py",
+    "src/RimMandrake/FlowWorks/Source/Sheet/RM_SheetFire.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_SheetMath.cs",
+    "src/RimMandrake/FlowWorks/Source/Sheet/RM_SheetProofs.cs"
+   ],
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\tar_sheet_fire_live.py --out <json>  (bridge held, flowworks_list; it loads the calm site)",
+   "why_game": "the catch is vanilla's Fire.TrySpread and Fire.SpawnSetup on a real map, through the mod's Harmony postfix on FireUtility.ChanceToStartFireIn; no offline model runs vanilla's fire",
+   "cheaper_why": "the offline cases pin the chance arithmetic (SheetWaterChecks: CreepingCatchChance) but not that a vanilla fire beside tar leaves it unlit, nor the front against real grass: blind challenge cycle 5 planted both faults (PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE, PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK) and every offline test missed them; one map, two 1 x 10 strips and one probe square, 6,000 ticks",
+   "owed_under": "RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH",
+   "test_kind": "B",
+   "tag_evidence": "every catch of tar and grass is a vanilla-chance roll (RM_SheetFluidMath.CreepingCatchChance, about 4% a 60-tick check; vanilla Fire.TrySpread); tried: a fixed fire on each square (steps past the catch the scene tests), a thicker spill (2.5 cm, so a square outlives its rolls: kept); still random: row (b) misses when the first square burns out before its roll lands (about 2%), row (c) when tar's rolls land fast and grass's slow (tar to square 10 in 6,000 ticks needs 9 rolls in about 100 checks)",
+   "budget": 3,
+   "selftest": "src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py"
   }
  },
  "bars": [
@@ -5393,7 +5418,8 @@
    "decides": [
     "T_FIRE",
     "PY_FLOWWORKS_FUEL_MOAT",
-    "sc_canal_fire"
+    "sc_canal_fire",
+    "sc_tar_sheet_fire"
    ],
    "supports": [
     "T_CALL_SITES_OFFLINE",
@@ -6157,7 +6183,8 @@
    "decides": [
     "T_FIRE",
     "PY_FLOWWORKS_FUEL_MOAT",
-    "sc_canal_fire"
+    "sc_canal_fire",
+    "sc_tar_sheet_fire"
    ],
    "supports": [
     "T_REVIEW1022_SHEET_OFFLINE"

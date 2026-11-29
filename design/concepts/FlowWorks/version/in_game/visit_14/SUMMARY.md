@@ -37,6 +37,15 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
   landed: FireEcologyHook.dll was locked by the running game (on disk 11/27). ArchBig stopped, biomes deployed (4 files,
   VERIFIED in sync), ArchBig relaunched 00:59 on flowworks_list (21 mods), FlowWorks in sync at 1d19197cd4. Next: the tank port
   fixture (scene_tank_port_first_hose_stage.py), sc_canal_fire on the ash fix, then the owed list.
+- 01:02-01:41 PST: sc_tank_port_first_hose HARNESS repaired (23327ddc84, 9d72a529d6): its hose lays and battery charges
+  moved to scene_tank_port_first_hose_stage.py, which saved FLOWWORKS_TANK_PORT_FIXTURE and its planted twin on ArchBig; on a
+  fresh process the accept read SUCCESS, counts_for_bar True, stamps [] (run_925287cea1); --plant second_hose_uncoupled read
+  MOD FAILURE (run_8ac6679197).
+- 01:50-02:14 PST: new check sc_tar_sheet_fire (tar_sheet_fire_live.py, kind B, budget 3; the Conductor's call on polish
+  line RIMMANDRAKE_RECORD_TAR_SHEET_FIRE_UNSEEN_OFFLINE and the unrun check of RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH).
+  Real build: SUCCESS on run 1. Planted DLLs on ArchBig: PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE red on row (a),
+  PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK red on row (c); the real DLL redeployed (mod_hash 3a4edf20 again). sc_canal_fire PASS
+  on the Pyrelands ash fix (ash 6).
 
 ## What ran, what failed, what was done
 
