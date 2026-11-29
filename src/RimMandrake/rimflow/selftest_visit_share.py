@@ -162,7 +162,9 @@ def t_the_share_launches_with_its_checks():
 
 def t_the_share_brief_bounds_the_run():
     lines = "\n".join(M.share_lines(F, 14, ["sc_river", "sc_ladder_weight"], "b", [DRIVER]))
-    check("sc_river" in lines and "sc_ladder_weight" in lines and "ArchSmall" in lines and "SUMMARY.md" in lines
+    import game_names as GN
+    game = GN.show("b")     # letter b is ArchSmall on Archmagi and Steve2 on SteveDesktop: the brief names this machine's
+    check("sc_river" in lines and "sc_ladder_weight" in lines and game in lines and "SUMMARY.md" in lines
           and "exit block" in lines and "Never write" in lines,
           "the-share-brief-bounds-the-run: names its checks and game, forbids SUMMARY.md and the exit block")
     check(DRIVER in lines and "rows.jsonl" in lines,
