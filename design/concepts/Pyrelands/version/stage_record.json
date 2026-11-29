@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.2.0",
-  "stage": "blind_challenge",
-  "stage_label": "Blind challenge, tests first (Stages 4 and 5)",
-  "since": "2026-11-27T09:40:42-08:00",
-  "since_from": "advance by CONDUCTOR",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-11-29T02:29:03-08:00",
+  "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-26T13:25:45-08:00",
@@ -66,6 +66,27 @@
         "every_bar_has_a_check_that_runs",
         "table_version",
         "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-11-29T02:29:03-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_ONE_EXIT_MET: blind cycle 1 exit met, read and rechecked",
+      "unit": "rm-detached-bench-rimmandrake-confirm-pyrelands-cycle-one-1795947902",
+      "item": "RIMMANDRAKE_CONFIRM_PYRELANDS_CYCLE_ONE_EXIT_MET",
+      "confirmed": {
+        "steward_confirms": "read blind_challenge/cycle_1/SUMMARY.md and its rows (judge run RIMMANDRAKE_JUDGE_PYRELANDS_BLIND_CYCLE_ONE_TESTS_FIRST): lane1 75 rows 29 PASS 4 INFO 42 UNSETTLED not_kernel 0 FAIL; reruns 37/37 match (34 PASS, 3 UNRUN unbuilt scenario tests, no offline bar); 27/30 planted caught, the 3 misses judged (2 repaired checks, 1 equivalent, 1 no bar claims it); 2 Problems both against checks, FIXED 14f90d8f00 as pure additions (tests_edited weakened false, diff read); I reran both repaired deciders: green rc0 on the build, red rc1 on PF_LABEL_NAMES_BIOME and PF_CALLER_BONUS_SWITCH_IGNORED for the right reason, tree clean; red_seen recorded for both; certificate --to in_game OK; no fix reader owed (no mod code changed); no not-met reason to sort. Verdict: exit met, advance to in_game; 8 not_kernel rows owed at Stage 6"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
         "judge_certificate"
       ]
     }
