@@ -1,0 +1,48 @@
+START b0 2026-11-29 03:45:51
+DONE startup_and_def_wiring reload_rc=0 rc=1 30s 03:46:21
+END b0 2026-11-29 03:46:21
+START b1 2026-11-29 03:46:51
+DONE burrowers reload_rc=0 rc=1 41s 03:47:32
+DONE heat_dome reload_rc=0 rc=1 49s 03:48:21
+DONE fire_tick_effects reload_rc=0 rc=1 83s 03:49:44
+DONE plant_census,scorchfruit_fire_born reload_rc=0 rc=1 202s 03:53:06
+DONE no_ordinary_rain reload_rc=0 rc=1 52s 03:53:58
+DONE mapgen_log reload_rc=0 rc=1 39s 03:54:37
+DONE ambient_ash_drift reload_rc=0 rc=1 46s 03:55:23
+DONE blackrain reload_rc=0 rc=1 206s 03:58:49
+DONE ullai_and_giant reload_rc=0 rc=1 74s 04:00:03
+DONE reload_keeps_the_burn reload_rc=0 rc=1 127s 04:02:10
+DONE ruins reload_rc=0 rc=1 35s 04:02:45
+DONE firehawk reload_rc=0 rc=1 46s 04:03:31
+DONE furnace_warmth reload_rc=0 rc=1 43s 04:04:14
+DONE furnace_room reload_rc=0 rc=1 70s 04:05:24
+DONE fire_sense reload_rc=0 rc=1 158s 04:08:02
+DONE firefoam_sprayer reload_rc=0 rc=1 84s 04:09:26
+DONE sand_shovel reload_rc=0 rc=1 39s 04:10:05
+DONE rite_hook_alone reload_rc=0 rc=1 50s 04:10:55
+DONE foreign_arrivals reload_rc=0 rc=1 63s 04:11:58
+DONE firehawk_first_sighting_letter reload_rc=0 rc=1 74s 04:13:12
+DONE firehawk_crestfeather_yield reload_rc=0 rc=1 41s 04:13:53
+DONE animal_census reload_rc=0 rc=1 54s 04:14:47
+DONE scorchfruit_produces reload_rc=0 rc=1 81s 04:16:08
+DONE ashfall_drifts reload_rc=0 rc=1 102s 04:17:50
+DONE ashfall_weather_accumulation reload_rc=0 rc=1 63s 04:18:53
+DONE cinderfall reload_rc=0 rc=1 659s 04:29:52
+DONE script:src/RimMandrake/Pyrelands/gate_live_proof.py reload_rc=0 rc=2 27s 04:30:19
+DONE script:src/RimMandrake/Pyrelands/wind_burn_live.py reload_rc=0 rc=0 235s 04:34:14
+END b1 2026-11-29 04:34:14
+START x1 2026-11-29 04:39:39
+DONE furnace_room@furnace_room_exp2 reload_rc=0 rc=1 90s 04:41:09
+END x1 2026-11-29 04:41:09
+START r1 2026-11-29 04:45:35
+DONE furnace_room@furnace_room_r1 reload_rc=0 rc=1 72s 04:46:47
+DONE PYRE_PLANT_FURNACE_COLD=1:furnace_room@furnace_room_r1_cold reload_rc=0 rc=1 74s 04:48:01
+DONE firehawk@firehawk_r1 reload_rc=0 rc=1 265s 04:52:26
+DONE PYRE_PLANT_FARHAWK_NO_SEEK=1:firehawk@firehawk_r1_noseek reload_rc=0 rc=1 232s 04:56:18
+DONE fire_sense@fire_sense_r1 reload_rc=0 rc=1 135s 04:58:33
+DONE PYRE_PLANT_ROSTER_GATES=1:fire_sense@fire_sense_r1_coupled reload_rc=0 rc=1 133s 05:00:46
+END r1 2026-11-29 05:00:46
+START r2 2026-11-29 05:02:33
+DONE furnace_room@furnace_room_r2 reload_rc=0 rc=1 88s 05:04:01
+DONE PYRE_PLANT_FURNACE_COLD=1:furnace_room@furnace_room_r2_cold reload_rc=0 rc=1 91s 05:05:32
+END r2 2026-11-29 05:05:32

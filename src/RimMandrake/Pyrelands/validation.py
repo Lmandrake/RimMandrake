@@ -1032,6 +1032,9 @@ def _soil(t, rect):
                   height=rect[3], layer="top")
 
 
+OPEN_GROUND_SETTLE_TICKS = 5   # ticks for vanilla's roof-collapse queue to resolve after rock is destroyed (measured: 5 is enough)
+
+
 def _open_ground(t, rect, margin=0, soil=None):
     """Make `rect` (grown by `margin`) open ground whatever the map put there, then read it back: every thing destroyed
     (natural rock, a ruin's walls and furniture, plants), the roof taken off, `soil` (default: the whole cleared rect)
@@ -1044,6 +1047,12 @@ def _open_ground(t, rect, margin=0, soil=None):
     big = (x - margin, z - margin, w + 2 * margin, h + 2 * margin)
     soil = soil or big
     t.bridge_call("jawa/destroy_batch", rects=_rs(big), categories="All")
+    t.bridge_call("jawa/set_roof_batch", ops="None:%s" % _rs(big))
+    # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29): rock destroyed under a rock roof queues its cells for vanilla's roof
+    # collapse, which resolves on a later tick and drops whatever roof stands there THEN: a room built at once lost 15
+    # roof cells within 60 ticks; with 5 ticks between the clear and the build it kept all 49
+    # (visit_1/evidence/furnace_roof_probe_cleared_settle5.log). The queue resolves here, on open ground.
+    _wait(t, OPEN_GROUND_SETTLE_TICKS)
     t.bridge_call("jawa/set_roof_batch", ops="None:%s" % _rs(big))
     _soil(t, soil)
     if not _live(t):
@@ -2778,6 +2787,9 @@ def room_heat_verdict(end, above=FURNACE_ROOM_ABOVE_C, min_over=FURNACE_ROOM_MIN
     return True, "beast room %+.1f C over the control (ceiling %+.0f C)" % (over, above)
 
 
+PLANT_FURNACE_COLD_ENV = "PYRE_PLANT_FURNACE_COLD"   # planted state for furnace_room: the beast gives no heat
+
+
 @suite.chain("furnace_room")
 @_teardown()
 def furnace_room(t):
@@ -2790,7 +2802,15 @@ def furnace_room(t):
     a, b = (x - 9, z - 3, 7, 7), (x + 2, z - 3, 7, 7)
     ca, cb = (a[0] + 3, a[1] + 3), (b[0] + 3, b[1] + 3)
     with _comp(t, "furnacebeast_heats_room", shows=["pyre_furnacebeast_heats_room"]):
-        _set(t, {"furnaceThermalEnabled": True})
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall, site tile 190): the pad lay on a marble outcrop. clear_area
+        # took the rock and left its natural roof unsupported; within 60 ticks vanilla collapsed 15 roof cells of room A
+        # (x 155-157, z 87-91), so A read the outdoors (+0.1 C). The same rooms with and without the beast lost the same
+        # cells (visit_1/evidence/furnace_roof_probe_cleared*.log). Both rooms now stand on open ground, roof read back.
+        _open_ground(t, (a[0], a[1], b[0] + b[2] - a[0], a[3]), margin=2)
+        cold = os.environ.get(PLANT_FURNACE_COLD_ENV) == "1"
+        if cold:
+            _note(t, "PLANTED FAULT", "%s=1: furnaceThermalEnabled off, as if the beast gave no heat" % PLANT_FURNACE_COLD_ENV)
+        _set(t, {"furnaceThermalEnabled": not cold})
         # Steel, and doorDef=Wall (no door): 2026-10-12 control room B was set to 10 C and read 46.8 C 250 ticks
         # later while A climbed 10 -> 17.5 -- B behaved as if open to the 47 C outdoors. A door a pawn can open is
         # the one opening the default room has; with none, both rooms differ only by the beast.
@@ -2833,6 +2853,8 @@ def furnace_room(t):
             if not ok:
                 _fail("%s: %r" % (why, series))
         t.screenshot(rect=(a[0], a[1], 18, 7))
+        if cold:
+            _set(t, {"furnaceThermalEnabled": True})
 
 
 # Owner card 2026-11-08 01:01 "it ignites grass it sleeps in" (pyre_furnacebeast_sleep_ignites).
@@ -4828,7 +4850,7 @@ def _ten_static(t, type_, method, args=None):
 
 
 def _ten_gate_on(t):
-    """PyrelandsMechanicsGate.On (the pyrelandsEnabled setting AND the shell's Pyrelands roster toggle) -> bool or None."""
+    """PyrelandsMechanicsGate.On (the pyrelandsEnabled setting alone since 0.2.0; the roster toggle is not in it) -> bool or None."""
     v = _ten_static(t, TEN_GATE, "get_On")
     return None if v is None else v.strip().lower() == "true"
 
@@ -5022,8 +5044,8 @@ def fire_sense(t):
     """Scene sc_fire_sense (round-5 g2). P, beside a test-lit Fire with Firefighter off, takes RM_PyreStepAwayFromFire and
     ends at least SafeClear (3) cells from the fire; H, urgently hungry (UrgentlyHungry: Food 0.08) with Firefighter on
     and a home-area fire 15 cells off, eats (Ingest) before it beats fire (BeatFire). Control: PyrelandsMechanicsGate
-    off (pyrelandsEnabled False) and P beside a fire takes no step-away. The shell's Pyrelands roster toggle has no bridge
-    setter: UNMEASURED. Live half: scenes.json live_command (UNRUN here)."""
+    off (pyrelandsEnabled False) and P beside a fire takes no step-away; the Baroque Biomes roster toggle off (a biome switch)
+    leaves the gate on and P still steps away (0.2.0, bar mechanics_switch_plain_no_biome)."""
     _pad(t, TEN_PAD_SENSE)
     t.clear_area(size=TEST_SIZE)
     x, z = t.anchor
@@ -5096,7 +5118,15 @@ def fire_sense(t):
                 _fail("with the gate off P still took %s: %r" % (TEN_STEP_JOB, seq))
     _independent(t)
     with _comp(t, "fire_sense_roster_toggle_off"):
+        # HARNESS (Pyrelands 0.2.0 visit 1, 2026-11-29): 0.2.0's bar mechanics_switch_plain_no_biome (474c9d6807) took the
+        # biome out of every mechanic's gate, so the Baroque Biomes roster toggle (a biome switch) must NOT stop fire
+        # sense: the row now asks for the gate still on and P still stepping away. The 0.1.0 coupling is the plant.
+        coupled = os.environ.get(PLANT_ROSTER_GATES_ENV) == "1"
         _ten_roster_set(t, False)
+        if coupled:
+            _note(t, "PLANTED FAULT", "%s=1: pyrelandsEnabled off with the roster toggle, as 0.1.0's gate did"
+                  % PLANT_ROSTER_GATES_ENV)
+            _set(t, {"pyrelandsEnabled": False})
         try:
             roster, on = _ten_roster_on(t), _ten_gate_on(t)
             q = _spawn_colonist(t, x + 6, z - 8)
@@ -5106,15 +5136,19 @@ def fire_sense(t):
             _extinguish(t)
         finally:
             _ten_roster_set(t, True)
+            if coupled:
+                _set(t, {"pyrelandsEnabled": True})
         if _live(t):
             _note(t, "roster toggle off: RM_BiomesSettings.Enabled, PyrelandsMechanicsGate.On and the jobs beside the fire",
                   {"roster": roster, "on": on, "jobs": seq})
             if roster is not False:
-                _fail("RM_BiomesSettings.enabled[Pyrelands] = False left Enabled(\"Pyrelands\") %r" % roster)
-            if on is not False:
-                _fail("the roster toggle off left PyrelandsMechanicsGate.get_On %r" % on)
-            if TEN_STEP_JOB in seq:
-                _fail("with the roster toggle off P still took %s: %r" % (TEN_STEP_JOB, seq))
+                _unmeasured(t, "RM_BiomesSettings.enabled[Pyrelands] = False left Enabled(\"Pyrelands\") %r: the biome "
+                               "toggle was not off, so the row did not ask" % roster)
+            if on is not True:
+                _fail("the biome's roster toggle off turned PyrelandsMechanicsGate.get_On %r: a mechanic gated on the "
+                      "biome" % on)
+            if TEN_STEP_JOB not in seq:
+                _fail("with only the biome's roster toggle off P never took %s: %r" % (TEN_STEP_JOB, seq))
 
 
 def _ten_plant_census(t):
@@ -5151,6 +5185,7 @@ def _ten_plant_census(t):
 PLANT_GATE_IGNORED_ENV = "PYRE_PLANT_GATE_IGNORED"   # planted state for walk_gate_off_then_on: the master switch left on
 
 
+PLANT_ROSTER_GATES_ENV = "PYRE_PLANT_ROSTER_GATES"     # planted state for fire_sense_roster_toggle_off: 0.1.0's coupling
 PLANT_ROSTER_IGNORED_ENV = "PYRE_PLANT_ROSTER_IGNORED"   # planted state for walk_roster_toggle: the toggle left on
 WALK_ONE_ENV = "PYRE_WALK_ONE"   # a planted run of one later walk part: its name; the others read UNMEASURED by name
 
@@ -5816,6 +5851,9 @@ def _ten_firehawk(t):
         _extinguish(t)
         _set(t, {"burnLineEnabled": True, "fireHawkSpreadEnabled": not planted})
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall, site tile 190): the plot's 25 cells refused ember grass
+        # ("Need more fertile terrain") and map_fire lit none; the fixed plot lies on whatever the map holds there
+        _open_ground(t, plot, margin=2)
         _ten_lit_plot(t, plot)
         hawk = _spawn_wild(t, "RM_FireHawk", fx + TEN_HAWK_OFFSET, fz)
         # SITE (visit 8, 2026-11-23): a thirsty hawk's RM_DrinkFromTerrain flew it to water inside the ember reach of the
@@ -5845,6 +5883,7 @@ def _ten_firehawk(t):
         lone_hawks()
         _extinguish(t)
         _set(t, {"fireHawkSpreadEnabled": False})
+        _open_ground(t, plot, margin=2)
         _ten_lit_plot(t, plot)
         hawk = _spawn_wild(t, "RM_FireHawk", fx + TEN_HAWK_OFFSET, fz + 6)
         seq, dist, _strays = watch(hawk, plot)

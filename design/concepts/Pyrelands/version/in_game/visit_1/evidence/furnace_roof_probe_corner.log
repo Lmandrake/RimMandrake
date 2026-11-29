@@ -1,0 +1,50 @@
+{
+ "defs": "{\"success\": true, \"message\": \"1 of 1 def(s) resolved\", \"requested\": 1, \"foundCount\": 1, \"notFound\": [], \"malformed\": [], \"fieldsAsked\": [\"modExtensions\"], \"defs\": [{\"requested\": \"ThingDef/RM_FurnaceBeast\", \"found\": true, \"defName\": \"RM_FurnaceBeast\", \"defType\": \"ThingDef\", \"label\": \"furnace-beast\", \"modName\": \"RimMandrake: Baroque Biomes\", \"packageId\": \"mandrake.rm.biomes\", \"fields\": {\"modExtensions\": [{\"exempt\": true, \"rangeFactor\": 1.0}, {\"breadthCells\": 0, \"harnessOnly\": false, \"sparesRoofs\": true}, {\"fallFactor\": 0.04, \"searchRadius\": 150.0}, {\"hitboxFraction\": 0.6}]}}], \"ticksGame\": 694601, \"operation\": {\"OperationId\": \"op_dabffdf25b55452da286d06e4bcf34b8\", \"Status\": \"Completed\", \"Success\": true, \"DurationMs\": 7}, \"state\": {\"programState\": \"Playing\", \"hasCurrentGame\": true, \"paused\": true, \"timeSpeed\": \"Paused\", \"tick\": 694601}}",
+ "room_build": true,
+ "before": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 55.48685,
+  "cellCount": 25
+ },
+ "spawn": [
+  [
+   "RM_FurnaceBeast82194",
+   92,
+   88
+  ]
+ ],
+ "at_spawn": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 55.48685,
+  "cellCount": 25
+ },
+ "after_60": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 56.206852,
+  "cellCount": 25
+ },
+ "after_540": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 62.2767754,
+  "cellCount": 25
+ },
+ "after_2400": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 79.2177,
+  "cellCount": 25
+ },
+ "roof_cells": "{\"success\": true, \"message\": \"Read 49 cell(s), 1 distinct roof(s).\", \"ops\": \"RoofConstructed:91,87,7,1;RoofConstructed:91,88,7,1;RoofConstructed:91,89,7,1;RoofConstructed:91,90,7,1;RoofConstructed:91,91,7,1;RoofConstructed:91,92,7,1;RoofConstructed:91,93,7,1\", \"cellsRead\": 49, \"cellsOutOfBounds\": 0, \"roofs\": [\"RoofConstructed\"], \"ticksGame\": 697601, \"operation\": {\"OperationId\": \"op_5494577548dd47efb6b8f4ed7ad850ea\", \"Status\": \"Completed\", \"Success\": true, \"DurationMs\": 10}, \"state\": {\"programState\": \"Playing\", \"hasCurrentGame\": true, \"paused\": true, \"timeSpeed\": \"Paused\", \"tick\": 697601}}",
+ "pawns_in_room": [
+  [
+   "RM_FurnaceBeast82194",
+   93,
+   92
+  ]
+ ]
+}
+[bridge split] 7.1 s wall: load 0.0 / ticks 5.5 / reads 0.0 / other 0.2 / outside calls 1.5 s

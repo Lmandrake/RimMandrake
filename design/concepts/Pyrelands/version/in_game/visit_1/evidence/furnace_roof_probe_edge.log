@@ -1,0 +1,42 @@
+{
+ "defs": "{\"success\": true, \"message\": \"1 of 1 def(s) resolved\", \"requested\": 1, \"foundCount\": 1, \"notFound\": [], \"malformed\": [], \"fieldsAsked\": [\"modExtensions\"], \"defs\": [{\"requested\": \"ThingDef/RM_FurnaceBeast\", \"found\": true, \"defName\": \"RM_FurnaceBeast\", \"defType\": \"ThingDef\", \"label\": \"furnace-beast\", \"modName\": \"RimMandrake: Baroque Biomes\", \"packageId\": \"mandrake.rm.biomes\", \"fields\": {\"modExtensions\": [{\"exempt\": true, \"rangeFactor\": 1.0}, {\"breadthCells\": 0, \"harnessOnly\": false, \"sparesRoofs\": true}, {\"fallFactor\": 0.04, \"searchRadius\": 150.0}, {\"hitboxFraction\": 0.6}]}}], \"ticksGame\": 682001, \"operation\": {\"OperationId\": \"op_47e4cfd7f93c4450aa5993c44e4ebdcd\", \"Status\": \"Completed\", \"Success\": true, \"DurationMs\": 7}, \"state\": {\"programState\": \"Playing\", \"hasCurrentGame\": true, \"paused\": true, \"timeSpeed\": \"Paused\", \"tick\": 682001}}",
+ "room_build": true,
+ "before": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 55.96595,
+  "cellCount": 25
+ },
+ "spawn": [
+  [
+   "RM_FurnaceBeast81405",
+   136,
+   90
+  ]
+ ],
+ "at_spawn": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 55.96595,
+  "cellCount": 25
+ },
+ "after_60": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 56.68595,
+  "cellCount": 25
+ },
+ "after_540": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 62.7125969,
+  "cellCount": 25
+ },
+ "after_2400": {
+  "openRoofCount": 0,
+  "usesOutdoorTemperature": false,
+  "temperature": 81.3399353,
+  "cellCount": 25
+ }
+}
+[bridge split] 8.4 s wall: load 0.0 / ticks 6.5 / reads 0.0 / other 0.2 / outside calls 1.7 s

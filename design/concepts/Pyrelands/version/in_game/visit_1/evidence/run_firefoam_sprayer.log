@@ -1,0 +1,159 @@
+[fcr-check] stage (pace 100): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] baseline: firePacePercent read back 100 (asked 100)
+[fcr-check] stage (pace 200): wind set None (asked 90); spark (12, 125); corridor None; rows read 1; fuel_walk None of 150 (walkable rows 0 of 1)
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] model: O at 7 h lowest 0.579 highest 0.597 (choking from 0.35; limit lowest >= 0.45) at res None
+[fcr-check] stage (pace 100): wind set None (asked 90); spark (12, 125); corridor None; rows read 19; fuel_walk None of 150 (walkable rows 0 of 19)
+[fcr-check] baseline: firePacePercent read back 100 (asked 100)
+[fcr-check] stage (pace 200): wind set None (asked 90); spark (12, 125); corridor None; rows read 1; fuel_walk None of 150 (walkable rows 0 of 1)
+[rgd-check] plan: cut ends 95000, earliest crumble 104000 (limit cut < crumble), witherTicks 60000 (CompWithersUnderRoof.cs class default), crumbleTicks 120000 (DeadGrass.xml)
+[swc-check] model: O at 7 h lowest 0.579 highest 0.597 (choking from 0.35; limit lowest >= 0.45) at res None
+[modcheck] chain firefoam_sprayer START 12:08:45Z
+[pyre-note] open ground 225,30,9,9 (margin 5): {"left": [], "terrain": {"RM_FE_Ground_Soil": 81}, "roofed": 0}
+[pyre-note] sprayer burn staging: {"relit": [], "cold": [], "verdict": true, "why": "all 16 cells beside the fruit burn"}
+[pyre-note] sprayer harvester Plants: {"levelRaw": 4, "levelEffective": 4, "passion": "Minor", "xp": 0.0, "disabled": false}
+[pyre-note] sprayer run timeline (every 250 ticks): [{"tick": 0, "fires": 72, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [222, 34], "atFruit": false, "yield": 0, "job": "Wait_MaintainPosture", "burns": 0}, {"tick": 250, "fires": 61, "besideFires": 15, "fruitLeft": 9, "taken": [], "cell": [222, 34], "atFruit": false, "yield": 0, "job": "Harvest", "burns": 0}, {"tick": 500, "fires": 37, "besideFires": 3, "fruitLeft": 9, "taken": [], "cell": [222, 34], "atFruit": false, "yield": 0, "job": "Harvest", "burns": 0}, {"tick": 750, "fires": 41, "besideFires": 5, "fruitLeft": 9, "taken": [], "cell": [227, 32], "atFruit": true, "yield": 0, "job": "Harvest", "burns": 0}, {"tick": 1000, "fires": 41, "besideFires": 5, "fruitLeft": 7, "taken": ["RM_FE_Plant_ScorchFruit81365", "RM_FE_Plant_ScorchFruit81366"], "cell": [228, 33], "atFruit": true, "yield": 2, "job": "Wait_MaintainPosture", "burns": 0}, {"tick": 1250, "fires": 43, "besideFires": 6, "fruitLeft": 6, "taken": ["RM_FE_Plant_ScorchFruit81365", "RM_FE_Plant_ScorchFruit81366", "RM_FE_Plant_ScorchFruit81367"], "cell": [226, 32], "atFruit": false, "yield": 3, "job": "GoSwimming", "burns": 0}, {"tick": 1500, "fires": 43, "besideFires": 6, "fruitLeft": 6, "taken": ["RM_FE_Plant_ScorchFruit81365", "RM_FE_Plant_ScorchFruit81366", "RM_FE_Plant_ScorchFruit81367"], "cell": [209, 31], "atFruit": false, "yield": 3, "job": "GoSwimming", "burns": 0}, {"tick": 1750, "fires": 43, "besideFires": 6, "fruitLeft": 6, "taken": ["RM_FE_Plant_ScorchFruit81365", "RM_FE_Plant_ScorchFruit81366", "R
+[pyre-note] firefoam on the burn after the sprayer run (Filth_FireFoam cells): 26
+[pyre-note] sprayer run: {"spawned": {"success": true, "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).", "opsRequested": 1, "spawned": 1, "failed": 0, "thingsRequested": 1, "thingsPlaced": 1, "thingsShort": 0, "stacksOverLimit": 0, "cellsOutOfBounds": 0, "perDef": {"RM_FE_FirefoamSprayer": 1}, "errors": [], "ticksGame": 679251, "operation": {"OperationId": "op_957483970c284885891e31572704965e", "Status": "Completed", "Success": true, "DurationMs": 39}, "state": {"programState": "Playing", "hasCurrentGame": true, "paused": true, "timeSpeed": "Paused", "tick": 679251}}, "gun": ["RM_FE_FirefoamSprayer81462"], "fruit": ["RM_FE_Plant_ScorchFruit81365", "RM_FE_Plant_ScorchFruit81366", "RM_FE_Plant_ScorchFruit81367", "RM_FE_Plant_ScorchFruit81368", "RM_FE_Plant_ScorchFruit81369", "RM_FE_Plant_ScorchFruit81370", "RM_FE_Plant_ScorchFruit81371", "RM_FE_Plant_ScorchFruit81372", "RM_FE_Plant_ScorchFruit81373"], "left": ["RM_FE_Plant_ScorchFruit81368", "RM_FE_Plant_ScorchFruit81369", "RM_FE_Plant_ScorchFruit81370", "RM_FE_Plant_ScorchFruit81371", "RM_FE_Plant_ScorchFruit81372", "RM_FE_Plant_ScorchFruit81373"], "burns": []}
+[pyre-note] colony vitals after sprayer_reaches_the_fruit: {"colonists": 4, "offsite": 0, "damage": []}
+[pyre] 04:09:06 sprayer_reaches_the_fruit PASS 
+[pyre-note] open ground 225,30,9,9 (margin 5): {"left": [], "terrain": {"RM_FE_Ground_Soil": 81}, "roofed": 0}
+[pyre-note] control burn staging: {"relit": [], "cold": [], "verdict": true, "why": "all 16 cells beside the fruit burn"}
+[pyre-note] control harvester Plants: {"levelRaw": 5, "levelEffective": 5, "passion": "None", "xp": 0.0, "disabled": false}
+[pyre-note] control run timeline (every 250 ticks): [{"tick": 0, "fires": 72, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [222, 34], "atFruit": false, "yield": 0, "job": null, "burns": 0}, {"tick": 250, "fires": 72, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [227, 26], "atFruit": false, "yield": 0, "job": "GotoWander", "burns": 1}, {"tick": 500, "fires": 74, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [228, 20], "atFruit": false, "yield": 0, "job": "GotoWander", "burns": 2}, {"tick": 750, "fires": 78, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [232, 15], "atFruit": false, "yield": 0, "job": "Wait_MaintainPosture", "burns": 3}, {"tick": 1000, "fires": 78, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [233, 13], "atFruit": false, "yield": 0, "job": "GoSwimming", "burns": 3}, {"tick": 1250, "fires": 78, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [220, 16], "atFruit": false, "yield": 0, "job": "GoSwimming", "burns": 3}, {"tick": 1500, "fires": 80, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [210, 26], "atFruit": false, "yield": 0, "job": "GoSwimming", "burns": 3}, {"tick": 1750, "fires": 80, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [200, 36], "atFruit": false, "yield": 0, "job": "GoSwimming", "burns": 3}, {"tick": 2000, "fires": 80, "besideFires": 16, "fruitLeft": 9, "taken": [], "cell": [193, 32], "atFruit": false, "yield": 0, "job": "GoSwimming", "burns": 3}, {"tick": 2250, "fires": 80, "besideFires": 16, "fruitLeft": 9, "taken": 
+[pyre-note] control run: {"fruit": ["RM_FE_Plant_ScorchFruit81656", "RM_FE_Plant_ScorchFruit81657", "RM_FE_Plant_ScorchFruit81658", "RM_FE_Plant_ScorchFruit81659", "RM_FE_Plant_ScorchFruit81660", "RM_FE_Plant_ScorchFruit81661", "RM_FE_Plant_ScorchFruit81662", "RM_FE_Plant_ScorchFruit81663", "RM_FE_Plant_ScorchFruit81664"], "took": [], "fires": 72, "burns": [{"def": "Burn", "label": "burn", "severity": 3.29, "part": "Foot", "partLabel": "left foot"}, {"def": "Burn", "label": "burn", "severity": 3.44999981, "part": "Torso", "partLabel": "torso"}, {"def": "Burn", "label": "burn", "severity": 4.36, "part": "Leg", "partLabel": "left leg"}]}
+[pyre-note] colony vitals after without_sprayer_fire_stops_or_burns: {"colonists": 5, "offsite": 0, "damage": []}
+[pyre] 04:09:24 without_sprayer_fire_stops_or_burns PASS 
+[modcheck] chain firefoam_sprayer END 41s PASS=2 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=0.1s body=40.1s teardown=0.6s
+component mapgen_log/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_mapgen_log_clean"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component plant_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_plant_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component plant_census/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component plant_census/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component animal_census/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_animal_distribution_correct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component grass_cover/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_grass_chokes_ground"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ruins/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ruins_scorched"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ruins/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component opening_front/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component opening_front/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component startup_and_def_wiring/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "biomeGenerationEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ground_deep_ash/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ground_deep_ash"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ash_fertility_watered/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ash_fertile_when_watered"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ash_fertility_watered/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ash_fertility_watered/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fresh_burn_bonus/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_fresh_burn_feeds_the_field"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fresh_burn_bonus/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ambient_ash_drift/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ambientAshEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_tick_effects/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashDustingEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_tick_effects/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "scorchFruitEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ashfall_weather_accumulation/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ashfallAccumulationEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ashfall_drifts/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_ashfall_darkens_drifts"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component cinderfall/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cinderfall_distinct"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component cinderfall/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component cinderfall/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component cinderfall/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component blackrain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_blackrain_reads"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component blackrain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component blackrain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": "blackRainDousingEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component soaked_map_stays_smooth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component no_ordinary_rain/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_cannot_ordinary_rain"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component no_ordinary_rain/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component no_ordinary_rain/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component scorchfruit_fire_born/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_fire_born"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component scorchfruit_fire_born/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component scorchfruit_produces/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_produces"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component scorchfruit_spoils/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_scorchfruit_spoils_fast"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_firehawk_carries_ember"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component furnace_warmth/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_warmth"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component furnace_room/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_furnacebeast_heats_room"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component furnace_sleep/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burrowers/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burrowers_dive"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component heat_dome/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component heat_dome/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "burrowDomeOnHeatHit", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component heat_dome/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component embergrass_regrow/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_embergrass_regrows"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component embergrass_regrow/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component embergrass_regrow/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component embergrass_regrow/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ullai_and_giant/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "ullaiEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ullai_and_giant/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "furnaceBeastGiant", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component ullai_and_giant/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component gpt_hunt_plausible/skipped#8: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component sand_shovel/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "sandShovelEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component flamefang_venom/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component flamefang_venom/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component flamefang_venom/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component flamefang_venom/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component flamefang_venom/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component rite_hook_alone/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component rite_hook_alone/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireClockEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component walk_season/skipped#7: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component foreign_arrivals/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component foreign_arrivals/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component foreign_arrivals/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_sense/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_sense/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_sense/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_sense/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_sense/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component regrow_growth/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line_walk/skipped#0: {"verdict": "UNMEASURED", "shows": ["pyre_burn_line_present"], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line_walk/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component burn_line_off_control/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component furnace_hide_bank/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roof_withers/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roof_withers/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roof_withers/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component herd_thirst/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk_first_sighting_letter/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk_first_sighting_letter/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": "fireHawkSightingLetterEnabled", "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk_first_sighting_letter/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk_crestfeather_yield/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component firehawk_mapwide_carry/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component reload_keeps_the_burn/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component full_list_smoke/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component grass_seen_under_ash/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component grass_seen_under_ash/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component grass_seen_under_ash/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component grass_seen_under_ash/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_catches_and_runs/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_catches_and_runs/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_catches_and_runs/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component fire_catches_and_runs/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component roofed_grass_declines/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#0: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#1: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#2: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#3: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#4: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#5: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+component smoke_weather_chokes/skipped#6: {"verdict": "UNMEASURED", "shows": [], "toggle": null, "detail": "UNMEASURED: chain not run (--chains firefoam_sprayer)"}
+Pyrelands: NOT GREEN  PASS=2 FAIL=0 UNMEASURED=128  calls=376 mean=126.658ms  -> design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_firefoam_sprayer.json
+[bridge split] 60.6 s wall: load 0.0 / ticks 16.2 / reads 8.4 / other 7.1 / outside calls 28.9 s
+[bridge split] WARN 91 calls of jawa/list_things (4.0 s): batch them
