@@ -21,4 +21,4 @@ PICTURE_SPIN group of gravship_rotation_owed.json (each in row_ok with a judge's
 
 ## refs
 file: src/RimMandrake/Utils/gravship_rotation_owed.json
-item: GRAVSHIP_SPUN_ART_REDRAW_LYING_SIDEWAYS
+item: RIMMANDRAKE_FINISH_FLOWWORKS_RIVERS_PLACERS_EIGHT_OLD_TICKETS

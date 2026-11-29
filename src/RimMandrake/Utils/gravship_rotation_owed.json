@@ -29,11 +29,7 @@
     "RM_DeepfirePress",
     "RM_HospiceCradle",
     "RM_LensBench",
-    "RM_SummGreatBone",
-    "RM_WringingStill",
-    "RUT_AncientWargamingTable",
-    "RUT_RuinedHospitalBed",
-    "kotor_PlasmaFurnace"
+    "RM_WringingStill"
    ]
   },
   {
@@ -63,7 +59,11 @@
   "RUT_VentKiln": "placed on a steam geyser (PlaceWorker_OnSteamGeyser): a turn would move its 2x2 off the geyser's 2x2, so it must stay rotatable=false; the dead _north/_east art never draws and nothing the player sees is wrong (GRAVSHIP_VENTS_WIRE_ART_DRAWN_NEVER_SHOWN dropped 2026-11-26)",
   "RUT_VentSmelter": "placed on a steam geyser (PlaceWorker_OnSteamGeyser): a turn would move its 2x2 off the geyser's 2x2, so it must stay rotatable=false; the dead _north/_east art never draws and nothing the player sees is wrong (GRAVSHIP_VENTS_WIRE_ART_DRAWN_NEVER_SHOWN dropped 2026-11-26)",
   "KOTOR_PazaakTable": "top-down table art: the engine draws _north for south (Graphic_Multi.Init), and that picture already reads as the front view; east is west flipped",
-  "RM_FungiponicsBasin": "top-down symmetric basin art: the engine draws _north for south and _east flipped for west, both correct"
+  "RM_FungiponicsBasin": "top-down symmetric basin art: the engine draws _north for south and _east flipped for west, both correct",
+  "RM_SummGreatBone": "plan-view bone lying flat, seen from above: spinning the picture is the right turn; a blind rm-judge read the four spun facings SPINS_OK on 2026-11-29 (item RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS)",
+  "RUT_AncientWargamingTable": "plan-view table top with its map grid (only a thin edge and two leg stubs show): spinning the picture is the right turn; a blind rm-judge read the four spun facings SPINS_OK on 2026-11-29 (item RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS); its unused _east file is a side view of a different read and must not be wired as Graphic_Multi",
+  "RUT_RuinedHospitalBed": "plan-view mattress with head and foot rails seen from above: spinning the picture is the right turn; a blind rm-judge read the four spun facings SPINS_OK on 2026-11-29 (item RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS); its unused _east file is a side view of a different read and must not be wired as Graphic_Multi",
+  "kotor_PlasmaFurnace": "plan-view panel (glowing core, side bars, vent box): spinning the picture is the right turn; a blind rm-judge read the four spun facings SPINS_OK on 2026-11-29 (item RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS)"
  },
  "reviewed": [
   {
