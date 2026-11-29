@@ -84,8 +84,17 @@ host `stevedesktop.b`); the map is `src/RimMandrake/rimflow/game_names.py`.
   RIMMANDRAKE_CHECK_STEVEDESKTOP_CHERRY_PICKER_SETTINGS_ARCHSMALL_HAD_NONE.)
 - **a-tick-with-both-games-busy-writes-the-reading.** Each tick that reached SteveDesktop writes `QHOME/steve_games.json`
   (each game: off, paused, idle or the job it runs; `both_busy`). Only a tick in which both games run a job writes
-  `QHOME/steve_both_busy.json` (the two jobs), so its age is the time since both games were last busy together: the
-  item's `--live` promise reads it.
+  `QHOME/steve_both_busy.json` (the two jobs), so its age is the time since both games were last busy together.
+- **the-promise-reading-goes-stale-only-for-a-free-game-beside-work.** Each tick that reached SteveDesktop with no
+  free Steve game beside a ready pending job writes `QHOME/steve_no_free_game_beside_work.json`. A free game is one
+  that `steve_lanes` lists and that is idle (not running a job, not under the machine's pause or its own). A ready job
+  is one that `ready` admits (not owner-gated, due, lane `stevedesktop` or `any`). So the file's age is the time a
+  free game has sat idle while a job waits, or the time since a tick reached the machine: the item's `--live` promise
+  reads it. A dry queue, `fill.stop` and a pause do not age it. `steve_games.json` names the free games beside work
+  (`free_beside_work`) and the count of ready jobs that wait (`waiting`). Its test runs `selftest_steve_lane_promise.py`
+  (the item's class guard; in process, fast). (2026-11-25 and 2026-11-28: the both-busy reading reopened the item for a
+  lane that did its job: the Conductor's `fill.stop`, then the owner's lane pause; then the filler, which queues only
+  owed work since `d08d5a44a3`, found none under the owner's throttle to one mod.)
 - **a-proof-that-crashes-is-unmeasured-not-fail.** A live-proof line that exits 1 with its output ending in an uncaught
   Python exception (a traceback, then an unindented `SomethingError: ...` line, with no PASS or FAIL word after it; an
   exit hook's line such as `[bridge split] ...` may follow) reads UNMEASURED ("crashed: could not look"), never FAIL;

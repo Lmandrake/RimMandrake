@@ -390,7 +390,9 @@ Steve2; its running job still finishes). Steve2 has its own install (`D:\ClaudeW
 `game_instance.py install b`), its own runner clone `~/rm/runner_b` and its own worker home `/mnt/d/RimTest/testq.b`; it
 reads its staged companion from Steve1's inbox. The machine's pause (`paused.json`) and fault windows cover both games;
 Steve2's own red canary pauses Steve2 only (`testq.py resume --lane stevedesktop.b`). Reading: `steve_games.json` (each
-tick) and `steve_both_busy.json` (written only while both games run a job). Page:
+tick; `free_beside_work` names a game that sits idle while a ready job waits), `steve_both_busy.json` (written
+only while both games run a job) and `steve_no_free_game_beside_work.json` (written by each tick with no free game
+beside a waiting job: its age is the item's live promise; a dry queue, `fill.stop` or a pause does not age it). Page:
 `design/specs/2026-11-23-steve-two-games-lane/boundary.md`. `sync_test_mods.py` (Workshop mods) writes Steve1's folders
 only: run `game_instance.py install b --refresh` in `~/rm/runner_b` after a third-party mod update.
 

@@ -510,6 +510,14 @@ def t_a_tick_with_both_games_busy_writes_the_reading(r):
     r.reset()
 
 
+def t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work(_r):
+    """The item's class guard, in its own fast file (rimflow guard reruns that file at close): run it here too."""
+    g = subprocess.run([sys.executable, os.path.join(HERE, "selftest_steve_lane_promise.py")], capture_output=True,
+                       text=True, timeout=120)  # budget: danger=a hung child holds this selftest; longest=0.1s (one measured run, 2026-11-28)
+    check(g.returncode == 0, "the-promise-reading-goes-stale-only-for-a-free-game-beside-work: selftest_steve_lane_promise.py "
+                             "exit %d: %s" % (g.returncode, (g.stdout + g.stderr).strip()[-300:]))
+
+
 def t_a_proof_that_crashes_is_unmeasured_not_fail(r):
     tb = ("Traceback (most recent call last):\n  File \"x.py\", line 33, in <module>\n    import numpy as np\n"
           "ModuleNotFoundError: No module named 'numpy'\n")
@@ -532,7 +540,8 @@ def main():
               t_fault_drain_waits_for_both_workers, t_filler_fills_an_idle_game, t_visit_feed_one_mod_per_game,
               t_steve2_off_by_default, t_two_jobs_run_at_once_one_per_game,
               t_steve2_respects_the_machine_pause_and_its_own, t_steve2_stop_file_wins,
-              t_a_tick_with_both_games_busy_writes_the_reading, t_a_proof_that_crashes_is_unmeasured_not_fail):
+              t_a_tick_with_both_games_busy_writes_the_reading, t_a_proof_that_crashes_is_unmeasured_not_fail,
+              t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work):
         try:
             t(r)
         except Exception as e:  # noqa: BLE001 - a crashing test is a failed promise, named
