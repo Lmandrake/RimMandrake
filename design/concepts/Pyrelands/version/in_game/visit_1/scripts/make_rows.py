@@ -9,9 +9,25 @@ ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6)); REL = os.path.relpath(VD
 BY = "visit_1/scripts/make_rows.py"
 T = json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/version/test_table.json")))["tests"]
 SPEC = json.load(open(os.path.join(H, "rows_spec.json")))
-IDENT = json.load(open(os.path.join(E, "identity_pyrelands.json")))
-IDENT = {k: IDENT[k] for k in ("game", "mod_sha", "mod_hash", "game_build", "active_mods", "tier", "unit")}
-IDENT["game"] = "archmagi"
+KEYS = ("game", "mod_sha", "mod_hash", "game_build", "active_mods", "tier", "unit")
+IDENTS = [{k: json.load(open(os.path.join(E, f)))[k] for k in KEYS} for f in ("identity_pyrelands.json", "identity_fix.json")]
+STARTS = json.load(open(os.path.join(E, "run_starts.json")))
+# the commit whose Pyrelands code (defs, validation.py, the scene scripts) each run ran, by its start time (PST, this day):
+# repairs were often run before their publish, so a run names the commit that published the code it ran
+CODE = [("00:00:00", "dbb0c4d0de"), ("04:41:30", "494ce0c1f0"), ("05:02:00", "bdcc91f756"), ("07:05:00", "f0e290da47"),
+        ("07:22:00", "231efb63af"), ("08:19:00", "b31b1a0bf9"), ("09:10:00", "d000fa2a50"), ("09:55:00", "80f925d17b")]
+FIX_DEPLOYED = "09:55:00"   # e9c73fc708 (grass hide depth) deployed and ArchSmall relaunched: the walk build
+
+
+def ident_for(lab, s):
+    st = s.get("start") or STARTS.get(lab)
+    if st is None:
+        raise SystemExit("%s: no start time in runner.log" % lab)
+    i = dict(IDENTS[1 if st >= FIX_DEPLOYED else 0])
+    i["mod_sha"] = s.get("mod_sha") or [c for t, c in CODE if t <= st][-1]
+    i["game"] = "archmagi"
+    i["started"] = "2026-11-29T%s-08:00" % st
+    return i
 HELD = ["weather: Clear locked at the site's start", "storyteller quiet, incident queue cleared"]
 OUT = {"PASS": "SUCCESS", "FAIL": "MOD FAILURE"}
 
@@ -55,7 +71,7 @@ def row_of(s):
         row["verdict"] = "UNMEASURED"
     if row["outcome"] == "MOD FAILURE":
         row["verdict"] = "FAIL"; row.setdefault("class", "MOD")
-    row.update(IDENT)
+    row.update(ident_for(lab if not s.get("script") else s["script"][len("script_"):-len(".log")] + ".py", s))
     return row
 
 

@@ -1,0 +1,193 @@
+site 40,189 block 86x52, 16 pens
+{
+ "name": "PYRELANDS_0.2.0_VISIT1_WALK_SIGNED",
+ "windows": [
+  [
+   28,
+   20
+  ],
+  [
+   68,
+   20
+  ],
+  [
+   108,
+   20
+  ],
+  [
+   228,
+   40
+  ],
+  [
+   100,
+   52
+  ],
+  [
+   32,
+   72
+  ],
+  [
+   104,
+   84
+  ],
+  [
+   184,
+   84
+  ],
+  [
+   48,
+   108
+  ],
+  [
+   104,
+   116
+  ]
+ ],
+ "front": 32,
+ "spark": 1,
+ "ash": [
+  "24",
+  "24",
+  "24"
+ ],
+ "advance": null,
+ "labels": {
+  "1": "new since your last look",
+  "2": "new since your last look",
+  "3": "new since your last look",
+  "4": "new since your last look",
+  "4a": "new since your last look",
+  "6": "new since your last look",
+  "7": "new since your last look",
+  "5": "new since your last look"
+ },
+ "label_why": [],
+ "notes": [],
+ "signs_placed": 8,
+ "signs_refused": [],
+ "shots": [
+  [
+   "1",
+   "burn front",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_1_burn_front.png"
+  ],
+  [
+   "2",
+   "creatures",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_2_creatures.png"
+  ],
+  [
+   "3",
+   "scorch-fruit",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_3_scorch-fruit.png"
+  ],
+  [
+   "4",
+   "roofed grass START",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_4_roofed_grass_START.png"
+  ],
+  [
+   "4",
+   "roofed grass AFTER",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_4_roofed_grass_AFTER.png"
+  ],
+  [
+   "6",
+   "one spark",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_6_one_spark.png"
+  ],
+  [
+   "7",
+   "grass under ash",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_7_grass_under_ash.png"
+  ],
+  [
+   "5",
+   "charred ruin",
+   true,
+   "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_ACCEPTANCE_VISIT_ONE.det\\design/concepts/Pyrelands/version/in_game/visit_1/evidence\\walk\\station_5_charred_ruin.png"
+  ]
+ ],
+ "pens": {
+  "ok": true,
+  "why": null,
+  "rows": [
+   {
+    "kind": "RSW_Gizka",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Nuna",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_FireHawk",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Iriaz",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_FireWasp",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RSW_Anooba",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Sytheclaw",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "kind": "RM_Ashwallow",
+    "verdict": "PASS",
+    "of_kind": 6,
+    "living": 6,
+    "hostile": 0,
+    "mental": 0
+   },
+   {
+    "
+[bridge split] 105.6 s wall: load 0.9 / ticks 0.7 / reads 5.7 / other 17.4 / outside calls 80.9 s
+[bridge split] WARN 209 calls of jawa/list_pawns (1.8 s): batch them
+[bridge split] WARN 192 calls of jawa/pawn_census (1.8 s): batch them
+[bridge split] WARN 129 calls of jawa/pawn_get (1.1 s): batch them
+[bridge split] WARN 105 calls of jawa/spawn_pawn (1.0 s): batch them
+[bridge split] WARN 83 calls of jawa/set_pawn_gender (0.7 s): batch them

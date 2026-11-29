@@ -98,3 +98,8 @@ DONE roofed_grass_declines@rgd_3 reload_rc=0 rc=1 429s 08:48:26
 DONE burn_line@burn_line_r2 reload_rc=0 rc=1 1048s 09:05:54
 END b6 2026-11-29 09:05:54
 START b7 2026-11-29 09:10:54
+DONE burn_line@burn_line_r3 reload_rc=0 rc=1 1089s 09:29:03
+DONE flamefang_venom@venom_r3 reload_rc=0 rc=1 416s 09:35:59
+DONE grass_seen_under_ash@gsua_3 reload_rc=0 rc=1 273s 09:40:32
+END b7 2026-11-29 09:40:32
+START b8 2026-11-29 10:14:20

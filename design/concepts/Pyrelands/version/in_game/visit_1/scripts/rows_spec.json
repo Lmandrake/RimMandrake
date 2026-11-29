@@ -102,7 +102,9 @@
  },
  {
   "test": "P_grass_cover",
-  "label": "grass_cover"
+  "label": "grass_cover",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran while the five isolation switches were off (my probe's leak, ~05:13 to 08:20; gate A 3.3), and this chain does not set them itself"
  },
  {
   "test": "sc_fire_walks_with_wind",
@@ -163,7 +165,8 @@
   "label": "furnace_room_exp2",
   "outcome": "APPARATUS FAULT",
   "class": "SITE",
-  "note": "experiment rerun, unchanged: room A's roof lost 15 cells within 60 ticks (vanilla roof-collapse queue from the marble outcrop clear_area removed), so A read the outdoors; the same with no beast (evidence/furnace_roof_probe_cleared_nobeast.log)"
+  "note": "experiment rerun, unchanged: room A's roof lost 15 cells within 60 ticks (vanilla roof-collapse queue from the marble outcrop clear_area removed), so A read the outdoors; the same with no beast (evidence/furnace_roof_probe_cleared_nobeast.log)",
+  "mod_sha": "dbb0c4d0de"
  },
  {
   "test": "P_furnace_room",
@@ -198,19 +201,12 @@
   "note": "safe_advance stopped on a site colonist's Burn 840 ticks into the burn; traced: after plant_census's day the site colonists stood ~45 cells off the pad and one took GoSwimming to its edge (evidence/scorch_burn_probe_after_census.json); site colonists are now drafted through the burn"
  },
  {
-  "test": "sc_populations",
-  "label": "scorch_r3"
- },
- {
   "test": "sc_scorchfruit",
   "label": "scorch_r3",
   "outcome": "APPARATUS FAULT",
   "class": "SITE",
-  "note": "scorchfruit_fire_born PASS (22 fruit in the burn); the off-burn control's fixed rect held a SteamGeyser that destroy_batch cannot remove (_open_ground UNMEASURED)"
- },
- {
-  "test": "sc_populations",
-  "label": "scorch_r5"
+  "note": "scorchfruit_fire_born PASS (22 fruit in the burn); the off-burn control's fixed rect held a SteamGeyser that destroy_batch cannot remove (_open_ground UNMEASURED)",
+  "mod_sha": "494ce0c1f0"
  },
  {
   "test": "sc_scorchfruit",
@@ -255,26 +251,17 @@
   "test": "sc_smoke_weather_chokes",
   "label": "swc_2",
   "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
-  "judges": [
-   {
-    "file": "judges/smoke_sky_2.txt",
-    "want": "WEATHER: smoke",
-    "replaces": "smoke_sky_reads_as_smoke"
-   }
-  ],
-  "judge_note": "blind GPT judge (gpt_consult, one capture smoke_full): smoke, medium"
+  "judge_note": "blind GPT judge (gpt_consult, one capture smoke_full): smoke, medium",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran while the five isolation switches were off (my probe's leak, ~05:13 to 08:20; gate A 3.3), and this chain does not set them itself; its machine rows and judge read PASS"
  },
  {
   "test": "sc_roofed_grass_declines",
   "label": "rgd_2",
   "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
-  "judges": [
-   {
-    "file": "judges/roofed_grass_2.txt",
-    "want": "VERDICT: YES"
-   }
-  ],
-  "judge_note": "blind GPT judge on four captures in time order: healthy, wilting, dead, dead: YES, high"
+  "judge_note": "blind GPT judge on four captures in time order: healthy, wilting, dead, dead: YES, high",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran while the five isolation switches were off (my probe's leak, ~05:13 to 08:20; gate A 3.3), and this chain does not set them itself; its machine rows and judge read PASS"
  },
  {
   "test": "sc_fire_catches_and_runs",
@@ -295,7 +282,9 @@
     "replaces": "fire_catches_verdict"
    }
   ],
-  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high"
+  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran while the five isolation switches were off (my probe's leak, ~05:13 to 08:20; gate A 3.3), and this chain does not set them itself; its machine rows and judge read PASS"
  },
  {
   "test": "sc_fire_catches_and_runs",
@@ -308,6 +297,174 @@
     "replaces": "fire_catches_verdict"
    }
   ],
-  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high"
+  "judge_note": "the verdict component reads UNMEASURED only for its owed judge clause; its machine checks are in its log (head beats the pace-100 head); blind GPT judge on the four captures: YES, high",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran while the five isolation switches were off (my probe's leak, ~05:13 to 08:20; gate A 3.3), and this chain does not set them itself; its machine rows and judge read PASS"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "heat_dome_r2",
+  "judges": [
+   {
+    "file": "judges/heat_dome_r2.txt",
+    "want": "DOMED: 2"
+   }
+  ],
+  "repair": {
+   "class": "SITE",
+   "commit": "231efb63af",
+   "planted": {
+    "plant": "the first run's pair (standing frame on the spawn cell, which the surfaced ashwallow had left)",
+    "command": "python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains heat_dome",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/judges/heat_dome.txt (judge: 'image 1 shows no visible domed animal shape': no standing body to tell apart)"
+   }
+  },
+  "judge_note": "blind GPT judge on the two captures, unlabelled (image 1 standing, image 2 domed): DOMED: 2, medium; looked at: the standing frame now holds the ashwallow"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "flamefang_venom",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "venom_tended_vs_untended: the doctor's tend changed nothing (tended and untended rose 0.0152/0.0140 alike); a fresh colonist's Medicine skill is random and the tend had no medicine; a run beside it on ArchBig saw the tend cut the rise to ~0.0105. Doctor now skilled (Medicine 20)."
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_r2",
+  "outcome": "APPARATUS FAULT",
+  "note": "the staged flamefang bite killed patient Charlie within 60 ticks, before any tend (safe_advance stop: died: RM_FlamefangVenomBite); no valid opportunity"
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_r3",
+  "repair": {
+   "class": "SITE",
+   "commit": "231efb63af",
+   "planted": {
+    "plant": "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT=1",
+    "command": "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains flamefang_venom",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_venom_r2_wrong.json"
+   }
+  }
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_5",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_5.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs the same-session pace-100 head 46; blind GPT judge YES, high"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_6",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_6.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs 46; blind GPT judge YES, high"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_3",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/smoke_sky_3.txt",
+    "want": "WEATHER: smoke",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "judge_note": "blind GPT judge on smoke_full: smoke, high"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_3",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_3.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "outcome": "MOD FAILURE",
+  "class": "MOD",
+  "forbidden": [
+   "a new error line in Player.log: 'RM_FireHawk75819 with job GotoWander ... tried to get CurToil with curToilIndex=1 but only has 0 toils'"
+  ],
+  "note": "every roofed-grass row PASS (judge YES, high); the scene's no-new-error row FAILs on a fire-hawk job error from the mod's flyer, seen 3 times in 0.2.0 runs; a 2,500-tick reload probe did not show it (evidence/hawk_probe_1.log); HUNT OPENED on this item",
+  "unfixed": "cause unknown after the sitting's attempts: the reload probe (no error in 2,500 ticks after the registered save's load, the hawk mid-flight at load landed cleanly); the error shows only in long play; the hunt names the next step (a per-250-tick read of the hawk's job, toil and flight state through a roofed_grass_declines run)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line",
+  "outcome": "APPARATUS FAULT",
+  "note": "ran on the five isolation switches my probe left off (scripts/scorch_burn_probe.py, ~05:13); off-control read 26 fires"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r2",
+  "outcome": "UNRESOLVED",
+  "note": "clean settings: present, hourly walk and burned share PASS; burn_line_off_control FAIL 49 fires with burnLineEnabled, fire clock, hawk spread and furnace bed fire held off; the tracer on the map the chain left read 0 fires in the same window (evidence/offctl_source_2.log)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r3",
+  "outcome": "UNRESOLVED",
+  "note": "present, hourly walk and burned share PASS; off-control 21 fires: the map read 0 after the extinguish, then one cluster at the east edge (233-240, 28-34) grew 6, 8, 17, 21 per quarter of the window, sky Clear, no condition but WeatherController, no pawn within 6 cells at the end; every Pyrelands igniter is gated by a held switch (read in source). The generic bridge instrument jawa/fire_journal (80f925d17b) now records who makes each Fire in the window; the next run names the igniter."
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_2",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "MOD FAILURE",
+  "class": "MOD",
+  "forbidden": [
+   "grass hidden under the ash in G (deep pair)"
+  ],
+  "judges": [
+   {
+    "file": "judges/gsua_light.txt",
+    "want": "\"grass_image\":\"B\""
+   }
+  ],
+  "note": "light pair PASS by the blind judge; deep pair FAIL: G (median ash 0.748) drew no grass at all (G and B captures differ by 0.3 mean px, scripts/pair_diff.py). Cause: MovingDunes, composed into the same package, set both grasses' hideAtSnowOrSandDepth to 0.55 (live jawa/get_defs, evidence/gsua_probe.log) because 9df96a1a4f left them at vanilla's default. Fixed in e9c73fc708 (both grasses state 9999); before/after test selftest_pyrelands_grass_hide_depth.py red on the parent, green on the fix."
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_3",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "note": "before the fix: light pair PASS (blind judge picked G); deep pair FAIL: G at median ash 0.589 (just over MovingDunes' 0.55 hide) read 'neither' by the blind judge. A second red reading of the same fault on the parent build; fixed in e9c73fc708.",
+  "outcome": "MOD FAILURE",
+  "class": "MOD",
+  "forbidden": [
+   "grass hidden under the ash in G (deep pair)"
+  ]
+ },
+ {
+  "test": "sc_ash_watered",
+  "label": "ash_fertility_watered",
+  "note": "the leaked switches did not touch it: the chain sets the same five isolation switches off itself (_isolate)"
+ },
+ {
+  "test": "sc_burn_compounds",
+  "label": "fresh_burn_bonus",
+  "note": "the leaked switches did not touch it: the chain sets the same five isolation switches off itself (_isolate)"
+ },
+ {
+  "test": "sc_grass_regreens",
+  "label": "regrow",
+  "note": "the leaked switches did not touch it: the chain sets the same five isolation switches off itself (_isolate); owed item RIMMANDRAKE_BUILD_PYRE_DENSITY_ONE_FOIL_BLIND_AT_FIVE: with PYRE_PLANT_FOIL_AT_SITE_DENSITY=1 plant_density_one_control_map read FAIL (design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_regrow_foil.json)"
  }
 ]

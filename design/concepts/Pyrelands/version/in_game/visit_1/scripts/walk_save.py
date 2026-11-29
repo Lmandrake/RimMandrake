@@ -95,7 +95,7 @@ ST = [("1", "burn front", (fx + 10, fz + 17), "a line of fire at the left edge o
       ("2", "creatures", (cx_ + 10, cz_ + 17), "a herd of 6 ullai, one furnace-beast, 2 ashwallows", "look while it is paused: once the clock runs they leave",
        "do they read well?", (cx_, cz_, 20, 16), [PY + "Defs/ThingDefs_Races"]),
       ("3", "scorch-fruit", (sx + 10, sz + 12), "16 pods standing in bare ash, set by hand; real ones come up in the burned ground of stations 1 and 6",
-       "", "", (sx + 4, sz + 2, 12, 12), [PY + "Defs/ThingDefs_Plants/ScorchFruit.xml"]),
+       "", "", (sx + 4, sz + 2, 12, 12), [PY + "Defs/ThingDefs_ScorchFruit/ScorchFruit.xml"]),
       ("4", "roofed grass START", (rx + 3, rz + 12), "fresh ember grass under a roof built just now (left); an open patch (middle)",
        "run one day: the roofed patch wilts, then dies plant by plant", "does it read as grass wilting, then dead grass?", (rx, rz + 3, 13, 9),
        [PY + "Source/Kernel/RM_RoofWitherKernel.cs", PY + "Defs/ThingDefs_Plants/DeadGrass.xml"]),
@@ -114,6 +114,8 @@ if ruin:
 CELLS = [{"key": "%s%s" % (k, "a" if n.endswith("AFTER") else ""), "name": n, "inputs": inp} for k, n, _, _, _, _, _, inp in ST]
 lab = LC.label_cells("Pyrelands", CELLS)
 out["labels"], out["label_why"], out["notes"] = lab["labels"], lab["why"], lab["notes"]
+if lab["why"]:   # could not look: the save would carry no changed-since-your-last-look labels; stop before staging the save
+    print(json.dumps(out, indent=1)); sys.exit("NOT SAVED: look_changed_labels could not look: %s" % lab["why"])
 signs = []
 for (k, n, (x, z), l, d, e, _, _), cell in zip(ST, CELLS):
     signs.append(RM.sign_book(x, z, k, LC.sign_name(n, lab["labels"].get(cell["key"])), look=l, do=d, decide=e))

@@ -1,0 +1,38 @@
+{
+ "G": [
+  188,
+  220,
+  12,
+  8
+ ],
+ "B": [
+  204,
+  220,
+  12,
+  8
+ ],
+ "defs": "{\"success\": true, \"message\": \"2 of 2 def(s) resolved\", \"requested\": 2, \"foundCount\": 2, \"notFound\": [], \"malformed\": [], \"fieldsAsked\": [\"hideAtSnowOrSandDepth\"], \"defs\": [{\"requested\": \"ThingDef/RM_FE_Plant_EmberGrass\", \"found\": true, \"defName\": \"RM_FE_Plant_EmberGrass\", \"defType\": \"ThingDef\", \"label\": \"ember grass\", \"modName\": \"RimMandrake: Baroque Biomes\", \"packageId\": \"mandrake.rm.biomes\", \"fields\": {\"hideAtSnowOrSandDepth\": 0.55}}, {\"requested\": \"ThingDef/RM_FE_Plant_Quickgrass\", \"found\": true, \"defName\": \"RM_FE_Plant_Quickgrass\", \"defType\": \"ThingDef\", \"label\": \"quickgrass\", \"modName\": \"RimMandrake: Baroque Biomes\", \"packageId\": \"mandrake.rm.biomes\", \"fields\": {\"hideAtSnowOrSandDepth\": 0.55}}], \"ticksGame\": 493750, \"operation\": {\"OperationId\": \"op_ff180a53c11d462ea11fb2321b9153c3\", \"",
+ "G_grass": 96,
+ "G_before": {
+  "success": true,
+  "path": "D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_G_before.png",
+  "message": "rendered (188,220,199,227) at 64 px/cell to D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_G_before.png (668862 bytes)"
+ },
+ "B_before": {
+  "success": true,
+  "path": "D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_B_before.png",
+  "message": "rendered (204,220,215,227) at 64 px/cell to D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_B_before.png (668109 bytes)"
+ },
+ "refresh": true,
+ "G_after": {
+  "success": true,
+  "path": "D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_G_after.png",
+  "message": "rendered (188,220,199,227) at 64 px/cell to D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_G_after.png (668862 bytes)"
+ },
+ "B_after": {
+  "success": true,
+  "path": "D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_B_after.png",
+  "message": "rendered (204,220,215,227) at 64 px/cell to D:\\\\ClaudeWork\\\\rimmandrake\\\\grass_under_ash\\\\20261129_093625\\gsua_probe_B_after.png (668109 bytes)"
+ }
+}
+[bridge split] 1.0 s wall: load 0.0 / ticks 0.1 / reads 0.0 / other 0.3 / outside calls 0.6 s
