@@ -2342,6 +2342,14 @@ FREE_GAME_RULE = (
     "the work.")
 
 
+# The one command that reads and deploys every repo mod of a mod's small list, with the game down for a DLL
+# (design/specs/2026-11-29-deploy-small-list-mods/boundary.md, the-brief-deploys-the-list): FlowWorks visit 14 reran
+# sc_canal_fire at 12:13 AM PST 2026-11-29 on an ArchBig whose Pyrelands DLL was older than main.
+LIST_DEPLOY = ("`python3 src/RimMandrake/rimflow/maturation.py game-repair %(mod)s --game <ArchBig|ArchSmall> --kind "
+               "visit --purpose \"<what for>\"` (it deploys each repo mod of the small list that differs from the repo, "
+               "Baroque Biomes included, stops the game for a DLL and starts it again; its last line is the verdict: "
+               "`\"state\": \"ok\"`, or the file left unwritten and why, and then you do not run the check)")
+
 # Owner, 2026-11-24 about 11:00 PM PST, after a builder left six live scenes unrun while ArchSmall was free: "Was a game
 # available? Because it so, that builder should have deployed it and tested it right away in the same context."
 # (item RIMMANDRAKE_RUN_LIVE_CHECKS_IN_BUILDER_RUN_WHEN_GAME_FREE; design/specs/2026-11-24-live-checks-in-builder-run/)
@@ -2352,9 +2360,8 @@ LIVE_IN_RUN_RULE = (
     "When your change has an in-game check (a stage-6 check of the test table that reads or exercises what you "
     "changed), read `python3 src/RimMandrake/rimflow/game_lock.py query all` (ArchBig, ArchSmall) and the SteveDesktop "
     "test lane (Steve1, Steve2: `infrastructure/stevedesktop/RUNBOOK.md`). When any game is free, take it (the free game "
-    "rule below), deploy the mod on its small list (`python3 src/RimMandrake/Utils/small_list.py show %(mod)s` prints "
-    "the tier and its mods; `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %(mod)s --apply`, with "
-    "`--instance ArchSmall` on ArchSmall), and run the in-game checks that your change touches, each with its exact "
+    "rule below), deploy every repo mod of its small list (`python3 src/RimMandrake/Utils/small_list.py show %(mod)s` "
+    "prints the tier and its mods; " + LIST_DEPLOY % {"mod": "%(mod)s"} + "), and run the in-game checks that your change touches, each with its exact "
     "command. Class each non-pass (the mod is wrong, the check is wrong, or the scene is wrong) and fix it in the same "
     "sitting, test first, then run it again.\n"
     "- Record each live run, a pass or not, as the row a Stage 6 driver writes in `rows.jsonl`: `python3 "
@@ -2865,21 +2872,36 @@ def _asset_names(rel):
 
 def _named_in_repo(names, runner=subprocess.run):
     """-> (the subset of names some def, patch or C# file in the repo names as a whole path, None) or (None, cause).
-    A path counts as named when it stands between > < or quotes, as a texPath or a C# string does."""
+    A path counts as named when it stands between > < or quotes, as a texPath or a C# string does. One pass reads every
+    such token and the names are matched in this process: one `-e` per name timed out at 120 s on SteveDesktop's Baroque
+    Biomes copy, thousands of game-only textures, 2026-11-29 (one pass: 4 s, 484289 tokens)."""
     if not names:
         return set(), None
-    pats = []
-    for n in names:
-        pats += ["-e", r"[>\"']%s[<\"']" % re.escape(n)]
     try:
-        r = runner(["git", "-C", REPO, "grep", "-h", "-o", "-E"] + pats + ["--", "src/*.xml", "src/*.cs"],
-                   capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        q = "\"'"           # POSIX ERE: no escapes inside a bracket; grep reads line by line
+        r = runner(["git", "-C", REPO, "grep", "-h", "-o", "-E", "[>%s][^<>%s]+[<%s]" % (q, q, q), "--", "src/*.xml",
+                    "src/*.cs"], capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return None, "%s: %s" % (type(e).__name__, e)
     if r.returncode not in (0, 1):
         return None, "git grep exited %s: %s" % (r.returncode, (r.stderr or "").strip())
-    hits = r.stdout or ""
-    return {n for n in names if re.search(r"[>\"']%s[<\"']" % re.escape(n), hits)}, None
+    tokens = {t[1:-1] for t in (r.stdout or "").splitlines() if len(t) > 2}
+    return set(names) & tokens, None
+
+
+def list_deploy_args(root, mod):
+    """-> (the deploy plan's arguments for every repo mod of mod's small list, None), or (None, why) when the list cannot
+    be read. Baroque Biomes on the list, or mod composed into it: `--compose biomes --with <each other>`; else `--mod
+    <each>`. On 2026-11-28 FlowWorks visit 14 reran on an ArchBig whose Pyrelands DLL (inside Baroque Biomes, on the
+    FlowWorks list) was older than main, because the plan read `--mod FlowWorks` alone."""
+    try:
+        mods = BM.list_repo_mods(root, mod)
+    except BM.ListUnreadable as e:
+        return None, "the small list of %s could not be read, so which mods its game copy holds is unknown: %s" % (mod, e)
+    plain = [m["mod"] for m in mods if not m["composed"]]
+    if BM.composed_into(root, mod) or any(m["composed"] for m in mods):
+        return ["--compose", "biomes"] + [x for n in plain for x in ("--with", n)], None
+    return [x for n in plain for x in ("--mod", n)], None
 
 
 def deploy_state(root, mod, runner=subprocess.run, game="a"):
@@ -2889,8 +2911,11 @@ def deploy_state(root, mod, runner=subprocess.run, game="a"):
     state: current (no drift line in a loaded folder; lines outside one, and game-only textures or sounds no repo
     file names, are `ignored`), drift (loaded drift a plain --apply cures: +, ~, and - lines the repo deleted), stuck
     (a game-only loaded file the repo never deleted: --pull or --prune is a hand's choice), could_not_look (the plan
-    did not run, printed neither last line, or the name search failed)."""
-    args = ["--compose", "biomes"] if BM.composed_into(root, mod) else ["--mod", mod]
+    did not run, printed neither last line, or the name search failed). The plan reads every repo mod of the mod's
+    small list (list_deploy_args; design/specs/2026-11-29-deploy-small-list-mods/boundary.md)."""
+    args, lwhy = list_deploy_args(root, mod)
+    if args is None:
+        return {"state": "could_not_look", "loaded": [], "ignored": [], "args": [], "fix": "", "why": lwhy}
     if game and game != "a":
         args += ["--instance", game]
     fix = "python3 src/RimMandrake/Utils/deploy_custom_mods.py %s --apply" % " ".join(args)
@@ -3115,18 +3140,25 @@ def _deploy_repair_held(root, mod, game, reading, gi, purpose, runner=subprocess
 
 
 def deploy_paths(root, mod):
-    """-> the repo paths whose change makes a deploy of `mod` old: the mod's own folder, or for a composed mod every
-    folder Biomes.compose.json folds in, and the companion's sources (design/specs/2026-11-24-game-deploy-own-unit)."""
+    """-> the repo paths whose change makes a deploy of `mod` old: the folder of each repo mod of its small list (for
+    Baroque Biomes on the list, or a composed mod, every folder Biomes.compose.json folds in), and the companion's
+    sources (design/specs/2026-11-24-game-deploy-own-unit; design/specs/2026-11-29-deploy-small-list-mods)."""
     base, comp = "src/RimMandrake/", BM.composed_into(root, mod)
-    if comp is None:
-        return [base + mod, base + "bridgetools"]
+    try:
+        mods = BM.list_repo_mods(root, mod)
+    except BM.ListUnreadable:
+        return ["src"]          # which mods the list holds is unknown: any source change makes it old
+    plain = sorted({os.path.relpath(BM._src_dir(root, m["mod"]), root).replace(os.sep, "/") for m in mods
+                    if not m["composed"]})
+    if comp is None and not any(m["composed"] for m in mods):
+        return plain + [base + "bridgetools"]
     try:
         with open(BM.compose_file(root), encoding="utf-8") as f:
             d = json.load(f)
         names = {e["source"] for e in d.get("entries") or ()} | {(d.get("shell") or {}).get("source") or mod, mod}
     except (OSError, ValueError, AttributeError, TypeError, KeyError):
         return ["src"]          # which folders are composed is unknown: any source change makes it old
-    return [base + n for n in sorted(names)] + [base + "Biomes.compose.json", base + "bridgetools"]
+    return sorted(set(plain) | {base + n for n in names} | {base + "Biomes.compose.json"}) + [base + "bridgetools"]
 
 
 def game_repair(root, mod, game, kind, purpose, seat="BENCH", game_ops=None, companion=None, lock=None):
@@ -4387,6 +4419,14 @@ DRIVER_SAYS_FALSE = "the driver's block says exit_met false"
 LIVE_MODELS = ("opus",)     # a live driver: Agent_Policy.md "Helpers in this repo" (rm-bridge, opus); Fable never waits
                             # on a live resource (the user-level model ladder)
 GAMES = ("archmagi", "stevedesktop")
+def bridge_rules(purpose, mod, seat):
+    """-> BRIDGE_RULES filled in: the take line takes (purpose, seat), the release line the seat, the deploy line the
+    mod. The one renderer, for the in-game driver's brief and maturation_autonomy.live_rules."""
+    return [r % tuple(x for x in ((purpose, seat) if "take --idle-ok" in r else (seat,) if "release" in r else
+                                  (mod,) if "game-repair %s" in r else ()))
+            for r in BRIDGE_RULES]
+
+
 BRIDGE_RULES = (
     "- Take the bridge first, delegated: `python3 src/RimMandrake/rimflow/cli.py bridge take --idle-ok --for \"%s\" "
     "--seat %s`. Refused (another seat or a live driver holds it): stop, write a note, report \"bridge held\". Never "
@@ -4404,8 +4444,8 @@ BRIDGE_RULES = (
     "list: full-list testing is retired until the integration phase (owner, 2026-11-24, standing_rulings.md §Mod "
     "development runs on small lists). "
     "`src/RimMandrake/Utils/modlist_swap.py` does the swap; never restore his list afterwards (owner, 2026-10-24).",
-    "- Deploy before you test: `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s` (a dry run), then "
-    "`--apply`. Writing a file is not deploying it.",
+    "- Deploy before you test, and again after any fix lands in a mod of the small list: " + LIST_DEPLOY % {
+        "mod": "%s"} + ". Writing a file is not deploying it.",
     "- Only the canonical world saves are precious (`infrastructure/state/CANONICAL_SAVE.md`): never overwrite one. Back "
     "up the Saves folder before you write the labelled savegame.",
     "- A site is asserted, never hoped: check each test site (open sky, no stray animals, the biome the check needs) "
@@ -6570,9 +6610,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
              if f.get("testq") else "none of this mod's %d checks carries one, so this visit runs them on Archmagi "
              "through the bridge" % len(checks)), "",
          "## The bridge and the game (rules; each one binds)", ""]
-    L += [r % tuple(x for x in ((purpose, seat) if "take --idle-ok" in r else (seat,) if "release" in r else
-                                (mod,) if "deploy_custom_mods" in r else ()))
-          for r in BRIDGE_RULES]
+    L += bridge_rules(purpose, mod, seat)
     L += ["", "## The checks to run: %d of the %d stage-6 in-game checks of `design/concepts/%s/version/test_table.json`"
           % (len(checks), len(every), mod), "",
           "Only the checks a change touches run again (root CLAUDE.md, After a change, only the checks that the change "

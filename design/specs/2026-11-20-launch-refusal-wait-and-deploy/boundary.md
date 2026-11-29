@@ -141,4 +141,4 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
   `build.py` (a stuck Windows build server) would hold its run and the game's lock for ever. Evidence: none measured for a hang; the
   limit is far above a normal run (a companion build is minutes), so it bounds a hang only.
 
-Later lists beside this page: `polish.md`.
+Later lists beside this page: `polish.md`. Which mods the plan reads (every repo mod of the mod's small list, since 2026-11-29): `design/specs/2026-11-29-deploy-small-list-mods/boundary.md`.

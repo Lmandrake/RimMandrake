@@ -2253,9 +2253,7 @@ def live_only(items):
 def live_rules(purpose, mod, seat="BENCH"):
     """-> the live half of a holder or fixer brief: maturation.BRIDGE_RULES (the in-game driver's rules) plus bringing
     the game up and running each item's live acceptance commands."""
-    rules = [r % tuple(x for x in ((purpose, seat) if "take --idle-ok" in r else (seat,) if "release" in r else
-                                   (mod,) if "deploy_custom_mods" in r else ()))
-             for r in M.BRIDGE_RULES]
+    rules = M.bridge_rules(purpose, mod, seat)
     return ("\n## The bridge and the game (this run may use them; each rule binds)\n\n"
             "Every item here needs a game, so this run drives one: the game that `## Your game` names, else game a; one "
             "bridge holder per game, and a game that another run drives is never yours.\n%s\n"

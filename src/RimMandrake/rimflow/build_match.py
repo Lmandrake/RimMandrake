@@ -384,6 +384,167 @@ def source_sha(root, mod):
         return None
 
 
+class ListUnreadable(Exception):
+    """The repo mods of a small list could not be read: never a list of one (could not look)."""
+
+
+SRC_TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")
+
+
+def _read_deps(about):
+    """-> (packageId, [dependency packageIds]) of an About.xml, or (None, []) when it names no packageId."""
+    try:
+        r = ET.parse(about).getroot()
+    except (OSError, ET.ParseError) as e:
+        raise ListUnreadable("%s: %s" % (about, e))
+    n = r.find("packageId")
+    pid = norm_pid(n.text) if n is not None and n.text else None
+    deps = [norm_pid(li.findtext("packageId")) for li in list(r.findall("modDependencies/li"))
+            + list(r.findall("modDependenciesByVersion/v1.6/li")) if norm_pid(li.findtext("packageId"))]
+    return pid, deps
+
+
+def list_repo_mods(root, mod, tier=None):
+    """-> [{pid, mod, composed}]: every repo mod of `mod`'s small list (design/specs/2026-11-29-deploy-small-list-mods),
+    `mod` included (a composed member carries `dest`, its path inside the Biomes folder: biomes_compose.dest_rel; the
+    shell's is ""). The list: `tier` (the tier a row loaded), else small_list.json's; its `want`, the file's `also` and
+    `mod`, closed over the modDependencies of our About.xml files. `mod` is a source folder name; a member of Baroque
+    Biomes is composed (it deploys inside that folder), and Baroque Biomes stands for every member and its shell.
+    A mod with no small_list.json and no tier is a list of one. Raises ListUnreadable when a part cannot be read."""
+    spec, also = os.path.join(root, "design", "concepts", mod, "version", "small_list.json"), []
+    if tier is None and os.path.isfile(spec):
+        try:
+            with open(spec, encoding="utf-8") as f:
+                d = json.load(f)
+            tier = d["tier"].strip() if isinstance(d.get("tier"), str) and d["tier"].strip() else None
+            also = list(d["also"]) if isinstance(d.get("also"), dict) else []      # no `also` key: none declared
+        except (OSError, ValueError, AttributeError) as e:
+            raise ListUnreadable("%s: %s" % (spec, e))
+        if not tier:
+            raise ListUnreadable("%s names no tier" % spec)
+    ours = {}                                   # packageId -> {mod, deps, composed}
+    for t in SRC_TIERS:
+        d = os.path.join(root, "src", t)
+        for n in sorted(os.listdir(d)) if os.path.isdir(d) else ():
+            about = os.path.join(d, n, "About", "About.xml")
+            if os.path.isfile(about):
+                pid, deps = _read_deps(about)
+                if pid:
+                    ours.setdefault(pid, {"mod": n, "deps": deps, "composed": False})
+    try:
+        with open(compose_file(root), encoding="utf-8") as f:
+            man = json.load(f)
+        cw = man.get("compose_wave", 0)
+        sys.path.insert(0, UTILS) if UTILS not in sys.path else None
+        import biomes_compose
+        dest = {e["source"]: biomes_compose.dest_rel(e) for e in man.get("entries") or () if e.get("wave", 99) <= cw}
+        members = list(dest)            # source folder names; each deploys at its dest_rel inside the Biomes folder
+        bpid, shell, target = norm_pid(man["about"]["packageId"]), man["shell"]["source"], man["target"]
+    except FileNotFoundError:
+        members, bpid, shell, dest, target = [], None, None, {}, None
+    except (OSError, ValueError, AttributeError, TypeError, KeyError) as e:
+        raise ListUnreadable("%s: %s" % (compose_file(root), e))
+    if members and bpid:
+        bdeps = []
+        for pid, rec in ours.items():
+            if rec["mod"] in members:
+                rec["composed"] = True
+                bdeps += rec["deps"]
+        ours[bpid] = {"mod": shell or bpid, "deps": bdeps, "composed": True, "biomes": True}
+    me = next((p for p, rec in ours.items() if rec["mod"] == mod), None)
+    if tier is None:
+        want = [me] if me else []
+    else:
+        sys.path.insert(0, UTILS) if UTILS not in sys.path else None
+        import modset_builder as MB
+        try:
+            t = MB.tier_def(tier, ours)
+        except ValueError as e:
+            raise ListUnreadable("tier %s: %s" % (tier, e))
+        if t is None:
+            raise ListUnreadable("modset_builder has no tier %s" % tier)
+        want = [norm_pid(x) for x in t.get("want") or ()] + [norm_pid(x) for x in also] + ([me] if me else [])
+    seen, queue = [], list(want)
+    while queue:
+        pid = queue.pop(0)
+        if pid in seen or pid not in ours:
+            continue
+        seen.append(pid)
+        queue.extend(ours[pid]["deps"])
+    out, names = [], set()
+    for pid in seen:
+        rec = ours[pid]
+        if rec.get("biomes"):
+            for m in members + ([shell] if shell else []):
+                if m not in names:
+                    names.add(m)
+                    out.append({"pid": bpid, "mod": m, "composed": True, "dest": dest.get(m, ""), "target": target})
+        elif rec["mod"] not in names:
+            names.add(rec["mod"])
+            out.append({"pid": pid, "mod": rec["mod"], "composed": rec["composed"]})
+    if mod not in names:                        # a mod with no About.xml here still names itself
+        out.insert(0, {"pid": me, "mod": mod, "composed": bool(composed_into(root, mod))})
+    return out
+
+
+def stamps_match(src_dir, dep_dir):
+    """-> (state, why): does a deployed mod folder hold the source's build? state: ok (each Assemblies/*.srchash of the
+    source equals the deployed one, and the DLL beside each equals the source's bytes; or the source ships none),
+    stamp (a stamp differs), dll (a stamp agrees beside another DLL, or none: a deploy onto a running game wrote the new
+    stamp beside the old, locked DLL), unreadable (a part could not be read)."""
+    dep, src = srchash_files(dep_dir), srchash_files(src_dir)
+    if dep is None or src is None:
+        return "unreadable", "the .srchash of %s or of %s cannot be read" % (dep_dir, src_dir)
+    if src and dep != src:
+        return "stamp", "its deployed .srchash differs from the source's (%s)" % ", ".join(
+            sorted(n for n in set(src) | set(dep) if src.get(n) != dep.get(n)))
+    for nm in src:          # a DLL that cannot be read raises: the caller says what that means
+        dll = nm[:-len(".srchash")]
+        want = _file_sha256(os.path.join(src_dir, "Assemblies", dll))
+        if want and _file_sha256(os.path.join(dep_dir, "Assemblies", dll)) != want:
+            return "dll", dll
+    return "ok", "its stamps and DLLs equal the source's" if src else "it ships no DLL"
+
+
+def _src_dir(root, name):
+    return next((os.path.join(root, "src", t, name) for t in SRC_TIERS
+                 if os.path.isdir(os.path.join(root, "src", t, name))), os.path.join(root, "src", "RimMandrake", name))
+
+
+def list_builds(root, mod, mods_dir, tier=None):
+    """-> ({source folder: {pid, deployed_folder, current, why}} for each repo mod of the list but `mod`, None) or
+    (None, why) when the list cannot be read. current: True when stamps_match reads ok, False when a stamp or DLL
+    differs, None when it could not be read or the mod is not deployed. A member of Baroque Biomes is read at
+    <Biomes folder>/<its dest_rel> (Biomes/<key>, or Biomes/_Kits/<key> for an engine), its shell at the folder itself."""
+    try:
+        mods = list_repo_mods(root, mod, tier)
+    except ListUnreadable as e:
+        return None, str(e)
+    out, folders = {}, {}
+    for m in mods:
+        if m["mod"] == mod:
+            continue
+        key = (m["pid"], m.get("target") or m["mod"])
+        if key not in folders:      # one search per folder: Baroque Biomes stands for every member
+            folders[key] = deployed_folder(mods_dir, m["pid"], key[1])
+        top = folders[key]
+        dep = os.path.join(top, m["dest"]) if top is not None and m.get("dest") else top   # the shell's dest: "" (the top)
+        if dep is None or not os.path.isdir(dep):
+            out[m["mod"]] = {"pid": m["pid"], "deployed_folder": dep, "current": None,
+                             "why": "no deployed folder of %s in %s (not deployed, or the folder could not be listed)"
+                                    % (m["pid"], mods_dir)}
+            continue
+        try:
+            state, why = stamps_match(_src_dir(root, m["mod"]), dep)
+        except OSError as e:
+            state, why = "unreadable", "a DLL could not be read: %s" % e
+        if state == "dll":
+            why = "its deployed %s is not the one its .srchash names (a deploy onto a running game)" % why
+        out[m["mod"]] = {"pid": m["pid"], "deployed_folder": dep, "current": {"ok": True, "unreadable": None}.get(
+            state, False), "why": why}
+    return out, None
+
+
 def _installed_only(am, mods_dir, scan=None):
     """-> (the packages of am this machine has installed, the ones it has not, why[]). The game skips an active package
     with no mod on disk, so a save never names it (koth.isid, ExplosiveKnockback visit 4). A scan that fails or finds no
@@ -436,6 +597,13 @@ def identity(root, mod, tier=None, full=False, mods_dir=None, config=None, versi
         why.append("no source sha for src/RimMandrake/%s" % mod)
     out = {"game": (host or socket.gethostname()).strip().lower(), "mod_sha": sha, "mod_hash": h, "game_build": gb,
            "active_mods": am, "deployed_folder": folder}
+    # the build of each other repo mod of the list (design/specs/2026-11-29-deploy-small-list-mods): FlowWorks visit 14's
+    # 12:13 AM rerun named FlowWorks' build only, and ran on a Pyrelands DLL older than main
+    lb, lwhy = list_builds(root, mod, mods_dir, tier=None if full else tier)
+    out["list_builds"] = lb if lb is not None else {"": {"current": None, "why": lwhy}}
+    stale = sorted(n for n, b in out["list_builds"].items() if b.get("current") is not True)
+    if stale:
+        out["list_stale"] = stale
     if os.environ.get("RM_ROLE_UNIT"):
         out["unit"] = os.environ["RM_ROLE_UNIT"]
     if full:
@@ -793,6 +961,13 @@ def judge_row(test, spec, r, walk, tiers, relation=None, deploy=None):
     for f in REQUIRED:
         if not r.get(f):
             return False, "the row records no %s (run `build_match.py identity` and merge it into the row)" % f
+    stale = {n: b for n, b in (r.get("list_builds") or {}).items() if not isinstance(b, dict) or b.get("current") is not True}
+    if stale:
+        return False, "the row ran on a build of %s that was not the source of its commit (%s): deploy the small list " \
+            "(`maturation.py game-repair`) and run it again" % (", ".join(sorted(n or "its small list" for n in stale)),
+                                                                 "; ".join("%s: %s" % (n or "list", (b or {}).get("why") if
+                                                                                      isinstance(b, dict) else b)
+                                                                           for n, b in sorted(stale.items())[:3]))
     carried = ""
     if r.get("game_build") != walk.get("game_build"):
         return False, "the game build differs: the row ran on %s, he walks %s" % (r.get("game_build"),
@@ -1036,24 +1211,20 @@ def walk_source(root, mod, walk):
         # the shell's stamp (Pyrelands visit 2, 2026-11-21: read there, a deploy was owed forever)
         folder = os.path.join(folder, "Biomes", mod)
     inst = "" if walk.get("walk_game", "a") == "a" else " --instance %s" % _game_name(walk["walk_game"])
-    dep = srchash_files(folder)
-    src = srchash_files(os.path.join(root, "src", "RimMandrake", mod))
-    if dep is None or src is None:
+    # the stamps, then the DLL beside each: a deploy onto a running game wrote the new stamp beside the old, locked DLL,
+    # and this read met (RIMMANDRAKE_KEEP_STAMP_OFF_A_DLL_THE_DEPLOY_COULD_NOT_WRITE)
+    state, why = stamps_match(os.path.join(root, "src", "RimMandrake", mod), folder)
+    if state == "unreadable":
         return ("the walk folder's .srchash cannot be read (%s): deploy %s from the source at %s and read again" % (
             folder, mod, sha)), sha
-    if src and dep != src:
+    if state == "stamp":
         return ("the deployed walk folder %s is not the source at %s (its .srchash differs): deploy it "
                 "(`python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s%s --apply`); the deploy itself reruns no check"
                 % (folder, sha, mod, inst)), sha
-    # the stamps agree; the DLL beside each must be the one it names too: a deploy onto a running game wrote the new stamp
-    # beside the old, locked DLL, and this read met (RIMMANDRAKE_KEEP_STAMP_OFF_A_DLL_THE_DEPLOY_COULD_NOT_WRITE)
-    for nm in src:
-        dll = nm[:-len(".srchash")]
-        want = _file_sha256(os.path.join(root, "src", "RimMandrake", mod, "Assemblies", dll))
-        if want and _file_sha256(os.path.join(folder, "Assemblies", dll)) != want:
-            return ("the deployed walk folder %s holds the source's stamp at %s beside another %s, or none: deploy it "
-                    "with the game down (`python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s%s --apply`)"
-                    % (folder, sha, dll, mod, inst)), sha
+    if state == "dll":
+        return ("the deployed walk folder %s holds the source's stamp at %s beside another %s, or none: deploy it "
+                "with the game down (`python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod %s%s --apply`)"
+                % (folder, sha, why, mod, inst)), sha
     return None, sha
 
 
