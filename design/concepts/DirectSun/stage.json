@@ -226,10 +226,24 @@
     "ref": "run rm-role-designer-1795940619",
     "stage": 4,
     "tokens": 215498
+   },
+   {
+    "at": "2026-11-29T08:29:14Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795940883",
+    "stage": 5,
+    "tokens": 240804
+   },
+   {
+    "at": "2026-11-29T08:29:32Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795940823",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 9636574
+  "spent": 9877378
  },
  "coverage_releases": [
   {
@@ -360,6 +374,36 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "malformed",
+   "void_system": null
+  },
+  {
+   "at": "2026-11-29T08:28:03Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 0,
+   "ids": [],
+   "judge": "rm-coverage-judge-1795940883",
+   "judge_fixed": false,
+   "late": [
+    "sun_stands_still",
+    "inv_sky_light"
+   ],
+   "new_on_unchanged": 0,
+   "new_unsettled": 1,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {},
+   "tokens": 240804,
+   "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "covered",
    "void_system": null
   }
  ],
@@ -975,6 +1019,24 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 24 scenarios"
+  },
+  {
+   "at": "2026-11-29T08:28:00Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "9636574 of 4000000 spent; run rm-role-designer-1795940823 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-29T08:28:00Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1795940823, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-11-29T08:29:33Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1795940823: stage 5 done"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -1290,12 +1352,42 @@
    "run": "rm-role-designer-1795940619",
    "stage": 4,
    "summary": "Stage 4 reopened only because stage 3 (rm-role-designer-1795940420) corrected one record.json inventory line and kept the coverage judge's scenes.json edit; tree d390b490 and sheet 48325532 are unchanged. exam_retake.py plan read NONE_TOUCHED, so no scenario was re-run: carry restamped exam.json with all 24 answers carried (both Readers 24/24, accept_where_reject_core 0, control missed e15 and c07, no challenger misses) and exam_reads.json was re-recorded (24 scenarios over 15 leaves). Next: stage 5, a fresh coverage judge validates the judge's scene fix."
+  },
+  {
+   "at": "2026-11-29T08:29:33Z",
+   "by": "program",
+   "inputs": {
+    "exam": "00913a4af882b9d3f770dbd639113944a981c39c4f003c341782c083e521d676",
+    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
+    "scenes": "d08568ea7b22f5033cb1d0310f5cd87a2586da9b51bece8090186eaf1d5460a2",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
+   },
+   "manifest": {
+    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
+    "designer_lock.md": "30f6cbb386c39181a89f77ad0b6b060cef558335448758c7c54c9dbaf2197876"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790",
+    "floor": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790",
+    "root": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790",
+    "scenes": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790",
+    "sheet": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790",
+    "tree": "de5a07a20121ce4a1ec27e6d23b5b9dfbda1c790"
+   },
+   "run": "rm-role-designer-1795940823",
+   "stage": 5,
+   "summary": "locked by program: rm-coverage-judge-1795940883 returned covered and signed the tree"
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
  "stage": 5,
- "status": "ready",
+ "status": "locked",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }

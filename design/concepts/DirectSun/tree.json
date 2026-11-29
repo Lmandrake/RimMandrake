@@ -6,7 +6,13 @@
  "root_ref": "design/concepts/DirectSun/root.md#north-star",
  "root_state": "VALIDATED",
  "root_hash": "b16a293b44205188feed75eee07cd6f549b58e83a667e19d54cc894e90209249",
- "coverage": null,
+ "coverage": {
+  "signed_by": "CoverageJudge",
+  "at": "2026-11-29T08:29:14Z",
+  "tree_hash": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+  "sheet_hash": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+  "ledger_item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE"
+ },
  "floor": {
   "ref": "concept_floor.json",
   "hash": "9f5d9b761d114cdd8ac7505f14c1e5a7209ed812eca9008fd0daad2b204a1d68",
