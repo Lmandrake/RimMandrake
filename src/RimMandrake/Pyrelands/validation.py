@@ -3889,9 +3889,27 @@ def _new_wounds(before, row, keep):
     return out
 
 
+def _bite_wounds(before, row):
+    """Pure. -> the defs of the hediffs in `row` beyond the multiset `before` that sit on a body part: the injuries a bite
+    added. A hediff the pawn had already (an old scar, a bad back) or a whole-body one (Heatstroke on a hot site) is no
+    bite. MOD-SIDE HARNESS (fresh read, 2026-11-28): any hediff latched the plain-bite control before any bite
+    (selftest_pyrelands_venom_staging.py)."""
+    left = list(before or ())
+    out = []
+    for h in (((row or {}).get("health") or {}).get("hediffs") or []):
+        if not isinstance(h, dict):
+            continue
+        d = h.get("def")
+        if d in left:
+            left.remove(d)
+        elif h.get("part"):
+            out.append(d)
+    return out
+
+
 def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_wounds=False):
-    """Spawn `biter_kind` beside `victim`, manhunter, and run ticks until the victim carries `hediff` (or any injury
-    when hediff is None). -> the victim row read at the bite (before any wound is cleared), or None.
+    """Spawn `biter_kind` beside `victim`, manhunter, and run ticks until the victim carries `hediff` (or a new injury
+    on a body part, `_bite_wounds`, when hediff is None). -> the victim row read at the bite (before any wound is cleared), or None.
     - The victim is DRAFTED with fire-at-will OFF: undrafted, a fresh colonist FleeAndCowers to the map edge and is never
       bitten (visit 1, 2026-11-15); drafted with a gun and fire-at-will on, it shoots the biter dead first.
     - A drafted pawn still melees an adjacent hostile (JobDriver_Wait.CheckForAutoAttack: fire-at-will gates only the
@@ -3933,8 +3951,7 @@ def _bite_until(t, victim, biter_kind, x, z, hediff=None, max_ticks=6000, clear_
         rows = dict((p.get("id"), p) for p in (_ok(t.bridge_call("jawa/list_pawns", limit=500, includeHealth=True),
                                                     "list_pawns").get("pawns") or []))
         row = rows.get(victim)
-        hs = ((row or {}).get("health") or {}).get("hediffs") or []
-        if (hediff and _has_hediff(row, hediff)) or (not hediff and hs):
+        if (hediff and _has_hediff(row, hediff)) or (not hediff and _bite_wounds(before, row)):
             landed = True
             break
         b = rows.get(bid)
@@ -3973,10 +3990,11 @@ def flamefang_venom(t):
         row = _pawn_row(t, cid, health=True)
         if _live(t) and (_has_hediff(row, VENOM) or _has_hediff(row, "ToxicBuildup")):
             _unmeasured(t, "the test colonist already carries venom or toxic buildup: %r" % row.get("health"))
+        born = _hediff_defs(row)
         row = _bite_until(t, cid, "RM_Flamefang", x, z, hediff=VENOM, clear_wounds=True)
         if _live(t):
             _note(t, "colonist health after the flamefang", (row or {}).get("health"))
-            if not any(h for h in (((row or {}).get("health") or {}).get("hediffs") or []) if "Heatstroke" not in str(h)):
+            if not (_bite_wounds(born, row) or _has_hediff(row, VENOM)):
                 _unmeasured(t, "the RM_Flamefang never bit in 6000 ticks (no injury at all), so the venom could not be asked")
             if not _has_hediff(row, VENOM):
                 _fail("no %s after 6000 ticks beside a manhunting RM_Flamefang" % VENOM)
@@ -3997,11 +4015,12 @@ def flamefang_venom(t):
     cid2 = None
     with _comp(t, "plain_bite_carries_no_venom"):
         cid2 = _spawn_colonist(t, x + 6, z)
+        born = _hediff_defs(_pawn_row(t, cid2, health=True))
         row = _bite_until(t, cid2, PLAIN_BITER, x + 6, z, clear_wounds=True)
         if _live(t):
             hs = ((row or {}).get("health") or {}).get("hediffs") or []
             _note(t, "control colonist health", hs)
-            if not hs:
+            if not _bite_wounds(born, row):
                 _unmeasured(t, "the %s never bit in 6000 ticks: the control saw no bite" % PLAIN_BITER)
             if _has_hediff(row, VENOM):
                 _fail("a %s bite carried %s: the venom is not the flamefang's own" % (PLAIN_BITER, VENOM))

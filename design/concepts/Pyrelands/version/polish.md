@@ -26,7 +26,6 @@ Polish improves play but is not part of passing 0.1.0. **Each entry below is PRO
 
 - `RIMMANDRAKE_NOTE_PYRE_WIND_FAULTS_LIVE_ONLY_TO_SEE`: five planted wind and rain faults (line lit along the wind, line at any bearing, wind not taken from yesterday's scar, a fire carried more than once, black rain dousing under a roof) stay green in every offline test; their bars prove at Stage 6, where the live scenes must see them (`sc_fire_walks_with_wind` sets its wind by `SetWindForTest`, so it cannot see the scar's wind). Record: `version/blind_challenge/cycle_4/lane2/planted_results.jsonl`.
 - `PYRE_ABOUT_WORLDGEN_WORDLIST_MISSES_PLACING`: `T_DEFS_OFFLINE`'s fact `about_no_worldgen_promise_while_off` reads a verb list, so "Placing the Pyrelands on newly generated worlds is on by default." would stay green. The shipped About text is true; not worth the touch.
-- `PYRE_TEARDOWN_FAILS_ON_LOST_MAP`: `_tear_down` in `src/RimMandrake/Pyrelands/validation.py` FAILs its teardown row when the game has no current map (SteveDesktop job J20261121T040348Z-49ee40, 2026-11-21): with no map no fire can leak, so the row is the check's fault. It decides no bar; not worth the touch.
 
 ## In-game visit 2 (2026-11-21), eight checks removed from the test table, no tickets
 
@@ -90,3 +89,17 @@ record: `sc_full_list_smoke` left the test table on 2026-11-24 (commit 4980c8dcd
 - 2026-11-27 fresh read of `src/RimMandrake/Pyrelands/Source/CompWithersUnderRoof.cs` at 29a624db2c (nothing significant): `RM_RoofWitherLook.Baked` keeps a tuft's shape only while the baked folder sorts like its source. Vanilla `Graphic_Collection.Init` orders by name, so a future variant whose name is a prefix of another (`GrassA`, `GrassA2`) can change places once `_Wilting` is appended, depending on how the game's string comparer ranks `_` against a digit (UNMEASURED). No art today has such names (EmberGrass A/B/C, Quickgrass A/B/_b). `wither_look_gen.py` can refuse such a source folder when it next changes.
 - 2026-11-27 fresh read of `src/RimMandrake/Pyrelands/wither_look_gen.py` (bfd82bde52, no Problem): `sag` splays a tuft past the 256 px canvas with no margin check, and the canvas cuts what lies outside. Today only `RM_FE_EmberGrassB_Dead.png` touches the edge, with 2 opaque px; a larger SPLAY would cut blade tips straight. `main` also inserts the artledger path once per output, and computes `plan()` twice.
 - 2026-11-27 art judge of the wither looks (`version/evidence/art/wither_looks_judge_verdict.json`): the living `src/RimMandrake/Pyrelands/Textures/Things/Plant/RM_FE_Quickgrass/RM_FE_Quickgrass_b.png` has the same pixels as `RM_FE_QuickgrassA.png`, so the quickgrass shows two looks, not three, and its derived wilt and dead stages repeat A. The living art rests on his sheet approval (OWNER:1792122659817386516); a replacement of art he kept is his act, so this waits for his look.
+- risk: each line below names a wrong verdict of `src/RimMandrake/Pyrelands/validation.py` (fresh read, 2026-11-28, work bundle WB-pipeline-read-utils-20261129-034726).
+  Each line is a read that fails or a staging that did not take, met alone (rare: no row has shown it). None is fixed
+  here, because no offline test of this run covers these rows:
+  - risk: `ruins` (about line 1590) takes `ruin_scorched_share(...) or 0.0`, so a share that it could not read is a FAIL, not UNMEASURED.
+  - risk: `wash_verdict` (about line 2200) gives FAIL when LayAsh did not take (`rain[0] == 0`), not UNMEASURED.
+  - risk: `fire_sense_hungry_eats_first` (about line 5050) can PASS when the pawn cannot fight fire (a Pyromaniac, or a pawn incapable of firefighting), and it does not check the `set_work_priority` reply.
+  - risk: `walk_firecast_thirst` (about line 5265) gives FAIL, not UNMEASURED, when the map has no fire-cast animal or `list_pawns` could not be read.
+  - risk: the bonus reads (about lines 5470 and 6400) take `float(c.get("bonus") or 0)`, so `_probe`'s NaN for a missing key reads as "bonus gone".
+  - risk: the wet-roots off control (about line 5680): an `inspect_string` that could not be read gives off = False, which reads PASS.
+  - risk: `_burn_line_off_control` (about line 6300): a prior setting that could not be read is restored as False, so the run can leave fireClockEnabled, fireHawkSpreadEnabled or furnaceThermalEnabled off for later chains.
+  - risk: `_r6_beds_lit` (about line 6700) does not pass the `list_pawns` reply through `_ok`, so a reply that could not be read counts as 0 bed fires.
+  - risk: `furnace_hide_bank` (about lines 6955-6995): a refused `do_bill_now`, or a cook incapable of Cooking, gives FAIL "no hide", not UNMEASURED.
+  - risk: `roof_withers` `gate_off_kills_nothing` and its roster arm (about lines 7080-7110) do not check that the grass took or the roof landed, so a staging failure passes as "nothing died".
+  - risk: `_things` (about line 815) does not refuse a truncated listing, as `_ids_on_map` does.

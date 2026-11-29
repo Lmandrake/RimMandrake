@@ -121,10 +121,11 @@ class Pawn(object):
 
 class Game(object):
     def __init__(self, weapons=("melee",), phase=0, seed=1, bleed=0.0, biter_hp=20.0, doses=(1.0,), venom=True,
-                 tend=True, immune_falls=True, hunger=1.0):
+                 tend=True, immune_falls=True, hunger=1.0, born_with=(), bite=True):
         self.weapons, self.phase, self.rng, self.bleed, self.biter_hp = weapons, phase, random.Random(seed), bleed, biter_hp
         self.hunger, self.starved, self.last_food, self.low = hunger, [], 0, 1.0
         self.venom, self.tend, self.immune_falls, self.doses = venom, tend, immune_falls, doses
+        self.born_with, self.bite = born_with, bite     # hediffs each colonist spawns with; False: no biter ever bites
         self.tick, self.pawns, self.n, self.ncol, self.deaths, self.bites = 0, {}, 0, 0, [], {}
         self.next_health, self.last_health = HOUR, 0
         self.gaps, self.peak, self.read = [], 0.0, []   # the scene's own reads, for the margins
@@ -135,6 +136,7 @@ class Game(object):
         p = Pawn("%s%d" % ("Human" if kind == "Colonist" else kind, 90000 + self.n), kind, faction, x, z, self.tick)
         if kind == "Colonist":
             p.weapon = self.weapons[self.ncol % len(self.weapons)]
+            p.hediffs.extend(dict(h) for h in self.born_with)
             self.ncol += 1
         else:
             p.hp = self.biter_hp if kind == "RM_Flamefang" else 15.0
@@ -210,7 +212,7 @@ class Game(object):
                 if v.drafted and v.fire_at_will and v.weapon == "gun" and dist <= 20 and self.tick % 60 == 0:
                     self.hit_biter(b, 9.0)
                 continue
-            if self.tick >= b.next_attack:
+            if self.bite and self.tick >= b.next_attack:
                 b.next_attack = self.tick + COOLDOWN
                 fangs = self.rng.random() < 0.8
                 if self.rng.random() < 0.7:
@@ -609,6 +611,22 @@ def main():
     check("a guarded 60000-tick bite wait advances all 60000 ticks (%d)" % sum(adv), sum(adv) == 60000, adv[:6])
     check("a guarded 60000-tick bite wait passes a heat guard at least every 6000 ticks (%d guards)" % len(guards),
           len(guards) >= 9, guards[:3])
+    # MOD-SIDE HARNESS (fresh read, 2026-11-28): with no hediff named, _bite_until took ANY hediff on the victim as the
+    # bite. A colonist spawned with a hediff of its own (an old scar, a bad back) or one that took Heatstroke on the hot
+    # site latched at the first poll, before any bite: the plain-bite control read PASS ("no venom") with no bite at all,
+    # and the flamefang row read FAIL ("no venom") with no bite. A row whose biter never bit is UNMEASURED.
+    old = dict((k, v[0]) for k, v in GRID.items())
+    for what, born in (("a bad back", {"def": "BadBack", "severity": 1.0, "part": "Spine", "tended": False}),
+                       ("heatstroke", {"def": "Heatstroke", "severity": 0.1, "part": None, "tended": False})):
+        V._GEN.clear()
+        got = run_scene(V, Game(**dict(old, born_with=(born,), bite=False)))
+        for row in ("flamefang_bite_injects_venom", "plain_bite_carries_no_venom"):
+            check("a colonist spawned with %s, never bitten: %s reads UNMEASURED (%s)" % (what, row, got.get(row)),
+                  got.get(row) == "UNMEASURED", got)
+        V._GEN.clear()
+        got = run_scene(V, Game(**dict(old, born_with=(born,))))
+        check("a colonist spawned with %s, bitten: the first rows read PASS (%s)"
+              % (what, dict((r, got.get(r)) for r in FIRST)), all(got.get(r) == "PASS" for r in FIRST), got)
     bad = RESULTS.count(False)
     print("%s: %d of %d checks failed" % (NAME, bad, len(RESULTS)))
     return 1 if bad else 0
