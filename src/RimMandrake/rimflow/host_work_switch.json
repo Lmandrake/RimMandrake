@@ -1,11 +1,13 @@
 {
- "switches": [
+ "switches": [],
+ "lifted": [
   {
    "host": "SteveDesktop",
    "mode": "pipeline",
    "date": "2026-11-24",
-   "said": "Please switch SteveDesktop to Steve's Claude account ASAP. I had asked you to use Claude to work on pipeline tickets there to munch through all of those, starting with SteveDesktop items itself! I now see it's working on Pyrelands..."
+   "said": "Please switch SteveDesktop to Steve's Claude account ASAP. I had asked you to use Claude to work on pipeline tickets there to munch through all of those, starting with SteveDesktop items itself! I now see it's working on Pyrelands...",
+   "lifted": "2026-11-29",
+   "lifted_said": "SteveDesktop is released from any restrictions on work items. It resumes the same work as Archmagi as possible for its hardware and config to support (no further restriction to pipeline improvements)"
   }
- ],
- "lifted": []
+ ]
 }
