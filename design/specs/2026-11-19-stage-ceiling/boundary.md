@@ -38,4 +38,36 @@ state between calls, so the page has no LIFE CYCLES.
   tokens counts its list dollars at the one rate in `role_launch`, and a legacy `read_usd`/`release_usd` release lifts
   the ceiling through the same rate. Its test runs `selftest_stage_ceiling_tokens.py`.
 
+## LIMITS
+
+- **`stage_ceiling_tokens`** (`src/RimMandrake/rimflow/maturation_dispatch.json`, 250,000,000 weighted tokens for one
+  mod at one stage since its arrival). Effect: no new run launches on that mod at that stage, with a Needs Conductor
+  line, until the Conductor releases it (`releases.jsonl`). A pilot holder's per-run cap is what is left of the ceiling
+  at that stage, never less than the run cap (`holder_cap`).
+  - danger: a stage whose runs do not converge launches run after run while nobody watches. Each run stays inside its
+    own cap (the per-run spend stop), so no per-run guard sees the sum, and the sum spends an account.
+  - evidence: on 2026-11-12, from 12:12 AM to 3:10 AM PST, ExplosiveKnockback's Designer stage ran its coverage judge
+    nine times with "not covered" each time, and charged about 90M weighted tokens while the owner slept. His words:
+    *"I had assumed it would need to ask me something and then wait for me, not burn 90M tokens overnight by itself."*
+    (`conversations/2026-11-12-2150-a0f60432.md`; lesson
+    `infrastructure/state/lessons/20261113T002802Z-BENCH-ek-90m-unmeasured-reservations.md`: 7.5M of the charge was
+    measured spend.) That loop ran in the Designer stage, which this ceiling does not read. It is the same shape of
+    danger at another stage.
+  - longest: 253,808,270 weighted tokens, FlowWorks at in-game acceptance, read at its release of 2026-11-29
+    (`D:\ClaudeWork\rimmandrake\dispatcher\maturation\releases.jsonl`, `rel-953a3da217d0`). That stage converged:
+    the visit's driver found and fixed mod faults.
+  - stays: the owner's level, under 10 times the longest need. USD 60 at the build of 2026-11-14. His card of
+    2026-11-15 11:33 AM PST raised it to USD 100 ("Raise the limit to $100"; the card named the cost "a weaker guard for
+    a mod that really is burning money"). His order of 2026-11-24 raised every ceiling tenfold (*"Please raise the
+    token ceilings for EVERYTHING right now"*, commit `1a612cc1ea`), to 250,000,000 weighted tokens. It is not raised to
+    10 times the need here (a delegated evidence-for-ask call of 2026-11-29), for two reasons. A raise would also raise
+    each pilot holder's per-run cap tenfold, and the per-run spend stop is his. And the cost that the stops caused, a
+    spent ceiling with a game free, now reaches the Conductor at once as a RAISE FIRST line
+    (`RIMMANDRAKE_RAISE_SPENT_STAGE_CEILING_FREE_GAME_SAT_IDLE`, `a30e772d20`), and the Conductor releases it per mod.
+  - cost measured: the file records 15 releases from 2026-11-15 to 2026-11-29. The week study of 2026-11-22 to
+    2026-11-29 measured 15 stops by a ceiling or a run count (16.0 h), plus FlowWorks visit 14 held 25.0 h with two
+    games free, and no stop ended a runaway (`design/specs/2026-11-29-one-week-of-mods/one_page.md` section 5).
+  - the other guards on the same danger stay: the per-run spend stop, `blind_auto_cycles_per_visit` (his limit of
+    three cycles), `ingame_auto_runs_per_visit`, `steward_max_per_version`, and the account plan's leave lines.
+
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).
