@@ -1993,7 +1993,7 @@ def with_maker_trailers(top, msg):
     try:
         r = subprocess.run(["git", "interpret-trailers", "--where", "end", "--if-exists", "addIfDifferent",
                             "--if-missing", "add", *args], cwd=top, input=msg, capture_output=True, text=True,
-                           timeout=60)   # budget: danger=a hung git; longest=well under 1 s (a text filter)
+                           timeout=60)  # budget: danger=a hung git holds the landing; longest=1s (one interpret-trailers, measured 2026-11-29)
     except (OSError, subprocess.SubprocessError) as e:
         print("WARN: no maker stamp on this commit (%s)" % e, file=sys.stderr)
         return msg
