@@ -368,6 +368,9 @@ def t_waiting_counts_only_what_could_start_now():
         assert T.GROUP_WORDS[k] in L, (k, L)
     # the lane's row decides: a row that launches is not paused, whatever the rule would say of the item
     assert paused_unlisted in d2["waiting_ids"]["nonmod"], d2["where"].get(paused_unlisted)
+    # an `off` row without the game pause's words is no row of the three groups ("any other row is not")
+    d4 = run(evs, lane_rows=dict(lane, **{free: {"decision": "off", "why": "its onboard class is off"}}))
+    assert free in d4["waiting_ids"]["nonmod"], d4["where"].get(free)
     # with no lane reading given, only the owed group (the ticket's own kind) leaves a ticket out
     d3 = run(evs)
     assert set(d3["waiting_ids"]["nonmod"]) >= {paused_row, stop, free} and owed not in d3["waiting_ids"]["nonmod"]
