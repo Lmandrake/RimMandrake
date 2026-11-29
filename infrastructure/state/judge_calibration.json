@@ -2481,9 +2481,9 @@
     "src/RimMandrake/rimflow/selftest_maturation.py",
     "--submit"
    ],
-   "hash": "f5d98f15120d9043",
+   "hash": "088c7acc803cafe5",
    "last_run": {
-    "at": "2026-11-29T13:01:28Z",
+    "at": "2026-11-29T13:57:08Z",
     "cases": "3 planted case(s) ran and came out as planted",
     "exit": 0,
     "out": "ALL PASS",
@@ -2519,7 +2519,7 @@
      "id": "locked_version_passes"
     }
    ],
-   "reset_at": "2026-11-29T13:01:28Z",
+   "reset_at": "2026-11-29T13:57:08Z",
    "status": "CALIBRATED",
    "was": "CALIBRATED"
   },

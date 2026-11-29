@@ -109,20 +109,18 @@ def t_the_briefs_name_the_writer_that_stamps():
     return not lacks, lacks
 
 
-TESTS = [t_a_driver_row_carries_its_time, t_a_driver_row_names_an_open_visit, t_a_lane_row_carries_its_time,
-         t_an_early_row_carries_its_time, t_the_briefs_name_the_writer_that_stamps]
-
-
 def main():
+    tests = (t_a_driver_row_carries_its_time, t_a_driver_row_names_an_open_visit, t_a_lane_row_carries_its_time,
+             t_an_early_row_carries_its_time, t_the_briefs_name_the_writer_that_stamps)
     bad = 0
-    for t in TESTS:
+    for t in tests:
         try:
             ok, why = t()
         except Exception:
             ok, why = False, traceback.format_exc()[-800:]
         print("%s %s%s" % ("PASS" if ok else "FAIL", t.__name__[2:], "" if ok else ": %s" % (why,)))
         bad += not ok
-    print("%d of %d passed" % (len(TESTS) - bad, len(TESTS)))
+    print("%d of %d passed" % (len(tests) - bad, len(tests)))
     return 1 if bad else 0
 
 
