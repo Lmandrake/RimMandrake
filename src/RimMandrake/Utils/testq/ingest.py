@@ -254,6 +254,9 @@ def spawned_for(base, att):
 
 ITEMS_REL = os.path.join("infrastructure", "state", "items")
 REPAIR_PREFIX = "HARNESS_REPAIR_"
+# the items whose prose travels in the RUNNER shard's commit: a repair's template, and a game-up item the Dispatch step
+# files (maturation_dispatch.write_game_item_prose; design/specs/2026-11-29-dispatch-game-item-prose/boundary.md)
+PROSE_PREFIXES = (REPAIR_PREFIX, "RIMMANDRAKE_DRIVE_")
 #: the class a cause kind most likely belongs to; the builder confirms it before anything else (## classify)
 CLASS_PRIOR = {"site_hold": "SITE", "surprise": "SITE", "selftest_not_run": "MOD", "canary": "ENVIRONMENT",
                # invalid_class's stable keys: a TEST fault is the mod's own test, a GAME fault the host or game
@@ -900,8 +903,9 @@ def repo_lock(wait_s=0):
 
 
 def repair_prose_paths(git):
-    """-> the repo-relative items/HARNESS_REPAIR_*.md that repair() wrote and the RUNNER shard spawned, not yet committed:
-    they travel in the shard's commit (a template for an item the ledger never got stays behind, unpublished)."""
+    """-> the repo-relative items/<ID>.md, ID starting one of PROSE_PREFIXES (repair()'s templates, the Dispatch step's
+    game-up items), that the RUNNER shard spawned, not yet committed: they travel in the shard's commit (a template for an
+    item the ledger never got stays behind, unpublished)."""
     r = git("status", "--porcelain", "--untracked-files=all", "--", ITEMS_REL)
     if getattr(r, "returncode", 1) != 0:
         return []
@@ -909,7 +913,7 @@ def repair_prose_paths(git):
     try:
         with open(shard_path(), encoding="utf-8") as f:
             for line in f:
-                if REPAIR_PREFIX in line and '"spawn"' in line:
+                if any(p_ in line for p_ in PROSE_PREFIXES) and '"spawn"' in line:
                     with contextlib.suppress(ValueError):
                         e = json.loads(line)
                         if e.get("event") == "spawn":

@@ -326,7 +326,8 @@
   "src/RimMandrake/Utils/publish_job.py::Job.pid::or-empty": 1,
   "src/RimMandrake/Utils/publish_job.py::Job.result::except-returns-empty": 1,
   "src/RimMandrake/Utils/publish_job.py::Job.summary::or-empty": 1,
-  "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": 1
+  "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1
  },
  "reasons": {
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
@@ -1366,6 +1367,9 @@
   ],
   "src/RimMandrake/Utils/publish_job.py::git_dir::except-returns-empty": [
    "NOT A COLLAPSE: None runs the call inline, where publish.py's own toplevel() refuses a folder that git cannot read, by name (design/specs/2026-11-29-publish-outlives-its-caller/boundary.md a-call-in-a-clone)"
+  ],
+  "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": [
+   "RARE (design/specs/2026-11-29-dispatch-game-item-prose/boundary.md a-prose-write-that-fails): a write that fails leaves the item without prose, as it was before this code; file_and_publish still publishes the ledger line and the claim preflight then refuses on E12, naming its repair"
   ]
  }
 }

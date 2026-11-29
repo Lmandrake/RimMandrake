@@ -3061,10 +3061,44 @@ def _ingest():
     return ing
 
 
+def game_item_prose(item, title, why):
+    """-> the items/<ID>.md text of a game-up item the Dispatch step files (an in-game driver or a share run): a `## refs`
+    block with one confirmed `none:` line (the claim preflight's E12), and spec, verify and criteria that point at the
+    brief. Pure. Page design/specs/2026-11-29-dispatch-game-item-prose/boundary.md."""
+    return ("# %s\n\n%s\n\nFiled by the Dispatch step (maturation_dispatch.py): %s\n\n"
+            "## refs\n"
+            "none: a live run of the Maturation Pipeline; its brief (maturation.py brief) names the mod, the game, the "
+            "checks and the visit folder it writes\n\n"
+            "## spec\nThe brief that the launcher writes for this item (RM_BRIEF): run the checks it names on the game "
+            "it names and record one row per run in the visit's rows.jsonl.\n\n"
+            "## verify\n`python3 src/RimMandrake/rimflow/maturation.py next <Mod>` reads the visit's record against "
+            "the files.\n\n"
+            "## criteria\n- each check the brief names has a row of this run, classed when not PASS\n"
+            "- the game's bridge and driver lock released at the end\n" % (item, title, why))
+
+
+def write_game_item_prose(item, title, why, needs, items_dir=None):
+    """Write items/<ID>.md for a game-up item when it has none (game_item_prose). -> its path, or None when nothing was
+    written (another `needs`, a file that exists, or a write that failed: the claim preflight then names the repair)."""
+    if needs != "game-up":
+        return None
+    d = items_dir or os.path.join(_ingest().REPO, "infrastructure", "state", "items")
+    path = os.path.join(d, "%s.md" % item)
+    if os.path.exists(path):
+        return None
+    try:
+        with open(path, "x", encoding="utf-8") as f:
+            f.write(game_item_prose(item, title, why))
+    except OSError:
+        return None
+    return path
+
+
 def file_and_publish(item, title, why, needs="offline", spec=None):
     """Spawn the build item as RUNNER under this item (the way ops_watch files its alarms: DISPATCHER only notes) and
     publish the RUNNER shard, under the dispatch clone's ingest lock; detached_helper refuses an item not filed on
-    origin/main. -> (ok, text)."""
+    origin/main. A game-up item gets its items/<ID>.md (write_game_item_prose), published in the shard's commit
+    (ingest.repair_prose_paths). -> (ok, text)."""
     import dispatcher as D
     lk = D.git_lock()
     if lk is None:
@@ -3075,6 +3109,7 @@ def file_and_publish(item, title, why, needs="offline", spec=None):
                               "--title", title, *(["--spec", spec] if spec else []), "--why", why)
         if rc:
             return False, "spawn refused: %s" % out
+        write_game_item_prose(item, title, why, needs)
         pub = ing.publish(1, message="ledger: maturation dispatch filed %s" % item)
         return True, "filed %s; publish: %s" % (item, str(pub))
     finally:

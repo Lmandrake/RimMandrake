@@ -286,6 +286,7 @@
   "design/specs/2026-11-28-seal-steward-section/boundary.md": "src/RimMandrake/rimflow/selftest_seal_steward_section.py",
   "design/specs/2026-11-28-visit-first/boundary.md": "src/RimMandrake/rimflow/selftest_visit_first.py",
   "design/specs/2026-11-28-visit-share-free-game/boundary.md": "src/RimMandrake/rimflow/selftest_visit_share.py",
+  "design/specs/2026-11-29-dispatch-game-item-prose/boundary.md": "src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py",
   "design/specs/2026-11-29-release-live-run/boundary.md": "src/RimMandrake/rimflow/selftest_release_live_run.py",
   "design/specs/2026-11-29-ceiling-raise-free-game/boundary.md": "src/RimMandrake/rimflow/selftest_ceiling_raise.py",
   "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py",
