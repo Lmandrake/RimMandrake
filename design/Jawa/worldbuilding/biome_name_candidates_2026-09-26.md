@@ -41,7 +41,7 @@ plain`, `glowforest`, `grassland`, `lava field`, `orbit`, `scarlands`, `space`. 
 labels nor any of the nine candidates (Slime, Slough, Registry, Ringing Ice, Dirty Ice, White Slabs,
 Slagwood, Breathing Ground, Smelter Wood, Midden, Dead Ends, Scour) matches or contains one. Nearest
 brushes, noted per biome: *Nightside Ice* ↔ `ice sheet`/`sea ice`/`glacial plain` (the rename removes
-it); *Wasteland* ↔ `scarlands` (a different word; our own `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) sheet is the real neighbour).
+it); *Wasteland* ↔ `scarlands` (a different word; our own old sheet `the_scarlands.md` (deleted 2026-11-28, `design/RimMandrake/old_biome_files_deleted_2026-11-28.md`; now `design/concepts/Warscar/design.md`) is the real neighbour).
 Modded biome labels in the 600-mod list were NOT swept — only vanilla, as briefed.
 
 Repo-internal collision sweep (grep over `design/` and `src/`, `.md`/`.xml`/`.json`): *Slagwood*, *Ringing

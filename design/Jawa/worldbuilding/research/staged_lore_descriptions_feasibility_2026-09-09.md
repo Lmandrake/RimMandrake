@@ -83,7 +83,7 @@ Consumers that go stale if this is skipped: `Tradeable.cs:133`,
 `:245–261`.** Same shape (memoize-on-first-read, no clear path), returning
 `descriptionShort` if set else `description`. Read via `Hediff.Description`
 (`Verse/Hediff.cs:320`) and `Hediff_PainField.cs:69`, `Hediff_MissingPart.cs:61–63`.
-Matters the moment the **Scarlands mark** hediff (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §7b) wants
+Matters the moment the **Scarlands mark** hediff (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §7b) wants
 staged text — the mark's meaning is exactly the sort of thing the ladder reveals.
 Same invalidation route: reflection null.
 
@@ -137,7 +137,7 @@ API. The mechanism is therefore *mutate the def, clear two caches*:
 1. **`GameComponent_LoreStage`** (Game-scoped, so it rides the `.rws` and one
    colony's progress cannot leak into another). Scribes an `int` stage per
    *ladder*, not one global stage — the Scarlands ladder has five rungs
-   (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §GM 1–5) and the Contagion / war-lab / Webwork ladders
+   (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §GM 1–5) and the Contagion / war-lab / Webwork ladders
    will advance independently. `Dictionary<string ladderId, int stage>`.
 2. **A data-side table, rules as data** — XML or JSON keyed
    `ladderId → defType → defName → { stage: text }`, with `stage 0` holding the
@@ -174,7 +174,7 @@ the data:
   description is still §P register; the §GM ladder is delivered by the pilgrim
   ends and the bastion record in the Ancients' own words, which is a **quest-text
   surface, not a def-description surface**.
-- The existing hard ban (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §6 ban 1) is already linter-checkable;
+- The existing hard ban (`design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §6 ban 1) is already linter-checkable;
   the staged table must be added to whatever that linter reads, or the feature
   quietly creates five new places for a leak per def.
 - **UNVERIFIED:** whether a §6 ban-1 linter exists today. I did not look for one;

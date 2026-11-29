@@ -193,7 +193,7 @@ Steel deep deposit (F11). That is the whole of "things like iron".
 | | bezoars | F7 carcass seams | `RM_MiddenshellSeam`, `RM_MiddenshellVitrifiedSeam` | BUILT |
 | | salt, glass | F5 basin crust | none | PROMISED `design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):246` |
 | | uranium, components | F10 warcasket cores, war salvage | loot | PROPOSED (`design/concepts/Wastes/rewrite_choices.md (old Wastes sheet; deleted 2026-11-28; §8 and §10 kept verbatim in design/concepts/Wastes/old_text_carried_2026-11-28.md):247-253` names the salvage) |
-| **Warscar** | Beskar, durasteel, spacer components | F10/F12 sealed salvage trove, stripped fleet | loot table | PROPOSED; trove PROMISED `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):190,233` |
+| **Warscar** | Beskar, durasteel, spacer components | F10/F12 sealed salvage trove, stripped fleet | loot table | PROPOSED; trove PROMISED `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):190,233` |
 | **Weeping Stones** | seep-salt | F5 crust off steamfrond vents (the only source) | `RM_SeepSalt` | BUILT |
 | **Miasma** | delta salt | F5/F7 | `RM_DeltaSalt` | BUILT |
 | **Stillsand** | glass sand, fine sand | F8 sieve | `RM_SandSieve` | BUILT |

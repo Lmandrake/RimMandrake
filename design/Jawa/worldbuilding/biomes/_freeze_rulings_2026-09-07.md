@@ -491,7 +491,7 @@ weather** — aerosolised toxin still suspended over the province, settling out 
 a corrosive fall when the air stills. It is **not rain**, needs no carve-out from
 the rain law, and fits the biome's identity as a wounded place.
 
-**Amends:** `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) — replace ToxRain-as-weather with the aerosol.
+**Amends:** `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) — replace ToxRain-as-weather with the aerosol.
 **Owed:** a name that is not "rain", and a settling mechanism (when the air
 stills — which [R4] now lets you site).
 
@@ -513,7 +513,7 @@ the export gains its drying process.
 
 **Ruled:** the engineered-bioweapon origin is gated across the board. **The
 player may INFER it; the player is never TOLD it.** Partition `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md),
-`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) and `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) the way `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) already is.
+`design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) and `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) the way `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) already is.
 
 Keeps the discovery available as a late-campaign payoff instead of spending it
 in a biome description.

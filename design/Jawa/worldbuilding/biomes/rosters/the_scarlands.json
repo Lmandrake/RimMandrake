@@ -463,26 +463,26 @@
     }
   ],
   "law_sources": [
-    "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4 (the sorts), §6 bans, §0 donor inventory (scaria 0.5 kept, fish population zero kept)",
+    "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4 (the sorts), §6 bans, §0 donor inventory (scaria 0.5 kept, fish population zero kept)",
     "_assignment_prep.md §9",
     "_freeze_rulings_2026-09-07.md R23 (war aerosol, not rain), R25 (§GM never in player text), R17",
     "owner cards 2026-09-09"
   ],
   "new_defs": [
     {
-      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
+      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
       "kind": "plant",
       "mechanic_load": "none blocking for the def; glower-fuel harvest rides SCARLANDS_MECHANICS_1",
       "name": "the Glowers — black radiotrophic crust flora (crater-bowl varnish; harvestable radiogenic fuel + pigment)"
     },
     {
-      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
+      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
       "kind": "creature",
       "mechanic_load": "C#: scaria-onset behavior (SCARLANDS_MECHANICS_1); AA_SpinedGow is the interim body",
       "name": "plated grazer signature (rhino-armored crust browser, the scaria host)"
     },
     {
-      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
+      "from_sheet": "design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) §4",
       "kind": "creature",
       "mechanic_load": "none blocking; AA_Helixien is the interim body",
       "name": "mortuary guild carrion-specialist (dedicated body)"

@@ -32,7 +32,7 @@ that goes.
 
 ## 1. What you have said about it (verbatim, dated)
 
-- 2026-09-21 (sheet amendment, `D:\design/concepts/LeaningScrub/rewrite_choices.md (old Leaning Scrub sheet; deleted 2026-11-28)`):
+- 2026-09-21 (sheet amendment, `design/concepts/LeaningScrub/rewrite_choices.md (old Leaning Scrub sheet; deleted 2026-11-28)`):
   *"'cover everywhere' is interpreted only for smaller things than you. People stand out. Except for the
   venomvine, that should be man-height or more."*
 - 2026-09-29 (bedazzle sitting, ruling 6): *"The art for the venomvine should be especially rich, varied,

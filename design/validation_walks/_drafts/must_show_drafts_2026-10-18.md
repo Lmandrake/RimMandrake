@@ -106,8 +106,8 @@ no visual surface — no bar: a pure data patch (zeroes `startingCountAtWorldCre
 
 ## RimMandrake/Scarlands
 ### must show
-- [ ] `warscar_battlefield_still_legible` — the ground reads as a battlefield where the whole story is still legible, except who the enemy was (source: sheet, owner-ratified, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):15`)
-- [ ] `warscar_rainbow_pools_reaction_not_life` — the rainbow pools are bright and pretty but read as reaction and acid, not life (source: owner, verbatim, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):237`: "The color isn't life, it's reaction and acid.")
+- [ ] `warscar_battlefield_still_legible` — the ground reads as a battlefield where the whole story is still legible, except who the enemy was (source: sheet, owner-ratified, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):15`)
+- [ ] `warscar_rainbow_pools_reaction_not_life` — the rainbow pools are bright and pretty but read as reaction and acid, not life (source: owner, verbatim, `design/concepts/Warscar/rewrite_choices.md (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md):237`: "The color isn't life, it's reaction and acid.")
 - [ ] `warscar_hospice_droids_strange_insides` — the deserter droids are interesting cases whose bodies hold strange features from a slow death (source: owner, `I/WARSCAR_HOSPICE_DESERTERS_1.md:5`)
 - [ ] `warscar_jurrox_ultra_gaunt` — the (renamed) jurrox in the Warscar reads as ultra-gaunt, wonderfully grotesque (source: owner, `OWNER.jsonl:698` ts 2026-10-16T12:16:39Z JURROX_MIGRATE_INTO_WARSCAR_GAUNT)
 

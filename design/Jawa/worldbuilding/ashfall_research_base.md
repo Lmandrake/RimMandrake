@@ -79,7 +79,7 @@ How it braids with standing canon:
   final ruled list** — the landmark is placed live via the bridge and must read back
   from the live world (this item's verify), which is a bridge sitting, not a doc.
 - Content stays a POINT: one tile's dungeon, never terrain-scale. The biome around
-  it is the Contagion's own (`design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) owns everything ambient).
+  it is the Contagion's own (`design/concepts/Contagion/design.md` owns everything ambient; it replaced the old Contagion sheet, deleted 2026-11-28).
 
 ## 4. Dungeon sketch (DRAFTED this pass — layout concept only)
 

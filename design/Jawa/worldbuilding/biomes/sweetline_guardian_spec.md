@@ -3,7 +3,8 @@
 **The one authoritative spec** for the sweetline tree's wool economy, the scratching-tree
 behaviour, the bark-warden guardian and its activation, tree placement, and their settings.
 Every owner question on `LEANINGSCRUB_SWEETLINE_GUARDIAN_1` is ruled (2026-10-03). The former
-`design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub page leaningscrub sweetline guardian activation of 2026-10-02; deleted 2026-11-28) was merged here and is now a pointer.
+`leaningscrub_sweetline_guardian_activation_2026-10-02.md` (deleted 2026-11-28, `design/RimMandrake/old_biome_files_deleted_2026-11-28.md`)
+was merged here.
 The owner-facing account of how this was reached is `Transient/barkwarden_readout_2026-10-03.md`
 (transient; this file is the authority).
 

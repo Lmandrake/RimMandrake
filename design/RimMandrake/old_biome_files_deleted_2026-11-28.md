@@ -228,8 +228,10 @@ files. They were handled in four ways.
   with the old file's kind and the date it went, for example `design/concepts/TheForge/rewrite_choices.md` (old Forge
   sheet; deleted 2026-11-28; §6 and §8 kept verbatim in `design/concepts/TheForge/old_text_carried_2026-11-28.md`).
   A section number after the reference is a section of the old file. `design/RimMandrake/biome_rulings.md` names
-  `design/concepts/Cauldron/design.md` as RM_Cauldron's design. `design/INDEX.md` was regenerated with its own tool
-  (`src/RimMandrake/Utils/doc_roster.py --write`).
+  `design/concepts/Cauldron/design.md` as RM_Cauldron's design. Where a sentence gives the old file a role now (the
+  biome's sheet, what it owns or carries), the reference names the biome's `design/concepts/<Biome>/design.md`
+  instead. Where a sentence is about the old file's own name, the old name stays, marked as deleted. `design/INDEX.md`
+  is made only by its own tool (`src/RimMandrake/Utils/doc_roster.py --write`).
 - **Two tools read a deleted file, and were repaired, test first.** `src/RimMandrake/Utils/rimbench/mapgen_v0.py
   --selftest` read the Deep Desert sheet: it now reads that sheet from git at its last commit (red after the deletion,
   5/5 after the repair). `src/RimMandrake/Cauldron/selftest_cauldron_trunk_deposits.py` checked that the trunk-deposits

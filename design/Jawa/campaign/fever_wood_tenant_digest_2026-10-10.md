@@ -203,9 +203,9 @@ option's reward are mutually exclusive.
 
 ## Sources read
 
-`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28), `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28)`,
-`…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood fauna roster; deleted 2026-11-28)`, `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood rm cast proposal of 2026-09-24; deleted 2026-11-28)`,
-`…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28)`, `…/design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28)`, `design/Jawa/story_sitting_cards_2026-10-10.md`,
+`design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28), `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood deep and mud of 2026-09-23; deleted 2026-11-28)`,
+`design/concepts/FeverWood/rewrite_choices.md (old Fever Wood fauna roster; deleted 2026-11-28)`, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood page fever wood rm cast proposal of 2026-09-24; deleted 2026-11-28)`,
+`design/concepts/FeverWood/rewrite_choices.md (old Fever Wood bedazzle review; deleted 2026-11-28)`, `design/concepts/FeverWood/rewrite_choices.md (old Fever Wood kit spec; deleted 2026-11-28)`, `design/Jawa/story_sitting_cards_2026-10-10.md`,
 `design/Jawa/campaign/CAMPAIGN_ARC_GATHER.md`, `design/Jawa/reconciled_lore/{03_deep_history,06_the_ship,09_arcs_dungeons_quests}.md`,
 `design/Jawa/worldbuilding/{ANCIENTS_AS_RAKATA_SPEC,rakatan_legacy_index}.md`, `design/Jawa/antiquities_design.md`,
 `design/validation_walks/RimMandrake/FeverWood.md`, `design/RimMandrake/gpt_reviews/DESIGN_PASS_2026-10-08.md`,

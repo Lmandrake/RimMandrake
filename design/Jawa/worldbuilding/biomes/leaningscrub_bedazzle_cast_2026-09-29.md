@@ -6,7 +6,7 @@
 **Feeds:** `LEANINGSCRUB_RULED_CONTENT_1` (defs) + `LEANINGSCRUB_MECHANICS_BUILD_1` (wind spine)
 **Authorities:** `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub bedazzle review; deleted 2026-11-28) (the review; volley CLOSED),
 both tickets above (every ruling below is fixed), the frozen sheet `design/concepts/LeaningScrub/rewrite_choices.md` (old Leaning Scrub sheet; deleted 2026-11-28)
-(voice only — never edited; ⚠️ `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) is the Long Shade, a different biome).
+(voice only — never edited; ⚠️ the old `desert.md` was the Long Shade's sheet, a different biome; both old sheets were deleted 2026-11-28, `design/RimMandrake/old_biome_files_deleted_2026-11-28.md`).
 Mod: `src/RimMandrake/LeaningScrub/`.
 
 ## 0. Shared law — every card obeys this without restating it

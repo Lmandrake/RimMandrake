@@ -45,7 +45,7 @@ world carries must BE the RimMandrake def. Never a RUT_ twin"). Its one exceptio
 | 12 | RM_WeepingStones | the Weeping Stones | surface land | RUT_WeepingStones | `design/concepts/WeepingStones/rewrite_choices.md` (old Weeping Stones sheet; deleted 2026-11-28; §12 and the claim law kept verbatim in design/concepts/WeepingStones/old_text_carried_2026-11-28.md) |
 | 13 | RM_Greentide | the Greentide | surface land | RUT_Greentide | `design/concepts/Greentide/rewrite_choices.md` (old Greentide sheet; deleted 2026-11-28) |
 | 14 | RM_Webwork | the Webwork | surface land | RUT_Webwork | `design/concepts/Webwork/rewrite_choices.md` (old Webwork sheet; deleted 2026-11-28) |
-| 15 | RM_Warscar | **Warscar** (no article; label defect) | surface land | RUT_Scarlands ("the Warscar") | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §§GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) |
+| 15 | RM_Warscar | **Warscar** (no article; label defect) | surface land | RUT_Scarlands ("the Warscar") | `design/concepts/Warscar/rewrite_choices.md` (old Warscar sheet; deleted 2026-11-28; §GM kept verbatim in design/concepts/Warscar/old_text_carried_2026-11-28.md) |
 | 16 | RM_RustCathedral | the Rust Cathedral | surface land | RUT_RustCathedral | the_rust_cathedral.md |
 | 17 | RM_Miasma | the Miasma | surface land | RUT_Miasma | `design/concepts/Miasma/rewrite_choices.md` (old Miasma sheet; deleted 2026-11-28) |
 | 18 | RM_FeverWood | the Fever Wood | surface land | RUT_FeverWood | `design/concepts/FeverWood/rewrite_choices.md` (old Fever Wood sheet; deleted 2026-11-28) |
