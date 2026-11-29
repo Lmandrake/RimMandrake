@@ -1,0 +1,34 @@
+# UtilityCreatures: journal
+
+This is the mod's memory for the Maturation Pipeline (`design/specs/2026-11-13-maturation-pipeline.md` §5, "The steward and the journal").
+The top part, **the mod as it stands**, is rewritten at every stage change and stays under two screens. The
+**history** below it is only ever added to.
+
+Utility creatures entered the pipeline at intake from the Pre-Design Concepts store. The owner picked the concept to
+flesh out on his card of 9:25 PM PST 2026-11-27 (OWNER:1795844069039574736), and two design-talk passes followed by card
+the same night. The store rule makes a picked concept a mod at the intake (`design/pre_design_concepts/README.md`).
+Admission does not move it past intake.
+
+## The mod as it stands
+
+- **Waiting on:** the Designer's first touch (item RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS), and
+  its readiness list (none written yet). The Dispatch step launches nothing at intake.
+- **Stage now:** Intake, ideas waiting, since 2026-11-28 9:48 PM PST.
+- **Mod:** `src/RimMandrake/UtilityCreatures` (proposed: mandrake.rm.utilitycreatures, namespace
+  RimMandrake.UtilityCreatures, prefix RM_). The folder does not exist yet.
+- **Design Version:** 0.1.0, open (`version/VERSION.json`). No locked design. His answers so far and the open points:
+  `admission_proposal.md`.
+- **Design input:** `design/pre_design_concepts/utility_creatures.md` (his words, both design-talk passes, word for
+  word); the dry walk `design/concepts/_dry_walk/UtilityCreatures/` (a stand-in's answers, input only).
+- **First-touch Designer item:** RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS.
+- **Next:** the Designer's first touch: with him, pick the two animals (one digs, one cuts trees) and each one's own
+  behaviour.
+
+## History
+
+### 2026-11-28 9:48 PM PST, admitted to ideas waiting (Intake) (by BENCH)
+
+- BENCH, item RIMMANDRAKE_FLESH_OUT_UTILITY_CREATURES_AND_SHARED_SPOTS_HIS_PICK: seeded at intake. Measured the same
+  day: no mod folder (`src/RimMandrake/UtilityCreatures` absent). Settled by his cards: animals only (droids go to the
+  droid mod), no shovel, the animal digs by itself and training directs it, one click one job, three meta-rules for its
+  own digging, each species specified with him, first version two animals (dig and cut).

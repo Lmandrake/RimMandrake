@@ -8,6 +8,7 @@
 - **Code:** none. Measured 2026-11-26 with `git grep -il "utility.creature\|UtilityCreature\|dig this pit" -- src`: no mod code. The two hits are a different thing (`WallsSlotsUtility.CreatureLine` in `D:\Luke\dev\RimMandrake\src\RimMandrake\HugeThings\`).
 - **Last offered:** 2026-11-27
 - **His answer:** Flesh out now with the Conductor (his card answer of 9:25 PM PST 2026-11-27: he picked 'Utility creatures' and 'Shared work spots')
+- **Went to:** the Maturation Pipeline intake as the new mod UtilityCreatures, `design/concepts/UtilityCreatures/` (2026-11-28), animals only. Its first-touch Designer item `RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS` carries the design talk on, with him: the two first animals and each one's own behaviour. His answers so far: `design/concepts/UtilityCreatures/admission_proposal.md`.
 
 ## His words
 
