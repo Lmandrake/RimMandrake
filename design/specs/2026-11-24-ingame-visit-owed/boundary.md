@@ -29,6 +29,11 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   The dispatch row names the unit in its live list (an in-game run) or in its waits_on (a run that the visit gate waits
   on: a zero-token certificate rerun or deploy, or a writer of the mod's files that is placed on no mod, such as a fast
   add). Confirmed dead units leave the visit uncovered. An unreadable unit or occupancy reads UNMEASURED.
+- **planned-stop-is-quiet.** A visit whose dispatch row carries a planned stop reads like a held visit: measured zero
+  `quiet` when nothing else waits. A planned stop is the pipeline's pause of all or of the mod (`pipeline_paused`,
+  klass `planned`) or `pipe off` (klass `held`). Any other stop, an owner card included, still waits. A paused mod
+  leaves another mod's wait as it was. Why: FlowWorks visit 15 owed 9 bridge checks from 7:07 to 11:18 AM PST
+  2026-11-29 under his PIPELINE PAUSED (all), and the alarm rang at 239 min on a stop that was his order.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
   when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
   on the sense beat.
@@ -49,7 +54,8 @@ named the mod), so it never passed 30 min until 3:45 PM PST 2026-11-28. The Cond
   a check does not restart the clock. A check added to the owed list is no progress. The first sight of a visit starts
   at 0. Over 4 h raises one fixed alarm, `OPS_INGAME_VISIT_NO_PROGRESS`, with a line in the Conductor log. The line:
   a check takes minutes and the longest wait on a live rerun measured 1.5 h (5325 s); visit 14 sat 21 h.
-- **visit-stuck-quiet-resets.** A held, blocked or exit-met visit, or one with no owed bridge checks, reads measured 0
+- **visit-stuck-quiet-resets.** A held, blocked or exit-met visit, a visit under a planned stop (`planned-stop-is-quiet`),
+  or one with no owed bridge checks, reads measured 0
   `quiet` and forgets its clock. A new visit number starts its own clock.
 - **visit-stuck-unmeasured.** A stale or unreadable dispatch reading, a missing visit block or a missing owed-check
   list reads UNMEASURED and leaves the clock as it was. A torn clock file starts the clock again; it never gives an age

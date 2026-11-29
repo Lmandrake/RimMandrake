@@ -3492,8 +3492,19 @@ INGAME_VISIT_OWED_KEY = "maturation.ingame_visit_owed_no_driver_min"
 INGAME_LOCK_QUERY_S = 0.25              # a local snapshot, below the 15 s sense beat even for a lock caught mid-write
 
 
+def planned_stop(rd, mod):
+    """-> the dispatch row's planned stop of `mod`, or "": the pipeline's pause (of all or of the mod: the row's
+    pipeline_paused, klass planned) or `pipe off` (klass held). Such a visit has no driver by plan, not by a fault
+    (FlowWorks visit 15 sat 4 h under his PIPELINE PAUSED (all) of 2026-11-29 and INGAME_VISIT_NO_DRIVER rang)."""
+    row = _obj(_obj(rd.get("mods")).get(mod))
+    if row.get("pipeline_paused"):
+        return str(row["pipeline_paused"])
+    return str(row.get("why") or row.get("klass")) if row.get("klass") in ("planned", "held") else ""
+
+
 def ingame_visit_owed(now, rd, last, rules):
-    """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver."""
+    """Longest observed wait with bridge checks owed and no Arch lock holder or live pipeline driver. A visit under a
+    planned stop (`planned_stop`) waits by plan: it reads like a held one."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
     if at is None or at > now + 300 or now - at > MATURATION_READING_MAX_AGE_S:
@@ -3505,7 +3516,7 @@ def ingame_visit_owed(now, rd, last, rules):
     for mod, e in entries.items():
         if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
             return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
-        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met":
+        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod):
             continue
         checks = e.get("bridge_checks")
         if not isinstance(checks, list):
@@ -3616,7 +3627,7 @@ def ingame_visit_stuck(now, rd):
     for mod, e in entries.items():
         if not isinstance(e, dict) or e.get("hold_unreadable") or e.get("error"):
             return U("%s: %s" % (mod, _obj(e).get("error") or "visit or hold unreadable"), unit)
-        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met":
+        if e.get("blocked") or e.get("held") or e.get("owed") == "exit met" or planned_stop(rd, mod):
             continue
         checks = e.get("bridge_checks")
         if not isinstance(checks, list):

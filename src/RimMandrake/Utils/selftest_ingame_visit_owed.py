@@ -49,7 +49,7 @@ def write(path, data):
     path.write_text(json.dumps(data) + "\n", encoding="utf-8")
 
 
-def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=False, live=None, **visit):
+def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=False, live=None, pause=None, **visit):
     write(TMP / "holds.json", {"holds": [{"mod": "FlowWorks", "date": "2026-11-22", "said": "wait"}] if held else []})
     write(VERSION / "stage_record.json", {"stage": "in_game"})
     write(VERSION / "test_table.json", {"tests": {"bridge": {}, "failed": {}, "omitted": {},
@@ -61,7 +61,8 @@ def dispatch(age=60, *, now=NOW, checks=("bridge", "testq", "failed"), held=Fals
                                 "live_units": [] if live is None else live}, **visit)}
     rd = MD.tick(str(ROOT), dict(MD.load_cfg(), advancing=["FlowWorks"], ingame_enabled=False), False, now=now,
                  fx={"autonomy": False, "facts": lambda: facts, "account": lambda: (True, ""), "known": set,
-                     "releases": lambda: [], "convergence": lambda r, d: d, "code": lambda: "tree"})
+                     "releases": lambda: [], "convergence": lambda r, d: d, "code": lambda: "tree",
+                     **({"pause": lambda t: pause} if pause else {})})
     write(READING, rd)
     return rd
 
@@ -251,6 +252,44 @@ def t_visit_writer_wait_is_busy():
               % (life, row.get("waits_on"), expected, got))
 
 
+def pause_state(scope="all"):
+    """The pause the tick reads: the whole pipeline's, or one mod's (pipeline_pause.state's shape)."""
+    e = {"why": "his order: no new work starts until Archmagi's load falls", "by": "BENCH@Archmagi", "at": NOW - 3600,
+         "until": None, "until_release": True}
+    return {"all": e if scope == "all" else None, "mods": {} if scope == "all" else {scope: dict(e, mod=scope)},
+            "error": None, "said": []}
+
+
+def t_planned_stop_is_quiet():
+    """2026-11-29 7:07 to 11:18 AM PST: FlowWorks visit 15 owed 9 bridge checks under the owner's PIPELINE PAUSED (all)
+    (no new work until Archmagi's load falls), and INGAME_VISIT_NO_DRIVER rang at 239 min. A planned stop (the
+    pipeline's pause of all or of the mod, or `pipe off`: dispatch klass planned or held) is no missing driver."""
+    for label, pz in (("pause of all", pause_state()), ("pause of the mod", pause_state("FlowWorks"))):
+        rd = dispatch(pause=pz)
+        row = rd.get("mods", {}).get("FlowWorks", {})
+        check(bool(row.get("pipeline_paused")), "planned-stop-is-quiet: the tick marks the %s on the row (%s)"
+              % (label, row.get("decision")))
+        p = waited(rd, 60)
+        check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "quiet",
+              "planned-stop-is-quiet: a visit under the %s reads 0 quiet, not waiting (%s/%s)" % (label, state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="control_off", klass="held", why="OFF by pipe (stage:in_game)")
+    p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "quiet",
+          "planned-stop-is-quiet: a visit under `pipe off` reads 0 quiet (%s/%s)" % (state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="owner", klass="owner", why="a card for him")
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "planned-stop-is-quiet: any other stop still waits (%s/%s)" % (state(p), p.get("v")))
+    rd = dispatch(pause=pause_state())
+    rd["ingame_testq"]["Pyrelands"] = dict(rd["ingame_testq"]["FlowWorks"])
+    rd["mods"]["Pyrelands"] = dict(rd["mods"]["FlowWorks"], pipeline_paused=None, klass="wait", decision="settling")
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and (p.get("x") or {}).get("waiting") == {"Pyrelands": 1},
+          "planned-stop-is-quiet: a paused mod does not quiet another mod's wait (%s)" % (p.get("x") or {}).get("waiting"))
+
+
 def t_could_not_look_is_unmeasured():
     rd = dispatch()
     LOCKS[1].write_text("broken", encoding="utf-8")
@@ -320,8 +359,9 @@ STUCK = "maturation.ingame_visit_stuck_h"
 STUCK_AID = "INGAME_VISIT_STUCK:" + STUCK
 
 
-def visit_rd(at, owed=("sc_river", "PIT_LOOK"), ran=("sc_ice",), visit=14, held=False, blocked=(), exit_met=False):
-    return {"at": at, "ingame_testq": {"FlowWorks": {
+def visit_rd(at, owed=("sc_river", "PIT_LOOK"), ran=("sc_ice",), visit=14, held=False, blocked=(), exit_met=False,
+             row=None):
+    return {"at": at, "mods": {"FlowWorks": row or {"decision": "settling", "klass": "wait"}}, "ingame_testq": {"FlowWorks": {
         "visit": visit, "opened": OW.iso(NOW - 86400), "owed": "exit met" if exit_met else "exit not met",
         "blocked": list(blocked), "held": held, "hold_unreadable": False, "ran_in_visit": list(ran),
         "bridge_checks": list(owed)}}}
@@ -362,7 +402,10 @@ def t_visit_stuck_quiet_resets():
     stuck(t, visit_rd(t))
     stuck(t + 7200, visit_rd(t + 7200))
     for name, rd in (("held", visit_rd(t + 7300, held=True)), ("blocked", visit_rd(t + 7300, blocked=["x"])),
-                     ("exit met", visit_rd(t + 7300, exit_met=True)), ("no owed checks", visit_rd(t + 7300, owed=()))):
+                     ("exit met", visit_rd(t + 7300, exit_met=True)), ("no owed checks", visit_rd(t + 7300, owed=())),
+                     ("paused", visit_rd(t + 7300, row={"decision": "pipeline_paused", "klass": "planned",
+                                                        "pipeline_paused": "PIPELINE PAUSED (all): his order"})),
+                     ("pipe-off", visit_rd(t + 7300, row={"decision": "control_off", "klass": "held"}))):
         stuck(t, visit_rd(t))
         stuck(t + 7200, visit_rd(t + 7200))
         p = stuck(t + 7300, rd)
@@ -400,6 +443,10 @@ def main():
     t_live_pipeline_visit_is_busy()
     t_zero_token_rerun_wait_is_busy()
     t_visit_writer_wait_is_busy()
+    try:
+        t_planned_stop_is_quiet()
+    except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
+        check(False, "t_planned_stop_is_quiet raised %s: %s" % (type(e).__name__, e))
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     for t in (t_visit_stuck_clock, t_visit_stuck_quiet_resets, t_visit_stuck_unmeasured):
