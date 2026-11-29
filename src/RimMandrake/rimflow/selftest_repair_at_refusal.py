@@ -442,6 +442,55 @@ def t_a_raced_cert_rerun_publish_starts_again():
           "a-raced-cert-rerun-publish-starts-again: an older result's conflict text starts it again (%s)" % got)
 
 
+def t_the_cert_rerun_writes_the_derived_testq_blocks():
+    """RIMMANDRAKE_FIX_STAGE_SIX_CHECKS_SELFTEST_RED_ON_MAIN_PYRELANDS (2026-11-29): Pyrelands reached Stage 6 with 4
+    takeable checks and no testq block, and selftest_stage6_checks went red on main; the fifth hand resync of a file a
+    tool makes (e06bd5f6e5, 4f0fba6d6a, be36a0c846, a1b784d9b0). The rerun unit already publishes the table, so it
+    applies the derived blocks after `certificate --run` and before it looks for a change to publish."""
+    import types
+    mod = "FakeFlow"
+    rel = "design/concepts/%s/version/test_table.json" % mod
+    calls = []
+    apply_rc = [0]
+
+    def runner(argv, cwd=None, **kw):
+        calls.append(list(argv))
+        if "certificate" in argv:
+            return types.SimpleNamespace(returncode=0, stdout=json.dumps({"ok": True, "rows": [], "run": {}}), stderr="")
+        if "apply" in argv:
+            return types.SimpleNamespace(returncode=apply_rc[0], stdout="", stderr="boom" if apply_rc[0] == 1 else "")
+        if argv[:2] == ["git", "status"]:
+            return types.SimpleNamespace(returncode=0, stdout=" M %s\n" % rel, stderr="")
+        if argv[0] == "./publish":
+            return types.SimpleNamespace(returncode=0, stdout="PUBLISHED 0123abcd\n", stderr="")
+        return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+    d = tempfile.mkdtemp(prefix="rerunblocks_")
+    old = MD.rerun_dir
+    MD.rerun_dir = lambda: d
+    try:
+        runs = {}
+        for rc in (0, 2, 1):
+            calls.clear()
+            apply_rc[0] = rc
+            res = MD.cert_rerun_worker(mod, "k", "rm-cert-rerun-x", runner=runner, take=lambda item: (d, "made"),
+                                       now=lambda: NOW)
+            runs[rc] = (res, list(calls))
+    finally:
+        MD.rerun_dir = old
+    res, seq = runs[0]
+    cert = [i for i, a in enumerate(seq) if "certificate" in a]
+    tq = [i for i, a in enumerate(seq) if any(str(x).endswith("testq_blocks.py") for x in a) and "apply" in a]
+    st = [i for i, a in enumerate(seq) if a[:2] == ["git", "status"]]
+    check(cert and tq and st and cert[0] < tq[0] < st[0] and seq[tq[0]][-1] == mod and res.get("published") == "0123abcd",
+          "the-cert-rerun-writes-the-derived-testq-blocks: apply MOD after the certificate, before the publish look (%s)"
+          % seq)
+    check(not runs[2][0].get("testq_error") and runs[2][0].get("published") == "0123abcd",
+          "the-cert-rerun-writes-the-derived-testq-blocks: exit 2 (before blind) is no error and the publish goes on")
+    check("exit 1" in str(runs[1][0].get("testq_error")) and runs[1][0].get("published") == "0123abcd",
+          "the-cert-rerun-writes-the-derived-testq-blocks: another exit is said in testq_error, the stamps still land "
+          "(%s)" % runs[1][0].get("testq_error"))
+
+
 def main():
     for t in (t_form_note_repairs_and_continues, t_form_refusal_names_its_repair, t_every_brief_carries_the_repair_line,
               t_a_launch_that_never_started_is_form, t_a_repair_launch_refused_names_the_conductor,
@@ -451,7 +500,7 @@ def main():
               t_a_refused_repair_launch_reuses_its_filed_item, t_repairing_is_a_named_wait_never_paused,
               t_a_pool_refusal_is_a_wait, t_a_pool_refused_repair_launch_spends_no_try,
               t_an_owed_pool_refusal_owes_no_repair, t_a_pool_refused_cert_rerun_starts_again,
-              t_a_raced_cert_rerun_publish_starts_again):
+              t_a_raced_cert_rerun_publish_starts_again, t_the_cert_rerun_writes_the_derived_testq_blocks):
         try:
             t()
         except Exception as e:      # noqa: BLE001  one test's crash is that test's FAIL

@@ -607,16 +607,16 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "cheaper_why": "only the burned share plays days, four with the wind on and four with it off: what the fire spreads over a few days is the claim, and no bridge call stages a spread the fire did not make. The relight, the eight-hour walk and the switch control are staged and need about 43,000 ticks (chains burn_line_walk and burn_line_off_control, in burn_line too).",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "burn_line"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "only the burned share plays days, four with the wind on and four with it off: what the fire spreads over a few days is the claim, and no bridge call stages a spread the fire did not make. The relight, the eight-hour walk and the switch control are staged and need about 43,000 ticks (chains burn_line_walk and burn_line_off_control, in burn_line too).",
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_fire_walks_with_wind": {
@@ -659,15 +659,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ash_fertility_watered"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_burn_compounds": {
@@ -687,16 +687,16 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "cheaper_why": "the claim is a bonus that ends on its own clock of days while rain feeds it: the decay kernel is already decided offline (T_FUZZ), and the stamp, the Black Rain watering and the plants' growth meet only in a game. The scene plays past the clock's end, and the same days show no raid, death or stray fire. Tier list, three pads on one map.",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "fresh_burn_bonus"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "the claim is a bonus that ends on its own clock of days while rain feeds it: the decay kernel is already decided offline (T_FUZZ), and the stamp, the Black Rain watering and the plants' growth meet only in a game. The scene plays past the clock's end, and the same days show no raid, death or stray fire. Tier list, three pads on one map.",
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_grass_regreens": {
@@ -716,16 +716,16 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "cheaper_why": "only the burned patch's re-greening plays its seven days: the bar is that a scar is largely green within about a week by the plants' own spread, and a patch staged green would show nothing. The sown patches (dry, watered, vanilla, bursts) are one staged growth step of about 16,000 ticks (chain regrow_growth, in embergrass_regrow too).",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "embergrass_regrow"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "only the burned patch's re-greening plays its seven days: the bar is that a scar is largely green within about a week by the plants' own spread, and a patch staged green would show nothing. The sown patches (dry, watered, vanilla, bursts) are one staged growth step of about 16,000 ticks (chain regrow_growth, in embergrass_regrow too).",
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_scorchfruit": {
@@ -745,15 +745,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "scorchfruit_fire_born"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_populations": {
@@ -773,15 +773,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "plant_census"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_ruins": {
@@ -801,15 +801,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ruins"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_firehawk": {
@@ -829,15 +829,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "firehawk"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_furnace": {
@@ -857,15 +857,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "furnace_warmth"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_ashwallow": {
@@ -885,15 +885,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "burrowers"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_ullai": {
@@ -913,15 +913,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ullai_and_giant"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_three_skies": {
@@ -941,15 +941,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EIGHT_JUDGE_GAPS",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "cinderfall"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_no_rain": {
@@ -969,15 +969,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "no_ordinary_rain"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_reload_keeps_the_burn": {
@@ -1001,15 +1001,15 @@
     "a reload gives back the front, the scar's age and bonus, and the fruit exactly as they were at the save"
    ],
    "cheaper_why": "no offline test writes and reads a game save, so the mod's scribed burn stamps, vanilla's fires and the plants meet only in a load; one staged pad on the tier list, two saves, about 5,500 ticks; a smaller pad or no lit front would leave the front or the bonus unread",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in walk_small_live.py"
+   },
    "testq": {
     "chains": [
      "reload_keeps_the_burn"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in walk_small_live.py"
    }
   },
   "sc_fire_sense": {
@@ -1033,15 +1033,15 @@
     "an urgently hungry colonist eats before it fights a fire"
    ],
    "cheaper_why": "the two job orders are vanilla think-tree decisions with the mod's two givers inserted, which no offline test runs; one spawned colonist and one lit plot each, under 5,000 ticks on the tier list; the two halves share one pad because a load costs more than the second half",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "fire_sense"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_firefoam_sprayer": {
@@ -1061,15 +1061,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EIGHT_JUDGE_GAPS",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "firefoam_sprayer"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_sand_shovel": {
@@ -1089,15 +1089,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EIGHT_JUDGE_GAPS",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "sand_shovel"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_rite_hook_alone": {
@@ -1117,15 +1117,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EIGHT_JUDGE_GAPS",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "rite_hook_alone"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_heat_dome": {
@@ -1145,16 +1145,16 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_VENOM_GIANT_DUST_DOME",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "cheaper_why": "the clauses are one sequence of one act on one pawn, about 300 ticks and 70 s of the tier list: hit, dome, drawn body, surface, with the switch as its control. Splitting it would load the site once for each clause and read the same pawn again. The drawn body and the job exist only in a running game.",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "heat_dome"
     ],
     "by": "testq_blocks.py"
-   },
-   "cheaper_why": "the clauses are one sequence of one act on one pawn, about 300 ticks and 70 s of the tier list: hit, dome, drawn body, surface, with the switch as its control. Splitting it would load the site once for each clause and read the same pawn again. The drawn body and the job exist only in a running game.",
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_fire_dusts_ash": {
@@ -1174,15 +1174,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_VENOM_GIANT_DUST_DOME",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "fire_tick_effects"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_flamefang_venom": {
@@ -1202,15 +1202,15 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_VENOM_GIANT_DUST_DOME",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "flamefang_venom"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_foreign_arrivals": {
@@ -1230,15 +1230,15 @@
    "entry_exists": true,
    "item": "RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED",
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "foreign_arrivals"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "sc_firehawk_rewards": {
@@ -1259,15 +1259,15 @@
    "entry_exists": true,
    "item": null,
    "command_note": "minimal list + mandrake.rm.biomes",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
+   },
    "testq": {
     "chains": [
      "firehawk_first_sighting_letter"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
    }
   },
   "P_startup_and_def_wiring": {
@@ -1284,15 +1284,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "startup_and_def_wiring"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_mapgen_log": {
@@ -1309,15 +1309,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "mapgen_log"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_grass_cover": {
@@ -1334,15 +1334,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "grass_cover"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_animal_census": {
@@ -1359,15 +1359,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "animal_census"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_ambient_ash_drift": {
@@ -1384,15 +1384,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ambient_ash_drift"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_scorchfruit_produces": {
@@ -1409,15 +1409,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "scorchfruit_produces"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_scorchfruit_spoils": {
@@ -1434,15 +1434,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "scorchfruit_spoils"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_furnace_room": {
@@ -1459,15 +1459,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "furnace_room"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_ashfall_weather_accumulation": {
@@ -1484,15 +1484,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ashfall_weather_accumulation"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_ashfall_drifts": {
@@ -1509,15 +1509,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "ashfall_drifts"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_blackrain": {
@@ -1534,15 +1534,15 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in validation.py"
+   },
    "testq": {
     "chains": [
      "blackrain"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in validation.py"
    }
   },
   "P_firefoam_aim": {
@@ -1558,16 +1558,16 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in firefoam_aim_live_proof.py"
+   },
    "testq": {
     "check": {
      "tier": "pyrelands",
      "build": "release"
     },
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in firefoam_aim_live_proof.py"
    }
   },
   "P_gate": {
@@ -1583,16 +1583,16 @@
    "why_game": "a running Pyrelands map with the biome's clocks (tier_reason of the leaf): a dev quicktest colony on the minimal list plus mandrake.rm.biomes, ~90 s",
    "why_full_list": null,
    "entry_exists": true,
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in gate_live_proof.py"
+   },
    "testq": {
     "check": {
      "tier": "pyrelands",
      "build": "release"
     },
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in gate_live_proof.py"
    }
   },
   "firehawk_first_sighting_letter": {
@@ -1610,15 +1610,15 @@
    "why_full_list": null,
    "entry_exists": true,
    "command_note": "minimal list + mandrake.rm.biomes; state reads only, flight never watched",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
+   },
    "testq": {
     "chains": [
      "firehawk_first_sighting_letter"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
    }
   },
   "firehawk_crestfeather_yield": {
@@ -1636,15 +1636,15 @@
    "why_full_list": null,
    "entry_exists": true,
    "command_note": "minimal list + mandrake.rm.biomes; state reads only, flight never watched",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
+   },
    "testq": {
     "chains": [
      "firehawk_crestfeather_yield"
     ],
     "by": "testq_blocks.py"
-   },
-   "runs_today": {
-    "ran": false,
-    "why": "live: this run is offline only; entry exists in firehawk_rewards_live.py"
    }
   },
   "RECORD_ART_SHEET": {
@@ -1920,6 +1920,12 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
+   },
+   "testq": {
+    "chains": [
+     "fire_catches_and_runs"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "T_ROOF_WITHER_OFFLINE": {
@@ -1979,6 +1985,12 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
+   },
+   "testq": {
+    "chains": [
+     "roofed_grass_declines"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "T_SMOKE_WEATHER_ACCEPT": {
@@ -2039,6 +2051,12 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
+   },
+   "testq": {
+    "chains": [
+     "smoke_weather_chokes"
+    ],
+    "by": "testq_blocks.py"
    }
   },
   "T_CONDITIONS_NOT_BIOME_OFFLINE": {
@@ -2192,6 +2210,12 @@
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
+   },
+   "testq": {
+    "chains": [
+     "grass_seen_under_ash"
+    ],
+    "by": "testq_blocks.py"
    }
   }
  },

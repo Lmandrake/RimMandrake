@@ -90,6 +90,11 @@ for the Conductor's hand. The refusal texts of that night are in the dispatch st
   spends no try and owes no repair. A result written before this rule has no `race` field, and the tick reads it by
   that same conflict text. A conflict in any other file drops nothing and stays a form refusal. Pyrelands, 2026-11-22
   4:19 PM PST: a testq-blocks commit landed during the rerun's 449 s.
+- **the-cert-rerun-writes-the-derived-testq-blocks.** After `certificate --run`, and before it looks for a change to
+  publish, the certificate rerun worker runs `testq/testq_blocks.py apply MOD` in its clone, so the derived testq blocks
+  land in the same publish as the stamps. Exit 2 (the mod is not past the blind challenge) is no error. Any other exit
+  is written in the result's `testq_error`, and the stamps still land. Pyrelands, 2026-11-29: it reached Stage 6 with 4
+  takeable checks and no block, and `selftest_stage6_checks.py` went red on main; four hand resyncs came before.
 
 ## LIMITS
 

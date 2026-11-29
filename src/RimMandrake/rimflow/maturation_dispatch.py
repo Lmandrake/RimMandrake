@@ -1974,6 +1974,13 @@ def cert_rerun_worker(mod, key, unit, runner=subprocess.run, take=None, now=time
             raise RuntimeError("certificate --run exit %d printed no verdict: %s" % (
                 r.returncode, (r.stdout or "") + (r.stderr or "")))
         res.update(ok=bool(cv.get("ok")), key_after=stale_key(cv), ran=cv.get("run"))
+        # the derived testq blocks are a file a tool makes: write them here so the same publish carries them (Pyrelands
+        # reached Stage 6 on 2026-11-29 with 4 takeable checks and no block; the fifth hand resync). Exit 2 is its
+        # refusal before the blind challenge, where the table stays as the judge saw it
+        q = runner([sys.executable, os.path.join("src", "RimMandrake", "Utils", "testq", "testq_blocks.py"), "apply", mod],
+                   cwd=clone, timeout=120, **kw)  # budget: class=call
+        if q.returncode not in (0, 2):
+            res["testq_error"] = "testq_blocks.py apply exit %d: %s" % (q.returncode, (q.stdout or "") + (q.stderr or ""))
         g = runner(["git", "status", "--porcelain", "--", rel], cwd=clone, timeout=120, **kw)  # budget: class=call
         if (g.stdout or "").strip():
             p = runner(["./publish", "-m", "maturation: %s certificate rerun on its build (dispatch, zero tokens)" % mod,
