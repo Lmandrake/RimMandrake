@@ -24,6 +24,7 @@ declare -A M=(
  [followon_item_missing]="rm \$T/w/infrastructure/state/items/CAULDRON_FLECKS_FIX_NUGGETS_IN_MIDAIR.md"
  [engine_api_unused]="sed -i s/Rand.Seed/Rand.SeedX/ \$(grep -rlF Rand.Seed \$T/w/src --include=*.cs)"
  [new_unclassified_cite]="echo 'See \`RM_SomethingInvented\`.' >> \$D"
+ [path_cite_under_a_def_head]="echo 'See \`RM_TwistingThornwood/TwistingThornwood_b.png\`.' >> \$D"
  [flecks_texture_deleted]="rm \$C/Textures/Things/Plant/RM_AssayFlecks/Flecks_Heavy.png"
 )
 for k in $(printf '%s\n' "${!M[@]}" | sort); do mk; eval "${M[$k]}"; rc=$(run); [ "$rc" != 0 ] && v=RED || v="GREEN(BAD)"; echo "$k rc=$rc $v :: $(grep -m1 ^FAIL $T/out | cut -c1-110)"; done

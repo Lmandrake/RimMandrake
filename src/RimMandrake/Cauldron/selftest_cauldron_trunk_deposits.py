@@ -221,11 +221,16 @@ PROPOSED = {"RM_TrunkDepositsExtension", "DepositTier", "trunkDepositsEnabled", 
             "scabFromGrowth", "slagFromAgeFraction", "Deposits_Slag.png",
             "Textures/Things/Plant/RM_TrunkDeposits/Deposits_Scab.png"}
 # rule text: a token whose head word is one of the above (e.g. `scabFromGrowth = 0.5`, `Growth >= 0.5`,
-# `DepositTier(growth, ...)`, `Age < 0.5 × LifespanTicks`) is classified by that head word.
+# `DepositTier(growth, ...)`, `Age < 0.5 × LifespanTicks`) is classified by that head word. A path (a `/` or a file
+# extension) is never classified by its head word: `RM_TwistingThornwood/TwistingThornwood_b.png` heads with a real def,
+# yet the file it names must exist, so a path must be an entry of its own (fresh read, 2026-11-28: two planted missing
+# paths read "resolves").
 head = re.compile(r"^[A-Za-z_][\w.]*")
+path_like = re.compile(r"/|\.(?:png|xml|cs|py|md|json|sh)$")
 for tok in sorted(set(re.findall(r"`([^`\n]+)`", doc))):
     h = head.match(tok)
-    key = tok if (tok in EXISTING or tok in ENGINE or tok in PROPOSED) else (h.group(0) if h else tok)
+    key = tok if (tok in EXISTING or tok in ENGINE or tok in PROPOSED or path_like.search(tok)) else \
+        (h.group(0) if h else tok)
     if key in EXISTING:
         check("doc cite resolves: " + tok, bool(EXISTING[key](key)))
     elif key in ENGINE:
