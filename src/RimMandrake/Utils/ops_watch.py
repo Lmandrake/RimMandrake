@@ -3633,6 +3633,42 @@ def list_gate_blind(now):
         return U("%s: %s" % (type(e).__name__, e), "passes")
 
 
+LIST_IDLE_KEY = "maturation.list_idle_room_held"
+
+
+def list_idle_room(now):
+    """LIST_IDLE_KEY: the startable tickets that the newest applied list_dispatch tick held at a room gate for over 30
+    min while a free lane slot fitted them (list_dispatch.idle_room), with the free rooms, the gates and the tickets.
+    Its alarm OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM fires past 0. A missing, torn or stale reading, or a dry
+    tick's, is UNMEASURED, never 0."""
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    try:
+        import list_dispatch as LD
+        p = os.path.join(LD.sdir(create=False), "reading.json")
+        with open(p, encoding="utf-8") as f:
+            rd = json.load(f)
+        age = now - float(rd.get("at") or 0)
+        if age > LIST_READING_MAX_AGE_S:
+            return U("list_dispatch reading %s is %d min old (the tick is not ticking)" % (p, age / 60), "tickets")
+        if not rd.get("apply"):
+            return U("list_dispatch reading %s is a dry tick's" % p, "tickets")
+        ir = rd.get("idle_room")
+        if not isinstance(ir, dict) or not isinstance(ir.get("n"), int):
+            return U("no idle_room block in %s" % p, "tickets")
+        if not ir["n"]:
+            return M(0, "tickets", free=",".join(ir.get("free") or []))
+        tk = ir.get("tickets") or []
+        said = "the Workshop lane held %d startable ticket(s) up to %s min while %s had a free slot: %s" % (
+            ir["n"], ir.get("minutes"), "+".join(ir.get("free") or []),
+            ", ".join("%s (%s)" % (t.get("item"), t.get("gate")) for t in tk[:4]))
+        return M(ir["n"], "tickets", free=",".join(ir.get("free") or []), key=ir.get("key"),
+                 items=",".join(t.get("item", "") for t in tk), said=said)
+    except Exception as e:  # noqa: BLE001  could not look is never "nothing held"
+        return U("%s: %s" % (type(e).__name__, e), "tickets")
+
+
 # The Dispatch tick's memory peak (rm-maturation-dispatch.service, MemoryMax=1G), read by the tick's outcome check from
 # the user journal (item RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG). The holds file is rewritten only on a
 # HOLDS verdict, so a live promise on its age reopens the item when the peak comes back (rm-deadman).
@@ -3710,6 +3746,7 @@ def c_maturation(now, rules, ctx):
         except (ValueError, KeyError, AttributeError, TypeError) as e:
             out[INGAME_VISIT_OWED_KEY] = U("in-game visit reading unreadable: %s: %s" % (type(e).__name__, e))
     out[LIST_BLIND_KEY] = list_gate_blind(now)      # its own reading: a fault of the mod step's reading never blanks it
+    out[LIST_IDLE_KEY] = list_idle_room(now)        # the same reading.json, its idle_room block
     try:                                            # its own reading too: the journal, not the step's reading.json
         out[TICK_PEAK_KEY] = tick_peak_reading(now)
     except Exception as e:  # noqa: BLE001  one point's fault never stops the family

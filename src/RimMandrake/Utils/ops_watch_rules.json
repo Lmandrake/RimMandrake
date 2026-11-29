@@ -310,6 +310,19 @@
   "why": "RIMMANDRAKE_SCOPE_COULD_NOT_LOOK_ONE_STRAY_FILE_HELD_ELEVEN_TICKETS: a list_dispatch gate held work on a reading that could not be made for more than 3 applied ticks in a row (the danger: 2026-11-24, 11 ready items held for about a day on 123 unreadable sign-of-life files and nobody was told). 3 ticks is 30 min at the 10 min timer; how often a blind tick clears by itself is UNMEASURED, and 30 min of held work is cheap beside a day. The title names the gate, the file and the count; `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
  },
  {
+  "key": "maturation.list_idle_room_held",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "LIST_IDLE_ROOM",
+  "name": "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM",
+  "title_field": "said",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: the newest applied list_dispatch tick held a startable ticket at a room gate for over 30 min while a free lane slot on Archmagi or SteveDesktop fitted it (the danger: 2026-11-28 7:45 PM PST seven tickets sat in bundle_hold up to 4 h while both machines had free slots, and nothing told; the owner saw it first). The 30 min (list_dispatch.IDLE_ALARM_S) is three ticks: a ticket ready for one tick before the lane starts it is no alarm. The lane tick also writes one Needs Conductor line per cause; this alarm is its one fixed item, a repeat reopens it. `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
+ },
+ {
   "key": "maturation.stalled",
   "op": ">",
   "value": 0,

@@ -205,6 +205,22 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   `unread_old` fact, out of the load decision. Another writer's file in the run-record folder is no record and blinds nothing
   (`detached_helper.record_unit`, design/specs/2026-11-24-record-readers/boundary.md). A run-record folder that cannot
   be listed hides which runs are live: every row past the check reads `blind`, says so, and nothing launches.
+- **idle-room-beside-startable-work-is-told.** Each applied tick of the whole lane reads the rooms left free after its
+  launches (`free_room`: Archmagi below its machine line with no pool refusal and a slot or spare load free; a host of
+  `hosts` with room) and every row held at a room gate (`slots_full`, `bundle_hold`, `machine_load`, `pool_full`) whose
+  ticket has been ready over 30 min (`IDLE_ALARM_S`, its first ready tick `ready_at`) and that a free room fits (Archmagi
+  fits any; a host fits a row with no `host_no`). When there is one, the tick writes ONE Needs Conductor line (UTC
+  stamp, `NEEDS CONDUCTOR (list_dispatch)`, the free rooms, each ticket with its gate, its wait and its row's why, and
+  the smallest act) per cause: the cause is the free rooms and the gates; the same cause on later ticks writes none, a
+  new cause or the cause back after a clear writes again. The reading keeps `idle_room` (`n`, `minutes`, `free`,
+  `tickets`, `key`, `since`, `told`); a dry or run-now tick writes and tells nothing. `ops_watch.py` reads `n` as
+  `maturation.list_idle_room_held` (UNMEASURED when the reading is missing, a dry tick's or older than an hour), and past 0
+  its target files or reopens the one item `OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM`. Why: 2026-11-28 7:45 PM
+  PST seven tickets sat in `bundle_hold` up to 4 h while both machines had free slots and nothing told; the owner saw
+  it first (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). With the gates right
+  this never fires: a room that fits a ticket takes it, so a line names a gate that is a pipeline defect. Test: with
+  that night's fault planted (the hold ignores the room) six ticks write one line past 30 min and ops_watch reads 2;
+  the real code starts the bundle and tells nothing; Archmagi at its line with no host tells nothing.
 - **a-gate-held-on-could-not-look-is-told.** A row held only because a reading could not be made (every `blind` row:
   the ledger, the mod work, the off store, the check, the run records, or a close whose live check could not decide;
   and `slots_full` where the load or the recent launches could not be read) carries `could_not_look`. Each applied tick

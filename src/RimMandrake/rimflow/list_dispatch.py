@@ -2748,7 +2748,19 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         bh = blind_hold(st.get("blind_hold"), rows, now) if apply and not only else st.get("blind_hold")
         if apply and not only:
             st["blind_hold"] = bh
-        rd = {"schema": 1, "blind_hold": bh, "at": now, "at_pac": pac(now), "apply": apply, "account": list(account), "counts": counts,
+        # startable work beside free room is told once per cause (idle_room); a dry or run-now tick writes and tells
+        # nothing, and keeps the last applied reading
+        ir = st.get("idle_room")
+        if apply and not only:
+            ir, tell = idle_room(st.get("idle_room"), rows, launches, cfg, facts,
+                                 {i: (v or {}).get("ready_at", now) for i, v in (st.get("items") or {}).items()}, now)
+            st["idle_room"] = ir
+            if tell:
+                try:
+                    fx.get("need", conductor_need)(tell, now)
+                except Exception as e:  # noqa: BLE001 - a log that cannot be written is said on the reading, never lost
+                    ir["told"], ir["tell_failed"] = None, "%s: %s" % (type(e).__name__, _one(e, 200))
+        rd = {"schema": 1, "blind_hold": bh, "idle_room": ir, "at": now, "at_pac": pac(now), "apply": apply, "account": list(account), "counts": counts,
               "old": old, "pause": _held_by(facts.get("pause"), rows, PAUSE_PREFIX),
               "game_pause": _held_by(facts.get("game_pause"), rows, GAME_PAUSE_PREFIX),
               "checks": facts.get("checks"),       # the outcome checks' batch (check_once.run_many)
@@ -2779,6 +2791,86 @@ def _mod_fields(it, row):
         return {}
     mw = it.get("mod_work") if isinstance(it.get("mod_work"), dict) else {}
     return {"mod": mw.get("mod"), "wait_until": it.get("wait_until")}
+
+
+# A gate that holds a startable ticket while a host it fits has a free lane slot (boundary design/specs/2026-11-23-list-
+# dispatch/boundary.md idle-room-beside-startable-work-is-told; item
+# RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: 2026-11-28 7:45 PM PST seven tickets sat
+# in bundle_hold up to 4 h while both machines had free slots, and nothing told).
+IDLE_GATES = ("slots_full", "bundle_hold", "machine_load", "pool_full")
+# budget: danger=a line for each ticket that is ready for one tick before the lane starts it (the lane ticks every 10
+# budget: min, and a ready row waits up to two ticks for a slot or its bundle); ends no work: the line waits, nothing stops
+IDLE_ALARM_S = 1800
+
+
+def free_room(cfg, facts, rows, launches):
+    """-> {"Archmagi": True?, host: True?}: the lane rooms left free after this tick's launches. Archmagi: not at its
+    machine line, no pool refusal, and its own slots or spare load free (slot_free, counting the tick's Archmagi
+    launches); a host of cfg["hosts"]: host_room with the tick's launches placed there. A reading that cannot be made is
+    no room (host_room, slot_free). Pure."""
+    ids = set(launches)
+    started = [r for r in rows if r["item"] in ids and r.get("decision") not in ("launch_failed",)]
+    placed, arch = {}, 0
+    for r in started:
+        if r.get("host"):
+            placed[r["host"]] = placed.get(r["host"], 0) + 1
+        else:
+            arch += 1
+    out = {}
+    if cfg.get("hosts"):
+        host, _w = host_room(cfg, facts.get("hosts"), placed)
+        if host:
+            out[host] = True
+    over, _w, _c = machine_load(cfg, facts.get("load"), facts.get("cores"))
+    recent = facts.get("recent")
+    if not over and not facts.get("pool"):
+        ok, _w = slot_free(cfg, own_live(facts) + arch, arch, facts.get("load"),
+                           recent=0 if recent is None else recent.value if recent.ok else None)
+        if ok:
+            out["Archmagi"] = True
+    return out
+
+
+def idle_room(prev, rows, launches, cfg, facts, ready_at, now, line_s=IDLE_ALARM_S):
+    """-> (block, tell): the tick's reading of startable work beside free room, and the Needs Conductor text to write now
+    or None. A ticket counts when its row reads a room gate (IDLE_GATES), it has been ready over line_s (ready_at), and
+    a free room fits it: Archmagi free fits any ticket; a host free fits one that the host does not refuse (`host_no`).
+    One line per cause: the cause is the free rooms and the gates; the same cause on the next tick tells nothing, a
+    new cause or the cause back after a clear tells again. block: {"n", "minutes", "free", "tickets", "key", "since",
+    "told", "at"}; ops_watch reads n (OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM). Pure."""
+    free = free_room(cfg, facts, rows, launches)
+    old = []
+    for r in rows:
+        if r.get("decision") not in IDLE_GATES or str(r["item"]).startswith("-"):
+            continue
+        w = now - float(ready_at.get(r["item"], now))
+        fits = [h for h in sorted(free) if h == "Archmagi" or not r.get("host_no")]
+        if w >= line_s and fits:
+            old.append((w, r, fits))
+    if not old:
+        return {"n": 0, "minutes": 0, "free": sorted(free), "at": now}, None
+    old.sort(key=lambda x: (-x[0], x[1]["item"]))
+    hosts = sorted({h for _w, _r, f in old for h in f})
+    gates = sorted({r["decision"] for _w, r, _f in old})
+    key = "%s#%s" % ("+".join(hosts), "+".join(gates))
+    p = prev if isinstance(prev, dict) and prev.get("n") else {}
+    same = p.get("key") == key
+    block = {"n": len(old), "minutes": int(old[0][0] // 60), "free": hosts, "key": key,
+             "since": p.get("since", now) if same else now, "told": p.get("told") if same else None, "at": now,
+             "tickets": [{"item": r["item"], "gate": r["decision"], "waited_min": int(w // 60),
+                          "why": _one(r.get("why"), 200)} for w, r, _f in old[:8]]}
+    if same and p.get("told"):
+        return block, None
+    block["told"] = now
+    text = ("the Workshop lane holds %d startable ticket(s) for over %d min while %s %s a free lane slot that fits them: "
+            "%s%s | not recovered: each tick's gates held them, and the room stayed free | smallest act: read `python3 "
+            "src/RimMandrake/rimflow/list_dispatch.py status`, repair the gate that it names (a pipeline defect), or start "
+            "one now with `list_dispatch.py tick --apply --only <ID>`" % (
+                len(old), line_s // 60, " and ".join(hosts), "has" if len(hosts) == 1 else "have",
+                "; ".join("%s (%s %d min: %s)" % (t["item"], t["gate"], t["waited_min"], _one(t["why"], 140))
+                          for t in block["tickets"][:5]),
+                " and %d more" % (len(old) - 5) if len(old) > 5 else ""))
+    return block, text
 
 
 def blind_hold(prev, rows, now):

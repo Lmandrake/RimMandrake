@@ -658,6 +658,62 @@ def t_an_unreadable_record_blinds_only_what_it_can_change():
             "launches (got %s: %s)" % (r["decision"], r["why"]))
 
 
+def t_idle_room_beside_startable_work_is_told():
+    """Item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: 2026-11-28 7:45 PM PST seven
+    ready tickets sat in bundle_hold up to 4 h while both machines had free slots, and nothing told. The planted fault
+    is that night's: the hold does not yield to idle room (yield_to_room off)."""
+    import ops_watch as OW
+    d = tempfile.mkdtemp(prefix="ld_idle_")
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+    cfg = dict(CFG, load_line=28, load_per_run=2, machine_load_per_core=2, bundle_hold_h=4, bundle_full_n=5, hosts={})
+    facts = {"items": {"A1": it(mod_work={"mod": None}), "A2": it(mod_work={"mod": None})}, "runs": {}, "other_live": 0,
+             "systems": {"A1": "pipeline:a", "A2": "pipeline:a"}, "bundles_live": {}, "join": {}, "load": 2.0,
+             "cores": 14, "hosts": {}}
+    told, acts = [], []
+    fx = {"account": lambda: (True, ""), "launch": lambda *a, **k: acts.append("launch") or (0, "DETACHED u9", "u9"),
+          "need": lambda text, now: told.append(text), "close": lambda *a: (0, ""), "effect": lambda *a: (0, ""),
+          "bundle_waits": lambda *a: None, "reap_chore": lambda *a: [],
+          "bundle_launch": lambda *a, **k: acts.append("bundle") or {"ok": True, "unit": "u9", "id": "WB-x"}}
+    keep = LD().yield_to_room
+    LD().yield_to_room = lambda *a, **k: {}       # the planted fault: the hold ignores the free room
+    try:
+        rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))),
+                         now=NOW + 600 * k) for k in range(6)]
+    finally:
+        LD().yield_to_room = keep
+    ir = rds[-1].get("idle_room") or {}
+    chk(lambda: rds[0]["items"]["A1"]["decision"] == "bundle_hold" and not told[:0],
+        "the planted fault holds the home on idle room (%s)" % rds[0]["items"]["A1"])
+    chk(lambda: len(told) == 1 and "Archmagi" in told[0] and "A1" in told[0] and "bundle_hold" in told[0]
+        and "smallest act" in told[0], "past 30 min one Needs Conductor line names the room, the tickets and the gate, "
+        "and later ticks of the same cause write none: %s" % told)
+    chk(lambda: ir.get("n") == 2 and ir.get("free") == ["Archmagi"] and ir.get("minutes") >= 30,
+        "the reading's idle_room block counts the two held tickets beside Archmagi's free room (%s)" % ir)
+    pt = OW.list_idle_room(NOW + 600 * 5 + 60)
+    tg = [t for t in json.load(open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))["targets"]
+          if t.get("key") == OW.LIST_IDLE_KEY]
+    chk(lambda: pt.get("m") == "MEASURED" and pt["v"] == 2 and "A1" in pt["x"]["said"],
+        "ops_watch reads the count with the tickets in the alarm's title field (%s)" % pt)
+    chk(lambda: len(tg) == 1 and tg[0]["name"] == "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM" and tg[0]["op"] == ">"
+        and tg[0]["value"] == 0 and tg[0].get("alarm") is True and "danger" in tg[0].get("why", ""),
+        "one alarm with one fixed item id crosses past 0, and its line names its danger (%s)" % tg)
+    # the real code: the hold yields, the bundle starts, nothing is told
+    told.clear()
+    d2 = tempfile.mkdtemp(prefix="ld_idle2_")
+    os.environ["RM_LIST_DISPATCH_DIR"] = d2
+    rd = LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(facts))), now=NOW)
+    chk(lambda: rd["items"]["A1"]["decision"] == "launched" and not told and (rd.get("idle_room") or {}).get("n") == 0,
+        "the real code: the held home starts on the free room and nothing is told (%s)" % rd["items"]["A1"])
+    # every room busy: the held ticket is no alarm however long it waits
+    os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_idle3_")
+    busy = dict(facts, load=28.0)
+    rds = [LD().tick(dict(cfg), apply=True, fx=dict(fx, facts=lambda st: json.loads(json.dumps(busy))),
+                     now=NOW + 600 * k) for k in range(5)]
+    chk(lambda: not told and (rds[-1].get("idle_room") or {}).get("n") == 0,
+        "Archmagi at its machine line and no host: no free room, no line (%s)" % rds[-1].get("idle_room"))
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+
+
 def t_a_gate_held_on_could_not_look_is_told():
     import list_effect as LE
     import probe_result as PR
@@ -2359,7 +2415,7 @@ def main():
               t_the_reading_says_each_machines_room,
               t_the_tick_counts_recent_lane_launches_before_taking_spare_room,
               t_an_unreadable_record_blinds_only_what_it_can_change,
-              t_a_gate_held_on_could_not_look_is_told,
+              t_a_gate_held_on_could_not_look_is_told, t_idle_room_beside_startable_work_is_told,
               t_a_raised_item_goes_first,
               t_a_lane_run_on_a_mod_takes_no_mod_slot,
               t_a_lane_run_holds_its_mod_only_on_its_files,
