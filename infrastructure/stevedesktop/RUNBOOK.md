@@ -316,8 +316,9 @@ packages (VS Code, gh, Sysinternals) install fine straight over SSH. `winget sou
 
 ## What work SteveDesktop takes: the host work switch
 
-- One switch says that SteveDesktop's Claude work is pipeline improvements only: `src/RimMandrake/rimflow/host_work_switch.json`.
-  A scripted in-game test job (no model call) of a live mod still runs on Steve1 and Steve2 (owner, by card 2026-11-25
+- One switch can say that SteveDesktop's Claude work is pipeline improvements only: `src/RimMandrake/rimflow/host_work_switch.json`.
+  With no switch set, SteveDesktop takes the same work as Archmagi, as far as its hardware and config allow. While
+  the switch is set, a scripted in-game test job (no model call) of a live mod still runs on Steve1 and Steve2 (owner, by card 2026-11-25
   11:02 PM PST: "(1) as well as pipeline updates/upgrades.").
   - Show it with `python3 src/RimMandrake/rimflow/host_work_switch.py show`.
   - Set it with `... set SteveDesktop --said "<his words>" --publish`.
