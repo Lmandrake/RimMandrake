@@ -38,4 +38,5 @@ sudo install -m 0755 "$H/rm-ssd-mount.sh" /usr/local/sbin/rm-ssd-mount.sh
 sudo systemctl restart rm-ssd-mount.service
 for i in $(seq 1 30); do mountpoint -q "$POOL" && break; sleep 1; done
 mountpoint -q "$POOL" || { echo "FAILED: $POOL is not bound; journalctl -u rm-ssd-mount.service"; exit 4; }
-echo "bound: $POOL is $(findmnt -n -o SOURCE --mountpoint "$POOL"), $(ls "$POOL" | wc -l) clone(s), $(df -h --output=avail "$POOL" | tail -1 | tr -d ' ') free"
+n=0; for c in "$POOL"/*; do [ -d "$c/.git" ] && n=$((n + 1)); done
+echo "bound: $POOL is $(findmnt -n -o SOURCE --mountpoint "$POOL"), $n clone(s), $(df -h --output=avail "$POOL" | tail -1 | tr -d ' ') free"

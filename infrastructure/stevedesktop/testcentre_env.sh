@@ -32,13 +32,7 @@ done
 export PATH
 unset _d
 
-# RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK (2026-11-25): ~/rm here is its own 80 GiB disk on
-# the NVMe (infrastructure/stevedesktop/rm_ssd/), not the WSL volume. The pool's disk floor in slot_rules.json
-# (ops.disk_brake_free_gb, 210 GB: one worst day of scratch growth on Archmagi's volume) is larger than this whole disk and
-# would refuse every new pool clone. The danger here is the ~/rm disk filling mid-run, which breaks every run on it, so the
-# floor keeps one run's worst growth free beyond the largest clone: a 4.8 GB fresh check tree (a red re-run's base tree
-# while both of the machine's kept trees in ~/rm/treecheck-kept are held; HEAD's commit re-runs in the checks' own tree)
-# plus a 7 GB Saves backup seen in one pool clone (2026-11-22). Not covered: two publishes whose red re-runs need a
-# fresh base tree at once (9.6 GB). The machine's two kept trees (9.6 GB) are made once and stay; rm-pool-room.timer
-# reads the room each hour.
-export RM_POOL_FLOOR_GB=12
+# The run-clone pool's disk floor is slot_rules.json ops.disk_brake_free_gb, as on Archmagi: no RM_POOL_FLOOR_GB here.
+# ~/rm/runs/clones is a bind mount of /home/mandrake/rm-pool/clones on / (the 1 TB WSL volume), not a folder of the 80 GiB ~/rm
+# disk (RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS, RUNBOOK "The run-clone pool lives on /"), so the
+# global floor fits the pool's disk, and / filling would stop all of WSL here, every run and seat with it.
