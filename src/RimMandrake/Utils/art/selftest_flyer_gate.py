@@ -5,6 +5,8 @@ Planted, in memory and in a temp dir, offline:
   STATIC   a body with narrow wings passes; a sliver N/S (G2), a canvas-filling body (G4), a wing-only speck field (G1)
            and a missing facing (UNMEASURED) are each refuted by name
   CELL     a locked def is ✓, a refuted one ✗, a clean static with no book partial; a non-flyer has no cell
+  WHOLE    a WHOLE_BODY def (RM_Skinflap) is decided by its own check: refresh records it whole_body, tier 0, no item when
+           the check passes, and gate_fails with its ruling item when the check fails; its cell is ✓
   BOOK     flyer_gate.flipbook_rc returns the gate's exit code, and a set with no config is 2, not a pass; the
            Uvak config passes and a planted body shift on a scratch copy of its frames does not
   SHEET    a real art_sheet build shows the cell, drops a failing set's frames, and serve_gated refuses a planted lane
@@ -234,11 +236,38 @@ def queue_cases():
     ok("plan fields carried", {"plan", "flipbook_override"} <= F.KNOWN_ROW_FIELDS and set(F.FLYER_PLANS) == set(G.PLANS))
 
 
+def whole_body_cases(d: Path):
+    """refresh on one WHOLE_BODY row, the census and the def's own check stubbed; the plan goes to a temp file."""
+    try:
+        ok("cell whole-body", G.cell_text({"flipbook": "whole_body", "static_fails": []}).startswith(
+            "flyer: ✓ whole-body"))
+    except Exception as e:  # noqa: BLE001 - a missing branch raises KeyError: that is this case's FAIL
+        ok("cell whole-body", False, repr(e))
+    name = next(iter(G.WHOLE_BODY))
+    row = {"defName": name, "body_tex": "", "frame_prefix": "Things/Pawn/Animal/%s/%s_Flying_" % (name[3:], name),
+           "frame_provenance": "flyer_flutter", "frame_count": "12"}
+    keep = {k: getattr(G, k) for k in ("run_census", "tex_index", "flipbook_rc", "whole_body_rc", "PLAN")}
+    try:
+        G.run_census, G.tex_index, G.flipbook_rc = (lambda out: [dict(row)]), (lambda: {}), (lambda s: 0)
+        G.PLAN = d / "flyer_regen_plan.json"
+        for rc, book, tier0, item in ((0, "whole_body", True, ""), (1, "gate_fails", False, G.WHOLE_BODY[name][0])):
+            G.whole_body_rc = lambda dd, rc=rc: rc
+            with redirect_stderr(StringIO()):
+                G.refresh()
+            got = __import__("json").loads(G.PLAN.read_text())["flyers"][name]
+            ok("whole-body check rc %d -> %s, tier %s, item %r" % (rc, book, "0" if tier0 else "not 0", item),
+               got["flipbook"] == book and (got["tier"] == 0) == tier0 and got["item"] == item, got)
+    finally:
+        for k, v in keep.items():
+            setattr(G, k, v)
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         d = Path(td)
         static_cases(d)
         cell_cases()
+        whole_body_cases(d)
         book_cases(d)
         sheet_cases(d)
     withhold_cases()
