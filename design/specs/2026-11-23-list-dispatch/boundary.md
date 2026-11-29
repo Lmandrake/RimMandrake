@@ -148,8 +148,9 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   (`load_could_not_look`, and "could not look" in its why) and the launch goes on.
 - **the-lane-has-its-own-slots-and-chain-rule.** The lane keeps `max_live` slots for lane items below the machine line
   (`machine_load`, above). Past them it
-  launches only while the larger of the 1 and 5 minute load averages, plus `load_per_run` for each launch of the same
-  tick and each recent lane launch, is under `load_line`; a load that cannot be read is no spare room. Mod and nightly-test runs do not count. An item whose chain of causes (its `caused_by` ancestors) already holds `max_chain_depth` lane runs reads
+  launches only while the larger of the 1 and 5 minute load averages, plus `load_per_run` for each run that the same
+  tick starts on Archmagi and each recent lane launch, is under `load_line` (a ticket that joins a bundle starts no run,
+  and a run placed on a host loads that host: neither counts; `acceptance/same_tick_launch_count_accept.py`); a load that cannot be read is no spare room. Mod and nightly-test runs do not count. An item whose chain of causes (its `caused_by` ancestors) already holds `max_chain_depth` lane runs reads
   `chain_stop`. Live runs on items that carry no check do not fill the lane's slots, except Shape runs on items due for
   Shape, which do.
 - **a-ticket-of-an-archmagi-only-home-runs-on-archmagi.** A ticket whose home (`list_home`) `archmagi_only_homes` in

@@ -601,6 +601,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     runs_blind = "runs" in facts and facts["runs"] is None     # the run-record folder could not be listed
     runs = facts.get("runs") or {}
     live_total = own_live(facts)
+    # the spare-load estimate counts only the runs that this tick starts on Archmagi (live_total - live0): a bundle join
+    # starts no run and a host run loads its host (OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM_MSKC: len(launches)
+    # held a ticket at slots_full on "5 same-tick launches" with one run started, while free_room read Archmagi free)
+    live0 = live_total
     placed = {}     # this tick's launches per host
     led = set()     # the systems whose bundle a launch row of this tick leads (work_bundle.group)
     games_taken = set()     # the games this tick's judge launches took: a second judge never takes the same one
@@ -942,7 +946,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         elif over:
             free, full = False, owhy
         else:
-            free, full = slot_free(cfg, live_total, len(launches), facts.get("load"),
+            free, full = slot_free(cfg, live_total, live_total - live0, facts.get("load"),
                                    recent=0 if recent is None else recent.value if recent.ok else None)
             if not free and recent is not None and not recent.ok:
                 full += " (%s)" % recent
@@ -1077,7 +1081,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             no_host = ("; no host has room: " + hwhy) if hwhy else ""
             if over:
                 return None, owhy + no_host
-            free, full = slot_free(cfg, room_st["live_total"], len(launches), facts.get("load"),
+            free, full = slot_free(cfg, room_st["live_total"], room_st["live_total"] - live0, facts.get("load"),
                                    recent=0 if recent is None else recent.value if recent.ok else None)
             if not free:
                 return None, full + no_host
