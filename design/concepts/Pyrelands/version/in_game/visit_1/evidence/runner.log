@@ -57,3 +57,23 @@ DONE plant_census,scorchfruit_fire_born@scorch_r5 reload_rc=0 rc=1 202s 05:39:42
 DONE PYRE_PLANT_OFFBURN_TOGGLE_IGNORED=1:plant_census,scorchfruit_fire_born@scorch_r5_offburn reload_rc=0 rc=1 207s 05:43:09
 DONE PYRE_PLANT_SCORCHFRUIT_UNBURNED=1:plant_census,scorchfruit_fire_born@scorch_r5_unburned reload_rc=0 rc=1 223s 05:46:52
 END r5 2026-11-29 05:46:53
+START b2 2026-11-29 05:58:44
+DONE flamefang_venom reload_rc=0 rc=1 423s 06:05:47
+DONE PYRE_PLANT_VENOM_TEND_WRONG_PATIENT=1:flamefang_venom@flamefang_venom_wrongpatient reload_rc=0 rc=1 454s 06:13:21
+DONE grass_cover reload_rc=0 rc=1 42s 06:14:04
+DONE PYRE_PLANT_RING_GAP=1:firefoam_sprayer@firefoam_sprayer_ringgap reload_rc=0 rc=1 77s 06:15:21
+DONE PYRE_PLANT_ASHFALL_STRIKE=DryThunderstorm:cinderfall@cinderfall_plant reload_rc=0 rc=1 360s 06:21:21
+DONE grass_seen_under_ash reload_rc=0 rc=1 374s 06:27:35
+DONE smoke_weather_chokes reload_rc=0 rc=1 145s 06:30:00
+DONE roofed_grass_declines reload_rc=0 rc=1 543s 06:39:03
+DONE fire_catches_and_runs@fire_catches_1 reload_rc=0 rc=1 333s 06:44:36
+END b2 2026-11-29 06:44:36
+START b3 2026-11-29 06:46:33
+DONE grass_seen_under_ash@gsua_2 reload_rc=0 rc=1 352s 06:52:25
+DONE smoke_weather_chokes@swc_2 reload_rc=0 rc=1 129s 06:54:34
+DONE roofed_grass_declines@rgd_2 reload_rc=0 rc=1 410s 07:01:24
+DONE fire_catches_and_runs@fire_catches_2 reload_rc=0 rc=1 191s 07:04:35
+END b3 2026-11-29 07:04:35
+START b4 2026-11-29 07:06:08
+DONE fire_catches_and_runs@fire_catches_3 reload_rc=0 rc=1 274s 07:10:42
+END b4 2026-11-29 07:10:42

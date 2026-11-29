@@ -239,6 +239,9 @@ def candidate_rows(size, half_w=HALF_W, step=ROW_STEP):
     return list(range(half_w, size[1] - half_w, step))
 
 
+STAGE_TRIES = 4   # spark rows a free stage tries before it reads UNMEASURED (each costs a corridor plant and a plants read)
+
+
 def pick_row(reads, walks=None, need=None):
     """Pure. [(z, Corridor dict)] -> (z, dict) with the most ember grass per corridor cell, no pawn and no building, and
     (walks given: {z: fuel_walk}) a walk of at least `need`; ties to the lowest z; None when no row is clean."""
@@ -441,31 +444,46 @@ def register(suite, V):
         walks = dict((z, fuel_walk(fuel, (SPARK_X, z), BEARING, need, HALF_W)) for z, _ in reads)
         # a row whose plants carry a line a day's reach first (live 2026-11-27: z 40, the best cover, holds a bare patch
         # 4 cells downwind; both builds stopped at head 5 and its fuel_walk reads 5); a clean row else, planted below
-        pick = (pick_row(reads, walks, need) or pick_row(reads)) if V._live(t) else (size[1] // 2 if row is None else row, None)
-        if pick is None:
-            V._unmeasured(t, "no spark row holds a corridor clear of pawns and buildings (%d rows)" % len(reads)
-                          if row is None else "the baseline's spark row %d no longer holds a clean corridor" % row)
-        z, corr = pick
-        spark = (SPARK_X, z)
-        planted = None
-        if V._live(t) and corr and (cover(corr) < COVER_MIN or walks.get(z, -1) < need):
-            # staging: the site's own grass is too thin, or broken by a firebreak, on every clean row; grow ember grass
-            # over the corridor's plantable cells (set_plants skips the rest) so the opportunity is the contract's,
-            # then read it again
-            planted = corridor_rect(spark, size)
-            V._plants(t, GRASS, planted, growth=1.0)
-        elif V._live(t) and corr and corr.get("emberAt") != "1":   # staging: the spark cell's own blade, grown
-            planted = (SPARK_X, z, 1, 1)
-            V._plants(t, GRASS, planted, growth=1.0)
-        if planted:
-            corr = kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, z, BEARING, DAY_REACH, HALF_W)))
-            fuel = plants(t, size)
-            if fuel is None:
-                V._unmeasured(t, "the planted corridor's plants unreadable (jawa/list_things incomplete)")
-        walk = fuel_walk(fuel, spark, BEARING, need, HALF_W) if V._live(t) else None
-        print("[fcr-check] stage (pace %s): wind set %r (asked %d); spark %r; corridor %r; rows read %d; fuel_walk %r of %d "
-              "(walkable rows %d of %d)" % (pace, wind, BEARING, spark, corr, len(reads), walk, need,
-                                            sum(1 for w in walks.values() if w >= need), len(walks)), flush=True)
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall, the registered site): the baseline picked z 40, whose thin
+        # corridor was planted and then still walked 5 of 150 (a bare patch 4 cells downwind, as on 2026-11-27): the run
+        # read UNMEASURED with 10 walkable rows left. A freely picked row that is still a firebreak after planting is
+        # dropped and the next best row is staged, up to STAGE_TRIES rows; a forced row (the shipped pass) is not.
+        tried = []
+        while True:
+            pick = (pick_row(reads, walks, need) or pick_row(reads)) if V._live(t) else (size[1] // 2 if row is None else row, None)
+            if pick is None:
+                V._unmeasured(t, "no spark row holds a corridor clear of pawns and buildings (%d rows)" % len(reads)
+                              if row is None else "the baseline's spark row %d no longer holds a clean corridor" % row)
+            z, corr = pick
+            spark = (SPARK_X, z)
+            planted = None
+            if V._live(t) and corr and (cover(corr) < COVER_MIN or walks.get(z, -1) < need):
+                # staging: the site's own grass is too thin, or broken by a firebreak, on every clean row; grow ember grass
+                # over the corridor's plantable cells (set_plants skips the rest) so the opportunity is the contract's,
+                # then read it again
+                planted = corridor_rect(spark, size)
+                V._plants(t, GRASS, planted, growth=1.0)
+            elif V._live(t) and corr and corr.get("emberAt") != "1":   # staging: the spark cell's own blade, grown
+                planted = (SPARK_X, z, 1, 1)
+                V._plants(t, GRASS, planted, growth=1.0)
+            if planted:
+                corr = kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, z, BEARING, DAY_REACH, HALF_W)))
+                fuel = plants(t, size)
+                if fuel is None:
+                    V._unmeasured(t, "the planted corridor's plants unreadable (jawa/list_things incomplete)")
+            walk = fuel_walk(fuel, spark, BEARING, need, HALF_W) if V._live(t) else None
+            print("[fcr-check] stage (pace %s): wind set %r (asked %d); spark %r; corridor %r; rows read %d; fuel_walk %r of %d "
+                  "(walkable rows %d of %d)" % (pace, wind, BEARING, spark, corr, len(reads), walk, need,
+                                                sum(1 for w in walks.values() if w >= need), len(walks)), flush=True)
+            if not V._live(t) or row is not None or walk is None or walk >= need or len(tried) + 1 >= STAGE_TRIES:
+                break
+            tried.append((z, walk))
+            print("[fcr-check] stage: row %d walks %d of %d after planting; next row (%d tried)" % (z, walk, need, len(tried)),
+                  flush=True)
+            reads = [(rz, rd) for rz, rd in reads if rz != z]
+            walks.pop(z, None)
+        if tried:
+            V._note(t, "spark rows dropped as firebreaks after planting (pace %s)" % pace, tried)
         if V._live(t) and walk < need:
             V._unmeasured(t, "a firebreak: the plants carry a line %d of %d cells from the spark %r" % (walk, need, spark))
         # set only past every stage check: the burn lights no spark on an UNMEASURED stage

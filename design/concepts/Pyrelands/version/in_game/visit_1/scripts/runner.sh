@@ -1,7 +1,8 @@
 #!/bin/bash
 # Pyrelands 0.2.0 visit 1 runner (ArchSmall, tier pyrelands; from visit 9's runner_small.sh): for each item, reload the site
 # fixture NS_Pyrelands_site_1_417df172fdb5_v020v1small (tile 190), then run the northstar driver chain or a script on it.
-# usage: runner.sh <tag> [VAR=VAL:][+]<chain|script:path>[@label] ...   (+ skips the reload; @label names the outputs)
+# usage: runner.sh <tag> [VAR=VAL:][~][+]<chain|script:path>[@label] ...   (+ skips the reload; ~ reloads the registered
+# site NS_Pyrelands_site_1_417df172fdb5_visit5, tile 1496, that the 0.2.0 scenes load themselves; @label names the outputs)
 cd "$(dirname "$0")/../../../../../../.."
 eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"
 export RM_HOST_GUARD_GEN=${RM_HOST_GUARD_GEN:-439}
@@ -17,13 +18,15 @@ F="safe.directory\|dubious\|non-local\|add an exception"
 for item in "$@"; do
   t0=$(date +%s); envp=""
   if [[ $item =~ ^([A-Z_0-9]+=[^:]+):(.*)$ ]]; then envp=${BASH_REMATCH[1]}; item=${BASH_REMATCH[2]}; fi
+  reg=""; if [[ $item == ~* ]]; then reg=1; item=${item#\~}; fi   # ~: the registered site (test_site_saves.json pyrelands)
   c=${item#+}; lab=${c#*@}; c=${c%@*}; [[ $lab == "$item" || $lab == "$c" ]] && lab=${c##*/}
   lab=${lab//,/+}
   rl=skipped
   if [[ -e $E/skip_${lab##*/} ]]; then echo "SKIPPED $item $(date '+%T')" >> $E/runner.log; continue; fi
   if [[ $item != +* ]]; then
-    python.exe src/RimMandrake/Pyrelands/northstar_site.py --site 1 --fingerprint 417df172fdb5e402 --tag v020v1small \
-      --reload-only --tile 190 --map-id 1 --out Transient/pv1_site_reload.json 2>&1 | tr -d '\r' | grep -v "$F" > $E/reload_${lab##*/}.log
+    if [[ -n $reg ]]; then stag=visit5; stile=1496; else stag=v020v1small; stile=190; fi
+    python.exe src/RimMandrake/Pyrelands/northstar_site.py --site 1 --fingerprint 417df172fdb5e402 --tag $stag \
+      --reload-only --tile $stile --map-id 1 --out Transient/pv1_site_reload.json 2>&1 | tr -d '\r' | grep -v "$F" > $E/reload_${lab##*/}.log
     rl=${PIPESTATUS[0]}
     if [[ $rl != 0 ]]; then echo "STOPPED at $item: reload_rc=$rl $(date '+%T')" >> $E/runner.log; exit 3; fi
   fi
