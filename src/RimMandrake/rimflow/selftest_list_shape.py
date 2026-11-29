@@ -297,6 +297,33 @@ def t_old_items_enter_only_when_named():
     chk(lambda: due(new_ripe, {}, NOW)[0] is False, "no shape_from set: no new item enters by itself")
 
 
+def t_a_kept_promise_that_owes_a_guard_enters_shape():
+    """Item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: three closed live-promise items
+    (OPS_SCRATCH_EXPIRY_RESTORE_YAQA, OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP, RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_
+    HE_SAYS_IT_HOLDS_TWO) were reopened by an outage; the promise came back (`live --result kept`), and each stayed open
+    because it owes a guard (model.guard_owed). With no check, no route and a filing before shape_from, nothing ever
+    started them: 2026-11-28 they had sat `ready` since Nov 19 to 25. Such an item is due for Shape at once."""
+    import types
+    cfg = {"shape_from": NOW - 1 * 86400, "shape_grace_h": 24}
+
+    def item(**kw):
+        d = dict(id="OPS_PLANTED_KEPT_GUARD_OWED", state="ready", effect=None, shape=None, shape_named=None,
+                 created_at="2026-11-01T00:00:00Z", live="unit=rm-x.timer max_age=3h", live_from="done",
+                 live_broken=None, deaths=2, live_repeats=2, guard=None)
+        d.update(kw)
+        return types.SimpleNamespace(**d)
+    f = LS().facts(item())
+    got = LS().due(f, cfg, NOW)
+    chk(lambda: got[0] is True and "guard" in got[1], "a reopened promise that holds again and owes a guard: due "
+                                                      "for Shape, saying why: %s" % (got,))
+    for what, kw in (("its promise still broken (the alarm route has it)", {"live_broken": "unit dead"}),
+                     ("a guard recorded since its last death", {"guard": {"deaths": 2}}),
+                     ("no live promise", {"live": None, "live_from": None}),
+                     ("a repair someone started (doing)", {"state": "doing"})):
+        r = LS().due(LS().facts(item(**kw)), cfg, NOW)
+        chk(lambda r=r: r[0] is False, "%s: not due by this rule: %s" % (what, r))
+
+
 def t_a_naming_can_be_taken_off():
     iid = "RIMMANDRAKE_TEST_SHAPE_NAMING_TAKEN_OFF"
     file_item(iid)
@@ -608,7 +635,7 @@ def main():
                   t_the_item_check_covers_every_part,
                   t_holds_keeps_fails_apart_from_could_not_look,
                   t_the_ledger_carries_the_shape,
-                  t_old_items_enter_only_when_named,
+                  t_old_items_enter_only_when_named, t_a_kept_promise_that_owes_a_guard_enters_shape,
                   t_a_naming_can_be_taken_off,
                   t_enter_names_a_checked_item_for_its_second_look,
                   t_the_lane_launches_a_shape_run_through_every_gate,

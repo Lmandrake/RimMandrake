@@ -113,6 +113,8 @@ def due(item, cfg, now):
         return False, "it is shaped already"
     if item.get("named"):
         return True, "named for Shape at %s" % _pac(item["named"])
+    if item.get("guard_return"):
+        return True, item["guard_return"]
     frm = (cfg or {}).get("shape_from")
     filed = item.get("filed")
     if not frm:
@@ -152,7 +154,25 @@ def facts(item):
     return {"effect": getattr(item, "effect", None), "route": first_route(parts), "parts": parts,
             "size": sh.get("size"), "weak": shaped(parts)["weak"] if parts else [],
             "named": _epoch(named) if named else None, "filed": LM.epoch(created) if created else None,
-            "shape_at": LM.epoch(sh["at"]) if sh.get("at") else None, "shape_unit": sh.get("unit")}
+            "shape_at": LM.epoch(sh["at"]) if sh.get("at") else None, "shape_unit": sh.get("unit"),
+            "guard_return": guard_return(item)}
+
+
+def guard_return(item):
+    """-> why a reopened live promise is due for Shape now, or None (boundary a-kept-promise-that-owes-a-guard-enters-
+    shape). A closed item that an outage reopened (`live_from`), whose promise holds again (no `live_broken`), stays
+    open only because it owes a guard (model.guard_owed: `kept` leaves such a fix open). With no check it has no other
+    route: the alarm routes act on a broken promise, and an item filed before shape_from enters Shape only when named.
+    Measured 2026-11-28: three such items sat `ready` from Nov 19 to 25 with nothing started. A started repair (doing)
+    stays its holder's."""
+    import model as LM
+    if (getattr(item, "state", None) not in ("ready", "proposed") or not getattr(item, "live", None)
+            or not getattr(item, "live_from", None) or getattr(item, "live_broken", None)):
+        return None
+    if not LM.guard_owed(item):
+        return None
+    return ("its live promise holds again after an outage reopened it, and it owes a guard (%s); no other route "
+            "starts it" % LM.guard_why(item))
 
 
 # ---- the write (cli.cmd_shape) -------------------------------------------------------------------------------------

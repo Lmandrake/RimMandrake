@@ -91,6 +91,14 @@ skills or models, or the run needs help. Asking for help (a `LEFT OPEN:` note, a
 - **old-items-enter-only-when-named.** An open item with no check and no route is due for a Shape run of its own only
   when it is named, or it was filed at or after `shape_from` and is at least `shape_grace_h` old. Each reading says why
   in words.
+- **a-kept-promise-that-owes-a-guard-enters-shape.** An item that an outage reopened from a close (`live_from`), whose
+  live promise holds again (no `live_broken`), and that stays open only because it owes a guard (`model.guard_owed`;
+  `kept` leaves such a fix open), is due for Shape at once, whatever its filing time, while it is `ready` or `proposed`
+  (`guard_return`). Why: no other route starts it: the alarm routes act on a broken promise, it has no check, and an
+  item filed before `shape_from` enters only when named. Measured 2026-11-28: OPS_SCRATCH_EXPIRY_RESTORE_YAQA,
+  OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP and RIMMANDRAKE_FILL_BOTH_STEVEDESKTOP_GAMES_HE_SAYS_IT_HOLDS_TWO sat `ready`
+  from Nov 19 to 25 with nothing started (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING).
+  A promise still broken, a guard recorded since the last death, no promise, or a started repair: not due by this rule.
 - **a-named-item-of-an-onboard-home-joins-its-onboarding-run.** A due item whose home is of an on class
   (`onboard_classes`) gets no Shape run of its own: it is a member of its home's onboarding run (it reads `bundled`, or
   it leads that run in the room its row had), and a home with a live bundle holds it (`bundle_live`). A due item of
