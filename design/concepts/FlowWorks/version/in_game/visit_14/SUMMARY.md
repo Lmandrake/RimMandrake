@@ -21,6 +21,11 @@ Driver: detached BENCH run, item RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_
 - 18:44 PST: 12 concept scenes PASS on 0d9afb2923 (fill_front, one_surface, trench_cover_pawns, toss_flame, geyser_tub,
   islands_walker, coating_wash, source_draws, source_refills, walk_reload, walk_switch, walk_second_order).
 - 19:10 PST: 29 of 40 PASS on 0d9afb2923 (ArchBig, flowworks_list, 21 mods). Session stops here; this item stays open.
+- 19:25 PST (continuation 1): main moved: 876a89c33b reverted the kernel's pond exchange (464e69c624) and b64cc742a1 made
+  sc_one_surface judge a 1x1 pond on a 400-square canal in dL. Deployed FlowWorks 13d96efe98 on ArchBig (flowworks_list, 21
+  mods), ArchBig restarted 19:28. rerun_relation.py --old 0d9afb2923 --new 13d96efe98: 36 of 40 checks touched, 1 with no
+  readable relation; every check runs again on 13d96efe98. scene_tank_port_first_hose and scene_ladder_weight need no edit:
+  `scene.py accept --game ArchBig` names the game over the script's GAME.
 
 ## What ran, what failed, what was done
 

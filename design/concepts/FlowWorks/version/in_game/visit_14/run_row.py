@@ -79,6 +79,12 @@ def main(argv):
     with open(out_log, "w", encoding="utf-8") as f:
         f.write(text)
     verdict = {0: "PASS", 1: "FAIL"}.get(rc, "UNMEASURED")
+    # WSL interop never started python.exe (visit 14, sc_moat_walkers 19:49: the whole log was one
+    # 'UtilAcceptVsock:273: accept4 failed 110' line and rc 1): the check never ran, so it is no FAIL.
+    interop = rc != 0 and not os.path.exists(out_json) and re.search(r"UtilAcceptVsock|accept4 failed", text) \
+        and len([l for l in text.splitlines() if l.strip()]) <= 3
+    if interop:
+        verdict = "UNMEASURED"
     res = None
     if os.path.exists(out_json):
         try:
@@ -120,6 +126,9 @@ def main(argv):
     row["held"] = []  # the whole mod ran; the calm site locks Clear weather and holds incidents, neither a FlowWorks mechanic
     row["site_controls"] = ["clear weather locked", "incidents held"]
     row["kind"], row["outcome"] = "A", ("SUCCESS" if verdict == "PASS" else "")
+    if interop:
+        row["outcome"], row["forbidden"] = "ENVIRONMENT FAULT", []
+        row["spoiled_by"] = "WSL interop did not start python.exe (%s: %s)" % (os.path.relpath(out_log, ROOT), text.strip()[:120])
     tier_args = ["--full"] if "--full" in head else ["--tier", head[head.index("--tier") + 1] if "--tier" in head else "flowworks_list"]
     ident = subprocess.run([sys.executable, os.path.join(ROOT, "src", "RimMandrake", "rimflow", "build_match.py"), "identity",
                             "--mod", "FlowWorks"] + tier_args, cwd=ROOT, capture_output=True, text=True)

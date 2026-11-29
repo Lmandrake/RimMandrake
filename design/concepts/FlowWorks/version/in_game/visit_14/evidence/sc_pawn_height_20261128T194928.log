@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_pawn_height_20261128T194928.json 
+[bridge split] 285.2 s wall: load 0.5 / ticks 127.9 / reads 2.4 / other 13.1 / outside calls 141.3 s
+[bridge split] WARN 1099 calls of jawa/static_call (11.6 s): batch them
+[bridge split] WARN 1086 calls of jawa/safe_advance (127.9 s): batch them

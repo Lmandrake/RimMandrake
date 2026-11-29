@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_fill_front_20261128T193148.json 
+[bridge split] 30.2 s wall: load 0.7 / ticks 0.0 / reads 4.9 / other 2.2 / outside calls 22.4 s
