@@ -49,6 +49,8 @@ def t_the_name_in_prose_starts_nothing():
 
 def t_read_only_and_gated_starts_pass():
     check("--status is allowed", not denied(f"{SERVE} --decisions d.json --status"))
+    check("--selftest is allowed", not denied(f"{SERVE} --selftest"))
+    check("--help is allowed", not denied(f"{SERVE} --help"))
     check("serve_gated.py is allowed",
           not denied("python3 src/RimMandrake/Utils/art/serve_gated.py --no-open --sheet x_sheet_2026-10-05.html"))
 
