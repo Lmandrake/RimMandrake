@@ -60,7 +60,7 @@ request gives the same refusal).
 - **a-testq-job-reads-its-cause.** DONE with a FAIL row of the chain reads MOD FAILURE, with a PASS row SUCCESS, with
   neither COULD NOT LOOK. The causes PREFLIGHT, BLOCKED_SELECTION and SCHEMA read BAD REQUEST. Any other
   REFUSED reads REFUSED. INTERRUPTED reads KILLED. INVALID reads by `invalid_class`: TEST or DELIVERY is APPARATUS FAULT,
-  GAME is UNRESOLVED (the mod could have spoiled it), and CANARY, HARNESS and DEPLOY are APPARATUS FAULT. A cancelled
+  GAME is UNRESOLVED (the mod could have spoiled it), and CANARY, HARNESS, DEPLOY, SYNC and GUARD_HELD are APPARATUS FAULT. A cancelled
   job reads STOPPED.
 - **the-count-names-what-it-left-out.** `count` gives the number that counts and the words it left out with their
   number, so a counter can report them.

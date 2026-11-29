@@ -8,7 +8,7 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   seat, next-act owner and RM_ variables.
 - LOCAL: this machine. REMOTE: the host's own `detached_helper.py launch` in `~/rm/bench`, through the WSL door
   (`mandrake@stevedesktop-wsl`) with `~/.local/bin` on PATH. The host's launcher makes the clone
-  (`~/rm/relentless/clones/<ITEM>.det`), the footer, the host's run record, the finish note and the publish.
+  (`~/rm/runs/clones/<ITEM>.det`), the footer, the host's run record, the finish note and the publish.
 - `read_facts()` gets the remote login from `account_live.read`. Its banner and status fixtures are in
   `src/RimMandrake/Utils/selftest_account_live.py`.
 
