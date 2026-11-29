@@ -59,6 +59,45 @@ Each line cites the OWNER event that carries his answer. The words are in the co
   (`design/RimMandrake/standing_rulings.md` §Every mod ships superb Mod Settings).
 - Offline simulation: yes or no, and why (the Designer writes the answer in `plan.md`).
 
+## His card of 11:01 PM PST 2026-11-28: two rules of the order, and when the design starts
+
+Three points went to him on a card. The whole card is on the ledger
+(`python3 src/RimMandrake/rimflow/card_capture.py show RIMMANDRAKE_DESIGN_UTILITY_CREATURES_FIRST_TOUCH_TWO_ANIMALS`).
+
+**What should the game do with an order that the animal cannot carry out at the moment of the click?** He picked "Refuse
+at the click (Recommended)". The description, word for word: "Why: the player learns at once that nothing will happen.
+Gets: a reason on screen at the click, and no order that sits forgotten. Costs: the player must click again after the
+cause is gone, such as a wall removed. Recommended: it is the cheapest rule and never leaves a silent stuck order." Not
+picked: "Accept it and wait", "Accept, go as near as it can".
+
+**What should happen to an ordered job that the animal left unfinished?** The options were "It returns and finishes
+(Recommended)", "The order is dropped" and "Back after needs, not danger". He typed his own answer, word for word:
+
+"(2) and this makes using the animals more expensive than typical colonists: both the individual clicking and the
+possibility it isn't carried out. Plus the animal requires training and maintenance. So why ever do it? Because the
+animals should be exceptional at their tasks. Much faster and start at essentially a very high level compared to
+colonists. That's the balance."
+
+Option 2 was "The order is dropped". Its description, word for word: "Why: simplest to build and to read. Gets: no saved
+order and no resume fault. Costs: the player must click again after each meal or nap, which on a long dig is many
+clicks."
+
+**When should the Designer start on Utility creatures?** He picked "After FlowWorks passes (Recommended)". The
+description, word for word: "Why: it keeps your one-advancing-mod order as it stands. Gets: all account room stays on
+FlowWorks and pipeline repair. Costs: no design text for Utility creatures until your FlowWorks walk passes.
+Recommended: your order names one mod, and the account is nearly empty tonight." Not picked: "After the account reset",
+"Tonight, after your reset".
+
+What his words settle (the Conductor's reading):
+
+- An order that the animal cannot carry out is refused at the click, with the reason on screen.
+- An interrupted order is dropped. The animal does not return to it. The player clicks again.
+- The balance, in his words: a utility animal costs more to use than a colonist (a click for each job, an order that
+  may not be carried out, training and upkeep). In return the animal is exceptional at its task: much faster than a
+  colonist, and at a very high level from the start.
+- The rehearsal's leaf "an interrupted creature goes back and finishes the same order by itself" is not his design.
+- The Designer's first run starts after FlowWorks passes his walk.
+
 ## Tier and names (a proposal)
 
 The order engine passes the RimMandrake test: a medieval-tribe player would install it alone and understand it. So the
