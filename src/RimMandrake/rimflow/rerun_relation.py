@@ -260,6 +260,11 @@ def read_declarations(p):
         d.get("scene_check") or "")
 
 
+def _says_none(paths):
+    """True when a declared list holds `none`, read as `declared` reads it (prose in brackets dropped)."""
+    return any(_clean(p) == NONE for p in paths)
+
+
 def mod_root(mod):
     return "src/RimMandrake/%s" % mod
 
@@ -1598,7 +1603,7 @@ class Relation:
         wrong = self._left_out_touched(tid, spec, o, sorted({f for f in self.change(o) if f in ships} | recompiled), recompiled)
         if wrong:
             return wrong
-        if any(covers(p, f) for p in paths for f in ships) or NONE in self._declared_exercises(tid, spec):
+        if any(covers(p, f) for p in paths for f in ships) or _says_none(self._declared_exercises(tid, spec)):
             return st, why, files
         cs = sorted({f for f in self.change(o) if f in ships} | recompiled)
         if not cs:
@@ -1624,7 +1629,7 @@ class Relation:
             return None
         import declaration_check as DC
         named = "its entry leaves out C# that its scene names: %s" % "; ".join(DC.lines(left)[:4])
-        if NONE in self._declared_exercises(tid, spec) and not declared_cs(self._declared_exercises(tid, spec)):
+        if _says_none(self._declared_exercises(tid, spec)) and not declared_cs(self._declared_exercises(tid, spec)):
             return "unreadable", "it says none, and " + named, cs
         hit = []
         for f in cs:

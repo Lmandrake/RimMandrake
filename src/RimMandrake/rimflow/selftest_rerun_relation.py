@@ -1506,6 +1506,9 @@ def t_declared_none_is_read_as_no_csharp():
     ok(name + ": none beside a C# part does not hide the part", got["none"] == "touched", got)
     got = _states(_part_case({"none": ["none"]}, ("../validation.py", "helper_a(1)", "helper_a(2)")), ["none"])
     ok(name + ": its scene script still relates", got["none"] == "touched", got)
+    ck = {"none": ["none (the scene reads defs only)"], "blank": []}
+    got = _states(_part_case(ck, ("H.cs", "return 1;", "return 2;")), ck)
+    ok(name + ": none with prose in brackets reads as none", got == {"none": "untouched", "blank": "unreadable"}, got)
 
 
 def _ledger_digest():
