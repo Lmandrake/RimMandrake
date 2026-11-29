@@ -26,20 +26,20 @@
   "test_blob": "028854fb41c42183fdc99a9ee676463df7299dfc"
  },
  "PY_FLOWWORKS_NORTHSTAR": {
-  "at": "2026-11-27T12:36:15Z",
+  "at": "2026-11-29T01:34:17Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "file": "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "last": "FAIL: 3 failure(s): ['settings RimMandrakeFlowWorksSettings: same field set as the C#', 'every Scribed settings field is in site_spec.SETTINGS', '217 toggles: every registry bool (S.toggles), not the harness floor']",
-  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/site_spec.py b/src/RimMandrake/FlowWorks/northstar/site_spec.py\nindex 86e53581be..36f185a885 100644\n--- a/src/RimMandrake/FlowWorks/northstar/site_spec.py\n+++ b/src/RimMandrake/FlowWorks/northstar/site_spec.py\n@@ -105,7 +105,7 @@ SETTINGS = {\n         \"chemfuelInfernoEnabled\": True, \"chemfuelIntensity\": 1.0, \"chemfuelSpreadSpeed\": 1.0, \"chemfuelBurnRate\": 1.0,\n         \"chemfuelIgnitionBlastEnabled\": True,   # RIMMANDRAKE_PROVE_LIT_CHEMFUEL_BLAST_THROWS_WITH_KNOCKBACK\n         \"astrofuelDetonationEnabled\": True, \"astrofuelBlastScale\": 1.0,   # CHEMFUEL_MOAT_WIRE_MISSING_CHANNEL fuel fires\n-        \"pitStuckAlertEnabled\": True, \"superdeepRoomsEnabled\": True, \"captureDownEnabled\": True, \"pitLipMeleeDeniedEnabled\": True, \"wardenFromLipEnabled\": True, \"pitRoomMinDepthMetres\": 3.0,   # PIT_ROOM_TUNE_TALL_FOLK_DIG_DEEPER (3.0 m for a person);   # SUPERDEEP_PRISON_ROOM_1\n+        \"pitStuckAlertEnabled\": True, \"superdeepRoomsEnabled\": True, \"captureDownEnabled\": True, \"wardenFromLipEnabled\": True, \"pitRoomMinDepthMetres\": 3.0,   # PIT_ROOM_TUNE_TALL_FOLK_DIG_DEEPER (3.0 m for a person);   # SUPERDEEP_PRISON_ROOM_1\n         \"excavationWallFacesEnabled\": True,                     # EXCAVATION_WALL_ART_1 carrier\n         \"pitSteppedReliefEnabled\": True,                        # stepped pit relief (52182cca96): shadows and depth shading\n         \"bottleRevertEnabled\": True,                            # LIQUID_BOTTLE_LOOP_1 revert timer\n",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/northstar/site_spec.py b/src/RimMandrake/FlowWorks/northstar/site_spec.py\nindex 1b39d159f0..891ebcb779 100644\n--- a/src/RimMandrake/FlowWorks/northstar/site_spec.py\n+++ b/src/RimMandrake/FlowWorks/northstar/site_spec.py\n@@ -105,7 +105,7 @@ SETTINGS = {\n         \"chemfuelInfernoEnabled\": True, \"chemfuelIntensity\": 1.0, \"chemfuelSpreadSpeed\": 1.0, \"chemfuelBurnRate\": 1.0,\n         \"chemfuelIgnitionBlastEnabled\": True,   # RIMMANDRAKE_PROVE_LIT_CHEMFUEL_BLAST_THROWS_WITH_KNOCKBACK\n         \"astrofuelDetonationEnabled\": True, \"astrofuelBlastScale\": 1.0,   # CHEMFUEL_MOAT_WIRE_MISSING_CHANNEL fuel fires\n-        \"pitStuckAlertEnabled\": True, \"pitRainFillAlertEnabled\": True, \"superdeepRoomsEnabled\": True, \"captureDownEnabled\": True, \"pitLipMeleeDeniedEnabled\": True, \"wardenFromLipEnabled\": True, \"pitRoomMinDepthMetres\": 3.0,   # PIT_ROOM_TUNE_TALL_FOLK_DIG_DEEPER (3.0 m for a person);   # SUPERDEEP_PRISON_ROOM_1\n+        \"pitStuckAlertEnabled\": True, \"pitRainFillAlertEnabled\": True, \"superdeepRoomsEnabled\": True, \"captureDownEnabled\": True, \"wardenFromLipEnabled\": True, \"pitRoomMinDepthMetres\": 3.0,   # PIT_ROOM_TUNE_TALL_FOLK_DIG_DEEPER (3.0 m for a person);   # SUPERDEEP_PRISON_ROOM_1\n         \"excavationWallFacesEnabled\": True,                     # EXCAVATION_WALL_ART_1 carrier\n         \"pitSteppedReliefEnabled\": True,                        # stepped pit relief (52182cca96): shadows and depth shading\n         \"bottleRevertEnabled\": True,                            # LIQUID_BOTTLE_LOOP_1 revert timer\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/northstar/site_spec.py"
   ],
-  "patch_sha": "20064d552aaa586b",
+  "patch_sha": "f4b1484a246524be",
   "rc": 1,
-  "test_blob": "af0fd5c9c5a5e3c500f1be790a7d61dd52334068"
+  "test_blob": "dd168d1e67c6e64b4599512015509929819d04ca"
  },
  "PY_FLOWWORKS_PIT_DRAW_CENSUS": {
-  "at": "2026-11-23T10:12:40Z",
+  "at": "2026-11-29T01:32:56Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py",
   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py",
   "last": "FAILED (1)",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "3ba2b6c2ef1ae0e1",
   "rc": 1,
-  "test_blob": "eb3976321dea0f57b124484d0f1763da8f563f3e"
+  "test_blob": "30947d475605d19c9e4b23129baf8a8984f4529c"
  },
  "PY_FLOWWORKS_UNDERLIQUID_PARITY": {
   "at": "2026-11-27T12:36:17Z",
@@ -76,6 +76,19 @@
   "patch_sha": "ef01314392e1fbd5",
   "rc": 1,
   "test_blob": "eec66c2d40cc6bdcdee3379a5eacd7e2c162e121"
+ },
+ "PY_HOSE_FITTINGS": {
+  "at": "2026-11-29T01:33:24Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_hose_fittings.py",
+  "file": "src/RimMandrake/FlowWorks/selftest_hose_fittings.py",
+  "last": "selftest_hose_fittings.py: 5 failure(s)",
+  "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Machinery/UnderCouplerGeometry.cs b/src/RimMandrake/FlowWorks/Source/Machinery/UnderCouplerGeometry.cs\nindex 5ec26df9c4..6b0796b12f 100644\n--- a/src/RimMandrake/FlowWorks/Source/Machinery/UnderCouplerGeometry.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/UnderCouplerGeometry.cs\n@@ -20,7 +20,7 @@ namespace RimMandrake.FlowWorks.Machinery\n         /// (owner 2026-10-23, \"connectors that match the more modern pipe and hose sizes\"): the collar is the old one x 0.7\n         /// (aspect kept), no wider than a plain hose coupling face (0.222); the pipe is the hose's flat width (0.18) rounded up\n         /// to 48/256, the narrowest the gate allows (it must span the hose).</summary>\n-        public const double CollarLength = 0.0984375, CollarWidth = 0.21875, PipeWidth = 0.1875;\n+        public const double CollarLength = 0.0984375, CollarWidth = 0.21875, PipeWidth = 0.0100;\n \n         /// <summary>How far the spigot runs inward from the port point (px, pz) along the unit step (sx, sz) (end cell -> fixture)\n         /// to the footprint's centre line; never shorter than the collar.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/FlowWorks/Source/Machinery/UnderCouplerGeometry.cs"
+  ],
+  "patch_sha": "6e4f433ff5c4aa08",
+  "rc": 1,
+  "test_blob": "0026bf086bcb769fd1041e32fd8a46d403afe880"
  },
  "PY_PUMP_DRAW_CONSERVES": {
   "at": "2026-11-23T10:12:38Z",
