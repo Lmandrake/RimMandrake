@@ -38,8 +38,7 @@ only.
   yet, or when its rows could not be read (said in the why).
 - **the-share-launches-with-its-checks.** the share is filed as `RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE`
   (`..._SHARE_<K>` when that name is in the ledger, as for a share launched again after a void), launched on its game
-  with its checks, and booked in `ingame_share`. The visit's own book (`ingame_auto`) is not touched. With
-  `_deploy_unit`, its game copy is deployed first, in its own unit (kind `share`).
+  with its checks, and booked in `ingame_share`. The visit's own book (`ingame_auto`) is not touched.
 - **the-share-deploys-its-game-first.** With `_deploy_unit` (the live tick), the share's game copy is deployed first,
   in its own unit, booked kind `share` with key `<visit id>@<game>`; the unit runs a deploy that `maturation.py
   game-repair` accepts (kind `visit`: the mod's copy and the companion).
