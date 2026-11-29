@@ -108,6 +108,10 @@ def _own_home(it):
 # RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY; page design/specs/2026-11-24-work-bundles/boundary.md.
 READ_AREAS = (("src/RimMandrake/rimflow/", "pipeline:read-rimflow"), ("src/RimMandrake/Utils/", "pipeline:read-utils"))
 READ_OTHER = "pipeline:read-other"
+# A blind review of new machinery (new_machinery_review.py) is a read too: the reviews of one day fold into one bundle,
+# each with its own blind brief (work_bundle.review_fold_text). Measured 2026-11-28: 9 of the lane's 49 runs on
+# Archmagi in 24 h were lone machinery reviews. Item RIMMANDRAKE_FILL_WORK_BUNDLES_MEDIAN_ONE_THREE_DAYS_RUNNING.
+READ_MACHINERY = "pipeline:read-machinery"
 
 
 def reader_home(it):

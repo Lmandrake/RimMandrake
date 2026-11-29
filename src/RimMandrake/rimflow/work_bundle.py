@@ -85,6 +85,9 @@ def system_of(it, reading, items=None):
     h = LH.reader_home(it)      # a fresh-reader ticket: the area of its files (every-lane-ticket-has-a-real-home)
     if h:
         return h
+    import new_machinery_review as NMR
+    if NMR.is_review(it) and NMR.parse_title(_g(it, "title"))[0]:     # is_review: the title is a str
+        return LH.READ_MACHINERY    # the blind machinery reviews fold into one bundle (review_fold_text)
     pid = _g(it, "caused_by")
     parent = items.get(pid) if items is not None and pid else None
     if parent is not None:
@@ -555,10 +558,10 @@ The members ({n}), each with its own test and its own close:
 {rows}
 
 Why this bundle: {why}
-{reads}
+{reads}{reviews}
 {polish}""".format(bid=rec["id"], system=rec["system"], role=ROLE, setting=SETTING, sf=rec["state_file"], lead=rec["lead"],
                     n=len(rec["members"]), rows="\n".join(rows), why=rec["why"], polish=polish_text(rec["system"], root),
-                    reads=read_fold_text(rec["members"], items))
+                    reads=read_fold_text(rec["members"], items), reviews=review_fold_text(rec["members"], items))
 
 
 def tests_text(ids, items, prose_of):
@@ -818,6 +821,30 @@ def read_fold_text(ids, items):
             "brief block). One read at the present bytes covers every reader ticket that names the file: "
             "`code_review_status.py mark-clean <path>` (or `flag`) once, then close each covered ticket whose check "
             "now holds, with the sha of that read.\n\n%s\n" % (len(f), len({t for v in f.values() for t in v}), rows))
+
+
+def review_fold_text(ids, items):
+    """-> the brief's block of the blind machinery reviews among `ids` (new_machinery_review.py), each with its whole
+    blind brief (new_machinery_review.brief_text: its role, its independence check, its files, pages and tests, no diff
+    and no writer's history), or "" when no member is one. Each review stays blind: the bundle's worker wrote none of
+    the files, and the brief tells it to check that for each writer. Pure."""
+    import new_machinery_review as NMR
+    out = []
+    for i in ids:
+        x = items.get(i)
+        if x is None or not NMR.is_review(x):
+            continue
+        try:
+            out.append("### `%s`\n\n%s" % (i, NMR.brief_text(i, {"title": _g(x, "title"), "effect": _g(x, "effect")})))
+        except ValueError as e:
+            out.append("### `%s`\n\nThis ticket does not name its files and writer (%s): close no part of it, and name it "
+                       "in your report." % (i, e))
+    if not out:
+        return ""
+    return ("\n## The blind reviews of new machinery (%d)\n\nDo each review below as its own blind read, by its own brief. "
+            "Run its independence check first: a writer that is this run refuses it. Do not read a member's notes, "
+            "diff or history (`cli.py show` of these members): read only the files as they stand on origin/main.\n\n%s\n"
+            % (len(out), "\n\n".join(out)))
 
 
 # ---- a bundle on another host (SteveDesktop) -------------------------------------------------------------------------

@@ -510,9 +510,6 @@ def decide(cfg, st, facts, now, account=(True, "")):
         if urgent:
             facts = dict(facts, items=dict([(i, items[i]) for i in items if i in urgent]
                                            + [(i, items[i]) for i in items if i not in urgent]))
-        if facts.get("systems") is not None:
-            # A blind review must start in its own run, without a bundle's brief or history.
-            facts = dict(facts, systems={i: s for i, s in facts["systems"].items() if not NMR.is_review(items.get(i))})
     hold, until = {}, {}
     if items is not None and facts.get("systems") is not None:
         import work_bundle as WB

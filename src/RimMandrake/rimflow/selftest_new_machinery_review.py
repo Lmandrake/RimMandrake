@@ -123,7 +123,7 @@ def t_the_lane_offers_the_review_ticket():
         iid, it = ticket([first, second], root)
     cfg = {"enabled": True, "max_live": 2, "opus_cap_usd": 12, "seat": "BENCH",
            "bundle_hold_h": 24, "sonnet_if_check_regex": "new_machinery_review"}
-    facts = {"items": {iid: it}, "runs": {}, "systems": {iid: "pipeline:fixture"}}
+    facts = {"items": {iid: it}, "runs": {}}       # no bundle facts (the store could not be read): a run of its own
     state, now, started = {}, 1_800_000_000.0, []
     rows, launches = LD.decide(cfg, state, facts, now)
     assert launches == [iid] and rows[0]["decision"] == "launch", rows
@@ -146,6 +146,43 @@ def t_the_lane_offers_the_review_ticket():
     assert f"new_machinery_review.py independent {WRITER}" in brief, brief
     assert "Do not read the diff" in brief and "ITEM PACKET" not in brief, brief
     assert item_packet.role_of(brief, env), "the actual launch would receive item history"
+
+
+def t_the_reviews_of_a_day_fold_into_one_bundle():
+    """promise the-reviews-of-a-day-fold-into-one-bundle: each blind review ticket has the home pipeline:read-machinery
+    (work_bundle.system_of), so the lane starts the ready reviews as one bundle, held like the reader bundles; the
+    bundle brief carries each review's whole blind brief (role, independence check, files, pages, tests, no diff).
+    Measured 2026-11-28: 9 of the lane's 49 runs in 24 h were lone machinery reviews."""
+    import list_dispatch as LD
+    import list_home as LH
+    import work_bundle as WB
+
+    with history() as (root, first, second, _, _):
+        iid, it = ticket([first, second], root)
+    items = {"%s_%d" % (iid, n): dict(it) for n in range(5)}
+    assert WB.system_of(it, lambda x: {}, items) == LH.READ_MACHINERY, WB.system_of(it, lambda x: {}, items)
+    cfg = {"enabled": True, "max_live": 2, "opus_cap_usd": 12, "seat": "BENCH",
+           "bundle_hold_h": 4, "bundle_full_n": 5, "sonnet_if_check_regex": "new_machinery_review"}
+    facts = {"items": items, "runs": {}, "systems": {i: LH.READ_MACHINERY for i in items}}
+    rows, launches = LD.decide(cfg, {}, facts, 1_800_000_000.0)
+    leads = [r for r in rows if r.get("bundle") and r["item"] in launches]
+    assert len(launches) == 1 and len(leads) == 1, (launches, rows)
+    assert sorted(leads[0]["bundle"]["members"]) == sorted(items), leads[0]["bundle"]
+    one = {k: items[k] for k in list(items)[:1]}
+    rows1, launches1 = LD.decide(cfg, {}, dict(facts, items=one, systems={i: LH.READ_MACHINERY for i in one}),
+                                 1_800_000_000.0)
+    assert launches1 == [] and rows1[0]["decision"] == "bundle_hold", rows1   # a lone review waits for the others
+    page = "design/specs/example/boundary.md"
+    tests = FLOW + "selftest_new_tool.py"
+    rec = {"id": "WB-pipeline-read-machinery-1", "system": LH.READ_MACHINERY, "state_file": "s.json",
+           "lead": sorted(items)[0], "members": sorted(items), "why": "fixture"}
+    with patch.object(__import__("new_machinery_review"), "boundaries",
+                      side_effect=lambda paths: {p: [(page, tests)] for p in paths}):
+        brief = WB.brief(rec, items, {i: None for i in items}, root=REPO)
+    assert brief.count(f"new_machinery_review.py independent {WRITER}") == 5, brief
+    assert all(w in brief for w in (FLOW + "roles/code_review.md", SCRIPT, OTHER, page, tests, "Do not read the diff",
+                                    "blind reviews of new machinery (5)")), brief
+    assert "ITEM PACKET" not in brief, brief
 
 
 def t_the_ticket_check_holds_on_a_review_record():
@@ -194,7 +231,8 @@ def t_the_writing_run_is_never_the_reviewer():
 
 def main():
     tests = [t_a_run_that_adds_a_pipeline_script_files_one_review_ticket, t_a_run_that_only_edits_files_none,
-             t_the_lane_offers_the_review_ticket, t_the_ticket_check_holds_on_a_review_record,
+             t_the_lane_offers_the_review_ticket, t_the_reviews_of_a_day_fold_into_one_bundle,
+             t_the_ticket_check_holds_on_a_review_record,
              t_the_writing_run_is_never_the_reviewer]
     failed = 0
     with TemporaryDirectory() as state, patch.dict(os.environ, {
