@@ -2265,6 +2265,9 @@ def t_a_unit_that_cannot_be_read_finishes_nothing():
     reaped, said = _reap_pass(recs, {"rm-u": "unknown"}, st, NOW)
     chk(lambda: reaped == [] and any("could not look" in x and "rm-u" in x for x in said),
         "unreadable unit: nothing finished, the tick says could not look (reaped %s, said %s)" % (reaped, said))
+    chk(lambda: "rm-u" not in (st["reap"].get("seen") or {}),
+        "unreadable unit: its old dead clock is dropped, so a later dead reading waits DEAD_WAIT_S again (seen %s)"
+        % st["reap"].get("seen"))
 
     def unlisted():
         raise OSError(5, "Input/output error")
@@ -2285,10 +2288,20 @@ def t_the_tick_runs_the_dead_run_chore():
         import codex_lane as CL
         with patch.object(CL, "step", lambda cfg, st, facts, now, fx, apply, account: (facts, [])):
             rd = LD().tick(dict(CFG), True, fx=fx, now=NOW)
-            LD().tick(dict(CFG), False, fx=fx, now=NOW + 1)
+            dry = LD().tick(dict(CFG), False, fx=fx, now=NOW + 1)
+            only = LD().tick(dict(CFG), True, fx=fx, now=NOW + 2, only=["X"])
+
+            def boom(st, now, fx):
+                raise RuntimeError("records gone")
+            raised = LD().tick(dict(CFG), True, fx=dict(fx, reap_chore=boom), now=NOW + 3)
     chk(lambda: calls == [NOW] and rd.get("reap") == ["reaped rm-x: finish exit 0"],
         "the applied tick reaps once and the reading says it; the dry tick does not (calls %s, reading %s)"
         % (calls, rd.get("reap")))
+    chk(lambda: dry.get("reap") is None and only.get("reap") is None,
+        "a dry tick and a run-now (--only) tick reap nothing: reap None (dry %s, only %s)"
+        % (dry.get("reap"), only.get("reap")))
+    chk(lambda: str((raised.get("reap") or [""])[0]).startswith("could not look") and "records gone" in
+        str(raised.get("reap")), "a chore that raises is a could-not-look line, never a lost tick (%s)" % raised.get("reap"))
 
 
 def t_a_ready_row_says_which_host_would_take_it():

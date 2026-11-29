@@ -58,5 +58,5 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   `t_host_room_reads_the_hosts_own_account_gate`.
 
 Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by name);
-`src/RimMandrake/rimflow/selftest_list_dispatch.py` `t_a_full_lane_places_on_a_host_with_room`;
+`src/RimMandrake/rimflow/selftest_list_dispatch.py` `t_a_ready_ticket_goes_to_a_host_with_room_first`;
 `src/RimMandrake/rimflow/acceptance/list_run_on_steve_accept.py` (12 checks).
