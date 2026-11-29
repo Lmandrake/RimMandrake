@@ -55,6 +55,10 @@ oldest item that another waits on, then oldest filing, one decision:
                   since the wait and no lane run since the date: one take run (opus, take_brief_text) under the
                   Evidence-for-Ask rule, with or without a check, past reshape and an open Conductor route; blocks, holds
                   and every gate still stop it; never in a bundle (design/specs/2026-11-29-conductor-waits-taken-by-run)
+  chain take      chain_take on: an item at max_chain_depth that no chain take run has judged (its own, or an
+                  ancestor's): one take run (opus, kind chain_take, chain_take_brief_text, Archmagi, never in a bundle)
+                  past the chain stop; it drops or reshapes a loop and clears an item that is no loop. After it the item
+                  reads chain_stop until a clear (design/specs/2026-11-23-list-dispatch, a-ticket-at-the-chain-stop-...)
   held | off      its mod is held by the owner | a `pipe off` (all, family:list_dispatch, family:detached, item, mod)
   stopped         a run ended on its own merits and the check fails with no named next act, or after max_runs_per_item
                   such runs, or a launch refused for its form: a Needs Conductor line, once
@@ -243,6 +247,28 @@ def chain_grant(s, done):
     if not last:
         return None
     return None if any((a.get("at") or 0) >= (last.get("at") or 0) for a in done) else last
+
+
+def chain_taken(s):
+    """-> the item's spent chain take run (kind chain_take), its own or one that a clear moved under `cleared`, else None.
+    One take run per item, ever: after it, the chain limit holds the item for a hand (or that run's own clear)
+    (boundary a-ticket-at-the-chain-stop-gets-one-take-run)."""
+    runs = spent([a for c in (s or {}).get("cleared") or [] if isinstance(c, dict) for a in c.get("attempts") or []]
+                 + ((s or {}).get("attempts") or []))
+    took = [a for a in runs if a.get("kind") == "chain_take"]
+    return took[-1] if took else None
+
+
+def chain_taken_above(iid, parent_of, st):
+    """-> the nearest caused_by ancestor that had a spent chain take run, else None. A take run never feeds a chain: a
+    child of a judged chain reads chain_stop at the limit, with no take run of its own."""
+    items, seen, cur = (st or {}).get("items") or {}, {iid}, parent_of(iid)
+    while cur and cur not in seen:
+        seen.add(cur)
+        if chain_taken(items.get(cur)):
+            return cur
+        cur = parent_of(cur)
+    return None
 
 
 def chain_depth(iid, parent_of, st, filed_by=None):
@@ -829,7 +855,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         own = set(a.get("unit") for a in att) | set(run.get("live") or []) | set(run.get("ended") or [])
         fresh = [a for a in done if a.get("at", 0) > sat] if sat and it.get("shape_unit") not in own else done
         # A `large` Shape run only shaped: it is not a Work run (list_shape.py; boundary a-large-shape-run-is-not-a-work-run)
-        work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")]
+        # a chain take run judged the chain; it is no Work run (boundary a-ticket-at-the-chain-stop-gets-one-take-run)
+        work = [a for a in fresh if not (a.get("kind") == "shape" and it.get("shape_size") == "large")
+                and a.get("kind") != "chain_take"]
         if judge:   # a judge counts only judge runs: the Work run that routed the part to a judge did its act by routing
             work = [a for a in fresh if a.get("kind") == "judge"]
         if done:
@@ -910,27 +938,36 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             put("account_hold", account[1] or "the account gate holds launches")
             continue
         grant = None
+        ctake = False   # a chain take run: one Opus run judges a ticket at the chain limit (chain_take_brief_text)
         if int(it.get("depth") or 0) >= int(cfg.get("max_chain_depth", 2)):
             grant = chain_grant(s, done)
-            if not grant:
+            took = chain_taken(s)
+            if not grant and cfg.get("chain_take") and not took and not it.get("chain_taken_above") and not claimed:
+                ctake, game = True, None    # boundary a-ticket-at-the-chain-stop-gets-one-take-run
+            elif not grant:
                 spent_by = (s.get("cleared") or [{}])[-1].get("at")
-                put("chain_stop", "its chain of causes already holds %s lane runs; %s is the most%s" % (
+                put("chain_stop", "its chain of causes already holds %s lane runs; %s is the most%s%s" % (
                     it.get("depth"), cfg.get("max_chain_depth", 2),
                     "; the clear of %s was spent by run %s" % (pac(spent_by), done[-1].get("unit"))
-                    if spent_by and done else ""))
+                    if spent_by and done else "",
+                    "; its chain take run %s of %s left it at the limit" % (took.get("unit"), pac(took.get("at")))
+                    if took else "; the chain take run on %s judged its chain" % it["chain_taken_above"]
+                    if it.get("chain_taken_above") else ""))
                 continue
         only = (cfg.get("archmagi_only_homes") or {}).get(it.get("home"))   # its tools are on Archmagi only
         if game:
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
+        if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
+            only = "a chain take run clears the lane's state on Archmagi"
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         hs = (facts.get("systems") or {}).get(iid)
-        if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix or take):
+        if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix or take or ctake):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
         if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
-                judge or shape or offer or game or repair or close_fix or take):
+                judge or shape or offer or game or repair or close_fix or take or ctake):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
             put("launch", "joins the bundle of %s" % hs)
@@ -965,7 +1002,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if pool and not it.get("clone_exists") and not host:     # Archmagi's pool: a host run makes its clone there
             put("pool_full", pool)
             continue
-        if shape:
+        if ctake:
+            model, mwhy = "opus", "judging whether a chain at its limit is a loop is a judgement"
+        elif shape:
             model, mwhy = "opus", "a Shape run is a judgement, and does the work too when the item is small"
         elif offer:
             model, mwhy = "opus", "finding the cause of a lane stop is a diagnosis that no test proves"
@@ -993,9 +1032,14 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or shape or offer or game or repair or close_fix or take):
+        if hs is not None and not (judge or shape or offer or game or repair or close_fix or take or ctake):
             led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
-        if judge:
+        if ctake:
+            row.pop("judge", None)      # the take run judges the chain, not the routed ask
+            row.update(model=model, cap=cap, run_n=len(done) + 1, kind="chain_take")
+            put("launch", "a chain take run: %s (%s); its chain of causes already holds %s lane runs (%s is the most) "
+                          "and no take run has judged it" % (model, mwhy, it.get("depth"), cfg.get("max_chain_depth", 2)))
+        elif judge:
             if game:
                 games_taken.add(game)
             row.update(model=model, cap=cap, run_n=len(work) + 1, kind="judge", **({"game": game} if game else {}))
@@ -2251,6 +2295,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             d["off_unreadable"] = "the owner's mod holds could not be read (%s: %s)" % (type(e).__name__, e)
         d["depth"] = chain_depth(iid, lambda i: (w.items.get(i).caused_by if w.items.get(i) else None), st,
                                  filed_by=op.filed.get)
+        above = chain_taken_above(iid, lambda i: (w.items.get(i).caused_by if w.items.get(i) else None), st)
+        if above:
+            d["chain_taken_above"] = above
         d["clone_exists"] = _clone_exists(iid)
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
@@ -2330,6 +2377,17 @@ def take_brief_text(iid, it, row):
         "rules of src/RimMandrake/rimflow/roles/list_shape.md), so that a program can say it is done." % iid)
     return TAKE.format(item=iid, n=row.get("run_n", 1), title=it.get("title") or "-", check=check,
                        reason=_one(row.get("take") or it.get("wait_reason"), 800)) + _reader(it)
+
+
+def chain_take_brief_text(iid, it, row):
+    """The brief of a chain take run: the item's chain of causes is at max_chain_depth, and no take run has judged it
+    (boundary design/specs/2026-11-23-list-dispatch/boundary.md, the-chain-take-brief-judges-the-loop)."""
+    eff = it.get("effect")
+    check = ("Its outcome check, which fails now:   %s\nWhat the check printed: %s"
+             % (eff, _one(it.get("out"), 600) or "(nothing)")) if eff else (
+        "The item has no outcome check. A Work run after your clear gives it one (Shape).")
+    return CHAIN_TAKE.format(item=iid, title=it.get("title") or "-", check=check, depth=it.get("depth"),
+                             cause=it.get("caused_by") or "(not read)") + _reader(it)
 
 
 def lane_cause_brief_text(iid, it, row):
@@ -2552,6 +2610,50 @@ Steps:
 """
 
 
+CHAIN_TAKE = """CHAIN TAKE of list item {item} (the Workshop Pipeline, a chain take run).
+
+Title: {title}
+{check}
+
+The chain limit holds this item: its chain of causes (the caused_by ancestors, from {cause} up) already holds {depth} lane
+runs, and max_chain_depth (the owner's no-loops condition of 2026-11-14) is the most. The limit stays. A stop that waits
+for the Conductor window is a pipeline defect (CLAUDE.md, Mods keep their own state), so you judge it now, once, as the
+Conductor would, under the Evidence-for-Ask rule. This is the only take run this item gets.
+
+The question: is this chain a loop? A loop is a chain where each run files the next item for the same unfinished need,
+the work turns in a circle, or the item restates its parent. A chain is no loop when this item is a new, real need
+that its parent's run found, and one run can do it.
+
+Do not do the item's work in this run. Do not file a new item: a take run never feeds a chain.
+
+Log each call that you take for the Conductor with
+  --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
+Only these acts stay for the Conductor window. They are the window acts:
+  - a looser bar (a bar that is cut, weakened or deleted);
+  - one of the owner's five acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+    a money spend; publication outside the private repos);
+  - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
+
+Steps:
+0. Start the item, before anything else:
+   python3 src/RimMandrake/rimflow/cli.py start {item} --seat BENCH --why "Workshop Pipeline chain take run (list_dispatch.py)" --publish
+1. Read it whole: the ITEM PACKET below, and its caused_by ancestors (`python3 src/RimMandrake/rimflow/cli.py show <ID>`,
+   their notes and the commits that name them). Read the item against now (CLAUDE.md, Old work is filtered).
+2. Then do exactly one of these, and write a note on the item that starts `CHAIN TAKE:` with your verdict and its
+   evidence (the ancestors that you read and what each run did):
+   - the work is done by other work: close it with that sha;
+   - a real loop, or stale, wrong or not worth the touch: drop it with the reason:
+     python3 src/RimMandrake/rimflow/cli.py drop {item} --reason "<why>" --seat BENCH --why "chain take" --publish
+   - a real loop around a need that is still real: reshape it so one run can finish it, then clear it:
+     python3 src/RimMandrake/rimflow/cli.py shape {item} --parts '<json list>' --size small --seat BENCH --why "chain take" --publish
+   - no loop: clear it, so the next tick gives it its one run:
+     python3 src/RimMandrake/rimflow/list_dispatch.py clear {item} --why "chain take: not a loop: <evidence>"
+   - what is left is a window act, or you have concrete evidence against the obvious answer: write one note whose
+     text starts `WINDOW ACT:` and names the class, the one act asked and its evidence, then a dated wait for it.
+3. End. The item stays open unless you closed or dropped it; your clear is the grant of its next run.
+"""
+
+
 LOOK = """
 This run is a second look. The item had a dated wait, the date passed, and the check still fails. The wait was for: %s
 First find if that thing happened, and if the work is still worth the touch (CLAUDE.md, Touching code has a cost). Not
@@ -2741,6 +2843,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             brief = lane_cause_brief_text(iid, it, row)
         elif row.get("kind") == "take":
             brief = take_brief_text(iid, it, row)
+        elif row.get("kind") == "chain_take":
+            brief = chain_take_brief_text(iid, it, row)
         elif row.get("kind") == "judge":
             brief = judge_brief_text(iid, it, row, makers=[a.get("unit") for a in s.get("attempts") or [] if a.get("unit")]
                                      + ([it["shape_unit"]] if it.get("shape_unit") else []))

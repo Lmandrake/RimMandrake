@@ -574,6 +574,93 @@ def t_a_clear_is_never_lost_to_a_tick():
     chk(lambda: disk.get("ticked") is True, "and the tick's own write is kept (%s)" % sorted(disk))
 
 
+def t_a_ticket_at_the_chain_stop_gets_one_take_run():
+    """Measured 2026-11-22 to 29 (design/specs/2026-11-29-dispatcher-grill/one_page.md section 2.2): four tickets waited
+    26 to 52 h at chain_stop for a hand. With chain_take on, a ticket at the chain limit that no take run has judged gets
+    ONE Opus take run (kind chain_take) that judges it: a real loop is dropped or reshaped, a ticket that is no loop is
+    cleared. The limit stays: after that run, the ticket reads chain_stop until a hand (or that run's clear) grants one."""
+    on = dict(CFG, chain_take=True)
+    st = lambda **s: {"items": {"A": dict(s)}}  # noqa: E731
+    rows, l, _ = run({"A": it(depth=2)}, cfg=on)
+    chk(lambda: rows["A"]["decision"] == "launch" and l == ["A"] and rows["A"].get("kind") == "chain_take"
+        and rows["A"]["model"] == "opus" and "chain" in rows["A"]["why"],
+        "a ticket at the chain limit: one chain take run (%s)" % rows["A"])
+    rows, l, _ = run({"A": it(depth=2, effect=None, verdict=None, shape_due=True, shape_why="old")}, cfg=on)
+    chk(lambda: rows["A"].get("kind") == "chain_take", "a Shape-due ticket at the limit gets the take run too (%s)" % rows["A"])
+    chk(lambda: dec({"A": it(depth=2)}) == ("chain_stop", []), "chain_take off (or unset): chain_stop as before")
+    took = {"at": NOW - 600, "unit": "u7", "failed": None, "next": None, "kind": "chain_take"}
+    rows, l, _ = run({"A": it(depth=2)}, cfg=on, st=st(attempts=[dict(took)]), runs={"A": {"live": [], "ended": ["u7"]}})
+    chk(lambda: rows["A"]["decision"] == "chain_stop" and not l and "u7" in rows["A"]["why"],
+        "the tick after the take run ended: chain_stop, naming the take run (%s)" % rows["A"])
+    clr = {"at": NOW - 60, "why": "chain take u7: not a loop", "attempts": [dict(took)]}
+    rows, l, _ = run({"A": it(depth=2)}, cfg=on, st=st(cleared=[clr], attempts=[]))
+    chk(lambda: l == ["A"] and rows["A"].get("kind") != "chain_take" and "clear" in rows["A"]["why"],
+        "the take run's clear grants the one Work run, and no second take (%s)" % rows["A"])
+    ran = {"at": NOW - 30, "unit": "u9", "failed": None, "next": "LEFT OPEN: more"}
+    rows, l, _ = run({"A": it(depth=2)}, cfg=on, st=st(cleared=[clr], attempts=[dict(ran)]),
+                     runs={"A": {"live": [], "ended": ["u9"]}})
+    chk(lambda: rows["A"]["decision"] == "chain_stop" and not l,
+        "after the granted run: chain_stop, never a second take run (%s)" % rows["A"])
+    never = {"at": NOW - 30, "unit": None, "failed": "never started: pool full", "kind": "chain_take"}
+    chk(lambda: dec({"A": it(depth=2)}, cfg=on, st=st(attempts=[dict(never)])) == ("launch", ["A"]),
+        "a take run that never started spends nothing")
+    chk(lambda: dec({"A": it(depth=2, chain_taken_above="P")}, cfg=on) == ("chain_stop", []),
+        "a ticket whose ancestor had its take run: chain_stop (the take run never feeds a chain)")
+    par = {"C": "B", "B": "A"}.get
+    tst = {"items": {"B": {"cleared": [{"at": NOW, "why": "x", "attempts": [dict(took)]}], "attempts": []}}}
+    chk(lambda: LD().chain_taken_above("C", par, tst) == "B" and LD().chain_taken_above("B", par, tst) is None,
+        "gather finds the nearest ancestor whose take run a clear moved under `cleared`")
+    chk(lambda: LD().chain_taken_above("C", par, {"items": {"B": {"attempts": [dict(never)]}}}) is None,
+        "an ancestor's take run that never started judged nothing")
+    chk(lambda: dec({"A": it(depth=2)}, cfg=on, account=(False, "drain")) == ("account_hold", []),
+        "every gate still stops the take run")
+    chk(lambda: dec({"A": it(depth=2, blocked=True)}, cfg=on)[0] == "blocked", "a block still holds it")
+    import work_bundle as WB
+    rows, l, _ = run({"A": it(depth=2)}, cfg=on)
+    g, gl = WB.group([rows["A"]], l, {"A": "pipeline:x"}, {})
+    chk(lambda: gl == ["A"] and not g[0].get("bundle"), "a chain take run is never folded into a bundle (%s)" % g[0])
+    # the fake-clock tick: one take run, and none on the next tick
+    seen = []
+    p = os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json")
+    if os.path.exists(p):
+        os.remove(p)
+    ended = []
+    fx = {"facts": lambda s: {"items": {"A": it(depth=2)}, "runs": {"A": {"live": [], "ended": list(ended)}},
+                              "other_live": 0},
+          "account": lambda: (True, ""), "launch": lambda *a, **k: seen.append(a) or ended.append("u9") or (0, "", "u9"),
+          "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
+    rd1 = LD().tick(dict(on), apply=True, fx=fx, now=NOW)
+    rd2 = LD().tick(dict(on), apply=True, fx=fx, now=NOW + 900)
+    chk(lambda: len(seen) == 1 and "CHAIN TAKE" in seen[0][3] and rd1["items"]["A"]["decision"] == "launched"
+        and rd2["items"]["A"]["decision"] == "chain_stop",
+        "a fake-clock tick at chain_stop launches one take run, and the next tick none (%d launches; %s, %s)" % (
+            len(seen), rd1["items"]["A"].get("decision"), rd2["items"]["A"].get("decision")))
+    if os.path.exists(p):
+        os.remove(p)
+
+
+def t_chain_take_check_reads_red_on_an_untaken_chain_stop():
+    import chain_take_check as CTC
+    rd = {"items": {"A": {"decision": "chain_stop", "why": "its chain of causes already holds 2 lane runs; 2 is the most"},
+                    "B": {"decision": "chain_stop", "why": "2 is the most; its chain take run u7 of x left it at the limit"},
+                    "C": {"decision": "chain_stop", "why": "2 is the most; the chain take run on P judged its chain"},
+                    "D": {"decision": "launch", "why": "the check fails"}}}
+    chk(lambda: [i for i, _ in CTC.live_untaken(rd)] == ["A"], "the live reading: only the untaken chain_stop row is red")
+    chk(lambda: CTC.live_untaken({}) == [], "a reading with no rows: nothing untaken")
+    chk(lambda: CTC.shipped_lane(LD(), dict(CFG, chain_take=True)) is None, "the tick with chain_take on holds")
+    chk(lambda: CTC.shipped_lane(LD(), dict(CFG)) is not None, "the tick with chain_take off reads red")
+
+
+def t_the_chain_take_brief_judges_the_loop():
+    b = LD().chain_take_brief_text("A", it(depth=3), {"run_n": 1})
+    for need in ("list_dispatch.py clear A --why", "cli.py drop A", "cli.py shape A", "WINDOW ACT:",
+                 "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME", "looser bar", "five acts", "hold",
+                 "cli.py start A", "Do not file", "3"):
+        chk(lambda need=need: need in b, "the chain take brief holds %r" % need)
+    b2 = LD().chain_take_brief_text("A", it(depth=2, effect=None, verdict=None), {"run_n": 1})
+    chk(lambda: "no outcome check" in b2, "the chain take brief of an item with no check says so")
+
+
 def t_a_clear_keeps_the_runs_in_the_chain():
     """A clear moves an item's attempts under `cleared`. Those runs still filed its children: a clear of the parent
     must not shorten a child's chain, or one clear lets the lane feed itself again through every child."""
@@ -2569,6 +2656,8 @@ def main():
               t_a_ready_row_says_which_host_would_take_it,
               t_a_chain_counts_only_links_that_a_lane_run_filed,
               t_a_clear_grants_one_run_past_the_chain_stop, t_a_clear_keeps_the_runs_in_the_chain,
+              t_a_ticket_at_the_chain_stop_gets_one_take_run, t_the_chain_take_brief_judges_the_loop,
+              t_chain_take_check_reads_red_on_an_untaken_chain_stop,
               t_a_clear_is_never_lost_to_a_tick,
               t_the_reading_says_each_machines_room,
               t_the_tick_counts_recent_lane_launches_before_taking_spare_room,

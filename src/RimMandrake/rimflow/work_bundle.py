@@ -700,8 +700,9 @@ def group(rows, launches, systems, live, join=None):
         # a judge is its own fresh run, and so is a lane-cause run (it has no check to bundle on); so is a row that took a
         # game (list_dispatch.waits_for_game), which a bundle led from a host could not reach, and the repair of a check
         # that cannot look, whose brief names that repair, and a close-fix run, whose brief carries its close's refusal,
-        # and a take run, whose brief takes a wait that named the Conductor (list_dispatch.take_brief_text)
-        if (r.get("kind") in ("shape", "lane_cause", "close_fix", "take") or r.get("judge") or r.get("game")
+        # and a take run, whose brief takes a wait that named the Conductor (list_dispatch.take_brief_text), and a chain
+        # take run, whose brief judges a chain at its limit and whose kind is its once-only record (chain_take_brief_text)
+        if (r.get("kind") in ("shape", "lane_cause", "close_fix", "take", "chain_take") or r.get("judge") or r.get("game")
                 or r.get("repair_check") or i not in systems):
             if i in launches:
                 keep.append(i)

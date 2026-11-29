@@ -77,7 +77,9 @@ REGIMES_SPEC = {
               "acts": {P("BLK_A"): (["close"], "close"), P("BLK_B"): (["close"], "close")}},
     "chain": {"tickets": [(P("CHN_A"), {})],
               "acts": {P("CHN_A"): ([("file", P("CHN_B"))], "close"), P("CHN_B"): ([("file", P("CHN_C"))], "close"),
-                       P("CHN_C"): (["close"], "close")}},
+                       # CHN_C's first run is its chain take run (list_dispatch chain_take): it leaves the item at
+                       # the limit, so the stop is told and the Conductor stand-in's clear grants the run that closes it
+                       P("CHN_C"): (["none"], "close")}},
     "load_held": {"tickets": [(P("LDH_A"), {})], "load": "held", "acts": {P("LDH_A"): (["close"], "close")}},
     "load_burst": {"tickets": [(P("LDB_A"), {})], "load": "burst", "acts": {P("LDB_A"): (["close"], "close")}},
     "bundle_left_open": {"tickets": [(P("BLO_M%d" % k), {}) for k in range(1, 7)],

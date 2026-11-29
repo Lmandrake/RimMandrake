@@ -26,6 +26,8 @@
   "_max_runs_per_item_doc": "A chain that feeds itself: the retired Relentless churned items through rerun after rerun (2026-11-05); the owner's condition of 2026-11-14 is no automatic loops. A second run only on the first run's named next act.",
   "max_chain_depth": 2,
   "_max_chain_depth_doc": "A chain that feeds itself through new items: a lane run that files an item that the lane then works. An item whose caused_by ancestors already hold this many lane runs is not launched (plan.md §Shares).",
+  "chain_take": true,
+  "_chain_take_doc": "On (boundary design/specs/2026-11-23-list-dispatch/boundary.md a-ticket-at-the-chain-stop-gets-one-take-run; item RIMMANDRAKE_TAKE_CHAIN_STOP_TICKETS_BY_RUN_FOUR_WAITED_DAYS): a ticket at max_chain_depth that no take run has judged gets ONE Opus chain take run on Archmagi, which drops or reshapes a real loop and clears a ticket that is no loop. The limit stays: after that run the ticket reads chain_stop until a clear, and a child of a judged chain gets no take run. Measured 2026-11-22 to 29 (design/specs/2026-11-29-dispatcher-grill/one_page.md section 2.2): four tickets waited 26 to 52 h at chain_stop for a hand. false or absent: chain_stop waits for a hand, as before.",
   "max_never_started": 2,
   "_max_never_started_doc": "A launch that cannot start, sent again unchanged on every tick (CLAUDE.md §A fault of form: a program never sends the same refused input again unchanged). Never-started launches in a row before the item reads stopped.",
   "blind_repair_passes": 3,

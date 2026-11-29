@@ -190,6 +190,24 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   its why. An item that nobody cleared, and a state with no `cleared` key, keep the chain rule unchanged. Measured
   2026-11-27: three Conductor clears at 5:54 AM PST printed `CLEARED` and no run started in 50 minutes, because the gate
   read only `depth`.
+- **a-ticket-at-the-chain-stop-gets-one-take-run.** With `chain_take` on in `list_dispatch.json`, an item at
+  `max_chain_depth` with no grant, no spent chain take run of its own (in `attempts` or under `cleared`) and no ancestor
+  that had one (`chain_taken_above`) launches ONE Opus run of kind `chain_take`, on Archmagi (its clear writes the
+  lane's state there), never in a bundle; every other gate still stops it. The run judges the chain: it drops or
+  reshapes a real loop and clears an item that is no loop. A take run that never started, or did not count, spends
+  nothing. A chain take run is no Work run (it counts in no run limit). After it, the item reads `chain_stop`, naming
+  that run, until a clear grants its one run; it never gets a second take run, and a child of a judged chain gets none.
+  `chain_take` off or absent: `chain_stop` waits for a hand, as before. Measured 2026-11-22 to 29
+  (`design/specs/2026-11-29-dispatcher-grill/one_page.md` section 2.2): four tickets waited 26 to 52 h at `chain_stop`,
+  and six of the ten worst ticket waits were `chain_stop`.
+- **the-chain-take-brief-judges-the-loop.** The chain take brief names the chain's depth, asks whether the chain is a
+  loop, forbids the item's work and any new filing in that run, and gives the four acts with their command lines (close,
+  drop, reshape then clear, `list_dispatch.py clear`), the Evidence-for-Ask ruling and the window acts (a looser bar, the
+  owner's five acts, a hold lift) that stay for the Conductor in a `WINDOW ACT:` note.
+- **chain-take-check-reads-red-on-an-untaken-chain-stop.** `chain_take_check.py` exits 0 only when the real tick with
+  the shipped `list_dispatch.json`, on a fake clock and a throwaway state folder, gives a ticket at the chain limit one
+  chain take run and none on the next tick, and no `chain_stop` row of the live lane's `reading.json` lacks the words
+  "chain take run"; 1 when either fails, one line each; 2 when the live reading cannot be read.
 - **a-clear-is-never-lost-to-a-tick.** `clear` takes the tick's lock (`tick.lock`) before it reads and writes
   `state.json`: it waits for an applied tick that is running and writes its record on top of that tick's state, and the
   tick's own write is kept. Measured 2026-11-27 10:10 AM PST: a clear printed CLEARED while a tick ran; the tick had read
