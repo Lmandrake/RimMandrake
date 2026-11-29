@@ -541,10 +541,150 @@ def _one_surface(S):
     body = (lv.split(';') + ['', ''])[1].split(':')
     one = len(head) >= 4 and head[0] == 'OK' and head[1] == '1' and float(head[3]) <= 0.01
     S.row('ONE_level_every_cell', one and len(body) >= 2 and body[1].isdigit() and int(body[1]) >= len(canal) + len(pit), lv)
-    S.call('jawa/spawn_batch', ops='RM_Sluice:%d,%d' % (O[0] + 5, O[1]))
+    plot1 = S.cells(canal + pit)
+    # rot 1 (East): a shut sluice seals the one edge its panel faces (RM_PitTrapMath.PanelSealsStep); spawn_batch's default
+    # rot 0 faced the north bank, and the canal runs along x, so the gate sealed nothing in it (run sc_one_surface_OLDDLL_
+    # 20261128T172342: both sides 10859 dL, the gate shut and sealing)
+    S.call('jawa/spawn_batch', ops='RM_Sluice:%d,%d' % (O[0] + 5, O[1]), rot=1)
+    gate0 = S.sc(DOORS, 'ProofLiquid', 'current|%d,%d' % (O[0] + 5, O[1]))   # the sluice as spawned: open? sealing?
+    # a shut sluice seals the ONE edge its panel faces (Rot4, RM_FlowDoorRules.SealPanel): read which edge that is
+    rot = [t.get('rot') for t in (S.call('jawa/list_things', defName='RM_Sluice', rect='%d,%d,1,1' % (O[0] + 5, O[1]))
+                                       .get('things') or [])]
     S.fill(canal[:4], 1.0, WATER)
     S.pulse(30)
-    S.row('ONE_control_sluice_splits', len(set(S.dl(canal[:4]) + S.dl(canal[6:]))) > 1, (S.dl(canal[:4]), S.dl(canal[6:])))
+    gate1 = S.sc(DOORS, 'ProofLiquid', 'current|%d,%d' % (O[0] + 5, O[1]))
+    S.row('ONE_control_sluice_splits', len(set(S.dl(canal[:4]) + S.dl(canal[6:]))) > 1,
+          (S.dl(canal[:4]), S.dl(canal[6:]), gate0, gate1, 'rotation %s' % rot))
+    # plot 1 at the bar's own step: the same settled squares, read as whole dL (ProofLevelSurface's F4 metres cannot)
+    S.row('ONE_level_every_cell_dl', *_one_dl_verdict(plot1, len(canal) + len(pit)))
+    _one_pond_canal(S)
+
+
+# The bar one_still_surface (tree.json): "one surface level, within one decilitre-step, after it settles". ProofLevelSurface
+# prints metres at F4: 1e-4 m = 2 dL (1 dL in one square = 0.5 m / 10000 = 5e-5 m), so it cannot resolve the step and its
+# 1 cm row (owner R9, level_surface_bar.TOLERANCE_M) passed the 172 dL (0.86 cm) the kernel fix 464e69c624 removed. The dL
+# rows judge the exact integers instead: a dug square stands at dl - d * ONE_U (excavation_rect, whole dL; dry squares carry
+# no surface), a one-square pond at stockDl - capacity * ONE_U (RM_LevelSolve.PondSurfaceHeight over its one floor). The F4 read
+# stays the cross-check of that arithmetic: a disagreement reads UNMEASURED, never PASS.
+ONE_U = 10000                    # RM_LevelSolve.U: decilitres per notch per square
+ONE_STEP_DL = 1                  # the bar: within one decilitre-step
+ONE_M_PER_DL = 0.5 / ONE_U       # RM_Volume.MetresPerNotch / U
+ONE_F4_HALF = 0.5e-4 + 1e-9      # ProofLevelSurface rounds to 4 places: an exact value lies within half of 1e-4 m of it
+# Plot 2 is the fault's own regime (LevelExactChecks Exact_long_canal_off_a_small_pond_rests_within_one_decilitre): a dry,
+# long dug run off a one-square limited pond. Measured on the twin (scratch wb2141/live2 sweep_old/new, sweep2_old/new:
+# level_water.py at 464e69c624^ and at HEAD, 96 + 36 shapes: lines, snakes and blocks of 50..400 squares, pond 1x1/2x2,
+# bed 2/4, D 1..3, dry or prefilled): the old kernel's worst rest was a 20 x 20 block at 2 notches beside a deep 1x1
+# pond, 204 dL apart; the new kernel's worst anywhere is 1 dL, the integer floor (a total 401 squares cannot split evenly).
+DOORS = 'RimMandrake.FlowWorks.RM_FlowDoorRules'   # ProofLiquid: "DOOR RM_Sluice open=.. seals=.. | depth d water w dL"
+ONE_BLOCK, ONE_BLOCK_D = 20, 2   # the twin's worst shape (above)
+ONE_SETTLE_STEP, ONE_SETTLE_CAP = 20, 600   # pulses; the old twin rested in 40, the new in < 60. Past the cap: UNMEASURED
+# The read is one pulse at a time: rest is ONE_SETTLE_STEP equal reads in a row; a state that comes back with the same period
+# ONE_CYCLE_SEEN times over is water that never settles, a FAIL of the bar's "after it settles" (MEASURED 2026-11-28 on
+# 464e69c624, scratch wb2141/live2/pondtrace_new.json: a 9-pulse cycle, the pond 49..445 dL, its neighbour square dry 8 of 9
+# pulses; one phase of it reads a 1 dL gap, so a single read at a chance moment could pass it).
+ONE_CYCLE_SEEN = 3
+
+
+def _one_surfaces(rows):
+    """The exact surface (dL from ground) of every WET dug square in excavation_rect rows."""
+    return [q['dl'] - q['d'] * ONE_U for q in rows if q.get('dl')]
+
+
+def _one_dl_verdict(rows, need, extra=()):
+    """(ok, detail): every one of `need` squares wet and every surface (theirs and `extra`) within ONE_STEP_DL."""
+    s = _one_surfaces(rows) + list(extra)
+    wet = sum(1 for q in rows if q.get('dl'))
+    gap = max(s) - min(s) if s else None
+    return (gap is not None and wet >= need and gap <= ONE_STEP_DL,
+            'worst %s dL limit %d wet %d/%d read %d' % (gap, ONE_STEP_DL, wet, need, len(s)))
+
+
+def _one_settle(keys, rest=None, seen=None):
+    """keys: one read per pulse. -> ('rest', i) when the last `rest` reads are equal (i = the first of them); ('cycle', p)
+    when the last p * `seen` + 1 reads repeat with period p >= 2 (and are not all one state); else None."""
+    rest = ONE_SETTLE_STEP if rest is None else rest
+    seen = ONE_CYCLE_SEEN if seen is None else seen
+    if len(keys) >= rest and all(k == keys[-1] for k in keys[-rest:]):
+        return ('rest', len(keys) - rest)
+    for p in range(2, len(keys) // seen + 1):
+        w = keys[-(p * seen + 1):]
+        if len(w) == p * seen + 1 and all(w[i] == w[i + p] for i in range(len(w) - p)) and len(set(w)) > 1:
+            return ('cycle', p)
+    return None
+
+
+def _one_f4_body(lv, need):
+    """The ProofLevelSurface body of at least `need` squares -> (min_m, max_m), else None."""
+    for part in lv.split(';')[1:]:
+        f = part.split(':')
+        if len(f) >= 5 and f[1].isdigit() and int(f[1]) >= need:
+            try:
+                return float(f[3]), float(f[4])
+            except ValueError:
+                return None
+    return None
+
+
+def _one_pond_canal(S):
+    """Plot 2: a deep 1x1 pond, painted and classified fresh, beside a dry ONE_BLOCK square block dug ONE_BLOCK_D notches;
+    refill and rain pinned off so the water is closed and still; read every pulse until it rests (_one_settle); one surface
+    within 1 dL at rest. Water that cycles instead is a FAIL judged over every phase; no verdict by the cap is UNMEASURED."""
+    px, pz = O[0], O[1] + 17                       # (60,77): clear of plot 1 (z 59..61) and its sluice
+    block = [(px + 1 + i, pz - ONE_BLOCK // 2 + 1 + j) for i in range(ONE_BLOCK) for j in range(ONE_BLOCK)]
+    S.setting('refillEnabled', False); S.setting('rainFillsExcavationsEnabled', False)
+    S.call('jawa/set_terrain_batch', ops='Soil:%d,%d,%d,%d' % (px - 1, pz - ONE_BLOCK // 2, ONE_BLOCK + 3, ONE_BLOCK + 2))
+    S.call('jawa/set_terrain_batch', ops='WaterDeep:%d,%d,1,1' % (px, pz))
+    b0 = S.call('jawa/flowworks_body_report', x=px, z=pz, classify=True)
+    body0 = b0.get('body') or {}
+    require(b0.get('formedByThisCall') and body0.get('limitless') is False and body0.get('cellCount') == 1,
+            'the pond at (%d,%d) is not a fresh limited one-square body: %s' % (px, pz, b0))
+    stock0 = round(body0['stock'] * ONE_U)
+    S.dig(block, ONE_BLOCK_D)
+    S.pulse(60); S.ticks(5000)                      # the bar's two game hours, after the forced pulses
+    floor = round(body0['capacity'] * ONE_U)      # why the capacity: below
+    require(stock0 == floor, 'the fresh pond is not full at classification (stock %d dL, capacity %d dL)' % (stock0, floor))
+    keys, reads, n = [], [], 60
+    while True:
+        rows = S.cells(block)
+        b = (S.call('jawa/flowworks_body_report', x=px, z=pz, classify=False).get('body') or {})
+        keys.append((tuple(q.get('dl') for q in rows), b.get('stock')))
+        reads.append((rows, b))
+        got = _one_settle(keys)
+        if got and got[0] == 'cycle':  # every phase of one period judged; the worst phase is the reading
+            p = got[1]
+            pond = [round(q['stock'] * ONE_U) for _, q in reads[-p:]]
+            gaps = [(lambda v: max(v) - min(v))(_one_surfaces(r) + [d - floor]) for (r, _), d in zip(reads[-p:], pond)]
+            wet = [sum(1 for q in r if q.get('dl')) for r, _ in reads[-p:]]
+            S.row('ONE_pond_canal_one_surface_dl', False, 'never settles: a %d-pulse cycle seen %d times by pulse %d; worst '
+                  '%d dL limit %d over the cycle; pond %d..%d dL; per phase gap dL %s, wet squares %s of %d' % (
+                      p, ONE_CYCLE_SEEN, n, max(gaps), ONE_STEP_DL, min(pond), max(pond), gaps, wet, len(block)))
+            S.shot('pond_canal', (px, block[0][1]), ONE_BLOCK + 2, ONE_BLOCK)
+            return
+        if got:
+            break
+        if n >= ONE_SETTLE_CAP:   # name what still moves: how many squares, by how much, and the gap at the cap
+            moved = [k - j for k, j in zip(keys[-1][0], keys[-2][0])] if len(keys) > 1 else []
+            S.row('ONE_pond_canal_one_surface_dl', False, 'never rested in %d pulses: the last pulse moved %d squares by '
+                  '%s..%s dL, pond stock %s; at the cap %s' % (
+                      n, sum(1 for v in moved if v), min(moved or [0]), max(moved or [0]), keys[-1][1],
+                      _one_dl_verdict(rows, len(block), extra=(round(keys[-1][1] * ONE_U) - floor,))[1]), unmeasured=True)
+            return
+        S.pulse(1); n += 1
+    # A one-square pond is full at its brim (surface 0), so its floor lies its capacity below it. MEASURED (visit of
+    # 2026-11-28, sc_one_surface_OLDDLL_20261128T172058.json): a painted 1x1 WaterDeep classifies with capacity 2.0, not
+    # the deep bed of 4 notches; a bed of 4 read the pond 2 m low and the F4 cross-check refused it. Hence the capacity.
+    pond_dl = round(b['stock'] * ONE_U)
+    pond_s = pond_dl - floor
+    ok, why = _one_dl_verdict(rows, len(block), extra=(pond_s,))
+    lv = S.sc(NSP, 'ProofLevelSurface', '%d,%d,%d,%d' % (px, block[0][1], ONE_BLOCK + 1, ONE_BLOCK))
+    f4 = _one_f4_body(lv, len(block))
+    s = _one_surfaces(rows) + [pond_s]
+    agree = f4 is not None and abs(f4[0] - min(s) * ONE_M_PER_DL) <= ONE_F4_HALF and abs(f4[1] - max(s) * ONE_M_PER_DL) <= ONE_F4_HALF
+    books = pond_dl + sum(q.get('dl') or 0 for q in rows)
+    detail = '%s; pond %d dL (surface %d) canal %s..%s; books %d of %d; pulses %d; f4 %s' % (
+        why, pond_dl, pond_s, min(s), max(s), books, stock0, n, lv[:160])
+    S.row('ONE_pond_canal_one_surface_dl', ok, detail, unmeasured=not agree)
+    S.shot('pond_canal', (px, block[0][1]), ONE_BLOCK + 2, ONE_BLOCK)
 
 
 # sc_source_pays. Visit 1 (2026-11-15) read every row on 'OK -': the draft assumed a natural pond and an edge lake the calm

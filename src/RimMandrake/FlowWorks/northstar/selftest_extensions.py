@@ -1310,6 +1310,42 @@ def _repair_probes(EXT, base):
         got = digs(first0, letter, finds)
         if got != want:
             out.append("first_find_sends_letter first-found=%d letter=%s find=%s: %s, want %s" % (first0, letter, finds, got, want))
+    # dig_finds_nothing (scene_plants): a fake game that finds only while digFindsEnabled reads ON. Planted, the forced cut of
+    # cut_turns_up_local_find lands and finds nothing -> FAIL (the next row reads UNMEASURED upstream); unplanted all three
+    # rows PASS; either way the setting ends ON
+    import scene_plants as SP
+
+    def digs_by_setting(plants):
+        dst = {"digFindsEnabled": True, "digFindLetterEnabled": True}
+        g = {"depth": 0, "finds": 0, "first": 0, "letters": 0}
+
+        def h(tl, p):
+            if tl == "jawa/ordered_job":
+                g["depth"] += 1
+                if dst.get("digFindsEnabled") is True:
+                    g["finds"] += 1
+                    if dst.get("digFindLetterEnabled") is True:
+                        g["first"] += 1
+                        g["letters"] += 1
+                return {"success": True, "accepted": True}
+            if tl == "jawa/flowworks_excavation_report":
+                return {"success": True, "depth": g["depth"], "waterDl": 0}
+            if tl == "jawa/static_call" and p.get("method") == "ProofReport":
+                return {"result": "DIGFINDS finds %d | budget 5 | first-found %d | last Steel" % (g["finds"], g["first"])}
+            if tl == "jawa/letter_list":
+                return {"letters": [{"label": {"RawText": "Found while digging: Steel"}}] * g["letters"]}
+            return base(tl, p)
+        SP.PLANTS = frozenset(plants)
+        try:
+            return _ext_run(EXT, "dig_finds", h, settings=dst), dst.get("digFindsEnabled")
+        finally:
+            SP.PLANTS = frozenset()
+    for plants, want in ((set(), {"finds_off_none": "PASS", "cut_turns_up_local_find": "PASS", "first_find_sends_letter": "PASS"}),
+                         ({"dig_finds_nothing"}, {"finds_off_none": "PASS", "cut_turns_up_local_find": "FAIL",
+                                                  "first_find_sends_letter": "UNMEASURED"})):   # a FAIL drops the guard
+        got, after = digs_by_setting(plants)
+        if got != want or after is not True:
+            out.append("dig_finds plants %s: %s (digFindsEnabled after %r), want %s and ON" % (sorted(plants), got, after, want))
     # a sticky pond (classified by an earlier chain on this map) is UNMEASURED, never a draw/recession reading
     sticky = lambda tl, p: ({"success": True, "formedByThisCall": False, "body": {"id": 1, "stock": 0.0, "limitless": False}}  # noqa: E731
                             if tl == "jawa/flowworks_body_report" else base(tl, p))

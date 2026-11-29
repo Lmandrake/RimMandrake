@@ -17,9 +17,11 @@ Names (each check prints the plant it staged in its row detail):
                         occupant falls and nothing stabs it)
     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar
                         slime_holds_the_crossing's red: "a pawn walks straight through the slime canal at water speed")
+    dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut
+                        (bar inv_quarry's red: "digging uncovers nothing": the cut lands, no find)
 """
 PLANTS = frozenset()
-KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water")
+KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing")
 
 
 def on(name):

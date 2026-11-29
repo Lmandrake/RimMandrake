@@ -3233,10 +3233,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "dig_finds",
-   "observes": "with the dig labour forced to 0.25 (DIG_FINDS_LABOUR, so the time a cut takes is NOT measured): a forced cut makes exactly one find and never a made thing (ComponentIndustrial, ComponentSpacer, Plasteel); digFindsEnabled off makes none; the find letter follows digFindLetterEnabled. Spoil and whether a find is local to the ground are not measured here",
+   "observes": "with the dig labour forced to 0.25 (DIG_FINDS_LABOUR, so the time a cut takes is NOT measured): a forced cut makes exactly one find and never a made thing (ComponentIndustrial, ComponentSpacer, Plasteel); digFindsEnabled off makes none; the find letter follows digFindLetterEnabled. Spoil and whether a find is local to the ground are not measured here. Red (scene_plants dig_finds_nothing): digFindsEnabled held off through the forced cut of cut_turns_up_local_find; the cut lands and finds nothing, that row FAILs",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
-    "design/concepts/FlowWorks/scenes.json"
+    "design/concepts/FlowWorks/scenes.json",
+    "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
+    "src/RimMandrake/FlowWorks/northstar/selftest_extensions.py"
    ],
    "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains dig_finds --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
@@ -3312,12 +3314,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
    "entry": "scene_one_surface",
-   "observes": "one level in every cell within one step",
+   "observes": "kind A (flow pulses are deterministic; one valid run decides). Four rows on one quicktest map, every gap judged in dL from ProofExcavationInfo reads (1 dL in one square = 5e-5 m; ProofLevelSurface prints F4 metres, a 2 dL resolution, so it is a cross-check only): (1) a dug canal and pit fed one water body stand within 1 cm (the old row); (2) a shut steel sluice facing east splits that body into two levels (the control: rot read back); (3) the same body, every wet square within 1 dL of one surface; (4) a painted 1x1 WaterDeep pond joined to a dry 20x20 depth-2 canal: after the pour the pond and every wet canal square rest within 1 dL of one surface, books equal to the pond's stock. It FAILs on a stall (the old build rests 367 dL apart) and on a recurring state (a p-pulse cycle seen 3 times: never still); it reads UNMEASURED if neither rest nor cycle comes in 600 pulses",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_one_surface --out <json>  (bridge held; minimal list + FlowWorks)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_surface --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_surface_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3331,7 +3333,8 @@
      "build": "release"
     },
     "by": "testq_blocks.py"
-   }
+   },
+   "cheaper_why": "the offline repro LevelExactChecks Exact_long_canal_off_a_small_pond and the twin level_water.py rest on the 1x1 pond + 20x20 canal shape, but the live kernel 464e69c624 cycles on it (measured 2026-11-28, pondsweep_new.json): only the game reads the live exchange; the four plots share one map and one load"
   },
   "sc_source_draws": {
    "id": "sc_source_draws",
@@ -3643,12 +3646,12 @@
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
    "entry": "machinery_pipes",
-   "observes": "only that a powered pump on a 3-square water channel changes the far tank's inspect text to name water through 5 pipe squares within 800 ticks, and that with universalPipesEnabled off the text stays the same for 600 ticks. It reads no litres: the litre ledger (source loss equals tank gain), the hose leg and the dropped hose are NOT measured by this row",
+   "observes": "only that a powered pump on a 3-square water channel changes the far tank's inspect text to name water through 5 pipe squares within 800 ticks, and that with universalPipesEnabled off the text stays the same for 600 ticks. It reads no litres: the litre ledger (source loss equals tank gain), the hose leg and the dropped hose are NOT measured by this row. UNMEASURED for the litres (2026-11-28, WB-pipeline-read-other-20261128-214105 stopped at its turn limit before writing it): settled by a scene that reads HoseProbe tank:/pump: units (dL) at each step -- pump lastMovedUnits summed per cycle against the pipe-fed tank's gain, that tank (Job Empty, pump flicked off) against the hose-fed tank's gain plus heldUnits, then settrail dropped and both tanks unchanged for 520 ticks -- with a scene_plants plant that leaves the hose laid, PASS on the build and FAIL on the plant (proof_hose.py _rf_scene0, _rf_scene1 and _rf_scene6 hold each read)",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry machinery_pipes; bridge held, minimal list)",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains machinery_pipes --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_$(date +%Y%m%dT%H%M%S).json",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {

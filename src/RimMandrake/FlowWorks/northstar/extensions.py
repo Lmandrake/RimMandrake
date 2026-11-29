@@ -4021,7 +4021,10 @@ def dig_finds(t):
     """FLOWWORKS_QUARRY_DIGGING_1, FlowWorks half (c858125a8). One cell cut three times by a colonist, each cut armed
     with ProofReport("force") so the roll is certain: OFF finds nothing; ON a find lands that is never a made thing
     (components/plasteel); the letter follows digFindLetterEnabled. digFindsLocalOnly: ON side only (the find is a
-    local mineable or a chunk); OFF draws from every ore, which no single draw can tell apart."""
+    local mineable or a chunk); OFF draws from every ore, which no single draw can tell apart.
+    Red (scene_plants dig_finds_nothing): the find system is held off through the cut that row cut_turns_up_local_find
+    forces, so the cut lands and digging finds nothing; that row FAILs ("a forced cut made no find")."""
+    import scene_plants as SP  # noqa: E402
     x0, z0 = _prep_plot(t, "A")
     c = (x0 + 10, z0 + 7)
     pid = _spawn_pawn_at(t, "Colonist", c[0] - 2, c[1])
@@ -4053,7 +4056,12 @@ def dig_finds(t):
             with _setting(t, "digFindLetterEnabled", False):
                 l0, n0 = letters(), _finds(t).get("finds")
                 _sc(t, DIG_PROOF, "ProofReport", "force")
-                done = _dig_by_hand(t, pid, c)
+                if SP.on("dig_finds_nothing"):
+                    print("dig_finds: PLANTED dig_finds_nothing: digFindsEnabled held off through the forced cut")
+                    with _setting(t, "digFindsEnabled", False):
+                        done = _dig_by_hand(t, pid, c)
+                else:
+                    done = _dig_by_hand(t, pid, c)
                 rep = _sc(t, DIG_PROOF, "ProofReport", " ")
                 n1, l1 = _finds(t).get("finds"), letters()
                 if t._guard():
