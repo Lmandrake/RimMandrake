@@ -56,3 +56,10 @@ LIVE_RESTORE_* tickets in 30 minutes. One timer stopped under 45 fixes reopened 
   refuses a write onto a retired item, the refusal made `rm-deadman.service` exit 1, and TIMER_FAILED rang for a sweep
   that worked (`LIVE_RESTORE_UNITS` and `LIVE_RESTORE_OPS_WATCH`, 2026-11-25 and 2026-11-26; OPS_TIMER_REPAIR_PRXC_XKGA).
 - **cause-ids-are-item-names.** A cause id passes `model.mint_problems`, so `rimflow spawn` takes it.
+- **a-stale-reading-is-no-restart-wait.** `just_restarted` (called by `real_check`) excuses a broken promise as the wait
+  for a timer's first run after a restart only when the promise's reading was still within its max_age at the moment of
+  that restart. A reading that was already older than its max_age when the timer restarted is broken, however often the
+  timer restarts. Why: on 2026-11-28 `testq-tick.timer` restarted every 0.5 to 4 h, and the promise on
+  `steve_both_busy.json` (max_age 6 h, last written 02:44 AM PST) read kept in every sweep for about 14 h, so no ticket
+  reopened (RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS). This promise also covers `just_restarted`,
+  which is outside the filing part named at the top of this page.

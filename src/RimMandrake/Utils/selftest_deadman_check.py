@@ -332,6 +332,37 @@ def t_no_filing_lands_on_a_retired_item():
           "a cleared outage files kept on its active successor only: %s" % recovered)
 
 
+def t_a_stale_reading_is_no_restart_wait():
+    """2026-11-28: testq-tick.timer restarted every 0.5-4 h; steve_both_busy.json (max_age 6 h) was last written
+    02:44 AM PST and read 'kept' in every sweep until the item was reclosed 10:14 PM. A restart excuses only a reading
+    that was still within its max_age when the timer restarted."""
+    import subprocess as SP
+    import time as T
+    now = T.time()
+    rd = TMP / "restart_reading.json"
+    rd.write_text("{}")
+
+    def timer(started):
+        def run(argv, **kw):
+            if "show" in argv:
+                return SP.CompletedProcess(argv, 0, "@%d\n" % started, "")
+            return SP.CompletedProcess(argv, 0, {"is-enabled": "enabled", "is-active": "active"}.get(argv[2], ""), "")
+        return run
+
+    line = "unit=rm-selftest-restart.timer reading=%s max_age=6h" % rd
+    os.utime(rd, (now - 13 * 3600, now - 13 * 3600))       # dead 7 h before the restart, as on 2026-11-28
+    check(DM.just_restarted(line, timer(now - 1800)) is False,
+          "a-stale-reading-is-no-restart-wait: a reading 13 h old under a restart 30 min ago is broken, not a wait")
+    check(DM.real_check(line, timer(now - 1800)) not in (None, DM.EXCUSED),
+          "a-stale-reading-is-no-restart-wait: the sweep's checker reads that promise broken")
+    line1 = "unit=rm-selftest-restart.timer reading=%s max_age=1h" % rd
+    os.utime(rd, (now - 70 * 60, now - 70 * 60))           # 40 min old at a restart 30 min ago: a wait for its first run
+    check(DM.just_restarted(line1, timer(now - 1800)) is True,
+          "a-stale-reading-is-no-restart-wait: a reading fresh at the restart still waits one max_age (must stay green)")
+    check(DM.real_check(line1, timer(now - 1800)) == DM.EXCUSED,
+          "a-stale-reading-is-no-restart-wait: the sweep's checker excuses that wait (must stay green)")
+
+
 def t_cause_ids_are_item_names():
     import importlib
     sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -543,7 +574,7 @@ def main():
     for t in (t_one_cause_files_one_ticket, t_a_repeat_reopens_the_same_ticket, t_two_causes_stay_two_tickets,
               t_a_lone_fault_keeps_its_own_ticket, t_members_file_no_ticket_of_their_own,
               t_the_cause_ticket_is_put_back_when_the_cause_clears, t_a_retired_cause_ticket_gets_a_successor,
-              t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item):
+              t_cause_ids_are_item_names, t_no_filing_lands_on_a_retired_item, t_a_stale_reading_is_no_restart_wait):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises on the base code is a red, not a crash of the rest

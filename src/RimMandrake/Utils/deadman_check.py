@@ -450,14 +450,17 @@ def excused(line, runner=subprocess.run):
 
 def just_restarted(line, runner=subprocess.run):
     """A reading that predates its timer's last start, the start within one max_age: a wait for the first run after a
-    stop, in live_line's own words (not_yet), not a death. One max_age, not silence (TIMERSTOP_MEASURE_SWITCH_READS_AS_OUTAGE)."""
+    stop, in live_line's own words (not_yet), not a death. One max_age, not silence (TIMERSTOP_MEASURE_SWITCH_READS_AS_OUTAGE).
+    Only a reading that was still within its max_age when the timer restarted waits: one already dead then is broken,
+    or a timer restarted more often than its max_age hides it for good (a-stale-reading-is-no-restart-wait)."""
     import live_line
     try:
         p = live_line.parse(line)
         if p["kind"] != "unit" or not p["unit"].endswith(".timer") or p["max_age_s"] is None:
             return False
         began = float(live_line._systemctl_show(p["unit"], "ActiveEnterTimestamp", runner))
-        return finite(began) and live_line.not_yet(live_line.check(line, not_before=began, runner=runner))
+        return (finite(began) and live_line.not_yet(live_line.check(line, not_before=began, runner=runner))
+                and live_line.check(line, now=began, runner=runner) is None)
     except Exception:  # noqa: BLE001   could not ask: an outage stays an outage
         return False
 
