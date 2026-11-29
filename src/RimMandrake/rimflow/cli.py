@@ -948,7 +948,14 @@ def cmd_bench(args, seat):
 
 
 def _draining(seat):
-    """Why this window is draining for a restart, or None. Readable or not, `next` still works: this never stops a seat."""
+    """Why this window is draining for a restart, or None. Readable or not, `next` still works: this never stops a seat.
+    A drain binds the real ledger's work only: on a test ledger (`RIMFLOW_LEDGER` outside this checkout's ledger, as
+    model._clock reads it) a selftest run inside a draining window leases its own fixtures. Without this, the BENCH
+    `next` of selftest_lease.py read DRAINING inside the Conductor window during its restart and went red at the
+    ./publish door (RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT)."""
+    led = os.environ.get("RIMFLOW_LEDGER")
+    if led and not os.path.realpath(led).startswith(model.REAL_LEDGER + os.sep):
+        return None
     try:
         import seat_restart as SR
         pid = SR.doorbell.claude_ancestor()

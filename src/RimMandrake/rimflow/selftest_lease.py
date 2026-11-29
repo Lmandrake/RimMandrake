@@ -93,8 +93,10 @@ def run(*args, **kw):
     cli = kw.get("cli", CLI)
     if CTX.get("cli_delay"):            # --cli-delay: a CLI start this much slower, as under the ./publish door's load
         time.sleep(CTX["cli_delay"])
-    p = subprocess.run([sys.executable, cli] + list(args), capture_output=True, cwd=REPO,
-                       env=env(kw.get("seat", "FOUNDRY"), kw.get("ttl"), kw.get("role_unit"), kw.get("now")))
+    e = env(kw.get("seat", "FOUNDRY"), kw.get("ttl"), kw.get("role_unit"), kw.get("now"))
+    e.update(kw.get("extra") or {})
+    p = subprocess.run(list(kw.get("via") or ()) + [sys.executable, cli] + list(args), capture_output=True, cwd=REPO,
+                       env=e)
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
 
 
@@ -322,6 +324,47 @@ def t_claim_hides_the_item_and_the_view_shows_it_active():
     assert "LEASED until" in ok("why", "SECOND_IN_LINE_PROBE_FIXTURE")
 
 
+def plant_drain(seat, sid):
+    """A window of `seat` whose restart is pending: a `claude` shim (seat_restart.doorbell.claude_ancestor finds it by
+    its process name), its session file, and the Dispatcher's state and schedule saying that session drains. -> (the
+    argv prefix that runs a command inside that window, the env that points the readers at the plant)."""
+    d = os.path.join(CTX["dir"], "drain")
+    os.makedirs(os.path.join(d, "home", "sessions"))
+    os.makedirs(os.path.join(d, "state"))
+    shim = os.path.join(d, "claude")
+    with open(shim, "w") as fh:     # not `exec "$@"`: the shim must stay alive as the command's parent
+        fh.write('#!/bin/sh\nprintf \'{"pid": %%d, "sessionId": "%s"}\' $$ > "$CLAUDE_CONFIG_DIR/sessions/$$.json"\n'
+                 '"$@"\n' % sid)
+    os.chmod(shim, 0o755)
+    with open(os.path.join(d, "state", "state.json"), "w") as fh:
+        json.dump({"seat_restart": {seat: {"session_id": sid, "state": "pending", "reason": "planted drain"}}}, fh)
+    with open(os.path.join(d, "schedule.json"), "w") as fh:
+        json.dump({"seat_restart": {"enabled": True, "seats": {seat: {}}}}, fh)
+    return [shim], {"CLAUDE_CONFIG_DIR": os.path.join(d, "home"), "RM_DISPATCHER_STATE": os.path.join(d, "state"),
+                    "RM_SEAT_RESTART_SCHEDULE": os.path.join(d, "schedule.json")}
+
+
+def t_a_draining_window_still_leases_on_a_test_ledger():
+    """A selftest run inside a window whose restart is pending must not read that window's drain. `next` reads the drain
+    of the nearest `claude` process, so inside the Conductor window (seat BENCH) during its restart the BENCH `next` of
+    t_claim_hides_the_item_and_the_view_shows_it_active printed DRAINING, reserved nothing, and read red at the
+    ./publish door (RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT). A drain binds the real ledger's
+    work; a test ledger's `next` leases its own fixtures."""
+    fresh("draining_window")
+    via, plant = plant_drain("BENCH", "planted-drain-sid")
+    # sanity: inside the plant, on the REAL ledger (no RIMFLOW_LEDGER), the window IS draining; else this proves nothing
+    probe = ("import os, sys; sys.path.insert(0, %r); os.chdir(%r); import cli; print('DRAIN=%%s' %% cli._draining('BENCH'))"
+             % (HERE, HERE))
+    e = {k: v for k, v in env("BENCH").items() if k not in ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS")}
+    e.update(plant)
+    p = subprocess.run(via + [sys.executable, "-c", probe], capture_output=True, cwd=REPO, env=e)
+    sout = p.stdout.decode("utf-8", "replace")
+    assert "DRAIN=planted drain" in sout, ("the plant does not drain the window", sout, p.stderr.decode()[-500:])
+    ok("file", "LEASED_IN_A_RESTART_PROBE_FIXTURE", "--for", "BENCH", "--title", "t", seat="BENCH")
+    out = ok("next", seat="BENCH", via=via, extra=plant)
+    assert "DRAINING:" not in out and reserved(out)[0] == "LEASED_IN_A_RESTART_PROBE_FIXTURE", out
+
+
 def t_start_still_works_and_reclaim_revokes():
     fresh("start_reclaim")
     ok("file", "SCRIPTED_START_ITEM_PROBE_FIXTURE", "--for", "FOUNDRY", "--title", "t")
@@ -506,6 +549,7 @@ if __name__ == "__main__":
                  t_the_fake_clock_is_refused_on_the_real_ledger,
                  t_expired_claim_comes_back_as_reconcile_when_git_names_it,
                  t_claim_hides_the_item_and_the_view_shows_it_active,
+                 t_a_draining_window_still_leases_on_a_test_ledger,
                  t_start_still_works_and_reclaim_revokes,
                  t_replay_judges_by_event_timestamps,
                  t_real_ledger_lock_lives_in_this_clones_git_dir,
