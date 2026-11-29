@@ -3529,6 +3529,9 @@ def ingame_visit_owed(now, rd, last, rules):
             continue
         if row.get("decision") == "launched" and _obj(row.get("launch")).get("rule") == "decide_ingame":
             live = live + [row.get("unit")]
+        # a gate that waits on its zero-token rerun or deploy names that unit in waits_on, not in live: the unit is the
+        # driver of the wait (a rerun ran 5325 s; the alarm called such a wait "no driver")
+        live = live + re.findall(r"(rm-[A-Za-z0-9._-]+) \(zero-token ", str(row.get("waits_on") or ""))
         if live:
             import role_launch
             import run_alive
