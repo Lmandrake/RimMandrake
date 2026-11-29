@@ -80,3 +80,11 @@ END b4 2026-11-29 07:10:42
 START b5 2026-11-29 07:12:15
 DONE fire_catches_and_runs@fire_catches_4 reload_rc=0 rc=1 266s 07:16:41
 DONE ash_fertility_watered reload_rc=0 rc=1 115s 07:18:36
+DONE fresh_burn_bonus reload_rc=0 rc=1 1127s 07:37:23
+DONE grass_cover,embergrass_regrow@regrow reload_rc=0 rc=1 597s 07:47:20
+DONE PYRE_PLANT_FOIL_AT_SITE_DENSITY=1:grass_cover,embergrass_regrow@regrow_foil reload_rc=0 rc=1 551s 07:56:31
+DONE burn_line reload_rc=0 rc=1 976s 08:12:47
+SKIPPED scorchfruit_spoils 08:12:47
+END b5 2026-11-29 08:12:47
+START b6 2026-11-29 08:18:09
+DONE heat_dome@heat_dome_r2 reload_rc=0 rc=1 42s 08:18:51

@@ -71,6 +71,7 @@ PLAY_PPC = 64                           # validation.R6_PLAY_PPC, the cap
 HOLD_OFF = {"burnLineEnabled": True, "fireClockEnabled": False, "fireHawkSpreadEnabled": False,   # RM_PyrelandsSettings
             "scorchFruitEnabled": False}                    # fields, in 0.1.0 and now; the stage's isolation (register())
 TAKE_ENV = "PYRE_FCR_TAKE_010"
+PLANT_SLOW_ENV = "PYRE_PLANT_FCR_SHIPPED_AT_MIN"   # planted fault: the shipped pass burns at PACE_MIN, as 0.1.0 did (verdict FAIL)
 OUT_ENV = "RM_FCR_DIR"
 READING_010 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fire_catches_010_reading.json")
 KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "Kernel", "RM_BurnKernel.cs")
@@ -590,7 +591,10 @@ def register(suite, V):
             blines = (V._log_since(t, bp["mark"]) or []) if bp.get("mark") is not None else []
             state["base_errs"], state["base_lines"] = error_lines(blines), len(blines)
         with V._comp(t, "fire_catches_stage"):
-            stage(t, state, pace=None if take else PACE_DEFAULT,
+            slow = os.environ.get(PLANT_SLOW_ENV) == "1"
+            if slow:
+                V._note(t, "PLANTED FAULT", "%s=1: the shipped pass burns at pace %s, the 0.1.0 clock" % (PLANT_SLOW_ENV, PACE_MIN))
+            stage(t, state, pace=None if take else (PACE_MIN if slow else PACE_DEFAULT),
                   row=(base or {}).get("spark", [None, None])[1] if (base or {}).get("spark") else None)
         V._independent(t)
         with V._comp(t, "fire_catches_burn"):

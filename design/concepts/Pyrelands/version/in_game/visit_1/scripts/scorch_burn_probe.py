@@ -27,4 +27,6 @@ with R.RimBridge(host, port, token, timeout=120) as rb:
         out["reads"].append({"t": 60 * (i + 1), "stop": (r or {}).get("state"), "stopBy": str((r or {}).get("stopBy"))[:200],
                              "cols": [(c.get("name"), c.get("position") or (c.get("x"), c.get("z")), c.get("currentJob") or c.get("job")) for c in cols],
                              "fires": len(fc), "outside": outside[:10], "nOutside": len(outside)})
-print(json.dumps(out))
+    for f in ["burnLineEnabled", "fireHawkSpreadEnabled", "fireClockEnabled", "burrowOnFireEnabled", "furnaceThermalEnabled"]:
+        rb.call("jawa/mod_settings_field", {"typeName": "RimMandrake.Pyrelands.RM_PyrelandsSettings", "action": "set", "field": f, "value": "True"})
+print(json.dumps(out))   # visit 1: the first two runs of this probe left the five switches off (fixed after; settings_defaults.py)
