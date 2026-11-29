@@ -191,10 +191,31 @@
     "ref": "run rm-role-designer-1795939899",
     "stage": 4,
     "tokens": 219990
+   },
+   {
+    "at": "2026-11-29T08:18:09Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795940148",
+    "stage": 5,
+    "tokens": 358404
+   },
+   {
+    "at": "2026-11-29T08:18:54Z",
+    "kind": "review",
+    "ref": "rm-coverage-judge-1795940148",
+    "stage": 5,
+    "tokens": 46155
+   },
+   {
+    "at": "2026-11-29T08:20:23Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795940100",
+    "stage": 5,
+    "tokens": 0
    }
   ],
   "reserve": 60000,
-  "spent": 8714035
+  "spent": 9118594
  },
  "coverage_releases": [
   {
@@ -290,6 +311,41 @@
    "unmeasured_calls": 0,
    "unplaced": 0,
    "verdict": "not_covered",
+   "void_system": null
+  },
+  {
+   "at": "2026-11-29T08:15:48Z",
+   "error": null,
+   "error_kind": null,
+   "fix_chain_ended": null,
+   "gaps": 1,
+   "ids": [
+    "inv_sky_light",
+    "sun_stands_still"
+   ],
+   "judge": "rm-coverage-judge-1795940148",
+   "judge_fixed": false,
+   "late": [
+    "sun_stands_still",
+    "inv_sky_light"
+   ],
+   "new_on_unchanged": 2,
+   "new_unsettled": 1,
+   "not_owner_said": 0,
+   "overturned": 0,
+   "owner_said_unmeasured": 0,
+   "parent": null,
+   "reader_void_system": null,
+   "repair_blocks": [],
+   "stale_inputs": null,
+   "tags": {
+    "unfixed": 1
+   },
+   "tokens": 404559,
+   "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9",
+   "unmeasured_calls": 0,
+   "unplaced": 0,
+   "verdict": "malformed",
    "void_system": null
   }
  ],
@@ -827,6 +883,36 @@
    "stage": 5,
    "what": "exam_map",
    "why": "read map recorded for 24 scenarios"
+  },
+  {
+   "at": "2026-11-29T08:15:44Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "8714035 of 4000000 spent; run rm-role-designer-1795940100 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-29T08:15:45Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designer-1795940100, stage 5, budget 3940000"
+  },
+  {
+   "at": "2026-11-29T08:20:23Z",
+   "judge_look": {
+    "at": "2026-11-29T08:15:48Z",
+    "judge": "rm-coverage-judge-1795940148",
+    "next": "the Designer's mend (stage5-program reads the refusal)",
+    "verdict": "malformed"
+   },
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designer-1795940100 result rejected: no result.json (a closing message is not a result)"
+  },
+  {
+   "at": "2026-11-29T08:20:23Z",
+   "stage": 5,
+   "what": "judge_look",
+   "why": "run rm-role-designer-1795940100: the stage-5 coverage judge rm-coverage-judge-1795940148 answered malformed; next: the Designer's mend (stage5-program reads the refusal); its rejection spends no retry"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -1117,6 +1203,21 @@
    "run": "rm-role-designer-1795939899",
    "stage": 4,
    "summary": "Stage 4 reopened only because stage 3 reopened on the coverage judge's scenes.json edit; stage 3 changed no tree or sheet. exam_retake.py plan read NONE_TOUCHED (tree d390b490 and sheet 48325532 are the inputs the exam was taken on), so no scenario was re-run: carry restamped exam.json with all 24 answers carried (both Readers 24/24, accept_where_reject_core 0, control on colonists_keep_to_shade missed e15 and c07, no challenger misses) and exam_reads.json was re-recorded. Stage 5 (coverage, with the released look 6670ac2d24 for a fresh judge) is next."
+  },
+  {
+   "at": "2026-11-29T08:20:23Z",
+   "judge_look": {
+    "at": "2026-11-29T08:15:48Z",
+    "judge": "rm-coverage-judge-1795940148",
+    "next": "the Designer's mend (stage5-program reads the refusal)",
+    "verdict": "malformed"
+   },
+   "outcome": "rejected",
+   "run": "rm-role-designer-1795940100",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)"
+   ]
   }
  ],
  "runner": "claude",
