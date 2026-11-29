@@ -379,6 +379,7 @@ def main():
             if k.poll() is None:
                 k.kill()
                 k.wait()
+        shutil.rmtree(TMP, ignore_errors=True)      # the temp pool, records and fake /procs: every run made a new one
     print("selftest_detached_reap: %s (%d failed)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
