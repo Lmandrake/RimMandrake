@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-11-29 2:29 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-11-29 3:46 PM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 2:29 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 3:46 PM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -642,4 +642,13 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Steward confirms: read blind_challenge/cycle_1/SUMMARY.md and its rows (judge run RIMMANDRAKE_JUDGE_PYRELANDS_BLIND_CYCLE_ONE_TESTS_FIRST): lane1 75 rows 29 PASS 4 INFO 42 UNSETTLED not_kernel 0 FAIL; reruns 37/37 match (34 PASS, 3 UNRUN unbuilt scenario tests, no offline bar); 27/30 planted caught, the 3 misses judged (2 repaired checks, 1 equivalent, 1 no bar claims it); 2 Problems both against checks, FIXED 14f90d8f00 as pure additions (tests_edited weakened false, diff read); I reran both repaired deciders: green rc0 on the build, red rc1 on PF_LABEL_NAMES_BIOME and PF_CALLER_BONUS_SWITCH_IGNORED for the right reason, tree clean; red_seen recorded for both; certificate --to in_game OK; no fix reader owed (no mod code changed); no not-met reason to sort. Verdict: exit met, advance to in_game; 8 not_kernel rows owed at Stage 6
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-11-27 9:40 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 9:40 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-11-29 3:46 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by BENCH)
+
+- Why: steward: in-game visit 1 exit met once the two owed fresh readers were written; judge-the-judge: the only not-met reason was a RECORD GAP (fix_reviews.jsonl unwritten), now done for real (each fix's test red at the parent, green at the fix)
+- Checks passed: order, by, version, hold, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: read visit_1/SUMMARY.md and maturation.py next: 42 of 42 stage-6 checks PASS on the walk build 720a3efbce, build match 42, strange_open 0, savegame PYRELANDS_0.2.0_VISIT1_WALK_SIGNED.rws; read fixes e9c73fc708 (grass hide depth 9999, MovingDunes leaves stated defs alone, selftest rc 1 at parent, 0 at fix) and 720a3efbce (carry-ember end moved to initAction, vanilla checks ended after initAction, selftest rc 1 at parent, 0 at fix): both sound, rows in fix_reviews.jsonl (110a7909fa); no mod-wrong line, no undecided bar; verdict: exit met
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-11-29 2:29 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 2:29 AM PST).
 - Record: `version/stage_record.json`.

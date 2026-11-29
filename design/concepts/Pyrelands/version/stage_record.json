@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.2.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-11-29T02:29:03-08:00",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-11-29T15:46:42-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 0,
+  "pre_human_arrivals": 1,
   "spend": [],
   "moves": [
     {
@@ -88,6 +88,28 @@
         "steward_confirms",
         "exit_met",
         "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T15:46:42-08:00",
+      "by": "BENCH",
+      "why": "steward: in-game visit 1 exit met once the two owed fresh readers were written; judge-the-judge: the only not-met reason was a RECORD GAP (fix_reviews.jsonl unwritten), now done for real (each fix's test red at the parent, green at the fix)",
+      "unit": "rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1795995356",
+      "item": "RIMMANDRAKE_ROUTE_PYRELANDS_VISIT_ONE_FAILURES_BACK_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read visit_1/SUMMARY.md and maturation.py next: 42 of 42 stage-6 checks PASS on the walk build 720a3efbce, build match 42, strange_open 0, savegame PYRELANDS_0.2.0_VISIT1_WALK_SIGNED.rws; read fixes e9c73fc708 (grass hide depth 9999, MovingDunes leaves stated defs alone, selftest rc 1 at parent, 0 at fix) and 720a3efbce (carry-ember end moved to initAction, vanilla checks ended after initAction, selftest rc 1 at parent, 0 at fix): both sound, rows in fix_reviews.jsonl (110a7909fa); no mod-wrong line, no undecided bar; verdict: exit met"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
       ]
     }
   ]
