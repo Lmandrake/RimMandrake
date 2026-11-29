@@ -1,7 +1,9 @@
 # BOUNDARY: a run's clone at its return and its reuse, Design Version 0.1.0
 
 Code: `detached_helper.reap_leftovers` and its call in `detached_helper.return_clone`
-(`src/RimMandrake/rimflow/detached_helper.py`); the marker scan is `role_launch.scan_marked`. Item:
+(`src/RimMandrake/rimflow/detached_helper.py`); the marker scan is `role_launch.scan_marked`; SteveDesktop's own copy of the hourly clock is
+`infrastructure/stevedesktop/clone_return/install.sh`, `infrastructure/stevedesktop/clone_return/rm-clone-return.service`
+and `infrastructure/stevedesktop/clone_return/rm-clone-return.timer`. Item:
 `RIMMANDRAKE_REAP_SELFTEST_CHILD_ENDED_RUN_LEFT_HOLDING_CLONE`, written 2026-11-19. Twice on 2026-11-18 (5:18 PM and
 6:55 PM PST) a detached run ended while a selftest it started (`run_selftests.py --_harness-child`,
 `selftest_second_game_mutants.py`) still ran. `run_selftests.py` puts each test in its own scope in `rm-harness.slice`,
