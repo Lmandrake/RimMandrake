@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-11-27 4:48 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 6, in-game acceptance, since 2026-11-29 7:02 AM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -23,7 +23,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Held look statements for this mod:** 103 rows in five files of `design/RimMandrake/validation_holding/` (2026-11-12:
   56 rows; 2026-11-13 morning: 18; 2026-11-13 dig interface: 2; 2026-11-13 evening: 5; 2026-11-14: 22); 83 are placed
   in `version/test_table.json`, all 103 placed. [measured, preflight C8, 2:40 PM PST]
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 4:48 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 7:02 AM PST).
 
 ### The vision (his root paragraph, approved 2026-11-04, OWNER:1793794915205594887; eight lines in `version/vision.md`)
 
@@ -605,4 +605,12 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
 - Steward confirms: read design/concepts/FlowWorks/version/blind_challenge/cycle_5/SUMMARY.md of judge run judge-1795794888 and its rows: lane1 78 rows (27 PASS, 1 INFO, 0 FAIL, 50 UNSETTLED, all not_kernel on stage-6 bars, none on an offline bar); lane2 reruns 8 of 8 deciders PASS and match, T_DIG_TIME_ARITHMETIC UNRUN as recorded; after-fix reruns 5 PASS; planted 22 of 29 caught, 7 misses on stage-6 bars or the one Problem; faults 1 Problem RIMMANDRAKE_PIN_SHEET_CALLER_KILLS_THE_DROWNED_CROP fixed at 5d68be6e66 (a check repair, red 62/63 on the plant, green 63/63), 4 Polish for the Conductor; tests_edited: SheetWaterChecks.cs 24 lines added, 0 removed, no assertion weakened. Verdict: exit met, confirmed.
 - Was, "Stage now": - **Stage now:** Stages 4 and 5, the blind challenge (tests first), since 2026-11-27 4:53 AM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 4:53 AM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-11-29 7:02 AM PST, stage change: In-game acceptance (Stage 6) to In-game acceptance (Stage 6) (by BENCH)
+
+- Why: visit 14 steward (RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_FOURTEEN_FAILURES_BACK): all 41 checks PASS and four mod fixes read (1d19197cd4, cffdcdf2a8, 0d9afb2923 sound; 049e36e37c fixed at fa179cafc1: RM_ExcavationWalls.Window read a stale door Rotation). That fix makes the walk build stale: 35 checks that read the changed source run again on fa179cafc1, the walk save is restaged, and one new fresh reader validates fa179cafc1. Game-only work; no mod-wrong line stays open; no bar undecided
+- Checks passed: order, by, version, hold.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-11-27 4:48 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-27 4:48 PM PST).
 - Record: `version/stage_record.json`.
