@@ -1,0 +1,3 @@
+[rimbridge_client] auto-reconciled 984c011a1c00498d jawa/safe_advance as moot: its writer (pid 54316, cli.py) is gone and jawa/safe_advance is repeat-safe: advances the clock: a later caller reads the clock it finds, it never relied on this one
+reloaded NS_Pyrelands_site_1_417df172fdb5_v020v1small: map 1 tile 190 RM_Pyrelands outdoor 54.5445061 -- now run gate B
+[bridge split] 16.5 s wall: load 0.0 / ticks 2.6 / reads 2.3 / other 1.9 / outside calls 9.7 s

@@ -1,0 +1,16 @@
+victim Human82175 True
+biter RM_Flamefang82179 mental: {"success": true, "action": "start", "started": true, "notes": [], "currentState": "ManhunterPermanent", "totalDefs": 53, "states": [], "ticksGame": 680381, "operation": {"OperationId": "op_61c11aff723d413c9a535bcea80eb1b3", "Status": "Completed", "Success": true, "DurationMs": 35}, "state": {"progr
+0 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+1 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+2 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+3 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+4 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+5 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+6 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+7 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+8 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+9 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+10 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+11 adv None None | biter 141 110   hostile=True job=None {} | victim 140 110 job=None ['WoodenHand', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart', 'MissingBodyPart']
+['id', 'inRect', 'label', 'queued', 'x', 'z']
+[bridge split] 3.9 s wall: load 0.0 / ticks 0.5 / reads 0.6 / other 0.7 / outside calls 2.1 s

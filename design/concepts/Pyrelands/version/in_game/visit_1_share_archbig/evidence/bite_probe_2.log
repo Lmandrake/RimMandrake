@@ -1,0 +1,5 @@
+victim Human82181 True
+biter RM_Flamefang82185 mental: {"success": true, "action": "start", "started": true, "notes": [], "currentState": "ManhunterPermanent", "totalDefs": 53, "states": [], "ticksGame": 680441, "operation": {"OperationId": "op_3b2097d9c15d40a9a400aa076d315350", "Status": "Completed", "Success": true, "DurationMs": 39}, "state": {"progr
+0 adv 680531  | biter 151 110   hostile=True job=AttackMelee {} | victim 150 110 job=Wait_Downed ['Bite', 'RM_FlamefangVenom', 'BloodLoss']
+VENOM LANDED at poll 0
+[bridge split] 1.5 s wall: load 0.0 / ticks 0.3 / reads 0.1 / other 0.2 / outside calls 0.9 s

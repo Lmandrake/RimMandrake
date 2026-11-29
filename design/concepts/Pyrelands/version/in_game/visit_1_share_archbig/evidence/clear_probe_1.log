@@ -1,0 +1,9 @@
+landed after polls 2 [('Bite', 12.242, 'Arm'), ('RM_FlamefangVenom', 0.111, None), ('BloodLoss', 0.001, None)]
+kill {"success": true, "mapId": 1, "dryRun": false, "matched": 1, "killed": 1, "killedPawns": [{"id": "RM_Flamefang91564", "kind": "RM_Flamefang"}], "survivorsNonHostile": 26, "hostilesLeft": 0, "operation
+remove Bite {"success": true, "action": "remove", "didWhat": "removed Bite", "readBack": {"ok": true, "tool": "jawa/pawn_health", "faults": [], "frameOpen": 110892, "frameReply": 110892, "sameFrame": true, "rows": 1, "rowsWrong": 0, "wrong": [], "made": [{"op": "remove_hediff", "id": "Human91560", "x": 160, "z"
+remove BloodLoss {"success": true, "action": "remove", "didWhat": "removed BloodLoss", "readBack": {"ok": true, "tool": "jawa/pawn_health", "faults": [], "frameOpen": 110898, "frameReply": 110898, "sameFrame": true, "rows": 1, "rowsWrong": 0, "wrong": [], "made": [{"op": "remove_hediff", "id": "Human91560", "x": 160
++0 160 120 False [('RM_FlamefangVenom', 0.111, None)] 0.0
++600 160 120 False False [('RM_FlamefangVenom', 0.115, None)] 0.0
++1900 160 120 False False [('RM_FlamefangVenom', 0.125, None)] 0.0
++7500 160 120 False False [('RM_FlamefangVenom', 0.17, None)] 0.0
+[bridge split] 19.9 s wall: load 0.0 / ticks 17.5 / reads 0.4 / other 0.3 / outside calls 1.7 s

@@ -1,0 +1,9 @@
+START s0 2026-11-29 06:02:57
+DONE startup_and_def_wiring reload_rc=0 rc=1 40s 06:03:37
+END s0 2026-11-29 06:03:37
+START b1 2026-11-29 06:10:07
+DONE fire_tick_effects reload_rc=0 rc=1 96s 06:11:43
+DONE flamefang_venom reload_rc=0 rc=1 180s 06:14:43
+DONE foreign_arrivals reload_rc=0 rc=1 50s 06:15:33
+DONE firehawk_first_sighting_letter reload_rc=0 rc=1 60s 06:16:33
+END b1 2026-11-29 06:16:33
