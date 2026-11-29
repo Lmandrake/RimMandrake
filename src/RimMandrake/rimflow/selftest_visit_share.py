@@ -153,6 +153,22 @@ def t_one_share_per_game_per_visit():
     check(go is True and (row.get("share") or {}).get("game") == "b" and not st["mods"][F].get("ingame_share"),
           "one-share-per-game-per-visit: a voided share leaves the book, so ArchSmall takes a share again (%s)" %
           row.get("why"))
+    # the execute half of that relaunch: the first share's item is in the ledger (known), so the new share needs a
+    # fresh name that still fits the grammar and the RUNNER guard. 2026-11-29 blind review: the 8-word base plus
+    # RUN_<K> made 10 words, fit_name returned None, and the relaunch failed "no free item name" and blocked ArchSmall
+    first = MD.share_item_id(F, 14, set())
+    got = []
+    fx = {"known": lambda: {first}, "file": lambda it, title, why, **k: (True, "filed %s" % it),
+          "publish": lambda it: (True, "published"),
+          "launch": lambda mod, cap, item, **kw: (got.append(item), (0, "DETACHED rm-share-2", "rm-share-2"))[1]}
+    MD.execute(ROOT, dict(cfg(), _deploy_unit=False), st, [row], [F], 1000.0, fx)
+    import model
+    name = got[0] if got else None
+    check(row.get("decision") == "launched" and name and name != first and MD._is_share_item(name)
+          and MD._is_ingame_item(name) and model.RUNNER_INGAME_NAME.match(name) and len(name) <= MD.NAME_MAX_LEN
+          and len(name.split("_")) <= MD.NAME_MAX_WORDS,
+          "one-share-per-game-per-visit: the relaunch after a void files a fresh share name (%s; %s, %s)" % (
+              name, row.get("decision"), row.get("why")))
 
 
 def t_off_switch_and_writers():
@@ -282,9 +298,14 @@ def t_launch_mod_runs_the_share_beside_its_driver():
 
 
 def t_the_driver_skips_what_another_game_decided():
-    check("another game" in M.SHARE_SKIP_RULE and "rows.jsonl" in M.SHARE_SKIP_RULE,
+    """The visit brief itself (maturation.ingame_brief_text) carries the skip rule, not only the constant: a brief that
+    dropped SHARE_SKIP_RULE would send the driver over the checks a share or the lane already decided."""
+    brief = " ".join(M.ingame_brief_text(ROOT, F)[0].split())
+    rule = " ".join(M.SHARE_SKIP_RULE.split())
+    check("another game" in rule and "rows.jsonl" in rule and "skip a check" in rule and rule in brief,
           "the-driver-skips-what-another-game-decided: the visit brief tells the driver to skip a check already decided "
-          "in this visit by another run, and to read rows.jsonl again before the exit block")
+          "in this visit by another run, and to read rows.jsonl again before the exit block (rule in brief: %s)" % (
+              rule in brief))
 
 
 def t_a_share_is_no_hand_run():

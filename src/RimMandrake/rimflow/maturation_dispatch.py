@@ -539,10 +539,10 @@ def _is_ingame_item(item):
 
 
 def _is_share_item(item):
-    """A share run's item (share_item_id): RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE[_RUN_<K>]. It is an in-game
+    """A share run's item (share_item_id): RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE[_<K>]. It is an in-game
     run (_is_ingame_item: it holds its game, one driver per game), never the visit's own driver and never a hand run
     (design/specs/2026-11-28-visit-share-free-game/boundary.md)."""
-    return bool(re.search(r"_IN_GAME_VISIT_[A-Z]+_SHARE(_RUN_[A-Z]+)?$", str(item or "").upper()))
+    return bool(re.search(r"_IN_GAME_VISIT_[A-Z]+_SHARE(_[A-Z]+)?$", str(item or "").upper()))
 
 
 JUDGE_VERBS = ("JUDGE", "CHALLENGE", "PILOT")
@@ -2892,9 +2892,17 @@ def ingame_item_id(mod, visit, known):
 
 
 def share_item_id(mod, visit, known):
-    """-> a rimflow name for a share run's item: RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE (fit_name; RUN_<K> for a
-    second share of the visit). The RUNNER spawn guard (model.RUNNER_INGAME_NAME) takes it as an in-game visit's name."""
-    return fit_name(["RIMMANDRAKE", "DRIVE", "@" + mod, "IN", "GAME", "VISIT", nword(visit or 0), "SHARE"], known)
+    """-> a rimflow name for a share run's item: RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE, then ..._SHARE_<K> for
+    K = 2..RUN_MAX (a share relaunched after a void, say), the first that fits the grammar and is not in `known` (the
+    fit rule of fit_name; None past RUN_MAX). Not fit_name's RUN_<K>: the 8-word base plus RUN_<K> is 10 words, so every
+    second name was None and the relaunch failed "no free item name". The RUNNER spawn guard (model.RUNNER_INGAME_NAME)
+    takes it as an in-game visit's name."""
+    words = ["RIMMANDRAKE", "DRIVE", "@" + mod, "IN", "GAME", "VISIT", nword(visit or 0), "SHARE"]
+    for k in [None] + list(range(2, RUN_MAX + 1)):
+        n = _fit_one(words + ([nword(k)] if k else []), None)
+        if n and n not in known:
+            return n
+    return None
 
 
 def blind_item_id(mod, cycle, known):
