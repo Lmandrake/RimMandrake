@@ -1752,6 +1752,24 @@ CORRODE = "RM_ReactionLiquorShallow"    # damageOnContact AcidBurn 2 (Defs/Liqui
 CORRODE_HURTS = ("AcidBurn", "Burn", "ChemicalBurn")
 
 
+def _pawn_short_name(t, pid):
+    """jawa/pawn_get -> the pawn's short name (its corpse's label starts with it), or None when unread."""
+    r = t.bridge_call("jawa/pawn_get", pawn=pid)
+    pw = ((r or {}).get("pawns") or [None])[0] if isinstance(r, dict) else None
+    return pw.get("nameShort") if isinstance(pw, dict) else None
+
+
+def _corpse_on(t, name, cells):
+    """True when a human corpse lies on one of `cells` (its label starting with `name` when the name was read): a fixture
+    that died there. A corpse is no pawn, so _pit_held reads None for it."""
+    xs, zs = [c[0] for c in cells], [c[1] for c in cells]
+    r = t.bridge_call("jawa/list_things", defName="Corpse_Human",
+                      rect=_rect(min(xs), min(zs), max(xs) - min(xs) + 1, max(zs) - min(zs) + 1)) or {}
+    on = set(map(tuple, cells))
+    return any((th.get("x"), th.get("z")) in on and (not name or str(th.get("label") or "").startswith(name))
+               for th in r.get("things") or [])
+
+
 def _hediff_defs(t, pid):
     """jawa/pawn_get -> the pawn's hediff defNames (a list, repeats kept), or None when the reply is unreadable."""
     r = t.bridge_call("jawa/pawn_get", pawn=pid)
@@ -1968,11 +1986,20 @@ def _pit_cover_rows(t, SP, pit, twin, fall, made):
         made.append(hid)
         t.bridge_call("jawa/pawn_gear", pawn=hid, action="clear")    # bare skin: armor cannot turn a Stab hit Blunt
         before = _hediff_defs(t, hid)
+        name = _pawn_short_name(t, hid)
         _wait(t, 2 * PULSE)
         if t._guard():
             r = t.bridge_call("jawa/list_things", defName="RM_PitCover_WovenScrap", rect=_rect(pit[0][0] - 1, pit[0][1] - 1, 5, 5))
             _expect((r or {}).get("countMatched") == 0, "woven cover still standing under a ~70 kg hostile: %r" % r)
-            _expect(_pit_held(t, hid, pit) is True, "hostile not held after the cover gave way")
+            held = _pit_held(t, hid, pit)
+            if held is None and _corpse_on(t, name, pit):
+                # In-game visit 14 (ArchBig, 2026-11-28): the fall or the spikes can kill (RM_Spikes deals Stab with no aimed
+                # part, so a hit can reach the heart: 2 deaths in 44 staged falls, the governor's 'died: Stab' at the fall).
+                # A corpse is no pawn on the square, so this row read None and FAILed a trap that had worked. The corpse on a
+                # pit square is the raider caught; its wounds cannot be read (jawa/pawn_get refuses a dead pawn).
+                raise ExpectationFailed("UNMEASURED: the hostile died in the pit (its corpse lies on a pit square); a corpse's "
+                                        "Stab wounds cannot be read")
+            _expect(held is True, "hostile not held after the cover gave way")
             after = _hediff_defs(t, hid)
             if before is None or after is None:
                 raise ExpectationFailed("UNMEASURED: the hostile's hediffs did not read (before %r, after %r)" % (before, after))
