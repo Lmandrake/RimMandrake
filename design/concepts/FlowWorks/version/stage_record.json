@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "FlowWorks",
   "version": "0.1.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-11-29T11:57:04-08:00",
+  "stage": "his_walk",
+  "stage_label": "His live walk (Stage 8)",
+  "since": "2026-11-29T12:38:08-08:00",
   "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
@@ -657,6 +657,37 @@
         "to_run": [],
         "deploy": null,
         "reading": "visit 15 has no Exit block to read"
+      }
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T12:38:08-08:00",
+      "by": "CONDUCTOR",
+      "why": "his card 'My ok: walk the current build'; walk_checks_stand passes on his word (his order of 11:13 AM PST 2026-11-29); walk brief arrival_5.md landed at e6b3080b10",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1795978973839072924"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1795978973839072924",
+        "clause": "walk_checks_stand",
+        "to_run": [],
+        "unread": [
+          "visit 15 gives no build match (its exit reads absent)"
+        ],
+        "deploy": null,
+        "reading": "could not look: visit 15 gives no build match (its exit reads absent)"
       }
     }
   ],
