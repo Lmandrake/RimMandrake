@@ -1,0 +1,8 @@
+site save calm: CLEAN load 8.9s ready 12.3s 
+slime_crossing_is_slow: slime 8059 ticks, water 1058 ticks over 3 crossings each, scaled to a 4.6 c/s walker (raw {'slime': 9055, 'water': 1224}, MoveSpeed {'slime': 4.094, 'water': 3.9767}); difference 7001 (want >= 120, one slip's stun); ratio 7.62; slime census slips 54 climbSlips 29; ends {'slime': ['ticks', 'ticks', 'ticks'], 'water': ['arrived', 'arrived', 'arrived']}; plant slime_is_water False
+extensions: {'PASS': 4} in 263.8s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_slime_20261128T235442.json
+[modcheck] chain slime_slip START 07:55:16Z
+[modcheck] chain slime_slip END 231s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=6.2s body=224.2s teardown=1.1s
+[bridge split] 264.0 s wall: load 0.0 / ticks 0.0 / reads 4.2 / other 213.5 / outside calls 46.3 s
+[bridge split] WARN 143 calls of jawa/time_clock (1.3 s): batch them
+[bridge split] WARN 57 calls of jawa/order_pawn (209.5 s): batch them

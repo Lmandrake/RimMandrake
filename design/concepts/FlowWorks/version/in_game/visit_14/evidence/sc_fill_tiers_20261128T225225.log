@@ -1,0 +1,7 @@
+site save calm: CLEAN load 7.5s ready 10.4s 
+extensions: {'PASS': 4} in 46.8s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_fill_tiers_20261128T225225.json
+[modcheck] chain plot_B_fill_tiers START 06:52:53Z
+[modcheck] chain plot_B_fill_tiers END 19s PASS=4 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=5.2s body=12.6s teardown=0.9s
+[bridge split] 46.9 s wall: load 0.0 / ticks 0.0 / reads 2.7 / other 4.8 / outside calls 39.4 s
+[bridge split] WARN 115 calls of jawa/time_clock (0.6 s): batch them
+[bridge split] WARN 76 calls of jawa/flowworks_excavation_drive (1.2 s): batch them

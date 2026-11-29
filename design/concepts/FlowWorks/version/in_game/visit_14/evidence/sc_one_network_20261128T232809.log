@@ -1,0 +1,6 @@
+site save calm: CLEAN load 9.7s ready 13.2s 
+extensions: {'PASS': 2} in 50.1s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_one_network_20261128T232809.json
+[modcheck] chain machinery_pipes START 07:28:44Z
+[modcheck] chain machinery_pipes END 16s PASS=2 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=5.9s body=9.0s teardown=1.2s
+[bridge split] 50.2 s wall: load 0.0 / ticks 1.8 / reads 4.0 / other 2.9 / outside calls 41.4 s
+[bridge split] WARN 51 calls of jawa/time_clock (0.4 s): batch them

@@ -1,0 +1,7 @@
+site save calm: CLEAN load 7.1s ready 9.9s 
+pit_cover_fall: spikes under the deck 1 (want 1; plant pit_no_spikes False; placement ACCEPT depth 4 drop 4)
+extensions: {'FAIL': 1, 'UNMEASURED': 1} in 38.6s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_covered_pit_20261128T225418.json
+[modcheck] chain pit_cover_fall START 06:54:45Z
+[modcheck] chain pit_cover_fall END 12s PASS=0 FAIL=1 UNMEASURED=1 NOT_RUN=0 hold=4.7s body=6.3s teardown=0.8s
+[bridge split] 38.7 s wall: load 0.0 / ticks 0.5 / reads 2.3 / other 2.1 / outside calls 33.8 s
+[bridge split] WARN 67 calls of jawa/time_clock (0.3 s): batch them

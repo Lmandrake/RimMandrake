@@ -507,42 +507,42 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "sc_covered_pit": {
-  "at": "2026-11-28T23:29:51Z",
+  "at": "2026-11-29T08:00:26Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",
   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
-  "last": "extensions: {'FAIL': 1, 'UNMEASURED': 1} in 38.8s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_20261128T152850.json",
-  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"pit_no_spikes\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "last": "extensions: {'FAIL': 1, 'UNMEASURED': 1} in 36.2s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_20261128T235928.json",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -20,7 +20,7 @@\n     dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut\n                         (bar inv_quarry's red: \"digging uncovers nothing\": the cut lands, no find)\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"pit_no_spikes\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\")\n \n \n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
   ],
-  "patch_sha": "bcd117717fce3c61",
+  "patch_sha": "f7cbb7c6192bacea",
   "rc": 1,
-  "test_blob": "01d7aaccbfb77e1593470ab4cd50509c83a1b099"
+  "test_blob": "191544795a2e2603e0d17b21cd5465d0188b9fcd"
  },
  "sc_dig_finds": {
-  "at": "2026-11-29T02:08:15Z",
+  "at": "2026-11-29T08:01:46Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains dig_finds --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_$(date +%Y%m%dT%H%M%S).json",
   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
-  "last": "extensions: {'PASS': 1, 'FAIL': 1, 'UNMEASURED': 1} in 36.6s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_20261128T180717.json",
+  "last": "extensions: {'PASS': 1, 'FAIL': 1, 'UNMEASURED': 1} in 46.8s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_20261129T000037.json",
   "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -20,7 +20,7 @@\n     dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut\n                         (bar inv_quarry's red: \"digging uncovers nothing\": the cut lands, no find)\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"dig_finds_nothing\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\")\n \n \n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
   ],
   "patch_sha": "442742692bbf5d57",
   "rc": 1,
-  "test_blob": "8367dd3b9c35ecf54e9403d4190193774fd3641e"
+  "test_blob": "191544795a2e2603e0d17b21cd5465d0188b9fcd"
  },
  "sc_slime": {
-  "at": "2026-11-29T00:45:15Z",
+  "at": "2026-11-29T07:44:36Z",
   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains slime_slip --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_$(date +%Y%m%dT%H%M%S).json",
   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
-  "last": "extensions: {'PASS': 3, 'FAIL': 1} in 125.3s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_20261128T164248.json",
-  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -18,7 +18,7 @@\n     slime_is_water      extensions.py slime_slip slime_crossing_is_slow: the slime corridor holds water (bar\n                         slime_holds_the_crossing's red: \"a pawn walks straight through the slime canal at water speed\")\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"slime_is_water\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\")\n \n \n",
+  "last": "extensions: {'PASS': 3, 'FAIL': 1} in 106.4s -> D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_20261128T234229.json",
+  "patch": "--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n+++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py\n@@ -20,7 +20,7 @@\n     dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut\n                         (bar inv_quarry's red: \"digging uncovers nothing\": the cut lands, no find)\n \"\"\"\n-PLANTS = frozenset()\n+PLANTS = frozenset({\"slime_is_water\"})\n KNOWN = (\"sluice_nolift\", \"pit_no_spikes\", \"slime_is_water\", \"dig_finds_nothing\")\n \n \n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/northstar/scene_plants.py"
   ],
-  "patch_sha": "4b6c7414da51a526",
+  "patch_sha": "5e0c74a66c0ecd27",
   "rc": 1,
-  "test_blob": "b8df9d708f8f9aebc53d50a90bc918b8f08b57e8"
+  "test_blob": "191544795a2e2603e0d17b21cd5465d0188b9fcd"
  }
 }

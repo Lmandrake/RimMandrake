@@ -1,0 +1,4114 @@
+{
+ "chains": [
+  {
+   "name": "plot_G_pit",
+   "components": [
+    {
+     "name": "pit_hole_look",
+     "toggle": null,
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/flowworks_excavation_rect",
+       "result": {
+        "success": true,
+        "mapId": 0,
+        "rect": {
+         "x": 83,
+         "z": 159,
+         "w": 3,
+         "h": 3
+        },
+        "cellCount": 9,
+        "cellsScanned": 9,
+        "rows": [
+         {
+          "x": 83,
+          "z": 159,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 84,
+          "z": 159,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 85,
+          "z": 159,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 83,
+          "z": 160,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 84,
+          "z": 160,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 85,
+          "z": 160,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 83,
+          "z": 161,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 84,
+          "z": 161,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         },
+         {
+          "x": 85,
+          "z": 161,
+          "d": 4,
+          "dEff": 4,
+          "dl": 0,
+          "waterM": 0.0,
+          "isExcavated": true,
+          "isSource": false,
+          "isSink": false
+         }
+        ],
+        "sumDl": 0,
+        "excavatedInRect": 9,
+        "sourceInRect": 0,
+        "sinkInRect": 0,
+        "getterDisagreements": 0,
+        "excavatedCellCount": 18,
+        "sinkTransferredTotal": 0.0,
+        "overflowDestroyedTotal": 0.0,
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_d1e93104ea9b4300802f0362d1982754",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\pit_hole_look_1795937198943_1__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "pit_reads_as_hole",
+      "pit_reads_at_size",
+      "pit_walls_have_visible_depth"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "pit_not_vanilla_trap",
+     "toggle": null,
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\pit_not_vanilla_trap_1795937200575_2__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "pit_not_vanilla_trap",
+      "never_reads_as_building"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "pit_captures_hostile",
+     "toggle": "superdeepCaptureEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Pirate in faction TribeRoughNeanderthal.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21169",
+          "name": "Boavexamima",
+          "kindRequested": "Pirate",
+          "kindActual": "Pirate",
+          "kindSubstituted": false,
+          "faction": "TribeRoughNeanderthal",
+          "hostile": true,
+          "x": 80,
+          "z": 159,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 3415011,
+         "frameReply": 3415011,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21169",
+           "x": 80,
+           "z": 159,
+           "got": {
+            "cell": "80,159",
+            "faction": "TribeRoughNeanderthal",
+            "kind": "Pirate",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "af7df00f8f7b93f1"
+        },
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_e02ede06cd124270b1a84627ad7ff356",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofForcedFlyer(System.String)",
+        "result": "FLYER id=Human21169 from=80,159 to=84,159 depth=4 launched=True def=PawnFlyer_Stun",
+        "thingArgs": [],
+        "ticksGame": 2,
+        "operation": {
+         "OperationId": "op_60269ae344fe40c99da5e076317e74b0",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 10
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 2
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(180) [watched] -> 180 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 180,
+        "requested": 180
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_dde827eb64154b5086cd38b4c099b5b0",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 6
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_1f9389a428e3434bb3f9952688cbedf6",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_d0da626cbc2c4920a437555a98adda18",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 4
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21169",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": true,
+          "lipCells": 16,
+          "lipReachable": 0,
+          "canReachMapEdge": false
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 1,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_76c03d537989483d8c964726d54ff1f0",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Pirate in faction TribeRoughNeanderthal.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21176",
+          "name": "Rolo",
+          "kindRequested": "Pirate",
+          "kindActual": "Pirate",
+          "kindSubstituted": false,
+          "faction": "TribeRoughNeanderthal",
+          "hostile": true,
+          "x": 80,
+          "z": 160,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 3416888,
+         "frameReply": 3416888,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21176",
+           "x": 80,
+           "z": 160,
+           "got": {
+            "cell": "80,160",
+            "faction": "TribeRoughNeanderthal",
+            "kind": "Pirate",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "60b76791ae94c6ad"
+        },
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_6f5004a634744f07b2ae10d89c349071",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofForcedFlyer(System.String)",
+        "result": "FLYER id=Human21176 from=80,160 to=84,160 depth=4 launched=True def=PawnFlyer_Stun",
+        "thingArgs": [],
+        "ticksGame": 182,
+        "operation": {
+         "OperationId": "op_fd21881ea270456daecf89c54a6ea6dc",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 17
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 182
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(180) [watched] -> 180 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 180,
+        "requested": 180
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 2,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_9ae10cab25f948019fb11ffb6e2d42fa",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 2,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_fa996790dfa244ad9718878fd0e291cd",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 2,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_d884682a2acd4512b1231af1f911dee9",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 2,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_f29e69cf60714a2f8ef2e4739b427a6f",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21176",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": true,
+          "lipCells": 16,
+          "lipReachable": 0,
+          "canReachMapEdge": false
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 2,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_82093e6e7239459791c6f043191e3089",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_pawn",
+       "result": {
+        "success": true,
+        "message": "Spawned 1/1 Pirate in faction TribeRoughNeanderthal.",
+        "spawnedCount": 1,
+        "failedCount": 0,
+        "substitutedCount": 0,
+        "pawns": [
+         {
+          "ok": true,
+          "id": "Human21184",
+          "name": "Barcoboa",
+          "kindRequested": "Pirate",
+          "kindActual": "Pirate",
+          "kindSubstituted": false,
+          "faction": "TribeRoughNeanderthal",
+          "hostile": true,
+          "x": 80,
+          "z": 161,
+          "spawned": true,
+          "xenotype": "Baseliner",
+          "xenotypeApplied": true
+         }
+        ],
+        "readBack": {
+         "ok": true,
+         "tool": "jawa/spawn_pawn",
+         "faults": [],
+         "frameOpen": 3418272,
+         "frameReply": 3418272,
+         "sameFrame": true,
+         "rows": 1,
+         "rowsWrong": 0,
+         "wrong": [],
+         "made": [
+          {
+           "op": "pawn",
+           "id": "Human21184",
+           "x": 80,
+           "z": 161,
+           "got": {
+            "cell": "80,161",
+            "faction": "TribeRoughNeanderthal",
+            "kind": "Pirate",
+            "spawned": "True",
+            "xenotype": "Baseliner"
+           }
+          }
+         ],
+         "leftBlocking": 0,
+         "leftKept": 0,
+         "left": [],
+         "digest": "35c398311df86f55"
+        },
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_5f1225f1db494643b17f7a58b073d2f3",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 11
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/static_call",
+       "result": {
+        "success": true,
+        "method": "System.String ProofForcedFlyer(System.String)",
+        "result": "FLYER id=Human21184 from=80,161 to=84,161 depth=4 launched=True def=PawnFlyer_Stun",
+        "thingArgs": [],
+        "ticksGame": 362,
+        "operation": {
+         "OperationId": "op_285c8330ef0143c290cacfc655c7bf9c",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 11
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 362
+        }
+       }
+      },
+      {
+       "call": "wait_ticks(180) [watched] -> 180 tick(s)",
+       "result": {
+        "success": true,
+        "advanced": 180,
+        "requested": 180
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_a791e042711e424b9e873c0adf44fd9b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21176",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": true,
+          "lipCells": 16,
+          "lipReachable": 0,
+          "canReachMapEdge": false
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_c40b08433ba346d1b1deb76d6244fa88",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 6
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 83,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_9f6c3fc913fc48e086bd540e497b008a",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 5
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 159
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_3d6b7b0421004e45af4e9c532be53dcc",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 7
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 160
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_6173657c3a9b4a4db2b3f105f543b62e",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 4
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/flowworks_pit_report",
+       "result": {
+        "success": true,
+        "cell": {
+         "x": 84,
+         "z": 161
+        },
+        "mapId": 0,
+        "depthRaw": 4,
+        "waterDl": 0,
+        "isSuperdeep": true,
+        "pitWidth": 3,
+        "hasLadder": false,
+        "room": {
+         "id": 8011,
+         "role": "None",
+         "isPrisonCell": false,
+         "cellCount": 60768,
+         "touchesMapEdge": true
+        },
+        "pawns": [
+         {
+          "id": "Human21184",
+          "def": "Human",
+          "spawned": true,
+          "dead": false,
+          "downed": false,
+          "faction": "Bookoulbah Union",
+          "bodySize": 1.0,
+          "requiredWidth": 1,
+          "captured": true,
+          "jumper": false,
+          "held": true,
+          "lipCells": 16,
+          "lipReachable": 0,
+          "canReachMapEdge": false
+         }
+        ],
+        "legacyHolders": [],
+        "descentCount": 3,
+        "recentDescents": [
+         "Human21169@84,159 t=48 fall=5.1",
+         "Human21176@84,160 t=228 fall=5.1",
+         "Human21184@84,161 t=408 fall=5.1"
+        ],
+        "settings": {
+         "superdeepCaptureEnabled": true,
+         "ladderRequiredToExitEnabled": true,
+         "superdeepCapturesOwnFaction": false,
+         "pitWidthBodySizeMultiplier": 1.0
+        },
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_3a7567e820e740c796a6f0bcb9410f3a",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 9
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\pit_captures_hostile_1795937212310_3__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "pit_occupant_below_floor",
+      "pit_trapped_reads_as_trapped",
+      "pit_occupied_distinguishable",
+      "never_snared_standing"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "pit_cover_invisible",
+     "toggle": null,
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 9 thing(s) of 9 requested across 9 of 9 op(s).",
+        "opsRequested": 9,
+        "spawned": 9,
+        "failed": 0,
+        "thingsRequested": 9,
+        "thingsPlaced": 9,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_PitCover_ReinforcedFrame": 9
+        },
+        "errors": [],
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_96d7d8ea1733435f846b32caa2b1e29d",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 12
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_PitCover_ReinforcedFrame21192",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21193",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21194",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 92,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21195",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21196",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21197",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 93,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21198",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21199",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         },
+         {
+          "id": "RM_PitCover_ReinforcedFrame21200",
+          "def": "RM_PitCover_ReinforcedFrame",
+          "label": "Concealed pit (reinforced)",
+          "x": 94,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 160,
+          "maxHitPoints": 160
+         }
+        ],
+        "scanned": 14843,
+        "countReturned": 9,
+        "countMatched": 9,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 6,
+        "perDef": {
+         "RM_PitCover_ReinforcedFrame": 9
+        },
+        "ticksGame": 542,
+        "message": "9 of 9 matching thing(s) returned, 14843 examined.",
+        "operation": {
+         "OperationId": "op_e3e027dac38a4bf995f8a9e80ad16d5c",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 12
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\pit_cover_invisible_1795937213036_4__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "pit_covered_invisible",
+      "pit_covered_seam_at_max_zoom"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "ladder_state_look",
+     "toggle": "ladderRequiredToExitEnabled",
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_Ladder": 1
+        },
+        "errors": [],
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_a2059e1a981841f09b8451c44bf17595",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 6
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_Ladder21201",
+          "def": "RM_Ladder",
+          "label": "Wooden ladder",
+          "x": 82,
+          "z": 159,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 60,
+          "maxHitPoints": 60
+         }
+        ],
+        "scanned": 14844,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 6,
+        "perDef": {
+         "RM_Ladder": 1
+        },
+        "ticksGame": 542,
+        "message": "1 of 1 matching thing(s) returned, 14844 examined.",
+        "operation": {
+         "OperationId": "op_6d317c9b5d2e4dc985675cdf1f9dbf28",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 10
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\ladder_state_look_1795937213770_5__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "ladder_state_legible"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "sluice_state_look",
+     "toggle": null,
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_Sluice": 1
+        },
+        "errors": [],
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_0047573ec39742998620825640bc7b49",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_SecurityGrateDoor": 1
+        },
+        "errors": [],
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_3a96c79b995d4e0f95869ede9a1f3901",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 12
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_Sluice21202",
+          "def": "RM_Sluice",
+          "label": "Wooden sluice gate",
+          "x": 82,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 65,
+          "maxHitPoints": 65,
+          "stuff": "WoodLog"
+         }
+        ],
+        "scanned": 14846,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 6,
+        "perDef": {
+         "RM_Sluice": 1
+        },
+        "ticksGame": 542,
+        "message": "1 of 1 matching thing(s) returned, 14846 examined.",
+        "operation": {
+         "OperationId": "op_bc639dfe5d65462c80dbf1c3f97de81b",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 9
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_SecurityGrateDoor21203",
+          "def": "RM_SecurityGrateDoor",
+          "label": "Steel security grate",
+          "x": 82,
+          "z": 161,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 240,
+          "maxHitPoints": 240,
+          "stuff": "Steel"
+         }
+        ],
+        "scanned": 14846,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 6,
+        "perDef": {
+         "RM_SecurityGrateDoor": 1
+        },
+        "ticksGame": 542,
+        "message": "1 of 1 matching thing(s) returned, 14846 examined.",
+        "operation": {
+         "OperationId": "op_839ef03fc33048bd81aeaf3c7bfbfd14",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 9
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\sluice_state_look_1795937214649_6__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "sluice_gate_state_legible"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    },
+    {
+     "name": "spikes_look",
+     "toggle": null,
+     "beyond_toggle": false,
+     "verdict": "PASS",
+     "execution": "ran",
+     "detail": "",
+     "evidence": [
+      {
+       "call": "bridge_call jawa/spawn_batch",
+       "result": {
+        "success": true,
+        "message": "Placed 1 thing(s) of 1 requested across 1 of 1 op(s).",
+        "opsRequested": 1,
+        "spawned": 1,
+        "failed": 0,
+        "thingsRequested": 1,
+        "thingsPlaced": 1,
+        "thingsShort": 0,
+        "stacksOverLimit": 0,
+        "cellsOutOfBounds": 0,
+        "perDef": {
+         "RM_Spikes": 1
+        },
+        "errors": [],
+        "ticksGame": 542,
+        "operation": {
+         "OperationId": "op_bb8fa1aa0854447facb4e6c20a78b9cb",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      },
+      {
+       "call": "bridge_call jawa/list_things",
+       "result": {
+        "success": true,
+        "things": [
+         {
+          "id": "RM_Spikes21204",
+          "def": "RM_Spikes",
+          "label": "Pit spikes",
+          "x": 84,
+          "z": 160,
+          "spawned": true,
+          "rot": 0,
+          "stackCount": 1,
+          "hitPoints": 80,
+          "maxHitPoints": 80
+         }
+        ],
+        "scanned": 14847,
+        "countReturned": 1,
+        "countMatched": 1,
+        "isCompleteList": true,
+        "truncated": 0,
+        "pawnsSkipped": 6,
+        "perDef": {
+         "RM_Spikes": 1
+        },
+        "ticksGame": 542,
+        "message": "1 of 1 matching thing(s) returned, 14847 examined.",
+        "operation": {
+         "OperationId": "op_fbb5a526b1bb46c2a0d98c6e0d25d770",
+         "Status": "Completed",
+         "Success": true,
+         "DurationMs": 8
+        },
+        "state": {
+         "programState": "Playing",
+         "hasCurrentGame": true,
+         "paused": true,
+         "timeSpeed": "Paused",
+         "tick": 542
+        }
+       }
+      }
+     ],
+     "screenshots": [
+      "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\spikes_look_1795937215406_7__cell_rect.png"
+     ],
+     "sequences": [],
+     "checkpoints": [],
+     "shows": [
+      "spikes_read_distinct"
+     ],
+     "surprises": null,
+     "freshness": "fresh",
+     "validity": null,
+     "suspected_cause": null,
+     "cause_confidence": null,
+     "lead": null
+    }
+   ],
+   "situational": {
+    "bland": true,
+    "companion": true,
+    "bland_problems": [],
+    "bland_notes": [
+     "restore_colonists acted 11 time(s) incl. resurrections of colonists a previous chain lost: those deaths belong to THAT chain's evidence, not this one"
+    ],
+    "policy": "abort",
+    "chunk": 600,
+    "sweeps": 4,
+    "fed": 0,
+    "ticks_spent": 540,
+    "surprises": [
+     {
+      "sidecar": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\Transient\\modcheck\\surprises\\20261128T232626\\FlowWorksExtensions__plot_G_pit__visitor_raid_arrived__t182__001.json",
+      "png": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\Transient\\modcheck\\surprises\\20261128T232626\\FlowWorksExtensions__plot_G_pit__visitor_raid_arrived__t182__001.png",
+      "notes": []
+     },
+     {
+      "sidecar": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\Transient\\modcheck\\surprises\\20261128T232626\\FlowWorksExtensions__plot_G_pit__raid_arrived__t542__002.json",
+      "png": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\Transient\\modcheck\\surprises\\20261128T232626\\FlowWorksExtensions__plot_G_pit__raid_arrived__t542__002.png",
+      "notes": []
+     }
+    ],
+    "hits_seen": [
+     {
+      "tick": 182,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 362,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 542,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     },
+     {
+      "tick": 542,
+      "detector": "raid_arrived",
+      "severity": "SURPRISE",
+      "summary": "raid signal(s): No water here; hostiles seen"
+     }
+    ],
+    "close_problems": [],
+    "runValidity": {
+     "verdict": "CLEAN",
+     "note": "CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): ",
+     "visitors": [],
+     "letters": [
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 182
+      },
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 362
+      },
+      {
+       "detector": "raid_arrived",
+       "summary": "raid signal(s): No water here; hostiles seen",
+       "tick": 542
+      }
+     ],
+     "disruptions": [],
+     "observationFailures": [],
+     "abortedBy": null
+    },
+    "receipts": [
+     {
+      "actionId": "A1",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Pirate",
+      "returnedIds": [
+       "Human21169"
+      ],
+      "toolKinds": [
+       "Pirate"
+      ],
+      "readBackKinds": [
+       "Pirate"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     },
+     {
+      "actionId": "A2",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Pirate",
+      "returnedIds": [
+       "Human21176"
+      ],
+      "toolKinds": [
+       "Pirate"
+      ],
+      "readBackKinds": [
+       "Pirate"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     },
+     {
+      "actionId": "A3",
+      "tool": "jawa/spawn_pawn",
+      "requestedKind": "Pirate",
+      "returnedIds": [
+       "Human21184"
+      ],
+      "toolKinds": [
+       "Pirate"
+      ],
+      "readBackKinds": [
+       "Pirate"
+      ],
+      "missingOnReadBack": [],
+      "mismatch": false,
+      "toolSuccess": true
+     }
+    ],
+    "receiptProblems": [],
+    "baselineScene": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\\Transient\\modcheck\\surprises\\20261128T232626\\FlowWorksExtensions_plot_G_pit_scene_baseline.json"
+   },
+   "modal_check": {
+    "found_open": false,
+    "dialogs": {
+     "Dialog_NamePlayerFactionAndSettlement": 0,
+     "Dialog_ModSettings": 0,
+     "Dialog_NodeTree": 0
+    },
+    "errors": []
+   },
+   "site_hold": null,
+   "site_reload": null,
+   "setup_records": [
+    {
+     "call": "bridge_call jawa/map_info",
+     "result": {
+      "success": true,
+      "tile": 112579,
+      "tileValid": true,
+      "mapId": 0,
+      "sizeX": 250,
+      "sizeZ": 250,
+      "cellCount": 62500,
+      "tileInfo": {
+       "biome": "AridShrubland",
+       "hilliness": "Flat",
+       "hillinessInt": 1,
+       "elevation": 121.0,
+       "rainfall": 795.0,
+       "swampiness": 0.09019608,
+       "temperature": 26.5,
+       "pollution": 0.0,
+       "waterCovered": false,
+       "isSurfaceTile": true
+      },
+      "mapBiome": "AridShrubland",
+      "mapBiomeLabel": "arid shrubland",
+      "outdoorTempNow": 13.9428368,
+      "latitude": 15.7116394,
+      "longitude": -8.651214,
+      "season": "Spring",
+      "mapParent": {
+       "defName": "Settlement",
+       "label": "Colony",
+       "faction": "PlayerColony",
+       "factionName": "New Arrivals"
+      },
+      "playerSettlementsOnThisTile": 1,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_aad632af057249acb8b2ac00b04697a3",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 8
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/static_call",
+     "result": {
+      "success": true,
+      "method": "System.String ProofResetRect(System.String)",
+      "result": "RESET cells=0 levels=0 rolled=0 released=0 bodies=0 swim=0 left=0",
+      "thingArgs": [],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_52c2b8b1787a47398610f2afdfead64a",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 8
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/set_roof_batch",
+     "result": {
+      "success": true,
+      "message": "Roofed 0 cell(s) across 1 op(s).",
+      "opsRequested": 1,
+      "cellsChanged": 0,
+      "cellsFailedVerify": 0,
+      "cellsOutOfBounds": 0,
+      "perDef": {},
+      "errors": [],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_c3471fda992e49aeb435f957a6cd0a30",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 9
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/destroy_batch",
+     "result": {
+      "success": true,
+      "message": "Destroyed 275 thing(s) across 1200 cell(s).",
+      "cellsExamined": 1200,
+      "outOfBounds": 0,
+      "destroyed": 275,
+      "pawnsSkipped": 0,
+      "undestroyableSkipped": 0,
+      "perCategory": {
+       "Plant": 109,
+       "Filth": 125,
+       "Item": 41
+      },
+      "samples": [
+       {
+        "x": 69,
+        "z": 147,
+        "def": "Plant_Grass",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 158,
+        "def": "Plant_Grass",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 159,
+        "def": "Plant_SaguaroCactus",
+        "category": "Plant"
+       },
+       {
+        "x": 69,
+        "z": 167,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       },
+       {
+        "x": 69,
+        "z": 168,
+        "def": "ChunkLimestone",
+        "category": "Item"
+       },
+       {
+        "x": 69,
+        "z": 169,
+        "def": "ChunkLimestone",
+        "category": "Item"
+       },
+       {
+        "x": 69,
+        "z": 169,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       },
+       {
+        "x": 69,
+        "z": 170,
+        "def": "Filth_RubbleRock",
+        "category": "Filth"
+       }
+      ],
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/destroy_batch",
+       "faults": [],
+       "frameOpen": 3412524,
+       "frameReply": 3412524,
+       "sameFrame": true,
+       "rows": 275,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "gone",
+         "id": "Plant_Grass5089",
+         "x": 69,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6835",
+         "x": 69,
+         "z": 158,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_SaguaroCactus5518",
+         "x": 69,
+         "z": 159,
+         "got": {
+          "def": "Plant_SaguaroCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15530",
+         "x": 69,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20214",
+         "x": 69,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20224",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15538",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15536",
+         "x": 69,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4768",
+         "x": 70,
+         "z": 153,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5476",
+         "x": 70,
+         "z": 157,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus8606",
+         "x": 70,
+         "z": 158,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15555",
+         "x": 70,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20215",
+         "x": 70,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15550",
+         "x": 70,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20225",
+         "x": 70,
+         "z": 169,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15545",
+         "x": 70,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15540",
+         "x": 70,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass5812",
+         "x": 71,
+         "z": 152,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6241",
+         "x": 71,
+         "z": 155,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5416",
+         "x": 71,
+         "z": 161,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5727",
+         "x": 71,
+         "z": 162,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5279",
+         "x": 71,
+         "z": 164,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15554",
+         "x": 71,
+         "z": 166,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20205",
+         "x": 71,
+         "z": 167,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "ChunkLimestone20216",
+         "x": 71,
+         "z": 168,
+         "got": {
+          "def": "ChunkLimestone",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15552",
+         "x": 71,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15541",
+         "x": 71,
+         "z": 169,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15544",
+         "x": 71,
+         "z": 170,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion4578",
+         "x": 72,
+         "z": 146,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4858",
+         "x": 72,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4790",
+         "x": 72,
+         "z": 151,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion4732",
+         "x": 72,
+         "z": 152,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4302",
+         "x": 72,
+         "z": 155,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15556",
+         "x": 72,
+         "z": 166,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15553",
+         "x": 72,
+         "z": 167,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Filth_RubbleRock15548",
+         "x": 72,
+         "z": 168,
+         "got": {
+          "def": "Filth_RubbleRock",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass5104",
+         "x": 73,
+         "z": 165,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus4919",
+         "x": 74,
+         "z": 157,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5446",
+         "x": 74,
+         "z": 159,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Dandelion5973",
+         "x": 74,
+         "z": 161,
+         "got": {
+          "def": "Plant_Dandelion",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_PincushionCactus5755",
+         "x": 74,
+         "z": 165,
+         "got": {
+          "def": "Plant_PincushionCactus",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4158",
+         "x": 74,
+         "z": 168,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush5771",
+         "x": 75,
+         "z": 149,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass3998",
+         "x": 75,
+         "z": 153,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4454",
+         "x": 75,
+         "z": 157,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush4976",
+         "x": 75,
+         "z": 162,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6454",
+         "x": 75,
+         "z": 166,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Bush6474",
+         "x": 75,
+         "z": 172,
+         "got": {
+          "def": "Plant_Bush",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass4159",
+         "x": 76,
+         "z": 156,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        },
+        {
+         "op": "gone",
+         "id": "Plant_Grass6008",
+         "x": 77,
+         "z": 147,
+         "got": {
+          "def": "Plant_Grass",
+          "destroyed": "True"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "c4f8d8e2607acf59"
+      },
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_ab33955c06fa4b1598650d620359ff79",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 61
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/set_terrain_batch",
+     "result": {
+      "success": true,
+      "message": "Applied 1/1 op(s): 915 cell(s) changed, 285 already correct.",
+      "layer": "top",
+      "opsRequested": 1,
+      "opsApplied": 1,
+      "cellsRequested": 1200,
+      "cellsChanged": 915,
+      "cellsAlreadyCorrect": 285,
+      "cellsOutOfBounds": 0,
+      "cellsFailedVerify": 0,
+      "refreshed": true,
+      "cellsRefreshed": 915,
+      "errors": [],
+      "samples": [
+       {
+        "x": 69,
+        "z": 146,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 147,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 148,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 149,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 150,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 151,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 152,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       },
+       {
+        "x": 69,
+        "z": 153,
+        "before": "Gravel",
+        "after": "Soil",
+        "applied": true
+       }
+      ],
+      "mapSize": {
+       "x": 250,
+       "z": 250
+      },
+      "readBack": {
+       "ok": true,
+       "tool": "jawa/set_terrain_batch",
+       "faults": [],
+       "frameOpen": 3412566,
+       "frameReply": 3412566,
+       "sameFrame": true,
+       "rows": 1200,
+       "rowsWrong": 0,
+       "wrong": [],
+       "made": [
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 146,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 147,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 148,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 149,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 150,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 151,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 152,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 153,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 154,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 155,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 156,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 157,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 158,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 159,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 160,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 161,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 162,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 163,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 164,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 165,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 166,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 167,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 168,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 169,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 170,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 171,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 172,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 173,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 174,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 69,
+         "z": 175,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 146,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 147,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 148,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 149,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 150,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 151,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 152,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 153,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 154,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 155,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 156,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 157,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 158,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 159,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 160,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 161,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 162,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 163,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 164,
+         "got": {
+          "terrain": "Soil"
+         }
+        },
+        {
+         "op": "terrain",
+         "x": 70,
+         "z": 165,
+         "got": {
+          "terrain": "Soil"
+         }
+        }
+       ],
+       "leftBlocking": 0,
+       "leftKept": 0,
+       "left": [],
+       "digest": "6f8008a70b221ad5"
+      },
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_a5675f068a1a439299d20835f1243d22",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 25
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/weather_set",
+     "result": {
+      "success": true,
+      "before": "Clear",
+      "after": "Clear",
+      "lockInForce": true,
+      "gamePaused": true,
+      "notes": [
+       "registered a PERMANENT GameCondition_ForceWeather - this is the only durable weather control"
+      ],
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_2197c33b342146aa8c2a80efe6522e55",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 8
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/clear_ui",
+     "result": {
+      "success": true,
+      "closed": [
+       "Dialog_DevPalette"
+      ],
+      "closedCount": 1,
+      "remaining": [
+       "ImmediateWindow"
+      ],
+      "deselected": 0,
+      "hudHidden": true,
+      "hudWasHidden": false,
+      "hudLeaseSeconds": 20,
+      "message": "Closed 1 window(s), deselected 0 thing(s). Still open: ImmediateWindow.",
+      "operation": {
+       "OperationId": "op_9d4de55134b54a3abf06d9ea3bd789ed",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 7
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_ea612698659147aa8ae2347fef9977e8",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_40238f682cbb4bbbbadf216d59fb4571",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 83,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_91c501bb4f674399b6d327bd988a5bbf",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 13
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_c02f30a18367434680472fe10fb8ed7d",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 12
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_04f8148616cc4753bbeaf7ef99d1aeff",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 16
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 84,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_dcd31c5d5f2646188032d47e93e0ad80",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 3
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_29df00b2cad64b1da57fef99970cacf9",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_20b238b0b65143d7860e6c986dc5f9e0",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 12
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 85,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_7338116af02c426cbb291a527ba10e9b",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_832ba069672544f0b443281444df4ece",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_e86fc1c95a724f9f9618423b22fa0c33",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 14
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 92,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_c1e70a69c2a944d2b70c97a4895676d0",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 13
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_6f6361e85591452593e90afc003a4b3a",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 13
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_6c5d394e77244291b901b00b176e2037",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 15
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 93,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_fa103015cf604a29a48e92d56efb9dff",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 3
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 159
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_a1317787a9bf4e6e9697097e008df7ed",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 13
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 160
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_e8b642b83a154d93b79de583a73b636f",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 12
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "bridge_call jawa/flowworks_excavation_drive",
+     "result": {
+      "success": true,
+      "cell": {
+       "x": 94,
+       "z": 161
+      },
+      "depth": 4,
+      "waterSet": false,
+      "waterM": 0.0,
+      "waterDl": 0,
+      "bodyCells": 0,
+      "bodyDl": 0,
+      "ticksGame": 2,
+      "operation": {
+       "OperationId": "op_70a9adaba04646b599dbe749b515cec2",
+       "Status": "Completed",
+       "Success": true,
+       "DurationMs": 12
+      },
+      "state": {
+       "programState": "Playing",
+       "hasCurrentGame": true,
+       "paused": true,
+       "timeSpeed": "Paused",
+       "tick": 2
+      }
+     }
+    },
+    {
+     "call": "restore_touched_settings []",
+     "result": true
+    }
+   ],
+   "env_reset": {
+    "log_reset": "ok",
+    "weather": "ok",
+    "map_info": "ok",
+    "unroof": "ok",
+    "gas_ToxGas": "ok",
+    "gas_BlindSmoke": "ok",
+    "gas_RotStink": "ok",
+    "gas_DeadlifeDust": "ok",
+    "gas_things": "ok"
+   },
+   "phase_s": {
+    "hold": 8.1,
+    "body": 22.377,
+    "teardown": 1.009
+   }
+  }
+ ],
+ "all_green": true,
+ "findings": [],
+ "refused": "",
+ "walk": null,
+ "acceptance": {
+  "overall": "GREEN",
+  "rows": [
+   {
+    "row": "plot_G_pit/pit_hole_look",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/pit_not_vanilla_trap",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/pit_captures_hostile",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/pit_cover_invisible",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/ladder_state_look",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/sluice_state_look",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   },
+   {
+    "row": "plot_G_pit/spikes_look",
+    "verdict": "PASS",
+    "class": "other",
+    "grade": "PASS",
+    "notes": [
+     "clean-with-note: visitor interference with needs/mood/jobs was not observed (0 visitor(s), 3 letter(s), 0 observation failure(s)); CLEAN with 0 visitor(s) recorded and removed, no evidence of disruption (origin unknown): "
+    ]
+   }
+  ],
+  "spoils": [],
+  "counts": {
+   "PASS": 7,
+   "FAIL": 0,
+   "INDETERMINATE": 0,
+   "UNMEASURED": 0,
+   "NOT_RUN": 0
+  },
+  "classes": []
+ },
+ "reuse": {
+  "reused": [],
+  "reusable": []
+ },
+ "host": "Archmagi",
+ "offline_chains": [],
+ "fresh_green": true,
+ "invalid": [],
+ "leads": [],
+ "modal_check_final": {
+  "found_open": false,
+  "dialogs": {
+   "Dialog_NamePlayerFactionAndSettlement": 0,
+   "Dialog_ModSettings": 0,
+   "Dialog_NodeTree": 0
+  },
+  "errors": []
+ },
+ "run_validity": "CLEAN",
+ "anchor": [
+  113,
+  118
+ ],
+ "site_save": {
+  "site": "calm",
+  "save": "RM_TestSite_calm_v3",
+  "load_s": 9.7,
+  "ready_s": 14.8,
+  "verified": true
+ },
+ "wall_s": 70.1,
+ "chains_run": [
+  "plot_G_pit"
+ ],
+ "chains_declared": [
+  "current",
+  "swept",
+  "taken_by_land",
+  "works",
+  "placer",
+  "placer_flood",
+  "plot_A_dug_channel",
+  "plot_B_fill_tiers",
+  "plot_C_limitless_canal",
+  "plot_C2_tar_and_fluids",
+  "plot_D_limited_pond",
+  "plot_E_fire",
+  "plot_F_slime",
+  "plot_H_depth_ladder",
+  "plot_G_pit",
+  "toggle_fill_in",
+  "toggle_fill_in_displacement",
+  "toggle_recession",
+  "toggle_refill",
+  "toggle_liquid_ignition",
+  "all_off_still_digs",
+  "toggle_canal_fire",
+  "toggle_liquid_corrosion",
+  "toggle_superdeep_capture",
+  "toggle_ladder_required",
+  "ladder_prison_door",
+  "pit_cover_fall",
+  "canal_spikes",
+  "flow_doors",
+  "toggle_superdeep_shooting",
+  "toggle_pit_exposure",
+  "toggle_pit_depth_draw",
+  "pit_fill_effects",
+  "toggle_pit_fill_effects",
+  "slime_slip",
+  "toggle_bottle_loop",
+  "toggle_bottle_dirty",
+  "toggle_tank_loop",
+  "toggle_liquid_drilling",
+  "toggle_typed_shores",
+  "toggle_trap_trigger",
+  "toggle_fall_damage",
+  "toggle_river_steam",
+  "fluid_identity_recorded",
+  "swale_enrichment",
+  "fire_explosion",
+  "fire_foam",
+  "fire_rain",
+  "fire_queue_origin",
+  "fuel_moat_chemfuel",
+  "fuel_moat_astrofuel",
+  "fuel_moat_propane",
+  "pit_prison_room",
+  "liquid_pump",
+  "bottle_revert",
+  "wall_faces",
+  "dig_finds",
+  "machinery_pipes",
+  "machinery_found_works",
+  "liquid_heat"
+ ],
+ "script": "extension_proof",
+ "mod": "FlowWorks",
+ "mode": "live",
+ "mod_hash": "e8a2bdfda5d639dbb0563f666333892868088061a0eab77189a6cbeb1976e0b1",
+ "env": {
+  "running": [
+   "brrainz.harmony",
+   "ludeon.rimworld",
+   "ludeon.rimworld.royalty",
+   "ludeon.rimworld.ideology",
+   "ludeon.rimworld.biotech",
+   "ludeon.rimworld.anomaly",
+   "ludeon.rimworld.odyssey",
+   "brrainz.rimbridgeserver",
+   "dubwise.dubsbadhygiene.lite",
+   "owlchemist.cherrypicker",
+   "oskarpotocki.vanillafactionsexpanded.core",
+   "ray1203.simplecamerasetting",
+   "toastyman.moreritualseats",
+   "vanillaexpanded.vchemfuele",
+   "void.charactereditor",
+   "mandrake.rm.gimmesomeslack",
+   "mandrake.rm.flowworks",
+   "mandrake.rm.hugethings",
+   "mandrake.rm.luminouspigment",
+   "mandrake.rm.biomes",
+   "mandrake.rm.patches"
+  ],
+  "running_sha256": "9bfa9cd9f1105637581b4914b2629d528ec5e977b9563cd012b2f714bb1b07e1",
+  "assembly_sha256": "15ebcdf1cbccd9d1ccd42e68ebb9269bb63acc94ec9c377a752e947ab7472765",
+  "assembly_matches": 1
+ },
+ "aborted": null,
+ "site": "dry"
+}

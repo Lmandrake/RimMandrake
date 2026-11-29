@@ -1,0 +1,5 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_moat_walkers_20261128T224147.json 
+[bridge split] 103.3 s wall: load 0.5 / ticks 10.4 / reads 5.6 / other 15.2 / outside calls 71.6 s
+[bridge split] WARN 484 calls of jawa/flowworks_excavation_drive (9.2 s): batch them
+[bridge split] WARN 428 calls of jawa/static_call (3.9 s): batch them
+[bridge split] WARN 57 calls of jawa/window_list_close (0.5 s): batch them

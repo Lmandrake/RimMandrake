@@ -1,0 +1,6 @@
+site save calm: CLEAN load 9.7s ready 14.8s 
+extensions: {'PASS': 7} in 70.1s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_pit_reads_20261128T232547.json
+[modcheck] chain plot_G_pit START 07:26:26Z
+[modcheck] chain plot_G_pit END 31s PASS=7 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=8.1s body=22.4s teardown=1.0s
+[bridge split] 70.2 s wall: load 0.0 / ticks 1.1 / reads 4.8 / other 6.1 / outside calls 58.2 s
+[bridge split] WARN 98 calls of jawa/time_clock (0.7 s): batch them

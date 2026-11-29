@@ -1,0 +1,6 @@
+site save calm: CLEAN load 8.9s ready 12.3s 
+SETTING NOT RESTORED: slimeSlipEnabled raised IndeterminateError('refusing jawa/mod_settings_field: 1 earlier mutating call(s) have an UNKNOWN outcome (2e0e52ad6234414f jawa/order_pawn: its writer (pid 56340, extension_proof.py) is alive or on another OS and could still retry it). A retry could apply it twice. Read the game with read-only calls, then record the answer:\n  python rimbridge_client.py --reconcile [--resolve CID --as applied|not-applied|partial --note "..."]') -- later chains run with it flipped
+extensions: {'FAIL': 1, 'UNMEASURED': 3} in 52.0s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_slime_20261128T234454.json
+[modcheck] chain slime_slip START 07:45:27Z
+[modcheck] chain slime_slip END 19s PASS=0 FAIL=1 UNMEASURED=3 NOT_RUN=0 hold=5.7s body=12.2s teardown=1.0s
+[bridge split] 52.1 s wall: load 0.0 / ticks 0.0 / reads 4.7 / other 10.2 / outside calls 37.3 s

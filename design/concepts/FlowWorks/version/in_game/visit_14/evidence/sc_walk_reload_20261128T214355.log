@@ -1,0 +1,4 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_walk_reload_20261128T214355.json 
+[bridge split] 47.6 s wall: load 1.2 / ticks 0.1 / reads 7.0 / other 2.2 / outside calls 36.9 s
+[bridge split] WARN 76 calls of jawa/window_list_close (0.6 s): batch them
+[bridge split] WARN 53 calls of rimbridge/list_logs (3.3 s): batch them

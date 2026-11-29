@@ -1,0 +1,11 @@
+--- a/src/RimMandrake/FlowWorks/northstar/scene_plants.py
++++ b/src/RimMandrake/FlowWorks/northstar/scene_plants.py
+@@ -20,7 +20,7 @@
+     dig_finds_nothing   extensions.py dig_finds cut_turns_up_local_find: digFindsEnabled is held off through the forced cut
+                         (bar inv_quarry's red: "digging uncovers nothing": the cut lands, no find)
+ """
+-PLANTS = frozenset()
++PLANTS = frozenset({"slime_is_water"})
+ KNOWN = ("sluice_nolift", "pit_no_spikes", "slime_is_water", "dig_finds_nothing")
+ 
+ 

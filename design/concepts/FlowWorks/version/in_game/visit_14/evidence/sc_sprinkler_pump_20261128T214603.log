@@ -1,0 +1,2 @@
+PASS \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_sprinkler_pump_20261128T214603.json 
+[bridge split] 33.7 s wall: load 0.5 / ticks 7.1 / reads 3.0 / other 1.6 / outside calls 21.6 s

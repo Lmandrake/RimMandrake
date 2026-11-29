@@ -1,0 +1,10 @@
+site save calm: CLEAN load 9.7s ready 17.8s 
+pit_cover_fall: spikes under the deck 1 (want 1; plant pit_no_spikes False; placement ACCEPT depth 4 drop 4)
+pit_cover_fall: new Stab hediffs 3 (want >= 1; hediffs before 0, after 8: BloodLoss,Bruise,Crack,Stab)
+pit_cover_fall: light hostile at 93,160 (want on the frame (93, 160))
+pit_cover_fall: light colonist at 92,160 (want on the frame (92, 160))
+extensions: {'PASS': 2} in 116.9s -> \\wsl.localhost\Ubuntu\home\mandrake\rm\runs\clones\RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN.det\design\concepts\FlowWorks\version\in_game\visit_14\evidence\sc_covered_pit_20261128T231713.json
+[modcheck] chain pit_cover_fall START 07:18:18Z
+[modcheck] chain pit_cover_fall END 53s PASS=2 FAIL=0 UNMEASURED=0 NOT_RUN=0 hold=15.6s body=35.4s teardown=1.9s
+[bridge split] 117.1 s wall: load 0.0 / ticks 2.6 / reads 3.9 / other 4.0 / outside calls 106.6 s
+[bridge split] WARN 101 calls of jawa/time_clock (0.8 s): batch them
