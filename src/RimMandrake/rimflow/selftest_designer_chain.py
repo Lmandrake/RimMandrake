@@ -407,6 +407,16 @@ def t_idle_clone_levelled():
         st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 330), [],
                                       dict(extra, concepts_behind=blind))
         check(not any(a.get("kind") == "role:Arbiter:clone_level" for a in acts), "the blind alarm is said once")
+        # RIMMANDRAKE_FIX_CLONE_LEVEL_ALARM_MISSING_ROLE_FOLDER_RANG_FALSE: 2026-11-29 1:21 AM PST the alarm rang as
+        # role:DesignerCodex:clone_level on all 17 mods, because /home/mandrake/rm/roles/DesignerCodex did not exist (a
+        # role clone is made at the role's first launch) and the failed ./sync read as a stale clone.
+        ghost = os.path.join(RL.role_clones.ROOT, "Ghost")
+        reading["diff"] = {"ModOne": ["g", "h"]}
+        g = len(synced)
+        st3, acts3, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over={"clone": ghost}, now=T + 340), [], bad)
+        check(len(synced) == g and not any(a.get("kind") == "role:Arbiter:clone_level" for a in acts3),
+              "a role clone folder that does not exist is no clone yet (no sync, no alarm): synced %r, acts %r"
+              % (synced[g:], [a.get("kind") for a in acts3]))
         reading["diff"] = {}
         n = len(synced)
         st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 360), [], extra)

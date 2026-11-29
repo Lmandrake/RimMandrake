@@ -30,7 +30,9 @@ so it read `blocked` for good, and no unit started that could sync it. Measured 
   the role clone's or is absent from the role clone, the decide tick runs `role_clones.sync` on the role clone once,
   before the orphan sweep reads it. The same difference is not synced again on a later tick; a new difference is. A
   clone with a live run is never synced. A failed sync, or a comparison that cannot read its files, raises one alarm
-  `role:<name>:clone_level`. A clone that is not a role clone is never synced. Red on the parent: no sync was asked.
+  `role:<name>:clone_level`. A clone that is not a role clone is never synced. A role clone folder that does not exist
+  is no clone yet (the first launch of the role makes it): the tick does not compare it, does not sync it and raises
+  no alarm. Red on the parent: no sync was asked.
 
 ## LIMITS
 

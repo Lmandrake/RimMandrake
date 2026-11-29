@@ -3180,6 +3180,8 @@ def level_idle_clone(name, rs, cfg, act, sync=None, behind=None):
     clone = cfg.get("clone")
     if cfg.get("stage_machine") != "designer_stage" or not role_clones.is_role_clone(clone):
         return None
+    if not os.path.isdir(clone):
+        return None     # no clone yet (the role's first launch makes it): not stale, nothing to level, no alarm
     if any(isinstance(r, dict) and r.get("state") == "running" for r in rs.get("runs") or []):
         return None     # a live run's working tree: nothing moves under it (level_for_concept)
     try:
