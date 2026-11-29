@@ -177,6 +177,14 @@ block and the graph alike, so a ticket that is one mod's work is not in the bloc
   not counted), their median members and the count of singles (`bundle_size`). A bundle store that cannot be read
   reads "could not look"; a day with none reads 0 with what was looked at. The owner, 2026-11-27: "work in LARGE
   BUNDLES" (item RIMMANDRAKE_FILL_BUNDLES_BY_HOME_HOLD_MEDIAN_ONE_TODAY).
+- **the-page-counts-every-lane-run.** A second line, beside the size line, gives the tickets per run of every run that
+  the Workshop Pipeline launched in the last 24 h (`run_size`): a lane run outside any bundle is a run of 1 ticket; a
+  bundle (not a mod's) is one run of its members, its restarts included; a bundle of another machine counts once by its
+  marker in the store (`host`), unless it was replaced or never launched. The review reads (`pipeline:read-` bundles)
+  are counted apart, and the line gives the median without them. A bundle that a record names but that cannot be read is
+  counted apart; run records or a bundle store that cannot be read read "could not look". Why: on 2026-11-28 the size
+  line read median 5 while 60 of the lane's 79 runs held one ticket (item
+  RIMMANDRAKE_FILL_WORK_BUNDLES_MEDIAN_ONE_THREE_DAYS_RUNNING).
 - **the-page-shows-the-lane-pauses.** The code review pause and the game work pause of the lane tick's reading
   (`reading.json` fields `pause` and `game_pause`) each read one line on the page and in the detail: on, with the count
   of tickets it holds and its reason, or off (`pause_lines`). A reading that cannot be read, or that lacks the field,

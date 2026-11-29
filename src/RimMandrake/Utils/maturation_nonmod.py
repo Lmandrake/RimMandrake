@@ -546,6 +546,74 @@ def bundle_size(bundles, now):
                 len(sizes), ("%g" % med), sizes.count(1), tail)}
 
 
+READ_SYSTEM = "pipeline:read-"      # list_home.READ_AREAS / READ_OTHER: a bundle of fresh-reader tickets
+REMOTE_NOT_RUN = ("replaced", "launch_failed")   # work_bundle: a marker that another marker replaced, or that never ran
+
+
+def run_size(records, bundles, now):
+    """-> {"runs", "median", "singles", "work_runs", "work_median", "reads", "unread", "line"}: the tickets per run of
+    every run that the Workshop Pipeline launched in the last day (the-page-counts-every-lane-run). A lane run outside
+    any bundle is a run of 1 ticket; a bundle (not a mod's) is one run of its members, its restarts included; a review
+    read bundle (READ_SYSTEM) is counted apart in `reads` and left out of the work figures. A bundle that a record
+    names but whose record or members cannot be read is counted apart in `unread`. A bundle that runs on another machine
+    has no run record here, only its marker in the store (`host`): a marker launched in the day that no run record names
+    is one run too, unless it was replaced or never launched (REMOTE_NOT_RUN). Pure."""
+    if records is None or bundles is None:
+        return {"runs": None, "median": None, "singles": None, "work_runs": None, "work_median": None, "reads": None,
+                "unread": None, "line": "Workshop runs launched in the last 24 h: could not look (the %s could not be read)."
+                % ("run records" if records is None else "work bundle store")}
+    import statistics
+    sizes, work, seen, reads, unread = [], [], set(), 0, 0
+    for r in records:
+        at = r.get("at")
+        if not isinstance(at, (int, float)) or isinstance(at, bool) or at <= now - DAY_S or not lane_launched(r):
+            continue
+        wb = str((r.get("env") or {}).get("RM_WORK_BUNDLE") or "")
+        if not wb:
+            sizes.append(1)
+            work.append(1)
+            continue
+        if wb in seen:
+            continue            # a restart of a bundle is the same run
+        seen.add(wb)
+        b = bundles.get(wb)
+        if not isinstance(b, dict) or not isinstance(b.get("members"), list):
+            unread += 1
+            continue
+        sizes.append(len(b["members"]))
+        if str(b.get("system") or "").startswith(READ_SYSTEM):
+            reads += 1
+        else:
+            work.append(len(b["members"]))
+    for bid, b in sorted(bundles.items()):
+        at = b.get("at") if isinstance(b, dict) else None
+        if (bid in seen or not isinstance(b, dict) or not b.get("host") or b.get("state") in REMOTE_NOT_RUN
+                or b.get("pipeline") == "maturation" or str(bid).startswith("WB-mod-")
+                or not isinstance(at, (int, float)) or isinstance(at, bool) or at <= now - DAY_S):
+            continue
+        if not isinstance(b.get("members"), list):
+            unread += 1
+            continue
+        sizes.append(len(b["members"]))
+        if str(b.get("system") or "").startswith(READ_SYSTEM):
+            reads += 1
+        else:
+            work.append(len(b["members"]))
+    tail = (" Bundles whose record or members could not be read: %d." % unread) if unread else ""
+    out = {"runs": len(sizes), "median": statistics.median(sizes) if sizes else None, "singles": sizes.count(1),
+           "work_runs": len(work), "work_median": statistics.median(work) if work else None, "reads": reads,
+           "unread": unread}
+    if not sizes:
+        out["line"] = ("Workshop runs launched in the last 24 h: 0 (looked: the run records and the work bundle store).%s"
+                       % tail)
+        return out
+    out["line"] = ("Workshop runs launched in the last 24 h: %d runs; tickets per run: median %g; runs of one ticket: %d. "
+                   "Without the %d review reads: %d runs, median %s.%s" % (
+                       len(sizes), out["median"], out["singles"], reads, len(work),
+                       ("%g" % out["work_median"]) if work else "none", tail))
+    return out
+
+
 PAUSES = (("pause", "The code review pause"), ("game_pause", "The game work pause"))
 
 
@@ -692,7 +760,8 @@ def section(s, now, spend=None, stage=None):
     items, evs, recs = s.get("items"), s.get("evs"), s.get("records")
     causes = dict(s.get("causes") or {})
     out = {"state": "ok", "causes": causes, "rule": RULE, "cannot": list(CANNOT), "now": now,
-           "bundle_size": bundle_size(s.get("bundles"), now), "pauses": pause_lines(s.get("lane"))}
+           "bundle_size": bundle_size(s.get("bundles"), now),
+           "run_size": run_size(s.get("records"), s.get("bundles"), now), "pauses": pause_lines(s.get("lane"))}
     if items is None:
         out["state"] = "blind"
         return out
@@ -1021,6 +1090,8 @@ def blocks(sec):
                 sec["lane"])]
     if sec.get("bundle_size"):
         head.append(sec["bundle_size"]["line"])
+    if sec.get("run_size"):
+        head.append(sec["run_size"]["line"])
     head += sec.get("pauses") or []
     out.append(("", head + looked))
     out.append(("Why the %s open tickets have not started (one group each; the tick's decision first, else the stage)"
@@ -1426,6 +1497,8 @@ def panel(sec):
                 'count of this half is UNMEASURED.</div>' % (BG, TEXT, html.escape(looked or "the ledger")))
     out = picture(sec)
     foot = "Could not class as mod or non-mod: %d." % sec["unclassed"]
+    if sec.get("run_size"):
+        foot = "%s %s" % (sec["run_size"]["line"], foot)
     if sec.get("bundle_size"):
         foot = "%s %s" % (sec["bundle_size"]["line"], foot)
     if sec.get("pauses"):

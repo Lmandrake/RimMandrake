@@ -631,6 +631,59 @@ def t_the_page_says_the_size():
         assert got["line"] in t, "the size line is not on the page"
 
 
+def t_the_page_counts_every_lane_run():
+    """promise the-page-counts-every-lane-run: the size line counts every run that the Workshop Pipeline launched in the
+    last day, not only its bundles: a run of one ticket outside any bundle is a run of 1 ticket, a bundle is one run of
+    its members however often it restarted, and the review reads (`pipeline:read-` bundles) are counted apart from the
+    work. A bundle of another machine counts by its marker, once, unless it was replaced or never launched. Measured
+    2026-11-28: the bundles-only line read median 5 while 56 of the 61 lane runs that Archmagi's records hold held one
+    ticket."""
+    need()
+    bs = {"WB-pipeline-read-utils-1": {"id": "WB-pipeline-read-utils-1", "system": "pipeline:read-utils",
+                                       "members": ["R%d" % i for i in range(9)], "state": "ended", "pipeline": "workshop"},
+          "WB-pipeline-read-other-1": {"id": "WB-pipeline-read-other-1", "system": "pipeline:read-other",
+                                       "members": ["Q%d" % i for i in range(6)], "state": "live", "pipeline": "workshop",
+                                       "host": "SteveDesktop", "at": NOW - 2 * H},     # its run record names it: once
+          "WB-pipeline-ledger-1": {"id": "WB-pipeline-ledger-1", "system": "pipeline:ledger", "members": ["L1", "L2", "L3"],
+                                   "state": "live", "pipeline": "workshop"},
+          "WB-mod-Pyrelands-1": {"id": "WB-mod-Pyrelands-1", "system": "mod:Pyrelands", "members": ["M%d" % i for i in range(7)],
+                                 "state": "ended", "pipeline": "maturation"},
+          # a bundle on another machine: only its marker is here (a replaced marker and a failed launch never ran)
+          "WB-pipeline-read-utils-2": {"id": "WB-pipeline-read-utils-2", "system": "pipeline:read-utils", "host": "SteveDesktop",
+                                       "members": ["S%d" % i for i in range(4)], "state": "ended", "pipeline": "workshop",
+                                       "at": NOW - 6 * H},
+          "WB-pipeline-read-utils-0": {"id": "WB-pipeline-read-utils-0", "system": "pipeline:read-utils", "host": "SteveDesktop",
+                                       "members": ["S%d" % i for i in range(4)], "state": "replaced", "pipeline": "workshop",
+                                       "at": NOW - 6 * H},
+          "WB-pipeline-docs-0": {"id": "WB-pipeline-docs-0", "system": "pipeline:docs", "host": "SteveDesktop",
+                                 "members": ["D1"], "state": "launch_failed", "pipeline": "workshop", "at": NOW - 6 * H},
+          "WB-pipeline-docs-1": {"id": "WB-pipeline-docs-1", "system": "pipeline:docs", "host": "SteveDesktop",
+                                 "members": ["D1", "D2"], "state": "ended", "pipeline": "workshop", "at": NOW - 30 * H}}
+    lane = dict(next_act_owner="list_dispatch")
+    recs = [rec("s1", "T1", NOW - 2 * H, **lane), rec("s2", "T2", NOW - 3 * H, **lane), rec("s3", "T3", NOW - 4 * H, **lane),
+            rec("old", "T0", NOW - 30 * H, **lane),                                  # before the day: not counted
+            rec("hand", "T9", NOW - 2 * H),                                          # a hand launch: not the lane's
+            rec("r1", "R0", NOW - 5 * H, env={"RM_WORK_BUNDLE": "WB-pipeline-read-utils-1"}),
+            rec("r1b", "R0", NOW - 4 * H, env={"RM_WORK_BUNDLE": "WB-pipeline-read-utils-1"}),   # its restart: one run
+            rec("r2", "Q0", NOW - 2 * H, status="running", env={"RM_WORK_BUNDLE": "WB-pipeline-read-other-1"}),
+            rec("w1", "L1", NOW - 1 * H, status="running", env={"RM_WORK_BUNDLE": "WB-pipeline-ledger-1"}),
+            rec("m1", "M0", NOW - 1 * H, env={"RM_WORK_BUNDLE": "WB-mod-Pyrelands-1"}),          # a mod's: not counted
+            rec("gone", "G0", NOW - 1 * H, env={"RM_WORK_BUNDLE": "WB-pipeline-gone-1"})]        # no record: apart
+    got = N.run_size(recs, bs, NOW)
+    assert got["runs"] == 7 and got["median"] == 3 and got["singles"] == 3 and got["unread"] == 1, got
+    assert got["work_runs"] == 4 and got["work_median"] == 1 and got["reads"] == 3, got
+    for w in ("7 runs", "median 3", "one ticket: 3", "3 review reads", "4 runs, median 1", "could not be read: 1"):
+        assert w in got["line"], (w, got["line"])
+    assert "could not look" in N.run_size(None, bs, NOW)["line"]
+    assert "could not look" in N.run_size(recs, None, NOW)["line"]
+    z = N.run_size([], {}, NOW)
+    assert z["runs"] == 0 and "24 h: 0 " in z["line"] and "looked" in z["line"], z
+    x = sec(dict(stores(), records=stores()["records"] + recs, bundles=bs))
+    want = N.run_size(stores()["records"] + recs, bs, NOW)["line"]
+    for t in (N.panel(x), "\n".join(N.markdown(x))):
+        assert want in t, "the run size line is not on the page"
+
+
 def t_the_page_shows_the_lane_pauses():
     """promise the-page-shows-the-lane-pauses: the code review pause and the game work pause of the lane's reading
     (reading.json `pause`, `game_pause`) each read one line on the page and in the detail: on with its held count and
@@ -785,7 +838,7 @@ def main():
              t_page_is_a_picture_not_a_log, t_a_question_for_the_conductor_is_its_own_block, t_waits_in_plain_words, t_plain_titles, t_page_four_answers_differ,
              t_needs_short_and_his_first, t_trend_on_the_page, t_plain_waits, t_same_inputs_same_section,
              t_each_machine_shows_its_runs_room_games_and_lane, t_an_unreadable_machine_reads_could_not_look,
-             t_a_lane_run_on_a_ticket_that_names_a_mod_is_a_pipeline_repair, t_the_page_says_the_size,
+             t_a_lane_run_on_a_ticket_that_names_a_mod_is_a_pipeline_repair, t_the_page_says_the_size, t_the_page_counts_every_lane_run,
              t_the_page_shows_the_lane_pauses, t_open_tickets_in_groups_by_why_not_started,
              t_the_steve_line_says_ready_and_takes]
     failed = 0
