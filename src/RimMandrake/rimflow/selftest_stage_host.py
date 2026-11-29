@@ -259,8 +259,38 @@ def t_a_remote_holder_brief_asks_for_lease_renewal():
         ML.end_run(root, MOD, out["here"]["run"], "ended")
         out["host"] = MD.ledger_open(root, MOD, "holder", "", stage="offline_build", now=NOW + 60, remote=True)
     line = "Your lease lapses after"      # renew_line's own words
-    return (line not in out["here"]["brief"] and line in out["host"]["brief"]), {
-        k: v["brief"][-300:] for k, v in out.items()}
+    own = line not in out["here"]["brief"] and line in out["host"]["brief"]
+    # the seams: the tick's stage launch and a steward or fixer launch ask ledger_open for remote when placed on a host
+    seen = []
+
+    def opened(root, mod, role, brief, **k):
+        seen.append(bool(k.get("remote")))
+        return {"brief": brief, "env": {"RM_MODLEDGER_WRITER": "HOLDER.r"}, "run": "r", "stage": "offline_build",
+                "packet": ""}
+    with Patch((MD, "ledger_open", opened), (MD, "pilot_ledger", lambda root, mod: True),
+               (MD, "ledger_after", lambda *a, **k: "ledger"), (M, "load", lambda root, mod: {"stage": "offline_build"})):
+        for kw in ({"host": "SteveDesktop"}, {}):
+            MD.launch_stage(root, CFG, {"mods": {}}, MOD, 10, "RIMMANDRAKE_X_ITEM", now=NOW,
+                            launch=lambda *a, **k: (0, "DETACHED u", "u"), **kw)
+        stage_seam = seen == [True, False]
+        seen.clear()
+        for pilot in (False, True):
+            SH._placed.clear()
+            row = {"mod": MOD, "aut": "steward" if not pilot else "fixer", "stage": "blind_challenge",
+                   "steward_key": "k", "steward_kind": "exit_not_met", "cap": 10, "why": "x", "pilot": pilot,
+                   "fix_item": "RIMMANDRAKE_FIX_ONE_THING_BROKE", "fix_for": "exit"}
+            with Patch((AUT, "steward_brief", lambda root, mod, row: "# steward %(item)s"),
+                       (AUT, "item_name", lambda row, known: "RIMMANDRAKE_STEWARD_ONE_RUN_NOW"),
+                       (AUT, "advance_checks", lambda row: None), (AUT, "fixer_brief", lambda *a, **k: "# fixer"),
+                       (AUT, "pilot_brief", lambda *a, **k: "# pilot"), (AUT, "pilot_run_model", lambda r, m: m),
+                       (AUT, "open_road_back", lambda *a, **k: {}), (M, "game_takeable", lambda stage: False)):
+                AUT._execute_one(TMP, CFG, {"mods": {MOD: {}}}, row, NOW, lambda *a, **k: (True, "filed"),
+                                 lambda *a, **k: (0, "DETACHED u", "u"), set(), lambda item: (True, "pushed"),
+                                 fx={"stage_host": reading(AT_LINE)})
+        steward_seam = seen == [True, False]
+    SH._placed.clear()
+    return own and stage_seam and steward_seam, ({k: v["brief"][-300:] for k, v in out.items()}, stage_seam,
+                                                 steward_seam, seen)
 
 
 def t_a_remote_blind_judge_reads_its_sealed_file_on_the_host():
