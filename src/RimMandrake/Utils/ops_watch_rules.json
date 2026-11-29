@@ -55,7 +55,7 @@
    "owner": "Operations",
    "ack_within_min": 30,
    "max_age_min": 150,
-   "why": "OP2: 279 clones once sat outside the pool cap, which counts runs/clones alone. The reading is rm_scratch_clones in the newest phase of scratch_reap's sanity record. Distressed one past that record's start line of 12 (near twice a quiet machine); the selftest holds the two equal. max_age_min: two hourly reaper starts plus the timer's 5 min jitter and a margin, so one missed run is not an alarm and two are.",
+   "why": "OP2: 279 clones once sat outside the pool cap, which counts runs/clones alone. The reading is rm_scratch_left of scratch_reap's last finished run in its sanity record: the rm/scratch clones it left that are not young work (a live run's young clones rang this 13 to 37 times over from 2026-11-19 to 11-25, all freed by their runs; OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP). With no finished run, the newest phase's whole rm_scratch_clones. Distressed at 13, past the record's own end line of 8 (SCRATCH_DIRTY_END rings first); a quiet machine left 0 to 3 from 2026-11-21 to 11-29. max_age_min: two hourly reaper starts plus the timer's 5 min jitter and a margin, so one missed run is not an alarm and two are.",
    "classes": {
     "sane": {"at_least": 0},
     "distressed": {"at_least": 13}

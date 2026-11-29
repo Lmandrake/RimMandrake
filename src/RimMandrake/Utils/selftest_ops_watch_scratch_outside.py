@@ -95,8 +95,51 @@ check("a run in progress reads from its start", k[KEY]["v"] == 279, k[KEY])
 # Line edges, from the shipped limit.
 line = RANGE["classes"]["distressed"]["at_least"]
 check("sane under the line, distressed on it", OW.base_class(RANGE, line - 1) == "sane" and OW.base_class(RANGE, line) == "distressed")
-start_line = json.loads((HERE / "scratch_reap_sanity.json").read_text())["start"]["rm_scratch_clones"]
-check("the distressed line stays one past the cleaner's start line", line == start_line + 1, (line, start_line))
+SANITY = json.loads((HERE / "scratch_reap_sanity.json").read_text())
+check("the distressed line is past the cleaner's own end line on the same reading (rm_scratch_left)",
+      line > SANITY["end"]["rm_scratch_left"], (line, SANITY["end"]))
+
+# The class guard of OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP: young work of a live run is not a pile-up. From 2026-11-19
+# to 2026-11-25 the alarm rang on 13 to 37 rm/scratch clones (a helper's Codex fan-out) while the reaper judged every
+# clone but one or two YOUNG; each clone went when its run freed it. The reading is the reaper's last judgment, the
+# clones it LEFT that are not young (rm_scratch_left); during a run that is the `prev_end` its start kept.
+def judged(start_n, left, total, phase="end", gap_min=10.0):
+    t = time.time() - 60
+    j = {"at": t - gap_min * 60 if phase == "prev_end" else t, "measures": {"rm_scratch_clones": total, "rm_scratch_left": left},
+         "problems": []}
+    s = {"at": t if phase == "prev_end" else t - 300, "measures": {"rm_scratch_clones": start_n}, "problems": []}
+    return {"start": s, phase: j}
+
+
+k, al, _, _ = cli_pass("instance_mid_run", judged(37, 1, 33, phase="prev_end"))      # 2026-11-24T12:00Z, 36 of 37 YOUNG
+check("instance: a run in progress over 37 young clones reads the last run's 1 left, sane", k[KEY]["v"] == 1
+      and k[KEY]["class"] == "sane", k[KEY])
+check("instance: no alarm on young work at a start", k[HOT]["v"] == 0 and not alarm(al, HOT) and not alarm(al, BLIND), al)
+k, al, _, _ = cli_pass("instance_end", judged(14, 2, 15))                               # 2026-11-19: 15 at the end, 2 left
+check("instance: an end with 15 clones, 2 left, reads 2, sane", k[KEY]["v"] == 2 and k[KEY]["class"] == "sane", k[KEY])
+check("instance: no alarm on young work at an end", k[HOT]["v"] == 0 and not alarm(al, HOT), al)
+# The class still rings: clones the reaper left pile up.
+k, al, _, _ = cli_pass("pile_end", judged(14, line, line + 2))
+check("a pile the reaper left at its end reads distressed", k[KEY]["v"] == line and k[KEY]["class"] == "distressed"
+      and alarm(al, HOT), k[KEY])
+k, al, _, _ = cli_pass("pile_mid_run", judged(line + 1, line, line, phase="prev_end"))
+check("a pile the last run left still rings while the next run works", k[KEY]["v"] == line and alarm(al, HOT), k[KEY])
+check("the cause says the clones were left, not young", "left" in json.dumps(alarm(al, HOT)), alarm(al, HOT))
+# A judgment too old to stand for this run (two runs died before their end): the start's whole count, an upper bound.
+k, al, _, _ = cli_pass("stale_judgment", judged(37, 1, 33, phase="prev_end", gap_min=MAX_MIN + 10))
+check("a judgment older than the limit before this start is not used: the start's 37, young counted", k[KEY]["v"] == 37
+      and k[KEY]["class"] == "distressed", k[KEY])
+k, _, _, _ = cli_pass("bad_left", judged(14, None, 15))
+check("an end whose rm_scratch_left is no number reads its whole count, never a pass", k[KEY]["v"] == 15, k[KEY])
+# The cleaner's own start line rang SCRATCH_DIRTY_START on the same young clones (rm_scratch_clones 13 to 24 over 12,
+# 2026-11-24 to 2026-11-26). Its danger, bytes outside the pool, has its own line: rm_scratch_gb.
+import scratch_reap as SR  # noqa: E402
+quiet = {"pool_clones": 5, "pool_clones_cap": 16, "pool_floor_margin_gb": 100.0, "rm_scratch_clones": 37, "rm_scratch_gb": 23.0,
+         "refused_gb": 2.65, "root_disk_pct": 57.0}
+check("the cleaner's shipped start lines raise nothing on 37 young slim clones (23 GB)", SR.judge_sanity("start", quiet) == [],
+      SR.judge_sanity("start", quiet))
+check("a disk-sized rm/scratch at a start still is a problem", any(p.startswith("rm_scratch_gb")
+      for p in SR.judge_sanity("start", dict(quiet, rm_scratch_gb=SANITY["start"]["rm_scratch_gb"] + 1))))
 
 # Every way of not seeing: UNMEASURED and alarmed, never sane. A stale record at a SANE value is the case that matters.
 for name, body, says in (("stale_sane", rec(3, age_min=MAX_MIN + 5), "frozen"), ("stale_fault", rec(279, age_min=MAX_MIN + 5), "frozen"),

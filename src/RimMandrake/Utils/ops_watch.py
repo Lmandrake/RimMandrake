@@ -1799,12 +1799,30 @@ def disk_mounts():
 SO_RANGES = ("disk.scratch_outside_cap", "disk.scratch_outside_blind")
 
 
+def _so_judgment(d, at, limit):
+    """-> (row name, its stamp, count) of the cleaner's last finished judgment: rm_scratch_left, the rm/scratch clones a run LEFT
+    that are not young work, from `end`, or from the `prev_end` a run's start keeps while it works. None when no run
+    ended, the count is no number, or the judgment is over `limit` min older than the newest phase (two runs died)."""
+    best = None
+    for name in ("end", "prev_end"):
+        r = d.get(name)
+        if isinstance(r, dict) and is_num(r.get("at")) and finite(r["at"]) and (best is None or r["at"] > best[1]["at"]):
+            best = (name, r)
+    if best is None or at - best[1]["at"] > limit * 60 or not isinstance(best[1].get("measures"), dict):
+        return None
+    v = best[1]["measures"].get("rm_scratch_left")
+    return (best[0], best[1]["at"], v) if is_num(v) and finite(v) and v >= 0 else None
+
+
 def scratch_outside(san, now, rules):
-    """disk.scratch_outside_cap (OP2): clones the pool cap cannot see, from the newest phase of the cleaner's sanity
-    record. Read only. A record that is missing, torn, stale, dated ahead or without the count reads UNMEASURED and
-    counts in disk.scratch_outside_blind, whose target alarms: unlike disk.scratch_dirty_*, no record is never a pass.
+    """disk.scratch_outside_cap (OP2): clones the pool cap cannot see and the cleaner cannot take, from its sanity
+    record. Read only. The count is the last judgment's rm_scratch_left (_so_judgment): a live run's young clones are
+    work, not a pile-up (2026-11-19 to 11-25 it rang on 13 to 37 clones, all but one or two YOUNG;
+    OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP). With no judgment, the newest phase's whole rm_scratch_clones, an upper
+    bound. A record that is missing, torn, stale, dated ahead or without the count reads UNMEASURED and counts in
+    disk.scratch_outside_blind, whose target alarms: unlike disk.scratch_dirty_*, no record is never a pass.
     Freshness is the stamp inside the file (the phase row or the running reaper's `beat`), never its mtime."""
-    ms, why, phase = ranges_of(rules), need_ranges(rules, SO_RANGES), None
+    ms, why, phase, j = ranges_of(rules), need_ranges(rules, SO_RANGES), None, None
     limit = None if why else ms["disk.scratch_outside_cap"]["max_age_min"]
     if why is None:
         d = read_json(san)
@@ -1826,14 +1844,25 @@ def scratch_outside(san, now, rules):
             elif now - seen > limit * 60:
                 why = "sanity record frozen: last stamped %s%s, %.0f min ago, limit %g" % (
                     iso(at), "" if seen == at else ", last beat %s" % iso(seen), (now - seen) / 60.0, limit)
-            elif not is_num(v) or not finite(v) or v < 0:
-                why = "sanity record holds no rm_scratch_clones at its %s: %s" % (phase, str(d[phase].get("problems")))
+            else:
+                j = _so_judgment(d, at, limit)
+                if j:
+                    phase, at, v = j
+                elif not is_num(v) or not finite(v) or v < 0:
+                    why = "sanity record holds no rm_scratch_clones at its %s: %s" % (phase, str(d[phase].get("problems")))
     if why:
         return {"disk.scratch_outside_cap": U(why, "clones"), "disk.scratch_outside_distressed": U(why),
                 "disk.scratch_outside_blind": M(1, "sources not seen", cause=why)}
-    pts = {"disk.scratch_outside_cap": M(v, "clones", phase=phase, at=iso(at), max_age_min=limit)}
+    counts = "rm_scratch_left" if j else "rm_scratch_clones"
+    pts = {"disk.scratch_outside_cap": M(v, "clones", phase=phase, at=iso(at), max_age_min=limit, counts=counts)}
     state = read_class(ms, "disk.scratch_outside_cap", pts)
-    cause = "%s clones outside the pool cap at the %s of the reaper run of %s" % (fmt(v), phase, iso(at)) if state in ALARMED else "none"
+    if state not in ALARMED:
+        cause = "none"
+    elif j:
+        cause = "%s clones outside the pool cap left by the reaper (not young work) at the end of its run of %s" % (fmt(v), iso(at))
+    else:
+        cause = ("%s clones outside the pool cap at the %s of the reaper run of %s (young work counted: no finished run "
+                 "judged them)" % (fmt(v), phase, iso(at)))
     pts["disk.scratch_outside_distressed"] = M(int(state in ALARMED), "1 when clones pile up outside the cap", state=state, cause=cause)
     pts["disk.scratch_outside_blind"] = M(0, "sources not seen", cause="none")
     return pts
