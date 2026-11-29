@@ -9,7 +9,8 @@ inside clockgate.expected_disturbance with SITE_NOISE, which takes exactly that 
 
 Cases (offline, no bridge):
   the recorded stop resumes;  the same stop with an undeclared hostile does not;  another threat letter does not;
-  a death beside the letter does not;  a critical fixture does not.
+  a death beside the letter does not;  a critical fixture does not;  extension_proof.main and concept_scenes.main
+  each run inside that expectation (an AST read of each main).
 """
 import os
 import sys
@@ -80,15 +81,26 @@ check(CG.expected_stop_label(hole, [(label, pred, None)]) is None, "one of the t
 CG.FIXTURE_IDS.clear()
 
 import ast  # noqa: E402
-tree = ast.parse(open(os.path.join(HERE, "concept_scenes.py"), encoding="utf-8").read())
-main = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
-wraps = main is not None and any(
-    isinstance(w, ast.With) and any(isinstance(i.context_expr, ast.Call) and getattr(i.context_expr.func, "attr", "") == "expected_disturbance"
-                                    and any(isinstance(a, ast.Starred) and getattr(a.value, "id", "") == "SITE_NOISE"
-                                            for a in i.context_expr.args) for i in w.items)
-    and any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "scene_hole_prison" for c in ast.walk(w))
-    for w in ast.walk(main))
-check(wraps, "concept_scenes.main runs its scenes (scene_hole_prison included) inside CG.expected_disturbance(*SITE_NOISE)")
+
+
+def main_wraps(fname, call):
+    """True when `fname`'s main() calls `call` inside a `with CG.expected_disturbance(*SITE_NOISE)` block."""
+    tree = ast.parse(open(os.path.join(HERE, fname), encoding="utf-8").read())
+    main = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
+    return main is not None and any(
+        isinstance(w, ast.With) and any(isinstance(i.context_expr, ast.Call)
+                                        and getattr(i.context_expr.func, "attr", "") == "expected_disturbance"
+                                        and any(isinstance(a, ast.Starred) and getattr(a.value, "id", "") == "SITE_NOISE"
+                                                for a in i.context_expr.args) for i in w.items)
+        and any(isinstance(c, ast.Call) and getattr(c.func, "id", getattr(c.func, "attr", "")) == call for c in ast.walk(w))
+        for w in ast.walk(main))
+
+
+check(main_wraps("concept_scenes.py", "scene_hole_prison"),
+      "concept_scenes.main runs its scenes (scene_hole_prison included) inside CG.expected_disturbance(*SITE_NOISE)")
+# the visit-14 plot_G_pit fix itself: without this row, extension_proof.main could drop its wrap and stay green
+check(main_wraps("extension_proof.py", "run_suite"),
+      "extension_proof.main runs runner.run_suite inside CG.expected_disturbance(*SITE_NOISE)")
 import site_noise as SN  # noqa: E402
 check(EP.SITE_NOISE is SN.SITE_NOISE, "extension_proof and concept_scenes share site_noise.SITE_NOISE (one rule)")
 
