@@ -115,8 +115,8 @@ def main():
         with open(rules, "w") as f:
             json.dump({"ops": {"disk_brake_free_gb": round(free - 1.0, 3)}}, f)
         rc, rec, okf = run(base, None, slot_rules=rules)
-        # RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS: with the pool on /, testcentre_env.sh sets no
-        # floor, and the pool admits by slot_rules.json ops.disk_brake_free_gb (scratch_clone.pool_floor_bytes)
+        # with no RM_POOL_FLOOR_GB in the environment the pool admits by slot_rules.json ops.disk_brake_free_gb, as
+        # scratch_clone.pool_floor_bytes does (SteveDesktop's testcentre_env.sh sets RM_POOL_FLOOR_GB, Archmagi sets none)
         check(rc == 0 and rec.get("floor_gb") == round(free - 1.0, 3) and rec.get("verdict") == "ROOM",
               "no floor in the environment: the floor is slot_rules.json's ops.disk_brake_free_gb, as the pool's (%s)"
               % rec.get("why"))
@@ -138,11 +138,11 @@ def main():
                     f.write("/*\n!*.png\n")
                 ofree = shutil.disk_usage(other).free / 1e9
                 rc, rec, okf = run(base, round(ofree - 1.0, 3), clones=os.path.join(other, "clones"))
-                # the pool on / while ~/rm (and its kept check trees) is the NVMe disk: the room is the pool's disk's,
-                # and a check tree still owed on ~/rm takes none of it
+                # the pool's folder on another filesystem than the kept check trees: the room is read on the pool's
+                # disk, and a check tree still owed on the other disk takes none of it
                 check(abs(rec.get("free_gb", -1) - ofree) < 0.05 and rec.get("kept_trees_owed_gb") == 0
                       and rec.get("verdict") == "ROOM",
-                      "the pool on another disk than ~/rm: free space read on the pool's disk, no owed check tree taken "
+                      "the pool on another disk than the kept trees: free space read on the pool's disk, no owed check tree taken "
                       "from it (%s)" % rec.get("why"))
                 if os.path.exists(okf):
                     os.remove(okf)

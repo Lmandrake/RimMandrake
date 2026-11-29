@@ -3,8 +3,8 @@
 (RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG, RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS)
 
 Run by rm-pool-room.timer (systemd --user, hourly), beside rm-ssd-check.timer. Reads the disk that holds the pool's
-clones folder (~/rm/runs/clones, a bind mount of a folder on /: RUNBOOK "The run-clone pool lives on /"): its free
-space, the pool's disk floor (RM_POOL_FLOOR_GB when it is set, else slot_rules.json ops.disk_brake_free_gb, as
+clones folder (~/rm/runs/clones, on the NVMe ~/rm disk: RUNBOOK "Rule: the clones stay on this disk"): its free
+space, the pool's disk floor (RM_POOL_FLOOR_GB, 12 by testcentre_env.sh, when it is set, else slot_rules.json ops.disk_brake_free_gb, as
 scratch_clone.pool_floor_bytes reads it), the size of every pool clone and of the machine's kept check trees
 (publish.py kept_root). A kept check tree still owed takes room only when the kept trees' folder is on the pool's disk. The pool admits a new clone while
 free - largest clone - floor >= 0 (scratch_clone.pool_admit), and each one it admits takes a new clone's size, so the

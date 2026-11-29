@@ -5,8 +5,8 @@
     margin --min GB      SteveDesktop's `scratch_clone.py pool` reads margin_gb >= GB (free space on the pool's disk,
                          less the largest clone, less the disk floor: the room for more run clones)
     run-after --since T  a detached run there that started at or after T (ISO UTC) ended "success", and its clone sat
-                         on the pool's disk, not on the ~/rm disk (the pool is a bind mount of a folder on /:
-                         infrastructure/stevedesktop/RUNBOOK.md, "The run-clone pool lives on /")
+                         on the pool's disk, and the pool's clones folder is on the NVMe ~/rm disk
+                         (infrastructure/stevedesktop/RUNBOOK.md, "Rule: the clones stay on this disk")
 
 Exit 0 holds, 1 fails, 5 could not look (ssh down, a reading that is no JSON). A could-not-look is never a fail.
 """
@@ -80,8 +80,9 @@ def run_after(since_iso):
     d, why = ssh("python3 - %d" % since, stdin=RUNS_PY)
     if d is None:
         return 5, "COULD NOT LOOK: " + why
-    if d["pool_dev"] == d["rm_dev"]:
-        return 1, "FAILS the pool's clones folder is on the ~/rm disk (device %s): the pool was not moved" % d["rm_dev"]
+    if d["pool_dev"] != d["rm_dev"]:
+        return 1, ("FAILS the pool's clones folder is on device %s, not on the NVMe ~/rm disk (device %s): a clone is on "
+                   "the hard disk" % (d["pool_dev"], d["rm_dev"]))
     good = [r for r in d["runs"] if str(r.get("result") or "").startswith("success") and r["clone_dev"] == d["pool_dev"]]
     if good:
         return 0, "HOLDS %d run(s) since %s ended success in a clone on the pool's disk, first %s (%s)" % (

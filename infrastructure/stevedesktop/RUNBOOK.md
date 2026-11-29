@@ -500,11 +500,19 @@ Archmagi copies them back with
 
 ## ~/rm lives on its own disk on the NVMe (2026-11-25)
 
-The WSL volume (`D:\WSL\Ubuntu\ext4.vhdx`) is on the 14 TB SATA hard disk. `~/rm` (the seat and lane clones, `store.git`,
-`mirror.git`, the kept check trees; the run-clone pool only by path, see the next section) is a separate ext4 disk on the NVMe `C:`: `C:\WSL\rmssd\rm.vhdx`, 80 GiB, fixed size (it cannot grow
+The WSL volume (`D:\WSL\Ubuntu\ext4.vhdx`) is on the 14 TB SATA hard disk. `~/rm` (every clone, the pool, `store.git`,
+`mirror.git`) is a separate ext4 disk on the NVMe `C:`: `C:\WSL\rmssd\rm.vhdx`, 80 GiB, fixed size (it cannot grow
 into `C:`), label `rmssd`, UUID `3bfbfd35-f6eb-41fe-a94d-10faf48fa360`. Item
 RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds the before and after readings
 (a 4.7 GB tree write: 121 s on the HDD, 24 s on the NVMe). Kit: `infrastructure/stevedesktop/rm_ssd/` (`install.sh`).
+
+- **Rule: the clones stay on this disk.** The run-clone pool (`~/rm/runs/clones`), the seat and lane clones,
+  `store.git` and the kept check trees (`~/rm/treecheck-kept`) stay on the NVMe disk, by the owner's order of
+  2026-11-25 ("It is Uselessly Slow otherwise"). A shortage of room on this disk is solved on this disk (fewer kept
+  check trees, a prune of `store.git`, slimmer clones), or goes to the Conductor. Nothing moves a clone to the hard
+  disk (`/` or `D:`), and nothing mounts or binds a folder of the hard disk under `~/rm`. Check:
+  `findmnt -T ~/rm/runs/clones` names the `rmssd` disk (UUID above), the same source as `findmnt -T ~/rm`. Item
+  RIMMANDRAKE_RETURN_STEVEDESKTOP_POOL_TO_NVME_HE_MOVED_IT_THERE.
 
 - **Attach (Windows, needs administrator):** task `\RM SSD Attach` (sjlewis, highest, at logon and every 2 min) runs
   `rm_ssd_attach.ps1` through a `.vbs` with no window. It runs `wsl --mount --vhd C:\WSL\rmssd\rm.vhdx --bare` only
@@ -524,8 +532,8 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   (`objects/info/alternates`; `store.git` never prunes, `scratch_clone.py` STORE config). So never delete or re-seed
   `store.git` here without first `git repack -a -d` in each borrower. `./publish` keeps its two check trees for the
   machine in `~/rm/treecheck-kept` (4.7 GB each, made once). A helper's pool clone is slim, about 1.5 GB, with no media
-  files, unless it is a mod run (`detached_helper.clone_full`). The pool's clones are not on this disk since
-  2026-11-29 (next section).
+  files, unless it is a mod run (`detached_helper.clone_full`). `testcentre_env.sh` sets `RM_POOL_FLOOR_GB=12` for the
+  pool, because the global floor (210 GB) is larger than this whole disk; its danger is written beside it.
 - **Room check:** `rm-pool-room.timer` (systemd --user, hourly) runs `~/.local/bin/rm_pool_room.py`. It writes
   `~/.local/state/rm-ssd/pool_room.json` (ROOM, SHORT or COULD_NOT_LOOK: free space, floor, each clone's size, how many
   more clones the pool admits) every run, and `pool_room_ok.json` only on ROOM: 10 runs fit. It sizes a new clone by
@@ -544,28 +552,6 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   Windows, programs and `rm.vhdx` (86 GB) hold the rest. None of that is ours to delete.
 - **Back out:** `sudo systemctl disable --now rm-ssd-mount.service`, `sudo umount ~/rm`, `sudo chattr -i ~/rm`,
   `rmdir ~/rm`, then put a copy of `~/rm` back on the WSL volume, and disable `\RM SSD Attach`.
-
-## The run-clone pool lives on / (2026-11-29)
-
-- **Why:** the 80 GiB `~/rm` disk held the pool to about 4 more run clones (margin 9.65 GB at 5:53 AM PST
-  2026-11-29, 4.23 GB 20 minutes later), and `C:` (32 GB free) cannot grow `rm.vhdx` by 100 GB. `/` (the WSL volume, 1 TB,
-  on the hard disk `D:`) had 926 GB free. Item RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS.
-- **How:** `~/rm/runs/clones` is a bind mount of `/home/mandrake/rm-pool/clones` (on `/`). Every path that names
-  `~/rm/runs/clones` stays true; only the disk under it changed. `rm-ssd-mount.sh` makes the bind after it mounts `~/rm`
-  (at every boot; a failed bind exits 1 and the unit tries again in 30 s). The empty `~/rm/runs/clones` under the bind is
-  immutable (`chattr +i`), so a run launched while the bind is missing fails at its clone instead of splitting the pool
-  across two disks. A clone still borrows `~/rm/store.git`'s objects on the NVMe; only its tree and index are on the
-  hard disk (a 4.7 GB tree write took 121 s there against 24 s on the NVMe, 2026-11-25).
-- **Floor:** the pool's disk floor is now `slot_rules.json` `ops.disk_brake_free_gb`, as on Archmagi: `testcentre_env.sh`
-  sets no `RM_POOL_FLOOR_GB`. `/` filling would stop all of WSL here, so the global floor guards it.
-- **Kit:** `infrastructure/stevedesktop/rm_ssd/pool_on_root.sh` (refuses while a detached unit is active or a process
-  works in the pool; moves the clones; makes the empty folder immutable; installs `rm-ssd-mount.sh`; binds). Run it with
-  the pool drained: `./pipe off all`, `./pipe stop <unit> --at-easy-spot` for each live run, then `./pipe on all`.
-- **Check:** `python3 infrastructure/stevedesktop/rm_ssd/pool_margin_check.py margin --min 100` from Archmagi;
-  `rm-pool-room.timer` reads the room on the pool's own disk each hour (`rm_pool_room.py`).
-- **Back out:** drain the pool as above, `sudo umount ~/rm/runs/clones`, `sudo chattr -i ~/rm/runs/clones`,
-  `mv /home/mandrake/rm-pool/clones/* ~/rm/runs/clones/` (only while they fit), `rmdir /home/mandrake/rm-pool/clones` (the
-  bind is made only while that folder exists), and put `export RM_POOL_FLOOR_GB=12` back in `testcentre_env.sh`.
 
 ## The ASUS Sonic Studio audio driver is OFF for good (2026-11-21)
 
