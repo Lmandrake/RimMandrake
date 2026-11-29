@@ -47,3 +47,7 @@ folders (`infrastructure/stevedesktop/family_clean/`).
   UNMEASURED, and nothing is removed.
 - **check_reads_host_families.** On a host whose family set is `screenshots`, `check` holds after one `--apply` run,
   and fails after an `--apply` run whose results folder could not be read.
+- **removal_retried_once_at_the_end.** A removal that fails once (for example ENOMEM on the D: mount under load) is
+  tried again after every other family; if the second try works, the run ends 0 and the folder is gone.
+- **failure_twice_still_failed.** A removal that fails on both tries reads FAILED and the run ends 2. There is no third
+  try and no time limit. The danger guarded: a load spike kills the daily unit for a removal that would pass at once.

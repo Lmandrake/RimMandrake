@@ -744,6 +744,7 @@ def apply_rows(rows: list[dict], acts: Path) -> None:
     acts.parent.mkdir(parents=True, exist_ok=True)
     now = time.time()
     procs = live_processes()
+    tried: list[dict] = []                       # rows this function removed itself (never a saves row: saves_prune owns those)
     for row in rows:
         if row["verdict"] != "REMOVE" or row["family"] == "saves":
             continue
@@ -767,10 +768,25 @@ def apply_rows(rows: list[dict], acts: Path) -> None:
             row["bytes"] = size_of(p)
         ok, said = remove(row)
         row.update(verdict="REMOVED" if ok else "FAILED", why=said if not ok else row["why"])
+        tried.append(row)
         with open(acts, "a", encoding="utf-8") as f:
             f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "family": row["family"],
                                 "path": row["path"], "bytes": row["bytes"], "result": row["verdict"],
                                 "reader": row["reader"], "why": row["why"]}) + "\n")
+    # One more try for each failed removal, after every other family: ENOMEM on the D: mount comes with a load spike and
+    # passes. A removal that fails twice stays FAILED (the run still exits 2); there is no third try and no time limit.
+    for row in tried:
+        if row["verdict"] != "FAILED":
+            continue
+        ok, said = remove(row)
+        if ok:
+            row.update(verdict="REMOVED", why="removed on the second try (first: %s)" % row["why"])
+        else:
+            row["why"] = "%s (second try: %s)" % (row["why"], said)
+        with open(acts, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "family": row["family"],
+                                "path": row["path"], "bytes": row["bytes"], "result": row["verdict"],
+                                "reader": row["reader"], "why": row["why"], "try": 2}) + "\n")
     for repo in repos():                         # empty dirs left in Transient/ by the removals
         tdir = repo / TRANSIENT_DIR
         for dp, dns, fns in os.walk(tdir, topdown=False):

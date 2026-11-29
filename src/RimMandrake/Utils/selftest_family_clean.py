@@ -17,6 +17,8 @@
   shots_budget_newest_kept         past the young line, the newest shots within the budget stay; the older go
   shots_blind_results_unmeasured   a results folder that cannot be read makes the would-remove rows UNMEASURED
   check_reads_host_families        on a host whose family set is `screenshots`, check holds after one --apply run
+  removal_retried_once_at_the_end  a removal that fails once (ENOMEM) is tried again after the other families; the run ends 0 and the folder is gone
+  failure_twice_still_failed       a removal that fails both times reads FAILED and the run ends 2
 Items: RIMMANDRAKE_EXTEND_CLEANER_TO_FAMILIES_NO_CLEANER_COVERS_265_GB_ON_D,
 RIMMANDRAKE_PRUNE_STEVE_LANE_SCREENSHOTS_HALF_GIG_A_DAY_ONTO_FULL_C (screenshots).
 """
@@ -268,20 +270,57 @@ def shots_cases() -> list[str]:
     return fails
 
 
+def retry_cases() -> list[str]:
+    """A removal that fails once (ENOMEM on the D: mount) is tried again at the end of the run; one that fails twice stays FAILED."""
+    fails: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="selftest_family_clean_retry_") as td:
+        td = Path(td)
+        real_rm = subprocess.run(["which", "rm"], capture_output=True, text=True).stdout.strip()
+        data = td / "data"
+        env = {"FAMILY_CLEAN_REPOS": "", "FAMILY_CLEAN_DATA": str(data), "FAMILY_CLEAN_SAVES": str(td / "Saves"),
+               "FAMILY_CLEAN_CLAUDE": str(td / "projects"), "FAMILY_CLEAN_STATE": str(td / "state"),
+               "FAMILY_CLEAN_FAMILIES": "backups"}
+        (td / "Saves").mkdir()
+        for mode, want_rc, want_gone in (("once", 0, True), ("always", 2, False)):
+            unit = put(data / "backups" / ("%s_retry_%s" % (TAG, mode)) / "f.txt", 20)
+            age(unit.parent, 20)
+            bindir = td / ("bin_" + mode)
+            bindir.mkdir()
+            marker = td / ("failed_once_" + mode)
+            fake = bindir / "rm"
+            fake.write_text('#!/bin/sh\nfor a; do case "$a" in *_retry_%s) tgt=1;; esac; done\n'
+                            'if [ -n "$tgt" ] && { [ "%s" = always ] || [ ! -e "%s" ]; }; then\n'
+                            '  touch "%s"; echo "rm: cannot remove: Cannot allocate memory" >&2; exit 1; fi\n'
+                            'exec %s "$@"\n' % (mode, mode, marker, marker, real_rm))
+            fake.chmod(0o755)
+            rc, d, err = run(dict(env, PATH=str(bindir) + os.pathsep + os.environ["PATH"]), "--apply", "--family", "backups")
+            if d is None:
+                fails.append("removal_retried_once_at_the_end: %s run gave no JSON (rc %s): %s" % (mode, rc, err))
+                continue
+            row = next((r for r in d["rows"] if r["path"] == str(unit.parent)), {})
+            if rc != want_rc or unit.parent.exists() == want_gone:
+                fails.append("removal_retried_once_at_the_end: a removal that fails %s ends rc %s (want %s), folder gone=%s (want %s), row %s" % (
+                    mode, rc, want_rc, not unit.parent.exists(), want_gone, row.get("verdict")))
+            if mode == "always" and row.get("verdict") != "FAILED":
+                fails.append("failure_twice_still_failed: row reads %s" % row.get("verdict"))
+    return fails
+
+
 # The promises of design/specs/2026-11-25-family-clean/boundary.md, each bound to the case run that checks it.
 t_transient_old_unpinned_removed = t_transient_pinned_kept = t_transient_young_kept = fixture_cases
 t_saves_canonical_never_listed = t_d_uncited_old_removed = t_d_unlanded_clone_refused = fixture_cases
 t_d_canonical_only_copy_refused = t_d_protected_and_young_kept = t_every_family_has_a_reader = fixture_cases
 t_check_reads_the_last_apply = fixture_cases
 t_shots_old_uncited_removed = t_shots_result_named_kept = t_shots_young_kept = shots_cases
+t_removal_retried_once_at_the_end = t_failure_twice_still_failed = retry_cases
 t_shots_budget_newest_kept = t_shots_blind_results_unmeasured = t_check_reads_host_families = shots_cases
 
 
 def main() -> int:
-    fails = fixture_cases() + shots_cases()
+    fails = fixture_cases() + shots_cases() + retry_cases()
     for f in fails:
         print("FAIL:", f)
-    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (16/16)"))
+    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (18/18)"))
     return 1 if fails else 0
 
 
