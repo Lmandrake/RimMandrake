@@ -1,0 +1,3 @@
+A program that swaps a deleted file's path for its successor page keeps a citation true but breaks two kinds of sentence: a role sentence (X is the biome's sheet, X owns or carries Y, X is now a pointer), which must name the live design instead, and a sentence about the old file's own name (desert.md is the Long Shade's), which must keep the old name. Before a bulk repoint, grep the hits for a verb after the path and treat those lines by hand; a regenerated file (design/INDEX.md) must be rerun through its tool, never text-rewritten.
+item: RIMMANDRAKE_READ_SAMPLE_OF_BIOME_POINTER_REWRITES_ONE_WAS_WRONG
+home: skills/clone-landing-commits
