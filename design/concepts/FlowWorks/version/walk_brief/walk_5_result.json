@@ -1,0 +1,198 @@
+{
+ "arrival": 5,
+ "at": "2026-11-29T15:27:41-08:00",
+ "by": "BENCH",
+ "conductor_decision": null,
+ "findings_count": {
+  "found": 16,
+  "moved_by_his_word": 3
+ },
+ "findings_item": "RIMMANDRAKE_RECORD_FLOWWORKS_WALK_FIVE_HIS_FINDINGS_LIVE",
+ "fix": [],
+ "found": [
+  {
+   "pictures": [
+    "pasted_image_1.png",
+    "pasted_image_2.png",
+    "pasted_image_3.png",
+    "screenshot10.png"
+   ],
+   "station": "1",
+   "to": "next_version work bundle: his walk 5",
+   "words": "there are enigmatic white thin regions beside the black boundary lines that do not make sense and do not add to the understanding of height."
+  },
+  {
+   "pictures": [
+    "pasted_image_2.png",
+    "pasted_image_3.png",
+    "screenshot10.png"
+   ],
+   "station": "1",
+   "to": "next_version work bundle: his walk 5",
+   "words": "two black boundaries drawn beside each other in differing regions of height appear to sometimes \"add together\" in width rather than overlapping, producing confusing messages. Black frames should not vary in width."
+  },
+  {
+   "pictures": [],
+   "station": "37, 14",
+   "to": "next_version work bundle: his walk 5",
+   "words": "I do note that we need to decrease the thickness of these black frame lines no matter what: they're too severe."
+  },
+  {
+   "pictures": [
+    "pasted_image_4.png",
+    "pasted_image_5.png",
+    "screenshot9.png"
+   ],
+   "station": "1",
+   "to": "next_version work bundle: his walk 5",
+   "words": "a \"pit within a pit\" should have similar visual characteristics in terms of wall height depiction (ignoring the \"darker ground shade\" we are using for absolute pit depth of course)."
+  },
+  {
+   "pictures": [
+    "screenshot11.png"
+   ],
+   "station": "27",
+   "to": "next_version work bundle: his walk 5",
+   "words": "The N/S sluice gate incorrectly does not show water behind one side of the sluice gate (bare dirt is present north of the sluice gate despite water presence)."
+  },
+  {
+   "pictures": [
+    "pasted_image_6.png"
+   ],
+   "station": "31",
+   "to": "next_version work bundle: his walk 5",
+   "words": "E/W drawbridge looks great, but it cannot change look yet."
+  },
+  {
+   "pictures": [
+    "pasted_image_6.png",
+    "screenshot12.png"
+   ],
+   "station": "31",
+   "to": "next_version work bundle: his walk 5",
+   "words": "The drawbridge graphic itself has a pair of planks to the left that are disconnected from the rest of the wooden planks connecting it to the ground. I don't really understand anything on the ground to the west of the drawbridge itself: the thin wooden planks are just flooring (so just let the player make flooring) and the larger planks don't seem to have any meaning at all, nor are they connected."
+  },
+  {
+   "pictures": [
+    "screenshot12.png"
+   ],
+   "station": "31",
+   "to": "next_version work bundle: his walk 5",
+   "words": "On the distant shore, the ground is shown as bare grey with photo-realistic pegs. Just the pegs should be shown, allowing the player to make whatever flooring they desire there."
+  },
+  {
+   "pictures": [],
+   "station": "84",
+   "to": "next_version work bundle: his walk 5",
+   "words": "Fire under the bridge should not be shown on top of the bridge: that would indicate the bridge itself is on fire."
+  },
+  {
+   "pictures": [
+    "pasted_image_9.png"
+   ],
+   "station": "52",
+   "to": "next_version work bundle: his walk 5",
+   "words": "Steel bridge railings on looks stupid: they are like wooden railroad ties on a steel bridge, they should be a steel fence, save for heavy bridge."
+  },
+  {
+   "pictures": [
+    "pasted_image_9.png"
+   ],
+   "station": "52",
+   "to": "next_version work bundle: his walk 5",
+   "words": "The chains in the air for the steel bridge are ridiculously large (each link is huge), should just be steel cabling."
+  },
+  {
+   "pictures": [
+    "pasted_image_9.png"
+   ],
+   "station": "52, 60 to 63",
+   "to": "next_version work bundle: his walk 5",
+   "words": "Industrial cabling also is ridiculously large."
+  },
+  {
+   "pictures": [],
+   "station": "52, 60 to 63",
+   "to": "next_version work bundle: his walk 5",
+   "words": "Futuristic should have even thinner lines and seem sleek, elegant, almost spider-web-like. We need another art pass with sheets for steel and heavy in the 4 styles to review these issues, rather than just typed comments here."
+  },
+  {
+   "pictures": [],
+   "station": "50, 51",
+   "to": "next_version work bundle: his walk 5",
+   "words": "You don't need styles for wooden bridges: you don't have them for ropes, don't need them for wooden either."
+  },
+  {
+   "pictures": [],
+   "station": "56, 57, 72, 73",
+   "to": "next_version work bundle: his walk 5",
+   "words": "Its description should emphasize this function: it allows liquids to drain through and fire to rise up as a sort of trap, unlike a normal bridge."
+  },
+  {
+   "pictures": [
+    "pasted_image_10.png"
+   ],
+   "station": "pipes area",
+   "to": "Gimme Some Slack, by the mixed-mod rule: RIMMANDRAKE_ENACT_MIXED_MOD_RULE_ACTOR_OWNS_ITEM_DECLARES",
+   "words": "I've told you this before. The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd."
+  }
+ ],
+ "groups": [],
+ "item": "RIMMANDRAKE_WRITE_FLOWWORKS_WALK_FIVE_RESULT_POLISH_NEXT",
+ "mod": "FlowWorks",
+ "moved_by_his_word": [
+  {
+   "pictures": [
+    "pasted_image_7.png",
+    "pasted_image_8.png"
+   ],
+   "station": "44",
+   "to": "next_version work bundle: his walk 5",
+   "words": "I now move that concealed pits should move to the next version, this is too complex to hold up this pass."
+  },
+  {
+   "pictures": [],
+   "station": "84",
+   "to": "next_version work bundle: his walk 5",
+   "words": "We need to add an animation of \"tossing a flame\" as a small burning object trailing cinders/smoke rather than just having fire simply appear at the indicated spot. (next version)."
+  },
+  {
+   "pictures": [],
+   "station": "84",
+   "to": "the existing next-version entry RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND",
+   "words": "I assume thick smoke is deferred to next version perhaps?"
+  }
+ ],
+ "next_version": [],
+ "next_version_bundle": "design/concepts/FlowWorks/version/next_version/README.md#work-bundle-of-his-walk-5",
+ "owner_said": {
+  "tsn": "1795994138661096993",
+  "words": "Pass with polish list. The polish should be a new work bundle in the next version."
+ },
+ "passes": [
+  "Station 1: the large pit's depth perception is significantly improved; the gradual stepping down of the floor on the northern inner wall is excellent (pasted_image_4.png)",
+  "Station 26: the E-W sluice correctly handles water on one side",
+  "Stations 37 and 14: water in pits no longer stacks oddly; the faint white surface motions help",
+  "Station 84: the tar all burned; the slowing of the thin layer was the right way",
+  "Stations 50 and 51: the timber bridge looks awesome",
+  "Stations 48, 49 and 68: rope bridges look good",
+  "Station 31: the E-W drawbridge looks great; the lowering animation was amazing; the winch looks great (pasted_image_6.png)",
+  "Steel bridge, Modern look: seems reasonable",
+  "Stations 56, 57, 72 and 73: the grating makes sense as an option; grated bridges stay",
+  "Stations 79 to 83: the reach interface is correctly updated",
+  "Station 31: the moat drains into the deeper pit",
+  "Station 85 and the ladders: ladders look great",
+  "Stations 58, 59 and 74 to 77: the jetties look good now"
+ ],
+ "pick": [],
+ "pictures_dir": "D:\\ClaudeWork\\rimmandrake\\walks\\flowworks_arrival_5\\",
+ "pictures_in_repo": "design/RimMandrake/validation_holding/flowworks_walk_20261129/ (JPEG copies)",
+ "scene": [],
+ "schema": 1,
+ "tag": "mod/FlowWorks/v0.1.0 on 248983c6bc",
+ "to": "passed",
+ "verdict": "passed",
+ "version": "0.1.0",
+ "walked": "2026-11-29 about 1:40 to 2:58 PM PST, ArchBig, save FLOWWORKS_WALK_VISIT14_20261129, walk brief arrival_5",
+ "why": "FlowWorks 0.1.0 passed his walk of 2026-11-29 with a polish list; nothing goes back to 0.1.0, so fix, pick and scene are empty. Every finding of the walk is one entry of one work bundle on the next-version list (version/next_version/README.md, section 'Work bundle of his walk 5'), by his word."
+}

@@ -230,3 +230,128 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   - **Owed in 0.2.0:** the first live run on the repaired instrument tells "decided, never started" from "chopping, never
     felled", then the fix. Acceptance (as filed): `raid_trench_proof.py --direct --depth 4 --trees 6`:
     `LADDER_PARITY_RAIDER_FELLS_TREE` PASS (a stump appears).
+
+## Work bundle of his walk 5 (FlowWorks next version, his word 2026-11-29)
+
+- **Decided:** his verdict at his walk of FlowWorks 0.1.0 of 2026-11-29, 3:15 PM PST: *"Pass with polish list. The
+  polish should be a new work bundle in the next version."* (OWNER:1795994138661096993). The entries below are one work
+  bundle. They come from that walk only. None moves a 0.1.0 bar: 0.1.0 has passed (tag `mod/FlowWorks/v0.1.0`).
+- **This page opens nothing.** The next version opens only on his answer to the Designer's scope page
+  (`scope_proposal_<version>.md` in this folder). The Designer sizes these entries there, beside the other entries of
+  this README.
+- **Source:** `../walk_brief/walk_5_result.md` (his words, each finding once). His pictures:
+  `D:\ClaudeWork\rimmandrake\walks\flowworks_arrival_5\`; JPEG copies in
+  `design/RimMandrake/validation_holding/flowworks_walk_20261129/`. Station numbers are those of the walk save
+  FLOWWORKS_WALK_VISIT14_20261129.
+- **Not in this bundle:** the power cord that enters a pump through a pipe face (`pasted_image_10.png`). That fault is
+  Gimme Some Slack's work, under the mixed-mod rule he approved (`RIMMANDRAKE_ENACT_MIXED_MOD_RULE_ACTOR_OWNS_ITEM_DECLARES`).
+- **Thick smoke** is also not a new entry. It is the entry `RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND` above. His
+  question at station 84 joins it: *"I assume thick smoke is deferred to next version perhaps?"*
+
+### Black pit frame lines: thinner, one width, nothing beside them
+- **He said:** station 1: *"there are enigmatic white thin regions beside the black boundary lines that do not make
+  sense and do not add to the understanding of height. Also, two black boundaries drawn beside each other in differing
+  regions of height appear to sometimes "add together" in width rather than overlapping, producing confusing messages.
+  Black frames should not vary in width."* Stations 37 and 14: *"I do note that we need to decrease the thickness of
+  these black frame lines no matter what: they're too severe."*
+- **Pictures:** `pasted_image_1.png`, `pasted_image_2.png`, `pasted_image_3.png`, `screenshot10.png`.
+- **The player sees:** each pit edge drawn as one thin black line of the same width everywhere, with no white line beside
+  it, and where two edges meet the line is no wider than one edge.
+- **Check:** look only; a capture of station 1 judged against his words by an agent that did not draw it.
+
+### A pit within a pit shows its wall height the same way
+- **He said:** station 1: *"I would expect a 2m drop from "outside pit" to "2m pit" on the overall northern wall to
+  appear visually similar to a 2m drop further within the pit itself. This is a general principle: a "pit within a pit"
+  should have similar visual characteristics in terms of wall height depiction (ignoring the "darker ground shade" we are
+  using for absolute pit depth of course)."* and *"On the left we see an "original height" ground surrounded by a 4m pit,
+  while on the right we see a 4m further depression. The depiction of "cliff height" in both of them is totally
+  unrelated, incorrectly."*
+- **Pictures:** `pasted_image_4.png`, `pasted_image_5.png`, `screenshot9.png`.
+- **The player sees:** the same drop draws the same wall, whether the drop starts at the surface or at a pit floor; a
+  raised block in a pit and a hole cut into that pit's floor show walls of the same height for the same drop.
+- **Check:** look; a capture of station 1 with a drop from the surface and an equal drop from a pit floor side by side.
+
+### The north-south sluice holds its water up to the gate
+- **He said:** station 27: *"The N/S sluice gate incorrectly does not show water behind one side of the sluice gate
+  (bare dirt is present north of the sluice gate despite water presence). This one could easily have been checked by you
+  with a single screenshot and this very test..."*
+- **Picture:** `screenshot11.png`.
+- **The player sees:** at a shut north-south sluice, the water on the wet side reaches the gate, with no strip of bare
+  dirt between the water and the gate.
+- **Check:** one capture of station 27 (his words: a single screenshot), plus a state read that the cell beside the
+  gate on the wet side holds water.
+
+### Fire under a bridge draws under the bridge
+- **He said:** station 84: *"Fire under the bridge should not be shown on top of the bridge: that would indicate the
+  bridge itself is on fire."*
+- **Picture:** none.
+- **The player sees:** a fire on the ground or on a liquid under a bridge draws below the bridge deck; only a fire of the
+  bridge itself draws on the deck.
+- **Check:** look; a capture of station 84 while the tar burns under the steel bridge.
+
+### The east-west drawbridge: pegs only on the shores, and a look choice
+- **He said:** station 31: *"E/W drawbridge looks great, but it cannot change look yet."* · *"The drawbridge graphic
+  itself has a pair of planks to the left that are disconnected from the rest of the wooden planks connecting it to the
+  ground. I don't really understand anything on the ground to the west of the drawbridge itself: the thin wooden planks
+  are just flooring (so just let the player make flooring) and the larger planks don't seem to have any meaning at all,
+  nor are they connected."* · *"On the distant shore, the ground is shown as bare grey with photo-realistic pegs. Just
+  the pegs should be shown, allowing the player to make whatever flooring they desire there."*
+- **Pictures:** `pasted_image_6.png`, `screenshot12.png`.
+- **The player sees:** on both shores the drawbridge draws only its pegs (and the winch), over whatever floor the player
+  laid; the two loose planks are gone; Choose style changes the drawbridge's look as it does for other bridges. The look
+  and the lowering animation he praised stay.
+- **Check:** look; an art judge against his words and his pictures; Choose style on a drawbridge offers the looks.
+
+### Steel and heavy bridges in the four looks: an art pass with review sheets
+- **He said:** station 52: *"Steel bridge railings on looks stupid: they are like wooden railroad ties on a steel
+  bridge, they should be a steel fence, save for heavy bridge. The chains in the air for the steel bridge are
+  ridiculously large (each link is huge), should just be steel cabling. Industrial cabling also is ridiculously large.
+  Modern look seems reasonable. Futuristic should have even thinner lines and seem sleek, elegant, almost
+  spider-web-like. We need another art pass with sheets for steel and heavy in the 4 styles to review these issues,
+  rather than just typed comments here."*
+- **Picture:** `pasted_image_9.png`.
+- **The player sees:** a steel bridge with railings has a steel fence for its railings (the heavy bridge keeps its own);
+  its hanging lines are thin steel cables, not big chain links, in Scrapper and in Industrial; the Futuristic look is
+  sleek, with very thin lines like a web; the Modern look stays as it is.
+- **Check:** taste; review sheets of the steel and the heavy bridge in the four looks for him, each picture first passed
+  by an art judge that did not make it (`design/RimMandrake/art_judge_brief.md`).
+
+### The timber bridge has no look choice
+- **He said:** *"You don't need styles for wooden bridges: you don't have them for ropes, don't need them for wooden
+  either."*
+- **Picture:** none.
+- **The player sees:** the timber bridge, like the rope bridge, offers no Choose style; it always draws the one timber
+  look he praised at stations 50 and 51.
+- **Check:** offline; the timber bridge's def offers no look choice, like the rope bridge's.
+
+### Grated bridges stay; their description leads with what the grate does
+- **He said:** stations 56, 57, 72 and 73: *"I don't know the difference between the grated suspension bridge and the
+  suspension bridge. Why do we have both?"*, then *"I see. The grating makes sense now as an option, thanks. Its
+  description should emphasize this function: it allows liquids to drain through and fire to rise up as a sort of trap,
+  unlike a normal bridge."*
+- **Picture:** none.
+- **The player sees:** the description of each grated bridge starts by saying that liquid drains through the grate and
+  fire rises through it, so it works as a trap, unlike a plate bridge.
+- **Check:** offline; the first sentence of each grated bridge's description names the drain and the fire.
+
+### Concealed pits, his new design
+- **He said:** station 44: *"Concealed pits should literally look like their surrounding ground cover (i.e. concealed)
+  with only minor "tells" to show how it's different (such as tarp-like ragged edges all around the edge of the region).
+  You shouldn't see all of this infrastructure at all. Walking under them should just show them as transparent as
+  before. I think we're using the wrong metaphor for these. It should be more similar to building a bridge: you indicate
+  a region to "cover" and it is made if it is supported on all sides (unlike a bridge). I now move that concealed pits
+  should move to the next version, this is too complex to hold up this pass."* Also: *"You're not even supposed to be
+  able to build these without ground support on at least two of their faces, so it is an impossible construction"*.
+- **Pictures:** `pasted_image_7.png`, `pasted_image_8.png`.
+- **The player sees:** a concealed pit looks like the ground around it, with only small tells such as ragged tarp-like
+  edges; the player marks a region to cover, as for a bridge, and the cover is built only when the region is supported
+  on all sides; a colonist under it shows through the cover.
+- **Check:** a Designer pass first (it replaces today's lid design); then look and a live scene of the build refusal.
+
+### The toss-a-flame animation
+- **He said:** station 84: *"We need to add an animation of "tossing a flame" as a small burning object trailing
+  cinders/smoke rather than just having fire simply appear at the indicated spot. (next version)."*
+- **Picture:** none.
+- **The player sees:** when a colonist tosses a flame, a small burning object flies from the colonist to the spot,
+  trailing cinders and smoke, and the fire starts where it lands.
+- **Check:** look; a capture sequence of one toss at station 84.
