@@ -2433,8 +2433,10 @@ def scorchfruit_fire_born(t):
         _firebreak(t, rect)
         _soil(t, rect)
         _plants(t, "RM_FE_Plant_EmberGrass", rect)
+        _hold_site_colonists(t, True)
         _fire(t, rect)
         _wait(t, 11600)
+        _hold_site_colonists(t, False)
         n = _count(t, "RM_FE_Plant_ScorchFruit", _rs(rect))
         _note(t, "ScorchFruit inside the burned cohort", n)
         if _live(t):
@@ -6553,6 +6555,31 @@ def _r6_no_ordinary_rain(t):
 PLANT_OFFBURN_TOGGLE_IGNORED_ENV = "PYRE_PLANT_OFFBURN_TOGGLE_IGNORED"   # planted state for scorchfruit_off_burn_bears_none
 
 
+def _hold_site_colonists(t, drafted):
+    """Draft (or release) every player colonist on the site map, so none walks into a lit pad during a long wait.
+    APPARATUS (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): after plant_census's day the site colonists stood ~45
+    cells from PAD_FIRE_BORN; one took GoSwimming to z 69, the pad's edge, by tick 2400 of the burn
+    (visit_1/evidence/scorch_burn_probe_after_census.json), and the first run's safe_advance stopped on a colonist's Burn."""
+    r = t.bridge_call("rimworld/list_colonists", currentMapOnly=True)
+    for c in (r or {}).get("colonists") or []:
+        pid = str(c.get("pawnId") or c.get("id") or "").replace("Thing_", "")
+        if pid:
+            t.bridge_call("jawa/set_draft", pawnId=pid, drafted=drafted)
+
+
+def _clear_of_geysers(t, rects, margin):
+    """The first of `rects` whose margin-grown rect holds no SteamGeyser (a thing jawa/destroy_batch cannot remove).
+    SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall, site tile 190): the off-burn rect north of PAD_FIRE_BORN held a
+    geyser and _open_ground read UNMEASURED. -> a rect; the first one when none is clear (its read-back then says why)."""
+    for r in rects:
+        x, z, w, h = r
+        g = t.bridge_call("jawa/list_things", defName="SteamGeyser",
+                          rect=_rs((x - margin, z - margin, w + 2 * margin, h + 2 * margin)), limit=5)
+        if isinstance(g, dict) and g.get("success") is not False and not g.get("things"):
+            return r
+    return rects[0]
+
+
 def _r6_scorchfruit_fire_born(t):
     """sc_scorchfruit (g4): a second fresh burn of the same ground with scorchFruitEnabled off reads 0 scorch-fruit during
     and after it."""
@@ -6560,7 +6587,8 @@ def _r6_scorchfruit_fire_born(t):
     with _comp(t, "scorchfruit_off_burn_bears_none"):
         _pad(t, PAD_FIRE_BORN)
         x, z = t.anchor
-        rect = (x - 6, z + TEST_SIZE // 2 + 6, 12, 12)
+        rect = _clear_of_geysers(t, [(x - 6, z + TEST_SIZE // 2 + 6, 12, 12), (x - 6, z - TEST_SIZE // 2 - 18, 12, 12),
+                                     (x - TEST_SIZE // 2 - 18, z - 6, 12, 12), (x + TEST_SIZE // 2 + 6, z - 6, 12, 12)], 4)
         _clear_scorchfruit(t)
         planted = os.environ.get(PLANT_OFFBURN_TOGGLE_IGNORED_ENV) == "1"
         if planted:
@@ -6571,11 +6599,13 @@ def _r6_scorchfruit_fire_born(t):
         _firebreak(t, rect)
         _soil(t, rect)
         _plants(t, "RM_FE_Plant_EmberGrass", rect)
+        _hold_site_colonists(t, True)
         _fire(t, rect)
         _wait(t, 3000)
         during = _count(t, FRUIT_PLANT, _rs(rect))
         _wait(t, 8600)
         _extinguish(t)
+        _hold_site_colonists(t, False)
         after = _count(t, FRUIT_PLANT, _rs(rect))
         _set(t, {"scorchFruitEnabled": True})
         if _live(t):

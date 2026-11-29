@@ -46,3 +46,14 @@ START r2 2026-11-29 05:02:33
 DONE furnace_room@furnace_room_r2 reload_rc=0 rc=1 88s 05:04:01
 DONE PYRE_PLANT_FURNACE_COLD=1:furnace_room@furnace_room_r2_cold reload_rc=0 rc=1 91s 05:05:32
 END r2 2026-11-29 05:05:32
+START r3 2026-11-29 05:25:28
+DONE plant_census,scorchfruit_fire_born@scorch_r3 reload_rc=0 rc=1 280s 05:30:08
+END r3 2026-11-29 05:30:08
+START r4 2026-11-29 05:31:04
+DONE plant_census@census_r4 reload_rc=0 rc=1 205s 05:34:29
+END r4 2026-11-29 05:34:29
+START r5 2026-11-29 05:36:20
+DONE plant_census,scorchfruit_fire_born@scorch_r5 reload_rc=0 rc=1 202s 05:39:42
+DONE PYRE_PLANT_OFFBURN_TOGGLE_IGNORED=1:plant_census,scorchfruit_fire_born@scorch_r5_offburn reload_rc=0 rc=1 207s 05:43:09
+DONE PYRE_PLANT_SCORCHFRUIT_UNBURNED=1:plant_census,scorchfruit_fire_born@scorch_r5_unburned reload_rc=0 rc=1 223s 05:46:52
+END r5 2026-11-29 05:46:53
