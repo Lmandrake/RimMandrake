@@ -368,9 +368,14 @@ def t_idle_clone_levelled():
         os.makedirs(os.path.join(repo, "design", "concepts", "ModNew"))
         with open(os.path.join(repo, "design", "concepts", "ModNew", "stage.json"), "w") as f:
             f.write('{"stage": 0}')
+        for root in (clone, repo):      # the same state in both clones: level, so never named (no sync of a level clone)
+            os.makedirs(os.path.join(root, "design", "concepts", "ModSame"))
+            with open(os.path.join(root, "design", "concepts", "ModSame", "stage.json"), "w") as f:
+                f.write('{"status": "ready"}')
         behind = RL.concepts_behind(clone, repo) if hasattr(RL, "concepts_behind") else None
         check(isinstance(behind, dict) and sorted(behind) == ["ModNew", "ModOne"],
-              "concepts_behind names a concept whose state differs and one the role clone lacks: %r" % (behind,))
+              "concepts_behind names a concept whose state differs and one the role clone lacks, never one that is "
+              "the same in both: %r" % (behind,))
         synced, order = [], []
 
         def sync(c):
