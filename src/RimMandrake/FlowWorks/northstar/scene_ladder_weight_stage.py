@@ -9,7 +9,7 @@ ladder, D 3 m deep with a steel wall ladder (a colonist climbs no 3 m wall by hi
   A: a colonist in plain clothes, a flak vest and a charge rifle (about 69 kg) on the pit floor;
   C: a colonist in full flak armor (jacket, pants, simple helmet) with a charge rifle (about 78 kg) on the ground north of the pit;
   B and D: a loaded colonist each, on the ground north of the pit: the same armor and rifle, an archotech arm that raises
-     his carrying capacity, and two granite chunks in his pack (about 128 kg). Owner 2026-11-28: "Please do not use an
+     his carrying capacity, and two granite chunks in his pack (about 124 kg). Owner 2026-11-28: "Please do not use an
      elephant as your test animal. ... Just use an extremely heavy and strong colonist of normal size." and "Modify their
      carrying capacity and give them heavy things to achieve this effect".
 Every colonist is an adult baseliner (body size 1). Each one's Mass and CarryingCapacity are read off the pawn and printed
