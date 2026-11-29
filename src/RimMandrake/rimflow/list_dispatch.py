@@ -207,10 +207,14 @@ def run_mod(it):
     return mw.get("mod") if isinstance(mw, dict) and mw.get("mod") else None
 
 
-def time_script(path, limit, runner=subprocess.run):
+def time_script(path, limit, runner=None):
     """-> probe_result: value(seconds one `python3 <path>` run took from the repo root), or could_not_look(cause) when it
-    did not end inside `limit` or could not start: either way it cannot be a beat's check."""
+    did not end inside `limit` or could not start: either way it cannot be a beat's check. The script runs in a scope of
+    its own from a user service (own_cgroup.run), so its memory is not the tick's; a test's own runner is used as given."""
     import probe_result as PR
+    if runner is None:
+        import own_cgroup
+        runner = own_cgroup.run
     t0 = time.time()
     try:
         runner(["python3", path], cwd=REPO, capture_output=True, text=True, timeout=limit, stdin=subprocess.DEVNULL)
@@ -221,7 +225,7 @@ def time_script(path, limit, runner=subprocess.run):
     return PR.value(round(time.time() - t0, 1))
 
 
-def timed_accept(iid, path, events, st, limit, runner=subprocess.run):
+def timed_accept(iid, path, events, st, limit, runner=None):
     """-> the script's seconds, or None with the cause kept in st (over the bound, or it could not start). Measured once
     per (path, item event count, bound) and kept in st."""
     s = st.setdefault("items", {}).setdefault(iid, {})
@@ -1549,15 +1553,44 @@ def _could_be_recent(path, now, lag):
     return None if age >= lag else "it was written %d s ago, inside the %d s lag" % (max(age, 0), lag)
 
 
-def _runs(ids, now, lag, hosts=None, unread_old=None):
+RECORD_CACHE = "run_records_cache.json"     # in sdir(): the ended run records the last kept tick read (_runs_kept)
+RECORD_CACHE_V = 1
+LIVE_ON_DISK = ("launching", "running")
+
+
+def _runs_kept(ids, now, lag, hosts=None, unread_old=None, keep=False, path=None):
+    """_runs with the record cache of the last kept tick (RECORD_CACHE in sdir()): an ended record whose file has the
+    inode of its entry is not opened again. keep: write the cache back (an applied tick; a dry tick writes nothing).
+    A cache that cannot be read is an empty one: every record is read, as before the cache."""
+    path = path or os.path.join(sdir(create=keep), RECORD_CACHE)
+    got = _read(path, None)
+    cache = got["ended"] if isinstance(got, dict) and got.get("v") == RECORD_CACHE_V and isinstance(
+        got.get("ended"), dict) else {}
+    before = dict(cache)
+    out = _runs(ids, now, lag, hosts, unread_old, cache=cache)
+    if keep and out[0] is not None and cache != before:
+        try:
+            _write(path, {"v": RECORD_CACHE_V, "ended": cache})
+        except OSError as e:     # the next tick reads every record again; the answer is the same
+            print("list_dispatch: the run-record cache %s could not be written (%s: %s)" % (path, type(e).__name__, e),
+                  file=sys.stderr)
+    return out
+
+
+def _runs(ids, now, lag, hosts=None, unread_old=None, cache=None):
     """-> ({item: {"live", "ended", "system"?}}, probe_result of the recent lane launches). hosts: filled with {host:
     live lane runs there}; such runs stay live on their item, and take no own slot. An unreadable record blinds
     the recent count only when it could hold a recent launch (_could_be_recent); an older one goes to `unread_old`
-    (a list) and changes no answer. A folder that cannot be listed blinds the count."""
+    (a list) and changes no answer. A folder that cannot be listed blinds the count.
+    cache: {unit: [inode, item, system cause or None]} of the records whose file says they ended, filled in place to
+    what the folder holds now. An entry whose inode is the file's inode now (os.scandir, no stat) stands for the
+    record: a record is replaced whole (detached_helper.write_record), so a rewritten one has a new inode and is read
+    again. A record that is live on disk is read on every tick (its unit's state is asked, as before)."""
     import detached_helper as DH
     import probe_result as PR
     out, unreadable, recent = {}, [], 0
     hosts = {} if hosts is None else hosts
+    seen = {}
 
     def unread(name):
         p = os.path.join(DH.runs_dir(), name)
@@ -1566,8 +1599,37 @@ def _runs(ids, now, lag, hosts=None, unread_old=None):
             unreadable.append("the run record %s could not be read and %s" % (p, why))
         elif unread_old is not None:
             unread_old.append(p)
+    def records():      # DH.all_records, past the entries of the cache
+        if cache is None:
+            for rec in DH.all_records(unreadable=unread):
+                yield rec, None
+            return
+        with os.scandir(DH.runs_dir()) as it:
+            ents = sorted((u, e.inode()) for e in it for u in (DH.record_unit(e.name),) if u)
+        for u, ino in ents:
+            c = cache.get(u)
+            if isinstance(c, list) and len(c) == 3 and c[0] == ino:
+                seen[u] = c
+                yield None, (u, c[1], c[2])
+                continue
+            rec = DH.read_record(u)
+            if DH.is_record(rec, u):
+                if rec.get("status") not in LIVE_ON_DISK:
+                    fc = FC.of_run(rec)
+                    seen[u] = [ino, rec.get("item"), None if fc.counts else "%s (%s)" % (fc.word, fc.why)]
+                yield rec, None
+            elif rec is None:
+                unread(u + ".json")
     try:
-        for rec in DH.all_records(unreadable=unread):
+        for rec, ended in records():
+            if ended:       # an ended record, as the cache holds it: what the branches below give an ended record
+                u, item, system = ended
+                if item in ids:
+                    r = out.setdefault(item, {"live": [], "ended": []})
+                    r["ended"].append(u)
+                    if system is not None:
+                        r.setdefault("system", {})[u] = system
+                continue
             item = rec.get("item")
             lane = rec.get("next_act_owner") == FAMILY
             if item not in ids and not lane:
@@ -1592,6 +1654,9 @@ def _runs(ids, now, lag, hosts=None, unread_old=None):
                     r.setdefault("system", {})[rec["unit"]] = "%s (%s)" % (fc.word, fc.why)
     except OSError as e:     # no run is seen at all: which items have a live run is unknown too (runs None)
         return None, PR.could_not_look("the run-record folder could not be listed (%s: %s)" % (type(e).__name__, e))
+    if cache is not None:
+        cache.clear()
+        cache.update(seen)
     return out, PR.could_not_look(unreadable[0]) if unreadable else PR.value(recent)
 
 
@@ -2205,8 +2270,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     for iid, d in ordered.items():
         d["urgent"] = WB.urgent_why(iid, getattr(open_[iid], "live_broken", None), blocks)
     on_hosts, unread_old = {}, []
-    runs, recent = _runs(set(ordered), now, cfg["load_lag_s"] if load_lag_s is None else load_lag_s, on_hosts,
-                         unread_old)
+    runs, recent = _runs_kept(set(ordered), now, cfg["load_lag_s"] if load_lag_s is None else load_lag_s, on_hosts,
+                              unread_old, keep=keep)
     systems, bundles_live, join, bundles = None, {}, {}, {}
     if runs is not None:
         import work_bundle as WB

@@ -147,7 +147,8 @@ def _check_tmp():
 
 def run(text, root, timeout=None, env_extra=None):
     """-> (verdict, output): verdict holds | fails | unmeasured. Never raises. A cmd: check gets its own TMPDIR, deleted
-    when the command ends, whatever its verdict. env_extra (check_once.py: the read recorder) is added to its env."""
+    when the command ends, whatever its verdict. env_extra (check_once.py: the read recorder) is added to its env.
+    Called from a user service, the command runs in a transient scope of its own (own_cgroup.run)."""
     p = parse(text)
     if p["kind"] == "unreadable":
         return "unmeasured", p["why"]
@@ -157,8 +158,10 @@ def run(text, root, timeout=None, env_extra=None):
         if tmp:
             env.update(TMPDIR=tmp, TMP=tmp, TEMP=tmp)
         env.update(env_extra or {})
-        try:
-            r = subprocess.run(["bash", "-c", p["cmd"]], cwd=root, capture_output=True, text=True, errors="replace",
+        try:    # in a scope of its own from a user service (own_cgroup): a check's memory is never the beat's or the
+            # list tick's, whose 2G group four check children filled at every tick of 2026-11-27 and 11-28
+            import own_cgroup
+            r = own_cgroup.run(["bash", "-c", p["cmd"]], cwd=root, capture_output=True, text=True, errors="replace",
                                timeout=CMD_TIMEOUT_S if timeout is None else timeout, stdin=subprocess.DEVNULL, env=env)
         except subprocess.TimeoutExpired:
             return "unmeasured", "the command ran past its %gs deadline" % (CMD_TIMEOUT_S if timeout is None else timeout)

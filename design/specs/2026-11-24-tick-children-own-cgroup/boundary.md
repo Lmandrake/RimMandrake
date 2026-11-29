@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/own_cgroup.py`; its callers `detached_helper.take_clone`,
 `maturation_dispatch.land_spend`, `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
-`testq/ingest.rimflow`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
+`testq/ingest.rimflow`, `list_effect.run` and `list_dispatch.time_script`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
 Items `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN` and
 `RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG`.
 Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_own_cgroup.py`. The live outcome check is
@@ -46,6 +46,14 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
 - **history-reads-and-the-filing-use-it.** `_git_log`, `read_nudges`, `source_sha` and the ledger write of `ingest.rimflow`
   go through `run`; `_git_log` names `--since` to git, so git does not walk older history, and its answer stays that of a
   whole walk when a commit's clock is up to a day back. A test's own runner is used as given.
+- **check-children-use-it.** A `cmd:` outcome check (`list_effect.run`, which `check_once` and the list_effect beat call)
+  and an adoption script that the list tick times (`list_dispatch.time_script`, from `timed_accept`) go through `run`,
+  so their memory is never the list tick's or the beat's; the verdict is read from the exit as before. A test's own
+  runner is used as given. (Measured 2026-11-27 and 11-28: every list tick reached its 2G group with four check
+  children at a time; RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS. Outcome check:
+  `acceptance/list_tick_slim_accept.py children`: in a 768M service with no swap, four 250 MB checks and one 250 MB
+  adoption script peaked at 275 MB with the adoption script in the service, 768 MB with all five, and 27 MB through
+  `run`.)
 - **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
   highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The verdict
   judges the launching ticks the journal holds, up to the check's three: a day with few launches is no relapse. On a

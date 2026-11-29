@@ -224,6 +224,15 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   `unread_old` fact, out of the load decision. Another writer's file in the run-record folder is no record and blinds nothing
   (`detached_helper.record_unit`, design/specs/2026-11-24-record-readers/boundary.md). A run-record folder that cannot
   be listed hides which runs are live: every row past the check reads `blind`, says so, and nothing launches.
+- **the-run-records-are-read-once.** The tick reads the run records through `_runs_kept`: an ended record (its file's
+  status is not `launching` or `running`) is kept as its unit, its file's inode (`os.scandir`, no stat), its item and
+  its system cause in `run_records_cache.json` beside the tick's state, and the next tick opens only the records whose
+  inode changed, the new ones, and every record that is live on disk (whose unit state it asks, as before). A record is
+  replaced whole (`detached_helper.write_record`), so a rewritten record has a new inode and is read again; a deleted
+  one leaves the cache. The answer is the answer of a read of every record. A dry tick reads the cache and writes none;
+  a cache that cannot be read reads every record. (Measured 2026-11-29: about 12,000 records, 13.3 s of a 63 s dry tick
+  on Archmagi; RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS. Outcome check:
+  `acceptance/list_tick_slim_accept.py records`.)
 - **idle-room-beside-startable-work-is-told.** Each applied tick of the whole lane reads the rooms left free after its
   launches (`free_room`: Archmagi below its machine line with no pool refusal and a slot or spare load free; a host of
   `hosts` with room) and every row held at a room gate (`slots_full`, `bundle_hold`, `machine_load`, `pool_full`) whose

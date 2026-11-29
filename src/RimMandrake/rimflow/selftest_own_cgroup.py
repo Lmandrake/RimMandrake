@@ -239,6 +239,37 @@ def t_history_reads_and_the_filing_use_it():
         OC.run = keep
 
 
+def t_check_children_use_it():
+    """check-children-use-it (RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS)."""
+    base = os.environ.get("OWN_CGROUP_BASE_DIR")
+    if base:
+        sys.path.insert(0, base)
+    import list_effect as LE
+    import list_dispatch as LD
+    seen = []
+    keep = OC.run
+    OC.run = lambda argv, **kw: seen.append(list(argv)) or subprocess.CompletedProcess(argv, 1, "said", "")
+    try:
+        v = LE.run("cmd:echo probe", TMP)
+        ok("check-children-use-it: a cmd: check runs through run, and its exit is read as before",
+           seen == [["bash", "-c", "echo probe"]] and v == ("fails", "said"), (seen, v))
+        del seen[:]
+        r = LD.time_script("a/b_accept.py", 60)
+        ok("check-children-use-it: an adoption script that the tick times runs through run",
+           seen == [["python3", "a/b_accept.py"]] and r.ok, (seen, r))
+        del seen[:]
+        st = {}
+        LD.timed_accept("IT", "a/c_accept.py", 3, st, 60)
+        ok("check-children-use-it: gather's timed_accept runs through run", seen == [["python3", "a/c_accept.py"]], seen)
+        del seen[:]
+        mine = []
+        LD.time_script("a/b_accept.py", 60, runner=lambda argv, **kw: mine.append(list(argv)))
+        ok("check-children-use-it: a test's own runner is used as given", mine == [["python3", "a/b_accept.py"]] and not seen,
+           (mine, seen))
+    finally:
+        OC.run = keep
+
+
 def tick_lines(peak, wall, launched=None, n=0):
     u, t = TPA.UNIT, "2026-11-24T04:%02d:%02d-08:00 A" % (n // 60, n % 60)
     out = ["%s systemd[1]: Starting %s - x..." % (t, u)]
@@ -321,6 +352,7 @@ def main():
     t_scope_refused_runs_plain()
     t_clone_and_landing_children_use_it()
     t_history_reads_and_the_filing_use_it()
+    t_check_children_use_it()
     t_outcome_check()
     t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds()
     shutil.rmtree(TMP, ignore_errors=True)

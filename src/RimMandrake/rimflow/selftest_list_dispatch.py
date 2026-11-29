@@ -719,6 +719,52 @@ def t_the_tick_counts_recent_lane_launches_before_taking_spare_room():
             "unreadable detached records are no spare room (got %s)" % r["decision"])
 
 
+def t_the_run_records_are_read_once():
+    """the-run-records-are-read-once (RIMMANDRAKE_SLIM_LIST_TICK_TWO_GIG_EVERY_RUN_SWAPS)."""
+    import detached_helper as DH
+    ld = LD()
+    with tempfile.TemporaryDirectory(prefix="ld_cache_") as d, patch.dict(os.environ, RM_DISPATCHER_STATE=d):
+        ids = {"A", "B"}
+        for n, (item, status, result) in enumerate((("A", "finished", "success"), ("A", "finished", "killed: x"),
+                                                    ("B", "refused", "no"), ("C", "finished", "success"))):
+            DH.write_record({"unit": "e%d" % n, "item": item, "at": NOW - 9999, "status": status, "result": result})
+        DH.write_record({"unit": "live", "item": "B", "at": NOW - 1, "status": "launching",
+                         "next_act_owner": "list_dispatch"})
+        opened, real = [], DH.read_record
+
+        def kept(keep=True):
+            del opened[:]
+            out, rc = ld._runs_kept(ids, NOW, 90, {}, [], keep=keep)
+            return (out, rc.ok, rc.value), sorted(opened)
+
+        def every():
+            out, rc = ld._runs(ids, NOW, 90, {}, [])
+            return out, rc.ok, rc.value
+        cpath = os.path.join(ld.sdir(create=False), ld.RECORD_CACHE)
+        with patch.object(DH, "read_record", lambda u, root=None: opened.append(u) or real(u, root)):
+            got, n = kept(keep=False)
+            chk(lambda: got == every() and not os.path.exists(cpath),
+                "the-run-records-are-read-once: a dry tick reads every record and writes no cache")
+            got1, n1 = kept()
+            got2, n2 = kept()
+            chk(lambda: got1 == got2 == every() and len(n1) == 5 and n2 == ["live"],
+                "the-run-records-are-read-once: the next kept tick opens only the record that is live on disk, and "
+                "answers as a read of every record (%s, %s)" % (n1, n2))
+            rec = real("e1")
+            rec["result"] = "success"
+            DH.write_record(rec)
+            os.remove(DH.record_path("e2"))
+            got3, n3 = kept()
+            chk(lambda: got3 == every() and n3 == ["e1", "live"] and "e1" not in (got3[0]["A"].get("system") or {})
+                and "e2" not in str(got3),
+                "the-run-records-are-read-once: a rewritten record is read again and a deleted one is gone (%s)" % n3)
+            with open(cpath, "w", encoding="utf-8") as f:
+                f.write("{")
+            got4, n4 = kept()
+            chk(lambda: got4 == every() and len(n4) == 4,
+                "the-run-records-are-read-once: a cache that cannot be read reads every record (%s)" % n4)
+
+
 def _lag_world():
     """The load-gate fixture: three lane items, two recent lane launches at load 20 (20 + 2 x 2 < 28: room)."""
     import detached_helper as DH
@@ -2717,6 +2763,7 @@ def main():
               t_the_reading_says_each_machines_room,
               t_the_tick_counts_recent_lane_launches_before_taking_spare_room,
               t_an_unreadable_record_blinds_only_what_it_can_change,
+              t_the_run_records_are_read_once,
               t_a_gate_held_on_could_not_look_is_told, t_idle_room_beside_startable_work_is_told,
               t_a_raised_item_goes_first,
               t_a_lane_run_on_a_mod_takes_no_mod_slot,
