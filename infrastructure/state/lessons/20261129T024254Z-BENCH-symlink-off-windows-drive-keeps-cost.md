@@ -1,0 +1,3 @@
+A symbolic link on /mnt/d that points into the Linux drive keeps most of the Windows-drive cost: 300 opens through it cost 2.0 ms each, against 3.2 ms straight on D: and 0.012 ms on ext4 (SteveDesktop, load 0.5, 2026-11-28), because the path walk still crosses to Windows. To move a folder off D:, change the path the programs use; a link is not the move. Also: os.makedirs(d, exist_ok=True) on a folder that exists is one round trip to D: (0.30 ms), so do it once per process, not on every path build.
+item: RIMMANDRAKE_DECIDE_WHAT_MOVES_INTO_WSL_CARD_PICKED_TIMING
+home: design/specs/2026-11-26-slow-actions/wsl_move.md

@@ -1,0 +1,3 @@
+To count which folders on the Windows drive programs read, when the machine has no strace, perf or inotify and no password-free sudo: install a Python audit hook as a .pth in the user's site folder, gated by a flag file that holds an output folder and a deadline. Each Python process counts its own opens, listings and mkdir/rename/remove calls per folder and writes one record at exit; after the deadline a new process counts nothing. It cannot see stat calls, non-Python programs or -I/-s processes. Tool: design/specs/2026-11-26-slow-actions/read_census.py (2026-11-28: 3,101 records in one hour on Archmagi).
+item: RIMMANDRAKE_DECIDE_WHAT_MOVES_INTO_WSL_CARD_PICKED_TIMING
+home: design/specs/2026-11-26-slow-actions/wsl_move.md
