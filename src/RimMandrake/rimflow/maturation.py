@@ -7148,6 +7148,7 @@ def main(argv=None):
                 print("RAN %s: %d offline tests in %.1f s%s%s" % (o.mod, ran["ran"], ran["wall_s"], (
                     "; kept %d already green on this build" % ran["skipped"]) if ran.get("skipped") else "", (
                     "; failed: %s" % ", ".join(ran["failed"])) if ran["failed"] else "") + (
+                    "; not run, command file missing (UNRUN): %s" % ", ".join(ran["unrun"]) if ran.get("unrun") else "") + (
                     "; %s" % ran["error"] if ran.get("error") else ""))
             JC.print_certificate(cv)
             if ran is not None:     # tuning tripwire T2: the thinnest margins first; the verdict above is unchanged

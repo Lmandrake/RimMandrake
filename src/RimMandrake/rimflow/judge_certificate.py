@@ -150,14 +150,17 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     offline deciders (a `record` read), and write back its runs_today with the build it ran on.
     resume (RIMMANDRAKE_RESUME_CERTIFICATE_RERUN_KILLED_AFTER_THIRTY_EIGHT): keep, unrun, a test whose stamp is green on
     the build and command it has now (the evidence a rerun would write); a red, stale or unstamped test still runs.
-    -> {"ran": n, "failed": [ids], "seconds": total, "skipped": kept}; {"ran": 0, "failed": [], "error": why} when the
-    table cannot be read. In-game tests are left alone."""
+    A test whose command names a script (its first word ending in .py) that does not exist under root is not run and not
+    failed (RIMMANDRAKE_FIX_CERTIFICATE_RUN_STAMPS_UNBUILT_TESTS_AS_FAIL: "can't open file" read as FAIL): its stamp is
+    {"ran": false, "result": "UNRUN", "why": "command file missing: <path>"} and its id goes in "unrun".
+    -> {"ran": n, "failed": [ids], "unrun": [ids], "seconds": total, "skipped": kept}; {"ran": 0, "failed": [], "error": why}
+    when the table cannot be read. In-game tests are left alone."""
     tt, err = read_table(root, mod)
     if tt is None:
         return {"ran": 0, "failed": [], "error": err}
     dec = {d for b in tt["bars"] if isinstance(b, dict) and isinstance(b.get("offline_decides"), list)
            for d in b["offline_decides"]}
-    ran, failed, total, skipped = 0, [], 0.0, 0
+    ran, failed, total, skipped, unrun = 0, [], 0.0, 0, []
     for tid, t in tt["tests"].items():
         if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
             continue
@@ -167,6 +170,14 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
                 and old.get("build") == build \
                 and old.get("command") == t["command"]:     # green as certify reads it: a stamp it refuses reruns
             skipped += 1
+            continue
+        script = _command_script(t["command"])
+        if script is not None and not os.path.exists(os.path.join(root, script)):
+            at = now if now is not None else datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            t["runs_today"] = {"ran": False, "result": "UNRUN", "why": "command file missing: %s" % script, "at": at,
+                               "build": build, "command": t["command"]}
+            unrun.append(tid)
+            _write_table(root, mod, tt)
             continue
         t0 = time.time()
         try:
@@ -190,7 +201,15 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
         if rc != 0:
             failed.append(tid)
         _write_table(root, mod, tt)     # after each test: a run killed part way keeps the stamps it earned
-    return {"ran": ran, "failed": failed, "seconds": round(total, 2), "skipped": skipped}
+    return {"ran": ran, "failed": failed, "unrun": unrun, "seconds": round(total, 2), "skipped": skipped}
+
+
+def _command_script(command):
+    """The script a test command runs: its first word ending in .py (after the interpreter), else None (a -c one-liner)."""
+    for w in str(command or "").split():
+        if w.endswith(".py"):
+            return w
+    return None
 
 
 def margin_rows(tt):
