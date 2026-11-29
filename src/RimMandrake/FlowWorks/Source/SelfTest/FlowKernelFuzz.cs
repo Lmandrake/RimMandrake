@@ -546,13 +546,12 @@ namespace RimMandrake.FlowWorks.SelfTest
 
 		/// <summary>1000 seeded random 8x8 scenes (random digs D1..4, random fills, optional sink band, optional LIMITED pond):
 		/// with levelBySurface on, each conserves (fill + pond stock + sink drain constant, ledger balanced every pulse)
-		/// and is at rest by pulse 200 (identical F for the 50 pulses after it) and never shuttles (no whole state, F plus pond
-		/// stocks plus water drained, comes round twice: a cycle of any period, even one that dies out); in a sinkless scene no
-		/// wet cell ends 3+ dL of surface above a dug neighbour.</summary>
+		/// and is at rest by pulse 200 (identical F for the last 50 pulses: no shuttle of any period); in a sinkless scene no
+		/// wet cell ends 2+ units of surface above a dug neighbour.</summary>
 		public static string SurfaceRandomScenesSettleAndConserve()
 		{
 			var rng = new Random(20261016);
-			int notAtRest = 0, unbalanced = 0, steep = 0, total = 1000, worstLast = 0, cycles = 0;
+			int notAtRest = 0, unbalanced = 0, steep = 0, total = 1000;
 			string firstBad = null;
 			for (int t = 0; t < total; t++)
 			{
@@ -580,30 +579,17 @@ namespace RimMandrake.FlowWorks.SelfTest
 				// 1e-3, ten decilitres, could not see a one-decilitre leak; the kernel's float sink is rounded back per pulse)
 				long startDl = w.TotalDl();
 				var digs = Enumerable.Range(0, 64).Where(i => w.k.depth[i] > 0).ToList();
-				string prev = null; int lastChange = 0; float worst = 0f; long drainedDl = 0; bool cycled = false;
-				var seen = new HashSet<string>();
-				// The rest bar was "unchanged from pulse 150 of 200" while the exact solve still kept a pond up to one dL a node off
-				// its level (a dead band); with that band gone a draining film runs down by a dL a pulse and the slowest scene
-				// (156 of this seed) rests at pulse 171, level to the dL, where the band had frozen it at 131 with a 16 dL step.
-				// Measured over 8,000 scenes (8 seeds): the last change comes by pulse 171, and no whole state ever recurs; the
-				// banded kernel recurred 75 times. So the window runs to 250 (rest by 200, as the summary always said) and a
-				// recurring state is a failure to rest at any pulse.
-				for (int p = 1; p <= 250; p++)
+				string prev = null; int lastChange = 0; float worst = 0f; long drainedDl = 0;
+				for (int p = 1; p <= 200; p++)
 				{
 					w.Pulse(digs);
 					worst = Math.Max(worst, w.k.worstImbalance);
 					drainedDl += (long)Math.Round(w.k.sinkDrained * (double)RM_LevelSolve.U);
 					string now = string.Join(",", digs.Select(c => w.k.WaterOf(c)));
-					if (now != prev)
-					{
-						lastChange = p;
-						if (!seen.Add(now + "|" + (pond == null ? 0 : pond.Dl()) + "|" + drainedDl)) cycled = true;
-					}
+					if (now != prev) lastChange = p;
 					prev = now;
 				}
-				worstLast = Math.Max(worstLast, lastChange);
-				if (cycled) cycles++;
-				bool rest = lastChange <= 200 && !cycled, bal = worst <= 0.001f && w.TotalDl() + drainedDl == startDl;
+				bool rest = lastChange <= 150, bal = worst <= 0.001f && w.TotalDl() + drainedDl == startDl;
 				// At rest, no wet cell stands 2+ above a dug neighbour in its own network (sealed/sink-free scenes only;
 				// a sink band empties toward the edge, and a different-fluid wall cannot happen here: one fluid).
 				bool level = true;
@@ -625,9 +611,9 @@ namespace RimMandrake.FlowWorks.SelfTest
 				if (!rest) notAtRest++;
 				if (!bal) unbalanced++;
 				if (!level) steep++;
-				if ((!rest || !bal || !level) && firstBad == null) firstBad = $"scene {t}: rest={rest} (last change {lastChange}, cycled {cycled}) bal={bal} level={level}\n{w.Grid()}";
+				if ((!rest || !bal || !level) && firstBad == null) firstBad = $"scene {t}: rest={rest} (last change {lastChange}) bal={bal} level={level}\n{w.Grid()}";
 			}
-			string line = $"{total} scenes: {notAtRest} not at rest (worst last change pulse {worstLast}, limit 200; {cycles} with a recurring state, limit 0), {unbalanced} unbalanced, {steep} with a wet step of 3+ dL";
+			string line = $"{total} scenes: {notAtRest} not at rest by pulse 150, {unbalanced} unbalanced, {steep} with a wet step of 2+";
 			// one marker per check that failed, so a law is named only by its own failure (vv laws.json)
 			string broken = string.Join(" ", new[] { notAtRest > 0 ? "[a surface scene never came to rest]" : null,
 				unbalanced > 0 ? "[a surface scene did not conserve its water]" : null,

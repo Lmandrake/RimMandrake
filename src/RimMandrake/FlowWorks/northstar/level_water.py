@@ -32,8 +32,8 @@ ONE PULSE, per component (dug squares + the sources they touch, cell-index seed 
   4. PACE: water crosses a pond's or a limitless source's mouth at most per*U per mouth square per pulse ("flowing
      through the mouth", ruled 2026-10-16). If the solve would move more, every node moves the same fraction
      (lambda) of the way from its old water to its solved water, the binding source exactly its limit; the canal
-     squares are then re-solved on their own, so the canal stays level while the pond catches up. A pond exchanges
-     whenever its solve moves it at all: the solve is idempotent, so a settled body moves 0 and nothing shuttles.
+     squares are then re-solved on their own, so the canal stays level while the pond catches up. A pond whose
+     exchange is within the dead band (one dL per node) is left alone, so rounding never shuttles a dL to and fro.
   5. the per-component ledger balances to the dL.
 
 The per-body surface-gap diagnostic (`surface_gaps`) is the instrument northstar/level_surface_bar.py reads live.
@@ -515,9 +515,8 @@ def _solve_domain(o, cells, ponds, limitless_mouths, mouth_edges, fl, pond_befor
     delta = [target[i] - old[i] for i in range(len(nodes))]
     per_u = o.per * U
     lim_total = -sum(delta) if has_lim else 0          # what the limitless source pays toward its target
-    # one_still_surface: a pond exchanges whenever its solve moves it at all (RM_FlowKernel.ExactSolveDomain). A dead band
-    # of one dL per node once left a small pond up to len(nodes) dL short of its solve forever.
-    exchange = has_lim or any(delta[pond_index[b]] != 0 for b in ponds)
+    dead = len(nodes)
+    exchange = has_lim or any(abs(delta[pond_index[b]]) > dead for b in ponds)
     new = list(old)
     if exchange:
         num, den = 1, 1                                # lambda = num / den

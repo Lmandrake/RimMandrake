@@ -493,10 +493,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 }
                 string ds = Digest(scenes), dv = Digest(solves);
                 Console.WriteLine($"    end-state digests: scenes {ds}, solves {dv} ({scenes.Length} + {solves.Length} chars)");
-                // re-pinned 2026-11-28 (fresh read WB-pipeline-read-other-20261128-214105): the exchange dead band removed from
-                // RM_FlowKernel.ExactSolveDomain (one_still_surface, Exact_long_canal_off_a_small_pond_rests_within_one_decilitre)
-                // moves ponds the band used to hold short of their solve; 81DE9B1E05637ECB before.
-                Assert(ds == "CEEAB7678AAF5EEC", $"the pulse scenes no longer end where the kernel before ended them (digest {ds})");
+                Assert(ds == "81DE9B1E05637ECB", $"the pulse scenes no longer end where the kernel before ended them (digest {ds})");
                 Assert(solved == 3000, $"only {solved} of 3000 random solves conserved (sanity probe)");
                 Assert(dv == "3715D3FBB88120C5", $"the level solves no longer give what the solver before gave (digest {dv})");
             });

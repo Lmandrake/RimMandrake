@@ -217,37 +217,6 @@ namespace RimMandrake.FlowWorks.SelfTest
 				Assert(Math.Abs(Total(f) + drained * U - t0) < 1, "kept + drained = start");
 			});
 
-			// one_still_surface ("one surface level, within one decilitre-step, after it settles"): a long canal dug off a
-			// small limited pond. The exchange dead band (one dL per node) once stalled the pond up to nNodes dL short of its
-			// solve, so the settled canal stood a whole band of dL below the pond: 147 dL for 1 pond square + 200 canal squares,
-			// 37 dL for a 3x3 pond + 400 (twin sweep, 2026-11-28). The regime: pond area 1..36 squares against canal length
-			// 10..400; the limit is the bar's one dL, plus 1e-6 for the float of a pond's fractional surface.
-			Case("Exact_long_canal_off_a_small_pond_rests_within_one_decilitre", () =>
-			{
-				double worst = 0; string at = "none"; int cases = 0;
-				foreach (int a in new[] { 1, 3, 6 })
-					foreach (int n in new[] { 10, 50, 200, 400 })
-					{
-						var w = World(a + n + 4, a + 2);
-						var pond = new List<int>();
-						for (int z = 1; z <= a; z++) for (int x = 1; x <= a; x++) pond.Add(z * w.w + x);
-						w.AddBody(false, a * a * 3f, pond);
-						foreach (int c in pond) w.bed[c] = 4;
-						int mz = 1 + a / 2;
-						var canal = Enumerable.Range(1 + a, n).Select(x => mz * w.w + x).ToList();
-						foreach (int c in canal) w.k.depth[c] = 2;
-						Settle(w, canal, 400, out bool cons);
-						Assert(cons, "conserved to the decilitre: pond " + a + "x" + a + " canal " + n);
-						double gapDl = WorstGap(w, out _) / M(1);
-						cases++;
-						if (gapDl > worst) { worst = gapDl; at = "pond " + a + "x" + a + " canal " + n; }
-					}
-				Console.WriteLine("  long canal off a small pond: worst settled gap " + worst.ToString("F2") + " dL at " + at
-					+ ", limit 1 dL, " + cases + " scenes");
-				Assert(worst <= 1 + 1e-6, "settled surface gap " + worst.ToString("F2") + " dL at " + at
-					+ " (limit 1 dL, " + cases + " scenes)");
-			});
-
 			Case("Exact_fuzz_conserves_to_the_decilitre_and_rests_level", () => ExactFuzz(600, 9100, 4, new[] { 2, 4, 4, 6 }));
 
 			// review day 3: every kernel fuzz dug 0.5..2 m only (r.Next(1, 5)), from before digs went to 20 m (P5) and lake floors
