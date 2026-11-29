@@ -161,8 +161,8 @@ COMPANION_GRACE_S = 900     # a hold outlasting a build and a push, and more tha
 FILL_PASS_GRACE_S = 3000
 
 
-def unseen_pick_due(mods):
-    """-> (fault_at, what the filler saw) when NO mod of MODS has been seen by the filler as a pick, else None.
+def unseen_pick_due(mods, now=None, prev=None):
+    """-> (fault_at, what the filler saw, unwalked) when NO mod of MODS has been seen by the filler as a pick, else None.
 
     The filler (testq.fill_once) runs before the steward in each tick, and each fill_rank takes minutes, so a pick that
     becomes owed between the two is seen by the steward first; the next tick's filler queues it. That race raised
@@ -171,27 +171,50 @@ def unseen_pick_due(mods):
     failure: a mod with no record, an unreadable one or a `pick` record (the filler chose it and nothing is pending) is
     a failure, a fault at once. A mod whose last filler verdict was another one is not seen yet: a fault only when
     FILL_PASS_GRACE_S passes with no newer filler pass. When the next pass sees the steward's pick, the job is pending;
-    when it disagrees, its verdict is the one acted on, and the forecast waits for its next pass."""
+    when it disagrees, its verdict is the one acted on, and the forecast waits for its next pass.
+
+    A record older than the last steward pass (PREV, the steward.json this pass read: its `written`) was not written by
+    this tick's filler: the fill loop did not walk the mod (its list was read before a hold was lifted mid-tick:
+    2026-11-29 07:48Z, `pipe on mod:Pyrelands` at 07:44:33Z, a pick record from before the hold read `the fill failed?`
+    at once; STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_HBVIWH_R2). Whatever its verdict, that mod is unseen: a fault
+    FILL_PASS_GRACE_S after the pass that first saw it unwalked. unwalked = {mod: that pass's epoch}, carried on
+    steward.json, so a filler that leaves its loop for good is still a fault after the grace."""
     seen = T.read_json(path(T.FILL_SEEN)) or {}
-    rows = []
+    prev = prev or {}
+    try:
+        walked_since = float(prev.get("written") or prev.get("epoch") or 0) or None
+    except (TypeError, ValueError):
+        walked_since = None
+    first = prev.get("unwalked") if isinstance(prev.get("unwalked"), dict) else {}
+    rows, unwalked = [], {}
     for m in mods:
         r = seen.get(m) if isinstance(seen.get(m), dict) else None
         try:
             ep = float(r["epoch"]) if r else None
         except (KeyError, TypeError, ValueError):
             ep = None
+        if ep is not None and walked_since is not None and now is not None and ep < walked_since:
+            try:
+                t0 = float(first.get(m))
+            except (TypeError, ValueError):
+                t0 = now
+            unwalked[m] = t0
+            rows.append((t0 + FILL_PASS_GRACE_S, "%s %s at %s, not walked by the filler since %s"
+                         % (m, r.get("verdict"), iso(ep), iso(walked_since))))
+            continue
         if ep is None or r.get("verdict") in (None, "pick"):
             return None
         rows.append((ep + FILL_PASS_GRACE_S, "%s %s at %s" % (m, r["verdict"], iso(ep))))
     if not rows:
         return None
-    return min(rows)[0], "; ".join(w for _, w in rows)
+    return min(rows)[0], "; ".join(w for _, w in rows), unwalked
 
 
 def fill_seen_text(mods):
     """-> what fill_seen.json says of MODS, for a pick the filler did not queue: the next sighting can tell a filler that
     chose the pick from one whose loop never walked the mod (2026-11-29 07:48Z, HBVIWH_R2: a pick of Pyrelands read
-    `the fill failed?` six minutes before the filler queued it; which record it read is not on file)."""
+    `the fill failed?` six minutes before the filler queued it: a record from before Pyrelands' pipe-off, which the fill
+    loop had not walked since; unseen_pick_due now reads such a record as unwalked)."""
     seen = T.read_json(path(T.FILL_SEEN))
     if not isinstance(seen, dict):
         return "fill_seen.json unreadable or absent"
@@ -244,7 +267,8 @@ def cause_of(ls):
 PICK_CAUSE = "fill would queue a pick but nothing is pending"
 
 
-def lane_state(now, mods=None):
+def lane_state(now, mods=None, prev=None):
+    """-> the lane's state record (_st). PREV: the steward.json the pass read; None reads no unwalked clock."""
     ss = T.read_json(path("ssh_state.json")) or {}
     if ss.get("down_since"):
         # a live manual pause (an owner's hardware work) outranks the box going dark until the pause expires: its
@@ -332,10 +356,10 @@ def lane_state(now, mods=None):
     if "pick" in by:
         what = "fill would queue %s but nothing is pending" % "; ".join(
             "%s: %s" % (m, ",".join(plans[m]["pick"])) for m in by["pick"])
-        due = unseen_pick_due(by["pick"])
+        due = unseen_pick_due(by["pick"], now, prev)
         if due:
-            return _st("IDLE_EMPTY", "%s; the filler's last pass saw %s: its next pass sees the pick" % (what, due[1]),
-                       due[0], cause=PICK_CAUSE)
+            return dict(_st("IDLE_EMPTY", "%s; the filler's last pass saw %s: its next pass sees the pick"
+                            % (what, due[1]), due[0], cause=PICK_CAUSE), unwalked=due[2])
         return _st("IDLE_EMPTY", "%s (the fill failed?); the filler's record: %s" % (what, fill_seen_text(by["pick"])), 0,
                    cause=PICK_CAUSE)
     if "companion" in by:   # the stager is failing or behind: the filler holds rather than die at deploy
@@ -1109,7 +1133,7 @@ def _steward_pass(now, mods):
     pass_t0 = time.monotonic()
     now = time.time() if now is None else now
     prev = T.read_json(path("steward.json")) or {}
-    ls = lane_state(now, mods)
+    ls = lane_state(now, mods, prev)
     fault = ls["fault_at"] is not None and now >= ls["fault_at"]
     inc, last_item = prev.get("incident"), prev.get("last_item")
     settle_wake(inc, now)
@@ -1182,6 +1206,8 @@ def _steward_pass(now, mods):
     rec = {"ts": iso(now), "epoch": now, "state": ls["state"], "fault": fault, "reason": ls["reason"],
            "jobs": ls["jobs"], "incident": inc, "last_item": last_item, "to_retire": to_retire,
            "since": prev.get("since") if prev.get("state") == ls["state"] and prev.get("fault") == fault else iso(now)}
+    if ls.get("unwalked"):      # unseen_pick_due's clock: a mod the filler's loop did not walk since the last pass
+        rec["unwalked"] = ls["unwalked"]
     if rec["since"] == iso(now) and (prev.get("state"), prev.get("fault")) != (ls["state"], fault):
         jlog({"ts": iso(now), "event": "state", "state": ls["state"], "fault": fault, "reason": ls["reason"],
               "from": prev.get("state")})

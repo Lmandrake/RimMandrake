@@ -38,6 +38,11 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   `epoch` only when a record has no `written`.
 - **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket at the first rung.
 - **pick-the-filler-has-not-seen.** A pick that the filler's last pass did not see (its `fill_seen.json` record names another verdict) is not a fault until `FILL_PASS_GRACE_S` passes with no newer filler pass. A pick that the filler chose and did not queue, or one with no filler record, is a fault at once.
+- **pick-of-a-mod-the-filler-did-not-walk-this-tick.** A filler record older than the last steward pass (`steward.json`
+  `written`) was not written by this tick's fill loop (its mod list was read before a hold was lifted mid-tick). A pick of
+  that mod is not a fault until `FILL_PASS_GRACE_S` after the pass that first saw it unwalked; that clock rides on
+  `steward.json` `unwalked`, so a filler that leaves its loop for good is still a fault. A pick record that the filler
+  wrote since the last steward pass stays a fault at once.
 - **a-lane-cause-ticket-seen-in-two-incidents-gets-one-work-run.** `incidents(events)` reads a cause ticket's own ledger
   events: a steward block (`WAIT`) is one ended incident, with the alarm text and the recovery note before it, and an
   `unblock` is a live one. `offer(inc, run_times)` returns `offer` for two ended incidents, no live one and no Work run

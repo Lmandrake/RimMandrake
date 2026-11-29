@@ -313,6 +313,55 @@ def t_pick_the_filler_has_not_seen(W, T, reset, now):
         reset()
 
 
+def t_pick_of_a_mod_the_filler_did_not_walk_this_tick(W, T, reset, now):
+    """2026-11-29 07:48:34Z (STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_HBVIWH_R2): `pipe on mod:Pyrelands` landed at
+    07:44:33Z, mid-tick. The fill loop's mod list was read before it (Pyrelands held: not walked); the steward's list was
+    read after it (Pyrelands planned: a pick). Pyrelands' fill_seen record was from before its hold, so the steward read
+    `the fill failed?` at once; the next tick's filler queued the pick at 07:54. A record older than the last steward
+    pass was not written by this tick's filler: that pick is unseen, a fault only FILL_PASS_GRACE_S after the steward
+    first saw it unwalked (the clock rides on steward.json), never at once. A pick the filler wrote since stays a fault
+    at once."""
+    S = W.S
+    real = T.fill_plan
+    sj = T.q("steward.json")
+    saved = T.read_json(sj)
+    try:
+        reset()
+        T.fill_plan = lambda *a, **k: {"verdict": "pick", "pick": ["ground_deep_ash"], "text": "would queue ground_deep_ash"}
+        S.dump({"epoch": now - 600, "written": now - 400, "state": "EXHAUSTED", "fault": False}, sj)
+        S.dump({"Mock": {"verdict": "pick", "epoch": now - 2 * 86400, "at": W.iso(now - 2 * 86400)}}, T.q("fill_seen.json"))
+        ls = W.lane_state(now, ["Mock"], T.read_json(sj))
+        check(ls["state"] == "IDLE_EMPTY" and ls["fault_at"] is not None and ls["fault_at"] > now,
+              "HBVIWH_R2: a pick of a mod this tick's filler did not walk (its record predates the last steward pass) "
+              "is no fault at once: fault_at=%s now=%s: %s" % (ls["fault_at"], now, ls["reason"][:200]))
+        check((ls.get("unwalked") or {}).get("Mock") == now,
+              "HBVIWH_R2: the steward starts the unwalked clock the pass it first sees it: %s" % ls.get("unwalked"))
+        S.dump({"epoch": now - 600, "written": now - 400, "state": "IDLE_EMPTY", "fault": False,
+                "unwalked": {"Mock": now - W.FILL_PASS_GRACE_S - 1}}, sj)
+        ls = W.lane_state(now, ["Mock"], T.read_json(sj))
+        check(ls["fault_at"] is not None and ls["fault_at"] <= now,
+              "HBVIWH_R2: a mod the filler has not walked for the grace is a fault (the filler left its loop): "
+              "fault_at=%s now=%s" % (ls["fault_at"], now))
+        S.dump({"Mock": {"verdict": "pick", "epoch": now - 120, "at": W.iso(now - 120)}}, T.q("fill_seen.json"))
+        ls = W.lane_state(now, ["Mock"], T.read_json(sj))
+        check(ls["fault_at"] == 0 and not ls.get("unwalked"),
+              "HBVIWH_R2: a pick the filler wrote since the last steward pass and did not queue is a fault at once: "
+              "%s %s" % (ls["fault_at"], ls.get("unwalked")))
+        rec = W.steward_pass(now=now + 5, mods=["Mock"])
+        S.dump({"Mock": {"verdict": "pick", "epoch": now - 2 * 86400, "at": W.iso(now - 2 * 86400)}}, T.q("fill_seen.json"))
+        rec = W.steward_pass(now=now + 400, mods=["Mock"])
+        check(rec and (rec.get("unwalked") or {}).get("Mock") == now + 400,
+              "HBVIWH_R2: the steward pass writes the unwalked clock into steward.json: %s" % (rec or {}).get("unwalked"))
+    finally:
+        T.fill_plan = real
+        for f in ("fill_seen.json", "steward.json"):
+            if os.path.exists(T.q(f)):
+                os.remove(T.q(f))
+        if saved is not None:
+            S.dump(saved, sj)
+        reset()
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_steward_")
     try:
@@ -842,6 +891,7 @@ def main():
               "IDLE_EMPTY, a fault (an evidence gap): %s" % ls["reason"])
         t_steward_does_not_cry_idle_empty_on_a_chain_the_filler_drops(W, T, reset, base)
         t_pick_the_filler_has_not_seen(W, T, reset, base)
+        t_pick_of_a_mod_the_filler_did_not_walk_this_tick(W, T, reset, base)
         real = T.fill_plan
         try:
             T.fill_plan = lambda *a, **k: {"verdict": "exhausted", "text": "nothing to fill"}
