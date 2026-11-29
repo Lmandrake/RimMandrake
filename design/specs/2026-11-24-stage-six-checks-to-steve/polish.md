@@ -1,3 +1,4 @@
 - GimmeSomeSlack/validation.py lines 236-247: the offline gate's 600 s guard is under a real run of its C# selftest (435 s on Archmagi, over 900 s on SteveDesktop).
 - sc_look_menu_icons and sc_pole_south_of_tree need a screenshot judged, so the lane reads them COULD NOT LOOK and sends them again every 2 h while the visit is open.
 - visit_feed: chain jobs' rows (modcheck's own list) can never count; each writes COULD NOT LOOK rows.
+- src/RimMandrake/Utils/testq/visit_rows.py `rows_of`: when `matched` refuses an identity (its mod list is not its tier's), the row's detail still says "the build identity could not be read"; the true cause is only in the prefix that `ingest` adds. Say "the build identity does not count here" for that case.
