@@ -236,17 +236,31 @@ def t_the_list_names_each_repo_mod():
         except BM.ListUnreadable:
             bad_tier = True
         lone = [m["mod"] for m in BM.list_repo_mods(t.root, "GimmeSomeSlack")] == ["GimmeSomeSlack"]
+        put(os.path.join(t.root, "design", "concepts", "FlowWorks", "version", "small_list.json"),
+            json.dumps({"mod": "FlowWorks", "tier": "flowworks_list", "also": {}}))
+        put(os.path.join(t.root, "src", "RimMandrake", "Biomes.compose.json"), "{not json")
+        try:
+            BM.list_repo_mods(t.root, "FlowWorks")
+            bad_compose = False      # a list with Baroque Biomes silently gone: the 2026-11-28 stale Pyrelands DLL
+        except BM.ListUnreadable:
+            bad_compose = True
     finally:
         t.close()
-    return ok and bad_file and bad_tier and lone
+    return ok and bad_file and bad_tier and lone and bad_compose
 
 
 def t_the_plan_reads_every_repo_mod_of_the_list():
     t = Tree()
     try:
         st = M.deploy_state(t.root, "FlowWorks")
-        return (st["state"] == "drift" and any(DLL in x for x in st["loaded"]) and "--compose biomes" in st["fix"]
-                and "--with FlowWorks" in st["fix"] and "--with GimmeSomeSlack" in st["fix"])
+        composed = (st["state"] == "drift" and any(DLL in x for x in st["loaded"]) and "--compose biomes" in st["fix"]
+                    and "--with FlowWorks" in st["fix"] and "--with GimmeSomeSlack" in st["fix"])
+        # no compose file: nothing is composed, so each repo mod (the shell too) is a plain --mod (WreckedMachines' list)
+        os.remove(os.path.join(t.root, "src", "RimMandrake", "Biomes.compose.json"))
+        args, _ = M.list_deploy_args(t.root, "FlowWorks")
+        plain = (args is not None and "--compose" not in args and sorted(
+            a for i, a in enumerate(args) if i and args[i - 1] == "--mod") == ["BiomesShell", "FlowWorks", "GimmeSomeSlack"])
+        return composed and plain
     finally:
         t.close()
 
@@ -296,7 +310,10 @@ def t_a_row_records_each_list_mod():
         put(os.path.join(t.mods, "RimMandrake.Biomes", DLL), b"MZ old build")
         put(os.path.join(t.mods, "RimMandrake.Biomes", DLL + ".srchash"), "src new\n")
         dll_only = BM.identity(t.root, "FlowWorks", **kw)["list_builds"]["Pyrelands"]["current"] is False
-        return stale and not mixed and dll_only
+        shutil.rmtree(os.path.join(t.mods, "GimmeSomeSlack"))
+        gone = BM.identity(t.root, "FlowWorks", **kw)["list_builds"]["GimmeSomeSlack"]
+        unread = gone["current"] is None and gone["pid"] == "mandrake.rm.gimmesomeslack" and bool(gone["why"])
+        return stale and not mixed and dll_only and unread
     finally:
         t.close()
 
