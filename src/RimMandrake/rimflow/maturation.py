@@ -792,11 +792,12 @@ def _mtime_or_now(fp):
 
 
 def owner_override(root, mod, owner, opened, base, what):
-    """The one rule by which his OWNER event overrides a stage reading (the clauses exit_met and build_match): the event
+    """The one rule by which his OWNER event overrides a stage reading (the clauses exit_met, build_match and
+    walk_checks_stand): the event
     is his on the OWNER shard (owner_event), no launched run wrote it (no role_unit), and it is newer than the reading
     (the newest of `opened`, the cycle or visit's opening, and the evidence files under `base`). -> (event, how) when it
-    overrides, else (None, why not). design/specs/2026-11-21-rerun-only-related/boundary.md, his-newer-word-passes-
-    build-match."""
+    overrides, else (None, why not). design/specs/2026-11-29-his-word-passes-build-match/boundary.md,
+    his-newer-word-passes-build-match and his-newer-word-passes-walk-checks-stand."""
     ev, ohow = owner_event(root, owner)
     if ev is not None and str(ev.get("role_unit") or "").strip():
         return None, "%s; a launched run wrote it (%s), so it is not his word" % (ohow, ev["role_unit"])
@@ -819,18 +820,27 @@ def owner_override(root, mod, owner, opened, base, what):
 
 
 def his_word_line(rec):
-    """-> one line naming the checks that nobody ran on the walked build, because the move into pre_human passed the
-    build match on his word (move-records-checks-standing-on-his-word); None when the record's last move into pre_human
-    did not, or the record stands before that stage again."""
+    """-> one line naming the checks that nobody ran on the walked build, because a move of this arrival (the last move
+    into pre_human, or the move from it into his_walk) passed the build match or walk_checks_stand on his word
+    (move-records-checks-standing-on-his-word, move-records-walk-checks-standing-on-his-word); the newest such move
+    speaks. None when no move of this arrival did, or the record stands before pre_human again."""
     if (rec or {}).get("stage") not in ("pre_human", "his_walk", "passed"):
         return None
-    last = [m for m in rec.get("moves") or [] if m.get("to") == "pre_human"]
-    hw = last[-1].get("build_match_on_his_word") if last else None
-    if not hw:
+    moves = rec.get("moves") or []
+    at = [k for k, m in enumerate(moves) if m.get("to") == "pre_human"]
+    mv = [m for m in moves[at[-1]:] if m.get("to") in ("pre_human", "his_walk") and m.get("build_match_on_his_word")
+          ] if at else []
+    if not mv:
         return None
+    hw = mv[-1]["build_match_on_his_word"]
     runs = hw.get("to_run") or []
-    return "build match on his word (%s, %s): %d check(s) nobody ran on the walked build: %s; reading: %s" % (
-        hw.get("owner_event"), last[-1].get("at"), len(runs), ", ".join(runs) or "none listed", hw.get("reading"))
+    what = "%d check(s) nobody ran on the walked build: %s" % (len(runs), ", ".join(runs) or "none listed")
+    if not runs and hw.get("unread"):
+        what = "the checks owed on the walked build could not be read"
+    clause = hw.get("clause") or "build_match"
+    return "%s on his word (%s, %s): %s; reading: %s" % (
+        "build match" if clause == "build_match" else clause, hw.get("owner_event"), mv[-1].get("at"), what,
+        hw.get("reading"))
 
 
 def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=None):
@@ -1152,7 +1162,8 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                                                 "%s/visit_%d" % (INGAME_DIR, n), "in-game visit %d" % n)
                     if ev is not None:
                         bm_good = True
-                        his_word_bm = {"owner_event": owner, "to_run": list(bm["rerun"]) if bm else [],
+                        his_word_bm = {"owner_event": owner, "clause": "build_match",
+                                       "to_run": list(bm["rerun"]) if bm else [],
                                        "deploy": (bm or {}).get("deploy") or None, "reading": bm_read}
                 clause("build_match", "every in-game check's last row counts on the build he walks: its game build "
                        "equals the walk's, a membership change to its reference list adds or drops no mod it reads, "
@@ -1180,12 +1191,23 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                            dict.fromkeys(str(r.get("check")) for r in uo)), cost="rerun",
                        why_sound="spec Stage 3 exit: an in-game check that no free game could take is UNRUN until a live run of it")
         elif cur == "pre_human":
+            wc_read = "; ".join(["owed: %s (%s)" % (t, w) for t, w in wo["owed"].items()] +
+                                ["could not look: %s" % w for w in wo["why"]])
+            wc_good, wc_how = not wo["owed"] and not wo["why"], "none in the request"
+            if not wc_good and owner:   # his word passes it under the one rule of exit_met and build_match
+                n = max(1, len(ingame_openings(rec)))
+                ev, wc_how = owner_override(root, mod, owner, ingame_openings(rec).get(n),
+                                            "%s/visit_%d" % (INGAME_DIR, n), "in-game visit %d" % n)
+                if ev is not None:      # move-records-walk-checks-standing-on-his-word
+                    wc_good = True
+                    his_word_bm = {"owner_event": owner, "clause": "walk_checks_stand", "to_run": list(wo["owed"]),
+                                   "unread": list(wo["why"]), "deploy": None, "reading": wc_read}
             clause("walk_checks_stand", "no in-game check is owed on the build he walks: no UNRUN row is left, and no "
-                   "change since a check's last row touches it or cannot be related to it (walk_owed)",
-                   not wo["owed"] and not wo["why"], [rec_ref, rel(mod, UNRUN_FILE)],
-                   observed="; ".join(["owed: %s (%s)" % (t, w) for t, w in wo["owed"].items()] +
-                                      ["could not look: %s" % w for w in wo["why"]]),
-                   would_pass="python3 src/RimMandrake/rimflow/build_match.py check --mod %s names no check to run" % mod,
+                   "change since a check's last row touches it or cannot be related to it (walk_owed), or his OWNER "
+                   "event newer than the visit's reading overrides it", wc_good, [rec_ref, rel(mod, UNRUN_FILE)],
+                   observed="%s; owner override: %s" % (wc_read, wc_how),
+                   would_pass="python3 src/RimMandrake/rimflow/build_match.py check --mod %s names no check to run, or "
+                              "--owner-said OWNER:<tsn> naming his event newer than the visit's reading" % mod,
                    fix="the tick sends the mod back to Stage 6 for only these checks (autovisit); by hand: maturation.py "
                        "advance %s --to in_game" % mod if wo["owed"] else "repair what could not be read, then advance again",
                    cost="rerun", why_sound="root CLAUDE.md, After a change, only the checks that the change touches run "
