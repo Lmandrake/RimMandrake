@@ -385,15 +385,27 @@ def _choose_hydrology(landform, field6_text, tile, rng):
     return kind, cause
 
 
+PREMISE_TEMPLATES = [
+    "A %s dominates the map; the only way through is at the %s.",
+    "One %s cuts the ground, and everything answers to the %s.",
+    "A %s shapes the whole map, anchored on the %s.",
+]
+
+
+def _premise_groups(premise):
+    """-> the set of NOUN_TABLE landform groups that `premise` names (validate rule 5 allows one)."""
+    return {tuple(sorted(ids)) for rx, ids in NOUN_TABLE if re.search(rx, premise, re.I)}
+
+
+# An anchor position whose plain words name another landform's noun group (rule 5) is written in other words in the
+# premise; the plan's anchor keeps the position id.
+POSITION_WORDS = {"inlet_shore": "inlet", "table": "flat top"}
+
+
 def _build_premise(landform, position, rng):
     noun = COMMON_NOUN[landform]
-    templates = [
-        "A %s dominates the map; the only way through is at the %s.",
-        "One %s cuts the ground, and everything answers to the %s.",
-        "A %s shapes the whole map, anchored on the %s.",
-    ]
-    t = rng.choice(templates)
-    return t % (noun, position.replace("_", " "))
+    t = rng.choice(PREMISE_TEMPLATES)
+    return t % (noun, POSITION_WORDS.get(position, position.replace("_", " ")))
 
 
 def _build_history(field8_text, no_roads, rng):
@@ -603,11 +615,7 @@ def validate(plan_dict):
 
     premise = p.get("premise", "")
     if isinstance(premise, str) and lf_id:
-        hitgroups = set()
-        for rx, ids in NOUN_TABLE:
-            if re.search(rx, premise, re.I):
-                hitgroups.add(tuple(sorted(ids)))
-        if len(hitgroups) > 1:
+        if len(_premise_groups(premise)) > 1:
             errs.append("rule5: premise contains more than one landform noun group: %r" % premise)
 
     calib = p.get("calibration", {}) if isinstance(p.get("calibration"), dict) else {}
@@ -834,6 +842,19 @@ def _cmd_selftest(sheet):
               % (s, p["landform"]["id"], distinct, ratio,
                  "PASS" if gt["passed"] else "FAIL", "in-band" if in_band else "out-of-band"))
 
+    # rule 5 on every premise the chooser can write: each landform x anchor position x template names one noun group.
+    # A position word from another group ("shore", "table") made plans that validate refused (fresh read, 2026-11-28:
+    # 173 of 2,600 plans over 26 sheets x seeds 1-100; DryLake + inlet_shore, Badlands + table).
+    two_groups = []
+    for lf, positions in sorted(ANCHOR_TABLE.items()):
+        for pos in positions:
+            for tpl in PREMISE_TEMPLATES:
+                text = _build_premise(lf, pos, type("Pick", (), {"choice": staticmethod(lambda seq, tpl=tpl: tpl)})())
+                if len(_premise_groups(text)) > 1:
+                    two_groups.append(text)
+    for text in two_groups:
+        print("premise names two noun groups: %r" % text, file=sys.stderr)
+    ok_premises = not two_groups
     ok_variety = len(landforms) >= 4
     ok_distinct = distinct_ok == 8
     ok_band = band_ok >= 6
@@ -849,7 +870,8 @@ def _cmd_selftest(sheet):
               "validate(all pass)": ok_validate,
               "defnames(all known)" + ("" if dump_names else " [UNMEASURED]"): ok_defnames,
               "distinct_terrains(>=10, all 8)": ok_distinct,
-              "perim_area(2.4-3.3, >=6/8)": ok_band}
+              "perim_area(2.4-3.3, >=6/8)": ok_band,
+              "premises(one noun group, every landform x position)": ok_premises}
     for name, v in checks.items():
         print("  %-32s %s" % (name, "PASS" if v else "FAIL"))
     passed = sum(1 for v in checks.values() if v)
