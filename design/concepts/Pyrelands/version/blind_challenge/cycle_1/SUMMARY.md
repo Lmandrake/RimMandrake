@@ -75,6 +75,18 @@ comp, hawk sighting letter) keep the kernels' promises.
 plant, `planted_results.jsonl`). `maturation.py red-seen` recorded both deciders (patches in `lane2/patches/`). Check
 repairs owe no fresh reader; no mod code was changed.
 
+## Pipeline defect found and fixed
+`maturation.py certificate Pyrelands --to in_game --run` (run to clear the next step's stale-stamp refusal) overwrote the
+stamps of the three specified-not-built scenario tests with `ran: true, rc 2, FAIL` ("can't open file"): a test that could
+not be looked at read as a failed one. Fixed in `judge_certificate.run_offline` (a missing command file is stamped
+`ran: false, UNRUN`, listed as not run, never failed), item RIMMANDRAKE_FIX_CERTIFICATE_RUN_STAMPS_UNBUILT_TESTS_AS_FAIL,
+**1db2ef6670**; acceptance test `src/RimMandrake/rimflow/acceptance/guard_certificate_missing_file_accept.py` FAIL 3/8 on
+the parent, PASS 8/8 on the fix; 199 pipeline checks green at publish. `maturation_advance` was recalibrated (its brief,
+maturation.py, changed): CALIBRATED, 3 of 3 planted cases. Both fixed files were already FLAGGED, so no fresh reader is
+owed. The certificate was then rerun: **CERTIFICATE Pyrelands (to in_game): OK**, the three tests stamped UNRUN.
+Seen, not mine: a full `refusal_contract.py calibrate` also re-ran `set_down_judge`'s free check, and 4 cases (n01, n10,
+n11, n16) came out the other way, over its limit of 3; that registry change was not committed (it is not this run's).
+
 ## Steward's decisions enacted
 None. The sealed file (`Pyrelands-1795938317.md.sealed.md`) holds six dated 0.1.0 lines (holds, releases, a re-pin, a bar
 added); every hold in it is released, and none asks anything of this cycle.
