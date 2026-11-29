@@ -130,7 +130,7 @@ for _, _, _, _, _, _, (qx, qz, qw, qh), _ in ST:
     c("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % (qx, qz, qw, qh))
 out["shots"] = []
 for k, n, _, _, _, _, (qx, qz, qw, qh), _ in ST:
-    p = os.path.join(EVID, "walk", "station_%s_%s.png" % (k, n.replace(" ", "_")))
+    p = os.path.join(r"D:\ClaudeWork\rimmandrake\showings\pyre020_visit1_walk", "station_%s_%s.png" % (k, n.replace(" ", "_")))  # over 1 MB: outside the repo; scripts/tojpg.py makes the record copies
     os.makedirs(os.path.dirname(p), exist_ok=True)
     cap = c("jawa/artboard_capture", x=qx, z=qz, w=qw, h=qh, ppc=48, path=p)
     out["shots"].append((k, n, cap.get("success"), p))

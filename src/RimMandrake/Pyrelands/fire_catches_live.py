@@ -483,7 +483,10 @@ def register(suite, V):
             tried.append((z, walk))
             print("[fcr-check] stage: row %d walks %d of %d after planting; next row (%d tried)" % (z, walk, need, len(tried)),
                   flush=True)
-            reads = [(rz, rd) for rz, rd in reads if rz != z]
+            # every remaining row's corridor is read again too: after a planting the first reads no longer describe the map (visit 1,
+            # fire_catches_7: one row dropped, then '0 clean' among 18 rows that were clean before it)
+            reads = [(rz, kv(call(t, PROBE, "Corridor", "%d,%d,%d,%d,%d" % (SPARK_X, rz, BEARING, DAY_REACH, HALF_W))))
+                     for rz, _rd in reads if rz != z]
             # the planting changed the map's fuel: every row's walk is read again on it (visit 1: the planted run kept the
             # pre-planting walks and found no row among 17 after two drops)
             walks = dict((rz, fuel_walk(fuel, (SPARK_X, rz), BEARING, need, HALF_W)) for rz, _rd in reads)

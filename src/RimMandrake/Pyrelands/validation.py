@@ -4338,6 +4338,13 @@ def _pin_harvester(t, cid):
     """Set the harvester's Plants to FRUIT_HARVESTER_PLANTS, so both rows harvest at one known speed. -> the
     set_pawn_skill reply (its `before` is the colonist's own level, kept as evidence); UNMEASURED when it cannot."""
     r = t.bridge_call("jawa/set_pawn_skill", pawn=cid, skill="Plants", level=FRUIT_HARVESTER_PLANTS)
+    if _live(t) and "DISABLED" in str((r or {}).get("message", "")).upper():
+        # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): the spawned harvester's backstory disabled Plants outright and
+        # the row read UNMEASURED. Its adulthood backstory is cleared (jawa/set_pawn_backstory refreshes the disabled work
+        # types) and the pin is tried once more; a childhood, trait or gene that disables Plants still reads UNMEASURED.
+        _note(t, "harvester's Plants disabled; adulthood backstory cleared", t.bridge_call("jawa/set_pawn_backstory", pawn=cid,
+                                                                                               adulthood="none"))
+        r = t.bridge_call("jawa/set_pawn_skill", pawn=cid, skill="Plants", level=FRUIT_HARVESTER_PLANTS)
     if _live(t) and not ((r or {}).get("success") and (r or {}).get("readBackMatches", True)):
         _unmeasured(t, "the harvester's Plants could not be set to %d, so its harvest speed is unknown: %r"
                     % (FRUIT_HARVESTER_PLANTS, r))
@@ -6325,6 +6332,7 @@ OFF_CONTROL_HOLDS = ("fireClockEnabled", "fireHawkSpreadEnabled", "furnaceTherma
 # found no cell read 0 fires and the control could not fail (visit 3). Four more retries; with the toggle off nothing else
 # lights, so the longer window only makes the PASS stricter. Visit 4's probe (burnLineEnabled on, the other sources held
 # off) read 1-2 burn-line fires at every sample from the window's end to 15000 ticks past it.
+OFF_CONTROL_SPARK_SETTLE_TICKS = 300   # a Spark's flight is well under this (vanilla Projectile speed over the spread range)
 OFF_CONTROL_WAIT_TICKS = BURN_STAGED_WAIT_TICKS   # it played the 120,000-tick quiet window until visit 9
 # The walk's off spells (gate, roster, R8 master) stage no quiet counter: each must play the whole quiet window plus the
 # watch intervals and four reseed retries, or an ignored switch relights nothing in the spell and reads PASS (visit 8).
@@ -6343,6 +6351,14 @@ def _burn_line_off_control(t):
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
         trace = {}
         try:
+            _extinguish(t)
+            # SITE (Pyrelands 0.2.0 visit 1, 2026-11-29, ArchSmall): vanilla fire spreads by throwing Spark projectiles too, and a
+            # spark still in flight when the map is put out lands after it and starts a fire that spreads by vanilla's rules:
+            # jawa/fire_journal named Spark.Impact (instigator a fire-hawk, the burned share's last fires) as the source of the
+            # window's fires; burn_line_r2 and r3 read 49 and 21 fires, r4 0 (its spark guttered). The sparks are let land
+            # and the map is put out again before the window.
+            _wait(t, OFF_CONTROL_SPARK_SETTLE_TICKS)
+            trace["sparkFires"] = len(_r6_fires(t)) if _live(t) else None
             _extinguish(t)
             trace["afterExtinguish"] = len(_r6_fires(t)) if _live(t) else None
             trace["weatherAtStart"] = _off_control_sky(t)
