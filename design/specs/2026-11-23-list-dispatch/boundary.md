@@ -313,6 +313,16 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   (`blocked`, naming the run); a third ended incident makes one more. An incident record that cannot be read reads `blind`
   (could not look) and is never offered. The earlier runs of the ticket stop no later offer. The gates (pause, off, hold,
   slots, load, account) bind an offer like any launch. The rule that counts incidents lives in `lane_ticket.py` only.
+- **the-code-review-pause-holds-a-review-by-what-it-is.** While `code_review_pause.on` is true in
+  `list_dispatch.json`, `_off` holds a code review ticket whatever its name (`review_reading`, pure): its id matches an
+  `id_patterns` entry; its title starts with the filing prefix of `fresh_reader.py` or `new_machinery_review.py`; its
+  check runs `fresh_reader.py holds` or `new_machinery_review.py`; its title or check names `roles/code_review.md`; or
+  its kind is `review` and its title says a fresh read, a full-file read or review, or a code review. Its row reads
+  `off`, "code review is paused". A ticket of another kind whose name holds READ or REVIEW, a kind-review ticket that
+  is not a code review (an in-game walk), and a fix of a review tool are not held. Facts that hold neither the kind
+  nor the title read `blind`, "could not look", and launch nothing. With the pause off, nothing is read and nothing is
+  held. Measured 2026-11-27: the hand-named fresh read RIMMANDRAKE_READ_RERUN_IN_CHECKS_TREE_FIX_FRESH_ONCE matched no
+  pattern and ran on SteveDesktop during the pause.
 - **the-game-work-pause-holds-every-route-of-game-work.** While `game_work_pause.on` is true in `list_dispatch.json`,
   the lane starts no run for a ticket of game work: no Shape run, no Work launch, no work bundle (a ready row or a
   ticket that joins one), no onboarding run, no Codex lane run, and no Shape name of an old ticket with no home. The

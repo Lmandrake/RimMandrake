@@ -1178,16 +1178,52 @@ def _pause_cnl(e):
         os.path.basename(CFG_PATH), type(e).__name__, _one(e, 200))
 
 
-def _paused_class(iid):
+class KindUnread(ValueError):
+    """The kind and title of a ticket could not be read."""
+
+
+REVIEW_BRIEF = "roles/code_review.md"
+REVIEW_WORDS = re.compile(r"\b(fresh\s+read(er)?|full-file\s+(read|review)|code\s+review)\b", re.I)
+
+
+def review_reading(iid, facts, patterns):
+    """-> why the ticket is a code review ticket, or None when it is not. Pure; could not look is never "not a review".
+    The pause holds a review by what it is, not only by its name (item
+    RIMMANDRAKE_PAUSE_REVIEWS_BY_KIND_HAND_NAMED_READER_RAN: a hand-named fresh read ran during the pause): its id matches a pattern; its title carries the prefix of the filer of a fresh read or of a blind
+    machinery review, or its check runs that filer's check; its title or check names the code review brief; or its kind
+    is review and its title says a fresh read, a full-file read or a code review. Raises KindUnread when `facts` holds
+    neither its kind nor its title."""
+    if any(re.search(p, iid) for p in patterns):
+        return "its id matches a review pattern"
+    if not isinstance(facts, dict) or ("kind" not in facts and "title" not in facts):
+        raise KindUnread("the kind and title of %s could not be read" % iid)
+    import fresh_reader as FR
+    import new_machinery_review as NMR
+    title, check, kind = str(facts.get("title") or ""), str(facts.get("effect") or ""), str(facts.get("kind") or "")
+    if title.startswith((FR.PREFIX, NMR.PREFIX)):
+        return "its title is a review filer's"
+    if re.search(r"(^|[\s/])(fresh_reader\.py holds|new_machinery_review\.py)\b", check):
+        return "its check is a review filer's"
+    if REVIEW_BRIEF in title or REVIEW_BRIEF in check:
+        return "it names the code review brief"
+    if kind.lower() == "review" and REVIEW_WORDS.search(title):
+        return "its kind is review and its title says a code review"
+    return None
+
+
+def _paused_class(iid, facts=None):
     """-> (why the ticket is held by the code review pause or None, could-not-look text or None). The pause holds a
-    ticket whose id matches an id_pattern while `on` is true (his order of 2026-11-27: the pipeline works before
-    hardening). It only reads the id: no run is stopped, and nothing is refused at filing."""
+    code review ticket (`review_reading`) while `on` is true (his order of 2026-11-27: the pipeline works before
+    hardening). facts: the ticket's kind, title and check (`work_of`). No run is stopped, and nothing is refused at
+    filing."""
     try:
         s = _pause_setting()
         if not s or not s["on"]:
             return None, None
-        if any(re.search(p, iid) for p in s["id_patterns"]):
+        if review_reading(iid, facts, s["id_patterns"]):
             return PAUSE_PREFIX + (str(s.get("reason") or "no reason written")), None
+    except KindUnread as e:
+        return None, "could not look whether this is a code review ticket while code review is paused: %s" % e
     except Exception as e:  # noqa: BLE001 - could not look is never "the pause is off"
         return None, _pause_cnl(e)
     return None, None
@@ -1250,7 +1286,8 @@ def work_of(x, mw):
     promise broke), and its mod reading `mw` (a mod_work.of dict, or a function that makes one when it is needed)."""
     h = getattr(x, "home", None)
     return {"home": h.get("home") if isinstance(h, dict) else None,
-            "live": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)), "mod_work": mw}
+            "live": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)), "mod_work": mw,
+            "kind": getattr(x, "kind", None), "title": getattr(x, "title", None), "effect": getattr(x, "effect", None)}
 
 
 def game_work(iid, work, advancing):
@@ -1327,7 +1364,7 @@ def _off(iid, mod, work=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them)."""
     import control as C
-    why, cnl = _paused_class(iid)
+    why, cnl = _paused_class(iid, work)
     if why or cnl:
         return why, cnl
     why, cnl = _game_paused(iid, work)
@@ -1945,7 +1982,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             continue
         waits, blocked = block_facts(w, x, now)
         d = {"state": x.state, "blocked": blocked, "blocked_reason": x.blocked_reason,
-             "effect": x.effect, "waits_on": waits, "events": len(x.history), "title": x.title,
+             "effect": x.effect, "waits_on": waits, "events": len(x.history), "title": x.title, "kind": x.kind,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
              "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
@@ -2044,7 +2081,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     for iid, d in ordered.items():
         d["mod"] = mod_of(iid, d.get("title"), mods)
         d["off"], cnl = _off(iid, d["mod"], {"home": d.get("home"), "live": d.get("live_promise"),
-                                             "mod_work": d.get("mod_work")})
+                                             "mod_work": d.get("mod_work"), "kind": d.get("kind"),
+                                             "title": d.get("title"), "effect": d.get("effect")})
         if cnl:
             d["off_unreadable"] = cnl
         mwd = d.get("mod_work") or {}

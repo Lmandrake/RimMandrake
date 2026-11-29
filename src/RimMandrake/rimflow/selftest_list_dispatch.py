@@ -1632,9 +1632,10 @@ PAUSE_RX = [r"^RIMMANDRAKE_READ_FIX_[0-9A-F]+(_[0-9A-F]{6})?_WITH_FRESH_EYES$"]
 PAUSE_WHY = "the owner's order (test): the pipeline works before hardening"
 
 
-def _pause_world(setting, extra_runs=()):
+def _pause_world(setting, extra_runs=(), tickets=None):
     """The code review pause fixture: a fresh-reader ticket (a made-up sha) and a fix ticket, both ready, the real `_off`
-    over a settings file written from `setting` (a dict, a raw text, or None for no such file). -> (rd, tick)."""
+    over a settings file written from `setting` (a dict, a raw text, or None for no such file). `tickets`: instead of
+    those two, a list of {"id", "kind", "title", "effect"} filings. -> (ids, tick)."""
     import contextlib
     import control
     import detached_helper as DH
@@ -1642,9 +1643,12 @@ def _pause_world(setting, extra_runs=()):
     import model as LM
     import probe_result as PR
     ld = LD()
-    ids = ["RIMMANDRAKE_READ_FIX_ABCDEF1234_WITH_FRESH_EYES", "RIMMANDRAKE_FIX_SOME_OTHER_THING_ENTIRELY"]
-    world = LM.replay([{"id": iid, "event": "file", "for": "BENCH", "seat": "BENCH", "kind": "task", "title": iid,
-                        "effect": "cmd:false", "ts": "2026-11-22T00:00:00Z"} for iid in ids])
+    tickets = tickets or [{"id": i} for i in ("RIMMANDRAKE_READ_FIX_ABCDEF1234_WITH_FRESH_EYES",
+                                                "RIMMANDRAKE_FIX_SOME_OTHER_THING_ENTIRELY")]
+    ids = [t["id"] for t in tickets]
+    world = LM.replay([{"id": t["id"], "event": "file", "for": "BENCH", "seat": "BENCH", "kind": t.get("kind", "task"),
+                        "title": t.get("title", t["id"]), "effect": t.get("effect", "cmd:false"),
+                        "ts": "2026-11-22T00:00:00Z"} for t in tickets])
     d = tempfile.mkdtemp(prefix="ld_pause_")
     cfgp = os.path.join(d, "list_dispatch.json")
     if setting is not None:
@@ -1709,6 +1713,68 @@ def t_the_code_review_pause_holds_every_review_ticket():
             and "could not look" in rd6["items"][ids6[0]]["why"] and not rd6["launched"]
             and "could not look" in str((rd6.get("pause") or {}).get("could_not_look", "")),
             "%s: the lane says could not look for the pause and reads no 'pause off' (%s)" % (what, rd6["items"][ids6[0]]))
+
+
+def t_the_code_review_pause_holds_a_review_by_what_it_is():
+    """RIMMANDRAKE_PAUSE_REVIEWS_BY_KIND_HAND_NAMED_READER_RAN: the hand-named fresh read
+    RIMMANDRAKE_READ_RERUN_IN_CHECKS_TREE_FIX_FRESH_ONCE matched no id pattern and ran during the pause (SteveDesktop,
+    about 3:32 PM PST 2026-11-27). The pause holds a code review ticket by what it is: its filer's title or check, the
+    code review brief that it names, or kind review with a title that says a fresh read or a code review."""
+    import fresh_reader as FR
+    import new_machinery_review as NMR
+    held = [
+        {"id": "RIMMANDRAKE_READ_RERUN_IN_CHECKS_TREE_FIX_FRESH_ONCE", "kind": "review",
+         "title": "Fresh read, once, of 4176294c32 (publish.py _head_rerun_tree) by src/RimMandrake/rimflow/roles/"
+                  "code_review.md, by a run that did not make it"},
+        {"id": "RIMMANDRAKE_READ_ART_CANON_BUNDLE_FIXES_WITH_FRESH_EYES", "kind": "task",
+         "title": "One fresh read (roles/code_review.md) of the code that work bundle WB-x changed"},
+        {"id": "RIMMANDRAKE_CHECK_ODD_HAND_NAME_ONE", "kind": "task",
+         "title": FR.title("abc1234", ["a.py"], "unit-x"), "effect": FR.effect("abc1234", ["a.py"])},
+        {"id": "RIMMANDRAKE_CHECK_ODD_HAND_NAME_TWO", "kind": "task",
+         "title": NMR.PREFIX + "src/a.py (written by unit-y)"},
+        {"id": "CLEANER_SANITY_REVIEW_FINISH_FULL_FILES", "kind": "review",
+         "title": "full-file review owed: scratch_reap.py is DIRTY"}]
+    free = [
+        {"id": "RIMMANDRAKE_REVIEW_RULE_FILE_LENGTH_CEILING_HE_LEFT_OFF", "kind": "owed",
+         "title": "On 2026-12-05 bring the owner the line counts of the four rule files"},
+        {"id": "INSITU_ART_JUDGE_SAVES_KEPT_WARM", "kind": "review",
+         "title": "Joint in-game walk on staged keeper saves: sprinkler heads"},
+        {"id": "RIMMANDRAKE_FIX_FRESH_READER_TWIN_RESOLVE", "kind": "bug",
+         "title": "fresh_reader.py resolve files a twin",
+         "effect": "cmd:test -e src/RimMandrake/rimflow/selftest_fresh_reader.py_not_there"}]
+    on = {"on": True, "reason": PAUSE_WHY, "id_patterns": PAUSE_RX}
+    ids, tick = _pause_world(on, tickets=held + free)
+    rd = tick()
+    for t in held:
+        chk(lambda t=t: rd["items"][t["id"]]["decision"] == "off" and "code review is paused" in rd["items"][t["id"]]["why"],
+            "pause on: the review ticket %s, whose name matches no pattern, reads off, 'code review is paused' (%s)"
+            % (t["id"], rd["items"][t["id"]]))
+    chk(lambda: not any(rd["items"][t["id"]]["decision"] in ("would_launch", "launch") for t in held),
+        "pause on: no review ticket would launch")
+    for t in free:
+        chk(lambda t=t: "code review is paused" not in str(rd["items"][t["id"]].get("why") or ""),
+            "pause on: %s is not a code review, whatever its name or kind says (%s)" % (t["id"], rd["items"][t["id"]]))
+    ids2, tick2 = _pause_world(dict(on, on=False), tickets=held + free)
+    rd2 = tick2()
+    chk(lambda: not any("code review is paused" in str(r.get("why") or "") for r in rd2["items"].values()),
+        "pause off: no ticket is held by the pause (%s)" % {i: r.get("decision") for i, r in rd2["items"].items()})
+    ld = LD()
+    d = tempfile.mkdtemp(prefix="ld_pause_kind_")
+    cfgp = os.path.join(d, "list_dispatch.json")
+    with open(cfgp, "w", encoding="utf-8") as f:
+        json.dump({"code_review_pause": on}, f)
+    with patch.object(ld, "CFG_PATH", cfgp):
+        why, cnl = ld._paused_class("RIMMANDRAKE_SOME_TICKET_ANY_NAME", None)
+        chk(lambda: why is None and cnl and "could not look" in cnl,
+            "pause on, a ticket whose kind and title cannot be read: could not look (%r, %r)" % (why, cnl))
+        why, cnl = ld._paused_class("RIMMANDRAKE_SOME_TICKET_ANY_NAME", {"home": None})
+        chk(lambda: why is None and cnl and "could not look" in cnl,
+            "pause on, facts without its kind and title: could not look (%r, %r)" % (why, cnl))
+    with open(cfgp, "w", encoding="utf-8") as f:
+        json.dump({"code_review_pause": dict(on, on=False)}, f)
+    with patch.object(ld, "CFG_PATH", cfgp):
+        chk(lambda: ld._paused_class("RIMMANDRAKE_SOME_TICKET_ANY_NAME", None) == (None, None),
+            "pause off: an unreadable kind is never read, and holds nothing")
 
 
 def t_the_shipped_pause_names_the_three_kinds_and_only_them():
@@ -2303,6 +2369,7 @@ def main():
               t_a_live_check_with_no_game_takes_a_free_game_or_waits,
               t_a_check_that_stays_blind_gets_a_repair_run,
               t_the_code_review_pause_holds_every_review_ticket,
+              t_the_code_review_pause_holds_a_review_by_what_it_is,
               t_the_shipped_pause_names_the_three_kinds_and_only_them,
               t_the_pause_command_edits_one_line_and_nothing_else,
               t_the_game_work_pause_holds_every_route_of_game_work,
