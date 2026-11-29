@@ -2153,6 +2153,50 @@ He ordered the work started at once (about 9:20 AM PST). The design below is the
 - **What this does not change.** The walk is one of his five acts, per mod. Each mod still reaches `his_walk` through its
   own stages, and its own Stage 6 exit reads its own walk savegame on its own small list.
 
+## A need that crosses two mods: the acting mod owns the contract, the item's mod declares — owner, 2026-11-29
+
+Item `RIMMANDRAKE_ENACT_MIXED_MOD_RULE_ACTOR_OWNS_ITEM_DECLARES`.
+
+The case, at his walk of FlowWorks 0.1.0: an electric cord of Gimme Some Slack enters a FlowWorks pipe device where a
+pipe connects. His words, 2026-11-29, 2:18 PM PST (ledger, `OWNER:1795990737436647888`):
+
+> "I've told you this before. The electric cables need to go into pipe devices like pumps that take pipe connections in
+> all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd."
+
+His words, 2:21 PM PST (`OWNER:1795990919389255506`):
+
+> "It's an unresolved issue (to my mind) what we do on these 'mixed mod' issues. This is a GSS issue on a FlowWorks
+> device. Let's fix the form rather than the item this time. What do you recommend, both in terms of how to file/fix it,
+> and how to solve these kinds of issues generally (one mod registers a new item that has custom needs for FlowWorks
+> and/or GSS)?"
+
+The Conductor proposed the rule below. His answer, about 2:59 PM PST (`OWNER:1795993180778967302`):
+
+> "yes general rule for mixed mod interaction tickets."
+
+Two names. The acting mod is the mod whose code does the thing (here Gimme Some Slack, which draws the cord). The item's
+mod is the mod that owns the item that the thing is done to (here FlowWorks, which owns the pump).
+
+- **The acting mod owns a small contract.** A contract is a declaration that an item can carry, with a default for an
+  item that carries none. The contract is in the code of the acting mod.
+- **The item's mod declares against the contract in its own def.** The declaration is skipped when the acting mod is
+  absent (the load guards: `skills/rimworld-modding/references/project-engine-facts.md`).
+- **Neither mod names the items of the other mod.** The acting mod keeps no list of the defNames of another mod. The
+  item's mod names only the contract.
+- **The acting mod owns a census check.** The census check runs on a mod list that holds both mods. The census check is
+  red for an item that the contract covers and that has no declaration, and for a declaration that breaks the contract.
+- **A mixed-mod ticket has one home.** The home is the mod whose code changes. The ticket names each other mod that it
+  touches.
+- **A fix on a passed version is a patch.** The fix is the next patch version of the mod whose code changes.
+- **The fault holds a pass only through a bar.** The fault holds the pass of the mod where it was seen only if a bar of
+  that mod reads on the fault.
+- **He sees the fix at a station of the acting mod.** The station is on a joint walk (§One walk may cover several mods),
+  because the fix shows only with both mods loaded.
+
+The first use: Gimme Some Slack publishes a cord-entry declaration; the FlowWorks pipe devices declare it; Gimme Some
+Slack owns the census check; the fix is patch 0.2.1 of Gimme Some Slack. The earlier fix
+`CORD_PLUG_FIX_FINDS_THE_PIPE_SLOT` named the pumps only, which is the form that this rule replaces.
+
 ## What Python cannot reach goes into the bridge's C#; tests stay in Python — owner, 2026-11-23
 
 This ruling has two halves. Quote the two halves together.

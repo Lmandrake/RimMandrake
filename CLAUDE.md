@@ -275,6 +275,21 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   verdicts: `maturation.py joint-walk <file>`.
 - Full text: `design/RimMandrake/standing_rulings.md` §One walk may cover several mods.
 
+## A need that crosses two mods has one contract and one home
+
+- The acting mod is the mod whose code does the thing. The item's mod is the mod that owns the item.
+- The acting mod owns a small contract: a declaration that an item can carry, with a default.
+- The item's mod declares against the contract in its own def. The declaration is skipped when the acting mod is
+  absent.
+- Neither mod names the items of the other mod.
+- The acting mod owns a census check. The census check runs on a mod list that holds both mods. The census check is red
+  for an item with no declaration, and for a declaration that breaks the contract.
+- A mixed-mod ticket has one home: the mod whose code changes. The ticket names each other mod that it touches.
+- A fix on a passed version is a patch version of that mod.
+- The fault holds the pass of the mod where it was seen only if a bar of that mod reads on the fault.
+- The owner sees the fix at a station of the acting mod, on a joint walk.
+- Full text: `design/RimMandrake/standing_rulings.md` §A need that crosses two mods.
+
 ## A mechanic works by its physical conditions
 
 - By default, a mechanic works by the physical conditions where it acts (sun angle, heat, water, fire, ground, roof,
