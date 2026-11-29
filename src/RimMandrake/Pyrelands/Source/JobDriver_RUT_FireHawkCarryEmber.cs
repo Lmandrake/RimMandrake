@@ -76,13 +76,20 @@ namespace RimMandrake.Pyrelands
 
             // No fire left at the source, no ember: the spread-only law expressed as a fail condition rather than a decision.
             Toil takeEmber = Toils_General.Wait(PyrelandsTuning.FireHawkTakeEmberTicks, SourceCellInd);
-            takeEmber.AddPreInitAction(delegate
+            // The check ends the job from the toil's initAction, never a pre-init action: vanilla's TryActuallyStartNextToil
+            // reads CurToil after the pre-init actions with no `ended` check, so a job ended there logged "tried to get
+            // CurToil with curToilIndex=1 but only has 0 toils" each time a hawk reached a burnt-out source (in-game visit 1,
+            // 2026-11-29: jawa/job_trace; selftest_pyrelands_preinit_endjob.py). After the initAction vanilla checks `ended`.
+            System.Action waitInit = takeEmber.initAction;
+            takeEmber.initAction = delegate
             {
                 if (!FireStillBurns(job.GetTarget(SourceCellInd).Cell, pawn.Map))
                 {
                     EndJobWith(JobCondition.Incompletable);
+                    return;
                 }
-            });
+                waitInit?.Invoke();
+            };
             takeEmber.tickAction = delegate
             {
                 if (pawn.IsHashIntervalTick(15))
