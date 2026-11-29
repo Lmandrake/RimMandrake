@@ -1,0 +1,3 @@
+A detector whose clock any routine event resets, or whose excuse any routine event renews, never sees a stall. Seen three times in one week (2026-11-23..28): the in-game no-driver clock restarted whenever any run touched the mod (visit 14 sat 21 h unseen); rm-deadman's restart pardon renewed at every testq-tick.timer restart (a dead 6 h promise read kept 14 h); an event incident read sane by quiet between two failures and did not climb (Operations dark 23 h). Read progress itself (a check done, a ticket started), and bound each excuse by the state it excuses (fresh at the restart, unacked).
+item: RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS
+home: skills/live-debugging-proof-harness/SKILL.md
