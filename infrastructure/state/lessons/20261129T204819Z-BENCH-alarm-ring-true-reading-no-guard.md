@@ -1,0 +1,2 @@
+An ops alarm item keeps one id, so each ring counts as a death of its fix and its close owes a new class guard (model.guard_owed). When a ring is a true reading of held work (a Conductor edit that waits on his card answer), no guard can fail on the instance; route the close to the Conductor's act at once, and do not write a guard that only restates the ticket.
+item: OPS_SEAT_CLONE_DIRT_RESTORE_VTLF
