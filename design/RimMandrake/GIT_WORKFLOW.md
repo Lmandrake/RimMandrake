@@ -69,6 +69,9 @@ land.sh -m "subject" <path>...                  # land working-tree bytes of the
   `./sync --no-fetch` itself.
 - `LAND_REPO` defaults to the clone that the cwd is in.
 - The stdout of `land.sh` is exactly `PUBLISHED <sha>`. Pass that sha to `rimflow close --sha`.
+- `land.sh` runs no door checks. In a helper run (`RM_ROLE_UNIT` set), `land.sh` refuses a landing that changes a
+  pipeline path (`pipeline_files` in `src/RimMandrake/Utils/pipeline_tests.json`) and names `./publish`. Land pipeline
+  code with `./publish`. Page: `design/specs/2026-11-28-land-sh-helper-door/boundary.md`.
 - The old one-line wrapper `/home/mandrake/.seat-tmp/land.sh` is absent (measured 2026-11-23). Run the repo copy.
 
 ### `./sync`

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Selftest for land.sh: LAND_REPO defaults to the cwd's clone, and a landing realigns the clone (seat_sync)."""
+"""Selftest for land.sh: LAND_REPO defaults to the cwd's clone, and a landing realigns the clone (seat_sync). The helper-run
+door (land_door.py) has its own selftest_land_door.py."""
 import os
 import subprocess
 import sys
@@ -23,6 +24,7 @@ def git(cwd, *a):
 def land(cwd, *a, env=None):
     e = dict(os.environ)
     e.pop("LAND_REPO", None)
+    e.pop("RM_ROLE_UNIT", None)     # not a helper run unless a case says so (this selftest may run inside one)
     e.update(env or {})
     return subprocess.run(["sh", str(LAND), *a], cwd=cwd, capture_output=True, text=True, env=e)
 
