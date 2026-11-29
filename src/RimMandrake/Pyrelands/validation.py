@@ -1733,7 +1733,6 @@ def startup_and_def_wiring(t):
             names = [th.get("terrain") for th in ((makers[0] or {}).get("thresholds") or [])]
             if "RM_FE_Ground_Soil" not in names:
                 _fail("first terrainPatchMaker (unburned pockets) lacks RM_FE_Ground_Soil: %r" % names)
-            every = [th.get("terrain") for m in makers for th in ((m or {}).get("thresholds") or [])]
         # no capture: a def read has no subject on the map, and this row claims no bar a judge reads
 
 
@@ -5491,7 +5490,7 @@ EG_CHARGE_HOURS = 6          # ExplosiveGrowthSettings.chargeHours as shipped (s
 PLANT_REGROW_WET_OFF_ENV = "PYRE_PLANT_REGROW_WET_ROOTS_OFF"
 PLANT_REGROW_NO_RING_ENV = "PYRE_PLANT_REGROW_NO_RING"   # planted state: grazers may reach the patches
 PLANT_REGROW_SOAK_DRY_ENV = "PYRE_PLANT_REGROW_SOAK_DRY"   # planted state: bursts land on the patch that must show none
-PLANT_VENOM_TEND_WRONG_ENV = "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT"   # planted state: the tend lands on the untended patient   # planted state: the ash field's water switched off at sowing
+PLANT_VENOM_TEND_WRONG_ENV = "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT"   # planted state: the tend lands on the untended patient
 
 
 @suite.chain("regrow_growth")
