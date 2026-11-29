@@ -50,11 +50,11 @@ def drop(iid, ago_h):
     return ev("drop", iid, ago_h, reason="not worth it")
 
 
-def run(evs, runs=(), held=("Cauldron",), old=("OldMod",), now=NOW):
+def run(evs, runs=(), held=("Cauldron",), old=("OldMod",), now=NOW, **kw):
     assert T is not None, "no maturation_trend.py: the page has no graph of tickets by hour"
     import model
     evs = sorted(evs, key=lambda e: (e["ts"], e["tsn"]))
-    d = T.hours(evs, now, MODS, N.classify, (), runs, held, old, replay=model.replay)
+    d = T.hours(evs, now, MODS, N.classify, (), runs, held, old, replay=model.replay, **kw)
     d["state"] = "ok"
     return d
 
@@ -116,8 +116,10 @@ def t_left_out_tickets_are_named_and_counted():
                     ev("block", "RIMMANDRAKE_FREED_WHEN_TWO_CLOSED", 7, reason="after", on="RIMMANDRAKE_FIX_PAGE_TYPO_TWO",
                        kind="item")])
     o = d["out"]
-    assert o["mod"] == {"held": 1, "oldmod": 0, "later": 0, "parked": 0, "stale": 0}, o
-    assert o["nonmod"] == {"held": 0, "oldmod": 1, "later": 0, "parked": 2, "stale": 1}, o
+    assert {k: o["mod"][k] for k in ("held", "oldmod", "later", "parked", "stale")} == {
+        "held": 1, "oldmod": 0, "later": 0, "parked": 0, "stale": 0}, o
+    assert {k: o["nonmod"][k] for k in ("held", "oldmod", "later", "parked", "stale")} == {
+        "held": 0, "oldmod": 1, "later": 0, "parked": 2, "stale": 1}, o
     nm = d["waiting"]["nonmod"]
     assert nm[-1] == 2 and nm[bin_of(d, 6.4)] == 2, (nm[-1], nm[bin_of(d, 6.4)])   # freed when its blocker closed
     assert sum(d["opened"]["nonmod"]) == 4, "a ticket filed and then parked was still opened"
@@ -325,12 +327,58 @@ def t_one_ticket_one_class_in_graph_and_block():
         "a group of the block calls a ticket one mod's work: %s" % labels
 
 
+def t_waiting_counts_only_what_could_start_now():
+    """Item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: on 2026-11-28 7:45 PM PST the
+    graph counted 40 non-mod tickets waiting, of which 13 the game work pause held, 4 were Conductor owed items that
+    wait for the owner's word, and 2 were stops that only a hand ends. Each such ticket is left out under its reason;
+    the lane's own row decides where the tick has one, list_dispatch._game_paused where it has none."""
+    import list_dispatch as LD
+    paused_row = "RIMMANDRAKE_BUILD_GAME_THING_THE_LANE_PAUSED"
+    paused_unlisted = "RIMMANDRAKE_BUILD_GAME_THING_NO_LANE_ROW"
+    owed, stop, refused, heavy = ("RIMMANDRAKE_ASK_OWNER_OWED_CARD_WAITS", "RIMMANDRAKE_CHAIN_STOPPED_BY_HAND_ONE",
+                                  "RIMMANDRAKE_CLOSE_REFUSED_BY_HAND_ONE", "RIMMANDRAKE_ADOPT_TOO_HEAVY_HAND_ONE")
+    free = "RIMMANDRAKE_FIX_PIPELINE_THING_CAN_START"
+    evs = BASE + [filed(paused_row, 9), filed(paused_unlisted, 9), ev("file", owed, 9, title="An owed card", kind="owed", **{"for": "BENCH"}), filed(stop, 9),
+                  filed(refused, 9), filed(heavy, 9), filed(free, 9),
+                  ev("home", paused_unlisted, 8.5, home="game:planted", group="game", flag="planted"),
+                  ev("home", free, 8.5, home="pipeline:planted", group="pipeline", flag="planted")]
+    lane = {paused_row: {"decision": "off", "why": LD.GAME_PAUSE_PREFIX + "the owner's order; its home is game:x"},
+            stop: {"decision": "chain_stop", "why": "its chain of causes already holds 2 lane runs"},
+            refused: {"decision": "close_refused", "why": "the check holds but rimflow close refused"},
+            heavy: {"decision": "adopt_too_heavy", "why": "its ## verify did not end inside 120s"},
+            free: {"decision": "launch", "why": "the check fails"}}
+    keep = LD._game_pause_setting     # the pause as a fixture: the shipped file's switch may be on or off
+    LD._game_pause_setting = lambda: {"on": True, "reason": "planted", "advancing_mods": ["FlowWorks"]}
+    try:
+        d = run(evs, lane_rows=lane)
+        d2 = run(evs, lane_rows=dict(lane, **{paused_unlisted: {"decision": "launch", "why": "x"}}))
+        LD._game_pause_setting = lambda: {"on": False, "reason": "lifted", "advancing_mods": ["FlowWorks"]}
+        off = run(evs, lane_rows={})
+    finally:
+        LD._game_pause_setting = keep
+    assert paused_unlisted in off["waiting_ids"]["nonmod"], "the pause off: the unlisted game ticket can start"
+    w = set(d["waiting_ids"]["nonmod"])
+    assert free in w and not w & {paused_row, paused_unlisted, owed, stop, refused, heavy}, sorted(w)
+    o = d["out"]["nonmod"]
+    assert (o.get("paused"), o.get("owed"), o.get("handstop")) == (2, 1, 3), o
+    assert d["where"][paused_unlisted] == ("nonmod", "paused"), d["where"].get(paused_unlisted)
+    assert d["where"][owed] == ("nonmod", "owed") and d["where"][stop] == ("nonmod", "handstop")
+    L = " ".join(T.rule_lines(d))
+    for k in ("paused", "owed", "handstop"):
+        assert T.GROUP_WORDS[k] in L, (k, L)
+    # the lane's row decides: a row that launches is not paused, whatever the rule would say of the item
+    assert paused_unlisted in d2["waiting_ids"]["nonmod"], d2["where"].get(paused_unlisted)
+    # with no lane reading given, only the owed group (the ticket's own kind) leaves a ticket out
+    d3 = run(evs)
+    assert set(d3["waiting_ids"]["nonmod"]) >= {paused_row, stop, free} and owed not in d3["waiting_ids"]["nonmod"]
+
+
 def main():
     tests = [t_hours_of_five_days, t_stocks_and_flows_by_replay, t_left_out_tickets_are_named_and_counted,
              t_mod_by_the_page_rule_and_unclassed_counted, t_worked_is_run_or_lease, t_replay_matches_the_ledger,
              t_graph_is_one_line_with_six_series, t_four_answers_differ, t_headline_never_reads_as_ready,
              t_waiting_non_mod_count_shows_its_split, t_graph_says_what_it_leaves_out_of_the_block,
-             t_one_ticket_one_class_in_graph_and_block]
+             t_one_ticket_one_class_in_graph_and_block, t_waiting_counts_only_what_could_start_now]
     failed = 0
     for t in tests:
         try:

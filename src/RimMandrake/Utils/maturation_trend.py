@@ -35,10 +35,15 @@ DAY = 86400
 # budget: danger=the old backlog hides the week's change; ends no work: the trend leaves the ticket out
 STALE_DAYS = 7
 CLASSES = ("nonmod", "mod")
-GROUPS = ("held", "oldmod", "later", "parked", "stale")
+GROUPS = ("held", "oldmod", "later", "parked", "stale", "paused", "owed", "handstop")
 GROUP_WORDS = {"held": "on a mod you hold", "oldmod": "on an old mod (not in the mod pipeline)",
                "later": "for a later version", "parked": "parked (blocked, or a date not come)",
-               "stale": "stale (not filed or worked in %d days)" % STALE_DAYS}
+               "stale": "stale (not filed or worked in %d days)" % STALE_DAYS,
+               "paused": "game work held by your game work pause",
+               "owed": "a Conductor owed item that waits for your word",
+               "handstop": "stopped, and only a hand ends the stop (chain stop, close refused, check too heavy)"}
+# The lane's rows whose stop only a hand ends (list_dispatch: chain_stop, close_refused, adopt_too_heavy).
+HAND_STOPS = ("chain_stop", "close_refused", "adopt_too_heavy")
 # The acts that keep a ticket from being stale. A note, a re-homing or a program's re-check is not one: sweeps write
 # those onto hundreds of old tickets at once.
 WORK_ACTS = ("file", "spawn", "claim", "start", "implemented", "finding", "shape", "effect", "block", "unblock", "wait",
@@ -77,7 +82,7 @@ class _Shadow(dict):
 
 def _snap(it, prev, t, acted):
     ls = it.lease if isinstance(it.lease, dict) else {}
-    return _Shadow(open=bool(it.open), target=it.target, blocked=bool(it.blocked),
+    return _Shadow(open=bool(it.open), target=it.target, blocked=bool(it.blocked), kind=getattr(it, "kind", None),
                    bkind=it.blocked_kind or ("item" if it.blocked_on else "other"), bon=it.blocked_on,
                    buntil=epoch(it.blocked_until) if it.blocked_until else None,
                    wait=epoch(it.wait_until) if it.wait_until else None, waits=bool(it.wait_until),
@@ -85,8 +90,10 @@ def _snap(it, prev, t, acted):
                    act=t if (acted or prev is None) else prev["act"])
 
 
-def left_out(s, klass, mod, old, held, t, is_open):
-    """-> the group a ticket is left out under at time t, or None (it counts). First match wins, in GROUPS order."""
+def left_out(s, klass, mod, old, held, t, is_open, lane=None):
+    """-> the group a ticket is left out under at time t, or None (it counts). First match wins, in GROUPS order.
+    lane: a callable -> "paused" | "handstop" | None, the lane's present reading of this ticket (lane_group), asked
+    last (it may read the ticket's prose)."""
     if mod is not None and mod in held:
         return "held"
     if old:
@@ -99,10 +106,39 @@ def left_out(s, klass, mod, old, held, t, is_open):
         return "parked"
     if t - s["act"] > STALE_DAYS * DAY:
         return "stale"
-    return None
+    g = lane() if lane is not None else None
+    if g == "paused":
+        return g
+    if s.get("kind") == "owed":
+        return "owed"
+    return g
 
 
-def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), replay=None, n=HOURS, classify_item=None):
+def lane_group(iid, row, item):
+    """-> "paused" | "handstop" | None: the lane's present reading of one open ticket (boundary waiting-counts-only-
+    what-could-start-now). row: its row of the lane's tick (list_dispatch reading.json `items`), or None when the tick
+    lists it not; item: the ticket now (model.Item) or None. A row decides: `off` with the game pause's words is
+    paused, a hand stop (HAND_STOPS) is handstop, any other row none. With no row, list_dispatch._game_paused, the one
+    rule, reads the ticket; a ticket that rule could not read is not left out (it counts as waiting)."""
+    import list_dispatch as LD
+    if isinstance(row, dict) and row.get("decision"):
+        d, why = row["decision"], str(row.get("why") or "")
+        if d == "off" and why.startswith(LD.GAME_PAUSE_PREFIX):
+            return "paused"
+        return "handstop" if d in HAND_STOPS else None
+    if item is None:
+        return None
+
+    def mw(x=item):
+        import model
+        import mod_work as MW
+        return MW.reading(x, MW.mods(), model.ITEMS)
+    why, _cnl = LD._game_paused(iid, LD.work_of(item, mw))
+    return "paused" if why else None
+
+
+def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), replay=None, n=HOURS, classify_item=None,
+          lane_rows=None):
     """-> {"t0", "ends": [epoch], "waiting"/"opened"/"closed": {class: [int]}, "worked": [int] or UNMEASURED,
     "out": {class: {group: n}} now, "flow_out": {"opened": n, "closed": n}, "unclassed": n, "open": n, "mismatch": n,
     "where": {iid: (class, "waiting" | "worked" | a group of GROUPS)} now, "waiting_ids": {class: [iid]} now}.
@@ -111,7 +147,9 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
     (maturation_nonmod.classify, the page's one rule); runs: [(item, start, end or None)] or None when the run records
     could not be read; held: the mods he holds; old: names of mods not on the page. classify_item(iid, item) -> (class,
     mod or None): the page's one rule (maturation_nonmod.page_classifier), read once on each ticket's state now; when it
-    is given, `classify` is not called (one-ticket-one-class-in-graph-and-block)."""
+    is given, `classify` is not called (one-ticket-one-class-in-graph-and-block). lane_rows: {id: row} of the lane's
+    newest tick, or None (not read): a ticket the lane reads paused or stopped by a hand is left out at every hour
+    (lane_group; waiting-counts-only-what-could-start-now)."""
     if replay is None:
         import model
         replay = model.replay
@@ -136,10 +174,20 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
         for iid, a, z in runs:
             spans.setdefault(iid, []).append((a, z))
 
-    final = {}
+    final, now_items = {}, {}
+    if classify_item is not None or lane_rows is not None:      # each ticket's state now, folded once
+        now_items = replay([e for e in evs if not to_come(e)]).items
     if classify_item is not None:     # one class per ticket, from its state now: the class the non-mod block gives it
-        for i, x in replay([e for e in evs if not to_come(e)]).items.items():
+        for i, x in now_items.items():
             final[i] = (classify_item(i, x), x.title)
+    lanes = {}
+
+    def lane_of(iid):
+        if lane_rows is None:
+            return None
+        if iid not in lanes:
+            lanes[iid] = lane_group(iid, lane_rows.get(iid), now_items.get(iid))
+        return lanes[iid]
 
     def klass(iid, it):
         if iid not in kl:
@@ -159,7 +207,7 @@ def hours(evs, now, mods, classify, run_mods=(), runs=None, held=(), old=(), rep
         return s is None or s["open"]         # a blocker never filed here cannot be read as closed
 
     def out_of(iid, s, t):
-        return left_out(s, kl[iid], info[iid][0], info[iid][1], held, t, is_open)
+        return left_out(s, kl[iid], info[iid][0], info[iid][1], held, t, is_open, lambda: lane_of(iid))
 
     def in_work(iid, s, t):
         if s["lease"] is not None and s["lease"] > t:
@@ -250,13 +298,13 @@ def run_spans(records, live):
     return out
 
 
-def safe(evs, now, mods, classify, run_mods, records, live, cause=None, root=REPO, classify_item=None):
+def safe(evs, now, mods, classify, run_mods, records, live, cause=None, root=REPO, classify_item=None, lane_rows=None):
     """hours(), or {"state": "blind" | "failed", "cause"}: could not look and failed never read as a count."""
     if evs is None:
         return {"state": "blind", "cause": cause or "the ledger was not read"}
     try:
         d = hours(evs, now, mods, classify, run_mods, run_spans(records, live), held_mods(), old_mods(mods, root),
-                  classify_item=classify_item)
+                  classify_item=classify_item, lane_rows=lane_rows)
         d["state"] = "ok"
         return d
     except Exception as e:      # noqa: BLE001

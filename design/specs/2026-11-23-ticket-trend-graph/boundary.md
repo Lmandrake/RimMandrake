@@ -1,6 +1,6 @@
 # BOUNDARY: the graph of tickets by hour on MATURATION_NOW, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it), `maturation_nonmod.page_class` and `trend_groups`, and its calls in `src/RimMandrake/Utils/maturation_now.py`
+Code: `src/RimMandrake/Utils/maturation_trend.py` (all of it, `lane_group` included), `maturation_nonmod.page_class` and `trend_groups`, and its calls in `src/RimMandrake/Utils/maturation_now.py`
 (`trend`, `build`, `phone_trend`). Tests: `src/RimMandrake/Utils/selftest_maturation_trend.py` (each promise below has a
 test of its name). Item: `RIMMANDRAKE_REDRAW_NONMOD_PAGE_HALF_SLEEK_SUMMARY_NOT_LOG_BARF`. The owner, 2026-11-23: *"of
 the tickets NOT held (due to staleness, old mods, etc), not many are waiting, being worked, and have been completed as a
@@ -24,6 +24,9 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   A ticket re-homed into a mod this week shows as mod work in every hour before the re-homing too.
 - **a-closed-ticket's-prose.** The prose of a closed ticket lies in `items/closed/`, which `mod_work` does not read. A
   closed ticket is placed in a mod by its home, title and check only.
+- **a-lane-reading-that-changed-in-the-window.** The lane's newest tick (its rows, and `list_dispatch._game_paused` for
+  a ticket it lists not) is applied to every hour, as the hold list is: a ticket paused or stopped by a hand only today
+  is left out of the earlier hours too. A ticket that `_game_paused` could not read counts as waiting.
 - **an-event-written-late.** An event carries the time of its writer's clock. A clone that lands its events late moves
   an earlier hour on the next build.
 
@@ -40,6 +43,17 @@ opened(non-mod), closed(mod), closed(non-mod)"*.
   filed, taken up, run or given a check, wait or block in `STALE_DAYS`). The first that is true is its group. A note,
   a re-homing or a program's re-check does not make a ticket fresh. The page prints each group with its count, and how
   many opened and closed events fell on left-out tickets and are not drawn. A ticket filed and parked at once is opened.
+- **waiting-counts-only-what-could-start-now.** Three more groups leave a ticket out, after the five above: game work
+  held by the owner's game work pause (`paused`), a Conductor owed item that waits for the owner's word (`owed`: its
+  kind is `owed`), and a stop that only a hand ends (`handstop`: the lane row reads `chain_stop`, `close_refused` or
+  `adopt_too_heavy`). The lane's own row decides where the newest tick has one (`off` with the game pause's words is
+  paused; any other row is not), so the graph and `list_dispatch.py status` cannot disagree; for a ticket the tick
+  does not list, `list_dispatch._game_paused` (the one rule) reads it. No lane reading given: only `owed` applies. The
+  page passes the rows that the non-mod block reads (`maturation_now.trend`, `lane_rows`). Why: on 2026-11-28 7:45 PM
+  PST the graph counted 40 waiting non-mod tickets, of which 13 the pause held, 4 were owed items and 2 were hand
+  stops (item RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING). Cost: one more fold of the
+  ledger when no `classify_item` is given, and at most one `_game_paused` per ticket that reaches the lane groups
+  (memoised). Tested by `t_waiting_counts_only_what_could_start_now`.
 - **mod-by-the-page-rule-and-unclassed-counted.** Mod or non-mod is `maturation_nonmod.page_class`, the page's one
   rule, which the non-mod block also calls: `classify` (the id or title names a mod on the page, or a mod stage's run
   recorded its mod), then `mod_work` (its home is `mod:<folder>`, or every repo path it names is inside one mod's
