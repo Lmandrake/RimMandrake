@@ -126,6 +126,16 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
 - **a_level_not_confirmed_near_the_line_refuses_starts.** Within `fresh.near_pct` of its warning line, a level that is
   still older than `fresh.max_age_min` after a poll reads `soft`: nobody can say that the account is above its line.
   Far from the line an old reading refuses nothing.
+- **a_level_near_the_line_is_read_before_it_goes_old.** Within `fresh.near_pct` of its warning line, the pass reads the
+  level again when the reading would be older than `fresh.max_age_min` at the next pass (one beat of the timer,
+  `account_actuator.PASS_BEAT_S`). So between two passes the level stays confirmed, and `status` and the gate read no
+  SOFT for an old reading. A full reset since the last pass is read at the next pass. Far from the line a reading of
+  the same age is not read again. Found 2026-11-29 12:10 AM PST: the pass saw a reading 5 min old, did not poll, and
+  `status` read SOFT at 12:12 AM PST.
+- **a_soft_unread_level_is_polled_at_each_pass.** A pass whose poll gave no fresh reading leaves SOFT, and the next
+  pass, one beat later, polls again. The poll gap of the actuator far from the account's end is one beat less one
+  repeat (`PASS_BEAT_S - REPEAT_S`), never more than `fresh.max_age_min`. The SOFT reason names the last poll and the
+  next pass.
 - **a_level_not_read_is_no_pending_switch.** A `soft` decision only because the live level is not read (its reset has
   passed and no reading came since, or a stale reading near its warning line after a poll) is no pending switch. Its
   notice reads `switch_pending` false and says that no new run starts until the level is read and that live runs go
@@ -323,6 +333,11 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
   to 64 on 14 cores (2.9 to 4.6 a core) with flaky tests; 1.5 is half the lowest such reading, a delegated choice.
 - `request_default_h` = 24, `hold` (no default: an end is asked). Danger: a request or a brake that outlives its
   reason (census rows 4, 5, 8).
+- `PASS_BEAT_S` = 300 (`account_actuator.py`) is the beat of `account-plan.timer` (`OnCalendar=*:0/5`). It is no
+  limit: it is how far ahead the pass reads freshness. The poll gap far from the end, `PASS_BEAT_S - REPEAT_S` = 240 s,
+  guards one danger: a poll at each 60-s repeat of one pass. A poll runs `claude -p /usage` once per account (no model
+  call), and the pass of 2026-11-29 12:05 AM PST that polled took 45 s and a 3.4 GB memory peak. Evidence that the
+  gap may be no longer: two timed passes are 300 s apart, and a 360-s gap let a pass after a poll skip its own poll.
 - The pass deadlines (600 s a switcher call, 420 s a poll, the 40-min `pending` marker) are the actuator's hang
   guards and stay in its code.
 

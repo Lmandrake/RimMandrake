@@ -472,6 +472,7 @@ def resume_stopped_runs():
 
 ACTS = ("soft", "stop", "stopped", "switch")
 REPEAT_S = 60   # page LIMITS, poll_min: 4 repeats fit inside one 5-min beat
+PASS_BEAT_S = 300   # the beat of account-plan.timer (OnCalendar=*:0/5): how far ahead a pass reads freshness
 
 
 def default_orders():
@@ -668,9 +669,11 @@ def _check(decide, load_plan, dry, now, meter_fn, poll_fn, runs_fn=default_runs,
     pre = None
     if d.get("poll"):
         last = epoch(state.get("last_poll")) or 0
-        gap = plan["account_end"]["poll_min"] if d.get("warn_line") is not None and d.get("pct_left") is not None and (
-            d["pct_left"] <= d["warn_line"] + 1) else plan["fresh"]["max_age_min"]
-        if not dry and now - last >= gap * 60 - 5:  # 5 s: a repeat each 60 s must not miss its poll by the pass's own time
+        # near the end each repeat polls (poll_min); else at most once a beat, so the next timed pass always may poll
+        # (a 6-min gap let a pass 5 min after a poll skip its own: RIMMANDRAKE_READ_ACCOUNT_LEVEL_AT_ONCE_AFTER_RESET_SOFT_HELD_STARTS)
+        gap = plan["account_end"]["poll_min"] * 60 if d.get("warn_line") is not None and d.get("pct_left") is not None and (
+            d["pct_left"] <= d["warn_line"] + 1) else min(plan["fresh"]["max_age_min"] * 60, PASS_BEAT_S - REPEAT_S)
+        if not dry and now - last >= gap - 5:  # 5 s: a repeat each 60 s must not miss its poll by the pass's own time
             # the poll can take minutes: if this pass would brake on what it already sees, the brake goes out first
             pre = decide(meter, live, now, plan, state, read_markers(), polled=True, manual=manual_now(),
                          live_runs=runs, burn=burn)

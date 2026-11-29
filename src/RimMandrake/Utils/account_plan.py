@@ -1297,10 +1297,15 @@ def decide(plan, f, polled=True) -> dict:
         need.append("%s (live) reads %s" % (live, lr["state"]))
     elif lr["ok"] and warn is not None and pl - warn <= fr["near_pct"]:
         old = cfg["poll_min"] if pl <= warn + 1 else fr["max_age_min"]
+        # a_level_near_the_line_is_read_before_it_goes_old: read now what would be old at the next pass (one beat)
+        ahead = 0 if pl <= warn + 1 else ACT.PASS_BEAT_S / 60.0
         if lr["age_min"] is None or lr["age_min"] > old:
             near_old, near_end = pl > warn, pl <= warn
             need.append("%s at %s%% is within %s of its %s%% warning line on a %s-min-old reading" % (
                 live, g(pl), g(fr["near_pct"]), g(warn), lr["age_min"]))
+        elif lr["age_min"] + ahead > old:
+            need.append("%s at %s%% is within %s of its %s%% warning line on a %s-min-old reading, which is over %s "
+                        "min old at the next pass" % (live, g(pl), g(fr["near_pct"]), g(warn), lr["age_min"], g(old)))
     for a in accts:
         if a != live and (rd.get(a) or {}).get("reset_passed"):
             need.append("%s's reset has passed and its reading is from before it" % a)
@@ -1410,7 +1415,8 @@ def decide(plan, f, polled=True) -> dict:
         return {**base, "do": "soft", "unread": True,       # no switch is pending: the level is only unconfirmed
                 "why": "%s at %s%% on a %s-min-old reading, within %s points of its %s%% warning "
                        "line: the level cannot be confirmed after a poll, so no new start until "
-                       "it is read" % (live, g(pl), g(lr["age_min"]), g(fr["near_pct"]), g(warn))}
+                       "it is read; %s" % (live, g(pl), g(lr["age_min"]), g(fr["near_pct"]), g(warn),
+                                           next_try(state, now))}
     if stopped_here:
         if pl <= warn + N["entry_margin_pct"]:
             return {**base, "do": "stopped", "why": "stopped on %s: no start inside its warning zone" % live}
@@ -1483,6 +1489,16 @@ def decide(plan, f, polled=True) -> dict:
 
 
 # ------------------------------------------------------------------ Burn Mode (pure)
+def next_try(state, now) -> str:
+    """What the timed pass tries for a level that is not read (a_soft_unread_level_is_polled_at_each_pass): the last
+    poll, from the actuator's state, and the next pass, the next beat of its timer."""
+    import account_actuator as ACT
+    last = stamp((state or {}).get("last_poll"))
+    nxt = (int(now // ACT.PASS_BEAT_S) + 1) * ACT.PASS_BEAT_S
+    return "the timed pass polls again at each pass until it reads (last poll %s; next pass %s)" % (
+        "none on record" if last is None else pacific(last), pacific(nxt))
+
+
 def burn_mode(plan, f) -> dict:
     """The state that other programs read. Per account: on, off or unmeasured, the target burn and the points at risk."""
     N, now = plan["numbers"], f["now"]

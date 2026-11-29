@@ -1124,6 +1124,93 @@ def t_tick_drives_the_actuator():
         m.close()
 
 
+def near_world(m, left, read_at):
+    """lukas live near its line (warning 2%, within fresh.near_pct), steven and system far; the meter on the fake clock:
+    lukas's reading is as old as the fake clock says. -> (meter, level): level["left"], level["at"] are the reading."""
+    lv = {"left": left, "at": read_at}
+
+    def meter():
+        return {"steven": R(90, 100), "system": R(80, 110), "lukas": R(lv["left"], 120, age=(m.t - lv["at"]) / 60.0)}
+    return meter, lv
+
+
+def published():
+    return json.loads((TMP / "plan" / "decision.json").read_text())
+
+
+def t_a_level_near_the_line_is_read_before_it_goes_old():
+    """2026-11-29 12:10 AM PST: the pass saw system at 5% on a reading under max_age_min old and did not poll; the reading
+    then went old before the next pass, `status` read SOFT, and his full reset (about 12:07) went unread by the pass."""
+    n = "a_level_near_the_line_is_read_before_it_goes_old"
+    fresh()
+    m = fake("lukas", runs=RUN)
+    polls = []
+    try:
+        meter, lv = near_world(m, 5, NOW - 270)         # 4.5 min old: fresh now, older than max_age_min at the next pass
+        m.go(meter, poll_fn=lambda: (polls.append(m.t), lv.update(at=m.t)))
+        check(n + ": a reading 4.5 min old near the line is read at this pass, not left to go old before the next",
+              len(polls) == 1, polls)
+        m.t += 290                                      # 10 s before the next pass: what status and the gate read
+        d = AP.decide(BASE, F("lukas", meter(), runs=RUN, now=m.t), polled=True)
+        check(n + ": between two passes the level stays confirmed (no SOFT for an old reading)", d["do"] == "normal", d)
+    finally:
+        m.close()
+    fresh()
+    m = fake("lukas", runs=RUN)
+    polls = []
+    try:
+        meter, lv = near_world(m, 5, NOW - 300)         # the last pass polled 5 min ago; his reset came since
+        ACT.save_state({"last_poll": ACT.iso(NOW - 300)})
+        m.go(meter, poll_fn=lambda: (polls.append(m.t), lv.update(left=100, at=m.t)))
+        d = published()
+        check(n + ": a full reset since the last pass is read at the next pass", polls == [NOW] and d.get("pct_left") == 100,
+              (polls, d.get("do"), d.get("pct_left")))
+    finally:
+        m.close()
+    far = []
+    m = fake("lukas", runs=RUN)
+    try:
+        fresh()
+        meter = lambda: {"steven": R(90, 100), "system": R(80, 110), "lukas": R(40, 120, age=4.5)}  # noqa: E731
+        m.go(meter, poll_fn=lambda: far.append(m.t))
+        check(n + ": far from the line a reading of the same age is not read again", far == [], far)
+    finally:
+        m.close()
+
+
+def t_a_soft_unread_level_is_polled_at_each_pass():
+    """A pass whose poll gave no fresh reading leaves SOFT; the next pass, 5 min later, polls again and leaves SOFT when
+    the meter answers. The SOFT reason says what the pass tries."""
+    n = "a_soft_unread_level_is_polled_at_each_pass"
+    fresh()
+    m = fake("lukas", runs=RUN)
+    polls, answers = [], {"on": False}
+    try:
+        meter, lv = near_world(m, 5, NOW - 420)         # 7 min old, within near_pct of the warning line
+
+        def poll():
+            polls.append(m.t)
+            if answers["on"]:
+                lv.update(at=m.t)
+        m.go(meter, poll_fn=poll)
+        d = published()
+        check(n + ": the meter did not answer: SOFT, and the reason names the next try",
+              d["do"] == "soft" and "polls again" in d["why"] and AP.pacific(NOW + 300) in d["why"], (polls, d))
+        m.t += 300
+        answers["on"] = True
+        m.go(meter, poll_fn=poll)
+        d = published()
+        check(n + ": the next pass polls again and, with the meter answering, leaves SOFT",
+              len(polls) == 2 and d["do"] == "normal", (polls, d.get("do"), d.get("why")))
+    finally:
+        m.close()
+    f = F("lukas", {"steven": R(90, 100), "system": R(80, 110), "lukas": R(5, 120, age=8.0)}, runs=RUN,
+          state={"last_poll": AP.iso(NOW - 60)})
+    d = AP.decide(BASE, f)
+    check(n + ": the status line of SOFT names the last poll and the next pass",
+          d["do"] == "soft" and AP.pacific(NOW - 60) in d["why"] and AP.pacific(NOW + 300) in d["why"], d)
+
+
 def t_the_account_burns_to_its_line():
     """RIMMANDRAKE_BURN_TO_LINE_WARNING_SWITCHED_AT_THREE (2026-11-24 4:56 PM PST: lukas switched away at 3%, line 1%)."""
     import detached_helper as DH
@@ -2519,7 +2606,8 @@ def main():
               t_the_tool_never_touches_a_credential, t_burn_mode_enters_on_measured_allowance_at_risk,
               t_burn_mode_never_counts_under_a_leave_line, t_burn_mode_does_not_raise_on_a_loaded_machine,
               t_burn_mode_ends_at_the_reset, t_the_reset_day_rule_is_plan_data, t_measures_count_erased_points_and_switches,
-              t_tick_drives_the_actuator, t_the_account_burns_to_its_line, t_a_dry_pass_acts_on_nothing, t_a_hold_makes_the_pass_passive,
+              t_tick_drives_the_actuator, t_a_level_near_the_line_is_read_before_it_goes_old,
+              t_a_soft_unread_level_is_polled_at_each_pass, t_the_account_burns_to_its_line, t_a_dry_pass_acts_on_nothing, t_a_hold_makes_the_pass_passive,
               t_the_pass_always_has_rules, t_the_act_is_the_actuators,
              
               t_census_lent_account_window_and_leave_line, t_census_fixed_priority_order, t_census_set_floor_and_leave_line,

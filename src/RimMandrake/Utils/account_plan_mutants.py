@@ -222,6 +222,13 @@ PLANTS = [
     ("ls_status_plan_forecast_show_the_schedule", P, '    out += schedule_lines(plan, f)\n    if f.get("slow_at"):', '    if f.get("slow_at"):'),
     ("ls_measures_count_the_reserve", P, '                    um[a] += round(min(tb - ta, 6 * 3600) / 60)', '                    um[a] += 0'),
     ("ls_measures_count_the_reserve", P, '            w["dark_s"] += min(nxt - t, 900)', '            w["dark_s"] += 0'),
+    # the faults of 2026-11-29 12:10 AM PST (RIMMANDRAKE_READ_ACCOUNT_LEVEL_AT_ONCE_AFTER_RESET_SOFT_HELD_STARTS): the
+    # pass judged freshness only at its own time, and its poll gap (6 min) was longer than its beat (5 min)
+    ("a_level_near_the_line_is_read_before_it_goes_old", P,
+     '        ahead = 0 if pl <= warn + 1 else ACT.PASS_BEAT_S / 60.0\n', '        ahead = 0\n'),
+    ("a_soft_unread_level_is_polled_at_each_pass", "Utils/account_actuator.py",
+     'else min(plan["fresh"]["max_age_min"] * 60, PASS_BEAT_S - REPEAT_S)', 'else plan["fresh"]["max_age_min"] * 60'),
+    ("a_soft_unread_level_is_polled_at_each_pass", P, 'it is read; %s" % (live,', 'it is read%.0s" % (live,'),
 ]
 
 
