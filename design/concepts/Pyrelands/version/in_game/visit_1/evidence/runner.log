@@ -88,3 +88,13 @@ SKIPPED scorchfruit_spoils 08:12:47
 END b5 2026-11-29 08:12:47
 START b6 2026-11-29 08:18:09
 DONE heat_dome@heat_dome_r2 reload_rc=0 rc=1 42s 08:18:51
+DONE flamefang_venom@venom_r2 reload_rc=0 rc=1 74s 08:20:05
+DONE PYRE_PLANT_VENOM_TEND_WRONG_PATIENT=1:flamefang_venom@venom_r2_wrong reload_rc=0 rc=1 436s 08:27:21
+DONE fire_catches_and_runs@fire_catches_5 reload_rc=0 rc=1 260s 08:31:41
+DONE fire_catches_and_runs@fire_catches_6 reload_rc=0 rc=1 259s 08:36:00
+DONE PYRE_PLANT_FCR_SHIPPED_AT_MIN=1:fire_catches_and_runs@fire_catches_slow reload_rc=0 rc=1 216s 08:39:36
+DONE smoke_weather_chokes@swc_3 reload_rc=0 rc=1 101s 08:41:17
+DONE roofed_grass_declines@rgd_3 reload_rc=0 rc=1 429s 08:48:26
+DONE burn_line@burn_line_r2 reload_rc=0 rc=1 1048s 09:05:54
+END b6 2026-11-29 09:05:54
+START b7 2026-11-29 09:10:54

@@ -1,0 +1,1 @@
+FRAMES: 1=healthy, 2=wilting, 3=dead, 4=dead / VERDICT: YES / CONFIDENCE: high / WHY: The grass goes from dense, upright orange foliage to duller, browning growth, then short, dry grey-brown stalks with more exposed soil. The progression reads as wilting followed by death.

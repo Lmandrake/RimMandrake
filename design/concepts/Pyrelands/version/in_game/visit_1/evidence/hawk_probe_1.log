@@ -1,0 +1,307 @@
+{
+ "reads": [
+  {
+   "t": 250,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 231,
+     "z": 214,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 236,
+     "z": 231,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 500,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 227,
+     "z": 228,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 238,
+     "z": 233,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 750,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 220,
+     "z": 227,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 238,
+     "z": 233,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 1000,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 220,
+     "z": 224,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 239,
+     "z": 230,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 1250,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 219,
+     "z": 223,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 238,
+     "z": 227,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 1500,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 217,
+     "z": 221,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 239,
+     "z": 230,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 1750,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 217,
+     "z": 220,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 239,
+     "z": 233,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 2000,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 215,
+     "z": 218,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 238,
+     "z": 234,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 2250,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 211,
+     "z": 218,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 234,
+     "z": 235,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  },
+  {
+   "t": 2500,
+   "hawks": [
+    {
+     "id": "RM_FireHawk75818",
+     "x": 211,
+     "z": 218,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    },
+    {
+     "id": "RM_FireHawk75819",
+     "x": 234,
+     "z": 235,
+     "job": null,
+     "curJob": null,
+     "toil": null,
+     "flying": null,
+     "dead": false
+    }
+   ]
+  }
+ ],
+ "flight0": {
+  "success": true,
+  "action": "report",
+  "count": 1,
+  "pawns": [
+   {
+    "pawn": "RM_FireHawk75819",
+    "thingIDNumber": 75819,
+    "label": "Fire-hawk",
+    "kindDef": "RM_FireHawk",
+    "thingDef": "RM_FireHawk",
+    "spawned": true,
+    "dead": false,
+    "x": 221,
+    "z": 204,
+    "flying": true,
+    "hasTracker": true,
+    "flightState": "Flying",
+    "flightStateRaw": 1,
+    "canEverFly": true,
+    "canFlyNow": false,
+    "maxFlightTicks": 1800,
+    "maxFlightTimeStat": 30.0,
+    "flightCooldownStat": 5.0,
+    "flyingTicks": 1439,
+    "flightCooldownTicks": 0,
+    "lerpTick": 0,
+    "positionOffsetFactor": 1.0,
+    "curJobDef": "RM_FireHawkCarryEmber",
+    "curJobTryStartFlying": true,
+    "curJobIfFlyingKeepFlying": true,
+    "curJobFlying": true,
+    "raceFlightStartChanceOnJobStart": 0.15,
+    "raceCanLeaveMapFlying": true
+   }
+  ],
+  "ticksGame": 379001,
+  "operation": {
+   "OperationId": "op_7c9711258cd04ada92808c76e7c8c9b2",
+   "Status": "Completed",
+   "Success": true,
+   "DurationMs": 26
+  },
+  "state": {
+   "programState": "Playing",
+   "hasCurrentGame": true,
+   "paused": true,
+   "timeSpeed": "Paused",
+   "tick": 379001
+  }
+ },
+ "new_errors": []
+}
+[bridge split] 5.1 s wall: load 0.0 / ticks 4.1 / reads 0.1 / other 0.1 / outside calls 0.8 s

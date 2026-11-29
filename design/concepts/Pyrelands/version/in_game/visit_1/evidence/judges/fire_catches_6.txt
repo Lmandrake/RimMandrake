@@ -1,0 +1,6 @@
+VERDICT: YES / CONFIDENCE: high / FRAME NOTES:
+Frame 1: Compact flame cluster with a small darkened patch behind it.
+Frame 2: Flames occupy the upper-right boundary of a larger burned swath.
+Frame 3: A narrow flame front sits at the far-right edge, with a long burned trail extending left.
+Frame 4: Flames remain along the rightmost edge of an expanded burned strip.
+/ WHY: The sequence shows a narrow active front advancing across the grass and leaving burned ground behind. The flames neither fill the area simultaneously nor remain stationary.

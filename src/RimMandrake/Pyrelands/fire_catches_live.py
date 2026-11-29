@@ -453,7 +453,9 @@ def register(suite, V):
         while True:
             pick = (pick_row(reads, walks, need) or pick_row(reads)) if V._live(t) else (size[1] // 2 if row is None else row, None)
             if pick is None:
-                V._unmeasured(t, "no spark row holds a corridor clear of pawns and buildings (%d rows)" % len(reads)
+                clean = sum(1 for _z, d in reads if d and int(d["pawns"]) == 0 and int(d["buildings"]) == 0 and int(d["cells"]) > 0)
+                V._unmeasured(t, "no spark row holds a corridor clear of pawns and buildings (%d rows, %d clean, %d walkable, "
+                                 "dropped after planting %r)" % (len(reads), clean, sum(1 for w in walks.values() if w >= need), tried)
                               if row is None else "the baseline's spark row %d no longer holds a clean corridor" % row)
             z, corr = pick
             spark = (SPARK_X, z)
@@ -482,7 +484,9 @@ def register(suite, V):
             print("[fcr-check] stage: row %d walks %d of %d after planting; next row (%d tried)" % (z, walk, need, len(tried)),
                   flush=True)
             reads = [(rz, rd) for rz, rd in reads if rz != z]
-            walks.pop(z, None)
+            # the planting changed the map's fuel: every row's walk is read again on it (visit 1: the planted run kept the
+            # pre-planting walks and found no row among 17 after two drops)
+            walks = dict((rz, fuel_walk(fuel, (SPARK_X, rz), BEARING, need, HALF_W)) for rz, _rd in reads)
         if tried:
             V._note(t, "spark rows dropped as firebreaks after planting (pace %s)" % pace, tried)
         if V._live(t) and walk < need:

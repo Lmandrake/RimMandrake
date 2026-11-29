@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Small localized fire amid dense grass.
+Frame 2: Burned clearing extends behind flames concentrated toward its upper-right edge, with some interior flames.
+Frame 3: A narrow flame front occupies the far-right edge of a broad burned trail.
+Frame 4: The front has advanced farther right, leaving a longer burned swath behind.
+WHY: The sequence shows flames advancing across the field along a narrow leading edge, with persistent burned ground behind them. A few trailing or detached flames do not obscure that pattern.

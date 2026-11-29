@@ -6341,20 +6341,54 @@ def _burn_line_off_control(t):
         prior = dict((k, _live_setting(t, k)) for k in OFF_CONTROL_HOLDS) if _live(t) else {}
         _set(t, dict([("burnLineEnabled", planted)] + [(k, False) for k in OFF_CONTROL_HOLDS]))
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
+        trace = {}
         try:
             _extinguish(t)
+            trace["afterExtinguish"] = len(_r6_fires(t)) if _live(t) else None
+            trace["weatherAtStart"] = _off_control_sky(t)
             _stage_quiet(t)
-            _wait(t, OFF_CONTROL_WAIT_TICKS)
-            n = len(_r6_fires(t))
+            # Pyrelands 0.2.0 visit 1 (2026-11-29): this row read 26 and then 49 fires right after burned_share, and 0 when the
+            # same holds were traced on the map the chain left (evidence/offctl_source_*.log). The window is read in quarters
+            # and the first fires are described, so the next red names its source; the verdict is the same count as before.
+            counts = []
+            for _ in range(4):
+                _wait(t, OFF_CONTROL_WAIT_TICKS // 4)
+                counts.append(len(_r6_fires(t)) if _live(t) else None)
+            _wait(t, OFF_CONTROL_WAIT_TICKS - 4 * (OFF_CONTROL_WAIT_TICKS // 4))
+            cells = _r6_fires(t)
+            n = len(cells)
+            trace.update(quarters=counts, weatherAtEnd=_off_control_sky(t), first=_off_control_fires_seen(t, cells[:10]))
         finally:
             _set(t, dict([("burnLineEnabled", True)] + [(k, str(v) == "True") for k, v in prior.items()]))
             t.bridge_call("jawa/weather_set", unlock=True)
         if _live(t):
             _note(t, "burnLineEnabled %s, fire clock, hawk spread and furnace-beast bed fire held off, weather Clear, map extinguished: "
                   "free-standing Fire after the window" % planted, n)
+            _note(t, "off-control trace: fires after the extinguish, per quarter of the window, the sky, the first fires", trace)
             if n:
                 _fail("%d free-standing fires after the window with burnLineEnabled %s and every other fire source held "
                       "off: the burn line relit what was put out" % (n, planted))
+
+
+def _off_control_sky(t):
+    """The map's weather and its game conditions (jawa/weather_get), for the off-control's trace. {} offline."""
+    w = t.bridge_call("jawa/weather_get") if _live(t) else None
+    return {"weather": (w or {}).get("weather"), "conditions": [c.get("def") for c in (w or {}).get("conditions") or []]}
+
+
+def _off_control_fires_seen(t, cells):
+    """For each fire cell: its terrain, the things on it and the pawns within 6 cells (kind and id), for the trace."""
+    out = []
+    if not _live(t):
+        return out
+    pawns = (t.bridge_call("jawa/list_pawns", limit=2000) or {}).get("pawns") or []
+    for x, z in cells:
+        ci = t.bridge_call("rimworld/get_cell_info", x=x, z=z) or {}
+        near = [(q.get("kindDef"), q.get("id")) for q in pawns
+                if q.get("x") is not None and abs(q["x"] - x) <= 6 and abs(q["z"] - z) <= 6]
+        out.append({"cell": (x, z), "terrain": ci.get("terrain") or ci.get("terrainDef"),
+                    "things": [th.get("def") or th.get("defName") for th in ci.get("things") or []][:6], "near": near[:6]})
+    return out
 
 
 @suite.chain("burn_line_walk")
