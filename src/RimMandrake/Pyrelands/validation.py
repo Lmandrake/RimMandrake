@@ -6346,6 +6346,10 @@ def _burn_line_off_control(t):
             _extinguish(t)
             trace["afterExtinguish"] = len(_r6_fires(t)) if _live(t) else None
             trace["weatherAtStart"] = _off_control_sky(t)
+            # who makes each Fire in the window (jawa/fire_journal, a generic bridge instrument): an unheld igniter names itself
+            j0 = t.bridge_call("jawa/fire_journal", action="clear") if _live(t) else None
+            j1 = t.bridge_call("jawa/fire_journal", action="arm") if _live(t) else None
+            trace["journal"] = {"armed": (j1 or {}).get("armed"), "install": (j1 or {}).get("install"), "cleared": (j0 or {}).get("success")}
             _stage_quiet(t)
             # Pyrelands 0.2.0 visit 1 (2026-11-29): this row read 26 and then 49 fires right after burned_share, and 0 when the
             # same holds were traced on the map the chain left (evidence/offctl_source_*.log). The window is read in quarters
@@ -6358,6 +6362,11 @@ def _burn_line_off_control(t):
             cells = _r6_fires(t)
             n = len(cells)
             trace.update(quarters=counts, weatherAtEnd=_off_control_sky(t), first=_off_control_fires_seen(t, cells[:10]))
+            if _live(t):
+                jr = t.bridge_call("jawa/fire_journal", action="read", limit=12) or {}
+                t.bridge_call("jawa/fire_journal", action="disarm")
+                trace["journal"].update(count=jr.get("count"), overwritten=jr.get("overwritten"), byCaller=jr.get("byCaller"),
+                                        firstRows=(jr.get("rows") or [])[:12])
         finally:
             _set(t, dict([("burnLineEnabled", True)] + [(k, str(v) == "True") for k, v in prior.items()]))
             t.bridge_call("jawa/weather_set", unlock=True)
