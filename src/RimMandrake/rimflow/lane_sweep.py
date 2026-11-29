@@ -55,8 +55,8 @@ STEP_S = 60         # finish kicks the continuation step; the step runs this muc
 # budget: danger=a Conductor stand-in that never acts would leave a stopped ticket stopped for the whole fake day; ends no work: the stand-in's dated wait passes in sim time
 HAND_WAIT_S = 86400     # the Conductor stand-in's dated wait, when it neither clears nor ends a load
 CLEARS = 2          # list_dispatch.py clear, this many times per ticket, then a dated wait
-CORES = 14          # Archmagi (list_dispatch.json _machine_load_per_core_doc: "28 on 14")
-HIGH_LOAD = 30      # over the machine's line of 2 x 14 = 28 (list_dispatch.json machine_load_per_core)
+CORES = 14          # Archmagi (list_dispatch.json _machine_load_per_core_doc: "14 on 14")
+HIGH_LOAD = 30      # over the machine's line of 1 x 14 = 14 (list_dispatch.json machine_load_per_core)
 SEAT = "BENCH"
 
 RUN_STATES = ("launched", "in_bundle", "bundled", "bundle_live", "live", "claimed")

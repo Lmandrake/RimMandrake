@@ -39,6 +39,24 @@ def _cfg_hold():
     return float(c["bundle_hold_h"]) * 3600, int(c["bundle_full_n"])
 
 
+def _busy_load():
+    """A load under Archmagi's machine line (so the machine_load gate does not decide) at which one launch's
+    load_per_run reaches load_line (so no spare room past the lane's own slots): every slot is busy. Read from the
+    shipped lane, so the fixture follows the lines and does not pin their numbers."""
+    import list_dispatch as LD
+    c = LD.load_cfg()
+    machine = float(c["machine_load_per_core"]) * 14
+    load = min(float(c["load_line"]), machine) - 1.0
+    assert load + float(c["load_per_run"]) >= float(c["load_line"]) and load < machine, c
+    return load
+
+
+def _machine_line():
+    """Archmagi's machine line on its 14 cores (machine_load_per_core times the cores), from the shipped lane."""
+    import list_dispatch as LD
+    return float(LD.load_cfg()["machine_load_per_core"]) * 14
+
+
 def t_every_lane_ticket_has_a_real_home():
     import list_home as LH
     import work_bundle as WB
@@ -119,7 +137,7 @@ def t_the_lane_holds_before_its_room_gates():
     it = {"state": "proposed", "effect": "cmd:true", "verdict": "fails", "out": "fails", "events": 1, "title": "t",
           "mod_work": {"mod": None}}
     facts = {"items": {"A1": dict(it), "B1": dict(it)}, "runs": {}, "systems": {"A1": "pipeline:a", "B1": "pipeline:b"},
-             "bundles_live": {}, "join": {}, "load": 27.0, "cores": 14, "hosts": {}}
+             "bundles_live": {}, "join": {}, "load": _busy_load(), "cores": 14, "hosts": {}}
     cfg = dict(LD.load_cfg(), max_live=1, hosts={})     # one slot and no spare load past it: every slot is busy
     st = {"items": {"B1": {"ready_at": now - 5 * 3600}}}
     rows, launches = LD.decide(cfg, st, facts, now)
@@ -156,20 +174,20 @@ def t_the_hold_yields_to_idle_room():
         % ([(r["item"], r["decision"]) for r in rows], launches))
     chk("yield" in lead.get("why", ""), "the lead's row says the hold yielded to free room: %s" % lead.get("why", "")[-160:])
     # the hold stays while every slot is busy: no slot of its own and Archmagi at its machine line
-    rows, launches = LD.decide(cfg, {"items": dict(hour["items"])}, _two_homes(2, load=28.0), now)
+    rows, launches = LD.decide(cfg, {"items": dict(hour["items"])}, _two_homes(2, load=_machine_line()), now)
     chk(launches == [] and {r["decision"] for r in rows} <= {"bundle_hold", "machine_load"},
         "every slot busy (the machine at its line): the hold stays: %s" % [(r["item"], r["decision"]) for r in rows])
     # a host with room takes it: SteveDesktop idle while Archmagi is at its line
     hcfg = dict(LD.load_cfg(), max_live=2, hosts={"SteveDesktop": {"max_live": 6, "min_left_pct": 5}})
     hf = {"SteveDesktop": {"live": 0, "left": 50.0, "gate": True, "pool_more": 9}}
-    rows, launches = LD.decide(hcfg, {"items": dict(hour["items"])}, _two_homes(2, load=28.0, hosts=hf), now)
+    rows, launches = LD.decide(hcfg, {"items": dict(hour["items"])}, _two_homes(2, load=_machine_line(), hosts=hf), now)
     lead = next((r for r in rows if r["item"] == "A0"), {})
     chk(launches == ["A0"] and lead.get("host") == "SteveDesktop",
         "Archmagi at its line, SteveDesktop idle: the held bundle starts on SteveDesktop: %s %s"
         % ([(r["item"], r["decision"], r.get("host")) for r in rows], launches))
     # one free slot, two held homes: the fuller bundle takes it, the smaller one holds
     st = {"items": {i: {"ready_at": now - 3600} for i in ("A0", "A1", "C0", "C1", "C2")}}
-    rows, launches = LD.decide(dict(cfg, max_live=1), st, _two_homes(2, 3, load=27.0), now)
+    rows, launches = LD.decide(dict(cfg, max_live=1), st, _two_homes(2, 3, load=_busy_load()), now)
     by = {r["item"]: r["decision"] for r in rows}
     chk(launches == ["C0"] and by.get("A0") == "bundle_hold",
         "one free slot: the fuller bundle (3) takes it and the smaller (2) holds: %s %s" % (by, launches))
@@ -181,12 +199,12 @@ def t_a_bundle_takes_one_slot():
     import list_dispatch as LD
     now = 2_000_000_000.0
     st = {"items": {i: {"ready_at": now - 5 * 3600} for i in ("A0", "A1", "A2", "C0")}}
-    rows, launches = LD.decide(dict(LD.load_cfg(), max_live=2, hosts={}), st, _two_homes(3, 1, load=27.0), now)
+    rows, launches = LD.decide(dict(LD.load_cfg(), max_live=2, hosts={}), st, _two_homes(3, 1, load=_busy_load()), now)
     chk(sorted(launches) == ["A0", "C0"], "two slots, a bundle of 3 and a bundle of 1: both start: %s %s"
         % ([(r["item"], r["decision"]) for r in rows], launches))
     hcfg = dict(LD.load_cfg(), max_live=0, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}})
     hf = {"SteveDesktop": {"live": 0, "left": 50.0, "gate": True, "pool_more": 9}}
-    rows, launches = LD.decide(hcfg, dict(st), _two_homes(3, 1, load=28.0, hosts=hf), now)
+    rows, launches = LD.decide(hcfg, dict(st), _two_homes(3, 1, load=_machine_line(), hosts=hf), now)
     chk(sorted(launches) == ["A0", "C0"] and all(r.get("host") == "SteveDesktop" for r in rows if r["item"] in launches),
         "a host of 2 slots takes a bundle of 3 and a bundle of 1: %s %s"
         % ([(r["item"], r["decision"], r.get("host")) for r in rows], launches))

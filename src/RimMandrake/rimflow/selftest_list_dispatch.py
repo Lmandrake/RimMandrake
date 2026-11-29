@@ -355,7 +355,17 @@ def t_the_gates_launch_nothing():
     chk(lambda: dec({"A": it()}, cfg=dict(ml, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}}), load=40.0,
                     cores=14, hosts={"SteveDesktop": {"live": 0, "left": 50.0}}) == ("launch", ["A"]),
         "over the line a host with room still takes the run: its load lands there")
-    chk(lambda: LD().load_cfg().get("machine_load_per_core") == 2, "the shipped lane carries the machine line")
+    chk(lambda: LD().load_cfg().get("machine_load_per_core") == 1, "the shipped lane carries the machine line")
+    # the owner's order of 6:25 AM PST 2026-11-29 ('Load limit.'): 1 per core; at load 37 to 50 on 14 cores rm and a copy
+    # to D: ran out of memory (item RIMMANDRAKE_LOWER_MACHINE_LOAD_LINE_TO_ONE_PER_CORE_TESTS_PIN_TWO)
+    chk(lambda: LD().machine_load(LD().load_cfg(), 14.0, 14)[0] is True,
+        "the shipped line: load 14 on 14 cores reads machine_load")
+    chk(lambda: LD().machine_load(LD().load_cfg(), 13.9, 14)[0] is False, "the shipped line: load 13.9 on 14 cores launches")
+    chk(lambda: dec({"A": it()}, cfg=dict(CFG, machine_load_per_core=LD().load_cfg()["machine_load_per_core"]),
+                    load=14.0, cores=14) == ("machine_load", []),
+        "the shipped line through decide: at load 14 on 14 cores a ready item reads machine_load")
+    chk(lambda: LD().load_cfg()["load_line"] <= LD().load_cfg()["machine_load_per_core"] * 14,
+        "the spare-room line on Archmagi's 14 cores is not above its machine line")
     import control
     chk(lambda: "list_dispatch" in control.FAMILIES, "list_dispatch is a control family (pipe off family:list_dispatch)")
 

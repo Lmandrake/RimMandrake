@@ -31,7 +31,7 @@ HELD_ENV = "RM_TREECHECK_SLOT_HELD"     # set while a slot is held: a child of a
 SAY_S = 30.0        # budget: ends no work: the waiting line repeats this often; the wait goes on
 POLL_S = 0.2        # budget: ends no work: how often a waiter looks at the line
 
-# budget: danger=past the load line (28 on Archmagi's 14 cores, list_dispatch.json _load_line_doc) timing tests read false
+# budget: danger=past the load line (28 on Archmagi's 14 cores then, 14 since 2026-11-29, list_dispatch.json) timing tests read false
 # budget: reds; evidence=Archmagi 2026-11-29 4:18-4:40 AM PST: load over 28, 47.1 at 4:33, 39 selftest processes under 3
 # budget: publishes (2 slot holders at 6 checks each, the text door's 6 beside them): nothing bounded the checks across them
 CHECKS_ENV = "RM_PUBLISH_CHECK_SLOTS"
