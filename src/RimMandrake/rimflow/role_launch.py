@@ -1063,6 +1063,31 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                         % (name, run["unit"], ustate, tries))
             continue
         res = obs["result"](run)
+        refusal = sync_refusal(run, res)
+        if refusal:
+            # its unit ended at its own ./sync (SYNC_FAILED_EXIT): no model ran, so nothing is charged, and the alarm
+            # names the refusal; an untracked blocker is parked so the next ./sync passes (boundary
+            # design/specs/2026-11-19-role-clone-level/boundary.md a-sync-refused-run-is-charged-nothing-and-told-by-
+            # name: 38 runs ended here 2026-11-23/24, each counted at its budget, and nothing repaired the clone)
+            pk = (obs.get("park_untracked") or role_clones.park_untracked)(cfg.get("clone")) if cfg.get("clone") \
+                else {"state": "none", "why": "the role names no clone"}
+            run.update(state="failed", tokens=0, raw_tokens=0, token_unit=TOKEN_UNIT, by="sync_refused",
+                       sync_refused=refusal, parked=pk)
+            act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
+                why="%s %s run %s never started: its clone's ./sync refused (%s); no model ran, 0 tokens" % (
+                    name, run.get("mode"), run["unit"], refusal),
+                blind=blind(name, "failed", run.get("mode"), run["unit"]))
+            finish_slot_alarms(rs, run)
+            fixed = pk.get("state") == "parked"
+            act(do="alarm", kind="role:%s:not_running" % name, ticket=run.get("item"), note=True, conductor_log=True,
+                raise_first="%s run never started: its clone's ./sync refused%s." % (
+                    name, "; the blocking files are parked and the next run syncs" if fixed else
+                    "; it stays NOT RUNNING until the refusal is repaired"),
+                blind=blind(name, "failed", run.get("mode"), run["unit"]),
+                why="%s run %s never started: %s; %s" % (
+                    name, run["unit"], refusal, pk.get("why") if fixed else "nothing repaired it (%s: %s): repair "
+                    "the clone %s as the refusal says" % (pk.get("state"), pk.get("why"), cfg.get("clone"))))
+            continue
         if run.get("concept") and not isinstance(res, dict):
             # no model output: stage5_program may have closed the run itself (no model started, nothing charged)
             try:
@@ -3933,6 +3958,16 @@ def load_state(unit, runner=subprocess.run):
         return ((r.stdout or "").strip() or None) if not r.returncode else None
     except Exception:  # noqa: BLE001
         return None
+
+
+def sync_refusal(run, res):
+    """Pure. -> the ./sync refusal that ended a run before any model started, or None. A non-concept run with no claude
+    result whose stderr begins with seat_sync's `REFUSED:` line: launch_argv's first step is `./sync 1>&2 || exit
+    SYNC_FAILED_EXIT`, so a good sync's first line is SYNCED or IN SYNC. A concept run keeps its own void rule."""
+    if isinstance(res, dict) or run.get("concept"):
+        return None
+    first = next((ln.strip() for ln in str(run.get("err_tail") or "").splitlines() if ln.strip()), "")
+    return first if first.startswith("REFUSED:") else None
 
 
 def read_result(run):

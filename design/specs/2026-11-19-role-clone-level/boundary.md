@@ -1,8 +1,10 @@
-# BOUNDARY: levelling a role clone that holds a stranded commit, Design Version 0.2.0
+# BOUNDARY: levelling a role clone that holds a stranded commit, Design Version 0.3.0
 
 Code: `src/RimMandrake/rimflow/role_clones.py` (`level`, `land` at the unit's ExecStopPost, `ensure` and
 `make_in_background`), `seat_sync.unlanded` (`src/RimMandrake/Utils/seat_sync.py`), `src/RimMandrake/Utils/land.sh`'s
-levelling call, `role_launch.prepare_clone` and the gate in `role_launch.launch`, and `dispatcher.launch_failed_action`.
+levelling call, `role_launch.prepare_clone` and the gate in `role_launch.launch`, `role_launch.sync_refusal` and its branch in
+`role_launch._supervise_one`, `role_clones.park_untracked` with `seat_sync.UntrackedConflict`, and
+`dispatcher.launch_failed_action`.
 Widened 2026-11-21 by `RIMMANDRAKE_TRACE_DESIGNER_ROLE_CLONE_VANISHED_OPERATIONS_FAILS`: six role clones were removed by
 hand on 2026-11-18 and the Designer, still run by run-now, was refused every beat; a stranded fix commit's printed fix
 landed it but could not level the clone, so Operations stayed refused.
@@ -26,7 +28,9 @@ PST. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_ro
   per role; ExecStopPost runs after the unit stopped).
 - **a-dirty-tree-the-sync-refuses.** Dirt that `./sync` refuses is still the unit's `./sync` refusal (exit 75). Level
   does not clear dirt; when that dirt holds the clone ahead of origin/main, level reads `stranded` (promise
-  a-twin-held-by-dirt-is-stranded-with-its-fix).
+  a-twin-held-by-dirt-is-stranded-with-its-fix). Such a run is charged nothing and told by name
+  (a-sync-refused-run-is-charged-nothing-and-told-by-name); only the untracked-file kind is repaired by program
+  (an-untracked-file-that-blocks-the-sync-is-parked).
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -80,5 +84,18 @@ PST. Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_ro
   moves nothing. Test file `selftest_run_now_levels_role_clone.py` (its five tests). Version 0.2.0 (item
   `RIMMANDRAKE_READY_PIPELINE_FOR_WRECKED_MACHINES_HE_HOLDS_GO`, 2026-11-26: WreckedMachines' first run-now was refused
   because the Designer's clone stood at a commit of 2026-11-21).
+
+- **a-sync-refused-run-is-charged-nothing-and-told-by-name.** A role run (not a concept run) whose unit ended at its
+  own `./sync` refusal (no claude result; the first line of its stderr starts `REFUSED:`) is recorded `failed` with 0
+  tokens (`by` `sync_refused`), so no daily cap counts it at its budget. It raises the alarm `role:<name>:not_running`
+  (RAISE FIRST, the Conductor log), which names the refusal, and never `role:<name>:failed`. Version 0.3.0 (item
+  `RIMMANDRAKE_GRILL_DISPATCHER_AND_TICKS_LAUNCH_LATENCY_AND_LOSSES`): from 2026-11-23 18:58Z to 11-24 18:26Z, 38
+  Operations and Conductor runs ended at the same refusal (`infrastructure/state/codebase_health_last.json`), each
+  counted at its budget and alarmed as a role failure, and nothing repaired the clone.
+- **an-untracked-file-that-blocks-the-sync-is-parked.** When that refusal is seat_sync's untracked kind (an untracked
+  file of the role clone sits where origin/main adds a different file, `seat_sync.UntrackedConflict`), the reap moves
+  each such file into `<clone>/.git/rm-untracked-parked-<stamp>-<pid>-<hex>/<path>` (kept, never deleted) and names the
+  park in the alarm; the clone's next `./sync` then passes. A clone that is not a role clone (`is_role_clone` false)
+  is never touched, and any other refusal moves nothing.
 
 Later lists beside this page: `polish.md`, and `next_version.md` (none yet).

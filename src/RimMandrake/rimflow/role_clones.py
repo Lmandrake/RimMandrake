@@ -198,6 +198,46 @@ def sync(clone, runner=subprocess.run, timeout=None):
     return r.returncode == 0, words or "exit %s" % r.returncode
 
 
+PARK_PREFIX = "rm-untracked-parked"     # <clone>/.git/<PARK_PREFIX>-<stamp>-<pid>-<hex>/<path>: kept, never deleted
+
+
+def park_untracked(clone):
+    """A role clone whose ./sync refused because untracked files sit where origin/main adds a different file
+    (seat_sync.UntrackedConflict): move each such file into a fresh park dir inside the clone's .git, so the next
+    ./sync passes. No fetch: the unit's ./sync fetched. -> {"state", "paths", "park", "why"}; never raises. state:
+    "parked" · "none" (no such refusal: nothing moved) · "not_a_role_clone" (never touched) · "UNMEASURED" (a read or
+    a move failed; `paths` names what moved, kept in the park). Boundary design/specs/2026-11-19-role-clone-level/boundary.md
+    an-untracked-file-that-blocks-the-sync-is-parked: 38 role runs ended at this refusal on 2026-11-23 and 24."""
+    out = {"clone": clone, "state": None, "paths": [], "park": None, "why": None}
+    if not is_role_clone(clone):
+        return dict(out, state="not_a_role_clone", why="%s is not a role clone under %s" % (clone, ROOT))
+    moved = []
+    try:
+        if UTILS not in sys.path:
+            sys.path.insert(0, UTILS)
+        import seat_sync
+        g = seat_sync.Git(clone)
+        try:
+            seat_sync.plan(g)
+            return dict(out, state="none", why="its ./sync would not refuse now")
+        except seat_sync.UntrackedConflict as e:
+            paths = list(e.paths)
+        except seat_sync.Refused as e:
+            return dict(out, state="none", why="its ./sync refuses another way: %s" % e)
+        from pathlib import Path
+        park = seat_sync._new_park(PARK_PREFIX, Path(g.run("rev-parse", "--absolute-git-dir").strip()))
+        for p in paths:
+            dst = park / p
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            os.rename(os.path.join(clone, p), dst)
+            moved.append(p)
+    except Exception as e:  # noqa: BLE001 - one answer, its cause named; what moved stays parked and is named
+        return dict(out, state="UNMEASURED", paths=moved, why="%s: %s" % (type(e).__name__, e))
+    return dict(out, state="parked", paths=moved, park=str(park),
+                why="%d untracked file(s) that blocked its ./sync parked in %s: %s" % (
+                    len(moved), park, ", ".join(moved[:8])))
+
+
 def fix_line(clone, rows):
     """The one shell line that lands each stranded commit (in order) and then levels the clone. --superseded names each
     commit the line just landed: seat_sync cannot always prove a twin by its bytes (a union shard plus a file origin

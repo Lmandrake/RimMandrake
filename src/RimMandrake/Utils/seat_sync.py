@@ -363,6 +363,15 @@ def _reset_keep_moved(g: Git, head: str, target: str, keep: list[str]) -> str:
 PARK_DIR = "rm-dirty-parked"
 
 
+class UntrackedConflict(Refused):
+    """Untracked files sit where upstream adds a DIFFERENT file. Nothing was changed. `paths` names them
+    (role_clones.park_untracked parks them in a role clone: RIMMANDRAKE_GRILL_DISPATCHER_AND_TICKS_LAUNCH_LATENCY_AND_LOSSES)."""
+    def __init__(self, paths: list[str]):
+        super().__init__(f"{len(paths)} untracked file(s) sit where upstream adds a DIFFERENT file: "
+                         + ", ".join(paths[:8]) + ". Move them aside yourself, then sync")
+        self.paths = paths
+
+
 class DirtyConflict(Refused):
     """A dirty file really overlaps upstream. Nothing was changed. `paths` names them."""
     def __init__(self, paths: list[str]):
@@ -898,8 +907,7 @@ def plan(g: Git, superseded: tuple = ()) -> dict:
         ub, wt = g.blobs(up, ul), g.wt_hashes(ul)
         bad = [u for u in ul if ub.get(u) != wt.get(u)]
         if bad:
-            raise Refused(f"{len(bad)} untracked file(s) sit where upstream adds a DIFFERENT file: "
-                          + ", ".join(bad[:8]) + ". Move them aside yourself, then sync")
+            raise UntrackedConflict(bad)
         p["move"] = ul
     return p
 

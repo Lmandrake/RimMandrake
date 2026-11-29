@@ -392,6 +392,103 @@ def t_a_run_now_on_a_concept_the_clone_lacks_levels_it_first():
           tail[0] + (r.stderr or "")[-300:])
 
 
+REFUSAL = ("REFUSED: 1 untracked file(s) sit where upstream adds a DIFFERENT file: x.json. Move them aside yourself, "
+           "then sync\n")
+
+
+def _supervise_ended(RL, clone, err_text, concept=None):
+    """One Operations run whose unit ended with no claude result and `err_text` as its stderr, through
+    supervise_roles with fake observers. -> (acts, run)."""
+    now = 1795500000.0
+    run = {"state": "running", "unit": "rm-role-operations-1", "at": now - 60, "mode": "alarm", "budget": 480000,
+           "item": "I", "seat": "BENCH", "run_max_s": 1800, "day": RL.day_of(now), "scope": "sc"}
+    if concept:
+        run["concept"] = concept
+    st = {"roles": {"Operations": {"done": {}, "runs": [run]}}}
+
+    def result(r):
+        r["err_tail"] = err_text        # read_result's own move when the out file holds no result
+        return None
+    acts = []
+    obs = {"unit_state": lambda u: "inactive", "result": result, "program_closed": lambda c, u: None,
+           "judge_stopped": lambda *a: None}
+    cfg = {"name": "Operations", "enabled": True, "caps_advisory": True, "ledger_item": "I", "clone": clone}
+    RL.supervise_roles({"roles": [cfg]}, st, obs, now, lambda **a: acts.append(a))
+    return acts, st["roles"]["Operations"]["runs"][0]
+
+
+def t_a_sync_refused_run_is_charged_nothing_and_told_by_name():
+    RC, RL = mods()
+    clone, peer, origin = fixture()
+    acts, run = _supervise_ended(RL, clone, REFUSAL)
+    kinds = [a.get("kind") for a in acts if a.get("do") == "alarm"]
+    told = [a for a in acts if a.get("kind") == "role:Operations:not_running"]
+    done = [a for a in acts if a.get("do") == "role_done"]
+    check(run.get("tokens") == 0 and RL.run_spend(run) == 0 and run.get("by") == "sync_refused"
+          and "role:Operations:failed" not in kinds and len(told) == 1 and told[0].get("conductor_log")
+          and told[0].get("raise_first") and "untracked file(s)" in told[0].get("why", "")
+          and done and "never started" in done[0].get("why", ""),
+          "a-sync-refused-run-is-charged-nothing-and-told-by-name",
+          "tokens=%s spend=%s by=%s kinds=%s done=%s" % (run.get("tokens"), RL.run_spend(run), run.get("by"), kinds,
+                                                          [d.get("why") for d in done]))
+    # must stay as before: a run that died with no result and no sync refusal is still a failure, counted at budget
+    acts2, run2 = _supervise_ended(RL, clone, "SYNCED a -> b\nsomething else died\n")
+    kinds2 = [a.get("kind") for a in acts2 if a.get("do") == "alarm"]
+    check("role:Operations:failed" in kinds2 and run2.get("by") != "sync_refused" and RL.run_spend(run2) == 480000,
+          "a-sync-refused-run-is-charged-nothing-and-told-by-name (a death after a good sync still counts)",
+          "kinds=%s by=%s spend=%s" % (kinds2, run2.get("by"), RL.run_spend(run2)))
+
+
+def _blocked_clone(RC):
+    """A role clone whose untracked x.json sits where origin/main now adds a different x.json."""
+    clone, peer, origin = fixture()
+    with open(os.path.join(peer, "x.json"), "w") as f:
+        f.write('{"upstream": 1}\n')
+    git(peer, "add", "--", "x.json")
+    git(peer, "commit", "-q", "-m", "add x", "--", "x.json")
+    git(peer, "push", "-q", "origin", "main")
+    with open(os.path.join(clone, "x.json"), "w") as f:
+        f.write('{"local": 1}\n')
+    return clone
+
+
+def _sync(clone):
+    return subprocess.run([sys.executable, os.path.join(HERE, "..", "Utils", "seat_sync.py"), "--repo", clone],
+                          capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL)  # budget: class=call
+
+
+def t_an_untracked_file_that_blocks_the_sync_is_parked():
+    RC, RL = mods()
+    clone = _blocked_clone(RC)
+    first = _sync(clone)                                   # the unit's own ./sync: refused, the fixture is real
+    acts, run = _supervise_ended(RL, clone, first.stdout)
+    parks = [p for p in os.listdir(os.path.join(clone, ".git")) if p.startswith("rm-untracked-parked-")]
+    kept = os.path.join(clone, ".git", parks[0], "x.json") if parks else ""
+    second = _sync(clone)
+    told = " ".join(a.get("why", "") for a in acts if a.get("kind") == "role:Operations:not_running")
+    check("untracked file(s) sit where upstream adds" in first.stdout and len(parks) == 1
+          and open(kept).read() == '{"local": 1}\n' and "SYNCED" in second.stdout and level_after(clone)
+          and parks[0] in told,
+          "an-untracked-file-that-blocks-the-sync-is-parked",
+          "first=%r parks=%s second=%r told=%r" % (first.stdout.strip()[:120], parks, second.stdout.strip()[:120],
+                                                   told[:200]))
+    # must stay green: a clone that is not a role clone is never touched; another refusal moves nothing
+    seat = os.path.join(TMP, "seatclone")
+    subprocess.run(["git", "clone", "-q", git(clone, "remote", "get-url", "origin"), seat], check=True)
+    with open(os.path.join(seat, "y.txt"), "w") as f:
+        f.write("mine\n")
+    got = RC.park_untracked(seat) if hasattr(RC, "park_untracked") else {"state": "absent"}
+    check(got.get("state") == "not_a_role_clone" and os.path.exists(os.path.join(seat, "y.txt")),
+          "an-untracked-file-that-blocks-the-sync-is-parked (a seat clone is never touched)", str(got))
+    clone2 = _blocked_clone(RC)
+    os.remove(os.path.join(clone2, "x.json"))
+    commit(clone2, "code.txt", "local code", "a stranded code commit")     # seat_sync refuses: NOT on origin/main
+    got2 = RC.park_untracked(clone2) if hasattr(RC, "park_untracked") else {"state": "absent"}
+    parks2 = [p for p in os.listdir(os.path.join(clone2, ".git")) if p.startswith("rm-untracked-parked-")]
+    check(got2.get("state") == "none" and not parks2,
+          "an-untracked-file-that-blocks-the-sync-is-parked (another refusal moves nothing)", str(got2))
+
+
 def main():
     t_a_level_clone_launches_without_a_fetch()
     t_a_stranded_ledger_commit_is_landed_and_the_clone_levelled()
@@ -408,6 +505,8 @@ def main():
     t_a_clone_is_made_under_a_hidden_name_and_renamed()
     t_the_launch_takes_the_prep_done_before_its_run_record()
     t_a_run_now_on_a_concept_the_clone_lacks_levels_it_first()
+    t_a_sync_refused_run_is_charged_nothing_and_told_by_name()
+    t_an_untracked_file_that_blocks_the_sync_is_parked()
     print("%d check(s) failed" % len(FAILS) if FAILS else "all checks passed")
     return 1 if FAILS else 0
 
