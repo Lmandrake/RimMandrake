@@ -1745,11 +1745,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 20.68,
+    "seconds": 14.28,
     "last": "PASS: 0 of 18 checks failed",
-    "at": "2026-11-29T10:04:36Z",
+    "at": "2026-11-29T10:56:57Z",
     "result": "PASS",
-    "build": "3d9aa997ea247d565a23",
+    "build": "957a467c3e2c5c46c49e",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_gaps.py",
     "margins": []
    }
@@ -2057,11 +2057,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.27,
+    "seconds": 0.29,
     "last": "PASS: every mechanic gate reads its conditions, not the biome; each has its own default-on switch; biome data reads the biome's traits; 11 of 11 mutants red, the clean copy green",
-    "at": "2026-11-29T10:04:44Z",
+    "at": "2026-11-29T10:56:57Z",
     "result": "PASS",
-    "build": "1e2e3d6d5cf8dc3a1c5c",
+    "build": "01ea13ce9f4b701328ee",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
     "margins": []
    }
@@ -2084,7 +2084,7 @@
     "ran": false,
     "result": "UNRUN",
     "why": "command file missing: src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_fire_duty.py",
-    "at": "2026-11-29T10:04:44Z",
+    "at": "2026-11-29T10:56:57Z",
     "build": "98e4418cf3d19b57f1ac",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_fire_duty.py"
    }
@@ -2106,7 +2106,7 @@
     "ran": false,
     "result": "UNRUN",
     "why": "command file missing: src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_fire_no_flee.py",
-    "at": "2026-11-29T10:04:44Z",
+    "at": "2026-11-29T10:56:57Z",
     "build": "7ca0f0a0d3f8f241a8db",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_fire_no_flee.py"
    }
@@ -2127,7 +2127,7 @@
     "ran": false,
     "result": "UNRUN",
     "why": "command file missing: src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_burrower_flees.py",
-    "at": "2026-11-29T10:04:44Z",
+    "at": "2026-11-29T10:56:57Z",
     "build": "fddd684a57f62a9723fe",
     "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_scenario_burrower_flees.py"
    }
