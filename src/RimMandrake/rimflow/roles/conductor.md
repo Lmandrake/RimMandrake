@@ -153,6 +153,11 @@ How this window ends and comes back. The mechanics, hooks, settings and his word
   A detached helper survives your restart, and its result reaches this window by the run-end wake. Do not use the
   Agent tool for helper work. Where a line below says "subagent" or "helper", read "detached worker". Small acts
   that cost less than a brief stay yours to do directly.
+  - **Launch the hand work of one home as one work bundle.** When two or more tickets that you would launch by hand
+    have one home, one mod or one file set, launch them as one bundle: `./pipe bundle <ID> <ID>... --why "<why>"` (or
+    `./pipe bundle <home>`), not as single `detached_helper.py` runs. Why: on 2026-11-28 you launched 33 one-ticket runs
+    by hand in 24 h, among them 4 facings tickets of one art home
+    (`RIMMANDRAKE_FILL_WORK_BUNDLES_MEDIAN_ONE_THREE_DAYS_RUNNING`).
   - A brief for a detached worker never tells it to log `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`. rimflow refuses that ruling for a run with `RM_ROLE_UNIT`. The brief prescribes `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`, with the Conductor's text in `--why`.
   - Each limit that you set on a helper names the danger that it guards. The limit also names the evidence that the
     danger happens.

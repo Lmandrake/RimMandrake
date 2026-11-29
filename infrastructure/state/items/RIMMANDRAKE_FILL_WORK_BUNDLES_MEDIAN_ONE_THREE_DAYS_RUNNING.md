@@ -46,3 +46,21 @@ Among the 33 hand launches of the last 24 h: 4 facings tickets of one art home
 (`RIMMANDRAKE_INSTALL_THREE_FACING_SETS_HE_PICKED_BY_CARD`, `RIMMANDRAKE_REDRAW_FACINGS_FROM_CANON_AND_SHOW_CANON_BESIDE`,
 `RIMMANDRAKE_RESEAT_PICKED_FACINGS_THAT_HOP_ON_TURN`, `RIMMANDRAKE_BUILD_PICK_SHEET_CAPPED_FACINGS_HE_ASKED_FOR_PNG`),
 and 4 launches of `RIMMANDRAKE_RESTART_QUIET_FILE_SCAN_3580_NEVER_READ`.
+
+## The pick, taken by the Shape run (delegated: evidence-for-ask)
+
+The wait gate refused a wait on the Conductor for this choice ("A call of the Conductor is not one of the five acts:
+when you know the answers, the choice is yours"). The run took (b) and (c):
+
+- (b) is built at `fe82c4c088`: a blind machinery review has the home `pipeline:read-machinery`, the ready reviews start
+  as one bundle (held like the reader bundles), and the bundle brief carries each review's whole blind brief. Promise
+  the-reviews-of-a-day-fold-into-one-bundle in `design/specs/2026-11-28-new-machinery-review/boundary.md`.
+- (c): the rule "Tickets of two systems are never in one bundle" stays. No measurement shows that a bundle of
+  unrelated homes saves anything: the savings that the design measured came from one system read once. Work runs stay
+  at about 1 ticket because each home gets about one ticket a day. The page now says this in figures (`run_size`,
+  `390f0c0bba`), so the owner reads the work median beside the review reads. The lever for the work is fewer tickets
+  per home (the filing gate), not a wider bundle.
+- (a) is not built. It changes the owner's design rule of 2026-11-24 and has no measured saving.
+
+Part 3 (the Conductor's hand launches): a rule line in `src/RimMandrake/rimflow/roles/conductor.md`, "Launch the hand
+work of one home as one work bundle" (`./pipe bundle <ID>...`).
