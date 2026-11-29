@@ -1,0 +1,6 @@
+VERDICT: YES / CONFIDENCE: high / FRAME NOTES:
+Frame 1: Small flame cluster in grass near the edge of a clearing.
+Frame 2: Flames gather along the far edge of an enlarged burned area, with a few nearby spots.
+Frame 3: A narrow flame front occupies the right edge of a long burned swath.
+Frame 4: The front is farther right, leaving an extensive burned trail behind.
+/ WHY: The sequence shows an advancing, narrow flame front with burned ground behind it. A few isolated flames do not obscure that overall pattern.

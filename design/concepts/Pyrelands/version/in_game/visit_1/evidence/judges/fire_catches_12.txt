@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Small localized flame cluster amid dense grass.
+Frame 2: A broad burned patch has formed, with flames clustered toward its upper-right edge.
+Frame 3: An elongated burned trail lies behind a narrow front along the right edge.
+Frame 4: The burned trail extends farther right, with flames concentrated at its far-right boundary.
+WHY: The flames advance across the field while leaving an expanding burned trail behind them. The later frames show a narrow moving front clearly.

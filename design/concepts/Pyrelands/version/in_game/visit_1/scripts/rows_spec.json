@@ -466,5 +466,218 @@
   "test": "sc_grass_regreens",
   "label": "regrow",
   "note": "the leaked switches did not touch it: the chain sets the same five isolation switches off itself (_isolate); owed item RIMMANDRAKE_BUILD_PYRE_DENSITY_ONE_FOIL_BLIND_AT_FIVE: with PYRE_PLANT_FOIL_AT_SITE_DENSITY=1 plant_density_one_control_map read FAIL (design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_regrow_foil.json)"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_4",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/gsua4_light.txt",
+    "want": "\"grass_image\":\"B\""
+   },
+   {
+    "file": "judges/gsua4_deep.txt",
+    "want": "\"grass_image\":\"B\""
+   }
+  ],
+  "mod_fix": {
+   "commit": "e9c73fc708",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-acce-1795951238",
+   "red": {
+    "cmd": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py (and live: python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains grass_seen_under_ash, deep pair judged FAIL at median ash 0.748 and 0.589)",
+    "rc": 1,
+    "on": "80f925d17b^ (defs of d000fa2a50)"
+   },
+   "green": {
+    "cmd": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_grass_hide_depth.py (and live: this run, deep pair judged PASS at median ash 0.584)",
+    "rc": 0,
+    "on": "e9c73fc708"
+   }
+  },
+  "judge_note": "blind GPT judge, light and deep pairs: grass named in G (B) both, none in the bare frame; deep G median 0.5835, where the parent build drew none (gsua_3 at 0.589)"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_r2"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_r2"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover_r2"
+ },
+ {
+  "test": "sc_firefoam_sprayer",
+  "label": "firefoam_r2",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the spawned harvester's backstory disabled Plants outright, so its harvest speed could not be pinned (UNMEASURED)"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_4",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/smoke_sky_4.txt",
+    "want": "WEATHER: smoke",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "judge_note": "blind GPT judge: smoke, medium"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_7",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "no spark row clean of pawns: wild animals in the 150x61 corridors (0 clean of 18)"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_8",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "the shipped pass found the baseline's row 50 taken by a pawn after the reload"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_4",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_4.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "judge_note": "blind GPT judge YES, high; no fire-hawk error this run (the fault shows only when a hawk reaches a burnt-out source)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r4",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "spoiled_by": "10 fires inside the off-control's window, every one from Spark.Impact (vanilla spread's spark projectile, instigator RM_FireHawk#79003, the burned share's last fire) landing after the extinguish: jawa/fire_journal in design/concepts/Pyrelands/version/in_game/visit_1/evidence/run_burn_line_r4.log; they guttered and the count read 0, but the window was not the held map the control claims",
+  "note": "all four rows PASS; the off-control's opportunity was spoiled by sparks in flight (named by the journal)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r5",
+  "repair": {
+   "class": "SITE",
+   "commit": "f6b8b4e3b1",
+   "planted": {
+    "plant": "PYRE_PLANT_BURNLINE_TOGGLE_IGNORED=1 (burnLineEnabled left on)",
+    "command": "PYRE_PLANT_BURNLINE_TOGGLE_IGNORED=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains burn_line_off_control",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_offctl_planted.json"
+   }
+  },
+  "note": "the repaired control let 5 spark fires land after the first extinguish (trace sparkFires 5), put them out, and read 0 fires and 0 journal rows over the window"
+ },
+ {
+  "test": "sc_firefoam_sprayer",
+  "label": "firefoam_r3",
+  "repair": {
+   "class": "SITE",
+   "commit": "f6b8b4e3b1",
+   "planted": {
+    "plant": "PYRE_PLANT_RING_GAP=1",
+    "command": "PYRE_PLANT_RING_GAP=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains firefoam_sprayer",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_firefoam_r3_ringgap.json"
+   }
+  }
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_9",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE",
+  "note": "no spark row clean of pawns after two drops (0 clean of 17): wild animals in the corridors"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_10",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_10.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs the same-session pace-100 head 45; blind GPT judge YES, high"
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_11",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_11.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs 47; blind GPT judge YES, high",
+  "repair": {
+   "class": "SITE",
+   "commit": "fab6bdea91",
+   "planted": {
+    "plant": "PYRE_PLANT_FCR_SHIPPED_AT_MIN=1 (the shipped pass at the 0.1.0 pace)",
+    "command": "PYRE_PLANT_FCR_SHIPPED_AT_MIN=1 python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains fire_catches_and_runs",
+    "verdict": "FAIL",
+    "evidence": "design/concepts/Pyrelands/version/in_game/visit_1/evidence/pv1_fire_catches_slow3.json"
+   }
+  }
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fire_catches_12",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/fire_catches_12.txt",
+    "want": "VERDICT: YES",
+    "replaces": "fire_catches_verdict"
+   }
+  ],
+  "judge_note": "head 85 vs 46; blind GPT judge YES, high"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_5",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "outcome": "MOD FAILURE",
+  "class": "MOD",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_3.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "forbidden": [
+   "a new error line in Player.log: 'RM_FireHawk75819 with job GotoWander ... tried to get CurToil with curToilIndex=1 but only has 0 toils'"
+  ],
+  "note": "jawa/job_trace caught the error's source: JobDriver_RUT_FireHawkCarryEmber (not the current driver, index 1, 0 toils) from Notify_PatherArrived; fixed in 720a3efbce (the take toil ends its job from initAction)"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_6",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_6.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "judge_note": "blind GPT judge YES, high; job_trace read 0 out-of-range reads this run"
  }
 ]

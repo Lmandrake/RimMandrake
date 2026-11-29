@@ -1,0 +1,1 @@
+FRAMES: 1=healthy, 2=wilting, 3=dead, 4=dead / VERDICT: YES / CONFIDENCE: high / WHY: The dense, upright grass loses its vivid color and becomes browner, flatter, and thinner. By frames 3 and 4, it reads as dry grey-brown stalks with exposed soil.

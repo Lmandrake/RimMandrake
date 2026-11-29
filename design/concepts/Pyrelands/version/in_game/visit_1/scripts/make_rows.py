@@ -10,20 +10,22 @@ BY = "visit_1/scripts/make_rows.py"
 T = json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/version/test_table.json")))["tests"]
 SPEC = json.load(open(os.path.join(H, "rows_spec.json")))
 KEYS = ("game", "mod_sha", "mod_hash", "game_build", "active_mods", "tier", "unit")
-IDENTS = [{k: json.load(open(os.path.join(E, f)))[k] for k in KEYS} for f in ("identity_pyrelands.json", "identity_fix.json")]
+IDENTS = [{k: json.load(open(os.path.join(E, f)))[k] for k in KEYS} for f in ("identity_pyrelands.json", "identity_fix.json", "identity_fix3.json")]
 STARTS = json.load(open(os.path.join(E, "run_starts.json")))
 # the commit whose Pyrelands code (defs, validation.py, the scene scripts) each run ran, by its start time (PST, this day):
 # repairs were often run before their publish, so a run names the commit that published the code it ran
 CODE = [("00:00:00", "dbb0c4d0de"), ("04:41:30", "494ce0c1f0"), ("05:02:00", "bdcc91f756"), ("07:05:00", "f0e290da47"),
-        ("07:22:00", "231efb63af"), ("08:19:00", "b31b1a0bf9"), ("09:10:00", "d000fa2a50"), ("09:55:00", "80f925d17b")]
-FIX_DEPLOYED = "09:55:00"   # e9c73fc708 (grass hide depth) deployed and ArchSmall relaunched: the walk build
+        ("07:22:00", "231efb63af"), ("08:19:00", "b31b1a0bf9"), ("09:10:00", "d000fa2a50"), ("09:55:00", "80f925d17b"),
+        ("10:58:00", "f6b8b4e3b1"), ("11:40:00", "fab6bdea91"), ("12:25:00", "720a3efbce")]
+FIX_DEPLOYED = "09:55:00"   # e9c73fc708 (grass hide depth) deployed and ArchSmall relaunched
+FIX2_DEPLOYED = "12:25:00"  # 720a3efbce (fire-hawk carry ends from initAction) deployed and relaunched: the walk build
 
 
 def ident_for(lab, s):
     st = s.get("start") or STARTS.get(lab)
     if st is None:
         raise SystemExit("%s: no start time in runner.log" % lab)
-    i = dict(IDENTS[1 if st >= FIX_DEPLOYED else 0])
+    i = dict(IDENTS[2 if st >= FIX2_DEPLOYED else 1 if st >= FIX_DEPLOYED else 0])
     i["mod_sha"] = s.get("mod_sha") or [c for t, c in CODE if t <= st][-1]
     i["game"] = "archmagi"
     i["started"] = "2026-11-29T%s-08:00" % st

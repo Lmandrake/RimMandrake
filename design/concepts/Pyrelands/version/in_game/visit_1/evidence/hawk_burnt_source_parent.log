@@ -1,0 +1,34 @@
+{
+ "pad": [
+  60,
+  125
+ ],
+ "arm": true,
+ "fire": 16,
+ "hawk": "RM_FireHawk81872",
+ "carryTakenAfterTicks": 10,
+ "extinguished": 31,
+ "outOfRangeReads": 2,
+ "rows": [
+  {
+   "tick": 679035,
+   "pawn": "RM_FireHawk81872",
+   "job": "GotoWander#325",
+   "driver": "RimMandrake.Pyrelands.JobDriver_RUT_FireHawkCarryEmber",
+   "index": 1,
+   "count": 0,
+   "isCurDriver": false,
+   "flight": "flying"
+  },
+  {
+   "tick": 679035,
+   "pawn": "RM_FireHawk81872",
+   "job": "GotoWander#325",
+   "driver": "RimMandrake.Pyrelands.JobDriver_RUT_FireHawkCarryEmber",
+   "index": 1,
+   "count": 0,
+   "isCurDriver": false,
+   "flight": "flying"
+  }
+ ]
+}

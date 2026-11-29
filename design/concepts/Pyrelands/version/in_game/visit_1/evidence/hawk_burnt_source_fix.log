@@ -1,0 +1,13 @@
+{
+ "pad": [
+  60,
+  125
+ ],
+ "arm": true,
+ "fire": 16,
+ "hawk": "RM_FireHawk81887",
+ "carryTakenAfterTicks": 10,
+ "extinguished": 36,
+ "outOfRangeReads": 0,
+ "rows": []
+}

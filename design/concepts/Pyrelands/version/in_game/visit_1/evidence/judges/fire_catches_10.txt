@@ -1,0 +1,7 @@
+VERDICT: YES / CONFIDENCE: high
+FRAME NOTES:
+Frame 1: Small, localized flame cluster with a short cleared patch behind it.
+Frame 2: Flames concentrate along the advancing edge of a larger burned area.
+Frame 3: A narrow flame front at the right edge leaves a long, dark burned trail.
+Frame 4: The thin front is farther right, with an extensive burned swath behind it.
+WHY: The flames advance across the field while remaining concentrated at the leading edge. The burned trail expands behind them rather than the whole field igniting simultaneously.

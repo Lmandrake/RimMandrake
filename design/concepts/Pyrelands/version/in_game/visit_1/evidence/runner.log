@@ -103,3 +103,33 @@ DONE flamefang_venom@venom_r3 reload_rc=0 rc=1 416s 09:35:59
 DONE grass_seen_under_ash@gsua_3 reload_rc=0 rc=1 273s 09:40:32
 END b7 2026-11-29 09:40:32
 START b8 2026-11-29 10:14:20
+DONE grass_seen_under_ash@gsua_4 reload_rc=0 rc=1 277s 10:18:57
+DONE mapgen_log@mapgen_r2 reload_rc=0 rc=1 26s 10:19:23
+DONE animal_census@animal_r2 reload_rc=0 rc=1 24s 10:19:47
+DONE grass_cover@grass_cover_r2 reload_rc=0 rc=1 27s 10:20:14
+DONE firefoam_sprayer@firefoam_r2 reload_rc=0 rc=1 37s 10:20:51
+DONE smoke_weather_chokes@swc_4 reload_rc=0 rc=1 92s 10:22:23
+DONE fire_catches_and_runs@fire_catches_7 reload_rc=0 rc=1 127s 10:24:30
+DONE fire_catches_and_runs@fire_catches_8 reload_rc=0 rc=1 150s 10:27:00
+DONE PYRE_PLANT_FCR_SHIPPED_AT_MIN=1:fire_catches_and_runs@fire_catches_slow2 reload_rc=0 rc=1 239s 10:30:59
+DONE roofed_grass_declines@rgd_4 reload_rc=0 rc=1 446s 10:38:25
+DONE burn_line@burn_line_r4 reload_rc=0 rc=1 983s 10:54:48
+END b8 2026-11-29 10:54:48
+START b9 2026-11-29 10:58:34
+DONE PYRE_PLANT_BURNLINE_TOGGLE_IGNORED=1:burn_line_off_control@offctl_planted reload_rc=0 rc=1 47s 10:59:21
+DONE firefoam_sprayer@firefoam_r3 reload_rc=0 rc=1 48s 11:00:09
+DONE PYRE_PLANT_RING_GAP=1:firefoam_sprayer@firefoam_r3_ringgap reload_rc=0 rc=1 50s 11:00:59
+DONE fire_catches_and_runs@fire_catches_9 reload_rc=0 rc=1 215s 11:04:34
+DONE fire_catches_and_runs@fire_catches_10 reload_rc=0 rc=1 337s 11:10:11
+DONE burn_line@burn_line_r5 reload_rc=0 rc=1 1148s 11:29:19
+END b9 2026-11-29 11:29:19
+START b10 2026-11-29 11:44:31
+DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_arm.py@job_trace_arm reload_rc=skipped rc=0 1s 11:44:32
+DONE fire_catches_and_runs@fire_catches_11 reload_rc=0 rc=1 314s 11:49:46
+DONE fire_catches_and_runs@fire_catches_12 reload_rc=0 rc=1 238s 11:53:44
+DONE PYRE_PLANT_FCR_SHIPPED_AT_MIN=1:fire_catches_and_runs@fire_catches_slow3 reload_rc=0 rc=1 232s 11:57:36
+DONE roofed_grass_declines@rgd_5 reload_rc=0 rc=1 531s 12:06:27
+DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_read.py@job_trace_read_1 reload_rc=skipped rc=0 0s 12:06:27
+DONE roofed_grass_declines@rgd_6 reload_rc=0 rc=1 574s 12:16:01
+DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_read.py@job_trace_read_2 reload_rc=skipped rc=0 1s 12:16:02
+END b10 2026-11-29 12:16:02

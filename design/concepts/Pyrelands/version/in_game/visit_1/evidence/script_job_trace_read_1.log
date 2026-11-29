@@ -1,0 +1,58 @@
+{
+ "success": true,
+ "armed": true,
+ "install": "installed",
+ "count": 2,
+ "rows": [
+  {
+   "seq": 1,
+   "tick": 393861,
+   "pawn": "RM_FireHawk75819",
+   "job": "GotoWander#3436",
+   "driver": "RimMandrake.Pyrelands.JobDriver_RUT_FireHawkCarryEmber",
+   "index": 1,
+   "count": 0,
+   "isCurDriver": false,
+   "flight": "flying",
+   "chain": [
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.JobDriver.get_CurToil_Patch1",
+    "Verse.AI.JobDriver.TryActuallyStartNextToil",
+    "Verse.AI.JobDriver.ReadyForNextToil",
+    "Verse.AI.JobDriver.Notify_PatherArrived",
+    "Verse.AI.Pawn_PathFollower.PatherArrived",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.Pawn_PathFollower.TryEnterNextPathCell_Patch4",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.Pawn_PathFollower.PatherTick_Patch1",
+    "Verse.Pawn.Tick",
+    "Verse.Thing.DoTick",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.TickList.Tick_Patch1",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.TickManager.DoSingleTick_Patch4"
+   ]
+  },
+  {
+   "seq": 2,
+   "tick": 393861,
+   "pawn": "RM_FireHawk75819",
+   "job": "GotoWander#3436",
+   "driver": "RimMandrake.Pyrelands.JobDriver_RUT_FireHawkCarryEmber",
+   "index": 1,
+   "count": 0,
+   "isCurDriver": false,
+   "flight": "flying",
+   "chain": [
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.JobDriver.get_CurToil_Patch1",
+    "Verse.AI.JobDriver.TryActuallyStartNextToil",
+    "Verse.AI.JobDriver.ReadyForNextToil",
+    "Verse.AI.JobDriver.Notify_PatherArrived",
+    "Verse.AI.Pawn_PathFollower.PatherArrived",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.Pawn_PathFollower.TryEnterNextPathCell_Patch4",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.AI.Pawn_PathFollower.PatherTick_Patch1",
+    "Verse.Pawn.Tick",
+    "Verse.Thing.DoTick",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.TickList.Tick_Patch1",
+    "MonoMod.Utils.DynamicMethodDefinition.Verse.TickManager.DoSingleTick_Patch4"
+   ]
+  }
+ ],
+ "message": null
+}
+[bridge split] 0.2 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.0 / outside calls 0.2 s
