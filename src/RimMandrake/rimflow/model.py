@@ -1856,7 +1856,7 @@ class Item(object):
 
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
-                 "blocked_lift_at", "wait_until", "wait_reason", "started_at",
+                 "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "started_at",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
@@ -1878,6 +1878,8 @@ class Item(object):
         self.blocked_kind = self.blocked_lift_at = None
         self.blocked_also = ()
         self.wait_until = self.wait_reason = None   # a dated wait (RO2)
+        self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
+        self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
         self.started_at = None                      # the last `start`: focus is read from it and the lease's `taken`
         self.this_deployment = False
         self.created_at = None
@@ -2776,9 +2778,9 @@ def _apply_item_verb(ev, index, item, seat, world):
                     "the item reads ready)." % (item.id, item.id, item.id)) if item.state == "proposed" else ""
             raise TransitionError("%s is `%s`: only started work waits (ready or doing).%s"
                                   % (item.id, item.state, path))
-        item.wait_until, item.wait_reason = ev["until"], ev["reason"]
+        item.wait_until, item.wait_reason, item.wait_at = ev["until"], ev["reason"], ev.get("ts")
     elif verb == "unwait":
-        item.wait_until = item.wait_reason = None
+        item.wait_until = item.wait_reason = item.wait_at = None
     elif verb == "block":
         # 🔑 TERMINAL MEANS TERMINAL, and this guard named ONE of the three terminal
         # states. `block` does not route through `_transition` (blocked is a flag, not a
@@ -2927,6 +2929,8 @@ def _apply_item_verb(ev, index, item, seat, world):
         for sha in CITED_SHA_RE.findall(str(ev.get("text") or "")):
             if sha not in item.cited_shas:
                 item.cited_shas.append(sha)
+        if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
+            item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
     elif verb == "reconcile":
         item.reconciles.append({"ts": ev["ts"], "seat": seat, "verdict": ev["verdict"],
                                 "shas": str(ev["sha"]).split(),

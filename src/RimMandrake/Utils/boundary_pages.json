@@ -288,5 +288,6 @@
   "design/specs/2026-11-28-sheet-server-hook/boundary.md": ".claude/hooks/selftest_block_sheet_server_start.py",
   "design/specs/2026-11-28-scan-shares-folders/boundary.md": "src/RimMandrake/Utils/selftest_modset_builder_mods_tier.py",
   "design/specs/2026-11-28-record-reads-make-no-folder/boundary.md": "src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py",
-  "design/specs/2026-11-29-remote-run-spend/boundary.md": "src/RimMandrake/rimflow/selftest_remote_run_spend.py"
+  "design/specs/2026-11-29-remote-run-spend/boundary.md": "src/RimMandrake/rimflow/selftest_remote_run_spend.py",
+  "design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md": "src/RimMandrake/rimflow/selftest_conductor_waits_taken.py"
 }

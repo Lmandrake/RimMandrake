@@ -242,6 +242,52 @@ def t_a_passed_wait_gets_one_second_look():
 
 
 
+def t_a_passed_wait_that_names_the_conductor_gets_one_take_run():
+    # boundary design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md
+    cw = dict(wait_until=NOW - 3600, wait_reason="the Conductor reads the page and decides", conductor_wait=True)
+    rows, l, _ = run({"A": it(**cw)})
+    chk(lambda: rows["A"]["decision"] == "launch" and l == ["A"] and rows["A"].get("kind") == "take"
+        and rows["A"]["model"] == "opus" and "the Conductor reads" in rows["A"].get("take", ""),
+        "an old item whose passed wait names the Conductor: one take run, not reshape (%s)" % rows["A"])
+    rows, l, _ = run({"A": it(effect=None, verdict=None, **cw)})
+    chk(lambda: rows["A"]["decision"] == "launch" and rows["A"].get("kind") == "take",
+        "an item with no check gets the take run too (%s)" % rows["A"])
+    rows, l, _ = run({"A": it(route={"who": "conductor", "ask": "rule it", "resumes": "his rule"}, **cw)})
+    chk(lambda: rows["A"].get("kind") == "take", "an open Conductor route does not hold the take run (%s)" % rows["A"])
+    chk(lambda: dec({"A": it(wait_until=NOW + 3600, wait_reason="the Conductor reads", conductor_wait=True)})
+        == ("waiting", []), "a date ahead: waiting")
+    chk(lambda: dec({"A": it(waits_on=["B_OPEN"], **cw)})[0] == "waits_on", "an open predecessor still holds it")
+    chk(lambda: dec({"A": it(blocked=True, **cw)})[0] == "blocked", "a block still holds it")
+    chk(lambda: dec({"A": it(**cw)}, account=(False, "drain")) == ("account_hold", []), "every gate still stops it")
+    chk(lambda: dec({"A": it(mod_work={"mod": "FlowWorks", "why": "its files"}, **cw)})[0] == "mod_work",
+        "a mod's ticket is never taken by the lane")
+    since = att({"unit": "u1", "at": NOW - 60, "failed": None, "next": None, "kind": "take"})
+    rows, l, _ = run({"A": it(**cw)}, st=since, runs={"A": {"live": [], "ended": ["u1"]}})
+    chk(lambda: not l and rows["A"].get("kind") != "take", "a lane run since the date spends the offer (%s)" % rows["A"])
+    old = att({"unit": "u0", "at": NOW - 95000, "failed": None, "next": None},
+              {"unit": "u1", "at": NOW - 90000, "failed": None, "next": None})
+    rows, l, _ = run({"A": it(**cw)}, st=old, runs={"A": {"live": [], "ended": ["u0", "u1"]}})
+    chk(lambda: l == ["A"] and rows["A"].get("kind") == "take",
+        "runs before the date do not spend the take run (%s)" % rows["A"].get("why"))
+    chk(lambda: LD().listed(None, None, False, None, None, None, take=True),
+        "an item with a passed Conductor wait gets a row with no check, script, Shape or route")
+
+
+def t_a_window_act_note_keeps_the_wait_for_the_window():
+    cw = dict(wait_until=NOW - 3600, wait_reason="the Conductor rules each bar; a looser bar", conductor_wait=True,
+              window_act=True)
+    chk(lambda: dec({"A": it(**cw)}) == ("reshape", []), "a WINDOW ACT: note since the wait: no take run")
+
+
+def t_the_take_brief_carries_evidence_for_ask():
+    b = LD().take_brief_text("A", it(), {"run_n": 1, "take": "the Conductor reads the page"})
+    for need in ("RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME", "WINDOW ACT:", "looser bar",
+                 "five acts", "hold", "the Conductor reads the page", "cli.py start A"):
+        chk(lambda need=need: need in b, "the take brief holds %r" % need)
+    b2 = LD().take_brief_text("A", it(effect=None, verdict=None), {"run_n": 1, "take": "x"})
+    chk(lambda: "no outcome check" in b2, "the take brief of an item with no check says so")
+
+
 def t_a_block_whose_predecessor_is_done_is_not_a_block():
     import model as LM
     def ev(**k):
@@ -2444,6 +2490,8 @@ def main():
               t_a_lane_run_holds_its_mod_only_on_its_files,
               t_a_passed_wait_gets_one_second_look,
               t_a_shaped_old_item_gets_its_second_look,
+              t_a_passed_wait_that_names_the_conductor_gets_one_take_run,
+              t_a_window_act_note_keeps_the_wait_for_the_window, t_the_take_brief_carries_evidence_for_ask,
               t_an_owed_ticket_is_not_the_lanes, t_a_claimed_item_is_not_the_lanes,
               t_oldest_blocking_item_first,
               t_the_run_owns_no_continuation,

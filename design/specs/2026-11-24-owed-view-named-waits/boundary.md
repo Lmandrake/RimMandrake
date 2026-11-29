@@ -20,7 +20,10 @@ items of that shape, seven of them with a date that had passed, and 6 of the 15 
 
 - **a-next-act-written-only-in-a-note.** An item whose note says that the Conductor acts next, with no dated wait, is not
   in this block.
-- **a-wait-that-only-mentions-the-conductor.** A reason that names the Conductor and asks another party is shown too.
+- **a-wait-that-only-mentions-the-conductor.** A reason that names the Conductor and asks another party is shown too. A
+  negated mention ("nothing waits for the Conductor") is not shown (`owed.names_conductor`; the take-run page,
+  `design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md`, which also adds the `[WINDOW ACT]` and
+  `[a run takes it]` tag on each line).
 
 ## PROMISES
 

@@ -51,6 +51,10 @@ oldest item that another waits on, then oldest filing, one decision:
   mod_work        its home is mod:<folder>, or every repo path it names is inside one mod's folder (mod_work.of): it
                   waits for that mod's Maturation Pipeline run; no check runs, nothing is adopted, closed or launched.
                   A home that cannot be read reads blind ("could not look")
+  take            a passed dated wait whose reason names the Conductor (owed.names_conductor), with no WINDOW ACT: note
+                  since the wait and no lane run since the date: one take run (opus, take_brief_text) under the
+                  Evidence-for-Ask rule, with or without a check, past reshape and an open Conductor route; blocks, holds
+                  and every gate still stop it; never in a bundle (design/specs/2026-11-29-conductor-waits-taken-by-run)
   held | off      its mod is held by the owner | a `pipe off` (all, family:list_dispatch, family:detached, item, mod)
   stopped         a run ended on its own merits and the check fails with no named next act, or after max_runs_per_item
                   such runs, or a launch refused for its form: a Needs Conductor line, once
@@ -668,6 +672,13 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             continue
         claimed = it.get("claimed") if not att else None     # the lease of a run of ours never stops our next run
         shape = judge = live_game = repair = offer = False
+        # a passed wait whose reason names the Conductor: one take run under the Evidence-for-Ask rule, unless a WINDOW
+        # ACT: note keeps it for the window or a lane run launched since the date (boundary
+        # 2026-11-29-conductor-waits-taken-by-run, a-passed-wait-that-names-the-conductor-gets-one-take-run)
+        cwu = it.get("wait_until")
+        take = (bool(it.get("conductor_wait")) and not it.get("window_act") and cwu is not None and cwu <= now
+                and not claimed and (it.get("route") or {}).get("who") != "judge"
+                and not any((a.get("at") or 0) >= cwu for a in done))
         lc = it.get("lane_cause")       # a lane-cause ticket the steward holds blocked (lane_ticket.py): it has no check
         if lc is not None and not claimed:
             word, lwhy = _lane_ticket().offer(lc, [a.get("at") or 0 for a in done])
@@ -679,7 +690,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             else:
                 put("blocked", "%s; the item is blocked: %s" % (lwhy, it.get("blocked_reason") or "no reason given"))
                 continue
-        if not it.get("effect") and not offer:
+        if not it.get("effect") and not offer and not take:
             acc = it.get("accept")
             if claimed:
                 put("claimed", "%s; the holder works it, so its check is not attached" % claimed)
@@ -738,7 +749,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     "`list_dispatch.py clear %s --why ...` for one more run" % (last.get("unit"), iid, iid))
                 continue
             close_fix = ref.get("why")
-        if not shape and not judge and not offer and verdict != "fails" and not close_fix:
+        if not shape and not judge and not offer and not take and verdict != "fails" and not close_fix:
             if run.get("bundle") or run.get("live"):    # a live run on it holds nothing back: say so, not blind
                 put("in_bundle" if run.get("bundle") else "live", "its check is unmeasured (%s), but %s works it"
                     % (_one(it.get("out") or verdict, 120), "the live work bundle %s" % run["bundle"]
@@ -758,7 +769,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 live_game = True    # its live check cannot look: no game runs what it reads. A free game takes the work
         if it.get("route") and it["route"].get("who") == "judge":
             judge = True
-        elif it.get("route"):     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
+        elif it.get("route") and not take:     # an open routed part holds the item: its answer re-shapes it (list_shape.py)
             r = it["route"]
             put("routed", "a part is routed to %s: %s; resumes on: %s" % (r.get("who"), r.get("ask"), r.get("resumes")))
             continue
@@ -792,7 +803,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         # a wait that passed on a lane item: one second look, unless a lane run launched since the date was that look
         since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
         look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
-        if wu and not look and not (since and wu <= now):
+        if wu and not look and not take and not (since and wu <= now):
             if wu > now:
                 put("waiting", "it waits until %s: %s" % (pac(wu), it.get("wait_reason") or "no reason given"))
             elif not shape:     # a due item with no check goes on to Shape: that is the second look
@@ -835,7 +846,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                  "read the refusal on %s, then act on its reason: drop it, re-home it, or `list_dispatch.py clear %s --why "
                  "...` for one more run" % (iid, iid))
             continue
-        if work and not shape and not offer and not close_fix:  # a Work run on an earlier, cleared check is no Shape
+        if work and not shape and not offer and not close_fix and not take:  # a Work run on an earlier, cleared check is no Shape
             # run; an offer's new incident is its own reason to run, so earlier runs stop nothing; a close-fix run counts
             # only close-fix runs (above)
             last = work[-1]
@@ -911,11 +922,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
         hs = (facts.get("systems") or {}).get(iid)
-        if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix):
+        if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix or take):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
             continue
         if hs is not None and (hs in led or hs in (facts.get("bundles_live") or {})) and not (
-                judge or shape or offer or game or repair or close_fix):
+                judge or shape or offer or game or repair or close_fix or take):
             # a bundle is one run: a member of a bundle that leads this tick, or of a live bundle, takes no slot of its
             # own; work_bundle.group reads it bundled or bundle_live (a-bundle-takes-one-slot)
             put("launch", "joins the bundle of %s" % hs)
@@ -954,6 +965,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             model, mwhy = "opus", "a Shape run is a judgement, and does the work too when the item is small"
         elif offer:
             model, mwhy = "opus", "finding the cause of a lane stop is a diagnosis that no test proves"
+        elif take:
+            model, mwhy = "opus", "taking a wait that named the Conductor under the Evidence-for-Ask rule is a judgement"
         elif judge:
             model, mwhy = "opus", "a judge run is a judgement on work it did not make"
         elif look:
@@ -976,7 +989,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row["host"] = host
         else:
             live_total += 1
-        if hs is not None and not (judge or shape or offer or game or repair or close_fix):
+        if hs is not None and not (judge or shape or offer or game or repair or close_fix or take):
             led.add(hs)     # its other ready tickets join this run, as work_bundle.group groups them
         if judge:
             if game:
@@ -989,6 +1002,10 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             row.update(model=model, cap=cap, run_n=len(work) + 1, kind="lane_cause", lane_cause=lc["ended"])
             put("launch", "Work run %d: %s (%s); its lane cause ended in %d incidents and no Work run is on it since the "
                           "latest (%s)" % (len(work) + 1, model, mwhy, len(lc["ended"]), _one(it.get("blocked_reason"), 100)))
+        elif take:
+            row.update(model=model, cap=cap, run_n=len(work) + 1, kind="take", take=it.get("wait_reason") or "no reason given")
+            put("launch", "Work run %d, a take run: %s (%s); its wait to %s named the Conductor: %s" % (
+                len(work) + 1, model, mwhy, pac(cwu), _one(it.get("wait_reason"), 160)))
         elif shape:
             row.update(model=model, cap=cap, run_n=1, kind="shape")
             put("shape", "Shape run: %s (%s); %s" % (model, mwhy, it.get("shape_why") or "due for Shape"))
@@ -1978,10 +1995,11 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
     return got
 
 
-def listed(effect, acc, shape_due, route, lane_cause, walk_wait):
+def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False):
     """True when an open item gets a row: it has a check, an acceptance script, a Shape due, a route or a lane cause,
-    or it waits for its mod's walk (visit_first.py, line 4: each such ticket shows its waiting state)."""
-    return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait)
+    or it waits for its mod's walk (visit_first.py, line 4: each such ticket shows its waiting state), or a wait that
+    names the Conductor passed (take: one take run, boundary 2026-11-29-conductor-waits-taken-by-run)."""
+    return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait or take)
 
 
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
@@ -2002,6 +2020,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 waited_on.add(b)
     import list_shape as LS
     import mod_work as MW
+    import owed as OW
     mods = _mods()
     try:
         mw_mods, mw_cause = MW.mods(), None
@@ -2044,7 +2063,10 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             except Exception as e:  # noqa: BLE001 - could not look: it waits as a mod ticket does, and says so
                 ww = "could not look whether it is on the path of %s's owed visit (%s: %s), so it waits and holds no " \
                      "visit" % (mw["mod"], type(e).__name__, e)
-        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww):
+        cwait = bool(x.wait_until) and OW.names_conductor(x.wait_reason)
+        wact = bool(cwait and OW.window_act(x))
+        cdue = LM.epoch(x.wait_until) if cwait and not wact else None
+        if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=cdue is not None and cdue <= now):
             continue
         waits, blocked = block_facts(w, x, now)
         d = {"state": x.state, "blocked": blocked, "blocked_reason": x.blocked_reason,
@@ -2066,6 +2088,10 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 d["wait_until"], d["wait_reason"] = LM.epoch(x.wait_until), x.wait_reason
             except Exception:  # noqa: BLE001 - an unreadable date is not "no wait"
                 d["blocked"], d["blocked_reason"] = True, "its wait date %r cannot be read" % x.wait_until
+        if cwait:
+            d["conductor_wait"] = True      # its reason names the Conductor: a take run at its date (decide)
+            if wact:
+                d["window_act"] = True      # a WINDOW ACT: note since the wait: it stays for the window
         if (sf["route"] or {}).get("who") == "judge":
             d["judge"] = judge_facts(sf["route"].get("ask"), root)
         if acc:
@@ -2241,6 +2267,19 @@ Steps:
         GAME % {"game": row["game"], "item": iid} if row.get("game") else "") + (
         REPAIR % {"n": row["repair_check"], "item": iid} if row.get("repair_check") else "") + (
         CLOSE_FIX % {"why": _one(row["close_fix"], 1200), "item": iid} if row.get("close_fix") else "") + _reader(it)
+
+
+def take_brief_text(iid, it, row):
+    """The brief of a take run: a dated wait that named the Conductor passed, and no WINDOW ACT: note keeps it for the
+    window (boundary design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md, the-take-brief-carries-evidence-for-ask)."""
+    eff = it.get("effect")
+    check = ("Its outcome check, which fails now:   %s\nWhat the check printed: %s\nThe check is the judge of \"done\". "
+             "Run it in your clone with: python3 src/RimMandrake/rimflow/list_effect.py check %s"
+             % (eff, _one(it.get("out"), 600) or "(nothing)", shlex.quote(eff))) if eff else (
+        "The item has no outcome check. If you do its work, give it one first (`cli.py shape %s --parts ...`, the Shape "
+        "rules of src/RimMandrake/rimflow/roles/list_shape.md), so that a program can say it is done." % iid)
+    return TAKE.format(item=iid, n=row.get("run_n", 1), title=it.get("title") or "-", check=check,
+                       reason=_one(row.get("take") or it.get("wait_reason"), 800)) + _reader(it)
 
 
 def lane_cause_brief_text(iid, it, row):
@@ -2421,6 +2460,46 @@ def _reader(it):
     """The reader part of a fresh-reader ticket's brief (fresh_reader.py), else ""."""
     import fresh_reader as FR
     return FR.brief_block(it) if FR.is_reader(it) else ""
+
+
+TAKE = """Take list item {item} (the Workshop Pipeline's Work stage, a take run, run {n}).
+
+Title: {title}
+{check}
+
+This item had a dated wait whose reason names the Conductor window, and the date passed. The wait was for:
+  {reason}
+A stage that needs the Conductor window is a pipeline defect (CLAUDE.md, Mods keep their own state). You take the wait
+now, as the Conductor would, under the Evidence-for-Ask rule: take the obvious answer, write it and its evidence on the
+item, and act on it. Log a call that you take for the Conductor or the owner with
+  --per-ruling RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME --why "delegated: evidence-for-ask: <the call and why>"
+Only these acts stay for the Conductor window. They are the window acts:
+  - a looser bar (a bar that is cut, weakened or deleted);
+  - one of the owner's five acts (a live flight test of a flyer; a replacement of art that he kept; the pass at his walk;
+    a money spend; publication outside the private repos): the window carries it to him;
+  - a lift of an owner hold (mod_owner_hold.py) or of his OWNER bridge hold.
+When what is left is a window act, and only then, write one note whose text starts `WINDOW ACT:` and names the class,
+the one act asked, and its evidence, then a dated wait for that act. The Conductor offers each window act on one card.
+Concrete evidence against the obvious answer also goes in a `WINDOW ACT:` note, with that evidence.
+
+Steps:
+0. Start the item, before anything else:
+   python3 src/RimMandrake/rimflow/cli.py start {item} --seat BENCH --why "Workshop Pipeline take run (list_dispatch.py)" --publish
+1. Read it whole: the ITEM PACKET below holds its prose, its notes and what earlier runs left. Read the item against now
+   (CLAUDE.md, Old work is filtered): find if the thing that the wait was for happened.
+2. Then do exactly one of these:
+   - the work is done by other work: close it with that sha;
+   - the work is stale, wrong or not worth the touch: drop it with the reason;
+   - the wait was for a reading, a page or a decision that is not a window act: read it, take the obvious answer, write
+     the answer and its evidence as a note, and do the work that follows, in this run, test first;
+   - the thing has not happened yet and only another party or a later date can make it happen: put a new dated wait
+     whose reason names who acts next and on what. Name the Conductor in it only for a window act;
+   - what is left is a window act: the `WINDOW ACT:` note and its dated wait (above).
+3. Land with ./publish -m "{item}: <what>" <explicit paths>, then close (an operational item also takes its --live promise):
+   python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Workshop Pipeline take run" --publish
+4. If you cannot finish, end with a note whose text starts `LEFT OPEN:` and names the ONE next act. Do not file a new item
+   for your own next step.
+"""
 
 
 LOOK = """
@@ -2610,6 +2689,8 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             brief = LS.brief_text(iid, it, row)
         elif row.get("kind") == "lane_cause":
             brief = lane_cause_brief_text(iid, it, row)
+        elif row.get("kind") == "take":
+            brief = take_brief_text(iid, it, row)
         elif row.get("kind") == "judge":
             brief = judge_brief_text(iid, it, row, makers=[a.get("unit") for a in s.get("attempts") or [] if a.get("unit")]
                                      + ([it["shape_unit"]] if it.get("shape_unit") else []))

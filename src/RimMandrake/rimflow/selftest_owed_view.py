@@ -65,10 +65,66 @@ def t_the_first_line_says_the_count_even_when_the_lines_are_cut():
     assert O.banner(world(item("X", wait_until=None)), "BENCH", NOW) == "OWED 0 (actionable 0, waiting 0)"
 
 
+# ---- design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md ----------------------------------------------
+
+def t_a_negated_mention_is_not_a_conductor_wait():
+    for r in ("a kind C hunt; nothing waits for the Conductor", "nobody waits for the Conductor here",
+              "the pipeline closes it, not the Conductor"):
+        assert not O.names_conductor(r), r
+        assert ids(item("NEG", wait_reason=r)) == [], r
+    for r in ("the Conductor reads the page", "nobody but the Conductor may lift it", "no run yet; the Conductor decides"):
+        assert O.names_conductor(r), r
+
+
+def t_a_window_act_note_keeps_the_wait_for_the_window():
+    w_at = "2026-11-22T08:00:00Z"
+    win = item("WIN", wait_until="2026-11-23T08:00:00Z", wait_at=w_at,
+               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: looser bar: the bar loses its long-play words"))
+    stale = item("STALE_NOTE", wait_until="2026-11-23T08:00:00Z", wait_at=w_at,
+                 window_note=("2026-11-21T09:00:00Z", "WINDOW ACT: an earlier wait"))
+    run = item("RUN", wait_until="2026-11-23T08:00:00Z", wait_at=w_at, window_note=None)
+    assert O.window_act(win) and not O.window_act(stale) and not O.window_act(run)
+    out = O.view(world(win, stale, run), "BENCH", NOW, show_all=True)
+    k = next(n for n, x in enumerate(out) if x.startswith("YOURS BY A WAIT (3)"))
+    assert "1 window act" in out[k], out[k]
+    line = {x.split()[2]: x for x in out[k + 1:k + 4]}
+    assert "WINDOW ACT" in line["WIN"] and "a run takes it" in line["RUN"] and "a run takes it" in line["STALE_NOTE"], line
+
+
+def _lane(tmp, attempts):
+    d = os.path.join(tmp, "lane")
+    os.makedirs(d, exist_ok=True)
+    import json
+    with open(os.path.join(d, "state.json"), "w") as f:
+        json.dump({"items": {k: {"attempts": v} for k, v in attempts.items()}}, f)
+    return d
+
+
+def t_take_check_reads_red_on_a_passed_conductor_wait():
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="owed_take_")
+    late = item("LATE", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
+    ahead = item("AHEAD", wait_at="2026-11-22T08:00:00Z", window_note=None)
+    win = item("WIN", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z",
+               window_note=("2026-11-22T09:00:00Z", "WINDOW ACT: five acts: a live flight test"))
+    took = item("TOOK", wait_until="2026-11-23T08:00:00Z", wait_at="2026-11-22T08:00:00Z", window_note=None)
+    t_took = O.model.iso_epoch("2026-11-23T09:00:00Z")
+    st = {"TOOK": [{"at": t_took, "unit": "u1", "failed": None}], "LATE": [{"at": t_took - 86400 * 3, "unit": "u0"}]}
+    assert [i.id for i in O.take_late(world(late, ahead, win, took), st, "BENCH", NOW)] == ["LATE"]
+    assert O.take_late(world(ahead, win, took), st, "BENCH", NOW) == []
+    d = _lane(tmp, st)
+    rc = O.take_check_main(world=world(late, took), lane_dir=d, now=NOW)
+    assert rc == 1, rc
+    assert O.take_check_main(world=world(took), lane_dir=d, now=NOW) == 0
+    assert O.take_check_main(world=world(took), lane_dir=os.path.join(tmp, "absent"), now=NOW) == 2, "could not look"
+
+
 def main():
     failed = 0
     for t in (t_a_wait_that_names_the_conductor_is_in_the_view, t_only_an_open_wait_of_this_seat_that_names_the_conductor,
-              t_a_passed_date_is_said, t_the_first_line_says_the_count_even_when_the_lines_are_cut):
+              t_a_passed_date_is_said, t_the_first_line_says_the_count_even_when_the_lines_are_cut,
+              t_a_negated_mention_is_not_a_conductor_wait, t_a_window_act_note_keeps_the_wait_for_the_window,
+              t_take_check_reads_red_on_a_passed_conductor_wait):
         try:
             t()
             print("PASS", t.__name__)

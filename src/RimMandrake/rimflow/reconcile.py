@@ -14,7 +14,8 @@ WHAT IT DECIDES, PER OFFERED ITEM
                offered as build work (it is still open: acceptance/close is separate,
                and step 2's `built` state is where it will live)
     partial    the standing verdict is `partial`  ->  offered, with its `remaining` line
-    build      nothing in git, or every commit judged `unrelated`  ->  offered as before
+    build      nothing in git, or every commit judged `unrelated`, or the item carries an
+               outcome check (its check decides done)  ->  offered as before
 
 ⛔ A subject match is a TRIGGER, never an auto-close. Nothing in this module writes the
 ledger or changes a state; `priority.rank()` stays pure and unchanged. This module only
@@ -78,7 +79,11 @@ def assess(item, index):
             standing = r
     ref = getattr(index, "ref", None)
     head = getattr(index, "head", None)
-    if unjudged:
+    if unjudged and getattr(item, "effect", None):
+        # an item that carries an outcome check: the check decides done, never a hand verdict (CLAUDE.md, Mods keep their
+        # own state; design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md). The commits stay on `unjudged`.
+        kind = "build"
+    elif unjudged:
         kind = "reconcile"
     elif standing and standing["verdict"] == "complete":
         kind = "complete"
