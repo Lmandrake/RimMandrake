@@ -348,9 +348,76 @@ def sweep_with(fn, rows, extra):
         SD.robs = real
 
 
+def t_idle_clone_levelled():
+    """Found under RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE: DirectSun sat 14 h at stage 5
+    (2026-11-28 18:14Z to 2026-11-29 08:10Z). The Conductor's `coverage_judge.py release` landed from a seat clone (6670ac2d24), but the
+    Designer's role clone moves only at its own units' ./sync, so the orphan sweep, which reads that clone, saw
+    'blocked' for good and never asked the run. The decide tick now levels an IDLE role clone whose concept states
+    differ from the tick clone's, once per distinct difference."""
+    import shutil
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="st_idle_level_")
+    old_root = RL.role_clones.ROOT
+    try:
+        RL.role_clones.ROOT = os.path.join(tmp, "roles")
+        clone, repo = os.path.join(RL.role_clones.ROOT, "Designer"), os.path.join(tmp, "tick")
+        for root, body in ((clone, '{"status": "blocked"}'), (repo, '{"status": "ready"}')):
+            os.makedirs(os.path.join(root, "design", "concepts", "ModOne"))
+            with open(os.path.join(root, "design", "concepts", "ModOne", "stage.json"), "w") as f:
+                f.write(body)
+        os.makedirs(os.path.join(repo, "design", "concepts", "ModNew"))
+        with open(os.path.join(repo, "design", "concepts", "ModNew", "stage.json"), "w") as f:
+            f.write('{"stage": 0}')
+        behind = RL.concepts_behind(clone, repo) if hasattr(RL, "concepts_behind") else None
+        check(isinstance(behind, dict) and sorted(behind) == ["ModNew", "ModOne"],
+              "concepts_behind names a concept whose state differs and one the role clone lacks: %r" % (behind,))
+        synced = []
+
+        def sync(c):
+            synced.append(c)
+            return True, "SYNCED"
+        reading = {"diff": {"ModOne": ["a", "b"]}}
+        extra = {"clone_sync": sync, "concepts_behind": lambda c: reading["diff"]}
+        cfg = {"clone": clone}
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, cfg_over=cfg), [], extra)
+        check(synced == [clone], "an idle role clone behind the tick clone is levelled by the decide tick: %r" % synced)
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 120), [], extra)
+        check(synced == [clone], "the same difference is not levelled again on the next tick: %r" % synced)
+        reading["diff"] = {"ModOne": ["a", "c"]}
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 180), [], extra)
+        check(synced == [clone, clone], "a new difference is levelled again: %r" % synced)
+        reading["diff"] = {"ModOne": ["x", "y"]}
+        live = dict(st["roles"], Arbiter=dict(st["roles"].get("Arbiter") or {},
+                                              runs=[{"state": "running", "unit": "rm-role-designer-9"}]))
+        st2, acts, opened = sweep_with(lambda rows: sweep_decide(rows, live, cfg_over=cfg, now=T + 240), [], extra)
+        check(synced == [clone, clone], "a clone with a live run in it is never levelled under it: %r" % synced)
+        bad = dict(extra, clone_sync=lambda c: (synced.append(c), (False, "seat_sync exit 2: diverged"))[1])
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 300), [], bad)
+        check(any(a.get("kind") == "role:Arbiter:clone_level" for a in acts),
+              "a failed levelling alarms (role:<name>:clone_level): %r" % [a.get("kind") for a in acts])
+        def blind(c):
+            raise OSError("tick clone concepts dir missing")
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 320), [],
+                                      dict(extra, concepts_behind=blind))
+        check(any(a.get("kind") == "role:Arbiter:clone_level" for a in acts),
+              "a comparison that cannot read its files alarms, never a calm 'level'")
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 330), [],
+                                      dict(extra, concepts_behind=blind))
+        check(not any(a.get("kind") == "role:Arbiter:clone_level" for a in acts), "the blind alarm is said once")
+        reading["diff"] = {}
+        n = len(synced)
+        st, acts, opened = sweep_with(lambda rows: sweep_decide(rows, st["roles"], cfg_over=cfg, now=T + 360), [], extra)
+        check(len(synced) == n, "a level clone is not synced")
+        st, acts, opened = sweep_decide([], cfg_over={"clone": os.path.join(tmp, "seat")})
+        check(len(synced) == n, "a clone that is not a role clone is never synced by the tick")
+    finally:
+        RL.role_clones.ROOT = old_root
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     for t in (test_row, test_done_chains, test_no_chain_states, test_queue_behind_pending, test_daily_cap, test_cap_brakes_loops_not_forward_stages,
-              test_orphan_sweep, test_rejected_sweep, test_parked_record):
+              test_orphan_sweep, test_rejected_sweep, test_parked_record, t_idle_clone_levelled):
         t()
     print("selftest_designer_chain: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0

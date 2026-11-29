@@ -1579,7 +1579,10 @@ ROLE_INCIDENT_SUFFIXES = {"supervise", "unit", "overtime", "stop_failed", "stage
                           "stage_void", "system_fault",
                           # the stage-5 judge's look (b9b7c121bb): judge_look is its role_stage note, as stage_rejected's ok
                           # path is; stage_judge_look says the look could not be marked, a machinery fault
-                          "judge_look", "stage_judge_look"}
+                          "judge_look", "stage_judge_look",
+                          # an idle role clone that ./sync could not level, or a comparison that could not read its
+                          # files (level_idle_clone): once per distinct difference or outage, a machinery fault
+                          "clone_level"}
 
 
 def test_role_relapse_kinds_do_not_reopen():

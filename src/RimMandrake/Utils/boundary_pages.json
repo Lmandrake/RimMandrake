@@ -18,6 +18,7 @@
   "design/specs/2026-11-27-lock-commit-is-landed/boundary.md": "src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py",
   "design/specs/2026-11-28-land-sh-helper-door/boundary.md": "src/RimMandrake/Utils/selftest_land_door.py",
   "design/specs/2026-11-27-role-launch-prompt-by-file/boundary.md": "src/RimMandrake/rimflow/selftest_role_launch_long_prompt.py",
+  "design/specs/2026-11-29-level-idle-designer-clone/boundary.md": "src/RimMandrake/rimflow/selftest_designer_chain.py",
   "design/specs/2026-11-26-wake-state-changes-only/boundary.md": "src/RimMandrake/rimflow/selftest_run_end_wake_slim.py",
   "design/specs/2026-11-26-wake-reads-once/boundary.md": "src/RimMandrake/rimflow/selftest_wake_reads_once.py",
   "design/specs/2026-11-26-footer-prose/boundary.md": "src/RimMandrake/rimflow/selftest_footer_prose.py",

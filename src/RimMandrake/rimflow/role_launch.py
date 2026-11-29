@@ -1572,6 +1572,9 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
         # a role switched off asks nothing: its request would be refused and its chain given back, every tick
         if role.get("chain_stages") is True and (obs.get("off") or (lambda p: None))(
                 wsl_path(role.get("off_file") or "")) is None:
+            # the sweep reads the role clone: level it first when it is idle and behind (level_idle_clone)
+            level_idle_clone(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), act,
+                             obs.get("clone_sync") or role_clones.sync, obs.get("concepts_behind") or concepts_behind)
             chain_sweep(name, rst.setdefault(name, {}), dict(ROLE_DEFAULTS, **role), now, act,
                         obs.get("stage_concepts") or stage_concepts, obs.get("rejection_parked"))
         if isinstance(rst.get(name), dict):
@@ -3137,6 +3140,71 @@ def stage_concepts(repo=None):
             since = max(ts) if ts else None
         out.append((d, st, since))
     return out
+
+
+def concepts_behind(clone, repo=None):
+    """-> {concept name: [sha of the tick clone's stage.json, sha of the role clone's or None]} for every concept whose
+    stage.json in the tick's own clone (repo, default designer_stage.REPO, which the dispatcher keeps level with origin/main)
+    differs from the role clone's, or that the role clone lacks. A concept only the role clone holds is not behind.
+    Raises OSError when a folder or file cannot be read (level_idle_clone says so; never a calm 'level')."""
+    import glob
+    import designer_stage as DS
+    repo = repo or DS.REPO
+    root = os.path.join(repo, "design", "concepts")
+    if not os.path.isdir(root):
+        raise OSError("tick clone concepts dir missing: %s" % root)
+    out = {}
+    for f in sorted(glob.glob(os.path.join(root, "*", "stage.json"))):
+        mod = os.path.basename(os.path.dirname(f))
+        with open(f, "rb") as a:
+            theirs = hashlib.sha256(a.read()).hexdigest()[:16]
+        try:
+            with open(os.path.join(clone, "design", "concepts", mod, "stage.json"), "rb") as b:
+                mine = hashlib.sha256(b.read()).hexdigest()[:16]
+        except FileNotFoundError:
+            mine = None
+        if mine != theirs:
+            out[mod] = [theirs, mine]
+    return out
+
+
+def level_idle_clone(name, rs, cfg, act, sync=None, behind=None):
+    """Level a stage-machine role's own clone when no run of the role is live in it and its concept states differ from
+    the tick clone's (found under RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE; page
+    design/specs/2026-11-29-level-idle-designer-clone/boundary.md). The role clone moves only at its own units' ./sync,
+    and the orphan sweep (chain_sweep) reads it, so state landed from another clone (a Conductor's
+    `coverage_judge.py release`, an `unblock`) never reached the sweep: DirectSun read 'blocked' 14 h after its
+    release (2026-11-28 18:14Z to 2026-11-29 08:10Z) and nothing ran. One sync per distinct difference: a difference
+    the sync did not remove (newer unlanded state in the role clone, or a tick clone behind it) is not synced again
+    each tick. -> True levelled, False the sync failed (alarmed), None nothing done."""
+    clone = cfg.get("clone")
+    if cfg.get("stage_machine") != "designer_stage" or not role_clones.is_role_clone(clone):
+        return None
+    if any(isinstance(r, dict) and r.get("state") == "running" for r in rs.get("runs") or []):
+        return None     # a live run's working tree: nothing moves under it (level_for_concept)
+    try:
+        diff = (behind or concepts_behind)(clone)
+    except OSError as e:
+        if rs.get("level_blind") != str(e):
+            act(do="alarm", kind="role:%s:clone_level" % name, note=True, ticket=cfg.get("ledger_item"),
+                why="%s: cannot compare the role clone %s with the tick clone, so a state landed from another clone "
+                "may not reach the orphan sweep: %s" % (name, clone, e))
+        rs["level_blind"] = str(e)
+        return None
+    rs.pop("level_blind", None)
+    if not diff:
+        rs.pop("level_sig", None)
+        return None
+    sig = hashlib.sha256(json.dumps(diff, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+    if rs.get("level_sig") == sig:
+        return None
+    rs["level_sig"] = sig
+    ok, words = (sync or role_clones.sync)(clone)
+    if not ok:
+        act(do="alarm", kind="role:%s:clone_level" % name, note=True, conductor_log=True, ticket=cfg.get("ledger_item"),
+            why="%s: the idle role clone %s differs from origin/main on %s and ./sync failed, so the orphan sweep reads "
+            "stale concept states: %s" % (name, clone, ", ".join(sorted(diff)), words))
+    return ok
 
 
 def chain_sweep(name, rs, cfg, now, act, concepts, parked=None):
