@@ -123,6 +123,103 @@ def t_cause_identity(W, step, now):
         W.lane_state = real_state
 
 
+def t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, finished, events, reset, now):
+    """2026-11-26 to 2026-11-29 (RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE): six IDLE_EMPTY items, each
+    read '1 ended incident of this cause'. The companion hold names two commit hashes, whose letters entered the key
+    (OZEBWL, KOPGNV, VZXQQD, JASQLS: one cause); a pick names its mod and chains (YVBFTB, HBVIWH: one race). A cause is
+    its words, not its parameters: job ids, hashes, times, numbers, and the names of mods, chains and machines."""
+    LT = W.LT
+    hold = "filler held: companion hold: sources at origin/main hash %s, the stager last saw %s"
+    a, b = hold % ("4c4a4a6fd567", "5d8b37cb0ad0"), hold % ("9b703cbcd01c", "446a1fe3eb49")
+    check(LT.cause_key("IDLE_EMPTY", a) == LT.cause_key("IDLE_EMPTY", b),
+          "one companion hold at two commits is one cause key: %s %s"
+          % (LT.cause_key("IDLE_EMPTY", a), LT.cause_key("IDLE_EMPTY", b)))
+    facts = "filler held: host facts hold: %s: could not look: the host facts are -2 min old"
+    check(LT.cause_key("IDLE_EMPTY", facts % "Pyrelands") == LT.cause_key("IDLE_EMPTY", facts % "TerminalBiomes"),
+          "one host-facts hold of two mods is one cause key")
+    check(len({LT.cause_key("IDLE_EMPTY", a), LT.cause_key("IDLE_EMPTY", facts % "Pyrelands"),
+               LT.cause_key("BRAKED", a)}) == 3, "another cause or another state is still another key (cause-identity)")
+    real_plan, real_state = T.fill_plan, W.lane_state
+    try:
+        keys = []
+        for mod, chains in (("Mock", ["toggle_river_steam"]), ("Mock2", ["proofs", "ground_deep_ash"])):
+            reset()
+            T.fill_plan = lambda *x, _c=chains, **k: {"verdict": "pick", "pick": list(_c), "text": "would queue"}
+            ls = W.lane_state(now, [mod])
+            keys.append((ls["reason"], LT.cause_key(ls["state"], getattr(W, "cause_of", lambda x: x["reason"])(ls))))
+        check(keys[0][1] == keys[1][1] and keys[0][0] != keys[1][0],
+              "two picks of other mods and chains that the filler did not queue are one cause: %s" % keys)
+        T.fill_plan = real_plan
+        reset()
+        W.lane_state = lambda *x: W._st("IDLE_EMPTY", a, 0, at_once=True)
+        first = step(now)["incident"]["item"]
+        finished("DONE", None, now + 1)
+        W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
+        step(now + 2)
+        n_spawn = len(events("spawn"))
+        W.lane_state = lambda *x: W._st("IDLE_EMPTY", b, 0, at_once=True)
+        again = step(now + 100)["incident"]["item"]
+        finished("DONE", None, now + 101)
+        W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
+        step(now + 102)
+        check(again == first and len(events("spawn")) == n_spawn,
+              "the second companion hold at another commit notes the same ticket (%s, then %s)" % (first, again))
+        import glob
+        every = [json.loads(x) for f in glob.glob(os.path.join(os.path.dirname(os.environ["RIMFLOW_LEDGER"]), "events",
+                                                               "*.jsonl")) for x in open(f) if x.strip()]
+        mine = sorted((e for e in every if (e.get("id") or e.get("name")) == first), key=lambda e: e.get("tsn") or 0)
+        word, why = LT.offer(LT.incidents(mine), [])
+        check(word == "offer", "two ended incidents of that one cause offer a Work run: %s (%s)" % (word, why))
+        # production spawns while the lane already RUNs a job again (no proof yet): the title must still name the cause
+        reset()
+        facts_r = facts % "Pyrelands"
+        W.lane_state = lambda *x: W._st("IDLE_EMPTY", facts_r, 0)
+        step(now + 200)
+        W.lane_state = lambda *x: W._st("RUNNING", "running J20261129T075426Z-92b2e6", jobs=["J1"], settled=True)
+        step(now + 200 + W.L1_S + 5)
+        sp = [e for e in events("spawn") if "IDLE_UNOWNED" in (e.get("name") or "") and e.get("name") != first]
+        check(sp and "host facts hold" in sp[-1].get("title", ""),
+              "the ticket's title names its cause, not the RUNNING line: %s" % (sp[-1].get("title") if sp else None))
+        finished("DONE", None, now + 200 + W.L1_S + 6)
+        W.lane_state = lambda *x: W._st("EXHAUSTED", "nothing to fill", settled=True)
+        step(now + 200 + W.L1_S + 7)
+    finally:
+        T.fill_plan, W.lane_state = real_plan, real_state
+        reset()
+
+
+def t_the_watcher_ages_steward_json_from_its_write(W, T, now):
+    """2026-11-28 23:34:05 PST on Archmagi: the steward wrote steward.json at 23:33:57 and the watcher read it 275 s old;
+    in the 60 s between two ticks it read 336 s, cried STALE_HEARTBEAT and restarted the tick timer (about 26 a day,
+    STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R2). The record's epoch is the START of a pass that takes
+    minutes (fill_plan of every mod); the heartbeat is the write."""
+    real_state = W.lane_state
+
+    def slow(*x):
+        time.sleep(1.2)
+        return W._st("EXHAUSTED", "nothing to fill", settled=True)
+    try:
+        W.lane_state = slow
+        rec = W.steward_pass(now=now, mods=["Mock"])
+        check(rec and rec.get("written", 0) - rec["epoch"] >= 1.0,
+              "steward.json says when it was written, after the pass's own minutes: %s" % (rec or {}).get("written"))
+        W.S.dump(dict(rec, epoch=now, written=now + 240), T.q("steward.json"))
+        W.S.dump({"first_seen": now, "incident": None}, T.q("steward_watch.json"))
+        w = W.watch_pass(now=now + 400)
+        check(w["incident"] is None and w["age_s"] == 160,
+              "a pass that began 400 s ago and wrote 160 s ago is no stale heartbeat between two ticks: %s" % w)
+        W.S.dump(dict(rec, epoch=now, written=now + 240), T.q("steward.json"))
+        w = W.watch_pass(now=now + 240 + W.STALE_S + 60)
+        check(w["incident"] and w["incident"]["state"] == "STALE_HEARTBEAT",
+              "a write older than STALE_S is still a stale heartbeat")
+        W.S.dump({"epoch": now}, T.q("steward.json"))
+        w = W.watch_pass(now=now + W.STALE_S + 60)
+        check(w["incident"] and w["age_s"] == W.STALE_S + 60, "an old record with no write stamp ages from its epoch")
+    finally:
+        W.lane_state = real_state
+        W.S.dump({"first_seen": now, "incident": None}, T.q("steward_watch.json"))
+
+
 def t_tick_unit_absent(W):
     """A machine with no testq-tick.timer unit (SteveDesktop: the tick runs on Archmagi) is an unknown state, never
     TICK_STOPPED. systemd answers `is-active` of a missing unit with "inactive" (exit 4), so the word alone is a false
@@ -1027,7 +1124,7 @@ def main():
         check(str(inc.get("error") or "").startswith(W.LEDGER_ERR) and not inc.get("item")
               and len(events("spawn")) == n_sp,
               "VHRP: the blind ladder is on the incident, no item claimed: %s" % inc.get("error"))
-        S.dump(dict(sj, epoch=base + 32000 - 2 * W.STALE_S - 400), T.q("steward.json"))
+        S.dump(dict(sj, written=None, epoch=base + 32000 - 2 * W.STALE_S - 400), T.q("steward.json"))
         real_rt = W.restart_tick
         W.restart_tick = lambda: "exit 0"
         try:
@@ -1045,7 +1142,7 @@ def main():
               and str((wj.get("incident") or {}).get("error") or "").startswith(W.LEDGER_ERR),
               "VHRP: the watcher writes steward_watch.json with its blind ladder: %s %s" % (died, wj.get("incident")))
         # a fault pass whose incident already holds an item reads claim_cover (capped_cover) before escalate()
-        S.dump(dict(sj, epoch=base + 32050, fault=True, incident=dict(inc, item="VHRP_PROBE_ITEM", level=1,
+        S.dump(dict(sj, written=None, epoch=base + 32050, fault=True, incident=dict(inc, item="VHRP_PROBE_ITEM", level=1,
                                                                        error=None)), T.q("steward.json"))
         try:
             step(base + 32100)
@@ -1063,7 +1160,7 @@ def main():
         check(died is None and left == ["VHRP_PROBE_ITEM"],
               "VHRP: retire keeps its items on a torn ledger: %s %s" % (died, left))
         # the watcher's retire of a recovered incident's items runs before steward_watch.json is written
-        S.dump(dict(sj, epoch=base + 32190), T.q("steward.json"))
+        S.dump(dict(sj, written=None, epoch=base + 32190), T.q("steward.json"))
         S.dump({"first_seen": base, "epoch": base + 32100, "incident": None, "to_retire": ["VHRP_PROBE_ITEM"]},
                T.q("steward_watch.json"))
         try:
@@ -1085,7 +1182,7 @@ def main():
             got, died = None, e
         check(died is None and got is None and len(journal("wake")) == n_wake,
               "VHRP: maybe_wake on a torn ledger neither raises nor wakes: %s %s" % (died, got))
-        S.dump(dict(sj, epoch=base + 32220, fault=True, incident=dict(inc, **{k: winc[k] for k in
+        S.dump(dict(sj, written=None, epoch=base + 32220, fault=True, incident=dict(inc, **{k: winc[k] for k in
                                                                             ("item", "level", "wake", "error")})),
                T.q("steward.json"))
         try:
@@ -1096,7 +1193,7 @@ def main():
         sj = T.read_json(T.q("steward.json")) or {}
         check(died is None and sj.get("epoch") == base + 32230 and (sj.get("incident") or {}).get("level") == 2,
               "VHRP: a level-2 fault pass holding an item writes steward.json on a torn ledger: %s" % died)
-        S.dump(dict(sj, epoch=base + 32230 - 2 * W.STALE_S - 400), T.q("steward.json"))
+        S.dump(dict(sj, written=None, epoch=base + 32230 - 2 * W.STALE_S - 400), T.q("steward.json"))
         S.dump({"first_seen": base, "epoch": base + 32230, "incident": dict(
             winc, state="STALE_HEARTBEAT", unowned_s=0, restarted="already")}, T.q("steward_watch.json"))
         try:
@@ -1118,6 +1215,9 @@ def main():
         t_incident_lifecycle(W, step, finished, events, base + 40000)
         t_cause_identity(W, step, base + 40200)
         t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run(W)
+        t_one_lane_cause_seen_twice_gets_one_cause_id_and_a_work_run(W, T, step, finished, events, reset, base + 40400)
+        W.restart_tick = lambda: "exit 0"
+        t_the_watcher_ages_steward_json_from_its_write(W, T, base + 40600)
         # ------------------------------------------------ units
         # the unit texts live in Utils/systemd/ since 76bd31f806 (testq.UNITS is gone: one home for every unit text)
         udir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "systemd")

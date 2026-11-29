@@ -27,6 +27,15 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
 ## PROMISES
 
 - **cause-identity.** A changed state or cause gets a different ticket, even during a continuous outage.
+- **one-lane-cause-seen-twice-gets-one-cause-id-and-a-work-run.** A cause is the words of the lane's reason, not its
+  parameters. `cause_key` drops job ids, commit hashes (7 or more hex digits with a digit and a letter), ISO times,
+  numbers, and capitalised names (a mod, a machine). A pick reason names its chains, so the steward keys a pick by a
+  fixed cause text (`cause_of`), the same for a pick that the filler did not queue and for one that it did not see in
+  time. So two incidents of one cause at other commits, mods or chains note the same ticket, and its two ended incidents
+  offer a Work run. The ticket's title names the cause's reason, also when it is spawned while a job RUNs again.
+- **the-watcher-ages-steward-json-from-its-write.** `steward.json` carries `written`, the end of the pass that wrote it
+  (the pass's `epoch` is its start, and a pass takes minutes). The watcher ages the record from `written`, and from
+  `epoch` only when a record has no `written`.
 - **incident-lifecycle.** Recovery ends the incident and leaves its cause ticket on a named wait. A return lifts the wait and notes the same ticket at the first rung.
 - **pick-the-filler-has-not-seen.** A pick that the filler's last pass did not see (its `fill_seen.json` record names another verdict) is not a fault until `FILL_PASS_GRACE_S` passes with no newer filler pass. A pick that the filler chose and did not queue, or one with no filler record, is a fault at once.
 - **a-lane-cause-ticket-seen-in-two-incidents-gets-one-work-run.** `incidents(events)` reads a cause ticket's own ledger
@@ -34,6 +43,7 @@ Code: `src/RimMandrake/Utils/testq/lane_ticket.py`, `src/RimMandrake/Utils/testq
   `unblock` is a live one. `offer(inc, run_times)` returns `offer` for two ended incidents, no live one and no Work run
   after the latest end; `blocked` for fewer than two ended; `live` while an incident is live; `spent` after that one run
   (the next ended incident offers one more); `could_not_look` for an event time that cannot be read, never zero incidents.
+  A spawn begins a live incident, so the events of a ticket's copies can be read as one record.
   Tested in `selftest_list_dispatch.py` (the ticket lane acts on it). The steward still blocks the ticket at each recovery.
 
 The acceptance script exercises pure key identity and incident timing. The Operations clock and ingest threshold are exercised in `selftest_ops_watch.py` and `selftest_ingest.py`.

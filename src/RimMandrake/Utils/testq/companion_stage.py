@@ -186,6 +186,16 @@ def hold_reason(st, rev="origin/main"):
     return None
 
 
+def hold_since(st, rev="origin/main"):
+    """-> the epoch a companion hold began, for the steward's grace (COMPANION_GRACE_S), or None. Sources that the stager
+    has not seen changed after its last pass, so that pass (`epoch`) is the start, never the record's `since`, the
+    staging of days before (seven faults at once, 2026-11-26 to 27, each cleared by the stager's next pass)."""
+    want = wanted(rev)
+    if want is not None and st.get("want") != want:
+        return st.get("epoch") or st.get("since")
+    return st.get("since")
+
+
 def ask_recheck(why):
     """testq.admit: a job waits for origin/main's companion while the last record says it is staged. The record's
     `unchanged` shortcut would never look again, so the next pass probes SteveDesktop (and restages)."""

@@ -1557,7 +1557,7 @@ def lane_cause_facts(x, op):
         LT = _lane_ticket()
         if not (LT.CAUSE_ITEM.fullmatch(x.id) and x.blocked and (x.blocked_reason or "").startswith(LT.WAIT)):
             return None
-        return LT.incidents(op.cause_events.get(x.id))
+        return LT.incidents(op.cause_record(x.id))
     except Exception as e:  # noqa: BLE001 - lane_ticket.py could not be loaded: could not look, never "no incidents"
         return {"unreadable": "%s: %s" % (type(e).__name__, e)}
 
@@ -1611,14 +1611,39 @@ class Openings(object):
         self.last, self.opened = {}, {k: [] for k in WINDOW_EVENTS}
         self.filed = {}     # {item: the role unit that filed it, None for a hand} (chain_depth)
         self.cause_events = {}      # {lane-cause ticket: its events, oldest first; a time that cannot be read stays as written}
+        self.cause_order = []       # (ticket, event) of every lane-cause ticket, in ledger order (cause_record)
+        self.joined = {}            # {ticket: the ticket it was superseded into}
+
+    def cause_record(self, iid):
+        """-> the events lane_ticket.incidents reads for lane-cause ticket IID: those of every ticket of its cause key (its
+        _R<n> copies) and of every ticket superseded into one of them, in ledger order (RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_
+        ITEMS_SEVEN_EACH_WAIT_ALONE: HBVIWH_R2 read 1 incident beside its closed copy's three). None when nothing was seen."""
+        if iid not in self.cause_events:
+            return None
+        cm = _lane_ticket().CAUSE_ITEM
+
+        def key(t):
+            m = cm.fullmatch(t)
+            return t[:m.end(1)] if m else t
+        mine = {t for t in self.cause_events if key(t) == key(iid)}
+        grew = True
+        while grew:
+            more = {t for t, by in self.joined.items() if by in mine and t not in mine}
+            more |= {t for t in self.cause_events if key(t) in {key(m) for m in more} and t not in mine}
+            mine |= more
+            grew = bool(more)
+        return [ev for t, ev in self.cause_order if t in mine]
 
     def observe(self, ev, world, ok):
         if not ok:
             return
         who = ev.get("id") or ev.get("name")
         if who and who.startswith("STEVE_LANE_UNSTICK_") and _lane_ticket().CAUSE_ITEM.fullmatch(who):
-            self.cause_events.setdefault(who, []).append(
-                {k: ev.get(k) for k in ("event", "ts", "reason", "text", "title") if ev.get(k) is not None})
+            rec = {k: ev.get(k) for k in ("event", "ts", "reason", "text", "title") if ev.get(k) is not None}
+            self.cause_events.setdefault(who, []).append(rec)
+            self.cause_order.append((who, rec))
+            if ev.get("event") == "supersede" and ev.get("by"):
+                self.joined[who] = ev["by"]
         import model as LM
         t = LM.epoch(ev.get("ts")) if ev.get("ts") else None
         if t is None:

@@ -333,6 +333,10 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   (`blocked`, naming the run); a third ended incident makes one more. An incident record that cannot be read reads `blind`
   (could not look) and is never offered. The earlier runs of the ticket stop no later offer. The gates (pause, off, hold,
   slots, load, account) bind an offer like any launch. The rule that counts incidents lives in `lane_ticket.py` only.
+- **a-lane-cause-counts-the-incidents-of-its-copies-and-joined-tickets.** The events that `lane_ticket.incidents` reads
+  for a lane-cause ticket are those of every ticket of the same cause key (the key's `_R<n>` copies, closed ones
+  included) and of every ticket superseded into one of them, in ledger order. A ticket with no copy and nothing joined
+  reads only its own events.
 - **the-code-review-pause-holds-a-review-by-what-it-is.** While `code_review_pause.on` is true in
   `list_dispatch.json`, `_off` holds a code review ticket whatever its name (`review_reading`, pure): its id matches an
   `id_patterns` entry; its title starts with the filing prefix of `fresh_reader.py` or `new_machinery_review.py`; its

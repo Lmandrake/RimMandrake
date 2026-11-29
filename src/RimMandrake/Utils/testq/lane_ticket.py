@@ -1,7 +1,9 @@
 """One lane cause has one ticket; an incident has its own clock and ends by itself. Pure: no I/O, no clock.
 
-cause_key(state, reason) -> a name-safe key. Job ids, numbers and times are dropped and the words are sorted, so the same
-    stall with other jobs, times or mods in another order is one key. Another state or another cause is another key.
+cause_key(state, reason) -> a name-safe key. Job ids, commit hashes, ISO times, numbers and capitalised names (a mod, a
+    machine) are dropped and the words are sorted, so the same stall at other jobs, commits, times or mods is one key.
+    Another state or another cause is another key. (The companion hold names two commit hashes, whose letters made one
+    cause seven keys in three days: RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE.)
 step(book, incident) -> (book, act). book is {key: {"item", "open", "incidents"}}; act is ("file", key) the first time a
     key is seen, ("note", item) for a return of the same cause, ("end", item) when incident["over"] is set. A return never
     files. Ending an incident never ends the ticket: the ticket waits on its cause.
@@ -16,12 +18,18 @@ import hashlib
 import re
 
 JOB = re.compile(r"\bJ\d{8}T\d{6}Z-\w+", re.I)
+ISO = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z?")
+HEX = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,64}\b")
+NAME = re.compile(r"\b[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)*\b")    # FlowWorks, Pyrelands, SteveDesktop; never DONE
 CAUSE_ITEM = re.compile(r"STEVE_LANE_UNSTICK_[A-Z]+_UNOWNED_([A-Z0-9]+_[A-Z]{6})(?:_R\d+)?")
 WAIT = "steward: waiting for lane cause "
 
 
 def cause_key(state, reason):
-    words = sorted(set(re.findall(r"[a-z]+", JOB.sub(" ", str(reason)).lower())))
+    text = str(reason)
+    for pat in (JOB, ISO, HEX, NAME):
+        text = pat.sub(" ", text)
+    words = sorted(set(re.findall(r"[a-z]+", text.lower())))
     n = int(hashlib.sha1((str(state) + "|" + " ".join(words)).encode()).hexdigest()[:10], 16)
     h = ""
     for _ in range(6):                          # letters only: a digit-bearing hash word is refused as an item name
@@ -103,8 +111,9 @@ def _incidents(events):
         elif kind == "unblock":
             _epoch(ev.get("ts"))
             live, alarm, recovery = True, None, None
-        elif kind == "spawn":
-            alarm = ev.get("title")
+        elif kind == "spawn":           # a copy's spawn (a key's _R2) begins a live incident like a lift
+            _epoch(ev.get("ts"))
+            live, alarm, recovery = True, ev.get("title"), None
         elif kind == "note" and text.startswith("steward:"):
             if "proven again" in text:
                 recovery = text

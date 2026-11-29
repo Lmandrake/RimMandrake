@@ -139,6 +139,22 @@ def t_a_build_tied_job_whose_companion_left_origin_main_is_cancelled_unspent(e):
     os.remove(e.T.q("pending", os.listdir(e.T.q("pending"))[0]))
 
 
+def t_a_companion_hold_ages_from_the_stagers_last_pass(C, T, state_path, now):
+    """RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE: 2026-11-26 to 27, seven IDLE_EMPTY faults at once on
+    'sources at origin/main hash X, the stager last saw Y', each cleared by the stager's next pass. Their grace ran from
+    the record's `since`, the staging of days before. Called while origin/main holds a source commit the stager has not
+    seen (its record is of the pass before that commit)."""
+    st = C.state()
+    with open(state_path, "w") as f:
+        json.dump(dict(st, since=st["epoch"] - 3 * 86400), f)
+    plan = T.fill_plan("Mock", 1, 200, now=now)
+    check(plan["verdict"] == "companion" and plan.get("since") == st["epoch"],
+          "a hold of sources the stager has not seen ages from the stager's last pass, not from an old staging: "
+          "since=%s, last pass %s" % (plan.get("since"), st["epoch"]))
+    with open(state_path, "w") as f:
+        json.dump(st, f)
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="rf_cstage_")
     repo, art, steve, qh = (os.path.join(tmp, d) for d in ("repo", "art", "steve", "q"))
@@ -227,6 +243,7 @@ def main():
     now = time.time()
     plan = T.fill_plan("Mock", 1, 200, now=now)
     check(plan["verdict"] == "companion", "fill_plan says companion, not pick: %s" % plan["verdict"])
+    t_a_companion_hold_ages_from_the_stagers_last_pass(C, T, state_file(), now)
     r = T.cmd_fill(type("A", (), dict(mod="Mock", n=1, cap=200))())
     check(r == 0 and not os.listdir(T.q("pending")), "the filler spends no job on it")
 

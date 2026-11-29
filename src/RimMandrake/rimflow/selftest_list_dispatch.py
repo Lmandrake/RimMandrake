@@ -2303,6 +2303,43 @@ def t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run():
     chk(lambda: "unreadable" in (d.lane_cause_facts(x, op) or {}), "lane_cause_facts says could not look when an event time cannot be read")
 
 
+def t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets():
+    """2026-11-29 (RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE): STEVE_LANE_UNSTICK_..._HBVIWH_R2 read
+    '1 ended incident' while its closed copy HBVIWH had ended three of the same cause, and four copies of one companion
+    hold each read 1. The incidents of a cause are those of every ticket of its key (the _R2 copies) and of every
+    ticket superseded into it, in ledger order; a copy's own spawn begins a live incident."""
+    d = LD()
+    R2 = CAUSE + "_R2"
+    OTHER = "STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_APBPPZ"
+
+    def inc(item, t0, first=True):
+        return [{"event": "spawn", "name": item, "title": "alarm of %s" % item, "ts": _ts(t0)},
+                {"event": "note", "id": item, "text": "steward: SteveDesktop lane proven again: job J%d DONE" % t0,
+                 "ts": _ts(t0 + 100)},
+                {"event": "block", "id": item, "reason": WAITTXT, "ts": _ts(t0 + 110)}]
+    op = d.Openings()
+    evs = (inc(CAUSE, 0) + [{"event": "close", "id": CAUSE, "ts": _ts(150)}] + inc(OTHER, 200)
+           + [{"event": "supersede", "id": OTHER, "by": R2, "ts": _ts(320)}] + inc(R2, 400))
+    for e in evs:
+        op.observe(e, None, True)
+    x = type("X", (), {"id": R2, "blocked": True, "blocked_reason": WAITTXT})()
+    lc = d.lane_cause_facts(x, op)
+    LT = _lt()
+    chk(lambda: lc and len(lc.get("ended") or []) == 3 and not lc.get("live"),
+        "a copy counts its key's closed copy and the ticket joined into it: %s" % lc)
+    chk(lambda: LT.offer(lc, [])[0] == "offer", "so the copy is offered its one Work run: %s" % (LT.offer(lc, []),))
+    live = d.Openings()
+    for e in inc(CAUSE, 0) + [{"event": "close", "id": CAUSE, "ts": _ts(150)}, inc(R2, 400)[0]]:
+        live.observe(e, None, True)
+    chk(lambda: (d.lane_cause_facts(x, live) or {}).get("live") is True,
+        "a copy spawned after its closed copy's last block holds a live incident")
+    alone = d.Openings()
+    for e in inc(R2, 400):
+        alone.observe(e, None, True)
+    chk(lambda: len((d.lane_cause_facts(x, alone) or {}).get("ended") or []) == 1,
+        "a ticket with no copy and nothing joined still counts only its own incidents")
+
+
 def dec_row(items, iid="A", **kw):
     rows, _launches, _ = run(items, **kw)
     return rows[iid]
@@ -2518,6 +2555,7 @@ def main():
               t_the_game_work_pause_never_holds_pipeline_work,
               t_the_game_pause_command_sets_one_line_and_counts_the_held,
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
+              t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
               t_a_dead_lane_run_is_finished_and_its_clone_returned,
               t_a_young_launching_record_is_not_touched,
               t_a_unit_that_cannot_be_read_finishes_nothing,

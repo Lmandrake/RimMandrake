@@ -90,7 +90,8 @@ was blocked), where `claim` says "never been filed" (TESTQSTEWARD_FIX_ESCALATES_
 pulls the wake clone with --ff-only, holds for up to TESTQ_WAKE_HOLD_S (600 s), then wakes anyway with a brief saying
 the item is unpublished: a blocked publish can be the very fault the session has to fix (F27F).
 
-Files (QHOME): steward.json {ts, epoch, state, fault, reason, jobs, incident, last_item} every pass; steward.jsonl one
+Files (QHOME): steward.json {ts, epoch (the pass's start), written (its end: the watcher's heartbeat), state, fault, reason,
+jobs, incident, last_item} every pass; steward.jsonl one
 line per state change or escalation; steward_watch.json the watcher's own state.
 """
 import fcntl
@@ -187,6 +188,20 @@ def unseen_pick_due(mods):
     return min(rows)[0], "; ".join(w for _, w in rows)
 
 
+def fill_seen_text(mods):
+    """-> what fill_seen.json says of MODS, for a pick the filler did not queue: the next sighting can tell a filler that
+    chose the pick from one whose loop never walked the mod (2026-11-29 07:48Z, HBVIWH_R2: a pick of Pyrelands read
+    `the fill failed?` six minutes before the filler queued it; which record it read is not on file)."""
+    seen = T.read_json(path(T.FILL_SEEN))
+    if not isinstance(seen, dict):
+        return "fill_seen.json unreadable or absent"
+    out = []
+    for m in mods:
+        r = seen.get(m)
+        out.append("%s %s" % (m, "no record" if not isinstance(r, dict) else "%s at %s" % (r.get("verdict"), r.get("at"))))
+    return "; ".join(out)
+
+
 def fill_stop_until(p):
     """-> the epoch of a `until: <ISO time>` line in a hand-written fill.stop, or None. A deliberate filler stop (an
     owner's order for the day) named no end, so it always aged into a fault 60 min after its mtime and paged a seat
@@ -208,11 +223,25 @@ def _switched():
     return PA.steve_switched() if T.switch_applies() else None
 
 
-def _st(state, reason, fault_at=None, at_once=False, jobs=(), settled=False):
+def _st(state, reason, fault_at=None, at_once=False, jobs=(), settled=False, cause=None):
     """fault_at: the epoch from which the state is a fault (0: already; None: never). settled: the lane is working as
-    intended, so this state ends an incident."""
-    return {"state": state, "reason": reason, "fault_at": fault_at, "at_once": at_once, "jobs": list(jobs),
-            "settled": settled}
+    intended, so this state ends an incident. cause: the cause's fixed text when the reason names parameters that
+    lane_ticket.cause_key cannot drop (a pick's chains); the key is read from it (cause_of)."""
+    rec = {"state": state, "reason": reason, "fault_at": fault_at, "at_once": at_once, "jobs": list(jobs),
+           "settled": settled}
+    if cause:
+        rec["cause"] = cause
+    return rec
+
+
+def cause_of(ls):
+    """-> the text the lane cause is keyed on: the state's fixed cause text, else its reason."""
+    return ls.get("cause") or ls["reason"]
+
+
+# A pick that the filler did not queue, whether it chose it or had no pass to see it in time: one cause, whatever the
+# mod and chains (YVBFTB and HBVIWH were one race; RIMMANDRAKE_JOIN_STEVE_LANE_IDLE_ITEMS_SEVEN_EACH_WAIT_ALONE)
+PICK_CAUSE = "fill would queue a pick but nothing is pending"
 
 
 def lane_state(now, mods=None):
@@ -306,8 +335,9 @@ def lane_state(now, mods=None):
         due = unseen_pick_due(by["pick"])
         if due:
             return _st("IDLE_EMPTY", "%s; the filler's last pass saw %s: its next pass sees the pick" % (what, due[1]),
-                       due[0])
-        return _st("IDLE_EMPTY", what + " (the fill failed?)", 0)
+                       due[0], cause=PICK_CAUSE)
+        return _st("IDLE_EMPTY", "%s (the fill failed?); the filler's record: %s" % (what, fill_seen_text(by["pick"])), 0,
+                   cause=PICK_CAUSE)
     if "companion" in by:   # the stager is failing or behind: the filler holds rather than die at deploy
         m = by["companion"][0]
         return _st("IDLE_EMPTY", "filler held: " + plans[m]["text"][:200], plans[m]["since"] + COMPANION_GRACE_S)
@@ -999,7 +1029,7 @@ def _escalate(inc, ls, now, last_item, src):
     if inc["level"] >= 1 and left:                  # closed or left under a continuing fault: open (or reuse) another.
         inc.update(level=0, item=None)              # At L3 too: Operations' told row is no item to drain (ETBS)
     if inc["level"] < 1:
-        item = mint(w, tag, "UNOWNED", key or LT.cause_key(inc["state"], ls["reason"]))
+        item = mint(w, tag, "UNOWNED", key or LT.cause_key(inc["state"], cause_of(ls)))
         if key:
             book = {key: {"item": item, "open": None, "incidents": []}} if item_open(item, w) else {}
             _, act = LT.step(book, {"state": inc["state"], "reason": inc["cause_reason"],
@@ -1027,8 +1057,8 @@ def _escalate(inc, ls, now, last_item, src):
             rc, out = 1, "no receiver: " + nobody_for(ALARM_SEAT, "offline")
         else:
             rc, out = rimflow("spawn", "--from", STEWARD_ITEM, "--for", ALARM_SEAT, "--needs", "offline", "--name", item,
-                              "--title", ("SteveDesktop lane %s, unowned %d min: %s" % (inc["state"], u // 60,
-                                                                                        ls["reason"]))[:160])
+                              "--title", ("SteveDesktop lane %s, unowned %d min: %s" % (
+                                  inc["state"], u // 60, inc.get("cause_text") or ls["reason"]))[:160])
         if rc != 0:
             inc["error"] = out[-200:]
             return None
@@ -1076,6 +1106,7 @@ def steward_pass(now=None, mods=None):
 
 
 def _steward_pass(now, mods):
+    pass_t0 = time.monotonic()
     now = time.time() if now is None else now
     prev = T.read_json(path("steward.json")) or {}
     ls = lane_state(now, mods)
@@ -1117,7 +1148,7 @@ def _steward_pass(now, mods):
         if (inc["level"], inc.get("item"), inc.get("told")) != rung:
             jlog({"ts": iso(now), "event": "rung_publish", "item": inc.get("item"), "result": safe_publish()})
     elif fault:
-        key = LT.cause_key(ls["state"], ls["reason"])
+        key = LT.cause_key(ls["state"], cause_of(ls))
         if not inc:
             inc = {"state": ls["state"], "since": iso(now), "unowned_s": 0, "level": 0, "item": None,
                    "told": None}
@@ -1133,7 +1164,7 @@ def _steward_pass(now, mods):
                 inc = {k: inc[k] for k in ("unowned_s", "opened") if k in inc}
                 inc.update(since=iso(now), level=0, item=None, told=None)
         inc["state"] = ls["state"]
-        inc.update(key=key, cause_reason=ls["reason"])
+        inc.update(key=key, cause_reason=cause_of(ls), cause_text=ls["reason"])
         if prev.get("fault") or prev.get("state") == "RUNNING":
             inc["unowned_s"] = int(inc["unowned_s"] + dt - capped_cover(inc, now - dt, now))
         if ls["at_once"]:
@@ -1154,6 +1185,7 @@ def _steward_pass(now, mods):
     if rec["since"] == iso(now) and (prev.get("state"), prev.get("fault")) != (ls["state"], fault):
         jlog({"ts": iso(now), "event": "state", "state": ls["state"], "fault": fault, "reason": ls["reason"],
               "from": prev.get("state")})
+    rec["written"] = now + (time.monotonic() - pass_t0)  # the heartbeat: epoch is the pass's start, minutes before
     S.dump(rec, path("steward.json"))
     return rec
 
@@ -1177,7 +1209,8 @@ def _watch_pass(now):
     now = time.time() if now is None else now
     wst = T.read_json(path("steward_watch.json")) or {"first_seen": now}
     sj = T.read_json(path("steward.json"))
-    seen = sj["epoch"] if sj and sj.get("epoch") else wst.get("first_seen", now)
+    # the write, not the pass's start: a pass of minutes read 241 s old as it was written (2026-11-28 23:43 PST)
+    seen = (sj.get("written") or sj["epoch"]) if sj and sj.get("epoch") else wst.get("first_seen", now)
     age = now - seen
     inc = wst.get("incident")
     settle_wake(inc, now, src="steward-watch")
@@ -1216,7 +1249,7 @@ def _watch_pass(now):
         else:
             lvl = inc["level"]
             ls = {"reason": reason + "; restarting testq-tick.timer did not bring it back", "jobs": []}
-            inc.update(key=LT.cause_key(inc["state"], ls["reason"]), cause_reason=ls["reason"])
+            inc.update(key=LT.cause_key(inc["state"], ls["reason"]), cause_reason=ls["reason"], cause_text=ls["reason"])
             escalate(inc, ls, now, (sj or {}).get("last_item"), src="steward-watch")
             if inc["level"] != lvl:
                 safe_publish()

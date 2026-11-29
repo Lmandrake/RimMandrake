@@ -2374,7 +2374,8 @@ def fill_plan(mod, n, cap, *, now=None):   # now keyword-only: an old (.., day_s
                          "hand" % ", ".join(job_of(t)["id"] for t in tail))
     hold = companion_hold()
     if hold:
-        since = (read_json(q("companion_stage.json")) or {}).get("since") or now
+        import companion_stage as CS
+        since = CS.hold_since(read_json(q("companion_stage.json")) or {}) or now     # the hold's own start
         return dict(out, verdict="companion", text=hold, since=since)
     hold = facts_hold(mod, now)
     if hold:
