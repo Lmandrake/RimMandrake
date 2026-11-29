@@ -279,6 +279,17 @@ def designer_lock_checks(root):
     ok(r.get("decision") == "designer_wait" and not r.get("aut") and not r.get("card"),
        "evidence-for-ask 4: an unlocked tree (stage 5, drafting) does nothing: the Designer's wait, never an OWNER "
        "card or a lock (read %s)" % r.get("decision"))
+    r = {}
+    A._designer_lane(r, "NewMod", "0.1.0", {"status": "ready", "stage": 0, "results": [],
+                                           "history": [{"what": "init"}]}, lambda m: False)
+    ok(r.get("decision") == "designer_first_run" and A.RL.never_opened({"stage": 0, "results": [], "history": [{"what": "init"}]}),
+       "new concept: a never-opened stage-0 concept moves only on a hand run-now (the sweep skips it), so it reads a "
+       "planned wait that names that, never a Designer wait the launcher will not end (read %s)" % r.get("decision"))
+    r = {}
+    A._designer_lane(r, "NewMod", "0.1.0", {"status": "ready", "stage": 0, "results": [],
+                                           "history": [{"what": "init"}, {"what": "open"}]}, lambda m: False)
+    ok(r.get("decision") == "designer_wait",
+       "new concept: a first run that opened and died is swept, so it stays a Designer wait (read %s)" % r.get("decision"))
     # the tick: the lock act runs once, then the locked version is the steward's; a dry pass only says it would
     fresh_state()
     w = World({}, dstate={"Gf": {"status": "locked", "stage": 5, "history": []}}, locked=False)

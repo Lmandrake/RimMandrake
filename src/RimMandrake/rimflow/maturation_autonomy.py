@@ -131,7 +131,7 @@ LAUNCH = {"launch", "launched", "would_launch"}
 # a Conductor hold stands: nothing automatic is routed past it, a road-back fixer included
 # (RIMMANDRAKE_HONOUR_CONDUCTOR_HOLD_ROAD_BACK_FIXER_IGNORED_IT)
 HOLDS = {"held"}
-PLANNED = {"pipeline_paused", "disabled"}     # a stop someone chose: class planned, never an alarm
+PLANNED = {"pipeline_paused", "disabled", "designer_first_run"}     # a stop someone chose: class planned, never an alarm
 STEWARD_ON = {"hand_step", "ready", "exit_met", "exit_not_met"}
 OWNER_STAGES = {"his_walk": "his live walk (Stage 8): the version passes on his words alone"}
 # A passed version rests (spec: "pass record written; the mod rests"). Nothing here opens its next version: the version
@@ -1884,6 +1884,13 @@ def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None,
             # gate, so nothing ever moved it; the retake is owed work, once per tree
             _steward(row, "exam_retake", "%s|exam_retake|%s" % (ver, str(th)[:12]),
                      "exam fails its gate: %s" % "; ".join(errs), "; ".join(errs))
+            return
+        if not unit and RL.never_opened(dst):
+            # the sweep and the stall reader skip a never-opened concept: only a hand run-now starts it
+            row.update(decision="designer_first_run", waits_on="its first Designer run-now (a hand act: `role_launch.py "
+                       "run-now --role Designer --concept design/concepts/%s --by Conductor --why \"...\" --apply`)" % mod,
+                       why="a new concept at stage 0: no run has opened it, and the Dispatcher's sweep never starts one; "
+                           "its first run is a hand run-now once its readiness list reads READY")
             return
         row.update(decision="designer_wait", waits_on=unit,
                    why="the Designer stands at stage %s (%s): %s" % (stg, stt, "its run %s is live" % unit if unit else
