@@ -4610,10 +4610,17 @@ def _walk_wildlife_check(session, r):
     if q.get("success") is False or "pawns" not in q:
         return {"ok": False, "why": "jawa/list_pawns failed"}
     rows = dict((clockgate._thing_number(p.get("id")), p) for p in q["pawns"])
+    # HARNESS (2026-11-29, ArchSmall, burn_line_burned_share): a gizka bitten by a wild fire-hawk was hurt and then died in
+    # the same stop. The dead are not listed, so its 'hurt' read as an unknown subject. Its own death rode along as 'info'
+    # (the companion marks that only for a pawn that is no colonist), so that death vouches for the unlisted subject.
+    dead_wild = set(clockgate._thing_number(x.get("subjectId")) for x in trigs
+                    if x.get("kind") == "death" and walk_ordinary_ok(x, None))
     taken, refused = [], []
     for x in trigs:
-        p = rows.get(clockgate._thing_number(x.get("subjectId")))
-        (taken if walk_ordinary_ok(x, p) else refused).append("%s %s: %s" % (x.get("kind"), x.get("subject"), x.get("detail")))
+        n = clockgate._thing_number(x.get("subjectId"))
+        p = rows.get(n)
+        ok = walk_ordinary_ok(x, p) or (p is None and n in dead_wild)
+        (taken if ok else refused).append("%s %s: %s" % (x.get("kind"), x.get("subject"), x.get("detail")))
     return {"ok": not refused, "taken": taken, "refused": refused}
 
 

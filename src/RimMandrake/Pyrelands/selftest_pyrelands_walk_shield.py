@@ -218,6 +218,20 @@ check("a wild animal's 'info' death riding with a wild downing reads ok",
       ok_of([WILD], NUNA, [trig("death", "died: Burn", 75687, "info")]) is True)
 check("can-fail: a death above 'info' (a colonist's) is not ok", ok_of([WILD], NUNA, [trig("death", "died: Burn", 75687, "threat")]) is False)
 
+# HARNESS (2026-11-29, ArchSmall, burn_line_burned_share): a wild fire-hawk bit a gizka, which was hurt and then died in the
+# same stop; the dead gizka is not listed, so its 'hurt' was refused and the stop stood, though its own death rode as 'info'
+HAWK = {"id": "RM_FireHawk97799", "faction": None, "isPlayer": False, "hasGenes": False}
+HAWK_DOWN = trig("downed", "downed (health 0.88)", 97799, "threat")
+GIZKA_HURT = trig("hurt", "health 0.37 -> 0.06", 97803, "info")
+check("a wild animal hurt and then dead in the same stop (its 'info' death rides along) reads ok",
+      ok_of([HAWK], HAWK_DOWN, [GIZKA_HURT, trig("death", "died: Bite by RM_FireHawk97799", 97803, "info")]) is True)
+check("can-fail: an unlisted hurt subject with another pawn's 'info' death is not ok",
+      ok_of([HAWK], HAWK_DOWN, [GIZKA_HURT, trig("death", "died: Burn", 75687, "info")]) is False)
+check("can-fail: an unlisted hurt subject whose death is above 'info' is not ok",
+      ok_of([HAWK], HAWK_DOWN, [GIZKA_HURT, trig("death", "died: Bite", 97803, "threat")]) is False)
+check("can-fail: an unlisted hurt subject whose death is critical is not ok",
+      ok_of([HAWK], HAWK_DOWN, [GIZKA_HURT, trig("death", "died: Bite", 97803, "info", critical=True)]) is False)
+
 for chain in ("fresh_burn_bonus", "embergrass_regrow"):
     check("burn line's shield: chain %s runs inside it" % chain,
           "@_wildlife_shielded\ndef %s(t):" % chain in open(V.__file__, encoding="utf-8").read())
