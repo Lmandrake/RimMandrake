@@ -65,7 +65,9 @@ written Sun 2026-11-22, 8:40 PM PST. Each promise has a test of its name in
 - **an-unreadable-series-is-not-blind.** A family whose series file cannot be read in a compose pass (any `OSError`
   but a missing file, e.g. `ENOMEM` on the 9p read of `/mnt/d`) is never counted blind and never reads "no record in
   the series window": `sense.families_blind` reads UNMEASURED, naming each such family with its error and the blind
-  count of the rest, and the family's `._collector` point says its series could not be read. A missing series file is
+  count of the rest, and the family's `._collector` point says its series could not be read. That family then carries
+  its `._collector` point and none of its other points; the seats and disk families also carry their blind point
+  (`seats.blind`, `disk.scratch_outside_blind`) as UNMEASURED. A missing series file is
   the empty set and still counts as blind. Item: `OPS_SENSE_FAMILY_READING_RESTORE_XAOE` (2026-11-24 8:18 AM PST, 5
   fresh families alarmed while the box returned `ENOMEM` on `/mnt/c` and `/mnt/d` reads).
 - **a-failed-series-read-is-retried-never-an-alarm.** `read_series` reads again a read that fails with `ENOMEM`
