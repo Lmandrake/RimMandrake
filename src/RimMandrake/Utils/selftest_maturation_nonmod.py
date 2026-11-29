@@ -658,7 +658,11 @@ def t_the_page_counts_every_lane_run():
           "WB-pipeline-docs-0": {"id": "WB-pipeline-docs-0", "system": "pipeline:docs", "host": "SteveDesktop",
                                  "members": ["D1"], "state": "launch_failed", "pipeline": "workshop", "at": NOW - 6 * H},
           "WB-pipeline-docs-1": {"id": "WB-pipeline-docs-1", "system": "pipeline:docs", "host": "SteveDesktop",
-                                 "members": ["D1", "D2"], "state": "ended", "pipeline": "workshop", "at": NOW - 30 * H}}
+                                 "members": ["D1", "D2"], "state": "ended", "pipeline": "workshop", "at": NOW - 30 * H},
+          # a mod's bundle on another machine is the Maturation Pipeline's, never a Workshop run: not counted
+          "WB-mod-Pyrelands-2": {"id": "WB-mod-Pyrelands-2", "system": "mod:Pyrelands", "host": "SteveDesktop",
+                                 "members": ["N%d" % i for i in range(8)], "state": "ended", "pipeline": "maturation",
+                                 "at": NOW - 6 * H}}
     lane = dict(next_act_owner="list_dispatch")
     recs = [rec("s1", "T1", NOW - 2 * H, **lane), rec("s2", "T2", NOW - 3 * H, **lane), rec("s3", "T3", NOW - 4 * H, **lane),
             rec("old", "T0", NOW - 30 * H, **lane),                                  # before the day: not counted
