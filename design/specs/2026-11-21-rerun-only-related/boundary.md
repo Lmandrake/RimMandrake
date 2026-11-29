@@ -45,6 +45,11 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   relation.
 - **lookup-by-a-computed-key.** A dict read with a key the code computes is related through the keys the check's own
   strings name. A key computed from something else is not seen.
+- **a-srchash-with-no-project-line.** A `.srchash` with no `# project:` line names no C# project, so `_cs_own` counts
+  every `.cs` file of the mod as shipped (all 74 `.srchash` files had the line on 2026-11-28).
+- **a-declared-csharp-file-that-does-not-read.** A declared C# file that git cannot show makes `_cs_names` read the check
+  as anchored in none of its C#, so a listed check skips a changed file that it reaches by a type name (0 of 2,484 mod
+  `.cs` files failed to read on 2026-11-28).
 - **edits-outside-the-compose-deploy.** Dispatch's forecast reflects the last stamped compose deploy. A direct edit
   inside the same deployed folder can change the current build before the next deploy stamps it. The steward's
   `maturation.py next`, the advance gate, and `build_match.py check` read the current files.
@@ -105,7 +110,8 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   section relation alone its change reran nothing, and with this it reruns sc_frame_probe_check, 4 of 56 in all.)
 - **declared-exercises-bound-the-types-named.** A check that anchors in none of its declared C# and lists C# files in its
   `exercises` is related by that list: a change in a file that the list does not name does not touch it. A check with
-  no such list still relates whole. (Gimme Some Slack, 2026-11-23: csharp-reads-the-types-it-names sent 75 listed rows
+  no such list still relates whole. A declared folder is no such list: only a declared path that ends in `.cs` lists a
+  C# file here. (Gimme Some Slack, 2026-11-23: csharp-reads-the-types-it-names sent 75 listed rows
   back for CordBuilder.cs, which their lists leave out on purpose, so 206 of 206 reran.)
 - **csharp-part-relates-by-its-members.** A check that declares parts of a C# file (`F.cs::Type,member`) is touched when a
   changed member is one of those types' or members, or one that they name in the same file, to a fixed point. A member
