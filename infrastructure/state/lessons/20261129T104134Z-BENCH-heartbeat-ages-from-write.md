@@ -1,0 +1,3 @@
+A heartbeat watcher must age the heartbeat from the moment the record was WRITTEN, not from the start of the pass that wrote it. The testq steward pass took 4-7 min and stamped epoch at its start, so steward.json read over 300 s old the moment it was written; the watcher's tick-running excuse covers only an active testq-tick.service, so every watcher sample in the 60 s gap between two ticks cried STALE_HEARTBEAT (about hourly, 2026-11-24 to 2026-11-29), and three reached T+10 items. Fixed by the written field (2dcc37561a). Before you trust a stale-age alarm, read in the journal whether the writer was in fact running.
+item: STEVE_LANE_UNSTICK_STALLED_UNOWNED_STALEHEARTBEAT_CDHWKZ_R2
+home: src/RimMandrake/Utils/testq/steward.py
