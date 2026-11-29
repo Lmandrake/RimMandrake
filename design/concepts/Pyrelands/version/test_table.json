@@ -1868,7 +1868,8 @@
     "src/RimMandrake/Pyrelands/validation.py",
     "src/RimMandrake/Pyrelands/Source/MapComponent_BurnLine.cs",
     "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs",
-    "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs"
+    "src/RimMandrake/Pyrelands/Source/Kernel/RM_BurnKernel.cs",
+    "src/RimMandrake/Pyrelands/fire_catches_live.py"
    ],
    "why_game": "the catch is vanilla Fire's growth and damage on a live plant, which only the running game does; the model starts from a fire that has caught",
    "why_full_list": null,

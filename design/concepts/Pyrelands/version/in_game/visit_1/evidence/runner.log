@@ -133,3 +133,15 @@ DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace
 DONE roofed_grass_declines@rgd_6 reload_rc=0 rc=1 574s 12:16:01
 DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_read.py@job_trace_read_2 reload_rc=skipped rc=0 1s 12:16:02
 END b10 2026-11-29 12:16:02
+START b11 2026-11-29 12:36:47
+DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_arm.py@job_trace_arm2 reload_rc=skipped rc=0 1s 12:36:48
+DONE firehawk@firehawk_r2 reload_rc=0 rc=1 161s 12:39:29
+DONE firehawk_first_sighting_letter@letter_r2 reload_rc=0 rc=1 41s 12:40:10
+DONE firehawk_crestfeather_yield@crest_r2 reload_rc=0 rc=1 29s 12:40:39
+DONE mapgen_log@mapgen_r3 reload_rc=0 rc=1 27s 12:41:06
+DONE smoke_weather_chokes@swc_5 reload_rc=0 rc=1 99s 12:42:45
+DONE grass_seen_under_ash@gsua_5 reload_rc=0 rc=1 276s 12:47:21
+DONE roofed_grass_declines@rgd_7 reload_rc=0 rc=1 594s 12:57:15
+DONE +script:design/concepts/Pyrelands/version/in_game/visit_1/scripts/job_trace_read.py@job_trace_read_3 reload_rc=skipped rc=0 0s 12:57:15
+DONE burn_line@burn_line_r6 reload_rc=0 rc=1 1176s 13:16:51
+END b11 2026-11-29 13:16:51

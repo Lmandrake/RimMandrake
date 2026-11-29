@@ -679,5 +679,84 @@
    }
   ],
   "judge_note": "blind GPT judge YES, high; job_trace read 0 out-of-range reads this run"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk_r2"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_r2"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_r2"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "crest_r2"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_r3"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_5",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/smoke_sky_5.txt",
+    "want": "WEATHER: smoke",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ],
+  "judge_note": "blind GPT judge: smoke, medium"
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_5",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/gsua5_light_score.txt",
+    "want": "verdict: PASS"
+   },
+   {
+    "file": "judges/gsua5_deep_score.txt",
+    "want": "verdict: PASS"
+   }
+  ],
+  "judge_note": "blind GPT judge (grass_under_ash_judge.py score): light PASS, deep PASS at G median 0.6465"
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_7",
+  "site": "NS_Pyrelands_site_1_417df172fdb5_visit5 (tile 1496), the registered site the scene loads itself",
+  "judges": [
+   {
+    "file": "judges/roofed_grass_7.txt",
+    "want": "VERDICT: YES"
+   }
+  ],
+  "mod_fix": {
+   "commit": "720a3efbce",
+   "unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-acce-1795951238",
+   "red": {
+    "cmd": "python.exe design/concepts/Pyrelands/version/in_game/visit_1/scripts/hawk_burnt_source.py (and python3 src/RimMandrake/Pyrelands/selftest_pyrelands_preinit_endjob.py)",
+    "rc": 1,
+    "on": "fab6bdea91 (FireEcologyHook.dll before 720a3efbce): 2 out-of-range CurToil reads by JobDriver_RUT_FireHawkCarryEmber, design/concepts/Pyrelands/version/in_game/visit_1/evidence/hawk_burnt_source_parent.log"
+   },
+   "green": {
+    "cmd": "python.exe design/concepts/Pyrelands/version/in_game/visit_1/scripts/hawk_burnt_source.py (and the selftest)",
+    "rc": 0,
+    "on": "720a3efbce: 0 reads, design/concepts/Pyrelands/version/in_game/visit_1/evidence/hawk_burnt_source_fix.log"
+   }
+  },
+  "judge_note": "blind GPT judge YES, high; jawa/job_trace armed through the run read 0 out-of-range CurToil reads (evidence/script_job_trace_read_3.log)"
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_r6"
  }
 ]

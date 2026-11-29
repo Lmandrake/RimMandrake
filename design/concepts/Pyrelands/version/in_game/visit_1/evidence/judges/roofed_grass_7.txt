@@ -1,0 +1,1 @@
+FRAMES: 1=healthy, 2=wilting, 3=dead, 4=dead / VERDICT: YES / CONFIDENCE: high / WHY: The grass shifts from dense, upright orange foliage to drooping, browning growth, then dry grey-brown stalks. The final frame looks uniformly withered.

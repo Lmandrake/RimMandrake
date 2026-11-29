@@ -1,0 +1,1 @@
+[gsua-judge] light verdict: PASS (G was A)

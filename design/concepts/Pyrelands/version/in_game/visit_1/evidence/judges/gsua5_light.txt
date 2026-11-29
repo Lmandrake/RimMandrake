@@ -1,0 +1,1 @@
+{"A_grass":true,"B_grass":false,"grass_image":"A","why":"A: Dense upright blades and tufts cover the ground.\nB: Bare ashy ground with scattered rocks and debris; no standing grass is visible."}
