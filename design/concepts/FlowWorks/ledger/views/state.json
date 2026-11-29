@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "6edd836a9e9e3c7521710a91efeac9ec0295ca931a52ea8648a174865449da81",
+  "body_sha256": "a937a7a6b8fbfea02ccc0e8cb795e5294874f9fa762f15984758f7128c2c658b",
   "reducer": 1,
   "shards": {
    "BACKFILL": 892849,
@@ -50,6 +50,7 @@
    "HOLDER.run-1795783799": 859,
    "HOLDER.run-1795818114": 3744,
    "HOLDER.run-1795831307": 36314,
+   "HOLDER.run-1795915597": 1023,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1306,11 +1307,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1795831307",
-   "done": "RIMMANDRAKE_MEND_FLOWWORKS_LIQUID_RULES_FIVE_OLD_DEFECTS closed at 2bf9c06be9: a shut sluice seals its panel edge, not its square (C# 1516/1516, oracle, live ArchBig 3 scenes PASS)",
-   "next": "Work RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS, then the NINE_LIVE_ROWS member (bundle state, restart 11)",
-   "ruled_out": "moat fake drop was the gate square taking its share of a moat filled 2 notches below the brim, no leak; flow_doors UNMEASURED twice was a spore-biome map",
-   "ts": "2026-11-28T21:13:54Z"
+   "by": "HOLDER.run-1795915597",
+   "done": "red runs recorded for PY_FLOWWORKS_PIT_DRAW_CENSUS, PY_HOSE_FITTINGS, PY_FLOWWORKS_NORTHSTAR at 4ac5e6c70b08; certificate FlowWorks --to in_game OK; three red_seen items closed",
+   "next": "Work RIMMANDRAKE_REPAIR_FLOWWORKS_HARNESS_SEVEN_RED_OR_BLIND_ROWS, then the NINE_LIVE_ROWS member",
+   "ruled_out": "the old NORTHSTAR planted patch no longer applied (site_spec line moved: pitRainFillAlertEnabled added); a fresh patch of the same fault went red",
+   "ts": "2026-11-29T01:37:09Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1762,7 +1763,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 1968,
+  "events": 1970,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -7878,7 +7879,7 @@
    }
   },
   "lease": {
-   "last": "2026-11-29T01:28:32Z",
+   "last": "2026-11-29T01:37:09Z",
    "lease": "run-1795915597",
    "released": false,
    "token": 68
@@ -8008,6 +8009,7 @@
    "HOLDER.run-1795783799",
    "HOLDER.run-1795818114",
    "HOLDER.run-1795831307",
+   "HOLDER.run-1795915597",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",
