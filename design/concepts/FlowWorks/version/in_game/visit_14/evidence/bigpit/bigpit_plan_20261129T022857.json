@@ -1,0 +1,21 @@
+{
+ "log": [
+  {
+   "UNMEASURED": {
+    "row": "plan_defs",
+    "verdict": "UNMEASURED",
+    "got": "size/stuff unreadable for ['Armchair', 'Battery', 'Bed', 'Bedroll', 'Cooler', 'DiningChair', 'DoubleBed', 'Dresser', 'EndTable', 'HandTailoringBench', 'PlantPot', 'RM_AncientStasisLocker_Refurbished', 'RM_BrineCrock', 'RM_EvaporativeCrock', 'RM_GlowTank', 'RM_HoseReel', 'RM_ResinSealingJarShelf', 'SculptureGrand', 'SculptureLarge', 'SculptureSmall', 'Shelf', 'StandingLamp', 'Stool', 'Table2x2c', 'TableButcher', 'TorchLamp']"
+   }
+  },
+  {
+   "elapsed_s": 1.9
+  }
+ ],
+ "rows": [
+  {
+   "row": "plan_defs",
+   "verdict": "UNMEASURED",
+   "got": "size/stuff unreadable for ['Armchair', 'Battery', 'Bed', 'Bedroll', 'Cooler', 'DiningChair', 'DoubleBed', 'Dresser', 'EndTable', 'HandTailoringBench', 'PlantPot', 'RM_AncientStasisLocker_Refurbished', 'RM_BrineCrock', 'RM_EvaporativeCrock', 'RM_GlowTank', 'RM_HoseReel', 'RM_ResinSealingJarShelf', 'SculptureGrand', 'SculptureLarge', 'SculptureSmall', 'Shelf', 'StandingLamp', 'Stool', 'Table2x2c', 'TableButcher', 'TorchLamp']"
+  }
+ ]
+}

@@ -91,7 +91,7 @@ def main(argv):
         json.dump(dict(res, plan=rows), open(out, "w"), indent=1)
         print(json.dumps(res["problems"]) if res["problems"] else "PLAN ok: %d pits, each with a ladder" % len(rows))
         return 1 if res["problems"] else 0
-    sys.path.insert(0, os.path.join(os.environ.get("RM_REPO", r"D:\Luke\dev\RimMandrake"), "src", "RimMandrake", "Utils"))
+    sys.path.insert(0, os.path.join(os.environ.get("RM_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4)), "src", "RimMandrake", "Utils"))
     import validation_core as V
     B = V.Bridge()
 

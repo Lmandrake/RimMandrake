@@ -309,7 +309,7 @@ def log(k, v):
 def bridge():
     global B
     if B is None:
-        sys.path.insert(0, os.path.join(os.environ.get("RM_REPO", r"D:\Luke\dev\RimMandrake"), "src", "RimMandrake", "Utils"))
+        sys.path.insert(0, os.path.join(os.environ.get("RM_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4)), "src", "RimMandrake", "Utils"))
         import validation_core as V
         B = V.Bridge()
     return B
@@ -616,7 +616,7 @@ def fill(plan):
 
 
 def label_ops(plan):
-    sys.path.insert(0, os.path.join(os.environ.get("RM_REPO", r"D:\Luke\dev\RimMandrake"), "src", "RimMandrake", "Utils"))
+    sys.path.insert(0, os.path.join(os.environ.get("RM_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4)), "src", "RimMandrake", "Utils"))
     from modcheck.reviewmap import label_line
     ox, oz = plan["origin"]
     ops = [label_line(ox + HEADER_AT[0], oz + HEADER_AT[1], "BIG PIT SERIES", "one 16x16 pit 4.0 m deep, copied 7x; same items, same cells",

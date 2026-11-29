@@ -556,7 +556,7 @@ def exit_code(rows):
 def bridge():
     global B
     if B is None:
-        sys.path.insert(0, os.path.join(os.environ.get("RM_REPO", r"D:\Luke\dev\RimMandrake"), "src", "RimMandrake", "Utils"))
+        sys.path.insert(0, os.path.join(os.environ.get("RM_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4)), "src", "RimMandrake", "Utils"))
         import validation_core as V
         B = V.Bridge()
     return B

@@ -8,9 +8,12 @@ PASS/FAIL/UNMEASURED rows. The drowned-body cover (his 7b) is a picture with no 
 his walk (LOOK_STAGE8), not here (RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER_BY_EYE). Status: UNRUN (written 2026-11-14 offline while the owner was in the game; run it with the bridge
 held, after FlowWorks is deployed and the game restarted on the new DLL).
 """
+import os
 import sys
 
-sys.path.insert(0, r"D:\Luke\dev\RimMandrake\src\RimMandrake\Utils")
+# the Utils of THIS clone, never the read-only mirror on D: (a Windows python running the mirror's bridge client is
+# not the lock holder's clone, and its changing calls are refused: visit 14, 2026-11-29)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Utils"))
 import validation_core as V  # noqa: E402
 
 B = V.Bridge()
