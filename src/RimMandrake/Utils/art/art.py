@@ -41,6 +41,9 @@
                                             [--ban --subject DEF]  also ban it on those words (no sheet mark needed)
                      [--release-keep]       reject+purge (owner only, one field per kind of his authority, as install);
                                             a kept picture is refused unless --release-keep names his authority for it
+    art.py release   <sha> (--owner-said "..." | --by-card "q → option" | --per-ruling <item|event>) --at ISO
+                     [--why "..."] [--dry-run]  his words or card release his keeps on a picture that left the game
+                                            (bytes stay in the store as the archive; refused while it is live)
     art.py unpurge   <sha> (--owner-said "..." | --per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM --why "...")
                                             reverse the latest purge of that picture on his newer, explicit
                                             words (owner only; append-only `unpurge` event, history kept). Restores
@@ -395,6 +398,22 @@ def cmd_purge(a):
     return 0
 
 
+def cmd_release(a):
+    idx = L.Index()
+    full = sorted({s for s in list(idx.variants) + list(idx.rulings_by_sha) if s.startswith(a.sha.lower())})
+    if len(full) != 1:
+        print(f"REFUSED: {a.sha} matches {len(full)} known pictures")
+        return 2
+    try:
+        r = L.release(full[0], owner_said=a.owner_said, by_card=a.by_card, per_ruling=a.per_ruling, why=a.why,
+                      decided_at=a.at, dry_run=a.dry_run)
+    except L.Refused as e:
+        print(f"REFUSED: {e}")
+        return 2
+    print(json.dumps(r))
+    return 0
+
+
 def cmd_unpurge(a):
     idx = L.Index()
     full = [s for s in idx.purge_history if s.startswith(a.sha)]
@@ -590,6 +609,13 @@ def main(argv=None):
     p.add_argument("--release-keep", action="store_true")
     p.add_argument("--ban", action="store_true", help="also ban it (exact + near-duplicate), as his sheet ✕ does")
     p.add_argument("--subject", help="the def the ban names, e.g. RM_FireWasp")
+    p = sp.add_parser("release", help="his words or card release his keeps on a picture that left the game")
+    p.add_argument("sha"); p.add_argument("--owner-said")
+    p.add_argument("--by-card", help='a decision he took by question card: "question → picked option" (our label)')
+    p.add_argument("--per-ruling", help="a standing ruling of his, cited by item id or ledger event")
+    p.add_argument("--why", help="the agent's own reason (recorded; grants nothing)")
+    p.add_argument("--at", help="the time of his decision (ISO); a keep newer than it is never released")
+    p.add_argument("--dry-run", action="store_true")
     p = sp.add_parser("archive"); p.add_argument("sha"); p.add_argument("--decisions", required=True)
     p.add_argument("--row", required=True); p.add_argument("--dry-run", action="store_true")
     p = sp.add_parser("restore"); p.add_argument("ref"); p.add_argument("--owner-said")
@@ -627,7 +653,7 @@ def main(argv=None):
     if a.cmd == "variants":
         return cmd_status(a, verbose=True)
     return {"snapshot": cmd_snapshot, "backfill": cmd_backfill, "status": cmd_status,
-            "install": cmd_install, "correct-provenance": cmd_correct_provenance, "correct-keep": cmd_correct_keep, "card-said": cmd_card_said, "sheet-said": cmd_sheet_said, "sheet_said": cmd_sheet_said, "card_said": cmd_card_said, "put": cmd_put, "doctor": cmd_doctor, "kept-purged": cmd_kept_purged, "purge": cmd_purge, "unpurge": cmd_unpurge, "archive": cmd_archive, "restore": cmd_restore, "marks-digest": cmd_marks_digest, "unban": cmd_unban, "bans": cmd_bans, "ingest": cmd_ingest, "index": cmd_index,
+            "install": cmd_install, "correct-provenance": cmd_correct_provenance, "correct-keep": cmd_correct_keep, "card-said": cmd_card_said, "sheet-said": cmd_sheet_said, "sheet_said": cmd_sheet_said, "card_said": cmd_card_said, "put": cmd_put, "doctor": cmd_doctor, "kept-purged": cmd_kept_purged, "purge": cmd_purge, "release": cmd_release, "unpurge": cmd_unpurge, "archive": cmd_archive, "restore": cmd_restore, "marks-digest": cmd_marks_digest, "unban": cmd_unban, "bans": cmd_bans, "ingest": cmd_ingest, "index": cmd_index,
             "backfill-rejections": cmd_backfill_rejections, "rotate": cmd_rotate}[a.cmd](a)
 
 

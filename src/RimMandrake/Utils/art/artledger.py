@@ -1882,6 +1882,48 @@ def release_keeps(sha: str, mark: dict) -> list[str]:
     return ids
 
 
+def release(sha: str, *, owner_said: str | None = None, by_card: str | None = None, per_ruling: str | None = None,
+            why: str | None = None, decided_at: str | None = None, dry_run: bool = False) -> dict:
+    """His words or card release his keeps on a picture that has left the game (an install by his card replaced
+    it: "your two kept icons leave the game"). Appends one `release` ruling per active keep (by the owner, one field
+    per kind of his authority, as `purge_authority`) and one `archive` ruling, so the bytes stay in the store as the
+    art archive and a bare purge refuses them. Refused: no owner authority; a Conductor ruling alone (replacing kept
+    art stays his); a picture still live in a mod; a missing or unreadable `decided_at`; a keep newer than
+    `decided_at` (the newest mark wins). A picture with no active keep writes nothing (`not-kept`)."""
+    auth = purge_authority(owner_said, by_card, per_ruling, why)
+    kept_no = kept_art_refusal(owner_said, by_card, per_ruling)
+    if kept_no:
+        raise Refused(f"{sha[:12]}: " + kept_no)
+    if _when(decided_at) is None:
+        raise Refused(f"release needs --at: the time of his decision as an ISO time (got {decided_at!r}) — a keep "
+                      f"newer than his decision is never released by it")
+    idx = cached_index()
+    live = [f"{m}/Textures/{r}" for (m, r), ev in idx.live.items() if ev.get("sha") == sha]
+    if live:
+        raise Refused(f"{sha[:12]} is still live at {', '.join(live[:4])} — install the picture he chose there first")
+    prot = idx.protected(sha)
+    if not prot:
+        return {"status": "not-kept", "sha": sha}
+    newer = newer_keeps(idx, sha, decided_at)
+    if newer:
+        raise Refused(f"{sha[:12]} is kept by a keep ({newer[0]['id']}, {newer[0].get('at') or newer[0].get('ts')}) "
+                      f"newer than his decision ({decided_at}) — the newest mark wins")
+    w = Writer({e["id"] for e in idx.events})
+    for k in prot:
+        w.add({"type": "ruling", "id": det_id("release", k["id"], sha, "authority", decided_at),
+               "target": {"sha": sha}, "verdict": "release", "releases": k["id"], "by": "owner", **auth,
+               "trust": "ruled", "via": "art release", "at": decided_at})
+    w.add({"type": "ruling", "id": det_id("archive-store", sha, "authority", decided_at), "target": {"sha": sha},
+           "verdict": "archive", "by": "owner", **auth, "trust": "ruled", "via": "art release", "at": decided_at})
+    ids = [e["id"] for e in w.buf]
+    if dry_run:
+        return {"status": "planned", "sha": sha, "releases": [k["id"] for k in prot], "events": ids}
+    added = list(w.buf)
+    w.flush()
+    _absorb(added)
+    return {"status": "released", "sha": sha, "released": [k["id"] for k in prot], "events": ids}
+
+
 def archive_events(idx: "Index | None" = None) -> list[dict]:
     """Every `archive` live event (sha None, reason archive), oldest first."""
     evs = (idx or cached_index()).events
