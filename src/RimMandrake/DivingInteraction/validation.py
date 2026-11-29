@@ -264,15 +264,9 @@ def seabed_floor_generators(t):
         hatch, layer = gens("RM_SeaDiveGenerators.xml"), gens("RM_SeabedGenerators.xml")
         if len(hatch) != 4:  # sanity probe: the instrument must see the four hatch twins
             raise ExpectationFailed("expected 4 hatch generators, read %d" % len(hatch))
-        for name, g in layer.items():
-            steps = [li.text for li in g.findall("genSteps/li")]
-            twin = [li.text for li in hatch[name.replace("RM_SeabedGenerator_", "RM_SeaDiveGenerator_")].findall("genSteps/li")]
-            if g.find("pocketMapProperties") is not None or "RM_PlaceSeaDiveExit" in steps:
-                raise ExpectationFailed("%s still carries the pocket map or the exit" % name)
-            if g.findtext("isUnderground") != "false":
-                raise ExpectationFailed("%s would roof the floor in thick rock" % name)
-            if steps != [s for s in twin if s != "RM_PlaceSeaDiveExit"]:
-                raise ExpectationFailed("%s content drifted from its hatch twin: %s vs %s" % (name, steps, twin))
+        bad = layer_hatch_drift(here)
+        if bad:
+            raise ExpectationFailed("; ".join(bad))
         t.screenshot()
     with t.component("live_floor_generates_sea_content", beyond_toggle=True):
         # UNMEASURED offline: land a ship on the layer under each sea (needs SEABED_DESCENT_ASCENT_1 or a
@@ -282,6 +276,43 @@ def seabed_floor_generators(t):
         if _live(t) and ((r or {}).get("success") is False or (r or {}).get("notFound")):
             raise ExpectationFailed("layer generators missing live: %r" % r)
         t.screenshot()
+
+
+def layer_hatch_drift(here=None, layer_file="RM_SeabedGenerators.xml"):
+    """SEABED_FLOOR_GENERATORS_1 content parity, offline: each layer generator carries its hatch twin's genSteps
+    without RM_PlaceSeaDiveExit, no pocket map, and isUnderground false. Two steps are layer-only by design
+    (2026-10-09, 05f0c22e06 / efaa102713): RM_SeabedLifeReassert (re-asserts floor densities after Map Designer's
+    in-generation reset) and RM_SeabedAnimalsGated in place of vanilla Animals. The hatch twins are leftovers
+    (SEA_DIVE_HATCH_REMOVE_1) and do not follow. Returns a list of failures."""
+    import os, xml.etree.ElementTree as ET
+    here = here or os.path.dirname(os.path.abspath(__file__))
+    gdir = os.path.join(here, "Defs", "MapGeneration")
+
+    def gens(path):
+        return {d.findtext("defName"): d for d in ET.parse(path).getroot().findall("MapGeneratorDef")}
+
+    hatch = gens(os.path.join(gdir, "RM_SeaDiveGenerators.xml"))
+    layer = gens(layer_file if os.path.isabs(layer_file) else os.path.join(gdir, layer_file))
+    if len(hatch) != 4:  # sanity probe: the instrument must see the four hatch twins
+        return ["expected 4 hatch generators, read %d" % len(hatch)]
+    if not layer:
+        return ["no layer generators read"]
+    bad = []
+    for name, g in layer.items():
+        steps = [li.text for li in g.findall("genSteps/li")]
+        twin_g = hatch.get(name.replace("RM_SeabedGenerator_", "RM_SeaDiveGenerator_"))
+        if twin_g is None:
+            bad.append("%s has no hatch twin" % name)
+            continue
+        twin = [li.text for li in twin_g.findall("genSteps/li")]
+        if g.find("pocketMapProperties") is not None or "RM_PlaceSeaDiveExit" in steps:
+            bad.append("%s still carries the pocket map or the exit" % name)
+        if g.findtext("isUnderground") != "false":
+            bad.append("%s would roof the floor in thick rock" % name)
+        norm = ["Animals" if s == "RM_SeabedAnimalsGated" else s for s in steps if s != "RM_SeabedLifeReassert"]
+        if norm != [s for s in twin if s != "RM_PlaceSeaDiveExit"]:
+            bad.append("%s content drifted from its hatch twin: %s vs %s" % (name, steps, twin))
+    return bad
 
 
 def floor_fish_carryover_checks(here=None):
