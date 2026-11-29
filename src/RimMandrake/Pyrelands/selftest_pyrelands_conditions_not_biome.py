@@ -57,6 +57,8 @@ DATA = [
 ]
 SYMBOLS = re.compile(r"\b(IsPyrelandsMap|PyrelandsBiomeDefNames|FireEcologyBiomeGate|AppliesToBiome|RM_BiomesSettings|ShellOn)\b"
                      r"|crossBiome", re.I)
+# A switch label that names a biome: our biome by name, or the word biome itself.
+BIOME_WORDS = re.compile(r"\bPyrelands?\b|\bbiomes?\b", re.I)
 COMPARES = [
     re.compile(r"Biome\??\.defName\s*[!=]="),
     re.compile(r"[!=]=\s*[\w.?]*Biome\??\.defName"),
@@ -147,6 +149,12 @@ def check(d):
             errs.append("switches: %s: %s is not Scribe'd with default true" % (what, s))
         if not re.search(r"CheckboxLabeled\([^;]*ref\s+%s\b" % s, settings):
             errs.append("switches: %s: %s is not drawn on the settings screen" % (what, s))
+        # the bar's words: "No switch names a biome". The label the player reads (the checkbox text and the kit's .Name) of a
+        # mechanic's own switch names no biome (blind cycle 1 of 0.2.0: a label "... in the Pyrelands" stayed green before).
+        for lab in re.findall(r'CheckboxLabeled\(\s*"([^"]*)"\s*,\s*ref\s+%s\b' % s, settings) + \
+                re.findall(r'\.Name\(\s*"%s"\s*,\s*"([^"]*)"\s*\)' % s, settings):
+            if BIOME_WORDS.search(lab):
+                errs.append("switches: %s: the label %r of %s names a biome" % (what, lab, s))
         if not re.search(r"RM_PyrelandsSettings\.%s\b" % s, cs.get(f, "")):
             errs.append("switches: %s: %s never reads RM_PyrelandsSettings.%s" % (what, f, s))
     for what, f, trait in DATA:
@@ -209,6 +217,12 @@ MUTANTS = [
     ("the no-ordinary-rain postfix back on a biome-name list", "PyrelandsNoOrdinaryRain.cs",
      "RM_PyrelandsBiomeTraits.OrdinaryRainFallsBlack(___map.Biome)",
      "Array.IndexOf(PyrelandsTuning.PyrelandsBiomeDefNames, ___map.Biome.defName) >= 0", "cs"),
+    ("a mechanic switch label names the biome (the step away from fire)", SETTINGS,
+     'list.CheckboxLabeled("People step away from fire", ref fireSenseEnabled,',
+     'list.CheckboxLabeled("People step away from fire in the Pyrelands", ref fireSenseEnabled,', "cs"),
+    ("a mechanic switch's kit name names the biome (herd thirst)", SETTINGS,
+     '.Name("herdThirstEnabled", "Herds reach the water one at a time")',
+     '.Name("herdThirstEnabled", "Pyrelands herds reach the water one at a time")', "cs"),
     ("the traits patch drops the standing burn", None, "<standingBurn>true</standingBurn>",
      "<standingBurn>false</standingBurn>", "patch"),
 ]

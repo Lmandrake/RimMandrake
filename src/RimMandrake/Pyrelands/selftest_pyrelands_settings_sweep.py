@@ -44,6 +44,9 @@ Static reads of the C# (comments stripped), for every public static bool/float/i
   opening_scar     yesterday's fire respects the ash dusting and fresh-burn bonus switches independently
   roster_weather   a running map refreshes the Clear/Ash Drift split when the effective gate changes in either direction
   fruit_landing    the fire's 3x3 scan requires fresh burn history on the landing cell, even with the fertility bonus off
+  bonus_switch     the fresh-burn bonus a cell gives (MapComponent_PyrelandsAshField.BonusAt, the one read of the stamps for
+                   fertility and the probe) is 0 at once with "A fresh burn feeds the ground" off, not when the old stamps age
+                   out (blind cycle 1 of 0.2.0: BonusAt without its switch kept a scar fertile up to 6 days, every check green)
   fire_pace        the Fire pace setting (bar fire_catches_and_runs) ships RM_BurnKernel.FirePacePercentDefault, faster than
                    0.1.0; its slider runs FirePacePercentMin (0.1.0's pace) to FirePacePercentMax; and the wind-carry tick
                    passes the setting, not a constant, to both RM_BurnKernel.CarryTicks and RM_BurnKernel.CarryAge
@@ -186,6 +189,8 @@ def facts(mod):
     fact("reset_all", _reset_failures(ms, fields), "the callback restores every writable setting")
     fact("opening_scar", _scar_failures(code["PyrelandsFireFront.cs"]), "each scar write obeys its own switch")
     fact("roster_weather", _weather_failures(code["PyrelandsAshField.cs"]), "the split follows the effective gate in both directions")
+    fact("bonus_switch", _bonus_switch_failures(code["PyrelandsAshField.cs"]),
+         "the cell's fresh-burn bonus reads its own switch first")
     fact("fruit_landing", _fruit_failures(code["FireEcologyHook.cs"], code["PyrelandsAshField.cs"]),
          "the source and its neighbours need their own recent burn, independent of fertility")
     readers = {n: [f for f, s in code.items() if re.search(r"\bRM_PyrelandsSettings\.%s\b" % n, s)] for n in fields}
@@ -517,6 +522,15 @@ def _weather_failures(src):
     return []
 
 
+def _bonus_switch_failures(src):
+    body = _method_body(src, "MapComponent_PyrelandsAshField", "BonusAt") or ""
+    if not body:
+        return ["MapComponent_PyrelandsAshField.BonusAt not found (the fresh-burn bonus read moved: point this fact at it)"]
+    if not re.search(r"if \(!RM_PyrelandsSettings\.freshBurnBonusEnabled\b[^)]*\)\s*return 0f;", body):
+        return ["a cell's fresh-burn bonus does not stop at once with freshBurnBonusEnabled off (BonusAt reads the stamps alone)"]
+    return []
+
+
 def _fruit_failures(src, ash_field):
     cls = "Patch_FireTick_AshAndScorchFruit"
     scan = _method_body(src, cls, "FirstLegalFruitSpot") or ""
@@ -544,6 +558,8 @@ MUTANTS = [
     ("roster change is not polled", S + "PyrelandsAshField.cs", "PyrelandsAshFieldPatches.RefreshWeatherIfGateChanged();", ""),
     ("weather refresh misses off transition", S + "PyrelandsAshField.cs", "if (lastWeatherGate != PyrelandsMechanicsGate.On)",
      "if (PyrelandsMechanicsGate.On && lastWeatherGate != PyrelandsMechanicsGate.On)"),
+    ("the bonus ignores its switch", S + "PyrelandsAshField.cs",
+     "if (!RM_PyrelandsSettings.freshBurnBonusEnabled || burnTick == null", "if (burnTick == null"),
     ("fruit can land on an unburned cell", S + "FireEcologyHook.cs",
      "if (RM_BurnKernel.RecentBurn(false, ash.FruitBurnTickAt(c), now, GenDate.TicksPerDay)\n                    && RM_FireEcoKernel.FruitLandingLegal(",
      "if (RM_FireEcoKernel.FruitLandingLegal("),

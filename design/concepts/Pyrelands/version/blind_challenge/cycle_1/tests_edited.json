@@ -1,0 +1,20 @@
+{
+ "tests_edited": [
+  {
+   "path": "src/RimMandrake/Pyrelands/selftest_pyrelands_conditions_not_biome.py",
+   "test": "T_CONDITIONS_NOT_BIOME_OFFLINE",
+   "why": "added: a mechanic switch's label (checkbox text and kit .Name) names no biome, the bar's own words 'No switch names a biome'; two mutants. Planted PF_LABEL_NAMES_BIOME passed every decider before. Nothing removed or loosened.",
+   "before_sha256": "c4be290ac90267e895bcbba79a625d4d3d4332603a95eaab7d5a530c98725d23",
+   "after_sha256": "760f952e4b2f314b5ec175aa761c6b4e3c37b45297a3a7e54d8167e418faa729",
+   "weakened": false
+  },
+  {
+   "path": "src/RimMandrake/Pyrelands/selftest_pyrelands_settings_sweep.py",
+   "test": "T_SETTINGS_SWEEP_OFFLINE",
+   "why": "added fact bonus_switch: BonusAt returns 0 at once with freshBurnBonusEnabled off; one mutant. Planted PF_CALLER_BONUS_SWITCH_IGNORED passed every decider before. Nothing removed or loosened.",
+   "before_sha256": "8e61827e7161c14b80fbc3e934fc4ff2c8c507e8de71b4ae2694c31c7f39d37c",
+   "after_sha256": "6490a95dd3e730ca8c73fa9b2e2d11ae37da15059b19f0b17ae62bb44656e477",
+   "weakened": false
+  }
+ ]
+}
