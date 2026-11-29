@@ -219,10 +219,17 @@
     "ref": "run rm-role-designer-1795940420",
     "stage": 3,
     "tokens": 302482
+   },
+   {
+    "at": "2026-11-29T08:27:05Z",
+    "kind": "stage",
+    "ref": "run rm-role-designer-1795940619",
+    "stage": 4,
+    "tokens": 215498
    }
   ],
   "reserve": 60000,
-  "spent": 9421076
+  "spent": 9636574
  },
  "coverage_releases": [
   {
@@ -944,6 +951,30 @@
    "stage": 4,
    "what": "close",
    "why": "run rm-role-designer-1795940420: stage 3 done"
+  },
+  {
+   "at": "2026-11-29T08:24:39Z",
+   "stage": 4,
+   "what": "over_budget",
+   "why": "9421076 of 4000000 spent; run rm-role-designer-1795940619 goes on with 3940000 (advisory)"
+  },
+  {
+   "at": "2026-11-29T08:24:39Z",
+   "stage": 4,
+   "what": "open",
+   "why": "run rm-role-designer-1795940619, stage 4, budget 3940000"
+  },
+  {
+   "at": "2026-11-29T08:27:06Z",
+   "stage": 5,
+   "what": "close",
+   "why": "run rm-role-designer-1795940619: stage 4 done"
+  },
+  {
+   "at": "2026-11-29T08:27:06Z",
+   "stage": 5,
+   "what": "exam_map",
+   "why": "read map recorded for 24 scenarios"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_DIRECT_SUN_WITH_TREE_AND_MOUNTAIN_SHADE",
@@ -1226,12 +1257,45 @@
    "run": "rm-role-designer-1795940420",
    "stage": 3,
    "summary": "Stage 3 reopened because the third coverage judge (rm-coverage-judge-1795940148, landed in 95a08de010) edited scenes.json sc_sun_stands_still itself. I read the edit against the code and it is sound: RM_TidalSunGlowMath.cs makes glow a function of sun height alone, 'symmetric west/east', and overwrites the borrowed Alien Worlds lopsided light, so the expect of equal rim glow at like E is right and the tidalSunGlowByGeometry-off foil can see a west/east difference; RM_TidalSunGlowPatch acts only while 7f.alienworlds.tidallylocked is patched in, so the new start line that records the lock is needed; RM_WorldSunPatch says that with the lock active the off read stays frozen at (0,0,-1), so the conditional world-view foil is right. I kept the edit unchanged. I fixed the false line that misled the earlier repair: record.json inv_sky_light now says the glow is symmetric and replaces the borrowed lopsided light (the judge's advisory gap, would_pass: no 'lights the west terminator' left in record.json). Tree, sheet, plan and floor are unchanged, so the exam's tree and sheet hashes still hold. Gate A lint PASS; showcases accepted (mountain_over_the_camp 8 new, cover_and_casters_high_sun 5 new, overlap 0.17). Next: stage 4 carries the exam, then a fresh stage-5 judge validates the judge's fix as a repair."
+  },
+  {
+   "at": "2026-11-29T08:27:05Z",
+   "inputs": {
+    "exam": "00913a4af882b9d3f770dbd639113944a981c39c4f003c341782c083e521d676",
+    "floor": "fdadab0f26e841c3e19a208438850127a74f189087979a062c71c88963a51a1f",
+    "owner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "root": "eaa84862c6beec5ad99cdb4d794f81d67c8377fbbcb25b584f02873344abc856",
+    "scenes": "d08568ea7b22f5033cb1d0310f5cd87a2586da9b51bece8090186eaf1d5460a2",
+    "sheet": "4832553284d3f6a95b0ff5927758b09e20260899bfdc62825084841df6111a47",
+    "tree": "d390b490b92538d3dc3b8c8ee2f1018267c7deaff4f7ccd8b4e19adbdca172e9"
+   },
+   "manifest": {
+    "designer.md": "d12bfae6c6f4043539f1c2fd9f8e7362ee3be546bdf4f4a4987c7bc47ed7feeb",
+    "designer_exam.md": "6ec8760e9b57a40efe589a6ee69489f9405c25bde9f9dec22493ecf975807ed2"
+   },
+   "outcome": "done",
+   "owner_uncited": [],
+   "pinned_at": {
+    "exam": "d3dfa2de76a50a073976c732852ba073115c5a6c",
+    "floor": "d3dfa2de76a50a073976c732852ba073115c5a6c",
+    "root": "d3dfa2de76a50a073976c732852ba073115c5a6c",
+    "scenes": "d3dfa2de76a50a073976c732852ba073115c5a6c",
+    "sheet": "d3dfa2de76a50a073976c732852ba073115c5a6c",
+    "tree": "d3dfa2de76a50a073976c732852ba073115c5a6c"
+   },
+   "quick_look": {
+    "offer": false,
+    "why": "No question goes to him at stage 4; the exam is a cold read of tree and sheet, and nothing a look shows changes a Reader's verdict."
+   },
+   "run": "rm-role-designer-1795940619",
+   "stage": 4,
+   "summary": "Stage 4 reopened only because stage 3 (rm-role-designer-1795940420) corrected one record.json inventory line and kept the coverage judge's scenes.json edit; tree d390b490 and sheet 48325532 are unchanged. exam_retake.py plan read NONE_TOUCHED, so no scenario was re-run: carry restamped exam.json with all 24 answers carried (both Readers 24/24, accept_where_reject_core 0, control missed e15 and c07, no challenger misses) and exam_reads.json was re-recorded (24 scenarios over 15 leaves). Next: stage 5, a fresh coverage judge validates the judge's scene fix."
   }
  ],
  "runner": "claude",
  "running": null,
  "schema": 1,
- "stage": 4,
+ "stage": 5,
  "status": "ready",
  "waiting_owner_feed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
