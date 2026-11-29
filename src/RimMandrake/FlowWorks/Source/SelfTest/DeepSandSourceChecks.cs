@@ -45,8 +45,10 @@ namespace RimMandrake.FlowWorks.SelfTest
                     "IsSourceCell reads the one adapter, so the marker reaches the supply");
                 RiverSwitchFlipChecks.Has(ex, @"public bool IsWaterNow\(IntVec3 c\) \{ return IsNaturalLiquid\(c\); \}",
                     "IsWaterNow (RM_LiquidStock's pond read) reads the one adapter, so deep sand forms no pond body");
-                RiverSwitchFlipChecks.Has(ex, @"bool RM_IFlowWorld\.IsNaturalLiquid\(int idx\) \{ return IsNaturalLiquid\(map\.cellIndices\.IndexToCell\(idx\)\); \}",
-                    "the flow kernel's natural-liquid read goes through the one adapter");
+                RiverSwitchFlipChecks.Has(ex, @"bool RM_IFlowWorld\.IsNaturalLiquid\(int idx\) \{ IntVec3 c = map\.cellIndices\.IndexToCell\(idx\); return IsNaturalLiquid\(c\) \|\| IsPondFilmCell\(c\); \}",
+                    "the flow kernel's natural-liquid read goes through the one adapter (and a pond's film square, a bed square only)");
+                RiverSwitchFlipChecks.Has(ex, @"private bool IsPondFilmCell\(IntVec3 c\) \{ if \(stock == null \|\| !RimMandrakeFlowWorksSettings\.sourceBudgetEnabled \|\| !RimMandrakeFlowWorksSettings\.pondDepthEnabled \|\| !IsNaturalBed\(c\)\)",
+                    "a film square is a natural pond bed (a square that was pond water), so deep sand is never one");
             });
 
             Case("deep sand holds no liquid: the marker class exists and the mod build compiles it", () =>

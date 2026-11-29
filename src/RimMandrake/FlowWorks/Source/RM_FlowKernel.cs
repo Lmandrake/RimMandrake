@@ -1460,11 +1460,14 @@ namespace RimMandrake.FlowWorks
 				sumDelta += exTarget[i] - exOld[i];
 			}
 			long limTotal = hasLim ? -sumDelta : 0;
-			long dead = nNodes;
+			// one_still_surface: a pond exchanges whenever its solve moves it at all. A dead band of one dL per node here once
+			// left a small pond up to nNodes dL short of its solve forever (172 dL under a 400-square canal off a 1-square pond,
+			// Exact_long_canal_off_a_small_pond_rests_within_one_decilitre); the solve is idempotent, so a settled body's
+			// delta is 0 and nothing shuttles (twin fuzz, 1,400 seeds: the same scenes come to rest with and without the band).
 			bool exchange = hasLim;
 			for (int k = 0; k < exPonds.Count && !exchange; k++)
 			{
-				exchange = Math.Abs(exTarget[nCells + k] - exOld[nCells + k]) > dead;
+				exchange = exTarget[nCells + k] != exOld[nCells + k];
 			}
 			for (int i = 0; i < nNodes; i++)
 			{

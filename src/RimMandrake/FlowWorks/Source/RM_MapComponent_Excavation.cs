@@ -3147,8 +3147,11 @@ namespace RimMandrake.FlowWorks
 				for (int k = 0; k < 4; k++)
 				{
 					IntVec3 n = c + GenAdj.CardinalDirections[k];
+					// A bed square of a pond that still holds water is a source of that pond for the kernel (IsPondFilmCell),
+					// which has just levelled the two as one surface: pouring here as well took the mouth square's share every
+					// pulse (RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE). Only a spent pond's bed is refilled here.
 					if (n.InBounds(map) && RM_Volume.RunsIntoBed(depthGrid[i], f, NaturalBedDepthAt(n))
-						&& !RM_FlowDoorRules.SealsStep(map, c, k))
+						&& !RM_FlowDoorRules.SealsStep(map, c, k) && !IsPondFilmCell(n))
 					{
 						if (pours == null) { pours = new List<IntVec3>(); beds = new List<IntVec3>(); }
 						pours.Add(c);
@@ -3194,7 +3197,26 @@ namespace RimMandrake.FlowWorks
 
 		bool RM_IFlowWorld.IsNaturalLiquid(int idx)
 		{
-			return IsNaturalLiquid(map.cellIndices.IndexToCell(idx));
+			IntVec3 c = map.cellIndices.IndexToCell(idx);
+			return IsNaturalLiquid(c) || IsPondFilmCell(c);
+		}
+
+		/// <summary>RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE (visit 14, ArchBig, 2026-11-28): a dry-looking square of
+		/// a LIMITED still-water pond whose stock is not spent. StagePond lays mud on a square whose water is under the 1 cm film,
+		/// and a source is terrain (ruling 24), so a 1x1 pond holding 198 dL left the exact kernel while it stood above the canal it
+		/// was joined to: stranded (a 149 dL step with the return leg off), or (the leg on) refilled by RunIntoBeds to the 2 cm
+		/// re-wet and drained again, a 9-pulse cycle. The flow kernel reads such a square as a source of its pond, so the pond
+		/// keeps one surface with the dug squares it touches and gives its last dL (POND_PUMP_FIX_LAST_DROP_COUNTS). The look,
+		/// thirst, pumps and every other reader keep the terrain rule.</summary>
+		private bool IsPondFilmCell(IntVec3 c)
+		{
+			if (stock == null || !RimMandrakeFlowWorksSettings.sourceBudgetEnabled || !RimMandrakeFlowWorksSettings.pondDepthEnabled
+				|| !IsNaturalBed(c))
+			{
+				return false;
+			}
+			RM_LiquidBody body = stock.IndexedBodyAt(map, c);
+			return body != null && !body.limitless && body.stockDl > 0 && stock.DepthModelApplies(map, body, this);
 		}
 
 		bool RM_IFlowWorld.CanSupply(int idx)

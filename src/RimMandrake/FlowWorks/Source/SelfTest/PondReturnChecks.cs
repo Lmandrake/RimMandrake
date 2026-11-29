@@ -30,6 +30,18 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(shallow.water[1] == 23400 && shallow.pondStock == 1600, "pond room caps the return and matches the debit");
             });
 
+            // RIMMANDRAKE_SETTLE_FLOWWORKS_SMALL_POND_ON_LONG_CANAL_LIVE (visit 14, ArchBig): a pond still holding water under the
+            // 1 cm film is a source of the flow kernel (IsPondFilmCell), which levels it with the dug squares it touches. The
+            // return leg poured the shore square's water into it as well, every pulse: live, a 1x1 pond on a 20x20 canal cycled
+            // 49..445 dL. Red on the parent (the leg poured 5000 dL into a pond holding 198).
+            Case("Pond_bed_return_leaves_a_pond_with_water_to_the_kernel", () =>
+            {
+                var held = new BedHarness.Excavation { pondStock = 198 };
+                held.ReturnAtShore();
+                Assert(held.water[1] == 25000 && held.water[2] == 25000 && held.pondStock == 198,
+                    $"a pond with water takes no return: shore={held.water[1]} dL, pond={held.pondStock} dL");
+            });
+
             Case("Pond_dug_bed_leaves_and_returns_exactly", () =>
             {
                 // a 10 shallow + 10 deep pond (60 levels); a deep bed square is dug out, then filled back in. POND_CAPACITY_FIX_DOUBLING_BED:
@@ -202,7 +214,7 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(d == 3 && newD == 0 && RM_Volume.HollowDepth(newD, bedFloor, true) == 2, "one fill-in returns the 2-deep hollow: d=" + d + " newD=" + newD);
                 // (b) backflow into a bed: a shut sluice's panel on the edge between the two squares stops it
                 RiverSwitchFlipChecks.Has(ex, @"if \(f == 0\) \{ continue; \}", "a dry canal square pours nothing");
-                RiverSwitchFlipChecks.Has(ex, @"RunsIntoBed\(depthGrid\[i\], f, NaturalBedDepthAt\(n\)\) && !RM_FlowDoorRules\.SealsStep\(map, c, k\)\)",
+                RiverSwitchFlipChecks.Has(ex, @"RunsIntoBed\(depthGrid\[i\], f, NaturalBedDepthAt\(n\)\) && !RM_FlowDoorRules\.SealsStep\(map, c, k\) && !IsPondFilmCell\(n\)\)",
                     "a shut sluice's panel on the edge between the squares keeps it out (RIMMANDRAKE_SEAL_SLUICE_AT_ITS_PANEL_NOT_ITS_SQUARE)");
             });
 

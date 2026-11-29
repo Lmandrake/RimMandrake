@@ -165,6 +165,8 @@ namespace RimMandrake.FlowWorks.SelfTest.BedHarness
         private readonly FluidDef ActiveFluid = new();
         private FluidDef FluidAt(IntVec3 c) => ActiveFluid;
         private int NaturalBedDepthAt(IntVec3 c) => c.x == 0 ? 2 : 0;
+        // the live rule (RM_MapComponent_Excavation.IsPondFilmCell): a bed square of a pond whose stock is not spent
+        private bool IsPondFilmCell(IntVec3 c) => NaturalBedDepthAt(c) > 0 && pondStock > 0;
         private long WaterDl(int i) => water[i];
         private long WaterDlAt(IntVec3 c) => WaterDl(c.x);
         private long ReturnRoomDl(IntVec3 c, FluidDef fluid, long want) => Math.Min(want, pondCapacity - pondStock);
