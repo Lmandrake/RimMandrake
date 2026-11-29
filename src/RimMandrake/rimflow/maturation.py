@@ -791,6 +791,48 @@ def _mtime_or_now(fp):
         return time.time()
 
 
+def owner_override(root, mod, owner, opened, base, what):
+    """The one rule by which his OWNER event overrides a stage reading (the clauses exit_met and build_match): the event
+    is his on the OWNER shard (owner_event), no launched run wrote it (no role_unit), and it is newer than the reading
+    (the newest of `opened`, the cycle or visit's opening, and the evidence files under `base`). -> (event, how) when it
+    overrides, else (None, why not). design/specs/2026-11-21-rerun-only-related/boundary.md, his-newer-word-passes-
+    build-match."""
+    ev, ohow = owner_event(root, owner)
+    if ev is not None and str(ev.get("role_unit") or "").strip():
+        return None, "%s; a launched run wrote it (%s), so it is not his word" % (ohow, ev["role_unit"])
+    t_ev = int(ev["tsn"]) / 1e9 if ev is not None and str(ev.get("tsn") or "").isdigit() else None
+    try:
+        t_rec = _record_time(root, mod, base) if base else None
+    except Exception:  # noqa: BLE001  the evidence's time cannot be read: then nothing can be shown older
+        t_rec = time.time()
+    t_read = [t for t in (_ts(opened), t_rec) if t is not None]
+    if ev is None:
+        return None, ohow
+    if t_ev is None:
+        return None, "%s; its time cannot be read, so it cannot be shown newer than %s's reading" % (ohow, what)
+    if not t_read:     # no opening and no evidence: no dated reading for his word to predate
+        return ev, "%s (%s has no dated evidence)" % (ohow, what)
+    if t_ev <= max(t_read):
+        return None, "%s; it predates %s's reading (newest evidence %s)" % (
+            ohow, what, dt.datetime.fromtimestamp(max(t_read), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return ev, ohow
+
+
+def his_word_line(rec):
+    """-> one line naming the checks that nobody ran on the walked build, because the move into pre_human passed the
+    build match on his word (move-records-checks-standing-on-his-word); None when the record's last move into pre_human
+    did not, or the record stands before that stage again."""
+    if (rec or {}).get("stage") not in ("pre_human", "his_walk", "passed"):
+        return None
+    last = [m for m in rec.get("moves") or [] if m.get("to") == "pre_human"]
+    hw = last[-1].get("build_match_on_his_word") if last else None
+    if not hw:
+        return None
+    runs = hw.get("to_run") or []
+    return "build match on his word (%s, %s): %d check(s) nobody ran on the walked build: %s; reading: %s" % (
+        hw.get("owner_event"), last[-1].get("at"), len(runs), ", ".join(runs) or "none listed", hw.get("reading"))
+
+
 def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=None):
     """RIMMANDRAKE_BIND_ADVANCE_TO_EXIT_READINGS: a forward move out of the blind challenge or the in-game stage needs
     the program's exit reading met (read_exit of the current cycle, read_ingame_exit of the current visit) with nothing
@@ -820,24 +862,8 @@ def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_o
             type(e).__name__, str(e))]}, None, None
         what, reader = "the %s exit" % cur, "the exit reader"
     met = ex.get("state") == "met" and not blocked
-    over, ohow = None, "none in the request"
-    if not met and owner:
-        ev, ohow = owner_event(root, owner)
-        t_ev = int(ev["tsn"]) / 1e9 if ev is not None and str(ev.get("tsn") or "").isdigit() else None
-        try:
-            t_rec = _record_time(root, mod, base) if base else None
-        except Exception:  # noqa: BLE001  the evidence's time cannot be read: then nothing can be shown older
-            t_rec = time.time()
-        t_read = [t for t in (_ts(opened), t_rec) if t is not None]
-        if ev is not None and t_ev is None:
-            ohow = "%s; its time cannot be read, so it cannot be shown newer than %s's reading" % (ohow, what)
-        elif ev is not None and not t_read:     # no opening and no evidence: no dated reading for his word to predate
-            over, ohow = ev, "%s (%s has no dated evidence)" % (ohow, what)
-        elif ev is not None and t_ev <= max(t_read):
-            ohow = "%s; it predates %s's reading (newest evidence %s)" % (
-                ohow, what, dt.datetime.fromtimestamp(max(t_read), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-        else:
-            over = ev
+    over, ohow = owner_override(root, mod, owner, opened, base, what) if not met and owner else (
+        None, "none in the request")
     clause("exit_met", "the stage's exit reading (%s, a program check) is met with nothing blocking it, or his OWNER "
            "event newer than that reading overrides it" % reader, met or over is not None, [rec_ref, req_ref],
            observed="%s exit %s: %s%s; owner override: %s" % (what, ex.get("state"), reasons_said(
@@ -871,6 +897,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
     inputs = {req_ref: request, rec_ref: dump(rec)}
     crit, passed, refusals, hand = {}, [], [], []
     walk_id = None                  # the walk build a pass was validated on: advance() writes exactly this reading
+    his_word_bm = None              # the build match passed on his OWNER event: advance() records it on the move
     revision = (rec.get("stage"), rec.get("version"), len(rec.get("moves") or []))     # what was evaluated
 
     def refs(*names):
@@ -1117,13 +1144,23 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                 # exercises (build_match.py, read by read_ingame_exit)
                 n = max(1, len(ingame_openings(rec)))
                 bm = read_ingame_exit(root, mod, n).get("build_match")
+                bm_read = BM.summary(bm) if bm else "visit %d has no Exit block to read" % n
+                bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy")
+                bm_how = "none in the request"
+                if not bm_good and owner:   # his word passes it under exit_met's own rule (owner_override)
+                    ev, bm_how = owner_override(root, mod, owner, ingame_openings(rec).get(n),
+                                                "%s/visit_%d" % (INGAME_DIR, n), "in-game visit %d" % n)
+                    if ev is not None:
+                        bm_good = True
+                        his_word_bm = {"owner_event": owner, "to_run": list(bm["rerun"]) if bm else [],
+                                       "deploy": (bm or {}).get("deploy") or None, "reading": bm_read}
                 clause("build_match", "every in-game check's last row counts on the build he walks: its game build "
                        "equals the walk's, a membership change to its reference list adds or drops no mod it reads, "
                        "and its mod hash equals the walk's or the change since its commit touches nothing it "
                        "reads or exercises; the walk folder is the current source (build_match.py)",
-                       bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy"),
-                       [rec_ref], observed=BM.summary(bm) if bm else "visit %d has no Exit block to read" % n,
-                       would_pass="python3 src/RimMandrake/rimflow/build_match.py check --mod %s --visit %d exits 0"
+                       bm_good, [rec_ref], observed="%s; owner override: %s" % (bm_read, bm_how),
+                       would_pass="python3 src/RimMandrake/rimflow/build_match.py check --mod %s --visit %d exits 0, "
+                                  "or --owner-said OWNER:<tsn> naming his event newer than the visit's reading"
                        % (mod, n),
                        fix="run only the listed checks on the walk build (each row carrying the fields `build_match.py "
                            "identity` prints)%s" % ("; first %s" % bm["deploy"] if bm and bm.get("deploy") else ""),
@@ -1246,7 +1283,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                "sha": sha or UNM, "given": {"criteria": crit, "inputs": inputs}, "passed": passed,
                "refusals": refusals}
     return {"ok": not refusals, "verdict": verdict, "hand_steps": hand, "from": cur, "to": to, "walk_identity": walk_id,
-            "revision": revision, "road_back": rbh}
+            "build_match_on_his_word": his_word_bm, "revision": revision, "road_back": rbh}
 
 
 # ---- the move --------------------------------------------------------------------------------------------------------
@@ -1385,6 +1422,8 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
                                             ("owner_said", owner), ("game_only", ", ".join(game_only or ()))) if v},
             "checks_passed": [p["clause"] for p in res["verdict"]["passed"]]}
     move["confirmed"].update(confirmed_extra or {})
+    if res.get("build_match_on_his_word"):     # move-records-checks-standing-on-his-word
+        move["build_match_on_his_word"] = res["build_match_on_his_word"]
     if uncounted:
         move["cycle_not_counted"] = uncounted
         res["cycle_not_counted"] = uncounted
@@ -1407,6 +1446,9 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
                  "- Checks passed: %s." % ", ".join(move["checks_passed"])]
         for k, v in move["confirmed"].items():
             entry.append("- %s: %s" % (k.replace("_", " ").capitalize(), v))
+        hw_line = his_word_line(dict(rec, stage=to))
+        if hw_line:
+            entry.append("- %s." % hw_line)
         if to == "blind_challenge":
             entry.append("- Blind cycle %d of this visit (%d in all)." % (rec["cycles"]["visit"], rec["cycles"]["total"]))
         entry.append("- Was, \"Stage now\": %s" % (old_stage or "none"))
@@ -7050,6 +7092,9 @@ def main(argv=None):
         print("%s %s: %s since %s; blind cycles %s; arrivals at the walk brief %s; moves %d"
               % (o.mod, rec["version"], label(rec["stage"]), rec["since"], rec.get("cycles"),
                  rec.get("pre_human_arrivals"), len(rec.get("moves") or [])))
+        hw_line = his_word_line(rec)
+        if hw_line:
+            print("  %s" % hw_line)
         for st, t in spend_by_stage({"spend": version_spend_rows(root, o.mod, rec)}).items():
             # weighted tokens only (the owner, 2026-11-16: "Please speak in terms of weighted tokens not money.")
             # weighted_v2 only in the sum; older units are labelled apart, never added in (RELABEL_SPEND_PRINTERS_STILL_V1)
@@ -7077,6 +7122,7 @@ def main(argv=None):
             nx["tripwire"] = tw if tw else {"note": None, "read": True}
         elif dwhy:
             nx["tripwire"] = {"note": None, "read": False, "why": dwhy}
+        nx["build_match_on_his_word"] = his_word_line(load(root, o.mod))
         if o.json:
             print(json.dumps(nx, indent=2, ensure_ascii=False))
             return 0
@@ -7084,6 +7130,8 @@ def main(argv=None):
                                                      nx.get("since", UNM), label(nx.get("to", UNM))))
         if nx.get("passed"):
             print("  exit tests passing: %s" % ", ".join(nx["passed"]))
+        if nx.get("build_match_on_his_word"):
+            print("  %s" % nx["build_match_on_his_word"])
         for r in nx["refusals"]:
             print("  refused %s: %s" % (r["clause"], r["observed"]))
         b = nx.get("blind")
