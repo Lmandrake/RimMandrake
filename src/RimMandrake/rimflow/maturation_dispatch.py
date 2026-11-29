@@ -2568,10 +2568,10 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
             % (n, summ, mod))
         return False
     if owed == "exit not met":
-        put("exit_not_met", "; ".join((ex.get("why") or [])[:3]),
+        put("exit_not_met", M.reasons_said(ex.get("why")),
             "blind cycle %s ended, exit not met (%s); nothing more launches on it: the Conductor reads %s and decides "
             "(maturation.py advance %s --to blind_challenge opens cycle %s)" % (
-                n, "; ".join((ex.get("why") or [])[:3]), summ, mod, (n or 0) + 1))
+                n, M.reasons_said(ex.get("why")), summ, mod, (n or 0) + 1))
         return False
     mine = [x for x in ours if x.get("cycle") == n]
     retry = mine[-1] if mine and retriable(cfg, mine[-1], f.get("killed"), mod) else None
@@ -2852,7 +2852,7 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
             % (n, summ, mod) + forecast)
         return False
     if owed == "exit not met":
-        failed = "; ".join((ex.get("why") or [])[:3])
+        failed = M.reasons_said(ex.get("why"))
         put("exit_not_met", failed, INGAME_NOT_MET % (n, failed, summ) + forecast)
         return False
     mine = [x for x in ours if x.get("visit") == n]

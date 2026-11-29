@@ -840,8 +840,8 @@ def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_o
             over = ev
     clause("exit_met", "the stage's exit reading (%s, a program check) is met with nothing blocking it, or his OWNER "
            "event newer than that reading overrides it" % reader, met or over is not None, [rec_ref, req_ref],
-           observed="%s exit %s: %s%s; owner override: %s" % (what, ex.get("state"), "; ".join(
-               (ex.get("why") or [])[:3]) or "no reading", "; blocked: %s" % "; ".join(blocked) if blocked else "",
+           observed="%s exit %s: %s%s; owner override: %s" % (what, ex.get("state"), reasons_said(
+               ex.get("why")) or "no reading", "; blocked: %s" % "; ".join(blocked) if blocked else "",
                ohow),
            would_pass="maturation.py next %s reads %s's exit met, or --owner-said OWNER:<tsn> naming his event newer "
                       "than its reading" % (mod, what),
@@ -2190,7 +2190,7 @@ def gate_step(root, mod, _reread=False):
                "could not repair) and sends the mod down its road back only for those or an undecided bar (maturation.py "
                "advance %s --to offline_build or --to blind_challenge, or --to in_game for a check only to re-run, as "
                "one made on another build than his walk's); the next visit launches when they close" % (
-                   ing["visit"], "; ".join(ing["exit"]["why"][:3]), ing["exit"]["record"], mod))
+                   ing["visit"], reasons_said(ing["exit"]["why"]), ing["exit"]["record"], mod))
     elif blind and blind.get("owed") == "blocked":
         nxt = "NEXT (PAUSED, OPS_MATURATION_MOD_PAUSED): the blind challenge is blocked: %s" % "; ".join(blind["blocked"])
     elif blind and blind.get("owed") == "cycle":
@@ -2212,7 +2212,7 @@ def gate_step(root, mod, _reread=False):
         nxt = ("NEXT (%s): cycle %d: exit not met (%s); the steward reads %s/SUMMARY.md, files the failures as named "
                "items and opens the next blind cycle (maturation.py advance %s --to blind_challenge%s) or another road" % (
                    "PAUSED: three cycles, the Conductor decides" if at_limit else
-                   "automatic: one steward run", blind["cycle"], "; ".join(blind["exit"]["why"][:3]), blind["exit"]["record"], mod,
+                   "automatic: one steward run", blind["cycle"], reasons_said(blind["exit"]["why"]), blind["exit"]["record"], mod,
                    " --conductor-decision \"...\": three cycles in this visit" if at_limit else ""))
     elif prog:
         tag = ("OWNER or the Designer's own launcher: maturation_dispatch.py status says which" if cur in (
@@ -4964,6 +4964,18 @@ def repair_shown(r):
         ("command for the planted reading", pl and not str(pl.get("command") or "").strip()),
         ("planted reading that reads FAIL", pl and str(pl.get("verdict", "")).upper() != "FAIL")) if bad]
     return ("its repair names no %s" % ", no ".join(miss)) if miss else None
+
+
+def reasons_said(why, n=3):
+    """-> the first n of an exit's reasons whole, joined by '; ', and when more stand, how many more and the first words of
+    each, so no reader takes the first n for the whole list (FlowWorks visit 14, 2026-11-29: five reasons, three shown,
+    and the driver wrote that the exit waited only for two review lines; RIMMANDRAKE_COUNT_EXIT_REASONS_PAST_THE_FIRST_THREE)."""
+    why = [str(w) for w in why or []]
+    head = "; ".join(why[:n])
+    rest = why[n:]
+    if not rest:
+        return head
+    return "%s; and %d more: %s" % (head, len(rest), "; ".join(w if len(w) <= 90 else w[:90] + "..." for w in rest))
 
 
 def mod_fix_shown(r):
