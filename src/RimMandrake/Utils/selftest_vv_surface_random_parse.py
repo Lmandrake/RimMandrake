@@ -6,7 +6,8 @@ Proves:
   P1  FlowKernelFuzz.cs holds the report line and ShippedMatrixProbe.cs holds one count pattern per check in it
   P2  each probe pattern matches the line that the fuzz format makes, and captures the count of its own check
   P3  the old wording (before 464e69c624) is not what the fuzz writes now, so a stale pattern is a red here
-Run: python3 src/RimMandrake/Utils/selftest_vv_surface_random_parse.py
+Run: python3 src/RimMandrake/Utils/selftest_vv_surface_random_parse.py [--probe <ShippedMatrixProbe.cs copy>]
+(--probe reads another copy of the probe, to replay the failing instance: the probe before the fix reads red)
 """
 import os
 import re
@@ -27,7 +28,8 @@ def check(name, ok, detail=""):
 
 def main():
     fuzz = open(FUZZ, encoding="utf-8").read()
-    probe = open(PROBE, encoding="utf-8").read()
+    path = sys.argv[sys.argv.index("--probe") + 1] if "--probe" in sys.argv else PROBE
+    probe = open(path, encoding="utf-8").read()
     m = re.search(r'string line = \$"(\{total\} scenes: [^"]*)";', fuzz)
     check("P1 the fuzz report line is found", bool(m))
     a = probe.find('fam.StartsWith("surface_random"))\n')
