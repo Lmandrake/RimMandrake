@@ -46,7 +46,7 @@
     <label>hospice cradle</label>
     <description>A cradle for repairing a deserter over days, in five stages: diagnosis, lights, twitching limbs, voice fragments, waking. Haulers bring the chassis and each stage's parts (components for the lights, etchant for the limbs, a chassis core for the voice). A failed repair leaves a wreck that keeps the machine's name.</description>
     <thingClass>RimMandrake.Scarlands.Building_HospiceCradle</thingClass>
-    <graphicData><texPath>Things/Building/RM_HospiceCradle</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <graphicData><texPath>Things/Building/RM_HospiceCradle</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>

@@ -5,8 +5,8 @@
   Solar still and wringing still: a storage building whose contents are the feedstock. The sun gate
   is RM_CompProperties_SunPowered (kind still); the cycle is RM_CompProperties_SolarStill
   (Source/RM_SolarStill.cs). A pearl lens left in the still doubles the rate.
-  Art: artpipe job RM_SolarStill (done, copied to Textures). The wringing still reuses it, warmed
-  and darkened, the way the crest-plate oven reuses the solar oven; it has no art job of its own.
+  Art: artpipe job RM_SolarStill (done, copied to Textures). The wringing still draws that picture as its
+  south facing, warmed and darkened, with its own east and north (RM_WringingStill_*), so it turns on the ground.
 -->
 <Defs>
 
@@ -93,9 +93,9 @@
     <label>wringing still</label>
     <description>A solar still with a long trough and a press. It takes everything the solar still takes and also the dead: a body laid in the trough is wrung dry under the glass and the water drawn off. The sand wastes nothing. Outsiders find it hard to watch.</description>
     <graphicData>
-      <!-- reuses the solar still art, warmed -->
-      <texPath>Things/Building/Production/RM_SolarStill</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <!-- the solar still art, warmed, with its own east and north (RM_WringingStill_south is the solar still picture) -->
+      <texPath>Things/Building/Production/RM_WringingStill</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,3)</drawSize>
       <color>(205,185,165)</color>
     </graphicData>

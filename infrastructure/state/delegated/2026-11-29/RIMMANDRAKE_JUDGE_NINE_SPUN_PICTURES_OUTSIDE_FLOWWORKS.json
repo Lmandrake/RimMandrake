@@ -1,0 +1,83 @@
+{
+ "judge": "rm-judge (Opus, fresh, blind: did not make the art), two runs on 2026-11-29",
+ "brief": "design/RimMandrake/art_judge_brief.md",
+ "item": "RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS",
+ "round1_question": "each one-picture rotatable non-square building, shown turned 0/90/180/270: plan view (spinning is right) or side-on (lies sideways)?",
+ "round1": [
+  {
+   "def": "RM_AttarStill",
+   "verdict": "LIES_SIDEWAYS",
+   "seen": "copper still drawn side-on, flask on a fire box, pipe dripping into an upright jar"
+  },
+  {
+   "def": "RM_DeepfirePress",
+   "verdict": "LIES_SIDEWAYS",
+   "seen": "press drawn from the front along a floor line"
+  },
+  {
+   "def": "RM_HospiceCradle",
+   "verdict": "LIES_SIDEWAYS",
+   "seen": "bed from above but arms on upright posts and a lit base front are side-on"
+  },
+  {
+   "def": "RM_LensBench",
+   "verdict": "LIES_SIDEWAYS",
+   "seen": "three-quarter bench with drawer front, legs and an upright grinding wheel"
+  },
+  {
+   "def": "RM_SummGreatBone",
+   "verdict": "SPINS_OK",
+   "seen": "one large bone lying flat, seen from above"
+  },
+  {
+   "def": "RM_WringingStill",
+   "verdict": "LIES_SIDEWAYS",
+   "seen": "glass box in strong three-quarter perspective, lamp standing on a corner"
+  },
+  {
+   "def": "RUT_AncientWargamingTable",
+   "verdict": "SPINS_OK",
+   "seen": "plan-view table top with map grid; its unused _east file is a side view (FACINGS_BAD)"
+  },
+  {
+   "def": "RUT_RuinedHospitalBed",
+   "verdict": "SPINS_OK",
+   "seen": "mattress and rails from straight above; its unused _east file is a side view (FACINGS_BAD)"
+  },
+  {
+   "def": "kotor_PlasmaFurnace",
+   "verdict": "SPINS_OK",
+   "seen": "flat plan-view panel"
+  }
+ ],
+ "round2_question": "new east and north facings (west = east mirrored by the engine), drawn by codex edit from the kept south, shown at true scale on the footprint: accept or refuse",
+ "round2": [
+  {
+   "candidate": "Miasma Things/Building/RM_AttarStill/RM_AttarStill_{east,north}",
+   "verdict": "ACCEPT",
+   "polish": "east firebox glow on the left of the body; hard to see at play zoom"
+  },
+  {
+   "candidate": "LuminousPigment Things/Building/Production/RM_DeepfirePress_{east,north}",
+   "verdict": "ACCEPT",
+   "polish": "none"
+  },
+  {
+   "candidate": "Scarlands Things/Building/RM_HospiceCradle_{east,north}",
+   "verdict": "ACCEPT",
+   "polish": "east fills a little less of the footprint width"
+  },
+  {
+   "candidate": "Stillsand Things/Building/Production/RM_LensBench_{east,north}",
+   "verdict": "ACCEPT",
+   "polish": "east grinding wheel drawn from the south side; unnoticeable at play zoom"
+  },
+  {
+   "candidate": "Stillsand Things/Building/Production/RM_WringingStill_{east,north}",
+   "verdict": "ACCEPT",
+   "polish": "east square to the grid while south is slightly diagonal"
+  }
+ ],
+ "south": "each _south file is the kept front picture, byte for byte (RM_WringingStill_south = RM_SolarStill.png)",
+ "sheets": "D:\\ClaudeWork\\scratch\\nine_spun\\ (transient)"
+}

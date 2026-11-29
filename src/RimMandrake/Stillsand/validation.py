@@ -1777,9 +1777,16 @@ def glass_chain(t):
         if "canBeDoneByNonColonists" in gog or "<minifiable>" in gog:
             _fail("goggles XML carries a field Core does not define")
         bld = rd("Defs", "ThingDefs_Buildings", "RM_GlassChain_Buildings.xml")
-        if "RM_LensBench" in bld and "Graphic_Multi" in bld.split("<defName>RM_LensBench</defName>")[1].split("</graphicData>")[0]:
-            _fail("RM_LensBench is Graphic_Multi but the art job delivers one sprite")
         tex = os.path.join(HERE, "Textures", "Things")
+        # The bench turns on the ground (RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS): on Graphic_Multi
+        # every facing it draws must exist, or the game draws a borrowed or missing picture.
+        lb = bld.split("<defName>RM_LensBench</defName>")[1].split("</graphicData>")[0]
+        lb_tex = os.path.join(tex, "Building", "Production", "RM_LensBench")
+        lb_need = ["_south", "_east", "_north"] if "Graphic_Multi" in lb else [""]
+        for sfx in lb_need:
+            if not os.path.isfile(lb_tex + sfx + ".png"):
+                _fail("RM_LensBench draws %s but RM_LensBench%s.png is missing"
+                      % ("Graphic_Multi" if sfx else "one picture", sfx))
         for f in ("Item/Resource/RM_FineSand.png", "Item/Resource/RSW_KraytLens.png",
                   "Building/Production/RM_SolarOven.png",
                   "Pawn/Humanlike/Apparel/RM_SunGoggles/RM_SunGoggles.png",

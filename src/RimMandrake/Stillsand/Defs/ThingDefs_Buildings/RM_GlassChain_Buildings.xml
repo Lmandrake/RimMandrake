@@ -79,7 +79,7 @@
     <graphicData>
       <!-- art: artpipe RM_LensBench_v2 (512x256, one sprite for the 3.5x1.75 footprint) -->
       <texPath>Things/Building/Production/RM_LensBench</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3.5,1.75)</drawSize>
     </graphicData>
     <size>(3,1)</size>

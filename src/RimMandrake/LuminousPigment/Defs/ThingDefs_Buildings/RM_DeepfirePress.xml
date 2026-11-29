@@ -23,7 +23,7 @@
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>Things/Building/Production/RM_DeepfirePress</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(3,1)</drawSize>
     </graphicData>
     <size>(3,1)</size>

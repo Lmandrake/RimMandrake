@@ -22,15 +22,9 @@
    ]
   },
   {
-   "group": "PICTURE_SPIN",
+   "group": "PICTURE_SPIN (nine judged: four plan view in row_ok, five drawn on Graphic_Multi)",
    "item": "RIMMANDRAKE_JUDGE_NINE_SPUN_PICTURES_OUTSIDE_FLOWWORKS",
-   "defs": [
-    "RM_AttarStill",
-    "RM_DeepfirePress",
-    "RM_HospiceCradle",
-    "RM_LensBench",
-    "RM_WringingStill"
-   ]
+   "defs": []
   },
   {
    "group": "MULTI_GAP",
