@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Selftest of infrastructure/stevedesktop/rm_ssd/rm_pool_room.py (RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_
 EIGHTY_GIG): the hourly count of helper runs SteveDesktop's ~/rm disk still holds. A fake pool in a temp dir; the floor
-is set relative to the real free space of that dir, so ROOM and SHORT are both reached. Exit 0 green, 1 a red.
+is set relative to the real free space of that dir (a tmpfs), so ROOM and SHORT are both reached. Exit 0 green, 1 a red.
     python3 selftest_rm_pool_room.py --rev <sha>   the checks against rm_pool_room.py as commit <sha> holds it
                                                    (the class guard's instance: --rev 87c697b3a3^ is red)"""
 import importlib.util
@@ -24,10 +24,11 @@ def check(ok, what):
         FAILS.append(what)
 
 
-def run(base, floor):
-    env = dict(os.environ, RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=os.path.join(base, "clones"),
+def run(base, floor, clones=None, slot_rules=None):
+    env = dict(os.environ, RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
                RM_POOL_ROOM_KEPT=os.path.join(base, "kept"), RM_POOL_ROOM_STATE=os.path.join(base, "state"),
-               RM_POOL_ROOM_STORE=os.path.join(base, "store.git"))
+               RM_POOL_ROOM_STORE=os.path.join(base, "store.git"),
+               RM_POOL_ROOM_SLOT_RULES=slot_rules or os.path.join(base, "no-slot-rules.json"))
     env.pop("RM_POOL_FLOOR_GB", None)
     if floor is not None:
         env["RM_POOL_FLOOR_GB"] = str(floor)
@@ -82,7 +83,12 @@ def at_rev(rev):
 def main():
     if "--rev" in sys.argv:
         return at_rev(sys.argv[sys.argv.index("--rev") + 1])
-    base = tempfile.mkdtemp(prefix="poolroom-", dir=os.path.expanduser("~/.cache"))
+    # The fake pool sits on a tmpfs that only this test writes: on a disk other runs write, free space moved between the
+    # reading and the run, and the 100 MB and 9.5-clone margins came out wrong (seen red twice in 4 runs on Archmagi,
+    # 2026-11-29). The second filesystem, for the pool-on-another-disk check, is ~/.cache.
+    shm = "/dev/shm" if os.path.isdir("/dev/shm") and os.access("/dev/shm", os.W_OK) else None
+    home_cache = os.path.expanduser("~/.cache")
+    base = tempfile.mkdtemp(prefix="poolroom-", dir=shm or home_cache)
     try:
         mine = load(SCRIPT, "rm_pool_room")
         sc = load(os.path.join(HERE, "scratch_clone.py"), "scratch_clone")
@@ -103,7 +109,47 @@ def main():
         free = shutil.disk_usage(base).free / 1e9
         rc, rec, okf = run(base, None)
         check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec and not os.path.exists(okf),
-              "no floor in the environment: COULD NOT LOOK, no count, no ok reading (%s)" % rec.get("why"))
+              "no floor in the environment and no slot_rules.json: COULD NOT LOOK, no count, no ok reading (%s)"
+              % rec.get("why"))
+        rules = os.path.join(base, "slot_rules.json")
+        with open(rules, "w") as f:
+            json.dump({"ops": {"disk_brake_free_gb": round(free - 1.0, 3)}}, f)
+        rc, rec, okf = run(base, None, slot_rules=rules)
+        # RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS: with the pool on /, testcentre_env.sh sets no
+        # floor, and the pool admits by slot_rules.json ops.disk_brake_free_gb (scratch_clone.pool_floor_bytes)
+        check(rc == 0 and rec.get("floor_gb") == round(free - 1.0, 3) and rec.get("verdict") == "ROOM",
+              "no floor in the environment: the floor is slot_rules.json's ops.disk_brake_free_gb, as the pool's (%s)"
+              % rec.get("why"))
+        if os.path.exists(okf):
+            os.remove(okf)
+        with open(rules, "w") as f:
+            json.dump({"ops": {"disk_brake_free_gb": True}}, f)
+        rc, rec, okf = run(base, None, slot_rules=rules)
+        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "a slot_rules.json floor that is no number: COULD NOT "
+              "LOOK (%s)" % rec.get("why"))
+        if shm and os.stat(home_cache).st_dev != os.stat(base).st_dev:
+            other = tempfile.mkdtemp(prefix="poolroom-other-", dir=home_cache)
+            try:
+                c = os.path.join(other, "clones", "s.det")
+                os.makedirs(os.path.join(c, ".git", "info"))
+                with open(os.path.join(c, "blob"), "wb") as f:
+                    f.write(os.urandom(5 * 10**6))
+                with open(os.path.join(c, ".git", "info", "sparse-checkout"), "w") as f:
+                    f.write("/*\n!*.png\n")
+                ofree = shutil.disk_usage(other).free / 1e9
+                rc, rec, okf = run(base, round(ofree - 1.0, 3), clones=os.path.join(other, "clones"))
+                # the pool on / while ~/rm (and its kept check trees) is the NVMe disk: the room is the pool's disk's,
+                # and a check tree still owed on ~/rm takes none of it
+                check(abs(rec.get("free_gb", -1) - ofree) < 0.05 and rec.get("kept_trees_owed_gb") == 0
+                      and rec.get("verdict") == "ROOM",
+                      "the pool on another disk than ~/rm: free space read on the pool's disk, no owed check tree taken "
+                      "from it (%s)" % rec.get("why"))
+                if os.path.exists(okf):
+                    os.remove(okf)
+            finally:
+                shutil.rmtree(other, True)
+        else:
+            check(False, "HARNESS: no tmpfs (/dev/shm) beside ~/.cache, so no second filesystem to put the pool on")
         rc, rec, okf = run(base, round(free - 1.0, 3))
         # 1 GB over the floor, less the largest clone (40 MB) and the missing machine tree (30 MB): 0.93 GB of 10 MB slim
         # clones is about 93 more, never the 23 a count by the largest clone gives

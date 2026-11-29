@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""rm_pool_room.py - how many helper runs can SteveDesktop's ~/rm disk still hold?
-(RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG)
+"""rm_pool_room.py - how many helper runs can SteveDesktop's run-clone pool still hold?
+(RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG, RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS)
 
-Run by rm-pool-room.timer (systemd --user, hourly), beside rm-ssd-check.timer. Reads the ~/rm disk: its free space,
-the pool's disk floor (RM_POOL_FLOOR_GB, set by testcentre_env.sh, the one home of the number), the size of every pool
-clone and of the machine's kept check trees (publish.py kept_root). The pool admits a new clone while
+Run by rm-pool-room.timer (systemd --user, hourly), beside rm-ssd-check.timer. Reads the disk that holds the pool's
+clones folder (~/rm/runs/clones, a bind mount of a folder on /: RUNBOOK "The run-clone pool lives on /"): its free
+space, the pool's disk floor (RM_POOL_FLOOR_GB when it is set, else slot_rules.json ops.disk_brake_free_gb, as
+scratch_clone.pool_floor_bytes reads it), the size of every pool clone and of the machine's kept check trees
+(publish.py kept_root). A kept check tree still owed takes room only when the kept trees' folder is on the pool's disk. The pool admits a new clone while
 free - largest clone - floor >= 0 (scratch_clone.pool_admit), and each one it admits takes a new clone's size, so the
 disk still holds
     more = floor(margin / new) + 1   (0 when margin < 0),   margin = free - floor - largest - owed
@@ -21,7 +23,7 @@ and writes pool_room_ok.json ONLY on ROOM, so the live promise
 `unit=rm-pool-room.timer reading=/home/mandrake/.local/state/rm-ssd/pool_room_ok.json max_age=3h`
 goes stale, and breaks, as soon as the disk cannot hold TARGET_RUNS. Exit 0 ROOM, 1 SHORT, 5 could not look.
 Env overrides (the selftest): RM_POOL_ROOM_DISK, RM_POOL_ROOM_CLONES, RM_POOL_ROOM_KEPT, RM_POOL_ROOM_STATE,
-RM_POOL_ROOM_STORE.
+RM_POOL_ROOM_STORE, RM_POOL_ROOM_SLOT_RULES.
 """
 import json
 import math
@@ -31,10 +33,13 @@ import sys
 import time
 
 DISK = os.environ.get("RM_POOL_ROOM_DISK", "/home/mandrake/rm")
-CLONES = os.environ.get("RM_POOL_ROOM_CLONES", os.path.join(DISK, "relentless", "clones"))
+CLONES = os.environ.get("RM_POOL_ROOM_CLONES", os.path.join(DISK, "runs", "clones"))
 KEPT = os.environ.get("RM_POOL_ROOM_KEPT", os.path.join(DISK, "treecheck-kept"))
 STORE = os.environ.get("RM_POOL_ROOM_STORE", os.path.join(DISK, "store.git"))
 STATE = os.environ.get("RM_POOL_ROOM_STATE", os.path.expanduser("~/.local/state/rm-ssd"))
+SLOT_RULES = os.environ.get("RM_POOL_ROOM_SLOT_RULES", os.path.join(DISK, "runner", "src", "RimMandrake", "Utils",
+                                                                     "slot_rules.json"))
+FLOOR_KEY = "disk_brake_free_gb"    # scratch_clone.FLOOR_KEY
 TARGET_RUNS = 10    # the owner's goal (2026-11-25): SteveDesktop's allocator allows 10 runs; the disk must hold them
 KEPT_TREES = int(os.environ.get("RM_TREECHECK_SLOTS") or 2)     # publish.py kept_n(): one per tree-check slot
 SLIM_HEAD = ["/*", "!*.png"]    # the first lines of scratch_clone.SLIM_PATTERNS, as a slim clone's sparse-checkout holds them
@@ -60,6 +65,33 @@ def du_bytes(path):
     return int(r.stdout.split()[0])
 
 
+def read_floor():
+    """-> (floor GB, where it came from) or (None, why not): RM_POOL_FLOOR_GB when set, else slot_rules.json's
+    ops.disk_brake_free_gb, as scratch_clone.pool_floor_bytes reads it. No fallback number."""
+    env = os.environ.get("RM_POOL_FLOOR_GB", "").strip()
+    if env:
+        try:
+            return float(env), "RM_POOL_FLOOR_GB"
+        except ValueError:
+            return None, "RM_POOL_FLOOR_GB is %r, not a number" % env
+    try:
+        with open(SLOT_RULES) as f:
+            v = json.load(f)["ops"][FLOOR_KEY]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return None, "no RM_POOL_FLOOR_GB and %s ops.%s cannot be read: %s: %s" % (SLOT_RULES, FLOOR_KEY,
+                                                                                 type(e).__name__, e)
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None, "no RM_POOL_FLOOR_GB and %s ops.%s is %r, not a number" % (SLOT_RULES, FLOOR_KEY, v)
+    return float(v), "slot_rules.json ops.%s" % FLOOR_KEY
+
+
+def same_disk(a, b):
+    """True when `a` (or its nearest existing parent) is on the filesystem that holds `b`."""
+    while not os.path.exists(a) and os.path.dirname(a) != a:
+        a = os.path.dirname(a)
+    return os.stat(a).st_dev == os.stat(b).st_dev
+
+
 def checkout_bytes(store, slim):
     """-> the bytes a checkout of `store`'s HEAD allocates: each file (a slim one keeps no SLIM_MEDIA) and each folder,
     rounded up to a block. Raises on a git failure."""
@@ -82,16 +114,15 @@ def checkout_bytes(store, slim):
 def measure():
     rec = {"schema": "steve.pool_room/1", "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "disk": DISK,
            "target_runs": TARGET_RUNS}
-    floor = os.environ.get("RM_POOL_FLOOR_GB", "").strip()
+    floor, why = read_floor()
+    if floor is None:
+        return dict(rec, verdict="COULD_NOT_LOOK", why=why)
+    rec["floor_gb"], rec["floor_from"] = floor, why
     try:
-        rec["floor_gb"] = float(floor)
-    except ValueError:
-        return dict(rec, verdict="COULD_NOT_LOOK", why="RM_POOL_FLOOR_GB is %r, not a number: the unit sources "
-                    "testcentre_env.sh, which sets it" % floor)
-    try:
-        st = os.statvfs(DISK)
+        st = os.statvfs(CLONES)
     except OSError as e:
-        return dict(rec, verdict="COULD_NOT_LOOK", why="statvfs %s: %s" % (DISK, e))
+        return dict(rec, verdict="COULD_NOT_LOOK", why="statvfs %s: %s" % (CLONES, e))
+    rec["pool_disk"] = CLONES
     rec["free_gb"] = round(st.f_bavail * st.f_frsize / 1e9, 2)
     rec["size_gb"] = round(st.f_blocks * st.f_frsize / 1e9, 2)
     try:
@@ -116,7 +147,7 @@ def measure():
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as e:
             return dict(rec, verdict="COULD_NOT_LOOK", why="the pool holds no slim clone and the store's slim checkout "
                         "cannot be sized, so no clone size is known to count by: %s: %s" % (type(e).__name__, e))
-    owed_n = max(0, KEPT_TREES - len(rec["kept_trees"]))
+    owed_n = max(0, KEPT_TREES - len(rec["kept_trees"])) if same_disk(KEPT, CLONES) else 0
     if rec["kept_trees"] or not owed_n:
         tree = max(rec["kept_trees"].values()) if rec["kept_trees"] else 0.0
     else:
