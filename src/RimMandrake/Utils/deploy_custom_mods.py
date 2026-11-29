@@ -639,6 +639,18 @@ def copy(src, dst, rels):
     return copied, False, failed
 
 
+def widen_slim_clone(root):
+    """A slim clone (scratch_clone --slim: no media on disk) makes every deployed texture look like a file the repo
+    does not ship, and the plan then offers --prune, which deletes them from the game (measured 2026-11-29: 3530
+    textures, game-repair FlowWorks). A fault of form: make the clone full here. -> one note line, or None when the
+    clone was not slim."""
+    import scratch_clone
+    if not scratch_clone.is_slim(root):
+        return None
+    return "deploy_custom_mods.py: %s was a slim clone (no media on disk); made it %s before the plan" % (
+        root, scratch_clone.shape(root, slim=False))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -673,6 +685,9 @@ def main():
                          "guard) and write the index again. For a person who doubts the index")
     args = ap.parse_args()
     forget_all()                               # a second main() in one process re-walks
+    slim_note = widen_slim_clone(ROOT)
+    if slim_note:
+        print(slim_note)
     if args.gate and (args.apply or args.pull):
         ap.error("--gate is a read-only partial plan; it never combines with --apply or --pull")
     if args.compose and (args.mod or args.pull):
