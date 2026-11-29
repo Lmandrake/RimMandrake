@@ -92,9 +92,9 @@ def returned_fields(tool):
     return set()
 
 
-# the walk scene's digest reads these engine_state keys: each must be a field the tool returns, or the digest compares
+# the walk scene's digest (_walk_kit, the kit every walk scene shares) reads these engine_state keys: each must be a field the tool returns, or the digest compares
 # None with None and passes (Stage 6 visit 1: the draft read 'stock' and 'cells')
-_walk_src = open(os.path.join(HERE, "concept_scenes.py"), encoding="utf-8").read().split("def _walk(S):", 1)[1].split("\ndef ", 1)[0]
+_walk_src = open(os.path.join(HERE, "concept_scenes.py"), encoding="utf-8").read().split("def _walk_kit(S):", 1)[1].split("\ndef ", 1)[0]
 _keys = re.search(r"keys = \(([^)]*)\)", _walk_src)
 _got = returned_fields("jawa/flowworks_engine_state")
 check("engine_state's returned fields were read (not an empty set)", {"bodyCount", "nextPulseTick"} <= _got, sorted(_got))
