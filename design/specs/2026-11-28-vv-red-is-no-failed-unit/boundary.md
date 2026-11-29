@@ -24,6 +24,9 @@ reason: a red verdict is a test red, not a broken timer.
 - **a-stale-reading.** A FAIL reading stays red until the next run, also when the red is already fixed at HEAD. The
   reading's age is the clock's `--live` promise, read by the deadman.
 - **a-verdict-the-matrix-did-not-mean.** A `VERDICT:` line that the matrix printed by mistake counts as its answer.
+- **a-test-red-and-a-proof-crash-in-one-run.** A matrix FAIL on a Sunday whose law proof printed no line reads
+  `testing.vv_matrix_red` UNMEASURED, not 1 (`ops_watch.py` `vv_matrix_reading`). The clock exits non-zero and
+  TIMER_FAILED fires; the red is in the reading, but not on its own alarm until the next run.
 
 ## PROMISES (each one is owed a test of the same name)
 
