@@ -2290,6 +2290,43 @@ RED_SEEN_RULE = (
 # available, of course a judge (or any role!) should be able to just grab it"). Carried by the briefs whose fix can need
 # the game: the in-game driver, the blind judge and the live fixer (maturation_autonomy.live_rules). The pipeline-defect
 # fixer may take a free game for a live check of its fix (the Conductor's ruling, 2026-11-25).
+# A visit's checks may run on more games than the driver's (design/specs/2026-11-28-visit-share-free-game/boundary.md):
+# the test lane's rows, and a share run the Dispatch step launches on a free game beside the driver (maturation_dispatch
+# decide_share). 2026-11-28: the ArchBig driver of FlowWorks visit 14 ran again the 20 checks Steve1 had already PASSED in
+# that visit (rows 6:35-6:55 PM PST), because to_run subtracts rows of earlier visits only.
+SHARE_SKIP_RULE = (
+    "- **Another game may run part of this visit.** The test lane, and a share run that the Dispatch step starts on a "
+    "free game beside you, append rows to this visit's `rows.jsonl`. Before each check, read `rows.jsonl` again: skip a "
+    "check that already has a PASS or FAIL row of this visit from another game or run, unless a change you made in the "
+    "sitting touches it (`build_match.py check` names those). Read `rows.jsonl` once more before you write the exit "
+    "block, so the block counts every row recorded by then; the exit reading reads the rows themselves.")
+
+
+def share_lines(mod, n, checks, game, beside):
+    """-> the opening section of a share run's brief (launch_mod share=): the checks it runs, and what it never writes."""
+    utils = os.path.join(os.path.dirname(HERE), "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import game_names as GN
+    vdir = "design/concepts/%s/%s/visit_%s" % (mod, INGAME_DIR, n)
+    return ["## You are a SHARE run of in-game visit %s: read this first; it overrides the brief below" % n, "",
+            "The visit's own driver (%s) runs this visit on another game. You run a share of its checks on %s, so that a "
+            "free game is not idle (design/specs/2026-11-28-visit-share-free-game/boundary.md). The brief below is the "
+            "visit's brief; follow it for how to take the game, deploy, load the tier and run and class a check, with "
+            "these limits:" % (", ".join(beside) or "-", GN.show(game)), "",
+            "- Run ONLY these %d checks, in this order: %s." % (len(checks), ", ".join("`%s`" % c for c in checks)),
+            "- Before each, read `%s/rows.jsonl`: skip a check that already has a PASS or FAIL row of this visit (the "
+            "driver or the lane reached it first)." % vdir,
+            "- Append one row per run to `%s/rows.jsonl` (the row form below; `game` names %s), commit it by explicit "
+            "path and land it with `./publish` after each check, so the driver sees it." % (vdir, GN.show(game)),
+            "- Never write `SUMMARY.md`, the exit block, the savegame for his walk, `strange.jsonl` or any other file of "
+            "the visit folder; never run `maturation.py advance`. The visit's driver writes those.",
+            "- A mod fault you find: file it as the brief says, with its evidence; fix it only when the fix touches no "
+            "check the driver runs.",
+            "- When your checks are done, release %s (the bridge and the game lock) at once, write a note on your item "
+            "naming each check and its row, and end." % GN.show(game), ""]
+
+
 FREE_GAME_RULE = (
     "- **A fix that needs the live game takes it when it is free** (owner, 2026-11-20): there are several games, each "
     "with its own bridge holder: ArchBig (Steam's install on Archmagi), ArchSmall (its own install on "
@@ -3221,7 +3258,7 @@ def _visit_repair(root, mod, f, game, seat, companion, deployed, game_ops, repai
 def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=subprocess.run, bridge=None,
                resume=None, bars=None, preface=None, env=None, session=None, reconcile=None, game=None, companion=None,
                deployed=None, twins=None, game_ops=None, continue_on_cap=0, repair_lock=None, fresh_of=None,
-               repaired=None):
+               repaired=None, share=None):
     """-> (exit code, text, unit or None). Refuses (2) a missing or non-positive cap, a missing item, a mod at neither
     the offline build nor the blind challenge, one with no build work owed, and at the blind challenge a model below
     opus or a cycle already recorded or blocked, and at in-game acceptance a model other than opus, a visit already
@@ -3247,7 +3284,11 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     judge_resumed_text, and fresh_of (a voided judge whose session cannot resume) opens with fresh_cycle_text; either
     launches on owed "resume" (design/specs/2026-11-23-resume-voided-blind-judge/boundary.md). repaired: the result of
     the deploy unit the Dispatch step ran for this visit (game_repair's); with it, an in-game launch reads no plan, deploys
-    nothing and rebuilds nothing here (design/specs/2026-11-24-game-deploy-own-unit/boundary.md)."""
+    nothing and rebuilds nothing here (design/specs/2026-11-24-game-deploy-own-unit/boundary.md). share: a share run of
+    an open visit beside its live driver ({checks, beside}; maturation_dispatch.decide_share): it launches on owed `exit
+    not met` or `no exit block` only, its brief opens with share_lines, and a live run beside it on the same mod and
+    stage is no twin; a twin with the same item still refuses
+    (design/specs/2026-11-28-visit-share-free-game/boundary.md)."""
     if game:
         env = dict(env or {}, RM_GAME_INSTANCE=game)
     game = (env or {}).get("RM_GAME_INSTANCE") or "a"
@@ -3271,6 +3312,13 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
                 mod, f.get("cycle"), "recorded" if f.get("owed") != "blocked" else "blocked",
                 "; ".join(f.get("blocked") or (f.get("exit") or {}).get("why") or [f.get("owed", UNM)])), None
     elif f.get("stage") == "in_game":
+        if share:
+            ok_owed = ("exit not met", "no exit block")
+            if not share.get("checks"):
+                return 2, "REFUSED: a share run of %s names no checks" % mod, None
+            head, _, rest = text.partition("\n\n")
+            text = "\n".join([head, ""] + share_lines(mod, f.get("visit"), list(share["checks"]), game,
+                                                       list(share.get("beside") or []))) + "\n" + rest
         if model not in LIVE_MODELS:
             return 2, "REFUSED: a live driver runs on %s (Agent_Policy.md, rm-bridge); not %s" % (
                 " or ".join(LIVE_MODELS), model), None
@@ -3311,6 +3359,8 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
         if got is None:
             return 2, ("REFUSED: could not read the detached run records, so a twin run of %s's %s cannot be ruled out: "
                        "%s" % (mod, f.get("stage"), why)), None
+        if got and share:       # a share runs beside the visit's driver by design: only its own item twins it
+            got = [x for x in got if x.get("item") == item]
         if got:
             return 2, ("REFUSED: %s's %s already has a live run: %s; launch again when it ends (or stop it)" % (
                 mod, f.get("stage"), "; ".join("%s (stage %s, item %s)" % (x["unit"], x["stage"], x["item"])
@@ -6600,7 +6650,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "", "## A FAIL is diagnosed and classed in the sitting", "",
           "A FAIL or UNMEASURED is not a verdict to carry home bare: diagnose it by experiment while the game is up "
           "(change one thing, watch the row), and class it.", "", FIX_IN_SITTING_RULE, "", WRONG_CHECK_RULE,
-          FREE_GAME_RULE, "",
+          FREE_GAME_RULE, SHARE_SKIP_RULE, "",
           "What each class does here (`read_ingame_exit` reads these row fields):",
           "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting. Write the "
           "before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "

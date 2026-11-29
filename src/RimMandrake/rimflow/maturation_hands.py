@@ -178,7 +178,7 @@ def tick_units(s):
     units, items = set(), set()
     # a failed launch is booked unit=None and `tried` (maturation_dispatch.tried_unit): its record is the tick's own
     for x in (s.get("launches") or []) + (s.get("blind_auto") or []) + (s.get("ingame_auto") or []) + \
-            (s.get("holder_road_back") or []):
+            (s.get("ingame_share") or []) + (s.get("holder_road_back") or []):     # ingame_share: decide_share's runs
         if isinstance(x, dict):
             units.update([x.get("unit"), x.get("tried")] + list(x.get("killed_before") or []))
             if x.get("unit"):
@@ -201,7 +201,7 @@ def tick_units(s):
         rel = c.get("released") if isinstance(c, dict) else None
         if not isinstance(rel, dict):
             continue
-        for book in ("blind_auto", "ingame_auto", "steward", "fixers"):
+        for book in ("blind_auto", "ingame_auto", "ingame_share", "steward", "fixers"):
             b = rel.get(book)
             xs = b if isinstance(b, list) else list(b.values()) if isinstance(b, dict) else []
             for x in xs:

@@ -229,6 +229,7 @@
     "infrastructure/stevedesktop/clone_return/*"
   ],
   "tests": [
+    {"test": "src/RimMandrake/rimflow/selftest_visit_share.py", "inputs": ["design/specs/2026-11-28-visit-share-free-game/boundary.md", "src/RimMandrake/rimflow/maturation_dispatch.py", "src/RimMandrake/rimflow/maturation_dispatch.json", "src/RimMandrake/rimflow/maturation.py", "src/RimMandrake/rimflow/run_void.py", "src/RimMandrake/rimflow/maturation_hands.py", "src/RimMandrake/rimflow/model.py"], "seconds": 3, "_why": "RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY: ArchSmall sat FREE while FlowWorks visit 14 ran its checks one by one on ArchBig (2026-11-28)"},
     {"test": "src/RimMandrake/rimflow/selftest_visit_first.py", "inputs": ["design/specs/2026-11-28-visit-first/boundary.md", "src/RimMandrake/rimflow/visit_first.py", "src/RimMandrake/rimflow/work_bundle.py", "src/RimMandrake/rimflow/list_dispatch.py", "src/RimMandrake/rimflow/list_pipeline.py", "src/RimMandrake/rimflow/maturation_dispatch.py", "src/RimMandrake/rimflow/detached_helper.py", "src/RimMandrake/Utils/maturation_now.py", "src/RimMandrake/Utils/maturation_nonmod.py"], "seconds": 1, "_why": "RIMMANDRAKE_RUN_OWED_VISIT_BEFORE_OLD_TICKETS_WAITED_DAY: FlowWorks visit 14 waited a day behind 12 bundle sessions on old tickets (2026-11-27/28)"},
     {
       "test": "src/RimMandrake/rimflow/selftest_conductor_authority.py",

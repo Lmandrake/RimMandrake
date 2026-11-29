@@ -538,6 +538,13 @@ def _is_ingame_item(item):
     return bool(re.search(r"IN_GAME_(ACCEPTANCE|VISIT)", str(item or "").upper()))
 
 
+def _is_share_item(item):
+    """A share run's item (share_item_id): RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE[_RUN_<K>]. It is an in-game
+    run (_is_ingame_item: it holds its game, one driver per game), never the visit's own driver and never a hand run
+    (design/specs/2026-11-28-visit-share-free-game/boundary.md)."""
+    return bool(re.search(r"_IN_GAME_VISIT_[A-Z]+_SHARE(_RUN_[A-Z]+)?$", str(item or "").upper()))
+
+
 JUDGE_VERBS = ("JUDGE", "CHALLENGE", "PILOT")
 
 
@@ -583,6 +590,7 @@ def add_ingame(root, mod, f, runs):
     started since the visit opened (10 min of slack, as for the blind challenge)."""
     f["ingame_live"] = [r.get("unit") for r in runs or [] if r.get("live") and _is_ingame_item(r.get("item"))]
     f["ingame_games"] = {r.get("unit"): run_game(r) for r in runs or [] if r.get("live") and _is_ingame_item(r.get("item"))}
+    f["share_live"] = [r.get("unit") for r in runs or [] if r.get("live") and _is_share_item(r.get("item"))]
     if f.get("stage") != "in_game":
         return f
     f.update(M.ingame_facts(root, mod, deploy_stamp=True))
@@ -593,8 +601,30 @@ def add_ingame(root, mod, f, runs):
     t0 = _ts(f.get("opened"))
     void = RV.active()      # a VOID run worked on nothing the visit counts (run_void.py)
     f["ingame_runs"] = [r.get("unit") for r in runs or [] if _is_ingame_item(r.get("item")) and ran(r)
-                        and r.get("unit") not in void
+                        and not _is_share_item(r.get("item")) and r.get("unit") not in void
                         and isinstance(r.get("at"), (int, float)) and t0 is not None and r["at"] >= t0 - 600]
+    add_share_facts(root, mod, f)
+    return f
+
+
+def add_share_facts(root, mod, f):
+    """visit_decided: the checks with a PASS or FAIL row of the open visit that is not spoiled (live_kinds.spoiled);
+    lane_scripts: the checks whose testq block sends them by their own script to the test lane (the visit feed takes
+    those). decide_share reads both; a reading that fails sets share_facts_error and leaves visit_decided unset."""
+    try:
+        n = f.get("visit")
+        rows = M.BM.carried_rows(root, mod, n) if n else {}
+        f["visit_decided"] = sorted(t for t, r in rows.items() if t and isinstance(r, dict) and r.get("_visit") == n
+                                    and str(r.get("verdict") or "").upper() in ("PASS", "FAIL")
+                                    and not M.BM.LK.spoiled(r))
+        tt, terr = M.read_json(root, mod, "version/test_table.json")
+        if tt is None:
+            raise ValueError("version/test_table.json: %s" % terr)
+        f["lane_scripts"] = sorted(k for k, t in ((tt or {}).get("tests") or {}).items() if isinstance(t, dict)
+                                   and isinstance(t.get("testq"), dict) and isinstance(t["testq"].get("check"), dict))
+    except Exception as e:      # noqa: BLE001  could not look: no share is decided on it, and the row says why
+        f.pop("visit_decided", None)
+        f["share_facts_error"] = "%s: %s" % (type(e).__name__, e)
     return f
 
 
@@ -2535,6 +2565,97 @@ INGAME_NOT_MET = (
     "(red test first, then the checks that the fix touches), not a road back. A wrong check or scene never goes back")
 
 
+SHARE_MIN_CHECKS = 2    # with one undecided check the live driver keeps it: a share would run the same check twice
+
+
+def share_checks(f, s, vid, game):
+    """-> (the checks a share run on GAME takes, None) or (None, why none). The candidates are the visit's checks to run
+    (to_run, in order) with no PASS or FAIL row of this visit (visit_decided), less those the test lane takes by their
+    own script (lane_scripts), those his full list needs when GAME is not ArchBig (full_list), and those an earlier share
+    of this visit holds. The share takes the last half of them: the driver walks to_run from its start."""
+    run, done = f.get("to_run"), f.get("visit_decided")
+    if not isinstance(run, list) or not isinstance(done, list):
+        return None, "could not look at the visit's checks or rows (%s)" % (f.get("share_facts_error") or "not read")
+    held = {c for x in s.get("ingame_share") or [] if x.get("visit_id") == vid for c in x.get("checks") or []}
+    skip = set(done) | set(f.get("lane_scripts") or []) | held | (set(f.get("full_list") or []) if game != "a" else set())
+    cands = [k for k in run if k not in skip]
+    if len(cands) < SHARE_MIN_CHECKS:
+        return None, "%d undecided check(s) %s could run: the driver keeps %s" % (
+            len(cands), _GN.show(game), "it" if len(cands) == 1 else "them")
+    return cands[-(len(cands) // 2):], None
+
+
+def decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live):
+    """While the visit's own driver is live, a free game takes a share of the visit's undecided checks -> True with
+    row["share"] {game, checks, visit_id, visit, beside} (and row game, cap), else False with row["share_why"] said in
+    the row's why. Page design/specs/2026-11-28-visit-share-free-game/boundary.md (item
+    RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY: ArchSmall sat FREE while FlowWorks visit 14 ran its
+    checks one by one on ArchBig, 2026-11-28). A share runs only while the visit has its record open (owed `exit not
+    met` or `no exit block`), only beside in-game runs (never beside a writer), at most one automatic share per game per
+    visit, on a free game (pick_game), inside the run slots, the account and the stage ceiling, with ingame_share on."""
+    def no(why):
+        row["share_why"] = why
+        row["why"] = "%s; share: %s" % (row.get("why") or "", why)
+        return False
+    if cfg.get("ingame_share") is not True:
+        return no("off (ingame_share is not true in maturation_dispatch.json)")
+    if not cfg.get("ingame_enabled"):
+        return no("in-game launches are off (ingame_enabled)")
+    if f.get("owed") not in ("exit not met", "no exit block"):
+        return no("the visit has no open record yet (owed %s)" % f.get("owed"))
+    other = [u for u in live if u not in (f.get("ingame_live") or [])]
+    if other:
+        return no("a run that is not an in-game driver is live on the mod (%s)" % ", ".join(other))
+    if not [u for u in live if u not in (f.get("share_live") or [])]:
+        return no("only share runs are live on the visit: its driver ended, and the steward reads the visit")
+    gd = game_deploy_running(s)
+    if gd:
+        return no("the deploy unit %s runs" % gd.get("unit"))
+    if not account[0]:
+        return no("account: %s" % account[1])
+    cap = cfg.get("ingame_cap_tokens")
+    if not (isinstance(cap, (int, float)) and not isinstance(cap, bool) and cap > 0):
+        return no("no positive ingame_cap_tokens")
+    if live_total is None or live_total >= int(cfg.get("max_live", 2)):
+        return no("no run slot (%s live, the most is %s)" % (live_total, cfg.get("max_live", 2)))
+    n, vid = f.get("visit"), "%s#%s" % (f.get("version"), f.get("visit"))
+    held = {(games_of or {}).get(u, "a"): u for u in drivers}
+    games = (cfg.get("game_instances") or ["a"]) if (bridge is None or M.takes_game(bridge)) else ["a"]
+    # one automatic share per game per visit: a share that ended (or failed to start) is never relaunched by itself
+    # on that game, so a share that dies cannot spin a launch every tick
+    only = {x.get("game"): "a share of visit %s ran on it (%s)" % (n, x.get("unit") or x.get("failed") or "-")
+            for x in s.get("ingame_share") or [] if x.get("visit_id") == vid and not x.get("wait")}
+    gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
+    if gd.get("kind") == "share" and str(gd.get("key") or "").startswith(vid + "@") and gd.get("game") in games:
+        games = [gd["game"]] + [g for g in games if g != gd["game"]]     # the game its copy was deployed to first
+    game, whys = pick_game(dict(cfg, game_instances=games), bridge, "%s in-game visit %s share" % (f.get("mod"), n),
+                           held, only=only)
+    if not game:
+        return no("no game is free: %s" % "; ".join(whys))
+    checks, why = share_checks(f, s, vid, game)
+    if not checks:
+        return no(why)
+    sink = []
+    if reserve_refused(cfg, f, row, lambda d, w, need=None: sink.append(w), cap, "in_game",
+                       [x for x in s.get("ingame_auto") or [] if x.get("visit_id") == vid]
+                       + [x for x in s.get("ingame_share") or [] if x.get("visit_id") == vid], s, releases):
+        return no("the stage ceiling: %s" % "; ".join(sink))
+    sk = "%s@%s" % (vid, game)
+    row.update(cap=cap, visit_id=vid, game=game, share={"game": game, "checks": checks, "visit_id": vid, "visit": n,
+                                                        "beside": list(live), "key": sk})
+    ended = game_deploy_ended(cfg, f.get("mod"), s, "share", sk)
+    if cfg.get("_deploy_unit") and not ended:
+        row["game_deploy_start"] = True
+        put("launch", "in-game visit %s: a share of %d undecided checks (%s) for %s beside %s; its game copy is read and "
+            "deployed first, in its own unit" % (n, len(checks), ", ".join(checks), _GN.show(game), ", ".join(live)))
+        return True
+    if ended:
+        row["game_repaired"] = ended
+    put("launch", "in-game visit %s: a share of %d undecided checks (%s) on %s beside %s (%s)" % (
+        n, len(checks), ", ".join(checks), _GN.show(game), ", ".join(live), account[1]))
+    return True
+
+
 def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases=None, games_of=None):
     """One decision for an advancing mod at in-game acceptance -> True to launch its live driver. At most
     ingame_auto_runs_per_visit (1) automatic runs per visit (keyed by the version and the visit number), one live-game
@@ -2564,7 +2685,8 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
         # the live runs are the named wait: a writer is not in live_units, so unnamed, the classifier read 'waiting on
         # nothing running' and called the mod stalled while a fast add worked (OPS_MATURATION_MOD_STALLED_KHOT_RRON)
         row["waits_on"] = ", ".join(live)
-        return False
+        # a free game takes the visit's undecided checks beside the live driver (decide_share)
+        return decide_share(cfg, s, f, row, put, now, account, live_total, drivers, bridge, releases, games_of, live)
     if ro:
         row["read_only_beside"] = sorted(ro)
     gd = game_deploy_running(s)
@@ -2767,6 +2889,12 @@ def ingame_item_id(mod, visit, known):
     return fit_name(["RIMMANDRAKE", "DRIVE", "@" + mod, "IN", "GAME", "?ACCEPTANCE", "VISIT", nword(visit or 0)], known)
 
 
+def share_item_id(mod, visit, known):
+    """-> a rimflow name for a share run's item: RIMMANDRAKE_DRIVE_<MOD>_IN_GAME_VISIT_<N>_SHARE (fit_name; RUN_<K> for a
+    second share of the visit). The RUNNER spawn guard (model.RUNNER_INGAME_NAME) takes it as an in-game visit's name."""
+    return fit_name(["RIMMANDRAKE", "DRIVE", "@" + mod, "IN", "GAME", "VISIT", nword(visit or 0), "SHARE"], known)
+
+
 def blind_item_id(mod, cycle, known):
     """-> a rimflow name for the judge's item: RIMMANDRAKE_JUDGE_<MOD>_BLIND_CYCLE_<N>_TESTS_FIRST (fit_name)."""
     return fit_name(["RIMMANDRAKE", "JUDGE", "@" + mod, "BLIND", "CYCLE", nword(cycle or 0), "?TESTS", "?FIRST"], known)
@@ -2859,6 +2987,37 @@ def launch_counted(cfg, s, row, now, book, where, new_item, do_file, do_publish,
                   or any(x.get(k) != v for k, v in where.items())]
     lst.append(entry)
     return ok, item, unit, text, entry
+
+
+def share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch):
+    """File the share's item, launch it on its game with its checks, and book it in s["ingame_share"] (launch_counted:
+    one entry per visit and game). The visit's own book (ingame_auto) is not touched."""
+    mod = row["mod"]
+    title = ("%s Stage 6: in-game visit %s, a share run on %s for %d undecided checks beside its driver (launched by the "
+             "Dispatch step)" % (mod, sh["visit"], _GN.show(sh["game"]), len(sh["checks"])))
+    why = ("delegated: maturation_dispatch.py; in-game visit %s is open with %d undecided checks a free game can run "
+           "(%s), its driver %s live on another game, %s free, measured %s" % (
+               sh["visit"], len(sh["checks"]), ", ".join(sh["checks"]), ", ".join(sh["beside"]), _GN.show(sh["game"]),
+               pac(now)))
+    kw = {"repaired": row["game_repaired"]} if row.get("game_repaired") else {}
+    ok, item, unit, text, entry = launch_counted(
+        cfg, s, row, now, "ingame_share", {"visit_id": sh["visit_id"], "visit": sh["visit"], "game": sh["game"],
+                                           "checks": list(sh["checks"])},
+        lambda: share_item_id(mod, sh["visit"], known), lambda it: do_file(it, title, why, needs="game-up"), do_publish,
+        lambda it: do_launch(mod, row["cap"], it, game=sh["game"], share=dict(sh), **kw))
+    gd = s.get("game_deploy") if isinstance(s.get("game_deploy"), dict) else {}
+    if row.get("game_repaired") and not entry.get("wait") and gd.get("kind") == "share":
+        s.pop("game_deploy", None)      # used: a launch that waits keeps it for the next tick
+    if ok:
+        row.update(decision="launched", unit=unit, item=item, why=text)
+        known.add(item) if isinstance(known, set) else None
+    elif entry.get("wait"):
+        row.update(decision="launch_wait", why="the share launch waits on a cause that ends by itself (no fault, no try "
+                   "spent); the next tick tries it again: %s" % text)
+    else:
+        row.update(decision="launch_failed", why=text, need="%s: the share run of visit %s on %s did not start (%s); "
+                   "never relaunched on that game for this visit" % (mod, sh["visit"], _GN.show(sh["game"]), text))
+    return ok
 
 
 ROLE_OF_STAGE = {"offline_build": "builder", "blind_challenge": "blind_judge", "in_game": "live_driver"}
@@ -3324,7 +3483,8 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
     jr = kw.pop("judge_resume", None)       # a voided judge's own session (decide_void_resume)
     if jr and jr.get("session"):
         kw["session"] = jr["session"]
-    if not pilot_ledger(root, mod):
+    if kw.get("share") or not pilot_ledger(root, mod):
+        # a share run is never the mod's holder: the visit's driver holds the ledger lease (decide_share)
         return launch(root, mod, RL.weighted_to_list_usd(cap), item, seat=cfg.get("seat", "BENCH"), model=model, **kw)
     now = now or time.time()
     try:
@@ -3840,9 +4000,16 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             if cert_launch(root, cfg, st, row, now, fx, known, do_file):
                 done.append(row)
             continue
+        sh = row.get("share") if isinstance(row.get("share"), dict) else None
         if row.get("game_deploy_start"):    # the visit's game copy is read and deployed in its own unit first
-            game_deploy_launch(cfg, st, row, "visit", row.get("visit_id"), row.get("game", "a"),
-                               "deploy %s before its in-game visit %s" % (mod, row.get("visit")), now, fx)
+            game_deploy_launch(cfg, st, row, "share" if sh else "visit", sh["key"] if sh else row.get("visit_id"),
+                               row.get("game", "a"), "deploy %s before %s in-game visit %s" % (
+                                   mod, "a share of its" if sh else "its", row.get("visit")), now, fx)
+            continue
+        if sh:      # a share of the visit's undecided checks on a free game, beside its live driver (decide_share)
+            share_launch(cfg, s, row, sh, now, known, do_file, do_publish, do_launch)
+            if row.get("decision") == "launched":
+                done.append(row)
             continue
         if row.get("stage") == "in_game":
             title = ("%s Stage 6: in-game acceptance visit %s, one live driver on the bridge (launched by the Dispatch "
@@ -5479,7 +5646,7 @@ def _clear(o):
     # made clear answer "was: not stopped" and lift nothing (RIMMANDRAKE_ENACT_TOKENS_NOT_DOLLARS_NO_LIVE_HOLD). A run
     # still live (or whose record cannot be read) stays the visit's automatic run.
     ended = []
-    for book in ("blind_auto", "ingame_auto"):
+    for book in ("blind_auto", "ingame_auto", "ingame_share"):
         gone = [x for x in s.get(book) or [] if isinstance(x, dict) and (
             (x.get("failed") and not x.get("unit"))
             or (x.get("unit") and ((DH.read_record(x["unit"]) or {}).get("status") == "finished")))]
@@ -5496,7 +5663,8 @@ def _clear(o):
           "or ended with no record)" % (
               o.mod, (was or {}).get("why", "not stopped"), len(released.get("steward") or {}),
               len(released.get("fixers") or {}),
-              len(released.get("blind_auto") or []) + len(released.get("ingame_auto") or [])))
+              len(released.get("blind_auto") or []) + len(released.get("ingame_auto") or [])
+              + len(released.get("ingame_share") or [])))
     print(HAND_NOTE % ("clear-%s-%d" % (o.mod, s["cleared"][-1]["at"])))
     return 0
 

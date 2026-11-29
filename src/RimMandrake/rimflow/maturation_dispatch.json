@@ -30,6 +30,8 @@
   "ingame_cap_tokens": 75000000,
   "ingame_model": "opus",
   "ingame_auto_runs_per_visit": 1,
+  "ingame_share": true,
+  "_ingame_share_doc": "A share run (maturation_dispatch.decide_share; design/specs/2026-11-28-visit-share-free-game/boundary.md; item RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY): while an open visit's own driver is live, a free game takes the last half of the visit's undecided checks it can run, in one more live driver (ingame_model, ingame_cap_tokens), at most one automatic share per game per visit. Measured 2026-11-28 5:46-8:11 PM PST: ArchSmall sat FREE while FlowWorks visit 14 ran its checks one by one on ArchBig. false: no share launches.",
   "game_instances": [
     "a",
     "b"
