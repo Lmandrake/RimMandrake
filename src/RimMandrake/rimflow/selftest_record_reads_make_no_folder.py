@@ -65,6 +65,10 @@ def t_a_write_lands_after_its_folder_is_gone():
         DH.write_record({"unit": "rm-detached-x-1", "state": "done"}, root)
         ok((DH.read_record("rm-detached-x-1", root) or {}).get("state") == "done",
            "a-write-lands-after-its-folder-is-gone: a record written after the detached folder was removed lands")
+        shutil.rmtree(os.path.join(root, "detached"))
+        unit = DH.reserve_record({"seat": "BENCH", "item": "RIMMANDRAKE_X", "at": 1000, "state": "reserved"}, root)
+        ok((DH.read_record(unit, root) or {}).get("state") == "reserved",
+           "a-write-lands-after-its-folder-is-gone: a record reserved after the detached folder was removed lands")
         fresh = os.path.join(root, "other")
         ok(DH.runs_dir(fresh) == os.path.join(fresh, "detached") and os.path.isdir(os.path.join(fresh, "detached")),
            "a-write-lands-after-its-folder-is-gone: runs_dir of a state folder not seen before still makes its folder")
