@@ -233,7 +233,7 @@ def _bundle_of(res, iid):
 
 def t_the_live_replay_models_the_live_routes():
     import bundle_replay as R
-    g = R.GRACE_S
+    g = 0       # no wait by time before a ticket with no check (removed 2026-11-29)
     arr = [_arr("PIPE_ALONE_ONE_TICKET_HOME", home="pipeline:alone"),
            _arr("PIPE_MANY_FIRST_OF_THREE", home="pipeline:many"), _arr("PIPE_MANY_SECOND_OF_THREE", home="pipeline:many"),
            _arr("PIPE_MANY_THIRD_OF_THREE", home="pipeline:many"),
@@ -243,14 +243,18 @@ def t_the_live_replay_models_the_live_routes():
            _arr("CAUSE_CHILD_FIRST_OF_TWO", caused_by="CAUSE_PARENT_WITH_NO_HOME"),
            _arr("CAUSE_CHILD_SECOND_OF_TWO", caused_by="CAUSE_PARENT_WITH_NO_HOME"),
            _arr("ITEM_LONE_TICKET_NO_HOME_NO_CAUSE"), _arr("ITEM_CHECKED_TICKET_NO_HOME_NO_CAUSE", check_at=T0),
-           _arr("FILER_CLOSED_IT_WITHIN_THE_HOUR", home="pipeline:alone", closed_at=T0 + 3600),
+           _arr("FILER_CLOSED_IT_AT_ONCE", home="pipeline:alone", closed_at=T0 + 300),
+           _arr("FILER_CLOSED_IT_WITHIN_THE_HOUR", home="pipeline:later", closed_at=T0 + 3600),
+           _arr("OWED_ACT_OF_ITS_FILER", home="pipeline:owed", kind="owed"),
+           _arr("OWED_ACT_FILED_LONG_AGO", home="pipeline:owed", kind="owed", filed=T0 - 9 * 86400),
+           _arr("FILER_CLAIMED_ITS_UNCHECKED_TICKET", home="pipeline:leased", claim_at=T0 + 120),
            _arr("FILER_CLAIMED_ITS_CHECKED_TICKET", home="pipeline:claimed", check_at=T0, claim_at=T0 + 60),
            _arr("RIMMANDRAKE_READ_FIX_ABCDEF1234_WITH_FRESH_EYES", home="pipeline:read-utils", check_at=T0),
            _arr("OLD_TICKET_OF_A_CAUSE_HOME", old=True, caused_by="CAUSE_PARENT_WITH_NO_HOME")]
     res = _live(arr)
     b = _bundle_of(res, "PIPE_ALONE_ONE_TICKET_HOME")
     chk(b and b["members"] == ["PIPE_ALONE_ONE_TICKET_HOME"] and g <= b["at"] - T0 < g + R.TICK_S and b["route"] == "onboard",
-        "one ticket alone in its home, no check: unseen for shape_grace_h, then its home's onboarding run, not held: %s" % b)
+        "one ticket alone in its home, no check: its home's onboarding run at the first tick, not held: %s" % b)
     b = _bundle_of(res, "PIPE_MANY_FIRST_OF_THREE")
     chk(b and len(b["members"]) == 3 and b["at"] - T0 < g + R.TICK_S,
         "several tickets of one home in one tick: one onboarding run, never held (live): %s" % b)
@@ -264,10 +268,17 @@ def t_the_live_replay_models_the_live_routes():
         "a cause: home under the live rule: each Shape row is a run of its own, never held: %s %s" % (c1, c2))
     b = _bundle_of(res, "ITEM_LONE_TICKET_NO_HOME_NO_CAUSE")
     chk(b and b["members"] == ["ITEM_LONE_TICKET_NO_HOME_NO_CAUSE"] and b["at"] - T0 < g + R.TICK_S,
-        "an item: home: a Shape run of its own at shape_grace_h: %s" % b)
+        "an item: home: a Shape run of its own at the first tick: %s" % b)
     b = _bundle_of(res, "ITEM_CHECKED_TICKET_NO_HOME_NO_CAUSE")
     chk(b and 4 * 3600 <= b["at"] - T0 < 4 * 3600 + R.TICK_S, "live: a checked item: ticket waits the hold: %s" % b)
-    chk(_bundle_of(res, "FILER_CLOSED_IT_WITHIN_THE_HOUR") is None, "a ticket its filer closed first never arrives")
+    chk(_bundle_of(res, "FILER_CLOSED_IT_AT_ONCE") is None, "a ticket its filer closed before the first tick never arrives")
+    b = _bundle_of(res, "FILER_CLOSED_IT_WITHIN_THE_HOUR")
+    chk(b is not None and b["at"] - T0 < R.TICK_S, "a ticket its filer closes an hour later is taken at the first tick: "
+        "no wait by time guards it (the cost of the rule, named on the page): %s" % b)
+    chk(_bundle_of(res, "OWED_ACT_OF_ITS_FILER") is None and _bundle_of(res, "OWED_ACT_FILED_LONG_AGO") is None,
+        "an owed ticket never arrives, young or old (planted fault: an owed ticket taken)")
+    chk(_bundle_of(res, "FILER_CLAIMED_ITS_UNCHECKED_TICKET") is None,
+        "a ticket with no check that its filer claimed (a live lease) never arrives (planted fault: a leased ticket taken)")
     chk(_bundle_of(res, "FILER_CLAIMED_ITS_CHECKED_TICKET") is None, "a ticket its filer claimed at once never arrives")
     chk(_bundle_of(res, "RIMMANDRAKE_READ_FIX_ABCDEF1234_WITH_FRESH_EYES") is None,
         "the code review switch leaves out a reader ticket")
@@ -293,16 +304,17 @@ def t_the_live_replay_reads_close_to_the_lane():
     import bundle_replay as R
     fx = R.load(R.LIVE_ARRIVALS)
     lane = fx["lane"][DAY]
-    got = R.day_figures(R.replay_live(fx, 4 * 3600, 5, rule="live", game=True), DAY)
+    # the lane of Nov 27 ran the 24-hour wait (removed 2026-11-29): the check against its figures replays that wait
+    got = R.day_figures(R.replay_live(fx, 4 * 3600, 5, rule="live", game=True, past_wait_s=R.PAST_WAIT_S), DAY)
     share = lambda f: f["singles"] / float(f["bundles"])    # noqa: E731
     chk(got["median"] == lane["median"] == 1 and abs(share(got) - share(lane)) <= 0.10,
         "the live-route replay of Nov 27 reads the lane's median and its share of singles within 10 points: replay %s, "
         "lane %s" % (got, lane))
     for day in ("2026-11-25", "2026-11-26", "2026-11-27"):
-        res = R.replay_live(fx, 24 * 3600, 5, rule="live")
+        res = R.replay_live(fx, 24 * 3600, 5, rule="live", past_wait_s=R.PAST_WAIT_S)
         per = {}
         for i, s in res["systems"].items():
-            if R._day(R.live_route(next(a for a in fx["arrivals"] if a["id"] == i))[1]) == day:
+            if R._day(R.live_route(next(a for a in fx["arrivals"] if a["id"] == i), R.PAST_WAIT_S)[1]) == day:
                 per[s] = per.get(s, 0) + 1
         chk(statistics.median(per.values()) == 1, "%s: one bundle per system for the whole day reads median 1 (%d "
             "systems, %d of one ticket): no rule of one system per bundle raises the median" % (

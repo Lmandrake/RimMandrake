@@ -125,8 +125,7 @@ def decide(items, runs=None, st=None, cfg=None, account=(True, ""), **top):
 def t_an_item_filed_with_its_check_never_enters_shape():
     chk(lambda: LS().needs_shape_run({"effect": "cmd:false", "route": None, "parts": None}) is False,
         "an item with its check needs no Shape run")
-    chk(lambda: LS().due({"effect": "cmd:false", "named": True, "filed": NOW - 9e5}, {"shape_from": 0,
-                                                                                     "shape_grace_h": 24}, NOW)[0] is False,
+    chk(lambda: LS().due({"effect": "cmd:false", "named": True, "filed": NOW - 9e5}, {"shape_from": 0}, NOW)[0] is False,
         "an item with its check is never due for Shape, even when named")
     rows, launches, _ = decide({"A": lane_it(effect="cmd:false", verdict="fails", shape_due=False)})
     chk(lambda: rows["A"]["decision"] == "launch" and rows["A"].get("kind") != "shape",
@@ -283,18 +282,69 @@ def t_the_ledger_carries_the_shape():
 
 
 def t_old_items_enter_only_when_named():
-    cfg = {"shape_from": NOW - 10 * 86400, "shape_grace_h": 24}
+    cfg = {"shape_from": NOW - 10 * 86400}
     due = LS().due
     old = {"effect": None, "route": None, "parts": None, "named": None, "filed": NOW - 20 * 86400}
     new_young = dict(old, filed=NOW - 3600)
     new_ripe = dict(old, filed=NOW - 2 * 86400)
     chk(lambda: due(old, cfg, NOW)[0] is False, "an old item, not named: not due")
     chk(lambda: due(dict(old, named=NOW - 60), cfg, NOW)[0] is True, "an old item, named: due")
-    chk(lambda: due(new_young, cfg, NOW)[0] is False, "a new item inside the grace: not due")
-    chk(lambda: due(new_ripe, cfg, NOW)[0] is True, "a new item past the grace: due")
+    chk(lambda: due(new_young, cfg, NOW)[0] is True, "a new item an hour old: due (no wait by time)")
+    chk(lambda: due(new_ripe, cfg, NOW)[0] is True, "a new item two days old: due")
     chk(lambda: due(dict(new_ripe, route=R_OK), cfg, NOW)[0] is False, "a routed item: not due")
     chk(lambda: all(str(due(x, cfg, NOW)[1]).strip() for x in (old, new_young, new_ripe)), "each reading says why")
     chk(lambda: due(new_ripe, {}, NOW)[0] is False, "no shape_from set: no new item enters by itself")
+
+
+def t_a_new_ticket_is_due_at_the_first_tick():
+    """RIMMANDRAKE_REMOVE_FILER_GRACE_WINDOW_TICKETS_WAITED_A_DAY: red on main at 12:06 AM PST 2026-11-29: a ticket
+    filed 5 minutes ago with no check read (False, 'its filer gets 24 h to close or claim it first')."""
+    import time
+    now = time.time()
+    cfg = LD().load_cfg()
+    got = LS().due({"effect": None, "route": None, "parts": None, "named": None, "filed": now - 300}, cfg, now)
+    chk(lambda: got[0] is True, "the shipped config: a ticket filed 5 minutes ago with no check is due (%s)" % (got,))
+    got = LS().due({"effect": None, "route": None, "parts": None, "named": None, "filed": NOW - 1, "kind": "task"},
+                   {"shape_from": NOW - 86400}, NOW)
+    chk(lambda: got[0] is True, "a task filed a second ago is due (%s)" % (got,))
+    iid = "RIMMANDRAKE_TEST_SHAPE_NEW_TICKET_DUE_AT_FIRST_TICK"
+    file_item(iid)
+    import control as C
+    C.init(os.environ["RM_CONTROL_DB"])     # an empty store of this test: no pause, nothing off (read, never "blind")
+    g = LD().gather({"items": {}})
+    d = (g["items"] or {}).get(iid) or {}
+    chk(lambda: d.get("shape_due") is True, "the lane's tick facts: the new ticket is due for Shape (%s)"
+        % {k: d.get(k) for k in ("shape_due", "shape_why")})
+    # room for every due ticket of this test's ledger (the earlier tests filed other new tickets, due at once as well)
+    rows, launches = LD().decide(dict(CFG, max_live=99), {"items": {}}, g, time.time())
+    by = {r["item"]: r for r in rows}
+    r = by.get(iid) or {}
+    inb = [x for x in rows if iid in ((x.get("bundle") or {}).get("members") or [])]
+    chk(lambda: (r.get("decision") == "shape" and iid in launches) or inb or r.get("decision") == "bundled",
+        "the lane's tick puts it in a Shape run, an onboarding run or a bundle on that tick (%s)"
+        % {k: r.get(k) for k in ("decision", "why", "kind")})
+
+
+def t_an_owed_ticket_is_never_due():
+    cfg = {"shape_from": NOW - 86400}
+    owed = {"effect": None, "route": None, "parts": None, "named": None, "filed": NOW - 300, "kind": "owed"}
+    got = LS().due(owed, cfg, NOW)
+    chk(lambda: got[0] is False and "owed" in got[1], "an owed ticket filed 5 minutes ago is not due (%s)" % (got,))
+    chk(lambda: LS().due(dict(owed, filed=NOW - 90 * 86400), cfg, NOW)[0] is False, "nor at any age")
+    chk(lambda: LS().due(dict(owed, named=NOW - 60), cfg, NOW)[0] is False, "nor when named")
+    iid = "RIMMANDRAKE_TEST_SHAPE_OWED_TICKET_NEVER_DUE"
+    cli("file", iid, "--for", "BENCH", "--kind", "owed", "--title", "t " + iid, "--why", "selftest")
+    x = world().items.get(iid)
+    chk(lambda: x is not None and LS().facts(x).get("kind") == "owed", "facts() carries the kind (%s)"
+        % (LS().facts(x) if x else None))
+    import work_bundle as WB
+    chk(lambda: x is not None and not WB.is_old(x), "an owed ticket is never an old ticket of an onboarding run")
+    g = LD().gather({"items": {}})
+    d = (g["items"] or {}).get(iid) or {}
+    chk(lambda: not d.get("shape_due"), "gather: the owed ticket is not due (%s)" % d.get("shape_why"))
+    ob = g.get("onboard") or {}
+    mem = [m for h in (ob.get("homes") or {}).values() for m in h.get("members") or []]
+    chk(lambda: iid not in mem, "gather: the owed ticket is in no onboarding home (%s)" % mem)
 
 
 def t_a_kept_promise_that_owes_a_guard_enters_shape():
@@ -564,7 +614,7 @@ def t_status_lists_every_item_due_for_shape():
     file_item(iid)
     ld, out = LD(), []
     keep = ld.load_cfg
-    ld.load_cfg = lambda *a, **k: {"shape_from": 0.5, "shape_grace_h": 0}
+    ld.load_cfg = lambda *a, **k: {"shape_from": 0.5}
     import builtins
     real = builtins.print
     builtins.print = lambda *a, **k: out.append(" ".join(str(x) for x in a))
@@ -587,8 +637,13 @@ def t_the_shape_brief_asks_for_the_need():
 def t_each_limit_names_its_danger():
     with open(os.path.join(HERE, "list_dispatch.json"), encoding="utf-8") as f:
         cfg = json.load(f)
-    for k in ("shape_grace_h", "shape_from"):
-        chk(lambda k=k: k in cfg and str(cfg.get("_%s_doc" % k) or "").strip(), "%s has its danger doc" % k)
+    chk(lambda: "shape_from" in cfg and str(cfg.get("_shape_from_doc") or "").strip(), "shape_from has its danger doc")
+    chk(lambda: not [k for k in cfg if "grace" in k], "no wait by time before Shape is set (%s)"
+        % [k for k in cfg if "grace" in k])
+    for name in ("list_shape.py", "list_dispatch.py", "work_bundle.py"):
+        with open(os.path.join(HERE, name), encoding="utf-8") as f:
+            src = f.read()
+        chk(lambda src=src: "shape_grace_h" not in src, "%s reads no shape_grace_h and holds no default for it" % name)
 
 
 def t_a_named_item_of_an_onboard_home_joins_its_onboarding_run():
@@ -616,13 +671,13 @@ def main():
     X.update(root=os.path.join(top, "root"))
     os.makedirs(X["root"])
     keys = ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS", "RIMFLOW_GITINDEX", "RIMFLOW_PROBE", "RM_LIST_EFFECT_ROOT",
-            "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT")
+            "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT", "RM_WORK_BUNDLE_DIR")
     saved = {k: os.environ.get(k) for k in keys}
     os.environ.update(RIMFLOW_LEDGER=os.path.join(top, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(top, "items"),
                       RIMFLOW_GITINDEX="off", RIMFLOW_PROBE="no-reading", RM_LIST_EFFECT_ROOT=X["root"],
                       RM_CONTROL_DB=os.path.join(top, "control.db"),
                       RM_PIPELINE_PAUSE_FILE=os.path.join(top, "pause.json"),
-                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"))
+                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_WORK_BUNDLE_DIR=os.path.join(top, "wb"))
     os.environ.pop("RM_ROLE_UNIT", None)
     os.makedirs(os.environ["RIMFLOW_ITEMS"])
     try:
@@ -635,7 +690,8 @@ def main():
                   t_the_item_check_covers_every_part,
                   t_holds_keeps_fails_apart_from_could_not_look,
                   t_the_ledger_carries_the_shape,
-                  t_old_items_enter_only_when_named, t_a_kept_promise_that_owes_a_guard_enters_shape,
+                  t_old_items_enter_only_when_named, t_a_new_ticket_is_due_at_the_first_tick,
+                  t_an_owed_ticket_is_never_due, t_a_kept_promise_that_owes_a_guard_enters_shape,
                   t_a_naming_can_be_taken_off,
                   t_enter_names_a_checked_item_for_its_second_look,
                   t_the_lane_launches_a_shape_run_through_every_gate,

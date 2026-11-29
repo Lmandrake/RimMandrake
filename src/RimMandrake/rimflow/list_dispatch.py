@@ -16,8 +16,10 @@ oldest item that another waits on, then oldest filing, one decision:
   blind | no_effect  the check is unmeasured | the item has no check
   adopt           no check, but its ## verify names an existing *_accept.py: attached as `cmd:python3 <path>` (seen
                   failing by the step-1 gate); nothing launches on that tick
-  shape           no check and no route, and due for Shape (list_shape.due: named, or filed after shape_from and older
-                  than shape_grace_h): one Shape run (opus, the brief roles/list_shape.md), through every gate below. It
+  owed            a ticket of kind owed is its filer's own act (list_shape.filer_owns): nothing is shaped, adopted,
+                  closed, bundled or launched on it, with or without a check
+  shape           no check and no route, and due for Shape (list_shape.due: named, or filed after shape_from, at the
+                  first tick after its filing; no wait by time): one Shape run (opus, the brief roles/list_shape.md), through every gate below. It
                   shapes the item and, when the item is small, does its work in the same run. A `large` Shape run is not
                   counted as a Work run. A Shape run that left neither check nor route reads stopped. A due item whose
                   acceptance script was refused or is too heavy to adopt also reads shape
@@ -69,7 +71,7 @@ oldest item that another waits on, then oldest filing, one decision:
                   ready row of a system whose bundle is live reads bundle_live; a member its bundle refused reads stopped;
                   a lead whose room is a host runs its whole bundle on that host (work_bundle.launch_remote)
   onboard         the row `-onboard`: one onboarding run per home of an on class (list_dispatch.json onboard_classes)
-                  that holds old tickets (no check, no route, no shaped split, older than shape_grace_h) and has no live
+                  that holds old tickets (no check, no route, no shaped split, not owed; any age) and has no live
                   bundle, with no hand (onboard_step; work_bundle part 8; brief roles/list_onboard.md). A lead of the
                   home's bundle takes them; else the home's first Shape row leads it; else it takes room as a launch
                   does, SteveDesktop first. The row names the homes started, those not started and why, and each
@@ -657,6 +659,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             continue
         if it.get("off"):
             put("off", it["off"])
+            continue
+        own = _filer_owns(it)
+        if own:     # its filer's own act: state, not a wait by time, keeps the lane off it (boundary an-owed-ticket-is-not-the-lanes)
+            put("owed", own)
+            if run.get("live") or run.get("bundle"):
+                row["live_run"] = True
             continue
         claimed = it.get("claimed") if not att else None     # the lease of a run of ours never stops our next run
         shape = judge = live_game = repair = offer = False
@@ -1756,7 +1764,8 @@ def no_home_cands(items, now, cfg, system, parked, off, held, leased, placed):
             if getattr(x, "state", None) in CLOSED or i in placed:
                 continue
             sf = LS.facts(x)
-            if not LS.needs_shape_run(sf) or sf.get("named") or sf.get("filed") is None or sf["filed"] >= frm:
+            if LS.filer_owns(x) or not LS.needs_shape_run(sf) or sf.get("named") or sf.get("filed") is None \
+                    or sf["filed"] >= frm:
                 continue
             s = system(i)
             if not s or not str(s).startswith(("item:", "cause:")):
@@ -1874,7 +1883,7 @@ def join_candidates(cands, now, want, system, facts, lease, off, held, refused):
     for i in sorted(cands):
         x = cands[i]
         try:
-            if lease(x) == "live" or refused(i):
+            if lease(x) == "live" or refused(i) or _filer_owns(x):
                 continue
             wu = getattr(x, "wait_until", None)
             if wu:
@@ -1900,6 +1909,12 @@ def join_candidates(cands, now, want, system, facts, lease, off, held, refused):
     return out
 
 
+def _filer_owns(x):
+    """list_shape.filer_owns: why the lane leaves a ticket (an Item or a row dict) to its filer, or None."""
+    import list_shape as LS
+    return LS.filer_owns(x)
+
+
 def onboard_facts_safe(fn):
     """-> fn(), or {"could_not_look": cause} when it raises: an unread list is never an empty one."""
     try:
@@ -1915,8 +1930,7 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
     import model as LM
     import mod_work as MW
     import work_bundle as WB
-    grace = float(cfg.get("shape_grace_h", 24)) * 3600
-    old = {i: x for i, x in open_.items() if WB.is_old(x, now, grace)}
+    old = {i: x for i, x in open_.items() if WB.is_old(x)}
     ref = WB.refusals(LM.read())
     busy = {}
     for b in bundles.values():
@@ -2643,8 +2657,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
         return
     for r in rows:
         if r is not row and r["item"] in (rec.get("left_out") or {}):
-            r.update(decision="host_left_out", why="the sort on %s left it out of the bundle: %s" % (
-                b["host"], rec["left_out"][r["item"]]))
+            if b.get("host"):
+                r.update(decision="host_left_out", why="the sort on %s left it out of the bundle: %s" % (
+                    b["host"], rec["left_out"][r["item"]]))
+            else:       # work_bundle.run_holds: a live run of its own (a hand launch) took it first
+                r.update(decision="live", why="left out of the bundle: %s" % rec["left_out"][r["item"]])
     if rc == 3:         # the host launched nothing and said why (its own live bundle, its sort closed all, a refusal)
         own = (rec.get("left_out") or {}).get(row["item"])     # the lead left out too: its own row names the host's reason
         row.update(decision=rec["decision"], why=_one(rec["launch_out"], 300) + (
@@ -2661,9 +2678,11 @@ def launch_bundle_row(cfg, st, row, items, now, do_launch, remote=None, rows=())
                                              "bundle": rec.get("id"), "failed": None if unit else
                                              "never started: " + (_one(rec.get("launch_out"), 400) or "rc %s" % rc)})
     if unit:
+        gone = (rec.get("left_out") or {}).get(row["item"]) if not b.get("host") else None
         row.update(decision="launched", unit=unit, model=model, bundle_id=rec["id"],
-                   why="work bundle %s of %s: %d member(s), %s%s" % (rec["id"], b["system"], len(rec["members"]), model,
-                                                                    " on %s" % b["host"] if b.get("host") else ""))
+                   why="work bundle %s of %s: %d member(s), %s%s%s" % (
+                       rec["id"], b["system"], len(rec["members"]), model, " on %s" % b["host"] if b.get("host") else "",
+                       "; led by %s, as this row's own ticket was left out: %s" % (rec.get("lead"), gone) if gone else ""))
     else:
         row.update(decision="launch_failed", why=_one(rec.get("launch_out"), 300))
 

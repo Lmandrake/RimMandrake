@@ -347,7 +347,8 @@ def t_blind_roles_get_none():
                          "brief_src": src, "env": {IP.ROLE_ENV: "examiner"}}, state)
         progress = ev("note", 7, text="PROGRESS: the first part is read")
 
-        def launch(seat, item, brief, model, max_s, budget, clone, skip_launch_checks, env, resume_session, extra):
+        def launch(seat, item, brief, model, max_s, budget, clone, skip_launch_checks, env, resume_session, extra,
+                   admit=None):     # admit: the bundle check of a hand launch (work_bundle.hand_admit), not read here
             return DH._launch_locked(seat, item, brief, model, max_s, budget, 10.0, None, clone, clone,
                                      skip_launch_checks=skip_launch_checks, env=env, resume=(resume_session, projects),
                                      extra=extra)

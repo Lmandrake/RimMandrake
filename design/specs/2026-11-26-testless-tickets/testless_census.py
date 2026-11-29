@@ -5,7 +5,7 @@ Item RIMMANDRAKE_PROVE_TESTLESS_TICKETS_ROUTE_HE_WAS_TOLD_NONE; page one_page.md
 Read-only: it changes no ticket, launches nothing. "No test" is list_shape.needs_shape_run, the lane's own reading.
 
 The routes that give a ticket a test with no hand (code, not titles):
-  Shape stage   list_shape.due: a non-mod ticket named for Shape, or filed at or after shape_from (it waits shape_grace_h)
+  Shape stage   list_shape.due: a non-mod ticket named for Shape, or filed at or after shape_from (at the first tick; an owed ticket never)
   no-home step  list_dispatch.no_home_names: an old ticket with no home that no rule places is named for Shape, from
                 no_home_shape_from (rule homes: list_home.rule_home, written by the same tick)
   age line      list_dispatch.block_age / work_bundle.ready_split(stale): a block with no end, idle, is taken past
@@ -228,12 +228,7 @@ def gather(now=None):
         d, why = LS.due(sf, cfg, now)
         if d:
             return why
-        if x.kind and not LS.needs_shape_run(sf):
-            return None
-        frm = cfg.get("shape_from")
-        if frm and sf.get("filed") is not None and sf["filed"] >= LS._epoch(frm):
-            return "%s (it enters after its filer's grace)" % why     # filed after shape_from: only the grace is left
-        return None
+        return None     # no wait by time since 2026-11-29: a ticket filed after shape_from that is not due is owed
 
     def off(x):
         o, cnl = LD._off(x.id, LD.mod_of(x.id, x.title, mods))

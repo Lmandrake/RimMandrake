@@ -241,6 +241,10 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   or git read cannot be read is held. Measured 2026-11-25 9:05 AM PST: a Shape run on pipeline code, whose title named
   FlowWorks, held FlowWorks's in-game visit while ArchBig read FREE. Does not survive: a lane run that starts a mod edit
   after a mod run launched beside it (the lane already launches beside a live mod run).
+- **an-owed-ticket-is-not-the-lanes.** A ticket of kind `owed` is its filer's own act: it reads `owed` on every tick,
+  with or without a check, and the lane shapes, bundles, adopts, closes and launches nothing on it. Why: the 24-hour wait
+  before a ticket with no check was removed on 2026-11-29 (the owner: "No pauses on crap like that."), and state, not
+  time, keeps the lane off a ticket its filer works itself. Test: `t_an_owed_ticket_is_not_the_lanes`.
 - **a-claimed-item-is-not-the-lanes.** An item that is `doing` under a live lease, with no lane run on it, reads
   `claimed`: it is not launched and not adopted. The lease of the lane's own run does not stop its second run.
 - **a-raised-item-goes-first.** Items that `rimflow raise` raised come before every other item, in the order they were

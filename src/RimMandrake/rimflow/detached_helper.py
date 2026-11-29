@@ -1865,9 +1865,11 @@ def _refusal(res):
 
 
 def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.run, known=None, clone=None, sleep=time.sleep,
-           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None):
+           events_dir=None, skip_launch_checks=None, env=None, resume_session=None, projects=None, extra=None, admit=None):
     """-> (exit code, text). extra: fields the run's record carries from creation (`continue_on_cap`, a
-    continuation's chain: left_open_continue.py). Refuses an unknown item, one not filed on origin/main, a bad model or seat, an empty brief, and
+    continuation's chain: left_open_continue.py). admit(item) -> a refusal or None, read under work_bundle.admit_lock
+    just before the record is written (main passes work_bundle.hand_admit for a hand launch: boundary
+    design/specs/2026-11-24-work-bundles/boundary.md, a-hand-launch-and-a-bundle-never-take-one-ticket). Refuses an unknown item, one not filed on origin/main, a bad model or seat, an empty brief, and
     (a by-card brief missing its card's words is completed by card_repair, never refused)
     a clone another run still holds (after waiting for one that is being given back).
     The ticket preflight runs here and refuses nothing (RIMMANDRAKE_BACKTEST_PREFLIGHT_OVER_REAL_PAST_TICKETS): its new
@@ -1883,7 +1885,7 @@ def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.
     code, text = 1, ""
     try:
         code, text = _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir,
-                             skip_launch_checks, pf, env, resume=(resume_session, projects), extra=extra)
+                             skip_launch_checks, pf, env, resume=(resume_session, projects), extra=extra, admit=admit)
     finally:
         try:
             tail = pf.finish()
@@ -1904,7 +1906,7 @@ def _RL():
 
 
 def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir, skip_launch_checks, pf,
-            env=None, resume=(None, None), extra=None):
+            env=None, resume=(None, None), extra=None, admit=None):
     now = now or time.time()
     bad = pf.gate("I1", lambda: None if seat in SEATS else "refused: seat %r is not one of %s" % (seat, ", ".join(SEATS)),
                   judge=_refusal)
@@ -1960,7 +1962,7 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
         return 2, held
     with clone_lock(dest):
         code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
-                                    pf, env, resume=resume, extra=extra)
+                                    pf, env, resume=resume, extra=extra, admit=admit)
     return code, "\n".join([text] + notes) if notes else text
 
 
@@ -1970,7 +1972,7 @@ def clone_can_start(clone):
 
 
 def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks=None, pf=None,
-                   env=None, resume=(None, None), extra=None):
+                   env=None, resume=(None, None), extra=None, admit=None):
     resume_session, projects = resume
     pf = pf or _NoShadow("no preflight handed in")
     held = clone_holders(dest, runner, now, kept_ok=bool(clone))     # again, under the lock: no waiting now
@@ -2018,7 +2020,18 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         rec["launch_checks_did_not_run"] = notes
     if getattr(pf, "run_id", None):
         rec["preflight_run"] = pf.run_id
-    unit = reserve_record(rec, root)    # a name no other run's record holds; never overwrites one
+    if admit is None:
+        unit = reserve_record(rec, root)    # a name no other run's record holds; never overwrites one
+    else:       # the check and the record under one lock: a bundle cannot take the ticket between them
+        import work_bundle as WB
+        lk = WB.admit_lock()
+        try:
+            refused = admit(item)
+            if refused:
+                return 2, refused
+            unit = reserve_record(rec, root)
+        finally:
+            lk.close()
     try:    # past its record a launch never leaves it `launching` unasked (raised_launch)
         try:    # the brief as given, so a run a fleet stop killed can be relaunched without its transcript (stop_resume)
             rec["brief_src"] = os.path.join(runs_dir(root), unit + ".brief.src.md")
@@ -2973,6 +2986,16 @@ def env_of(args):
     return env
 
 
+def hand_admit_of(args):
+    """-> work_bundle.hand_admit for a hand launch (no --by-program, no --skip-launch-checks), else None: a program
+    reads the bundles in its own sort, and the bypass is the Conductor's (boundary
+    design/specs/2026-11-24-work-bundles/boundary.md, a-hand-launch-and-a-bundle-never-take-one-ticket)."""
+    if getattr(args, "by_program", None) or getattr(args, "skip_launch_checks", None):
+        return None
+    import work_bundle as WB
+    return WB.hand_admit
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -3082,7 +3105,7 @@ def main(argv=None):
                 rc, text = launch({"CONDUCTOR": "BENCH"}.get(args.seat.upper(), args.seat.upper()), args.item, brief,
                                   args.model, args.max_s, budget, clone=args.clone,
                                   skip_launch_checks=args.skip_launch_checks, env=env, resume_session=session,
-                                  extra=extra or None)
+                                  extra=extra or None, admit=hand_admit_of(args))
                 text = (first + "\n" if first else "") + carried + text
             if rc == 0 and launch is OWN_LAUNCH:     # the writer reads the faults of the brief's new sentences; it refuses nothing
                 prose = prose_after(written, args.item, pre)

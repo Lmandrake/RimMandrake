@@ -13,7 +13,8 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_list_sh
 ## How it works, in one paragraph
 
 An open item with no outcome check and no route is due for Shape when it is named (`rimflow shape <ID> --enter`), or
-when it was filed after Shape went live (`shape_from`) and is older than `shape_grace_h`. An old item of a home of an
+when it was filed after Shape went live (`shape_from`): it is due at the first tick after its filing, whoever filed
+it. No wait by time stands before it. A ticket of kind `owed` is never due: it is its filer's own act. An old item of a home of an
 on class (`onboard_classes`) is shaped in its home's onboarding run instead, with the other old items of that home
 (`design/specs/2026-11-24-work-bundles/boundary.md` §Onboarding old tickets by home). The lane
 (`list_dispatch.py`) launches one Shape run on a due item, through every gate a Work run passes. The run applies the
@@ -89,8 +90,18 @@ skills or models, or the run needs help. Asking for help (a `LEFT OPEN:` note, a
   item has its check). A routed item stays refused and nothing is written. Before 2026-11-27, `--enter` refused every
   checked item, while the lane's `reshape` row asked for exactly that `--enter`.
 - **old-items-enter-only-when-named.** An open item with no check and no route is due for a Shape run of its own only
-  when it is named, or it was filed at or after `shape_from` and is at least `shape_grace_h` old. Each reading says why
-  in words.
+  when it is named, or it was filed at or after `shape_from`. Each reading says why in words.
+- **a-new-ticket-is-due-at-the-first-tick.** A ticket filed at or after `shape_from` with no check, no route and no
+  shaped split is due at the first tick after its filing, whoever filed it: `list_shape.due` reads due 5 minutes after
+  the filing, and the lane's tick puts it in a Shape run, an onboarding run or a bundle on that tick. Why: the 24-hour
+  wait that stood here (`shape_grace_h`) held five tickets a day on 2026-11-28 with both machines idle, and the owner
+  ordered it gone on 2026-11-29 ("No pauses on crap like that."). The danger that the wait guarded (a lane run on a
+  ticket that its filer is about to close or to work itself) is guarded by state: a ticket of kind `owed` (next
+  promise), a live lease or a live run on it, a wait ahead, a block, a route and `pipe off` each keep it out.
+- **an-owed-ticket-is-never-due.** A ticket of kind `owed` is its filer's own act (`owed.py`). It is never due for Shape,
+  never old for an onboarding run, never a member of a bundle, and the lane launches no run on it: its row reads
+  `owed`. Why: the Conductor files an owed act to do it himself, and a lane run on it is the spent run that the old
+  wait guarded.
 - **a-kept-promise-that-owes-a-guard-enters-shape.** An item that an outage reopened from a close (`live_from`), whose
   live promise holds again (no `live_broken`), and that stays open only because it owes a guard (`model.guard_owed`;
   `kept` leaves such a fix open), is due for Shape at once, whatever its filing time, while it is `ready` or `proposed`
@@ -127,7 +138,7 @@ skills or models, or the run needs help. Asking for help (a `LEFT OPEN:` note, a
   or due, by age too.
 - **the-shape-brief-asks-for-the-need.** The brief names the item, the worth-the-touch test, the four routes, the
   `fooled_by` line, the size rule, and the `rimflow shape` command.
-- **each-limit-names-its-danger.** `shape_grace_h` and `shape_from` in `list_dispatch.json` each have a `_<name>_doc`
-  that names the danger it guards.
+- **each-limit-names-its-danger.** `shape_from` in `list_dispatch.json` has a `_shape_from_doc` that names the danger
+  it guards. No `shape_grace_h` key is set, in the file or as a default in code.
 
 Later lists beside this page: `polish.md`.

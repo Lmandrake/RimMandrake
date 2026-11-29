@@ -1266,12 +1266,13 @@ def old(iid, home=None, **kw):
 
 
 def onboard_world():
-    """Four old tickets of pipeline:bridge (one blocked), two of game:flight, one of machine:SteveDesktop, a young one,
-    one with a check, one with no home."""
+    """Four old tickets of pipeline:bridge (one blocked), two of game:flight, one of machine:SteveDesktop, an owed one
+    filed an hour ago (its filer's own act: never old, whatever its age), one with a check, one with no home."""
     items = {"B1": old("B1", "pipeline:bridge"), "B2": old("B2", "pipeline:bridge"), "B3": old("B3", "pipeline:bridge"),
              "B4": old("B4", "pipeline:bridge"),
              "BX": old("BX", "pipeline:bridge", blocked=True, blocked_reason="waits for the bridge v3 port"),
-             "BY": old("BY", "pipeline:bridge", created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 3600))),
+             "BY": old("BY", "pipeline:bridge", kind="owed",
+                       created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 3600))),
              "BC": old("BC", "pipeline:bridge", effect="cmd:false"),
              "G1": old("G1", "game:flight"), "G2": old("G2", "game:flight"),
              "S1": old("S1", "machine:SteveDesktop"), "LONE": old("LONE")}
@@ -1281,7 +1282,7 @@ def onboard_world():
 def onboard_facts_of(W, items, left_out=None):
     reading = lambda it: {"mod": None}  # noqa: E731
     left_out = left_out or (lambda i: ("it is blocked: %s" % items[i].blocked_reason) if items[i].blocked else None)
-    old_ = {i: x for i, x in items.items() if W.is_old(x, NOW, 24 * 3600)}
+    old_ = {i: x for i, x in items.items() if W.is_old(x)}
     got = W.onboard_homes(old_, lambda i: W.system_of(items[i], reading, items), left_out)
     got["items"] = {i: {"title": x.title, "state": x.state} for i, x in old_.items()}
     return got
@@ -1299,9 +1300,9 @@ def lane_decide(ob, rows_items=None, cfg=None, facts_extra=None):
 def t_old_tickets_are_onboarded_by_home():
     W = WB()
     items = onboard_world()
-    chk(lambda: W.is_old(items["B1"], NOW, 24 * 3600) and not W.is_old(items["BY"], NOW, 24 * 3600)
-        and not W.is_old(items["BC"], NOW, 24 * 3600), "is_old: no check and older than the grace; a young one and one "
-                                                       "with a check are not old")
+    young = old("YOUNG", "pipeline:bridge", created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 300)))
+    chk(lambda: W.is_old(items["B1"]) and W.is_old(young) and not W.is_old(items["BY"]) and not W.is_old(items["BC"]),
+        "is_old: no check, of any age (one filed 5 minutes ago too); an owed one and one with a check are not old")
     ob = onboard_facts_of(W, items)
     rows, launches, by = lane_decide(ob)
     leads = [r for r in rows if r.get("bundle")]
@@ -1642,7 +1643,8 @@ def t_the_page_shows_each_onboarding_run():
 def t_the_mods_own_bundle_onboards_its_old_tickets():
     W = WB()
     items = {"MO_OLD": old("MO_OLD", "mod:FlowWorks"), "MO_RED": old("MO_RED", "mod:FlowWorks", effect="cmd:x"),
-             "MO_YOUNG": old("MO_YOUNG", "mod:FlowWorks", created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 60)))}
+             "MO_YOUNG": old("MO_YOUNG", "mod:FlowWorks", created_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 60))),
+             "MO_OWED": old("MO_OWED", "mod:FlowWorks", kind="owed")}
 
     def reading(it):
         h = (it.home or {}).get("home", "")
@@ -1650,13 +1652,101 @@ def t_the_mods_own_bundle_onboards_its_old_tickets():
     kw = dict(items=items, reading=reading, prose_of=lambda i: "", refused={}, leased=lambda it: False)
     on = W.mod_members("FlowWorks", set(), NOW, onboard=True, **kw)
     off = W.mod_members("FlowWorks", set(), NOW, onboard=False, **kw)
-    chk(lambda: on == ["MO_OLD", "MO_RED"] and off == ["MO_RED"],
-        "mod_members: with mod on, an old ticket of the mod joins its bundle; off, a ticket with no test stays out; a "
-        "young one never (%s / %s)" % (on, off))
+    chk(lambda: on == ["MO_OLD", "MO_RED", "MO_YOUNG"] and off == ["MO_RED"],
+        "mod_members: with mod on, an old ticket of the mod joins its bundle, one filed a minute ago too (no wait by "
+        "time); off, a ticket with no test stays out; an owed one never (%s / %s)" % (on, off))
     rec = W.new_record("mod:FlowWorks", ["ROAD", "MO_OLD", "MO_RED"], "why", "maturation", NOW)
     note = W.holder_note(rec, items, {"MO_OLD": None, "MO_RED": "cmd:x"})
     chk(lambda: "MO_OLD" in note and "roles/list_onboard.md" in note,
         "holder_note: an old member is sent through the onboarding role (%s)" % note[-400:])
+
+
+def t_an_owed_ticket_joins_no_run():
+    """RIMMANDRAKE_REMOVE_FILER_GRACE_WINDOW_TICKETS_WAITED_A_DAY: the kind owed is the state guard that replaced the
+    24-hour wait: an owed ticket is never old, never a joiner, never a mod member, with or without a check."""
+    import types
+    import list_dispatch as LD
+    W = WB()
+    young = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - 300))
+    ow, task = old("OW_OWED", "pipeline:x", kind="owed", created_at=young), old("OW_TASK", "pipeline:x", kind="task",
+                                                                                 created_at=young)
+    chk(lambda: not W.is_old(ow) and W.is_old(task), "is_old: an owed ticket filed 5 minutes ago is not old; its twin "
+                                                     "of kind task is")
+    x = lambda **kw: types.SimpleNamespace(**dict({"wait_until": None, "title": "t", "kind": "bug",  # noqa: E731
+                                                   "created_at": "2026-11-24T00:00:00Z"}, **kw))
+    got = LD.join_candidates({"J": x(), "JO": x(kind="owed")}, NOW, want={"pipeline:x"},
+                             system=lambda i: "pipeline:x", facts=lambda t: ([], False), lease=lambda t: None,
+                             off=lambda i: (None, None), held=lambda i: None, refused=lambda i: None)
+    chk(lambda: got == {"J": "pipeline:x"}, "join_candidates: an owed ticket never joins a bundle (%s)" % got)
+    items = {"MW_OWED_TESTED": old("MW_OWED_TESTED", "mod:FlowWorks", kind="owed", effect="cmd:x"),
+             "MW_OWED": old("MW_OWED", "mod:FlowWorks", kind="owed"),
+             "MW_TESTED": old("MW_TESTED", "mod:FlowWorks", effect="cmd:x")}
+
+    def reading(it):
+        h = (it.home or {}).get("home", "")
+        return {"mod": h[4:] if h.startswith("mod:") else None}
+    got = W.mod_members("FlowWorks", set(), NOW, onboard=True, items=items, reading=reading, prose_of=lambda i: "",
+                        refused={}, leased=lambda it: False)
+    chk(lambda: got == ["MW_TESTED"], "mod_members: an owed ticket joins no mod bundle, with or without a test (%s)" % got)
+
+
+def t_a_hand_launch_and_a_bundle_never_take_one_ticket():
+    """RIMMANDRAKE_REMOVE_FILER_GRACE_WINDOW_TICKETS_WAITED_A_DAY: the case is real. The lane's tick read the run records,
+    then a hand detached_helper launch on HX wrote its record, then the lane writes a bundle led by HA with HX a member.
+    The two runs use two clones, so the clone lock does not see it. Both acts take the ticket under the store's lock."""
+    import detached_helper as DH
+    W = WB()
+    items = {"HA": item("HA", home="pipeline:race", effect="cmd:x"), "HX": item("HX", home="pipeline:race")}
+    hand = {"unit": "rm-detached-bench-hx-hand-1", "item": "HX", "seat": "BENCH", "status": "launching",
+            "at": time.time(), "clone": "/nowhere/HX.det"}
+    DH.write_record(hand)
+    log = []
+    try:
+        rc, rec = W.launch_bundle("pipeline:race", ["HA", "HX"], items, "a test", "workshop", now=NOW,
+                                  launcher=fake_launch(log))
+        chk(lambda: rc == 0 and rec["members"] == ["HA"] and hand["unit"] in str((rec.get("left_out") or {}).get("HX")),
+            "launch_bundle: a member that a live hand run holds is left out, with the run named (%s %s)"
+            % (rc, {k: rec.get(k) for k in ("members", "left_out")} if isinstance(rec, dict) else rec))
+        if isinstance(rec, dict) and rec.get("id"):
+            W.store_write(dict(W.store_read(rec["id"]) or rec, state="ended"))
+        rc2, why = W.launch_bundle("pipeline:race", ["HX"], items, "a test", "workshop", now=NOW + 5,
+                                   launcher=fake_launch(log))
+        chk(lambda: rc2 == 2 and hand["unit"] in str(why) and len(log) == 1,
+            "launch_bundle: when a live run holds every member, nothing launches and it says why (%s %s)" % (rc2, why))
+        if isinstance(why, dict) and why.get("id"):       # a fault let it launch: end it, so the next part is read alone
+            W.store_write(dict(W.store_read(why["id"]) or why, state="ended"))
+    finally:
+        DH.write_record(dict(hand, status="finished"))
+    # the other order: the bundle holds HX first, then a hand launch on HX is refused, naming the bundle and the pass
+    rc, rec = W.launch_bundle("pipeline:race", ["HA", "HX"], items, "a test", "workshop", now=NOW + 9,
+                              launcher=fake_launch(log, "rm-detached-bench-ha-bundle-1"))
+    try:
+        chk(lambda: rc == 0 and isinstance(rec, dict), "the bundle of HA and HX launches (%s %s)" % (rc, rec))
+        why = W.hand_admit("HX", env={})
+        chk(lambda: rc == 0 and why and rec["id"] in why and "--skip-launch-checks" in why,
+            "hand_admit: a hand launch on a member of a live bundle is refused, naming the bundle and the pass (%s)" % why)
+        chk(lambda: W.hand_admit("HX", env={W.ENV: (rec or {}).get("id")}) is None,
+            "hand_admit: the bundle's own launch (its id in the env) is admitted")
+        chk(lambda: W.hand_admit("SOME_OTHER_TICKET", env={}) is None, "hand_admit: a ticket in no bundle is admitted")
+        chk(lambda: W.admit_lock is W._lock, "both acts take the ticket under one lock: the bundle store's")
+        caps = []
+        real = DH.launch
+        DH.launch = lambda *a, **k: caps.append(k.get("admit")) or (0, "DETACHED stub")
+        try:
+            import contextlib
+            import io
+            for extra in ([], ["--by-program", "list_dispatch"], ["--skip-launch-checks", "the Conductor's bypass"]):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    DH.main(["launch", "--seat", "BENCH", "--item", "HX", "--brief", "b", "--budget-usd", "1",
+                             "--model", "sonnet"] + extra)
+        finally:
+            DH.launch = real
+        chk(lambda: len(caps) == 3 and caps[0] is W.hand_admit and caps[1] is None and caps[2] is None,
+            "detached_helper main: a hand launch is admitted by hand_admit; a program's launch and the bypass are not "
+            "(%s)" % caps)
+    finally:
+        if isinstance(rec, dict) and rec.get("id"):
+            W.store_write(dict(W.store_read(rec["id"]) or rec, state="ended"))
 
 
 def t_a_mod_bundle_takes_an_old_ticket_past_a_block_with_no_end():
@@ -1953,6 +2043,7 @@ def main():
               t_a_routed_member_has_an_outcome, t_a_rehomed_member_has_an_outcome,
               t_an_onboarding_on_a_host_keeps_its_old_tickets,
               t_the_page_shows_each_onboarding_run, t_the_mods_own_bundle_onboards_its_old_tickets,
+              t_an_owed_ticket_joins_no_run, t_a_hand_launch_and_a_bundle_never_take_one_ticket,
               t_a_mod_bundle_takes_an_old_ticket_past_a_block_with_no_end,
               t_a_code_bundle_gets_one_fresh_read, t_every_lane_ticket_has_a_real_home,
               t_a_home_holds_until_five_or_the_hold_time, t_the_replay_of_nov_27_reads_a_median_of_five,

@@ -20,8 +20,9 @@ ready), the onboarding route's old-ticket filter.
                                                                         the live routes (replay_live), each rule of RULES
     python3 src/RimMandrake/rimflow/bundle_replay.py --lane --day D     the live lane's own figures (ticks.jsonl)
 
-replay_live models what replay does not: the Shape route (a ticket with no check is unseen until shape_grace_h, then a
-Shape row that is never held), the onboarding route (old tickets of a pipeline: or machine: home in one run that reads no
+replay_live models what replay does not: the Shape route (a ticket with no check is a Shape row at its filing, never
+held; past_wait_s replays the 24-hour wait that the lane ran on 2026-11-23 to 27, for the check against those days; a
+ticket of kind owed never arrives), the onboarding route (old tickets of a pipeline: or machine: home in one run that reads no
 hold), a filer that closes or claims its ticket first, and switches for the code review and game work pauses.
 """
 import argparse
@@ -122,14 +123,16 @@ def replay(fx, hold_s, full_n=5, reader_home=True, urgent_rule=True, room=ROOM, 
 
 # ---- the live routes (item RIMMANDRAKE_BUNDLE_SHAPE_ROWS_BY_HOME_HOLD_HELD_NOTHING) -------------------------------------
 # The replay above makes each arrival ready at its filing and holds every bundle. The live lane does not: a ticket with
-# no check is unseen until shape_grace_h after its filing, then it is a Shape run that is never held; an old ticket of a
+# no check is a Shape run at its filing that is never held (no wait by time since 2026-11-29; past_wait_s replays the
+# 24-hour wait the lane ran on 2026-11-23 to 27, so the replay can be checked against the lane of those days); an old ticket of a
 # pipeline: or machine: home starts in that home's onboarding run, which reads no hold; an old ticket of a cause: or
 # item: home starts only as a Shape run of its own. replay_live models those routes over LIVE_ARRIVALS, which
 # build_live made from the ledger (each ticket filed 2026-11-23 to 27 PST, with the times of its check, route, claim,
 # home and close) and the lane's own records (which tickets a lane launch took).
 
 LIVE_ARRIVALS = os.path.join(REPO, "design", "specs", "2026-11-24-work-bundles", "arrivals_live_2026-11-23_to_27.json")
-GRACE_S = 24 * 3600     # list_dispatch.json shape_grace_h, as it read 2026-11-23 to 27
+PAST_WAIT_S = 24 * 3600     # the wait before a ticket with no check that the lane ran on 2026-11-23 to 27 (removed
+                            # 2026-11-29): only the replay of those days against the lane's own figures passes it
 FILER_S = 600           # a claim or close this soon after the ticket is ready is its filer's own work: the lane tick is
                         # every 10 min, so no lane launch claims a ticket sooner
 RULES = {
@@ -247,16 +250,19 @@ def review_rx():
     return lambda i: any(r.match(i) for r in rx)
 
 
-def live_route(a, grace_s=GRACE_S, shape_from=None):
+def live_route(a, past_wait_s=0, shape_from=None):
     """-> (route, ready time) or (None, why) for one live arrival: "old" (an onboarding member at its first launch),
-    "check" (a check attached before Shape was due: a lane launch row from then), "shape" (no check at shape_grace_h:
-    a Shape row from then). A ticket that its filer claimed or closed first, or that was routed first, never reaches the
-    lane, unless a lane launch took it."""
+    "check" (a check attached before Shape was due: a lane launch row from then), "shape" (no check: a Shape row from
+    its filing, or from past_wait_s after it when the replay is of the days the lane ran that wait). A ticket of kind
+    owed never reaches the lane (its filer's own act), nor does one that its filer claimed or closed first, or that was
+    routed first, unless a lane launch took it."""
+    if str(a.get("kind") or "").lower() == "owed":
+        return None, "it is an owed act (kind owed): its filer's own work"
     if a.get("old"):
         return "old", a["filed"]
-    due = a["filed"] + grace_s
+    due = a["filed"] + past_wait_s
     ck = a.get("check_at")
-    if ck is not None and ck < due:
+    if ck is not None and ck <= due:      # a check filed with the ticket is a check (no wait: due is the filing)
         route, t = "check", max(a["filed"], ck)
     elif shape_from is not None and a["filed"] < shape_from:
         return None, "filed before shape_from and never checked"
@@ -271,7 +277,7 @@ def live_route(a, grace_s=GRACE_S, shape_from=None):
 
 
 def replay_live(fx, hold_s, full_n=5, rule="live", review=False, game=False, room=ROOM, tick_s=TICK_S, extra=(),
-                grace_s=GRACE_S, urgent_rule=True, rules=None):
+                past_wait_s=0, urgent_rule=True, rules=None):
     """-> {"bundles": [{system, members, at, waits, route}], "urgent", "systems", "held_s", "routes"} over the live
     arrivals `fx` (LIVE_ARRIVALS form) under one rule of RULES (or `rules`, a dict of its four switches). review False
     leaves out the code review tickets (the pause of 2026-11-27); game False leaves out game: homes (the game work
@@ -285,7 +291,7 @@ def replay_live(fx, hold_s, full_n=5, rule="live", review=False, game=False, roo
     for a in arr:
         if a.get("mod") or (not review and is_rev(a["id"])):
             continue
-        r, t = live_route(a, grace_s)
+        r, t = live_route(a, past_wait_s)
         if r:
             routes[a["id"]], ready_at[a["id"]] = r, t
     by_id = {a["id"]: a for a in arr}
@@ -432,6 +438,8 @@ def main(argv=None):
     ap.add_argument("--live", action="store_true", help="the live routes over LIVE_ARRIVALS (replay_live)")
     ap.add_argument("--rule", default=None, help="one rule of RULES (default: each); with --live")
     ap.add_argument("--with-review", action="store_true", help="with --live: keep the code review tickets")
+    ap.add_argument("--past-wait", action="store_true", help="with --live: replay the 24-hour wait before a ticket with "
+                                                             "no check that the lane ran on 2026-11-23 to 27")
     ap.add_argument("--lane", action="store_true", help="the live lane's own figures of --day (ticks.jsonl)")
     ap.add_argument("--build-live", action="store_true", help="write LIVE_ARRIVALS from the ledger (once; frozen)")
     a = ap.parse_args(argv)
@@ -449,7 +457,8 @@ def main(argv=None):
         n = cfg.get("bundle_full_n", 5)
         for rule in ([a.rule] if a.rule else list(RULES)):
             for h in ((0, 3600, 7200, 4 * 3600, 6 * 3600, 8 * 3600, 12 * 3600) if a.sweep else (hold_s,)):
-                res = replay_live(fxl, h, n, rule=rule, review=a.with_review)
+                res = replay_live(fxl, h, n, rule=rule, review=a.with_review,
+                                  past_wait_s=PAST_WAIT_S if a.past_wait else 0)
                 print("%-22s hold %4.1f h: %s; longest hold wait %.2f h" % (
                     rule, h / 3600.0, day_figures(res, a.day), max(res["held_s"].values() or [0]) / 3600.0))
         return 0

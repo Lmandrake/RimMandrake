@@ -74,6 +74,20 @@ def shaped(parts):
     return {"shaped": bool(parts) and not unshaped, "unshaped": unshaped, "weak": weak}
 
 
+OWED = "owed"      # owed.KIND: an owed act is its filer's own (owed.py); the lane takes no run on it
+
+
+def filer_owns(x):
+    """-> why the lane leaves a ticket to its filer, or None. x: a model.Item, a facts() dict or a lane row dict. A ticket
+    of kind `owed` is its filer's own act (boundary an-owed-ticket-is-never-due). This is the state guard that replaced
+    the 24-hour wait before a ticket with no check (removed 2026-11-29 on the owner's order: "No pauses on crap like
+    that."); a live lease, a live run, a wait, a block, a route and `pipe off` are the lane's other guards."""
+    kind = x.get("kind") if isinstance(x, dict) else getattr(x, "kind", None)
+    if str(kind or "").strip().lower() == OWED:
+        return "it is an owed act (kind owed): its filer's own work, so the lane shapes, bundles and launches nothing on it"
+    return None
+
+
 def needs_shape_run(item):
     """item = {"effect", "route", "parts"} -> True when the item has no check, no route and no shaped split."""
     item = item or {}
@@ -101,10 +115,14 @@ def item_check(iid, parts):
 
 
 def due(item, cfg, now):
-    """item = {"effect", "route", "parts", "named": epoch or None, "filed": epoch or None} -> (bool, why).
-    Due for a Shape run: no check, no route, no shaped split, and named, or filed at or after shape_from and at least
-    shape_grace_h old (an old item enters only when someone names it: plan §What the plan does not do)."""
+    """item = {"effect", "route", "parts", "named": epoch or None, "filed": epoch or None, "kind"} -> (bool, why).
+    Due for a Shape run: not of kind owed (filer_owns), no check, no route, no shaped split, and named, or filed at or
+    after shape_from, at the first tick after its filing (an old item enters only when someone names it: plan §What the
+    plan does not do). No wait by time stands before a new ticket (boundary a-new-ticket-is-due-at-the-first-tick)."""
     item = item or {}
+    own = filer_owns(item)
+    if own:
+        return False, own
     if not needs_shape_run(item):
         if _text(item.get("effect")):
             return False, "it carries an outcome check"
@@ -122,10 +140,6 @@ def due(item, cfg, now):
     frm = _epoch(frm)
     if filed is None or filed < frm:
         return False, "filed before Shape went live (%s) and never named (`rimflow shape <ID> --enter`)" % _pac(frm)
-    grace = float((cfg or {}).get("shape_grace_h", 24)) * 3600
-    if now - filed < grace:
-        return False, "filed %.1f h ago; its filer gets %g h to close or claim it first" % (
-            (now - filed) / 3600, grace / 3600)
     return True, "filed %.1f h ago with no check and no route" % ((now - filed) / 3600)
 
 
@@ -143,7 +157,7 @@ def _pac(t):
 
 
 def facts(item):
-    """model.Item -> {"effect", "route", "parts", "size", "weak", "named", "filed", "shape_at", "shape_unit"}: the Shape
+    """model.Item -> {"effect", "route", "parts", "size", "weak", "named", "filed", "shape_at", "shape_unit", "kind"}: the Shape
     facts the lane and the stage view read. The route is the first part that is routed and has no check. shape_at and
     shape_unit: when the last split was written, and by which unit (None: a window)."""
     sh = getattr(item, "shape", None) or {}
@@ -155,7 +169,7 @@ def facts(item):
             "size": sh.get("size"), "weak": shaped(parts)["weak"] if parts else [],
             "named": _epoch(named) if named else None, "filed": LM.epoch(created) if created else None,
             "shape_at": LM.epoch(sh["at"]) if sh.get("at") else None, "shape_unit": sh.get("unit"),
-            "guard_return": guard_return(item)}
+            "guard_return": guard_return(item), "kind": getattr(item, "kind", None)}
 
 
 def guard_return(item):

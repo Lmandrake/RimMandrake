@@ -805,6 +805,29 @@ def t_a_lane_run_on_a_mod_takes_no_mod_slot():
         "gather: the lane's run is live on the mod, and named as the lane's (%s, %s)" % (g.get("live_units"), g.get("lane_units")))
 
 
+def t_an_owed_ticket_is_not_the_lanes():
+    """RIMMANDRAKE_REMOVE_FILER_GRACE_WINDOW_TICKETS_WAITED_A_DAY: with no wait by time, the kind `owed` (the filer's own
+    act) keeps the lane off a ticket by state."""
+    import types
+    chk(lambda: dec({"A": it(kind="task")}) == ("launch", ["A"]), "control: a task with a failing check launches")
+    chk(lambda: dec({"A": it(kind="owed")}) == ("owed", []), "an owed ticket with a failing check: no launch")
+    chk(lambda: dec({"A": it(kind="owed", effect=None, verdict=None, shape_due=True, shape_why="filed")})
+        == ("owed", []), "an owed ticket with no check: no Shape run")
+    chk(lambda: dec({"A": it(kind="owed", verdict="holds", out="ok")}) == ("owed", []),
+        "an owed ticket whose check holds: the lane closes nothing")
+    chk(lambda: dec({"A": it(kind="owed", effect=None, verdict=None, accept="a/b_accept.py")}) == ("owed", []),
+        "an owed ticket with an acceptance script: nothing is adopted")
+    rows, launches, _ = run({"A": it(kind="owed")}, systems={"A": "pipeline:test-lane"}, bundles_live={}, join={})
+    chk(lambda: not rows["A"].get("bundle") and launches == [], "an owed ticket leads no bundle (%s)" % rows["A"])
+    x = lambda **kw: types.SimpleNamespace(**dict({"wait_until": None, "title": "t", "kind": "bug",  # noqa: E731
+                                                   "created_at": "2026-11-24T00:00:00Z"}, **kw))
+    cands = {"B": x(), "W": x(kind="owed")}
+    got = LD().join_candidates(cands, NOW, want={"pipeline:test-lane"}, system=lambda i: "pipeline:test-lane",
+                               facts=lambda t: ([], False), lease=lambda t: None, off=lambda i: (None, None),
+                               held=lambda i: None, refused=lambda i: None)
+    chk(lambda: got == {"B": "pipeline:test-lane"}, "an owed ticket joins no bundle; its twin of kind bug does (%s)" % got)
+
+
 def t_a_claimed_item_is_not_the_lanes():
     chk(lambda: dec({"A": it(claimed="BENCH holds a live lease")}) == ("claimed", []), "a claimed item: no launch")
     chk(lambda: dec({"A": it(effect=None, verdict=None, accept="a/b_accept.py", claimed="BENCH holds a live lease")})
@@ -2421,7 +2444,7 @@ def main():
               t_a_lane_run_holds_its_mod_only_on_its_files,
               t_a_passed_wait_gets_one_second_look,
               t_a_shaped_old_item_gets_its_second_look,
-              t_a_claimed_item_is_not_the_lanes,
+              t_an_owed_ticket_is_not_the_lanes, t_a_claimed_item_is_not_the_lanes,
               t_oldest_blocking_item_first,
               t_the_run_owns_no_continuation,
               t_the_tick_files_nothing,

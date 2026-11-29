@@ -520,7 +520,6 @@ and the SteveDesktop job results, 14 days to 2026-11-24.
 | rimflow/launch_checks.py:55 | timeout_s | 120 | NEVER REACHED | a hung launch check holds the launch |  |  | stays |
 | rimflow/left_open_continue.py:110 | timeout | 120 | RECORD | a hung ledger command (a note, a lease, a replay of the ledger) holds its caller with no end | 28.3 | class `rimflow` (time_budget.py) | raised to 300 |
 | rimflow/left_open_continue.py:640 | timeout | 60 | RECORD | a hung launch holds the run's end | 1.3 | admission to start of 1057 runs, control.db | stays |
-| rimflow/list_dispatch.json:27 | shape_grace_h | 86400 | ENDS NO WORK | a Shape run is spent on an item that its filer is about to close or claim |  | the item is due for Shape | stays |
 | rimflow/list_dispatch.py:71 | SYSTEM_WAIT_S | 3600 | ENDS NO WORK | a launch is sent again every tick into the same refusal (the night of 2026-11-20) |  | a wait before the next try | stays |
 | rimflow/list_effect.py:60 | CMD_TIMEOUT_S | 600 | NEVER REACHED | a check command that never ends holds this beat's lock and stops every later check |  |  | stays |
 | rimflow/list_pipeline.py:26 | LANE_STALE_S | 1800 | ENDS NO WORK | a dead rm-list-dispatch.timer leaves every verdict silently old |  | the lane reading says that it is old | stays |

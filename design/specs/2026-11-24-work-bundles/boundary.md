@@ -186,8 +186,8 @@ bundle began), `routed` and `rehomed` (see their promises). A member with none o
 Why: on 2026-11-25 117 of 119 old pipeline and machine tickets had no name for Shape, so the lane launched nothing and
 SteveDesktop sat idle; 21 of 28 bundle records held one member; the first 5 hand-named Shape runs each read the repo
 again for one ticket and changed no code. Words: an **old ticket** is an open ticket with no outcome check, no routed
-part and no shaped split (`list_shape.needs_shape_run`) that is at least `shape_grace_h` old (younger, its filer may
-still close it). An **onboarding run** is a bundle record with `onboard` set; its brief is
+part and no shaped split (`list_shape.needs_shape_run`), of any age, that is not of kind `owed` (an owed ticket is its
+filer's own act). An **onboarding run** is a bundle record with `onboard` set; its brief is
 `src/RimMandrake/rimflow/roles/list_onboard.md` (the reality sort, then the checks, then the work). Code: part 8 of
 `work_bundle.py` (`is_old`, `onboard_class`, `onboard_homes`, `onboard_pick`, `onboard_brief`), `onboard_step` and the
 onboarding lines of `gather` in `list_dispatch.py`, `onboard_classes` in `list_dispatch.json`.
@@ -362,21 +362,40 @@ cuts the singles of Nov 27 from 41 to 31 and the runs from 44 to 39, but the med
 show is the code review pause (median 5 with the reader tickets, 1 without; `large_bundles_check_2026-11-27.md` §5), which
 is his order.
 
-The wait `shape_grace_h` (24 h) guards a danger that happens: a Shape run spent on a ticket that its filer is about to
-close or claim. Of the 415 tickets that a window filed (no `role_unit`: the Conductor, his seat and programs outside a
-helper) on 2026-11-23 to 27 with no check, 293 closed within 24 h and 217 were closed, claimed, checked or routed within
-1 h (MEASURED from the ledger, the same fixture). So the wait stays for a ticket that the Conductor files; its doc in
-`list_dispatch.json` names the danger and this evidence.
+No wait by time stands before a ticket with no check: it is due at the first tick after its filing
+(`design/specs/2026-11-23-list-shape/boundary.md`, a-new-ticket-is-due-at-the-first-tick). The 24-hour wait that stood
+here held five tickets a day on 2026-11-28 with both machines idle; the owner ordered it gone on 2026-11-29. Its danger,
+a lane run spent on a ticket that its filer is about to close or to work itself, is real (of the 415 tickets that a
+window filed on 2026-11-23 to 27 with no check, 217 were closed, claimed, checked or routed within 1 h, MEASURED from
+the ledger, the same fixture). State guards it now, never a time: a ticket of kind `owed` joins no run, a ticket under a
+live lease or a live run joins no run, and a hand launch and a bundle cannot both take one ticket (the next promises).
+The rule `live` replays Nov 23 to 27 with the wait that the lane ran then (`past_wait_s`, 24 h), so the replay can be
+checked against the lane of those days; every other use of the replay has no wait.
 
-- **the-live-replay-models-the-live-routes.** `replay_live` makes a ticket with no check unseen for `shape_grace_h`, then
-  a Shape row; under the rule `live` a Shape row and an onboarding run are never held, the old and Shape tickets of a
+- **the-live-replay-models-the-live-routes.** `replay_live` makes a ticket with no check a Shape row at its filing
+  (no wait by time); a ticket of kind `owed` never arrives; under the rule `live` a Shape row and an onboarding run are never held, the old and Shape tickets of a
   `pipeline:` home are one onboarding run, a `cause:` or `item:` Shape row is a run of its own, an old ticket of a
   `cause:` home never starts, a checked bundle (an `item:` one too) waits the hold, and an `OPS_` ticket starts at once
   with its home's ready tickets. A ticket that its filer claimed or closed first never arrives; the code review switch
-  leaves out a reader ticket. Under `shape_by_home` the Shape rows of one `cause:` home are one run held for the hold,
+  leaves out a reader ticket. A ticket that a filer's claim holds at the first tick never arrives, at any age of the
+  ticket. Under `shape_by_home` the Shape rows of one `cause:` home are one run held for the hold,
   and an `item:` ticket is never held. An empty tick starts nothing. Seen red on the parent (no `replay_live`) and on
-  seven planted faults, each caught: no grace, the hold on onboarding, no urgent rule, an `item:` hold, no Shape grouping,
-  a filer's claim ignored, the review switch ignored. Test: `t_the_live_replay_models_the_live_routes`.
+  eight planted faults, each caught: an owed ticket taken, a leased (claimed) ticket taken, the hold on onboarding, no
+  urgent rule, an `item:` hold, no Shape grouping, a filer's claim ignored, the review switch ignored. Test:
+  `t_the_live_replay_models_the_live_routes`.
+- **an-owed-ticket-joins-no-run.** A ticket of kind `owed` is never an old ticket (`is_old`), never a joiner of a
+  lane bundle (`list_dispatch.join_candidates`) and never a member of a mod's road-back bundle (`mod_members`), with or
+  without a check. Test: `t_an_owed_ticket_joins_no_run`.
+- **a-hand-launch-and-a-bundle-never-take-one-ticket.** Two launches can both take one ticket in the seconds after its
+  filing: the lane's tick reads the run records, then a hand `detached_helper.py launch` on the ticket writes its record,
+  then the lane writes a bundle with that ticket as a member and not its lead (the clone lock does not see it: the two
+  runs use two clones). Both acts take the ticket under the bundle store's lock (`work_bundle._lock`), so one of them
+  wins: `launch_bundle` leaves out each member that a live run record of its own item holds (its reason in the
+  record's `left_out`; when every member is held, nothing launches and it says why), and a hand launch on a member of a
+  live bundle is refused, naming the bundle, its run and the path to pass (`--skip-launch-checks "<why>"`). A launch by
+  a program (`--by-program`) or from inside a run is not refused here. Not covered: a bundle or a run on another host
+  (SteveDesktop's own store), and `holder_bundle` (the Maturation Pipeline's road back). Test:
+  `t_a_hand_launch_and_a_bundle_never_take_one_ticket`.
 - **the-live-replay-reads-close-to-the-lane.** On the frozen fixture, the `live` rule's replay of Nov 27 reads the live
   lane's median (1) and its share of singles within 10 points, and one bundle per system for a whole day reads median 1
   on Nov 25, 26 and 27. Test: `t_the_live_replay_reads_close_to_the_lane`.

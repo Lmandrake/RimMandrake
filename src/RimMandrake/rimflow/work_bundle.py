@@ -604,6 +604,40 @@ def _lock():
     return f
 
 
+admit_lock = _lock    # a hand detached_helper launch takes its ticket under this same lock (detached_helper._launch_locked)
+
+
+def run_holds(members, now=None):
+    """-> {member: why} for each member that a live detached run of its own item holds (its record launching or running).
+    Read under the store's lock by launch_bundle, so a hand launch whose record lands between the lane's read and this
+    write is seen (boundary a-hand-launch-and-a-bundle-never-take-one-ticket). A record that cannot be read holds
+    nothing here: the lane's tick reads the same folder blind first, and launches nothing while it is blind."""
+    import detached_helper as DH
+    want, out = set(members), {}
+    for rec in DH.all_records():
+        i = rec.get("item")
+        if i in want and i not in out and DH.live_status(rec, now=now) in ("launching", "running"):
+            out[i] = "the live run %s holds it (%s, launched by %s)" % (
+                rec.get("unit"), rec.get("status"), rec.get("by_program") or rec.get("seat") or "a hand")
+    return out
+
+
+def hand_admit(item, env=None):
+    """-> why a hand launch on `item` is refused, or None (boundary a-hand-launch-and-a-bundle-never-take-one-ticket).
+    Called by detached_helper under admit_lock, just before its record is written: a live bundle that holds `item` as a
+    member refuses it, unless the launch is that bundle's own (its id in env[ENV], as the bundle's run and its helpers
+    carry). The refusal names the bundle, its run and the path to pass."""
+    env = os.environ if env is None else env
+    own = env.get(ENV)
+    for r in all_bundles().values():
+        if r.get("state") in LIVE_STATES and item in (r.get("members") or []) and r.get("id") != own:
+            units = ", ".join(u.get("unit") or "?" for u in r.get("units") or []) or "its run is starting"
+            return ("REFUSED: %s is a member of the live work bundle %s of %s (%s); a second run would work the same "
+                    "ticket twice. To pass: wait for that bundle to end (work_bundle.py status %s), or launch beside it "
+                    "with --skip-launch-checks \"<why>\"" % (item, r["id"], r.get("system"), units, r["id"]))
+    return None
+
+
 def _replace_gated(system, bid):
     """A gated bundle of `system` is the new bundle `bid`'s to carry on: it reads replaced. Under the store lock."""
     for old in all_bundles().values():
@@ -614,7 +648,8 @@ def _replace_gated(system, bid):
 def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None, tests=None, launched_by=None,
                   onboard=False):
     """One bundle for `system`: refused (2, why) while another bundle of it is live; else the record is written, then
-    the run starts. -> (0, record) | (1, record with launch_failed) | (2, why). onboard: an onboarding run (part 8),
+    the run starts. A member that a live detached run of its own item holds is left out (run_holds, record `left_out`);
+    when every member is held, nothing launches (2, why). -> (0, record) | (1, record with launch_failed) | (2, why). onboard: an onboarding run (part 8),
     launched with the onboarding brief."""
     now = time.time() if now is None else now
     if not members:
@@ -624,7 +659,14 @@ def launch_bundle(system, members, items, why, pipeline, now=None, launcher=None
         live = live_bundles()
         if system in live:
             return 2, "%s already has a live bundle, %s; one live bundle per system" % (system, live[system])
-        rec = new_record(system, members, why, pipeline, now, launched_by, onboard=onboard)
+        held = run_holds(members)      # under the lock: a hand launch's record cannot land between this and the write
+        if held and len(held) == len(set(members)):
+            return 2, "every member of %s is held by a live run: %s" % (system, "; ".join(
+                "%s: %s" % kv for kv in sorted(held.items())))
+        rec = new_record(system, [m for m in members if m not in held], why, pipeline, now, launched_by,
+                         onboard=onboard)
+        if held:
+            rec["left_out"] = dict(held)
         _replace_gated(system, rec["id"])
         store_write(rec)
     finally:
@@ -1656,17 +1698,14 @@ def mod_members(mod, exclude, now, items=None, reading=None, prose_of=None, refu
                 stale=None):
     """-> the ready open tickets of `mod` (mod_work's one rule) that carry a test, not in `exclude`, in id order: they
     join the mod's bundle. onboard (None: read `onboard_classes` of list_dispatch.json for `mod`): an old ticket of the
-    mod (is_old: no test, no route) joins too, and the holder's note sends it through roles/list_onboard.md (part 8).
+    mod (is_old: no test, no route) joins too, and the holder's note sends it through roles/list_onboard.md (part 8). A
+    ticket of kind owed never joins (list_shape.filer_owns).
     Off, a ticket with no test stays out (66 of 67 FlowWorks tickets had none on 2026-11-24). With onboard, stale(item)
     (None with `items` given: no reader; else list_dispatch.endless_stale over the ledger) lets an old ticket whose
     block has no end and is idle past the age line join; the holder's note asks the run to settle that block first."""
-    grace = None
     if onboard is None:
         cfg = _lane_cfg()
         onboard = (cfg.get("onboard_classes") or {}).get("mod") == "on"
-    if onboard:
-        # 24: list_dispatch's own default for shape_grace_h (load_cfg reads the same key); its danger is named there
-        grace = float(_lane_cfg().get("shape_grace_h", 24)) * 3600
     if items is None:
         import model as LM
         import list_dispatch as LD
@@ -1689,10 +1728,13 @@ def mod_members(mod, exclude, now, items=None, reading=None, prose_of=None, refu
         r = reading(it)
         if not isinstance(r, dict) or r.get("mod") != mod:
             continue
-        if not test_of(it, prose_of(i)) and not (onboard and is_old(it, now, grace)):
+        import list_shape as LS
+        if LS.filer_owns(it):       # an owed act is its filer's own: it joins no bundle, with or without a test
+            continue
+        if not test_of(it, prose_of(i)) and not (onboard and is_old(it)):
             continue
         ready, _out = ready_split([i], items, now, refused=(refused or {}).get, held=lambda x: None, leased=leased,
-                                  stale=(stale if onboard and is_old(it, now, grace) else None))
+                                  stale=(stale if onboard and is_old(it) else None))
         if ready:
             out.append(i)
     return out
@@ -2083,18 +2125,15 @@ def _lane_cfg():
     return LD.load_cfg()
 
 
-def is_old(x, now, grace_s):
-    """-> True for an old ticket: open, no outcome check, no route, no shaped split (list_shape.needs_shape_run), and
-    at least grace_s old (younger, its filer may still close it: list_dispatch.json _shape_grace_h_doc). A filing time
-    that cannot be read is old: the run's sort reads it, as it reads the oldest."""
+def is_old(x):
+    """-> True for an old ticket: open, no outcome check, no route, no shaped split (list_shape.needs_shape_run), of any
+    age, and not of kind owed (list_shape.filer_owns: its filer's own act). No wait by time: the 24-hour wait that stood
+    here was removed on 2026-11-29 (boundary an-owed-ticket-joins-no-run); a live lease, a wait, a block and `pipe off`
+    keep a ticket out where the lane reads them (list_dispatch.onboard_facts)."""
     import list_shape as LS
-    if _g(x, "state") in CLOSED or not LS.needs_shape_run(LS.facts(x)):
+    if _g(x, "state") in CLOSED or LS.filer_owns(x):
         return False
-    try:
-        t = _ts(_g(x, "created_at"))
-    except (TypeError, ValueError):
-        return True
-    return now - t >= float(grace_s or 0)
+    return LS.needs_shape_run(LS.facts(x))
 
 
 def onboard_class(system, classes):
