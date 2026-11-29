@@ -1139,6 +1139,61 @@ def t_only_narrows_the_items_never_the_gates():
     chk(lambda: rd2["items"]["B"]["decision"] == "account_hold", "--only still passes every gate")
 
 
+def t_a_run_now_tick_keeps_the_whole_lane_reading():
+    """promise a-run-now-tick-keeps-the-whole-lane-reading: an applied --only tick merges its rows into the last full
+    reading (its time, its other rows) and names itself under run_now; with no full reading before it, it writes a
+    reading marked partial. Item RIMMANDRAKE_KEEP_LANE_RECORD_ONLY_TICK_READ_ALL_CLEAR (2026-11-29 4:03 AM PST: a run-now
+    tick left 5 rows in reading.json, and repairs_told read "repairs complete" while 9 pipeline runs were live)."""
+    d = tempfile.mkdtemp(prefix="ld_runnow_")
+    old_dir = os.environ.get("RM_LIST_DISPATCH_DIR")
+    os.environ["RM_LIST_DISPATCH_DIR"] = d
+    try:
+        base = {"items": {"P": it(home="pipeline:lane"), "B": it(home="pipeline:lane")}, "runs": {}, "other_live": 0}
+        fx = {"facts": lambda st: json.loads(json.dumps(base)), "account": lambda: (True, ""),
+              "launch": lambda *a, **k: (0, "DETACHED u1", "u1"), "need": lambda *a: None,
+              "close": lambda *a: (0, ""), "effect": lambda *a: (0, ""), "reap_chore": lambda st, now, fx: [],
+              "bundle_waits": lambda *a: None}
+        with patch.object(LD(), "old_step", lambda *a, **k: {}):
+            import codex_lane as CL
+            with patch.object(CL, "step", lambda cfg, st, facts, now, fx, apply, account: (facts, [])):
+                # a run-now with no full reading before it: the reading says it is partial
+                LD().tick(dict(CFG), True, fx=fx, now=NOW - 100, only=["B"])
+                first = json.load(open(os.path.join(d, "reading.json")))
+                full = LD().tick(dict(CFG), True, fx=fx, now=NOW)
+                LD().tick(dict(CFG), True, fx=fx, now=NOW + 60, only=["B", "GONE"])
+        on_disk = json.load(open(os.path.join(d, "reading.json")))
+    finally:
+        if old_dir is None:
+            os.environ.pop("RM_LIST_DISPATCH_DIR", None)
+        else:
+            os.environ["RM_LIST_DISPATCH_DIR"] = old_dir
+    chk(lambda: first.get("partial") is True and set(first["items"]) == {"B"},
+        "a run-now tick with no full reading before it writes a reading marked partial (%s)" % first.get("partial"))
+    chk(lambda: "P" in on_disk["items"] and on_disk["items"]["P"]["decision"] == full["items"]["P"]["decision"],
+        "after a run-now tick the reading still lists the whole lane's rows (%s)" % sorted(on_disk["items"]))
+    chk(lambda: on_disk["at"] == NOW and not on_disk.get("partial") and "GONE" not in on_disk["items"],
+        "the merged reading keeps the full tick's time and takes no not_found row (at %s, partial %s)"
+        % (on_disk.get("at"), on_disk.get("partial")))
+    chk(lambda: (on_disk.get("run_now") or {}).get("items") == ["B", "GONE"]
+        and (on_disk.get("run_now") or {}).get("at") == NOW + 60, "the reading names the run-now tick (%s)"
+        % on_disk.get("run_now"))
+    chk(lambda: sum(on_disk["counts"].values()) == len(on_disk["items"]),
+        "the merged counts are the merged rows' (%s, %d rows)" % (on_disk["counts"], len(on_disk["items"])))
+    # the reader that told him "repairs complete": over this reading, the live pipeline ticket P still counts
+    sys.path.insert(0, os.path.join(REPO, "design", "specs", "2026-11-28-pipeline-repairs-told"))
+    import types
+    import repairs_told as RT
+    done = types.SimpleNamespace(state="done", kind="task", home=None, title="t")
+    items = {t: done for t in RT.REPAIR_TICKETS}
+    items.update(P=types.SimpleNamespace(state="doing", kind="task", home={"home": "pipeline:lane"}, title="t"),
+                 B=types.SimpleNamespace(state="doing", kind="task", home={"home": "pipeline:lane"}, title="t"))
+    ok, line = RT.repairs(items, on_disk, NOW + 120)
+    chk(lambda: ok is False and "P " in line, "repairs_told over the reading after a run-now tick does not read "
+        "complete while P is live (%s: %s)" % (ok, line))
+    ok2, _l = RT.repairs(items, first, NOW - 50)
+    chk(lambda: ok2 is None, "repairs_told reads a partial reading as could not look (%s)" % ok2)
+
+
 def t_a_mod_ticket_is_not_the_list_pipelines():
     """A ticket whose home is mod:<folder>, or whose repo paths all lie in one mod's folder, is not offered, launched,
     checked or fed to Codex; its status line names the mod's Maturation Pipeline run. A pipeline ticket that names a
@@ -2678,6 +2733,7 @@ def main():
               t_a_write_that_stands_unlanded_is_not_a_refusal, t_a_refused_close_a_run_can_repair_gets_one_run,
               t_a_dry_tick_writes_nothing,
               t_only_narrows_the_items_never_the_gates,
+              t_a_run_now_tick_keeps_the_whole_lane_reading,
               t_a_mod_ticket_is_not_the_list_pipelines,
               t_each_limit_names_its_danger,
               t_blocked_idle_window_open_is_due,

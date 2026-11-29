@@ -301,6 +301,14 @@ waited for the Conductor's hand, because no program launched them. Each promise 
 - **only-narrows-the-items-never-the-gates.** `tick --only ID...` (the Conductor's run-now) decides only the named
   items, in the order given, through every gate and the same slots; a named item that is not open with a check or an
   acceptance script reads `not_found`.
+- **a-run-now-tick-keeps-the-whole-lane-reading.** Readers (`status`, `repairs_told.py`, `ops_watch`, the page) take
+  `reading.json` for the whole lane. So an applied `--only` tick does not replace it: over the last full applied reading
+  it writes its rows for the items of the lane (no `not_found` row), the counts of the merged rows and a `run_now`
+  block (`at`, `items`, `launched`). The full tick's time and its other fields stay. With no full applied reading under
+  it, it writes its own reading marked `partial`, which `repairs_told.py` reads as could not look and `status` names.
+  Measured 2026-11-29 4:03 AM PST: a run-now tick left 5 rows in the reading, and `repairs_told.py` wrote "repairs
+  complete" while 9 pipeline repair runs were live (item RIMMANDRAKE_KEEP_LANE_RECORD_ONLY_TICK_READ_ALL_CLEAR).
+  Test: `t_a_run_now_tick_keeps_the_whole_lane_reading`.
 - **a-judge-route-launches-one-fresh-judge-run.** A part routed to `judge` (list_shape) no longer reads `routed`: the old-work
   filter comes first (`judge_facts` stale reads `stopped`, with a Needs Conductor line, and launches nothing), then the
   row goes through every gate of a launch and reads `judge`: one opus run with `judge_brief_text` (it names who made the

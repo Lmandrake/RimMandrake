@@ -3031,13 +3031,37 @@ def tick(cfg, apply, fx=None, now=None, only=None):
                         for r in rows}}
         if apply:
             _write(os.path.join(d, "state.json"), st)
-            _write(os.path.join(d, "reading.json"), rd)
+            _write(os.path.join(d, "reading.json"), run_now_reading(
+                _read(os.path.join(d, "reading.json"), None), rd, only, set(facts.get("lane_items") or ()))
+                if only else rd)
             with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:
-                f.write(json.dumps({"at": now, "counts": counts, "launched": rd["launched"]}) + "\n")
+                f.write(json.dumps(dict({"at": now, "counts": counts, "launched": rd["launched"]},
+                                        **({"only": list(only)} if only else {}))) + "\n")
         return rd
     finally:
         if lock:
             lock.close()
+
+
+def run_now_reading(prev, rd, only, lane):
+    """-> the reading.json that an applied run-now (--only) tick writes. Readers (status, repairs_told, ops_watch, the
+    page) take reading.json for the whole lane, so a run-now tick never replaces it with its few rows: over the last
+    full applied reading `prev` it writes its rows for the items of the lane (`lane`; a not_found row is no lane item),
+    the counts of the merged rows, and `run_now` {at, at_pac, items, launched}; the full tick's time and its other
+    fields stay. With no full applied reading before it, it writes its own reading marked `partial`, which a reader
+    of the whole lane reads as could not look. Pure. Boundary a-run-now-tick-keeps-the-whole-lane-reading."""
+    mark = {"at": rd["at"], "at_pac": rd["at_pac"], "items": list(only), "launched": rd["launched"]}
+    if not (isinstance(prev, dict) and prev.get("apply") and not prev.get("partial")
+            and isinstance(prev.get("items"), dict) and isinstance(prev.get("at"), (int, float))):
+        return dict(rd, partial=True, run_now=mark)
+    out = dict(prev, items=dict(prev["items"]), run_now=mark)
+    out["items"].update({i: r for i, r in rd["items"].items() if i in lane})
+    counts = {}
+    for r in out["items"].values():
+        dec = str(r.get("decision") or "unmeasured") if isinstance(r, dict) else "unmeasured"
+        counts[dec] = counts.get(dec, 0) + 1
+    out["counts"] = counts
+    return out
 
 
 def _mod_fields(it, row):
@@ -3219,6 +3243,14 @@ def _print(rd):
     print("list_dispatch %s at %s: %d item(s); %s" % ("tick" if rd.get("apply") else "dry tick", rd["at_pac"],
                                                      len(rd["items"]),
                                                      ", ".join("%s %d" % kv for kv in sorted(rd["counts"].items()))))
+    rn = rd.get("run_now") if isinstance(rd.get("run_now"), dict) else None
+    if rd.get("partial"):
+        print("PARTIAL: this reading holds only the run-now tick of %s (%s); no full tick reading lies under it, so it "
+              "says nothing about the rest of the lane" % ((rn or {}).get("at_pac") or "-", ", ".join((rn or {}).get(
+                  "items") or [])))
+    elif rn:
+        print("run-now tick at %s took %s; its rows are merged into the full tick above"
+              % (rn.get("at_pac") or "-", ", ".join(rn.get("items") or [])))
 
 
 def main(argv=None):

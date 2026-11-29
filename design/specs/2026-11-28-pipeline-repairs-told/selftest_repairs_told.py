@@ -54,6 +54,14 @@ def t_settled_mod_owed_and_closed_rows_do_not_count():
     check("settled_mod_owed_and_closed_rows_do_not_count", ok is True)
 
 
+def t_a_partial_reading_is_could_not_look():
+    """A reading that a run-now (--only) tick wrote with no full tick under it (list_dispatch.run_now_reading) holds a
+    few rows, not the lane: never "complete" (2026-11-29 4:03 AM PST, RIMMANDRAKE_KEEP_LANE_RECORD_ONLY_TICK_READ_ALL_CLEAR)."""
+    rd = dict(reading({"B": {"decision": "waiting"}}), partial=True, run_now={"items": ["B"]})
+    ok, line = R.repairs(world(B=it("doing", home="pipeline:lane")), rd, NOW)
+    check("a_partial_reading_is_could_not_look", ok is None and "run-now" in line)
+
+
 def t_an_unknown_decision_counts():
     items = world(P=it("doing", home="pipeline:lane"))
     ok, _ = R.repairs(items, reading({"P": {"decision": "something_new"}}), NOW)

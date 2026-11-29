@@ -102,6 +102,9 @@ def repairs(items, reading, now):
     open_ = ["%s (%s)" % (t, items[t].state) for t in REPAIR_TICKETS if items[t].state != "done"]
     if not isinstance(reading, dict) or not isinstance(reading.get("items"), dict) or not reading.get("apply"):
         return None, "the lane reading holds no applied tick"
+    if reading.get("partial"):     # a run-now (--only) tick with no full tick under it (list_dispatch.run_now_reading)
+        return None, "the lane reading holds only a run-now tick of %s, not the whole lane" % ", ".join(
+            (reading.get("run_now") or {}).get("items") or ["-"])
     at = reading.get("at")
     if isinstance(at, bool) or not isinstance(at, (int, float)):
         return None, "the lane reading has no time"
