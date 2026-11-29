@@ -592,7 +592,7 @@ def row_geyser(s, o):
 
 # The FlowWorks list's Cherry Picker removes vanilla's marine, cataphract and recon armor and the vanilla guns (Player.log, ArchSmall
 # 2026-11-28), so the kits use what that list keeps. A person is 60 kg; the 1.6 masses: T-shirt 0.25, pants 0.5, flak vest 4,
-# flak pants 4, flak jacket 7, simple helmet 2, charge rifle 4.6. Plain: 69.35 kg; heavy: 77.85 kg; the default limit is 75 kg.
+# flak pants 4, flak jacket 7, simple helmet 2, charge rifle 4.6. Plain: 69.35 kg; heavy: 77.85 kg; the default limit is 95 kg.
 PLAIN_KIT = ("Apparel_BasicShirt", "Apparel_Pants", "Apparel_FlakVest")
 HEAVY_KIT = ("Apparel_BasicShirt", "Apparel_FlakPants", "Apparel_FlakJacket", "Apparel_SimpleHelmet")
 RIFLE = "Gun_ChargeRifle"
