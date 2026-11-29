@@ -10,3 +10,5 @@ Lines here are not tickets. The next Work Bundle that changes the named file tak
   designer_stage`, so the tick levels the DesignerCodex clone too. The orphan sweep never reads that clone
   (`designer_stage.designer_clone` takes the first `designer_stage` row, the Designer). The sync does nothing for the
   sweep, and it does no harm.
+- not handled: `role_launch.level_idle_clone` compares and syncs a role clone folder that is still being cloned
+  (`make_in_background`), and raises one false `clone_level` alarm (fresh read, 2026-11-29).
