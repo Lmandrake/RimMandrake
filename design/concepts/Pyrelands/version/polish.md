@@ -103,3 +103,4 @@ record: `sc_full_list_smoke` left the test table on 2026-11-24 (commit 4980c8dcd
   - risk: `furnace_hide_bank` (about lines 6955-6995): a refused `do_bill_now`, or a cook incapable of Cooking, gives FAIL "no hide", not UNMEASURED.
   - risk: `roof_withers` `gate_off_kills_nothing` and its roster arm (about lines 7080-7110) do not check that the grass took or the roof landed, so a staging failure passes as "nothing died".
   - risk: `_things` (about line 815) does not refuse a truncated listing, as `_ids_on_map` does.
+- 2026-11-29 fresh reader (WB-pipeline-read-other-20261129-075110): FireEcologyHook.cs `FireCatchesProbe.Burn`'s summary lists `tick=;open=;fires=;burned=` but the line it returns also carries `stamps=0|1` (a doc line; the harness reads keys by name).
