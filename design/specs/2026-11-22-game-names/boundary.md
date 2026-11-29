@@ -4,7 +4,7 @@ Code: `src/RimMandrake/rimflow/game_names.py` (all of it), and the places that r
 `src/RimMandrake/rimflow/game_lock.py` (`check_game`, `line`, `_res`, `_query_main`, `main`),
 `src/RimMandrake/Utils/game_instance.py` (`check_name`, `brief`, `status_lines`, `launch`, `stop`, `main`),
 `src/RimMandrake/rimflow/control.py` (`scope_of` for `game:`, `game_held`, `describe`, `game_lines`, `cmd_switch`),
-`src/RimMandrake/rimflow/model.py` (`bridge_host_key`, `bridge_body`), `src/RimMandrake/rimflow/cli.py`
+`src/RimMandrake/rimflow/model.py` (`bridge_host_key`), `src/RimMandrake/rimflow/cli.py`
 (`_who_lines`, `_bridge_other_host_locked`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`pick_game`, the
 tick's `put`), `src/RimMandrake/rimflow/maturation.py` (`FREE_GAME_RULE`, `deploy_repair`, `launch_mod`'s bridge
 check, `bridge_idle`).
