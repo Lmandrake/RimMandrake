@@ -321,6 +321,27 @@ def t_a_share_is_no_hand_run():
     import model
     check(bool(name) and model.RUNNER_INGAME_NAME.match(name) and len(name) <= MD.NAME_MAX_LEN,
           "a-share-is-no-hand-run: the share item's name passes the RUNNER in-game spawn guard (%s)" % name)
+    # at in-game acceptance a share that ran since the visit opened is not in ingame_runs (the runs the hand_run_seen
+    # stop reads), while the visit's own driver item is; the visit's readers are stand-ins (no real mod folder here)
+    stand = {"ingame_facts": (M, lambda root, mod, **k: {"opened": "2026-11-28T18:00:00-08:00"}),
+             "certificate": (M, lambda *a, **k: {}), "known_red": (MD, lambda *a: {}),
+             "rerun_result": (MD, lambda *a: None), "rerun_landed": (MD, lambda *a: None),
+             "add_share_facts": (MD, lambda root, mod, f: f)}
+    real = {k: getattr(o, k) for k, (o, _) in stand.items()}
+    for k, (o, fn) in stand.items():
+        setattr(o, k, fn)
+    try:
+        t = MD._ts("2026-11-28T18:00:00-08:00") + 60
+        runs = [dict(runs[0], at=t, live=False, state="done"),
+                {"unit": "rm-own-driver", "item": "RIMMANDRAKE_DRIVE_FLOWWORKS_IN_GAME_ACCEPTANCE_VISIT_FOURTEEN",
+                 "live": False, "at": t, "state": "done"}]
+        f = MD.add_ingame(ROOT, F, {"stage": "in_game"}, runs)
+    finally:
+        for k, (o, _) in stand.items():
+            setattr(o, k, real[k])
+    check(f.get("ingame_runs") == ["rm-own-driver"],
+          "a-share-is-no-hand-run: a share that ran in the visit is not one of its hand-run units, the driver is (%s)"
+          % f.get("ingame_runs"))
 
 
 def main():
