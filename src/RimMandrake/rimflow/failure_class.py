@@ -76,6 +76,11 @@ def of_run(rec, runner=None, stop=None):
     ended ended on that order, not on its own: its record still reads "success" (an account end voids nothing)."""
     if not isinstance(rec, dict):
         return read(None, "no run record")
+    he = rec.get("host_end")
+    if not rec.get("result") and isinstance(he, dict) and he.get("result"):
+        # a run on another host: its end is the host's (detached_helper.remote_live_status), boundary
+        # a-remote-run-reads-its-hosts-end (23 SteveDesktop successes read UNCLASSED and ran again, 2026-11-22..29)
+        rec = dict(rec, result=he["result"], status=he.get("status") or rec.get("status"))
     import run_void as RV
     cause = RV.system_cause(rec, runner) if runner else RV.system_cause(rec)
     if cause:

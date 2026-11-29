@@ -53,6 +53,22 @@ def t_a_run_record_reads_as_run_void_reads_it(F):
     assert F.of_run({"status": "refused", "result": refusal}).why == refusal, "the run reading keeps the whole refusal"
 
 
+def t_a_remote_run_reads_its_hosts_end(F):
+    """The SteveDesktop record shape of 2026-11-28 (rm-detached-bench-ops-maturation-mod-stalled-khot-rron-1795833099):
+    status finished, no result of its own, the host's end in host_end."""
+    base = {"unit": "u", "host": "SteveDesktop", "remote": True, "status": "finished", "next_act_owner": "list_dispatch"}
+    for he, w in (({"status": "finished", "ended": 1.0, "result": "success (exited 0)", "cost_usd": 1.07}, "ENDED"),
+                  ({"status": "finished", "result": "killed: exit-code (exited 1)"}, "KILLED"),
+                  ({"status": "finished", "result": "timeout (killed TERM)"}, "TIMED OUT"),
+                  ({"status": "finished"}, "UNCLASSED"), (None, "UNCLASSED"), ("text", "UNCLASSED")):
+        rec = dict(base, host_end=he)
+        assert F.of_run(rec).word == w, (rec, F.of_run(rec))
+    assert F.of_run(dict(base, result="killed: signal (exited 143)",
+                         host_end={"status": "finished", "result": "success (exited 0)"})).word == "KILLED", \
+        "the record's own result wins over host_end"
+    assert F.of_run(dict(base, host_end={"status": "finished", "result": "success (exited 0)"})).counts
+
+
 def t_a_run_that_obeyed_a_stop_order_reads_the_stop(F):
     """A run that read a stop order and then ended reads the order (its record still says success), never counts."""
     done = {"status": "finished", "result": "success (exited 0)"}
@@ -124,7 +140,7 @@ def run(F, tests):
 
 def main():
     tests = (t_only_the_works_own_outcome_counts, t_an_outcome_nobody_can_class_does_not_count_and_is_named,
-             t_a_run_record_reads_as_run_void_reads_it, t_a_run_that_obeyed_a_stop_order_reads_the_stop, t_a_testq_job_reads_its_cause, t_the_count_names_what_it_left_out,
+             t_a_run_record_reads_as_run_void_reads_it, t_a_remote_run_reads_its_hosts_end, t_a_run_that_obeyed_a_stop_order_reads_the_stop, t_a_testq_job_reads_its_cause, t_the_count_names_what_it_left_out,
              t_an_error_text_is_the_tools_or_the_records)
     bad = run(FC, tests)
     for b in bad:
