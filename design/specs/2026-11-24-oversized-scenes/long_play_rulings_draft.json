@@ -1,0 +1,520 @@
+{
+ "item": "RIMMANDRAKE_RULE_LONG_PLAY_BARS_TWENTY_ARE_CLEANSED",
+ "rulings": [
+  {
+   "mod": "Contagion",
+   "file": "design/concepts/Contagion/tree.json",
+   "where": "leaves",
+   "id": "walk_red_lid",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player walks a lived-in Contagion colony through a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story.",
+     "new": "On a prepared Contagion colony the player sees a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story."
+    }
+   ],
+   "says_now": "The player walks a lived-in Contagion colony through a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story.",
+   "says_new": "On a prepared Contagion colony the player sees a Bloom day, a natural Burn with a dash, a Repulsor Burn and a gestation, and the sky and the body tell one story."
+  },
+  {
+   "mod": "Graffiti",
+   "file": "design/concepts/Graffiti/tree.json",
+   "where": "leaves",
+   "id": "stories_not_tax",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "Across three in-game weeks of an ordinary colony, the player sees graffiti make occasional stories, never a permanent mood tax or a stream of messages.",
+     "new": "In an ordinary colony, graffiti makes occasional stories, never a permanent mood tax or a stream of messages: however many marks stand, the mood they give a colonist stays bounded, and Graffiti letters stay rare."
+    },
+    {
+     "field": "scenario",
+     "old": "A lived-in colony of six on ordinary walls, three in-game weeks at top speed with no forcing.",
+     "new": "Offline: the shipped mark-thought and message-limiter code run against a fake clock over many in-game days with marks added daily; live: sc_rereads shows a viewer's thought refreshes at most once per day."
+    }
+   ],
+   "says_now": "Across three in-game weeks of an ordinary colony, the player sees graffiti make occasional stories, never a permanent mood tax or a stream of messages.",
+   "says_new": "In an ordinary colony, graffiti makes occasional stories, never a permanent mood tax or a stream of messages: however many marks stand, the mood they give a colonist stays bounded, and Graffiti letters stay rare."
+  },
+  {
+   "mod": "Graffiti",
+   "file": "design/concepts/Graffiti/tree.json",
+   "where": "leaves",
+   "id": "walk_lived_in",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player walks a lived-in colony: a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story.",
+     "new": "On a prepared colony save with marks on its walls, the player sees a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story."
+    },
+    {
+     "field": "scenario",
+     "old": "Load a lived-in save made mid-way through three in-game weeks;",
+     "new": "Load a prepared save whose walls already hold marks of each kind;"
+    }
+   ],
+   "says_now": "The player walks a lived-in colony: a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story.",
+   "says_new": "On a prepared colony save with marks on its walls, the player sees a spree, recreation tagging, a raid's exit tags and a trader visit, and sees the wall tell the colony's story."
+  },
+  {
+   "mod": "Pyrelands",
+   "file": "design/concepts/Pyrelands/tree.json",
+   "where": "leaves",
+   "id": "walk_season_on_the_pyre",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player plays a fresh Pyrelands colony through about two weeks on the full list: watches the burn line cross, picks scorch-fruit from the scar, sows on a fresh burn and on watered ash, shelters with a furnace-beast through an ash fall, saves mid-way while the front is walking, reloads, and finds the front, the scars, their bonuses and the fruit exactly as they were. Through it a colonist next to fire steps away from fire, and an urgently hungry colonist eats before fire duty, so none takes a burn standing in fire and none starves fighting it.",
+     "new": "The player plays a fresh Pyrelands colony: watches the burn line cross, picks scorch-fruit from the scar, sows on a fresh burn and on watered ash, shelters with a furnace-beast through an ash fall, saves while the front is walking, reloads, and finds the front, the scars, their bonuses and the fruit exactly as they were. A colonist next to fire steps away from fire, and an urgently hungry colonist eats before fire duty, so none takes a burn standing in fire and none starves fighting it."
+    },
+    {
+     "field": "scenario",
+     "old": "Fresh map on his full list;",
+     "new": "Fresh map on the small list;"
+    }
+   ],
+   "says_now": "The player plays a fresh Pyrelands colony through about two weeks on the full list: watches the burn line cross, picks scorch-fruit from the scar, sows on a fresh burn and on watered ash, shelters with a furnace-beast through an ash fall, saves mid-way while the front is walking, reloads, and finds the front, the scars, their bonuses and the fruit exactly as they were. Through it a colonist next to fire steps away from fire, and an urgently hungry colonist eats before fire duty, so none takes a burn standing in fire and none starves fighting it.",
+   "says_new": "The player plays a fresh Pyrelands colony: watches the burn line cross, picks scorch-fruit from the scar, sows on a fresh burn and on watered ash, shelters with a furnace-beast through an ash fall, saves while the front is walking, reloads, and finds the front, the scars, their bonuses and the fruit exactly as they were. A colonist next to fire steps away from fire, and an urgently hungry colonist eats before fire duty, so none takes a burn standing in fire and none starves fighting it."
+  },
+  {
+   "mod": "FlowWorks",
+   "file": "design/concepts/FlowWorks/tree.json",
+   "where": "leaves",
+   "id": "walk_moat_season",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player, playing a colony through a season on the full list, does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it.",
+     "new": "The player does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it."
+    },
+    {
+     "field": "scenario",
+     "old": "Build the flagship map on his full list;",
+     "new": "Build the flagship map on the small list;"
+    }
+   ],
+   "says_now": "The player, playing a colony through a season on the full list, does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it.",
+   "says_new": "The player does the moat sequence, saves mid-way, reloads, and finds the moat, the pond, the swimmers and the prisoners exactly as they were; the hoses, pipes, bridges and fields keep working alongside it."
+  },
+  {
+   "mod": "GimmeSomeSlack",
+   "file": "design/concepts/GimmeSomeSlack/tree.json",
+   "where": "leaves",
+   "id": "walk_scavenger_base",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player plays a scavenger colony on his full list for about a week: wires a workshop with floor cords into strips, strings overhead lines to a far mast, a raid kills a mast and cuts a floor line, a colonist re-strings it, saves mid-way with a wire down, reloads, and finds the cords still telling the truth about the grid.",
+     "new": "The player wires a scavenger workshop with floor cords into strips and strings overhead lines to a far mast; a charge kills a mast and cuts a floor line, a colonist re-strings it, the player saves with a wire down, reloads, and finds the cords still telling the truth about the grid."
+    },
+    {
+     "field": "scenario",
+     "old": "Fresh colony on his full list;",
+     "new": "Fresh colony on the small list;"
+    },
+    {
+     "field": "scenario",
+     "old": "let a raid or a charge cut",
+     "new": "let a charge cut"
+    }
+   ],
+   "says_now": "The player plays a scavenger colony on his full list for about a week: wires a workshop with floor cords into strips, strings overhead lines to a far mast, a raid kills a mast and cuts a floor line, a colonist re-strings it, saves mid-way with a wire down, reloads, and finds the cords still telling the truth about the grid.",
+   "says_new": "The player wires a scavenger workshop with floor cords into strips and strings overhead lines to a far mast; a charge kills a mast and cuts a floor line, a colonist re-strings it, the player saves with a wire down, reloads, and finds the cords still telling the truth about the grid."
+  },
+  {
+   "mod": "PyrelandsMechanics",
+   "file": "design/concepts/PyrelandsMechanics/tree.json",
+   "where": "leaves",
+   "id": "walk_tribes_season",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit. In ordinary play a rite party comes on its own, lights the grass and picks behind the front.",
+     "new": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit."
+    }
+   ],
+   "says_now": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit. In ordinary play a rite party comes on its own, lights the grass and picks behind the front.",
+   "says_new": "The player sends a colonist to pick in the scar of a rite party and is warned off, saves while the party is harvesting, reloads, and finds the party, its lord, its scar and its carried fruit exactly as they were; the party then walks off with the fruit."
+  },
+  {
+   "mod": "Cauldron",
+   "file": "design/concepts/Cauldron/tree.json",
+   "where": "leaves",
+   "id": "cauldron_walk",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The player can resume midway through Cauldron work, repeat the core action and perform the main actions in a second order without losing protection, grove binding, vent state, health, stored fluids or completed discovery. Returning still offers dependable work and risky expeditions.",
+     "new": "The player can resume midway through Cauldron work, repeat the core action and perform the main actions in a second order without losing protection, grove binding, vent state, health, stored fluids or completed discovery. After the reload the same dependable work and risky expeditions are still on offer."
+    }
+   ],
+   "says_now": "The player can resume midway through Cauldron work, repeat the core action and perform the main actions in a second order without losing protection, grove binding, vent state, health, stored fluids or completed discovery. Returning still offers dependable work and risky expeditions.",
+   "says_new": "The player can resume midway through Cauldron work, repeat the core action and perform the main actions in a second order without losing protection, grove binding, vent state, health, stored fluids or completed discovery. After the reload the same dependable work and risky expeditions are still on offer."
+  },
+  {
+   "mod": "GelatinousSlime",
+   "file": "design/concepts/GelatinousSlime/tree.json",
+   "where": "leaves",
+   "id": "repeat_walk",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "At ordinary play zoom, the player can resume a mid-journey save, repeat the chosen-gene rescue and carry on with a prepared colony. The body stays useful and its costs stay legible through a different order of the main actions.",
+     "new": "At ordinary play zoom, the player can resume a mid-journey save and repeat the chosen-gene rescue with a fresh dose. After the reload the body keeps its gains, and its gains and costs stay legible through a different order of the main actions."
+    }
+   ],
+   "says_now": "At ordinary play zoom, the player can resume a mid-journey save, repeat the chosen-gene rescue and carry on with a prepared colony. The body stays useful and its costs stay legible through a different order of the main actions.",
+   "says_new": "At ordinary play zoom, the player can resume a mid-journey save and repeat the chosen-gene rescue with a fresh dose. After the reload the body keeps its gains, and its gains and costs stay legible through a different order of the main actions."
+  },
+  {
+   "mod": "Stillsand",
+   "file": "design/concepts/Stillsand/tree.json",
+   "where": "leaves",
+   "id": "stillsand_walk",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "experience",
+     "old": "The tester can carry out the expedition and resupply loop, reload a save made midway and repeat the core action, then complete the main actions in a second order without losing work, discoveries or persistent consequences.",
+     "new": "The tester can go out on one expedition and resupply, reload a save made midway and repeat the core action, then complete the main actions in a second order without losing work, discoveries or persistent consequences."
+    }
+   ],
+   "says_now": "The tester can carry out the expedition and resupply loop, reload a save made midway and repeat the core action, then complete the main actions in a second order without losing work, discoveries or persistent consequences.",
+   "says_new": "The tester can go out on one expedition and resupply, reload a save made midway and repeat the core action, then complete the main actions in a second order without losing work, discoveries or persistent consequences."
+  },
+  {
+   "mod": "Abyss",
+   "file": "design/concepts/Abyss/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a complete season of ordinary full-map play the colony can",
+     "new": "With the complete Abyss running on a full map, the colony can"
+    }
+   ],
+   "says_now": "Across a complete season of ordinary full-map play the colony can keep warm lit work, farms and fishing usable amid recurring Dark, native predation and grain wear, with nearby danger returning as Unveiling closes, without runaway residue, emptied native life, stalled work or cascading errors after reload or reordered work.",
+   "says_new": "With the complete Abyss running on a full map, the colony can keep warm lit work, farms and fishing usable amid recurring Dark, native predation and grain wear, with nearby danger returning as Unveiling closes, without runaway residue, emptied native life, stalled work or cascading errors after reload or reordered work."
+  },
+  {
+   "mod": "BlueDesert",
+   "file": "design/concepts/BlueDesert/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season on a full Blue Desert map, a working colony can repeatedly discover, clear, extract and cold-store resources",
+     "new": "On a full Blue Desert map with the complete biome running, a working colony can repeatedly discover, clear, extract and cold-store resources"
+    }
+   ],
+   "says_now": "Across a season on a full Blue Desert map, a working colony can repeatedly discover, clear, extract and cold-store resources while weather and native life continue, a local ignition remains understandable, and reloading or reversing the work order causes neither runaway destruction nor a dead or stalled biome.",
+   "says_new": "On a full Blue Desert map with the complete biome running, a working colony can repeatedly discover, clear, extract and cold-store resources while weather and native life continue, a local ignition remains understandable, and reloading or reversing the work order causes neither runaway destruction nor a dead or stalled biome."
+  },
+  {
+   "mod": "Cauldron",
+   "file": "design/concepts/Cauldron/cleanse/bars.json",
+   "where": "bars",
+   "id": "whole",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Through a season of the complete Cauldron, prepared settlers",
+     "new": "With the complete Cauldron running, prepared settlers"
+    }
+   ],
+   "says_now": "Through a season of the complete Cauldron, prepared settlers keep useful forestry, food, drinking water and chemical work going amid recurring warned blooms, visible gas blasts that fling loose goods and dangerous expeditions, and resume the same livelihood after saving, reloading and reordering the work without runaway gas, ecological collapse, stalled work or an error storm.",
+   "says_new": "With the complete Cauldron running, prepared settlers keep useful forestry, food, drinking water and chemical work going amid recurring warned blooms, visible gas blasts that fling loose goods and dangerous expeditions, and resume the same livelihood after saving, reloading and reordering the work without runaway gas, ecological collapse, stalled work or an error storm."
+  },
+  {
+   "mod": "Contagion",
+   "file": "design/concepts/Contagion/cleanse/bars.json",
+   "where": "bars",
+   "id": "season",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Through a season of ordinary colony life in the Contagion, the player repeatedly reads",
+     "new": "In the Contagion with its complete cycle running, the player repeatedly reads"
+    }
+   ],
+   "says_now": "Through a season of ordinary colony life in the Contagion, the player repeatedly reads the red storm and its warning, shelters or makes a costly useful crossing, manages changed bodies and returns for tissue while native births and readable deaths continue without a flood, an emptied valley, a stalled cycle or an error storm.",
+   "says_new": "In the Contagion with its complete cycle running, the player repeatedly reads the red storm and its warning, shelters or makes a costly useful crossing, manages changed bodies and returns for tissue while native births and readable deaths continue without a flood, an emptied valley, a stalled cycle or an error storm."
+  },
+  {
+   "mod": "CrackedLands",
+   "file": "design/concepts/CrackedLands/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season with the complete default biome running, players",
+     "new": "With the complete default biome running, players"
+    }
+   ],
+   "says_now": "Across a season with the complete default biome running, players experience dry work, an escapable chime warning, a dangerous bank-to-bank flood and a useful wet return that dries again, with the cycle continuing coherently after reload and changed task order.",
+   "says_new": "With the complete default biome running, players experience dry work, an escapable chime warning, a dangerous bank-to-bank flood and a useful wet return that dries again, with the cycle continuing coherently after reload and changed task order."
+  },
+  {
+   "mod": "FeverWood",
+   "file": "design/concepts/FeverWood/cleanse/bars.json",
+   "where": "bars",
+   "id": "whole",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Over a season the complete colony keeps working",
+     "new": "With the complete FeverWood running, the colony keeps working"
+    }
+   ],
+   "says_now": "Over a season the complete colony keeps working its branch home and gathering local food while readable water interruptions leave opportunities to rescue or fight back, and a mid-consequence reload and reordered work preserve the consequences without drowning routine life in attacks, emptying the land or stalling work.",
+   "says_new": "With the complete FeverWood running, the colony keeps working its branch home and gathering local food while readable water interruptions leave opportunities to rescue or fight back, and a mid-consequence reload and reordered work preserve the consequences without drowning routine life in attacks, emptying the land or stalling work."
+  },
+  {
+   "mod": "GelatinousSlime",
+   "file": "design/concepts/GelatinousSlime/cleanse/bars.json",
+   "where": "bars",
+   "id": "whole",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season on a full Slime map, the colony",
+     "new": "On a full Slime map with the complete mod running, the colony"
+    }
+   ],
+   "says_now": "Across a season on a full Slime map, the colony can keep working among renewing native life while managing absorption, failed fields, the feeding giant and receding slime rain, and can resume that routine after reload and a changed order of work.",
+   "says_new": "On a full Slime map with the complete mod running, the colony can keep working among renewing native life while managing absorption, failed fields, the feeding giant and receding slime rain, and can resume that routine after reload and a changed order of work."
+  },
+  {
+   "mod": "LanternDeeps",
+   "file": "design/concepts/LanternDeeps/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season of exploration, work, study and return, the complete inhabited cave",
+     "new": "Through exploration, work, study and return, the complete inhabited cave"
+    }
+   ],
+   "says_now": "Across a season of exploration, work, study and return, the complete inhabited cave keeps its light choices, living pasture, readable crystal responses and usable routes through a reload and a changed action order, without unbounded arrivals, unintended loss of native life, stalled warnings or repeated errors.",
+   "says_new": "Through exploration, work, study and return, the complete inhabited cave keeps its light choices, living pasture, readable crystal responses and usable routes through a reload and a changed action order, without unbounded arrivals, unintended loss of native life, stalled warnings or repeated errors."
+  },
+  {
+   "mod": "LongShade",
+   "file": "design/concepts/LongShade/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season with the complete default biome running, the player",
+     "new": "With the complete default biome running, the player"
+    }
+   ],
+   "says_now": "Across a season with the complete default biome running, the player keeps making and using shelter among feeding wildlife, with understandable heat and ambush losses, while reload and reordered work preserve that cycle without a population flood, stripped habitat, stalled jobs or recurring errors.",
+   "says_new": "With the complete default biome running, the player keeps making and using shelter among feeding wildlife, with understandable heat and ambush losses, while reload and reordered work preserve that cycle without a population flood, stripped habitat, stalled jobs or recurring errors."
+  },
+  {
+   "mod": "Miasma",
+   "file": "design/concepts/Miasma/cleanse/bars.json",
+   "where": "bars",
+   "id": "B9",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "running across a season and its nursery cycle,",
+     "new": "running through its nursery cycle,"
+    }
+   ],
+   "says_now": "With the complete default Miasma running across a season and its nursery cycle, the colony sees recurring changed shores, recoverable life and consequential rescues through reload and reordered work, without ecological engulfment, permanent barren collapse, stalled duties or recurring errors.",
+   "says_new": "With the complete default Miasma running through its nursery cycle, the colony sees recurring changed shores, recoverable life and consequential rescues through reload and reordered work, without ecological engulfment, permanent barren collapse, stalled duties or recurring errors."
+  },
+  {
+   "mod": "RustCathedral",
+   "file": "design/concepts/RustCathedral/cleanse/bars.json",
+   "where": "bars",
+   "id": "B7",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a full-map season with the complete shipped biome active, a colony",
+     "new": "On a full map with the complete shipped biome active, a colony"
+    }
+   ],
+   "says_now": "Across a full-map season with the complete shipped biome active, a colony can repeat the route, salvage, disturbance, withdrawal and repayment cycle after a midway reload and changed action order without losing readable choices to a flood, a barren map, a stall or an error storm.",
+   "says_new": "On a full map with the complete shipped biome active, a colony can repeat the route, salvage, disturbance, withdrawal and repayment cycle after a midway reload and changed action order without losing readable choices to a flood, a barren map, a stall or an error storm."
+  },
+  {
+   "mod": "SleepingIce",
+   "file": "design/concepts/SleepingIce/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season a supplied camp",
+     "new": "With the complete biome running, a supplied camp"
+    }
+   ],
+   "says_now": "Across a season a supplied camp can salvage, protect its warmth and finish ordinary work between readable breaches, with the same consequences after reloading and changing the order of its preparations.",
+   "says_new": "With the complete biome running, a supplied camp can salvage, protect its warmth and finish ordinary work between readable breaches, with the same consequences after reloading and changing the order of its preparations."
+  },
+  {
+   "mod": "Stillsand",
+   "file": "design/concepts/Stillsand/cleanse/bars.json",
+   "where": "bars",
+   "id": "B_WHOLE",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "running through a season on a full Stillsand map,",
+     "new": "running on a full Stillsand map,"
+    }
+   ],
+   "says_now": "With the complete first version running through a season on a full Stillsand map, the player can repeat exposed crossings, secure and use a cave, and provision a further undertaking while the desert and its ordinary life persist through a midway reload and a changed order of the main actions.",
+   "says_new": "With the complete first version running on a full Stillsand map, the player can repeat exposed crossings, secure and use a cave, and provision a further undertaking while the desert and its ordinary life persist through a midway reload and a changed order of the main actions."
+  },
+  {
+   "mod": "TerminalBiomes",
+   "file": "design/concepts/TerminalBiomes/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Through a full-map season of sea visits, foraging, bank work, rescue and return travel, the crew",
+     "new": "Through sea visits, foraging, bank work, rescue and return travel on a full map, the crew"
+    }
+   ],
+   "says_now": "Through a full-map season of sea visits, foraging, bank work, rescue and return travel, the crew keeps recognising each habitat and finding native life, with reachable Twilight gardens under aging wells and ordinary foragers choosing the banks in calm as the current alternates between work and warned danger without a flood of hazards, an emptied floor, stalled travel or recurring errors.",
+   "says_new": "Through sea visits, foraging, bank work, rescue and return travel on a full map, the crew keeps recognising each habitat and finding native life, with reachable Twilight gardens under aging wells and ordinary foragers choosing the banks in calm as the current alternates between work and warned danger without a flood of hazards, an emptied floor, stalled travel or recurring errors."
+  },
+  {
+   "mod": "TheForge",
+   "file": "design/concepts/TheForge/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a full-map Forge season at shipped defaults, colonists",
+     "new": "On a full Forge map at shipped defaults, colonists"
+    }
+   ],
+   "says_now": "Across a full-map Forge season at shipped defaults, colonists repeatedly shelter, gather and build from the mountain’s temporary opportunities among functioning native life and foundry remains, including a mid-cycle reload and a changed order of work, without runaway destruction, lifeless ground, stalled cycles or an error storm.",
+   "says_new": "On a full Forge map at shipped defaults, colonists repeatedly shelter, gather and build from the mountain’s temporary opportunities among functioning native life and foundry remains, including a mid-cycle reload and a changed order of work, without runaway destruction, lifeless ground, stalled cycles or an error storm."
+  },
+  {
+   "mod": "TheRot",
+   "file": "design/concepts/TheRot/cleanse/bars.json",
+   "where": "bars",
+   "id": "B7",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Over a season in the complete Rot, a colony",
+     "new": "In the complete Rot, a colony"
+    }
+   ],
+   "says_now": "Over a season in the complete Rot, a colony can keep using fungal shelter, harvest and storage while the forest and its native food web renew, with understandable losses and workable routes through weather changes, a reload and reordered colony work.",
+   "says_new": "In the complete Rot, a colony can keep using fungal shelter, harvest and storage while the forest and its native food web renew, with understandable losses and workable routes through weather changes, a reload and reordered colony work."
+  },
+  {
+   "mod": "Warscar",
+   "file": "design/concepts/Warscar/cleanse/bars.json",
+   "where": "bars",
+   "id": "W9",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Over a natural season with the complete shipped Warscar running, a colony",
+     "new": "With the complete shipped Warscar running, a colony"
+    }
+   ],
+   "says_now": "Over a natural season with the complete shipped Warscar running, a colony can shelter, scavenge and follow a complete dust cycle while the native battlefield and food web endure and salvagers carry its mental cost, through reload and a changed order of work.",
+   "says_new": "With the complete shipped Warscar running, a colony can shelter, scavenge and follow a complete dust cycle while the native battlefield and food web endure and salvagers carry its mental cost, through reload and a changed order of work."
+  },
+  {
+   "mod": "Wastes",
+   "file": "design/concepts/Wastes/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season of the complete Wastes, settlers",
+     "new": "In the complete Wastes, settlers"
+    },
+    {
+     "field": "says",
+     "old": "after a mid-season reload",
+     "new": "after a midway reload"
+    }
+   ],
+   "says_now": "Across a season of the complete Wastes, settlers can maintain an occupied refuge and undertake salvage among surviving native life while ash and recovering roots change the outside ground, without the map becoming uniformly lethal, harmless, stalled or overwhelmed by errors, including after a mid-season reload and reordered work.",
+   "says_new": "In the complete Wastes, settlers can maintain an occupied refuge and undertake salvage among surviving native life while ash and recovering roots change the outside ground, without the map becoming uniformly lethal, harmless, stalled or overwhelmed by errors, including after a midway reload and reordered work."
+  },
+  {
+   "mod": "Webwork",
+   "file": "design/concepts/Webwork/cleanse/bars.json",
+   "where": "bars",
+   "id": "B8",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season on a full Webwork map with all",
+     "new": "On a full Webwork map with all"
+    }
+   ],
+   "says_now": "Across a season on a full Webwork map with all retained mechanics running, the colony can keep a clearing, take treasure and encounter living web predators without the map becoming a predator flood, an emptied jungle, a stalled cycle or an error storm, including saved reload and reordered actions.",
+   "says_new": "On a full Webwork map with all retained mechanics running, the colony can keep a clearing, take treasure and encounter living web predators without the map becoming a predator flood, an emptied jungle, a stalled cycle or an error storm, including saved reload and reordered actions."
+  },
+  {
+   "mod": "WeepingStones",
+   "file": "design/concepts/WeepingStones/cleanse/bars.json",
+   "where": "bars",
+   "id": "B9",
+   "verdict": "cut",
+   "replace": [
+    {
+     "field": "says",
+     "old": "Across a season on a full map the colony",
+     "new": "On a full map the colony"
+    }
+   ],
+   "says_now": "Across a season on a full map the colony lives among dry stone and native plant clusters and animals at water, repeatedly farms food, reads and remedies a troubled pen, and resumes after saving without runaway stock, bare habitat, stalled work or repeated errors.",
+   "says_new": "On a full map the colony lives among dry stone and native plant clusters and animals at water, repeatedly farms food, reads and remedies a troubled pen, and resumes after saving without runaway stock, bare habitat, stalled work or repeated errors."
+  }
+ ]
+}
