@@ -24,6 +24,23 @@ MayRequire naming the folded `mandrake.rm.environmentalhazards` would silently d
 `Transient/arrival_letters_draft_20261008.md` (gone from disk; last copy in git at a9105da1a2) (~14-day shelf life; the shipped copy is each BiomeDef's
 `<letterText>`). The owner's edits replace them; the Utinni voice layer may later replace any of them.
 
+
+## spec
+Each biome that has had its sitting introduces itself once per save, at the first gravship landing on a map of that
+biome, with one letter (`RM_BiomeArrivalLetterExtension`: `letterLabel`, `letterText`). The text gives the biome's
+survival reads and a sun/heat line that is true under Direct Sun (`design/RimMandrake/unified_direct_sun_heat_2026-10-19.md`
+§3): a roof, a tent, a parasol or a cast shadow covers at every sun elevation; air heat (a permanent vanilla temperature
+condition) is not cooled by shade. The machinery is in EnvironmentalHazards (`RM_GameComponent_BiomeArrivalLetters`,
+`RM_Patch_GravshipArrivalLetter`, setting `biomeArrivalLettersEnabled`). Letters of owner-held mods (FeverWood,
+Stillsand) are corrected when those mods next advance, never under the hold.
+
+## refs
+file: src/RimMandrake/EnvironmentalHazards/Source/RM_GameComponent_BiomeArrivalLetters.cs
+file: src/RimMandrake/EnvironmentalHazards/Source/RM_Patch_GravshipArrivalLetter.cs
+file: src/RimMandrake/FeverWood/Defs/BiomeDefs/RM_FeverWood.xml
+file: src/RimMandrake/Stillsand/Defs/BiomeDefs/RM_Stillsand_Biome.xml
+def: BiomeDef/RM_Pyrelands
+
 ## criteria
 - O1 L0: every touched BiomeDef parses; each carries one RM_BiomeArrivalLetterExtension with label and text
 - A1 L1: the ten BiomeDefs load with the extension on the live list (no config errors)
