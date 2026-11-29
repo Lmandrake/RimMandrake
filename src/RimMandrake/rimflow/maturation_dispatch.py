@@ -3442,17 +3442,19 @@ def views_differ(root, paths):
     return False
 
 
-def ledger_open(root, mod, role, brief, stage=None, now=None, fx=None, session=None, reconcile=None):
+def ledger_open(root, mod, role, brief, stage=None, now=None, fx=None, session=None, reconcile=None, remote=False):
     """A pilot holder's run begins: modledger.launch grants the lease and records run.start, and the ledger lands
     before any launch cuts the holder's clone from origin/main (RIMMANDRAKE_LAND_HOLDER_GRANT_BEFORE_LAUNCH_CLONE_BLIND:
     landed after, the clone lacks its own grant and the holder's first append is refused "lease never granted");
     -> {"brief": the packet and holder lines, then `brief`, "env": the unit's RM_MODLEDGER_WRITER/TOKEN, "run",
     "stage", "landed"}. session/reconcile: the holder session this run resumes and why it reconciles first (resume_plan),
-    recorded on its run.start."""
+    recorded on its run.start. remote: the run starts on another host (stage_host), whose process this machine's timer
+    cannot see, so the brief always carries the renewal line (SteveDesktop had no rm-run-alive.timer, measured
+    2026-11-29 4:13 AM PST)."""
     now = now or time.time()
     lease = "run-%d" % int(now)
     import run_alive    # the timer renews a detached run's lease from its process; the brief asks only while no timer lives
-    by_program = run_alive.timer_live()
+    by_program = run_alive.timer_live() and not remote
     out = modledger.launch(root, mod, lease, role, stage=stage, by_program=by_program, resume_session=session,
                            reconcile=bool(reconcile))
     landed = land_ledger(root, [mod], "run %s on %s granted" % (lease, mod), fx)
@@ -3645,7 +3647,8 @@ def launch_stage(root, cfg, st, mod, cap, item, now=None, fx=None, launch=None, 
             led = judge_open(root, mod, stage=stage, now=now, fx=fx)
         else:
             led = ledger_open(root, mod, ROLE_OF_STAGE.get(stage, "holder"), "", stage=stage, now=now, fx=fx,
-                              session=kw.get("session"), reconcile=kw.get("reconcile"))
+                              session=kw.get("session"), reconcile=kw.get("reconcile"),
+                              **({"remote": True} if kw.get("host") else {}))
     except Exception as e:      # noqa: BLE001  a refused grant is a launch that never started, said in its words
         return 2, "REFUSED: %s's ledger launch failed: %s: %s" % (mod, type(e).__name__, e), None
     game = kw.pop("game", None)
@@ -4116,9 +4119,11 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
 
     def launch_holder(mod, s, row, cap, item, **kw):     # a pilot mod's run is its holder (holder_launch)
         hcap, hkw = holder_launch(root, cfg, s, row, cap, fx)
+        game = kw.get("game")
         if kw.get("game") == "a" and not _takes(do_launch, "game"):     # a one-game launcher: game a is its only game
             kw.pop("game")
-        return do_launch(mod, hcap, item, **dict(hkw, **kw))
+        kw = placed_kw(cfg, mod, dict(hkw, **kw), row, fx, do_launch, game=game)
+        return booked_host(kw, do_launch(mod, hcap, item, **kw))
     done = []
     for row in rows:
         if row["mod"] not in launches:
@@ -4245,7 +4250,9 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             filed = ok
         if ok:
             hcap, hkw = holder_launch(root, cfg, s, row, cfg["cap_tokens"], fx)
-            rc, text2, unit = do_launch(mod, hcap, item, **dict(hkw, **({"bars": row["batch"]} if row.get("batch") else {})))
+            kw = placed_kw(cfg, mod, dict(hkw, **({"bars": row["batch"]} if row.get("batch") else {})), row, fx,
+                           do_launch)
+            rc, text2, unit = booked_host(kw, do_launch(mod, hcap, item, **kw))
             text = "%s; %s" % (text, text2.splitlines()[0] if text2 else rc)
             ok = rc == 0 and bool(unit)
         else:
@@ -4281,6 +4288,29 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             row.update(decision="repairing", why="repairing: %s (the Stage 3 launch never started; a repair run "
                        "starts)" % FF.what_of(text))
     return done
+
+
+def placed_kw(cfg, mod, kw, row, fx, do_launch, game=None):
+    """-> the launch's keywords with `host` added when stage_host places the run on a host (Archmagi at its load line,
+    the host with room; design/specs/2026-11-29-stage-host/boundary.md). A run that drives a game, shares a visit or
+    resumes a session stays here. The row says where and why (host, host_why). A launcher that takes no `host` gets none."""
+    import stage_host as SH
+    session = kw.get("session") or (kw.get("judge_resume") or {}).get("session")
+    host, why = SH.where(cfg, mod, game=game or kw.get("game"), session=session, live=bool(kw.get("share")), fx=fx)
+    row["host_why"] = why
+    if host and _takes(do_launch, "host"):
+        row["host"] = host
+        return dict(kw, host=host)
+    return kw
+
+
+def booked_host(kw, result):
+    """The launch's (rc, text, unit), unchanged; a run started on a host is booked there, so this tick's next placement
+    counts it in the host's room."""
+    if kw.get("host") and result[0] == 0 and result[2]:
+        import stage_host as SH
+        SH.booked(kw["host"])
+    return result
 
 
 def holder_launch(root, cfg, s, row, cap, fx=None):

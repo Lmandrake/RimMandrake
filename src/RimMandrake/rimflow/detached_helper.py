@@ -2951,7 +2951,8 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
     try:
         pl = run_host.plan(args.host, args.item, fh.name, facts, model=args.model, budget=args.budget_usd,
                            seat=args.seat.upper(), next_act_owner=args.next_act_owner,
-                           env=["%s=%s" % kv for kv in env.items()], effort=args.effort)
+                           env=["%s=%s" % kv for kv in env.items()], effort=args.effort,
+                           by_program=getattr(args, "by_program", None))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -2966,7 +2967,7 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
     unit = run_host.parse_unit(r.stdout) if r.returncode == 0 else None
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
-                              next_act_owner=args.next_act_owner)
+                              next_act_owner=args.next_act_owner, env=env)
         write_record(rec)
         out = "DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out)
     print(out)

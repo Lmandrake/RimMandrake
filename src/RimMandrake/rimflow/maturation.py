@@ -3290,7 +3290,7 @@ def _visit_repair(root, mod, f, game, seat, companion, deployed, game_ops, repai
 def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=subprocess.run, bridge=None,
                resume=None, bars=None, preface=None, env=None, session=None, reconcile=None, game=None, companion=None,
                deployed=None, twins=None, game_ops=None, continue_on_cap=0, repair_lock=None, fresh_of=None,
-               repaired=None, share=None):
+               repaired=None, share=None, host=None, put_file=None):
     """-> (exit code, text, unit or None). Refuses (2) a missing or non-positive cap, a missing item, a mod at neither
     the offline build nor the blind challenge, one with no build work owed, and at the blind challenge a model below
     opus or a cycle already recorded or blocked, and at in-game acceptance a model other than opus, a visit already
@@ -3320,7 +3320,9 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     an open visit beside its live driver ({checks, beside}; maturation_dispatch.decide_share): it launches on owed `exit
     not met` or `no exit block` only, its brief opens with share_lines, and a live run beside it on the same mod and
     stage is no twin; a twin with the same item still refuses
-    (design/specs/2026-11-28-visit-share-free-game/boundary.md)."""
+    (design/specs/2026-11-28-visit-share-free-game/boundary.md). host: the run starts there (detached_helper.py launch
+    --host; stage_host placed it), and a blind judge's sealed section is written there (put_file, run_host.put_file)
+    and named by its path on the host; an in-game visit never goes to a host (design/specs/2026-11-29-stage-host)."""
     if game:
         env = dict(env or {}, RM_GAME_INSTANCE=game)
     game = (env or {}).get("RM_GAME_INSTANCE") or "a"
@@ -3407,22 +3409,40 @@ def launch_mod(root, mod, budget_usd, item, model="opus", seat="BENCH", runner=s
     if session:
         text = (judge_resumed_text(f, session) if f.get("stage") == "blind_challenge" else
                 resumed_text(mod, session)) + "\n" + text
+    if host and f.get("stage") == "in_game":
+        return 2, "REFUSED: an in-game visit drives a game of this machine; it never starts on %s" % host, None
     path = os.path.join(brief_dir(), "%s-%d.md" % (mod, int(now_ts())))
-    text, sealed = seal_steward(text, path, expect=f.get("stage") == "blind_challenge")
+    place, kept = None, []
+    if host:
+        def place(name, sealed_text):
+            """The sealed file on the host; one that cannot be written there keeps the run here, sealed here."""
+            import run_host
+            got, why = (put_file or run_host.put_file)(host, name, sealed_text)
+            if got:
+                return got
+            kept.append(why)
+            local = os.path.join(os.path.dirname(path), name)
+            with open(local, "w", encoding="utf-8") as fh:
+                fh.write(sealed_text)
+            return local
+    text, sealed = seal_steward(text, path, expect=f.get("stage") == "blind_challenge", place=place)
     if text is None:
         return 2, sealed, None
+    kept = ("stage_host: the run starts on this machine: its sealed section could not be written on %s (%s)\n" % (
+        host, kept[0])) if kept else ""
+    host = None if kept else host
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
     argv = [sys.executable, detached_helper_path(), "launch", "--by-program", "maturation", "--seat", seat, "--item", item, "--brief-file", path,
             "--model", model, "--budget-usd", "%g" % budget_usd] + (["--resume", session, "--planned-resume"] if session else []) + (
         # a run stopped by its spend cap gets detached_helper's own continuation, this many times (left_open_continue)
-        ["--continue-on-cap", str(int(continue_on_cap))] if continue_on_cap else [])
+        ["--continue-on-cap", str(int(continue_on_cap))] if continue_on_cap else []) + (["--host", host] if host else [])
     env = dict(env or {}, RM_CONTROL_MOD=os.path.basename(os.path.normpath(mod)),
                **({"RM_CONTROL_STAGE": f["stage"]} if f.get("stage") else {}))     # admission's scopes (control.py)
     for k, v in sorted((env or {}).items()):
         argv += ["--env", "%s=%s" % (k, v)]
     r = runner(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
-    out = ((r.stdout or "") + (r.stderr or "")).strip()
+    out = kept + ((r.stdout or "") + (r.stderr or "")).strip()
     m = re.search(r"^DETACHED (\S+)", r.stdout or "", re.M)
     return r.returncode, out, (m.group(1) if m and not r.returncode else None)
 
@@ -3449,11 +3469,12 @@ SEAL_RULE = ("## Steward's decisions (SEALED)", "",
              "whole, before lane 2.")
 
 
-def seal_steward(text, brief_path, expect):
+def seal_steward(text, brief_path, expect, place=None):
     """-> (handed text, sealed text or None), or (None, refusal). The sealed section, from its marker (and the `---`
     rule just before it) to the end, is cut from the text and written to <brief_path>.sealed.md; the handed text ends
     with SEAL_RULE naming that file. No marker: unchanged when none is expected; a refusal naming the marker when one
-    is (expect: the blind challenge, whose brief always carries it)."""
+    is (expect: the blind challenge, whose brief always carries it). place(name, sealed) -> path: the run starts on
+    another host, so place writes the file where the run will read it, and the rule names that path."""
     i = text.rfind(SEAL_MARK)      # the last: the section ends the stage's brief; a prepended packet may quote it
     if i < 0:
         if expect:
@@ -3464,8 +3485,11 @@ def seal_steward(text, brief_path, expect):
     if head.endswith("\n---"):
         head = head[:-len("\n---")]
     sp = brief_path + ".sealed.md"
-    with open(sp, "w", encoding="utf-8") as fh:
-        fh.write(sealed)
+    if place:
+        sp = place(os.path.basename(sp), sealed)
+    else:
+        with open(sp, "w", encoding="utf-8") as fh:
+            fh.write(sealed)
     handed = head.rstrip("\n") + "\n\n---\n\n" + "\n".join(SEAL_RULE) % sp + "\n"
     return handed, sealed
 

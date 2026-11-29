@@ -2401,9 +2401,10 @@ def card_brief(item, text, events_dir=None):
         text.rstrip("\n"), CC.HEADING, "\n\n".join(CC.flatten(c, brief=True) for c in cards))
 
 
-def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, env=None, session=None):
+def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, env=None, session=None, host=None):
     """One detached run on `text`. `cap` is weighted_v2 tokens; it meets dollars only here, at detached_helper's
-    --budget-usd (role_launch.weighted_to_list_usd), and never reaches the brief."""
+    --budget-usd (role_launch.weighted_to_list_usd), and never reaches the brief. host: the run starts there
+    (detached_helper.py launch --host; stage_host placed it)."""
     path = os.path.join(M.brief_dir(), "%s-%d.md" % (item, int(time.time())))
     text = card_brief(item, text)
     with open(path, "w", encoding="utf-8") as fh:
@@ -2414,6 +2415,8 @@ def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, en
         argv += ["--env", "%s=%s" % (k, v)]
     if session:     # a pilot holder's recorded session (modledger.resume_plan), resumed
         argv += ["--resume", session, "--planned-resume"]     # resume_plan decided it: not the 150k continuation rule
+    if host and not session:     # a session's transcript is on this machine: a resumed run never goes to a host
+        argv += ["--host", host, "--by-program", "maturation"]
     r = runner(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
     m = re.search(r"^DETACHED (\S+)", r.stdout or "", re.M)
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip(), (m.group(1) if m and not r.returncode else None)
@@ -2491,7 +2494,7 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                 row.update(decision="launched", why="the pipeline re-pinned %s for its granted look, citing his cards "
                            "%s: %s" % (row["mod"], ", ".join(row["repin_sources"]), text))
                 continue
-            _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish)
+            _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish, fx=fx)
         except MovedMeanwhile as e:     # the act is no longer owed: no failure, no booking, no form repair
             row.update(decision="settling", aut=None, why=str(e))
         except Exception as e:      # noqa: BLE001  one row's failure is that row's PAUSE, never the tick's crash
@@ -2506,9 +2509,10 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
             row.update(decision="launch_failed", why="%s: %s" % (type(e).__name__, e))
 
 
-def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=None):
+def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=None, fx=None):
     import maturation_dispatch as MD
     mod, s = row["mod"], st["mods"][row["mod"]]
+    live = False
     import mod_model as MM
     model = MM.for_mod(cfg, mod).get("steward_model", "opus")     # a pinned mod's steward and fixer: its pin
     retry = row.get("retry_of") or {}
@@ -2550,15 +2554,24 @@ def _execute_one(root, cfg, st, row, now, do_file, do_launch, known, do_publish=
     if not row.get("pilot"):        # a Fable fixer or steward may start subagents; the Test Pilot sits alone
         brief = MM.with_fanout(brief, model)
     unit, led, full = None, None, None
+    # a steward, and a fixer whose items need no game, may start on a host while Archmagi is at its load line
+    # (stage_host; design/specs/2026-11-29-stage-host/boundary.md); a Test Pilot sitting and a live fixer stay here
+    hkw = MD.placed_kw(cfg, mod, {}, row, fx or {}, do_launch, game=None) if ok and not (
+        row.get("pilot") or live) else {}
+    if not hkw and ok and (row.get("pilot") or live):
+        row["host_why"] = "Archmagi keeps it: %s" % ("it is a Test Pilot sitting" if row.get("pilot") else
+                                                     "its items need a live game")
     if ok and MD.pilot_ledger(root, mod):       # a pilot mod's run starts from its ledger packet (modledger.launch)
-        led = MD.ledger_open(root, mod, row["aut"], brief, stage=row.get("stage"), now=now)
+        led = MD.ledger_open(root, mod, row["aut"], brief, stage=row.get("stage"), now=now,
+                             **({"remote": True} if hkw.get("host") else {}))
         brief = led["brief"]
     if ok:
         cenv = dict(led["env"] if led else {}, RM_CONTROL_MOD=mod, **({"RM_CONTROL_STAGE": row["stage"]}
                                                                      if row.get("stage") else {}))
         if row.get("pilot") and row["aut"] == "fixer":
             cenv = pilot_env(cenv)
-        rc, text2, unit = do_launch(item, brief, model, row["cap"], cfg.get("seat", "BENCH"), env=cenv)
+        rc, text2, unit = MD.booked_host(hkw, do_launch(item, brief, model, row["cap"], cfg.get("seat", "BENCH"),
+                                                       env=cenv, **hkw))
         ok = rc == 0 and bool(unit)
         # the failure record and the transient test read the whole output; the row's why shows its first line
         # (RIMMANDRAKE_READ_WHOLE_LAUNCH_OUTPUT_FOR_TRANSIENT_FAULTS)

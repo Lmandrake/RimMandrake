@@ -63,7 +63,8 @@ def in_bench(cmd):
     return "cd %s && { ./sync || { echo %s; exit %d; }; } && %s" % (BENCH, shlex.quote(SYNC_FAILED), SYNC_RC, cmd)
 
 
-def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH", next_act_owner=None, env=(), effort=None):
+def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH", next_act_owner=None, env=(), effort=None,
+         by_program=None):
     h = _norm(host)
     if h in LOCAL_NAMES:
         return {"verdict": "LOCAL", "why": "this machine", "argv": []}
@@ -92,6 +93,8 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
               "--budget-usd", "%g" % budget]
     if next_act_owner:
         launch += ["--next-act-owner", next_act_owner]
+    if by_program:      # the program that launched it here: the host's launcher admits it as that program's
+        launch += ["--by-program", by_program]
     if effort:          # else the host's own launcher states its table's level (rimflow/effort.py)
         launch += ["--effort", effort]
     for kv in env or ():
@@ -103,17 +106,39 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
             "stdin_path": brief_path}
 
 
+def put_file(host, name, text, runner=subprocess.run):
+    """Write `text` to BRIEFS/<name> on `host` (a blind judge's sealed section travels beside its brief: stage_host).
+    -> (the file's absolute path on the host, None) or (None, why it could not be written)."""
+    target = door(host)
+    if not target:
+        return None, "no ssh door to %s" % host
+    name = re.sub(r"[^A-Za-z0-9_.-]", "-", name)
+    cmd = "mkdir -p %s && cat > %s/%s && echo \"%s/%s\"" % (BRIEFS, BRIEFS, name, BRIEFS.replace("~", "$HOME", 1), name)
+    try:
+        r = runner(_ssh(target, cmd), input=text, capture_output=True, text=True, timeout=120)  # budget: class=ssh (hang guard)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "writing %s on %s: %s: %s" % (name, host, type(e).__name__, e)
+    path = (r.stdout or "").strip().splitlines()[-1:] if r.returncode == 0 else []
+    if not path or not path[0].startswith("/"):
+        return None, "writing %s on %s exited %s: %s" % (name, host, r.returncode, ((r.stderr or "") + (r.stdout or "")).strip())
+    return path[0], None
+
+
 def parse_unit(text):
     m = re.search(r"^DETACHED (\S+)", text or "", re.M)
     return m.group(1) if m else None
 
 
-def record(host, item, unit, model, budget, now=None, seat="BENCH", next_act_owner=None):
-    """The run record on this machine for a run that lives on `host`: the host's own record holds its end state."""
+def record(host, item, unit, model, budget, now=None, seat="BENCH", next_act_owner=None, env=None):
+    """The run record on this machine for a run that lives on `host`: the host's own record holds its end state. env:
+    the launch's RM_ variables, kept as a local run's record keeps them, so a reader here places the run on its mod and
+    stage (maturation_now reads RM_CONTROL_MOD and RM_CONTROL_STAGE; design/specs/2026-11-29-stage-host)."""
     rec = {"unit": unit, "item": item, "host": host, "status": "running", "at": time.time() if now is None else now,
            "model": model, "budget_usd": budget, "seat": seat, "remote": True}
     if next_act_owner:
         rec["next_act_owner"] = next_act_owner
+    if env:
+        rec["env"] = dict(env)
     return rec
 
 
