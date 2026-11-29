@@ -25,8 +25,10 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
 - **undriven-clock.** With work still uncovered, the point reads `waiting` and the longest continuous observed
   wait. Each mod and visit starts at zero and keeps its start only from the previous fresh waiting series point.
   A busy, quiet, blind, missing or stale point breaks the wait.
-- **live-pipeline-visit-is-busy.** A dispatch-named in-game unit that is still active covers its visit with both
-  locks free. Confirmed dead units leave the visit uncovered. An unreadable unit or occupancy reads UNMEASURED.
+- **live-pipeline-visit-is-busy.** A dispatch-named unit that is still active covers its visit with both locks free.
+  The dispatch row names the unit in its live list (an in-game run) or in its waits_on (a run that the visit gate waits
+  on: a zero-token certificate rerun or deploy, or a writer of the mod's files that is placed on no mod, such as a fast
+  add). Confirmed dead units leave the visit uncovered. An unreadable unit or occupancy reads UNMEASURED.
 - **could-not-look-is-unmeasured.** An incomplete, stale or unreadable dispatch reading, or unreadable lock state
   when work is owed, reads UNMEASURED. The lock and unit queries share a 250 ms budget and use only the time left
   on the sense beat.

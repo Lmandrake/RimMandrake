@@ -225,6 +225,32 @@ def t_zero_token_rerun_wait_is_busy():
               "zero-token-rerun-wait-is-busy: %s rerun named in waits_on, expected %s, got %s" % (life, expected, got))
 
 
+def t_visit_writer_wait_is_busy():
+    """live-pipeline-visit-is-busy, the writer case: the visit gate (decide_ingame) waits for a live run that writes the
+    mod's files but that the page placed on no mod (a fast add, visit_writers). The real dispatch tick names it in the
+    row's waits_on, not in its live list. A live writer covers the visit; a dead one does not."""
+    unit = "rm-detached-bench-flowworks-fast-add-1795900000"
+    run = subprocess.run
+    for life, expected in (("active", "busy"), ("not-found", "waiting"), ("unknown", "UNMEASURED")):
+        rd = dispatch(visit_writers=[unit], visit_writer_why={unit: "an item is a fast add of FlowWorks"})
+        row = rd["mods"]["FlowWorks"]
+
+        def probe(cmd, **kw):
+            if cmd[0] == "systemctl":
+                if life == "unknown":
+                    raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+                return subprocess.CompletedProcess(cmd, 0, life + "\n", "")
+            return run(cmd, **kw)
+
+        with patch.object(subprocess, "run", side_effect=probe):
+            p = point()
+        got = state(p) or p.get("m")
+        check(row.get("waits_on") == unit and row.get("live") == [] and got == expected
+              and (expected != "busy" or p.get("v") == 0),
+              "live-pipeline-visit-is-busy: %s visit writer named in waits_on (%r), expected %s, got %s"
+              % (life, row.get("waits_on"), expected, got))
+
+
 def t_could_not_look_is_unmeasured():
     rd = dispatch()
     LOCKS[1].write_text("broken", encoding="utf-8")
@@ -296,6 +322,7 @@ def main():
     t_undriven_clock()
     t_live_pipeline_visit_is_busy()
     t_zero_token_rerun_wait_is_busy()
+    t_visit_writer_wait_is_busy()
     t_could_not_look_is_unmeasured()
     t_alarm_crosses_and_reopens()
     print("modules: %s %s" % (OW.__file__, MD.__file__))
