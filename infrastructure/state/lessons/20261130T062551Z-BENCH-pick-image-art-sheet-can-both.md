@@ -1,0 +1,2 @@
+A pick image and an art sheet can both say 'A' for different pictures. The 2026-11-29 rope bridge icon sheet's column A was the in-game atlas, while his pick image's A was a new icon. Before you run art.py enact on a sheet for a pick that he made on another image, read the sheet snapshot's columns.A sha and compare it with the picked file; if they differ, install with art.py install --owner-said and do not enact.
+item: RIMMANDRAKE_REPLACE_ROPE_BRIDGE_MENU_ICON_HIS_KEEP_HOLDS_OLD_PLANKS
