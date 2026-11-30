@@ -1,0 +1,97 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@3145b0d3a5f",
+ "subject": "the FlowWorks Modern hose reel and the hose it lays out: tan hose, and the reel changed to suit (his fire truck photo)",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/owner_reference/firetruck_hose_reel_owner_2026-11-29.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_A_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_C.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_C_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_C_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "reel_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Pale linen tan hose matches between drum and laid run. All six reel views show red flanges and bright metal hardware, with consistent proportions and connected parts. Shapes remain readable at play zoom.",
+   "redo_brief": "",
+   "notes": "The tan is pale and approaches ivory, but fits the washed-out fabric in the reference."
+  },
+  {
+   "candidate": "reel_C",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Warm fire-hose tan matches between drum and laid run. All six reel views show red flanges and bright metal hardware, with consistent proportions and connected parts. Shapes remain readable at play zoom.",
+   "redo_brief": "",
+   "notes": "Warmer than the photographed hose, but recognizably tan fabric. Red flanges follow the owner's reference."
+  }
+ ],
+ "pick": "reel_C",
+ "pick_why": "Its hose reads more clearly as tan at play zoom, while the red flanges and bright metal satisfy the requested reel change.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "reel_A",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "Pale tan hose appears consistent on the drum and laid out. Red flanges and bright metal frame match the reference; shapes remain readable at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the true-scale panel beside a vanilla human required by D1 and the input checklist."
+    },
+    {
+     "candidate": "reel_B",
+     "verdict": "REDO",
+     "violated": "E4 / subject acceptance criterion",
+     "quote": "A candidate FAILS if the hose is not a fire-hose tan, if the hose on the drum and the laid hose differ in colour, or if the reel does not follow his photo (red flanges, bright metal).",
+     "seen": "The frame, stand and substantial pipe sections are painted red. The reference instead shows red flanges supported by bright metal. The hose colours agree.",
+     "redo_brief": "Keep the tan hose and red flanges; restore bright metal to the frame, stand and pipes across all six pictures.",
+     "notes": "The photo-based material criterion is clear and attainable. The required vanilla-human scale panel is also missing."
+    },
+    {
+     "candidate": "reel_C",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "Warm tan hose appears consistent on the drum and laid out. Red flanges and bright metal frame follow the reference; the hose remains distinguishable from the ground at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the true-scale panel beside a vanilla human required by D1 and the input checklist. The warmer tan is an acceptable palette option."
+    }
+   ],
+   "pick": "",
+   "pick_why": "No complete KEEP under the brief's missing-input rule; A is the closest visual match to the photo pending the required scale panel."
+  },
+  {
+   "verdicts": [
+    {
+     "candidate": "reel_A",
+     "verdict": "REDO",
+     "violated": "C6",
+     "quote": "A pipe lying along the ground that shows its inside reads as \"bent up\" \u2014 REDO.",
+     "seen": "The third and sixth bottom-row views show a dark open bore at the viewer-facing end of the ground-running pipe.",
+     "redo_brief": "Correct the pipe ends in those two views so they remain in the ground plane without showing an upturned open bore.",
+     "notes": "Matching pale tan hose, red flanges and bright metal satisfy the recolour request. The pipe correction is attainable."
+    },
+    {
+     "candidate": "reel_C",
+     "verdict": "REDO",
+     "violated": "C6",
+     "quote": "A pipe lying along the ground that shows its inside reads as \"bent up\" \u2014 REDO.",
+     "seen": "The third and sixth bottom-row views retain the same visible dark open bore at the end of the ground-running pipe.",
+     "redo_brief": "Correct the pipe ends in those two views so they remain in the ground plane without showing an upturned open bore.",
+     "notes": "Matching warm tan hose, red flanges and bright metal satisfy the recolour request. C has the clearer tan at play zoom; the pipe correction is attainable."
+    }
+   ],
+   "pick": "",
+   "pick_why": "Neither candidate passes C6; C is the preferred palette once the pipe ends are corrected."
+  }
+ ]
+}

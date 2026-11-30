@@ -1,0 +1,33 @@
+{
+  "verdicts": [
+    {
+      "candidate": "sign_A1_low_mound",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A compact, continuous dark mound with broad tar folds. No recognizable head or limbs, human body proportions, or froth. Its silhouette remains readable at play zoom; the checkerboard view shows transparency.",
+      "redo_brief": "",
+      "notes": "Best fit for a generic submerged human or animal."
+    },
+    {
+      "candidate": "sign_A2_lumpy",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "An irregular mound with connected lobes and continuous tar shading. No identifiable anatomy or separate bubbles. It remains visible at play zoom, and the checkerboard view shows transparency.",
+      "redo_brief": "",
+      "notes": "The lobes suggest several underlying masses, but do not clearly depict a human or froth."
+    },
+    {
+      "candidate": "sign_A3_ridge",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A shallow, uneven tar ridge without a distinct head, limbs, or recognizable human outline. Its highlighted silhouette remains visible at play zoom; the checkerboard view shows transparency.",
+      "redo_brief": "",
+      "notes": "The thin profile makes the buried mass less apparent than in A1, but this is a preference rather than a demonstrated failure."
+    }
+  ],
+  "pick": "sign_A1_low_mound",
+  "pick_why": "Its compact single hump most clearly suggests something fully under tar while remaining generic and readable at play zoom."
+}

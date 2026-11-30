@@ -1,0 +1,55 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@3145b0d3a5f",
+ "subject": "the sign over a dead body fully under tar (FlowWorks): his pick A, the hump under the tar, made generic so it serves a dead animal as well as a dead human",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_pick_A_before.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A1_low_mound.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A1_low_mound_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A1_low_mound_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A1_low_mound_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A1_low_mound_sprite_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A2_lumpy.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A2_lumpy_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A2_lumpy_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A2_lumpy_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A2_lumpy_sprite_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A3_ridge.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A3_ridge_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A3_ridge_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A3_ridge_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/sign_A3_ridge_sprite_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "sign_A1_low_mound",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A compact, continuous dark mound with broad tar folds. No recognizable head or limbs, human body proportions, or froth. Its silhouette remains readable at play zoom; the checkerboard view shows transparency.",
+   "redo_brief": "",
+   "notes": "Best fit for a generic submerged human or animal."
+  },
+  {
+   "candidate": "sign_A2_lumpy",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "An irregular mound with connected lobes and continuous tar shading. No identifiable anatomy or separate bubbles. It remains visible at play zoom, and the checkerboard view shows transparency.",
+   "redo_brief": "",
+   "notes": "The lobes suggest several underlying masses, but do not clearly depict a human or froth."
+  },
+  {
+   "candidate": "sign_A3_ridge",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A shallow, uneven tar ridge without a distinct head, limbs, or recognizable human outline. Its highlighted silhouette remains visible at play zoom; the checkerboard view shows transparency.",
+   "redo_brief": "",
+   "notes": "The thin profile makes the buried mass less apparent than in A1, but this is a preference rather than a demonstrated failure."
+  }
+ ],
+ "pick": "sign_A1_low_mound",
+ "pick_why": "Its compact single hump most clearly suggests something fully under tar while remaining generic and readable at play zoom."
+}

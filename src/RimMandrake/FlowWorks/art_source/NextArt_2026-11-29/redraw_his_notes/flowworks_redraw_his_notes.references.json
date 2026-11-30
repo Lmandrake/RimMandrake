@@ -1,0 +1,294 @@
+{
+ "RM_SuspensionDeck_Steel_Scrapper": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_A.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_lean_over.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_closeup.png",
+   "size": {
+    "drawSize": [
+     3.66,
+     3.17
+    ],
+    "footprint": [
+     3.66,
+     3.17
+    ],
+    "source": "a 2x crop of the two pictures beside it (redraw.py closeups)"
+   }
+  }
+ ],
+ "RM_SuspensionDeck_Steel_Industrial": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_B.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Industrial_B_lean_over.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Industrial_B_closeup.png",
+   "size": {
+    "drawSize": [
+     3.66,
+     3.17
+    ],
+    "footprint": [
+     3.66,
+     3.17
+    ],
+    "source": "a 2x crop of the two pictures beside it (redraw.py closeups)"
+   }
+  }
+ ],
+ "RM_SuspensionDeck_Steel_Futuristic": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Futuristic_B.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Futuristic_B_lean_over.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_his_notes/redraw.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Futuristic_B_closeup.png",
+   "size": {
+    "drawSize": [
+     3.66,
+     3.17
+    ],
+    "footprint": [
+     3.66,
+     3.17
+    ],
+    "source": "a 2x crop of the two pictures beside it (redraw.py closeups)"
+   }
+  }
+ ],
+ "RM_Filth_Tar": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_pick_A_before.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "a 4 x 3 cell tar pool, flat stand-in; left the living sign as it ships"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A1_low_mound.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "Codex $imagegen edit of his pick A's drawing; a 4 x 3 cell tar pool, flat stand-in"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A2_lumpy.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "Codex $imagegen edit of his pick A's drawing; a 4 x 3 cell tar pool, flat stand-in"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/sign_A3_ridge.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "Codex $imagegen edit of his pick A's drawing; a 4 x 3 cell tar pool, flat stand-in"
+   }
+  }
+ ],
+ "RM_HoseReel_Modern": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     2
+    ],
+    "footprint": [
+     6,
+     2
+    ],
+    "source": "the Modern reel (1 cell) and 4 cells of its laid hose, stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_A.png",
+   "size": {
+    "drawSize": [
+     6,
+     3
+    ],
+    "footprint": [
+     6,
+     3
+    ],
+    "source": "the shipped reel pictures recoloured; top the reel and 4 cells of laid hose, bottom all six reel pictures"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/reel_C.png",
+   "size": {
+    "drawSize": [
+     6,
+     3
+    ],
+    "footprint": [
+     6,
+     3
+    ],
+    "source": "the shipped reel pictures recoloured; top the reel and 4 cells of laid hose, bottom all six reel pictures"
+   }
+  }
+ ],
+ "RM_DrawbridgeWinch_Steel": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/gate_Modern_A_before.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "Drawbridge/frame_geometry.py scene: leaf lowered above, raised below"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/gate_Modern_A_after.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "Drawbridge/frame_geometry.py scene: leaf lowered above, raised below"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/gate_Modern_B_after.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "Drawbridge/frame_geometry.py scene: leaf lowered above, raised below"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/gate_Modern_closeup.png",
+   "size": {
+    "drawSize": [
+     5.5,
+     6.9
+    ],
+    "footprint": [
+     5.5,
+     6.9
+    ],
+    "source": "a 2x crop of the two pictures beside it (redraw.py closeups)"
+   }
+  }
+ ]
+}

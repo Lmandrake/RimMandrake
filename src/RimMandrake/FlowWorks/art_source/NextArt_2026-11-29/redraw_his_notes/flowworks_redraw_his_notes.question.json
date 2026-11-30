@@ -1,0 +1,59 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "Each row: your pick as it was drawn (or what ships), then each redraw by your notes.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "ship",
+   "keep the picture before (your pick as drawn, or what ships)"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Steel_Scrapper": {
+   "prefill": "A",
+   "why": "judge KEEP: the picked railing kept, the south railing rises from the near edge and covers the pawn's legs",
+   "context": "Scrapper steel bridge, his pick A (welded scrap-pipe railing). A: the north railing leans away as picked; the south railing stands upright on the south deck edge, leans over the deck and draws over a pawn."
+  },
+  "RM_SuspensionDeck_Steel_Industrial": {
+   "prefill": "A",
+   "why": "judge KEEP (and the judge's pick of the three steel redraws: the perspective reads most clearly)",
+   "context": "Industrial steel bridge, his pick B (gunmetal posts, bar mesh, yellow top rail). A: the same railing, the south side upright and over the pawn."
+  },
+  "RM_SuspensionDeck_Steel_Futuristic": {
+   "prefill": "A",
+   "why": "judge KEEP: thin cables and fanned stays kept; the south railing crosses the pawn's lower body",
+   "context": "Futuristic steel bridge, his pick B (thin cables plus stays fanned, a fine criss-cross cable railing). A: the same, the south railing upright and over the pawn."
+  },
+  "RM_Filth_Tar": {
+   "prefill": "A",
+   "why": "judge KEEP on all three; the judge's pick is A, a compact single hump",
+   "context": "A body fully under tar: his pick A (the hump) made generic. A: a short rounded mound; B: an irregular lumpy hump; C: a shorter, broader ridge. Each must serve a dead animal as well as a dead human."
+  },
+  "RM_HoseReel_Modern": {
+   "prefill": "C",
+   "why": "judge KEEP on A and C; the judge's pick is C, whose hose reads more clearly as tan at play zoom",
+   "context": "Modern hose reel, its drum hose and its laid hose. A: the tan of the photo's hose, red flanges, bright metal frame; C: a warmer tan, red flanges, bright metal frame. (B, the whole reel red, was removed by the judge.)"
+  },
+  "RM_DrawbridgeWinch_Steel": {
+   "prefill": "A",
+   "why": "judge KEEP on A and B; the judge's pick is A, its broader near post shows the repaired support most clearly",
+   "context": "Steel drawbridge, Modern look only (his pick A; the other three looks stand as he approved them). A: the open gate's side picture becomes the Modern look's own single post; B: the side-view post drawn for it earlier, recoloured to the Modern blue-grey (a pulley cap like the open frame's)."
+  }
+ }
+}

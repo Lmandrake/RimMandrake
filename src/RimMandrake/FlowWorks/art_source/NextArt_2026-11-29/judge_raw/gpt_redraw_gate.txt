@@ -1,0 +1,42 @@
+{
+  "verdicts": [
+    {
+      "candidate": "gate_Modern_A_after.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Two solid upright posts support the hinge frame, with the leaf hinged between them in both positions. The previously missing near post is visible and connected.",
+      "redo_brief": "",
+      "notes": "Answers the owner's concern and matches the approved looks' arrangement. Steel palette and structural shading remain consistent."
+    },
+    {
+      "candidate": "gate_Modern_A_after_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "At play zoom, both posts and the lowered and raised leaf remain distinguishable. The near support reads as a continuous solid member beside the hinge.",
+      "redo_brief": "",
+      "notes": "Clear silhouette against shore and water; no visible floating or disconnected parts."
+    },
+    {
+      "candidate": "gate_Modern_B_after.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The replacement provides two solid upright posts with the leaf hinged between them. The capped near post connects visibly to the hinge frame in both positions.",
+      "redo_brief": "",
+      "notes": "Also resolves the missing support. Its slimmer post and different cap are acceptable design variations."
+    },
+    {
+      "candidate": "gate_Modern_B_after_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Both supports remain readable at play zoom, and the leaf stays visibly attached in the lowered and raised views.",
+      "redo_brief": "",
+      "notes": "The cap detail becomes subtle at this scale, but the structure remains clear."
+    }
+  ],
+  "pick": "gate_Modern_A_after.png",
+  "pick_why": "Its broader near post makes the repaired support clearest while preserving the owner's preferred Modern bridge."
+}

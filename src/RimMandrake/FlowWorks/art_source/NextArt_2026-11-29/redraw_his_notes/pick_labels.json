@@ -1,0 +1,142 @@
+{
+ "flowworks_redraw_his_notes": {
+  "title": "Your four redraws of 2026-11-29: what you picked, then each redraw",
+  "rows": {
+   "RM_SuspensionDeck_Steel_Scrapper": {
+    "heading": "Steel bridge, Scrapper look (your pick A)",
+    "per_line": 3,
+    "pictures": {
+     "steel_Scrapper_A.png": {
+      "mark": "now",
+      "label": "your pick, before"
+     },
+     "steel_Scrapper_A_lean_over.png": {
+      "mark": "A"
+     },
+     "steel_Scrapper_A_closeup.png": {
+      "mark": "now",
+      "label": "close-up at 2x, not an option: the deck round the pawn, railings on; your pick above, the redraw below"
+     }
+    },
+    "marks": {
+     "A": "the same railing; the south side upright, leaning over the deck and drawn over a pawn"
+    }
+   },
+   "RM_SuspensionDeck_Steel_Industrial": {
+    "heading": "Steel bridge, Industrial look (your pick B)",
+    "per_line": 3,
+    "pictures": {
+     "steel_Industrial_B.png": {
+      "mark": "now",
+      "label": "your pick, before"
+     },
+     "steel_Industrial_B_lean_over.png": {
+      "mark": "A"
+     },
+     "steel_Industrial_B_closeup.png": {
+      "mark": "now",
+      "label": "close-up at 2x, not an option: the deck round the pawn, railings on; your pick above, the redraw below"
+     }
+    },
+    "marks": {
+     "A": "the same railing; the south side upright, leaning over the deck and drawn over a pawn"
+    }
+   },
+   "RM_SuspensionDeck_Steel_Futuristic": {
+    "heading": "Steel bridge, Futuristic look (your pick B)",
+    "per_line": 3,
+    "pictures": {
+     "steel_Futuristic_B.png": {
+      "mark": "now",
+      "label": "your pick, before"
+     },
+     "steel_Futuristic_B_lean_over.png": {
+      "mark": "A"
+     },
+     "steel_Futuristic_B_closeup.png": {
+      "mark": "now",
+      "label": "close-up at 2x, not an option: the deck round the pawn, railings on; your pick above, the redraw below"
+     }
+    },
+    "marks": {
+     "A": "the same railing; the south side upright, leaning over the deck and drawn over a pawn"
+    }
+   },
+   "RM_Filth_Tar": {
+    "heading": "The sign over a body under tar (your pick A), made generic for animals too",
+    "per_line": 2,
+    "pictures": {
+     "sign_pick_A_before.png": {
+      "mark": "now",
+      "label": "your pick, before"
+     },
+     "sign_A1_low_mound.png": {
+      "mark": "A",
+      "label": "a short, rounded, slightly lopsided mound"
+     },
+     "sign_A2_lumpy.png": {
+      "mark": "B",
+      "label": "an irregular hump of two or three soft lumps"
+     },
+     "sign_A3_ridge.png": {
+      "mark": "C",
+      "label": "a shorter, broader uneven ridge"
+     }
+    },
+    "marks": {
+     "A": "a short, rounded, slightly lopsided mound",
+     "B": "an irregular hump of two or three soft lumps",
+     "C": "a shorter, broader uneven ridge"
+    }
+   },
+   "RM_HoseReel_Modern": {
+    "heading": "The Modern hose reel: tan hose, the reel to suit (your fire truck photo)",
+    "per_line": 2,
+    "pictures": {
+     "reel_now.png": {
+      "mark": "now",
+      "label": "now: as it ships (you refused both red hoses)"
+     },
+     "reel_A.png": {
+      "mark": "A",
+      "label": "tan hose as in your photo (on the drum and laid out); red flanges; the frame, stand and pipes bright metal"
+     },
+     "reel_C.png": {
+      "mark": "C",
+      "label": "a warmer, browner tan hose; red flanges; the frame bright metal"
+     }
+    },
+    "marks": {
+     "A": "tan hose as in your photo (on the drum and laid out); red flanges; the frame, stand and pipes bright metal",
+     "C": "a warmer, browner tan hose; red flanges; the frame bright metal"
+    }
+   },
+   "RM_DrawbridgeWinch_Steel": {
+    "heading": "Steel drawbridge, Modern look (your pick A): the gate's posts",
+    "per_line": 2,
+    "pictures": {
+     "gate_Modern_A_before.png": {
+      "mark": "now",
+      "label": "your pick, before"
+     },
+     "gate_Modern_A_after.png": {
+      "mark": "A",
+      "label": "the Modern look's own single post (two solid posts, like the other three looks)"
+     },
+     "gate_Modern_B_after.png": {
+      "mark": "B",
+      "label": "the earlier side-view post with a pulley cap, in the Modern blue-grey"
+     },
+     "gate_Modern_closeup.png": {
+      "mark": "now",
+      "label": "close-up at 2x, not an option: the hinge frame, left to right your pick before, A, B; lowered above, raised below"
+     }
+    },
+    "marks": {
+     "A": "the Modern look's own single post (two solid posts, like the other three looks)",
+     "B": "the earlier side-view post with a pulley cap, in the Modern blue-grey"
+    }
+   }
+  }
+ }
+}

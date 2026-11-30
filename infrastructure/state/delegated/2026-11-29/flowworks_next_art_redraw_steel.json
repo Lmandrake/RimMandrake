@@ -1,0 +1,76 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@3145b0d3a5f",
+ "subject": "the FlowWorks steel suspension bridge railings, his three picked looks, redrawn so the north railing leans away and the south railing leans over (towards the viewer) and draws over a pawn on the deck",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Futuristic_B.png",
+  "/mnt/d/Luke/dev/RimMandrake/observed/inventory/bundle_textures/ludeon.rimworld.core/Fence_Atlas_Metal.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_lean_over.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_A_lean_over_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Industrial_B_lean_over.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_B_lean_over_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Futuristic_B_lean_over.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Futuristic_B_lean_over_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "steel_Scrapper_A_lean_over.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "North railing retains its picked perspective. South posts rise from the near deck edge toward the north, and the foreground pipes cover the pawn's lower body. Welded scrap pipes and weathered scrap construction remain recognizable and connected.",
+   "redo_brief": "",
+   "notes": "South railing follows the supplied vanilla fence elevation convention."
+  },
+  {
+   "candidate": "steel_Scrapper_A_lean_over_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, the scrap bridge remains distinct from the ground. The south pipe railing crosses in front of the pawn's lower body; the north railing retains its original placement.",
+   "redo_brief": "",
+   "notes": "Fine pipe fittings become subtle, but the picked design remains readable."
+  },
+  {
+   "candidate": "steel_Industrial_B_lean_over.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Gunmetal posts, mesh and yellow edge accents preserve Industrial B. South posts rise upright from the near edge, with the foreground railing visibly covering the pawn's lower body. North railing and suspension structure retain the picked arrangement.",
+   "redo_brief": "",
+   "notes": "Connected posts and strong foreground overlap make the perspective clear."
+  },
+  {
+   "candidate": "steel_Industrial_B_lean_over_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, gunmetal structure and yellow railing edges remain legible. The south railing passes across the pawn's lower body, while the north railing stays behind it.",
+   "redo_brief": "",
+   "notes": "The railing placement reads clearly at this scale."
+  },
+  {
+   "candidate": "steel_Futuristic_B_lean_over.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Thin suspension cables and fanned stays preserve Futuristic B. The south railing rises from the near deck edge and crosses the pawn's lower body. The north railing, towers and cable arrangement retain the picked design.",
+   "redo_brief": "",
+   "notes": "Cable density is inherited from the pick; it does not prevent reading the bridge."
+  },
+  {
+   "candidate": "steel_Futuristic_B_lean_over_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, the pale deck, cyan edges and fanned cable silhouette remain recognizable. The thin south railing crosses the pawn's lower body and stays attached to the near deck edge.",
+   "redo_brief": "",
+   "notes": "Foreground overlap is subtler than Industrial B but remains visible."
+  }
+ ],
+ "pick": "steel_Industrial_B_lean_over.png",
+ "pick_why": "It preserves the picked gunmetal design and shows the south railing's upright perspective and overlap most clearly, including at play zoom."
+}
