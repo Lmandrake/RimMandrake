@@ -1,0 +1,19 @@
+{
+ "A": [
+  {"what": "the rising jet", "box": [470, 50, 556, 262], "dir": "up"},
+  {"what": "left curtain", "box": [296, 410, 376, 860], "dir": "down"},
+  {"what": "centre curtain", "box": [470, 410, 554, 950], "dir": "down"},
+  {"what": "right curtain", "box": [636, 410, 718, 860], "dir": "down"},
+  {"what": "the front spillway and its spill", "box": [420, 1196, 610, 1390], "dir": "down"}
+ ],
+ "B": [
+  {"what": "the rising jet", "box": [484, 46, 540, 180], "dir": "up"},
+  {"what": "left arc", "box": [100, 330, 370, 910], "dir": "down", "band": {"fit": [380, 740]}},
+  {"what": "right arc", "box": [654, 330, 924, 910], "dir": "down", "band": {"fit": [380, 740]}},
+  {"what": "the front spillway and its spill", "box": [372, 1180, 660, 1390], "dir": "down"}
+ ],
+ "C": [
+  {"what": "the cascade down the stones", "box": [470, 400, 636, 970], "dir": "down"},
+  {"what": "the front spillway and its spill", "box": [400, 1220, 640, 1480], "dir": "down"}
+ ]
+}

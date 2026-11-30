@@ -1,0 +1,33 @@
+{
+  "verdicts": [
+    {
+      "candidate": "C_wet",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Preserves the accepted stacked-stone cairn, central cascade, blue pool and front spill. Clear silhouette and water flow at play zoom; clean transparency.",
+      "redo_brief": "",
+      "notes": "The alignment reference reads as aligned across all three designs: basin centres, outer widths and stone baselines coincide."
+    },
+    {
+      "candidate": "C_dry",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Shows the same stepped stone structure and basin placement, with exposed channels and an empty basin. No visible water remains. Stone shapes remain readable at play zoom.",
+      "redo_brief": "",
+      "notes": "Wet and dry stone silhouettes register consistently; no disconnected parts or visible backdrop."
+    },
+    {
+      "candidate": "C_water",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Three transparent overlays follow the central cascade and front spill. No visible stone or basin-pool texture is carried into them. All three composites read as the same intact fountain.",
+      "redo_brief": "",
+      "notes": "Overlay edges appear clean and registered. Still images support overlay suitability; animation smoothness is not assessed."
+    }
+  ],
+  "pick": "C_wet",
+  "pick_why": "Preserves the owner's accepted cairn spring with the requested basin alignment; the dry picture and water overlays support it consistently."
+}

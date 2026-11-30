@@ -1,0 +1,35 @@
+{
+ "key": "pick",
+ "label": "Do these aligned fountain pictures stand?",
+ "explain": "A, B and C are the three fountain designs he accepted as alternatives, named by the letter in the file names; each now has its basin at one place on the canvas, a dry picture and 3 water frames.",
+ "options": [
+  [
+   "A",
+   "design A stands (tiered bowl)"
+  ],
+  [
+   "B",
+   "design B stands (spout pillar)"
+  ],
+  [
+   "C",
+   "design C stands (cairn spring)"
+  ],
+  [
+   "redraw",
+   "redraw (say which and what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_Fountain_wet": {
+   "prefill": "A",
+   "why": "all three accepted by his words of 2026-11-29; the judge kept every picture",
+   "context": "The fountain as it plays (1 x 1.5 cells). Each design's basin has the same centre, outer width and base line on the canvas; a player who swaps designs sees the basin stay in place. The 3 moving-water frames cycle over this picture in game."
+  },
+  "RM_Fountain_dry": {
+   "prefill": "A",
+   "why": "all three accepted by his words of 2026-11-29; the judge kept every picture",
+   "context": "The same fountain switched off: the same stone, no water, the basin in the same place."
+  }
+ }
+}

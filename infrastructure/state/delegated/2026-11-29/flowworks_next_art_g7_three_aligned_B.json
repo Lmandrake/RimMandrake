@@ -1,0 +1,53 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@26f55d40a0f",
+ "subject": "FlowWorks fountain, design B, the spout pillar with two arcs: aligned wet picture, dry picture, water frames",
+ "item": "RIMMANDRAKE_ALIGN_THREE_FOUNTAIN_DESIGNS_BASINS_IN_ONE_PLACE",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_A_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_B_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_C_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/judge/alignment_rows_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_B_wet.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_wet_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_wet_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_wet_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_B_dry.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_dry_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_dry_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_dry_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/judge/water_B_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/water_B_alpha_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "B_wet",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Preserves the accepted pillar, two connected water arcs, basin and front spill. Stone and blue water remain readable at play zoom; transparent edges look clean.",
+   "redo_brief": "",
+   "notes": "The alignment reference reads as aligned across all three designs: basin centres, outer widths and stone base lines match."
+  },
+  {
+   "candidate": "B_dry",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Shows the same stone pillar, outlets and basin with the jets, pool water and spill removed. The basin stays registered with the wet picture and remains readable at play zoom.",
+   "redo_brief": "",
+   "notes": "The exposed basin floor reads as dry stone. No visible residual water or backdrop."
+  },
+  {
+   "candidate": "B_water",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "All three overlays show isolated jet, arc and spill water with clean transparent surroundings and no visible stone or pool texture dragged into them. Each composite reads as the same connected fountain.",
+   "redo_brief": "",
+   "notes": "Fit to cycle based on the supplied stills: registration holds across the three phases. Motion itself is not assessed."
+  }
+ ],
+ "pick": "B_wet",
+ "pick_why": "Preserves the owner's accepted design and satisfies the basin alignment request; B_dry and B_water pass as its companion assets."
+}

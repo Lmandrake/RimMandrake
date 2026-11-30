@@ -1,0 +1,53 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@26f55d40a0f",
+ "subject": "FlowWorks fountain, design A, the tiered bowl: aligned wet picture, dry picture, water frames",
+ "item": "RIMMANDRAKE_ALIGN_THREE_FOUNTAIN_DESIGNS_BASINS_IN_ONE_PLACE",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_A_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_B_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_C_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/judge/alignment_rows_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_A_wet.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_wet_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_wet_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_wet_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_A_dry.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_dry_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_dry_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_dry_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/judge/water_A_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/water_A_alpha_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "A_wet",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Preserves the accepted tiered bowl, central jet, three falling streams and front spill. Stone and water remain readable at play zoom.",
+   "redo_brief": "",
+   "notes": "The alignment reference shows all three designs' ground basins aligned in centre, width and base line."
+  },
+  {
+   "candidate": "A_dry",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Shows the same stone bowls and supporting column with empty interiors and no visible water. The basin remains registered with the wet version.",
+   "redo_brief": "",
+   "notes": "Clear silhouette at play zoom; checkerboard presentation shows clean transparency."
+  },
+  {
+   "candidate": "A_water",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "All three overlays contain moving-water regions with transparent surroundings, without visible stone or pool texture contamination. Each composite reads as the same fountain with registered streams and spill.",
+   "redo_brief": "",
+   "notes": "Fit to cycle based on the supplied stills; animation timing and motion are not assessed."
+  }
+ ],
+ "pick": "A_wet",
+ "pick_why": "Preserves the owner's accepted design and requested basin alignment; the dry picture and water frames pass as its companion assets."
+}

@@ -1,0 +1,90 @@
+{
+ "RM_Fountain_wet": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_A_wet.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_B_wet.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_C_wet.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  }
+ ],
+ "RM_Fountain_dry": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_A_dry.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_B_dry.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/fountain_three_aligned/RM_Fountain_C_dry.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  }
+ ]
+}

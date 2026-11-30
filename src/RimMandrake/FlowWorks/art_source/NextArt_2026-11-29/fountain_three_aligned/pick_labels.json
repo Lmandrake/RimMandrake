@@ -1,0 +1,27 @@
+{
+ "flowworks_fountain_three_aligned": {
+  "title": "Fountain: the three designs as alternatives, their basins in one place",
+  "rows": {
+   "RM_Fountain_wet": {
+    "heading": "With water, as it plays (1 x 1.5 cells)",
+    "per_line": 3,
+    "now": "there is no fountain yet; nothing is installed",
+    "marks": {
+     "A": "a tiered bowl",
+     "B": "a spout pillar with two arcs",
+     "C": "a cairn spring"
+    }
+   },
+   "RM_Fountain_dry": {
+    "heading": "Dry, when the fountain is off",
+    "per_line": 3,
+    "now": "there is no fountain yet; nothing is installed",
+    "marks": {
+     "A": "a tiered bowl, dry",
+     "B": "a spout pillar, dry",
+     "C": "a cairn spring, dry"
+    }
+   }
+  }
+ }
+}
