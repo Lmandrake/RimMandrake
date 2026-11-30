@@ -6,7 +6,7 @@
     python3 src/RimMandrake/Utils/lessons.py list            # count + newest paths
     python3 src/RimMandrake/Utils/lessons.py stats           # counts by seat/age/home; oldest undrained
 
-`add` REFUSES (exit 2) a lesson whose first line is a near-twin of an existing one, names the twin, and offers two ways
+`add` REFUSES (exit 2) a lesson whose first line, or whole text (TF-IDF cosine, as lesson_dup_rate.py), is a near-twin of an existing one, names the twin, and offers two ways
 through: `--merge <that lesson's path>` appends the new text to it (no new file), or `--distinct "<reason>"` files it
 anyway with a `distinct:` line holding the reason. An unreadable lessons folder or lesson is "could not look" (exit 3),
 never "no twin". Why: warn-only was ignored; 4 of 10 clusters in the Crystallize 2026-W47 sweep were one lesson re-filed
@@ -81,24 +81,67 @@ def content_words(text):
 HISTORY_PREFIX = re.compile(r"^HISTORY: retired era \([^)]*\)\. ")
 
 
+# The whole-text twin, measured as `lesson_dup_rate.py` measures it (TF-IDF cosine; Crystallize 2026W49): the
+# first-line gate missed twins that re-said one lesson in new first words (51 of 778 lessons of 2026-11-20..30).
+TFIDF_STOP = set("the a an and or of to in is it its on for be by with as at that this not from are was were when what which who "
+                 "but if then so no any all one has have had do does did can will would should must never always only than "
+                 "into out up their them they there these those each every via per our we he his you your same also more "
+                 "most other just".split())
+
+
+SHARED_MIN = 3
+
+
+def tfidf_tokens(text):
+    return [x.strip(".-/") for x in re.findall(r"[a-z_][a-z0-9_.\-/]{2,}", text.lower()) if x not in TFIDF_STOP]
+
+
+def whole_text_scores(text, docs):
+    """{path: cosine} of `text` against each lesson text in `docs` ({path: text}), the corpus being docs plus text."""
+    import collections
+    import math
+    tf = {p: collections.Counter(tfidf_tokens(t)) for p, t in docs.items()}
+    tf[None] = collections.Counter(tfidf_tokens(text))
+    df = collections.Counter()
+    for c in tf.values():
+        df.update(set(c))
+    n = len(tf)
+    vec = {}
+    for p, c in tf.items():
+        v = {w: (1 + math.log(k)) * math.log(n / df[w]) for w, k in c.items() if 1 < df[w] < n * 0.2}
+        s = math.sqrt(sum(x * x for x in v.values())) or 1
+        vec[p] = {w: x / s for w, x in v.items()}
+    mine = vec.pop(None)
+    # A short lesson that shares one rare word scores high on that word alone; a twin shares at least SHARED_MIN words.
+    return {p: sum(x * v.get(w, 0) for w, x in mine.items()) for p, v in vec.items() if len(mine.keys() & v.keys()) >= SHARED_MIN}
+
+
 def similar(text, limit=3, threshold=0.35):
-    """Up to `limit` (score, path, first line) of existing lessons most like `text` (Jaccard on first line)."""
-    mine = content_words(text.splitlines()[0] if text.strip() else "")
-    out = []
-    if not mine:
-        return out
+    """Up to `limit` (score, path, first line, how) of existing lessons most like `text`: Jaccard on the first line, or
+    TF-IDF cosine on the whole text (`how` says which); each lesson once, at its higher score."""
+    first_mine = content_words(text.splitlines()[0] if text.strip() else "")
+    best = {}
+    docs, firsts = {}, {}
     for fp in lesson_files():
         try:
             with open(fp, encoding="utf-8") as f:
-                first = HISTORY_PREFIX.sub("", f.readline().strip())
+                body = f.read()
         except (OSError, UnicodeDecodeError) as e:
             raise CouldNotLook("lesson %s is unreadable: %s" % (os.path.relpath(fp, ROOT), e))
+        lines = body.splitlines()
+        first = HISTORY_PREFIX.sub("", lines[0].strip()) if lines else ""
+        firsts[fp] = first
+        docs[fp] = "\n".join([first] + lines[1:])
         theirs = content_words(first)
-        if not theirs:
-            continue
-        score = len(mine & theirs) / len(mine | theirs)
-        if score >= threshold:
-            out.append((score, fp, first))
+        if first_mine and theirs:
+            score = len(first_mine & theirs) / len(first_mine | theirs)
+            if score >= threshold:
+                best[fp] = (score, "first line")
+    if text.strip():
+        for fp, score in whole_text_scores(text, docs).items():
+            if score >= threshold and score > best.get(fp, (0, ""))[0]:
+                best[fp] = (score, "whole text")
+    out = [(score, fp, firsts[fp], how) for fp, (score, how) in best.items()]
     out.sort(key=lambda t: -t[0])
     return out[:limit]
 
@@ -231,9 +274,9 @@ def add(text, seat=None, slug=None, utc=None, home=None, item=None, merge=None, 
         print("COULD NOT LOOK for a near-twin, nothing written: %s" % e, file=sys.stderr)
         sys.exit(3)
     if dups and distinct is None:
-        print("REFUSED: a near-twin of this lesson already exists (first-line similarity >= 0.35):")
-        for score, fp, first in dups:
-            print("  %.2f %s  %s" % (score, os.path.relpath(fp, ROOT), first))
+        print("REFUSED: a near-twin of this lesson already exists (first-line or whole-text similarity >= 0.35):")
+        for score, fp, first, how in dups:
+            print("  %.2f %s %s  %s" % (score, how, os.path.relpath(fp, ROOT), first))
         print("Two ways through: --merge <path above> adds your text to that lesson (no new file), or\n"
               "--distinct \"<one line: why this is not that lesson>\" files it anyway with the reason recorded.")
         sys.exit(2)

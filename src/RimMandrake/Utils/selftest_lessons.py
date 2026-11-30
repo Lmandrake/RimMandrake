@@ -144,6 +144,24 @@ with tempfile.TemporaryDirectory() as root:
     check("a HISTORY-headed lesson is still found as a duplicate", "marked" in r.stdout + r.stderr and r.returncode == 2, r.stdout)
     r = run(root, "add", "history retired era design rimmandrake eras index machinery", "--home", "NONE")
     check("the HISTORY label is not lesson text", "marked" not in r.stdout, r.stdout)
+    # Crystallize 2026W49: a twin by BODY with a new first line passed the first-line gate (51 of 778 lessons of
+    # 2026-11-20..30 had an earlier whole-text twin). The gate also reads the whole text, as lesson_dup_rate.py does.
+    fill = ["kumquat", "zephyr", "quartz", "lantern", "marble", "violet", "copper", "falcon", "harbor", "meadow",
+            "glacier", "tundra", "canyon", "orchid", "pepper", "saddle", "thimble", "walrus", "yonder", "nectar"]
+    for i, w in enumerate(fill):
+        with open(os.path.join(d, "20261102T0000%02dZ-BENCH-fill-%s.md" % (i, w)), "w") as f:
+            f.write("%s %s %s note number %d\n" % (w, fill[(i + 1) % 20], fill[(i + 7) % 20], i))
+    with open(os.path.join(d, "20261103T000000Z-BENCH-publish-killed.md"), "w") as f:
+        f.write("A publish that runs door checks dies when the harness moves it to the background.\n"
+                "The waitalive wrapper keeps the foreground; the background kill comes at ten minutes and the commit "
+                "stays unlanded in the helper clone.\n")
+    r = run(root, "add", "Start every long landing in the foreground: the harness kills a backgrounded call at ten "
+            "minutes, the commit stays unlanded in the helper clone; use the waitalive wrapper.", "--home", "NONE")
+    check("a twin by whole text with a new first line is refused, and the refusal names it",
+          r.returncode == 2 and "publish-killed" in r.stdout + r.stderr and "whole text" in r.stdout + r.stderr,
+          (r.returncode, r.stdout + r.stderr))
+    r = run(root, "add", "A crane lifts steel beams over the harbor at dawn.", "--home", "NONE")
+    check("a lesson that shares one rare word is not a whole-text twin", r.returncode == 0, r.stdout + r.stderr)
 
 if fails:
     print("selftest_lessons: %d FAILED" % len(fails))
