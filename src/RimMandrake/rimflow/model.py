@@ -1861,7 +1861,7 @@ class Item(object):
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
-                 "open_deaths", "settled_deaths", "ring_clear",
+                 "open_deaths", "settled_deaths", "ring_clear", "reading_settled",
                  "runs", "findings", "history", "caused_by", "spawned_by", "claim_ts",
                  "reconciles", "cited_shas",
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
@@ -1896,6 +1896,7 @@ class Item(object):
         self.open_deaths = 0            # deaths since the debt was last settled (a guard, a done): what a true-reading close takes back
         self.settled_deaths = 0         # the deaths a true-reading close left standing, each settled by then (`guard_owed`)
         self.ring_clear = False         # the sweep read the alarm clear (a RUNNER `kept`, or ops_watch's cleared note) since its newest ring
+        self.reading_settled = False    # a true-reading close settled it: no fix exists to die, so a ring is no death (`_apply_live`)
         self.claim_ts = None            # ts of the claim that holds it (earliest wins)
         self.runs, self.findings, self.history = [], [], []
         # `reconcile` verdicts, in ledger order: [{ts, seat, verdict, shas, remaining}]
@@ -2487,7 +2488,8 @@ def shared_outage(ev, item, items):
 
 def _apply_live(ev, item, items=None):
     """The sweep's reading. `broken` opens the item, counting the outage once (and a death when it broke a settled fix,
-    unless the outage is `shared_outage`: then the host takes the death); `kept` puts it back, except a fix that died
+    unless the outage is `shared_outage`: then the host takes the death; an item a true-reading close settled holds no
+    fix, so its ring is no death: `reading_settled`); `kept` puts it back, except a fix that died
     and owes a guard: from KEPT_GATE_FROM that one stays open, since done reached past the close would never meet the
     guard gate (GUARD_SEAM_DECIDE_KEPT_WALKS_OUT_UNGUARDED)."""
     if ev["result"] not in ("broken", "kept"):
@@ -2499,7 +2501,7 @@ def _apply_live(ev, item, items=None):
         if not item.live_broken:
             item.live_repeats += 1
             if (str(ev["ts"]) < DEATHS_FROM or item.state in ("done", "built", "validated")) \
-                    and not shared_outage(ev, item, items):
+                    and not item.reading_settled and not shared_outage(ev, item, items):
                 item.deaths += 1
                 item.open_deaths += 1
         item.live_broken = ev.get("detail") or "broken"
@@ -2551,6 +2553,7 @@ def _reowe(item, cid, level):
 def _finish(item, sha):
     _transition(item, "done")
     item.open_deaths = 0
+    item.reading_settled = False        # a pass that reached done settles a fix: its next ring is a death
     item.closed_sha = sha
     item.held = False
     item.blocked = False
@@ -2725,6 +2728,7 @@ def _apply_implemented(ev, item):
     elif not held:
         item.closed_sha = ev["sha"]
         item.open_deaths = 0
+        item.reading_settled = False
         item.blocked = False
         item.blocked_reason = item.blocked_on = item.blocked_until = None
         item.blocked_kind = item.blocked_lift_at = None
@@ -2920,6 +2924,9 @@ def _apply_item_verb(ev, index, item, seat, world):
         _fold_close_gate(ev, item)
         to("done")
         item.open_deaths = 0
+        # a true-reading close settles the item by its reading, no fix to die: its next ring reopens it with no death; a
+        # close that names a fix (no class, tool-fault) settles a fix (RIMMANDRAKE_CLOSE_CONDITION_ALARM_BY_ITS_READING_GUARD_ASKED_A_TEST)
+        item.reading_settled = ring == "true-reading"
         item.closed_sha = ev["sha"]
         item.held = False
         _live_promise(ev, item)

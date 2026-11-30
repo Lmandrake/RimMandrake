@@ -100,8 +100,27 @@ def t_only_the_deaths_since_the_debt_was_settled_are_taken_back():
     it = item(*DIED, PASS2, dict(RECLOSE, seat="OWNER", perRuling="X"), BROKEN, CLEARED, PASS3, TRUE)
     check(it.state == "done" and model.deaths(it) == 1 and not model.guard_owed(it),
           "after a death closed by word, a true-reading ring closes and owes nothing")
+
+
+def t_a_condition_alarm_closed_by_its_reading_reopens_and_closes_on_its_reading():
+    # OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL, 2026-11-30: closed true-reading at 08:05Z, rang again at 08:27Z, read clear;
+    # the lane's `close --no-code` was refused for a guard though no fix existed to die
     it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN)
-    check(model.deaths(it) == 1 and model.guard_owed(it), "the next ring after a true-reading close is a death that owes a guard")
+    check(it.state == "ready" and model.deaths(it) == 0 and not model.guard_owed(it),
+          "a ring after a true-reading close reopens the item and counts no death")
+    check(item(*DIED, CLEARED, PASS3, TRUE, BROKEN, KEPT).state == "done", "the sweep's `kept` puts it back to done")
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, {"event": "close", "id": ID, "sha": "abcdef3", "noCode": "k = 0"})
+    check(it.state == "done" and not model.guard_owed(it), "a close with no ring class closes it on its clear reading")
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, PASS3, TRUE, BROKEN, BROKEN)
+    check(model.deaths(it) == 0 and it.live_repeats == 3, "each later ring reopens it again, counted as an outage, never a death")
+
+
+def t_a_fix_that_died_still_needs_its_guard():
+    check(model.guard_owed(item(*DIED)), "a ring after a close with a fix is a death that owes a guard")
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN, CLEARED, PASS2, RECLOSE, BROKEN)
+    check(model.deaths(it) == 1 and model.guard_owed(it), "a fix closed after a true-reading close dies again on its next ring")
+    check(model.guard_owed(item(*DIED, CLEARED, GUARD, PASS3, dict(TRUE, ringClass="tool-fault"), BROKEN)),
+          "a ring after a tool-fault close is a death that owes a guard")
 
 
 def t_an_unknown_ring_class_is_refused():
@@ -160,7 +179,7 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     landed = commit("src/held_work.py", "ITEM_FIX_HOTEL: the held work landed")
     verified(landed)
     r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence", "k = 0")
-    check(r.returncode and "no clear reading" in r.stderr, "no true-reading close before the alarm reads clear " + r.stderr[-300:])
+    check(r.returncode and "no clear reading" in r.stderr, "no true-reading close before the alarm reads clear " + (r.stdout + r.stderr)[-1500:])
     r = rf("note", "ITEM_FIX_HOTEL", "--text", "ops_watch: cleared at 2027-01-01T00:00:00Z (k now 0)", seat="RUNNER")
     check(r.returncode == 0, "the sweep notes the clear reading " + r.stderr[-200:])
     r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "tool-fault", "--why", "x")
@@ -170,9 +189,15 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     check("OWES A GUARD" in rf("show", "ITEM_FIX_HOTEL").stdout, "the refusals changed nothing")
     r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence",
            "k = 0 since the clear; the ring was held work, landed")
-    check(r.returncode == 0, "a true-reading close with a clear reading passes with no guard " + r.stderr[-300:])
+    check(r.returncode == 0, "a true-reading close with a clear reading passes with no guard " + (r.stdout + r.stderr)[-1500:])
     show = rf("show", "ITEM_FIX_HOTEL").stdout
     check(show.split()[1:2] == ["done"] and "OWES A GUARD" not in show, "it is done and owes no guard " + show.split("\n")[0])
+    r = rf("live", "ITEM_FIX_HOTEL", "--result", "broken", "--detail", "17 paths dirty again", seat="RUNNER")
+    check(r.returncode == 0, "the alarm rings again " + r.stderr[-200:])
+    r = rf("note", "ITEM_FIX_HOTEL", "--text", "ops_watch: cleared at 2027-01-01T01:00:00Z (k now 0)", seat="RUNNER")
+    check(r.returncode == 0, "and reads clear again " + r.stderr[-200:])
+    r = rf("close", "ITEM_FIX_HOTEL", "--no-code", "k = 0: the reading cleared", "--why", "list_effect: the check holds")
+    check(r.returncode == 0, "the lane's close (no ring class) closes the condition alarm on its reading " + (r.stdout + r.stderr)[-1500:])
 
 
 def main():
@@ -181,6 +206,8 @@ def main():
                    t_a_tool_fault_or_unclassed_ring_still_owes_its_guard,
                    t_no_true_reading_close_before_the_alarm_reads_clear,
                    t_only_the_deaths_since_the_debt_was_settled_are_taken_back,
+                   t_a_condition_alarm_closed_by_its_reading_reopens_and_closes_on_its_reading,
+                   t_a_fix_that_died_still_needs_its_guard,
                    t_an_unknown_ring_class_is_refused,
                    t_the_cli_close_takes_the_class_and_carries_its_evidence):
             try:
