@@ -30,7 +30,8 @@ RULING_HEADS = ("In-game LLM access", "A pit is a SUPERDEEP cell", "Direct Sun",
                 "The judge refuses flaws, not polish", "A refusal carries its path to pass")
 KEPT = ("Every BiomeDef with a roster sets `animalDensity`", "Parse `<wildAnimals>` and `<wildPlants>` as XML elements",
         "An `RM_` twin biome gets its real cast from patches", "Evictions from a roster are stopped",
-        "Do not act on the 1127-line spec", "No biome has its own heat kind, number or exception",
+        "Do not act on the spec `design/RimMandrake/pit_superdeep_collapse_spec.md` before you read the item",
+        "No biome has its own heat kind, number or exception",
         "No animal or pawn ever vanishes without a sign", "Never live-test a flyer's flight without the owner present",
         'binds only "close this hole"', "Only a refusal from a CALIBRATED brief sends work back",
         "`design/RimMandrake/standing_rulings.md` §A refusal carries its path to pass")
