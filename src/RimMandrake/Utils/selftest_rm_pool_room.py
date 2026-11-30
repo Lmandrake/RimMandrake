@@ -41,6 +41,15 @@ def run(base, floor, clones=None, slot_rules=None):
     return r.returncode, rec, ok_file
 
 
+def sparse(clone, patterns, on=True):
+    """Give a fake clone the slim pattern file and core.sparseCheckout `on`, as `git sparse-checkout set` (on) or a later
+    `git sparse-checkout disable` (off: git leaves the pattern file in place) leaves them."""
+    with open(os.path.join(clone, ".git", "info", "sparse-checkout"), "w") as f:
+        f.write(patterns)
+    with open(os.path.join(clone, ".git", "config"), "w") as f:
+        f.write("[core]\n\tsparseCheckout = %s\n" % ("true" if on else "false"))
+
+
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
@@ -80,6 +89,177 @@ def at_rev(rev):
         os.remove(path)
 
 
+S = {}
+
+
+def t_the_media_a_slim_clone_leaves_out_are_scratch_clones():
+    """The media a slim clone leaves out are scratch_clone's (SLIM_MEDIA, SLIM_PATTERNS)."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    mine = load(SCRIPT, "rm_pool_room")
+    sc = load(os.path.join(HERE, "scratch_clone.py"), "scratch_clone")
+    check(tuple(getattr(mine, "SLIM_MEDIA", ())) == tuple(sc.SLIM_MEDIA) and mine.SLIM_HEAD == list(sc.SLIM_PATTERNS[:2]),
+          "the media a slim clone leaves out are scratch_clone's (SLIM_MEDIA, SLIM_PATTERNS)")
+
+
+def setup_pool():
+    """The fake pool: one 40 MB full clone, two 10 MB slim clones, a lock, one 30 MB kept tree."""
+    base = S["base"]
+    for i, mb in enumerate((40, 10, 10)):
+        c = os.path.join(base, "clones", "c%d.det" % i)
+        os.makedirs(os.path.join(c, ".git", "info"))
+        with open(os.path.join(c, "blob"), "wb") as f:
+            f.write(os.urandom(mb * 10**6))
+        if i:                                   # c1, c2: slim clones (scratch_clone.SLIM_PATTERNS), the size a new one is
+            sparse(c, "/*\n!*.png\n!*.jpg\n")
+    os.makedirs(os.path.join(base, "clones", "c0.det.lock"))           # a lock, not a clone
+    os.makedirs(os.path.join(base, "kept", "rm-treecheck-kept-0"))
+    with open(os.path.join(base, "kept", "rm-treecheck-kept-0", "blob"), "wb") as f:
+        f.write(os.urandom(30 * 10**6))                                 # one of the 2 machine trees, 30 MB
+    free = shutil.disk_usage(base).free / 1e9
+    S["free"] = free
+
+
+def t_the_floor_is_the_pools_floor():
+    """RM_POOL_FLOOR_GB, else slot_rules.json's floor; none, or no number: COULD NOT LOOK."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    rc, rec, okf = run(base, None)
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec and not os.path.exists(okf),
+          "no floor in the environment and no slot_rules.json: COULD NOT LOOK, no count, no ok reading (%s)"
+          % rec.get("why"))
+    rules = os.path.join(base, "slot_rules.json")
+    with open(rules, "w") as f:
+        json.dump({"ops": {"disk_brake_free_gb": round(free - 1.0, 3)}}, f)
+    rc, rec, okf = run(base, None, slot_rules=rules)
+    # with no RM_POOL_FLOOR_GB in the environment the pool admits by slot_rules.json ops.disk_brake_free_gb, as
+    # scratch_clone.pool_floor_bytes does (SteveDesktop's testcentre_env.sh sets RM_POOL_FLOOR_GB, Archmagi sets none)
+    check(rc == 0 and rec.get("floor_gb") == round(free - 1.0, 3) and rec.get("verdict") == "ROOM",
+          "no floor in the environment: the floor is slot_rules.json's ops.disk_brake_free_gb, as the pool's (%s)"
+          % rec.get("why"))
+    if os.path.exists(okf):
+        os.remove(okf)
+    with open(rules, "w") as f:
+        json.dump({"ops": {"disk_brake_free_gb": True}}, f)
+    rc, rec, okf = run(base, None, slot_rules=rules)
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "a slot_rules.json floor that is no number: COULD NOT "
+          "LOOK (%s)" % rec.get("why"))
+
+
+def t_the_room_is_read_on_the_pools_disk():
+    """The pool on another disk than the kept trees: its own disk's free space."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    if shm and os.stat(home_cache).st_dev != os.stat(base).st_dev:
+        other = tempfile.mkdtemp(prefix="poolroom-other-", dir=home_cache)
+        try:
+            c = os.path.join(other, "clones", "s.det")
+            os.makedirs(os.path.join(c, ".git", "info"))
+            with open(os.path.join(c, "blob"), "wb") as f:
+                f.write(os.urandom(5 * 10**6))
+            sparse(c, "/*\n!*.png\n")
+            ofree = shutil.disk_usage(other).free / 1e9
+            rc, rec, okf = run(base, round(ofree - 1.0, 3), clones=os.path.join(other, "clones"))
+            # the pool's folder on another filesystem than the kept check trees: the room is read on the pool's
+            # disk, and a check tree still owed on the other disk takes none of it
+            check(abs(rec.get("free_gb", -1) - ofree) < 0.05 and rec.get("kept_trees_owed_gb") == 0
+                  and rec.get("verdict") == "ROOM",
+                  "the pool on another disk than the kept trees: free space read on the pool's disk, no owed check tree taken "
+                  "from it (%s)" % rec.get("why"))
+            if os.path.exists(okf):
+                os.remove(okf)
+        finally:
+            shutil.rmtree(other, True)
+    else:
+        check(False, "HARNESS: no tmpfs (/dev/shm) beside ~/.cache, so no second filesystem to put the pool on")
+
+
+def t_a_new_clone_counts_at_a_slim_clones_size():
+    """ROOM and SHORT, each new clone at a slim clone's size, the owed tree reserved."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    # 1 GB over the floor, less the largest clone (40 MB) and the missing machine tree (30 MB): 0.93 GB of 10 MB slim
+    # clones is about 93 more, never the 23 a count by the largest clone gives
+    check(rc == 0 and rec.get("verdict") == "ROOM" and rec.get("clones_now") == 3 and 80 <= rec.get("more_clones", 0) <= 100
+          and abs(rec.get("largest_clone_gb", 0) - 0.04) < 0.005 and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
+          and abs(rec.get("kept_trees_owed_gb", 0) - 0.03) < 0.005 and os.path.exists(okf),
+          "1 GB over the floor: ROOM, each new clone counted at a slim clone's size, the second machine tree reserved, "
+          "the lock not counted, the ok reading written (%s)" % rec.get("why"))
+    os.remove(okf)
+    rc, rec, okf = run(base, round(free - 0.1, 3))     # 100 MB above the floor: 3 or so more, short of 10
+    check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("runs_it_holds", 99) < 10 and not os.path.exists(okf),
+          "100 MB over the floor: SHORT and no ok reading (%s)" % rec.get("why"))
+    rc, rec, okf = run(base, round(free + 1.0, 3))     # under the floor already: no more
+    check(rc == 1 and rec.get("more_clones") == 0, "under the floor: 0 more clones (%s)" % rec.get("why"))
+
+
+def t_a_full_clone_never_sizes_a_new_clone():
+    """A full clone, one with a leftover slim pattern file included, never sizes a new clone."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    shutil.rmtree(os.path.join(base, "clones", "c1.det"))
+    shutil.rmtree(os.path.join(base, "clones", "c2.det"))
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec,
+          "only a full clone and no store: no slim size to count by, COULD NOT LOOK, never a count by the full "
+          "clone (%s)" % rec.get("why"))
+    # SteveDesktop 2026-11-30: three parked warm spares, each full (5.5 GB, core.sparseCheckout false) with the slim
+    # pattern file still in .git/info (git sparse-checkout disable leaves it), read as slim: a new clone was sized at
+    # 5.53 GB 'from a slim clone' where a slim clone is about 1.5 GB, and the pool read SHORT
+    sparse(os.path.join(base, "clones", "c0.det"), "/*\n!*.png\n!*.jpg\n", on=False)
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec,
+          "a full clone that kept the slim pattern file (sparse checkout off) is not slim: it never sizes a new "
+          "clone (%s)" % rec.get("why"))
+    make_store(base)
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    # SteveDesktop 2026-11-26 18:58-20:58: the pool held one parked full warm spare (5.1 GB) and the check counted
+    # every new clone at 5.1 GB (SHORT, 6 runs). A helper takes that spare and makes it slim (detached_helper.take_clone),
+    # so a new clone is a slim checkout of the store's HEAD: about 12 MB here, never the 40 MB full clone
+    check(rc == 0 and rec.get("verdict") == "ROOM" and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
+          and rec.get("new_clone_from") == "store" and 60 <= rec.get("more_clones", 0) <= 80,
+          "only a full clone in the pool: a new clone counted at the store's slim checkout, ROOM (%s)" % rec.get("why"))
+
+
+def t_an_empty_pool_counts_by_the_stores_slim_checkout():
+    """An empty pool: the store's slim checkout sizes a new clone."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    shutil.rmtree(os.path.join(base, "clones"))
+    os.makedirs(os.path.join(base, "clones"))
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    # SteveDesktop 2026-11-26 17:57: an empty pool read COULD_NOT_LOOK, and the live promise aged
+    check(rc == 0 and rec.get("verdict") == "ROOM" and rec.get("clones_now") == 0 and rec.get("largest_clone_gb") == 0
+          and rec.get("new_clone_from") == "store", "an empty pool: counted by the store's slim checkout, ROOM (%s)"
+          % rec.get("why"))
+    new = (-(-12 * 10**6 // 4096) + 2) * 4096 / 1e9     # the slim checkout: code.txt and 2 folders, a 4 KiB block each
+    free = shutil.disk_usage(base).free / 1e9
+    rc, rec, okf = run(base, round(free - 0.03 - 9.5 * new, 4))
+    # pool_admit subtracts the largest clone from each admission: an empty pool admits its first clone at margin >= 0,
+    # then each next one only while margin - its predecessors >= that one, so margin / new of 9.5 admits 9, not 10
+    check(rec.get("more_clones") == 9 and rec.get("verdict") == "SHORT",
+          "an empty pool with room for 9.5 slim clones: 9 more, SHORT, never the 10 that +1 gives (%s)" % rec.get("why"))
+    S["free"] = free
+
+
+def t_owed_check_trees_are_reserved_at_a_full_checkout():
+    """With no kept tree, each owed check tree is a full checkout."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    shutil.rmtree(os.path.join(base, "kept"))
+    rc, rec, okf = run(base, round(free - 1.0, 3))
+    # with no kept tree to size them by, the 2 machine check trees still owed are full checkouts of the store's HEAD
+    # (12 MB of text and 30 MB of media here), never the largest clone of an empty pool (0)
+    check(rc == 0 and abs(rec.get("kept_trees_owed_gb", 0) - 0.084) < 0.005,
+          "no kept tree and an empty pool: the 2 owed check trees reserved at a full checkout each (%s)" % rec.get("why"))
+
+
+def t_no_size_to_count_by_is_could_not_look():
+    """No store and no slim clone, or no pool folder: COULD NOT LOOK."""
+    base, shm, home_cache, free = S["base"], S["shm"], S["home_cache"], S["free"]
+    shutil.rmtree(os.path.join(base, "store.git"))
+    rc, rec, okf = run(base, 1)
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "an empty pool and no store give no size to count by: "
+          "COULD NOT LOOK, never a count (%s)" % rec.get("why"))
+    shutil.rmtree(os.path.join(base, "clones"))
+    rc, rec, okf = run(base, 1)
+    check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "no pool folder: COULD NOT LOOK (%s)" % rec.get("why"))
+
+
 def main():
     if "--rev" in sys.argv:
         return at_rev(sys.argv[sys.argv.index("--rev") + 1])
@@ -89,122 +269,16 @@ def main():
     shm = "/dev/shm" if os.path.isdir("/dev/shm") and os.access("/dev/shm", os.W_OK) else None
     home_cache = os.path.expanduser("~/.cache")
     base = tempfile.mkdtemp(prefix="poolroom-", dir=shm or home_cache)
+    S.update(base=base, shm=shm, home_cache=home_cache, free=None)
     try:
-        mine = load(SCRIPT, "rm_pool_room")
-        sc = load(os.path.join(HERE, "scratch_clone.py"), "scratch_clone")
-        check(tuple(getattr(mine, "SLIM_MEDIA", ())) == tuple(sc.SLIM_MEDIA) and mine.SLIM_HEAD == list(sc.SLIM_PATTERNS[:2]),
-              "the media a slim clone leaves out are scratch_clone's (SLIM_MEDIA, SLIM_PATTERNS)")
-        for i, mb in enumerate((40, 10, 10)):
-            c = os.path.join(base, "clones", "c%d.det" % i)
-            os.makedirs(os.path.join(c, ".git", "info"))
-            with open(os.path.join(c, "blob"), "wb") as f:
-                f.write(os.urandom(mb * 10**6))
-            if i:                                   # c1, c2: slim clones (scratch_clone.SLIM_PATTERNS), the size a new one is
-                with open(os.path.join(c, ".git", "info", "sparse-checkout"), "w") as f:
-                    f.write("/*\n!*.png\n!*.jpg\n")
-        os.makedirs(os.path.join(base, "clones", "c0.det.lock"))           # a lock, not a clone
-        os.makedirs(os.path.join(base, "kept", "rm-treecheck-kept-0"))
-        with open(os.path.join(base, "kept", "rm-treecheck-kept-0", "blob"), "wb") as f:
-            f.write(os.urandom(30 * 10**6))                                 # one of the 2 machine trees, 30 MB
-        free = shutil.disk_usage(base).free / 1e9
-        rc, rec, okf = run(base, None)
-        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec and not os.path.exists(okf),
-              "no floor in the environment and no slot_rules.json: COULD NOT LOOK, no count, no ok reading (%s)"
-              % rec.get("why"))
-        rules = os.path.join(base, "slot_rules.json")
-        with open(rules, "w") as f:
-            json.dump({"ops": {"disk_brake_free_gb": round(free - 1.0, 3)}}, f)
-        rc, rec, okf = run(base, None, slot_rules=rules)
-        # with no RM_POOL_FLOOR_GB in the environment the pool admits by slot_rules.json ops.disk_brake_free_gb, as
-        # scratch_clone.pool_floor_bytes does (SteveDesktop's testcentre_env.sh sets RM_POOL_FLOOR_GB, Archmagi sets none)
-        check(rc == 0 and rec.get("floor_gb") == round(free - 1.0, 3) and rec.get("verdict") == "ROOM",
-              "no floor in the environment: the floor is slot_rules.json's ops.disk_brake_free_gb, as the pool's (%s)"
-              % rec.get("why"))
-        if os.path.exists(okf):
-            os.remove(okf)
-        with open(rules, "w") as f:
-            json.dump({"ops": {"disk_brake_free_gb": True}}, f)
-        rc, rec, okf = run(base, None, slot_rules=rules)
-        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "a slot_rules.json floor that is no number: COULD NOT "
-              "LOOK (%s)" % rec.get("why"))
-        if shm and os.stat(home_cache).st_dev != os.stat(base).st_dev:
-            other = tempfile.mkdtemp(prefix="poolroom-other-", dir=home_cache)
+        for t in (t_the_media_a_slim_clone_leaves_out_are_scratch_clones, setup_pool, t_the_floor_is_the_pools_floor,
+                  t_the_room_is_read_on_the_pools_disk, t_a_new_clone_counts_at_a_slim_clones_size,
+                  t_a_full_clone_never_sizes_a_new_clone, t_an_empty_pool_counts_by_the_stores_slim_checkout,
+                  t_owed_check_trees_are_reserved_at_a_full_checkout, t_no_size_to_count_by_is_could_not_look):
             try:
-                c = os.path.join(other, "clones", "s.det")
-                os.makedirs(os.path.join(c, ".git", "info"))
-                with open(os.path.join(c, "blob"), "wb") as f:
-                    f.write(os.urandom(5 * 10**6))
-                with open(os.path.join(c, ".git", "info", "sparse-checkout"), "w") as f:
-                    f.write("/*\n!*.png\n")
-                ofree = shutil.disk_usage(other).free / 1e9
-                rc, rec, okf = run(base, round(ofree - 1.0, 3), clones=os.path.join(other, "clones"))
-                # the pool's folder on another filesystem than the kept check trees: the room is read on the pool's
-                # disk, and a check tree still owed on the other disk takes none of it
-                check(abs(rec.get("free_gb", -1) - ofree) < 0.05 and rec.get("kept_trees_owed_gb") == 0
-                      and rec.get("verdict") == "ROOM",
-                      "the pool on another disk than the kept trees: free space read on the pool's disk, no owed check tree taken "
-                      "from it (%s)" % rec.get("why"))
-                if os.path.exists(okf):
-                    os.remove(okf)
-            finally:
-                shutil.rmtree(other, True)
-        else:
-            check(False, "HARNESS: no tmpfs (/dev/shm) beside ~/.cache, so no second filesystem to put the pool on")
-        rc, rec, okf = run(base, round(free - 1.0, 3))
-        # 1 GB over the floor, less the largest clone (40 MB) and the missing machine tree (30 MB): 0.93 GB of 10 MB slim
-        # clones is about 93 more, never the 23 a count by the largest clone gives
-        check(rc == 0 and rec.get("verdict") == "ROOM" and rec.get("clones_now") == 3 and 80 <= rec.get("more_clones", 0) <= 100
-              and abs(rec.get("largest_clone_gb", 0) - 0.04) < 0.005 and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
-              and abs(rec.get("kept_trees_owed_gb", 0) - 0.03) < 0.005 and os.path.exists(okf),
-              "1 GB over the floor: ROOM, each new clone counted at a slim clone's size, the second machine tree reserved, "
-              "the lock not counted, the ok reading written (%s)" % rec.get("why"))
-        os.remove(okf)
-        rc, rec, okf = run(base, round(free - 0.1, 3))     # 100 MB above the floor: 3 or so more, short of 10
-        check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("runs_it_holds", 99) < 10 and not os.path.exists(okf),
-              "100 MB over the floor: SHORT and no ok reading (%s)" % rec.get("why"))
-        rc, rec, okf = run(base, round(free + 1.0, 3))     # under the floor already: no more
-        check(rc == 1 and rec.get("more_clones") == 0, "under the floor: 0 more clones (%s)" % rec.get("why"))
-        shutil.rmtree(os.path.join(base, "clones", "c1.det"))
-        shutil.rmtree(os.path.join(base, "clones", "c2.det"))
-        rc, rec, okf = run(base, round(free - 1.0, 3))
-        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK" and "more_clones" not in rec,
-              "only a full clone and no store: no slim size to count by, COULD NOT LOOK, never a count by the full "
-              "clone (%s)" % rec.get("why"))
-        make_store(base)
-        rc, rec, okf = run(base, round(free - 1.0, 3))
-        # SteveDesktop 2026-11-26 18:58-20:58: the pool held one parked full warm spare (5.1 GB) and the check counted
-        # every new clone at 5.1 GB (SHORT, 6 runs). A helper takes that spare and makes it slim (detached_helper.take_clone),
-        # so a new clone is a slim checkout of the store's HEAD: about 12 MB here, never the 40 MB full clone
-        check(rc == 0 and rec.get("verdict") == "ROOM" and abs(rec.get("new_clone_gb", 0) - 0.01) < 0.003
-              and rec.get("new_clone_from") == "store" and 60 <= rec.get("more_clones", 0) <= 80,
-              "only a full clone in the pool: a new clone counted at the store's slim checkout, ROOM (%s)" % rec.get("why"))
-        shutil.rmtree(os.path.join(base, "clones"))
-        os.makedirs(os.path.join(base, "clones"))
-        rc, rec, okf = run(base, round(free - 1.0, 3))
-        # SteveDesktop 2026-11-26 17:57: an empty pool read COULD_NOT_LOOK, and the live promise aged
-        check(rc == 0 and rec.get("verdict") == "ROOM" and rec.get("clones_now") == 0 and rec.get("largest_clone_gb") == 0
-              and rec.get("new_clone_from") == "store", "an empty pool: counted by the store's slim checkout, ROOM (%s)"
-              % rec.get("why"))
-        new = (-(-12 * 10**6 // 4096) + 2) * 4096 / 1e9     # the slim checkout: code.txt and 2 folders, a 4 KiB block each
-        free = shutil.disk_usage(base).free / 1e9
-        rc, rec, okf = run(base, round(free - 0.03 - 9.5 * new, 4))
-        # pool_admit subtracts the largest clone from each admission: an empty pool admits its first clone at margin >= 0,
-        # then each next one only while margin - its predecessors >= that one, so margin / new of 9.5 admits 9, not 10
-        check(rec.get("more_clones") == 9 and rec.get("verdict") == "SHORT",
-              "an empty pool with room for 9.5 slim clones: 9 more, SHORT, never the 10 that +1 gives (%s)" % rec.get("why"))
-        shutil.rmtree(os.path.join(base, "kept"))
-        rc, rec, okf = run(base, round(free - 1.0, 3))
-        # with no kept tree to size them by, the 2 machine check trees still owed are full checkouts of the store's HEAD
-        # (12 MB of text and 30 MB of media here), never the largest clone of an empty pool (0)
-        check(rc == 0 and abs(rec.get("kept_trees_owed_gb", 0) - 0.084) < 0.005,
-              "no kept tree and an empty pool: the 2 owed check trees reserved at a full checkout each (%s)" % rec.get("why"))
-        shutil.rmtree(os.path.join(base, "store.git"))
-        rc, rec, okf = run(base, 1)
-        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "an empty pool and no store give no size to count by: "
-              "COULD NOT LOOK, never a count (%s)" % rec.get("why"))
-        shutil.rmtree(os.path.join(base, "clones"))
-        rc, rec, okf = run(base, 1)
-        check(rc == 5 and rec.get("verdict") == "COULD_NOT_LOOK", "no pool folder: COULD NOT LOOK (%s)" % rec.get("why"))
+                t()
+            except Exception as e:      # a crash of one step is a red of that promise, named (the later steps build on it)
+                check(False, "%s crashed: %r" % (t.__name__[2:].replace("_", "-"), e))
     finally:
         shutil.rmtree(base, True)
     print("RESULT: %s" % ("GREEN" if not FAILS else "RED, %d failing" % len(FAILS)))

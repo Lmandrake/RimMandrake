@@ -50,11 +50,18 @@ DU_TIMEOUT_S = 1800  # budget: danger=a du that never returns holds the timer's 
 
 
 def is_slim(clone):
+    """True when the clone's sparse checkout is on and holds the slim patterns. `git sparse-checkout disable` (a full
+    clone: scratch_clone.shape) leaves the pattern file in place, so the file alone is no sign: on 2026-11-30 three full
+    warm spares (5.5 GB) on SteveDesktop read slim, and a new clone was sized at 5.53 GB where a slim one is 1.5 GB."""
     try:
         with open(os.path.join(clone, ".git", "info", "sparse-checkout")) as f:
-            return f.read().split()[:2] == SLIM_HEAD
+            if f.read().split()[:2] != SLIM_HEAD:
+                return False
     except OSError:
         return False
+    r = subprocess.run(["git", "config", "--file", os.path.join(clone, ".git", "config"), "--type=bool", "--get",
+                        "core.sparseCheckout"], capture_output=True, text=True, timeout=DU_TIMEOUT_S)
+    return r.returncode == 0 and r.stdout.strip() == "true"
 
 
 def du_bytes(path):
