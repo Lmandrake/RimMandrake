@@ -111,10 +111,11 @@ class Throttle:
 HELD, FREE = -2, -1      # _try_lock's two answers that are not a kept fd
 
 
-def _try_lock(path, keep):
+def _try_lock(path, keep, create=True):
     """-> an fd holding path's flock (keep=True), FREE (keep=False: it was free; probed and released at once), or HELD
-    (a live process holds it). An OSError (the file or its folder cannot be opened) is raised: could not look."""
-    fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
+    (a live process holds it). An OSError (the file or its folder cannot be opened) is raised: could not look.
+    create=False: a path that is gone raises FileNotFoundError (a ticket that left the line), not made again."""
+    fd = os.open(path, (os.O_CREAT if create else 0) | os.O_RDWR, 0o644)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
@@ -156,7 +157,7 @@ class Gate:
             p = os.path.join(qdir, name)
             if name != mine:
                 try:
-                    free = _try_lock(p, keep=False) == FREE
+                    free = _try_lock(p, keep=False, create=False) == FREE
                 except FileNotFoundError:                 # it left the line between the listing and the look
                     continue
                 if free:                                  # nobody holds it: its waiter died
