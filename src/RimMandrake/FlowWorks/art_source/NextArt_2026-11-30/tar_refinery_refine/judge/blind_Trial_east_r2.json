@@ -1,0 +1,23 @@
+{
+ "key": "Trial_east",
+ "token": "bcee2138",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Rust and corrosion cover every surface. The tops of both columns are torn open, the horizontal tank has jagged shot-through holes and a ruptured end, and the ladder and walkway are broken. Nothing has been patched or added, so this is the damaged machine with no repair of any kind.",
+ "flaws": [],
+ "polish": [
+  "Black tar drips from the ruptured tank end at the bottom right. It reads as a leak, not smoke or flame, but at 64 px a cell it is a small dark blob.",
+  "Exposed red/orange wires and gears inside the open housing at the right are hard to read at game size.",
+  "A twisted strip of torn sheet or cloth hangs inside the upper-right frame. It is ambiguous at game size and could be read as debris or as a rope."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 16.4,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

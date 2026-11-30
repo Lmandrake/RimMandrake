@@ -1,0 +1,23 @@
+{
+ "key": "Wrecked_south",
+ "token": "4aac123f",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Both column tanks have jagged holes torn through them and broken, burst tops. The catwalk railing is snapped and bent, the frame on the right has collapsed, the horizontal tank is split open and leaking tar, and loose gears and cut wires lie in the wreckage. Rust and corrosion cover every surface, and nothing has been patched or reattached, so this is the wreck, not a repair.",
+ "flaws": [],
+ "polish": [
+  "A tar puddle at the bottom left runs off the base onto the bare ground and looks slightly detached from the machine.",
+  "The bent catwalk railing at the top left trails loose broken ends into empty air.",
+  "The small cut red wires at the bottom center are hard to read at game size."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 15.5,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

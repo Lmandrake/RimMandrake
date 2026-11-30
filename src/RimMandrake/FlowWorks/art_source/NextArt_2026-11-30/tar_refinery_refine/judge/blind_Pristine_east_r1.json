@@ -1,0 +1,39 @@
+{
+ "key": "Pristine_east",
+ "token": "83202d7d",
+ "truth": "Pristine",
+ "level": "Pristine",
+ "could_pass_for_pristine": "yes",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "Every surface is clean and whole: white paint with no stains, bright polished steel, even cyan LED bands, working status lights, and no rust, patches, holes, leaks or stray parts. The distillation column, catwalk, piping, valves and horizontal storage tank form a tidy, complete refinery that looks factory-new.",
+ "flaws": [],
+ "polish": [
+  "The body is industrial (riveted tank, valves, gauges, ladder), but the cyan LED strips and status lights push it toward spacer. The technology reads as mixed industrial/spacer rather than purely one tier.",
+  "The front cyan floor strip and the right-side cyan panel look like decoration and do no visible work.",
+  "The second column behind the main one is mostly hidden, so the silhouette reads as one large tank."
+ ],
+ "clamps": [
+  {
+   "where": "Right side, the long vertical pipe that runs down past the heat-exchanger box (several bands along its length)",
+   "jaws_close_on": "Two pipe segments at a joint. These are factory band couplings, not repair clamps.",
+   "verdict": "grips"
+  },
+  {
+   "where": "Left side, the small vertical pipes under the two pressure gauges, where they meet the tank wall",
+   "jaws_close_on": "The gauge pipe and the tank wall. These are mounting brackets, not repair clamps.",
+   "verdict": "grips"
+  },
+  {
+   "where": "Top stack pipe, at the elbow joints between the stack and the pipe going down into the column cap",
+   "jaws_close_on": "Two pipe sections at a flange or collar joint (factory coupling)",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 19.4,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

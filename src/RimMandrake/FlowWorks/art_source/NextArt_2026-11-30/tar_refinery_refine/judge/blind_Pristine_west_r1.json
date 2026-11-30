@@ -1,0 +1,44 @@
+{
+ "key": "Pristine_west",
+ "token": "b4aec2b5",
+ "truth": "Pristine",
+ "level": "Pristine",
+ "could_pass_for_pristine": "yes",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "Every surface is clean: white tanks with no stains, bright chrome pipes, red valve wheels and fire bottle, and working cyan LED strips and green and amber status lights. There is no rust, no dent, no missing part and no patch, so it reads as new from the factory.",
+ "flaws": [],
+ "polish": [
+  "The cyan LED strips and status lights sit on a body that is mostly steel tanks, ladders and valve wheels, so the technology reads as industrial with spacer trim rather than as fully sleek spacer composite",
+  "Little in the picture says tar or oil in particular: there is no dark product, drum or outlet spout, so it reads as a generic chemical or fluid refinery column",
+  "The ground-level LED bar runs past the base plate at the bottom edge"
+ ],
+ "clamps": [
+  {
+   "where": "left vertical pipe, upper and lower bands",
+   "jaws_close_on": "the pipe at segment joints (factory couplings)",
+   "verdict": "grips"
+  },
+  {
+   "where": "right vertical column, two chrome bands near the top and middle",
+   "jaws_close_on": "column segment seams (factory band collars)",
+   "verdict": "grips"
+  },
+  {
+   "where": "large overhead pipe, collars at the tank top and the elbow joints",
+   "jaws_close_on": "pipe-to-elbow joints (factory flanges/couplings)",
+   "verdict": "grips"
+  },
+  {
+   "where": "lower U-bend pipe by the bottom red valve, collars at the joints",
+   "jaws_close_on": "pipe segment joints (factory couplings)",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 18.9,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

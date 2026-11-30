@@ -1,0 +1,23 @@
+{
+ "key": "Trial_west",
+ "token": "25770c8d",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The tall column's top has been torn open into jagged metal, there are gaping holes through the column and the tank wall, the stub pipes are snapped off, a broken rusted ladder or pipe hangs loose over the left side, and rust streaks and corrosion cover everything. Nothing has been patched or added, so it reads as a dead ruin, not a machine brought back to work.",
+ "flaws": [],
+ "polish": [
+  "The camera is close to a straight front view with only a slight top-down tilt; the tops of the column and the tank are visible, but the base plate shows little depth.",
+  "Rust and streaks are spread fairly evenly over every surface, so the main torn shapes stand out a little less at game size.",
+  "The broken pipe or ladder hanging off the column's top left is thin and reads as noise at 64 px a cell."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 16.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

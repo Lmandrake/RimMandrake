@@ -1,0 +1,26 @@
+{
+ "key": "Trial_north",
+ "token": "be59081a",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The tall column is torn open at the top and split down one side. Every surface is rusted and corroded, a broken pipe lies loose across the base, the stubs at the top are jagged and sheared off, cut wires hang out, and the right tank has a hole in it. No repair or kludge work is visible anywhere.",
+ "flaws": [
+  "The fallen broken pipe across the front and the torn metal debris at the base sit on the plinth, but they read as loose scrap rather than fixed parts. Minor, and suitable for a wreck.",
+  "The camera is close to a straight-on front elevation, with only a slight top-down tilt. It is acceptable but on the flat side for RimWorld's building view."
+ ],
+ "polish": [
+  "At 64 px a cell the rust streaks and fine panel texture merge into a busy grey-brown noise. The big shapes (two columns, tank, frames) still read.",
+  "The plinth's dark edge and the brown palette sit close to the ground colour, so the outline could use a bit more contrast.",
+  "The hanging bent ladder or rail at the top of the tall column is thin and hard to read at game size."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 16.3,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

@@ -1,0 +1,25 @@
+{
+ "key": "Trial_south",
+ "token": "bd462eee",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Every tank and pipe is badly rusted and torn open. The tall column's top is ripped off and has a gaping hole in its side, the ladder is bent loose, the left drum is burst open and dripping, the gears and red wires are exposed, and the frame is collapsing. Nothing has been patched or added, so it reads as a dead ruin, not a kludge or a repair.",
+ "flaws": [
+  "The picture's shape is roughly square (about 300x277 px at game size), not the 2:1 shape a 2x4-cell footprint calls for. Unless the def's drawSize allows for it, the game will squash or stretch the building."
+ ],
+ "polish": [
+  "The black-and-grey drip pouring out of the burst left drum reads as tar or oil leaking out. It is not smoke or flame, but it sits right at the bottom edge of the footprint.",
+  "At game size the bent ladder and its wispy loose ends at the top of the tall column turn into thin noise.",
+  "The pipe couplings, bands and flanges are original fittings, not clamps."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 19.8,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

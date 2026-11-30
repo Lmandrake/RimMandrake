@@ -1,0 +1,47 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "tank_frame",
+   "facing": "north",
+   "seen": "The frame at the far left stands whole and upright, with its X brace in place and BOTH small tanks still stacked neatly in it. South shows the frame broken and half collapsed, with one tank gone and the other fallen askew.",
+   "severity": "flaw"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "west",
+   "seen": "The frame at the left stands mostly upright with its X brace whole. One pale tank sits squarely in the bottom bay and a dark round shape sits above it. The frame does not read as half collapsed, and the remaining tank is not clearly fallen askew.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "north",
+   "seen": "The back end of the tank is whole and rusted, as it should be, but it carries a flat round bolted cover plate that could read as a cap or patch. No tar seeps out from under the far end.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "south",
+   "seen": "The front-left corner is broken under the tar spill, as it should be, but the skid is rusty brown, not charred black.",
+   "severity": "polish"
+  },
+  {
+   "site": "overhead_pipe",
+   "facing": "east",
+   "seen": "No clear torn stub of the overhead pipe shows at middle-high. The only tall stub in view, at the upper left, reads as the chimney.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "PARTLY",
+ "seen": "All four facings show the same rusted pale column with a torn, burnt open top and its ring railing hanging, the pale receiver with a gauge and a torn neck stub, the black riveted feed tank with an elbow pipe on top, the empty exchanger frame with hanging fins, a fallen pipe span over burst gears and red wires, and a snapped chimney. The finish and palette match across all four. The places agree with the table: the column hole is on the right in south, on the left in west and at the left edge in north, and absent in east. The receiver hole is front-left in south and on the left in west, and absent in east and north. The caved, split, tar-spilling front end of the feed tank is on the left in south and on the right in east, and the back end in north is whole. The broken corner of the skid is front-left in south and near-right in east. The ladder is torn below its middle in south and west and hidden in north. The red vessel is gone in every facing. The one part that does not agree is the tank frame: it is collapsed in south, mostly standing in west, and fully intact with both tanks in north.",
+ "flaws": [
+  "North: the tank frame is intact with both small tanks still in place, which contradicts the Wrecked state shown in south (frame half collapsed, one tank gone, the other askew). The machine looks partly undamaged when it is turned to face north."
+ ],
+ "polish": [
+  "West: make the tank frame visibly half collapsed and the remaining tank tilted.",
+  "North: replace the bolted cover plate on the feed tank's back end with a plain rusted end, and add a little tar seeping out from under the far end.",
+  "Char the skid darker (more black) in all four facings to match 'charred black'.",
+  "East: make a torn overhead-pipe stub readable at the column top, distinct from the chimney stub."
+ ],
+ "_seconds": 60.2
+}

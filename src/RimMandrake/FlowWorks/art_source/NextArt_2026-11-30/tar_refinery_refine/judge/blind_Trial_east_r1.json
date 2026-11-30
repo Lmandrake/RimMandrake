@@ -1,0 +1,23 @@
+{
+ "key": "Trial_east",
+ "token": "425885eb",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The tall tank and the stack have torn, jagged open tops, the horizontal tank is blown open with shell holes and a ripped-off end, and every surface is rust-streaked and corroded. The railing hangs bent off the tank, and I could find no added hoses, patches or makeshift repairs, so it reads as broken and abandoned rather than kludged or repaired.",
+ "flaws": [],
+ "polish": [
+  "Black tar dripping from the torn end of the horizontal tank onto the base reads as a leak rather than an effect, but it sits near the frame edge at the bottom right and could be read as a stray dark smudge at game size",
+  "The camera is close to a front elevation with only a slight top-down tilt; it is readable but less overhead than some building views",
+  "The pressure gauge and the ribbed coil at the right are small at 64 px a cell and blur into the rust"
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 16.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

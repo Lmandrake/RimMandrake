@@ -1,0 +1,39 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "skid",
+   "facing": "north",
+   "seen": "The broken, ragged chunk of skid is at the NEAR right corner (the bottom-right edge of the picture, under the feed tank's back end), not the far right corner where the table puts it, mostly hidden",
+   "severity": "polish"
+  },
+  {
+   "site": "ladder",
+   "facing": "west",
+   "seen": "No ladder shows on the left side of the column; only the dangling ring railing hangs on the left. The torn, bent ladder stub the table expects there is missing",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "north",
+   "seen": "The back end is drawn whole and riveted, which is correct, but no tar seeps out from under the tank's far end",
+   "severity": "polish"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "west",
+   "seen": "The hole is on the receiver's left side as the table says, but it sits at middle height, not low",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four facings show the same rusty, pale-shelled refinery: a torn-open column with a jagged overhead stub and a bent, dangling ring railing; a receiver with a crown-like torn stub, a gauge and a ragged hole; a black feed tank rusted through; an empty exchanger frame with two hanging fins and a broken flange where the red vessel stood; the fallen overhead span lying across a burst pump box with gears and red wires spilling out; a collapsed tank frame with one small tank fallen askew; and a jagged snapped chimney. South: the tank's front end is caved and pours tar onto the broken front-left skid corner; the column wound is on the column's right side; the receiver hole is on its front-left; the ladder ends at about mid-column. East: the tank lies across the bottom with its caved, tar-spilling end on the right and the near-right skid corner broken; the column wound is hidden; the ladder is on the right. North: the tank's back end is whole on the right; the column wound shows as a rip on the column's left edge; no ladder shows; the chimney and tank frame are on the left. West: the column wound is large on the left-centre; the receiver stands in front with its hole on the left; the chimney is on the right and the exchanger and tank-frame wreck on the left; the near skid is whole.",
+ "flaws": [],
+ "polish": [
+  "The receiver's gauge faces the camera in the south, east and west pictures; turned with the machine, it should face right in east and left in west",
+  "East: the ring platform and its railing look less torn than in the other three facings, and the ladder looks nearly whole",
+  "East: the receiver's torn top stub is not clear; the tall jagged pipe at top-left reads as the chimney",
+  "South: the chimney stump still stands fairly tall for a stack snapped at half its height"
+ ],
+ "_seconds": 53.2
+}

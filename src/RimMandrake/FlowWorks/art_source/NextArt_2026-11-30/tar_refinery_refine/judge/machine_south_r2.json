@@ -1,0 +1,25 @@
+{
+ "one_machine": "YES",
+ "seen": "All four share one layout: a horizontal drum tank on the left, a tall ringed column with a ladder in the centre, a shorter column with a gauge on the right, a crossover pipe over the top, a framed rack on the far right, and a control box at the base of the tall column. The base slab and the camera match across all four. A has rope lashings, yellow hazard tape, plank and grate patches, a strapped-on yellow gas cylinder, a blue barrel, a jury-rigged control box with a green screen, hanging lanterns and a lit strip at the base, so it is half-alive. B is rusted and torn open: the columns are holed, the top pipe is gone, the drum has burst, and debris is scattered. C has clean white columns, cyan trim lights, bright steel pipes and a red valve, with every part present. D keeps C's shapes, but its columns carry riveted olive and rust-coloured patch plates, the drum is blue-grey and orange patchwork, a brass valve is fitted, a bulging boxy housing sits on the top pipe, the right stack is copper, and it is fully lit and working.",
+ "map": {
+  "A": "Kludged",
+  "B": "Wrecked",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "flaws": [],
+ "polish": [
+  "A (Kludged) shows lanterns and a glow but no visible flames or smoke leaking from unrepaired holes, which the owner's Kludged description asks for; a small smoke wisp or flame lick at a hole would sell it.",
+  "A's left drum is white with yellow straps, while C and D have a dark drum; the shape matches but the colour shift weakens the same-part reading a little.",
+  "A has loose bricks and planks spilling past the base slab at the bottom-left; they may read as outside the 2x4 footprint.",
+  "In D the boxy housing on the crossover pipe is a good bulging repair, but the 'clamp still holding the case closed' idea could be pushed with one obvious clamp or strap on a column."
+ ],
+ "_seconds": 18.6,
+ "_truth": {
+  "A": "Kludged",
+  "B": "Wrecked",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "_map_right": true
+}

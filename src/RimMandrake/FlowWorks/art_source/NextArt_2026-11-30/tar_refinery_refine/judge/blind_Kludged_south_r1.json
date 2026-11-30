@@ -1,0 +1,48 @@
+{
+ "key": "Kludged_south",
+ "token": "00a913bf",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine runs, but the repairs are crude: the main column still has a torn-open hole that a loose flap of rusty plate only half covers, a mismatched CRT box is cabled into the side, ladders and crates are tied on with rope, and black tar is leaking at the base and down the columns. The holes are not sealed and the repairs are not tidy, so it is not Repaired. It has a working screen, status lights and lit lamps, so it is not Wrecked.",
+ "flaws": [],
+ "polish": [
+  "Tar drips and puddles at the base touch the ground edge and could look like dark smudges at 64 px a cell.",
+  "The loose bricks and plank at the bottom left reach past the steel base frame.",
+  "Two small cyan LED strips on the columns hint at spacer technology on an otherwise industrial body.",
+  "The two lit lanterns glow warmly; they read as lamps, not flame, but they sit close to that line."
+ ],
+ "clamps": [
+  {
+   "where": "Top of the central column, where the black overhead pipe leaves the drum-shaped cap",
+   "jaws_close_on": "The black pipe end and the cap's outlet stub, a band clamp around the joint",
+   "verdict": "grips"
+  },
+  {
+   "where": "Middle of the black overhead pipe, just right of the rope-and-rag wrap",
+   "jaws_close_on": "Two lengths of black pipe at a joint, a hose clamp",
+   "verdict": "grips"
+  },
+  {
+   "where": "Bottom of the black pipe, where it drops into the top of the right-hand column",
+   "jaws_close_on": "The black pipe and the column's top outlet collar, a band clamp",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [
+  "Rope wrapped around the black overhead pipe with a tan rag and a red rag tied on and hanging down",
+  "Rope X-lashings tying each wooden ladder rung to the side rails on the central column",
+  "Rope and cloth strips lashing the wooden walkway platform to the top ring of the central column",
+  "Rope cross-lashings tying the blue drum into its wooden crate frame on the right",
+  "A tan cloth knotted over the top of the CRT computer box",
+  "Rope ties at the corners of the radiator and fan frame on the left",
+  "Twisted wire ties holding the corrugated-metal patch onto the right-hand column"
+ ],
+ "_seconds": 24.9,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

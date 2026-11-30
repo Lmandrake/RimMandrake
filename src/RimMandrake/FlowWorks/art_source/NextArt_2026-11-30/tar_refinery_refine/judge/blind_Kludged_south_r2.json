@@ -1,0 +1,57 @@
+{
+ "key": "Kludged_south",
+ "token": "75bff2f2",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Torn holes are still open in the main column and in the left tank. The parts are held together with rope lashings, rag wraps, a rope ladder, a scrap-plank platform, a bolted-on beige computer with a green screen, a rope-caged blue drum and loose wiring, and tar drips down the walls. The machine has been forced back to work, not mended: little patching covers the holes, and the rope and rags do the holding.",
+ "flaws": [],
+ "polish": [
+  "Loose bricks and broken planks at the lower left lie on the ground beside the base instead of being part of the machine; they read as scattered debris.",
+  "Cyan status-light strips on the base and the columns are the only sci-fi touch and sit a little oddly on rusted industrial hardware.",
+  "The beige computer is half hidden under a draped rag, which makes it harder to read at game size."
+ ],
+ "clamps": [
+  {
+   "where": "Top of the main column, where the elbow pipe leaves the red drum lid",
+   "jaws_close_on": "a metal band ring around the pipe end where the pipe meets the drum nozzle",
+   "verdict": "grips"
+  },
+  {
+   "where": "Upper middle-right, on the curved black hose above the right tank",
+   "jaws_close_on": "a band clamp over the joint between two hose sections, next to the rag wrap",
+   "verdict": "grips"
+  },
+  {
+   "where": "Top of the right tank, where the black hose meets the tank's nozzle",
+   "jaws_close_on": "a hose clamp around the hose end on the tank's spigot",
+   "verdict": "grips"
+  },
+  {
+   "where": "Main column, middle, yellow strap with a buckle",
+   "jaws_close_on": "a band pulled around the column, holding the torn rust-red plate down against the column wall",
+   "verdict": "grips"
+  },
+  {
+   "where": "Left horizontal tank, two yellow straps with buckles",
+   "jaws_close_on": "bands around the tank body alone; they hold no patch or seam, they just circle the tank",
+   "verdict": "flat"
+  }
+ ],
+ "cloth_ties": [
+  "A rag wrapped and tied with rope around the black hose at its joint above the right tank, its ends hanging down",
+  "Rope lashings tie each rung of the rope ladder to its side rails on the main column",
+  "Rope and cloth ties fix the scrap-plank platform to the top railing of the main column",
+  "Rope ties hold the corrugated rusty patch onto the right tank",
+  "Rope crisscrosses the wooden crate frame and holds the blue drum and the small grey cylinder inside it",
+  "Rope bindings sit at the corners of the fan and radiator housing frame",
+  "Wire is wound around the broken exhaust pipe at the upper right and around the yellow gas cylinder"
+ ],
+ "_seconds": 27.9,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

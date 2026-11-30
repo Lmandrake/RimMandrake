@@ -1,0 +1,44 @@
+{
+ "key": "Pristine_north",
+ "token": "60bd218e",
+ "truth": "Pristine",
+ "level": "Pristine",
+ "could_pass_for_pristine": "yes",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "Every surface is clean: white composite tanks without a scratch, bright steel pipes, intact cyan LED rings and green status lights, a dark tank with no damage, and no patches, rust, mismatched parts or leaks anywhere.",
+ "flaws": [],
+ "polish": [
+  "Reads more as a generic sci-fi chemical or gas plant than as tar or oil specifically: nothing dark, viscous or tarry shows, such as a sump, a drip tray or black-stained piping",
+  "The tall column's upper walkway rail is very busy at 64 px a cell and turns to a grey fringe at game size",
+  "The small framed cylinders at the left edge are hard to read at game size"
+ ],
+ "clamps": [
+  {
+   "where": "bottom horizontal header pipe, left of the control box",
+   "jaws_close_on": "the pipe and the base plate (a factory support bracket, not a repair clamp)",
+   "verdict": "grips"
+  },
+  {
+   "where": "bottom horizontal header pipe, under the tall column",
+   "jaws_close_on": "the pipe and the base plate (a factory support bracket)",
+   "verdict": "grips"
+  },
+  {
+   "where": "bottom horizontal header pipe, right of the tall column",
+   "jaws_close_on": "the pipe and the base plate (a factory support bracket)",
+   "verdict": "grips"
+  },
+  {
+   "where": "banded collars at the pipe joints: the top crossover pipe, the elbows above the left tank, the pipe from the red vessel to the black tank, and the vertical gauge pipes",
+   "jaws_close_on": "two pipe sections meeting at a flanged joint (factory couplings drawn as band clamps)",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 17.7,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

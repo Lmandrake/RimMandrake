@@ -1,0 +1,24 @@
+{
+ "key": "Trial_south",
+ "token": "f7f3a2d0",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Every part is deeply rusted, and the steel is torn open into jagged holes on both towers and on the horizontal tank. The tank's end is ripped away, the ladder and its railing hang bent and broken, and the stack tops are sheared off. There are no patches, no added hoses and no repairs anywhere, so it reads as an abandoned, non-working wreck.",
+ "flaws": [],
+ "polish": [
+  "A tall column, a domed pressure vessel, a horizontal tank spilling black tar, a pipe rack and a gauge make the tar/oil refinery easy to read",
+  "The black tar puddle under the broken tank end is a strong storytelling detail",
+  "The red wires dangling from the gear housing and the shattered small window on the tall tower add to the abandoned look",
+  "The towers stand well above the 2x4 footprint, so the building's draw size must allow for the extra height"
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 23.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

@@ -1,0 +1,45 @@
+{
+ "key": "Repaired_south",
+ "token": "e0d760fd",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and running: its status lights, LED level meters and cyan light strips are lit, and nothing leaks or burns. Its body is covered in metal patches of the wrong colours, bolted on: a bulging olive plate on the tall column, a rust-red riveted patch on the right tank and a rusty end cap on the left tank. A big C-clamp holds the left side, and a wooden crate frame has been added on the right. Together these read as mended by people who did not fully understand the machine.",
+ "flaws": [],
+ "polish": [
+  "A cyan light strip is drawn on the floor of the base plate, and its glow looks a little flat",
+  "The gear on the right is a wooden crate frame, which looks a bit out of place next to the spacer steel (this may be meant as part of the repair)",
+  "The rust and grime on every part is fairly even, so the original surfaces and the repaired ones are not strongly told apart",
+  "The small render is busy, with many small parts competing for attention at 64 px a cell"
+ ],
+ "clamps": [
+  {
+   "where": "Large C-clamp at the lower left, between the left horizontal tank and the blue box",
+   "jaws_close_on": "Its screw pad presses down on the top of the blue box. Its frame wraps around the front of the left tank, and its lower jaw rests on the front face of the blue box, so it straddles the seam between the tank and the box",
+   "verdict": "grips"
+  },
+  {
+   "where": "Bottom horizontal pipe along the base, four band clamps from left to right",
+   "jaws_close_on": "Bands that wrap the pipe and hold it down onto the base plate",
+   "verdict": "grips"
+  },
+  {
+   "where": "Copper pipe at the top, band couplers next to the elbows and the square junction block",
+   "jaws_close_on": "Bands around the joints between copper pipe sections",
+   "verdict": "grips"
+  },
+  {
+   "where": "Vertical grey pipe on the left of the tall column, small bracket bands",
+   "jaws_close_on": "Bands that hold the pipe against the column wall",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 29.7,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

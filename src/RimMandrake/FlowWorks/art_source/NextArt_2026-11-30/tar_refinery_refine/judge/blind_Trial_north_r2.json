@@ -1,0 +1,23 @@
+{
+ "key": "Trial_north",
+ "token": "390324e1",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Every tank is torn open at the top and sides, with peeled jagged sheet metal, rust streaks running down and holes punched through the horizontal drum. Frames are bent and collapsed, a pipe lies fallen across the gearwork and wires hang loose. Nothing is patched or added, so it is a ruin, not a kludge or a repair.",
+ "flaws": [],
+ "polish": [
+  "The tall tanks push the picture to about 4.5 x 4.3 cells, far above a 2 x 4 footprint, so in game it will overhang the cells behind it",
+  "The bent railing on top of the tall central tank sticks out into empty air on the right, and its loose end hangs free",
+  "The whole picture is one uniform rust-brown, so the tanks, frames and base run together at game size"
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 20.3,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

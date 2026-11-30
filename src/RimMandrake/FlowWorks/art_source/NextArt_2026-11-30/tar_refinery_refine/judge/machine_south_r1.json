@@ -1,0 +1,26 @@
+{
+ "one_machine": "YES",
+ "seen": "All four pictures show the same layout on the same rectangular base: a horizontal tank at the lower left, a tall column left of centre with a ladder, a shorter column to the right, a pipe bridge across the tops, a small control box between the columns and a rack or boiler stack at the right edge. Camera angle and footprint width match. A is held together with rope, yellow straps, mismatched ladders, a bolted-on monitor, lamps and loose cables; its tall column has a torn red panel. In B everything is rusted through: the shells are holed, the bridge pipe and top cap are gone, pipes have fallen across the base and the tank is ripped open. C is clean white and black paint with bright steel, cyan trim, green status lights and every part whole. In D the same machine is sealed with mismatched patches (olive, orange, rust-brown and blue plates), copper pipe swapped in for the bridge, an added junction box on top and a bulging patched tank, but it is clean and lit.",
+ "map": {
+  "A": "Kludged",
+  "B": "Wrecked",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "flaws": [],
+ "polish": [
+  "A (Kludged) shows no visible flames or smoke leaking from unrepaired holes, which the owner's Kludged description asks for; there is also little hose leakage or a half-jammed belt.",
+  "B's right side is a pile of collapsed debris rather than the rack and boiler stack in C and D, so that part reads only loosely as the same piece.",
+  "A's tall column has a different cap and the bridge pipe runs on a different path than in C and D; the overall shape still reads as one machine.",
+  "In D the tall column's cap and the added top junction box make the silhouette a little taller than C's; this fits the 'clumsy extensions' brief but is worth checking against the 2x4 cell height.",
+  "C's cyan glow strip along the base is brighter than anything else in the set and may pop more than other buildings in the game."
+ ],
+ "_seconds": 21.2,
+ "_truth": {
+  "A": "Kludged",
+  "B": "Wrecked",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "_map_right": true
+}

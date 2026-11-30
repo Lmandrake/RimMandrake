@@ -1,0 +1,51 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "overhead_pipe",
+   "facing": "east",
+   "seen": "The overhead pipe runs from the column top down to a separate capped vertical stack at upper left. In south and north it drops into the top of the white receiver vessel. In east the white vessel at left has no pipe on its top, so the pipe route changes between facings.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "east",
+   "seen": "The tank lies across the bottom as the table says, but the bolted round flange sits in the middle of its long side. In south and north the flange is on the round end caps. The right (front) end in east is a plain dish, so the flange has moved.",
+   "severity": "polish"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "The cyan-finned exchanger frame shows at right, middle-to-high and set back behind the column, not right low and near the camera. The near right-low spot holds a small box with a red valve instead.",
+   "severity": "polish"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The frame holding the two grey bolted cylinders cannot be found at right middle height. The only right-side frame visible is the finned exchanger.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "north",
+   "seen": "The table says partial at left middle height. The box shows whole and low-middle, with the same green bar display and red valve as its front face in south, so the back mirrors the front.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "north",
+   "seen": "The table says full, right low. The red vessel sits at right middle height, on top of the exchanger frame.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four pictures show the same factory-new spacer refinery. They share the white paneled column with its railing crown and cyan LED rings, the white receiver vessel with a gauge, the black feed tank with a cyan level display, the red valve vessel, the cyan-finned exchanger frame, the green-bar pump box, the X-braced frame holding two grey bolted cylinders, the capped chimney, and the dark skid with a cyan base strip. South and north are wide 4-cell views and the left-right order is properly mirrored. North correctly drops the ladder and the column display. East and west are narrow 2-cell views. West matches the table well: tank frame at left low, chimney at right low, ladder and column display at left, no pump box. East is the weakest. Its pipe route ends in an extra stack, the tank flange has moved to the tank's side, and the tank frame is not readable. No damage appears in any facing, which is right for Pristine.",
+ "flaws": [],
+ "polish": [
+  "East: send the overhead pipe down into the receiver vessel top, as in the other facings, not into a separate capped stack.",
+  "East: put the feed tank's bolted flange on its right (front) end cap, not the middle of its side.",
+  "East: show the exchanger near and low at right, and let the tank frame's grey cylinders peek in at right middle height.",
+  "North: the back faces of the pump box, tank-frame cylinders and feed tank copy their front faces (display, valve, bolted ends). Give the back faces plainer detail so the machine reads as solid, not mirrored."
+ ],
+ "_seconds": 48.2
+}

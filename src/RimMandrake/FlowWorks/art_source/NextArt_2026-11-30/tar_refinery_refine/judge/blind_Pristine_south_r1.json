@@ -1,0 +1,34 @@
+{
+ "key": "Pristine_south",
+ "token": "0bc74d69",
+ "truth": "Pristine",
+ "level": "Pristine",
+ "could_pass_for_pristine": "yes",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "Every surface is clean and whole: white tanks with no stains, bright chrome pipes, intact catwalk and ladder, all gauges, displays and cyan LED strips lit, and no rust, dents, patches or wrong-colored parts anywhere.",
+ "flaws": [],
+ "polish": [
+  "The red valve housing at the left is the only warm-colored part and reads a little like a fire hydrant, not a process part",
+  "The black horizontal tank at the left reads more like a power cell than a feed or storage drum for tar",
+  "The two white capsules in the right frame have no visible pipe link to the rest of the process"
+ ],
+ "clamps": [
+  {
+   "where": "the vertical pipe running down the left side of the tall white tower, about three small collar brackets along its length",
+   "jaws_close_on": "the pipe, with the bracket's foot fixed to the tower wall",
+   "verdict": "grips"
+  },
+  {
+   "where": "the long horizontal pipe along the base, about four collar couplings spaced along it",
+   "jaws_close_on": "the joints between pipe sections (flange or coupling collars, not separate clamps)",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 19.2,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

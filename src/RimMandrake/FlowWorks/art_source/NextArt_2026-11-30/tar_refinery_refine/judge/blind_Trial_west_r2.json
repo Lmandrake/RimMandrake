@@ -1,0 +1,23 @@
+{
+ "key": "Trial_west",
+ "token": "801e03b4",
+ "truth": "Wrecked",
+ "level": "Wrecked",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Every surface is deeply rusted and streaked with corrosion. The tall column and the side tank are torn open with jagged holes, the tops of the stacks are ripped off, pipes are snapped off and hang loose, and the ladder frame has collapsed with a fallen drum at its foot. Nothing is patched, so this is a dead hulk and not a kludge or a repair.",
+ "flaws": [],
+ "polish": [
+  "The camera is close to a straight front elevation, with only a little top-down tilt; it still reads as a building, but it is flatter than most building sprites.",
+  "The rust on the column, the tank and the base is close to one colour, so at game size the parts blend together a little.",
+  "The refinery is read mainly from its distillation column, round tank, pressure gauge and pipe stacks. There is no clear tar or oil cue, such as a dark residue, a drip or a barrel marking."
+ ],
+ "clamps": [],
+ "cloth_ties": [],
+ "_seconds": 16.5,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}
