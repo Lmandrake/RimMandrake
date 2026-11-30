@@ -1613,6 +1613,35 @@ def t_a_brief_never_rides_in_a_wrappers_argv():
           % (rc, stdin[:1], leaked[:2]))
 
 
+def t_a_run_carries_its_machines_settings():
+    """RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS (2026-11-30): SteveDesktop's settings live in
+    testcentre_env.sh, which .bashrc sources; a detached run's Bash tool runs a non-interactive bash from Claude Code's
+    shell snapshot, which exports PATH only, so its publishes ran with two tree-check slots and a text tree where the
+    machine keeps one. The launch carries each MACHINE_ENV variable that its own environment sets into the unit, and no
+    variable that it does not set."""
+    calls, run = recorder()
+    saved = {k: os.environ.get(k) for k in DH.MACHINE_ENV}
+    try:
+        for k in DH.MACHINE_ENV:
+            os.environ.pop(k, None)
+        os.environ["RM_TREECHECK_SLOTS"], os.environ["PUBLISH_TEXT_IN_SLOT"] = "1", "1"
+        rc, _text = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Short brief.", "sonnet", 600, 5, now=T0 + 953,
+                              runner=run, known=KNOWN, clone=CLONE)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    argv = next((c[0] for c in calls if c[0][0].endswith("systemd-run")), [])
+    env = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--setenv"]
+    check(rc == 0 and "RM_TREECHECK_SLOTS=1" in env and "PUBLISH_TEXT_IN_SLOT=1" in env
+          and not any(e.startswith("RM_POOL_FLOOR_GB=") for e in env),
+          "a-run-carries-its-machines-settings: the unit gets the machine settings the launcher has, and none it lacks "
+          "(rc %s, %s)" % (rc, [e for e in env if e.split("=")[0] in ("RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT",
+                                                                       "RM_POOL_FLOOR_GB", "RM_PUBLISH_CHECK_SLOTS")]))
+
+
 def test_resumed_part():
     """RIMMANDRAKE_COUNT_RESUMED_RUN_TOKENS_ONCE_SESSION_TOTAL_LOGGED (measured 2026-11-19: 26 of 26 resumed runs
     recorded their whole session): a resumed run's result reports the session so far; finish records its own part."""
@@ -2063,6 +2092,7 @@ def main():
     t_a_launch_that_raises_records_its_cause_and_holds_no_clone()
     test_long_brief()
     t_a_brief_never_rides_in_a_wrappers_argv()
+    t_a_run_carries_its_machines_settings()
     test_owed_close()
     t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod()
     test_hook_points_here()

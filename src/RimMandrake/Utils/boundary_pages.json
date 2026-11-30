@@ -1,6 +1,7 @@
 {
   "_doc": "page -> its tests file, repo-relative; read by boundary_check.py (PAGES) and through it by code_review_status.py check. A new boundary page adds its row here. A key that starts with _ is prose, not a row. Data, not code, so a new row leaves boundary_check.py's bytes (and a READ-CLEAN mark on them) alone (RIMMANDRAKE_MOVE_PAGES_TO_DATA_STALE_TWICE_HALF_HOUR).",
   "design/specs/2026-11-29-one-control-store/boundary.md": "src/RimMandrake/rimflow/selftest_control_settings.py",
+  "design/specs/2026-11-30-run-carries-machine-settings/boundary.md": "src/RimMandrake/rimflow/selftest_detached_helper.py",
   "design/specs/2026-11-30-stevedesktop-pool-checks/boundary.md": "src/RimMandrake/Utils/selftest_pool_margin_check.py",
   "design/specs/2026-11-30-stevedesktop-pool-room/boundary.md": "src/RimMandrake/Utils/selftest_rm_pool_room.py",
   "design/specs/2026-11-29-restricted-now-section/boundary.md": "src/RimMandrake/Utils/selftest_maturation_restricted.py",

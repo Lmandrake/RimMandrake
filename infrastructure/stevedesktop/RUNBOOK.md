@@ -535,7 +535,8 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
   check tree, and repack"): `testcentre_env.sh` sets `RM_TREECHECK_SLOTS=1` and `PUBLISH_TEXT_IN_SLOT=1`, so publishes
   here run their door checks one at a time and a text-only publish makes no text tree. A second tree there
   (`rm-treecheck-kept-1`, `rm-treecheck-text`) means a publish ran without `testcentre_env.sh`: find the process and
-  make it source the file. Repack `store.git` with `git -C ~/rm/store.git repack -a -d --keep-unreachable` (it keeps
+  make it source the file. A detached run gets these settings from its launcher (`detached_helper.py MACHINE_ENV`),
+  because its Bash tool's shell snapshot carries `PATH` only. Repack `store.git` with `git -C ~/rm/store.git repack -a -d --keep-unreachable` (it keeps
   every object a borrower may need). A helper's pool clone is slim, about 1.5 GB, with no media
   files, unless it is a mod run (`detached_helper.clone_full`). `testcentre_env.sh` sets `RM_POOL_FLOOR_GB=12` for the
   pool, because the global floor (210 GB) is larger than this whole disk; its danger is written beside it.

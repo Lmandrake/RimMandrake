@@ -859,6 +859,18 @@ def stop_candidates(rec, name, run_clone_last=False):
     return (mine + seats + own) if run_clone_last else (own + mine + seats)
 
 
+# A machine's own settings, set in its environment file (SteveDesktop: infrastructure/stevedesktop/testcentre_env.sh, which
+# .bashrc sources): the pool's disk floor and the machine's tree-check slots (one check tree there, his card of 2026-11-29).
+# A run's Bash tool runs a non-interactive bash from Claude Code's shell snapshot, which exports PATH only, so a launch
+# carries each one its own environment sets into the unit (RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS).
+MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS")
+
+
+def machine_setenv():
+    """-> systemd-run --setenv arguments for each MACHINE_ENV variable this process's environment sets."""
+    return sum((["--setenv", "%s=%s" % (k, os.environ[k])] for k in MACHINE_ENV if os.environ.get(k)), [])
+
+
 def return_argv(rec):
     """The unit's last ExecStopPost: start the return step in a unit of its own and let go (--no-block). ExecStopPost runs
     under the run's TimeoutStopSec=30, and a bundle of a 3.6 GB clone, a landing and a ./sync take longer than that."""
@@ -868,6 +880,7 @@ def return_argv(rec):
     for k in ("RM_DETACHED_POOL", "RM_CONDUCTOR_LOG", "RM_RUNS_ROOT"):
         if os.environ.get(k):
             env += ["--setenv", "%s=%s" % (k, os.environ[k])]
+    env += machine_setenv()     # the return publishes the run's work: the machine's tree-check settings apply
     return ["/usr/bin/systemd-run", "--user", "--quiet", "--collect", "--no-block", "--unit", rec["unit"] + "-return",
             "-p", "RuntimeMaxSec=3600", "-p", "StandardOutput=file:" + rec["out"] + ".return", "-p", "StandardError=inherit",
             *env, *stop_resolver(stop_candidates(rec, os.path.basename(me), run_clone_last=True),
@@ -1527,6 +1540,7 @@ def launch_argv(rec, msg, claude):
             "--setenv", "RM_ROLE_UNIT=" + unit, "--setenv", "RM_DETACHED_UNIT=" + unit,
             "--setenv", "RM_DISPATCHER_STATE=" + rec["state"],
             *sum((["--setenv", "%s=%s" % kv] for kv in sorted(game_env(rec.get("env")).items())), []),
+            *machine_setenv(),
             *(["--setenv", "BASH_MAX_TIMEOUT_MS=%d" % BASH_MAX_MS] if BASH_MAX_MS else []),
             *(["--setenv", "CLAUDE_SCOPE_RUNTIME_MAX=%d" % bound, "-p", "RuntimeMaxSec=%d" % bound] if bound else []),
             # the ExecStopPost steps run inside this bound: finish's note (120 s) and publish (300 s), wrapup and the
