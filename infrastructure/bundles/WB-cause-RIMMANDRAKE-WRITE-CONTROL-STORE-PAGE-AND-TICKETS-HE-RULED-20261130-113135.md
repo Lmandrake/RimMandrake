@@ -1,6 +1,6 @@
 # WB-cause-RIMMANDRAKE-WRITE-CONTROL-STORE-PAGE-AND-TICKETS-HE-RULED-20261130-113135
 
-State: working; restart from here (groups 1 to 5 done). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit,
+State: working; restart from here (groups 1 to 5 done; the calibration member is the last). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit,
 split shared lists (restart 1 took it before the calibration file, on the launcher's word), calibration file out of git.
 
 - `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE`: REAL. Ported the reverted 19836b38c778 onto the settings
@@ -56,8 +56,14 @@ split shared lists (restart 1 took it before the calibration file, on the launch
 
 ## Next, in order
 
-1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (not claimed yet). The pipeline list is now
-   pipeline_tests.d/: edit its rows with shared_lists.py, not the old file. Measured: of 179 commits to
+1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (claimed by restart 1 at 32c81c4da1c, no code yet).
+   The pipeline list is now pipeline_tests.d/: edit its rows with shared_lists.py, not the old file.
+   Measured 2026-11-30 07:53 PST at load 13: both free checks take about 1 s (`evidence_gate.py corpus check` 0 s,
+   `selftest_maturation.py --submit` 1 s, both rc 0), so status() may run a free check on a cache miss.
+   Callers of RC.status at run time: guiding_prose.py:442, coverage_judge.py:1791 and :2225, set_down_judge.py:249
+   (all model_check families today; maturation and evidence_gate read their rows through maturation.py).
+   `git grep -l 'judge_calibration|load_calibration|RM_JUDGE_CALIBRATION|calibrate('` names about 60 files: most
+   tests point RM_JUDGE_CALIBRATION at a temp single file, which the plan keeps. Measured: of 179 commits to
    infrastructure/state/judge_calibration.json in 14 days, maturation_advance changed in 132 and evidence_gate in 104:
    the two free_check families, whose rows a program rebuilds at no cost. The other 10 families are model_check: their
    status, hash, last_run, was and reset_at are records of paid model runs that no generator rebuilds (skill
