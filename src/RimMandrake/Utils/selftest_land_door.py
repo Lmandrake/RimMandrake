@@ -77,6 +77,11 @@ def t_a_helper_landing_of_a_pipeline_path_is_refused_naming_publish():
     Path(s, "rules/r.md").write_text("r\n")
     r = land(s, "-m", "rule", "rules/r.md", env=HELPER)
     check(r.returncode == 2 and "rules/r.md" in r.stderr and tip(o) == t0, "helper run, an any_change test's input: refused")
+    odd = 'pipe/odd\t"name.py'          # a name git quotes (a tab, a double quote) still matches its glob
+    Path(s, odd).write_text("x = 1\n")
+    r = land(s, "-m", "odd pipe", odd, env=HELPER)
+    check(r.returncode == 2 and "./publish" in r.stderr and tip(o) == t0,
+          f"helper run, -m on a pipeline path that git quotes: refused (rc {r.returncode}: {r.stderr.strip()[-160:]!r})")
 
 
 def t_a_helper_landing_of_other_paths_lands_as_today():

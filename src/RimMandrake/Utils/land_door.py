@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """land_door.py - which paths of a land.sh landing are ones that ./publish checks at its door and land.sh does not.
 
-    land_door.py <rev> < changed paths, one per line          (run in the clone; reads <rev>'s pipeline_tests.d)
+    land_door.py <rev> < changed paths, each ended by NUL (git -z)    (run in the clone; reads <rev>'s pipeline_tests.d)
 
 Exit 0: no changed path is a pipeline path, or the tree of <rev> has no pipeline list. Exit 3: some are; each is
 printed on stdout, one per line. Any other exit (5 here, or Python that cannot start) is COULD NOT LOOK: the list
@@ -39,7 +39,7 @@ def _git(*a):
 
 def main(argv):
     if len(argv) != 2:
-        print("COULD NOT LOOK: usage: land_door.py <rev> < changed paths", file=sys.stderr)
+        print("COULD NOT LOOK: usage: land_door.py <rev> < NUL-ended changed paths", file=sys.stderr)
         return 5
     try:
         cfg = shared_lists.read_pipeline_tests_at(_git, argv[1])
@@ -48,7 +48,7 @@ def main(argv):
         return 5
     if cfg is None:
         return 0                     # a tree with no pipeline list has no pipeline checks
-    changed = [ln for ln in sys.stdin.read().split("\n") if ln]
+    changed = [ln for ln in sys.stdin.read().split("\0") if ln]
     hits = pipeline_hits(changed, cfg)
     for p in hits:
         print(p)

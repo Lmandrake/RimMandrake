@@ -52,7 +52,8 @@ trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$IDX"' EXIT
 # a helper run lands no path that ./publish checks at its door: refuse it and name ./publish
 door() {
   [ -n "${RM_ROLE_UNIT:-}" ] || return 0
-  git -c core.quotePath=false diff-tree --no-commit-id --name-only -r "$UP" "$T" > "$TMPB.door" \
+  # -z: a path git would quote (a tab, a newline, a double quote) reaches land_door.py as it is, and matches its glob
+  git -c core.quotePath=false diff-tree -z --no-commit-id --name-only -r "$UP" "$T" > "$TMPB.door" \
     || cnl "cannot list the paths this landing changes; nothing landed"
   # land_door.py reads the landing tree's pipeline_tests.d (one file per row) with git; no list there: exit 0
   rc=0; python3 "$HERE/land_door.py" "$T" < "$TMPB.door" > "$TMPB.hits" || rc=$?
