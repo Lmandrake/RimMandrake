@@ -129,6 +129,21 @@ Deterministic Python (his requirement):
   this process and the live store. The restore does not rebuild the tables of `control.py` (switches, runs, holds): it
   restores the settings.
 
+Each starter of work obeys the store (his question of 2026-11-30: "Will SteveDesktop filler be connected into the 'one
+authority' system we're building so that our decisions will be honored by such automated systems?"):
+
+- **each-starter-of-work-reads-what-binds-it.** (PLANNED: RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT) A
+  starter of work is a program that starts a run, a job or a game visit with no person at the command. One list in code
+  names each starter. The starters known on 2026-11-30: the ticket lane, the Maturation tick, the idle filler of the test
+  queue, the fault-window rerun of the test queue, the nightly red dispatcher, the quiet scan and the role schedule. For
+  each starter, and for each kind of decision that stops work (his hold on a mod, a pause of work, `pipe off`, the
+  SteveDesktop work switch, the load line, the account line), the list says one of two things: the starter reads that
+  decision through the store's reader, or the decision does not apply to that starter, with the reason. The census test
+  is red for a starter with neither. The census test is also red for a program that starts work and is not on the list.
+  The store gives a decision one home. The store does not make a program read the decision. This promise does. The case
+  behind it: the idle filler never read the game work pause, and queued one Scarlands test 37 times in two days
+  (`RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`).
+
 The copy to SteveDesktop (his answer to decision 3):
 
 - **archmagi-sends-one-whole-copy.** (PLANNED: RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS) At each act and each minute, `control_snapshot.py push` sends SteveDesktop one file
@@ -243,6 +258,7 @@ replay is equal, with its undo tested.
 |---|---|
 | every-act-is-a-program, a-setting-is-declared-in-code, a-write-is-checked-against-its-declaration, a-write-checks-rules-across-settings, a-stale-write-is-refused, an-act-binds-at-the-next-launch-decision, one-act-one-record, undo-is-a-new-act, an-unreadable-store-starts-nothing, a-missing-row-is-a-stop, no-reader-falls-back-to-a-default, only-a-migration-step-writes-a-first-row, the-census-names-each-unmoved-setting, one-command-shows-every-value | `RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME` |
 | a-test-never-reads-a-live-value | `RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES` |
+| each-starter-of-work-reads-what-binds-it | `RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT` |
 | every-act-is-copied-to-git, the-store-is-restored-from-the-acts-file | `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE` |
 | every-act-reaches-the-digest-with-its-undo | `RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO` |
 | each-migration-step-keeps-every-launch-decision, a-migrated-key-leaves-its-file-in-the-same-commit | each move ticket: `RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE`, `RIMMANDRAKE_MOVE_MOD_PIPELINE_STEERING_INTO_STORE`, `RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME`, `RIMMANDRAKE_MOVE_CAPS_AND_LIMITS_INTO_STORE_SECOND_GROUP` |
