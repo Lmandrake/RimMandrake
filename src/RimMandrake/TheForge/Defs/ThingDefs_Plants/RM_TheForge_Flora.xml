@@ -84,6 +84,12 @@
         <glowColor>(252,187,113,0)</glowColor>
       </li>
     </comps>
+    <!-- Forge pulse switch off = no flash window ever opens: the plant asks this gate and grows at the vanilla rate (RM_Plant_FlashFlora.GrowthRate). -->
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_MechanicGateExtension">
+        <gateKey>TheForge.Pulse</gateKey>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- ============== Heatsink fungus ============== -->
@@ -121,6 +127,12 @@
       <harvestYield>0</harvestYield>
       <harvestTag>Standard</harvestTag>
     </plant>
+    <!-- Forge pulse switch off = no flash window ever opens: the plant asks this gate and grows at the vanilla rate (RM_Plant_FlashFlora.GrowthRate). -->
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_MechanicGateExtension">
+        <gateKey>TheForge.Pulse</gateKey>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- ============== Cinder crust — the Forge's own variant of the shared
@@ -158,6 +170,12 @@
       <wildOrder>1</wildOrder>
       <interferesWithRoof>false</interferesWithRoof>
     </plant>
+    <!-- Forge pulse switch off = no flash window ever opens: the plant asks this gate and grows at the vanilla rate (RM_Plant_FlashFlora.GrowthRate). -->
+    <modExtensions>
+      <li Class="RimMandrake.EnvironmentalHazards.RM_MechanicGateExtension">
+        <gateKey>TheForge.Pulse</gateKey>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- ============== Floatstone garden — FORGE_RULED_CONTENT_1 ==============

@@ -24,6 +24,7 @@ PLANTS = [
     ("run clock without a slow hediff", N, "<slowHediff>RM_DhuvvoxRunSlowing</slowHediff>", "", "theforge-comps"),
     ("scuttle factor below 1", N, "<runSoundSlowFactor>4</runSoundSlowFactor>", "<runSoundSlowFactor>0.5</runSoundSlowFactor>", "theforge-comps"),
     ("empty stoop band", N, "<stoopMinDistance>8</stoopMinDistance>", "<stoopMinDistance>40</stoopMinDistance>", "theforge-comps"),
+    ("flash flora without the Forge pulse gate", "Defs/ThingDefs_Plants/RM_TheForge_Flora.xml", "<gateKey>TheForge.Pulse</gateKey>", "<gateKey>TheForge.Pulsee</gateKey>", "theforge-flash-gate"),
     ("settings key differs from field", "Source/RM_TheForgeMod.cs", 'Scribe_Values.Look(ref plumeStrength, "plumeStrength"', 'Scribe_Values.Look(ref plumeStrength, "plumeStr"', "settings-scribed"),
     ("settings default differs from initialiser", "Source/RM_TheForgeMod.cs", '"dhokkurTrailFadeDays", 60f)', '"dhokkurTrailFadeDays", 6f)', "settings-scribed"),
     ("slider range excludes the default", "Source/RM_TheForgeMod.cs", "list.Slider(dhokkurTrailFadeDays, 5f, 240f)", "list.Slider(dhokkurTrailFadeDays, 90f, 240f)", "settings-range"),

@@ -9,6 +9,10 @@ checks) plus TheForge-specific data checks:
                     growth phase, or gardens drift off unharvested
   theforge-comps    CompProperties_ForgeCycleDormancy / DhokkurWays / JossurStoop numbers: positive intervals, ordered
                     bands, a slow hediff defined when the run clock is on
+  theforge-flash-gate  every plant whose thingClass is RM_Plant_FlashFlora carries RM_MechanicGateExtension gateKey
+                    TheForge.Pulse (the key RM_TheForgeMod registers), so the Forge's own "Weather-pulse bursts" switch
+                    returns the plant to the vanilla rate (with the pulse off no flash window ever opens), and the plant's
+                    C# asks that gate
   Scaffolding settings the mod header documents as declared-but-unwired are allowed and not WARNed.
 
     python3 src/RimMandrake/Utils/lint_theforge_defs.py [--mod-dir <dir>] [--quiet]
@@ -39,7 +43,7 @@ def _f(el, tag):
 
 
 def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
-    n = {"cycle": 0, "garden": 0, "comps": 0}
+    n = {"cycle": 0, "garden": 0, "comps": 0, "flash": 0}
     docs = []
     for p in defs_xml:
         try:
@@ -138,9 +142,22 @@ def extra(mod, E, W, defs_xml, patch_xml, defnames, ctx):
                     E("theforge-comps", f"{rel}: stoop band {lo}..{hi} is empty")
                 if (_f(el, "checkIntervalTicks") or 20) <= 0:
                     E("theforge-comps", f"{rel}: jossur checkIntervalTicks <= 0")
+    for p, root in docs:
+        rel = os.path.relpath(p, mod)
+        for d in root:
+            if d.tag == "ThingDef" and (d.findtext("thingClass") or "").strip().endswith("RM_Plant_FlashFlora"):
+                n["flash"] += 1
+                keys = [(li.findtext("gateKey") or "").strip() for li in d.iterfind("modExtensions/li")
+                        if li.get("Class", "").endswith("RM_MechanicGateExtension")]
+                if "TheForge.Pulse" not in keys:
+                    E("theforge-flash-gate", f"{rel}: {d.findtext('defName')} is a RM_Plant_FlashFlora with no RM_MechanicGateExtension gateKey TheForge.Pulse; "
+                      "with the Forge's pulse switched off no flash window opens and the plant would grow at x0.05 forever")
+    flora_cs = os.path.join(mod, "..", "EnvironmentalHazards", "Source", "RM_Plant_FlashFlora.cs")
+    if n["flash"] and os.path.exists(flora_cs) and "RM_MechanicGates.Enabled(def)" not in open(flora_cs, encoding="utf-8").read():
+        E("theforge-flash-gate", "EnvironmentalHazards/Source/RM_Plant_FlashFlora.cs never asks RM_MechanicGates.Enabled(def): the gate on the plant defs does nothing")
     if n["cycle"] == 0:
         E("theforge-cycle", "no RM_ForgeCycleExtension found in this mod's defs (wrong --mod-dir?)")
-    print(f"theforge data: {n['cycle']} cycle extension, {n['garden']} garden check, {n['comps']} comp property blocks checked")
+    print(f"theforge data: {n['cycle']} cycle extension, {n['garden']} garden check, {n['comps']} comp property blocks, {n['flash']} flash-flora gates checked")
 
 
 if __name__ == "__main__":

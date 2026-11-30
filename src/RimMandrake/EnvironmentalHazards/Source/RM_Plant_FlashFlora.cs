@@ -42,14 +42,16 @@ namespace RimMandrake.EnvironmentalHazards
                     return baseRate; // blighted / out of season - nothing to scale
                 }
 
-                if (!RM_EnvironmentalHazardsSettings.weatherPulseEnabled)
+                if (!RM_EnvironmentalHazardsSettings.weatherPulseEnabled || !RM_MechanicGates.Enabled(def))
                 {
                     // Master switch off: grow at the vanilla rate rather
                     // than being stuck at the "outside window" penalty
                     // forever (with the switch off, RM_GameCondition_
                     // WeatherPulse never starts a burst, so a window would
                     // never arrive to lift it) - MOD_OPTIONS_RETROFIT_1's
-                    // all-off-degrades-gracefully rule.
+                    // all-off-degrades-gracefully rule. The def's own
+                    // RM_MechanicGateExtension (a biome mod's switch for the
+                    // pulse, e.g. TheForge.Pulse) counts as the same switch.
                     return baseRate;
                 }
 
