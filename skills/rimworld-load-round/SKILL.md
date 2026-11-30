@@ -459,7 +459,7 @@ rule binds a relaunch, and a restart that a driver starts for a def or content c
   with a private folder is in the traps file below.
 - Stop a game with `python3 src/RimMandrake/Utils/game_instance.py stop`. The tool stops by process id, and refuses while
   another holder has the bridge. Name the game:
-  `--instance a` is ArchBig, `--instance b` is ArchSmall. Add `--force` if the game stays up.
+  `--instance ArchBig` or `--instance ArchSmall`. Add `--force` if the game stays up.
   `Stop-Process -Force` on `RimWorldWin64` stops every game on the machine.
 
 **What was measured (2026-08-30):**

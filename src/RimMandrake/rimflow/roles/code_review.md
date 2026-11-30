@@ -82,7 +82,7 @@ A failure listed under DOES NOT SURVIVE is never a Problem, unless the component
 about it (that breaks a promise).
 
 **A rare failure is not a Problem, even when it breaks a promise.** Owner, by card 2026-11-19 13:27:48Z: the page
-lists each rare failure it does not survive, and no fix is built (`standing_rulings.md` §A, Decision 4).
+lists each rare failure it does not survive, and no fix is built (`standing_rulings.md` §A boundary page before pipeline code, Decision 4).
 
 - **Ordinary operation** is an input inside ACCEPTS, at human or timer pace, with the world answering. Ordinary operation
   also holds the one failure that a promise names as its own subject, met alone. Example: a promise says what happens when

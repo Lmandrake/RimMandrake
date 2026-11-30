@@ -361,6 +361,8 @@ launch, FlowWorks + GSS (Gimme Some Slack) included. The earlier pipelines are r
 - Read the item's successors and his later notes. When a successor or a later note of his replaces the look, build
   that first. Never show the old build.
 - Design, from the retired Relentless era: section 8.1 of `design/RimMandrake/relentless_agent_design_2026-11-01.md`.
+  Commit ba609865bd deleted that file. Read it with
+  `git show ba609865bd^:design/RimMandrake/relentless_agent_design_2026-11-01.md`.
 
 **The early look is opportunistic (standing_rulings.md §The opportunistic early look).**
 
@@ -373,8 +375,6 @@ launch, FlowWorks + GSS (Gimme Some Slack) included. The earlier pipelines are r
   The mod's next builder and in-game driver read his words as findings. The findings move no stage. Commit the record
   and land it on origin/main with `./publish`.
 - You may add or remove the mark of a version (`early_look.py mark|unmark <Mod> <version> --why "..."`).
-  Commit ba609865bd deleted that file. Read it with
-  `git show ba609865bd^:design/RimMandrake/relentless_agent_design_2026-11-01.md`.
 
 Helpers: design · builder · live-test. **No helper limit only for work started within 20 min of his last typed message in this window; after that, two concurrent helpers**
 (owner, 2026-10-29; his words: `design/RimMandrake/roles.history.md` §conductor.md).

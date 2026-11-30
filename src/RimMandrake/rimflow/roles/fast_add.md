@@ -133,8 +133,9 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
 - Done: `fast_add.py status {ID}` reads done. Close the item with `--sha <the published sha>`. The close names the
   bar, the test rows, the live row or UNRUN, and the station number on the walk map.
 - Stopped as not small: the stop above, then close the item as dropped with the reason that the stop wrote.
-- Not done after a real attempt: write what is left on the item. Then park the item with
-  `rimflow wait <ID> --until <date> --reason "the Conductor: <the one decision or act that you need>"`.
+- Not done after a real attempt: write what is left on the item, in a note whose text starts `LEFT OPEN:` (the end of
+  this brief). Put a dated wait only when what is left is one of his five acts, a looser bar, a hold to lift or a date
+  (the wait line at the end of this brief). A choice between known fixes is yours.
 - Your last message is a short report in plain words: what the player now sees, what changes it and what does not, the
   test readings (red before, green after; the live row or UNRUN), where the bar, the test rows and the walk station
   are, and what is not tested.

@@ -553,7 +553,13 @@ the unified XML. Shipping an incident/comp-injection "gated" this way discards
 the target's WHOLE def file when the referenced type is absent (a dangling
 PawnKindDef this way once NRE'd a downstream mod's own loader and tripped
 RimWorld's corrupted-mods reset). **The only real gate on an `<Operation>` is
-`PatchOperationFindMod`.** Sweep any bare `MayRequire` on an `<Operation>` you
+`PatchOperationFindMod`.** One exception: FindMod does not protect an
+operation whose own `Class` comes from the absent mod. RimWorld builds the whole
+patch tree, `<match>` included, when it parses the file, and logs `Could not find
+type named ...` before FindMod runs (measured, ArchBig cold load 2026-11-26). Put
+such an operation in a `PatchOperationSequence` as `<li MayRequire="<mod>">`: the
+list loader skips that `<li>` without parsing it
+(`src/RimMandrake/Utils/armoury_donor_class_guard.py` checks this for Armoury). Sweep any bare `MayRequire` on an `<Operation>` you
 find; it is silently unguarded (`MAYREQUIRE_OPERATION_INERT_SWEEP_1`).
 
 ### `MayRequire` on the def's owning mod is not proof the def loads

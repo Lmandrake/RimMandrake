@@ -32,7 +32,11 @@ Moved from the project `CLAUDE.md` on 2026-10-11 (weekly cleaning), text unchang
   `src/` and all 14 `<li>`-level attributes resolve (census of that date).
   ⚠️ A composed member (e.g. `mandrake.rm.longshade`) has a standalone About.xml in `src/` but
   **no packageId at runtime** — its id is folded into `mandrake.rm.biomes`, so a `MayRequire`
-  naming a member id silently never loads (sitting 2 found 26 such sites).
+  naming a member id names an id that does not exist at runtime (sitting 2 found 26 such sites).
+  `deploy_custom_mods.py` rewrites each folded member id in `MayRequire`/`MayRequireAnyOf`, and
+  each folded name in a FindMod `<mods>` list, to the composed mod's id or name in the deployed
+  copy (`biomes_compose.stage_rewritten`; ids since `0cc5e0658b2`, names since `61d844cd9c5`). So the deployed guard loads. A
+  reader of `src/` alone must not call such a guard a ghost.
 
 - ⚠️ **`RM_CreatureBehaviors.csproj` sets `EnableDefaultCompileItems false` and lists every file.** A new
   `.cs` in `Source/` without a `<Compile Include>` line **compiles into nothing, with no error**. Adding a

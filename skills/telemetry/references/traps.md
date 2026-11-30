@@ -25,7 +25,7 @@
   when `success` is unknown, judge by status.
 - **Blind spots for a live test (2026-10-13).** The pawn vitals, colonist and hostile series (`rm_game_pawns_*`,
   `TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO`) have points only while the vitals monitor is armed (`jawa/vitals` with
-  `action=arm`, or `jawa/safe_advance`, which arms it); the health observer is off until the overhead test;
+  `action=arm`, or `jawa/safe_advance`, which arms it); the health observer was cut on 2026-11-25 (`dabe686d3d2`);
   `bridge_calls.jsonl` carries tool names and timings only, no args or results. A colony can die mid-pass
   with every telemetry row green — pass 7 did, before those series existed. When the monitor is not armed, read colonists and letters yourself
   around every time advance, and watch `bridge_calls.jsonl` live during a pass (`Monitor`).
