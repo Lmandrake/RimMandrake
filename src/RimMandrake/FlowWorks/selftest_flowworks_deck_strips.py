@@ -56,6 +56,8 @@ MANNER = {
 LATER_CABLE = {
     "RM_SuspensionDeck_Heavy_Scrapper": ("WireScrapper", 0.0425, "NextArt_2026-11-29/g1_cables/wire_scrapper.png"),
     "RM_SuspensionDeck_Heavy_Industrial": ("WireIndustrial", 0.05, "NextArt_2026-11-29/g1_cables/wire_industrial.png"),
+    # the heavy jetty follows the heavy bridge's cable (RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK)
+    "RM_SuspensionJetty_Heavy_Industrial": ("WireIndustrial", 0.05, "NextArt_2026-11-29/g1_cables/wire_industrial.png"),
 }
 PIECES = ("root", "mid", "tip", "solo")
 

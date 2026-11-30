@@ -549,13 +549,13 @@
       <li Class="RimMandrake.FlowWorks.Pits.RM_DeckArtExtension">
         <strip>RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionJetty_Heavy_Strip</strip>
         <post>RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Post</post>
-        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Chain</cable>
+        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_WireScrapper</cable>  <!-- RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK: the cable of his heavy bridge Scrapper pick A (2026-11-29), so a jetty beside the bridge shows the same wire rope -->
         <deckWidth>0.7</deckWidth>
         <postHeight>1</postHeight>
         <postWidth>0.08</postWidth>
         <postOut>0.09</postOut>
         <postInset>0.16</postInset>
-        <cableThick>0.114</cableThick>
+        <cableThick>0.0425</cableThick>
         <fan>1</fan>
         <doubled>true</doubled>
       </li>
@@ -575,13 +575,13 @@
       <li Class="RimMandrake.FlowWorks.Pits.RM_DeckArtExtension">
         <strip>RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionJetty_Heavy_Strip</strip>
         <post>RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionJetty_Heavy_Post</post>
-        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Black</cable>
+        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_WireIndustrial</cable>  <!-- RIMMANDRAKE_MATCH_HEAVY_JETTY_CABLE_TO_HIS_BRIDGE_PICK: the cable of his heavy bridge Industrial pick A (2026-11-29), so a jetty beside the bridge shows the same steel cable -->
         <deckWidth>0.84</deckWidth>
         <postHeight>1.35</postHeight>
         <postWidth>0.13</postWidth>
         <postOut>0.09</postOut>
         <postInset>0.16</postInset>
-        <cableThick>0.081</cableThick>
+        <cableThick>0.05</cableThick>
         <fan>1</fan>
         <doubled>true</doubled>
         <sagLow>0.22</sagLow>
