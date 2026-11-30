@@ -22,6 +22,8 @@ Chains:
 Every bar named in ROW_SHOWS is a row that already exists in v2; no check was added or relaxed to claim a bar.
 Bars with NO core row (only an extension chain claims them) are listed in EXTENSION_ONLY_BARS: proven by nothing
 that runs by default -- that list is the owed promotion work, not a coverage hole to hide.
+Bars that a Stage-3 scene of northstar/concept_scenes.py shows, and no component of this suite claims, are listed in
+SCENE_BARS with the scene's test-table row; the scene's own run decides them (test_table.json).
 """
 import glob
 import json
@@ -103,6 +105,18 @@ EXTENSION_ONLY_BARS = ["canal_fire_reaches_reservoir", "reservoir_recharge_progr
                        "wall_ladder_rides_on_rails",
                        # added to the section 2026-10-26 by card (NORTHSTAR_BARS_FIX_ICE_LABOUR_ORPHANED)
                        "ice_cuts_to_crushed_ice_that_melts", "digging_takes_hours"]
+
+# North-star bars that no component here claims, because a Stage-3 scene of northstar/concept_scenes.py shows each one
+# (RIMMANDRAKE_CLAIM_FLOWWORKS_FOUR_BARS_SELFTESTS_RED_ON_MAIN; the four bars he kept in 0.1.0, 82e59b2d76).
+# bar -> (the scene's test-table row in design/concepts/FlowWorks/version/test_table.json, the test-table bar whose
+# `decides` list holds that row). The scene's run decides the bar; selftest_extensions checks each entry against the test
+# table and concept_scenes.py, and counts these bars as claimed only through that check.
+SCENE_BARS = {
+    "drained_hole_is_a_prison": ("sc_hole_prison", "drained_hole_is_a_prison"),
+    "toss_flame_from_rim": ("sc_toss_flame", "toss_flame_from_rim"),
+    "geyser_pit_is_a_hot_tub": ("sc_geyser_tub", "inv_geyser_tub"),
+    "liquid_coating_washes_off": ("sc_coating_wash", "inv_liquid_coating"),
+}
 
 # core row -> the Mod Settings toggle it flips (both sides proven in the same row or its pair)
 ROW_TOGGLES = {

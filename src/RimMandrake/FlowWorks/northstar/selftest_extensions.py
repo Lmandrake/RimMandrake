@@ -15,6 +15,7 @@ unclaimed bar comes back uncovered, a stripped toggle comes back uncovered) -- a
 import atexit as _st_atexit, os as _st_os, shutil as _st_shutil, tempfile as _st_tempfile  # noqa: E401
 _st_tempfile.tempdir = _st_os.environ["TMPDIR"] = _st_tempfile.mkdtemp(prefix="st_selftest_extensions_")
 _st_atexit.register(_st_shutil.rmtree, _st_tempfile.tempdir, True)
+import json
 import re
 import os
 import sys
@@ -87,9 +88,17 @@ def main():
             probs.append("ROW_TOGGLES %s names %s, not a suite toggle" % (rid, tg))
 
     comps = V.components_declared()
-    unc = floor.uncovered_shows(ns["must_show"], comps)
-    orph = floor.orphan_shows(ns["must_show"] + ns["cannot_show"], comps)
+    # bars a Stage-3 scene shows (validation.SCENE_BARS): claimed only when the scene's test-table row and code hold
+    walk_text = open(os.path.join(ROOT, "design", "validation_walks", "RimMandrake", "FlowWorks.md"), encoding="utf-8").read()
+    table = json.load(open(os.path.join(ROOT, "design", "concepts", "FlowWorks", "version", "test_table.json"), encoding="utf-8"))
+    scenes_src = open(os.path.join(HERE, "concept_scenes.py"), encoding="utf-8").read()
+    sprobs, scene_held = scene_bar_probs(vm.SCENE_BARS, bars, table, scenes_src, walk_text)
+    probs += sprobs
     claimed = {s for c in comps for s in c["shows"]}
+    probs += ["SCENE_BARS %s: a component claims it, so it is no scene-only bar" % b for b in sorted(set(vm.SCENE_BARS) & claimed)]
+    unc = [b for b in floor.uncovered_shows(ns["must_show"], comps) if b not in scene_held]
+    orph = floor.orphan_shows(ns["must_show"] + ns["cannot_show"], comps)
+    claimed |= scene_held
     if unc or orph or bars - claimed:
         probs.append("coverage: uncovered %s orphans %s unclaimed %s" % (unc, orph, sorted(bars - claimed)))
     tog_unc = floor.uncovered(V.toggles, comps)
@@ -107,8 +116,8 @@ def main():
     core_bars |= set(vm.DRIVER_BAR_ROWS)     # bars resting on rows an existing live driver measures (K3)
     # the hose rows (moved from Gimme Some Slack at the hose port): every bar they name is a checklist bar
     probs += ["HOSE_ROW_SHOWS %s names %s, not a checklist bar" % (rid, x) for rid, b in vm.HOSE_ROW_SHOWS.items() for x in b if x not in bars]
-    if sorted(bars - core_bars) != sorted(vm.EXTENSION_ONLY_BARS):
-        probs.append("EXTENSION_ONLY_BARS drifted: actual %s" % sorted(bars - core_bars))
+    if sorted(bars - core_bars - set(vm.SCENE_BARS)) != sorted(vm.EXTENSION_ONLY_BARS):
+        probs.append("EXTENSION_ONLY_BARS drifted: actual %s" % sorted(bars - core_bars - set(vm.SCENE_BARS)))
 
     ext_names = {n for n, _ in EXT.suite.chains}
     probs += ["deleted chain %s is back" % n for n in DELETED if n in ext_names]
@@ -126,15 +135,23 @@ def main():
 
     # sanity probes: the join must be able to fail
     # read against the real uncovered list `unc`: a bar already uncovered must not make this probe say the join is blind
-    planted = floor.uncovered_shows(list(ns["must_show"]) + ["zz_planted_bar"], comps)
+    planted = [b for b in floor.uncovered_shows(list(ns["must_show"]) + ["zz_planted_bar"], comps) if b not in scene_held]
     if "zz_planted_bar" not in planted or set(planted) - set(unc) != {"zz_planted_bar"}:
         probs.append("sanity: a planted unclaimed bar did not come back uncovered (%s)" % sorted(set(planted) - set(unc)))
+    for label, plant in (("a scene row the test table lacks", {"drained_hole_is_a_prison": ("sc_zz_no_such", "drained_hole_is_a_prison")}),
+                         ("a bar whose deciders lack the row", {"toss_flame_from_rim": ("sc_hole_prison", "toss_flame_from_rim")}),
+                         ("a provenance row that names another bar", {"geyser_pit_is_a_hot_tub": ("sc_geyser_tub", "inv_liquid_coating")}),
+                         ("a bar that is not on the checklist", {"zz_planted_bar": ("sc_coating_wash", "inv_liquid_coating")})):
+        if scene_bar_probs(plant, bars, table, scenes_src, walk_text)[1]:
+            probs.append("sanity: SCENE_BARS took %s" % label)
+    gone = scenes_src.replace("scene_coating_wash = ", "scene_coating_wash_zz = ")
+    if scene_bar_probs(vm.SCENE_BARS, bars, table, gone, walk_text)[1] >= {"liquid_coating_washes_off"}:
+        probs.append("sanity: SCENE_BARS took a scene whose entry is gone from concept_scenes.py")
     stripped = [dict(c, toggle=None) if c["toggle"] == "viscosityEnabled" else c for c in comps]
     if "viscosityEnabled" not in floor.uncovered(V.toggles, stripped):
         probs.append("sanity: stripping viscosityEnabled claims did not uncover it")
 
     # (7) walk coverage arrows and the extended section (FLOWWORKS_CHECKOUT_SCOPE_1)
-    walk_text = open(os.path.join(ROOT, "design", "validation_walks", "RimMandrake", "FlowWorks.md"), encoding="utf-8").read()
     probs += walk_shape_probs(walk_text)
     if not walk_shape_probs(walk_text.replace("## must be true\n", "## must be true\n- zz planted line\n", 1)):
         probs.append("sanity: a planted arrowless must-be-true line was not caught")
@@ -245,6 +262,36 @@ def _section(text, head):
     if ("\n## %s\n" % head) not in text:
         return None
     return text.split("\n## %s\n" % head, 1)[1].split("\n## ", 1)[0]
+
+
+def scene_bar_probs(scene_bars, bars, table, scenes_src, walk_text):
+    """-> (problems, the bars of `scene_bars` that hold). An entry holds when its bar is a checklist bar, its scene row is a
+    test-table test of concept_scenes.py whose entry is defined there, the named test-table bar's `decides` holds the row,
+    and, where that bar is not the north-star bar itself, the walk's provenance row of the bar names it."""
+    probs, held = [], set()
+    tests, tbars = table.get("tests") or {}, {b.get("id"): b for b in table.get("bars") or []}
+    for bar, (row, tbar) in sorted(scene_bars.items()):
+        why = []
+        if bar not in bars:
+            why.append("not a checklist bar")
+        t = tests.get(row)
+        if not t:
+            why.append("scene row %s is not a test-table test" % row)
+        else:
+            if not str(t.get("file", "")).endswith("northstar/concept_scenes.py"):
+                why.append("scene row %s runs %s, not concept_scenes.py" % (row, t.get("file")))
+            e = str(t.get("entry") or "")
+            if not e or not re.search(r"^(def %s\(|%s = )" % (re.escape(e), re.escape(e)), scenes_src, re.M):
+                why.append("scene row %s's entry %r is not defined in concept_scenes.py" % (row, e))
+        if row not in ((tbars.get(tbar) or {}).get("decides") or []):
+            why.append("test-table bar %s does not list %s among its deciders" % (tbar, row))
+        if tbar != bar and not re.search(r"^\| `%s` \|.*`%s`" % (re.escape(bar), re.escape(tbar)), walk_text, re.M):
+            why.append("the walk's provenance row of %s does not name %s" % (bar, tbar))
+        if why:
+            probs.append("SCENE_BARS %s: %s" % (bar, "; ".join(why)))
+        else:
+            held.add(bar)
+    return probs, held
 
 
 def walk_shape_probs(text):
@@ -779,6 +826,15 @@ def _fw_fails_1026_probes(EXT, base):
     # client deadline at 60 ticks/s), so a crossing longer than a chunk spans several waits to the same end square.
     slime_x, cross, left = set(), {}, {}
     crossers, vanished = set(), set()    # the lane colonists (ordered in chunks) and those the clean-up vanished
+    # each lane colonist's MoveSpeed (jawa/pawn_stats): `speed` overrides it by lane (None: the stat does not read); a
+    # crossing's ticks are the lane's ticks at EXT.SLIME_WALKER_SPEED stretched by that walker's speed (visit 14, ArchBig
+    # 2026-11-28: two generated colonists walked 1458 and 1195 ticks over the same water)
+    spawn_x, speed = {}, {}
+
+    def lane_of(pid):
+        """slime or water by the colonist's spawn column: the slime lane is the left one (extensions lanes: x0+16 < x0+20)."""
+        xs = list(spawn_x.values())[-2:]      # the two last spawned: the lane colonists, spawned slime lane first
+        return "slime" if spawn_x.get(pid) == min(xs) else "water"
 
     def slime_game(tl, p):
         if tl == "jawa/pawn_force_incapacitate" and p.get("action") == "vanish":
@@ -791,6 +847,9 @@ def _fw_fails_1026_probes(EXT, base):
             crossers.add(p.get("pawnId"))
             lane = "slime" if int(p.get("x")) in slime_x else "water"
             need = cross.get(lane, 400 if lane == "slime" else 200)
+            walker = speed.get(lane_of(p.get("pawnId")), EXT.SLIME_WALKER_SPEED)
+            if isinstance(need, int) and walker:
+                need = int(round(need * EXT.SLIME_WALKER_SPEED / walker))
             w, key = EXT.SLIME_CROSS_CHUNK, (p.get("pawnId"), int(p.get("z")))
             if need == "paused":
                 return {"success": True, "waitEnded": "paused", "ticksElapsed": 5}
@@ -811,9 +870,14 @@ def _fw_fails_1026_probes(EXT, base):
             return {"success": True, "waitEnded": "arrived", "ticksElapsed": step}
         if tl == "jawa/set_terrain_batch" and "RM_SlimeGreenShallow" in str(p.get("ops")):
             strip_z.append(int(str(p["ops"]).split(":")[1].split(",")[1]))
+        if tl == "jawa/pawn_stats" and p.get("stats") == "MoveSpeed":
+            crossers.add(p.get("pawn"))     # only the lane colonists' speeds are read: a stop here must still vanish both
+            v = speed.get(lane_of(p.get("pawn")), EXT.SLIME_WALKER_SPEED)
+            return {"stats": [] if v is None else [{"defName": "MoveSpeed", "value": v}]}
         if tl == "jawa/spawn_pawn":
             pid = "P%d" % (len(where) + 1)
             where[pid] = "canal" if not strip_z else "strip"
+            spawn_x[pid] = int(p.get("x"))
             return {"pawns": [{"id": pid}]}
         if tl == "jawa/order_pawn":
             pid, z = p.get("pawnId"), int(p.get("z"))
@@ -862,7 +926,14 @@ def _fw_fails_1026_probes(EXT, base):
             ("both span chunks, slime one stun slower", set(), {"slime": 900 + EXT.SLIME_STUN_TICKS // 3, "water": 900}, "PASS"),
             ("slime spans six chunks", set(), {"slime": EXT.SLIME_CROSS_WAIT - 1}, "PASS"),
             ("slime spans two chunks, water one", set(), {"slime": EXT.SLIME_CROSS_CHUNK + 40, "water": 400}, "PASS"),
-            ("water spans two chunks, slime one", set(), {"slime": 450, "water": EXT.SLIME_CROSS_CHUNK + 20}, "FAIL")):
+            ("water spans two chunks, slime one", set(), {"slime": 450, "water": EXT.SLIME_CROSS_CHUNK + 20}, "FAIL"),
+            # two walking speeds, not two fluids (visit 14): each lane's ticks are scaled by its own colonist's MoveSpeed
+            ("plant slime_is_water, slime colonist slower", {"slime_is_water"}, {"speed": {"slime": 3.7}}, "FAIL"),
+            ("slime colonist faster than the water one", set(), {"speed": {"slime": 6.0, "water": 4.0}}, "PASS"),
+            ("alike lanes, water colonist slower", set(), {"slime": 200, "speed": {"water": 3.7}}, "FAIL"),
+            ("slime colonist's MoveSpeed does not read", set(), {"speed": {"slime": None}}, "UNMEASURED")):
+        ov = dict(ov)
+        speed.clear(); speed.update(ov.pop("speed", {})); spawn_x.clear()
         where.clear(); slips.clear(); natural.clear(); del strip_z[:]; slime_x.clear(); cross.clear(); cross.update(ov)
         left.clear(); crossers.clear(); vanished.clear()
         sst["slimeSlipEnabled"] = True
