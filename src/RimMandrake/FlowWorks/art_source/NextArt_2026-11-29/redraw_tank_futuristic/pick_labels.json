@@ -1,0 +1,31 @@
+{
+ "flowworks_redraw_tank_futuristic": {
+  "title": "Futuristic tank redrawn: no bar that never moves, the inset window in the middle. Each picture: two tanks, water 70 percent and fuel 30 percent",
+  "rows": {
+   "RM_LiquidTank_Futuristic": {
+    "heading": "Futuristic tank",
+    "per_line": 2,
+    "now_label": "now, with the bar",
+    "marks": {
+     "A1": "plain shell",
+     "A2": "latches kept, one lamp each",
+     "A3": "plain shell, two status lights"
+    },
+    "pictures": {
+     "tank_Futuristic_A1.png": {
+      "mark": "A1",
+      "label": "plain shell"
+     },
+     "tank_Futuristic_A2.png": {
+      "mark": "A2",
+      "label": "latches kept, one lamp each"
+     },
+     "tank_Futuristic_A3.png": {
+      "mark": "A3",
+      "label": "plain shell, two status lights"
+     }
+    }
+   }
+  }
+ }
+}

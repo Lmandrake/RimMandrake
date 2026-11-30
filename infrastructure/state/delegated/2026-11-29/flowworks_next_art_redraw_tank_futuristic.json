@@ -1,0 +1,53 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@aeb5db64552",
+ "subject": "the FlowWorks liquid tank, Futuristic look (2x2): its body redrawn without the horizontal bar that never moves, the inset fill window (his option A) in the middle",
+ "item": "RIMMANDRAKE_REDRAW_FUTURISTIC_TANK_NO_FAKE_BAR_WINDOW_MIDDLE",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A1.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A1_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A1_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A1_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A2_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A2_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A2_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A3.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A3_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A3_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/judge_panels/tank_Futuristic_A3_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "tank_Futuristic_A1",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The fixed bar, curve screen and segmented cells are gone. The inset window is centered on the side and shows distinct liquid levels. No visible removal smear, ghost, broken seam or change to the shell, caps, feet or footprint. The tank remains readable at play zoom.",
+   "redo_brief": "",
+   "notes": "The foot lights read as decorative accents, not meters. The plain shell is not a defect."
+  },
+  {
+   "candidate": "tank_Futuristic_A2",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The fixed bar and curve screen are gone. The retained latches have individual round lamps rather than segmented displays; their short slits read as mechanical details. The real fill window is centered. No visible removal ghost, broken seam, disconnected part or silhouette change across the supplied views.",
+   "redo_brief": "",
+   "notes": "Retains more of the original mechanical detailing. Round status lamps satisfy the stated exception."
+  },
+  {
+   "candidate": "tank_Futuristic_A3",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The fixed bar, curve screen and latches are gone. The two round lights on their small plate read as status indicators, not a level display. The inset window is centered. No visible removal smear, ghost, broken seam or altered shell, caps, feet or footprint; the tank remains readable at play zoom.",
+   "redo_brief": "",
+   "notes": "The extra status plate is an acceptable design option."
+  }
+ ],
+ "pick": "tank_Futuristic_A1",
+ "pick_why": "It most clearly emphasizes the centered working fill window while preserving the kept tank's shape and leaving no competing display."
+}

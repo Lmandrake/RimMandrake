@@ -1,0 +1,60 @@
+{
+ "RM_LiquidTank_Futuristic": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_now.png",
+   "size": {
+    "drawSize": [
+     4,
+     2
+    ],
+    "footprint": [
+     4,
+     2
+    ],
+    "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A1.png",
+   "size": {
+    "drawSize": [
+     4,
+     2
+    ],
+    "footprint": [
+     4,
+     2
+    ],
+    "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A2.png",
+   "size": {
+    "drawSize": [
+     4,
+     2
+    ],
+    "footprint": [
+     4,
+     2
+    ],
+    "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_tank_futuristic/tank_Futuristic_A3.png",
+   "size": {
+    "drawSize": [
+     4,
+     2
+    ],
+    "footprint": [
+     4,
+     2
+    ],
+    "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+   }
+  }
+ ]
+}
