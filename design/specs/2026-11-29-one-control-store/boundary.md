@@ -102,7 +102,7 @@ Deterministic Python (his requirement):
 - **only-a-migration-step-writes-a-first-row.** A first row of a setting is written only by `control_settings.py
   migrate <step>`, as an act of kind `import` that names the step and the file that the values came from. `./pipe set`
   on a setting with no row is refused and names the step.
-- **a-test-never-reads-a-live-value.** (PLANNED: RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES) A test process gets a store of its own (`control.db_path()`, as today), filled
+- **a-test-never-reads-a-live-value.** A test process gets a store of its own (`control.db_path()`, as today), filled
   from a fixture that the test names. A test that opens the live store by its path, or reads a settings file that steers
   the fleet, is red at the door. The census test lists every such read in the tests.
   While the typed store is planned, `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py` checks the legacy

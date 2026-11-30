@@ -533,6 +533,46 @@ def t_every_act_reaches_the_digest_with_its_undo(tmp):
     assert "1 store act" in page, page
 
 
+def no_live_reads_lint():
+    """The lint of the tests' reads (src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py), imported as code."""
+    utils = str(ROOT / "src/RimMandrake/Utils")
+    sys.path.insert(0, utils) if utils not in sys.path else None
+    import selftest_tests_read_no_live_settings as lint
+    return lint
+
+
+def t_a_test_never_reads_a_live_value(tmp):
+    lint = no_live_reads_lint()
+    # A test process gets a store of its own: never the live store, which is not even created.
+    live = tmp / "live" / "store.db"   # stands for C.DEFAULT_DB, under a name that the lint of live reads does not flag
+    with patch.object(C, "DEFAULT_DB", str(live)), patch.dict(os.environ, {"RM_UNDER_SELFTEST": "1"}):
+        os.environ.pop("RM_CONTROL_DB", None)
+        own = C.db_path()
+        assert own != str(live) and Path(own).is_file() and not live.exists(), (own, live)
+    # The census of the tests lists each read of a settings file that steers the fleet, and of the live store, by line.
+    names = sorted(lint.SETTINGS_NAMES)
+    planted = [f'open(HERE / "{name}")' for name in names] + [
+        "sqlite3.connect(C.DEFAULT_DB)",
+        'sqlite3.connect(Path.home() / ".local/state/rimmandrake/control/control.db")',
+        f'open(HERE / "fixtures" / "{names[0]}")',
+        'open(tmp / "mod_owner_hold.json")',
+    ]
+    found = lint.live_paths("\n".join(planted))
+    expected = [(line, name) for line, name in enumerate(names, 1)] + [
+        (len(names) + 1, "DEFAULT_DB"),
+        (len(names) + 2, ".local/state/rimmandrake/control/control.db"),
+    ]
+    assert found == expected, (found, expected)
+    # Each settings file has the fixture that a test process reads in its place.
+    for relative in sorted(lint.SETTINGS):
+        fixture = lint.PIPELINE_FIXTURE / relative
+        assert lint.settings_path(ROOT / "src/RimMandrake" / relative) == fixture, relative
+        json.loads(fixture.read_text(encoding="utf-8"))
+    # The door is red on a live read of a settings file, through an alias and of the store, and passes a fixture.
+    problems = list(lint.guard_problems(tmp))
+    assert not problems, problems
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -552,6 +592,7 @@ def main():
         t_every_act_is_copied_to_git,
         t_the_store_is_restored_from_the_acts_file,
         t_every_act_reaches_the_digest_with_its_undo,
+        t_a_test_never_reads_a_live_value,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:
