@@ -3104,6 +3104,19 @@ def _evidence_shadow(args, sha, no_code, found, live):
         print("close: %s: evidence shadow failed (%s); the close is unaffected" % (args.id, ex), file=sys.stderr)
 
 
+def _true_reading_gate(args, it, words):
+    """`close --ring-class true-reading` (RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX): a ring that read real state
+    truly is no death of the fix. -> the item as the close leaves its deaths, for `_close_gate`; or `die` with the path."""
+    if not words:
+        die("close: %s: a true-reading close carries its evidence: --evidence \"<the clear reading and the landed work that "
+            "cleared it>\" (or --no-code with those words). Nothing changed." % args.id)
+    why = model.ring_unclear(it)
+    if why:
+        die("close: %s. Nothing changed." % why)
+    args.true_reading = True        # the deaths it takes back owed no guard: an older guard is not rerun here
+    return model.as_true_reading(it)
+
+
 def _close_gate(args, it, sha, no_code):
     """DONE IS EARNED (CLOSE_GATE_ENFORCE_DONE_IS_EARNED): RO3 and ruling D1(b). -> nothing, or `die` with every reason.
     The item's own half is `model.close_refusals`; what needs git is here."""
@@ -3120,7 +3133,7 @@ def _close_gate(args, it, sha, no_code):
         k == "unchecked" for k, _ in model.run_refusals(it, sha, no_code)))
     if not no_code:
         found += _sha_refusals(args.id, sha, said or model.AGENT_WHY)
-    if not said and not model.guard_owed(it) and it.live_repeats and it.guard:
+    if not said and not getattr(args, "true_reading", False) and not model.guard_owed(it) and it.live_repeats and it.guard:
         found += _guard_refusals(it, sha)
     args.shadow_owed = not found        # a passed gate is logged after _live_gate decides (cmd_close)
     if found:
@@ -3251,8 +3264,13 @@ def cmd_close(args, seat):
         if it.open:
             rest = _remainder_gate(args, seat, evs, w, it, no_code, evidence, form_notes)
         ran, as_passed = _close_evidence(args, seat, evs, sha) if evidence and not no_code else (None, None)
-        _close_gate(args, as_passed.items.get(args.id) if ran else it, sha, no_code)
+        gated = as_passed.items.get(args.id) if ran else it
+        if getattr(args, "ring_class", None) == "true-reading":
+            gated = _true_reading_gate(args, gated, evidence or no_code)
+        _close_gate(args, gated, sha, no_code)
     ev = {"seat": seat, "event": "close", "id": args.id, "sha": sha}
+    if getattr(args, "ring_class", None):
+        ev["ringClass"] = args.ring_class
     if getattr(args, "unchecked_lifted", False):
         ev["uncheckedLifted"] = True
         import form_fault as FF
@@ -5301,6 +5319,10 @@ def build_parser():
     s.add_argument("--reason", help="why it is done/dead — required in practice when "
                                     "the item is another seat's; the ledger records "
                                     "which seat ruled")
+    s.add_argument("--ring-class", dest="ring_class", choices=model.RING_CLASSES,
+                   help="an alarm item's ring: true-reading (the alarm read real state truly, landed work cleared it, no "
+                        "tool at fault: no death, no guard owed; needs --evidence and a clear reading since the ring) or "
+                        "tool-fault (a tool was wrong: the guard gate stands)")
 
     s = add("block", "something is WRONG (this is not `needs`)", cmd_block)
     s.add_argument("id")

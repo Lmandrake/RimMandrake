@@ -221,9 +221,9 @@
    "n": 1,
    "why": "a date"
   },
-  "src/RimMandrake/rimflow/model.py::guard_owed::(g.get('deaths', g.get('outages')) or 0) < n": {
+  "src/RimMandrake/rimflow/model.py::guard_owed::n > max(guarded, getattr(item, 'settled_deaths', 0) or 0)": {
    "n": 1,
-   "why": "deaths of a settled fix read by the promise sweep; a shared outage charges its host only (shared_outage)"
+   "why": "deaths of a settled fix read by the promise sweep; a shared outage charges its host only (shared_outage), and a true-reading close takes back its rings (_take_back_true_rings)"
   },
   "src/RimMandrake/rimflow/modledger_backfill.py::fit_said::len(' · '.join((sents[j] for j in sorted(trial)))) <= cap": {
    "n": 1,

@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""selftest: a ring that was a true reading closes with its evidence and counts no death
+(RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX, page design/specs/2026-11-29-true-reading-ring/boundary.md).
+
+On 2026-11-29 the ring of OPS_SEAT_CLONE_DIRT_RESTORE_VTLF read real state truly (the Conductor window held work
+uncommitted while a card stood open; landed da0b29ebe6). The close gate counted the ring as a death of the fix and asked
+for a class guard test that no honest test could be: nothing was broken. `close --ring-class true-reading` takes back
+the deaths of the rings since the debt was last settled, once the alarm has read clear since its newest ring. A
+`tool-fault` ring, or a close with no class, still owes the guard.
+
+The fold half folds events into a model.World; the cli half writes a temp ledger in a temp git repo through the real
+cli (RIMFLOW_LEDGER), never the live one.
+
+    python3 src/RimMandrake/rimflow/selftest_true_reading_ring.py
+"""
+import os
+import shutil
+import subprocess as SP
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+sys.path[:0] = [HERE, UTILS]
+TMP = tempfile.mkdtemp(prefix="selftest_true_reading_ring_")
+os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")      # nothing here reads or writes the real alarm log
+import model  # noqa: E402
+
+FAILS = []
+AFTER = "2027-01-01T00:00:%02dZ"
+ID = "A_FIX_B"
+FILED = {"event": "file", "id": ID, "for": "BENCH", "title": "t", "kind": "task"}
+PASS1 = {"event": "verify", "id": ID, "sha": "abcdef1", "level": "L0", "result": "pass", "config": "c", "evidence": "e"}
+PASS2, PASS3 = dict(PASS1, sha="abcdef2"), dict(PASS1, sha="abcdef3")
+CLOSED = {"event": "close", "id": ID, "sha": "abcdef1", "live": "hook=x.py"}
+RECLOSE = {"event": "close", "id": ID, "sha": "abcdef2"}
+BROKEN = {"seat": "RUNNER", "event": "live", "id": ID, "result": "broken", "detail": "17 paths dirty"}
+KEPT = {"seat": "RUNNER", "event": "live", "id": ID, "result": "kept"}
+GUARD = {"event": "guard", "id": ID, "test": "src/selftest_x.py", "testHash": "h", "redExit": 1}
+CLEARED = {"seat": "RUNNER", "event": "note", "id": ID, "text": "ops_watch: cleared at 2027-01-01T00:00:00Z (k now 0)"}
+TRUE = {"event": "close", "id": ID, "sha": "abcdef3", "ringClass": "true-reading", "noCode": "k = 0; held work landed"}
+DIED = (FILED, PASS1, CLOSED, BROKEN)
+
+
+def check(ok, msg):
+    print(("ok    " if ok else "FAIL  ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+def world(*evs):
+    w = model.World()
+    for i, e in enumerate(evs):
+        model._apply(dict({"ts": AFTER % i, "tsn": i + 1, "seat": "BENCH"}, **e), i, w, True)
+    return w
+
+
+def item(*evs):
+    return world(*evs).items[ID]
+
+
+def refused(*evs):
+    try:
+        return item(*evs).state != "done"
+    except model.LedgerError:
+        return True
+
+
+def t_a_true_reading_close_after_a_clear_reading_counts_no_death():
+    it = item(*DIED, CLEARED, PASS3, TRUE)
+    check(it.state == "done" and model.deaths(it) == 0 and not model.guard_owed(it),
+          "a true-reading close after the sweep's cleared note reaches done, counts no death and owes no guard")
+    check(item(*DIED, KEPT, PASS3, TRUE).state == "done", "the sweep's `kept` is a clear reading too")
+    it = item(*DIED, CLEARED)
+    check(not any(k == "guard" for k, _ in model.close_refusals(model.as_true_reading(it), "abcdef3")),
+          "close_refusals over the true-reading class names no guard")
+    check(any(k == "guard" for k, _ in model.close_refusals(it, "abcdef3")) and model.deaths(it) == 1,
+          "and the item it was read from is unchanged")
+
+
+def t_a_tool_fault_or_unclassed_ring_still_owes_its_guard():
+    check(refused(*DIED, CLEARED, PASS3, dict(TRUE, ringClass="tool-fault")), "a tool-fault ring still needs its guard")
+    check(refused(*DIED, CLEARED, PASS3, {k: v for k, v in TRUE.items() if k != "ringClass"}),
+          "a close with no ring class still needs its guard")
+    check(not refused(*DIED, CLEARED, GUARD, PASS3, dict(TRUE, ringClass="tool-fault")),
+          "a tool-fault ring with its guard on record closes")
+
+
+def t_no_true_reading_close_before_the_alarm_reads_clear():
+    check(refused(*DIED, PASS3, TRUE), "no true-reading close while the alarm has not read clear since its ring")
+    check(refused(*DIED, CLEARED, BROKEN, PASS3, TRUE), "a ring after the clear reading is not cleared by it")
+    check(refused(*DIED, dict(CLEARED, seat="BENCH"), PASS3, TRUE), "a cleared note is the sweep's (RUNNER), not a helper's")
+    check(refused(*DIED, dict(CLEARED, text="ops_watch: still over"), PASS3, TRUE), "another RUNNER note is no clear reading")
+
+
+def t_only_the_deaths_since_the_debt_was_settled_are_taken_back():
+    it = item(*DIED, GUARD, PASS2, RECLOSE, BROKEN, CLEARED, PASS3, TRUE)
+    check(it.state == "done" and model.deaths(it) == 1 and not model.guard_owed(it), "a guarded earlier death stays counted")
+    # OPS_SEAT_CLONE_DIRT_RESTORE_VTLF: the Conductor's act closed a death; the next ring is a true reading
+    it = item(*DIED, PASS2, dict(RECLOSE, seat="OWNER", perRuling="X"), BROKEN, CLEARED, PASS3, TRUE)
+    check(it.state == "done" and model.deaths(it) == 1 and not model.guard_owed(it),
+          "after a death closed by word, a true-reading ring closes and owes nothing")
+    it = item(*DIED, CLEARED, PASS3, TRUE, BROKEN)
+    check(model.deaths(it) == 1 and model.guard_owed(it), "the next ring after a true-reading close is a death that owes a guard")
+
+
+def t_an_unknown_ring_class_is_refused():
+    check(refused(*DIED, CLEARED, PASS3, dict(TRUE, ringClass="true")), "an unknown ring class is refused")
+
+
+def t_the_cli_close_takes_the_class_and_carries_its_evidence():
+    repo = os.path.join(TMP, "repo")
+    led = os.path.join(TMP, "ledger", "events.jsonl")
+    os.makedirs(repo)
+    os.makedirs(os.path.dirname(led))
+    open(led, "w").close()
+    tree = os.path.join(repo, "src", "RimMandrake")
+    shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=shutil.ignore_patterns("__pycache__", "selftest*", "queue"))
+    os.makedirs(os.path.join(tree, "Utils"))
+    for f in ("rmpaths.py", "bridge_holder.py"):
+        shutil.copy(os.path.join(UTILS, f), os.path.join(tree, "Utils"))
+    env = {k: v for k, v in os.environ.items() if k not in ("AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")
+           and not k.startswith("GIT_")}
+    env.update(RIMFLOW_LEDGER=led, RIMFLOW_SEAT="BENCH", RIMFLOW_ITEMS=os.path.join(TMP, "items"), RIMFLOW_PROBE="no-reading",
+               RIMFLOW_GITINDEX="off", HOME=os.path.join(TMP, "home"), RM_DATA_ROOT=os.path.join(TMP, "data"),
+               GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    os.makedirs(env["HOME"] + "/.claude/hooks", exist_ok=True)
+    open(env["HOME"] + "/.claude/hooks/wired_one.py", "w").close()
+    with open(os.path.join(env["HOME"], ".claude", "settings.json"), "w") as fh:
+        fh.write('{"hooks": {"x": "wired_one.py"}}')
+
+    def g(*a):
+        return SP.run(["git"] + list(a), cwd=repo, env=env, capture_output=True, text=True).stdout.strip()
+
+    def commit(path, name):
+        full = os.path.join(repo, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        open(full, "w").write(name + "\n")
+        g("add", "-f", path)
+        g("commit", "-q", "-m", name)
+        g("update-ref", "refs/remotes/origin/main", "HEAD")
+        return g("rev-parse", "HEAD")[:12]
+
+    def rf(*a, seat="BENCH"):
+        env["RIMFLOW_SEAT"] = seat
+        return SP.run([sys.executable, os.path.join(tree, "rimflow", "cli.py")] + list(a), cwd=repo, env=env,
+                      capture_output=True, text=True, timeout=1200)   # hang guard: one cli call is ~2 s
+
+    def verified(sha):
+        r = rf("verify", "ITEM_FIX_HOTEL", "--sha", sha, "--level", "L0", "--result", "pass", "--config", "c", "--evidence", "e")
+        check(r.returncode == 0, "the pass `close` reads " + r.stderr[-200:])
+
+    g("init", "-q", "-b", "main")
+    first = commit("src/first.py", "first fix")
+    check(rf("file", "ITEM_FIX_HOTEL", "--for", "BENCH", "--title", "t").returncode == 0, "file ITEM_FIX_HOTEL")
+    verified(first)
+    check(rf("close", "ITEM_FIX_HOTEL", "--sha", first, "--live", "hook=wired_one.py").returncode == 0, "the first close")
+    r = rf("live", "ITEM_FIX_HOTEL", "--result", "broken", "--detail", "17 paths dirty", seat="RUNNER")
+    check(r.returncode == 0, "the alarm rings " + r.stderr[-200:])
+    landed = commit("src/held_work.py", "ITEM_FIX_HOTEL: the held work landed")
+    verified(landed)
+    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence", "k = 0")
+    check(r.returncode and "no clear reading" in r.stderr, "no true-reading close before the alarm reads clear " + r.stderr[-300:])
+    r = rf("note", "ITEM_FIX_HOTEL", "--text", "ops_watch: cleared at 2027-01-01T00:00:00Z (k now 0)", seat="RUNNER")
+    check(r.returncode == 0, "the sweep notes the clear reading " + r.stderr[-200:])
+    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "tool-fault", "--why", "x")
+    check(r.returncode and "rimflow guard ITEM_FIX_HOTEL" in r.stderr, "a tool-fault close still needs the guard " + r.stderr[-200:])
+    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--why", "x")
+    check(r.returncode and "--evidence" in r.stderr, "a true-reading close carries its evidence " + r.stderr[-200:])
+    check("OWES A GUARD" in rf("show", "ITEM_FIX_HOTEL").stdout, "the refusals changed nothing")
+    r = rf("close", "ITEM_FIX_HOTEL", "--sha", landed, "--ring-class", "true-reading", "--evidence",
+           "k = 0 since the clear; the ring was held work, landed")
+    check(r.returncode == 0, "a true-reading close with a clear reading passes with no guard " + r.stderr[-300:])
+    show = rf("show", "ITEM_FIX_HOTEL").stdout
+    check(show.split()[1:2] == ["done"] and "OWES A GUARD" not in show, "it is done and owes no guard " + show.split("\n")[0])
+
+
+def main():
+    try:
+        for fn in (t_a_true_reading_close_after_a_clear_reading_counts_no_death,
+                   t_a_tool_fault_or_unclassed_ring_still_owes_its_guard,
+                   t_no_true_reading_close_before_the_alarm_reads_clear,
+                   t_only_the_deaths_since_the_debt_was_settled_are_taken_back,
+                   t_an_unknown_ring_class_is_refused,
+                   t_the_cli_close_takes_the_class_and_carries_its_evidence):
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001  a test that dies is a failing promise, and the others still run
+                check(False, "%s died: %s: %s" % (fn.__name__, type(e).__name__, e))
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+    print("selftest_true_reading_ring: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

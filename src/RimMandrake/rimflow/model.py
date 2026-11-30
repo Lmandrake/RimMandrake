@@ -585,7 +585,8 @@ VERBS = {
     # `reason` on `close` carries WHY, and is what a cross-seat close writes instead of
     # a shrug. ⛔ The BAR is unchanged: done means proven, dead means probed. This
     # removes the seat boundary, never the evidence requirement.
-    "close":     {"who": "any",   "req": ("sha",), "opt": ("reason", "live", "noCode", "uncheckedLifted", "form_notes", "remainder", "noRemainder")},
+    "close":     {"who": "any",   "req": ("sha",), "opt": ("reason", "live", "noCode", "uncheckedLifted", "form_notes", "remainder", "noRemainder",
+                                                   "ringClass")},
     # `live` on close and implemented is the promise (LIVE_PROOF_ENFORCE_DONE_MEANS_RUNNING, live_line.py). The verb
     # `live` is the no-AI sweep's reading of it, RUNNER only: `broken` takes a done item back to ready, ONE OF THE TWO PATHS
     # OUT OF `done` (the other is a `fail` verify on the closed work, `_earned_run`), because the record of the close stands in the log and the same id must count the repeat; `kept`
@@ -1860,6 +1861,7 @@ class Item(object):
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
+                 "open_deaths", "settled_deaths", "ring_clear",
                  "runs", "findings", "history", "caused_by", "spawned_by", "claim_ts",
                  "reconciles", "cited_shas",
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
@@ -1891,6 +1893,9 @@ class Item(object):
         self.live_repeats = 0           # outages of this promise: the same id counts every return
         self.deaths = 0                 # the outages that broke a fix (settled when it broke): what owes a guard (`guard_owed`)
         self.guard = None               # the class guard test shown failing here: {test, testHash, redExit, outages, ts, ...}
+        self.open_deaths = 0            # deaths since the debt was last settled (a guard, a done): what a true-reading close takes back
+        self.settled_deaths = 0         # the deaths a true-reading close left standing, each settled by then (`guard_owed`)
+        self.ring_clear = False         # the sweep read the alarm clear (a RUNNER `kept`, or ops_watch's cleared note) since its newest ring
         self.claim_ts = None            # ts of the claim that holds it (earliest wins)
         self.runs, self.findings, self.history = [], [], []
         # `reconcile` verdicts, in ledger order: [{ts, seat, verdict, shas, remaining}]
@@ -2414,13 +2419,46 @@ def guard_owed(item):
     (GUARD_SEAM_DECIDE_KEPT_WALKS_OUT_UNGUARDED)."""
     n = deaths(item)
     g = getattr(item, "guard", None)
-    return n > 0 and (not g or (g.get("deaths", g.get("outages")) or 0) < n)
+    guarded = (g.get("deaths", g.get("outages")) or 0) if g else 0
+    return n > max(guarded, getattr(item, "settled_deaths", 0) or 0)
 
 
 def guard_why(item):
     return ("this fix died %d time(s), so it closes only with a class guard test shown failing on the instance: "
             "`rimflow guard %s --test <selftest*.py> [--instance \"<args>\"]` before the fix lands, then commit the test and the "
-            "ledger shard" % (deaths(item), item.id))
+            "ledger shard. A ring that read real state truly, cleared by landed work with no tool at fault, is no death: "
+            "close it `--ring-class true-reading --evidence \"<the clear reading and the work that cleared it>\"` once the "
+            "alarm reads clear" % (deaths(item), item.id))
+
+
+RING_CLASSES = ("true-reading", "tool-fault")
+CLEARED_NOTE = "ops_watch: cleared at"      # ops_watch's note on the alarm's item when its reading clears
+
+
+def ring_unclear(item):
+    """-> why a `--ring-class true-reading` close of `item` cannot go now, or None. The alarm must have read clear since its
+    newest ring (RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX)."""
+    if getattr(item, "ring_clear", False):
+        return None
+    return ("%s: no clear reading of its alarm since its newest ring (the sweep's `kept`, or ops_watch's \"%s\" note). "
+            "A true reading clears when the work lands: close with --ring-class true-reading after the alarm reads clear, "
+            "or show a guard failing if a tool was at fault" % (item.id, CLEARED_NOTE))
+
+
+def _take_back_true_rings(item):
+    """A true-reading close: the deaths since the debt was last settled were rings that read real state truly, so they
+    were never deaths of the fix. Earlier deaths stay counted, each settled by its guard or its close."""
+    item.deaths = max(0, (item.deaths or 0) - (item.open_deaths or 0))
+    item.open_deaths = 0
+    item.settled_deaths = item.deaths
+
+
+def as_true_reading(item):
+    """-> a copy of `item` as a true-reading close would leave its deaths (for the cli's gate). `item` is unchanged."""
+    import copy
+    it = copy.copy(item)
+    _take_back_true_rings(it)
+    return it
 
 
 def _owner_word(ev):
@@ -2436,6 +2474,7 @@ def _apply_guard(ev, item):
     item.guard = {k: ev[k] for k in ("test", "testHash", "redExit", "redTail", "instance", "ts") if k in ev}
     item.guard["outages"] = item.live_repeats
     item.guard["deaths"] = item.deaths
+    item.open_deaths = 0
 
 
 def shared_outage(ev, item, items):
@@ -2456,11 +2495,13 @@ def _apply_live(ev, item, items=None):
     if ev["result"] == "broken":
         if item.state in ("dropped", "superseded"):
             raise TransitionError("%s is %s: a retired item holds no promise" % (item.id, item.state))
+        item.ring_clear = False
         if not item.live_broken:
             item.live_repeats += 1
             if (str(ev["ts"]) < DEATHS_FROM or item.state in ("done", "built", "validated")) \
                     and not shared_outage(ev, item, items):
                 item.deaths += 1
+                item.open_deaths += 1
         item.live_broken = ev.get("detail") or "broken"
         if item.state in ("done", "built", "validated"):
             item.live_from, item.state = item.state, "ready"
@@ -2468,10 +2509,12 @@ def _apply_live(ev, item, items=None):
     if not item.live_broken:
         raise TransitionError("%s has no outage for `kept` to end" % item.id)
     item.live_broken = None
+    item.ring_clear = True
     if str(ev["ts"]) >= KEPT_GATE_FROM and guard_owed(item):
         return                                   # the outage ended, the debt did not: it stays open until a guard closes it
     if item.state in ("ready", "proposed"):      # a repair someone started stays theirs: kept never closes a doing
         item.state, item.live_from = item.live_from or "done", None
+        item.open_deaths = 0                     # no guard owed: each death so far is settled
 
 
 # 🔴 DONE IS EARNED (CLOSE_GATE_ENFORCE_DONE_IS_EARNED, RO3, ruling D1(b) 2026-11-01). A `verify` from this moment on moves
@@ -2507,6 +2550,7 @@ def _reowe(item, cid, level):
 
 def _finish(item, sha):
     _transition(item, "done")
+    item.open_deaths = 0
     item.closed_sha = sha
     item.held = False
     item.blocked = False
@@ -2680,6 +2724,7 @@ def _apply_implemented(ev, item):
             [c["level"] for c in crit if c["id"] in owed])
     elif not held:
         item.closed_sha = ev["sha"]
+        item.open_deaths = 0
         item.blocked = False
         item.blocked_reason = item.blocked_on = item.blocked_until = None
         item.blocked_kind = item.blocked_lift_at = None
@@ -2864,8 +2909,17 @@ def _apply_item_verb(ev, index, item, seat, world):
     elif verb == "guard":
         _apply_guard(ev, item)
     elif verb == "close":
+        ring = ev.get("ringClass")
+        if ring is not None and ring not in RING_CLASSES:
+            raise SchemaError("close: ringClass must be one of %s, got %r" % (", ".join(RING_CLASSES), ring))
+        if ring == "true-reading":
+            why = ring_unclear(item)
+            if why:
+                raise TransitionError(why)
+            _take_back_true_rings(item)
         _fold_close_gate(ev, item)
         to("done")
+        item.open_deaths = 0
         item.closed_sha = ev["sha"]
         item.held = False
         _live_promise(ev, item)
@@ -2929,6 +2983,8 @@ def _apply_item_verb(ev, index, item, seat, world):
         for sha in CITED_SHA_RE.findall(str(ev.get("text") or "")):
             if sha not in item.cited_shas:
                 item.cited_shas.append(sha)
+        if seat == "RUNNER" and str(ev.get("text") or "").startswith(CLEARED_NOTE):
+            item.ring_clear = True
         if str(ev.get("text") or "").lstrip().startswith("WINDOW ACT:"):     # owed.WINDOW_NOTE (boundary
             item.window_note = (ev.get("ts"), str(ev["text"]).strip())      # 2026-11-29-conductor-waits-taken-by-run)
     elif verb == "reconcile":
