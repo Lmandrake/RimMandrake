@@ -1,0 +1,39 @@
+{
+ "arrival": 2,
+ "mod": "Pyrelands",
+ "readings": [
+  {
+   "active_mods": [
+    "brrainz.harmony",
+    "ludeon.rimworld",
+    "ludeon.rimworld.royalty",
+    "ludeon.rimworld.ideology",
+    "ludeon.rimworld.biotech",
+    "ludeon.rimworld.anomaly",
+    "ludeon.rimworld.odyssey",
+    "brrainz.rimbridgeserver",
+    "owlchemist.cherrypicker",
+    "ray1203.simplecamerasetting",
+    "void.charactereditor",
+    "mandrake.rm.flowworks",
+    "mandrake.rm.hugethings",
+    "mandrake.rm.luminouspigment",
+    "mandrake.rm.biomes",
+    "mandrake.rm.patches",
+    "mandrake.rm.weathersuite",
+    "mandrake.rsw.swbestiary",
+    "mandrake.rut.patches"
+   ],
+   "at": "2026-11-29T18:05:28-0800",
+   "by": "hand",
+   "deployed_folder": "/mnt/d/ClaudeWork/rimmandrake/instances/b/game/Mods/RimMandrake.Biomes",
+   "game": "archmagi",
+   "game_build": "1.6.4871 rev590",
+   "mod_hash": "sha256:cbf35e0f431567f2dd893771e1af1eb67208af38cf09803bbfb7adb92a40c836",
+   "mod_sha": "235a595465",
+   "savegame": "/mnt/d/ClaudeWork/rimmandrake/instances/b/Saves/PYRELANDS_0.2.0_VISIT1_WALK_SIGNED.rws",
+   "walk_game": "b",
+   "why": []
+  }
+ ]
+}

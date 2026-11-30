@@ -116,3 +116,30 @@ section "0.2.0 proposed" above was written before his answers; this section says
   faction work yet. The tribes sleep until we start faction work much later."), the "Fire clock" switch's live check with
   them, and the Struck Glass rite, burning a field on purpose and caravan warmth ("Keep all three later").
 - The whole list of 0.2.0: `../vision.md` §0.2.0, and `../VERSION.json`.
+
+## From his walk of 0.2.0, 2026-11-29 (0.2.0 passed; nothing here is opened)
+
+His verdict, about 6:00 PM PST 2026-11-29: "The core mechanics are all a pass. There is polishing needed on tunable
+parameters and visual effects. That should not hold up this mod's advancement." The record of the walk is the item
+`RIMMANDRAKE_RECORD_PYRELANDS_WALK_TWO_HIS_FINDINGS_LIVE`. Each entry below waits for his scope review of the next version.
+
+- **Fire grows with the wind (polish, by his word).** His words: "the fire is still lethargic and unimpressive. It burns
+  out rather than growing, as though the grass is not very flammable. That's a polish adjustment and does not fail this
+  run, it is a polish item. The note would be that fire should expand rather than contract on its own in the direction
+  of the wind."
+- **"The Burn is coming" comes from upwind.** His words: "It appeared at the edge of the map correctly. But it
+  immediately was extinguished because the wind was blowing against it. So the Burn event needs to read the wind and have
+  it approach from upwind or else it's a non-event, as a next version issue."
+- **Smoke that the player sees.** At the smoke station the hediff was applied and nothing on the screen showed smoke.
+  His words: "the next version must richly engage smoke. We need it all over. Tar in FlowWorks needs to produce smoke
+  when it burns. Terrain fires should as well, with smoke plumes you don't want to breathe. Ambient smoke enters the
+  screen during events like Choking smoke. So smoke as an entity needs to enter the game. I suspect it's all part of
+  FlowWorks myself". Which mod owns smoke is not decided. The census of every place that engages smoke, with the options
+  for its home, is `design/specs/2026-11-29-smoke-entity/census.md` (item
+  `RIMMANDRAKE_CENSUS_SMOKE_EVERY_PLACE_BEFORE_ENTITY_DESIGN`).
+- **An ash storm that buries everything like snow.** His words: "Next version I'd also like to watch an ash storm bury
+  everything like snow."
+- **Three in-game checks that no machine ran on the walked build.** The ash-cover fix 235a595465 touches `P_mapgen_log`,
+  `sc_grass_seen_under_ash` and `sc_smoke_weather_chokes`. He saw grass under ash and the smoke hediff at his walk, and
+  the staging run looked at both on the fixed build. Nobody read the map generation log on the fixed build. The three
+  checks run in the first in-game visit of the next version.
