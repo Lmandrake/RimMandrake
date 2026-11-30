@@ -117,8 +117,10 @@ def ledger_measures(events, now, world=None, tl=None):
                   unit="waits over 3 d")
     rs = r.get("owner_wait_resolved") or {}
     if not rs.get("n"):
-        out["D2"] = U("reads 0 resolved in the last day: a suspect zero (resolutions made without a `needs` change "
-                      "are missed); probe owed, OWNER_WAIT_RESOLVED_PROBE_ZERO_READING")
+        # The meter sees a close, a drop and a `needs` change (probe 2026-11-05, OWNER_WAIT_RESOLVED_PROBE_ZERO_READING),
+        # so an empty day is a real empty day: no wait time to read, not a zero.
+        out["D2"] = U("no wait for him ended in the last day (by a close, a drop or a `needs` change), so there is no "
+                      "wait time to read")
     else:
         out["D2"] = M(round(rs["p90_d"] * 24, 1) if rs.get("p90_d") is not None else None, asof, n=rs["n"],
                       p50_h=round((rs.get("median_d") or 0) * 24, 1), unit="h p90")

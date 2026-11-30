@@ -61,6 +61,17 @@ check("O2: a red named only by a CLOSED item is unowned", o["O2"]["v"] == 1 and 
 o = S.offline_measures(evs, world, NOW, ny={"why": "no file"}, crs=S.M(3, NOW), mx={"O4": S.U("fixture")})
 check("O1/O2 UNMEASURED when the nightly file is unreadable", o["O1"]["m"] == o["O2"]["m"] == "UNMEASURED")
 
+# ---- D2 with no wait resolved: UNMEASURED with what it saw, never "probe owed" (the probe closed 2026-11-05, 67948d7e3c)
+_rc = S.RFM.compute
+S.RFM.compute = lambda *a, **k: {"owner_wait_resolved": {"n": 0}, "rework": {"filed": 1, "cause_already_done": 0}}
+try:
+    d2 = S.ledger_measures([], NOW, world=NS(items={}), tl={})["D2"]
+finally:
+    S.RFM.compute = _rc
+check("D2: no wait resolved in the day is UNMEASURED, never 0", d2["m"] == "UNMEASURED" and d2["v"] is None, d2)
+check("D2: its why names what it saw and owes no closed probe", "probe owed" not in d2["why"]
+      and "no wait for him ended" in d2["why"], d2)
+
 # ---- modcheck fold (item 2): O4 never a 0 standing for "no minutes"
 real_compute = S.MX.compute
 
