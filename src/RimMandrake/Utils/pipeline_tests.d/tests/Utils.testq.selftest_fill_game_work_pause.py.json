@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/pipeline_admit.py",
+    "src/RimMandrake/Utils/testq/testq.py",
+    "src/RimMandrake/Utils/testq/steward.py",
+    "src/RimMandrake/Utils/testq/fault_monitor.py",
+    "src/RimMandrake/Utils/testq/repeat_guard.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "design/specs/2026-11-30-testq-filler/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY: during the game work pause the filler queued Scarlands guard chains=chotrix 37 times on SteveDesktop in two days (2026-11-29/30)"
+}

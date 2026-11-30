@@ -1,0 +1,49 @@
+# BOUNDARY: the test queue's idle filler, Design Version 0.1.0
+
+Code: `fill_plan`, `pause_applies`, `pause_text_for` and `pause_refusal` in `src/RimMandrake/Utils/testq/testq.py`;
+`game_pause_text_for` and `game_pause_refusal` in `src/RimMandrake/Utils/testq/pipeline_admit.py`; the pause line of
+`rerun_job` in `src/RimMandrake/Utils/testq/fault_monitor.py`; the GAME_PAUSED state of `lane_state` in
+`src/RimMandrake/Utils/testq/steward.py`. Item: `RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`, written
+Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Each promise has a test of its name in
+`src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py`.
+
+## The failure that happened
+
+- On 2026-11-29 and 2026-11-30 the game work pause was on (`list_dispatch.py status`: "game work is paused ...
+  advancing: Pyrelands, FlowWorks"). In those two days the idle filler queued `Scarlands guard chains=chotrix` 37 times
+  on SteveDesktop, and guard jobs of twelve more mods that do not advance. The owner saw it twice.
+- The ticket lane reads the pause (`list_dispatch.game_work`). The filler did not. The one rule that kept a test job of
+  a mod that is not live off SteveDesktop was the SteveDesktop work switch, and he lifted that switch on 2026-11-29.
+
+## ACCEPTS (the only inputs this is built for)
+
+- **the-pause-setting.** The `game_work_pause` key of `src/RimMandrake/rimflow/list_dispatch.json`, read through the
+  ticket lane's own reader, `list_dispatch._game_pause_setting`, loaded by path. A test names its own file in
+  `RM_GAME_PAUSE_FILE`.
+- **the-live-queue.** The pause binds the live queue (`TESTQ_QUEUE` unset, or the live path), or a queue whose test sets
+  `RM_GAME_PAUSE_FILE`. A selftest's own queue without that variable is not the live lane (the rule of
+  `switch_applies`).
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-submitted-job.** A job that a pipeline run, the visit feed or a person submits is not refused by the pause. Only
+  the queueing that the lane does by itself asks it: the idle filler and the fault-window rerun.
+- **a-job-already-queued.** A filler job that was pending or running when the pause began runs on. Cancel it with
+  `testq.py cancel`, with the pause as the reason.
+- **a-mod-name-in-another-spelling.** The advancing list is compared by exact mod folder name, as
+  `list_dispatch.game_work` compares it.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **filler-obeys-the-game-work-pause.** While the pause is on, `fill_plan` of a mod that is not in its advancing list
+  reads verdict `game_paused`, and the text names the pause and the advancing mods. The fault-window rerun queues no
+  job of such a mod. The fill plan of an advancing mod passes, and a job that a pipeline run submits for an advancing
+  mod passes. An Ops job is never refused. With the pause off, or with no pause key, the filler fills as before. A
+  pause that cannot be read, or that is malformed, admits nothing, and the text says `could not look` with the cause.
+- **steward-reads-the-pause-as-settled.** When every mod of the filler's list reads `game_paused`, `switched` or
+  `held`, and at least one reads `game_paused`, the steward's state is GAME_PAUSED: settled, never a fault, and never
+  IDLE_EMPTY. So the steward opens no lane incident and starts no repair run for an idle lane during the pause.
+- **no-rerun-of-a-same-result-selection.** (PLANNED: RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY) The
+  filler does not queue a selection again when its last job ended DONE with the same rows not PASS, and nothing that
+  the selection reads changed since: the mod's source and the harness paths of `repeat_guard.HARNESS`. The reason
+  names what lets it run again. After a change in the mod's source, it is queued.

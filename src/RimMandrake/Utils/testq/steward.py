@@ -33,6 +33,9 @@ What it knows (section 6.1), first match wins:
   SWITCHED         SteveDesktop's Claude work is pipeline only (rimflow/host_work_switch.py) and EVERY mod of the filler's
                    list is refused by it (fill_plan verdict "switched": no mod is live): the owner's order, never a fault
                    and never aged; a fill.stop beside it is not read. A live mod keeps its own state
+  GAME_PAUSED      the owner's game work pause (rimflow/list_dispatch.json) is on and EVERY mod of the filler's list is
+                   refused by it, by the switch or by his hold, at least one by the pause (fill_plan verdict
+                   "game_paused"): his order, never a fault and never aged; a mod it lets advance keeps its own state
   EXHAUSTED        the fill's gap scan found nothing to do at all (fill_plan verdict "exhausted"): not a fault,
                    and it ends an incident
   TICK_STOPPED     (after RUNNING and PAUSED: a job running or an intentional pause is not a fault) testq-tick.timer is not active on this machine (stopped by hand or by another seat): nothing is
@@ -142,6 +145,11 @@ def path(*parts):
 
 def iso(epoch):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch))
+
+
+# fill_plan verdicts that are an order of the owner (or the Conductor's act), never a lane fault: the host work switch, the
+# game work pause, his hold on a mod
+ORDER_VERDICTS = {"switched", "game_paused", "held"}
 
 
 def mods_default():
@@ -340,6 +348,10 @@ def lane_state(now, mods=None, prev=None):
         by.setdefault(p["verdict"], []).append(m)
     if plans and len(by.get("switched", [])) == len(plans):   # every mod refused by the owner's order (host_work_switch.py): intended, never a fault
         return _st("SWITCHED", plans[by["switched"][0]]["text"][:240], None, settled=True)
+    if plans and by.get("game_paused") and set(by) <= ORDER_VERDICTS:   # the game work pause, the switch and his holds refuse every mod
+        return _st("GAME_PAUSED", "the game work pause refuses the filler every mod it would fill (%d paused%s): %s" % (
+            len(by["game_paused"]), "".join(", %d %s" % (len(by[v]), v) for v in sorted(set(by) - {"game_paused"})),
+            plans[by["game_paused"][0]]["text"][:200]), None, settled=True)
     if "brake" in by:
         tails = [t for m in by["brake"] for t in plans[m].get("tail") or [] if t]
         jobs = [t["job"]["id"] if isinstance(t.get("job"), dict) else t.get("job") for t in tails]

@@ -1874,6 +1874,30 @@ def switch_applies():
     return bool(os.environ.get("RM_HOST_SWITCH_FILE")) or os.path.realpath(QHOME) == os.path.realpath(LIVE_QHOME)
 
 
+def pause_applies():
+    """The owner's game work pause binds the live queue, or a queue whose test names its own pause file
+    (RM_GAME_PAUSE_FILE, a list_dispatch.json); a selftest's queue is not the live lane (the switch_applies rule)."""
+    return bool(os.environ.get("RM_GAME_PAUSE_FILE")) or os.path.realpath(QHOME) == os.path.realpath(LIVE_QHOME)
+
+
+def pause_text_for(mod):
+    """-> why the game work pause keeps the filler off MOD (pipeline_admit.game_pause_text_for), or None."""
+    if not pause_applies():
+        return None
+    import pipeline_admit as PA
+    return PA.game_pause_text_for(mod, os.environ.get("RM_GAME_PAUSE_FILE") or None)
+
+
+def pause_refusal(job):
+    """-> the refusal record when the game work pause holds JOB's mod, else None. Asked by the queueing the lane does by
+    itself: the filler (fill_plan) and the fault-window rerun (fault_monitor.rerun_job). A job that a pipeline run or a
+    person submits is not refused by the pause (hold_refusal does not ask here)."""
+    if not pause_applies():
+        return None
+    import pipeline_admit as PA
+    return PA.game_pause_refusal(job, os.environ.get("RM_GAME_PAUSE_FILE") or None)
+
+
 def held_fill(mod):
     """-> why the filler and the sweep queue nothing for MOD (it is on the owner's hold), or None."""
     import pipeline_admit as PA
@@ -2325,6 +2349,8 @@ def fill_plan(mod, n, cap, *, now=None):   # now keyword-only: an old (.., day_s
     """-> {"verdict", "text", ...}: what `fill MOD` would do now, without doing it. Shared by `cmd_fill` and the
     steward (steward.py), so the lane's brakes are read from ONE place. verdict:
       switched SteveDesktop's Claude work is pipeline only (rimflow/host_work_switch.py): the filler queues no job of a mod that is not live
+      game_paused  the owner's game work pause is on and MOD is not in its advancing list, or the pause cannot be read
+               (pause_text_for; on every lane, with or without the switch)
       stopped  fill.stop exists          paused  the lane is paused       busy    ready work waits or no game is free
       cap      the daily job backstop                                     brake   last two filler jobs not DONE (a cancel is not counted: brake_tail),
                                                                           and no DONE+canary job since (lane_proven_after)
@@ -2339,6 +2365,9 @@ def fill_plan(mod, n, cap, *, now=None):   # now keyword-only: an old (.., day_s
     sw = PA.switch_text_for(mod) if switch_applies() else None    # before fill.stop: the switch is the owner's order; a live mod's jobs pass it
     if sw:
         return {"verdict": "switched", "text": "switched: " + sw}
+    gp = pause_text_for(mod)      # the owner's order too: before fill.stop, and a mod it holds is never ranked
+    if gp:
+        return {"verdict": "game_paused", "text": "game_paused: " + gp}
     stop = q("fill.stop")
     if os.path.exists(stop):
         return {"verdict": "stopped", "text": "stopped: %s exists" % stop}

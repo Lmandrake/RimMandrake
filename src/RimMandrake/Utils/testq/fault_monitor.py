@@ -286,8 +286,8 @@ def rerun_job(rec, now=None):
     job = rec["job"]
     if not (job.get("item") or job.get("row_items")):
         return None
-    if T.hold_refusal(job):     # a rerun is a new queueing: a mod on the owner's hold is not re-queued
-        return None
+    if T.hold_refusal(job) or T.pause_refusal(job):     # a rerun is a new queueing: a mod on the owner's hold, or one the
+        return None                                     # game work pause holds, is not re-queued
     now = time.time() if now is None else now
     span = job_span(rec)
     if not span or now - span[1] > RERUN_WITHIN_S:

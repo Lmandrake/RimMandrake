@@ -11,6 +11,11 @@ selection may be submitted and filled whatever its pipeline stage.
 The host work switch (rimflow/host_work_switch.py) refuses a test job of a mod that is not live on SteveDesktop; a live
 mod's job passes (owner, by card 2026-11-25 11:02 PM PST; live_mod, switch_refusal).
 
+The owner's game work pause (rimflow/list_dispatch.json game_work_pause, the ticket lane's own setting) binds the jobs the
+lane queues by itself, the idle filler and the fault-window rerun: while it is on, they queue a job only for a mod in its
+advancing list (game_pause_refusal; testq.pause_refusal; item RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY).
+A job that a pipeline run or a person submits is not this rule's.
+
 One refusal stays: a mod on the owner's hold (src/RimMandrake/rimflow/mod_owner_hold.json, his 2026-11-16 hold on the
 biome mods other than Pyrelands; he or the Conductor lifts it, owner 2026-11-19). An unreadable hold list refuses every test: nothing is queued that
 cannot be proved unheld. Ops jobs are not tests and are never refused: the requesters in OPS_REQUESTERS (the
@@ -167,6 +172,73 @@ def switch_refusal(job):
                 "the switch is lifted or %s is live in the pipeline" % job.get("mod"),
                 "submit it to the Archmagi lane (--lane archmagi), or as pipeline proof lines (--proofs)", "held")
     r["clause"] = "host_work_switch"
+    return r
+
+
+GAME_PAUSE_CLAUSE = "game_work_pause"
+GAME_PAUSE_CRITERION = ("while the owner's game work pause is on, the test lane queues by itself (the idle filler, the "
+                        "fault-window rerun) only jobs of a mod in its advancing list (rimflow/list_dispatch.json)")
+
+
+def _ld():
+    """rimflow/list_dispatch.py, loaded by its path: the ticket lane's own reader of the game work pause
+    (_game_pause_setting). rimflow is on sys.path only while it loads, and sys.path is put back after (the rule of _moh:
+    rimflow on testq's path once made `import repeat_guard` find rimflow's namesake)."""
+    m = sys.modules.get("list_dispatch")
+    if m is not None:
+        return m
+    import importlib.util
+    d = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow"))
+    saved = list(sys.path)
+    sys.path.insert(0, d)       # its own `from settings_source import settings_path`
+    try:
+        spec = importlib.util.spec_from_file_location("list_dispatch", os.path.join(d, "list_dispatch.py"))
+        m = importlib.util.module_from_spec(spec)
+        sys.modules["list_dispatch"] = m
+        spec.loader.exec_module(m)
+    except BaseException:
+        sys.modules.pop("list_dispatch", None)
+        raise
+    finally:
+        sys.path[:] = saved
+    return m
+
+
+def game_pause_text_for(mod, path=None):
+    """-> None when the game work pause lets the lane queue a job of MOD by itself (no pause setting, a pause that is
+    off, or MOD in its advancing list), else why not. PATH: the settings file (None: list_dispatch.json). A pause that
+    cannot be read admits nothing, and the text says `could not look` with the cause."""
+    try:
+        ld = _ld()
+        s = ld._game_pause_setting(path)
+    except Exception as e:      # noqa: BLE001 - could not look is never "the pause is off"
+        return "could not look whether game work is paused: %s (%s: %s)" % (
+            os.path.basename(path or "list_dispatch.json"), type(e).__name__, str(e)[:200])
+    if not s or not s["on"]:
+        return None
+    adv = s["advancing_mods"]
+    if mod in adv:
+        return None
+    return "%s%s; %s is not an advancing mod (advancing: %s); lift: %s" % (
+        ld.GAME_PAUSE_PREFIX, s.get("reason") or "no reason written", mod or "a job that names no mod",
+        ", ".join(adv) or "none", ld.GAME_LIFT)
+
+
+def game_pause_refusal(job, path=None):
+    """-> a refusal record when the game work pause holds JOB's mod (game_pause_text_for), else None. Only the jobs the lane
+    queues by itself ask here (testq.pause_refusal); an Ops job is not a test and is never refused."""
+    job = job or {}
+    if job.get("requested_by") in OPS_REQUESTERS:
+        return None
+    why = game_pause_text_for(job.get("mod"), path)
+    if not why:
+        return None
+    mod = job.get("mod")
+    r = _refuse(mod, why, "the pause is lifted, or %s is in its advancing list" % mod,
+                "the owner or the Conductor lifts the pause or names %s as advancing (list_dispatch.py pause game)" % mod,
+                "held")
+    r.update(clause=GAME_PAUSE_CLAUSE, criterion=GAME_PAUSE_CRITERION,
+             criterion_why="the owner's game work pause (rimflow/list_dispatch.json game_work_pause), the ticket lane's own")
     return r
 
 
