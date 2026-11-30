@@ -147,6 +147,26 @@ def main():
         sb = next(x for x in before["caps"] if x["id"] == target["id"])["d"]["status"]
         sa = next(x for x in after["caps"] if x["id"] == target["id"])["d"]["status"]
         ok(sb == "BUILT-UNPROVEN" and sa == "PROVEN-LIVE", "planted PASS flips %s: %s -> %s" % (target["id"], sb, sa))
+        # staleness is per row: an old proof file that carries other rows does not demote a cap whose PASS is current
+        # (polish line, fresh read 2026-11-28: one old proof_*.json marked the whole page STALE and hid every PROVEN-LIVE)
+        nsd = os.path.join(tmp, "ns")
+        os.makedirs(nsd)
+        json.dump({"mod_hash": cur_hash, "rows": [{"id": "FAKE_PLANTED_ROW", "status": "PASS", "detail": "now"}]},
+                  open(os.path.join(nsd, "validation_v2_result_20990101T000000.json"), "w"))
+        json.dump({"mod_hash": "deadbeef0000", "rows": [{"id": "FAKE_OLD_PROOF_ROW", "status": "PASS", "detail": "old"}]},
+                  open(os.path.join(nsd, "proof_zz_old.json"), "w"))
+        oth = next(x for x in base["caps"] if x["d"]["status"] == "BUILT-UNPROVEN" and x["id"] != target["id"])
+        caps3 = [dict(x, rows=x.get("rows", []) + ["FAKE_OLD_PROOF_ROW"]) if x["id"] == oth["id"] else x for x in caps2]
+        _nsd, H.NSDIR = H.NSDIR, nsd
+        try:
+            mixed = H.build(os.path.join(tmp, "f", "s.html"), states=states, caps=caps3)
+        finally:
+            H.NSDIR = _nsd
+        sm = next(x for x in mixed["caps"] if x["id"] == target["id"])["d"]["status"]
+        so = next(x for x in mixed["caps"] if x["id"] == oth["id"])["d"]
+        ok(sm == "PROVEN-LIVE" and not so["proven"] and so["stale_pass"] and "STALE" in mixed["result"],
+           "an old proof's row is STALE, a current row still proves %s (%s; old-row cap proven %s, stale_pass %s; %s)"
+           % (target["id"], sm, so["proven"], so["stale_pass"], mixed["result"]))
 
         # remains list: an open owning item lands in it, the same item closed does not
         nb = next(x for x in base["caps"] if x["d"]["status"] == "NOT BUILT")

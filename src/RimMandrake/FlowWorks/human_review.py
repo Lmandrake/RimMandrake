@@ -1147,13 +1147,18 @@ def probe(spec):
 
 
 # ------------------------------------------------------------------------------------------------ evidence sources
+class Rows(dict):
+    """{row_id: (status, detail)}, plus `stale_ids`: the rows whose winning source is not proven at today's mod_hash."""
+    stale_ids = frozenset()
+
+
 def latest_result(path=None):
-    """-> (label, {row_id: (status, detail)}). Newest validation_v2_result_*.json plus every proof_*.json."""
+    """-> (label, Rows). Newest validation_v2_result_*.json plus every proof_*.json."""
     files = [path] if path else sorted(glob.glob(os.path.join(NSDIR, "validation_v2_result_*.json")))[-1:]
     files += sorted(glob.glob(os.path.join(NSDIR, "proof_*.json"))) if not path else []
     # Every source competes per row on (carries the CURRENT mod_hash, then mtime): an older or stale PASS never
     # overwrites a current-hash FAIL, and a proof file's freshness is its own (GPT FF_validation_suite_1.2).
-    rows, best, fresh, src = {}, {}, {}, {}
+    rows, best, fresh, src = Rows(), {}, {}, {}
     for f in files:
         try:
             d = json.load(open(f, encoding="utf-8"))
@@ -1175,6 +1180,7 @@ def latest_result(path=None):
     stale = sorted({os.path.basename(f) for f in src.values() if fresh[f] != "mod_hash current"})
     if stale:
         label += " [STALE: rows from %s not proven at today's mod_hash]" % ", ".join(stale)
+    rows.stale_ids = frozenset(r for r, f in src.items() if fresh[f] != "mod_hash current")
     return label, rows
 
 
@@ -1214,12 +1220,16 @@ def result_is_stale(label):
 
 def derive_status(cap, rows, probe_fn=probe, stale=False):
     """-> dict(status, probes[(spec, ok)], live[(row, status)], proven, failed, stale_pass). The ONLY place status is
-    decided. A PASS from a STALE result (older mod_hash) does not prove today's code: it reads as built, not proven."""
+    decided. A PASS from a STALE result (older mod_hash) does not prove today's code: it reads as built, not proven.
+    `stale` is True (every row is stale), False, or a set of stale row ids (Rows.stale_ids): then only this cap's own
+    PASS rows decide whether its proof is stale."""
     pr = [(p, bool(probe_fn(p))) for p in cap.get("probes", [])]
     live = [(r, rows[r][0] if r in rows else "absent") for r in cap.get("rows", [])]
     failed = [r for r, s in live if s == "FAIL"]
     # one passing row does not prove a capability another of its rows FAILs: a mapped FAIL demotes it
     passed = any(s == "PASS" for _, s in live) and not failed
+    if isinstance(stale, (set, frozenset)):
+        stale = any(r in stale for r, s in live if s == "PASS")
     proven = passed and not stale
     oks = [ok for _, ok in pr]
     if proven:
@@ -1688,7 +1698,8 @@ def build(out=DEFAULT_OUT, result=None, states=None, probe_fn=probe, caps=None, 
     out_dir = os.path.dirname(out)
     os.makedirs(out_dir, exist_ok=True)
     rlabel, rows = latest_result(result)
-    stale = result_is_stale(rlabel)
+    stale = getattr(rows, "stale_ids", None)
+    stale = result_is_stale(rlabel) if stale is None else stale
     item_ids = sorted({c["item"] for c in caps})
     if states is None:
         states = ledger_states(item_ids)
