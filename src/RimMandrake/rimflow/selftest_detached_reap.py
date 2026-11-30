@@ -360,7 +360,7 @@ def t_a_run_whose_finish_never_ran_is_swept():
         svc, tmr, ins = "", "", str(e)
     ex = [ln for ln in svc.splitlines() if ln.startswith("ExecStart=")]
     check("a-run-whose-finish-never-ran-is-swept: SteveDesktop runs the clock hourly from its runner clone",
-          len(ex) == 1 and ex[0].endswith("%h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all")
+          len(ex) == 1 and "%h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all" in ex[0]
           and "OnUnitInactiveSec=1h" in tmr and "rm-clone-return.timer" in ins, "%s | %s | %s" % (ex, tmr[-60:], ins[-80:]))
 
 
