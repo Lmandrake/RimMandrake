@@ -1228,6 +1228,18 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                    fix="a fresh reader writes it per src/RimMandrake/rimflow/roles/walk_brief.md", cost="rerun",
                    why_sound="his ruling of 2026-11-17 (RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): one "
                              "fresh read writes the walk brief; it has no veto, so this is the stage's only exit check")
+            if to == "his_walk":
+                # RIMMANDRAKE_STAGE_PYRELANDS_WALK_ON_ARCHSMALL_PENS_SMOKE_UNREAD: Pyrelands and FlowWorks reached his walk
+                # with no walk_stage.json, so walk_stage.py could not stage the walk in one command
+                wsp, wsw = rel(mod, "version/walk_stage.json"), walk_stage_why(root, mod)
+                clause("walk_stage", "his walk is staged by one command: version/walk_stage.json (its save, rebuild steps "
+                       "and stations) reads as walk_stage.py needs it", not wsw, [wsp, rec_ref],
+                       observed=wsw or "%s reads" % wsp,
+                       would_pass="python3 src/RimMandrake/Utils/walk_stage.py %s --game ArchSmall reads READY" % mod,
+                       fix="write %s after design/concepts/GimmeSomeSlack/version/walk_stage.json: the walk save, the "
+                           "steps that rebuild it, one station per sign" % wsp, cost="edit",
+                       why_sound="his words of 2026-11-24 (walk_stage.py's docstring): staging a walk is one Python call "
+                                 "to the bridge, with no model call")
             # RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_TWO_FINDINGS_BACK_ELEVEN_FILED: his last walk's findings close first
             wo = walk_items_open(root, mod)
             wref = wo["path"] or rel(mod, WALK_BRIEF_DIR)
@@ -6504,6 +6516,16 @@ def landed_at_walk(root, mod, rec, n):
         return []
     ships = BM.RR.Relation(root, mod, {}).shipped_cs("HEAD")[0]
     return [sha for sha, files in log if any(f in ships or f.endswith(".xml") for f in files)]
+
+
+def walk_stage_why(root, mod):
+    """-> None when the mod's version/walk_stage.json reads as walk_stage.py needs it, else why not (one line)."""
+    try:
+        import walk_stage as WS
+        WS.load_config(mod, root=root)
+    except Exception as e:  # noqa: BLE001  walk_stage.Stop names the fault; anything else is a fault too
+        return "%s" % (getattr(e, "why", None) or e)
+    return None
 
 
 def walk_owed(root, mod, rec=None):

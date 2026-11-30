@@ -682,6 +682,16 @@ def main():
         os.remove(pins)
         with open(wb, "w") as f:
             f.write("written_by: fresh-reader-1\n\n%s" % body)
+        # RIMMANDRAKE_STAGE_PYRELANDS_WALK_ON_ARCHSMALL_PENS_SMOKE_UNREAD: his walk is staged by one command
+        wsj = os.path.join(root, "design", "concepts", "Pyrelands", "version", "walk_stage.json")
+        refused(M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="x"), "walk_stage",
+                "no version/walk_stage.json (Pyrelands reached his_walk without one, 2026-11-29)")
+        with open(wsj, "w") as f:
+            json.dump({"save": "WALK", "stations": [{"name": "s1", "rect": [1, 1, 0, 4]}]}, f)
+        refused(M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="x"), "walk_stage",
+                "a walk_stage.json with a bad station rect")
+        with open(wsj, "w") as f:
+            json.dump({"save": "WALK", "stations": [{"name": "s1", "rect": [1, 1, 4, 4]}]}, f)
         ok(M.advance(root, "Pyrelands", "his_walk", by="CONDUCTOR", why="walk brief arrival_1 written")["ok"],
            "Pyrelands moves to his_walk on a fresh reader's brief, no --steward-confirms")
         refused(M.advance(root, "Pyrelands", "passed", by="CONDUCTOR", why="x"), "owner_said",

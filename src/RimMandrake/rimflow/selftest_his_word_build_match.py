@@ -165,6 +165,8 @@ def run_walk_case(root, what):
     with open(wb, "w", encoding="utf-8") as f:
         f.write("written_by: fresh-reader-1\n\n" + "".join("## %s\nselftest text under %s\n\n" % (h, h)
                                                              for h in M.WALK_BRIEF_HEADINGS))
+    with open(os.path.join(d, "version", "walk_stage.json"), "w", encoding="utf-8") as f:     # the walk_stage clause
+        json.dump({"save": "WALK", "stations": [{"name": "s1", "rect": [1, 1, 4, 4]}]}, f)
     try:
         res = M.advance(root, P, "his_walk", by="CONDUCTOR", why="his ok", owner=NEWER)
         new.append((res["ok"], "his newer event, %s, a walk brief written: the mod moves to his_walk (%s)"
