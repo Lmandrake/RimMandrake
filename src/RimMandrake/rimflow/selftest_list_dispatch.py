@@ -315,7 +315,8 @@ def t_a_block_whose_predecessor_is_done_is_not_a_block():
         w = world(*(a for a in acts if a is not fin))
         if fin in acts:
             w.items[one].state = "done"
-        return LD().block_facts(w, w.items[two], NOW)
+        import start_check     # the facts of a park moved there from list_dispatch (one start check)
+        return start_check.block_facts(w, w.items[two], NOW)
     chk(lambda: bf(blk) == ([one], False), "its predecessor is open: it waits on it")
     chk(lambda: bf(blk, fin) == ([], False), "its predecessor is done: no wait and no block (the block of 2026-11-23)")
     chk(lambda: bf(blk, {"event": "supersede", "id": one, "by": three}) == ([three], False),

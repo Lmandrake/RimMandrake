@@ -128,17 +128,12 @@ def unit_alive(unit):
 # ---- which tickets (pure) -------------------------------------------------------------------------------------------
 
 def parked(it, now):
-    """-> why the ticket of tick facts `it` is parked, else None. The tick (list_dispatch.block_facts) writes a block
-    that holds as `waits_on` (its blocker is still open) or as `blocked` (no open blocker); both park it, as does a
-    dated wait still ahead. Reading only `blocked` sent two tickets blocked on an open item to Codex on 2026-11-30
-    (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)."""
-    if it.get("waits_on"):
-        return "parked: it waits on the open item(s) %s" % ", ".join(it["waits_on"])
-    if it.get("blocked"):
-        return "parked: a block"
-    if it.get("wait_until") and it["wait_until"] > now:
-        return "parked: a dated wait"
-    return None
+    """-> why the ticket of tick facts `it` is parked, else None: start_check.check_facts, the one answer of every
+    launcher (design/specs/2026-11-30-one-start-check/boundary.md). A private reading of only `blocked` sent two tickets
+    blocked on an open item to Codex on 2026-11-30 (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)."""
+    import start_check as SC
+    p = SC.check_facts(it, now)
+    return None if p is None else "parked: %s" % p.why
 
 
 def eligible(it, rx, now):

@@ -314,27 +314,13 @@ def read():
     return open_homes(stores["items"], list(sec["stage_of"])), stores["items"]
 
 
-class _World(object):
-    """The one field priority.block_holds reads of a world: its items."""
-    def __init__(self, items):
-        self.items = items
-
-
 def parked(items, it, now):
-    """-> why `it` is parked (a block that holds, or a dated wait still ahead), else None. A parked ticket goes to no lane
-    and to no Codex run: list_dispatch.py reads the same block and wait and launches nothing on it."""
-    import model as LM
-    e = LM.iso_epoch(it.wait_until) if getattr(it, "wait_until", None) else None
-    if e is not None and e > now:
-        return "waits until %s: %s" % (it.wait_until, it.wait_reason or "no reason given")
-    if getattr(it, "blocked", None):
-        up = os.path.dirname(HERE)
-        if up not in sys.path:
-            sys.path.insert(0, up)          # priority imports only as rimflow.priority
-        from rimflow import priority as PR
-        if PR.block_holds(_World(items), it, now):
-            return "blocked: %s" % PR.block_line(it)
-    return None
+    """-> why `it` is parked (a block that holds, or a dated wait ahead or unreadable), else None: start_check.check,
+    the one answer of every launcher (design/specs/2026-11-30-one-start-check/boundary.md). A parked ticket goes to no
+    lane and to no Codex run."""
+    import start_check as SC
+    p = SC.check(items, it, now)
+    return None if p is None else p.why
 
 
 def offer(items, ids, modset, reading=None, now=None):

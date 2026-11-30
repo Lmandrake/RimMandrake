@@ -2177,15 +2177,22 @@ try:
         "held": [i for i in items if CR.holds(items, item, i)]}
 except Exception as e:
     rest = {"blind": "%s: %s" % (type(e).__name__, e)}
+try:
+    import time
+    import start_check as SC
+    start = SC.facts(items, it, time.time())
+except Exception as e:
+    start = {"unreadable": "%s: %s" % (type(e).__name__, e)}
 print(json.dumps({"state": getattr(it, "state", None), "wait_until": getattr(it, "wait_until", None), "rest": rest,
-                  "home": getattr(it, "home", None),
+                  "home": getattr(it, "home", None), "start": start,
                   "notes": [e for e in evs if e.get("id") == item and e.get("event") == "note"]}))
 """
 
 
 def read_item(clone, item):
-    """-> {"state", "wait_until", "home", "notes"} for the item as the run's clone folds its ledger (the run's own close sits there before
-    any other clone pulls it), or None when that cannot be read."""
+    """-> {"state", "wait_until", "home", "start", "notes"} for the item as the run's clone folds its ledger (the run's
+    own close sits there before any other clone pulls it), or None when that cannot be read. start: start_check.facts,
+    the item's park."""
     try:
         r = subprocess.run([sys.executable, "-c", READ_ITEM, item], cwd=clone, capture_output=True, text=True,
                            timeout=300, stdin=subprocess.DEVNULL)  # budget: class=rimflow
@@ -2967,7 +2974,8 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
                            seat=args.seat.upper(), next_act_owner=args.next_act_owner,
                            env=["%s=%s" % kv for kv in env.items()], effort=args.effort,
                            by_program=getattr(args, "by_program", None),
-                           despite_load=getattr(args, "despite_load", None))
+                           despite_load=getattr(args, "despite_load", None),
+                           despite_park=getattr(args, "despite_park", None))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -3030,6 +3038,41 @@ def hand_load_hold(args, reader=None):
     return held, note, {}
 
 
+PARK_READER = None      # a test's stand-in for start_check.read_items (-> the ledger's items, or raises)
+
+
+def hand_park_hold(args, reader=None, now=None, env=None):
+    """-> (held text or None, extra fields for the run's record, env for the run). A hand launch (no --by-program) of a
+    parked ticket (a block that holds, a dated wait ahead or unreadable: start_check, the one answer of every launcher)
+    is refused with the reason and its path to pass; --despite-park WHY launches it anyway (the Conductor window or the
+    owner only): the record keeps WHY and the park, and the run's own `rimflow claim` of that one ticket passes the door
+    (RM_START_DESPITE_PARK). A program's launch is decided by the program, never held here. A ledger that cannot be
+    read holds the launch, named. Page: design/specs/2026-11-30-one-start-check/boundary.md."""
+    import principal
+    import start_check as SC
+    if getattr(args, "by_program", None):
+        return None, {}, {}
+    why = (getattr(args, "despite_park", None) or "").strip()
+    if why and principal.who(env=env) is None:
+        return ("REFUSED: %s %r: a launched run, or a seat that is not the Conductor window or the owner, never gives "
+                "this flag" % (SC.FLAG, why)), {}, {}
+    try:
+        items = (reader or PARK_READER or SC.read_items)()
+    except Exception as e:  # noqa: BLE001 - could not look: the hand launch holds, and says so
+        if why:
+            return None, {"despite_park": why, "park": "UNMEASURED: the ledger could not be read (%s)" % e}, {
+                SC.ENV: "%s: %s" % (args.item, why)}
+        return ("REFUSED: a hand launch of %s: the ledger could not be read (%s: %s), so whether the ticket is parked "
+                "is unknown. Give %s \"<why it starts anyway>\" to launch it." % (args.item, type(e).__name__, e,
+                                                                                SC.FLAG)), {}, {}
+    p = SC.check(items, items.get(args.item), time.time() if now is None else now)
+    if p is None:
+        return None, {}, {}
+    if why:
+        return None, {"despite_park": why, "park": p.why}, {SC.ENV: "%s: %s" % (args.item, why)}
+    return SC.refusal(args.item, p, "a hand launch"), {}, {}
+
+
 def hand_admit_of(args):
     """-> work_bundle.hand_admit for a hand launch (no --by-program, no --skip-launch-checks), else None: a program
     reads the bundles in its own sort, and the bypass is the Conductor's (boundary
@@ -3079,6 +3122,10 @@ def main(argv=None):
     a.add_argument("--by-program", metavar="NAME",
                    help="a program wrote the brief (work_bundle, maturation, list_dispatch, ...): its prose faults are "
                         "never returned before the start, even from the Conductor window; they print as a note after")
+    a.add_argument("--despite-park", metavar="WHY",
+                   help="a hand launch of a parked ticket (a block that holds, a dated wait ahead) is refused; WHY "
+                        "launches it anyway (the Conductor window or the owner only), is kept on the run record, and "
+                        "lets the run's own claim of that one ticket pass (start_check.py)")
     a.add_argument("--despite-load", metavar="WHY",
                    help="a hand launch over the machine's load line (list_dispatch.json machine_load_per_core times the "
                         "cores) is held; WHY starts it anyway and is kept on the run record")
@@ -3114,6 +3161,11 @@ def main(argv=None):
             except EF.UnderFloor as e:
                 print("REFUSED: --effort %s: %s" % (args.effort, e))
                 return 2
+        park_held, park_extra, park_env = hand_park_hold(args)
+        if park_held:
+            print(park_held)
+            return 2
+        env.update(park_env)
         if args.host and args.host.strip().lower() not in ("archmagi", "local"):
             return launch_on_host(args, brief, env)
         budget, carried = args.budget_usd, ""
@@ -3136,6 +3188,7 @@ def main(argv=None):
         else:
             extra = {"continue_on_cap": args.continue_on_cap} if args.continue_on_cap > 0 else {}
             extra.update(load_extra)
+            extra.update(park_extra)
             if args.effort:
                 extra["effort"] = args.effort
             if args.next_act_owner:

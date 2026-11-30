@@ -116,6 +116,7 @@ for _p in (HERE, os.path.join(REPO, "src", "RimMandrake", "Utils")):
 import failure_class as FC  # noqa: E402
 from form_fault import FORM_HEAD  # noqa: E402
 import new_machinery_review as NMR  # noqa: E402
+import start_check as SC  # noqa: E402
 
 ITEM = "RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST"
 UNIT = "rm-list-dispatch.service"
@@ -832,24 +833,32 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if claimed:
             put("claimed", "%s and no lane run is on it" % claimed)
             continue
-        if it.get("waits_on"):
-            put("waits_on", "it waits on the open item(s) %s" % ", ".join(it["waits_on"]))
+        # the park: start_check, the one answer of every launcher (design/specs/2026-11-30-one-start-check). Two
+        # passes stay the tick's own: an aged block with no end goes to Shape (block_stale), and the steward's
+        # lane-cause offer (offer) works a ticket past the steward's block; a dated wait ahead still parks either
+        pk = SC.check_facts(it, now)
+        if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
+            pk = SC.check_facts(dict(it, blocked=False), now)
+        if pk is not None and pk.kind == "waits_on":
+            put("waits_on", "it waits on the open item(s) %s" % ", ".join(pk.on))
             continue
-        if it.get("blocked") and not it.get("block_stale") and not offer:
-            put("blocked", "the item is blocked: %s" % (it.get("blocked_reason") or "no reason given"))
+        if pk is not None and pk.kind == "blocked":
+            put("blocked", "the item is blocked: %s" % (pk.reason or "no reason given"))
+            continue
+        if pk is not None and pk.kind == "waiting":
+            put("waiting", ("it waits until %s: %s" % (pac(pk.until), pk.reason or "no reason given")) if pk.until
+                else pk.why)
             continue
         wu = it.get("wait_until")
         # a wait that passed on a lane item: one second look, unless a lane run launched since the date was that look
         since = bool(wu) and any((a.get("at") or 0) >= wu for a in done)
         look = bool(wu) and wu <= now and not shape and it.get("second_look") and not since
         if wu and not look and not take and not (since and wu <= now):
-            if wu > now:
-                put("waiting", "it waits until %s: %s" % (pac(wu), it.get("wait_reason") or "no reason given"))
-            elif not shape:     # a due item with no check goes on to Shape: that is the second look
+            if not shape:     # a due item with no check goes on to Shape: that is the second look (a wait ahead parked above)
                 put("reshape", "its wait to %s passed and the check still fails; it is an old item that nobody named, and a "
                                "date never launches old work: name it (`rimflow shape %s --enter`) for a second look"
                     % (pac(wu), iid))
-            if wu > now or not shape:
+            if not shape:
                 continue
         if it.get("held"):
             put("held", it["held"])
@@ -1710,23 +1719,6 @@ def lane_cause_facts(x, op):
         return {"unreadable": "%s: %s" % (type(e).__name__, e)}
 
 
-def block_facts(world, x, now):
-    """-> (the open items that x's block waits on, whether a block with no open predecessor still holds). Whether a block
-    holds at all is priority.block_holds, the one rule of every offer path."""
-    up = os.path.dirname(HERE)
-    if up not in sys.path:
-        sys.path.insert(0, up)          # priority imports only as rimflow.priority
-    from rimflow import priority as PR
-    if not PR.block_holds(world, x, now):
-        return [], False
-    waits = []
-    for on in PR.block_ons(x):
-        b = PR.follow(world, on)[0]
-        if b is not None and b.state not in CLOSED and b.id not in waits:
-            waits.append(b.id)
-    return waits, not waits
-
-
 # The age line (P-5 of the retired Producer's weekly backlog review, revived by the Conductor 2026-11-25 as a line of
 # this lane; table design/RimMandrake/retired_v3_role_duties_2026-11-23.md). Measured 2026-11-24: 30 items blocked past
 # 3 days, 18 of them with a `needs` window that had opened since, and no program looked at one. Only these two `needs`
@@ -1989,14 +1981,8 @@ def old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods):
     homes = LH.place_rows(open_, reading, mods, before)
     placed = set(i for i, _f in homes)
 
-    def parked(i):
-        x = open_[i]
-        if x.wait_until:
-            t = LM.epoch(x.wait_until)
-            if t is None or t > now:
-                return True
-        waits, blocked = block_facts(w, x, now)
-        return bool(waits or blocked)
+    def parked(i):      # start_check: the one answer of every launcher
+        return SC.check(w.items, open_[i], now) is not None
 
     def off(i):
         o, cnl = _off(i, mod_of(i, open_[i].title, mods), work_of(open_[i], lambda: reading(open_[i])))
@@ -2146,15 +2132,9 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
         lw = WB.lease_hold(x, now, ended)       # a live lease, or a launched run whose lease lapsed
         if lw:
             return lw if isinstance(lw, str) else "it is under a live lease (%s)" % x.owner
-        if x.wait_until:
-            t = LM.epoch(x.wait_until)
-            if t is None or t > now:
-                return "it waits until %s: %s" % (x.wait_until, x.wait_reason or "no reason given")
-        waits, blocked = block_facts(w, x, now)
-        if waits:
-            return "it waits on the open item(s) %s" % ", ".join(waits)
-        if blocked:
-            return "it is blocked: %s" % (x.blocked_reason or "no reason given")
+        pk = SC.check(w.items, x, now)     # start_check: the one answer of every launcher
+        if pk is not None:
+            return pk.why
         mod = mod_of(i, x.title, mods)
         o, cnl = _off(i, mod, work_of(x, lambda: mw_of(i)))
         if o or cnl:
@@ -2212,7 +2192,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         sf = LS.facts(x)
         sdue, swhy = LS.due(sf, cfg, now)
         stale = None
-        if x.blocked and block_facts(w, x, now) == ([], True):     # a block that holds, with no open predecessor
+        pk0 = SC.check(w.items, x, now)
+        if pk0 is not None and pk0.kind == "blocked":     # a block that holds, with no open predecessor
             bmw = ({"mod": None, "why": mw_cause, "unreadable": mw_cause} if mw_mods is None else
                    MW.reading(x, mw_mods, LM.ITEMS))
             import work_bundle as WB
@@ -2245,9 +2226,9 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
         cdue = LM.epoch(x.wait_until) if cwait and not wact else None
         if not listed(x.effect, acc, sdue, sf["route"], lane_cause, ww, take=cdue is not None and cdue <= now):
             continue
-        waits, blocked = block_facts(w, x, now)
-        d = {"state": x.state, "blocked": blocked, "blocked_reason": x.blocked_reason,
-             "effect": x.effect, "waits_on": waits, "events": len(x.history), "title": x.title, "kind": x.kind,
+        d = dict(SC.facts(w.items, x, now))     # the park's facts (start_check): waits_on, blocked, wait_until, ...
+        d.update({"state": x.state,
+             "effect": x.effect, "events": len(x.history), "title": x.title, "kind": x.kind,
              "filed": LM.epoch(x.created_at) if x.created_at else None, "blocks_others": iid in waited_on,
              "caused_by": x.caused_by, "needs": getattr(x, "needs", None), "home": (getattr(x, "home", None) or {}).get("home"), "mod_work": mw, "lane_cause": lane_cause, "shape_due": sdue, "shape_why": swhy, "route": sf["route"],
              "shape_size": sf["size"], "shape_at": sf["shape_at"], "shape_unit": sf["shape_unit"],
@@ -2255,16 +2236,11 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
              "live_promise": bool(getattr(x, "live", None) or getattr(x, "live_broken", None)),
              # a Shape split is a naming: the run that wrote it read the old item against now (old-work filter)
              "second_look": bool(sf["named"] or sf["shape_at"] or (sf["filed"] and cfg.get("shape_from")
-                                                 and sf["filed"] >= LS._epoch(cfg["shape_from"])))}
+                                                 and sf["filed"] >= LS._epoch(cfg["shape_from"])))})
         if ww:
             d["walk_wait"] = ww
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
-        if x.wait_until:
-            try:
-                d["wait_until"], d["wait_reason"] = LM.epoch(x.wait_until), x.wait_reason
-            except Exception:  # noqa: BLE001 - an unreadable date is not "no wait"
-                d["blocked"], d["blocked_reason"] = True, "its wait date %r cannot be read" % x.wait_until
         if cwait:
             d["conductor_wait"] = True      # its reason names the Conductor: a take run at its date (decide)
             if wact:
@@ -2330,7 +2306,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                 ref = WB.refusals(evs)
                 busy = set(m for b in bundles.values() if b.get("state") in WB.LIVE_STATES for m in b.get("members") or [])
                 join = join_candidates(cands, now, want=set(systems.values()), system=sys_of,
-                                       facts=lambda x: block_facts(w, x, now), lease=lambda x: LM.lease_status(x, now),
+                                       facts=lambda x: SC.block_facts(w, x, now), lease=lambda x: LM.lease_status(x, now),
                                        off=lambda i: _off(i, mod_of(i, cands[i].title, mods), work_of(
                                            cands[i], lambda: {"mod": None, "unreadable": mw_cause} if mw_mods is None
                                            else MW.reading(cands[i], mw_mods, LM.ITEMS))),
@@ -2933,8 +2909,14 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
                                      + ([it["shape_unit"]] if it.get("shape_unit") else []))
         else:
             brief = brief_text(iid, it, row)
-        rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it),
-                                   **({"host": row["host"]} if row.get("host") else {}))
+        # a row that decide launched past the ticket's park by the tick's own rule (an aged endless block, the steward's
+        # lane-cause offer): the run's own `rimflow claim` of this one ticket passes the door (start_check.ENV)
+        pk = SC.check_facts(it, now)
+        kw = {"host": row["host"]} if row.get("host") else {}
+        if pk is not None:
+            kw["env"] = {SC.ENV: "%s: the ticket lane launched a %s run past its park by its own rule (%s)" % (
+                iid, row.get("kind") or "work", _one(pk.why, 200))}
+        rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
         ok = rc == 0 and bool(unit)
         s.pop("told", None)
         s.setdefault("attempts", []).append({"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],

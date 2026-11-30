@@ -105,10 +105,14 @@ LEFT_OUT = ("ssh hosts (SteveDesktop): a launch there is an ssh call, the world"
 
 # ---- plants: a reversal of each fix, so the sweep is seen to find what it was built to find -------------------------
 def _old_block_facts(world, x, now):
-    """block_facts as it read before its fix: a closed predecessor still blocks (evidence rank 2, 16 h)."""
+    """block_facts (start_check.py) as it read before its fix: a closed predecessor still blocks (evidence rank 2,
+    16 h). `world`: a world or its items."""
     import list_dispatch as LD
+    items = world if isinstance(world, dict) else world.items
+    if x is None:
+        return [], False
     waits = [b for b in (x.blocked_on,) + tuple(x.blocked_also or ())
-             if b and b in world.items and world.items[b].state not in LD.CLOSED]
+             if b and b in items and items[b].state not in LD.CLOSED]
     return waits, bool(x.blocked) and not waits
 
 
@@ -132,7 +136,8 @@ def planted(name):
     import work_bundle as WB
     with contextlib.ExitStack() as es:
         if name == "block_on_done":
-            es.enter_context(mock.patch.object(LD, "block_facts", _old_block_facts))
+            import start_check as SC
+            es.enter_context(mock.patch.object(SC, "block_facts", _old_block_facts))
         elif name == "chain_no_row":
             es.enter_context(mock.patch.dict(CS.KINDS))
             CS.KINDS.pop("chain_stop", None)

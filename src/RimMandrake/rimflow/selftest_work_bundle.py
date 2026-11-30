@@ -47,7 +47,8 @@ def WB():
 def item(iid, state="proposed", effect=None, home=None, title=None, **kw):
     x = types.SimpleNamespace(id=iid, state=state, effect=effect, title=title or iid.lower(),
                               home={"home": home, "group": "g", "flag": "LOOKS CURRENT"} if home else None,
-                              blocked=False, blocked_reason=None, blocked_on=None, blocked_also=(), wait_until=None,
+                              blocked=False, blocked_reason=None, blocked_on=None, blocked_also=(), blocked_kind=None,
+                              blocked_until=None, blocked_lift_at=None, wait_until=None,
                               wait_reason=None, lease=None, owner=None, history=[], caused_by=None)
     for k, v in kw.items():
         setattr(x, k, v)

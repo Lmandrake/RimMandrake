@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_start_check.py",
+  "seconds": 8,
+  "inputs": [
+    "design/specs/2026-11-30-one-start-check/boundary.md",
+    "src/RimMandrake/rimflow/start_check.py",
+    "src/RimMandrake/rimflow/priority.py",
+    "src/RimMandrake/rimflow/*.py",
+    "src/RimMandrake/Utils/*.py"
+  ],
+  "_why": "RIMMANDRAKE_SHARE_ONE_START_CHECK_EACH_LAUNCHER_READS_BLOCKS_ALONE: each launcher read a ticket's block by its own code and the Codex lane sent two blocked tickets to Codex (2026-11-30); the census goes red on a new launcher outside it (2026-11-30)"
+}

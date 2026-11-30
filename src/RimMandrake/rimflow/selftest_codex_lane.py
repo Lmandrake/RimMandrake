@@ -199,7 +199,7 @@ def t_a_mod_ticket_is_never_sent():
 
 
 def t_a_parked_ticket_is_never_sent():
-    # the shape the tick writes (list_dispatch.block_facts): a block on an OPEN item is `waits_on` with `blocked` False.
+    # the shape the tick writes (start_check.block_facts): a block on an OPEN item is `waits_on` with `blocked` False.
     # 2026-11-30 2:01 AM PST: two such tickets went to Codex (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
     cases = {"W1": item(waits_on=["RIMMANDRAKE_BUILD_THE_TABLE_FIRST"]), "W2": item(blocked=True),
              "W3": item(wait_until=NOW + 3600)}
@@ -220,7 +220,8 @@ def t_a_parked_ticket_is_never_sent():
     class W(object):
         items = {"A": a, "B": b}
     assert PR.block_holds(W, a, NOW)
-    assert LD.block_facts(W, a, NOW) == (["B"], False), LD.block_facts(W, a, NOW)
+    import start_check as SC
+    assert SC.block_facts(W, a, NOW) == (["B"], False), SC.block_facts(W, a, NOW)
     # an unparked ticket still goes (a wait that has passed, an empty waits_on)
     assert CL.eligible(item(waits_on=[], wait_until=NOW - 60), CL.check_rx(cfg()), NOW)[0]
 

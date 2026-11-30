@@ -86,10 +86,21 @@ TERMINAL = ("done", "dropped", "superseded")     # model.TERMINAL, without impor
 READ_STATES = r"""
 import json, os, sys
 sys.path.insert(0, os.path.join("src", "RimMandrake", "rimflow"))
+import time
 import model
 items = model.replay(model.read()).items
-print(json.dumps({i: {"state": getattr(items.get(i), "state", None), "wait_until": getattr(items.get(i), "wait_until", None)}
-                  for i in sys.argv[1:]}))
+
+
+def start(i):
+    try:
+        import start_check as SC
+        return SC.facts(items, items.get(i), time.time())
+    except Exception as e:
+        return {"unreadable": "%s: %s" % (type(e).__name__, e)}
+
+
+print(json.dumps({i: {"state": getattr(items.get(i), "state", None), "wait_until": getattr(items.get(i), "wait_until", None),
+                      "start": start(i)} for i in sys.argv[1:]}))
 """
 
 
@@ -126,7 +137,7 @@ def lane_tickets_of(rec):
 
 
 def read_states(clone, ids):
-    """-> {id: {"state", "wait_until"}} as the run's clone folds its ledger; raises when it cannot be read."""
+    """-> {id: {"state", "wait_until", "start"}} as the run's clone folds its ledger; raises when it cannot be read."""
     if not ids:
         return {}
     r = subprocess.run([sys.executable, "-c", READ_STATES] + list(ids), cwd=clone, capture_output=True, text=True,
@@ -145,10 +156,6 @@ def capped(rec):
 def _state(v):
     """A lane read: {"state", "wait_until"}, or a bare state (a plan written before the waits were read)."""
     return v.get("state") if isinstance(v, dict) else v
-
-
-def _wait(v):
-    return v.get("wait_until") if isinstance(v, dict) else None
 
 
 def result_left_open(rec):
@@ -261,15 +268,17 @@ def relaunched(rec, targets, now, root=None):
 
 
 def waiting(got, now):
-    """-> why the item's own dated `rimflow wait` forbids a continuation now, or None (no wait, or its date passed).
-    A wait is the item saying nothing can move before its date; an unreadable date is a no, named."""
-    until = (got or {}).get("wait_until")
-    if not until:
-        return None
-    t = DH._epoch(until)
-    if t is None:
-        return "its wait date %r could not be read, so it is treated as still running" % (until,)
-    return "it waits until %s (rimflow wait), so a continuation now has nothing to do" % local(t) if t > now else None
+    """-> why the item's park forbids a continuation now, or None. The park is start_check's one answer (a block that
+    holds, a dated wait ahead or unreadable: design/specs/2026-11-30-one-start-check/boundary.md), over the facts that
+    the read in the clone wrote (`start`). A park that could not be read is a no, named. A read made before those facts
+    were read gives only its wait date."""
+    import start_check as SC
+    g = got if isinstance(got, dict) else {}
+    st = g.get("start")
+    if isinstance(st, dict) and st.get("unreadable"):
+        return "its park could not be read (%s), so it is treated as parked" % st["unreadable"]
+    p = SC.check_facts(st if isinstance(st, dict) else {"wait_until": g.get("wait_until")}, now)
+    return None if p is None else "%s, so a continuation now has nothing to do" % p.why
 
 
 # ---------------------------------------------------------------- the stuck-worker ladder
@@ -413,10 +422,10 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if item_open and (noted or open_lane or cap):
         target = item
     elif open_lane:
-        free = [t for t in open_lane if not waiting({"wait_until": _wait(ls.get(t))}, now)]
+        free = [t for t in open_lane if not waiting(ls.get(t), now)]
         if not free:
             return dict(base, act="none", why="every open lane ticket waits: " + "; ".join(
-                "%s: %s" % (t, waiting({"wait_until": _wait(ls.get(t))}, now)) for t in open_lane))
+                "%s: %s" % (t, waiting(ls.get(t), now)) for t in open_lane))
         target = free[0]
     elif not item_open:
         return dict(base, act="none", why="%s is %s" % (item, state or "absent from the ledger"))

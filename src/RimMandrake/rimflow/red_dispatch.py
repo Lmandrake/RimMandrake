@@ -13,10 +13,11 @@ was "first in relentless pool_order", and Relentless was retired 2026-11-13; no 
             role_unit; never OWNER or the Conductor's window) within --hours of its alarm filing; exit 1 names the rest
 
 Runs on rm-red-dispatch.timer (every 10 min, from the dispatch clone). Settings: red_dispatch.json beside this file.
-Input: the build cop's OPEN NIGHTLY_RED alarms (ops_watch alarms.json: item and tests), the ledger (state, blocked), the
+Input: the build cop's OPEN NIGHTLY_RED alarms (ops_watch alarms.json: item and tests), the ledger (state, and its park by start_check), the
 detached-run records (live units) and the night's output (each test's last status and its detail lines for the brief).
 Per red item, in due order, one decision:
-  closed | blocked | claimed   the item is done/dropped, blocked, or someone holds it (state doing, no run of ours)
+  closed | blocked | claimed   the item is done/dropped, parked (a block that holds or a dated wait ahead:
+                start_check), or someone holds it (state doing, no run of ours)
   live          a detached run is live on the item: nothing
   role_live     a Dispatcher role run (an Operations alarm run) works the item: the Dispatcher's runs.json shows it
                 running, and its record's `seen` (every alarm key it was launched on) or its item names this item.
@@ -159,12 +160,19 @@ def close_times(events, ids):
 def ledger_items(ids):
     import model as LM
     events = LM.read()
-    w, closed = LM.replay(events), close_times(events, set(ids))
+    return ledger_items_of(LM.replay(events), ids, close_times(events, set(ids)), time.time())
+
+
+def ledger_items_of(w, ids, closed, now):
+    """-> {id: {state, owner, closed_t, and start_check.facts: waits_on, blocked, wait_until, ...}} over world `w`;
+    None for an id the ledger does not hold. Pure. decide reads the park with start_check.check_facts, the one answer of
+    every launcher (design/specs/2026-11-30-one-start-check/boundary.md)."""
+    import start_check as SC
     out = {}
     for i in ids:
         it = w.items.get(i)
-        out[i] = None if it is None else {"state": it.state, "blocked": bool(it.blocked), "owner": it.owner,
-                                           "closed_t": closed.get(i)}
+        out[i] = None if it is None else dict(SC.facts(w.items, it, now), state=it.state, owner=it.owner,
+                                              closed_t=closed.get(i))
     return out
 
 
@@ -358,6 +366,7 @@ def account_gate():
 def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
     """-> (rows, launches). Pure over (cfg, st, facts) and rerun_fn (the rerun, or None: none runs); mutates st. One row
     per OPEN red item."""
+    import start_check as SC
     rows, launches = [], []
     reruns = 0
     mods, mruns = facts.get("mods"), facts.get("mod_runs")
@@ -389,8 +398,9 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
         if led["state"] in CLOSED:
             put("closed", "the item is %s" % led["state"])
             continue
-        if led["blocked"]:
-            put("blocked", "the item is blocked")
+        pk = SC.check_facts(led, now)       # a block that holds, or a dated wait ahead (start_check)
+        if pk is not None:
+            put("blocked", "the item is parked: %s" % pk.why)
             continue
         if "mod_runs" in facts and (mods is None or mruns is None):    # no live run, attempt or mod run is known
             put("blind", "the run records or the mods cannot be read (%s), so a run could be live on it or in its mod"

@@ -511,8 +511,10 @@ VERBS = {
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
                   "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now")
                   + PREFLIGHT_FIELDS},   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
-    "claim":     {"who": "owner", "req": (), "opt": PREFLIGHT_FIELDS},
-    "start":     {"who": "owner", "req": (), "opt": PREFLIGHT_FIELDS},
+    # `despite_park`: the why of a claim or start of a parked ticket that the Conductor or the owner passed
+    # (start_check.py; design/specs/2026-11-30-one-start-check/boundary.md)
+    "claim":     {"who": "owner", "req": (), "opt": PREFLIGHT_FIELDS + ("despite_park",)},
+    "start":     {"who": "owner", "req": (), "opt": PREFLIGHT_FIELDS + ("despite_park",)},
     # `until` (RIM-1, 2026-10-25): the level of `on` that SATISFIES this block,
     # built|validated|done; absent means done. Satisfaction is only ever ANNOUNCED
     # (priority.block_frontier), never applied: the block stays until a seat lifts it.

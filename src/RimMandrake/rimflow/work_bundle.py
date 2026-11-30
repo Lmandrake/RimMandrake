@@ -523,21 +523,18 @@ def ready_split(ids, items, now, refused, held, leased, stale=None):
     it (lease_hold: a launched run whose lease lapsed). stale(item) -> why its
     block has no end and is idle past the age line (list_dispatch.endless_stale), or None: such a block does not keep
     the ticket out; the run settles it first (mod_members)."""
+    import start_check as SC
     ready, out = [], {}
     for i in ids:
         it = items[i]
-        wu = _g(it, "wait_until")
-        try:
-            ahead = bool(wu) and _ts(wu) > now
-        except ValueError:
-            out[i] = "its wait date %r cannot be read" % wu
-            continue
         lw = leased(it)
+        p = SC.check(items, it, now)        # the one answer of every launcher (design/specs/2026-11-30-one-start-check)
+        if p is not None and p.kind == "blocked" and stale and stale(it):
+            # an endless block idle past the age line lets an old ticket through (the run settles it first); a dated
+            # wait ahead still keeps it out
+            p = SC.check_facts(dict(SC.facts(items, it, now), blocked=False), now)
         why = ((lw if isinstance(lw, str) else "it is under another live lease (%s)" % _g(it, "owner")) if lw else
-               ("it waits until %s: %s" % (wu, _g(it, "wait_reason") or "no reason given")) if ahead else
-               ("it is blocked: %s" % (_g(it, "blocked_reason") or "no reason given"))
-               if _g(it, "blocked") and not (stale and stale(it)) else
-               refused(i) or held(i))
+               p.why if p is not None else refused(i) or held(i))
         if why:
             out[i] = why
         else:

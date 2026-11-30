@@ -2463,6 +2463,29 @@ def cmd_claim(args, seat):
         _say_shadow(pf, "claim", args.id)
 
 
+def _start_door(w, it, seat, now, verb, args):
+    """The one start check at the ledger's door (start_check.py; design/specs/2026-11-30-one-start-check/boundary.md).
+    -> {} for a ticket that may start, {"despite_park": why} for a parked one that the Conductor or the owner passes
+    (--despite-park, or a hand launch's RM_START_DESPITE_PARK for this one ticket); else die()s with the refusal, which
+    names the blocker and the two ways to pass. A launched run never passes --despite-park."""
+    import principal
+    import start_check as SC
+    pk = SC.check(w.items, it, now)
+    if pk is None:
+        return {}
+    why = (getattr(args, "despite_park", None) or "").strip()
+    if why:
+        if principal.who(seat=seat) is None:
+            die("REFUSED: %s %s %s: a launched run, or a seat that is not the Conductor window or the owner, never "
+                "gives this flag (%s). %s" % (verb, it.id, SC.FLAG, os.environ.get("RM_ROLE_UNIT") or "seat %s" % seat,
+                                              SC.refusal(it.id, pk, verb)))
+        return {"despite_park": why}
+    carried = SC.carried(it.id)
+    if carried:
+        return {"despite_park": "the Conductor's hand launch passed the park (%s): %s" % (pk.why, carried)}
+    die(SC.refusal(it.id, pk, verb))
+
+
 def _pickup_gates(pf, w, it, seat, now):
     """The existing gates a pickup door already applies, observed in place (spec 6.3): E1 thin item (a warning, owner
     2026-08-21), G1 a live block (claimed anyway, said). Then the preflight's own stop (owner, by card 2026-11-13: pickup
@@ -2484,6 +2507,8 @@ def _claim(args, seat, pf):
         now = model.epoch_now()
         _pickup_gates(pf, w, it, seat, now)
         pfx = pf.fields()
+        if it is not None and it.state != "doing":      # a claim that starts work: the one start check
+            pfx = dict(pfx, **_start_door(w, it, seat, now, "claim", args))
         rel = priority.release_reason(w, it, now) if it is not None else None
         if rel:     # the block ended by its own rule: the claim writes that down, so the books stop calling it blocked
             _write_one({"seat": seat, "event": "unblock", "id": args.id, "reason": "auto: " + rel})
@@ -2506,9 +2531,8 @@ def _claim(args, seat, pf):
     print("claim %s -> %s" % (args.id, it.state if it else "?"))
     if rel:
         print("unblocked %s: %s" % (args.id, rel))
-    if it is not None and it.blocked:
-        print("⚠️  %s is BLOCKED (%s). Claimed anyway; unblock it if that is stale."
-              % (it.id, priority.block_line(it)))
+    if pfx.get("despite_park"):
+        print("⚠️  %s is parked; started anyway: %s" % (args.id, pfx["despite_park"]))
     _print_lease(held)
     return 0
 
@@ -2811,6 +2835,8 @@ def _simple_run(verb, extra, args, seat, pf):
     if pf is not None:
         _pickup_gates(pf, w, w.items.get(args.id), seat, model.epoch_now())
         ev.update(pf.fields())
+    if verb == "start" and w.items.get(args.id) is not None and w.items[args.id].state != "doing":
+        ev.update(_start_door(w, w.items[args.id], seat, model.epoch_now(), "start", args))
     _emit(ev, w, quiet=True)
     it = _replay_now().items.get(args.id)
     print("%s %s -> %s" % (verb, args.id, it.state if it else "?"))
@@ -5338,8 +5364,13 @@ def build_parser():
     s.add_argument("id")
     s.add_argument("--token", help="the lease token `next` printed when it reserved this "
                                    "item for you (renews it instead of taking a new one)")
-    add("start", "begin work, no lease (kept for scripts); never refused for missing prose",
-        _simple("start")).add_argument("id")
+    s.add_argument("--despite-park", metavar="WHY", help="claim a parked ticket (a block that holds or a dated wait "
+                   "ahead) anyway: why. The Conductor window or the owner only; a launched run is refused")
+    s = add("start", "begin work, no lease (kept for scripts); never refused for missing prose; refused on a parked "
+            "ticket", _simple("start"))
+    s.add_argument("id")
+    s.add_argument("--despite-park", metavar="WHY", help="start a parked ticket anyway: why (the Conductor window or "
+                   "the owner only)")
     s = add("renew", "keep YOUR lease alive (every 10 min; it lapses at 45)",
             _lease_verb("renew"))
     s.add_argument("id")

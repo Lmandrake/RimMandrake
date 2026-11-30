@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""start_check.py: the one answer to "may work start on this ticket now, and if not, why".
+
+A ticket is parked by a block that holds whose blocker is still open (`waits_on`), by a block that holds with no open
+blocker (`blocked`), or by a dated wait (`rimflow wait`) whose date is ahead or cannot be read (`waiting`). Whether a
+block holds is priority.block_holds, the one rule of blocks; this module adds no rule of its own. A block takes
+precedence over a wait.
+
+Every program and ledger verb that starts, claims, continues or bundles work on a ticket asks this module: `rimflow
+claim` and `rimflow start`, a hand launch (detached_helper.py), the ticket lane (list_dispatch.py), the Codex lane, the
+list offer (list_home.py), the work bundle, the red fixer launch and the continuation of a LEFT OPEN run. The census of
+selftest_start_check.py fails when one of them reads a park by its own code.
+
+Two forms of one answer: `check(items, it, now)` over ledger Items, and `check_facts(d, now)` over the facts dict
+that `facts()` writes (the form of the ticket lane's tick facts, which the Codex lane and the red fixer read).
+
+Page: design/specs/2026-11-30-one-start-check/boundary.md. Item:
+RIMMANDRAKE_SHARE_ONE_START_CHECK_EACH_LAUNCHER_READS_BLOCKS_ALONE.
+
+    python3 src/RimMandrake/rimflow/start_check.py <ID>     # the answer for one ticket on this clone's ledger
+"""
+import collections
+import datetime
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# kind: waits_on | blocked | waiting. why: one line. on: the open blockers (waits_on). reason: the block's or the
+# wait's own reason. until: the wait's date in epoch seconds (waiting, when it can be read).
+Park = collections.namedtuple("Park", "kind why on reason until")
+
+FLAG = "--despite-park"
+ENV = "RM_START_DESPITE_PARK"       # "<ID>: <why>": the Conductor's --despite-park at a hand launch, for that ticket
+
+
+def _priority():
+    up = os.path.dirname(HERE)
+    if up not in sys.path:
+        sys.path.insert(0, up)          # priority imports only as rimflow.priority
+    from rimflow import priority as PR
+    return PR
+
+
+class _World(object):
+    """The one field that priority.block_holds reads of a world: its items."""
+    def __init__(self, items):
+        self.items = items
+
+
+def _items(x):
+    """A world or its items -> its items."""
+    return x if isinstance(x, dict) else x.items
+
+
+def _epoch(v):
+    """-> epoch seconds of a wait date (a number, a ledger stamp or an ISO date or time), or None."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    try:
+        return datetime.datetime.fromisoformat(str(v).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def block_facts(world, it, now):
+    """-> (the open items that `it`'s block waits on, whether a block with no open blocker holds). `world` is a world
+    or its items. Whether a block holds at all is priority.block_holds."""
+    PR = _priority()
+    w = _World(_items(world))
+    if it is None or not PR.block_holds(w, it, now):
+        return [], False
+    waits = []
+    for on in PR.block_ons(it):
+        b = PR.follow(w, on)[0]
+        if b is not None and b.state not in ("done", "dropped", "superseded") and b.id not in waits:
+            waits.append(b.id)
+    return waits, not waits
+
+
+def facts(items, it, now):
+    """-> the facts of a park, in the form of the ticket lane's tick facts: waits_on, blocked, blocked_reason,
+    wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None)."""
+    if it is None:
+        return {"waits_on": [], "blocked": False, "blocked_reason": None, "wait_until": None, "wait_reason": None,
+                "wait_unreadable": None}
+    waits, blocked = block_facts(items, it, now)
+    d = {"waits_on": waits, "blocked": blocked, "blocked_reason": getattr(it, "blocked_reason", None),
+         "wait_until": None, "wait_reason": getattr(it, "wait_reason", None), "wait_unreadable": None}
+    wu = getattr(it, "wait_until", None)
+    if wu:
+        e = _epoch(wu)
+        if e is None:
+            d["wait_unreadable"] = "its wait date %r cannot be read" % (wu,)
+        else:
+            d["wait_until"] = e
+    return d
+
+
+def _when(t):
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def check_facts(d, now):
+    """-> a Park when the facts dict `d` (the form of facts()) parks its ticket, else None. A field that is absent
+    reads as absent; a wait date may be epoch seconds or an ISO string."""
+    d = d or {}
+    waits = list(d.get("waits_on") or [])
+    if waits:
+        return Park("waits_on", "it waits on the open item(s) %s" % ", ".join(waits), tuple(waits),
+                    d.get("blocked_reason"), None)
+    if d.get("blocked"):
+        r = d.get("blocked_reason") or "no reason given"
+        return Park("blocked", "it is blocked: %s" % " ".join(str(r).split()), (), d.get("blocked_reason"), None)
+    if d.get("wait_unreadable"):
+        return Park("waiting", str(d["wait_unreadable"]), (), d.get("wait_reason"), None)
+    wu = d.get("wait_until")
+    if wu not in (None, ""):
+        e = _epoch(wu)
+        if e is None:
+            return Park("waiting", "its wait date %r cannot be read" % (wu,), (), d.get("wait_reason"), None)
+        if e > now:
+            r = d.get("wait_reason") or "no reason given"
+            return Park("waiting", "it waits until %s: %s" % (_when(e), " ".join(str(r).split())), (),
+                        d.get("wait_reason"), e)
+    return None
+
+
+def check(items, it, now):
+    """-> a Park when work may not start on `it` now, else None. `items`: a world or its items ({id: Item}); `it`: an
+    Item of it, or None (an item not in the ledger: nothing parks it)."""
+    return check_facts(facts(items, it, now), now)
+
+
+def may_start(items, it, now):
+    """-> (True, None) or (False, why)."""
+    p = check(items, it, now)
+    return (True, None) if p is None else (False, p.why)
+
+
+def refusal(iid, park, verb):
+    """-> the refusal text of `verb` (claim, start, a hand launch) for a parked ticket: its blocker, and the two ways
+    to pass."""
+    lift = ("`rimflow unwait %s --reason \"<why the date no longer holds>\"`" % iid if park.kind == "waiting" else
+            "`rimflow unblock %s --reason \"<why the block no longer holds>\"`" % iid)
+    return ("REFUSED: %s of %s: the ticket is parked: %s. Pass by one of two ways: lift the park with %s, or give "
+            "%s \"<why it starts anyway>\" (the Conductor window or the owner only; a launched run never gives it). "
+            "Page: design/specs/2026-11-30-one-start-check/boundary.md." % (verb, iid, park.why, lift, FLAG))
+
+
+def carried(iid, env=None):
+    """-> the why of the Conductor's --despite-park that a hand launch carried to its run for ticket `iid`, or None."""
+    v = str((os.environ if env is None else env).get(ENV) or "")
+    head, sep, why = v.partition(":")
+    if sep and head.strip() == iid:
+        return why.strip() or None
+    return None
+
+
+def read_items():
+    """-> the items of this clone's ledger. Raises when it cannot be read."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import model
+    return model.replay(model.read()).items
+
+
+def main(argv=None):
+    import time
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 1:
+        print(__doc__.strip().splitlines()[-1].strip())
+        return 2
+    items = read_items()
+    p = check(items, items.get(argv[0]), time.time())
+    print("%s: %s" % (argv[0], "may start" if p is None else "parked (%s): %s" % (p.kind, p.why)))
+    return 0 if p is None else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
