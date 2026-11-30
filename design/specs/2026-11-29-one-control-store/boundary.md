@@ -1,8 +1,10 @@
 # BOUNDARY: one control store for the settings of both pipelines, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/control_settings.py` restores settings and act history. The declarations, `setting()`,
-the write, the check, the stop, the census and the migration steps are planned in the same module, and
-`src/RimMandrake/rimflow/control_snapshot.py` is planned for the copy from Archmagi to SteveDesktop. The store is
+PLANNED: no code yet; RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME builds the first part.
+
+Code (to be built): `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
+the stop, the census, the migration steps, the restore) and `src/RimMandrake/rimflow/control_snapshot.py` (the one copy
+that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
 
@@ -71,59 +73,53 @@ Anything else is outside.
 
 Deterministic Python (his requirement):
 
-- **every-act-is-a-program.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A Python program does each of these acts: the read of a setting, the write, the check of
+- **every-act-is-a-program.** A Python program does each of these acts: the read of a setting, the write, the check of
   a write against its declaration, the stop when a setting has no row, the copy that Archmagi sends to SteveDesktop,
   the stop on SteveDesktop when the copy is too old, the copy of each act to git, the restore, and each migration step.
   No model reads, writes, checks or decides a setting. The test reads the source of the store's modules and of every
   reader that the census lists, and is red on a call of `claude`, `codex`, `gpt_consult` or a model client, and on a
   rule that the code reads from prose (a `.md` file).
-- **a-setting-is-declared-in-code.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) Each setting has one declaration in Python, beside the code that reads it: name,
+- **a-setting-is-declared-in-code.** Each setting has one declaration in Python, beside the code that reads it: name,
   type, allowed range, group, the danger that it guards, the evidence of the danger. A declaration with a part missing
   is refused at import. Two declarations of one name are refused at import.
-- **a-write-is-checked-against-its-declaration.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A write of a value of the wrong type, or outside the range, is
+- **a-write-is-checked-against-its-declaration.** A write of a value of the wrong type, or outside the range, is
   refused before it binds. The refusal names the setting, the value and the allowed range, and changes nothing.
-- **a-write-checks-rules-across-settings.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A declaration may name a rule across settings (for example, the SteveDesktop
+- **a-write-checks-rules-across-settings.** A declaration may name a rule across settings (for example, the SteveDesktop
   slots are not more than all slots). A write that breaks a rule is refused like a range fault, and names the rule.
-- **a-stale-write-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A write with `--rev N`, where N is no longer the store's revision, is refused and names
+- **a-stale-write-is-refused.** A write with `--rev N`, where N is no longer the store's revision, is refused and names
   the act that came between. A write without `--rev` binds on the current revision.
-- **an-act-binds-at-the-next-launch-decision.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) After a write returns, the next call of `setting()` in any process on
+- **an-act-binds-at-the-next-launch-decision.** After a write returns, the next call of `setting()` in any process on
   Archmagi returns the new value. The admission function (`control.admit`) reads the settings that decide a launch in
   its own transaction. No publish, pull or restart is between a write and its effect.
-- **one-act-one-record.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) Each write is one row of `acts`: who, when (UTC and Pacific), why, his words or the card or the
+- **one-act-one-record.** Each write is one row of `acts`: who, when (UTC and Pacific), why, his words or the card or the
   ruling, the value before, the value after, the revision. A write that changes several settings is one act.
-- **undo-is-a-new-act.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) `./pipe undo <act>` writes a new act that puts back each value before. It passes the same
+- **undo-is-a-new-act.** `./pipe undo <act>` writes a new act that puts back each value before. It passes the same
   check as a write. Nothing deletes or edits an act.
-- **an-unreadable-store-starts-nothing.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) When the store cannot be read (missing, locked over its limit, corrupt),
+- **an-unreadable-store-starts-nothing.** When the store cannot be read (missing, locked over its limit, corrupt),
   `setting()` raises `SettingUnreadable` with the name of the setting and the cause. Each reader that decides a launch
   then starts nothing and names the setting.
-- **a-missing-row-is-a-stop.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A declared setting with no row is a stop: `setting()` raises `SettingMissing` with the
+- **a-missing-row-is-a-stop.** A declared setting with no row is a stop: `setting()` raises `SettingMissing` with the
   name and the command of the migration step that writes its first row. No reader falls back to a default.
-- **no-reader-falls-back-to-a-default.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) The census test is red on a reader that catches `SettingUnreadable` or
+- **no-reader-falls-back-to-a-default.** The census test is red on a reader that catches `SettingUnreadable` or
   `SettingMissing` and goes on with a value, and on a declaration that carries a default.
-- **only-a-migration-step-writes-a-first-row.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) A first row of a setting is written only by `control_settings.py
+- **only-a-migration-step-writes-a-first-row.** A first row of a setting is written only by `control_settings.py
   migrate <step>`, as an act of kind `import` that names the step and the file that the values came from. `./pipe set`
   on a setting with no row is refused and names the step.
 - **a-test-never-reads-a-live-value.** (PLANNED: RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES) A test process gets a store of its own (`control.db_path()`, as today), filled
   from a fixture that the test names. A test that opens the live store by its path, or reads a settings file that steers
   the fleet, is red at the door. The census test lists every such read in the tests.
-- **the-census-names-each-unmoved-setting.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) `control_settings.py census [--step S]` reads only the repo. It names each
+- **the-census-names-each-unmoved-setting.** `control_settings.py census [--step S]` reads only the repo. It names each
   declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step
   that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.
-- **one-command-shows-every-value.** (PLANNED: RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME) `./pipe settings [name]` prints every setting of every group with its value, who set
+- **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
 - **every-act-reaches-the-digest-with-its-undo.** (PLANNED: RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO) The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
   one line for each act since the last digest: the setting, before, after, who, and the `./pipe undo <act>` command.
-- **every-act-is-copied-to-git.** `rm-control-acts-export.timer` copies every act of a setting to
+- **every-act-is-copied-to-git.** (PLANNED: RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE) `rm-control-acts-export.timer` copies every act of a setting to
   `infrastructure/state/control/acts.jsonl`, as it does for the switches today.
-- **the-store-is-restored-from-the-acts-file.** `control_settings.py restore --from <acts.jsonl> --to <new db>` replays
+- **the-store-is-restored-from-the-acts-file.** (PLANNED: RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE) `control_settings.py restore --from <acts.jsonl> --to <new db>` replays
   the acts into a new store. The values and the revision of the new store equal those of the store that wrote the file.
   The restore never writes the live store in place.
-
-The export uses one LF-terminated JSON object per act in revision order. Settings acts use the `settings` scope and
-the `import`, `set` or `undo` kind. Their `before` and `after` JSON maps carry the old and new values of the affected
-names. Omit a name from `before` on creation or from `after` on removal. Replay uses `after` to write each value and
-its act ID to `settings (name, value, act)`. Other control acts are preserved as audit rows and count toward the
-revision. Recovery of operational state such as active switches and run reservations is outside settings replay.
 
 The copy to SteveDesktop (his answer to decision 3):
 
