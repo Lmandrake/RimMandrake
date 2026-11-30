@@ -87,19 +87,14 @@ namespace RimMandrake.Pyrelands
             bool ashMap = PyrelandsAsh.IsAshMap(Map);
             MapComponent_PyrelandsAshField field = MapComponent_PyrelandsAshField.For(Map);
             bool mayBeWet = field != null && field.MayBeWet(now);
-            bool hasAsh = ashMap && Map.sandGrid.TotalDepth > RM_FireEcoKernel.AshDepthEpsilon;
-            if (!hasAsh && !mayBeWet)
-            {
-                lastThick = null;
-                smDry.Clear(MeshParts.All); smDry.disabled = true;
-                smWet.Clear(MeshParts.All); smWet.disabled = true;
-                smGround.Clear(MeshParts.All); smGround.disabled = true;
-                return;
-            }
+            // Not SandGrid.TotalDepth: vanilla's ExposeData restores the depths but never that running sum, so after every load
+            // it reads about 0 and the whole cover vanished (walk save 0.2.0, 2026-11-29). The section's own cells decide below.
+            bool hasAsh = ashMap;
             CellRect rect = section.CellRect;
             int bw = rect.Width + 2, bh = rect.Height + 2;
             int ox = rect.minX - 1, oz = rect.minZ - 1;
             if (thick == null || thick.Length != bw * bh) thick = new int[bw * bh];
+            bool any = false;
             for (int i = 0; i < bw; i++)
             {
                 for (int j = 0; j < bh; j++)
@@ -108,7 +103,16 @@ namespace RimMandrake.Pyrelands
                     int t = hasAsh ? Mathf.Clamp(Mathf.RoundToInt(Map.sandGrid.GetDepth(c) * Steps), 0, Steps) : 0;
                     if (mayBeWet && field.IsWetAshGround(c, now)) t |= WetBit;
                     thick[i * bh + j] = t;
+                    any |= t != 0;
                 }
+            }
+            if (!any)
+            {
+                lastThick = null;
+                smDry.Clear(MeshParts.All); smDry.disabled = true;
+                smWet.Clear(MeshParts.All); smWet.disabled = true;
+                smGround.Clear(MeshParts.All); smGround.disabled = true;
+                return;
             }
             // Plants growing, fires and items dirty the same Things flag far more often than ash changes: rebuild only on a change.
             if (lastThick != null && lastThick.Length == thick.Length && SameAs(lastThick, thick)) return;
