@@ -1,0 +1,446 @@
+{
+ "parts": [
+  [
+   "skid",
+   [
+    120,
+    82,
+    48
+   ],
+   "box",
+   [
+    0.0,
+    4.0,
+    0.0,
+    2.0,
+    0.0,
+    0.14
+   ]
+  ],
+  [
+   "feed_tank",
+   [
+    40,
+    40,
+    44
+   ],
+   "cyl",
+   [
+    [
+     0.52,
+     0.18,
+     0.62
+    ],
+    [
+     0.52,
+     1.82,
+     0.62
+    ],
+    0.44
+   ]
+  ],
+  [
+   "exchanger",
+   [
+    128,
+    132,
+    136
+   ],
+   "box",
+   [
+    1.04,
+    1.46,
+    0.18,
+    0.95,
+    0.14,
+    1.3
+   ]
+  ],
+  [
+   "red_vessel",
+   [
+    140,
+    62,
+    44
+   ],
+   "cyl",
+   [
+    [
+     1.25,
+     1.45,
+     0.14
+    ],
+    [
+     1.25,
+     1.45,
+     1.45
+    ],
+    0.22
+   ]
+  ],
+  [
+   "column",
+   [
+    222,
+    214,
+    196
+   ],
+   "cyl",
+   [
+    [
+     2.05,
+     1.0,
+     0.14
+    ],
+    [
+     2.05,
+     1.0,
+     3.4
+    ],
+    0.46
+   ]
+  ],
+  [
+   "ladder",
+   [
+    150,
+    104,
+    58
+   ],
+   "box",
+   [
+    1.96,
+    2.14,
+    0.5,
+    0.55,
+    0.3,
+    3.3
+   ]
+  ],
+  [
+   "platform",
+   [
+    110,
+    110,
+    112
+   ],
+   "cyl",
+   [
+    [
+     2.05,
+     1.0,
+     3.04
+    ],
+    [
+     2.05,
+     1.0,
+     3.1
+    ],
+    0.6
+   ]
+  ],
+  [
+   "column_cap",
+   [
+    92,
+    96,
+    100
+   ],
+   "cyl",
+   [
+    [
+     2.05,
+     1.0,
+     3.4
+    ],
+    [
+     2.05,
+     1.0,
+     3.62
+    ],
+    0.14
+   ]
+  ],
+  [
+   "overhead_pipe",
+   [
+    100,
+    104,
+    110
+   ],
+   "cyl",
+   [
+    [
+     2.05,
+     1.0,
+     3.55
+    ],
+    [
+     3.25,
+     1.4,
+     3.55
+    ],
+    0.11
+   ]
+  ],
+  [
+   "drop_pipe",
+   [
+    100,
+    104,
+    110
+   ],
+   "cyl",
+   [
+    [
+     3.25,
+     1.4,
+     2.2
+    ],
+    [
+     3.25,
+     1.4,
+     3.62
+    ],
+    0.11
+   ]
+  ],
+  [
+   "accumulator",
+   [
+    196,
+    204,
+    212
+   ],
+   "cyl",
+   [
+    [
+     3.25,
+     1.4,
+     0.14
+    ],
+    [
+     3.25,
+     1.4,
+     2.2
+    ],
+    0.4
+   ]
+  ],
+  [
+   "pump_box",
+   [
+    86,
+    92,
+    98
+   ],
+   "box",
+   [
+    2.62,
+    3.3,
+    0.16,
+    0.66,
+    0.14,
+    0.82
+   ]
+  ],
+  [
+   "tank_frame",
+   [
+    156,
+    120,
+    80
+   ],
+   "box",
+   [
+    3.52,
+    3.96,
+    0.16,
+    0.92,
+    0.14,
+    1.7
+   ]
+  ],
+  [
+   "chimney",
+   [
+    70,
+    72,
+    76
+   ],
+   "cyl",
+   [
+    [
+     3.74,
+     1.55,
+     0.14
+    ],
+    [
+     3.74,
+     1.55,
+     2.35
+    ],
+    0.1
+   ]
+  ],
+  [
+   "manifold",
+   [
+    96,
+    100,
+    106
+   ],
+   "cyl",
+   [
+    [
+     0.95,
+     0.08,
+     0.3
+    ],
+    [
+     3.5,
+     0.08,
+     0.3
+    ],
+    0.07
+   ]
+  ]
+ ],
+ "ghost_parts": {
+  "Wrecked": [
+   [
+    "tar_spill",
+    [
+     20,
+     18,
+     16
+    ],
+    "box",
+    [
+     0.04,
+     1.02,
+     0.0,
+     0.4,
+     0.14,
+     0.16
+    ]
+   ],
+   [
+    "fallen_pipe",
+    [
+     100,
+     104,
+     110
+    ],
+    "cyl",
+    [
+     [
+      2.55,
+      0.3,
+      0.95
+     ],
+     [
+      3.45,
+      0.75,
+      0.9
+     ],
+     0.11
+    ]
+   ]
+  ]
+ },
+ "sites": [
+  {
+   "site": "column_right_flank",
+   "on": "column",
+   "where": "the column's right-end side (toward the right end of the machine as the south picture shows it), from 40% to 65% of its height",
+   "parts": [
+    "column"
+   ],
+   "Repaired": "a neat welded patch plate, painted pale to match, a clean bright weld seam around it",
+   "Kludged": "a mismatched rust-red square steel plate bolted on crooked over a hole, held by a ratchet strap around the column",
+   "Wrecked": "a torn gash in the column's shell, its steel edges peeled outward, dark inside, black soot streaked above it"
+  },
+  {
+   "whole": true,
+   "site": "feed_tank",
+   "on": "feed_tank",
+   "where": "the whole feed tank at the machine's left end",
+   "parts": [
+    "feed_tank"
+   ],
+   "Repaired": null,
+   "Kludged": "a DIFFERENT tank in its place: a shorter, rounder salvaged tank painted faded green, sitting on timber blocks, joined to the pipes by a rubber hose with clamps",
+   "Wrecked": null
+  },
+  {
+   "whole": true,
+   "site": "feed_tank_front_end",
+   "on": "feed_tank",
+   "where": "the front end of the black feed tank (the end toward the machine's front) and the skid under it",
+   "parts": [
+    "feed_tank",
+    "skid"
+   ],
+   "Repaired": null,
+   "Kludged": null,
+   "Wrecked": "that round end caved in and split open, black tar spilled out under it"
+  },
+  {
+   "whole": true,
+   "site": "overhead_pipe",
+   "on": "overhead_pipe",
+   "where": "the overhead pipe span from the column top to the receiver",
+   "parts": [
+    "overhead_pipe",
+    "drop_pipe",
+    "column_cap",
+    "platform"
+   ],
+   "Repaired": "one new bright steel section in the overhead pipe between two fresh flanges",
+   "Kludged": "a bypass: the overhead pipe replaced by a thinner, sagging pipe of mismatched metal with a rubber hose joint and two hose clamps",
+   "Wrecked": "the overhead pipe span broken off at both ends (jagged stubs left at the column top and the receiver top); the fallen span lies across the top of the low pump box"
+  },
+  {
+   "site": "receiver_back",
+   "on": "accumulator",
+   "where": "the back side of the receiver vessel, from 30% to 70% of its height",
+   "parts": [
+    "accumulator"
+   ],
+   "Repaired": "a neat welded patch plate, painted to match, a clean weld seam",
+   "Kludged": "a sheet of rusty corrugated iron wired over a hole in the vessel's back",
+   "Wrecked": "a ragged hole torn in the back of the vessel's shell, edges bent inward"
+  },
+  {
+   "whole": true,
+   "site": "exchanger",
+   "on": "exchanger",
+   "where": "the finned heat exchanger in its timber frame",
+   "parts": [
+    "exchanger"
+   ],
+   "Repaired": null,
+   "Kludged": "the fin panel replaced by mismatched scrap plates screwed into the old timber frame",
+   "Wrecked": "the fins torn out: the timber frame stands empty and charred, a few bent fins hang from it"
+  },
+  {
+   "whole": true,
+   "site": "column_top_soot",
+   "on": "column",
+   "where": "the top third of the column and its ring platform, all round",
+   "parts": [
+    "column",
+    "platform",
+    "column_cap",
+    "ladder",
+    "overhead_pipe",
+    "drop_pipe"
+   ],
+   "Repaired": null,
+   "Kludged": null,
+   "Wrecked": "black soot and scorch all round the top third of the column and its platform"
+  }
+ ],
+ "compass": "x 0..4 left end to right end of the south picture; y 0..2 front to back; z up; cells"
+}

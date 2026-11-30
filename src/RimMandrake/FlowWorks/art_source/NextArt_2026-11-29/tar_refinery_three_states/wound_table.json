@@ -1,0 +1,844 @@
+[
+ {
+  "state": "Repaired",
+  "site": "column_right_flank",
+  "view": "south",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   561,
+   557,
+   600,
+   704
+  ],
+  "words": "middle, middle height",
+  "fx": 0.6,
+  "fy": 0.5
+ },
+ {
+  "state": "Repaired",
+  "site": "column_right_flank",
+  "view": "east",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Repaired",
+  "site": "column_right_flank",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   425,
+   557,
+   464,
+   703
+  ],
+  "words": "middle, middle height",
+  "fx": 0.4,
+  "fy": 0.53
+ },
+ {
+  "state": "Repaired",
+  "site": "column_right_flank",
+  "view": "west",
+  "visible": "full",
+  "pixels": 10119,
+  "box": [
+   445,
+   484,
+   560,
+   617
+  ],
+  "words": "middle, middle height",
+  "fx": 0.44,
+  "fy": 0.59
+ },
+ {
+  "state": "Repaired",
+  "site": "overhead_pipe",
+  "view": "south",
+  "visible": "full",
+  "pixels": 17427,
+  "box": [
+   497,
+   313,
+   744,
+   531
+  ],
+  "words": "right, high",
+  "fx": 0.71,
+  "fy": 0.88
+ },
+ {
+  "state": "Repaired",
+  "site": "overhead_pipe",
+  "view": "east",
+  "visible": "full",
+  "pixels": 11035,
+  "box": [
+   425,
+   132,
+   537,
+   304
+  ],
+  "words": "middle, high",
+  "fx": 0.38,
+  "fy": 0.89
+ },
+ {
+  "state": "Repaired",
+  "site": "overhead_pipe",
+  "view": "north",
+  "visible": "full",
+  "pixels": 17439,
+  "box": [
+   281,
+   349,
+   528,
+   609
+  ],
+  "words": "left, high",
+  "fx": 0.29,
+  "fy": 0.85
+ },
+ {
+  "state": "Repaired",
+  "site": "overhead_pipe",
+  "view": "west",
+  "visible": "full",
+  "pixels": 14637,
+  "box": [
+   488,
+   256,
+   600,
+   595
+  ],
+  "words": "middle, high",
+  "fx": 0.64,
+  "fy": 0.77
+ },
+ {
+  "state": "Repaired",
+  "site": "receiver_back",
+  "view": "south",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Repaired",
+  "site": "receiver_back",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 3806,
+  "box": [
+   376,
+   436,
+   409,
+   577
+  ],
+  "words": "left, middle height",
+  "fx": 0.15,
+  "fy": 0.54
+ },
+ {
+  "state": "Repaired",
+  "site": "receiver_back",
+  "view": "north",
+  "visible": "full",
+  "pixels": 13324,
+  "box": [
+   241,
+   711,
+   359,
+   841
+  ],
+  "words": "left, low",
+  "fx": 0.19,
+  "fy": 0.3
+ },
+ {
+  "state": "Repaired",
+  "site": "receiver_back",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 2912,
+  "box": [
+   624,
+   680,
+   649,
+   817
+  ],
+  "words": "right, low",
+  "fx": 0.86,
+  "fy": 0.3
+ },
+ {
+  "state": "Kludged",
+  "site": "column_right_flank",
+  "view": "south",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   561,
+   557,
+   600,
+   704
+  ],
+  "words": "middle, middle height",
+  "fx": 0.6,
+  "fy": 0.5
+ },
+ {
+  "state": "Kludged",
+  "site": "column_right_flank",
+  "view": "east",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Kludged",
+  "site": "column_right_flank",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   425,
+   557,
+   464,
+   703
+  ],
+  "words": "middle, middle height",
+  "fx": 0.4,
+  "fy": 0.53
+ },
+ {
+  "state": "Kludged",
+  "site": "column_right_flank",
+  "view": "west",
+  "visible": "full",
+  "pixels": 10119,
+  "box": [
+   445,
+   484,
+   560,
+   617
+  ],
+  "words": "middle, middle height",
+  "fx": 0.44,
+  "fy": 0.59
+ },
+ {
+  "state": "Kludged",
+  "site": "feed_tank",
+  "view": "south",
+  "visible": "full",
+  "pixels": 38987,
+  "box": [
+   186,
+   639,
+   336,
+   922
+  ],
+  "words": "left, low",
+  "fx": 0.13,
+  "fy": 0.28
+ },
+ {
+  "state": "Kludged",
+  "site": "feed_tank",
+  "view": "east",
+  "visible": "full",
+  "pixels": 42560,
+  "box": [
+   373,
+   752,
+   652,
+   903
+  ],
+  "words": "middle, low",
+  "fx": 0.5,
+  "fy": 0.17
+ },
+ {
+  "state": "Kludged",
+  "site": "feed_tank",
+  "view": "north",
+  "visible": "full",
+  "pixels": 38987,
+  "box": [
+   689,
+   639,
+   839,
+   922
+  ],
+  "words": "right, low",
+  "fx": 0.87,
+  "fy": 0.3
+ },
+ {
+  "state": "Kludged",
+  "site": "feed_tank",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 4703,
+  "box": [
+   373,
+   464,
+   652,
+   614
+  ],
+  "words": "middle, middle height",
+  "fx": 0.63,
+  "fy": 0.65
+ },
+ {
+  "state": "Kludged",
+  "site": "overhead_pipe",
+  "view": "south",
+  "visible": "full",
+  "pixels": 17427,
+  "box": [
+   497,
+   313,
+   744,
+   531
+  ],
+  "words": "right, high",
+  "fx": 0.71,
+  "fy": 0.88
+ },
+ {
+  "state": "Kludged",
+  "site": "overhead_pipe",
+  "view": "east",
+  "visible": "full",
+  "pixels": 11035,
+  "box": [
+   425,
+   132,
+   537,
+   304
+  ],
+  "words": "middle, high",
+  "fx": 0.38,
+  "fy": 0.89
+ },
+ {
+  "state": "Kludged",
+  "site": "overhead_pipe",
+  "view": "north",
+  "visible": "full",
+  "pixels": 17439,
+  "box": [
+   281,
+   349,
+   528,
+   609
+  ],
+  "words": "left, high",
+  "fx": 0.29,
+  "fy": 0.85
+ },
+ {
+  "state": "Kludged",
+  "site": "overhead_pipe",
+  "view": "west",
+  "visible": "full",
+  "pixels": 14637,
+  "box": [
+   488,
+   256,
+   600,
+   595
+  ],
+  "words": "middle, high",
+  "fx": 0.64,
+  "fy": 0.77
+ },
+ {
+  "state": "Kludged",
+  "site": "receiver_back",
+  "view": "south",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Kludged",
+  "site": "receiver_back",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 3806,
+  "box": [
+   376,
+   436,
+   409,
+   577
+  ],
+  "words": "left, middle height",
+  "fx": 0.15,
+  "fy": 0.54
+ },
+ {
+  "state": "Kludged",
+  "site": "receiver_back",
+  "view": "north",
+  "visible": "full",
+  "pixels": 13324,
+  "box": [
+   241,
+   711,
+   359,
+   841
+  ],
+  "words": "left, low",
+  "fx": 0.19,
+  "fy": 0.3
+ },
+ {
+  "state": "Kludged",
+  "site": "receiver_back",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 2912,
+  "box": [
+   624,
+   680,
+   649,
+   817
+  ],
+  "words": "right, low",
+  "fx": 0.86,
+  "fy": 0.3
+ },
+ {
+  "state": "Kludged",
+  "site": "exchanger",
+  "view": "south",
+  "visible": "full",
+  "pixels": 15549,
+  "box": [
+   349,
+   690,
+   421,
+   902
+  ],
+  "words": "left, low",
+  "fx": 0.31,
+  "fy": 0.26
+ },
+ {
+  "state": "Kludged",
+  "site": "exchanger",
+  "view": "east",
+  "visible": "full",
+  "pixels": 14763,
+  "box": [
+   520,
+   641,
+   652,
+   751
+  ],
+  "words": "right, low",
+  "fx": 0.72,
+  "fy": 0.32
+ },
+ {
+  "state": "Kludged",
+  "site": "exchanger",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 6209,
+  "box": [
+   604,
+   606,
+   676,
+   700
+  ],
+  "words": "right, middle height",
+  "fx": 0.69,
+  "fy": 0.51
+ },
+ {
+  "state": "Kludged",
+  "site": "exchanger",
+  "view": "west",
+  "visible": "full",
+  "pixels": 10044,
+  "box": [
+   373,
+   494,
+   426,
+   679
+  ],
+  "words": "left, middle height",
+  "fx": 0.17,
+  "fy": 0.53
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_right_flank",
+  "view": "south",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   561,
+   557,
+   600,
+   704
+  ],
+  "words": "middle, middle height",
+  "fx": 0.6,
+  "fy": 0.5
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_right_flank",
+  "view": "east",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_right_flank",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 4469,
+  "box": [
+   425,
+   557,
+   464,
+   703
+  ],
+  "words": "middle, middle height",
+  "fx": 0.4,
+  "fy": 0.53
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_right_flank",
+  "view": "west",
+  "visible": "full",
+  "pixels": 10119,
+  "box": [
+   445,
+   484,
+   560,
+   617
+  ],
+  "words": "middle, middle height",
+  "fx": 0.44,
+  "fy": 0.59
+ },
+ {
+  "state": "Wrecked",
+  "site": "feed_tank_front_end",
+  "view": "south",
+  "visible": "full",
+  "pixels": 28361,
+  "box": [
+   179,
+   744,
+   346,
+   946
+  ],
+  "words": "left, low",
+  "fx": 0.13,
+  "fy": 0.18
+ },
+ {
+  "state": "Wrecked",
+  "site": "feed_tank_front_end",
+  "view": "east",
+  "visible": "full",
+  "pixels": 19260,
+  "box": [
+   556,
+   752,
+   683,
+   941
+  ],
+  "words": "right, low",
+  "fx": 0.8,
+  "fy": 0.14
+ },
+ {
+  "state": "Wrecked",
+  "site": "feed_tank_front_end",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 9138,
+  "box": [
+   679,
+   639,
+   846,
+   788
+  ],
+  "words": "right, middle height",
+  "fx": 0.87,
+  "fy": 0.45
+ },
+ {
+  "state": "Wrecked",
+  "site": "feed_tank_front_end",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 3730,
+  "box": [
+   342,
+   464,
+   426,
+   652
+  ],
+  "words": "left, middle height",
+  "fx": 0.1,
+  "fy": 0.6
+ },
+ {
+  "state": "Wrecked",
+  "site": "overhead_pipe",
+  "view": "south",
+  "visible": "full",
+  "pixels": 24179,
+  "box": [
+   497,
+   313,
+   768,
+   822
+  ],
+  "words": "right, high",
+  "fx": 0.72,
+  "fy": 0.71
+ },
+ {
+  "state": "Wrecked",
+  "site": "overhead_pipe",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 13418,
+  "box": [
+   425,
+   132,
+   649,
+   601
+  ],
+  "words": "middle, high",
+  "fx": 0.45,
+  "fy": 0.82
+ },
+ {
+  "state": "Wrecked",
+  "site": "overhead_pipe",
+  "view": "north",
+  "visible": "full",
+  "pixels": 19699,
+  "box": [
+   281,
+   349,
+   528,
+   703
+  ],
+  "words": "left, high",
+  "fx": 0.29,
+  "fy": 0.8
+ },
+ {
+  "state": "Wrecked",
+  "site": "overhead_pipe",
+  "view": "west",
+  "visible": "full",
+  "pixels": 14725,
+  "box": [
+   386,
+   256,
+   600,
+   679
+  ],
+  "words": "middle, high",
+  "fx": 0.64,
+  "fy": 0.77
+ },
+ {
+  "state": "Wrecked",
+  "site": "receiver_back",
+  "view": "south",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "state": "Wrecked",
+  "site": "receiver_back",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 3806,
+  "box": [
+   376,
+   436,
+   409,
+   577
+  ],
+  "words": "left, middle height",
+  "fx": 0.15,
+  "fy": 0.54
+ },
+ {
+  "state": "Wrecked",
+  "site": "receiver_back",
+  "view": "north",
+  "visible": "full",
+  "pixels": 13324,
+  "box": [
+   241,
+   711,
+   359,
+   841
+  ],
+  "words": "left, low",
+  "fx": 0.19,
+  "fy": 0.3
+ },
+ {
+  "state": "Wrecked",
+  "site": "receiver_back",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 2912,
+  "box": [
+   624,
+   680,
+   649,
+   817
+  ],
+  "words": "right, low",
+  "fx": 0.86,
+  "fy": 0.3
+ },
+ {
+  "state": "Wrecked",
+  "site": "exchanger",
+  "view": "south",
+  "visible": "full",
+  "pixels": 15549,
+  "box": [
+   349,
+   690,
+   421,
+   902
+  ],
+  "words": "left, low",
+  "fx": 0.31,
+  "fy": 0.26
+ },
+ {
+  "state": "Wrecked",
+  "site": "exchanger",
+  "view": "east",
+  "visible": "full",
+  "pixels": 14763,
+  "box": [
+   520,
+   641,
+   652,
+   751
+  ],
+  "words": "right, low",
+  "fx": 0.72,
+  "fy": 0.32
+ },
+ {
+  "state": "Wrecked",
+  "site": "exchanger",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 6209,
+  "box": [
+   604,
+   606,
+   676,
+   700
+  ],
+  "words": "right, middle height",
+  "fx": 0.69,
+  "fy": 0.51
+ },
+ {
+  "state": "Wrecked",
+  "site": "exchanger",
+  "view": "west",
+  "visible": "full",
+  "pixels": 9956,
+  "box": [
+   373,
+   494,
+   426,
+   679
+  ],
+  "words": "left, middle height",
+  "fx": 0.17,
+  "fy": 0.53
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_top_soot",
+  "view": "south",
+  "visible": "full",
+  "pixels": 31039,
+  "box": [
+   418,
+   348,
+   623,
+   576
+  ],
+  "words": "middle, high",
+  "fx": 0.51,
+  "fy": 0.78
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_top_soot",
+  "view": "east",
+  "visible": "full",
+  "pixels": 35258,
+  "box": [
+   410,
+   246,
+   615,
+   475
+  ],
+  "words": "middle, high",
+  "fx": 0.5,
+  "fy": 0.73
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_top_soot",
+  "view": "north",
+  "visible": "full",
+  "pixels": 33302,
+  "box": [
+   402,
+   348,
+   607,
+   577
+  ],
+  "words": "middle, high",
+  "fx": 0.49,
+  "fy": 0.81
+ },
+ {
+  "state": "Wrecked",
+  "site": "column_top_soot",
+  "view": "west",
+  "visible": "full",
+  "pixels": 28051,
+  "box": [
+   410,
+   256,
+   615,
+   485
+  ],
+  "words": "middle, high",
+  "fx": 0.47,
+  "fy": 0.84
+ }
+]
