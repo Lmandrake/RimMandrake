@@ -1,6 +1,6 @@
 # WB-cause-RIMMANDRAKE-WRITE-CONTROL-STORE-PAGE-AND-TICKETS-HE-RULED-20261130-113135
 
-State: working. 6 members. Order: restore, digest, live-read guard, form-lint keeps commit, calibration file out of git,
+State: working; restart from here (groups 1 to 4 done). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit, calibration file out of git,
 split shared lists (last: it moves pipeline_tests.json, which the others edit).
 
 - `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE`: REAL. Ported the reverted 19836b38c778 onto the settings
@@ -30,6 +30,31 @@ split shared lists (last: it moves pipeline_tests.json, which the others edit).
   HEAD with the repair named; MECHANICAL (stale or missing mod-ledger views) is rebuilt, committed as a form repair,
   checked once more on a new landing tree, and lands. Page design/specs/2026-11-30-form-fault-keeps-commit/.
   selftest_publish_form_lint_keeps_commit.py red first (5 of 6), 6 of 6 after; selftest_publish.py green.
-- Next: calibration file out of git, split shared lists.
+  Live: the publish of 941528ad945 met a real could_not_look_lint red and kept the commit. The polish door left out of
+  FORM_CHECKS: selftest_polish_door holds its undo, and the census does not class it. Published a8fb58b625c1; closed.
+- Blind review filed: new_machinery_review.py file 8a60af155ea 552d79ed50d 8b77f4dd98a 941528ad945 a8fb58b625c.
 
-Context after group 4: about 380k.
+## Next, in order
+
+1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (not claimed yet). Measured: of 179 commits to
+   infrastructure/state/judge_calibration.json in 14 days, maturation_advance changed in 132 and evidence_gate in 104:
+   the two free_check families, whose rows a program rebuilds at no cost. The other 10 families are model_check: their
+   status, hash, last_run, was and reset_at are records of paid model runs that no generator rebuilds (skill
+   frozen-artifacts: never regenerate those away). Design (delegated: a choice between known fixes):
+   - the single file leaves git; `infrastructure/state/judge_calibration/<family>.json`, one per family, holds the
+     definition (brief, planted, cases, free_check or model_check, timeout_s, tolerate, pass_mark, abstain, note) and,
+     for a model_check family only, its paid record;
+   - a free_check family has no recorded status in git: refusal_contract.status() runs its free check where it is read,
+     cached under the agent storage root by brief hash;
+   - load_calibration() reads the folder, and still a single file that a test names with RM_JUDGE_CALIBRATION;
+     calibrate() writes one family file;
+   - selftest_calibration_rows_current.py reads status() (the generator), not a committed row;
+   - readers to move: refusal_contract.py (CALIBRATION_REL, calibration_path, load_calibration, status, calibrate),
+     acceptance/advance_calibration_bound_accept.py, acceptance/calibration_registry_door_accept.py, the
+     pipeline_tests.json inputs and pipeline_files row, publish.FORM_CHECKS (selftest_calibration_rows_current.py may
+     leave it), maturation.py comments, docs. About 15 tests use RM_JUDGE_CALIBRATION or load_calibration: run them.
+2. `RIMMANDRAKE_SPLIT_SHARED_LISTS_ONE_FILE_PER_ROW` (not claimed yet): boundary_pages.json and pipeline_tests.json
+   become boundary_pages.d/ and pipeline_tests.d/, one file per row, with their readers and lints moved. Do it last:
+   it moves the rows that every other change edits. Find readers with git grep for both names.
+
+Context after group 4: 389k of the 500k line; saved here, so the next group starts fresh.
