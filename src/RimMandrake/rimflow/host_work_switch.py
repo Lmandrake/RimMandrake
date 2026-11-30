@@ -39,14 +39,13 @@ import datetime
 import json
 import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:    # before any sibling import: testq's pipeline_admit loads this file by path (JZIADU)
+    sys.path.insert(0, HERE)
 if __package__:
     from .settings_source import settings_path
 else:
     from settings_source import settings_path
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
 PATH = os.path.join(HERE, "host_work_switch.json")
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 CONDUCTOR_ACT = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS"

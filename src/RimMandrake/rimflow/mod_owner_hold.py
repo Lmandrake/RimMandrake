@@ -48,14 +48,13 @@ import argparse
 import json
 import os
 import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:    # before any sibling import: testq's pipeline_admit loads this file by path (JZIADU)
+    sys.path.insert(0, HERE)
 if __package__:
     from .settings_source import settings_path
 else:
     from settings_source import settings_path
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-if HERE not in sys.path:
-    sys.path.insert(0, HERE)
 PATH = os.path.join(HERE, "mod_owner_hold.json")
 LIFT = 'python3 src/RimMandrake/rimflow/mod_owner_hold.py lift %s --said "<his words>"'
 CONDUCTOR_LIFT = "RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE"     # = control.CONDUCTOR_LIFT

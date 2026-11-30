@@ -41,7 +41,9 @@ import sys
 import time
 if __package__:
     from .settings_source import settings_path
-else:
+else:   # loaded by file path (ops_watch, the steward): its folder may not be on sys.path (JZIADU)
+    if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from settings_source import settings_path
 try:                                    # whole text, never a silent cut (RIMMANDRAKE_STORE_TEXT_WHOLE_NO_CUTS)
     from . import fulltext

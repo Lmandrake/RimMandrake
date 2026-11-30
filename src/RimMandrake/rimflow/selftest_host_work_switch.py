@@ -158,7 +158,33 @@ def t_status_page_shows_it():
     check("no machine is switched" in M.switch_line(), "and says when no machine is switched")
 
 
+def t_loads_by_path_from_a_clean_interpreter():
+    """STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_JZIADU: testq.py fill (Utils/testq on sys.path, rimflow not) loads
+    host_work_switch and mod_owner_hold by file path (pipeline_admit._hws/_moh), and ops_watch and the steward load
+    incident the same way. A bare `from settings_source import` before the module put its own folder on sys.path
+    killed every fill from 2026-11-30 ~12:00Z, and the steward cried IDLE_EMPTY."""
+    import subprocess
+    testq = os.path.join(HERE, "..", "Utils", "testq")
+    code = ("import sys, importlib.util, os; sys.path.insert(0, %r)\n"
+            "import pipeline_admit as PA\n"
+            "PA.switch_text_for('FlowWorks')\n"
+            "PA._moh()\n"
+            "p = os.path.join(%r, 'incident.py')\n"
+            "s = importlib.util.spec_from_file_location('by_path_incident', p); m = importlib.util.module_from_spec(s)\n"
+            "s.loader.exec_module(m); print('LOADED')\n" % (os.path.abspath(testq), HERE))
+    with open(SW, "w") as f:
+        json.dump({"switches": []}, f)
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import time_budget  # noqa: E402
+    r = subprocess.run([sys.executable, "-I", "-c", code], cwd="/", capture_output=True, text=True,
+                       timeout=time_budget.CALL_S, env=dict(os.environ))
+    check(r.returncode == 0 and "LOADED" in r.stdout,
+          "host_work_switch, mod_owner_hold and incident load by path with rimflow off sys.path (rc=%s %s)"
+          % (r.returncode, (r.stderr.strip().splitlines() or [""])[-1]))
+
+
 def main():
+    t_loads_by_path_from_a_clean_interpreter()
     t_switch()
     t_status_page_shows_it()
     t_age_filter()
