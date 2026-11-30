@@ -51,8 +51,13 @@ def additions(root, commits):
     return sha, sorted(paths)
 
 
+def _field(it, name):
+    """An item's field, from a dict (list_dispatch) or an object."""
+    return (it.get(name) if isinstance(it, dict) else getattr(it, name, None)) or ""
+
+
 def _title(it):
-    return (it.get("title") if isinstance(it, dict) else getattr(it, "title", None)) or ""
+    return _field(it, "title")
 
 
 def is_review(it):
@@ -154,7 +159,7 @@ For a significant finding, fix it test first, publish the fix and file its fresh
 records that file. Block this item on any fresh-reader tickets that are still open and name them in a
 `LEFT OPEN:` note. The lane can close this item when the check holds.
 
-Outcome check: {it['effect']}
+Outcome check: {_field(it, 'effect')}
 """
 
 
