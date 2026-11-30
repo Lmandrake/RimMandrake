@@ -1918,20 +1918,31 @@ def _own_repeat_guard():
     return m
 
 
-def repeat_holds(mod, chains, recs=None):
+def repeat_holds(mod, chains, recs=None, done=False):
     """-> {chain: reason}: chains whose last run the test or the delivery machinery killed, with nothing relevant
-    changed since (repeat_guard.py). An unreadable ledger only drops the "its repair item closed" release."""
+    changed since (repeat_guard.py). An unreadable ledger only drops the "its repair item closed" release. DONE (the
+    filler's only): also the chains whose last run ended DONE with rows not PASS and nothing they read changed
+    (repeat_guard.done_hold), less a kind B or C chain that may still repeat on its code version (tagged_repeats)."""
     repeat_guard = _own_repeat_guard()
+    recs = records("done") if recs is None else recs
     try:
         import gaps
         items = gaps.ledger()[2].items
     except Exception:  # noqa: BLE001
         items = None
+    out = {}
+    if done:
+        try:
+            same = repeat_guard.done_hold(mod, chains, recs)
+            free = tagged_repeats(mod, sorted(same)) if same else set()
+            out.update((c, w) for c, w in same.items() if c not in free)
+        except Exception as e:  # noqa: BLE001 - a guard that crashes must not stop the lane; it says so in the log
+            log("same-result guard could not read %s: %s" % (mod, e))
     try:
-        return repeat_guard.hold(mod, chains, records("done") if recs is None else recs, items)
+        out.update(repeat_guard.hold(mod, chains, recs, items))
     except Exception as e:  # noqa: BLE001 - a guard that crashes must not stop the lane; it says so in the log
         log("repeat guard could not read %s: %s" % (mod, e))
-        return {}
+    return out
 
 
 def repeat_refusal(mod, sel):
@@ -2464,7 +2475,7 @@ def fill_rank(mod, n, now, today=None, exclude=()):
     today = today or time.strftime("%Y-%m-%d", time.localtime(now))
     recs = records("done")
     hist = chain_history(mod, recs)
-    repeat = repeat_holds(mod, None, recs)
+    repeat = repeat_holds(mod, None, recs, done=True)     # a death unchanged, or the same result unchanged: not again
     # the other Steve game's job has no verdict yet: ranked again, its chains ran twice at one code version (2026-11-24)
     flight = {c for st in ("running", "pending") for j in map(job_of, records(st)) if j.get("mod") == mod
               for c in (j.get("selector") or {}).get("chains") or []}

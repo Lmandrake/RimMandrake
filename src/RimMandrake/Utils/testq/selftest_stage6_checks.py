@@ -491,7 +491,7 @@ def t_the_filler_does_not_repeat_a_chain_in_flight():
     other = {"job": {"id": "J2", "mod": "FlowWorks", "selector": {"chains": ["swept"]}}}
     pend = {"schema": S.JOB_SCHEMA, "id": "J3", "mod": "Pyrelands", "selector": {"chains": ["firehawk"]}}
     try:
-        gaps.rank, T.repeat_holds, T.chain_history = rank, (lambda *a: {}), (lambda *a: {})
+        gaps.rank, T.repeat_holds, T.chain_history = rank, (lambda *a, **k: {}), (lambda *a: {})
         T.records = lambda st: {"running": [run, other], "pending": [pend]}.get(st, [])
         T.fill_rank("Pyrelands", 4, NOW)
     finally:

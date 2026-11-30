@@ -13,6 +13,12 @@ A chain is HELD when the latest finished job of MOD that asked for it (by --chai
   - its class (invalid_class.classify) is TEST or DELIVERY, or it is UNKNOWN for the second job in a row; and
   - none of the paths that class depends on changed between that job's source sha and origin/main (RELEVANT); and
   - no repair item for its cause (retest.repair_base of retest.job_cause) has closed since: a named fix landed.
+done_hold (the filler's alone, RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY): a chain is HELD from the
+filler when the latest finished job of MOD that asked for it ended DONE with a row of that chain not PASS, and none of the
+paths it reads (the mod's own folder and walk, HARNESS, the companion source DONE_READS) changed between that job's
+source sha and origin/main. Measured 2026-11-29/30: the filler queued `Scarlands guard chains=chotrix` 37 times, each
+DONE {'PASS': 1, 'UNMEASURED': 2}. A submit by a pipeline run or a person is not held by it.
+
 A GAME/machine INVALID never holds: the lane brake (testq.brake_tail) and the periodic reboot own those, and 13 of the
 29 unchanged repeats came back DONE. A sha this checkout cannot read, or a git error, holds nothing and says so
 (blind): a hold nobody can explain would be a silent stop. The reason names what lets the chain run again.
@@ -26,6 +32,8 @@ import retest as R
 HARNESS = ("src/RimMandrake/Utils/modcheck", "src/RimMandrake/Utils/testq", "infrastructure/stevedesktop",
            "src/RimMandrake/contracts", "src/RimMandrake/Utils/deploy_custom_mods.py",
            "src/RimMandrake/Utils/modset_builder.py")
+DONE_READS = ("src/RimMandrake/bridgetools/JawaBench.BridgeTools",)   # the companion a live check drives: a change can turn
+                                                                    # an UNMEASURED row into a reading
 TERMINAL = ("done", "dropped", "superseded")
 TIERS = ("RimMandrake", "RimStarWars", "RimUtinni")
 UNKNOWN_RUN = 2     # UNKNOWN INVALIDs in a row, at an unchanged fingerprint, before the chain is held
@@ -144,4 +152,49 @@ def hold(mod, chains, recs, items=None, g=git, root=None):
                       since, "src/<tier>/%s or its walk%s" % (
                           mod, ", modcheck" if klass == IC.TEST else ", the delivery harness"),
                       name or "its repair item"))
+    return out
+
+
+def done_hold(mod, chains, recs, g=None, root=None):
+    """-> {chain: reason} for the chains of CHAINS (None: every chain any job of MOD asked for) whose latest finished job
+    ended DONE with a row of that chain not PASS, while nothing that the chain reads changed since that job's source
+    sha (relevant(mod, None) and DONE_READS). The filler queues them no more; a submit is not asked. A sha this checkout
+    cannot read, or a git error, holds nothing (blind). A chain with no row of its own in that result holds nothing."""
+    g = g or git        # read at call time, so a test's stand-in for git is the one used
+    mine = []
+    for rec in recs or []:
+        job, res = (rec or {}).get("job") or {}, (rec or {}).get("result") or {}
+        if job.get("mod") != mod or not res.get("outcome"):
+            continue
+        t = IC.finished_of(rec)
+        if t is not None:
+            mine.append((t, job.get("id") or "", job, res))
+    mine.sort(key=lambda x: x[:2])
+    if chains is None:
+        chains = sorted({c for _, _, j, _ in mine for c in ((j.get("selector") or {}).get("chains") or [])})
+    paths = relevant(mod, None, root) + list(DONE_READS)
+    memo, out = {}, {}
+    for c in chains:
+        runs = [(j, r) for _, _, j, r in mine if _asked(j, c)]
+        if not runs or runs[-1][1].get("outcome") != "DONE":
+            continue
+        job, res = runs[-1]
+        rows = [r for r in res.get("rows") or [] if isinstance(r, dict) and r.get("chain") == c]
+        bad = [r for r in rows if r.get("verdict") != "PASS"]
+        if not bad:
+            continue
+        since = job.get("source_sha")
+        if since not in memo:
+            memo[since] = changed(since, paths, g)
+        diff, _ = memo[since]
+        if diff is None or diff:
+            continue        # blind holds nothing; a change in what it reads lets it run
+        verdicts = {}
+        for r in bad:
+            verdicts[r.get("verdict")] = verdicts.get(r.get("verdict"), 0) + 1
+        out[c] = ("%s's last run %s ended DONE with %d row(s) not PASS (%s: %s) and nothing it reads changed since %s; "
+                  "it runs again after a commit to src/<tier>/%s or its walk, the test harness (repeat_guard.HARNESS) "
+                  "or the companion source, or by a submit" % (
+                      c, job.get("id"), len(bad), ", ".join("%d %s" % (n, v) for v, n in sorted(verdicts.items())),
+                      ", ".join(str(r.get("row")) for r in bad[:3]), since, mod))
     return out

@@ -151,10 +151,96 @@ def t_filler_obeys_the_game_work_pause():
     unreadable()
 
 
+SHA_OLD = "1111111111111111111111111111111111111111"
+
+
+def done_rec(jid, mod, chain, verdicts, sha=SHA_OLD, finished="2026-11-30T14:50:21Z", outcome="DONE"):
+    """A finished filler job of MOD on CHAIN whose rows read VERDICTS (the shape of J20261130T144140Z-defd01)."""
+    rows = [{"chain": chain, "row": "%s_row%d" % (chain, i), "verdict": v} for i, v in enumerate(verdicts)]
+    counts = {}
+    for v in verdicts:
+        counts[v] = counts.get(v, 0) + 1
+    return {"job": {"id": jid, "mod": mod, "selector": {"chains": [chain]}, "purpose": "guard",
+                    "requested_by": "BENCH.filler", "source_sha": sha},
+            "result": {"outcome": outcome, "counts": counts, "rows": rows, "started": "2026-11-30T14:42:08Z",
+                       "finished": finished},
+            "finished": finished}
+
+
+def fake_git(moved):
+    """git for repeat_guard: every sha is readable, origin/main is HEAD2, and `diff --name-only` lists the paths of MOVED
+    that fall under the pathspecs asked."""
+    def g(*args):
+        if args[0] == "cat-file":
+            return ""
+        if args[0] == "rev-parse":
+            return "2222222222222222222222222222222222222222"
+        if args[0] == "diff":
+            specs = list(args[args.index("--") + 1:])
+            return "\n".join(f for f in moved if any(f == p or f.startswith(p.rstrip("/") + "/") for p in specs))
+        return None
+    return g
+
+
+def t_no_rerun_of_a_same_result_selection():
+    import repeat_guard as RG
+    real = RG.git
+    recs = [done_rec("J20261130T144140Z-defd01", "Scarlands", "chotrix", ["PASS", "UNMEASURED", "UNMEASURED"])]
+    try:
+        RG.git = fake_git([])
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        why = held.get("chotrix") or ""
+        check("chotrix" in held and "DONE" in why and "not PASS" in why and "runs again after a commit" in why,
+              "no_rerun_of_a_same_result_selection: a chain whose last job ended DONE with two rows UNMEASURED, source "
+              "and harness unchanged, is held, and the reason names what lets it run again: %s" % why)
+        RG.git = fake_git(["src/RimMandrake/Scarlands/northstar/chotrix.py"])
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        check("chotrix" not in held, "  after a change in the mod's source it is queued again: %s" % held)
+        RG.git = fake_git(["src/RimMandrake/Utils/modcheck/runner.py"])
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        check("chotrix" not in held, "  after a change in the test harness (repeat_guard.HARNESS) it is queued again")
+        RG.git = fake_git(["src/RimMandrake/Greentide/Defs/x.xml", "design/notes.md"])
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        check("chotrix" in held, "  a change in another mod or in prose does not release it")
+        passed = [done_rec("J2", "Scarlands", "chotrix", ["PASS", "PASS"])]
+        RG.git = fake_git([])
+        check(not T.repeat_holds("Scarlands", None, passed, done=True), "  a chain whose last job PASSED every row is not this rule's (the gap scan never ranks it)")
+        check("chotrix" not in T.repeat_holds("Scarlands", None, recs),
+              "  a submit (repeat_holds without done) is not refused by this rule: a pipeline run or a person may rerun")
+        real_tags, T.tagged_repeats = T.tagged_repeats, lambda mod, chains: {"chotrix"}
+        try:
+            held = T.repeat_holds("Scarlands", None, recs, done=True)
+        finally:
+            T.tagged_repeats = real_tags
+        check("chotrix" not in held, "  a kind B or C chain with runs left on its code version (tagged_repeats) may repeat")
+        RG.git = lambda *a: None
+        held = T.repeat_holds("Scarlands", None, recs, done=True)
+        check("chotrix" not in held, "  a source sha this checkout cannot read holds nothing (blind, never a silent hold)")
+        RG.git = fake_git([])
+        import gaps
+        seen, real_rank, real_records = {}, gaps.rank, T.records
+
+        def rank(mod, n, now, recs_, dry, exclude=()):
+            seen["exclude"] = set(exclude)
+            return {"rank": None, "pick": [], "purpose": None, "row_items": {}, "dry": [], "held": {}, "ident": {},
+                    "counts": {r: 0 for r in gaps.RANKS}, "flaky": [], "blind": [], "why": "", "all_dry": False,
+                    "text": "nothing owed"}
+        gaps.rank, T.records = rank, (lambda st: recs if st == "done" else [])
+        try:
+            plan = T.fill_rank("Scarlands", 4, NOW)
+        finally:
+            gaps.rank, T.records = real_rank, real_records
+        check("chotrix" in seen.get("exclude", ()) and "chotrix" in (plan.get("repeat_hold") or {}),
+              "  the filler's ranking excludes the held chain, so the filler does not queue it: %s" % plan.get("text"))
+    finally:
+        RG.git = real
+
+
 def main():
     stub_rank()
     t_filler_obeys_the_game_work_pause()
     t_steward_reads_the_pause_as_settled()
+    t_no_rerun_of_a_same_result_selection()
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 

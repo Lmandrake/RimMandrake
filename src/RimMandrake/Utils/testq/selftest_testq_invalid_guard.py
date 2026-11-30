@@ -165,7 +165,7 @@ def hold_checks():
 
 def testq_checks():
     saved = T.repeat_holds
-    T.repeat_holds = lambda mod, chains, recs=None: {c: "%s held" % c for c in (chains or ["c1", "c2"]) if c != "c3"}
+    T.repeat_holds = lambda mod, chains, recs=None, done=False: {c: "%s held" % c for c in (chains or ["c1", "c2"]) if c != "c3"}
     try:
         r = T.repeat_refusal("Mock", {"chains": ["c1", "c2"]})
         check(bool(r) and "c1 held" in r, "submit of a wholly held selection is refused: %r" % r)

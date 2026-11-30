@@ -1,6 +1,7 @@
 # BOUNDARY: the test queue's idle filler, Design Version 0.1.0
 
 Code: `fill_plan`, `pause_applies`, `pause_text_for` and `pause_refusal` in `src/RimMandrake/Utils/testq/testq.py`;
+`repeat_holds` with `done=True` in `fill_rank`, and `done_hold` in `src/RimMandrake/Utils/testq/repeat_guard.py`;
 `game_pause_text_for` and `game_pause_refusal` in `src/RimMandrake/Utils/testq/pipeline_admit.py`; the pause line of
 `rerun_job` in `src/RimMandrake/Utils/testq/fault_monitor.py`; the GAME_PAUSED state of `lane_state` in
 `src/RimMandrake/Utils/testq/steward.py`. Item: `RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`, written
@@ -30,6 +31,12 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
   the queueing that the lane does by itself asks it: the idle filler and the fault-window rerun.
 - **a-job-already-queued.** A filler job that was pending or running when the pause began runs on. Cancel it with
   `testq.py cancel`, with the pause as the reason.
+- **a-change-outside-the-read-paths.** A change that could alter a held chain's result outside the paths that
+  `done_hold` reads (a game setting, a save, another mod the chain loads) does not release it. A submit by a pipeline
+  run or a person runs it.
+- **a-harness-commit-releases-all.** `repeat_guard.HARNESS` names whole folders (`testq`, `modcheck`,
+  `infrastructure/stevedesktop`), so any commit there releases every held chain once. Measured on the 38 Scarlands
+  `chotrix` runs of 2026-11-29/30: the rule would have held 26 of them.
 - **a-mod-name-in-another-spelling.** The advancing list is compared by exact mod folder name, as
   `list_dispatch.game_work` compares it.
 
@@ -43,7 +50,10 @@ Mon 2026-11-30, 7:06 AM PST. This page holds only the promises of that item. Eac
 - **steward-reads-the-pause-as-settled.** When every mod of the filler's list reads `game_paused`, `switched` or
   `held`, and at least one reads `game_paused`, the steward's state is GAME_PAUSED: settled, never a fault, and never
   IDLE_EMPTY. So the steward opens no lane incident and starts no repair run for an idle lane during the pause.
-- **no-rerun-of-a-same-result-selection.** (PLANNED: RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY) The
-  filler does not queue a selection again when its last job ended DONE with the same rows not PASS, and nothing that
-  the selection reads changed since: the mod's source and the harness paths of `repeat_guard.HARNESS`. The reason
-  names what lets it run again. After a change in the mod's source, it is queued.
+- **no-rerun-of-a-same-result-selection.** The filler does not queue a chain again when the last finished job that
+  asked for it ended DONE with a row of that chain not PASS, and nothing that the chain reads changed between that
+  job's source sha and origin/main: the mod's folder and walk, the harness paths of `repeat_guard.HARNESS` and the
+  companion source (`repeat_guard.DONE_READS`). The reason names what lets it run again. After a change in the mod's
+  source or the harness, it is queued. A change in another mod or in prose does not release it. A kind B or C chain
+  with runs left on its code version (`tagged_repeats`) may repeat. A source sha that cannot be read holds nothing. A
+  submit (`repeat_holds` without `done`) is not refused by this rule.
