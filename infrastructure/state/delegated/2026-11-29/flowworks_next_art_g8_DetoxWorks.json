@@ -1,0 +1,250 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@825c4b782c",
+ "subject": "RM_DetoxWorks_Kludged and RM_DetoxWorks_Repaired (FlowWorks), the detox works (settling tanks and filter beds): 3x2 footprint, drawSize 3x3: new east and north pictures",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Kludged.png",
+  "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_set.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_Kludged_east.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_Kludged_north.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_Repaired_east.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_Repaired_north.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_set_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_set_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_set_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_Kludged_east_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_Kludged_north_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_Repaired_east_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/DetoxWorks_Repaired_north_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "DetoxWorks_set.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "East places the tank end nearest the camera and extends the filter beds away. North exposes the opposite equipment faces. Both states retain the source machine's main components, materials and silhouette.",
+   "redo_brief": "",
+   "notes": "Today's south pictures are excluded from judgment; mirrored west is consistent."
+  },
+  {
+   "candidate": "DetoxWorks_Kludged_east.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Two settling tanks occupy the foreground, with vessels and filter beds receding behind them. Murky water, rust and pipe repairs preserve the Kludged state. No visibly floating components.",
+   "redo_brief": "",
+   "notes": "Shows the requested end of the machine with newly drawn depth."
+  },
+  {
+   "candidate": "DetoxWorks_Kludged_north.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Tanks move to the right and filter beds to the left. Rear access panels and equipment backs replace the south-facing surfaces; the murky, patched condition remains consistent.",
+   "redo_brief": "",
+   "notes": "Reads as a back view of the same machine."
+  },
+  {
+   "candidate": "DetoxWorks_Repaired_east.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Foreground tanks, intermediate treatment vessels and receding filter beds establish the requested east facing. Blue-green water, cleaner rims and distinct filter media preserve the Repaired state.",
+   "redo_brief": "",
+   "notes": "Major components and connections remain readable."
+  },
+  {
+   "candidate": "DetoxWorks_Repaired_north.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The opposite sides of the filter housings and treatment vessels are visible, with tanks on the right. Palette, component count and repaired condition match the source.",
+   "redo_brief": "",
+   "notes": "Rear fittings provide a convincing change of visible side."
+  },
+  {
+   "candidate": "DetoxWorks_set_scale.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Beside the human, all facings read as the same building size class. East has the narrower, deeper arrangement; north retains the broad arrangement. Tank and bed silhouettes remain distinct against the ground.",
+   "redo_brief": "",
+   "notes": "Brown ground and human are review-sheet context."
+  },
+  {
+   "candidate": "DetoxWorks_set_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, paired circular tanks and rectangular beds remain identifiable. Murky olive versus blue-green water distinguishes the states, and the new facings remain readable.",
+   "redo_brief": "",
+   "notes": "Small fittings merge at this scale without obscuring the main shapes."
+  },
+  {
+   "candidate": "DetoxWorks_set_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The cutouts shown against grey retain clear silhouettes and open gaps between equipment, without a visible surrounding backdrop, ground shadow or heavy keyline.",
+   "redo_brief": "",
+   "notes": "Grey is the inspection background."
+  },
+  {
+   "candidate": "DetoxWorks_Kludged_east_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Checkerboard is visible around the machine and through open spaces between its parts. Tank rims, pipes and supports terminate cleanly without an obvious halo or disconnected fragment.",
+   "redo_brief": "",
+   "notes": "Supports the east cutout assessment."
+  },
+  {
+   "candidate": "DetoxWorks_Kludged_north_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The rear-view silhouette and equipment gaps show the checkerboard cleanly. The visible pipes and access housings remain attached to the machine.",
+   "redo_brief": "",
+   "notes": "No visible scenery or ground shadow."
+  },
+  {
+   "candidate": "DetoxWorks_Repaired_east_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The foreground tanks and receding equipment have clean cutout boundaries against the checkerboard. Open spaces remain clear, with no obvious halo or floating parts.",
+   "redo_brief": "",
+   "notes": "Supports the east cutout assessment."
+  },
+  {
+   "candidate": "DetoxWorks_Repaired_north_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The rear-facing equipment, tanks and connecting pipework form a coherent cutout. Checkerboard surrounds the silhouette and appears through equipment gaps without visible scenery.",
+   "redo_brief": "",
+   "notes": "No visible alpha defect."
+  }
+ ],
+ "pick": "DetoxWorks_set.png",
+ "pick_why": "Both states satisfy the requested east-end and north-back views while preserving the source machine's identity and readability.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "DetoxWorks_set.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "Kludged east and its mirrored west omit the solid half of both tank-spanning arms. Both halves are visible in the south reference and new north view; the open tanks do not conceal them.",
+     "redo_brief": "Restore each Kludged east tank's solid arm from the hub to the opposite rim, then regenerate west and the sheet.",
+     "notes": "Facing layout, state distinction and play-scale readability otherwise pass."
+    },
+    {
+     "candidate": "DetoxWorks_Kludged_east.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "Each tank retains the near-left walkway but lacks the opposite solid radial arm present in the source. The far-right water surface is unobstructed where that arm should run.",
+     "redo_brief": "Add the opposite solid radial arm to both tanks, preserving the current camera, weathering and layout.",
+     "notes": "The tank end correctly faces the camera and the body runs away up-screen; this is a localized, drawable continuity fix."
+    },
+    {
+     "candidate": "DetoxWorks_Kludged_north.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "Shows the back with tanks on the right, rear equipment panels and connected plumbing. Both tank-spanning assemblies remain present.",
+     "redo_brief": "",
+     "notes": "Matches the source's dirty water, rust and patched construction; reads clearly at play zoom."
+    },
+    {
+     "candidate": "DetoxWorks_Repaired_east.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "The source's tank end faces the camera, with filter beds receding behind it. Both tanks retain their walkway and opposite solid arm.",
+     "redo_brief": "",
+     "notes": "Correct elongated facing; repaired water, materials and connected equipment remain recognizable."
+    },
+    {
+     "candidate": "DetoxWorks_Repaired_north.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "Shows the machine's back, with tanks on the right and newly visible rear cylinder fittings, bed panels and plumbing.",
+     "redo_brief": "",
+     "notes": "Convincing rear view of the same repaired machine, with clear major shapes."
+    },
+    {
+     "candidate": "DetoxWorks_set_scale.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "The Kludged east and mirrored west reproduce the missing opposite arms in both settling tanks.",
+     "redo_brief": "Rebuild this scale panel after restoring both opposite tank arms in Kludged east and its west mirror.",
+     "notes": "The human comparison is supplied; no separate size-class or ground-legibility failure is evident."
+    },
+    {
+     "candidate": "DetoxWorks_set_play.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "The Kludged east and west carry the same incomplete tank-spanning assemblies identified in their full-size view.",
+     "redo_brief": "Regenerate the play-zoom sheet from the corrected Kludged east and west.",
+     "notes": "At this zoom the tanks and filter beds remain distinct; detail loss itself is acceptable."
+    },
+    {
+     "candidate": "DetoxWorks_set_alpha.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "Kludged east and mirrored west omit the opposite solid arm in each tank, matching the full-size defect.",
+     "redo_brief": "Update this transparency preview after repairing the Kludged east tank arms and regenerating west.",
+     "notes": "The preview background is presentation; no separate halo, scenery or disconnected edge is apparent."
+    },
+    {
+     "candidate": "DetoxWorks_Kludged_east_alpha.png",
+     "verdict": "REDO",
+     "violated": "Subject: same machine",
+     "quote": "Judge the new east and north pictures: same machine, same state, right side shown, right camera.",
+     "seen": "The checkerboard preview confirms two one-sided tank assemblies: each walkway reaches the hub, but the opposite solid arm is absent.",
+     "redo_brief": "Restore both opposite solid tank arms and regenerate this alpha preview.",
+     "notes": "The silhouette otherwise appears clean against the transparency checkerboard."
+    },
+    {
+     "candidate": "DetoxWorks_Kludged_north_alpha.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "The rear-facing Kludged machine has continuous equipment connections and a clean silhouette against the checkerboard.",
+     "redo_brief": "",
+     "notes": "Same passing north art; no visible backdrop fringe or ground scenery."
+    },
+    {
+     "candidate": "DetoxWorks_Repaired_east_alpha.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "The tank-end view preserves both complete tank assemblies and connected plumbing, with clear transparent gaps.",
+     "redo_brief": "",
+     "notes": "Same passing east art; no visible alpha-edge defect."
+    },
+    {
+     "candidate": "DetoxWorks_Repaired_north_alpha.png",
+     "verdict": "KEEP",
+     "violated": "",
+     "quote": "",
+     "seen": "The repaired rear view retains the source machine's main components and shows a clean silhouette on the checkerboard.",
+     "redo_brief": "",
+     "notes": "Same passing north art; no visible halo or scenery."
+    }
+   ],
+   "pick": "DetoxWorks_Repaired_north.png",
+   "pick_why": "Clearly shows the machine's back while preserving its paired tanks, filter beds, repaired palette and readable structure."
+  }
+ ]
+}

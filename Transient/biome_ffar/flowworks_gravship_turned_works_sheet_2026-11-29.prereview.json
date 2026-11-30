@@ -1,0 +1,35 @@
+{
+ "sheet": "flowworks_gravship_turned_works_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:11:39-0800",
+ "caught": "Round 1 the judge sent back four of 16 new facings (Detox Kludged east lost a tank arm; both Pumping Station norths were a mirrored front; Tar Refinery Kludged east had the wrong end forward); each was redrawn once with the reason in the prompt and kept. Each row's installed columns also show older renders (history), which this sheet does not ask about.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_DesalPlant_Repaired": {
+   "fp": "4abd2301721f1993",
+   "verdict": "OK",
+   "note": "the DesalPlant set: Kludged and Repaired, south (today) east north west; coupled states offered as one set; judge KEEP (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g8_DesalPlant.json)"
+  },
+  "RM_DetoxWorks_Repaired": {
+   "fp": "5b4e7cbc16b1b548",
+   "verdict": "OK",
+   "note": "the DetoxWorks set: Kludged and Repaired, south (today) east north west; coupled states offered as one set; judge KEEP (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g8_DetoxWorks.json)"
+  },
+  "RM_PumpingStation_Repaired": {
+   "fp": "434c366d5d9d99a9",
+   "verdict": "OK",
+   "note": "the PumpingStation set: Kludged and Repaired, south (today) east north west; coupled states offered as one set; judge KEEP (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g8_PumpingStation.json)"
+  },
+  "RM_TarRefinery_Repaired": {
+   "fp": "ad71c41237889edb",
+   "verdict": "OK",
+   "note": "the TarRefinery set: Kludged and Repaired, south (today) east north west; coupled states offered as one set; judge KEEP (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g8_TarRefinery.json)"
+  }
+ },
+ "dropped": []
+}

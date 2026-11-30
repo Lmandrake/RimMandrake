@@ -1,0 +1,6 @@
+{
+ "DesalPlant_set": "the desalination plant: top row Kludged, bottom row Repaired; columns south (today's picture), east (new), north (new), west (east mirrored)",
+ "DetoxWorks_set": "the detox works (settling tanks and filter beds): top row Kludged, bottom row Repaired; columns south (today's picture), east (new), north (new), west (east mirrored)",
+ "PumpingStation_set": "the pumping station: top row Kludged, bottom row Repaired; columns south (today's picture), east (new), north (new), west (east mirrored)",
+ "TarRefinery_set": "the tar refinery: top row Kludged, bottom row Repaired; columns south (today's picture), east (new), north (new), west (east mirrored)"
+}

@@ -1,0 +1,66 @@
+{
+ "RM_DesalPlant_Repaired": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DesalPlant_set.png",
+   "size": {
+    "drawSize": [
+     12,
+     6
+    ],
+    "footprint": [
+     12,
+     6
+    ],
+    "source": "4 facings x 2 states, 3 x 3 cells per facing"
+   }
+  }
+ ],
+ "RM_DetoxWorks_Repaired": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_set.png",
+   "size": {
+    "drawSize": [
+     12,
+     6
+    ],
+    "footprint": [
+     12,
+     6
+    ],
+    "source": "4 facings x 2 states, 3 x 3 cells per facing"
+   }
+  }
+ ],
+ "RM_PumpingStation_Repaired": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_set.png",
+   "size": {
+    "drawSize": [
+     12,
+     6
+    ],
+    "footprint": [
+     12,
+     6
+    ],
+    "source": "4 facings x 2 states, 3 x 3 cells per facing"
+   }
+  }
+ ],
+ "RM_TarRefinery_Repaired": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/TarRefinery_set.png",
+   "size": {
+    "drawSize": [
+     12,
+     6
+    ],
+    "footprint": [
+     12,
+     6
+    ],
+    "source": "4 facings x 2 states, 3 x 3 cells per facing"
+   }
+  }
+ ]
+}

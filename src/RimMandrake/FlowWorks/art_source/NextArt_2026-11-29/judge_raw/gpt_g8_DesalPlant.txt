@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "candidate": "DesalPlant_set.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "East brings the south picture's left end toward the camera, with the boiler behind the tank bank. North reveals different rear machinery surfaces. Both states retain their reference materials and main components.",
+      "redo_brief": "",
+      "notes": "West mirrors east as permitted. Reference south pictures are retained."
+    },
+    {
+      "candidate": "DesalPlant_Kludged_east.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The three upright tanks recede toward the boiler. Tank tops, pipe bends and boiler side are redrawn in perspective rather than rotating the south sprite. Braces, patches and rope preserve the Kludged state.",
+      "redo_brief": "",
+      "notes": "No visibly floating or disconnected component."
+    },
+    {
+      "candidate": "DesalPlant_Kludged_north.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The boiler is now left of the tanks. Its closed rear end replaces the front hatch, and sheet-metal backing obscures the south-facing exposed mechanism. The upright tanks and patched construction remain recognizable.",
+      "redo_brief": "",
+      "notes": "Reads as the machine's back."
+    },
+    {
+      "candidate": "DesalPlant_Repaired_east.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The left-end pipework and cylinder endcaps face the camera; three horizontal cylinders recede toward the boiler. White vessels, blue collars and metal framing match the Repaired reference.",
+      "redo_brief": "",
+      "notes": "Clear end view with coherent connections and elevated orthographic perspective."
+    },
+    {
+      "candidate": "DesalPlant_Repaired_north.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The boiler appears on the left with a closed circular rear cover. The south-facing vent and walkway are hidden, exposing rear pipes and supports beneath the three white cylinders.",
+      "redo_brief": "",
+      "notes": "Rear construction distinguishes this from a mirrored front."
+    },
+    {
+      "candidate": "DesalPlant_set_scale.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Beside the human reference, both states read as substantial industrial buildings. Light tank bodies separate from the brown ground, and the long and end views remain recognizable.",
+      "redo_brief": "",
+      "notes": "Brown ground and human are review-panel context."
+    },
+    {
+      "candidate": "DesalPlant_set_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "At play zoom, the three light vessels, dark boiler and chimney remain distinct. Kludged upright tanks and Repaired horizontal cylinders retain different silhouettes.",
+      "redo_brief": "",
+      "notes": "Fine fittings diminish at this scale without breaking the main shapes."
+    },
+    {
+      "candidate": "DesalPlant_set_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The neutral-background preview shows clean silhouettes and open spaces between components, without a visible rectangular matte, ground shadow or scenery.",
+      "redo_brief": "",
+      "notes": "Consistent with the individual transparency previews."
+    },
+    {
+      "candidate": "DesalPlant_Kludged_east_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Checkerboard is visible around the machine and through frame openings. Pipes, ropes and braces remain attached, with no conspicuous halo.",
+      "redo_brief": "",
+      "notes": "Same acceptable east facing as the standalone picture."
+    },
+    {
+      "candidate": "DesalPlant_Kludged_north_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The rear view has a clean cutout around the chimney, tanks and lower plumbing. Checkerboard remains visible through gaps, without an attached ground patch.",
+      "redo_brief": "",
+      "notes": "Same acceptable north facing as the standalone picture."
+    },
+    {
+      "candidate": "DesalPlant_Repaired_east_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The end-view cutout preserves the cylinder connections, frame and intake cage. Checkerboard surrounds the silhouette without a visible matte or detached fragments.",
+      "redo_brief": "",
+      "notes": "Same acceptable east facing as the standalone picture."
+    },
+    {
+      "candidate": "DesalPlant_Repaired_north_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Checkerboard surrounds the rear machinery and shows through plumbing gaps. The silhouette has no conspicuous halo, scenery or floating component.",
+      "redo_brief": "",
+      "notes": "Same acceptable north facing as the standalone picture."
+    }
+  ],
+  "pick": "DesalPlant_set.png",
+  "pick_why": "The complete set preserves both source designs while supplying recognizable left-end east views and distinct rear north views."
+}

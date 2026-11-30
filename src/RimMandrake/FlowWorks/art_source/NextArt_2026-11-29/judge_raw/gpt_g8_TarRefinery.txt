@@ -1,0 +1,114 @@
+{
+  "verdicts": [
+    {
+      "candidate": "TarRefinery_set.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "East views put the original south picture's left end nearest the camera, with equipment receding behind it. North views show the backs, reversing equipment placement and hiding the Kludged furnace windows. Both states retain their distinctive machinery and materials.",
+      "redo_brief": "",
+      "notes": "West mirrors east. New views use a consistent elevated camera; source transparency verified."
+    },
+    {
+      "candidate": "TarRefinery_Kludged_east.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The tower and left-side vessels occupy the near end; twin tanks and pump recede behind them. Riveted patches, tar stains and orange furnace openings preserve the Kludged design. Pipes and supports visibly connect.",
+      "redo_brief": "",
+      "notes": "768×768 with real alpha. Reads as a turned machine."
+    },
+    {
+      "candidate": "TarRefinery_Kludged_north.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The tower stands on the right and twin tanks on the left, consistent with viewing the original machine from behind. Rear plates replace the front windows and furnace opening. The large duct, pump and supporting frame remain connected.",
+      "redo_brief": "",
+      "notes": "768×768 with real alpha. Open chimney faces upward, consistent with the camera."
+    },
+    {
+      "candidate": "TarRefinery_Repaired_east.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The original left-end horizontal black tank is nearest the camera. The pale tower rises behind it, with the smaller vessels and equipment extending away. Ladder, valves, exchanger and pipework retain the Repaired machine's identity.",
+      "redo_brief": "",
+      "notes": "768×768 with real alpha. The elongated arrangement communicates the turned footprint."
+    },
+    {
+      "candidate": "TarRefinery_Repaired_north.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The horizontal black tank moves to the right and stacked drums to the left. Rear service plates and conduits give the central tower a distinct back. Pale metal, rust bands and equipment remain consistent with the source.",
+      "redo_brief": "",
+      "notes": "768×768 with real alpha. Slight scale variation is visible, but no facing reads as a different size class."
+    },
+    {
+      "candidate": "TarRefinery_set_scale.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Beside the human, both states read as substantial industrial buildings. The narrow east/west arrangements and broad south/north arrangements are clear; tower, tanks and major ducts remain distinguishable.",
+      "redo_brief": "",
+      "notes": "Brown ground and human are review context. Transparency is checked on the separate sprites."
+    },
+    {
+      "candidate": "TarRefinery_set_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "At the supplied small zoom, towers, large ducts and tank groups remain readable. Orange furnace openings distinguish Kludged, while the pale tower distinguishes Repaired. Fine detail merges without destroying the main shapes.",
+      "redo_brief": "",
+      "notes": "The 128px tiles imply about 42.7px/cell for drawSize 3; this is not an exact 32px/cell proof."
+    },
+    {
+      "candidate": "TarRefinery_set_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The contrasting proof background exposes intact silhouettes and open spaces between pipes and supports. No conspicuous backdrop fringe or detached component is visible.",
+      "redo_brief": "",
+      "notes": "Opaque review composite; the corresponding source sheet has real alpha."
+    },
+    {
+      "candidate": "TarRefinery_Kludged_east_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Checkerboard remains visible through the machinery's gaps. The narrow end view has intact rails, pipe connections and supports, without an obvious silhouette halo.",
+      "redo_brief": "",
+      "notes": "Checkerboard proof; corresponding source sprite has real alpha."
+    },
+    {
+      "candidate": "TarRefinery_Kludged_north_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Rear tower, twin tanks and pump form a coherent assembly. Background shows through the frame and duct gaps; no floating component or conspicuous edge contamination is visible.",
+      "redo_brief": "",
+      "notes": "Checkerboard proof; corresponding source sprite has real alpha."
+    },
+    {
+      "candidate": "TarRefinery_Repaired_east_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The foreground tank sits in its supporting cradle, with connected machinery receding behind it. Ladder, railings and pipe gaps remain cleanly separated from the proof background.",
+      "redo_brief": "",
+      "notes": "Checkerboard proof; corresponding source sprite has real alpha."
+    },
+    {
+      "candidate": "TarRefinery_Repaired_north_alpha.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Rear conduits connect into the lower pipe network; tanks and drums remain supported. The reversed equipment arrangement reads clearly against the checkerboard, without an obvious halo or ground shadow.",
+      "redo_brief": "",
+      "notes": "Checkerboard proof; corresponding source sprite has real alpha."
+    }
+  ],
+  "pick": "TarRefinery_set.png",
+  "pick_why": "Both states preserve the source machines while clearly showing the required near-left-end east views and distinct rear north views."
+}

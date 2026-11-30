@@ -1,0 +1,151 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@825c4b782c",
+ "subject": "RM_PumpingStation_Kludged and RM_PumpingStation_Repaired (FlowWorks), the pumping station: 3x2 footprint, drawSize 3x3: new east and north pictures",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_PumpingStation_Kludged.png",
+  "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_set.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_Kludged_east.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_Kludged_north.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_Repaired_east.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_Repaired_north.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_set_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_set_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_set_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_Kludged_east_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_Kludged_north_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_Repaired_east_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/PumpingStation_Repaired_north_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "PumpingStation_set.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Both states retain their source designs. East shows the original left end nearest the camera, with the motor behind; north shows the opposite broad side. West mirrors east.",
+   "redo_brief": "",
+   "notes": "The new views read as turned buildings, not rotated pictures."
+  },
+  {
+   "candidate": "PumpingStation_Kludged_east.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The inlet elbow and pump sit nearest the camera, with the motor receding behind them. Rusted metal, patches, rope and timber preserve the kludged state. Visible bores belong to upward or camera-facing openings.",
+   "redo_brief": "",
+   "notes": "No visibly floating or disconnected part."
+  },
+  {
+   "candidate": "PumpingStation_Kludged_north.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The motor is left and the pump right, showing the machine's back. The foreground pipe from south is largely concealed on the far side. Timber bracing, patched casing and rope remain consistent.",
+   "redo_brief": "",
+   "notes": "The rear view is distinct from the kept south picture."
+  },
+  {
+   "candidate": "PumpingStation_Repaired_east.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The pump occupies the near end and the motor runs away up-screen. The white manifold lies alongside them, with both red valves retained. The hose and flanged joints visibly connect.",
+   "redo_brief": "",
+   "notes": "The repaired state's colours and principal shapes remain recognizable."
+  },
+  {
+   "candidate": "PumpingStation_Repaired_north.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The motor appears left and the red pump right, with the white manifold mostly behind them. Both valves and the curved black hose remain visible and attached.",
+   "redo_brief": "",
+   "notes": "Reads as the back of the supplied repaired machine."
+  },
+  {
+   "candidate": "PumpingStation_set_scale.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Beside the human, both states read as substantial stationary machinery. East and west have the expected narrow, receding arrangement; south and north have the broad arrangement. Major shapes remain distinguishable against the brown ground.",
+   "redo_brief": "",
+   "notes": "No obvious change of size class between facings."
+  },
+  {
+   "candidate": "PumpingStation_set_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, the kludged pump, motor and pipe remain separable. The repaired version retains clear red pump, dark motor and pale manifold shapes in every facing.",
+   "redo_brief": "",
+   "notes": "Fine hardware recedes appropriately; the machines remain readable."
+  },
+  {
+   "candidate": "PumpingStation_set_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The contrasting background reveals coherent silhouettes and clear gaps around the machinery. No obvious backdrop remnant, ground shadow or broad halo appears.",
+   "redo_brief": "",
+   "notes": "Alpha assessment is visual from the supplied previews."
+  },
+  {
+   "candidate": "PumpingStation_Kludged_east_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The checkerboard remains visible outside the machine and through open structural gaps. Pipe interiors remain dark surfaces belonging to the machine. No obvious edge halo appears.",
+   "redo_brief": "",
+   "notes": "Supports the east artwork's transparency and silhouette."
+  },
+  {
+   "candidate": "PumpingStation_Kludged_north_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The rear silhouette and timber supports separate cleanly from the checkerboard. Open spaces under and between components remain clear, without attached scenery.",
+   "redo_brief": "",
+   "notes": "No visible alpha defect requiring a redraw."
+  },
+  {
+   "candidate": "PumpingStation_Repaired_east_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The valves, manifold, motor and timber base have coherent edges against the checkerboard. Valve-wheel openings show the background where unobstructed.",
+   "redo_brief": "",
+   "notes": "No obvious halo, backdrop remnant or detached component."
+  },
+  {
+   "candidate": "PumpingStation_Repaired_north_alpha.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The hose, valve wheels and rear assembly remain clearly separated from the checkerboard. Structural gaps are preserved and the base carries no ground scenery.",
+   "redo_brief": "",
+   "notes": "No visible alpha defect requiring a redraw."
+  }
+ ],
+ "pick": "PumpingStation_set.png",
+ "pick_why": "Both states satisfy the requested east-end and north-back views while preserving the source machines and remaining readable at play scale.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "PumpingStation_set",
+     "verdict": "REDO",
+     "violated": "E4",
+     "quote": "facing NORTH, the camera sees its back (footprint 3 x 2).",
+     "seen": "Both north pictures reproduce the south-facing arrangement with left and right reversed: the long transverse pipe remains nearest the camera, obscuring the pump and motor supports. From the back, that pipe belongs on the far side, with the machinery and supports occluding it. Both east pictures correctly bring the south picture's left end toward the camera and run the body away up-screen.",
+     "redo_brief": "Redraw both north pictures from behind the same machines, placing the transverse pipe on the far side and showing the corresponding rear surfaces and occlusion; preserve both east pictures.",
+     "notes": "The east pictures pass. Materials, state differences, alpha edges and play-scale shapes read clearly in the supplied panels. Today's kept south pictures are not refused."
+    }
+   ],
+   "pick": "",
+   "pick_why": "The sole candidate set needs corrected north views before it passes."
+  }
+ ]
+}

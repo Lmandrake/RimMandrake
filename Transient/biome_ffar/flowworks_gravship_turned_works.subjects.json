@@ -1,0 +1,273 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T18:02:39-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_gravship_turned_works"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_gravship_turned_works": {
+   "label": "FlowWorks: four works in every facing",
+   "slug": "flowworks_gravship_turned_works",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks: four works in every facing \u2014 game art",
+   "lead_html": "<p>The four works a turned gravship turns (ticket GRAVSHIP_LOCKED_FIX_ENGINE_TURNS_THEM_ANYWAY): each is a 3x2 building with one picture today, so a turned ship shows it in a facing nobody drew. Each row is one work as a SET: top row Kludged, bottom row Repaired; columns south (today's picture, kept), east and north (new, each drawn from today's picture), west (east mirrored). A judge that did not draw them (GPT) kept every set; in round 1 it sent back four pictures (Detox Kludged east lost a tank arm, both Pumping Station norths were a mirrored front, Tar Refinery Kludged east had the wrong end forward), each redrawn once and kept. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_DesalPlant_Repaired",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "repaired desal plant",
+     "defNames": [
+      "RM_DesalPlant_Repaired"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_DesalPlant_Repaired"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_DesalPlant_Repaired found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DesalPlant_set.png",
+       "size": {
+        "drawSize": [
+         12,
+         6
+        ],
+        "footprint": [
+         12,
+         6
+        ],
+        "source": "4 facings x 2 states, 3 x 3 cells per facing"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_DetoxWorks_Repaired",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "repaired detox works",
+     "defNames": [
+      "RM_DetoxWorks_Repaired"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_DetoxWorks_Repaired"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_DetoxWorks_Repaired found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/DetoxWorks_set.png",
+       "size": {
+        "drawSize": [
+         12,
+         6
+        ],
+        "footprint": [
+         12,
+         6
+        ],
+        "source": "4 facings x 2 states, 3 x 3 cells per facing"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_PumpingStation_Repaired",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "repaired pumping station",
+     "defNames": [
+      "RM_PumpingStation_Repaired"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_PumpingStation_Repaired"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_PumpingStation_Repaired found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/PumpingStation_set.png",
+       "size": {
+        "drawSize": [
+         12,
+         6
+        ],
+        "footprint": [
+         12,
+         6
+        ],
+        "source": "4 facings x 2 states, 3 x 3 cells per facing"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_TarRefinery_Repaired",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "repaired tar refinery",
+     "defNames": [
+      "RM_TarRefinery_Repaired"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_TarRefinery_Repaired"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_TarRefinery_Repaired found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g8_options/TarRefinery_set.png",
+       "size": {
+        "drawSize": [
+         12,
+         6
+        ],
+        "footprint": [
+         12,
+         6
+        ],
+        "source": "4 facings x 2 states, 3 x 3 cells per facing"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A accepts the set on the row (both states, all facings).",
+    "options": [
+     [
+      "A",
+      "use this set"
+     ],
+     [
+      "redraw",
+      "redraw a facing (say which in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_DesalPlant_Repaired": {
+      "prefill": "A",
+      "why": "judge KEEP on the whole set",
+      "context": "The desalination plant, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+     },
+     "RM_DetoxWorks_Repaired": {
+      "prefill": "A",
+      "why": "judge KEEP on the whole set",
+      "context": "The detox works (settling tanks and filter beds), both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+     },
+     "RM_PumpingStation_Repaired": {
+      "prefill": "A",
+      "why": "judge KEEP on the whole set",
+      "context": "The pumping station, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+     },
+     "RM_TarRefinery_Repaired": {
+      "prefill": "A",
+      "why": "judge KEEP on the whole set",
+      "context": "The tar refinery, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+     }
+    }
+   }
+  }
+ }
+}

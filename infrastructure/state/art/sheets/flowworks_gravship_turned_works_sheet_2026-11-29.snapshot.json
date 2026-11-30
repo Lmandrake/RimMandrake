@@ -1,0 +1,117 @@
+{
+ "biome": "SUBJECTS_flowworks_gravship_turned_works",
+ "built": "2026-11-29T18:07:06-0800",
+ "census": "Transient/biome_ffar/flowworks_gravship_turned_works.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_DesalPlant_Repaired": {
+   "columns": {
+    "A": {
+     "single": "b812c87fc36b78dbb957e7e137471538dbd1262aacfa2eae9e17d214e59f0ff7"
+    },
+    "B": {
+     "single": "188c4f7cdde50fbec7735c23bc1b71b165c0ccecde59d151a9f0c652d22a24c5"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired",
+    "B": "Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_DesalPlant_Repaired_v1"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Machinery/RM_DesalPlant_Repaired",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "desalplant_repaired"
+  },
+  "RM_DetoxWorks_Repaired": {
+   "columns": {
+    "A": {
+     "single": "2f136f92a8010edc1686690cca14d86b38482eda72eb0bb6152988693ba4ed75"
+    },
+    "B": {
+     "single": "1e121a04d07ce7b4e1c0a1bc5da7811decb34755857b0ef8cedd7a10b6321928"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired",
+    "B": "Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_DetoxWorks_Repaired_v1"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Machinery/RM_DetoxWorks_Repaired",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "detoxworks_repaired"
+  },
+  "RM_PumpingStation_Repaired": {
+   "columns": {
+    "A": {
+     "single": "bea8985307ee6076b679ffb00585e9c347c7d8654daef961f8ff0b3e81e3842f"
+    },
+    "B": {
+     "single": "b5bb680f0cdd7bf8b7da4ecf727b7e71537e11153399cc62878f14d95166c93f"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired",
+    "B": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_PumpingStation_Repaired_v1"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Machinery/RM_PumpingStation_Repaired",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pumpingstation_repaired"
+  },
+  "RM_TarRefinery_Repaired": {
+   "columns": {
+    "A": {
+     "single": "593e131a828d9fc6365a58b1480eb99974081dedb60c8b248df7ca0b720465bb"
+    },
+    "B": {
+     "single": "6f3be476ddb8c3e8c0a689c4c2624842f2cf086d24151314319dbc4f19be446d"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired",
+    "B": "Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_TarRefinery_Repaired_v1"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Machinery/RM_TarRefinery_Repaired",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "tarrefinery_repaired"
+  }
+ },
+ "sheetId": "flowworks_gravship_turned_works_sheet_2026-11-29",
+ "snapshotId": "105a86dbad33bf62"
+}

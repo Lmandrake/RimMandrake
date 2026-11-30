@@ -1,0 +1,37 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A accepts the set on the row (both states, all facings).",
+ "options": [
+  [
+   "A",
+   "use this set"
+  ],
+  [
+   "redraw",
+   "redraw a facing (say which in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_DesalPlant_Repaired": {
+   "prefill": "A",
+   "why": "judge KEEP on the whole set",
+   "context": "The desalination plant, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+  },
+  "RM_DetoxWorks_Repaired": {
+   "prefill": "A",
+   "why": "judge KEEP on the whole set",
+   "context": "The detox works (settling tanks and filter beds), both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+  },
+  "RM_PumpingStation_Repaired": {
+   "prefill": "A",
+   "why": "judge KEEP on the whole set",
+   "context": "The pumping station, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+  },
+  "RM_TarRefinery_Repaired": {
+   "prefill": "A",
+   "why": "judge KEEP on the whole set",
+   "context": "The tar refinery, both states (Kludged above, Repaired below) in all four facings. A accepts the set; write in the note any facing to redraw. The installed columns are the Repaired south picture."
+  }
+ }
+}
