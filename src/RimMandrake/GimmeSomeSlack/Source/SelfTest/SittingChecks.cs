@@ -118,7 +118,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(CordBuilder.CutJointLoop(new List<V2>(clean), ext).Count == clean.Count + ext.Count, "a cord with no nib keeps every point");
         }
 
-        private static void Lay(string look, out CordWorld w, out List<LaidPiece> ps)
+        internal static void Lay(string look, out CordWorld w, out List<LaidPiece> ps)
         {
             w = null; ps = null;
             string path = Path.Combine(AppContext.BaseDirectory, "sitting_ba_" + look + ".json");

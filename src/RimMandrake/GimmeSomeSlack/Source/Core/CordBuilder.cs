@@ -54,6 +54,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
     {
         /// <summary>This strand drawn along <paramref name="pts"/> (the twin pass's ~twin shape), its other fields shared.</summary>
         internal CordStrand With(List<V2> pts) { var s = (CordStrand)MemberwiseClone(); s.Pts = pts; s.Lay += "+twin"; return s; }
+        /// <summary>The same, with the tied loops of that shape's own cord (<see cref="LaidPiece.TwinTies"/>): the lead's tie arcs name arcs of the lead's own cord, not the twin's.</summary>
+        internal CordStrand With(List<V2> pts, List<CordTie> ties) { CordStrand s = With(pts); s.Ties = ties; return s; }
         internal List<V2> Pts;
         /// <summary>0..1 texture phase so parallel cords do not show the same wear.</summary>
         public double S0;
@@ -139,6 +141,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>A varied first strand's ~twin shapes (entry t-1 from the "~twin" + t vary streams, null where that shape had more lay faults than the
         /// lead's own), drawn with the lead so the twin pass lays nothing; and the twin pieces made of them, once per piece object.</summary>
         internal List<V2>[] TwinPts;
+        /// <summary>The tied loops of each <see cref="TwinPts"/> shape (null: the lead has none): its own list, laid with the shape. CordSlacken moves the list it is given by the
+        /// length it adds, so a shape laid from the lead's un-varied cord carries its own copy, never the lead's (T_SLACK_TIES_STAY_ON_THE_CORD).</summary>
+        internal List<CordTie>[] TwinTies;
         internal LaidPiece[] TwinAlts;
 
         /// <summary>This piece with its first strand drawn as <see cref="TwinPts"/>[<paramref name="ti"/>]: everything else shared, its own key, its memos unset.</summary>
@@ -146,7 +151,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         {
             var a = (LaidPiece)MemberwiseClone();
             a.Strands = new List<CordStrand>(Strands);
-            a.Strands[0] = Strands[0].With(TwinPts[ti]);
+            a.Strands[0] = Strands[0].With(TwinPts[ti], TwinTies?[ti]);
             a.Key = Key + "~twin" + (ti + 1);
             a.SigMemoSet = false;
             a.SigMemo = 0;
@@ -155,6 +160,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             a.Varied = false;
             a.ShapeMemo = null;
             a.TwinPts = null;
+            a.TwinTies = null;
             a.TwinAlts = null;
             return a;
         }
@@ -1390,6 +1396,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                                          Func<Cell, bool> isLive)
         {
             LaidPiece best = LayEdgeDraw(w, g, e, key, parallel, opt, isLive);
+            DrawTrace?.Invoke(best);
             if (!opt.Lay.FairBends) return best;
             int bestF = LayFaults(w, e, best, out int bestK), plain = bestF - bestK;
             // the draws stop where they stopped before the kink counted (a draw with no bend, slack or excursion fault), or at most KinkRedraws draws on while the
@@ -1398,6 +1405,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             for (int k = 1; k <= LayRedraws && (plain > 0 || (bestK > 0 && k <= KinkRedraws)); k++)
             {
                 LaidPiece alt = LayEdgeDraw(w, g, e, key + "~redraw" + k, parallel, opt, isLive);
+                DrawTrace?.Invoke(alt);
                 int f = LayFaults(w, e, alt, out int kk);
                 plain = Math.Min(plain, f - kk);
                 // a bend, slack or excursion fault is never traded for kinks: fewer of those first, then fewer kinks (the geometry suite's ratchet of 0 bends)
@@ -1689,9 +1697,13 @@ namespace RimMandrake.GimmeSomeSlack.Core
                         int si = piece.Strands.IndexOf(s);
                         double va = Math.Max(VaryPin(na, opt, isLive), seatA), vb = Math.Max(VaryPin(nb, opt, isLive), seatB);
                         List<V2> pre = s.Pts;
+                        // CordSlacken moves the ties list it is handed by the length it adds, and only when it returns a lay: a lay this pass then leaves
+                        // (too long, below) or the twin shapes (laid from this cord on other streams) must not leave the strand's tied loops moved off the cord
+                        List<CordTie> preTies = s.Ties == null ? null : new List<CordTie>(s.Ties);
                         List<V2> varied = CordSlacken.Slacken(w, s.Pts, va, vb, piece.EndA, piece.EndB, off, s.Ties, slackSide, 0, 0, line,
                                                               CordRng.Of(opt.Seed, "vary", key, si), maxAudits: CordSlacken.VaryAudits);
                         if (varied != null && Geo.Length(varied) <= most) { s.Pts = varied; s.Lay += "+vary"; }
+                        else if (varied != null && preTies != null) for (int ti = 0; ti < preTies.Count; ti++) s.Ties[ti] = preTies[ti];
                         List<V2> looped = CordSlacken.VaryLoop(w, s.Pts, va, vb, piece.EndA, piece.EndB, off, s.Ties,
                                                               CordRng.Of(opt.Seed, "varyloop", key, si), CordSlacken.VaryLoopP, most);
                         if (looped != null) { s.Pts = looped; s.Lay += "+loop"; }
@@ -1704,19 +1716,22 @@ namespace RimMandrake.GimmeSomeSlack.Core
                         {
                             piece.Varied = true;
                             piece.TwinPts = new List<V2>[TwinTries];
+                            piece.TwinTies = new List<CordTie>[TwinTries];
                             int own = StrandFaults(w, e, piece, s, 0, ref line);
                             for (int t = 0; t < TwinTries; t++)
                             {
                                 string tk = key + "~twin" + (t + 1);
                                 List<V2> Q = pre;
-                                List<V2> qv = CordSlacken.Slacken(w, Q, va, vb, piece.EndA, piece.EndB, off, s.Ties, slackSide, 0, 0, line,
+                                List<CordTie> qt = preTies == null ? null : new List<CordTie>(preTies);   // this shape's own tied loops, from the cord it is laid from
+                                List<V2> qv = CordSlacken.Slacken(w, Q, va, vb, piece.EndA, piece.EndB, off, qt, slackSide, 0, 0, line,
                                                                   CordRng.Of(opt.Seed, "vary", tk, 0), maxAudits: CordSlacken.VaryAudits);
                                 if (qv != null && Geo.Length(qv) <= most) Q = qv;
-                                List<V2> q1 = CordSlacken.VaryLoop(w, Q, va, vb, piece.EndA, piece.EndB, off, s.Ties, CordRng.Of(opt.Seed, "varyloop", tk, 0), CordSlacken.VaryLoopP, most);
+                                else if (qv != null && preTies != null) qt = new List<CordTie>(preTies);
+                                List<V2> q1 = CordSlacken.VaryLoop(w, Q, va, vb, piece.EndA, piece.EndB, off, qt, CordRng.Of(opt.Seed, "varyloop", tk, 0), CordSlacken.VaryLoopP, most);
                                 if (q1 != null) Q = q1;
-                                List<V2> q2 = q1 == null ? null : CordSlacken.VaryLoop(w, Q, va, vb, piece.EndA, piece.EndB, off, s.Ties, CordRng.Of(opt.Seed, "varyloop2", tk, 0), CordSlacken.VaryLoop2P, most);
+                                List<V2> q2 = q1 == null ? null : CordSlacken.VaryLoop(w, Q, va, vb, piece.EndA, piece.EndB, off, qt, CordRng.Of(opt.Seed, "varyloop2", tk, 0), CordSlacken.VaryLoop2P, most);
                                 if (q2 != null) Q = q2;
-                                if (Q.Count >= 4 && !ReferenceEquals(Q, pre) && StrandFaults(w, e, piece, s.With(Q), 0, ref line) <= own) piece.TwinPts[t] = Q;
+                                if (Q.Count >= 4 && !ReferenceEquals(Q, pre) && StrandFaults(w, e, piece, s.With(Q, qt), 0, ref line) <= own) { piece.TwinPts[t] = Q; piece.TwinTies[t] = qt; }
                             }
                         }
                     }
@@ -2859,6 +2874,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
         internal static Action<string> HopWhy;
         /// <summary>Diagnostics only (judge_the_judge/Diag.cs): each LayEdge stage's strand, with the stage's name and the piece's ends. Null in the game.</summary>
         internal static Action<string, string, string, List<V2>> StepTrace;
+        /// <summary>Test hook: each draw <see cref="LayEdge"/> lays of an edge (the kept one and every one it drew again), before it chooses. Null in the game. May be called
+        /// from the lay threads.</summary>
+        internal static Action<LaidPiece> DrawTrace;
 
         /// <summary>A whole-laid short cord's Dubins radii (cells): a heap cable's turn and wider.</summary>
         private static readonly double[] HopRadii = { HeapTurnR, 0.85, 1.0 };
@@ -3627,11 +3645,11 @@ namespace RimMandrake.GimmeSomeSlack.Core
             if (piece.TwinPts != null && piece.Strands.Count > 0 && !piece.Strands[0].Lifted && !piece.Strands[0].OverFace)
                 for (int t = 0; t < piece.TwinPts.Length; t++)
                 {
-                    if (piece.TwinPts[t] == null || piece.TwinPts[t].Count < 6 || CordShapeAudit.Kinks(piece.TwinPts[t], piece.Strands[0].Ties).Count == 0) continue;
-                    CordStrand tw = piece.Strands[0].With(piece.TwinPts[t]);
-                    tw.Ties = tw.Ties == null ? null : new List<CordTie>(tw.Ties);
+                    if (piece.TwinPts[t] == null || piece.TwinPts[t].Count < 6 || CordShapeAudit.Kinks(piece.TwinPts[t], piece.TwinTies[t]).Count == 0) continue;
+                    CordStrand tw = piece.Strands[0].With(piece.TwinPts[t], piece.TwinTies[t] == null ? null : new List<CordTie>(piece.TwinTies[t]));
                     List<V2> twLine = null;
                     piece.TwinPts[t] = CordShape.Unkink(tw.Pts, ok, tw.Ties, Keep(tw, true), Keep(tw, false), Q => StrandFaults(w, e, piece, tw.With(Q), 0, ref twLine, kinks: false));
+                    piece.TwinTies[t] = tw.Ties;   // the unkinked shape's own tied loops (Unkink moves them as it lengthens the cord)
                 }
             List<V2> line = null;
             for (int si = 0; si < piece.Strands.Count; si++)

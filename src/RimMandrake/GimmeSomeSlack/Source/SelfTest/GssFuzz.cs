@@ -44,6 +44,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (sl.OffLine + sl.OffSlope + sl.Short + sl.Empty > 0) return sl.Bad.FirstOrDefault() ?? "slope";
             StubJoins.JoinRead jr = StubJoins.Joins(w, ps, opt ?? new BuildOptions(), "fuzz");
             if (jr.OffLine + jr.OffSlope + jr.Empty > 0) return jr.Bad.FirstOrDefault() ?? "stub join";
+            // every tied loop on its own cord, the lead's and each twin shape's (T_SLACK_TIES_STAY_ON_THE_CORD, SlackTieChecks.cs)
+            string tb = SlackTieChecks.TiesOffCord(ps, ref SlackTieChecks.FuzzWorst, ref SlackTieChecks.FuzzRead);
+            if (tb != null) return "tie off its cord: " + tb;
             return null;
         }
 
@@ -738,6 +741,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             }
             if (only == null) NegativeControls();
             all.Stop();
+            Console.WriteLine($"fuzz tied loops: {SlackTieChecks.FuzzRead} ties read on the lead and twin shapes, worst overshoot past a cord's end {SlackTieChecks.FuzzWorst:0.000} cells (limit {SlackTieChecks.Limit:0})");
             Console.WriteLine("fuzz total: " + tallies.Sum(x => x.Cases) + " cases, " + tallies.Sum(x => x.Steps) + " steps, " + all.Elapsed.TotalSeconds.ToString("0.00") + " s");
         }
 

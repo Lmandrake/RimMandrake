@@ -49,7 +49,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>The strand laid again slack, or null when it is already slack, has no chord the bar reads, or no lobe passes.
         /// <paramref name="pinA"/>/<paramref name="pinB"/>: cord (cells) at each end left exactly as laid past where it reaches clear floor;
         /// <paramref name="clear"/>: any further ground rule (off other fittings); <paramref name="ties"/>: the
-        /// strand's tied loops, kept inside the ends and moved along with the tail; <paramref name="side"/>: which side the lobe tries first.</summary>
+        /// strand's tied loops, kept inside the ends and moved along with the tail; <paramref name="side"/>: which side the lobe tries first.
+        /// <paramref name="ties"/> is moved in place by the length the lay adds, only when a lay is returned (null leaves it as it was): a caller that does not take the
+        /// lay (a try on another stream, a lay it finds too long) must pass a copy of the list or put the ties back, else they lie off the cord it keeps.</summary>
         internal static List<V2> Slacken(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB,
                                          Func<V2, bool> clear, List<CordTie> ties, int side, int whipA = 0, int whipB = 0, List<V2> line = null, CordRng vary = null,
                                          CordRng jitter = null, int maxAudits = MaxAudits, List<CordTie> tieInto = null)
@@ -235,7 +237,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>A short lead's own broad loop (cords_never_repeat): one loop of the bend bar's own kind (<see cref="VaryLoopR0"/> or wider), laid at a
         /// point drawn from the edge's stream between the pins, on either side. A lobe alone leaves a short lead one free shape, its length, so two equal runs drew
         /// twins by chance; where the loop lies along the cord parts them. Kept only on clear floor, off every other fitting, with no new bend or corner the bars
-        /// count; null when the draw skips the loop or none passes.</summary>
+        /// count; null when the draw skips the loop or none passes. <paramref name="ties"/> is moved in place as <see cref="Slacken"/>'s is: only when a lay is returned.</summary>
         internal static List<V2> VaryLoop(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, CordRng r,
                                           double chance, double maxLen)
         {
