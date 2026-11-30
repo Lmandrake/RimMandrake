@@ -76,8 +76,9 @@ def _published(repo, up):
 
 def _lost(old, new):
     """-> the first line of `old` that `new` does not hold, else None (never-loses-a-published-act)."""
-    have = set(new.splitlines())
-    return next((ln for ln in old.splitlines() if ln and ln not in have), None)
+    # JSONL records end at LF. Unicode separators may appear inside an act's quoted text.
+    have = set(new.split("\n"))
+    return next((ln for ln in old.split("\n") if ln and ln not in have), None)
 
 
 def _commit(repo, up, text, msg):
@@ -123,7 +124,7 @@ def run(repo=REPO, store=None, reading=None, remote="origin", branch="main", dry
         for x in os.listdir(d):
             os.unlink(os.path.join(d, x))
         os.rmdir(d)
-    top = json.loads(text.splitlines()[-1])["rev"] if text else 0
+    top = json.loads(text.rstrip("\n").rsplit("\n", 1)[-1])["rev"] if text else 0
     if reading is None and not dry:
         try:
             reading = default_reading()
