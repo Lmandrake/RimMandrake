@@ -360,6 +360,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
             }
             int count = Counted(P, out double S);
             if (count == 0) return null;
+            // the ties are moved with each window taken, in the caller's own list; a strand that is not eased is kept as it was, so its ties go back
+            List<CordTie> tiesAsLaid = ties == null ? null : new List<CordTie>(ties);
             double ratio0 = Ratio(P);
             int kOld = CordShapeAudit.Corners(P).Count;
             var no = new List<string>();
@@ -483,6 +485,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 var tally = new Dictionary<string, int>();
                 foreach (string x in no) tally[x] = tally.TryGetValue(x, out int k) ? k + 1 : 1;
                 Why?.Invoke(endA + "|" + endB + " unbend: still " + count + " at s " + S.ToString("0.00") + "; " + string.Join(" ", tally.Select(kv => kv.Key + ":" + kv.Value)));
+                if (ties != null) for (int i = 0; i < ties.Count; i++) ties[i] = tiesAsLaid[i];
                 return null;
             }
             return cur;

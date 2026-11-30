@@ -84,6 +84,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 return 0;
             }
             if (args.Contains("--kinks-only")) { KinkChecks.Run(6); KinkChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (no kink only)"); return fails == 0 ? 0 : 1; }
+            if (args.Contains("--unbend-ties-only")) { UnbendTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (unbend ties only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--switchlight-only")) { SwitchLightChecks.Run(); SwitchLightChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (switch light only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--switchlight-plant")) { SwitchLightChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (switch light plant)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--switchoff-only")) { SwitchOffChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (switch off only)"); return fails == 0 ? 0 : 1; }
@@ -180,6 +181,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             SittingChecks.Run();           // owner live sitting 2026-11-08 12:20 PM (Modern hooks, heap density, pole foot, pole-top kinks): SittingChecks.cs
             SwitchOffChecks.Run();         // T_SWITCH_OFF_NODE_OFFLINE (his walk 2026-11-20 row 1): an off switch stays a node: SwitchOffChecks.cs
             SwitchLightChecks.Run();       // T_SWITCH_LIGHT_OFFLINE (owner 2026-11-20): the switch lamp green / red / dark: SwitchLightChecks.cs
+            UnbendTieChecks.Run();         // T_UNBEND_TIES_STAY_WITH_THE_LAY (quiet scan of CordSlacken.cs): UnbendTieChecks.cs
             KinkChecks.Run();              // T_NO_KINK_OFFLINE (his walk 2026-11-22, station 3): no ground cord kinks where nothing forces it: KinkChecks.cs
             StubJoinChecks.Run();          // RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK (owner 2026-11-16): position AND slope at every stub
             HoleEntryChecks.Run();         // the walk of 2026-11-24, stations 33 and 12: a cord is drawn into the black of its hole
