@@ -160,6 +160,15 @@ def main():
         c = mut(ph_only); c["census_rows"] = ctx["census_rows"] + [{"key": "RM_PhNoJob", "donors": [], "defNames": ["RM_PhNoJob"], "canon": {"entry": None}}]
         f = failing(c, "3")
         check(f and "RM_PhNoJob" in f[0].problems[0] and "placeholder art only" in f[0].problems[0], "req 3 FAILS: a placeholder-only row with no pending/active job")
+        # a row that carries its new options as staged references (art_sheet --references: a new design the owner picks from)
+        # has our art coming on the row itself, so it is not donor-only-with-nothing-coming; a missing reference file does not count
+        c = mut(donor_only); c["census_rows"] = ctx["census_rows"] + [{"key": "RM_NoJob", "donors": [], "defNames": ["RM_NoJob"],
+                                                                        "canon": {"entry": None}, "reference_textures": [
+                                                                            {"path": "src/x/option_A.png", "size": {"drawSize": [1, 1]}}]}]
+        check(not failing(c, "3"), "req 3 PASSES: a donor-only row whose staged reference options are its new art")
+        c = mut(donor_only); c["census_rows"] = ctx["census_rows"] + [{"key": "RM_NoJob", "donors": [], "defNames": ["RM_NoJob"],
+                                                                        "canon": {"entry": None}, "reference_textures": []}]
+        check(failing(c, "3"), "req 3 still FAILS: an empty reference list is no new art")
         saved = os.environ["ARTPIPE_STATE_DIR"]
         os.environ["ARTPIPE_STATE_DIR"] = str(td / "nowhere")
         f = failing(ctx, "3")

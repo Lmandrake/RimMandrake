@@ -346,7 +346,10 @@ def check_donor_only(ctx, items) -> Check:
         keys = {k for k in keys if len(k) >= S.MIN_KEY}
         names = set(_rownames(r))
         hit = any(s in names or any(S.token_match(s, k) for k in keys) for s in subs)
-        if hit:
+        # staged options on the row itself (art_sheet --references: a new design he picks from, installed nowhere yet)
+        # are our art coming, as a pending render job is
+        staged = bool(r.get("reference_textures"))
+        if hit or staged:
             waiting += 1
         else:
             ph = any(c.get("placeholder") for g in it.get("graphics", []) for c in g.get("cols", []))
