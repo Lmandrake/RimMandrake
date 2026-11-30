@@ -893,7 +893,9 @@ def page_states(rels):
 def _boundary_states(rels):
     """-> [(state, rel, detail)] against the boundary pages alone."""
     named = {}
-    for page in sorted(glob.glob(os.path.join(ROOT, "design", "specs", "*", "boundary.md"))):
+    pages = set(glob.glob(os.path.join(ROOT, "design", "specs", "*", "boundary.md")))
+    pages |= {os.path.join(ROOT, p) for p in PAGES if os.path.isfile(os.path.join(ROOT, p))}   # registered off the glob
+    for page in sorted(pages):
         rel_page = os.path.relpath(page, ROOT).replace(os.sep, "/")
         try:
             named[rel_page] = code_files(page)

@@ -180,6 +180,16 @@ def t_could_not_look_is_its_own_answer():
        (3, "UNREADABLE", True), "a page list that cannot be read: the cause is named")
 
 
+def t_a_registered_page_off_the_glob_names_its_files():
+    """A page registered in boundary_pages.d whose path is not design/specs/*/boundary.md (a sub-folder, another file
+    name) names its Code files as a glob page does (polish of clean-means-promises-tested: two such rows were read by
+    boundary_check and never by check)."""
+    for page in ("design/specs/p/testq/boundary.md", "design/specs/p/triggers_boundary.md"):
+        root("offglob", {page: "tests/t_p.py"})
+        rc, rows = check("src/pkg/one.py")
+        eq((rc, state(rows, "src/pkg/one.py")), (0, "CLEAN"), "a registered page at %s names its files" % page)
+
+
 def t_code_line_root_files():
     """ACCEPTS a-code-line: a file at the repo root is named bare (`now`) or as `./now`, and resolves to `now`."""
     code = "Code: `./now`, `publish`, `nofile` and `src/pkg/one.py`"
@@ -633,6 +643,7 @@ def main():
     t_no_page_is_its_own_answer()
     t_could_not_look_is_its_own_answer()
     t_code_line_root_files()
+    t_a_registered_page_off_the_glob_names_its_files()
     t_a_review_record_cleans_nothing()
     t_the_worst_answer_sets_the_exit()
     t_each_tests_file_runs_once()
