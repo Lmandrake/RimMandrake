@@ -52,7 +52,7 @@ and the status SLEEPS or CARRIED.
 
 ## verify
 
-- The outcome check of this ticket is `python3 design/specs/2026-11-30-old-rulings-census/check_rows.py`. It is red
+- The outcome check of this ticket is `python3 design/specs/2026-11-30-old-rulings-census/old_rulings_census_accept.py`. It is red
   today (no `rulings.csv`), and its `--selfcheck` passes a good census and catches five planted faults. Do not change
   the checker to make a census pass: a fault in the checker is a finding, written on the page.
 - `rulings.csv` has this header, in this order: `file,line,date,words,subject,amends,home,home_place,status,note`.

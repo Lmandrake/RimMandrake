@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""check_rows.py - the outcome check of RIMMANDRAKE_CENSUS_OLD_RULINGS_EACH_CARRIED_TO_ITS_HOME.
+"""old_rulings_census_accept.py - the outcome check of RIMMANDRAKE_CENSUS_OLD_RULINGS_EACH_CARRIED_TO_ITS_HOME.
+
+The task is in infrastructure/state/items/RIMMANDRAKE_CENSUS_OLD_RULINGS_EACH_CARRIED_TO_ITS_HOME.md (section "## spec").
+Read that section whole before you write a row. The name ends in _accept.py because the Codex lane takes only a ticket
+whose check is a selftest or an acceptance script (codex_lane.py DEFAULT_RX).
 
 It reads rulings.csv and one_page.md beside this file and exits 0 only when the census is whole:
   - rulings.csv has the header below and at least one row;
