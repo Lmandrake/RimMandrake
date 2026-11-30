@@ -1,0 +1,34 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A to D are the four ways to draw the tell, named by the letter in the file names.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "D",
+   "use option D"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_PitCover_PlankLattice": {
+   "prefill": "B",
+   "why": "judge pick: the best balance of concealment and a perimeter still seen at play zoom",
+   "context": "The concealed pit's edge tell, four ways. A: a ragged, frayed tarp edge (your example; the boldest). B: a thin sunken seam with loose clods. C: a sparse line of dry camouflage brush. D: small stakes and a cord over a tucked tarp edge. The installed columns are today's plank lattice lid, which the new lid replaces."
+  }
+ }
+}

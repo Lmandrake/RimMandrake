@@ -1,0 +1,76 @@
+{
+ "Spark": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_A_rag_bundle.png",
+   "size": {
+    "drawSize": [
+     5,
+     3
+    ],
+    "footprint": [
+     5,
+     3
+    ],
+    "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_B_pitch_pot.png",
+   "size": {
+    "drawSize": [
+     5,
+     3
+    ],
+    "footprint": [
+     5,
+     3
+    ],
+    "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_C_brand.png",
+   "size": {
+    "drawSize": [
+     5,
+     3
+    ],
+    "footprint": [
+     5,
+     3
+    ],
+    "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  }
+ ],
+ "Fire": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/trail_A_cinders_smoke.png",
+   "size": {
+    "drawSize": [
+     5,
+     3
+    ],
+    "footprint": [
+     5,
+     3
+    ],
+    "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/trail_B_smoke_ribbon.png",
+   "size": {
+    "drawSize": [
+     5,
+     3
+    ],
+    "footprint": [
+     5,
+     3
+    ],
+    "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  }
+ ]
+}

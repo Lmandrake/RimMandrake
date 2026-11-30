@@ -1,0 +1,60 @@
+{
+ "RM_PitCover_PlankLattice": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_A_tarp_fringe.png",
+   "size": {
+    "drawSize": [
+     15,
+     6
+    ],
+    "footprint": [
+     15,
+     6
+    ],
+    "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_B_sunken_seam.png",
+   "size": {
+    "drawSize": [
+     15,
+     6
+    ],
+    "footprint": [
+     15,
+     6
+    ],
+    "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_C_brush_tufts.png",
+   "size": {
+    "drawSize": [
+     15,
+     6
+    ],
+    "footprint": [
+     15,
+     6
+    ],
+    "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_D_stake_cord.png",
+   "size": {
+    "drawSize": [
+     15,
+     6
+    ],
+    "footprint": [
+     15,
+     6
+    ],
+    "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+   }
+  }
+ ]
+}

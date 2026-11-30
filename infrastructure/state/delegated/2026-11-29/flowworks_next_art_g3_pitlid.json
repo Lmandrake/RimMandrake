@@ -1,0 +1,105 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@db00c8731d",
+ "subject": "the FlowWorks concealed pit lid: the tell at the edge of a covered region",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/walks/flowworks_arrival_5/pasted_image_7.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_A_tarp_fringe.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tell_A_tarp_fringe_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/pitlid_A_tarp_fringe_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_B_sunken_seam.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tell_B_sunken_seam_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/pitlid_B_sunken_seam_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_C_brush_tufts.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tell_C_brush_tufts_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/pitlid_C_brush_tufts_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_D_stake_cord.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tell_D_stake_cord_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/pitlid_D_stake_cord_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "pitlid_A_tarp_fringe",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Ground remains visible across the lid face. Ragged fabric borders connect around all four edges, remain readable at play zoom, and have transparent surroundings in the raw strip.",
+   "redo_brief": "",
+   "notes": "Directly answers the owner's tarp-edge example. The pale, broad fringe makes this a conspicuous tell; narrowing it would be polish."
+  },
+  {
+   "candidate": "pitlid_B_sunken_seam",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A narrow, irregular earthen seam marks the perimeter without exposing supports or replacing the terrain face. It remains discernible at play zoom; the raw strip has transparent surroundings.",
+   "redo_brief": "",
+   "notes": "Most discreet on soil and grass. The dark seam contrasts more strongly with sand and can suggest a shallow trench."
+  },
+  {
+   "candidate": "pitlid_C_brush_tufts",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Dry leaves and tufts form a sparse perimeter around unchanged ground cover. The border remains recognizable at play zoom, with transparent gaps around the vegetation in the raw strip.",
+   "redo_brief": "",
+   "notes": "A plausible camouflage tell. The continuous golden rectangle looks deliberately arranged, particularly among green grass, but this does not violate the brief."
+  },
+  {
+   "candidate": "pitlid_D_stake_cord",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A tucked fabric edge, thin cord and small pegs stay confined to the perimeter. The terrain face remains exposed, the components connect, and the raw strip has transparent surroundings.",
+   "redo_brief": "",
+   "notes": "Most visibly constructed option. The small edge fasteners still function as minor tells; they do not expose the extensive lid infrastructure shown in the reference."
+  }
+ ],
+ "pick": "pitlid_B_sunken_seam",
+ "pick_why": "Best balances concealment with a detectable perimeter at play zoom, preserving the surrounding ground's appearance without revealing structural hardware.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "pitlid_A_tarp_fringe",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "The terrain remains visible inside a broad, pale fabric border. Straight strips and projecting corners give it a conspicuous framed appearance at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the D1 true-scale panel beside a vanilla human at 128\u2013256 px/cell. Visually, the border's prominence is a concern against the requested minor tell."
+    },
+    {
+     "candidate": "pitlid_B_sunken_seam",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "A narrow, irregular dark seam identifies the perimeter across all three terrains at play zoom. The interior matches its surroundings, with no exposed structural hardware.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the D1 true-scale panel beside a vanilla human at 128\u2013256 px/cell. Strongest visual fit for a minor yet noticeable tell."
+    },
+    {
+     "candidate": "pitlid_C_brush_tufts",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "Dry golden tufts form a recognizable rectangular perimeter while leaving the terrain visible. The fairly continuous straw border stands out most against soil.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the D1 true-scale panel beside a vanilla human at 128\u2013256 px/cell. More variation in tuft spacing would be optional polish."
+    },
+    {
+     "candidate": "pitlid_D_stake_cord",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "A broad tucked border, repeated stakes and connecting cord visibly outline an installed cover. The repeated attachment points remain apparent at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the D1 true-scale panel beside a vanilla human at 128\u2013256 px/cell. Visible fastening infrastructure is a substantial concern against the owner's concealment requirement."
+    }
+   ],
+   "pick": "",
+   "pick_why": "No confirmed KEEP because the brief explicitly requires the missing scale panel; B is the visual frontrunner."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "biome": "SUBJECTS_flowworks_concealed_pit_tell",
+ "built": "2026-11-29T17:05:05-0800",
+ "census": "Transient/biome_ffar/flowworks_concealed_pit_tell.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_PitCover_PlankLattice": {
+   "columns": {
+    "A": {
+     "single": "45e76350e71ecc3264a485aa63896ae0446fcb2cedf07f703554966e71c40593"
+    },
+    "B": {
+     "single": "2ad8ba58b457357a76154ba2cd07e83fc0efa946fe1ae6f047dae7d177cbdd1a"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Canals/RM_PitCover_PlankLattice",
+    "B": "_byname"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render fwart_RM_PitCover_PlankLattice"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Canals/RM_PitCover_PlankLattice",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "pitcover_planklattice"
+  }
+ },
+ "sheetId": "flowworks_concealed_pit_tell_sheet_2026-11-29",
+ "snapshotId": "88f56fc0c9e66578"
+}

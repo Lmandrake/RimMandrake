@@ -1,0 +1,7 @@
+{
+ "toss_A_rag_bundle": "the object: a burning bundle of oil-soaked rags tied with wire; in flight with trail B (smoke ribbon with embers)",
+ "toss_B_pitch_pot": "the object: a small clay pot of burning pitch; in flight with trail B (smoke ribbon with embers)",
+ "toss_C_brand": "the object: a short burning brand, its cloth-wrapped tip blazing; in flight with trail B (smoke ribbon with embers)",
+ "trail_A_cinders_smoke": "the trail: a thin wisp of smoke with glowing cinders; behind object A (rag bundle)",
+ "trail_B_smoke_ribbon": "the trail: a ribbon of dark smoke with embers; behind object A (rag bundle)"
+}

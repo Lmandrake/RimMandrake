@@ -1,0 +1,42 @@
+{
+  "verdicts": [
+    {
+      "candidate": "pitlid_A_tarp_fringe",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Ground remains visible across the lid face. Ragged fabric borders connect around all four edges, remain readable at play zoom, and have transparent surroundings in the raw strip.",
+      "redo_brief": "",
+      "notes": "Directly answers the owner's tarp-edge example. The pale, broad fringe makes this a conspicuous tell; narrowing it would be polish."
+    },
+    {
+      "candidate": "pitlid_B_sunken_seam",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A narrow, irregular earthen seam marks the perimeter without exposing supports or replacing the terrain face. It remains discernible at play zoom; the raw strip has transparent surroundings.",
+      "redo_brief": "",
+      "notes": "Most discreet on soil and grass. The dark seam contrasts more strongly with sand and can suggest a shallow trench."
+    },
+    {
+      "candidate": "pitlid_C_brush_tufts",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Dry leaves and tufts form a sparse perimeter around unchanged ground cover. The border remains recognizable at play zoom, with transparent gaps around the vegetation in the raw strip.",
+      "redo_brief": "",
+      "notes": "A plausible camouflage tell. The continuous golden rectangle looks deliberately arranged, particularly among green grass, but this does not violate the brief."
+    },
+    {
+      "candidate": "pitlid_D_stake_cord",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A tucked fabric edge, thin cord and small pegs stay confined to the perimeter. The terrain face remains exposed, the components connect, and the raw strip has transparent surroundings.",
+      "redo_brief": "",
+      "notes": "Most visibly constructed option. The small edge fasteners still function as minor tells; they do not expose the extensive lid infrastructure shown in the reference."
+    }
+  ],
+  "pick": "pitlid_B_sunken_seam",
+  "pick_why": "Best balances concealment with a detectable perimeter at play zoom, preserving the surrounding ground's appearance without revealing structural hardware."
+}

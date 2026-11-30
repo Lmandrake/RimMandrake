@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T17:00:42-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_concealed_pit_tell"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_concealed_pit_tell": {
+   "label": "FlowWorks concealed pit lid: the edge tell",
+   "slug": "flowworks_concealed_pit_tell",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks concealed pit lid: the edge tell \u2014 game art",
+   "lead_html": "<p>Your walk 5, station 44: <i>\"Concealed pits should literally look like their surrounding ground cover (i.e. concealed) with only minor \"tells\" to show how it's different (such as tarp-like ragged edges all around the edge of the region). You shouldn't see all of this infrastructure at all.\"</i></p><p>The concealed lid is a new design, so this sheet offers options, not one answer. In every picture the covered region (3 x 4 cells) shows the ground's own terrain, the same as around it. The only art is the tell along its edge. Each option is shown over soil, sand and grass (left to right), with a vanilla human for scale. A judge that did not draw them (GPT) kept all four. Nothing is installed until you pick; the next FlowWorks version builds the lid.</p>",
+   "rows": [
+    {
+     "key": "RM_PitCover_PlankLattice",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "concealed pit (planks)",
+     "defNames": [
+      "RM_PitCover_PlankLattice"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Canals/RM_PitCover_PlankLattice",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_PitCover_PlankLattice"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_PitCover_PlankLattice found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_A_tarp_fringe.png",
+       "size": {
+        "drawSize": [
+         15,
+         6
+        ],
+        "footprint": [
+         15,
+         6
+        ],
+        "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_B_sunken_seam.png",
+       "size": {
+        "drawSize": [
+         15,
+         6
+        ],
+        "footprint": [
+         15,
+         6
+        ],
+        "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_C_brush_tufts.png",
+       "size": {
+        "drawSize": [
+         15,
+         6
+        ],
+        "footprint": [
+         15,
+         6
+        ],
+        "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g3_options/pitlid_D_stake_cord.png",
+       "size": {
+        "drawSize": [
+         15,
+         6
+        ],
+        "footprint": [
+         15,
+         6
+        ],
+        "source": "offline scene, three 5 x 6 cell patches side by side (vanilla Soil, Sand, grass on Soil), a covered 3 x 4 region in each, a vanilla human beside it; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A to D are the four ways to draw the tell, named by the letter in the file names.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "D",
+      "use option D"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_PitCover_PlankLattice": {
+      "prefill": "B",
+      "why": "judge pick: the best balance of concealment and a perimeter still seen at play zoom",
+      "context": "The concealed pit's edge tell, four ways. A: a ragged, frayed tarp edge (your example; the boldest). B: a thin sunken seam with loose clods. C: a sparse line of dry camouflage brush. D: small stakes and a cord over a tucked tarp edge. The installed columns are today's plank lattice lid, which the new lid replaces."
+     }
+    }
+   }
+  }
+ }
+}

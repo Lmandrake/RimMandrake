@@ -1,0 +1,51 @@
+{
+  "verdicts": [
+    {
+      "candidate": "toss_A_rag_bundle",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A compact, wire-bound bundle of charred cloth with attached flames. At play zoom, the burning mass remains readable, with smoke trailing behind its flight.",
+      "redo_brief": "",
+      "notes": "Individual folds merge at play zoom; the burning-object silhouette remains clear."
+    },
+    {
+      "candidate": "toss_B_pitch_pot",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A small clay pot with an open, burning mouth and an attached rope handle. Its rounded body and flame remain distinct at play zoom; the trail follows behind.",
+      "redo_brief": "",
+      "notes": "Reads as a thrown burning container and satisfies the owner's wording."
+    },
+    {
+      "candidate": "toss_C_brand",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A short wooden brand with a connected cloth-wrapped burning tip. The diagonal shaft and bright flame read at play zoom, with smoke behind the airborne object.",
+      "redo_brief": "",
+      "notes": "The elongated silhouette makes this read specifically as a tossed torch."
+    },
+    {
+      "candidate": "trail_A_cinders_smoke",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A tapered pale smoke wisp with orange cinders connects to the burning bundle and extends behind it. The transparent surround is clear, and the trail remains conspicuous at play zoom.",
+      "redo_brief": "",
+      "notes": "The bright smoke draws more attention than the object; this is a preference, not a violation."
+    },
+    {
+      "candidate": "trail_B_smoke_ribbon",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "A dark, irregular smoke ribbon with scattered glowing embers follows the burning bundle and fades into transparency. At play zoom, it still establishes the direction of flight.",
+      "redo_brief": "",
+      "notes": "The smallest embers disappear at play zoom, while the smoke and burning object remain readable."
+    }
+  ],
+  "pick": "toss_A_rag_bundle",
+  "pick_why": "Its compact burning mass with trail B most directly expresses a small burning object trailing cinders and smoke."
+}

@@ -1,0 +1,205 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T17:34:23-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_tossed_flame"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_tossed_flame": {
+   "label": "FlowWorks tossed flame: the object and its trail",
+   "slug": "flowworks_tossed_flame",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks tossed flame: the object and its trail \u2014 game art",
+   "lead_html": "<p>Your walk 5, station 84: <i>\"We need to add an animation of \"tossing a flame\" as a small burning object trailing cinders/smoke rather than just having fire simply appear at the indicated spot.\"</i></p><p>Two choices, one per row: the burning OBJECT (A, B or C, each shown with the same trail), and its TRAIL (A or B, each shown behind the same object). Each picture is one frame of the flight at true scale, with a vanilla human. A judge that did not draw them (GPT) kept all five. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "Spark",
+     "kind": "projectile",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "spark",
+     "defNames": [
+      "Spark"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Projectile/Spark",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "Spark"
+        ]
+       }
+      ],
+      "searched": "live def dump: Spark found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_A_rag_bundle.png",
+       "size": {
+        "drawSize": [
+         5,
+         3
+        ],
+        "footprint": [
+         5,
+         3
+        ],
+        "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_B_pitch_pot.png",
+       "size": {
+        "drawSize": [
+         5,
+         3
+        ],
+        "footprint": [
+         5,
+         3
+        ],
+        "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/toss_C_brand.png",
+       "size": {
+        "drawSize": [
+         5,
+         3
+        ],
+        "footprint": [
+         5,
+         3
+        ],
+        "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "Fire",
+     "kind": "attachment",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "fire",
+     "defNames": [
+      "Fire"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Special/Fire",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "Fire"
+        ]
+       }
+      ],
+      "searched": "live def dump: Fire found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/trail_A_cinders_smoke.png",
+       "size": {
+        "drawSize": [
+         5,
+         3
+        ],
+        "footprint": [
+         5,
+         3
+        ],
+        "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g4_options/trail_B_smoke_ribbon.png",
+       "size": {
+        "drawSize": [
+         5,
+         3
+        ],
+        "footprint": [
+         5,
+         3
+        ],
+        "source": "offline scene, 5 x 3 cells: a vanilla human (right) has tossed the burning object at the target ring (left); one frame of the flight, the object at the top of its arc; art_source/NextArt_2026-11-29/g3_render.py"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "Pick one letter per row: the object row and the trail row are separate choices.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "Spark": {
+      "prefill": "A",
+      "why": "judge pick: its compact burning mass reads most directly as a small tossed flame",
+      "context": "The OBJECT a colonist tosses (the Toss a flame job, RM_TossFlame). The installed columns are vanilla's Spark, the flying projectile that starts fires, shown for comparison; today the toss draws nothing in flight. A: a bundle of oil-soaked rags tied with wire. B: a small clay pot of burning pitch. C: a short burning brand with a cloth-wrapped tip. All three are shown with trail B."
+     },
+     "Fire": {
+      "prefill": "B",
+      "why": "judge pick (with object A): the dark smoke ribbon with embers",
+      "context": "The TRAIL behind the tossed object, until it lands and lights the fire (the installed columns: vanilla Fire, what appears at the spot today). A: a thin pale wisp with glowing cinders. B: a ribbon of dark smoke with embers. Both are shown behind object A."
+     }
+    }
+   }
+  }
+ }
+}

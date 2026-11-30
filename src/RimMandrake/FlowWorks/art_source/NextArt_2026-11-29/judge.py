@@ -58,10 +58,62 @@ def play_copy(p: Path, ppc: int = 128) -> Path:
     return out
 
 
+def alpha_view(p: Path) -> Path | None:
+    """The picture over a checkerboard (brief: the judge sees the real alpha), or None when the picture is opaque."""
+    from PIL import Image
+    im = Image.open(p).convert("RGBA")
+    if im.getchannel("A").getextrema()[0] == 255:
+        return None
+    out = C.HERE / "judge_panels" / (Path(p).stem + "_alpha.png")
+    out.parent.mkdir(exist_ok=True)
+    board = Image.new("RGBA", im.size)
+    sq = max(4, min(im.size) // 16)
+    for y in range(0, im.height, sq):
+        for x in range(0, im.width, sq):
+            board.paste((200, 200, 200, 255) if (x // sq + y // sq) % 2 else (140, 140, 140, 255), (x, y, x + sq, y + sq))
+    board.alpha_composite(im)
+    board.save(out)
+    return out
+
+
+def human_panel(p: Path, cells, ppc_out: int = 128) -> Path:
+    """The picture at its true size in cells (w, h) at 128 px per cell, a vanilla human standing beside it (brief D1)."""
+    from PIL import Image
+    sys.path.insert(0, str(C.REPO / "src/RimMandrake/Utils/art"))
+    import scale_panel
+    hum, m, off = scale_panel.human_sprite(ppc_out)
+    im = Image.open(p).convert("RGBA").resize((max(1, round(cells[0] * ppc_out)), max(1, round(cells[1] * ppc_out))),
+                                              Image.LANCZOS)
+    W, H = ppc_out + im.width + ppc_out // 4, max(im.height, ppc_out * 2)
+    out = Image.new("RGBA", (W, H), (128, 104, 74, 255))
+    out.alpha_composite(hum, (int(ppc_out / 2 - m / 2), int(H - ppc_out / 2 - m / 2 - off)))
+    out.alpha_composite(im, (ppc_out + ppc_out // 8, H - im.height))
+    q = C.HERE / "judge_panels" / (Path(p).stem + "_scale.png")
+    q.parent.mkdir(exist_ok=True)
+    out.save(q)
+    return q
+
+
 def judge(group: str, subject: str, owner: str, candidates, references, extra: str = "", ppc: int = 128) -> dict | None:
-    """ppc: the px per cell of the candidate pictures; each gets a 32 px/cell play copy unless one is given."""
-    candidates = [(n, w, list(ps) if any(str(x).endswith("_play.png") for x in ps)
-                   else list(ps) + [play_copy(ps[0], ppc)]) for n, w, ps in candidates]
+    """candidates: (name, what, [paths]) or (name, what, [paths], (w, h) cells of the first path). ppc: px per cell of the
+    candidate pictures. Each candidate gets, unless given: a 32 px/cell play copy, the checkerboard alpha view of each
+    picture with transparency, and (with cells) a true-scale panel beside a vanilla human."""
+    full = []
+    for c in candidates:
+        n, w, ps = c[0], c[1], list(c[2])
+        cells = c[3] if len(c) > 3 else None
+        extra_ps = []
+        if cells:
+            extra_ps.append(human_panel(ps[0], cells))
+        if not any(str(x).endswith("_play.png") for x in ps):
+            extra_ps.append(play_copy(ps[0], ppc))
+        for x in ps:
+            if not str(x).endswith(("_alpha.png", "_play.png", "_scale.png")):
+                a = alpha_view(x)
+                if a:
+                    extra_ps.append(a)
+        full.append((n, w, ps + extra_ps))
+    candidates = full
     imgs, desc = [], []
     for what, p in references:
         imgs.append(Path(p)); desc.append(f"REFERENCE (not judged): {what}")

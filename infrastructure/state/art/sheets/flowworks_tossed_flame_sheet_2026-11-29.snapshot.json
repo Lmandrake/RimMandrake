@@ -1,0 +1,53 @@
+{
+ "biome": "SUBJECTS_flowworks_tossed_flame",
+ "built": "2026-11-29T17:35:29-0800",
+ "census": "Transient/biome_ffar/flowworks_tossed_flame.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "Fire": {
+   "columns": {
+    "A": {
+     "single": "b69ee426246e1db6dbb5bb8ee3930612638a9b2d40f45efa5a43332972aaeca8"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Special/Fire"
+   },
+   "labels": {
+    "A": "donor original \u2014 ludeon.rimworld.core"
+   },
+   "pools": [],
+   "res": "Things/Special/Fire",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "fire"
+  },
+  "Spark": {
+   "columns": {
+    "A": {
+     "single": "8d626d3c25a61c7c30aa1b91576ea8ebd3e1b2f19c8ca4d76ed8ba3f31842555"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Projectile/Spark"
+   },
+   "labels": {
+    "A": "donor original \u2014 ludeon.rimworld.core"
+   },
+   "pools": [],
+   "res": "Things/Projectile/Spark",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "spark"
+  }
+ },
+ "sheetId": "flowworks_tossed_flame_sheet_2026-11-29",
+ "snapshotId": "01e74cb9d2186bb8"
+}

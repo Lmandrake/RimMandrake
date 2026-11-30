@@ -1,0 +1,25 @@
+{
+ "sheet": "flowworks_tossed_flame_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T17:37:19-0800",
+ "caught": "The judge first answered UNSURE for missing inputs (human, alpha, facts), then kept all five; the first staging tossed rightward and left the object outside the sheet max-zoom crop, restaged leftward and judged again (KEEP). The sheet was refused twice by the gate (rows keyed to a JobDef had no art; then vanilla rows with staged options counted as donor-only); the gate was fixed test-first at de7c528bba.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "Fire": {
+   "fp": "11de0b14388935f3",
+   "verdict": "OK",
+   "note": "the TRAIL: A pale wisp with cinders, B dark smoke ribbon with embers, both behind object A; the installed column is vanilla Fire; judge KEEP on both"
+  },
+  "Spark": {
+   "fp": "e0a19985afe5a657",
+   "verdict": "OK",
+   "note": "the OBJECT: A rag bundle, B pitch pot, C brand, all with trail B; the installed column is vanilla Spark for comparison (today the toss draws nothing in flight); judge KEEP on all, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g4_flame.json)"
+  }
+ },
+ "dropped": []
+}

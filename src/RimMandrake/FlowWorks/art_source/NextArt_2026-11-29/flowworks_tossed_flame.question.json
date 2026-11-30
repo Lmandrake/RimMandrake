@@ -1,0 +1,35 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "Pick one letter per row: the object row and the trail row are separate choices.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "Spark": {
+   "prefill": "A",
+   "why": "judge pick: its compact burning mass reads most directly as a small tossed flame",
+   "context": "The OBJECT a colonist tosses (the Toss a flame job, RM_TossFlame). The installed columns are vanilla's Spark, the flying projectile that starts fires, shown for comparison; today the toss draws nothing in flight. A: a bundle of oil-soaked rags tied with wire. B: a small clay pot of burning pitch. C: a short burning brand with a cloth-wrapped tip. All three are shown with trail B."
+  },
+  "Fire": {
+   "prefill": "B",
+   "why": "judge pick (with object A): the dark smoke ribbon with embers",
+   "context": "The TRAIL behind the tossed object, until it lands and lights the fire (the installed columns: vanilla Fire, what appears at the spot today). A: a thin pale wisp with glowing cinders. B: a ribbon of dark smoke with embers. Both are shown behind object A."
+  }
+ }
+}

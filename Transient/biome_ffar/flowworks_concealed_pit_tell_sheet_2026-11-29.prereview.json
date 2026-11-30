@@ -1,0 +1,20 @@
+{
+ "sheet": "flowworks_concealed_pit_tell_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T17:29:28-0800",
+ "caught": "The judge first answered UNSURE on all four, twice, for missing inputs (no vanilla human for scale, no alpha view, no facts); the scenes were redrawn at 128 px/cell with a human and the raw strips attached over a checkerboard, and the judge kept all four. Option A (tarp fringe) is the boldest; the judge noted its prominence against a minor tell but kept it.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_PitCover_PlankLattice": {
+   "fp": "f619aa06a999d1fb",
+   "verdict": "OK",
+   "note": "four ways to draw the tell, all the same object (the edge of a covered 3 x 4 region) over soil, sand and grass; the lid face is the ground itself; judge KEEP on A-D, pick B (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g3_pitlid.json); the installed columns are todays plank lattice lid"
+  }
+ },
+ "dropped": []
+}
