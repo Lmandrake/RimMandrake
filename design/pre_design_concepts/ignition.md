@@ -90,8 +90,38 @@ What these words settle:
   `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §2c. Of the two texts that disagreed, the weather proposal
   was corrected on 2026-11-30, and the default of Moving Dunes (`DuneWindBearing.cs`: away from the sun) is a ticket.
 
-Not yet answered by him: the smaller choices of section 8 (every vanilla fire, whether smoke and gas kill, when
-anything leaves Pyrelands, the tossed flame and FlowWorks, the engine).
+His words, about 7:16 AM PST, on the smaller choices of section 8:
+
+> Yes, all vanilla fire changes. Yes, smoke and gas can kill with warning letters. Agreed, nothing leaves Pyrelands until
+> there's a sound home to leave TO with its own infrastructure (and to inherit its testing bars, etc.). Yes, FlowWorks
+> will require Ignition. Yes, tossed flame moves to Ignition. I don't want oxygen, back-draughts. Chimneys are suddenly
+> valuable beyond aesthetics, that's awesome. I'm hoping we can handle gas-in-pipes/tanks as something very close to how
+> we do liquid today so it's not too bad? I would hate to get into a big dev cycle for this. I'm actually pretty nervous
+> about gas-in-pipes... I'm not excited about exploring a more steam-punk feel like that, given that this is scifi.
+
+What these words settle:
+
+- **Every vanilla fire changes:** each fire follows the wind and smokes, on every map.
+- **Smoke and gas can kill,** and a warning letter comes first.
+- **Pyrelands:** nothing leaves Pyrelands until Ignition is a sound home with its own infrastructure, which then
+  inherits the bars and tests of what moves.
+- **FlowWorks requires Ignition,** and the tossed flame moves to Ignition.
+- **No oxygen and no back-draught.** The ideas *Fire eats the air*, *The back-draught* and *Flashover* are out.
+- **Chimneys matter:** he welcomes a hearth that needs a way out for its smoke ("valuable beyond aesthetics"). How
+  hard the smoke of a small hearth is on a room is not settled.
+- **Gas in pipes and tanks:** not wanted as a large piece of work, and not as a steam-punk feel. He hopes it can be
+  very close to how liquid works today. Whether it is in at all is not settled.
+
+His words a little later, on gas in pipes:
+
+> I am willing to explore "gas" as a new fluid type to see how unpleasant it gets.
+
+So gas in pipes and tanks is an experiment, not a commitment: one gas as one more fluid kind in the pipes and tanks that
+FlowWorks has (a vent, a pipe, a tank, a flare), stopped if it needs a new transport model. The GPT critique of the
+narrowed plan is `design/specs/2026-11-29-ignition-exploration/ignition_gpt_narrow_2026-11-30.md`.
+
+Not yet answered by him: the engine (ours to prove), what ash lies on, and the choices that wait (crafts and chores,
+smoke on the world map, gases of other makers, hooks for faction work).
 
 ## 1. His words
 

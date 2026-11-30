@@ -617,3 +617,52 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
     above 0. Or the `Ground` outlet path feeds a burnable sheet instead of filth.
   - Live (UNRUN): a hose pumps chemfuel onto dry ground and the spill is lit. It burns for as long as the hose feeds it,
     and it goes out after the feed stops. The same scene with tar burns slower and shows smoke.
+
+## Several liquids on one network: tanks with a set kind, a picker on each end, one network panel
+
+- **Proposed by:** the owner, in a design talk with the Conductor on 2026-11-30. His question, about 7:20 AM PST: *"we
+  have explored only the simplest FlowWorks situations where the player is holding a single liquid type. What if they
+  have tanks that hold three? Fuel, oil, and water? Then they want to run pipes to allow it to leave their ship, or suck
+  in more. We need a way for them to manage this easily. What does the existing design say/allow? What do we need to
+  think through together?"*
+- **What the design and the code do today** (read on 2026-11-30; design:
+  `design/RimMandrake/liquid_network_semantics_design_2026-10-11.md` §1, §3.2, §3.8):
+  - A network carries any number of liquids. A pipe holds nothing. A hose holds one liquid at a time. A tank holds one
+    liquid. Liquids never mix.
+  - A tank has one of four jobs: Store, Fill, Empty, Dump. Only a Dump tank may leave the network.
+  - An empty tank takes whichever liquid arrives first (`Source/LiquidTypes/Building_LiquidTank.cs`: no kind is set).
+  - A sprinkler sprays the liquid that the network holds most of (`Source/Sprinklers/RM_Sprinkle.cs`, `MostHeld`). No
+    end lets the player pick a liquid.
+  - A pump sends liquid from the world to the Outflow ends first, then to the tanks.
+  - No view shows what a network holds; the player clicks each tank.
+- **The five points and his answers, about 7:28 AM PST, word for word:**
+
+  > 1) yes, connections hold nothing is key to prevent complexity. 2) Yes, tanks need to be set to liquid/gas types for
+  > sanity. 3) Agreed, pickets on the ends are the only way to give the player sanity back and prevent fuel-fountains
+  > inadvertantly 4) Yes, and it will be hilarious what this looks like in the four art styles. 5) I will need to
+  > experience it in play to know, but we certainly want to have the network "do the right thing" as easily as possible
+  > for the player. Tedius interfaces are to be minimized entirely.
+
+- **What his answers settle:**
+  1. Pipes and hoses stay connections that hold nothing. No rule ties a pipe run to one liquid.
+  2. A tank has a set kind (a liquid, or a gas if gas becomes a fluid kind). A tank with a set kind takes no other kind.
+  3. Each end that could take several liquids has a picker: a sprinkler, a fountain, an Outflow hose end. Dump stays the
+     permission to leave the network; the picker says which liquid.
+  4. One network panel shows each liquid of a network: what is stored, what comes in and goes out, and what each end is
+     set to. He expects it in the four looks. The Conductor's reading, not yet confirmed by him: the panel is opened at
+     a built thing that has the four looks.
+  5. Whether the plumbing knows "the ship" (unload and load as orders) is not settled. He must play it first. The rule
+     that binds the design: the network does the right thing with the fewest acts by the player, and no tedious
+     interface.
+- **Open design points:** how a tank gets its kind with no click (the first fill sets it; the player may set or clear
+  it); what a picker shows as its default; what the pump does with world liquid when an Outflow end is set to another
+  liquid; the panel's home.
+- **Why not now:** FlowWorks 0.1.0 passed on 2026-11-29. This is new capability, so it is scope for the next version,
+  which he reviews before it opens.
+- **The Conductor's recommendation:** the next version (0.2.0), with the fountain, because the fountain is the first
+  end that takes any liquid.
+- **Acceptance tests (red today):**
+  - Offline: on a network with a full water tank and an empty tank set to chemfuel, pumped water does not enter the
+    chemfuel tank.
+  - Offline: on a network that holds more chemfuel than water, a sprinkler set to water sprays water, and a sprinkler
+    with nothing to spray of its set liquid sprays nothing.

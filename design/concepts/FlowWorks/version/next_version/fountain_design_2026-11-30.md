@@ -131,7 +131,17 @@ Pressure from height stays out. The liquid intake is an entry on `README.md` bes
   More or larger pumps then mean more sprinklers at once and a higher fountain jet, and the jet shows the shortfall.
   A second number, how deep a pump can lift from, gives a reason for a larger pump at a deep pit. No pipe route enters
   either number.
-- What the pump code does today is not read yet (UNMEASURED by the Conductor on 2026-11-30).
+- What the pump code does today, read by the Conductor at about 7:30 AM PST 2026-11-30 (design
+  `design/RimMandrake/liquid_network_semantics_design_2026-10-11.md` §3.3, and `Source/Sprinklers/RM_Sprinkle.cs`
+  `HasPressure`): only a pump takes liquid out of the world, at its own budget for each cycle, and several pumps add
+  up; a sprinkler needs a working pump anywhere on its network, as a yes or a no; a pump on Pour drains a Dump tank
+  faster than gravity. Tank to tank moves, machines that draw from tanks and the slow Dump drain need no pump. So a
+  player with full tanks has no reason to own a second pump.
+- His answer at about 7:30 AM PST, to the question whether the direction of a pump as a rate suits him: *"Yes, that suits
+  me."* The direction: each thing that sprays or jets (a sprinkler, a fountain, an Outflow end) asks for a flow, and the
+  network delivers the sum of its working pumps, shared among what asks; a second number is how deep a pump can lift
+  from; tank to tank moves and machines stay free of pumps. The offline study
+  (`RIMMANDRAKE_STUDY_PIPES_AT_PITS_OFFLINE_BEFORE_ANY_CSHARP`) tests the sharing rule.
 
 ### Next step, not launched yet
 - One offline study in Python, before any C#: the height function over the whole space (gap width, dug depth, liquid
