@@ -484,3 +484,30 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **The player sees:** a fountain can be any of the three designs, and a change of design leaves its basin in place.
 - **What a builder must do:** no fountain building exists yet; the building offers the three designs as alternatives.
 - **Check:** look at the three designs on one cell, one after another.
+
+## The four works get new footprints (FlowWorks next version, his word 2026-11-29)
+
+- **He said (about 11:30 PM PST 2026-11-29):** *"We should do some design work to decide how many cells each of these
+  machines are, based on how useful they are. The pump should be VERY powerful compared to a little 1-cell pump. The Tar
+  Refinery should almost certainly be around 2x4."*
+- **He said (about 11:55 PM PST 2026-11-29), on the recommendations of the design page:** *"I approve your suggested
+  new sizes for those machines."*
+- **Design page:** `design/specs/2026-11-29-flowworks-works-footprints/one_page.md` (what each works does today, the small
+  machines it replaces, and every def, C# file, picture and test that a new footprint touches, in its section 4).
+- **Decided:**
+  - Pumping station: 3 x 3, square, fixed facing. Repaired moves 16 times what a one-cell pump moves, Kludged 8 times.
+    Reach 6.
+  - Tar refinery: 2 x 4, rotatable.
+  - Desalination plant: 4 x 3, rotatable.
+  - Detox works: 3 x 3, square, fixed facing.
+  - Wrecked, Kludged and Repaired of one works share one footprint.
+- **The Conductor's call, not his words:** the converter rates stay as they are (the page's recommendation; a Kludged
+  desalination plant already makes far more water than a colony drinks). He can change it at the scope review.
+- **The player sees:** each works reads as an industrial machine of its own size, and the pumping station moves far more
+  liquid than a one-cell pump.
+- **What a builder must do:** the list in section 4 of the design page. Draw no works again before its footprint is in
+  the defs: the four-facing set of the art sheet of 2026-11-29 was drawn on 3 x 2 and is void for a works whose
+  footprint changes.
+- **Check:** offline, each works' three state defs carry one size; a Kludged works turned 90 degrees over its wreck is
+  refused; then the live station tests on the new cells, and a look.
+- A new footprint is a Divergent change. It moves no bar of FlowWorks 0.1.0.
