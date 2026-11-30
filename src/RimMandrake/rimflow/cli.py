@@ -2124,15 +2124,15 @@ def _filed_through_door(iid, d):
 
 
 def cmd_file(args, seat):
-    _, w = load()
+    evs, w = load()
     pf = _preflight("file", args.id, seat)
     try:
-        return _file(args, seat, w, pf)
+        return _file(args, seat, w, pf, evs)
     finally:            # every attempt is a line, a refused one too; the lines print after the door's own output
         _say_shadow(pf, "file", args.id)
 
 
-def _file(args, seat, w, pf):
+def _file(args, seat, w, pf, evs=()):
     fg = _filing_door("file", args.id, args.title, args.kind, args)   # before any write (filing_gate.py)
     if args.id in w.items:
         # a-refusal-on-an-id-already-filed-resolves-with-evidence: the door passed and the work already has this item, so
@@ -2157,6 +2157,13 @@ def _file(args, seat, w, pf):
         args.for_ = fw
     ev["for"] = args.for_
     order = _filing_order(args, seat, w)     # checked before any write: a refused order writes nothing at all
+    independent = (getattr(args, "independent", None) or "").strip()
+    if independent:
+        if order:
+            die("file: --independent says no order is needed, and --blocked-on/--wait-until state one: give one of "
+                "them. Nothing was written.")
+        ev["independent"] = independent
+    suspect = [] if order or independent else _order_suspected(args, seat, w, evs, ev)
     pf.run(kind=args.kind or "task", needs=args.needs or "offline", items=_pf_items(w))
     ev.update(pf.fields())
     if order:               # the model's own refusal of the order (a seat that may not block this item) writes nothing
@@ -2168,10 +2175,15 @@ def _file(args, seat, w, pf):
     _emit(ev, w, quiet=True)
     for oev in order:       # the same command, the same shard: one --publish lands the ticket with its order
         _emit(oev, w, quiet=True)
+    if suspect:             # the owner or the Conductor: filed, and the suspicion is a note on it (never a refusal)
+        import order_signals
+        _emit({"seat": seat, "event": "note", "id": args.id, "text": order_signals.note_text(suspect)}, w, quiet=True)
+        print(order_signals.note_text(suspect))
     _filed_through_door(args.id, fg)
     print("%s filed for %s, state proposed%s." % (args.id, args.for_, "".join(
         ", blocked on %s" % ", ".join([o["on"]] + (o.get("also_on") or [])) if o["event"] == "block" else
         ", waiting until %s" % o["until"] for o in order)))
+    _say_order(w, args.id, order)
     pf.gate("F3", _prooflint_say, args.id, None, "filed",
             judge=lambda bad: ("UNMEASURED", "the lint could not run") if bad is None else _judge_list("proof lines the lane refuses")(bad))
     _replaces(args, seat, w)
@@ -2220,6 +2232,100 @@ def _file(args, seat, w, pf):
         print("     what you were looking at when you filed it.")
         print("   items/%s.md   (optional; the item is already claimable)" % args.id)
     return 0
+
+
+def cmd_file_set(args, seat):
+    """`rimflow file-set <plan.json>`: file several tickets with their order as one act: every file event and every
+    block in this seat's shard, checked as one chain first, so one --publish lands the set whole and no lane sees one
+    ticket without its order. Each file event carries the set's id (`set`). A refusal writes nothing. Page:
+    design/specs/2026-11-30-file-carries-its-order/boundary.md (order_signals.plan_problems)."""
+    import order_signals
+    _, w = load()
+    try:
+        with open(args.plan, encoding="utf-8") as fh:
+            plan = json.load(fh)
+    except (OSError, ValueError) as e:
+        die("file-set: the plan %s cannot be read (%s: %s). Nothing was written." % (args.plan, type(e).__name__, e))
+    probs, order_ids = order_signals.plan_problems(plan, set(w.items))
+    if probs:
+        die("file-set refused, nothing was written:\n  - " + "\n  - ".join(probs))
+    by_id = {t["id"]: t for t in plan["tickets"]}
+    set_id = (plan.get("set") or "").strip() or "SET-%s" % order_ids[0]
+    out, doors = [], {}
+    for iid in order_ids:              # every door and every check first: a refusal of the last writes nothing
+        t = by_id[iid]
+        a = argparse.Namespace(not_now=t.get("not_now") or plan.get("not_now"), did_it=None, not_worth_it=None)
+        doors[iid] = _filing_door("file", iid, t["title"], t.get("kind") or "task", a)
+        name_note = _mint_or_die(iid, w)
+        reader = _unretire(t["for"])
+        _reader_or_die(reader)
+        ev = {"seat": seat, "event": "file", "id": iid, "title": t["title"], "kind": t.get("kind") or "task",
+              "row": t.get("row"), "target": t.get("target") or "v1", "needs": t.get("needs"), "spec": t.get("spec"),
+              "caused_by": t.get("caused_by") or plan.get("caused_by"), "for": reader, "set": set_id,
+              "independent": (t.get("independent") or "").strip() or None}
+        if name_note:
+            ev["name_note"] = list(name_note)
+        if doors[iid].record:
+            ev["not_now"] = doors[iid].record
+        if t.get("effect"):
+            ev["effect"], ev["effectSeen"] = _effect_gate(t["effect"], t.get("holds_why"), None)
+        out.append(ev)
+        ons = t.get("blocked_on") or []
+        ons = list(dict.fromkeys([ons] if isinstance(ons, str) else ons))
+        if ons:
+            bev = {"seat": seat, "event": "block", "id": iid, "kind": "item", "on": ons[0],
+                   "reason": t.get("block_reason") or "file-set %s: follows %s" % (set_id, ", ".join(ons))}
+            if ons[1:]:
+                bev["also_on"] = ons[1:]
+            out.append(bev)
+    clean = [{k: v for k, v in e.items() if v is not None and v != ""} for e in out]
+    try:
+        model.check_chain(clean, _replay_now())
+    except model.LedgerError as e:
+        die("file-set refused: the set cannot be written: %s\nNothing was written." % e)
+    for ev in clean:
+        _emit(ev, w, quiet=True)
+    for iid in order_ids:
+        _filed_through_door(iid, doors[iid])
+        print("%s filed for %s in set %s, state proposed." % (iid, by_id[iid]["for"], set_id))
+        print("  " + order_signals.order_line(w, iid, clean))
+    return 0
+
+
+def _order_suspected(args, seat, w, evs, ev):
+    """-> the order signals of a filing that states no order (order_signals.at_filing), [] when none fires. A helper
+    run's filing is returned to it here, with the evidence, and nothing is written (a fault of form: the run repairs it
+    at once). The owner's and the Conductor's filing is never refused: -> the signals, which it files as a note. Page:
+    design/specs/2026-11-30-file-carries-its-order/boundary.md."""
+    import filing_gate
+    import order_signals
+    prose = order_signals.prose_text(args.id, model)
+    new = order_signals.Ticket(args.id, args.title, prose, frozenset(order_signals.refs_of(prose)),
+                               (ev["effect"],) if ev.get("effect") else (), args.caused_by, None)
+    unit = filing_gate.door_unit()
+    def exists(p):
+        import list_effect
+        return os.path.exists(os.path.join(list_effect.check_root(), p))
+    sigs = order_signals.at_filing(new, w, evs, exists,
+                                   (os.environ.get("RM_ROLE_UNIT") or "").strip() or None, seat,
+                                   lambda iid: order_signals.prose_text(iid, model))
+    if not sigs:
+        return []
+    if unit and not _filing_owner() and not os.environ.get("RM_FILING_PROGRAM", ""):
+        text = order_signals.return_text(args.id, sigs)
+        err = filing_gate.record_refusal(unit, filing_gate.state_dir(), args.id, args.title, args.kind,
+                                         "order suspected (%s): file again with --blocked-on <ITEM> or --independent "
+                                         "\"<why>\"" % ", ".join(sorted({s.kind for s in sigs})))
+        if err:
+            sys.stderr.write(filing_gate._err(err) + "\n")
+        print(text + "\nThe return is recorded; this run must file it before it ends.")
+        sys.exit(6)
+    return sigs
+
+
+def _say_order(w, iid, written):
+    import order_signals
+    print(order_signals.order_line(w, iid, written))
 
 
 def _filing_order(args, seat, w):
@@ -5330,6 +5436,15 @@ def build_parser():
                    help="file it with a dated wait, in the same act and publish (YYYY-MM-DD or ISO time, ahead of now); "
                         "takes --wait-reason")
     s.add_argument("--wait-reason", dest="wait_reason", help="with --wait-until: who acts next and on what")
+    s.add_argument("--independent", metavar="WHY",
+                   help="no order is needed: why (a filing whose facts suspect an order, and states none, is returned "
+                        "until it gives --blocked-on or this; order_signals.py)")
+
+    s = add("file-set", "file several tickets with their order as one act (a JSON plan; order_signals.plan_problems)",
+            cmd_file_set)
+    s.add_argument("plan", help='a JSON file: {"tickets": [{"id", "for", "title", "blocked_on": [<ID>...] or '
+                   '"independent": "<why>", and kind, needs, effect, holds_why, spec, caused_by, not_now, '
+                   'block_reason}], "caused_by", "not_now", "set"}')
 
     s = add("effect", "give an item its outcome check (the list_effect tick closes it when the check holds), or "
             "--clear it", cmd_effect)

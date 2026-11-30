@@ -509,8 +509,11 @@ VERBS = {
     # shadow preflight, its run id (= the line in ~/.local/state/rimmandrake/preflight/runs.jsonl), time and verdict.
     # Informational: nothing replays them. An older reader strips them (_tolerate_unknown_fields).
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
-                  "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now")
+                  "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now",
+                          "independent", "set")
                   + PREFLIGHT_FIELDS},   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
+    # independent: why a filing that the order signals suspect needs no order; set: the id of the set that
+    # `rimflow file-set` filed it in (order_signals.py, design/specs/2026-11-30-file-carries-its-order)
     # `despite_park`: the why of a claim or start of a parked ticket that the Conductor or the owner passed
     # (start_check.py; design/specs/2026-11-30-one-start-check/boundary.md)
     "claim":     {"who": "owner", "req": (), "opt": PREFLIGHT_FIELDS + ("despite_park",)},
@@ -1869,7 +1872,7 @@ class Item(object):
                  "built_sha", "built_ref", "built_at", "built_by", "makers", "criteria", "outstanding",
                  "passed", "level_reached", "lease", "raised", "raised_tsn",
                  "held", "done_index", "walks", "released_dependents", "effect", "effect_seen",
-                 "shape", "shape_named", "home")
+                 "shape", "shape_named", "home", "file_set")
 
     def __init__(self, iid, index):
         self.id, self.created_index = iid, index
@@ -1925,6 +1928,7 @@ class Item(object):
         self.shape = None               # the last `shape` split: {parts, size, at, seat, unit} (list_shape.py)
         self.shape_named = None         # ts of the first `shape --enter` since the last `--leave`: named for a Shape run
         self.home = None                # the last `home`: {home, group, flag, reason, at, seat} (list_home.py)
+        self.file_set = None            # the set id of `rimflow file-set` that filed it, or None (order_signals.py)
         self.raised_tsn = 0             # tsn of that same first `raise` (0 when absent): `ts` is to the
         #                                 second, so a run raising C, A, B in one run needs it for order
 
@@ -2292,6 +2296,7 @@ def _apply_file(ev, index, world):
     item.created_at = ev["ts"]
     item.caused_by = ev.get("caused_by")
     item.effect, item.effect_seen = ev.get("effect") or None, ev.get("effectSeen")
+    item.file_set = ev.get("set") or None
     # 🔑 THE FILING IS THE ITEM'S FIRST HISTORY ENTRY — the same reason `spawn` records
     # its own, and it was missing here until 2026-09-03. Three live items rendered
     # "history (0 events)" while plainly existing, which reads as a gap in the record

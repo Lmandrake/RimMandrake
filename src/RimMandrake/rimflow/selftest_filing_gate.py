@@ -222,7 +222,7 @@ def _body(src, head):
 
 def t_the_door_calls_the_gate_before_it_writes():
     src = open(CLI, encoding="utf-8").read()
-    for head in ("def _file(args, seat, w, pf):", "def cmd_spawn(args, seat):"):
+    for head in ("def _file(args, seat, w, pf, evs=()):", "def cmd_spawn(args, seat):", "def cmd_file_set(args, seat):"):
         body = _body(src, head)
         at, emit = body.find("_filing_door("), body.find("_emit(ev")
         check("%s calls the gate before the event is written (%d < %d)" % (head[4:].split("(")[0], at, emit),
@@ -931,7 +931,7 @@ def t_the_other_doors_take_the_same_check():
             ok = (0 <= body.find(helper[4:]) < body.find("_emit(") and hb.find("_defer_door(") >= 0
                   and hb.find("_emit(") < 0)
         check("%s calls the defer door before it writes" % head[4:].split("(")[0], ok, None)
-    body = _body(src, "def _file(args, seat, w, pf):")
+    body = _body(src, "def _file(args, seat, w, pf, evs=()):")
     check("file's order is built before the file event is written",
           0 <= body.find("_filing_order(") < body.find("_emit(ev"), None)
     fresh_cli("wait")

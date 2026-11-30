@@ -155,9 +155,41 @@ def t_a_refused_order_writes_nothing():
     assert rc != 0 and "--wait-reason" in out and len(led.events()) == n, (rc, out[-300:])
 
 
+# The promises of RIMMANDRAKE_ASK_ORDER_AT_FILING_WHEN_FACTS_SUSPECT_ONE on the same page: their tests live in
+# selftest_order_signals.py (the shape checks of that item name it) and run here too, so the page has one tests file.
+import selftest_order_signals as OS  # noqa: E402
+
+
+def t_the_replay_counts_each_signal_and_its_true_orders():
+    OS.t_the_replay_counts_each_signal_and_its_true_orders()
+
+
+def t_a_suspected_order_is_returned_to_the_filer():
+    OS.t_a_suspected_order_is_returned_to_the_filer()
+
+
+def t_the_owner_and_conductor_file_with_a_note():
+    OS.t_the_owner_and_conductor_file_with_a_note()
+
+
+def t_file_prints_the_order_that_holds():
+    OS.t_file_prints_the_order_that_holds()
+
+
+def t_a_set_files_with_its_order_as_one_act():
+    OS.t_a_set_files_with_its_order_as_one_act()
+
+
+def t_a_run_with_an_unordered_set_is_held_at_its_end():
+    OS.t_a_run_with_an_unordered_set_is_held_at_its_end()
+
+
 def main():
     tests = (t_a_filed_ticket_carries_its_order_in_one_act, t_the_order_is_the_same_as_block_and_wait_write,
-             t_a_refused_order_writes_nothing)
+             t_a_refused_order_writes_nothing, t_the_replay_counts_each_signal_and_its_true_orders,
+             t_a_suspected_order_is_returned_to_the_filer, t_the_owner_and_conductor_file_with_a_note,
+             t_file_prints_the_order_that_holds, t_a_set_files_with_its_order_as_one_act,
+             t_a_run_with_an_unordered_set_is_held_at_its_end)
     bad = 0
     try:
         for t in tests:
@@ -169,6 +201,7 @@ def main():
                 print("FAIL %s: %s: %s" % (t.__name__, type(e).__name__, e))
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
+        shutil.rmtree(OS.TMP, ignore_errors=True)
     print("%d of %d pass" % (len(tests) - bad, len(tests)))
     return 1 if bad else 0
 
