@@ -67,6 +67,18 @@ REBUILD_S = 2400
 PHASE_S = 3600 + REBUILD_S
 
 
+def deploy_args(mods, folded=None):
+    """-> deploy_custom_mods.py's mod flags. A mod folded into the composed Biomes mod deploys only through
+    `--compose biomes` (deploy_custom_mods refuses `--mod` on it); the other mods of a joint walk ride `--with`.
+    folded: {source folder: (target, key)}, default read from src/RimMandrake/Biomes.compose.json."""
+    if folded is None:
+        import biomes_compose
+        folded = biomes_compose.folded_sources(os.path.join(REPO, "src"))
+    inside = [m for m in mods if m in folded]
+    if not inside:
+        return [a for m in mods for a in ("--mod", m)]
+    return ["--compose", "biomes"] + [a for m in mods if m not in folded for a in ("--with", m)]
+
 class Stop(Exception):
     """A step that cannot go on: code is EX_FAULT, EX_BLIND or EX_HELD; step names it."""
 
@@ -382,9 +394,7 @@ class Run:
 
     # deploy -------------------------------------------------------------------------------------------------------
     def deploy(self):
-        base = [sys.executable, os.path.join(HERE, "deploy_custom_mods.py")]
-        for m in self.mods or [self.mod]:
-            base += ["--mod", m]
+        base = [sys.executable, os.path.join(HERE, "deploy_custom_mods.py")] + deploy_args(self.mods or [self.mod])
         base += ["--instance", self.game]
         rc, text = self.sh("deploy", base)
         if rc == 0 and "Everything in sync" in text:

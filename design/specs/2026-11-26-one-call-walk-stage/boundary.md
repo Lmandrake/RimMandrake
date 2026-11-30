@@ -79,6 +79,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **the-acceptance-verdict-needs-every-row.** The acceptance is PASS only when every row below passes.
 - **a-station-past-the-map-edge-is-clamped.** A station rect is cut to the map's cells before its capture; a rect with
   no cell on the map is named as a missing capture.
+- **a-composed-mod-deploys-through-its-compose.** A mod folded into the composed Biomes mod (Biomes.compose.json)
+  is deployed with `--compose biomes`, and the other mods of a joint walk ride `--with`; a standalone mod uses `--mod`.
 - **an-unknown-game-is-refused-by-name.** `--game` with a name that is no game: exit 1, the name in the line.
 
 ## Live acceptance (`walk_stage.py accept`, recorded in walk_stage_accept.json)

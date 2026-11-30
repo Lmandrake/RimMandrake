@@ -216,11 +216,24 @@ def t_a_station_past_the_map_edge_is_clamped():
     check("rect_off_the_map_is_none", clamp and clamp((260, 10, 5, 5), 250, 250) is None)
 
 
+def t_a_composed_mod_deploys_through_its_compose():
+    folded = {"Pyrelands": ("RimMandrake.Biomes", "Pyrelands"), "MovingDunes": ("RimMandrake.Biomes", "MovingDunes")}
+    da = getattr(W, "deploy_args", None)
+    check("composed_mod_uses_compose", da is not None and da(["Pyrelands"], folded) == ["--compose", "biomes"],
+          str(da and da(["Pyrelands"], folded)))
+    check("standalone_mod_uses_mod", da is not None and da(["GimmeSomeSlack"], folded) == ["--mod", "GimmeSomeSlack"])
+    check("joint_mix_rides_with", da is not None and da(["Pyrelands", "FlowWorks", "MovingDunes"], folded)
+          == ["--compose", "biomes", "--with", "FlowWorks"], str(da and da(["Pyrelands", "FlowWorks", "MovingDunes"], folded)))
+    real = W.deploy_args(["Pyrelands"]) if da else None
+    check("real_manifest_folds_pyrelands", real == ["--compose", "biomes"], str(real))
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
               t_the_model_watch_can_see, t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
-              t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped):
+              t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
+              t_a_composed_mod_deploys_through_its_compose):
         t()
     print("selftest_walk_stage: %s (%d fail)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
