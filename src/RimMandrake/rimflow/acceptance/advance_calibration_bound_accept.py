@@ -15,7 +15,8 @@ fix that turns the door red for everything does not pass).
     python3 src/RimMandrake/rimflow/acceptance/advance_calibration_bound_accept.py     exit 0 = pass, 1 = fail
 
 Expected on a correct result: `PASS the door refuses a maturation.py change once maturation_advance is not CALIBRATED`.
-~2 min (two door runs). The builder does not edit this file.
+Over 10 min (two runs of the whole door selection for maturation.py, about 290 tests; cut unfinished by a 10-min
+background limit on 2026-11-30). The builder does not edit this file.
 """
 import concurrent.futures
 import os
