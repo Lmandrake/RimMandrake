@@ -732,7 +732,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The Maturation page then shows "early look ready" under "Ready for his review".
 - The pipeline never waits for the look. No stage or exit reads it.
 - The Conductor offers the look when he is at the desk. When he has no time, record the skip.
-- His words from a look go to the mod's next builder as findings. They move no stage.
+- His words from a look go to the mod's next builder as findings. The findings move no stage.
 - The early look does not replace his walk.
 - Tool: `src/RimMandrake/rimflow/early_look.py`. Full text: `design/RimMandrake/standing_rulings.md` §The opportunistic
   early look.

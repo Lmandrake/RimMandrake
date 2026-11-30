@@ -3530,11 +3530,11 @@ older weak test is not challenged again. I am about 65% sure nothing slips throu
   that did not make the repair validates each mod repair (§Touching code has a cost, the polish rule).
 - The exit of the blind challenge: the one round is done, and each repair has its fresh validation.
 - A move back into the blind challenge after the version's round is done (a road back from Stage 6 or his walk) opens
-  no new round. The steward confirms the move on to Stage 6.
+  no new round. The Conductor's steward run (or the Conductor) confirms the move on to Stage 6.
 - A second round in the same version opens only on the Conductor's decision (`maturation.py advance <Mod> --to
   blind_challenge --conductor-decision "..."`, or `pipe add <Mod> blind_cycles_total -1`).
-- This ruling moves no bar of a mod. It changes how much the pipeline challenges checks. It replaced his limit of
-  2026-11-13 ("after three cycles the Conductor decides").
+- This ruling moves no bar of a mod. This ruling changes how much the pipeline challenges checks. This ruling replaced
+  his limit of 2026-11-13 ("after three cycles the Conductor decides").
 - Code and promises: `design/specs/2026-11-30-one-blind-round-new-tests/boundary.md`.
 
 ## The opportunistic early look — owner, by card 2026-11-29
@@ -3551,7 +3551,8 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
   <version> (<why>)`. Such a version has new art, new drawing code, new UI or new pathing that the player sees. The
   Conductor may add or remove the mark (`early_look.py mark|unmark <Mod> <version> --why "..."`).
 - While a marked version has no early-look record, each in-game visit brief asks the live driver for one keeper save
-  with a grid key, and for the record `version/early_look.json` (game, save, grid key). So the first in-game visit of
+  with a grid key (a file `grid_key.md` that names each place on the map to look at,
+  its cells, and what he should see there), and for the record `version/early_look.json` (game, save, grid key). So the first in-game visit of
   the version saves it.
 - The Maturation Pipeline page then shows one line "early look ready" under "Ready for his review", with the game and
   the save. The line goes away when he skips or looks, or when the version reaches his walk.

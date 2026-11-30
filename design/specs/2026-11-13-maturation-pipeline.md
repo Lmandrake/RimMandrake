@@ -312,7 +312,7 @@ The one source is the offline-model block of `roles/builder.md`. The ruling is `
 
 **After the one round.** **[HIS, by card 2026-11-29]** "One round, new tests only (Recommended)" replaced his limit of 2026-11-13 (three cycles, then the Conductor).
 
-- A round whose exit is not met goes to the Conductor. The Conductor may choose any option, or a more creative one: defer a bar, repair a criterion, call it a design fault, or allow one more round (`--conductor-decision`). He is told after, in his digest.
+- A round whose exit is not met goes to the Conductor. The Conductor may choose any option, or a more creative one: defer a bar, repair a criterion, call it a design fault, or allow one more round (`--conductor-decision`). He is told after, in his daily digest (`delegated_digest.py`).
 - Rounds are counted on the version (`cycles.total`). A second round never starts on its own (clause `one_round`).
 
 ### Stage 6: In-game acceptance
@@ -672,7 +672,7 @@ On 2026-11-14 he agreed the lock rule. That rule is now the answer to question 6
 
 **2. After a fix, does the new blind judge read everything, or only what changed?** **[HIS, by card]** "All once, then changes." The first judge reads everything. After that, each new judge reads the changed files and the line items whose inputs changed. Nobody tells the new judge what the last judge found. A fault found late in unchanged material is still fixed, and is logged as a miss of the first judge.
 
-**3. How many fix cycles, and then what?** **[HIS, by card 2026-11-29]** One round per version, new tests only: the round challenges only the checks of the bars that are new or changed in that version, and a second round is the Conductor's decision. It replaced his answer of 2026-11-13, kept here for its options: **[HIS, typed]** "After three cycles, Conductor is brought in (Fable 5.2 class reasoner) to make a decision on what to do. When the user is next available, they are informed and the decision is confirmed or changes made. Conductor may choose any of the options you offered, or yet more creative ones (it may see how to fix the problem in a way the judges did not)." The options offered were: defer a bar, repair a criterion, call it a design fault, or allow one more cycle.
+**3. How many fix cycles, and then what?** **[HIS, by card 2026-11-29]** One round per version, new tests only: the round challenges only the checks of the bars that are new or changed in that version, and a second round is the Conductor's decision. This card replaced his answer of 2026-11-13, kept here for its options: **[HIS, typed]** "After three cycles, Conductor is brought in (Fable 5.2 class reasoner) to make a decision on what to do. When the user is next available, they are informed and the decision is confirmed or changes made. Conductor may choose any of the options you offered, or yet more creative ones (it may see how to fix the problem in a way the judges did not)." The options offered were: defer a bar, repair a criterion, call it a design fault, or allow one more cycle.
 
 **4. Who is the steward?** **[HIS, by card]** "The Conductor, always." (§5, "The steward and the journal".)
 

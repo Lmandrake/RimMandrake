@@ -229,7 +229,8 @@ spec. Leave no scene with the main mechanic off and no tuning number in a bar.
 His card of 2026-11-29 (`standing_rulings.md` §The opportunistic early look).
 - When a version brings new art, new drawing code, new UI or new pathing that the player sees, write one line in the
   concept's `plan.md`: `Early look: <version> (<what he would see>)`.
-- The mark asks the version's first in-game visit for one keeper save with a grid key. He may look at it early, or
+- The mark asks the version's first in-game visit for one keeper save with a grid key (a file `grid_key.md` that names
+  each place on the map to look at and its cells). He may look at it early, or
   skip it. Nothing waits for the look, and the mark moves no bar.
 - Do not mark a version whose changes he cannot see (rules, numbers or logs only).
 
