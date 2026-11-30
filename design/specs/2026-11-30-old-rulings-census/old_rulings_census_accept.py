@@ -8,7 +8,8 @@ whose check is a selftest or an acceptance script (codex_lane.py DEFAULT_RX).
 It reads rulings.csv and one_page.md beside this file and exits 0 only when the census is whole:
   - rulings.csv has the header below and at least one row;
   - each row names a file that exists, a line in it, and words that the file holds at that line (the words may run on
-    over the next lines; markdown marks and line breaks are ignored);
+    over the next lines; markdown marks and line breaks are ignored). A droid row marked "Source 335f385a73. " uses
+    the revision named in the droid file's redirect;
   - each row has one status and one subject of the lists below; a CARRIED row names a home file that exists; a
     CONTRADICTED or REPLACED row says in its note what contradicts or replaces it;
   - each file that is a list of rulings (RULING_LISTS) has at least two rows;
@@ -16,8 +17,8 @@ It reads rulings.csv and one_page.md beside this file and exits 0 only when the 
   - one_page.md states "files in scope: N" and "files read: N", and N is the count of files in scope on this checkout.
 
 Exit 0: the census holds. Exit 1: it does not, and each fault is printed. Exit 2: could not look (no repo, no git).
-`--dir D` reads rulings.csv and one_page.md from D (the selfcheck uses it). `--selfcheck` plants a good census and
-five faults in a scratch folder and exits 0 only when the good one passes and each fault is caught.
+`--dir D` reads rulings.csv and one_page.md from D (the selfcheck uses it). `--selfcheck` exercises valid and invalid
+censuses in a scratch folder and exits 0 only when the valid ones pass and every planted fault is caught.
 """
 import argparse
 import csv
@@ -44,6 +45,7 @@ RULING_LISTS = [
 WORLD_DEF = "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md"
 R4_FILE = RULING_LISTS[0]
 R4_WORDS = "inward radial at surface level"
+DROID_ARCHIVE = ("design/Jawa/droid_ruling.md", "335f385a73")
 SPAN = 12       # lines after the named line in which the words may end
 MIN_WORDS = 20  # characters; a shorter quote matches too much
 
@@ -70,6 +72,17 @@ def norm(s):
     return re.sub(r"\s+", " ", re.sub(r"[*_`>#|]", " ", s)).strip().lower()
 
 
+def source_lines(top, path, revision):
+    if revision:
+        result = subprocess.run(["git", "-C", top, "show", "%s:%s" % (revision, path)],
+                                capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if result.returncode != 0:
+            raise OSError("could not read %s:%s" % (revision, path))
+        return result.stdout.splitlines()
+    with open(os.path.join(top, path), encoding="utf-8", errors="replace") as f:
+        return f.read().splitlines()
+
+
 def check(top, d):
     faults = []
     csv_path, page_path = os.path.join(d, "rulings.csv"), os.path.join(d, "one_page.md")
@@ -92,10 +105,17 @@ def check(top, d):
         if not os.path.isfile(path):
             faults.append("row %d: no such file: %s" % (n, r["file"]))
             continue
-        if r["file"] not in cache:
-            with open(path, encoding="utf-8", errors="replace") as f:
-                cache[r["file"]] = f.read().splitlines()
-        lines = cache[r["file"]]
+        revision = None
+        if r["file"] == DROID_ARCHIVE[0] and r["note"].startswith("Source %s. " % DROID_ARCHIVE[1]):
+            revision = DROID_ARCHIVE[1]
+        source = (r["file"], revision)
+        if source not in cache:
+            try:
+                cache[source] = source_lines(top, *source)
+            except OSError as error:
+                faults.append("row %d: %s" % (n, error))
+                continue
+        lines = cache[source]
         if not r["line"].isdigit() or not (1 <= int(r["line"]) <= len(lines)):
             faults.append("row %d: line %r is not a line of %s" % (n, r["line"], r["file"]))
             continue
@@ -161,6 +181,18 @@ def selfcheck(top):
             return check(top, d)
 
     cases = [("the good census passes", good, page, False)]
+    droid, revision = DROID_ARCHIVE
+    source_note = "Source %s. Archived ruling." % revision
+    archived = [r for r in good if r[0] != droid] + [
+        [droid, "32", "2026-08-13", "JDS droids are all seriously battle droids, and it's totally ok if they blow up when downed and cannot be captured by Jawa.",
+         "technology", "", "", "", "BARE", source_note],
+        [droid, "82", "2026-08-13", "KotOR droids are capturable and have lots of buildable upgrade parts.",
+         "technology", "", "", "", "BARE", source_note],
+    ]
+    cases.append(("genuine rulings in the revision named by the droid stub pass", archived, page, False))
+    bad_archive = [list(r) for r in archived]
+    bad_archive[-1][3] = "words that even the archived file does not hold"
+    cases.append(("a false quote in the archived droid list is caught", bad_archive, page, True))
     bad = [list(r) for r in good]; bad[1][3] = "words that this file does not hold at this line at all"
     cases.append(("words that the file does not hold are caught", bad, page, True))
     bad = [list(r) for r in good]; bad[1][8] = "FINE"
