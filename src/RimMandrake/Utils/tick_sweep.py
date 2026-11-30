@@ -400,7 +400,7 @@ def lane_reading(w):
 
 # A paused row (maturation_autonomy._klass: every decision that neither launches, waits, rests nor is planned) is an
 # alarm the Conductor sorts by hand. It is told, a state something ends, only when its pause is one the bars put there:
-# a spent automatic try (one run per state, three cycles, one holder run per set: the pipeline did all it may) or a
+# a spent automatic try (one run per state, one blind round per version, one holder run per set: the pipeline did all it may) or a
 # switch or cap the owner or the Conductor set (PAUSE_WHY's own words, maturation_autonomy.py). Any other pause (a
 # non-build refusal, an input that cannot be read, a failed launch) in a world whose every input reads is the tick
 # stopping on work it could do: the road-back hold read `blocked` with both games free (2026-11-25, 0.1 h seen).

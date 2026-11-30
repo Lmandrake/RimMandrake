@@ -455,18 +455,14 @@ def main():
         ok(res["ok"] and rec["cycles"] == {"visit": 1, "total": 1} and rec["moves"][-1].get("cycle_not_counted"),
            "a blind-to-blind move before any judge recorded cycle 1 does not raise the counter (%s)" % rec["cycles"])
         bdir = os.path.join(root, "design/concepts/Pyrelands/version/blind_challenge")
-        # cycles: two more blind judges, then a 4th needs the Conductor's decision
-        for n in (2, 3):
-            os.makedirs(os.path.join(bdir, "cycle_%d" % (n - 1)), exist_ok=True)   # the judge of cycle n-1 recorded it
-            ok(M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="fault fixed in place")["ok"]
-               and M.load(root, "Pyrelands")["cycles"]["total"] == n, "cycle %d: a new blind judge" % n)
-        os.makedirs(os.path.join(bdir, "cycle_3"), exist_ok=True)
-        refused(M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="again"), "fourth_cycle",
-                "a 4th blind cycle without the Conductor")
+        # one round per version (his card of 2026-11-29): after the round's record, a second needs the Conductor
+        os.makedirs(os.path.join(bdir, "cycle_1"), exist_ok=True)   # the judge of the round recorded it
+        refused(M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="again"), "one_round",
+                "a second blind round without the Conductor")
         res = M.advance(root, "Pyrelands", "blind_challenge", by="CONDUCTOR", why="one more",
-                        conductor="allow one more cycle: the third fix touched only the ember test")
-        ok(res["ok"] and M.load(root, "Pyrelands")["cycles"] == {"visit": 4, "total": 4},
-           "with the Conductor's decision a 4th cycle runs")
+                        conductor="allow one more cycle: the fix touched only the ember test")
+        ok(res["ok"] and M.load(root, "Pyrelands")["cycles"] == {"visit": 2, "total": 2},
+           "with the Conductor's decision a second round runs")
         shutil.rmtree(bdir, ignore_errors=True)
         ivs, bad_iv = MN.parse_interventions(read(root, "Pyrelands", "journal.md"), "journal")
         ok(any(i["stage"] == "4+5" and i["kind"] == "decision" and "one more cycle" in i["what"] for i in ivs)
@@ -863,9 +859,12 @@ def main():
            "full pass): %s" % cl)
         ok(M.advance(root, "Pyrelands", "offline_build", by="CONDUCTOR", why="a Problem he saw: the ember")["ok"],
            "his walk sends a Problem back to offline build")
+        cyc0 = M.load(root, "Pyrelands")["cycles"]
         ok(M.advance(root, "Pyrelands", "blind_challenge", by="BENCH", why="fixed")["ok"]
-           and M.load(root, "Pyrelands")["cycles"] == {"visit": 1, "total": 5},
-           "a new visit to the blind challenge counts from 1 again; the total keeps counting")
+           and M.load(root, "Pyrelands")["cycles"] == cyc0
+           and M.load(root, "Pyrelands")["moves"][-1].get("round_not_opened"),
+           "a re-entry to the blind challenge after the version's round opens no new round (one round per version, "
+           "his card of 2026-11-29): the counters stay (%s)" % M.load(root, "Pyrelands")["cycles"])
 
         # ---- spend --------------------------------------------------------------------------------------------
         M.add_spend(root, "Pyrelands", "blind_challenge", tokens=1000, usd=1.5, wall_s=60, source="run-a")

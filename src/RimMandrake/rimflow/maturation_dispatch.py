@@ -2570,7 +2570,8 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
     if owed == "exit not met":
         put("exit_not_met", M.reasons_said(ex.get("why")),
             "blind cycle %s ended, exit not met (%s); nothing more launches on it: the Conductor reads %s and decides "
-            "(maturation.py advance %s --to blind_challenge opens cycle %s)" % (
+            "(one round per version: maturation.py advance %s --to blind_challenge --conductor-decision \"...\" opens "
+            "cycle %s)" % (
                 n, M.reasons_said(ex.get("why")), summ, mod, (n or 0) + 1))
         return False
     mine = [x for x in ours if x.get("cycle") == n]

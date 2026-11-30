@@ -23,8 +23,8 @@ blind_challenge (Stages 4 and 5, one stage, tests first), in_game (6), pre_human
 
 advance refuses (exit 1) an out-of-order move (forward one stage, back only along the spec's roads), a move while the
 journal holds the stage (a "kind hold" intervention line with no later "kind release" for it), a record whose version is
-not VERSION.json's, a failing exit test, a missing hand step, and a 4th blind cycle in one visit without
---conductor-decision. Every refusal is a refusal-contract verdict (refusal_contract.check runs on it before it is printed;
+not VERSION.json's, a failing exit test, a missing hand step, and a second blind round in one version without
+--conductor-decision (one round per version, new tests only: round_scope). Every refusal is a refusal-contract verdict (refusal_contract.check runs on it before it is printed;
 a malformed one exits 3). A move writes the record, appends one dated entry to the journal's history (what moved, why,
 what was confirmed, the "Stage now" and "Waiting on" lines it replaced) and writes a new "Stage now" line that
 maturation_now.py reads back to the same stage. --conductor-decision also writes the spec §5 intervention line.
@@ -35,8 +35,8 @@ maturation_now.py reads back to the same stage. --conductor-decision also writes
     python3 src/RimMandrake/rimflow/maturation.py launch MOD --budget-usd X --item ID [--model opus] [--seat BENCH]
             one capped detached builder on an offline-build mod with build work owed (detached_helper.py launch)
 
-At the blind challenge (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED): `brief` writes a blind-challenge
-brief for cycle N (N = the record's cycles.total; the cycle_N folder is its record), from the mod's own test table and
+At the blind challenge (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED): one round per version, on the
+bars new or changed since the previous version (round_scope). `brief` writes a blind-challenge brief for cycle N (N = the record's cycles.total; the cycle_N folder is its record), from the mod's own test table and
 files, its sealed "Steward's decisions" from the journal's intervention lines since the last cycle; `next` reads cycle
 N's exit block and checks it against the record's files (read_exit; FORMAT_NOTES.md), names the launch when no cycle_N
 folder exists, and keeps steward_confirms a hand step; `launch` launches one judge (opus or fable) when cycle N is owed.
@@ -147,7 +147,10 @@ def game_only_cmd(mod, ids):
             "\"every open road-back item is a fault only the game can show\"" % (mod, ",".join(ids)))
 
 
-CYCLE_LIMIT = 3     # his words, 2026-11-13: after three cycles the Conductor decides; a fourth never starts on its own
+# Blind rounds per version. His card of 11:58 PM PST 2026-11-29 (OWNER:1796025599905464933): "One round, new tests only
+# (Recommended)"; it replaced his 2026-11-13 limit of three cycles per visit. Past it the Conductor decides (clause
+# one_round); `pipe add <Mod> blind_cycles_total -1` grants one more.
+CYCLE_LIMIT = 1
 
 
 def label(w):
@@ -867,8 +870,8 @@ def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_o
             blocked += [b for b in bf.get("blocked") or [] if not b.startswith("version/test_table.json")]
             if bf.get("owed") == "resume":
                 blocked.append(void_resume_text(bf))
-            if game_only_bars is not None and n is not None:
-                ex = read_exit(root, mod, n, tt, game_only_bars=game_only_bars)
+            if game_only_bars is not None and n is not None and not bf.get("round_not_opened"):
+                ex = read_exit(root, mod, n, tt, game_only_bars=game_only_bars, scope=bf.get("scope"))
             what, reader, base = "blind cycle %s" % n, "read_exit", "%s/cycle_%s" % (BLIND_DIR, n)
         else:
             n = max(1, len(ingame_openings(rec)))
@@ -1296,18 +1299,27 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                        "his recorded scope answer (maturation.py next-version)", cost="owner",
                        why_sound="Design Versions draft section 3.7: the pass record of each passed version")
     if forward and to == "blind_challenge" or (back and cur == to == "blind_challenge"):
-        visit = (rec.get("cycles") or {}).get("visit", 0) if cur == "blind_challenge" else 0
+        # one round per version (his card of 2026-11-29; design/specs/2026-11-30-one-blind-round-new-tests/boundary.md):
+        # rounds are counted over the version (cycles.total), and a move opens one unless no_round_why says it opens
+        # none (a re-entry after the round, or nothing new), or it is a self-move before any judge recorded the round
+        total = (rec.get("cycles") or {}).get("total") or 0
+        if cur != "blind_challenge":
+            opens = not no_round_why(root, mod, rec)
+        else:
+            opens = not (total >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
+                                                                         "cycle_%d" % total)))
         import pipeline_control as PC       # the one control store (`pipe add <Mod> blind_cycles_total -1`)
-        visit, lim = PC.used(mod, "blind_cycles_total", visit), PC.limit(mod, "blind_cycles_total", CYCLE_LIMIT)
-        if visit >= lim:
+        done, lim = PC.used(mod, "blind_cycles_total", total), PC.limit(mod, "blind_cycles_total", CYCLE_LIMIT)
+        if opens and done >= lim:
             hand.append("conductor_decision")
-        clause("fourth_cycle", "after three blind cycles in one visit the Conductor decides; a fourth judge never "
-               "starts on its own", visit < lim or bool(conductor), [rec_ref, req_ref],
-               observed="cycles visit %d of %d; conductor_decision: none in the request" % (visit, lim),
-               would_pass="--conductor-decision saying what the Conductor chose (defer a bar, repair a criterion, "
-                          "a design fault, or one more cycle)",
-               fix="bring the Conductor the three cycles' findings and pass its decision", cost="owner",
-               why_sound="his words of 2026-11-13: after three cycles the Conductor is brought in")
+        clause("one_round", "each mod version gets one blind round; a second round never starts on its own, only on "
+               "the Conductor's decision", not opens or done < lim or bool(conductor), [rec_ref, req_ref],
+               observed="rounds of version %s: %d of %d; this move opens %s; conductor_decision: none in the request"
+                        % (rec.get("version"), done, lim, "one" if opens else "none"),
+               would_pass="--conductor-decision saying what the Conductor chose (one more round, a road back to "
+                          "offline build through a game-only item, a repaired criterion, or a deferred bar)",
+               fix="bring the Conductor the round's SUMMARY.md and pass its decision", cost="owner",
+               why_sound="his card of 11:58 PM PST 2026-11-29: one round, new tests only (OWNER:1796025599905464933)")
     if forward and cur in ("offline_build", "blind_challenge") or (back and cur == to == "blind_challenge"):
         # PRE_JUDGEMENT_CERTIFICATE (RIMMANDRAKE_CERTIFY_BARS_BEFORE_JUDGE_RED_TEST_WENT_IN): no judge or visit goes in
         # while a program can see a bar's offline decider unregistered, run on another build, or red
@@ -1449,11 +1461,14 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
         return res
     when = pac_heading(t)
     uncounted = None
+    not_opened = no_round_why(root, mod, rec) if to == "blind_challenge" and cur != "blind_challenge" else None
     if to == "blind_challenge":
         c = rec.setdefault("cycles", {"visit": 0, "total": 0})
         k = c.get("total") or 0
-        if cur == "blind_challenge" and k >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
-                                                                                  "cycle_%d" % k)):
+        if not_opened:
+            pass        # one round per version: a re-entry, or a version with nothing new, opens no round
+        elif cur == "blind_challenge" and k >= 1 and not os.path.isdir(os.path.join(mod_dir(root, mod), BLIND_DIR,
+                                                                                    "cycle_%d" % k)):
             # RIMMANDRAKE_SEND_FIXES_TO_NEW_BLIND_JUDGE: the counter counts judge runs; cycle k has no record yet
             uncounted = "cycle %d has no record (no judge ran it), so the cycle counter stays at %d" % (k, k)
         else:
@@ -1473,6 +1488,9 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
     if uncounted:
         move["cycle_not_counted"] = uncounted
         res["cycle_not_counted"] = uncounted
+    if not_opened:
+        move["round_not_opened"] = not_opened
+        res["round_not_opened"] = not_opened
     rec.setdefault("moves", []).append(move)
     rec["stage"], rec["stage_label"], rec["since"], rec["since_from"] = to, label(to), iso(t), "advance by %s" % by
     rec["at_door"] = False
@@ -1495,7 +1513,9 @@ def advance(root, mod, to, by, why, steward=None, conductor=None, owner=None, wa
         hw_line = his_word_line(dict(rec, stage=to))
         if hw_line:
             entry.append("- %s." % hw_line)
-        if to == "blind_challenge":
+        if to == "blind_challenge" and not_opened:
+            entry.append("- No blind round opens: %s." % not_opened)
+        elif to == "blind_challenge":
             entry.append("- Blind cycle %d of this visit (%d in all)." % (rec["cycles"]["visit"], rec["cycles"]["total"]))
         entry.append("- Was, \"Stage now\": %s" % (old_stage or "none"))
         entry.append("- Was, \"Waiting on\": %s" % (old_wait or "none"))
@@ -2295,13 +2315,13 @@ def gate_step(root, mod, _reread=False):
                "--steward-confirms \"...\"" % (blind["cycle"], blind["exit"]["why"][0], blind["exit"]["record"], mod))
     elif blind:
         import pipeline_control as PC       # the same count and limit the advance reads (`pipe show <Mod>`)
-        at_limit = (PC.used(mod, "blind_cycles_total", blind.get("visit") or 0)
+        at_limit = (PC.used(mod, "blind_cycles_total", blind.get("total") or 0)
                     >= PC.limit(mod, "blind_cycles_total", CYCLE_LIMIT))
         nxt = ("NEXT (%s): cycle %d: exit not met (%s); the steward reads %s/SUMMARY.md, files the failures as named "
                "items and opens the next blind cycle (maturation.py advance %s --to blind_challenge%s) or another road" % (
-                   "PAUSED: three cycles, the Conductor decides" if at_limit else
+                   "PAUSED: the version's one blind round is done, the Conductor decides" if at_limit else
                    "automatic: one steward run", blind["cycle"], reasons_said(blind["exit"]["why"]), blind["exit"]["record"], mod,
-                   " --conductor-decision \"...\": three cycles in this visit" if at_limit else ""))
+                   " --conductor-decision \"...\": one round per version" if at_limit else ""))
     elif prog:
         tag = ("OWNER or the Designer's own launcher: maturation_dispatch.py status says which" if cur in (
                    "intake", "designer") else
@@ -2316,7 +2336,8 @@ def gate_step(root, mod, _reread=False):
                 "conductor_decision": "--conductor-decision"}
         nxt = "NEXT (%s): %s; then maturation.py advance %s --to %s --by <SEAT> --why \"...\" %s \"...\"" % (
             "OWNER, a card in the Conductor log" if hand[0]["clause"] == "owner_said" else
-            "PAUSED: three cycles, the Conductor decides" if hand[0]["clause"] == "conductor_decision" else
+            "PAUSED: the version's one blind round is done, the Conductor decides" if hand[0]["clause"] ==
+            "conductor_decision" else
             "automatic: one steward run", hand[0]["smallest_fix"]["what"], mod, to, flag.get(hand[0]["clause"], ""))
     else:
         nxt = ("NEXT (automatic: one steward run advances it): maturation.py advance %s --to %s --by <SEAT> --why \"...\" "
@@ -2726,6 +2747,17 @@ def _bar_lines(tt, ids):
     return out
 
 
+def early_look_lines(root, mod, version, visit):
+    """-> the early-look lines of a brief (early_look.py; design/specs/2026-11-30-early-look/boundary.md): his words
+    as findings once he looked, and at in-game acceptance (visit given) the ask for the keeper save while a marked
+    version has none. Never a gate: a fault reading it is one line, and the brief goes on."""
+    try:
+        import early_look as EL
+        return EL.findings_lines(root, mod, version) + (EL.save_lines(root, mod, version, visit) if visit else [])
+    except Exception as e:  # noqa: BLE001  an early look holds nothing: the brief says it could not look
+        return ["", "(The early look could not be read: %s: %s.)" % (type(e).__name__, e)]
+
+
 def brief_text(root, mod, cap_usd=None, bars=None):
     """-> (the mechanical half of an offline-build brief, build_facts). Never refuses for a blank steward section.
     A mod at the blind challenge gets blind_brief_text instead, one at in-game acceptance ingame_brief_text. bars: this
@@ -2776,6 +2808,7 @@ def brief_text(root, mod, cap_usd=None, bars=None):
     for field in ("Waiting on", "Next"):
         span = _bullet(jtext, field)
         L.append(" ".join(x.strip() for x in jtext.split("\n")[span[0]:span[1]]) if span else "- %s: (no line)" % field)
+    L += early_look_lines(root, mod, f.get("version"), None)
     steward = (read_text(root, mod, STEWARD_FILE) or "").strip()
     L += ["", "## Steward's decisions", "", steward or STANDING_DEFAULT]
     L += ["", "## Standing rules for this build", "",
@@ -3611,6 +3644,160 @@ def offline_bars(tt):
     return out
 
 
+# ---- one blind round per version, new tests only -------------------------------------------------------------------
+# RIMMANDRAKE_TRIM_BLIND_CHALLENGE_ONE_ROUND_NEW_TESTS_ONLY (design/specs/2026-11-30-one-blind-round-new-tests/
+# boundary.md). His card of 11:58 PM PST 2026-11-29: "One round, new tests only (Recommended)". Each version gets one
+# round; the round challenges the checks of the bars that are new or changed since the previous version's pass tag
+# (every bar for a first version). A failure to read the previous version narrows nothing.
+WORD_KEYS = ("experience", "text", "statement", "criterion")    # where a bar's words sit on its source node
+TEST_SIG_KEYS = ("kind", "stage", "file", "command", "reads")   # what makes a check the same check
+
+
+def _git_show(rev, path):
+    """-> the text of path at rev in this repo, or raises OSError naming why. A selftest replaces it."""
+    r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (rev, path)], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise OSError("git show %s:%s: %s" % (rev, path, (r.stderr or "").strip()[:200] or "rc %d" % r.returncode))
+    return r.stdout
+
+
+def _node_words(doc, bid):
+    """-> the words of the node whose id is bid in a bar source (tree.json leaves, record.json inventory), or None."""
+    todo = [doc]
+    while todo:
+        o = todo.pop()
+        if isinstance(o, dict):
+            if o.get("id") == bid:
+                for k in WORD_KEYS:
+                    if isinstance(o.get(k), str):
+                        return o[k].strip()
+                return None
+            todo.extend(o.values())
+        elif isinstance(o, list):
+            todo.extend(o)
+    return None
+
+
+def _sources(b):
+    return [s.strip() for s in str((b or {}).get("source") or "").split("+") if s.strip()]
+
+
+def _test_sig(t):
+    t = t if isinstance(t, dict) else {}
+    return json.dumps({k: t.get(k) for k in TEST_SIG_KEYS}, sort_keys=True, default=str)
+
+
+def round_scope(root, mod, tt=None, rec=None):
+    """-> {"first", "previous", "tag", "in": [bar ids], "out": [bar ids], "why": {bar: reason}, "could_not_look"}: the
+    bars whose checks the version's one blind round challenges. A first version (no seeded.from_version): every bar. A
+    next version: a bar absent from the previous version's table, whose words changed, whose proves_at or deciders
+    changed, or one of whose deciders is new or changed (TEST_SIG_KEYS). The previous table unreadable: every bar, and
+    could_not_look names why."""
+    if tt is None:
+        tt, _ = read_json(root, mod, "version/test_table.json")
+    if rec is None:
+        rec = load(root, mod) or {}
+    bars = [b for b in (tt or {}).get("bars") or [] if isinstance(b, dict) and b.get("id")]
+    tests = (tt or {}).get("tests") or {}
+    prev = ((rec or {}).get("seeded") or {}).get("from_version")
+    out = {"first": not prev, "previous": prev, "tag": PASS_TAG % (mod, prev) if prev else None, "in": [], "out": [],
+           "why": {}, "could_not_look": None}
+
+    def every(reason):
+        out["in"], out["out"] = [b["id"] for b in bars], []
+        out["why"] = {b["id"]: reason for b in bars}
+        return out
+    if not prev:
+        return every("first version: every bar is new")
+    base = "design/concepts/%s/" % mod
+    try:
+        ptt = json.loads(_git_show(out["tag"], base + "version/test_table.json"))
+        if not isinstance(ptt, dict):
+            raise ValueError("the previous test table is not an object")
+    except (OSError, ValueError) as e:
+        out["could_not_look"] = "%s: %s" % (type(e).__name__, e)
+        return every("the previous version's table could not be read (%s): every bar is challenged"
+                     % out["could_not_look"])
+    pbars = {b["id"]: b for b in ptt.get("bars") or [] if isinstance(b, dict) and b.get("id")}
+    ptests = ptt.get("tests") or {}
+    docs = {}
+
+    def doc(where, name):
+        k = (where, name)
+        if k not in docs:
+            try:
+                txt = _git_show(out["tag"], base + name) if where == "prev" else read_text(root, mod, name)
+                docs[k] = json.loads(txt) if txt else None
+            except (OSError, ValueError):
+                docs[k] = None
+        return docs[k]
+    for b in bars:
+        bid, pb = b["id"], pbars.get(b["id"])
+        why = None
+        if pb is None:
+            why = "new in %s (absent from %s)" % ((rec or {}).get("version") or "this version", prev)
+        else:
+            for s in sorted(set(_sources(b)) | set(_sources(pb))):
+                now_w, was_w = _node_words(doc("now", s), bid), _node_words(doc("prev", s), bid)
+                if now_w != was_w:
+                    why = "its words in %s changed since %s" % (s, prev) if now_w and was_w else (
+                        "its words in %s could not be compared with %s's" % (s, prev))
+                    break
+            if why is None and (str(b.get("proves_at")) != str(pb.get("proves_at"))
+                                or sorted(map(str, b.get("decides") or [])) != sorted(map(str, pb.get("decides") or []))
+                                or sorted(map(str, b.get("offline_decides") or []))
+                                != sorted(map(str, pb.get("offline_decides") or []))):
+                why = "its stage or deciders changed since %s" % prev
+            if why is None:
+                for t in sorted(set(map(str, (b.get("decides") or []) + (b.get("offline_decides") or [])))):
+                    if t not in ptests:
+                        why = "its check %s is new since %s" % (t, prev)
+                        break
+                    if _test_sig(tests.get(t)) != _test_sig(ptests.get(t)):
+                        why = "its check %s changed since %s" % (t, prev)
+                        break
+        if why:
+            out["in"].append(bid)
+            out["why"][bid] = why
+        else:
+            out["out"].append(bid)
+    return out
+
+
+def scoped_offline_bars(tt, scope):
+    """-> offline_bars(tt) less the bars the round's scope leaves out."""
+    keep = set((scope or {}).get("in") or [])
+    return [x for x in offline_bars(tt) if scope is None or x[0] in keep]
+
+
+def left_blind_forward(rec):
+    """-> the newest move of this version out of the blind challenge forward (to in_game), or None: the version's
+    one round is done."""
+    ms = [m for m in (rec or {}).get("moves") or [] if m.get("from") == "blind_challenge" and m.get("to") == "in_game"]
+    return ms[-1] if ms else None
+
+
+def no_round_why(root, mod, rec, tt=None):
+    """-> why a move into the blind challenge from another stage opens no round, or None when it opens one: the
+    version's round is done (it left the stage forward once), or the version's scope holds no bar."""
+    done = left_blind_forward(rec)
+    if done:
+        n = ((rec or {}).get("cycles") or {}).get("total") or 0
+        return ("the version's one blind round is done (cycle %d; the stage was left forward at %s): a re-entry opens "
+                "no new round (his card of 2026-11-29, one round per version)" % (n, done.get("at")))
+    sc = round_scope(root, mod, tt, rec)
+    if not sc["first"] and not sc["could_not_look"] and not sc["in"]:
+        return ("no bar is new or changed since %s (%s): the version's round has no check to challenge"
+                % (sc["previous"], sc["tag"]))
+    return None
+
+
+def round_not_opened(rec):
+    """-> the newest move into the blind challenge's round_not_opened text when that move opened no round, else None."""
+    ms = [m for m in (rec or {}).get("moves") or [] if m.get("to") == "blind_challenge"]
+    return ms[-1].get("round_not_opened") if ms else None
+
+
 def _jsonl(path):
     """-> list of rows, or None when the file is absent. A line that is not JSON is kept as {"_bad": line}."""
     try:
@@ -3794,7 +3981,7 @@ def check_repair(root, x, fx, edited):
                                                                                                                   None)
 
 
-def read_exit(root, mod, n, tt=None, game_only_bars=None):
+def read_exit(root, mod, n, tt=None, game_only_bars=None, scope=None):
     """-> {cycle, state, why[], claimed, checks}: the program's reading of cycle n's exit.
 
     state: absent (no cycle_n folder) | no_exit_block (no Exit block with the three keys yet: a cycle in progress, or
@@ -3814,9 +4001,14 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None):
     things do not count, and nothing else changes: a lane-1 not_kernel UNSETTLED row whose every bar a named game-only
     item carries (_lane1_deferred), and the fresh reader owed only for the cycle's own FIXED Problems (with every
     file check agreeing, the judge's exit_met false is that owed reader). An unfixed Problem, any other file check, or a
-    judge's false in a cycle that fixed nothing still reads not_met (RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT)."""
+    judge's false in a cycle that fixed nothing still reads not_met (RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT).
+
+    scope (round_scope; read here when not given): only the offline bars in the version's round scope are checked, the
+    one round, new tests only (RIMMANDRAKE_TRIM_BLIND_CHALLENGE_ONE_ROUND_NEW_TESTS_ONLY)."""
     if tt is None:
         tt, _ = read_json(root, mod, "version/test_table.json")
+    if scope is None:
+        scope = round_scope(root, mod, tt)
     base = "%s/cycle_%d" % (BLIND_DIR, n)
     d = os.path.join(mod_dir(root, mod), base)
     out = {"cycle": n, "record": rel(mod, base), "why": [], "checks": {}}
@@ -3833,7 +4025,9 @@ def read_exit(root, mod, n, tt=None, game_only_bars=None):
     why = out["why"]
     if not blk["exit_met"]:
         why.append(JUDGE_SAYS_FALSE)
-    bars = offline_bars(tt)
+    bars = scoped_offline_bars(tt, scope)
+    out["checks"]["round_scope"] = {"in": len(scope["in"]), "out": len(scope["out"]), "previous": scope["previous"],
+                                    "could_not_look": scope["could_not_look"]}
     # zero offline bars is a locked table whose every bar proves live (Graffiti 0.1.0): "every offline bar green" holds
     # with nothing to rerun, and the exit rests on the Problems and the file checks below. It was a block, so such a
     # version could never leave the stage (RIMMANDRAKE_PASS_BLIND_EXIT_ZERO_OFFLINE_BARS_GRAFFITI_STUCK)
@@ -4117,15 +4311,24 @@ def blind_facts(root, mod):
     past = [k for k in have if k > n]
     if past:
         blocked.append("cycle folder(s) %s are past the record's cycle %d" % (past, n))
-    ex = read_exit(root, mod, n, tt)
+    scope = round_scope(root, mod, tt, rec)
+    nr = round_not_opened(rec)
+    if nr:
+        # the move into the stage opened no round (no_round_why): the version's round is done, or nothing is new; no
+        # judge is owed, and the steward confirms the move on (his card of 2026-11-29, one round per version)
+        ex = {"cycle": n, "record": rel(mod, "%s/cycle_%d" % (BLIND_DIR, n)), "state": "met", "why": [nr],
+              "checks": {"round": "not opened"}, "claimed": None}
+    else:
+        ex = read_exit(root, mod, n, tt, scope=scope)
     opened = cycle_openings(rec).get(n) or rec.get("since")
     out.update({"cycle": n, "visit": visit, "total": total, "visit_first": (total - visit + 1) if total and visit
                 else n, "cycles_present": have, "exit": ex, "opened": opened, "blocked": blocked,
-                "offline_bars": [b for b, _ in offline_bars(tt)]})
+                "offline_bars": [b for b, _ in scoped_offline_bars(tt, scope)], "scope": scope,
+                "round_not_opened": nr})
     out["owed"] = ("blocked" if blocked else "cycle" if ex["state"] == "absent" else
                    "no exit block" if ex["state"] == "no_exit_block" else
                    "exit met" if ex["state"] == "met" else "exit not met")
-    if out["owed"] in ("no exit block", "exit met", "exit not met"):
+    if out["owed"] in ("no exit block", "exit met", "exit not met") and not nr:
         # a VOID judge run gave no verdict: its block is interim, and the cycle resumes (design/specs/
         # 2026-11-23-resume-voided-blind-judge/boundary.md)
         vr = void_judge_run(mod, "%s#%s" % (out["version"], out["visit_first"]), n)
@@ -4206,7 +4409,8 @@ def blind_brief_text(root, mod, cap_usd=None):
     n, ver = f.get("cycle", 1), f.get("version", UNM)
     cdir = "design/concepts/%s/%s/cycle_%d" % (mod, BLIND_DIR, n)
     sdir = _src_dir(root, mod)
-    bars = offline_bars(tt)
+    scope = f.get("scope") or round_scope(root, mod, tt, rec)
+    bars = scoped_offline_bars(tt, scope)
     when = pac_heading(now_ts())
     # no spend bound in the brief (owner 2026-11-16): the launch's --budget-usd is enforced by spend_watchdog.py
     L = ["# Blind challenge (Stages 4 and 5): %s %s, cycle %d" % (mod, ver, n), "",
@@ -4230,9 +4434,9 @@ def blind_brief_text(root, mod, cap_usd=None):
          "It must print `blind_challenge` with `total` %d (visit %s). Otherwise stop, report \"%s cycle %d not open on "
          "origin/main\", and do not advance it yourself." % (n, f.get("visit", UNM), mod, n), "",
          "## The stage (read first, follow exactly)", "",
-         "1. `design/specs/2026-11-13-maturation-pipeline.md`, section \"Stages 4 and 5\": the whole table, the guards on "
-         "fixing in place, and \"After three cycles\". This is cycle %d; the Conductor decides after three in a visit "
-         "(this visit: cycle %s of it)." % (n, f.get("visit", UNM))]
+         "1. `design/specs/2026-11-13-maturation-pipeline.md`, section \"Stages 4 and 5\": the whole table and the guards "
+         "on fixing in place. Each mod version gets ONE blind round (his card of 2026-11-29). This is cycle %d%s." % (
+             n, ", the version's one round" if n == 1 else ", a further round that the Conductor decided")]
     own_notes = FORMAT_NOTES.startswith("design/concepts/%s/" % mod)
     if own_notes:
         L.append("2. `%s` is the record format, but it names this mod's cycle-1 findings: it is CLOSED to you until "
@@ -4244,8 +4448,24 @@ def blind_brief_text(root, mod, cap_usd=None):
         L += ["", "Its rule for you is **\"All once, then changes.\"** You read the changed files and the bars whose "
               "inputs changed. You are not told what the last judge found. A fault you find late in unchanged material "
               "is still fixed, and is logged as `miss_of: %d`." % (n - 1)]
-    L += ["", "**Version facts.** %s has **%d bars** in `version/test_table.json`, %d of them offline (`proves_at` %s)."
-          % (ver, len(tt.get("bars") or []), len(bars), " or ".join(OFFLINE_PROVES))]
+    L += ["", "**Version facts.** %s has **%d bars** in `version/test_table.json`, %d of them offline (`proves_at` %s); "
+          "%d bar(s) are in this round's scope, %d of them offline." % (
+              ver, len(tt.get("bars") or []), len(offline_bars(tt)), " or ".join(OFFLINE_PROVES), len(scope["in"]),
+              len(bars))]
+    L += ["", "## The scope of this round: new tests only", "",
+          "The round challenges only the checks of the bars that are new or changed in this version (his card of "
+          "2026-11-29, \"One round, new tests only\"). %s Lane 1, the reruns, the planted faults and the Exit block "
+          "cover the bars in scope only. The bars out of scope are not challenged in this round: the certificate at "
+          "the door ran their offline deciders green on this build." % (
+              "This is the mod's first version, so every bar is new." if scope["first"] else
+              "The previous version could not be read (%s), so every bar is in scope." % scope["could_not_look"]
+              if scope["could_not_look"] else
+              "Compared with %s (git tag `%s`): its table, and the words of each bar in its source." % (
+                  scope["previous"], scope["tag"])), "",
+          "In scope (%d):" % len(scope["in"])] + ["- `%s`: %s" % (b, scope["why"].get(b, "")) for b in scope["in"]]
+    if scope["out"]:
+        L += ["", "Out of scope, not challenged (%d): %s." % (len(scope["out"]), ", ".join(
+            "`%s`" % b for b in scope["out"]))]
 
     # ---- blind list
     closed = ["`design/concepts/%s/journal.md`" % mod, "`exam.json`", "`version/evidence/`",
@@ -4321,7 +4541,7 @@ def blind_brief_text(root, mod, cap_usd=None):
     if sdir:
         ks, nk = _globbed(root, sdir, r"(Math|Kernel)\.cs$", 15)
         L.append("")
-        L.append("After those, take the stage-6 bars whose logic plainly lives in a kernel (%d `*Math.cs` / "
+        L.append("After those, take the stage-6 bars in scope whose logic plainly lives in a kernel (%d `*Math.cs` / "
                  "`*Kernel.cs` file(s) outside SelfTest%s). Write a bar whose logic is game-side as one `not_kernel` "
                  "row (verdict UNSETTLED, its `bars` naming only that bar's ids); do not stretch a kernel to cover it. "
                  "The exit defers such a row to Stage 6 when every bar it names proves at stage 6 or later; a "
@@ -4469,8 +4689,9 @@ def blind_brief_text(root, mod, cap_usd=None):
           "FIXED one red then green in `fixes.jsonl`, no FAIL row in lane 1 or, after the fixes, in `%s`, "
           "`tests_edited.json` present, "
           "`planted_results.jsonl` ending `tree_clean_after: true`). That reading is evidence for the steward, not a "
-          "move: the Conductor reads your SUMMARY.md and either advances with `--to in_game --steward-confirms "
-          "\"...\"` or opens the next cycle with `--to blind_challenge`. You run one cycle and stop." % (
+          "move: the steward reads your SUMMARY.md and advances with `--to in_game --steward-confirms \"...\"`. The "
+          "version gets one round: you run it and stop. A second round opens only on the Conductor's decision, so "
+          "repair each Problem in this round, test first." % (
               mod, LANE1_AFTER_FIX), "",
           SELF_CHECK_RULE % mod, "",
           "## Report (10 lines or fewer, plain words)", "",
@@ -6987,6 +7208,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "filed; strange things seen, explained, filed; the savegame path; the mod list "
           "and game; whether the exit is met; bridge released." % len(checks)]
     steward = (read_text(root, mod, STEWARD_FILE) or "").strip()
+    L += early_look_lines(root, mod, ver, n)
     ivs, undated = MN.parse_interventions(read_text(root, mod, "journal.md") or "", "journal")
     first = _ts(f.get("opened"))
     lines = [iv for iv in ivs if iv["at"] is not None and (iv["stage"] == "6" or (first and iv["at"] >= first))]

@@ -987,10 +987,10 @@ def blind_main():
            "exit met: the steward's confirmation is named, the record is not advanced, nothing launched")
         res = M.advance(root, "GimmeSomeSlack", "blind_challenge", by="CONDUCTOR", why="selftest: a new blind judge")
         rd = tick(gss, at=1500)
-        ok(res["ok"] and rd["mods"]["GimmeSomeSlack"]["decision"] == "auto_spent" and len(launches()) == 1
-           and "by hand" in need(rd, "GimmeSomeSlack"),
-           "the Conductor opens cycle 2 in the same visit: the visit's one automatic cycle is spent, no launch (%s)"
-           % rd["mods"]["GimmeSomeSlack"]["decision"])
+        ok(not res["ok"] and "one_round" in [r["clause"] for r in res["verdict"]["refusals"]]
+           and rd["mods"]["GimmeSomeSlack"]["decision"] == "exit_met" and len(launches()) == 1,
+           "one round per version: a second round with no Conductor decision is refused, and the tick launches "
+           "nothing (%s)" % rd["mods"]["GimmeSomeSlack"]["decision"])
 
         # ---- hand-launched cycles: live, just ended, ended without an exit, ended with nothing written -------------
         fw = dict(base, advancing=["FlowWorks"])

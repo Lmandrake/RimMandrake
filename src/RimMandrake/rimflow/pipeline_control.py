@@ -516,7 +516,7 @@ def m_blind_total(ctx, mod):
         return None, None
     ctx._imp()
     import maturation as M
-    return int(f.get("visit") or 0), M.CYCLE_LIMIT
+    return int(f.get("total") or 0), M.CYCLE_LIMIT
 
 
 def m_ingame_visit(ctx, mod):
@@ -675,7 +675,7 @@ RESOURCES = {
                            [("coverage_judge", "_caps")]),
     "blind_cycles_visit": ("blind-auto", "automatic blind cycles this visit (blind_auto_cycles_per_visit)",
                            m_blind_visit, [("maturation_dispatch", "decide_blind")]),
-    "blind_cycles_total": ("cycles", "blind cycles in this visit; past the limit the Conductor decides (CYCLE_LIMIT)",
+    "blind_cycles_total": ("cycles", "blind rounds in this version; past the limit (one) the Conductor decides (CYCLE_LIMIT)",
                            m_blind_total, [("maturation", "evaluate"), ("maturation", "gate_step"),
                                            ("maturation_autonomy", "_route")]),
     "ingame_runs_visit": ("ingame-auto", "automatic in-game runs this visit (ingame_auto_runs_per_visit)",

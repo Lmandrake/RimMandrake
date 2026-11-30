@@ -714,6 +714,29 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Full text: `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game. Page:
   `design/specs/2026-11-28-fast-add-lane/boundary.md`.
 
+## Each mod version gets one blind round, on new tests only
+
+- The blind challenge (Stages 4 and 5) runs one round for each mod version.
+- The round challenges only the checks of the bars that are new or changed in that version.
+- A first version has only new bars, so its round covers every check.
+- When the previous version cannot be read, every bar is in scope.
+- The judge repairs each Problem in the round, test first. One fresh reader validates each mod repair.
+- The exit: the round is done, and each repair has its fresh validation.
+- A second round opens only on the Conductor's decision. A return to the stage after the round opens no round.
+- Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
+
+## A version heavy in visuals or UI offers him an early look
+
+- The Designer marks such a version with an `Early look:` line in the concept's `plan.md`.
+- The first in-game visit of a marked version makes one keeper save with a grid key.
+- The Maturation page then shows "early look ready" under "Ready for his review".
+- The pipeline never waits for the look. No stage or exit reads it.
+- The Conductor offers the look when he is at the desk. When he has no time, record the skip.
+- His words from a look go to the mod's next builder as findings. They move no stage.
+- The early look does not replace his walk.
+- Tool: `src/RimMandrake/rimflow/early_look.py`. Full text: `design/RimMandrake/standing_rulings.md` §The opportunistic
+  early look.
+
 ## The test is built with the item, offline and live
 
 - The run that builds an item also writes its offline selftest and its live bridge test. Later these join the formal

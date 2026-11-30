@@ -1,0 +1,47 @@
+# BOUNDARY: the opportunistic early look on a version heavy in visuals or UI, Design Version 0.1.0
+
+Code: `src/RimMandrake/rimflow/early_look.py` (the mark in `plan.md`, the record `version/early_look.json`, the
+brief lines, the status rows and the commands `mark`, `unmark`, `skip`, `looked` and `status`), the early-look lines
+in `ingame_brief_text` and `brief_text` of `src/RimMandrake/rimflow/maturation.py`, and the "Ready for his review" rows
+of `src/RimMandrake/Utils/maturation_nonmod.py`.
+Item: `RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP`, written 2026-11-30. His card of 11:58 PM PST
+2026-11-29 (OWNER:1796025618565326155), typed: "(1) Yes, unless I say I have no time and thus skip it. It will be
+opportunistic." The one-week study (`design/specs/2026-11-29-one-week-of-mods/one_page.md` §2, §3) measured two
+FlowWorks send-backs by his walk after every check had passed, 44.5 h and 56.5 h each.
+Ruling: `design/RimMandrake/standing_rulings.md` §The opportunistic early look.
+Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_look.py`.
+
+## ACCEPTS (the only inputs this is built for)
+
+- **a-mark-in-plan-md.** One line in `design/concepts/<Mod>/plan.md` that starts `Early look:` (a list dash or bold
+  allowed) and names one or more versions (`0.2.0`), then its reason. The Designer writes it. The Conductor adds or
+  removes it with `early_look.py mark|unmark`.
+- **the-record.** `design/concepts/<Mod>/version/early_look.json`: `version`, `visit`, `game`, `save`, `grid_key`,
+  `at`, `unit`, written by the live driver of the visit; `skipped` and `looked` written by `early_look.py`.
+- **a-stage-record.** `version/stage_record.json` as `maturation.py` writes it.
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-driver-that-saves-no-look.** The live driver writes the save and the record. A driver that does not leaves no
+  line. The next visit's brief asks again while no record exists for the version. No exit checks it, by his word.
+- **a-save-that-is-gone.** The line names the save that the record names. Nothing checks the save file on the game.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-marked-version-is-read-from-plan-md.** `marked` reads a mark line that names the version. It reads no mark for
+  another version, for a plan with no mark line, or for a missing plan.
+- **a-marked-first-visit-brief-asks-for-the-save.** The in-game brief of a marked version with no early-look record
+  asks the driver for one keeper save with a grid key and the record `version/early_look.json`, and says that no exit
+  reads it. The brief of an unmarked version, or of a version whose record exists, has no such section.
+- **a-recorded-look-shows-one-ready-line.** A marked version with its record, not skipped and not looked, before his
+  walk, gives one "early look ready" row under "Ready for his review", with the game and the save.
+- **an-unmarked-version-shows-no-line.** An unmarked version gives no row, even with a record.
+- **a-skip-or-a-look-removes-the-line.** `skip <Mod> --why` records the skip and `looked <Mod> --said` records his
+  words. After either, the version gives no row. A record of another version gives no row.
+- **his-words-reach-the-fixer.** After `looked`, the offline-build brief and the in-game brief of that version carry
+  his words as findings that move no stage.
+- **no-stage-exit-reads-the-look.** The exit readers and the move gate (`read_exit`, `read_ingame_exit`,
+  `exit_met_clause`, `evaluate`, `advance`, `blind_facts`, `ingame_facts`) do not read the early look, and the in-game
+  exit reads the same with or without a ready, unlooked early look.
+
+Later lists beside this page: `polish.md` (none yet) and `next_version.md` (none yet).

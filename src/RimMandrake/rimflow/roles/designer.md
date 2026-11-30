@@ -224,6 +224,15 @@ off, and tuning numbers; one round of fixes, then lock."* The stage machine does
 Write so that the check's four hunts find nothing. Leave no two bars that conflict and no promised mechanic without its
 spec. Leave no scene with the main mechanic off and no tuning number in a bar.
 
+## Mark a version heavy in visuals or UI for his early look
+
+His card of 2026-11-29 (`standing_rulings.md` §The opportunistic early look).
+- When a version brings new art, new drawing code, new UI or new pathing that the player sees, write one line in the
+  concept's `plan.md`: `Early look: <version> (<what he would see>)`.
+- The mark asks the version's first in-game visit for one keeper save with a grid key. He may look at it early, or
+  skip it. Nothing waits for the look, and the mark moves no bar.
+- Do not mark a version whose changes he cannot see (rules, numbers or logs only).
+
 ## Each design answers: offline simulation, yes or no, and why
 
 His card of 2026-11-26 (`standing_rulings.md` §Each design answers "offline simulation: yes or no, and why").

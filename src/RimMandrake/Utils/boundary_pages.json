@@ -172,6 +172,8 @@
   "design/specs/2026-11-27-list-drift-at-launch/boundary.md": "src/RimMandrake/Utils/selftest_list_drift_at_launch.py",
   "design/specs/2026-11-27-judge-start-keeps-pass/boundary.md": "src/RimMandrake/Utils/selftest_judge_start_keeps_pass.py",
   "design/specs/2026-11-29-true-reading-ring/boundary.md": "src/RimMandrake/rimflow/selftest_true_reading_ring.py",
+  "design/specs/2026-11-30-one-blind-round-new-tests/boundary.md": "src/RimMandrake/rimflow/selftest_blind_one_round.py",
+  "design/specs/2026-11-30-early-look/boundary.md": "src/RimMandrake/rimflow/selftest_early_look.py",
   "design/specs/2026-11-23-tick-names-steve-games/boundary.md": "src/RimMandrake/rimflow/selftest_tick_names_steve_games.py",
   "design/specs/2026-11-23-raid-tests-paused/boundary.md": "src/RimMandrake/rimflow/selftest_raid_pause.py",
   "design/specs/2026-11-26-modcheck-restart-onto-list/boundary.md": "src/RimMandrake/Utils/modcheck/selftest_restart_onto_list.py",

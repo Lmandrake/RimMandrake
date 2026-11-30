@@ -478,6 +478,12 @@ def read_stores(lf, mods):
         s["causes"]["who is his (owner_queue.is_his)"] = next(
             (e for e in lf.get("errors") or [] if e.startswith("ledger")), "not read")
     try:
+        import early_look as EL  # noqa: E402  his opportunistic early look (design/specs/2026-11-30-early-look)
+        s["early_looks"] = EL.ready_rows(REPO, mods)
+    except Exception as e:      # noqa: BLE001  the rows read could not look, named; the rest of the list stands
+        s["early_looks"] = None
+        s["causes"]["the early looks (early_look.py)"] = "%s: %s" % (e.__class__.__name__, e)
+    try:
         s["showings"] = sorted(os.listdir(SHOWINGS))
     except OSError as e:
         s["showings"] = None
@@ -1015,6 +1021,7 @@ def section(s, now, spend=None, stage=None):
         rd.append({"at": nt if nt is not None else 0, "what": named(i, title(i)), "id": i, "title": title(i),
                    "when": pac(utc(n.get("ts"))) if n else "", "note": clip(n.get("text"), 140) if n else "",
                    "where": where, "why": r["why"]})
+    rd += [dict(x) for x in s.get("early_looks") or []]      # early_look.ready_rows: one "early look ready" each
     rd.sort(key=lambda x: (-x["at"], x["what"]))
     out["ready"] = rd
     out["his_read"] = his is not None

@@ -1800,11 +1800,11 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         return
     if dec in STEWARD_ON or (dec == "cycle_unfinished" and stage == "blind_challenge"):
         n = row.get("visit") if stage == "in_game" else row.get("cycle") if stage == "blind_challenge" else None
-        if dec == "exit_not_met" and stage == "blind_challenge" and (PC.used(mod, "blind_cycles_total", f.get("visit") or 0)
+        if dec == "exit_not_met" and stage == "blind_challenge" and (PC.used(mod, "blind_cycles_total", f.get("total") or 0)
                                                                         >= PC.limit(mod, "blind_cycles_total", M.CYCLE_LIMIT)):
-            row.update(decision="cycle_limit", why="three blind cycles in this visit ended not met; his rule of "
-                       "2026-11-13 brings the Conductor in (maturation.py advance %s --to blind_challenge "
-                       "--conductor-decision \"...\" un-pauses it)" % mod)
+            row.update(decision="cycle_limit", why="the version's one blind round ended not met; his card of "
+                       "2026-11-29 (one round per version) brings the Conductor in (maturation.py advance %s --to "
+                       "blind_challenge --conductor-decision \"...\" un-pauses it)" % mod)
             return
         key, after = _after_road_backs(s, "%s|%s|%s|%s|%s" % (ver, stage, dec, n, _h(row.get("refused_ids") or
                                                                                       row.get("why"))))
@@ -1995,7 +1995,7 @@ PAUSE_WHY = {
     "fixer_spent": "the fixer runs are spent",
     "game_only": "its open road-back items need a game: Stage 6 work, the record goes back there",
     "cycle_unfinished": "a cycle record has no exit block",
-    "visit_unfinished": "a visit record has no exit block", "cycle_limit": "three blind cycles: the Conductor decides",
+    "visit_unfinished": "a visit record has no exit block", "cycle_limit": "the version's one blind round ended not met: the Conductor decides",
     "seed_refused": "its record cannot be seeded", "designer_blocked": "the Designer is blocked",
     "designer_unreadable": "its stage.json cannot be read", "disabled": "the step is disabled",
     "steward_off": "steward runs are off", "designer_chain_cap": "the Designer's daily chain cap is reached",

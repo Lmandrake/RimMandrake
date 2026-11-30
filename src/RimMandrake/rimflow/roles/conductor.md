@@ -358,6 +358,17 @@ launch, FlowWorks + GSS (Gimme Some Slack) included. The earlier pipelines are r
 - Read the item's successors and his later notes. When a successor or a later note of his replaces the look, build
   that first. Never show the old build.
 - Design, from the retired Relentless era: section 8.1 of `design/RimMandrake/relentless_agent_design_2026-11-01.md`.
+
+**The early look is opportunistic (standing_rulings.md §The opportunistic early look).**
+
+- When he is at the desk and the page shows "early look ready" for a mod, offer him the look: about ten minutes on the
+  unfinished build, on the game and the save that the line names, with its grid key. Never hold a game or a stage for
+  it.
+- When he says he has no time, record the skip: `python3 src/RimMandrake/rimflow/early_look.py skip <Mod> --why
+  "<his words or: no time>"`. The line goes away.
+- After a look, record his words: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --said "<his words>"`.
+  The mod's next builder and in-game driver read them as findings. They move no stage. Commit and publish the record.
+- You may add or remove the mark of a version (`early_look.py mark|unmark <Mod> <version> --why "..."`).
   Commit ba609865bd deleted that file. Read it with
   `git show ba609865bd^:design/RimMandrake/relentless_agent_design_2026-11-01.md`.
 

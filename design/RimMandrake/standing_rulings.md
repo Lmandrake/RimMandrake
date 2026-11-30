@@ -3506,3 +3506,58 @@ simple tickets like this to not clog the whole pipeline up for a single idea." H
   done. A note does not close it.
 - A ticket that a hand opened before the lane joins its record with `fast_add.py adopt <ID> <Mod> --idea "..." --bar
   "..."`. The ladder weight limit is the first fast add, adopted on 2026-11-28.
+
+## One blind round per mod version, new tests only — owner, by card 2026-11-29
+
+His card of 11:58 PM PST 2026-11-29 (OWNER:1796025599905464933, on item
+`RIMMANDRAKE_TRIM_BLIND_CHALLENGE_ONE_ROUND_NEW_TESTS_ONLY`) asked: "How much blind challenge does each mod version
+get?" He picked **"One round, new tests only (Recommended)"**, whose description read: *"Why: it makes tests stronger
+but found no mod fault. Buys: hours back on each version; the tests for new features are still challenged. Costs: an
+older weak test is not challenged again. I am about 65% sure nothing slips through (a guess)."* The other options were
+"Keep it as it is" and "First version of a mod only". The evidence: the one-week study
+(`design/specs/2026-11-29-one-week-of-mods/one_page.md` §4) measured 5 blind cycles in the week, 2 to 12 h each, with
+9 Problems found, all against a check, and 0 faults in a mod.
+
+- Each mod version gets one blind-challenge round (Stages 4 and 5).
+- The round challenges only the checks of the bars that are new or changed in that version. A mod's first version has
+  only new bars, so its round covers every check.
+- A bar is changed when its words, its stage or its deciders changed, or when one of its checks is new or changed
+  (its kind, stage, file, command or reads). The comparison is with the previous version's pass tag
+  (`mod/<Mod>/v<version>`). When the previous version cannot be read, every bar is in scope. A failure to look never
+  narrows the round.
+- A next version whose bars and checks are all unchanged opens no round.
+- There is no second full cycle. A Problem that the round finds is repaired in the round, test first. One fresh reader
+  that did not make the repair validates each mod repair (§Touching code has a cost, the polish rule).
+- The exit of the blind challenge: the one round is done, and each repair has its fresh validation.
+- A move back into the blind challenge after the version's round is done (a road back from Stage 6 or his walk) opens
+  no new round. The steward confirms the move on to Stage 6.
+- A second round in the same version opens only on the Conductor's decision (`maturation.py advance <Mod> --to
+  blind_challenge --conductor-decision "..."`, or `pipe add <Mod> blind_cycles_total -1`).
+- This ruling moves no bar of a mod. It changes how much the pipeline challenges checks. It replaced his limit of
+  2026-11-13 ("after three cycles the Conductor decides").
+- Code and promises: `design/specs/2026-11-30-one-blind-round-new-tests/boundary.md`.
+
+## The opportunistic early look — owner, by card 2026-11-29
+
+His card of 11:58 PM PST 2026-11-29 (OWNER:1796025618565326155, on item
+`RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP`) asked "Do you want early looks?". Option (1) was "Yes,
+visual-heavy mods (Recommended)": *"Why: only your eyes caught these faults, and late. Buys: the same faults found
+days sooner. Costs: about ten minutes of yours per such version, on an unfinished build, so some of what you see is
+already known."* He typed: **"(1) Yes, unless I say I have no time and thus skip it. It will be opportunistic."** The
+evidence: FlowWorks was sent back twice by his walk after every check had passed (draw, pathing, UI, fire and art),
+and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mods/one_page.md` §2).
+
+- The Designer marks a version as heavy in visuals or UI with one line in the concept's `plan.md`: `Early look:
+  <version> (<why>)`. Such a version has new art, new drawing code, new UI or new pathing that the player sees. The
+  Conductor may add or remove the mark (`early_look.py mark|unmark <Mod> <version> --why "..."`).
+- While a marked version has no early-look record, each in-game visit brief asks the live driver for one keeper save
+  with a grid key, and for the record `version/early_look.json` (game, save, grid key). So the first in-game visit of
+  the version saves it.
+- The Maturation Pipeline page then shows one line "early look ready" under "Ready for his review", with the game and
+  the save. The line goes away when he skips or looks, or when the version reaches his walk.
+- The pipeline never waits for the look. No stage reads it. No exit condition names it.
+- The Conductor offers the look when he is at the desk. If he says he has no time, the Conductor records the skip
+  (`early_look.py skip <Mod> --why "..."`). What he says in a look is recorded with `early_look.py looked <Mod> --said
+  "..."`. The mod's next builder and in-game driver briefs carry his words as findings. The findings move no stage.
+- He walks the finished version as before. The early look does not replace his walk.
+- Code and promises: `design/specs/2026-11-30-early-look/boundary.md`.
