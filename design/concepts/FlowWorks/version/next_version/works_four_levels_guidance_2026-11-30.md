@@ -52,3 +52,38 @@ The four works are the Desal Plant, the Detox Works, the Pumping Station and the
 ## The redraw
 
 Ticket: `RIMMANDRAKE_REDRAW_TAR_REFINERY_FOUR_LEVELS_EACH_READS_LOUDLY`.
+
+## His verdict on the four-levels image (typed about 8:05 AM PST 2026-11-30): a refine round, then the rotations
+
+The image: `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\pick\flowworks_tar_refinery_four_levels.png`
+(result page `art_tar_refinery_four_levels_2026-11-30.md` beside this file).
+
+> For tar refinery, MUCH closer artwork. You're using clamps really wrong, they look terrible: C-clamps that aren't
+> clamping anything but just adhered to the outside flat, or even half-clamps for no reason. The tied-together cloth
+> fasteners are excellent. We will need to think about leaving light/smoke/flame in the graphics themselves vs.
+> animating them as a layer on top of the artwork (I'd prefer the later if we can afford the performance hit). I would
+> also like the final Pristine version to have some semblance of scifi nature to it. Some glowing LED's and futuristic
+> tech. That increases the contrast when it's repaired with baseline tech or modern tech styles overlaying the old
+> pristine spacer-type art. Try again, but you're now refining rather than fixing the art. Nicely done! Then we must
+> face the dragon of doing this with rotations: you may need to generate all the rotations of the Pristine building
+> first, then attempt to degrade all of them at the same time to get consistent effects. At least that's what we had to
+> do with our own art (those pics you found of my original work were based on the VFE actual smelter for example, take
+> a look).
+
+What binds the refine round:
+
+- The look of the four levels is accepted as close. The round refines it; it does not start again.
+- A clamp grips something: its two jaws close on two parts, on a seam, or on a patch and the wall under it. No clamp
+  lies flat on a surface. No half clamp.
+- The cloth fasteners that tie parts together stay. He called them excellent.
+- Pristine is spacer technology: a science-fiction machine with glowing LEDs and futuristic parts. The repairs of
+  Kludged and Repaired are in baseline or modern technology, so that they stand out against it.
+- Light, smoke and flame: he prefers a layer that is animated on top of the picture, if the game can afford it. The
+  Conductor's call for this round (he can veto it): the pictures hold no smoke and no flame; a list names each place
+  where smoke, flame or a moving light belongs, for each level and facing; a steady LED may stay in the picture. The
+  cost of the layer in the game is not measured.
+- The rotations: make the Pristine machine in all four facings first. Then degrade the four facings of a level
+  together, so that the wounds agree. His own smelter pictures were made that way, from the smelter of a published mod
+  (he names it "the VFE actual smelter").
+
+Ticket: `RIMMANDRAKE_REFINE_TAR_REFINERY_CLAMPS_GRIP_PRISTINE_GLOWS`.
