@@ -1,0 +1,92 @@
+{
+ "Scrapper": {
+  "look": "Scrapper",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   707,
+   221
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 221,
+  "P": 128,
+  "outlet_below_centre_cells": 0.227
+ },
+ "Industrial": {
+  "look": "Industrial",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   710,
+   219
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 219,
+  "P": 128,
+  "outlet_below_centre_cells": 0.211
+ },
+ "Modern": {
+  "look": "Modern",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   707,
+   247
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 247,
+  "P": 128,
+  "outlet_below_centre_cells": 0.43
+ },
+ "Futuristic": {
+  "look": "Futuristic",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   708,
+   220
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 220,
+  "P": 128,
+  "outlet_below_centre_cells": 0.219
+ },
+ "Modern_wide_base": {
+  "look": "Modern",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   706,
+   252
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 252,
+  "P": 128,
+  "outlet_below_centre_cells": 0.469
+ },
+ "Modern_back_panel": {
+  "look": "Modern",
+  "reel_cell_centre": [
+   832.0,
+   192.0
+  ],
+  "outlet": [
+   707,
+   254
+  ],
+  "pipe_row": 192.0,
+  "hose_row": 254,
+  "P": 128,
+  "outlet_below_centre_cells": 0.484
+ }
+}

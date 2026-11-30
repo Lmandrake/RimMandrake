@@ -1,0 +1,65 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@46ab553b0af",
+ "subject": "the FlowWorks steel suspension bridge, east-west, each of the four looks: the south railing's foot on the deck's south edge, rising over the deck and drawn over the pawn",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_RAILINGS_REELS_ENACT_MORNING_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_lean_over.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Industrial_B_lean_over.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Modern_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Futuristic_B_lean_over.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_art_sheets_20261130/part1_ingame/Futuristic_rails_on_marked.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Scrapper_A_foot_on_deck.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Scrapper_A_closeup.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_A_foot_on_deck_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Industrial_B_foot_on_deck.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Industrial_B_closeup.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_B_foot_on_deck_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Modern_foot_on_deck.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Modern_closeup.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Modern_foot_on_deck_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Futuristic_B_foot_on_deck.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Futuristic_B_closeup.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Futuristic_B_foot_on_deck_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "steel_Scrapper_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The south railing rests on the deck's south edge and rises across the deck. Its foreground pipes visibly cover the pawn's lower body without hanging below the bridge.",
+   "redo_brief": "",
+   "notes": "The attachment and foreground relationship remain readable at play zoom."
+  },
+  {
+   "candidate": "steel_Industrial_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The south railing is seated on the deck edge. The yellow upper bar and mesh rise over the deck and visibly occlude the pawn's lower body.",
+   "redo_brief": "",
+   "notes": "The clearest foreground railing cue at play zoom."
+  },
+  {
+   "candidate": "steel_Modern",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The segmented south railing sits on the deck edge, extends upward over the deck, and covers the pawn's base. It reads as attached and in front of the pawn.",
+   "redo_brief": "",
+   "notes": "The foreground relationship is clear in both the close-up and play view."
+  },
+  {
+   "candidate": "steel_Futuristic_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The dark south railing band rests on the deck edge and rises over it. Its horizontal strands visibly cross the pawn's bottom hem, establishing the foreground relationship that the earlier version lacked.",
+   "redo_brief": "",
+   "notes": "Depth is visible, though subtler at play zoom than Industrial or Modern. These staged views do not verify the planned in-game pawn offset."
+  }
+ ],
+ "pick": "steel_Industrial_B",
+ "pick_why": "Its yellow bar and mesh communicate both deck attachment and overlap in front of the pawn most clearly at play zoom."
+}

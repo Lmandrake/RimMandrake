@@ -1,0 +1,26 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "The Modern hose reel in full deployment: the pipe drawn beneath it, the hose paid out.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "ship",
+   "keep your pick C as installed"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_HoseReel_Modern": {
+   "prefill": "A",
+   "why": "judge KEEP on the repair: the east pipe disappears behind the solid panel; pick C's tan hose, red flanges and valve are kept",
+   "context": "Modern hose reel deployed. A: plinth and back panel so the pipe's end is hidden."
+  }
+ }
+}

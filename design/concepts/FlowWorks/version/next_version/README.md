@@ -365,7 +365,9 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **Installed now, not here:** heavy bridge Scrapper A and Industrial A, the gate menu icon B and gravel A
   (`art_picks_2026-11-29.md` in this folder, `selftest_flowworks_art_picks_1129.py`).
 - **Not here:** the steel bridge railings, the sign over a body, the Modern hose reel and the Modern look of the steel
-  drawbridge. `RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS` redraws those.
+  drawbridge. `RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS` redrew those. On 2026-11-30 he picked the sign
+  A, the Modern reel C, the Modern drawbridge posts B and the Futuristic tank A3; all are installed
+  (`art_redraws_2026-11-30.md`). The south railing was redrawn again with its foot on the deck edge.
 - Each picture path is under `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/`.
 
 ### The timber drawbridge draws clean shores (his pick A)
@@ -390,7 +392,10 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **The player sees:** a steel drawbridge in the Scrapper, Industrial or Futuristic look draws that look's leaf, winch,
   frame and pegs, with clean shores. The Scrapper look hauls with rope; the other looks haul with steel cable.
 - **What a builder must do:** let the look's picture win over the material's picture on `RM_DrawbridgeWinch_Steel` and
-  its leaf, and draw clean shores as in the entry above. The Modern look waits for its redraw (the item named above).
+  its leaf, and draw clean shores as in the entry above. The same for the Modern look: he picked its posts on
+  2026-11-30, *"Steel drawbridge, modern: option B."*, and that picture is installed through the art ledger at
+  `Textures/Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern_east.png` (the side-view post with a
+  pulley cap). The game shows it only once the look's picture wins.
 - **Check:** offline, the art resolver returns each look's own installed picture for a steel drawbridge in that look;
   then look, in each look.
 
@@ -454,11 +459,23 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   the deck, behind the south railing.
 - **What a builder must do:** draw the south edge of `Building_SuspensionRailing` at an altitude above a pawn on the
   deck, and the north edge below it. Place the south railing so that its foot is on the south deck edge, never below
-  it. Do this for all four looks: Scrapper, Industrial, Modern and Futuristic. The redraw of the railing pictures is
-  the item named above.
+  it. Do this for all four looks: Scrapper, Industrial, Modern and Futuristic. The south layers to draw (256 px a cell,
+  the band's foot on the deck's south edge row, unturned) are
+  `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_<Look>[_<pick>]_rail_south_on_deck.png`
+  (`art_redraws_2026-11-30.md` beside this file). They are not installed: today's `Print` turns one edge texture.
+- **The pawn hangs below the deck in the game too (measured 2026-11-30, ArchSmall, FlowWorks small list):** a colonist
+  on an east-west steel bridge draws its lowest row 9 to 12 px of 60 (0.15 to 0.20 of a cell) below the deck picture's
+  south edge, in all four looks. The deck picture ends 0.13 of a cell short of the cell's south edge; the pawn's body
+  ends 0.05 of a cell past it. Script: `src/RimMandrake/FlowWorks/northstar/live_steel_railing_pawn_depth.py`.
+- **What moves the pawn onto the deck:** a draw offset of the pawn, not the deck. While a pawn stands on a deck square
+  of an east-west run, draw it 0.2 of a cell north (its `DrawPos` z), blended over the step on and off the deck so that
+  it never jumps. Its foot then lies on the deck's south edge row, and the south railing covers its lower body. A wider
+  deck picture cannot do it alone: a deck that filled its whole cell still leaves the foot 0.05 of a cell below it, and
+  a deck drawn past its cell shows a walkable floor where none is. A north-south run needs no offset.
 - **Check:** offline, the south edge's altitude is above the pawn's and the north edge's is below, and the lowest
-  drawn row of the south railing is on the deck's south edge row; then look at a pawn on an east-west bridge of each
-  look.
+  drawn row of the south railing is on the deck's south edge row; live, `live_steel_railing_pawn_depth.py` reads 0 to
+  2 rows of the pawn below the deck's south edge in each look (today 9 to 12); then look at a pawn on an east-west
+  bridge of each look.
 
 ### Neighbouring gravel piles join into one larger pile
 - **He said:** *"Gravel type A is better, and we should make neighboring piles join together into a larger pile
@@ -472,8 +489,12 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **He said:** *"Sign over a body option A, though it should likely be more generic so we can use it for animals too."*
 - **The player sees:** any corpse fully under tar or another opaque liquid, of a person or of an animal, shows the same
   sign.
+- **He picked** (2026-11-30, about 5:25 AM PST): *"Tar body, pick A (short rounded)."*
+- **Picture:** installed through the art ledger at
+  `src/RimMandrake/FlowWorks/Textures/RimMandrake/FlowWorks/UnderLiquid/RM_HiddenBodySign.png` (a new path; no code
+  reads it yet).
 - **What a builder must do:** the entry "A body fully under tar or another opaque liquid shows a sign" above draws its
-  sign for every corpse, not only a humanlike one. The redraw of the sign picture is the item named above.
+  sign for every corpse, not only a humanlike one, with that picture.
 - **Check:** offline, a dead animal and a dead colonist under tar each get the sign.
 
 ### The tank fill gauge, one kind per tank look
@@ -484,6 +505,9 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   the sight-glass tube (`_B`) for the Scrapper and Industrial tanks, the inset window (`_A`) for the Modern and
   Futuristic tanks. The Futuristic tank body is redrawn first, without its bar, by
   `RIMMANDRAKE_REDRAW_FUTURISTIC_TANK_NO_FAKE_BAR_WINDOW_MIDDLE`; its window then sits in the middle, as on the Modern tank.
+  He picked that body on 2026-11-30: *"Futuristic tank: Option A3."* It is installed through the art ledger at
+  `Textures/RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank.png` (plain shell, two status lights on a small plate,
+  no bar). Until the gauge is drawn, the Futuristic tank shows no level at all.
 - **The player sees:** each liquid tank shows how full it is, in the colour of its liquid, on the tank's side.
 - **What a builder must do:** draw the gauge's level and colour from the tank's contents; today no tank shows a gauge.
 - **Check:** offline, the gauge's drawn level follows the tank's fill for two liquids; then look.
@@ -494,9 +518,39 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **Pictures:** the tiered bowl, the spout pillar with two arcs and the cairn spring, aligned on one basin by
   `RIMMANDRAKE_ALIGN_THREE_FOUNTAIN_DESIGNS_BASINS_IN_ONE_PLACE` (its result page is
   `art_fountain_three_aligned_2026-11-29.md` beside this file).
+- **He said, on the aligned pictures (2026-11-30, about 5:30 AM PST):** *"Fountain: Approved, these are all excellent
+  and should be kept as valid variants for the fountain. We should do some design work to think about how we could
+  animate the fountain beautifully in the game. It's something of a showpiece."* All three designs A, B and C are
+  approved and kept as variants. The animation is a design that he does with the Conductor, not in this entry.
 - **The player sees:** a fountain can be any of the three designs, and a change of design leaves its basin in place.
 - **What a builder must do:** no fountain building exists yet; the building offers the three designs as alternatives.
+  Nothing is installed until that building exists.
 - **Check:** look at the three designs on one cell, one after another.
+
+### The hose reel in full deployment: the pipe hidden under the base, the hose paid out
+- **He said (2026-11-30, about 5:25 AM PST):** *"And we likely should re-examine the art of what the Reel looks like in
+  full deployment: typically a Pipe will be installed into the Reel (draws beneath it's central base, so connection is
+  invisible), allowing the hose to extend outwards from the reel to the deployed location. We should re-investigate
+  the art for the other Reel styles to ensure it matches, and it's worth a re-look in the FlowWorks next human walk to
+  ensure they appear correctly in the game. That's either as part of its next cycle or a Polish pass we could complete
+  earlier for art and tuning."*
+- **His pick of the same morning:** *"For the firehose, option C."* (the Modern reel, installed; see
+  `art_redraws_2026-11-30.md`).
+- **The player sees:** a reel with a pipe built under it and its hose laid out: the pipe runs in under the reel's base
+  and its end does not show; the hose leaves the reel's outlet and runs to where it was laid.
+- **Found (composed from the art as it is, 2026-11-30; `art_redraws_2026-11-30.md`, Part 4):** Scrapper, Industrial and
+  Futuristic match. Modern does not: the pipe ends at the reel's cell centre, which in the Modern picture is the open
+  frame under the drum, so the pipe shows. A redraw (a solid back panel and a plinth) is on his pick image; nothing is
+  installed until he picks it.
+- **Check:** the walk station below.
+
+## Stations owed to FlowWorks' next walk
+
+- **A deployed reel of each look** (from the entry above): one reel of each look (Scrapper, Industrial, Modern,
+  Futuristic) with a pipe built under it and its hose laid out about four cells, each facing west; the owner looks at
+  whether the pipe's end hides under the base and the hose leaves from the outlet.
+- **A pawn on an east-west steel bridge of each look** (from the entry "The south railing of the steel bridge draws
+  over a pawn on the bridge"): the pawn stands on the deck and the south railing covers its lower body.
 
 ## The four works get new footprints (FlowWorks next version, his word 2026-11-29)
 

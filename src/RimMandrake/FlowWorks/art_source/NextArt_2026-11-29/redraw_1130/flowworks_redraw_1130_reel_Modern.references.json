@@ -1,0 +1,32 @@
+{
+ "RM_HoseReel_Modern": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Modern_deployed.png",
+   "size": {
+    "drawSize": [
+     8,
+     3
+    ],
+    "footprint": [
+     8,
+     3
+    ],
+    "source": "composed from the art: 8 x 3 cells, the reel's deployed picture (drawSize 2.15) on its cell, a Modern pipe drawn under it to the cell centre, the hose laid 4 cells west to a nozzle; redraw_1130.py reels"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Modern_deployed_back_panel.png",
+   "size": {
+    "drawSize": [
+     8,
+     3
+    ],
+    "footprint": [
+     8,
+     3
+    ],
+    "source": "composed from the art: 8 x 3 cells, the reel's deployed picture (drawSize 2.15) on its cell, a Modern pipe drawn under it to the cell centre, the hose laid 4 cells west to a nozzle; redraw_1130.py reels"
+   }
+  }
+ ]
+}

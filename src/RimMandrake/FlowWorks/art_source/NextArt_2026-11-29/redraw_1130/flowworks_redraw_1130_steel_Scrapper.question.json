@@ -1,0 +1,26 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "The steel bridge, Scrapper look: before, then the south railing redrawn with its foot on the deck.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "ship",
+   "keep the picture before"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Steel_Scrapper": {
+   "prefill": "A",
+   "why": "judge KEEP: the south railing rests on the deck's south edge and its pipes cover the pawn's lower body",
+   "context": "Steel bridge, Scrapper look (your pick A). A: the south railing's foot on the deck's south edge; the pawn stands where the game will draw it once the planned draw offset lands: its foot on the deck's south edge (the game today draws it about a fifth of a cell lower)."
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "steel_Scrapper_A_foot_on_deck": {
+  "look": "Scrapper",
+  "pick": "A",
+  "deck_south": 369.0,
+  "band_low": 369.0,
+  "band_top": 348.5,
+  "pawn_low": 369.0,
+  "pawn_raised_px": 16.5,
+  "ppc": 128
+ },
+ "steel_Industrial_B_foot_on_deck": {
+  "look": "Industrial",
+  "pick": "B",
+  "deck_south": 369.5,
+  "band_low": 369.5,
+  "band_top": 349.0,
+  "pawn_low": 369.5,
+  "pawn_raised_px": 16.0,
+  "ppc": 128
+ },
+ "steel_Modern_foot_on_deck": {
+  "look": "Modern",
+  "pick": "now",
+  "deck_south": 368.0,
+  "band_low": 368.0,
+  "band_top": 346.5,
+  "pawn_low": 368.0,
+  "pawn_raised_px": 17.5,
+  "ppc": 128
+ },
+ "steel_Futuristic_B_foot_on_deck": {
+  "look": "Futuristic",
+  "pick": "B",
+  "deck_south": 369.5,
+  "band_low": 369.5,
+  "band_top": 349.0,
+  "pawn_low": 369.5,
+  "pawn_raised_px": 16.0,
+  "ppc": 128
+ }
+}

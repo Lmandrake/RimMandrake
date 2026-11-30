@@ -1,0 +1,92 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@46ab553b0af",
+ "subject": "the FlowWorks hose reel in full deployment, each look: a pipe installed into the reel, drawn beneath its central base so the connection is invisible, and the hose paid out from the reel to the deployed location",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_RAILINGS_REELS_ENACT_MORNING_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Scrapper_deployed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_Scrapper_deployed_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Industrial_deployed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_Industrial_deployed_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Modern_deployed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_Modern_deployed_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Futuristic_deployed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_Futuristic_deployed_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "reel_Scrapper_deployed.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The incoming pipe disappears behind the reel's solid body. The westward hose connects continuously to its outlet elbow.",
+   "redo_brief": "",
+   "notes": "The base conceals the supply connection."
+  },
+  {
+   "candidate": "reel_Scrapper_deployed_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "At play zoom, the reel, connected hose and nozzle remain distinguishable; no supply pipe crosses an open frame.",
+   "redo_brief": "",
+   "notes": "Deployment remains readable."
+  },
+  {
+   "candidate": "reel_Industrial_deployed.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The reel conceals the incoming pipe's end. The hose clearly joins the west outlet through a continuous elbow and coupling.",
+   "redo_brief": "",
+   "notes": "Clear mechanical connections and distinct material shapes."
+  },
+  {
+   "candidate": "reel_Industrial_deployed_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The dark hose, outlet and reel remain readable at play zoom. The supply connection stays concealed.",
+   "redo_brief": "",
+   "notes": "Strong separation from the ground."
+  },
+  {
+   "candidate": "reel_Modern_deployed.png",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "typically a Pipe will be installed into the Reel (draws beneath it's central base, so connection is invisible)",
+   "seen": "The blue incoming pipe remains visible horizontally through the open frame beneath the drum, above the pedestal. The outgoing hose is connected correctly.",
+   "redo_brief": "Reshape or reposition the opaque central base to conceal the incoming pipe through the reel centre, preserving the connected west outlet.",
+   "notes": "The criterion is attainable through art changes. Draw order alone cannot fix the opening; routing the pipe beneath the existing lower pedestal instead would require a code-position change. This verdict concerns the offered deployment composition."
+  },
+  {
+   "candidate": "reel_Modern_deployed_play.png",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "typically a Pipe will be installed into the Reel (draws beneath it's central base, so connection is invisible)",
+   "seen": "The blue supply pipe is still visible through the frame below the drum at play zoom.",
+   "redo_brief": "Give the reel an opaque central base that hides the incoming pipe at the supplied draw position.",
+   "notes": "The same composition fault survives reduction. An art fix is feasible; moving the pipe beneath the existing pedestal would require code."
+  },
+  {
+   "candidate": "reel_Futuristic_deployed.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The incoming pipe disappears behind the reel assembly without showing through its frame. The charged hose connects visibly to the west outlet.",
+   "redo_brief": "",
+   "notes": "Bright hose and solid base remain clearly defined."
+  },
+  {
+   "candidate": "reel_Futuristic_deployed_play.png",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The pale hose and reel remain distinct at play zoom, with a continuous outlet connection and concealed supply end.",
+   "redo_brief": "",
+   "notes": "Deployment reads clearly at reduced scale."
+  }
+ ],
+ "pick": "reel_Industrial_deployed.png",
+ "pick_why": "It conceals the supply connection and makes the reel-to-hose connection especially clear at both scales."
+}

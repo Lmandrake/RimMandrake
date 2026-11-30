@@ -1,0 +1,46 @@
+{
+ "RM_SuspensionDeck_Steel_Scrapper": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_lean_over.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_1130/redraw_1130.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Scrapper_A_foot_on_deck.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py through redraw_1130/redraw_1130.py"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/steel_Scrapper_A_closeup.png",
+   "size": {
+    "drawSize": [
+     3.66,
+     3.17
+    ],
+    "footprint": [
+     3.66,
+     3.17
+    ],
+    "source": "a 2x crop of the two pictures beside it, the deck round the pawn: before above, the redraw below"
+   }
+  }
+ ]
+}

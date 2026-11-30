@@ -1,0 +1,26 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "The steel bridge, Modern look: before, then the south railing redrawn with its foot on the deck.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "ship",
+   "keep the picture before"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Steel_Modern": {
+   "prefill": "A",
+   "why": "judge KEEP: the segmented south railing sits on the deck edge and covers the pawn's base",
+   "context": "Steel bridge, Modern look (what ships). A: the south railing's foot on the deck's south edge; the pawn stands where the game will draw it once the planned draw offset lands: its foot on the deck's south edge (the game today draws it about a fifth of a cell lower)."
+  }
+ }
+}

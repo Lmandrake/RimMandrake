@@ -1,0 +1,24 @@
+{
+ "flowworks_redraw_1130_reel_Modern": {
+  "title": "The Modern hose reel in full deployment (2026-11-30)",
+  "rows": {
+   "RM_HoseReel_Modern": {
+    "heading": "Modern hose reel, deployed, a pipe built under it",
+    "per_line": 2,
+    "pictures": {
+     "reel_Modern_deployed.png": {
+      "mark": "now",
+      "label": "now: your pick C as installed; the pipe under the reel shows through the open frame beneath the drum"
+     },
+     "reel_Modern_deployed_back_panel.png": {
+      "mark": "A",
+      "label": "a wide plinth and a solid back panel behind the drum hide the pipe's end; if you pick it, the stored picture and the north and south facings get the same change before it is installed"
+     }
+    },
+    "marks": {
+     "A": "a wide plinth and a solid back panel behind the drum hide the pipe's end; if you pick it, the stored picture and the north and south facings get the same change before it is installed"
+    }
+   }
+  }
+ }
+}

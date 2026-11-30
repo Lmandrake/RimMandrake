@@ -1,0 +1,27 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@46ab553b0af",
+ "subject": "REPAIR CHECK: the FlowWorks Modern hose reel (his pick C) in full deployment, redrawn so the pipe installed into the reel is hidden",
+ "item": "RIMMANDRAKE_REDRAW_FLOWWORKS_RAILINGS_REELS_ENACT_MORNING_PICKS",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Modern_deployed.png",
+  "src/RimMandrake/FlowWorks/Textures/RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_Deployed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/reel_Modern_deployed_back_panel.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_1130/Reel_Deployed_Modern_back_panel.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reel_Modern_deployed_back_panel_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/Reel_Deployed_Modern_back_panel_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "reel_Modern_deployed_back_panel",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The east pipe disappears behind the solid reel panel, hiding its end. The tan deployed hose connects continuously to the west outlet. Tan drum wraps, red flanges, bright metal and valve wheel remain recognizable; the reel reads clearly at play zoom.",
+   "redo_brief": "",
+   "notes": "The four candidate presentations show one repaired design. The panel and widened plinth resolve the exposed pipe connection without visible disconnections."
+  }
+ ],
+ "pick": "reel_Modern_deployed_back_panel",
+ "pick_why": "Hides the installed pipe while preserving pick C and a clearly connected deployed hose."
+}

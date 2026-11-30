@@ -1,0 +1,28 @@
+{
+ "flowworks_redraw_1130_steel_Industrial": {
+  "title": "Steel bridge, Industrial look: the south railing stands on the deck (2026-11-30)",
+  "rows": {
+   "RM_SuspensionDeck_Steel_Industrial": {
+    "heading": "Steel bridge, Industrial look (your pick B)",
+    "per_line": 3,
+    "pictures": {
+     "steel_Industrial_B_lean_over.png": {
+      "mark": "now",
+      "label": "before: the 2026-11-29 redraw of your pick"
+     },
+     "steel_Industrial_B_foot_on_deck.png": {
+      "mark": "A",
+      "label": "the south railing's foot on the deck's south edge, rising over the deck and over the pawn; the pawn stands where the game will draw it once the planned draw offset lands: its foot on the deck's south edge (the game today draws it about a fifth of a cell lower)"
+     },
+     "steel_Industrial_B_closeup.png": {
+      "mark": "now",
+      "label": "close-up at 2x, not an option: the deck round the pawn, railings on; before above, the redraw below"
+     }
+    },
+    "marks": {
+     "A": "the south railing's foot on the deck's south edge, rising over the deck and over the pawn; the pawn stands where the game will draw it once the planned draw offset lands: its foot on the deck's south edge (the game today draws it about a fifth of a cell lower)"
+    }
+   }
+  }
+ }
+}

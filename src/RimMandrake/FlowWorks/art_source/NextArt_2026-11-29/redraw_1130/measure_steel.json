@@ -1,0 +1,58 @@
+{
+ "Scrapper": {
+  "deck_south_256": 226,
+  "old_band_low_256": 253,
+  "old_below_px": 27,
+  "old_source": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Scrapper_A_rail_south_over.png",
+  "new_band_low_256": 226,
+  "new_below_px": 0,
+  "old_verdict": "RED",
+  "new_verdict": "GREEN",
+  "scene_deck_south": 369.0,
+  "scene_band_low": 369.0,
+  "scene_pawn_low": 369.0,
+  "band_pixels_over_pawn": 543
+ },
+ "Industrial": {
+  "deck_south_256": 227,
+  "old_band_low_256": 253,
+  "old_below_px": 26,
+  "old_source": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Industrial_B_rail_south_over.png",
+  "new_band_low_256": 227,
+  "new_below_px": 0,
+  "old_verdict": "RED",
+  "new_verdict": "GREEN",
+  "scene_deck_south": 369.5,
+  "scene_band_low": 369.5,
+  "scene_pawn_low": 369.5,
+  "band_pixels_over_pawn": 973
+ },
+ "Modern": {
+  "deck_south_256": 224,
+  "old_band_low_256": 253,
+  "old_below_px": 29,
+  "old_source": "the shipped Modern edge turned 180 degrees, as Building_SuspensionRailing.Print draws it today",
+  "new_band_low_256": 224,
+  "new_below_px": 0,
+  "old_verdict": "RED",
+  "new_verdict": "GREEN",
+  "scene_deck_south": 368.0,
+  "scene_band_low": 368.0,
+  "scene_pawn_low": 368.0,
+  "band_pixels_over_pawn": 1340
+ },
+ "Futuristic": {
+  "deck_south_256": 227,
+  "old_band_low_256": 253,
+  "old_below_px": 26,
+  "old_source": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/redraw_his_notes/steel_Futuristic_B_rail_south_over.png",
+  "new_band_low_256": 227,
+  "new_below_px": 0,
+  "old_verdict": "RED",
+  "new_verdict": "GREEN",
+  "scene_deck_south": 369.5,
+  "scene_band_low": 369.5,
+  "scene_pawn_low": 369.5,
+  "band_pixels_over_pawn": 263
+ }
+}
