@@ -106,3 +106,34 @@ About 6:05 AM PST, after the Conductor's proposal:
   - Refused for now, because each one opens a loop: a mode that the player picks cell by cell; a flow loss by route;
     pressure from height.
   - Solve the whole space offline in Python first (gap width, depth, liquid level), and rule each region, before any C#.
+
+## Settled by him at about 6:20 AM PST
+
+His words:
+
+> I agree with your four lines.
+
+> Agreed, no hydraulics pressure (though we do need a reason for players to need larger vs. smaller vs. many pumps, and
+> right now I think we just ask them to have a single pump somewhere on the network weirdly).
+
+> We also need to make liquid intakes for deep pools a structure that can be built, so pipes can simply "draw from" large
+> deep bodies. It would be designed to be buildable in deep liquid and provide a source for the network that pipes can
+> connect to.
+
+So, for a pipe that meets a canal or a pit, the four lines above stand: the route never changes the flow; one height
+function gives the angle and the climb; the bridge is the pipe span that exists; the pipe is drawn from line segments.
+Pressure from height stays out. The liquid intake is an entry on `README.md` beside this file.
+
+### Open: a reason for larger, smaller and many pumps
+- His point: today one pump anywhere on a network seems to be enough, and that is odd.
+- The Conductor's proposal, not yet answered by him: a pump is a rate, not a pressure. Each pump moves so many litres an
+  hour. Each fixture asks for so many litres an hour. The network delivers the sum of its pumps, shared among what asks.
+  More or larger pumps then mean more sprinklers at once and a higher fountain jet, and the jet shows the shortfall.
+  A second number, how deep a pump can lift from, gives a reason for a larger pump at a deep pit. No pipe route enters
+  either number.
+- What the pump code does today is not read yet (UNMEASURED by the Conductor on 2026-11-30).
+
+### Next step, not launched yet
+- One offline study in Python, before any C#: the height function over the whole space (gap width, dug depth, liquid
+  level), each region ruled; the buried pipe as the same function below the ground; the intake in a deep pool; the pump
+  as a rate. Owed item: `RIMMANDRAKE_LAUNCH_PIPE_PIT_STUDY_HE_AGREED_FOUR_LINES`.
