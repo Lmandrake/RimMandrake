@@ -441,11 +441,24 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **He said:** *"Steel bridge: fence should not "lean away" from the bridge in both directions, but "lean away" to the
   north and "lean over" to the south, like other game perspectives, and should be over walking pawns on the bridge
   (from the south only of course)."*
+- **He said, on the redraw pictures** (2026-11-30, about 5:22 AM PST): *"Steel bridge: The chosen art is excellent. The
+  railing is still not right. The southern railing on E/W bridges is now correctly shown to be over a crossing pawn,
+  but the base of the railing should rest ON the bridge. Currently, it starts OFF the bridge and then extends upwards
+  until it meets the bridge. It should start soundly on the southern edge of the bridge and then continue upwards/over
+  the bridge to overlap it. So should the draw location of the Pawn. I cannot tell if this is an artifact of the art
+  pre-render of whether this is impactful in the game itself. The futuristic bridge railings still do not show the
+  correct depth relationship with the pawn. And the modern bridge is not shown and may need the same fix."*
 - **The player sees:** the north railing leans away from the viewer. The south railing leans toward the viewer and
-  draws over a pawn that walks on the bridge. The north railing never draws over a pawn.
+  draws over a pawn that walks on the bridge. The north railing never draws over a pawn. The foot of the south railing
+  stands on the south edge of the deck, and the railing rises from there over the deck. A pawn on the bridge stands on
+  the deck, behind the south railing.
 - **What a builder must do:** draw the south edge of `Building_SuspensionRailing` at an altitude above a pawn on the
-  deck, and the north edge below it. The redraw of the railing pictures is the item named above.
-- **Check:** offline, the south edge's altitude is above the pawn's and the north edge's is below; then look.
+  deck, and the north edge below it. Place the south railing so that its foot is on the south deck edge, never below
+  it. Do this for all four looks: Scrapper, Industrial, Modern and Futuristic. The redraw of the railing pictures is
+  the item named above.
+- **Check:** offline, the south edge's altitude is above the pawn's and the north edge's is below, and the lowest
+  drawn row of the south railing is on the deck's south edge row; then look at a pawn on an east-west bridge of each
+  look.
 
 ### Neighbouring gravel piles join into one larger pile
 - **He said:** *"Gravel type A is better, and we should make neighboring piles join together into a larger pile
