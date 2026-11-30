@@ -1,0 +1,61 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec)",
+ "item": "RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN",
+ "round": 1,
+ "made_at": "569aeaffbe6",
+ "question": "at true scale, does this read as a fountain of that liquid, yes or no, and why",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/work/designs.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_mucus_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_mucus_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_mucus_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_tar_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_tar_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_tar_full_stills.png"
+ ],
+ "verdicts": [
+  {
+   "preview": "A_mucus_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the yellow-green pool, hanging sticky strands and swollen spill lip read as a slime fountain.",
+   "rework": "",
+   "notes": "More visible clumps would strengthen the disgusting character."
+  },
+  {
+   "preview": "B_mucus_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the two green streams visibly connect the spouts to the pool. Their uneven thickness and drooping shapes suggest viscous slime.",
+   "rework": "",
+   "notes": "Some stream bulges look leaf-like in enlargement, but do not break the true-scale reading."
+  },
+  {
+   "preview": "C_mucus_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, a lumpy yellow-green cascade runs down the stone tiers into a matching pool and thick overflow. It reads as mucus.",
+   "rework": "",
+   "notes": "The regularly spaced bulges could vary more."
+  },
+  {
+   "preview": "A_tar_full",
+   "reads_as_fountain": "NO",
+   "why": "At true scale, the thin black falls resemble rigid rods supporting the upper bowl. The dark pool establishes color, but the strands do not establish very thick flowing tar.",
+   "rework": "Make the falls visibly ooze through swollen, uneven ropes with pendant blobs at the bowl outlets.",
+   "notes": "Motion could help, but its effect cannot be judged from these stills."
+  },
+  {
+   "preview": "B_tar_full",
+   "reads_as_fountain": "NO",
+   "why": "At true scale, the narrow dark arcs resemble cables attached to the pillar. They retain a thin jet shape instead of reading as very thick tar oozing from the outlets.",
+   "rework": "Use shorter, heavier drooping flows with visible buildup and thick drops at the spout mouths.",
+   "notes": "Sputter timing cannot be judged from these stills."
+  },
+  {
+   "preview": "C_tar_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the broad, irregular black cascade hugs the tiers and joins a dark pool and heavy overflow. It reads as tar oozing down a fountain.",
+   "rework": "",
+   "notes": "Occasional sputters cannot be assessed from the stills."
+  }
+ ],
+ "best_algorithm": ""
+}

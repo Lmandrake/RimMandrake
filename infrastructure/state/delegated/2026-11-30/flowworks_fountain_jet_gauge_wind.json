@@ -1,0 +1,61 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec)",
+ "item": "RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN",
+ "round": 1,
+ "made_at": "569aeaffbe6",
+ "question": "at true scale, does this read as a fountain of that liquid, yes or no, and why",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/work/designs.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_water_gauge_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_gauge_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_water_gauge_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_wind_light_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_wind_moderate_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_wind_strong_stills.png"
+ ],
+ "verdicts": [
+  {
+   "preview": "A_water_gauge",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the blue basin and thin falling streams read as a water fountain. The changing central jet height gives a visible pressure cue.",
+   "rework": "",
+   "notes": "The off sample still has falling water. Stills cannot establish whether this is draining, or judge the sputter and burble."
+  },
+  {
+   "preview": "B_water_gauge",
+   "reads_as_fountain": "YES",
+   "why": "The paired streams clearly read as water. Their reach changes visibly between the weak and fuller samples, supported by the changing top jet.",
+   "rework": "",
+   "notes": "The breaks in the arcs are rather abrupt. Off, sputtering and back-up need motion to assess confidently."
+  },
+  {
+   "preview": "C_water_gauge",
+   "reads_as_fountain": "NO",
+   "why": "It reads as a water fountain, but the pressure-gauge condition does not read at true scale: all four moments have essentially the same narrow vertical stream down the cairn.",
+   "rework": "Make flow changes visibly alter the cascade's width, continuity and spill across the stone steps, including a clearly inactive state.",
+   "notes": "The four stills do not establish whether motion supplies the missing pressure cue."
+  },
+  {
+   "preview": "B_water_wind_light",
+   "reads_as_fountain": "YES",
+   "why": "The thin arcs remain recognizable as fountain water. Their slight rightward bias, especially at the falling ends, reads as a light breeze.",
+   "rework": "",
+   "notes": "The wind cue is subtle at true scale, appropriately for light wind."
+  },
+  {
+   "preview": "B_water_wind_moderate",
+   "reads_as_fountain": "YES",
+   "why": "The right stream carries beyond the basin while the left falls farther inward. That asymmetry visibly communicates eastward wind without losing the fountain shape.",
+   "rework": "",
+   "notes": "Some detached lengths look like straight white dashes; a little curvature would soften them."
+  },
+  {
+   "preview": "B_water_wind_strong",
+   "reads_as_fountain": "YES",
+   "why": "The top spray and falling streams sweep visibly right, with the right-hand water landing well outside the basin. Strong wind reads clearly while the attached arcs preserve the fountain.",
+   "rework": "",
+   "notes": "The long detached streaks look slightly wiry in individual stills; their moving appearance cannot be judged here."
+  }
+ ],
+ "best_algorithm": ""
+}

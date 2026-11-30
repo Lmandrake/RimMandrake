@@ -1,0 +1,69 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec)",
+ "item": "RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN",
+ "round": 2,
+ "made_at": "569aeaffbe6",
+ "question": "at true scale, does this read as a fountain of that liquid, yes or no, and why",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/work/designs.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_tar_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_tar_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_water_gauge_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_tar_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_tar_lit_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_water_gauge_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_gauge_stills.png"
+ ],
+ "verdicts": [
+  {
+   "preview": "A_tar_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the dark basin, heavy hanging streams and thick overflow read as a fountain circulating viscous black liquid.",
+   "rework": "",
+   "notes": "The strands look somewhat cordlike; motion would establish the ooze and occasional sputters."
+  },
+  {
+   "preview": "B_tar_full",
+   "reads_as_fountain": "YES",
+   "why": "The black liquid slumps from both outlets into the basin. Its swollen upper portions and tapered falls suggest thick tar with little throw.",
+   "rework": "",
+   "notes": "The long lower strands are quite regular. Ooze speed cannot be judged from stills."
+  },
+  {
+   "preview": "C_water_gauge",
+   "reads_as_fountain": "YES",
+   "why": "The blue pool and pale spill down the cairn read as water at true scale. The stronger flow and subsequent broken fall are visible.",
+   "rework": "",
+   "notes": "Climbing and full are less distinct than on A or B. Backed-up burbling versus off needs motion to assess."
+  },
+  {
+   "preview": "C_tar_full",
+   "reads_as_fountain": "YES",
+   "why": "A thick black spill connects the stepped spring to the dark pool and heavy front overflow. At true scale, it reads as viscous liquid spilling over the tiers.",
+   "rework": "",
+   "notes": "The repeated scalloped edges look mechanical in the enlargement."
+  },
+  {
+   "preview": "B_tar_lit",
+   "reads_as_fountain": "NO",
+   "why": "At true scale, the orange spots read as glowing beads and hot patches in black liquid. Smoke is visible, but continual flames along the streams and basin are not legible.",
+   "rework": "Give the burning areas visible flame silhouettes rising from the streams and basin, with orange-yellow bodies large enough to survive true scale.",
+   "notes": "Motion could strengthen the fire reading; these moments chiefly communicate embers or molten material."
+  },
+  {
+   "preview": "A_water_gauge",
+   "reads_as_fountain": "YES",
+   "why": "The upper bowl, falling water and blue basin clearly form a fountain. Jet height increases visibly, and the weakening phase has a broken, reduced discharge.",
+   "rework": "",
+   "notes": "Backed-up burbling versus off needs motion to assess."
+  },
+  {
+   "preview": "B_water_gauge",
+   "reads_as_fountain": "YES",
+   "why": "The paired pale arcs and blue basin read as a water fountain at true scale. Their changing reach and breakup communicate changing pressure.",
+   "rework": "",
+   "notes": "Some broken sections look angular when enlarged. Backed-up burbling needs motion to assess."
+  }
+ ],
+ "best_algorithm": ""
+}

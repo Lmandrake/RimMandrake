@@ -1,0 +1,61 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec)",
+ "item": "RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN",
+ "round": 1,
+ "made_at": "569aeaffbe6",
+ "question": "at true scale, does this read as a fountain of that liquid, yes or no, and why",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/work/designs.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_water_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_water_full_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_water_full_piecesonly_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_full_piecesonly_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_water_full_piecesonly_stills.png"
+ ],
+ "verdicts": [
+  {
+   "preview": "A_water_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the top jet, slender falling streams and blue basin clearly read as a running water fountain.",
+   "rework": "",
+   "notes": "Front overflow looks slightly rectangular."
+  },
+  {
+   "preview": "B_water_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the two fine arcs visibly connect the pillar spouts to the pool. Their thinness suits water.",
+   "rework": "",
+   "notes": "The transition into broken water is abrupt in the enlarged views."
+  },
+  {
+   "preview": "C_water_full",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, water visibly falls from the cairn's top into its pool, with an overflow at the front.",
+   "rework": "",
+   "notes": "The straight fall loses the reference's distinct cascades between tiers."
+  },
+  {
+   "preview": "A_water_full_piecesonly",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the pale streams still form recognizable falls from the upper bowl into the basin. They read as frothy water.",
+   "rework": "",
+   "notes": "Much whiter and bulkier than the ribbon version; approaching an icicle-like silhouette."
+  },
+  {
+   "preview": "B_water_full_piecesonly",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, both arcs remain legible as water issuing from spouts and landing in the basin.",
+   "rework": "",
+   "notes": "The chunky white edges suggest more aeration than the reference."
+  },
+  {
+   "preview": "C_water_full_piecesonly",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the narrow central fall and blue pool still read as a water fountain. The parcels do not obscure that structure.",
+   "rework": "",
+   "notes": "The front overflow is a conspicuously solid white tuft."
+  }
+ ],
+ "best_algorithm": "ribbon: it preserves thinner, bluer streams that better match the painted water reference at true scale. Pieces still reads as a fountain, but looks bulkier and foamier, especially on A. These four still moments cannot establish which moves more convincingly."
+}

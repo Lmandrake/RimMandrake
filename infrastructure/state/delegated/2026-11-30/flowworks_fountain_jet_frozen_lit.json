@@ -1,0 +1,53 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec)",
+ "item": "RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN",
+ "round": 1,
+ "made_at": "569aeaffbe6",
+ "question": "at true scale, does this read as a fountain of that liquid, yes or no, and why",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/work/designs.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/A_water_frozen_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_water_frozen_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/C_water_frozen_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_chemfuel_lit_stills.png",
+  "/mnt/d/ClaudeWork/rimmandrake/showings/flowworks_fountain_20261130/judge/B_tar_lit_stills.png"
+ ],
+ "verdicts": [
+  {
+   "preview": "A_water_frozen",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the pale basin and rigid white cascades read as a fountain frozen into ice. The bowl and falling-water arrangement remain recognizable.",
+   "rework": "",
+   "notes": "The four stills support the ice appearance; they cannot establish stillness."
+  },
+  {
+   "preview": "B_water_frozen",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the pale frozen basin and white curved projections read as an iced-over spout fountain with hanging icicles.",
+   "rework": "",
+   "notes": "The uniformly smooth icicles look slightly like bent tubes; tapered tips would strengthen the ice reading."
+  },
+  {
+   "preview": "C_water_frozen",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, the opaque white cascade over the stone steps and pale basin read as a frozen waterfall fountain.",
+   "rework": "",
+   "notes": "The cascade is rather uniform; small ledges of ice at the tiers would add character."
+  },
+  {
+   "preview": "B_chemfuel_lit",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, orange burning arcs connect the spouts to a flame-covered basin. The fountain structure stays readable, and fire is visible across all four moments.",
+   "rework": "",
+   "notes": "Smoke is faint at true scale. The stills cannot establish continuous flickering."
+  },
+  {
+   "preview": "B_tar_lit",
+   "reads_as_fountain": "YES",
+   "why": "At true scale, thick dark ropes feed a black basin with orange burning patches and conspicuous smoke. It reads as a heavy, dirty liquid burning in a fountain.",
+   "rework": "",
+   "notes": "Some orange patches read as embers; a few clearer flame tips would help. Slow ooze and sputtering require motion to judge."
+  }
+ ],
+ "best_algorithm": ""
+}

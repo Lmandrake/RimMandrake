@@ -595,3 +595,25 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   "deep"; what a natural deep body gives while still natural water is not yet a filled pit
   (`RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PITS_NOT_FLAT_PONDS`); what the intake does when the level falls below it.
 - **Check:** a pool, an intake, a pipe and a tank: the tank fills and the pool's level falls by the same volume.
+
+## A chemfuel or tar spill from a hose or an outlet on dry ground can be lit (FlowWorks 0.2.0, recommended with the fountain)
+
+- **Proposed by:** `RIMMANDRAKE_PROVE_FOUNTAIN_JET_OFFLINE_READS_AS_FOUNTAIN`, 2026-11-30 about 6:50 AM PST, from a code
+  read that the item asked for. The owner's words that day: *"the player can already have a pipe/hose pumping out
+  chemfuel and lighting it (something for us to check too already present). Same for tar, only slower and smokier."*
+- **Found:**
+  - A hose or an outlet on dry ground lays filth (`Source/Machinery/RM_LiquidSpill.cs:393`). For chemfuel that filth is
+    `RM_Filth_LiquidSpill`; for tar it is `RM_Filth_Tar`. Neither filth has Flammability, and vanilla's default is 0.
+  - Only sheets and channels burn (`Source/Sheet/RM_SheetFire.cs`). So the dry-ground spill cannot be lit today.
+  - Burning tar makes no smoke anywhere in FlowWorks.
+  - Full text: `fountain_offline_proof_2026-11-30.md` beside this file.
+- **What:** a chemfuel or tar spill from a hose or an outlet on dry ground can be lit, and it burns while it is fed.
+  Chemfuel burns fast. Tar burns slower and smokier. The lit fountain inherits this.
+- **Why not now:** the item that found the gap was told to build no C# and no def. The fountain itself is 0.2.0 work.
+- **A helper's recommendation:** the next version (0.2.0), together with the fountain. The Conductor decides the
+  version at filing.
+- **Acceptance test (red today):**
+  - Offline: the spill filth of `RM_Liquid_Chemfuel` and of `RM_Liquid_Tar`, read after patches, has Flammability
+    above 0. Or the `Ground` outlet path feeds a burnable sheet instead of filth.
+  - Live (UNRUN): a hose pumps chemfuel onto dry ground and the spill is lit. It burns for as long as the hose feeds it,
+    and it goes out after the feed stops. The same scene with tar burns slower and shows smoke.
