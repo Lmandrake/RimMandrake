@@ -445,7 +445,8 @@ def fire_reader_checks():
         g, res = walk("unlit")
         out.append(("walk, real reader: a re-arm that lights nothing is UNMEASURED before the day is spent",
                     res.get("burn_line_walks_hourly") == "UNMEASURED"
-                    and g.tick - g.rearm_tick == V.OPENING_WAIT_TICKS + 2 * V.BURN_WATCH_TICKS + V.OFF_CONTROL_WAIT_TICKS))   # the off control's wait only (the staged quiet, then four reseed retries)
+                    and g.tick - g.rearm_tick == V.OPENING_WAIT_TICKS + 2 * V.BURN_WATCH_TICKS
+                    + V.OFF_CONTROL_SPARK_SETTLE_TICKS + V.OFF_CONTROL_WAIT_TICKS))   # the off control's waits only (sparks land, then the staged quiet and four reseed retries)
         out.append(("walk, real reader: rows with no cell are UNMEASURED, never 0 fires",
                     walk("noxz")[1].get("burn_line_walks_hourly") == "UNMEASURED"))
         out.append(("off control, real reader: fire with burnLineEnabled off FAILS",
