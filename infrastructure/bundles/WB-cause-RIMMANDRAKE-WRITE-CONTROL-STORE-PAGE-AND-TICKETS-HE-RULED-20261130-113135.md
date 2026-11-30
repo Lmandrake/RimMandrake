@@ -24,6 +24,12 @@ split shared lists (last: it moves pipeline_tests.json, which the others edit).
   all five the guard's (selftest_account_end, _account_plan, _list_dispatch, _list_shape, _pilot_stage_runs); each now
   brings a quiet load. Fault found and fixed test first: the guard took a stub set before import as live (now compares
   with posix.getloadavg).
-- Next: form-lint keeps commit, calibration file out of git, split shared lists.
+  Published 8b77f4dd98a2 (245 door checks green under the flag); closed.
+- `RIMMANDRAKE_KEEP_COMMIT_ON_FORM_LINT_REPAIR_MECHANICAL_ONES`: REAL. publish.py: Refuse carries its red checks;
+  FORM_CHECKS (the census's form lints, boundary_check, the two stale-file checks, the polish door) keep the commit on
+  HEAD with the repair named; MECHANICAL (stale or missing mod-ledger views) is rebuilt, committed as a form repair,
+  checked once more on a new landing tree, and lands. Page design/specs/2026-11-30-form-fault-keeps-commit/.
+  selftest_publish_form_lint_keeps_commit.py red first (5 of 6), 6 of 6 after; selftest_publish.py green.
+- Next: calibration file out of git, split shared lists.
 
-Context after group 3: about 330k.
+Context after group 4: about 380k.

@@ -87,7 +87,56 @@ LOCK_TIMEOUT = float(os.environ.get("PUBLISH_LOCK_TIMEOUT", "600"))
 
 
 class Refuse(Exception):
-    pass
+    """A refusal. `reds`: the door checks that were red (their paths), or None when it is not a door check's red;
+    `outputs`: each red check's output."""
+
+    def __init__(self, msg, reds=None, outputs=None):
+        super().__init__(msg)
+        self.reds, self.outputs = reds, outputs or {}
+
+
+# RIMMANDRAKE_KEEP_COMMIT_ON_FORM_LINT_REPAIR_MECHANICAL_ONES: a fault of form is repaired where it is found and never
+# stops the work (CLAUDE.md). Form lints, untested promises and stale generated files were 164 of at least 337
+# refusals in 7 days, and 169 refusals took the run's commit off HEAD (design/specs/2026-11-29-one-control-store/
+# census.md table 4). A refusal whose every red check is named here keeps the commit on HEAD and names the repair; a
+# check in MECHANICAL is repaired by the door, which commits the repair and checks once more. Any other red (a
+# behaviour test) still takes the commit off HEAD.
+POLISH_DOOR = "polish_door"
+FORM_CHECKS = frozenset({
+    "could_not_look_lint.py", "selftest_time_budget_lint.py", "selftest_retired_era_gone.py",
+    "selftest_call_deadline_lint.py", "failure_counter_lint.py",        # form lints: how code is written or listed
+    "boundary_check.py",                                                 # a promise on a boundary page with no test
+    "selftest_calibration_rows_current.py", "selftest_modledger_tree.py",    # a generated file in git is stale
+    POLISH_DOOR,                                                         # a polish line about the run's own file
+})
+_VIEW_REPAIR = re.compile(r"^FAIL\s+VIEW_(?:STALE|MISSING)\s.*modledger\.py views --mod (\S+)\s*$", re.M)
+
+
+def stale_view_mods(output):
+    """-> the mods whose ledger views selftest_modledger_tree found missing or stale (never a hand-edited view: its
+    fact must be appended first), sorted."""
+    return sorted(set(_VIEW_REPAIR.findall(output or "")))
+
+
+def _repair_views(top, output):
+    """Rebuild each stale or missing view; -> the view paths the repair changed or added."""
+    changed = []
+    for mod in stale_view_mods(output):
+        r = subprocess.run([sys.executable, os.path.join(top, "src", "RimMandrake", "rimflow", "modledger.py"), "views",
+                            "--mod", mod], cwd=top, capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
+        if r.returncode == 0:
+            changed += [p for p in out(top, "status", "--porcelain", "--untracked-files=all").splitlines()
+                        if "/views/" in p]
+    return sorted({p[3:] for p in changed})
+
+
+MECHANICAL = {"selftest_modledger_tree.py": _repair_views}
+
+
+def form_only(e):
+    """True when every red of refusal `e` is a fault of form (a check with a MECHANICAL repair is one)."""
+    return bool(e.reds) and all(os.path.basename(t) in FORM_CHECKS or os.path.basename(t) in MECHANICAL
+                                for t in e.reds)
 
 
 # A git call that finds .git/index.lock held retries until this many seconds have passed. Danger it guards: a lock a
@@ -2030,8 +2079,9 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
                          % (c["test"], "\n    ".join(fails) or (o.strip().splitlines() or ["(no output)"])[-1],
                             "    %s\n" % notes[c["test"]] if c["test"] in notes else "",
                             c.get("fix", "see the test's FAIL line"), c["test"]))
-        raise Refuse("%d %s(s) red after your commit (it stays on HEAD; fix, then publish again):\n%s"
-                     % (len(red), "whole-tree check" if what == "tree check" else what, "\n".join(lines)))
+        raise Refuse("%d %s(s) red after your commit:\n%s"
+                     % (len(red), "whole-tree check" if what == "tree check" else what, "\n".join(lines)),
+                     reds=[c["test"] for c, _o in red], outputs={c["test"]: o for c, o in red})
     print("%ss: %d green%s%s in %.1f s" % (what, len(res) - len(slow) - len(pre) - len(flaky),
                                            ", %d PRE-EXISTING red (not refused)" % len(pre) if pre else "",
                                            ", %d FLAKY (not refused)" % len(flaky) if flaky else "", wall))
@@ -2168,6 +2218,30 @@ def plant_door(top):
         print(pl["line"])
 
 
+def _door_with_form_repair(top, changed, landing):
+    """The polish door and the door checks. When every red is a fault of form and each has a MECHANICAL repair, the
+    repairs run, their paths are committed as one `form repair` commit, and the door checks run once more on the
+    whole change. Raises Refuse as door_checks does."""
+    try:
+        try:
+            polish_door_check(top)
+        except Refuse as e:
+            raise Refuse(str(e), reds=[POLISH_DOOR]) from None
+        door_checks(top, changed, landing=landing)
+        return
+    except Refuse as e:
+        if not (form_only(e) and all(os.path.basename(t) in MECHANICAL for t in e.reds)):
+            raise
+        paths = sorted({p for t in e.reds for p in MECHANICAL[os.path.basename(t)](top, e.outputs.get(t, "")) or []})
+        fixed = commit(top, paths, "form repair: %s\n" % ", ".join(sorted(os.path.basename(t) for t in e.reds))) \
+            if paths else None
+        if not fixed:
+            raise
+        print("FORM REPAIRED: %s rebuilt %s (commit %s); the door checks once more"
+              % (", ".join(sorted(os.path.basename(t) for t in e.reds)), ", ".join(paths), fixed[:12]))
+    door_checks(top, _changed_since_origin(top), landing=landing_rev(top, require_fetch=True))   # the repair is in it
+
+
 def _publish(top, paths, msg, cwd=None):
     plant_door(top)
     skips = door_skips()
@@ -2208,11 +2282,13 @@ def _publish(top, paths, msg, cwd=None):
     landing = landing_rev(top, require_fetch=True)
     changed = _changed_since_origin(top)
     try:
-        polish_door_check(top)
-        door_checks(top, changed, landing=landing)
+        _door_with_form_repair(top, changed, landing)
     except Refuse as e:
         if not made:
             raise
+        if form_only(e):            # a fault of form: the commit stays; the next publish checks it again before it lands
+            raise Refuse("%s\n    (a fault of form: this run's commit %s stays on HEAD. Repair what each fix line names, "
+                         "then ./publish again with the repaired paths)" % (e, made[:12]))
         # RIMMANDRAKE_UNDO_REFUSED_PUBLISH_COMMIT_NEXT_RUN_LANDED_IT: a refused commit left on HEAD was pushed by the next
         # publish ("no change in the named paths; pushing any local commits"), the refused file in it (2026-11-17): undo it,
         # so HEAD, the index and the working tree are as they were before this run

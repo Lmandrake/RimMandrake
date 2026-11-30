@@ -309,6 +309,7 @@
   "design/specs/2026-11-29-stage-host/boundary.md": "src/RimMandrake/rimflow/selftest_stage_host.py",
   "design/specs/2026-11-29-machine-load-watch/boundary.md": "src/RimMandrake/Utils/selftest_ops_watch_machine_load.py",
   "design/specs/2026-11-30-door-live-read-guard/boundary.md": "src/RimMandrake/rimflow/selftest_live_read_guard.py",
+  "design/specs/2026-11-30-form-fault-keeps-commit/boundary.md": "src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py",
   "design/specs/2026-11-29-hand-launch-load-hold/boundary.md": "src/RimMandrake/rimflow/selftest_detached_load_hold.py",
   "design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md": "src/RimMandrake/rimflow/selftest_exit_reasons_shown.py",
   "design/specs/2026-11-29-his-word-passes-build-match/boundary.md": "src/RimMandrake/rimflow/selftest_his_word_build_match.py",

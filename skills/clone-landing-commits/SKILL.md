@@ -22,10 +22,12 @@ src/RimMandrake/Utils/land.sh -m "subject" <path>...     # land the paths' worki
 - All three commands retry when origin moves during the push.
 - `./publish` is the default. The usual refusals are:
   - A real conflict. The refusal names the path. Your commit stays on HEAD.
-  - A red tree check or pipeline check. The refusal names the check. `./publish` takes the commit of this run off HEAD
-    and leaves your files as they were. (If HEAD moved during the checks, the commit stays, and the refusal says so.)
-    Fix the fault, then publish the paths again
-    (`design/RimMandrake/GIT_WORKFLOW.md` §`./publish`).
+  - A red behaviour test. The refusal names the check. `./publish` takes the commit of this run off HEAD and leaves
+    your files as they were. (If HEAD moved during the checks, the commit stays, and the refusal says so.) Fix the
+    fault, then publish the paths again (`design/RimMandrake/GIT_WORKFLOW.md` §`./publish`).
+  - A red that is only a fault of form (a form lint, a promise with no test, a stale generated file, a polish line).
+    The commit stays on HEAD. Repair it, then publish the repaired paths. `./publish` repairs a stale mod-ledger view
+    by itself and lands.
 - If you hold an uncommitted edit to a file that origin changed, one of these happens:
   - If the edit merges cleanly, `./publish` carries the edit across and lands your commit.
   - If the edit really overlaps origin's change, `./publish` still pushes your commit. It leaves the clone's branch in
