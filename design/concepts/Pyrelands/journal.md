@@ -699,3 +699,13 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-11-29 6:03 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:03 PM PST).
 - Record: `version/stage_record.json`.
+
+### 2026-11-29 7:15 PM PST, re-pin of tree.json (by the Conductor window)
+
+- The long-play words of `walk_season_on_the_pyre` are cut ("through about two weeks" leaves the experience; "his full
+  list" becomes "the small list" in the scenario). Ruling `RIMMANDRAKE_RULE_LONG_PLAY_BARS_TWENTY_ARE_CLEANSED`, the
+  Conductor's act `OWNER:1795952062904058362` (all 30 cuts signed), item
+  `RIMMANDRAKE_APPLY_LONG_PLAY_CUTS_PYRELANDS_FLOWWORKS_NEXT`. The bar id is kept. `version/bars.md` re-pins tree.json,
+  was `778affb74c`, now `92ac5d1fd2`.
+- The cut lands after his walk verdict of 2026-11-29 (0.2.0 passed, tag `mod/Pyrelands/v0.2.0`), as the note of 3:47 PM
+  PST on that item planned. No `designer_stage.py repin` ran: 0.2.0 has passed, and the next version re-locks the tree.

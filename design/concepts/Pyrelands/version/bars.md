@@ -8,7 +8,7 @@ Lock commit: `102fe35dd4c373a383166531e40ab184fbc9476b`. Written by `maturation.
 
 | file | git blob at the lock commit | role |
 |---|---|---|
-| `design/concepts/Pyrelands/tree.json` | `778affb74ce6a2c0ebea5dde1316f394afcc672a` | locked input |
+| `design/concepts/Pyrelands/tree.json` | `92ac5d1fd2802aed1bce428f2d6561a5babfb20e` | locked input (re-pinned 2026-11-29 7:15 PM PST: long-play words cut from `walk_season_on_the_pyre`, the Conductor's act OWNER:1795952062904058362, was `778affb74c`) |
 | `design/concepts/Pyrelands/sheet.md` | `062189db9826f792deb5d53ff467efaac2110778` | locked input |
 | `design/concepts/Pyrelands/scenes.json` | `af9a78576ee8b34484db18c76ad47eb53c06132b` | locked input; re-pinned 2026-11-26 at Stage 2 (bookkeeping, below) |
 | `design/concepts/Pyrelands/floor.json` | `8c9fb84512930d2135cd128cdb9da5505ad525ad` | locked input |
