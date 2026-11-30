@@ -2011,6 +2011,8 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                        item=a["ticket"], seat=seat, runner=role.get("runner", "claude"),
                                        run_max_s=a.get("run_max_s"), state="running", tokens=None,
                                        **({"concept": a["concept"]} if a.get("concept") else {}),
+                                       # the alarm items an alarm run works: red_dispatch reads them on runs.json
+                                       **({"seen": list(a["seen"])} if a.get("seen") else {}),
                                        **({"parent": a["run_now"]["parent"]} if (a.get("run_now") or {}).get("parent")
                                           else {}),
                                        # a resume (role_launch.resume_due): its chain, so a resumed death counts on

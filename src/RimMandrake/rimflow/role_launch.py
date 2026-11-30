@@ -1930,8 +1930,12 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             for k in job.get("seen") or []:
                 ad["keys"][k] = ad["keys"].get(k, 0) + 1
             rs["alarm_day"] = ad
+        # `seen`: every alarm item the run works, kept on its run record (dispatcher.execute -> runs.json), so red_dispatch
+        # starts no second fixer on one (RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE)
+        seen = [str(k).split(ALARM_WORSE_SEP)[0] for k in job.get("seen") or []] if job["mode"] == "alarm" else []
         act(do="role_launch", role=name, unit=unit, ticket=job["item"], note=True, mode=job["mode"], budget=budget,
             slot=job["key"], seat=role["seat"], run_max_s=max_s_of({}, cfg), account=pk.get("account"),
+            **({"seen": seen} if seen else {}),
             why="%s %s, budget %d, %d used today, unit %s, model %s%s" % (
                 name, job["trigger"], budget, spent, unit, job_model(cfg, job),
                 (", account %s (%s)" % (pk["account"], pk["state"])) if pk.get("account") else "") + (

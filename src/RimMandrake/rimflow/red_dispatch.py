@@ -18,6 +18,10 @@ detached-run records (live units) and the night's output (each test's last statu
 Per red item, in due order, one decision:
   closed | blocked | claimed   the item is done/dropped, blocked, or someone holds it (state doing, no run of ours)
   live          a detached run is live on the item: nothing
+  role_live     a Dispatcher role run (an Operations alarm run) works the item: the Dispatcher's runs.json shows it
+                running, and its record's `seen` (every alarm key it was launched on) or its item names this item.
+                Nothing while it lives, no rerun. A registry that cannot be read reads blind; no registry is no role
+                run (RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE: a second fixer, 2026-11-30)
   green         every test of the group passed on the last night: nothing (the build cop clears the alarm)
   attempted     this night's one attempt was made: nothing
   system_wait   the last try never started or died of a system cause: it spends no attempt; the next waits SYSTEM_WAIT_S
@@ -180,6 +184,55 @@ def detached_runs(ids):
     return out
 
 
+# The Dispatcher stops a role run at its run_max_s, so a record still `running` past that plus this grace is stale.
+# budget: danger=a Dispatcher that stopped saving leaves runs.json `running` for ever, and every red it names waits for ever; ends no work: past it the record holds no red, and the red launches as before
+ROLE_STALE_GRACE_S = 1800
+
+
+def read_role_registry(root=None):
+    """-> the Dispatcher's run registry ({"roles": {role: {"runs": [...]}}}, dispatcher.save writes it beside state.json).
+    No file: {"roles": {}} (no Dispatcher saves here, so no role run). An OSError when the file is there and cannot
+    be read or is not a registry: could not look."""
+    if root is None:
+        import doorbell
+        root = doorbell.state_dir()
+    p = os.path.join(root, "runs.json")
+    if not os.path.exists(p):
+        return {"roles": {}}
+    try:
+        with open(p, encoding="utf-8") as f:
+            reg = json.load(f)
+    except (OSError, ValueError) as e:
+        raise OSError("%s cannot be read: %s: %s" % (p, type(e).__name__, e))
+    if not isinstance(reg, dict) or not isinstance(reg.get("roles"), dict):
+        raise OSError("%s is not a run registry (no roles map)" % p)
+    return reg
+
+
+def role_works(registry, ids, now):
+    """-> {item: [units]}: the Dispatcher role runs the registry shows running that work one of `ids`: an id among the
+    run's `seen` (each alarm key its launch covered, role_launch) or its `item`. A run older than its run_max_s plus
+    ROLE_STALE_GRACE_S holds nothing (the Dispatcher stops a run at that age). Pure."""
+    import role_launch as RL
+    default_max = RL.ROLE_DEFAULTS["run_max_s"]     # a record that names no run_max_s
+    ids = set(ids)
+    out = {}
+    for rs in ((registry or {}).get("roles") or {}).values():
+        for r in (rs.get("runs") or []) if isinstance(rs, dict) else []:
+            if not isinstance(r, dict) or r.get("state") != "running" or not isinstance(r.get("unit"), str):
+                continue
+            try:
+                age, most = now - float(r.get("at")), float(r.get("run_max_s") or default_max)
+            except (TypeError, ValueError):
+                age, most = 0.0, float(default_max)      # when it began cannot be read: it holds
+            if age > most + ROLE_STALE_GRACE_S:
+                continue
+            seen = r.get("seen") if isinstance(r.get("seen"), list) else []
+            for i in sorted(ids & ({str(k) for k in seen} | {str(r.get("item"))})):
+                out.setdefault(i, []).append(r["unit"])
+    return out
+
+
 def night_details():
     """-> {test path: (status, [detail lines])} from the night's full output, or None when it cannot be read."""
     import known_reds as KR
@@ -248,6 +301,10 @@ def gather():
         except Exception as e:  # noqa: BLE001  could not look: no fixer launches on a mod's red (decide: blind)
             facts["mods"], facts["mod_runs"] = None, None
             facts["mod_runs_why"] = "%s: %s" % (type(e).__name__, e)
+        try:    # the Dispatcher's role runs (an Operations alarm run fixes reds too); could not look reads blind
+            facts["role_runs"] = role_works(read_role_registry(), ids, time.time())
+        except Exception as e:  # noqa: BLE001
+            facts["role_runs"], facts["role_runs_why"] = None, "%s: %s" % (type(e).__name__, e)
     return facts
 
 
@@ -342,6 +399,15 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
         if run.get("live"):
             put("live", "%s is live on it" % ", ".join(run["live"]))
             continue
+        if "role_runs" in facts:    # a role run that works it lands its close at its end, not at its start
+            rr = facts["role_runs"]
+            if rr is None:
+                put("blind", "the Dispatcher's role runs cannot be read (%s), so a role run could be working it"
+                    % (facts.get("role_runs_why") or "unreadable"))
+                continue
+            if rr.get(iid):
+                put("role_live", "the Dispatcher's role run %s works it; no fixer while it runs" % ", ".join(rr[iid]))
+                continue
         # an attempt made before the item's last close ended with the item closed: it answered an earlier red, so it is
         # not the failed attempt of this one (RIMMANDRAKE_STAFF_A_RED_THAT_RETURNS_AFTER_ITS_FIX)
         since_close = led.get("closed_t")

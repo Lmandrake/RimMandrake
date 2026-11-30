@@ -261,6 +261,101 @@ def t_the_older_decisions_hold():
     check("the-older-decisions-hold", r.returncode == 0, (r.stdout or "")[-400:])
 
 
+# ---- a Dispatcher role run that works the red (RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE) -------------------
+# The instance, 2026-11-30: the Operations alarm run rm-role-operations-1796042361 (launched 12:39Z on 8 nightly-red
+# alarms, its record naming only the first) fixed and closed SELFTEST_FIX_SCENARIOS_MAP_JJBZ at 12:56Z; its ledger
+# reached origin at 13:01Z; red_dispatch launched an Opus fixer on the same item at 13:00Z (452 s, no code changed).
+OPS_A, OPS_B = "SELFTEST_FIX_BATCH_READS_KKOK", "SELFTEST_FIX_SCENARIOS_MAP_JJBZ"
+
+
+def ops_alarm_registry(state_after=None):
+    """-> (the Dispatcher's runs.json registry after a real Operations alarm launch on OPS_A and OPS_B, launch time).
+    The real role_launch.decide_roles and dispatcher.execute, with a fake systemd-run; state_after(run) may edit the run
+    record before the registry is taken (an ended run, a planted fault)."""
+    import selftest_dispatcher as SD
+    import role_launch as RL
+    import dispatcher as D
+    t = SD.at_local("12:00")
+    op = SD.operations(runs_local=["07:30"], economy_pass_local=None)
+    al = {"a1": {"state": "OPEN", "item": OPS_A}, "a2": {"state": "OPEN", "item": OPS_B}}
+    st = {"roles": {"Operations": {"done": {}, "runs": []}}, "seats": {}, "wakes": [], "recovers": [], "alarms": {}}
+    acts = []
+    RL.decide_roles({"roles": [op]}, st, SD.robs(SD.ops_status(t, alarms=al)), t, lambda **kw: acts.append(kw), set(),
+                    None)
+    acts = [a for a in acts if a.get("do") == "role_launch"]
+    if len(acts) != 1 or acts[0].get("mode") != "alarm":
+        raise AssertionError("the fixture made no Operations alarm launch: %r" % [(a.get("do"), a.get("why"))
+                                                                               for a in acts])
+    fx = {"role_launch": lambda *a, **k: (True, "unit started", {}), "off": lambda p: None, "paused": lambda: None,
+          "lock": lambda: None, "note": lambda i, x: (True, ""), "publish": lambda n: "p", "persist": lambda: None}
+    D.execute(acts, SD.sched(roles=[op]), st, os.path.join(TMP, "dispatcher_root"), True, t, fx)
+    runs = st["roles"]["Operations"]["runs"]
+    if len(runs) != 1:
+        raise AssertionError("the fixture's launch left %d run records" % len(runs))
+    if state_after:
+        state_after(runs[0])
+    return {"roles": D.running_runs(st), "saved_at": t}, t
+
+
+def role_world(registry, now):
+    fx, calls, facts = world({OPS_A: [PIPE], OPS_B: [PIPE.replace("alpha", "scenarios_map")]})
+    facts["role_runs"] = RD.role_works(registry, [OPS_A, OPS_B], now)
+    return fx, calls, facts
+
+
+def t_a_red_that_a_live_role_run_works_starts_no_fixer():
+    reset()
+    reg, t = ops_alarm_registry()
+    fx, calls, _ = role_world(reg, t + 1200)
+    rd = RD.tick(CFG, apply=True, fx=fx, now=t + 1200)
+    dec = {i: rd["items"][i]["decision"] for i in (OPS_A, OPS_B)}
+    check("a-red-that-a-live-role-run-works-starts-no-fixer",
+          not calls["launch"] and not calls["rerun"] and dec == {OPS_A: "role_live", OPS_B: "role_live"}
+          and "rm-role-operations-" in rd["items"][OPS_B]["why"], (dec, rd["items"].get(OPS_B), calls))
+
+
+def t_the_role_run_ended_the_fixer_starts():
+    out = []
+    for plant in (lambda r: r.update(state="done"),          # the run ended: the registry drops it
+                  lambda r: r.pop("seen", None)):            # planted fault: the record names only its first key
+        reset()
+        reg, t = ops_alarm_registry(plant)
+        fx, calls, _ = role_world(reg, t + 1200)
+        for k in range(2):      # one rerun a tick: the second red reruns and launches on the next tick
+            RD.tick(CFG, apply=True, fx=fx, now=t + 1200 + 600 * k)
+        out.append(sorted(calls["launch"]))
+    check("the-role-run-ended-the-fixer-starts", out == [[OPS_A, OPS_B], [OPS_B]], out)
+
+
+def t_a_role_run_past_its_longest_run_holds_nothing():
+    reset()
+    reg, t = ops_alarm_registry()
+    run = reg["roles"]["Operations"]["runs"][0]
+    late = t + float(run.get("run_max_s") or 0) + RD.ROLE_STALE_GRACE_S + 1
+    got = RD.role_works(reg, [OPS_A, OPS_B], late)
+    held = RD.role_works(reg, [OPS_A, OPS_B], t + 60)
+    check("a-role-run-past-its-longest-run-holds-nothing",
+          got == {} and sorted(held) == [OPS_A, OPS_B], (got, held))
+
+
+def t_an_unreadable_role_registry_launches_nothing():
+    reset()
+    fx, calls, facts = world({OPS_B: [PIPE]})
+    facts.update(role_runs=None, role_runs_why="OSError: runs.json is not JSON")
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"][OPS_B]
+    d = tempfile.mkdtemp(prefix="role_registry_", dir=TMP)
+    absent = RD.read_role_registry(d)
+    with open(os.path.join(d, "runs.json"), "w", encoding="utf-8") as f:
+        f.write("{not json")
+    try:
+        RD.read_role_registry(d)
+        bad = "read"
+    except OSError as e:
+        bad = "OSError: %s" % e
+    check("an-unreadable-role-registry-launches-nothing",
+          not calls["launch"] and r["decision"] == "blind" and "runs.json is not JSON" in r["why"]
+          and absent == {"roles": {}} and bad.startswith("OSError"), (r, absent, bad))
 
 
 def main():
@@ -277,7 +372,11 @@ def main():
              t_a_red_fix_run_is_no_mods_run,
              t_a_test_belongs_to_the_mod_nightly_scope_names,
              t_a_rerun_green_needs_every_test_pass_on_origin_main,
-             t_the_older_decisions_hold)
+             t_the_older_decisions_hold,
+             t_a_red_that_a_live_role_run_works_starts_no_fixer,
+             t_the_role_run_ended_the_fixer_starts,
+             t_a_role_run_past_its_longest_run_holds_nothing,
+             t_an_unreadable_role_registry_launches_nothing)
     for t in tests:
         try:
             t()

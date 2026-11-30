@@ -17,11 +17,19 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   commit). The third changed `src/RimMandrake/Pyrelands/wind_burn_live.py` while the build run held ArchBig for that
   scene: a second writer in the mod.
 
+- **The failure (measured 2026-11-30, 12:39Z to 13:08Z).** The Dispatcher launched the Operations alarm run
+  `rm-role-operations-1796042361` on 8 nightly-red alarms. Its run record named only the first alarm's item. The run
+  fixed and closed `SELFTEST_FIX_SCENARIOS_MAP_JJBZ` at 12:56Z in its role clone, and its ledger reached origin at
+  13:01Z. At 13:00Z red_dispatch saw the item open with no detached run on it and launched an Opus fixer (452 s, no code
+  changed). Item `RIMMANDRAKE_CLAIM_ALARM_AT_ONCE_LANE_FIXED_IT_TWICE`.
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-red-group.** The build cop's OPEN alarm with its item and its test paths (repo-relative).
 - **the-run-records.** The detached run records (`detached_helper.all_records`) with their live status.
 - **the-mods.** The folders of `design/concepts` (a `_` folder is no mod).
+- **the-role-registry.** The Dispatcher's `runs.json` beside its `state.json` (`dispatcher.save`): the role runs still
+  `running`. An alarm run's record carries `seen`, every alarm item its launch covered (`role_launch` → `dispatcher.execute`).
 - **a-rerun-output.** The output and exit code of `run_selftests.py --only`, and `git rev-parse` of HEAD and origin/main.
 
 ## DOES NOT SURVIVE (not promised)
@@ -32,6 +40,11 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   again.
 - **a-lagging-clone.** When red_dispatch's clone is not at origin/main, the rerun reads unmeasured and the fixer starts as
   before.
+
+- **a-role-run-on-another-machine.** red_dispatch reads the `runs.json` of its own machine. A role run that another
+  machine's Dispatcher launched is not seen.
+- **a-role-run-that-ended-before-its-ledger-landed.** Once the Dispatcher marks the run done, the item is open on origin
+  until the run's ledger lands. A tick in that gap can still launch a fixer.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -56,6 +69,15 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   RESULT line reads GREEN, and its tally reads PASS n/n for the n tests. An UNMEASURED test, a lagging clone, another
   exit code or a hang reads unmeasured. RESULT: RED with exit 1 reads red.
 - **the-older-decisions-hold.** `selftest_red_dispatch.py` passes.
+- **a-red-that-a-live-role-run-works-starts-no-fixer.** When the role registry shows a running role run whose `seen` or
+  item names the red's item, no fixer starts and no rerun runs; the row reads `role_live` and names the run. The test
+  drives the real `role_launch.decide_roles` and `dispatcher.execute` for an Operations alarm run on two items.
+- **the-role-run-ended-the-fixer-starts.** When that run is no longer running, the next ticks rerun and launch. A run
+  record without `seen` holds only its own item (the planted fault: the second item's fixer launches).
+- **a-role-run-past-its-longest-run-holds-nothing.** A record still `running` past its `run_max_s` plus
+  `ROLE_STALE_GRACE_S` holds no red.
+- **an-unreadable-role-registry-launches-nothing.** A `runs.json` that cannot be read reads blind and names the cause. No
+  `runs.json` is no role run.
 
 ## LIMITS
 
@@ -64,6 +86,10 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
   47.3 s (three Pyrelands red tests, SteveDesktop, 2026-11-28).
 - `RERUNS_PER_TICK` 1: the same danger. A mod test can carry a `selftest-timeout` tag of 900 s, so two reruns in one tick
   can pass the service's 1920 s.
+
+- `ROLE_STALE_GRACE_S` 1800: the danger is a Dispatcher that stopped saving, so `runs.json` says `running` for ever and
+  every red that its run names waits for ever. The Dispatcher stops a role run at its `run_max_s`; a record past that
+  age plus this grace is stale.
 
 ## Offline simulation: yes
 
