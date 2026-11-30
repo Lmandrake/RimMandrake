@@ -1,0 +1,3 @@
+A wound table computed from a 3D blockout is only as true as the pristine painting's agreement with that blockout: the tar refinery's pristine north painted the exchanger lower and in full view, so Codex kludged it correctly but the table-masked paste-back cut the change. Check where each part lands on every pristine facing before drawing the states, and redraw (or record a measured region override for) a pristine that moves a part. Also: a pixel presence check (>=15% of the region changed by >40 levels) cannot see a NEAT repair; the Repaired state is decided by a zoomed look.
+item: RIMMANDRAKE_PROVE_ONE_MACHINE_THREE_STATES_ON_TAR_REFINERY
+home: skills/rimworld-sprite-facings/SKILL.md

@@ -1,0 +1,3 @@
+To draw one machine in several states and four facings, render a 3D part map as a blockout per facing (it holds the camera and part places for Codex), paint the pristine from it, then edit each state from the pristine and paste the edit back only inside the wound table's regions plus changed blobs that touch them, never onto a part no listed wound names. Raw Codex edits drift 1-3.5 grey levels everywhere and once recoloured an unnamed part; the paste-back makes every pixel outside the wounds exactly pristine. Tar refinery 2026-11-29: 16 pictures, 19 Codex calls, judge Q1 YES for all states.
+item: RIMMANDRAKE_PROVE_ONE_MACHINE_THREE_STATES_ON_TAR_REFINERY
+home: skills/rimworld-sprite-facings/SKILL.md
