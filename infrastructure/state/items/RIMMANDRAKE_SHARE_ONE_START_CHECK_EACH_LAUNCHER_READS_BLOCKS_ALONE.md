@@ -49,3 +49,28 @@ file: src/RimMandrake/rimflow/list_dispatch.py
 file: src/RimMandrake/rimflow/codex_lane.py
 file: src/RimMandrake/rimflow/list_home.py
 file: src/RimMandrake/rimflow/detached_helper.py
+
+## Found on his second question (2026-11-30, about 5:50 AM PST): "Are there any other places we should check that should honor blocking tickets but do not? Let's check now."
+
+Read by the Conductor in the code at that time (MEASURED where a line is named):
+
+- **The ledger's own door does not refuse.** `rimflow claim` writes `claim` and `start` on a blocked ticket and prints
+  only a warning: "is BLOCKED (...). Claimed anyway; unblock it if that is stale." (`src/RimMandrake/rimflow/cli.py`,
+  function `_claim`). Every worker passes this door, so today only the worker's reading of that line protects a blocked
+  ticket. The door must refuse a claim or a start of a ticket whose block holds or whose dated wait is ahead. The
+  refusal names the blocker and its path to pass: unblock with a reason, or a flag that only the Conductor window or the
+  owner may use. A block that ended by its own rule still releases itself at the claim, as today.
+- **`red_dispatch.py` reads no dated wait.** It parks an alarm ticket on `blocked` (line 335) and has 0 mentions of
+  `wait_until`. A fixed alarm ticket that waits for the next nightly could get a second fixer on a repeat ring.
+- **A hand launch reads no block** (`detached_helper.py`: 0 mentions of `blocked` and `waits_on`).
+- **`left_open_continue.py`:** its `blocked` gate is the switch of the control store, not the ticket's block. If it reads
+  the ticket's block at all is UNMEASURED: read it.
+- **Honours it today:** `list_dispatch.py` (the tick), `list_home.py` (`parked`, through `priority.block_holds`),
+  `work_bundle.py` (lines 529 to 539 and 1825), `codex_lane.py` since `406bae3e36`.
+- **One rule already exists:** `priority.block_holds(world, item, now)` and `priority.release_reason`. Build the shared
+  check on them; do not write a new rule.
+
+Part 0 of the work is the full census: every program and every ledger verb that starts, claims, continues or bundles
+work on a ticket, each with one verdict (honours a block and a dated wait: yes, no, or not a starter) and its file and
+line. Write it as a note on this ticket that starts `CENSUS RESULT:` and publish it before the build, because the owner
+waits for it.
