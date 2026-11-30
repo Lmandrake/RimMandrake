@@ -1,0 +1,92 @@
+{
+ "view": "east",
+ "round": "1",
+ "order_asked": [
+  "Repaired",
+  "Pristine",
+  "Wrecked",
+  "Kludged"
+ ],
+ "answers": [
+  {
+   "token": "563d8427",
+   "truth": "Repaired",
+   "level": "Repaired",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "The whole body is a patchwork of mismatched panels (olive green, red, mustard, blue-grey) riveted over the old tank, and a big C-clamp holds a pipe joint shut: wrong-coloured but competent repairs. There are no flames, smoke or leaks, which rules out Kludged. The lower drum is still heavily rusted and the copper and brass fittings don't match each other, so it can't pass for factory-new.",
+   "flaws": [],
+   "polish": [
+    "The C-clamp is the strongest 'mended by people who don't understand it' cue but it is small; at game zoom it may read as just another fitting.",
+    "The bottom drum's heavy rust and dark scorching pull towards Wrecked. Fewer bare corroded areas, with more of them sealed under patches, would make Repaired clearer.",
+    "The tank's top is visible and the walls are drawn face-on, a near-elevation view that is acceptable for a RimWorld building. A slightly steeper top-down tilt would match vanilla buildings better."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 18.9,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "8af0a304",
+   "truth": "Pristine",
+   "level": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "confidence": "medium",
+   "seen": "Every part is whole and evenly painted: a cream main column, a grey side tank, a red pressure vessel and a black horizontal tank on an intact wooden skid, with a straight ladder, clean gauges and red valve wheels. I see no rust, holes, smoke, leaks, mismatched patches or bulging add-ons.",
+   "flaws": [],
+   "polish": [
+    "The cream, grey, red and black tanks look like separate pieces of equipment rather than one designed machine, so a viewer could read the red vessel as a later add-on.",
+    "At game size the gauges, rivets and pipe fittings are tiny and look busy; fewer, larger details would read better from the building camera.",
+    "The view is nearly a straight front elevation with little top surface showing, so the machine looks tall and flat on a 2x4 footprint."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 17.8,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "86143f57",
+   "truth": "Wrecked",
+   "level": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "The whole body is deep orange-brown rust. The main tank and the column are torn open with large ragged holes and peeled-back plate, and the ladder and right-side framing are broken. Nothing shows a patch, a new hose, smoke, fire or any sign that it runs, so it reads as a dead, scavenged ruin rather than a kludged or repaired machine.",
+   "flaws": [],
+   "polish": [
+    "The tower is tall and seen almost straight from the front, so its silhouette may read as a 1-cell-wide tower more than a 2 x 4 footprint",
+    "The many small holes and rust tones merge into one brown mass at this size, so the outline of the original refinery (tank, column, pipe) is somewhat muddy",
+    "The broken rail and debris on the right edge are thin and low-contrast, and could read as loose clutter rather than part of the machine"
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 20.8,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "b5442bb0",
+   "truth": "Kludged",
+   "level": "Kludged",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "A heavily rusted and holed tower with smoke rising from its stacks and orange fire glowing through open holes. Wrong-coloured add-ons are strapped on: a yellow gas cylinder, a blue drum, and a green control box with loose cables. Dark liquid pools under a leaking tank and wooden planks prop the base. It has clearly been forced back to life, not cleanly mended.",
+   "flaws": [],
+   "polish": [
+    "The rust and clutter are so dense that at game size it is hard to tell which parts are the original machine and which are add-ons.",
+    "The wooden planks leaning on the lower right read as loose debris more than as part of the machine.",
+    "The tall, narrow front view leaves the 2x4 footprint mostly to the base plinth, so the outline reads more like a tower than a refinery bed."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 21.0,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

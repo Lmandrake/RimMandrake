@@ -1,0 +1,28 @@
+{
+ "one_machine": "YES",
+ "seen": "All four share one layout seen from the same three-quarter front camera, on footprints about the same width (about 4 cells wide, 2 deep). From left to right the parts are: a wooden frame holding small gas cylinders, a short vertical tank with a gooseneck pipe running over to a tall column with a railed top, a small part in the middle on a ladder frame, and a horizontal drum tank on the right, with a manifold pipe along the base. A is clean, with a cream column, a blue-grey tank, a red valve and a black drum. B keeps the same silhouette but is rusted through: the column top is torn open, the short tank is holed, the middle frame is empty, and parts lie fallen at the base. C is the same wreck forced back to life: smoke rises from the stacks and holes, a yellow strap is wrapped round the column, a green-screen box and a jury-rigged canister fill the middle slot, yellow straps hold the drum, and loose wires hang down. D is the same machine sealed up: patches in the wrong colours (green, orange, blue) cover the column and drum, a copper pipe replaces the gooseneck, and a blue box with a big C-clamp holds a part shut. That clamp matches the owner's 'clamp holding the case closed' almost word for word.",
+ "map": {
+  "A": "Pristine",
+  "B": "Wrecked",
+  "C": "Kludged",
+  "D": "Repaired"
+ },
+ "flaws": [],
+ "polish": [
+  "A stands on a light wooden plank base while B, C and D stand on a dark metal grate, so the floor changes material between levels.",
+  "The middle part changes identity: a red valve on a ladder in A, an empty frame in B, and a yellow canister on a box in C and D. That reads as a replacement part, but a faint trace of the red valve in B would tie the parts together better.",
+  "The smoke wisps in C rise above the top of the sprite; check that they are not clipped at the texture edge when drawn in the game.",
+  "A's column is cream while the other three are rusty steel; the pristine paint scheme could hint at the colour the later ones show under the rust."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 22.9,
+ "_truth": {
+  "A": "Pristine",
+  "B": "Wrecked",
+  "C": "Kludged",
+  "D": "Repaired"
+ },
+ "_map_right": true
+}

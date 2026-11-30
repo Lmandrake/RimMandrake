@@ -1,0 +1,57 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "column_wound should be hidden in this facing. Instead a large unpatched hole glows orange on the column's visible face, just left of the ladder. It has no rust-red plate and no yellow strap. This reads as a second, unfixed wound on the wrong side of the column.",
+   "severity": "flaw"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "east",
+   "seen": "receiver_hole should be hidden here. The pale vessel left of the column (gauge and lamp, read as the receiver) has an open hole glowing orange and no corrugated iron. The receiver's wound looks different from the patched one in the south and west pictures.",
+   "severity": "flaw"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "north",
+   "seen": "receiver_hole should be hidden here. The receiver's back still shows dark open holes with no patch. These are extra wounds that are not in the spec.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "north",
+   "seen": "The loose planks and bricks sit at the NEAR right corner, in full view. The table puts the broken corner at the FAR right, mostly hidden.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "west",
+   "seen": "The broken corner should be on the far side and hidden, with the near skid whole. Instead loose planks and bricks are piled at the near-left corner.",
+   "severity": "polish"
+  },
+  {
+   "site": "chimney",
+   "facing": "north",
+   "seen": "The stovepipe extension is there, but its smoke is pale grey where the south, east and west pictures show black smoke.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "PARTLY",
+ "seen": "In all four facings the same kludge kit appears and matches its site: the upturned rusty drum cap, the lashed plank half-platform, the sagging black hose with a tar drip at its middle joint, the strapped feed tank, the radiator with its fan, the yellow gas cylinder, the computer box with its green screen, the blue drum in the rope-lashed frame, the bent stovepipe chimney and the stick-and-rope ladder. South matches the table everywhere. In east the feed tank's patched dish end is correctly on the right and its left end is whole. In north the feed tank's back end is whole riveted steel, the ladder is hidden, and the column plate and strap are on the column's left side. In west the corrugated patch is on the left side of the receiver, the pump box is hidden and the column plate is on the left. The main break is east: there the column and receiver show open, glowing, unpatched holes where both sites should be hidden, so that picture looks like a less repaired machine. The skid's debris pile also moves between corners in north and west.",
+ "flaws": [
+  "East facing: open holes glowing orange on the column, left of the ladder, and on the pale receiver, with no plate, strap or corrugated iron. Both wounds should be hidden in this facing. As drawn they contradict the Kludged fixes in the other three facings, and rotating the building in game would make it look less repaired."
+ ],
+ "polish": [
+  "The feed tank's body still has open holes on top, glowing orange in south. The spec mentions only the patched split end, straps and weeping seams.",
+  "The skid's brick-and-plank pile is at the near corner in north and west, where it should be at the far right in north and hidden in west.",
+  "The chimney smoke is grey in north and black in the other facings.",
+  "In west a red valve wheel remains on the receiver's base pipe, which may be left over from the red vessel the gas cylinder replaced.",
+  "In north the column wound plate shows in full, not partly, and it looks narrower and more vertical than the crooked half-cover in south."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 58.3
+}

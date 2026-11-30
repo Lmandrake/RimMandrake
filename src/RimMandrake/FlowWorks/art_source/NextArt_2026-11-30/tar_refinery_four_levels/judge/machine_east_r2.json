@@ -1,0 +1,29 @@
+{
+ "one_machine": "YES",
+ "seen": "All four pictures share the same camera and the same layout on a 2-wide base. Each has a tall main column with a dome or lid, a second cylinder behind it on the left, a ladder up the right side of the column, round gauges on the column's front face, a small vertical vessel at the front left (a red pump in A, a yellow gas can in C, a yellow pump in D), a horizontal tank with a round riveted hatch across the bottom front, a frame of posts at the right rear, and a vent stack and bent pipe on top. The silhouettes and part positions match closely. A few differences are small: the base is a wooden pallet in A and D but a dark stone or metal slab in B and C, and B's left cylinder is torn down to a stub.",
+ "map": {
+  "A": "Pristine",
+  "B": "Wrecked",
+  "C": "Kludged",
+  "D": "Repaired"
+ },
+ "flaws": [],
+ "polish": [
+  "B and C stand on a dark slab where A and D stand on a wooden pallet. If the base is meant to be the same object, the change breaks continuity, though a reader can take it as a ruined or replaced base.",
+  "The loose bricks at C's front right corner sit at the edge of the footprint and may stick slightly past it.",
+  "In D the C-clamp across the front panel is readable but small at game size. Making it larger or brighter would sell the 'mended by those who do not understand it' look more strongly.",
+  "D's patch colours (green, mustard, orange, blue trim) are busy enough that, seen next to A, the machine could read as a different one. The shapes carry the identity, but a duller patch palette would keep the link to A clearer.",
+  "B's rust and C's rust are close in tone. C reads as kludged mainly from the smoke, flame and yellow straps, so a little more fresh, wrong-coloured hardware in C would separate the two at a glance."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 21.7,
+ "_truth": {
+  "A": "Pristine",
+  "B": "Wrecked",
+  "C": "Kludged",
+  "D": "Repaired"
+ },
+ "_map_right": true
+}

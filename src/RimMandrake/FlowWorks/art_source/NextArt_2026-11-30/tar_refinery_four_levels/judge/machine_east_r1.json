@@ -1,0 +1,27 @@
+{
+ "one_machine": "PARTLY",
+ "seen": "All four pictures share one camera (the same front three-quarter view) and one layout, so they read as one tar refinery. The layout is a tall column at the back with a railed top and a pipe neck. Two pressure gauges sit at the same spots on the left of the column, a ladder climbs to its right, and a wooden frame stands on the right side. A small vessel with a valve sits at lower left, a long horizontal tank lies across the bottom, and everything stands on a wooden plinth. A, C and D have plinths of the same width (about 132-135 px, close to 2 cells). Three things do not match. First, B's plinth and debris reach about 157 px wide, so B's footprint is wider than the others. Second, A and B have a second small horizontal drum lying at the bottom right, outside the frame, which C and D do not have. Third, C's bottom tank is smaller and sits further forward than the tank in the other three, and C has a separate grey column behind the cream one on its left, where A and B show two rusted columns and D shows one patched column.",
+ "map": {
+  "A": "Wrecked",
+  "B": "Kludged",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "flaws": [
+  "B's plinth plus debris is about 157 px wide against about 133 px for A, C and D. The kludged state would visibly spill past the 2-cell footprint that the other states keep.",
+  "A and B have an extra drum at the bottom right, sitting partly outside the frame, that C and D do not have. When the building changes state in game, that part would appear and disappear."
+ ],
+ "polish": [
+  "Pristine C's bottom tank is smaller and set further forward than the tank in the other three states. Matching its size and position would make the states line up when they swap.",
+  "B's black smoke plume and A's broken stacks rise above the 4-cell box, which is normal for a tall building but worth checking against what sits in the cells behind it.",
+  "D's colour patches are busy enough that the gauges and ladder read less clearly at 64 px a cell than they do in C."
+ ],
+ "_truth": {
+  "A": "Wrecked",
+  "B": "Kludged",
+  "C": "Pristine",
+  "D": "Repaired"
+ },
+ "_map_right": true,
+ "_reparsed_from": "/mnt/d/ClaudeWork/rimmandrake/blind_tar_refinery_four_levels/machine_east_r1_a4054e/reply.txt"
+}

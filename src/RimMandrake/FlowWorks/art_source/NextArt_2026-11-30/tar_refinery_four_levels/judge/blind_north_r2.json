@@ -1,0 +1,31 @@
+{
+ "view": "north",
+ "round": "2",
+ "order_asked": [
+  "Repaired"
+ ],
+ "answers": [
+  {
+   "token": "c0713dca",
+   "truth": "Repaired",
+   "level": "Repaired",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Every part is present and closed up, with no flames, smoke or leaks. The metal is rusted and streaked, and the tower and tanks carry riveted patches in the wrong colours (olive-green, slate-blue). Two large C-clamps hold housings shut, which matches the owner's 'clamp still holding the case closed' description of Repaired.",
+   "flaws": [
+    "The footprint does not match a 2 x 4 building. The whole image is 275 x 253 px [measured], and the machine fills it as a roughly square block about 4 x 4 cells wide and tall. A north-facing 2 x 4 building should take up about 128 x 256 px (or 256 x 128 px), so in game the picture would spill well past the cells the building occupies [guess ~70% that this blocks the picture, depending on how it gets cropped or scaled to its drawSize].",
+    "The camera is a straight-on front view (a flat elevation), not the slightly top-down view RimWorld's buildings use: the tops of the tanks and tower barely show [guess ~50% that this counts as a wrong camera rather than polish]."
+   ],
+   "polish": [
+    "The rust and grime are about the same across the whole machine, so the new patches don't stand out much from the old metal; brighter or cleaner patch plates would make the 'mended' look read faster.",
+    "The small gauges and valve wheels will turn to mush at game zoom."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 20.7,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

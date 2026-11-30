@@ -1,0 +1,93 @@
+{
+ "view": "south",
+ "round": "1",
+ "order_asked": [
+  "Repaired",
+  "Kludged",
+  "Pristine",
+  "Wrecked"
+ ],
+ "answers": [
+  {
+   "token": "f859d001",
+   "truth": "Repaired",
+   "level": "Repaired",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "The machine is whole and closed, with no holes, flames, smoke or leaks. But it is covered in mismatched patches (green, blue, rust-red and yellow) riveted over rusted steel, with copper pipe runs and bolted-on side boxes. That reads as mended by people who don't fully understand it, not as broken or barely working.",
+   "flaws": [],
+   "polish": [
+    "The patches are spread almost evenly over every surface, so no one repair reads as the main mended wound; a few bigger repairs that bulge out of the original shape would sell 'clumsy extensions' better.",
+    "The rust is about as heavy as you'd expect on a Wrecked machine, which blurs the line between the two levels; a little more clean steel would make 'resurrection is complete' clearer.",
+    "There is no clamp, strap or other improvised fastener holding a case shut, which is the owner's signature cue for this level.",
+    "The image is 291 x 276 px, which doesn't match a 2 x 4 cell footprint at 64 px a cell (256 x 128 or 128 x 256); check that the in-game draw size isn't stretched."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 16.0,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "92953fee",
+   "truth": "Kludged",
+   "level": "Kludged",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Rusted, holed tanks are held together with yellow straps, rope lashings and wooden ladders. Mismatched add-ons are bolted on: a yellow gas cylinder, a blue barrel and a small computer box with a green screen. Smoke rises from several stacks and pipe ends, and hanging lanterns light it, so it looks forced back into partial life rather than properly mended.",
+   "flaws": [],
+   "polish": [
+    "The tall front-elevation pile of tanks and stacks rises well above a 2-cell-deep footprint, so the building may read as taller than its placed cells in a top-down game view.",
+    "Most of the frame is the same muted rust-brown, so the main silhouette blurs a little at game zoom; a stronger contrast between the main tower and the side tanks would help.",
+    "The smoke wisps are faint against the ground colour and may vanish at normal zoom."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 16.2,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "9d71b0e1",
+   "truth": "Pristine",
+   "level": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "confidence": "high",
+   "seen": "Every part is clean and whole: cream and pale-grey tanks with smooth, unbroken paint, a bright red valve, shiny gauges, straight pipes that all connect, and a tidy wooden skid with no rust, patches, leaks, smoke or makeshift parts anywhere.",
+   "flaws": [],
+   "polish": [
+    "The tall front-facing elevation reads more like a side-on illustration than RimWorld's usual slightly top-down building view, though the base still sits flat on the ground.",
+    "The wooden pallet base looks a little light and makeshift for a factory-new industrial machine.",
+    "Fine details such as the gauge faces and the ladder rungs may blur at the game's zoom levels."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 14.2,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "e141a821",
+   "truth": "Wrecked",
+   "level": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Every vessel is rusted through. Both towers have holes torn open with jagged, peeled-back edges, the left tank's end is blown open, the ladder hangs broken and the right-side framework is buckled. Nothing is patched or bodged, and the only life is a dark puddle leaking under the left tank, so this reads as a dead, attacked ruin rather than a kludged or repaired machine.",
+   "flaws": [],
+   "polish": [
+    "The image is 302 x 264 px, which does not divide into a 2 x 4 cell footprint at 64 px a cell (128 x 256 or 256 x 128). The art is about 290 px wide, so it would spill past a 4-cell-wide footprint by roughly half a cell on each side. Worth checking against the def's drawSize; I measured only the image, not the in-game placement.",
+    "The colour is nearly all one rust-brown, so the silhouettes of the two towers and the piping blend together at game zoom. A little more value contrast between the main bodies and the background clutter would help it read.",
+    "The puddle at the bottom left could read more clearly as spilled tar (glossier and blacker) rather than shadow."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 18.4,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

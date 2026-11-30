@@ -1,0 +1,346 @@
+[
+ {
+  "site": "column_wound",
+  "view": "south",
+  "visible": "full",
+  "pixels": 11445,
+  "words": "middle, middle height",
+  "side": "on the RIGHT side of that part as you see it"
+ },
+ {
+  "site": "column_wound",
+  "view": "east",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "site": "column_wound",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 1452,
+  "words": "middle, middle height",
+  "side": "on the LEFT side of that part as you see it"
+ },
+ {
+  "site": "column_wound",
+  "view": "west",
+  "visible": "full",
+  "pixels": 17296,
+  "words": "middle, middle height",
+  "side": "on the LEFT side of that part as you see it"
+ },
+ {
+  "site": "column_top",
+  "view": "south",
+  "visible": "full",
+  "pixels": 25763,
+  "words": "middle, high"
+ },
+ {
+  "site": "column_top",
+  "view": "east",
+  "visible": "full",
+  "pixels": 28681,
+  "words": "middle, high"
+ },
+ {
+  "site": "column_top",
+  "view": "north",
+  "visible": "full",
+  "pixels": 26638,
+  "words": "middle, high"
+ },
+ {
+  "site": "column_top",
+  "view": "west",
+  "visible": "full",
+  "pixels": 22776,
+  "words": "middle, high"
+ },
+ {
+  "site": "overhead_pipe",
+  "view": "south",
+  "visible": "full",
+  "pixels": 15331,
+  "words": "right, high"
+ },
+ {
+  "site": "overhead_pipe",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 8820,
+  "words": "middle, high"
+ },
+ {
+  "site": "overhead_pipe",
+  "view": "north",
+  "visible": "full",
+  "pixels": 15670,
+  "words": "left, high"
+ },
+ {
+  "site": "overhead_pipe",
+  "view": "west",
+  "visible": "full",
+  "pixels": 13585,
+  "words": "middle, high"
+ },
+ {
+  "site": "feed_tank",
+  "view": "south",
+  "visible": "full",
+  "pixels": 38987,
+  "words": "left, low",
+  "end": "its round FRONT end faces you: that end is the caved, split one"
+ },
+ {
+  "site": "feed_tank",
+  "view": "east",
+  "visible": "full",
+  "pixels": 42560,
+  "words": "middle, low",
+  "end": "the tank lies across the bottom of the picture; its FRONT end is the end on the RIGHT of the picture, and that right end is the caved, split one (or the fix of it); its left end is whole, only rusted"
+ },
+ {
+  "site": "feed_tank",
+  "view": "north",
+  "visible": "full",
+  "pixels": 38987,
+  "words": "right, low",
+  "end": "you see its round BACK end, which was never caved in: draw that back end whole, the old black steel (rusted at Wrecked), never with the dish, cap or patch of the front end; the caved front end and its fix are hidden on the far side, so at Wrecked only tar seeps out from under the tank's far end"
+ },
+ {
+  "site": "feed_tank",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 4703,
+  "words": "middle, middle height",
+  "end": "only its top shows, behind the other parts"
+ },
+ {
+  "site": "exchanger",
+  "view": "south",
+  "visible": "full",
+  "pixels": 15549,
+  "words": "left, low"
+ },
+ {
+  "site": "exchanger",
+  "view": "east",
+  "visible": "full",
+  "pixels": 14763,
+  "words": "right, low"
+ },
+ {
+  "site": "exchanger",
+  "view": "north",
+  "visible": "full",
+  "pixels": 6209,
+  "words": "right, middle height"
+ },
+ {
+  "site": "exchanger",
+  "view": "west",
+  "visible": "full",
+  "pixels": 10044,
+  "words": "left, middle height"
+ },
+ {
+  "site": "red_vessel",
+  "view": "south",
+  "visible": "partial",
+  "pixels": 7097,
+  "words": "left, middle height"
+ },
+ {
+  "site": "red_vessel",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 9895,
+  "words": "left, middle height"
+ },
+ {
+  "site": "red_vessel",
+  "view": "north",
+  "visible": "full",
+  "pixels": 16668,
+  "words": "right, low"
+ },
+ {
+  "site": "red_vessel",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 1939,
+  "words": "right, middle height"
+ },
+ {
+  "site": "receiver_hole",
+  "view": "south",
+  "visible": "full",
+  "pixels": 15857,
+  "words": "right, middle height",
+  "side": "on the side of that part facing you"
+ },
+ {
+  "site": "receiver_hole",
+  "view": "east",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "site": "receiver_hole",
+  "view": "north",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "site": "receiver_hole",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 1540,
+  "words": "middle, low",
+  "side": "on the LEFT side of that part as you see it"
+ },
+ {
+  "site": "pump_box",
+  "view": "south",
+  "visible": "full",
+  "pixels": 14160,
+  "words": "right, low"
+ },
+ {
+  "site": "pump_box",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 6750,
+  "words": "right, middle height"
+ },
+ {
+  "site": "pump_box",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 5760,
+  "words": "left, middle height"
+ },
+ {
+  "site": "pump_box",
+  "view": "west",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "site": "tank_frame",
+  "view": "south",
+  "visible": "full",
+  "pixels": 22484,
+  "words": "right, low"
+ },
+ {
+  "site": "tank_frame",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 10450,
+  "words": "right, middle height"
+ },
+ {
+  "site": "tank_frame",
+  "view": "north",
+  "visible": "partial",
+  "pixels": 7781,
+  "words": "left, middle height"
+ },
+ {
+  "site": "tank_frame",
+  "view": "west",
+  "visible": "full",
+  "pixels": 34322,
+  "words": "left, low"
+ },
+ {
+  "site": "chimney",
+  "view": "south",
+  "visible": "partial",
+  "pixels": 5381,
+  "words": "right, middle height"
+ },
+ {
+  "site": "chimney",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 977,
+  "words": "left, high"
+ },
+ {
+  "site": "chimney",
+  "view": "north",
+  "visible": "full",
+  "pixels": 11650,
+  "words": "left, middle height"
+ },
+ {
+  "site": "chimney",
+  "view": "west",
+  "visible": "full",
+  "pixels": 11631,
+  "words": "right, low"
+ },
+ {
+  "site": "ladder",
+  "view": "south",
+  "visible": "full",
+  "pixels": 13317,
+  "words": "middle, middle height"
+ },
+ {
+  "site": "ladder",
+  "view": "east",
+  "visible": "partial",
+  "pixels": 2458,
+  "words": "right, middle height"
+ },
+ {
+  "site": "ladder",
+  "view": "north",
+  "visible": "hidden",
+  "pixels": 0
+ },
+ {
+  "site": "ladder",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 2693,
+  "words": "left, middle height"
+ },
+ {
+  "site": "skid",
+  "view": "south",
+  "visible": "full",
+  "pixels": 45788,
+  "words": "middle, low",
+  "end": "the broken corner is at the front-left, the near left corner of the picture"
+ },
+ {
+  "site": "skid",
+  "view": "east",
+  "visible": "full",
+  "pixels": 38598,
+  "words": "middle, low",
+  "end": "the broken corner is the NEAR RIGHT corner of the skid in this picture"
+ },
+ {
+  "site": "skid",
+  "view": "north",
+  "visible": "full",
+  "pixels": 57330,
+  "words": "middle, low",
+  "end": "the broken corner is the FAR RIGHT corner of the skid in this picture, mostly hidden"
+ },
+ {
+  "site": "skid",
+  "view": "west",
+  "visible": "partial",
+  "pixels": 31995,
+  "words": "middle, low",
+  "end": "the broken corner is on the far side, hidden: the near skid is charred but whole"
+ }
+]

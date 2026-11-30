@@ -1,0 +1,29 @@
+{
+ "one_machine": "YES",
+ "seen": "All four share one layout and one front three-quarter camera: a ladder frame on the left; a short vessel with a pipe up its side; a tall column with a railing ring on top and a gooseneck pipe from the short vessel to the column; a small valve unit to the right of the column (red, then yellow); a horizontal riveted tank on the far right; and a long pipe run along a base plinth. Every picture spans about the same width (roughly 250\u2013265 px), and every column top sits at about the same height. In A the gooseneck is gone, the column is torn open with its railing peeled away, an empty frame stands where the valve unit was, and a broken pipe lies on the ground. Those are missing parts, not a different machine.",
+ "map": {
+  "A": "Wrecked",
+  "B": "Pristine",
+  "C": "Repaired",
+  "D": "Kludged"
+ },
+ "flaws": [],
+ "polish": [
+  "The base drifts between pictures: B and C sit on a light wood or steel plinth with a visible lip, while A and D sit on a thin dark base and D's is a little narrower, so the footprint looks slightly different from level to level.",
+  "D's smoke plumes rise above the top of the building's silhouette and may cross into the cell above in the game; worth checking against the 2 x 4 footprint.",
+  "C reads as 'repaired' mainly through mismatched coloured patches and the blue panel with a C-clamp; the right-hand horizontal tank is still plain rust with no patch, so the repair story is thinner on that side.",
+  "A's ground debris (the fallen pipe and the chain) reaches out past the base on the left and bottom right, a little beyond the footprint the other three keep to.",
+  "The camera is close to a straight front view rather than RimWorld's usual high top-down angle; all four match each other, so this is a style choice, not a mismatch."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 22.4,
+ "_truth": {
+  "A": "Wrecked",
+  "B": "Pristine",
+  "C": "Repaired",
+  "D": "Kludged"
+ },
+ "_map_right": true
+}

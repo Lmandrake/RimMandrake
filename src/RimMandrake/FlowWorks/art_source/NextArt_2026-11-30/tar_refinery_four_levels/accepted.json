@@ -1,0 +1,218 @@
+{
+ "Wrecked_south": {
+  "raw": "Wrecked_south_B",
+  "scale": 0.99,
+  "shift": [
+   7,
+   -1
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.842,
+   "mean_rgb_change_on_shared_pixels": 63.0,
+   "share_of_shared_pixels_changed_over_40": 0.716
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.842,
+   "mean_rgb_change_on_shared_pixels": 63.0,
+   "share_of_shared_pixels_changed_over_40": 0.716
+  }
+ },
+ "Kludged_south": {
+  "raw": "Kludged_south_C",
+  "scale": 0.96,
+  "shift": [
+   1,
+   12
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.808,
+   "mean_rgb_change_on_shared_pixels": 39.8,
+   "share_of_shared_pixels_changed_over_40": 0.543
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.842,
+   "mean_rgb_change_on_shared_pixels": 59.9,
+   "share_of_shared_pixels_changed_over_40": 0.729
+  }
+ },
+ "Repaired_south": {
+  "raw": "Repaired_south_D",
+  "scale": 0.96,
+  "shift": [
+   0,
+   0
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.844,
+   "mean_rgb_change_on_shared_pixels": 48.8,
+   "share_of_shared_pixels_changed_over_40": 0.668
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.898,
+   "mean_rgb_change_on_shared_pixels": 51.5,
+   "share_of_shared_pixels_changed_over_40": 0.687
+  }
+ },
+ "Wrecked_east": {
+  "raw": "Wrecked_east_r3",
+  "scale": 0.99,
+  "shift": [
+   -2,
+   -2
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.939,
+   "mean_rgb_change_on_shared_pixels": 58.0,
+   "share_of_shared_pixels_changed_over_40": 0.708
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.939,
+   "mean_rgb_change_on_shared_pixels": 58.0,
+   "share_of_shared_pixels_changed_over_40": 0.708
+  }
+ },
+ "Wrecked_north": {
+  "raw": "Wrecked_north_r2",
+  "scale": 0.96,
+  "shift": [
+   10,
+   31
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.833,
+   "mean_rgb_change_on_shared_pixels": 66.8,
+   "share_of_shared_pixels_changed_over_40": 0.74
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.833,
+   "mean_rgb_change_on_shared_pixels": 66.8,
+   "share_of_shared_pixels_changed_over_40": 0.74
+  }
+ },
+ "Wrecked_west": {
+  "raw": "Wrecked_west_r2",
+  "scale": 0.99,
+  "shift": [
+   -1,
+   2
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.918,
+   "mean_rgb_change_on_shared_pixels": 64.2,
+   "share_of_shared_pixels_changed_over_40": 0.775
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.918,
+   "mean_rgb_change_on_shared_pixels": 64.2,
+   "share_of_shared_pixels_changed_over_40": 0.775
+  }
+ },
+ "Kludged_east": {
+  "raw": "Kludged_east_r2",
+  "scale": 0.94,
+  "shift": [
+   -6,
+   28
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.879,
+   "mean_rgb_change_on_shared_pixels": 39.8,
+   "share_of_shared_pixels_changed_over_40": 0.533
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.885,
+   "mean_rgb_change_on_shared_pixels": 56.2,
+   "share_of_shared_pixels_changed_over_40": 0.727
+  }
+ },
+ "Kludged_west": {
+  "raw": "Kludged_west",
+  "scale": 0.87,
+  "shift": [
+   17,
+   67
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.805,
+   "mean_rgb_change_on_shared_pixels": 45.0,
+   "share_of_shared_pixels_changed_over_40": 0.624
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.852,
+   "mean_rgb_change_on_shared_pixels": 63.1,
+   "share_of_shared_pixels_changed_over_40": 0.784
+  }
+ },
+ "Kludged_north": {
+  "raw": "Kludged_north_r2",
+  "scale": 0.8,
+  "shift": [
+   2,
+   112
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.788,
+   "mean_rgb_change_on_shared_pixels": 42.4,
+   "share_of_shared_pixels_changed_over_40": 0.578
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.805,
+   "mean_rgb_change_on_shared_pixels": 64.7,
+   "share_of_shared_pixels_changed_over_40": 0.78
+  }
+ },
+ "Repaired_east": {
+  "raw": "Repaired_east_r2",
+  "scale": 1.01,
+  "shift": [
+   8,
+   -8
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.835,
+   "mean_rgb_change_on_shared_pixels": 47.8,
+   "share_of_shared_pixels_changed_over_40": 0.672
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.81,
+   "mean_rgb_change_on_shared_pixels": 52.3,
+   "share_of_shared_pixels_changed_over_40": 0.7
+  }
+ },
+ "Repaired_north": {
+  "raw": "Repaired_north_r3",
+  "scale": 0.95,
+  "shift": [
+   2,
+   28
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.819,
+   "mean_rgb_change_on_shared_pixels": 48.3,
+   "share_of_shared_pixels_changed_over_40": 0.67
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.845,
+   "mean_rgb_change_on_shared_pixels": 56.4,
+   "share_of_shared_pixels_changed_over_40": 0.704
+  }
+ },
+ "Repaired_west": {
+  "raw": "Repaired_west_r2",
+  "scale": 0.91,
+  "shift": [
+   0,
+   0
+  ],
+  "against_its_input": {
+   "silhouette_iou": 0.747,
+   "mean_rgb_change_on_shared_pixels": 54.1,
+   "share_of_shared_pixels_changed_over_40": 0.74
+  },
+  "against_pristine": {
+   "silhouette_iou": 0.802,
+   "mean_rgb_change_on_shared_pixels": 61.0,
+   "share_of_shared_pixels_changed_over_40": 0.777
+  }
+ }
+}

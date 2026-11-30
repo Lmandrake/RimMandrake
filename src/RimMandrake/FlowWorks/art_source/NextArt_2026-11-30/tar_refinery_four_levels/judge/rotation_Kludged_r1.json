@@ -1,0 +1,64 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "chimney",
+   "facing": "east",
+   "seen": "The stovepipe chimney with black smoke stands on the RIGHT of the picture, high, next to where the hose ends. The table puts it partly on the LEFT, high, at the machine's back side. It is on the wrong side of the machine for this facing.",
+   "severity": "flaw"
+  },
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "The table says column_wound is hidden here, but the column shows a gaping, glowing orange hole behind the ladder with no plate over it. A second tall rusted cylinder on the left also has glowing open holes and three jagged broken pipe stubs on top. That cylinder and its stubs appear in no other facing, so it reads as an extra, unpatched wound and an extra part.",
+   "severity": "flaw"
+  },
+  {
+   "site": "overhead_pipe",
+   "facing": "east",
+   "seen": "The black hose runs from the drum cap to the right and ends at the chimney. No receiver can be seen for it to drop into, so the hose's end point does not match the other three facings.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "north",
+   "seen": "The bricks and loose plank sit at the NEAR right corner, in plain view. The table puts the broken corner at the FAR right, mostly hidden.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "west",
+   "seen": "Bricks and a plank are shoved under the NEAR left corner. The table says the broken corner is on the far side and hidden, with the near skid charred but whole.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "west",
+   "seen": "Its riveted patch dish and both yellow straps show clearly at the upper LEFT, at middle height, sitting on the tank frame. The table expects only the top of the tank, partly showing in the middle behind the other parts.",
+   "severity": "polish"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "north",
+   "seen": "The table says receiver_hole is hidden here, but the receiver's back face has its own open, unpatched hole. That is extra damage at Kludged rather than the corrugated patch.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "PARTLY",
+ "seen": "South, north and west read as one machine. In all three the column_wound is a red plate held by a yellow ratchet strap over a glowing hole, the cap is an upturned rusty drum, half the platform is lashed planks, and a black hose with wire wraps drips tar into the receiver. The receiver carries a corrugated patch, the exchanger is a radiator with a fan, the red vessel is a yellow gas cylinder, the pump box is a computer box with a green screen, the tank frame holds a blue drum lashed with rope, the chimney is a bent stovepipe giving black smoke, and the ladder has stick-and-rope rungs. In south, the feed tank's split front end is a patchwork riveted dish with two yellow straps and a tar pool, and bricks sit at the front-left corner. North shows the feed tank's back end whole and rusted, as the table asks. East has most of the correct fixes in roughly the right places: the feed tank across the bottom with its patched end on the right and its left end whole, the gas cylinder on the left, the computer box, radiator and blue drum on the right, ladder rungs at right, and bricks at the near right. But east adds a tall second cylinder with three jagged pipe stubs and open glowing holes that no other facing has, shows unpatched glowing holes in the column, and puts the chimney on the wrong side.",
+ "flaws": [
+  "East: a tall extra cylinder with three jagged broken pipe stubs and open glowing holes on the left of the column; this part exists in no other facing, so rotating the building changes the machine.",
+  "East: the chimney is on the right, at the front, instead of on the left, at the back. A player rotating the building would see the chimney jump from one side of the machine to the other.",
+  "East: the column shows an unpatched glowing wound behind the ladder in a facing where column_wound should be hidden. At Kludged, every visible wound should be patched or half-patched."
+ ],
+ "polish": [
+  "North and west put the bricks of the broken skid corner at a near corner instead of the hidden far corner.",
+  "West shows the feed tank's patched end and straps prominently at upper left, instead of only the top of the tank partly behind the other parts.",
+  "North shows an extra unpatched hole in the back of the receiver.",
+  "North shows column_wound in full where the table expects it partly hidden; this does no harm."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 56.0
+}

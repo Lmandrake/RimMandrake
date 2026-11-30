@@ -1,0 +1,91 @@
+{
+ "view": "west",
+ "round": "1",
+ "order_asked": [
+  "Wrecked",
+  "Pristine",
+  "Kludged",
+  "Repaired"
+ ],
+ "answers": [
+  {
+   "token": "19a830da",
+   "truth": "Wrecked",
+   "level": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Every surface is heavily rusted. Both tanks have jagged, torn-open holes and broken tops, the frame on the left is bare and missing panels, and nothing is patched, bolted over, burning or leaking, so it reads as a dead, abandoned ruin rather than a machine brought back to work.",
+   "flaws": [],
+   "polish": [
+    "The camera is a fairly steep front elevation of tall towers rather than the usual shallow top-down slant, so the building looks tall and tower-like in a top-down game; it still reads, but it may stand out next to vanilla buildings.",
+    "The image is 160 x 297 px with ground showing around the building, not exactly 128 x 256, so the plain-ground margin will need cropping or will have to match the in-game footprint.",
+    "The rust is a fairly even brown all over; a few surviving patches of the original paint would hint more clearly at what the machine used to be."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 19.8,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "0cd699de",
+   "truth": "Pristine",
+   "level": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "confidence": "high",
+   "seen": "Every surface is clean and evenly painted: a cream distillation tower, bright unrusted steel tanks and pipes, crisp red valve wheels, whole gauges and an intact ladder and wooden frame. There are no patches, mismatched plates, leaks, smoke, holes or missing parts anywhere.",
+   "flaws": [],
+   "polish": [
+    "The view is close to a straight front elevation, with little of the top surface showing, so the object reads more like a wall-mounted elevation than a floor machine seen from RimWorld's slightly-above camera.",
+    "The wooden crate framing at the lower left looks a little makeshift for a factory-new machine and could be misread as a repair.",
+    "The fine detail (gauge faces, ladder rungs, bolts) is dense for 64 px a cell and may turn to noise at normal game zoom."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 18.0,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "c6b2c205",
+   "truth": "Kludged",
+   "level": "Kludged",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "Rusted, corroded tanks with mismatched add-ons (a blue drum lashed on with rope, a yellow strap clamp, a red patch panel, dangling red hose and loose cables) on a machine that still runs: lamps are lit and smoke rises from both stacks. Rust drips and stains around the lower tank read as leaks. That is forced-back-to-life rather than a competent repair or a dead wreck.",
+   "flaws": [],
+   "polish": [
+    "The smoke reads as normal chimney exhaust, not leaking from holes; flames or smoke escaping from unrepaired breaches would make Kludged read without doubt.",
+    "The silhouette is a tall, narrow tower, more like an upright 2x4 than a refinery laid across its footprint; at 64 px a cell the small details (gauges, warning sign) blur together."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 19.0,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "846ed508",
+   "truth": "Repaired",
+   "level": "Repaired",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "The machine is whole and closed up, with no fire, smoke, leaks or missing parts. It is covered in rust and patched with plates of mismatched color (blue, olive and copper). A large C-clamp holds the blue side housing shut, the clamp holding the case closed from the Repaired description.",
+   "flaws": [],
+   "polish": [
+    "The drawing is a nearly flat front view with almost no top surface showing, so it reads more like a side-on picture than the game's usual building camera, though it still fits the 2 x 4 footprint.",
+    "The rust and grime are so heavy and even that the patches could read as Wrecked-level decay rather than mending. Cleaner, newer-looking patch plates would make 'repaired, but wrongly' clearer.",
+    "The pipe on the right ends in an open bend at the top with nothing connected, which looks a little unfinished."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 19.2,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

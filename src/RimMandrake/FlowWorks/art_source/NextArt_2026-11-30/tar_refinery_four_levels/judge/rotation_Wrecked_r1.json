@@ -1,0 +1,62 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "The table says this wound is hidden in east, but a large ragged hole is visible on the column's right side at middle height, below the ladder.",
+   "severity": "polish"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The broken timber frame and its fallen small tank are drawn low at the near right corner, next to the feed tank's caved end. The table puts the tank frame at the right edge at middle height, partly hidden at the far end. The upper right timber frame with hanging fins reads as the exchanger, which sits higher than the table's 'right, low'.",
+   "severity": "polish"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "north",
+   "seen": "The table says this hole is hidden in north, but the receiver's back face shows a torn hole with inward edges and rust streaks. It reads as the front-left hole showing through to the back.",
+   "severity": "polish"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "east",
+   "seen": "The table says this hole is hidden in east, but the receiver (left, behind the column) shows several smaller ragged holes on its visible face.",
+   "severity": "polish"
+  },
+  {
+   "site": "ladder",
+   "facing": "west",
+   "seen": "The ladder is drawn on the column face toward the camera, slightly right of centre, and it is fully visible. The table puts it at the left edge, partial. The torn-off lower half and missing rungs are correct.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "west",
+   "seen": "A bright red valve wheel stands on a pipe in front of the receiver at low right. No other facing shows it. It reads as the red vessel's wheel surviving, though the red vessel should be gone at Wrecked.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "south",
+   "seen": "The caved, split front end and the spilled tar are correct, but the missing cradle and the sag cannot be seen: the tank sits level.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four facings show the same refinery at Wrecked, and every part is in the same place. The tall pale column has its cap gone, its rim torn and blackened, the ring platform torn with its railing dangling, and a big blackened hole through the shell. The overhead pipe is reduced to jagged stubs on the column top and the receiver top, and its bent span lies across a crushed pump box spilling gears and red wires. The black feed tank's front end is caved in and drips tar onto the skid; its back end, seen in north, is whole and rusted, with tar seeping out from underneath. The exchanger's timber frame is empty, with two bent fins hanging. The red vessel is gone. The receiver is holed and streaked. The tank frame is broken, with one small tank fallen. The chimney is snapped. Only the upper part of the ladder remains. The skid is charred, with the tar pooled at the broken corner. The left and right ends swap correctly between south and north and between east and west, and the column wound changes sides correctly between south (right side) and north and west (left side). The disagreements are small: the column wound and receiver holes show in some facings where the table says they are hidden, the ladder faces the camera in west, the tank frame sits low in east, and a red valve wheel appears only in west.",
+ "flaws": [],
+ "polish": [
+  "In east, the column wound should be hidden, or at most shown partly at the right edge.",
+  "Remove the receiver hole from its hidden facings (north and east), or make it clearly the same single front-left wound.",
+  "In west, move the ladder to the column's left edge.",
+  "Remove the stray red valve wheel in west, or show the same wheel in every facing.",
+  "Show the missing cradle and the sag in the feed tank, at least in south and east.",
+  "In east, raise the tank frame or tuck it toward the far side, and drop the exchanger frame lower, so both match the part map."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 48.8
+}

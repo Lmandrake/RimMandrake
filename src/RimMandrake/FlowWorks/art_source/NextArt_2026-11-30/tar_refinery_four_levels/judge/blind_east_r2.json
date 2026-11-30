@@ -1,0 +1,49 @@
+{
+ "view": "east",
+ "round": "2",
+ "order_asked": [
+  "Kludged",
+  "Wrecked"
+ ],
+ "answers": [
+  {
+   "token": "a36b82e8",
+   "truth": "Kludged",
+   "level": "Kludged",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "A rusted, holed tower is still running: black smoke rises from the stack, and orange flames show through several unrepaired holes in the tank and the lower drum. Parts that do not match are lashed on: a yellow gas cylinder, a blue barrel, a green control box with tangled cables, black hoses, a rope-and-plank ladder and a strapped drum with a leak puddling beneath it. That is forced back to life, not sealed and mended.",
+   "flaws": [],
+   "polish": [
+    "The tower is drawn mostly in shades of brown rust, so its parts blend together at game size. The coloured add-ons (yellow cylinder, blue barrel, green box) carry most of what the eye can read.",
+    "The small flame holes are only a few pixels across and may not read as fire at 1x zoom. Slightly larger or brighter flames would sell the kludged level better.",
+    "The image is 161 x 363 px. A 2 x 4 footprint at 64 px a cell would be 128 x 256, so check that the game's draw size scales this picture as intended."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 18.0,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "4724631e",
+   "truth": "Wrecked",
+   "level": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Every surface is heavy brown rust. The tall tank's top is torn open in jagged shreds, the hulls are punched through with ragged holes, and pipes hang snapped. There are no new hoses, flames, smoke or patch plates, so nothing has been repaired or forced back to life.",
+   "flaws": [],
+   "polish": [
+    "At game size the whole machine is one dark rust-brown, so the tanks, pipes and torn hull blur together and are hard to tell apart.",
+    "The low, three-quarter camera tilt makes the machine look tall and narrow rather than like a 2 x 4 footprint seen from above. It is still readable as a building, but it is steeper than most building art in the game."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 14.2,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

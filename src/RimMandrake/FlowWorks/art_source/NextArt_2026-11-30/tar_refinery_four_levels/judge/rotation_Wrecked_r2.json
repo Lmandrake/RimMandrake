@@ -1,0 +1,42 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "The empty, broken timber frame with the hanging fins stands on the right as the table says, but at middle-to-high height beside the column, not low.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "The table calls the wound hidden, but a ragged hole shows on the column's right edge at middle height. It reads as the edge of the front-right wound seen at the silhouette, so it is not a contradiction.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "west",
+   "seen": "The vessel is gone as it should be: a flanged stub stands at right, middle height. But an intact red valve wheel sits on the pipe at the receiver's base. No other facing shows a red wheel, so it reads as a surviving piece of the red vessel.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "south",
+   "seen": "The front end is caved and split, tar spills onto the skid and the shell is rusted through in places, but the sag from a missing cradle is not clearly visible.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "South: the feed tank is at left with its front end caved and split and tar spilling. The exchanger frame is empty and charred, with two fins hanging and a broken flange on top. The column's blast hole is on its right side at middle height. The ring platform is torn, its railing dangles, the cap is gone and the rim is jagged. Torn pipe stubs stand on the column top and the receiver top, and the broken pipe span lies across the burst pump box, which spills gears and wires. The receiver hole is front-left with rust streaks. The tank frame at right is collapsed with a tank fallen askew, and the chimney is snapped. The ladder is torn and bent, and the skid is charred with its front-left corner broken. East: the feed tank lies across the bottom; its right end is caved with tar and its left end is whole and rusted. The skid is broken at its near-right corner. The platform, ladder (right), snapped chimney (left, high), crushed pump box and flange stub all match. North: the blast hole is on the column's left side. The feed tank's back end is whole with a bolted manhole cover, and tar seeps from under it. There is no ladder. The pump box, tank frame and chimney are at left and the exchanger frame at right, all matching. West: the column wound is on the left side and the receiver hole on the receiver's left side. The tank frame is collapsed at lower left, the chimney stump is at right, and the feed tank's top shows behind. The near skid is charred but whole. Parts, places and the look of every wound agree across all four facings.",
+ "flaws": [],
+ "polish": [
+  "The column carries a pressure gauge in the east view that the south view does not show.",
+  "The receiver shows extra smaller holes on its back and left sides in the north and east views, on top of the one main front-left hole the table gives it.",
+  "The red valve wheel survives in the west view while the red vessel itself is gone.",
+  "The column's torn top rim is ragged but barely burnt black in any facing."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 61.9
+}

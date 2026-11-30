@@ -1,0 +1,80 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "feed_tank",
+   "facing": "north",
+   "seen": "The round end facing the camera at right-low is the bulging orange-primer cap with its rivet ring, the same fix seen at the front in the south picture. The table says this back end should be whole, rusted black steel, with the fix hidden on the far side. The north picture reads as a left-right mirror of the south picture.",
+   "severity": "flaw"
+  },
+  {
+   "site": "receiver_hole",
+   "facing": "north",
+   "seen": "The rust-orange welded patch plate on the receiver is fully visible at middle height, facing the camera. The table says this site is hidden from the north.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "north",
+   "seen": "The wrong-colour blue steel beam is at the NEAR right corner, under the feed tank, in plain view. The table puts it at the far right corner, mostly hidden.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_wound",
+   "facing": "west",
+   "seen": "The olive blister plate with its weld bead is on the RIGHT side of the column as seen, to the right of the ladder. The table says it should be on the LEFT side.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "west",
+   "seen": "A blue steel beam replaces the near-left corner of the skid. The table says the broken corner and its fix are on the far side and hidden, and the near skid should be whole timber.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "west",
+   "seen": "Behind the blue exchanger box at left-middle height, the visible part of the tank is the orange-primer end cap. The table says only the tank's top should show.",
+   "severity": "polish"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The replacement tank in the steel-angle frame is olive green. In the south, north and west pictures it is blue.",
+   "severity": "polish"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "The blue C-clamped housing is at right-low as expected. A bare grey finned panel in a timber frame also shows above the housing, beside the ladder. In the other three facings the frame is fully boxed in.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "north",
+   "seen": "The yellow vessel sits up on top of the blue exchanger box, at right-middle height, rather than at right-low as the table gives.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "The site should be hidden. The column's left side shows large flat olive-green skin panels that could read as the blister, though they are flat patchwork rather than a bulging plate.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four pictures carry the same set of fixes with the same look. On the column: the galvanised oversized cap, the railing in mixed colours, the olive blister plate with its weld bead, and a ladder with its lower half in yellow. Above it: the bright copper overhead pipe with a bolted joint box in mid-span. At the left end: the black feed tank with an orange-primer end cap, the faded-blue exchanger housing held by a C-clamp, and the squat yellow vessel with a red wheel. Toward the right end: a rust-orange patch on the receiver and an olive pump lid under a clamp. At the right end: a timber frame braced with steel angle and holding a blue replacement tank, the chimney with a galvanised upper half and a thick collar, and a blue steel beam at a skid corner. The south and east pictures match the table well. The north picture is close to a straight mirror of the south, so front-side fixes (the feed-tank cap and the receiver patch) show on the back. The west picture has the column blister on the wrong side and the skid fix on the near corner.",
+ "flaws": [
+  "North: the feed tank's visible back end shows the orange-primer cap fix instead of a whole, rusted black end. This puts the front fix on both ends of the tank, and a player rotating the building would see it."
+ ],
+ "polish": [
+  "North: the receiver patch and the blue skid beam are visible where the table says they should be hidden or on the far side.",
+  "West: the column blister is on the right of the column instead of the left, and the skid fix sits at the near corner, which should be whole.",
+  "East: the replacement tank in the tank frame is olive rather than blue, and part of the exchanger fins shows unboxed.",
+  "North: the yellow vessel sits higher than the table's low position."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 54.7
+}

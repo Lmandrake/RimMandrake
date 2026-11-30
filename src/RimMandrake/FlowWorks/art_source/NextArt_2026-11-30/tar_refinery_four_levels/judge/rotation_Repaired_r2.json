@@ -1,0 +1,63 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "column_wound",
+   "facing": "east",
+   "seen": "Table says hidden. The olive plate itself is hidden, but the visible side of the column carries large flat olive-green panels with weld beads. They can read as the olive primer fix shown on the wrong side. In north, the same back side of the column has no olive panels apart from the blister.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_wound",
+   "facing": "west",
+   "seen": "Table puts it on the LEFT side of the column as seen. The olive boxy blister sits on the right half of the column, right of the ladder, next to the receiver.",
+   "severity": "polish"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "Bare grey fins stand open in the timber frame at right, middle height. The faded-blue C-clamped housing appears as a separate box lower in the middle, so here the housing does not box in the fins. In the other three facings the exchanger is only the blue clamped box.",
+   "severity": "polish"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The steel-angle frame is correct, but the tank shown in it is olive-green. South, north and west show the replacement tank in blue with a grey one.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "north",
+   "seen": "Table says the broken corner is the FAR right corner, mostly hidden. A blue steel beam is drawn plainly at the NEAR right corner, under the feed tank.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "west",
+   "seen": "Table says the broken corner is hidden and the near skid is whole. A blue steel beam is drawn at the near left corner of the skid.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "south",
+   "seen": "The green bulging lid is right, but what holds it down looks more like a grey pipe elbow than the big C-clamp that north shows clearly.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "PARTLY",
+ "seen": "All four facings plainly show the same Repaired machine. Each picture has the oversized bolted galvanised cap with a railing in mismatched colours (red, yellow, blue, grey). Each has the bright copper overhead pipe with a bulky bolted joint box mid-span, the olive welded blister on the column and the yellow lower half of the ladder. Each also has the dull-yellow squat vessel in place of the red vessel, the faded-blue housing held by a C-clamp, the rust-orange welded patch on the receiver, the steel-angle reinforced timber tank frame with a blue replacement tank, the chimney whose upper half is crooked galvanised steel above a thick collar, and a blue steel beam at a skid corner. The feed tank is handled correctly: the orange oversized cap is on the front end in south and on the right in east, and north shows the whole, rusted black back end with no cap. The camera angle and scale stay consistent. The east facing drifts the most: its column has olive panels, the exchanger fins are bare and the frame tank is green. The blue skid beam is copied to a visible near corner in north and west, where the part map says that corner is far or hidden.",
+ "flaws": [],
+ "polish": [
+  "East: the column's olive-panel patchwork does not match the column's back as seen in north. Keep olive for the blister only.",
+  "East: the bare exchanger fins in the timber frame contradict the blue housing that boxes in the exchanger in the other facings.",
+  "East: make the tank in the tank frame blue to match the other facings.",
+  "North: the replaced skid corner should be the far right corner and mostly hidden, not the near right corner.",
+  "West: the replaced skid corner should be hidden. The near skid should be charred but whole.",
+  "West: the olive blister should sit on the left side of the column as seen, per the part map.",
+  "South: make the item on the pump-box lid read clearly as a C-clamp, as it does in north."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 58.6
+}

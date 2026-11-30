@@ -1,0 +1,93 @@
+{
+ "view": "north",
+ "round": "1",
+ "order_asked": [
+  "Wrecked",
+  "Kludged",
+  "Pristine",
+  "Repaired"
+ ],
+ "answers": [
+  {
+   "token": "2db3861c",
+   "truth": "Wrecked",
+   "level": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "confidence": "high",
+   "seen": "Every tank is rusted brown, and the tall central column, the left tank and the horizontal drum on the right have torn, jagged holes with peeled-back edges. A pipe lies snapped on the base, the frames hang broken, and nothing is patched, no wrong-coloured repair material is added, and there is no smoke or flame, so the machine reads as dead and scavenged rather than kludged or repaired.",
+   "flaws": [],
+   "polish": [
+    "The image is 293 x 258 px with no transparency: the plain ground is baked into the picture. It is not an exact 64 px-per-cell multiple for a 2 x 4 footprint (128 x 256 or 256 x 128), so check how it is cropped or scaled in the game.",
+    "The whole machine is one rust-brown, so the separate parts (tanks, frames, pipes) blend together at game zoom; a little steel-grey or old paint showing through would make the shapes easier to read.",
+    "The loose chain lying on the ground at bottom right reads as stray debris outside the base."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 20.4,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "82e4a261",
+   "truth": "Kludged",
+   "level": "Kludged",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "Every part is rusted and stained. The torn central tower glows orange through a ragged hole while smoke rises from several stacks, and yellow tape and straps, a mismatched blue drum, a small screen with loose coloured wires and a dented canister have been bolted on to force it running. That reads as forced back to life, not wrecked to non-operation and not neatly mended.",
+   "flaws": [],
+   "polish": [
+    "The torn hole in the central tower is the only clear leak of flame. More smoke or fire escaping from other open holes, and a visibly leaking hose, would make 'Kludged' certain rather than leaving it close to 'Repaired'.",
+    "The image is a tall 275 x 306 px frame with the building shown upright and filling it. Whether it sits correctly on a 2 x 4 footprint in the game, rather than a near-square one, cannot be judged from this picture alone.",
+    "The scrap pile at the lower right corner and the small dark details at the base are muddy at this size."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 19.8,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "5f1e90be",
+   "truth": "Pristine",
+   "level": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "confidence": "high",
+   "seen": "Every part is clean and whole: bright cream and grey-blue tanks, glossy black drum, tidy steel pipework, red valves and gauges, neat wooden framing, with no rust, holes, patches, smoke or mismatched parts anywhere.",
+   "flaws": [],
+   "polish": [
+    "The camera is close to a straight front elevation, so the tall tower reads more like a side view than RimWorld's usual slightly top-down building view.",
+    "The machine is crowded into a tight block, so on the small in-game sprite the separate tanks may run together; more contrast or spacing between them would help.",
+    "The parts are generic refinery hardware, and nothing in the picture says tar specifically, such as dark residue, a tar outlet or barrels."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 18.9,
+   "named_right": true,
+   "pass_ok": true
+  },
+  {
+   "token": "0057521c",
+   "truth": "Repaired",
+   "level": "Repaired",
+   "could_pass_for_pristine": "no",
+   "confidence": "medium",
+   "seen": "The machine is whole and closed up, with no smoke, flames, leaks or open holes. But it is covered in mismatched patch plates (orange, green and blue panels on the weathered blue-grey tank and drums) held on with heavy bolts over rust, which reads as old damage sealed over by people who did not fully understand the machine, not as a jury-rigged running wreck.",
+   "flaws": [],
+   "polish": [
+    "The tall central column and the left chimney rise well above a 2-cell-deep footprint. The building will overhang the cells behind it in game, so check that this overhang is meant.",
+    "The patches cover so much of the machine that the original pristine paint hardly shows. A little more clean original surface would make the 'mended' contrast read faster.",
+    "The image is 278 x 249 px, close to square, while the footprint is 4 x 2 cells (256 x 128 at 64 px a cell). Check that the game scales it to the intended draw size and does not squash it.",
+    "The rust and grime are about as heavy as the patching, which edges toward Kludged. One or two clumsy bulging extensions or a visible clamp would make Repaired unmistakable."
+   ],
+   "_model": [
+    "claude-opus-5-5"
+   ],
+   "_seconds": 21.9,
+   "named_right": true,
+   "pass_ok": true
+  }
+ ]
+}

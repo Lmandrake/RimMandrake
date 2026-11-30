@@ -1,0 +1,28 @@
+{
+ "one_machine": "YES",
+ "seen": "All four share the same layout from the same front, south-facing camera. Each has a long base plinth, a horizontal drum tank at front-left, a small upright vessel left of center, a tall laddered column in the center, a shorter domed vessel with a gauge to its right, and a lattice pipe rack with a tall chimney stack at the far right. All four sit on a plinth of about the same width (about 260 px, i.e. 4 cells). Level differences: A has the gooseneck pipe from the column top missing and is torn open, rusted and collapsed. B has the gooseneck in copper, with mismatched blue, green and rust patch panels. C has smoke, leaking joints, yellow strapping, a bolted-on green-screen computer, loose cables and lanterns. D has cream and white paint, bright steel and every part present. There is some drift in the small parts. The small vessel left of center is yellow in B and C but red-capped in D. The lower-right detail is a blue canister in B and C but a framed cylinder in D. The base trim also varies. The main masses and pipe runs stay in place.",
+ "map": {
+  "A": "Wrecked",
+  "B": "Repaired",
+  "C": "Kludged",
+  "D": "Pristine"
+ },
+ "flaws": [],
+ "polish": [
+  "The small vessel left of center and the lower-right canister change shape and colour between levels (yellow tank in B/C vs red-capped tank in D; blue canister in B/C vs framed cylinder in D). Holding them constant would make it read even more clearly as one machine.",
+  "A's debris and dark spill spread slightly past the plinth at the lower left; it is fine as rubble, but check that it does not bleed into the neighbouring cell when placed.",
+  "The tall column and chimney rise well above a 2-cell depth; in-game they will overhang the cell behind. That is normal for tall RimWorld buildings, but worth confirming against the def's drawSize.",
+  "B (Repaired) is fairly clean. One or two more bulging, clumsy housings or a visible clamp would land the owner's 'mended by those who do not understand it' line more strongly."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 22.2,
+ "_truth": {
+  "A": "Wrecked",
+  "B": "Repaired",
+  "C": "Kludged",
+  "D": "Pristine"
+ },
+ "_map_right": true
+}

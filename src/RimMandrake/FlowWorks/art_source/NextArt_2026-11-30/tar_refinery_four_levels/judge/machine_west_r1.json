@@ -1,0 +1,29 @@
+{
+ "one_machine": "YES",
+ "seen": "All four pictures share the same layout from the same three-quarter front camera. Each has a tall cylindrical column at left-back with a ladder up its face and a railed top, a shorter domed tank at right-front with a pressure gauge, a red valve wheel low on the right tank, and a lattice frame at the lower left holding two round ports. Each also has a vertical pipe on the far right, a small red/yellow gas cylinder at upper right, and a dark tank on the left. The base plinth and overall silhouette match, so the four pictures read as one machine in four states. Small differences: A routes an extra pipe over the column top into the right-hand pipe and adds a blue box at left. C's column top is torn open and shorter. D's smoke plumes rise above the silhouette.",
+ "map": {
+  "A": "Repaired",
+  "B": "Pristine",
+  "C": "Wrecked",
+  "D": "Kludged"
+ },
+ "flaws": [],
+ "polish": [
+  "B (Pristine) sits on a clean wooden plinth that looks a touch wider and lighter than the dark bases in A, C and D. It reads fine, but the footprint edge is slightly less consistent.",
+  "A (Repaired) adds a pipe arching over the column top and a blue box on the left that the other three lack. It reads as a repair bulge, but it makes the silhouette less consistent.",
+  "In C (Wrecked), the broken ladder section at the top of the column hangs at an angle and nearly reads as detached. A clearer attachment point to the ring would help.",
+  "D (Kludged) smoke plumes rise well above the sprite's top edge, so check they are not clipped by the texture bounds or by the cell drawn in front.",
+  "The silhouettes of A and D are quite similar: both are crowded and colourful, and the difference between the stopgap kludge and the competent mend rests mostly on the smoke and the yellow cables. More open leaks or flames in D, or cleaner, uniform patches in A, would separate them faster at a glance."
+ ],
+ "_model": [
+  "claude-opus-5-5"
+ ],
+ "_seconds": 20.1,
+ "_truth": {
+  "A": "Repaired",
+  "B": "Pristine",
+  "C": "Wrecked",
+  "D": "Kludged"
+ },
+ "_map_right": true
+}
