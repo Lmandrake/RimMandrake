@@ -25,6 +25,18 @@ os.environ["RM_DISPATCHER_STATE"] = os.path.join(_TMP, "dispatcher")   # the tic
 # record of the state folder: on the live one, 58,000 opens a run on Archmagi (census 2026-11-28, wsl_move.md)
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(_TMP, "ops_watch")   # a refused Codex call appends to codex_refusals.jsonl there
 
+# --at REV: codex_lane.py as that commit held it (the class guard of OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL: red at
+# a9dfcca074^, where a tick that voided a killed unit's try kept its clone)
+if "--at" in sys.argv[:-1]:
+    import subprocess as _sp
+    _old = _sp.run(["git", "show", "%s:src/RimMandrake/rimflow/codex_lane.py" % sys.argv[sys.argv.index("--at") + 1]],
+                   cwd=REPO, capture_output=True, check=True).stdout
+    _at = os.path.join(_TMP, "at")
+    os.makedirs(_at)
+    with open(os.path.join(_at, "codex_lane.py"), "wb") as _f:
+        _f.write(_old.replace(b'HERE = os.path.dirname(os.path.abspath(__file__))', ('HERE = %r' % HERE).encode()))
+    sys.path.insert(0, _at)
+
 import codex_lane as CL  # noqa: E402
 import fresh_reader as FR  # noqa: E402
 import list_dispatch as LD  # noqa: E402
