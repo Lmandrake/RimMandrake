@@ -88,7 +88,7 @@ namespace RimMandrake.GimmeSomeSlack
                 TerrainDef t = map.terrainGrid.TerrainAt(idx);
                 BlockKind? k = SnapshotBlock.Of(pg.WalkableFast(idx), ed != null,
                     ed?.def.building != null && ed.def.building.isNaturalRock, ed != null && (ed.TryGetComp<CompPower>() != null || ConduitVisuals.IsConduitRuin(ed.def)),
-                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable);
+                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable, ed != null && CordEntry.AtCorners(ed.def.defName));
                 if (k.HasValue) world.SetBlocked(cell, k.Value);
                 else if (Furniture(ed)) { world.SetFurniture(cell); world.SetExtraCost(cell, FurnitureCost); }
             }
@@ -115,7 +115,7 @@ namespace RimMandrake.GimmeSomeSlack
                 TerrainDef t = map.terrainGrid.TerrainAt(idx);
                 k = SnapshotBlock.Of(map.pathing.Normal.pathGrid.WalkableFast(idx), ed != null,
                     ed?.def.building != null && ed.def.building.isNaturalRock, ed != null && (ed.TryGetComp<CompPower>() != null || ConduitVisuals.IsConduitRuin(ed.def)),
-                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable);
+                    t != null && t.IsWater, t != null && t.passability == Traversability.Impassable, ed != null && CordEntry.AtCorners(ed.def.defName));
             }
             bool tree = false, linear = false;
             List<Thing> things = map.thingGrid.ThingsListAtFast(idx);

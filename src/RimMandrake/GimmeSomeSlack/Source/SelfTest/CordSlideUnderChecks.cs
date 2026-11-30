@@ -131,6 +131,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         private static void RunCorners()
         {
             const string Def = "Test_FourPortPump";
+            // live run 1 on Steve1, 2026-11-29: FlowWorks' pump is PassThroughOnly, so its cell read as open ground and the
+            // conduit under it was drawn as a plain cord along the cell's centre line, through the west and east flanges, to a
+            // junction under the pump. A cell under a corner-entry device is a Device block, walkable or not.
+            Check(SnapshotBlock.Of(true, true, false, true, false, false, true) == BlockKind.Device,
+                "corners: a walkable cell under a corner-entry device reads as a Device block (the conduit under it is hidden)");
+            Check(SnapshotBlock.Of(true, true, false, true, false, false, false) == null,
+                "corners: a walkable cell under an undeclared device stays open ground (as before the contract)");
             CordEntry.Clear();
             CordEntry.Declare(Def, CordEntryMode.Corners);
             try

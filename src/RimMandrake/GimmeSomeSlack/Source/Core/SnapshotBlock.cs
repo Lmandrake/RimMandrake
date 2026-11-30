@@ -15,9 +15,18 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// walkable: the path grid's answer; hasEdifice/edificeRock/edificePowered: the edifice on the cell;
         /// water: TerrainDef.IsWater; terrainImpassable: TerrainDef.passability == Impassable.</summary>
         internal static BlockKind? Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered,
-                                    bool water, bool terrainImpassable)
+                                    bool water, bool terrainImpassable) =>
+            Of(walkable, hasEdifice, edificeRock, edificePowered, water, terrainImpassable, false);
+
+        /// <summary><paramref name="edificeCorners"/>: the edifice's def declares CordEntryMode.Corners.</summary>
+        internal static BlockKind? Of(bool walkable, bool hasEdifice, bool edificeRock, bool edificePowered,
+                                    bool water, bool terrainImpassable, bool edificeCorners)
         {
             if (!hasEdifice && water && terrainImpassable) return BlockKind.Water;
+            // RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE: a device that declares corner entry (CordEntry) is a
+            // Device block even when pawns walk through it (FlowWorks' pump is PassThroughOnly): the conduit under it is hidden and
+            // its cords come in at a corner (CordGraph.CornerUnder), never along the cell's centre line through a pipe port
+            if (hasEdifice && edificeCorners) return BlockKind.Device;
             if (walkable) return null;
             if (hasEdifice) return edificeRock ? BlockKind.Rock : edificePowered ? BlockKind.Device : BlockKind.Wall;
             return water ? BlockKind.Water : BlockKind.Wall;

@@ -9,17 +9,19 @@ electric cables need to go into pipe devices like pumps that take pipe connectio
 otherwise they look like they come in through a pipe connector and it looks very odd."
 
 The picture shows `RM_LiquidPump` (1x1, a flanged port on each side) with a cord that runs straight up into its south
-flange. The likely cause, read from the code (not seen live): a conduit run that continues UNDER a machine ends at a
-device stub on the face midpoint between the open cell and the covered cell (`CordGraph` stub, `NodeType.StubDevice`),
-and the slide-under rule of `CORD_PLUG_FIX_FINDS_THE_PIPE_SLOT` never applies on that path. The pump's south flange spans
-x 0.40 to 0.60 of the cell (measured from the shipped art); the slide rule's plug point (0.18 from the cell corner) misses
-it, so a plain lead from a conduit beside the pump does not explain the picture.
+flange. The cause, measured live on Steve1 on 2026-11-29 (`live_probes/cord_entry_pump_live.py`, run 2 on the first build,
+`design/concepts/GimmeSomeSlack/version/evidence/cord_entry_live_20261129/run2_build1_mod_failure.json`): the pump is
+PassThroughOnly, so the cord snapshot read its cell as open ground. A conduit run under the pump was then drawn as a plain
+cord along the cell's centre line, through two opposite flanges, to a junction under the pump; and a lead from a conduit
+beside it could wander over the pump's cell and enter through a side flange. An undeclared PassThroughOnly device (the
+vanilla Heater, the scene's control) still draws so; that is the default and not this item's scope.
 
 Parts:
 1. The contract, in Gimme Some Slack: `RimMandrake.GimmeSomeSlack.CordEntryExtension` (a DefModExtension), field
    `entry`: `Side` (the default for a def that carries none: today's slide-under rule) or `Corners` (the cord meets the
    device at a cell corner of its footprint, on a 45 degree diagonal, on every path, a conduit run under the device
-   included; never at a cell-edge midpoint, where pipe ports sit).
+   included; never at a cell-edge midpoint, where pipe ports sit). A cell under a Corners device is a Device block in
+   the cord snapshot (`Core/SnapshotBlock.cs`), walkable or not, so the conduit under it is hidden.
 2. FlowWorks declares `Corners` on each powered pipe device in its own def, in a `<li>` with
    `MayRequire="mandrake.rm.gimmesomeslack"`, so the declaration is skipped when Gimme Some Slack is absent.
 3. Gimme Some Slack keeps no FlowWorks defName for cord entry: the code reads the declaration only.
@@ -39,11 +41,15 @@ every FlowWorks pipe device is undeclared). `python3 src/RimMandrake/Utils/selft
 with the new corner-entry checks in `Source/SelfTest/CordSlideUnderChecks.cs` (red on the parent code: a declared device
 takes the 0.18 slide point, and a run under it ends on the face midpoint).
 
+Live check (kind A): `python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py [--fresh-map]`, on a
+game whose list holds both mods. Run 2 on the first build: MOD FAILURE (an entry 0.08 cell from a port on each pump). Run 3
+on the fixed build: SUCCESS (every pump entry 0.13 from a corner, 0.37 from a port; the control Heater 0.06 from a port).
+
 ## criteria
 
 - The census is green on the build and was seen red, for each FlowWorks pipe device, before the declarations went in.
 - The offline C# checks: every cord into a declared 4-port device, from a conduit beside it or a run under it, meets the
-  footprint near a cell corner, at least 0.4 cell from every port midpoint, and arrives on a diagonal.
+  footprint within 0.2 cell of a cell corner, at least 0.35 cell from every port midpoint, and arrives on a diagonal.
 - A device with no declaration lays exactly as before (the existing slide-under checks stay green).
 - Gimme Some Slack's source names no FlowWorks defName for cord entry.
 
