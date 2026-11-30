@@ -1,0 +1,3 @@
+To align round basins across fountain pictures, do not read the base line from an ellipse fitted below the widest silhouette row: a basin that flares at its top rim puts the widest row too high, and the fit moved 12 px between the 1024 master and the 256 ship copy of one picture. Fit the lowest opaque row of the flank columns (0.45-0.9 of the half-width, clear of the front spill) to y = c + b*sqrt(1-(dx/a)^2); it read the same on master and ship within 1 px (fountain_three_aligned/basin_measure.py).
+item: RIMMANDRAKE_ALIGN_THREE_FOUNTAIN_DESIGNS_BASINS_IN_ONE_PLACE
+home: src/RimMandrake/FlowWorks/art_source/Fountain/basin_ratio.py
