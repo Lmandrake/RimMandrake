@@ -1,0 +1,122 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T18:11:41-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_corpse_under_tar_sign"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_corpse_under_tar_sign": {
+   "label": "FlowWorks: the sign over a body under tar",
+   "slug": "flowworks_corpse_under_tar_sign",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks: the sign over a body under tar \u2014 game art",
+   "lead_html": "<p>A living pawn fully under tar shows a ring of froth and bubbles; a dead body shows nothing, so the player cannot find it (next-version README). Options for a corpse sign that reads different: a still shape or a stain, no froth, no bubbles. Each picture: the living sign as it ships (left) and the corpse sign (right) on a tar pool, a vanilla human beside it for scale. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_Filth_Tar",
+     "kind": "filth",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "tracked tar",
+     "defNames": [
+      "RM_Filth_Tar"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Filth/RM_FilthTar",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Filth_Tar"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Filth_Tar found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_A_hump.png",
+       "size": {
+        "drawSize": [
+         4,
+         3
+        ],
+        "footprint": [
+         4,
+         3
+        ],
+        "source": "4 x 3 cell tar pool, flat stand-in"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_B_stain.png",
+       "size": {
+        "drawSize": [
+         4,
+         3
+        ],
+        "footprint": [
+         4,
+         3
+        ],
+        "source": "4 x 3 cell tar pool, flat stand-in"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A, B or C is the corpse sign, named by the letter in the file names.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_Filth_Tar": {
+      "prefill": "B",
+      "why": "judge pick: the body-shaped stain reads as a corpse at play zoom",
+      "context": "The corpse sign. A: a body-shaped hump under the tar. B: a dull ash-dusted stain. (C, a boot tip breaking the surface, was refused by the judge: it shows the body instead of a sign over a hidden one.) The installed columns are the tar filth."
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T18:14:58-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_swale_floor"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_swale_floor": {
+   "label": "FlowWorks: the swale as a soaking floor",
+   "slug": "flowworks_swale_floor",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks: the swale as a soaking floor \u2014 game art",
+   "lead_html": "<p>Your words, 2026-11-14: <i>\"The Swale should be a floor-tile type that encourages rapid water absorption and transforms nearby terrain to fertile soil, not a weird metal slide-looking piece of furniture.\"</i> Three floor textures, each laid as a line of six cells across vanilla soil. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick; the installed columns are today's metal swale.</p>",
+   "rows": [
+    {
+     "key": "RM_Swale",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "swale",
+     "defNames": [
+      "RM_Swale"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Canals/RM_Swale",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_Swale"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_Swale found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_A_mulch_loam.png",
+       "size": {
+        "drawSize": [
+         6,
+         4
+        ],
+        "footprint": [
+         6,
+         4
+        ],
+        "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_B_grassy_channel.png",
+       "size": {
+        "drawSize": [
+         6,
+         4
+        ],
+        "footprint": [
+         6,
+         4
+        ],
+        "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_C_gravel_bed.png",
+       "size": {
+        "drawSize": [
+         6,
+         4
+        ],
+        "footprint": [
+         6,
+         4
+        ],
+        "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A, B or C is the floor texture, named by the letter in the file names.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_Swale": {
+      "prefill": "A",
+      "why": "judge pick: damp mulch and loam suggest soaking and enrichment, and read as floor",
+      "context": "The swale floor. A: mulch over dark moist loam. B: a grassy damp channel. C: a gravel soaking bed over wet soil."
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "RM_DrawbridgeGate": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_A_closed.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "a 256 px menu icon (UI: no world size)"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_B_ajar.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "a 256 px menu icon (UI: no world size)"
+   }
+  }
+ ]
+}

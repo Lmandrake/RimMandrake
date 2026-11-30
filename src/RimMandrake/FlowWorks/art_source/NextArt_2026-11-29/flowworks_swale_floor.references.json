@@ -1,0 +1,46 @@
+{
+ "RM_Swale": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_A_mulch_loam.png",
+   "size": {
+    "drawSize": [
+     6,
+     4
+    ],
+    "footprint": [
+     6,
+     4
+    ],
+    "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_B_grassy_channel.png",
+   "size": {
+    "drawSize": [
+     6,
+     4
+    ],
+    "footprint": [
+     6,
+     4
+    ],
+    "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/swale_C_gravel_bed.png",
+   "size": {
+    "drawSize": [
+     6,
+     4
+    ],
+    "footprint": [
+     6,
+     4
+    ],
+    "source": "6 x 4 cells of vanilla Soil, a line of six swale cells"
+   }
+  }
+ ]
+}

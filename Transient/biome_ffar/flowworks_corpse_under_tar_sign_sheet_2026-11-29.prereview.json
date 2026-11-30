@@ -1,0 +1,20 @@
+{
+ "sheet": "flowworks_corpse_under_tar_sign_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:16:27-0800",
+ "caught": "Option C (a boot tip breaking the surface) dropped: the judge refused it (E4: it shows the body, not a sign over a hidden one); not redrawn, A and B answer the README entry.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_Filth_Tar": {
+   "fp": "25511e2206613928",
+   "verdict": "FLAG",
+   "note": "corpse signs A (hump) and B (stain), each beside the shipped living sign on a tar pool; judge KEEP, pick B (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g9_corpse.json). FLAG: no def draws a corpse sign yet, so the row is keyed to the tar filth; its installed columns are the filth"
+  }
+ },
+ "dropped": []
+}

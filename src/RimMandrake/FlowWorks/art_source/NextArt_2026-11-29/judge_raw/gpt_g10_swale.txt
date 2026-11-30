@@ -1,0 +1,33 @@
+{
+  "verdicts": [
+    {
+      "candidate": "swale_A_mulch_loam",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Dark, damp loam with woody mulch forms a continuous ground-level strip. Warm chips remain readable against vanilla Soil at play zoom. No furniture silhouette or obvious tiling seam is visible.",
+      "redo_brief": "",
+      "notes": "Strong visual suggestion of absorbent, organically enriched ground. Opaque coverage suits a terrain tile."
+    },
+    {
+      "candidate": "swale_B_grassy_channel",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Grass and clover grow through a dark earthen strip, clearly distinct from surrounding Soil at play zoom. It reads as planted ground with no raised structure or obvious tiling seam.",
+      "redo_brief": "",
+      "notes": "Clearest fertility cue; water absorption is suggested less directly."
+    },
+    {
+      "candidate": "swale_C_gravel_bed",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Wet gravel, scattered stones and moss form a continuous ground-level bed. The rocky band remains distinguishable at play zoom, without furniture parts or an obvious tiling seam.",
+      "redo_brief": "",
+      "notes": "Reads as a permeable drainage bed. Fertility is a weaker visual cue, but nothing contradicts the owner's requirement."
+    }
+  ],
+  "pick": "swale_A_mulch_loam",
+  "pick_why": "Its damp mulch and rich loam best suggest both water absorption and soil enrichment while reading clearly as a floor terrain."
+}

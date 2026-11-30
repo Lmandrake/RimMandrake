@@ -1,0 +1,20 @@
+{
+ "sheet": "flowworks_rope_bridge_icon_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:20:47-0800",
+ "caught": "Candidate B (rope coil round planks) dropped: the judge refused it (D4, a loose stake; it reads as supplies).",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Rope": {
+   "fp": "19ad77bf746efd7e",
+   "verdict": "OK",
+   "note": "the kept icon (the installed column, prefill keep) and candidate A (a short rope span between posts); judge KEEP on A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g11_ropeicon.json); his kept art is not replaced unless he picks"
+  }
+ },
+ "dropped": []
+}

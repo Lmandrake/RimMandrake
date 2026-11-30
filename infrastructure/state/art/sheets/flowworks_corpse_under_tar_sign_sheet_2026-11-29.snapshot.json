@@ -1,0 +1,53 @@
+{
+ "biome": "SUBJECTS_flowworks_corpse_under_tar_sign",
+ "built": "2026-11-29T18:14:41-0800",
+ "census": "Transient/biome_ffar/flowworks_corpse_under_tar_sign.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_Filth_Tar": {
+   "columns": {
+    "A": {
+     "single": "a46e75801eb92cf42b48c10c9ec567e633347530e354cfa2a645f6acdc1eb569"
+    },
+    "B": {
+     "single": "805213f8a4a4d4df05f4bf52d8d3cc4d9925c521b3131b36a7c90c02d0aee031"
+    },
+    "C": {
+     "single": "d5c6f0f81dc107fad73393748e93275e74a08c7af05ef49950d5d69f9d8ac6ec"
+    },
+    "D": {
+     "single": "08d8dff8017a016ef4c75c0b99c2c5b8c9d73d8aab2769a3e6a5dd03c7fbe05e"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Filth/RM_FilthTar",
+    "B": "Things/Filth/RM_FilthTar",
+    "C": "Things/Filth/RM_FilthTar",
+    "D": "Things/Filth/RM_FilthTar"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 random variant RM_FilthTar_a (1 of 4) \u2014 FlowWorks",
+    "B": "IN GAME \u2014 random variant RM_FilthTar_b (2 of 4) \u2014 FlowWorks",
+    "C": "IN GAME \u2014 random variant RM_FilthTar_c (3 of 4) \u2014 FlowWorks",
+    "D": "IN GAME \u2014 random variant RM_FilthTar_d (4 of 4) \u2014 FlowWorks"
+   },
+   "pools": [
+    "Things/Filth/RM_FilthTar"
+   ],
+   "res": "Things/Filth/RM_FilthTar",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "shownBase": [],
+   "subject_key": "filth_tar"
+  }
+ },
+ "sheetId": "flowworks_corpse_under_tar_sign_sheet_2026-11-29",
+ "snapshotId": "d5ee385ea877f362"
+}

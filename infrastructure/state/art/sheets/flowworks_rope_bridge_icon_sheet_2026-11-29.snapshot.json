@@ -1,0 +1,33 @@
+{
+ "biome": "SUBJECTS_flowworks_rope_bridge_icon",
+ "built": "2026-11-29T18:20:08-0800",
+ "census": "Transient/biome_ffar/flowworks_rope_bridge_icon.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_SuspensionDeck_Rope": {
+   "columns": {
+    "A": {
+     "single": "f82037d4e6128c70667e9ec371f1ef422e817ebc7cc200aa04af14baea3f7789"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope_Atlas"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope_Atlas",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_rope"
+  }
+ },
+ "sheetId": "flowworks_rope_bridge_icon_sheet_2026-11-29",
+ "snapshotId": "dd7024f9cb14441a"
+}

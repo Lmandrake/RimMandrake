@@ -1,0 +1,122 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T18:18:45-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_rope_bridge_icon"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_rope_bridge_icon": {
+   "label": "FlowWorks: the rope bridge menu icon",
+   "slug": "flowworks_rope_bridge_icon",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks: the rope bridge menu icon \u2014 game art",
+   "lead_html": "<p>The rope bridge's build-menu icon is art you kept (2026-10-25): it is offered first, as 'keep what ships now'. A new candidate sits beside it (a second was refused by the judge). A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_SuspensionDeck_Rope",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "rope suspension bridge",
+     "defNames": [
+      "RM_SuspensionDeck_Rope"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope_Atlas",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SuspensionDeck_Rope"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SuspensionDeck_Rope found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/ropeicon_kept.png",
+       "size": {
+        "drawSize": [
+         1,
+         1
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "a 256 px menu icon (UI: no world size)"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/ropeicon_A_span.png",
+       "size": {
+        "drawSize": [
+         1,
+         1
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "a 256 px menu icon (UI: no world size)"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A or B is a new icon; 'keep what ships now' keeps the icon you kept.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_SuspensionDeck_Rope": {
+      "prefill": "ship",
+      "why": "the icon you kept stays unless you pick a new one",
+      "context": "The rope bridge menu icon. ropeicon_kept: the one you kept. A: a short rope span between two posts. (B, a rope coil round planks, was refused by the judge: a loose stake, and it reads as supplies.)"
+     }
+    }
+   }
+  }
+ }
+}

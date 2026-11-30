@@ -1,0 +1,34 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A, B or C is the floor texture, named by the letter in the file names.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_Swale": {
+   "prefill": "A",
+   "why": "judge pick: damp mulch and loam suggest soaking and enrichment, and read as floor",
+   "context": "The swale floor. A: mulch over dark moist loam. B: a grassy damp channel. C: a gravel soaking bed over wet soil."
+  }
+ }
+}

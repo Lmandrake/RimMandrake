@@ -1,0 +1,20 @@
+{
+ "sheet": "flowworks_swale_floor_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:20:43-0800",
+ "caught": "nothing dropped; judge KEEP on all three textures.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_Swale": {
+   "fp": "3dbbb3e4cd2248e7",
+   "verdict": "OK",
+   "note": "three swale floor textures (A mulch loam, B grassy channel, C gravel bed), each a line of six cells on vanilla Soil; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g10_swale.json); the installed columns are today's metal swale and its older renders (history)"
+  }
+ },
+ "dropped": []
+}

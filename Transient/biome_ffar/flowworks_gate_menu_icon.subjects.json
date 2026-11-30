@@ -1,0 +1,118 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T18:20:41-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_gate_menu_icon"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_gate_menu_icon": {
+   "label": "FlowWorks: the drawbridge gate menu icon",
+   "slug": "flowworks_gate_menu_icon",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks: the drawbridge gate menu icon \u2014 game art",
+   "lead_html": "<p>Found while reading the FlowWorks defs for this art pass: the drawbridge gate's build-menu icon is vanilla's plain door, although the gate draws its own pictures. New icons drawn from the gate's own picture. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick; the installed column is vanilla's door.</p>",
+   "rows": [
+    {
+     "key": "RM_DrawbridgeGate",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "drawbridge gate",
+     "defNames": [
+      "RM_DrawbridgeGate"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/Door/DoorSimple_Mover",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_DrawbridgeGate"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_DrawbridgeGate found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_A_closed.png",
+       "size": {
+        "drawSize": [
+         1,
+         1
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "a 256 px menu icon (UI: no world size)"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_B_ajar.png",
+       "size": {
+        "drawSize": [
+         1,
+         1
+        ],
+        "footprint": [
+         1,
+         1
+        ],
+        "source": "a 256 px menu icon (UI: no world size)"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A or B is a new icon; 'keep what ships now' keeps vanilla's door icon.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_DrawbridgeGate": {
+      "prefill": "A",
+      "why": "judge pick",
+      "context": "The gate's menu icon. A: the gate closed in its frame. B: the gate half open."
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "RM_Filth_Tar": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_A_hump.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "4 x 3 cell tar pool, flat stand-in"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_B_stain.png",
+   "size": {
+    "drawSize": [
+     4,
+     3
+    ],
+    "footprint": [
+     4,
+     3
+    ],
+    "source": "4 x 3 cell tar pool, flat stand-in"
+   }
+  }
+ ]
+}

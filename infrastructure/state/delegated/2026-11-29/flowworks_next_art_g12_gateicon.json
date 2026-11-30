@@ -1,0 +1,38 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@734145f360",
+ "subject": "the build-menu icon of the FlowWorks drawbridge gate (RM_DrawbridgeGate)",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/Textures/Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Timber_Closed_south.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_now_vanilla_door.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_A_closed.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gateicon_A_closed_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gateicon_A_closed_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g12_options/gateicon_B_ajar.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gateicon_B_ajar_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gateicon_B_ajar_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "gateicon_A_closed",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Complete timber gate with attached iron fittings, clear wood and metal shapes at small size, and transparent surroundings in the alpha preview. Closely matches the supplied gate reference.",
+   "redo_brief": "",
+   "notes": "Closed silhouette reads clearly as the referenced gate. No blocking flaw visible."
+  },
+  {
+   "candidate": "gateicon_B_ajar",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Timber gate frame with two visibly hinged, attached leaves. The opening and surroundings are transparent in the alpha preview, and the gate remains readable at small size.",
+   "redo_brief": "",
+   "notes": "The ajar pose is an option; no owner requirement specifies a closed pose. No blocking flaw visible."
+  }
+ ],
+ "pick": "gateicon_A_closed",
+ "pick_why": "Its closed silhouette most directly matches the shipped gate and gives the clearest compact menu symbol."
+}

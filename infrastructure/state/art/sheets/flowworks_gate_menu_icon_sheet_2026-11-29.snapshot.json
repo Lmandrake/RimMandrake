@@ -1,0 +1,227 @@
+{
+ "biome": "SUBJECTS_flowworks_gate_menu_icon",
+ "built": "2026-11-29T18:22:17-0800",
+ "census": "Transient/biome_ffar/flowworks_gate_menu_icon.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_DrawbridgeGate": {
+   "columns": {
+    "A": {
+     "single": "2743c5b4705695d2b937b2343079a91dcd275cce95fc17919fe2fbeeb2304bf3"
+    },
+    "B": {
+     "east": "8a4c221fb0ae124b5dc12335b62979315f4e51b1fa699697d94c22f23438ad65",
+     "south": "1bd562ccfcc8c5d90163b4f87294316016d21621a918ca1bdcd445654fc9c0e5"
+    },
+    "C": {
+     "east": "8a4c221fb0ae124b5dc12335b62979315f4e51b1fa699697d94c22f23438ad65"
+    },
+    "D": {
+     "east": "99b75dede6942698b615d1800d05621a6c49c7e7992b91331d75d9190f498a4f",
+     "south": "ce2408a9ce4f96d9556c960f33921fbd04e8d8b7850c4d5b7c9502983cc4e89e"
+    },
+    "E": {
+     "east": "3e2586cdf35b82183c99ba57585b025acab5401314467d39ec45b81888e33455"
+    },
+    "F": {
+     "east": "99b75dede6942698b615d1800d05621a6c49c7e7992b91331d75d9190f498a4f"
+    },
+    "G": {
+     "east": "6fcffdf16bdb989a3e5960f5d8f85651bef5f51f7647b84bb50149a6b4ebcaf9",
+     "south": "6f1de0f661bd6c42d1b34bf59881a29a7f95c062fb69c601d64d611d1679898c"
+    },
+    "H": {
+     "east": "3da615b22d9863539ec271ec9d27f1bbf2d5d6ac06ef1308b4df5668411e921a",
+     "south": "b4d495f845a129ae9d5e7c6f8e05c58308fa95c60760211ccefd8c67098da4e6"
+    },
+    "I": {
+     "east": "3da615b22d9863539ec271ec9d27f1bbf2d5d6ac06ef1308b4df5668411e921a"
+    },
+    "J": {
+     "east": "de41a9e39740866bf3b30e525c78c0b95bb76e59921a41a0ef47336eb2933df7",
+     "south": "c58b764ea89f627770353dc6e38a4831045549869bcd854bfc2b54598378294e"
+    },
+    "K": {
+     "east": "de41a9e39740866bf3b30e525c78c0b95bb76e59921a41a0ef47336eb2933df7"
+    },
+    "L": {
+     "east": "82d9dc1dc86323a2c941b81bf8c59a48f03dd8617810ce4c7766b26144e57b44",
+     "south": "3e55172bc44cf60413178bdee394b86357d723d8c90a3e6951122c5759b246d4"
+    },
+    "M": {
+     "east": "82d9dc1dc86323a2c941b81bf8c59a48f03dd8617810ce4c7766b26144e57b44"
+    },
+    "N": {
+     "east": "7363149f1ed78f478514d828791e7a0b9605fc18c4fceccfea0d9bdecf140ace",
+     "south": "1acf2b08e91db1e548f17420579ce8f7ee611fbd086d07d2e83d212a381959f8"
+    },
+    "O": {
+     "east": "174167935e4b8d22402c5902e534ae0e027786f7169dc3e876a5d3fa180b757d",
+     "south": "c844dc15e725f01466b5d4c24567af4c4db59392d745d32d86b5fd984bb23a9a"
+    },
+    "P": {
+     "east": "920861db757fb60ff585126c4ba065a70311ddbb0c3ac5a5e870e2841a5472a8"
+    },
+    "Q": {
+     "east": "174167935e4b8d22402c5902e534ae0e027786f7169dc3e876a5d3fa180b757d"
+    },
+    "R": {
+     "east": "567cb3e53623a16b0a6560b1d50495168301cd6f85103cd9c69bb0e1fff93d07",
+     "south": "11efb346f8e86ddc77466655805ef020253c9e3e55e88bb4fc0b0d9c1077ae1f"
+    },
+    "S": {
+     "east": "567cb3e53623a16b0a6560b1d50495168301cd6f85103cd9c69bb0e1fff93d07"
+    },
+    "T": {
+     "east": "3227bd892fbd45921741befd0d9c0b56b8591168268b66e6ad7dbf8e5bb1b20b",
+     "south": "f1b00f79acba8a31c7c19701f1ff04056b34d0d9fb772c10bedd66f86df066a1"
+    },
+    "U": {
+     "east": "3227bd892fbd45921741befd0d9c0b56b8591168268b66e6ad7dbf8e5bb1b20b"
+    },
+    "V": {
+     "east": "1b77194da4460edbd7f218cbd99dccc1670e2718242d4431835e73969f36663a",
+     "south": "447286e4f47e87a3c28105dcc9e9e0ca2d9c6687ef288a18737246836a2f43a7"
+    },
+    "W": {
+     "east": "1b77194da4460edbd7f218cbd99dccc1670e2718242d4431835e73969f36663a"
+    },
+    "X": {
+     "east": "45f62b8e337f8d713f15e0044c2037b4b869512c57294e67417a64109d5397fc",
+     "south": "7ff92cfb82ca2579c3eb1564f6bae184a3ab6eed84ebbdbefefeb60ce741e8a3"
+    },
+    "Y": {
+     "east": "89969484f65efc32adf101d9a1ede57fc2737bac2f3a50a2999fe31cedffbe01"
+    },
+    "Z": {
+     "east": "45f62b8e337f8d713f15e0044c2037b4b869512c57294e67417a64109d5397fc"
+    },
+    "a": {
+     "east": "cd7e182067f5894aac0f88169b6608277a0fc2e1fc70305d113925e23d01c85d",
+     "south": "989c0f7e9266cab33a956ba935210bd24e679f56da9a963610c3a757dcfbc910"
+    },
+    "b": {
+     "east": "9b36e1a2f2185708c389b0f6088f1cc5bb8e7fd06335fbdc90c37d56ee2b3410",
+     "south": "a12c6d80b9cdf022e2c037a891ddd56f87cfdb67f932f3e724c530e9abc9ba05"
+    },
+    "c": {
+     "east": "89969484f65efc32adf101d9a1ede57fc2737bac2f3a50a2999fe31cedffbe01"
+    },
+    "d": {
+     "east": "3e2586cdf35b82183c99ba57585b025acab5401314467d39ec45b81888e33455"
+    },
+    "e": {
+     "east": "920861db757fb60ff585126c4ba065a70311ddbb0c3ac5a5e870e2841a5472a8"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/Door/DoorSimple_Mover",
+    "B": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Futuristic",
+    "C": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Futuristic",
+    "D": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Industrial",
+    "E": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Industrial",
+    "F": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Industrial",
+    "G": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Modern",
+    "H": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Modern",
+    "I": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Closed_Modern",
+    "J": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Futuristic",
+    "K": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Futuristic",
+    "L": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Industrial",
+    "M": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Industrial",
+    "N": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern",
+    "O": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern",
+    "P": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern",
+    "Q": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern",
+    "R": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Scrapper",
+    "S": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Scrapper",
+    "T": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Steel_Closed",
+    "U": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Steel_Closed",
+    "V": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Steel_Open",
+    "W": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Steel_Open",
+    "X": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Timber_Open",
+    "Y": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Timber_Open",
+    "Z": "Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Timber_Open",
+    "a": "_byname",
+    "b": "_byname",
+    "c": "_byname",
+    "d": "_byname",
+    "e": "_byname"
+   },
+   "labels": {
+    "A": "render dregen_RM_FloatstoneDoor_DoorSimpleMover_v1",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render ",
+    "D": "IN GAME \u2014 FlowWorks",
+    "E": "render RM_DrawbridgeGate_Closed_Industrial",
+    "F": "render ",
+    "G": "IN GAME \u2014 FlowWorks",
+    "H": "render RM_DrawbridgeGate_Closed_Modern_rd1a",
+    "I": "render ",
+    "J": "IN GAME \u2014 FlowWorks",
+    "K": "render ",
+    "L": "IN GAME \u2014 FlowWorks",
+    "M": "render ",
+    "N": "IN GAME \u2014 FlowWorks",
+    "O": "render RM_DrawbridgeGate_Open_Modern_rd1a",
+    "P": "render RM_DrawbridgeGate_Open_Modern",
+    "Q": "render ",
+    "R": "IN GAME \u2014 FlowWorks",
+    "S": "render ",
+    "T": "IN GAME \u2014 FlowWorks",
+    "U": "render ",
+    "V": "IN GAME \u2014 FlowWorks",
+    "W": "render ",
+    "X": "IN GAME \u2014 FlowWorks",
+    "Y": "render RM_DrawbridgeGate_Timber_Open",
+    "Z": "render ",
+    "a": "render RM_DrawbridgeGate_Closed_Scrapper",
+    "b": "render RM_DrawbridgeGate_Timber_Closed",
+    "c": "render RM_DrawbridgeGate_Timber_Open",
+    "d": "render RM_DrawbridgeGate_Closed_Industrial",
+    "e": "render RM_DrawbridgeGate_Open_Modern"
+   },
+   "pools": [],
+   "res": "Things/Building/Door/DoorSimple_Mover",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "shownBase": [],
+   "subject_key": "drawbridgegate"
+  }
+ },
+ "sheetId": "flowworks_gate_menu_icon_sheet_2026-11-29",
+ "snapshotId": "2b5d161aba55f790"
+}

@@ -1,0 +1,32 @@
+{
+ "RM_SuspensionDeck_Rope": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/ropeicon_kept.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "a 256 px menu icon (UI: no world size)"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/ropeicon_A_span.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "a 256 px menu icon (UI: no world size)"
+   }
+  }
+ ]
+}

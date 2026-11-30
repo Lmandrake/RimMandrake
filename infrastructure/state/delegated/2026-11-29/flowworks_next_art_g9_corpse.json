@@ -1,0 +1,54 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@9caf7a0162",
+ "subject": "the sign over a dead body fully under tar (FlowWorks)",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_A_hump.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_A_hump_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_A_hump_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_A_hump_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_A_hump_sprite_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_B_stain.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_B_stain_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_B_stain_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_B_stain_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_B_stain_sprite_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_C_boot.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g9_11_options/corpse_C_boot_sprite.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_C_boot_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_C_boot_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/corpse_C_boot_sprite_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "corpse_A_hump",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A still, elongated tar mound with connected contours, no froth or bubbles, and transparent surroundings. Its silhouette remains visible at play zoom.",
+   "redo_brief": "",
+   "notes": "Answers the still-shape option. Subtle contrast is polish, not a refusal."
+  },
+  {
+   "candidate": "corpse_B_stain",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A flat, body-shaped stain with no froth or bubbles. The silhouette contrasts clearly with the tar at play zoom, and the alpha view shows transparent surroundings.",
+   "redo_brief": "",
+   "notes": "Answers the stain option and clearly distinguishes the corpse sign from the living sign."
+  },
+  {
+   "candidate": "corpse_C_boot",
+   "verdict": "REDO",
+   "violated": "E4",
+   "quote": "a sign for a hidden corpse that reads different from the living sign: a still shape or a stain, no froth and no bubbles",
+   "seen": "A brown, creased leather boot toe appears exposed within a black tar rim. It reads as visible footwear rather than a surface sign over a fully hidden corpse.",
+   "redo_brief": "Replace the exposed leather toe with an uninterrupted tar-covered still shape or a flat stain, retaining transparent surroundings and no froth or bubbles.",
+   "notes": "The hidden-corpse requirement is applicable and attainable; alpha and the absence of froth and bubbles pass."
+  }
+ ],
+ "pick": "corpse_B_stain",
+ "pick_why": "Its body-shaped stain communicates a corpse most clearly at play zoom and remains distinct from the living froth ring."
+}

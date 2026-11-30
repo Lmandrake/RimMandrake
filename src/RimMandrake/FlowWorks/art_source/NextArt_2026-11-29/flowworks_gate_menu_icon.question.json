@@ -1,0 +1,30 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A or B is a new icon; 'keep what ships now' keeps vanilla's door icon.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_DrawbridgeGate": {
+   "prefill": "A",
+   "why": "judge pick",
+   "context": "The gate's menu icon. A: the gate closed in its frame. B: the gate half open."
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "biome": "SUBJECTS_flowworks_swale_floor",
+ "built": "2026-11-29T18:18:34-0800",
+ "census": "Transient/biome_ffar/flowworks_swale_floor.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_Swale": {
+   "columns": {
+    "A": {
+     "single": "bef2994262171ba776c3c518e027863989a61ed8a11bb3a3f9ac9de34b878eee"
+    },
+    "B": {
+     "single": "da82ad4daa086754d4c71c246c759b54d5b71582b4121d8baea2df87e6c464e3"
+    },
+    "C": {
+     "single": "211e1f9cb18ff2d983b0ae961643e9389760ff62ee6881ede884a0bb7dfaecff"
+    },
+    "D": {
+     "single": "55456759d443b7d04eba0bdd5d0f2313a7053f77cf452645d1043e087b2e5fd3"
+    }
+   },
+   "graphic_of": {
+    "A": "Things/Building/FlowWorks/Canals/RM_Swale",
+    "B": "Things/Building/FlowWorks/Canals/RM_Swale",
+    "C": "Things/Building/FlowWorks/Canals/RM_Swale",
+    "D": "Things/Building/FlowWorks/Canals/RM_Swale"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_Swale_v3",
+    "C": "render RM_Swale_v2",
+    "D": "render RM_Swale"
+   },
+   "pools": [],
+   "res": "Things/Building/FlowWorks/Canals/RM_Swale",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "shownBase": [],
+   "subject_key": "swale"
+  }
+ },
+ "sheetId": "flowworks_swale_floor_sheet_2026-11-29",
+ "snapshotId": "a335734ef1b3acbc"
+}
