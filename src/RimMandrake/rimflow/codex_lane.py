@@ -127,6 +127,20 @@ def unit_alive(unit):
 
 # ---- which tickets (pure) -------------------------------------------------------------------------------------------
 
+def parked(it, now):
+    """-> why the ticket of tick facts `it` is parked, else None. The tick (list_dispatch.block_facts) writes a block
+    that holds as `waits_on` (its blocker is still open) or as `blocked` (no open blocker); both park it, as does a
+    dated wait still ahead. Reading only `blocked` sent two tickets blocked on an open item to Codex on 2026-11-30
+    (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)."""
+    if it.get("waits_on"):
+        return "parked: it waits on the open item(s) %s" % ", ".join(it["waits_on"])
+    if it.get("blocked"):
+        return "parked: a block"
+    if it.get("wait_until") and it["wait_until"] > now:
+        return "parked: a dated wait"
+    return None
+
+
 def eligible(it, rx, now):
     """-> (ok, why): a ticket of `list_home.py offer` (not parked, not one mod's work) whose outcome check fails now and
     runs a selftest or an acceptance script, and that only needs offline work."""
@@ -143,8 +157,9 @@ def eligible(it, rx, now):
         return False, "its check does not fail now"
     if it.get("off") or it.get("off_unreadable"):
         return False, "switched off"
-    if it.get("blocked") or (it.get("wait_until") and it["wait_until"] > now):
-        return False, "parked: a block or a dated wait"
+    why = parked(it, now)
+    if why:
+        return False, why
     if it.get("claimed"):
         return False, "claimed: %s" % it["claimed"]
     if it.get("judge") or it.get("shape_due") or it.get("route"):
@@ -211,7 +226,10 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             continue
         if r.get("state") == "built":
             out["take"].append(iid)
-            if account[0]:
+            pw = parked(items[iid], now)
+            if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
+                row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
+            elif account[0]:
                 out["land"].append(iid)
                 row(iid, "codex_land", "Codex's result passes its check: one Sonnet lander reads and lands it")
             else:

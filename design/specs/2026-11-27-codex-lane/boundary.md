@@ -56,6 +56,14 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   ticket goes to Codex, and every ticket stays with the Claude lane.
 - **a mod ticket is never sent**: a ticket that is one mod's work (`mod_work`, a `mod:` home or a mod folder in its
   title), or whose mod reading could not be made, is never sent to Codex.
+- **a parked ticket is never sent**: a ticket that is parked is never sent to Codex. Parked means a block that holds
+  (`priority.block_holds`), whether its blocker is still open (the tick's `waits_on`) or not (`blocked`), or a dated
+  wait still ahead. Failure that happened, 2026-11-30 2:01 AM PST: two tickets blocked on an open item went to Codex,
+  because the lane read only `blocked`, and the tick writes `blocked` false when the blocker is open
+  (`list_dispatch.block_facts`); item `RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY`.
+- **a parked ticket's result is not landed**: a built result whose ticket is parked at the tick (a block or a dated
+  wait that came after the send) launches no lander. The result stays `built`, and the first tick that reads the
+  ticket unparked launches its lander.
 - **a result that fails its check is not landed**: a Codex result whose check does not hold in its scratch clone
   launches no lander and lands nothing; the item gets a note and goes back to the Claude lane.
 - **his codex share is left**: when Codex is at or under its leave line in the account plan (his share of the Codex
@@ -86,7 +94,7 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 - `sent` -> `void`: the unit is gone with no result, or Codex gave no answer, or the gate refused. The next tick may
   send it again (`void_seen`); after `max_voids_per_item` system failures in a row it is `stopped`, and the Claude lane
   takes it.
-- `built` -> `landing`: the Sonnet lander was launched. A refused launch leaves it `built` for the next tick whose
+- `built` -> `landing`: the Sonnet lander was launched. A ticket that is parked at the tick leaves it `built`. A refused launch leaves it `built` for the next tick whose
   account gate goes.
 - `built` -> `gone`: the ticket is no longer open with a failing check (closed or fixed by another route), so no
   lander starts. Final: the lane never sends it again.

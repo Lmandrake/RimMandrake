@@ -186,6 +186,53 @@ def t_a_mod_ticket_is_never_sent():
         assert not CL.eligible(it, CL.check_rx(cfg()), NOW)[0], it
 
 
+def t_a_parked_ticket_is_never_sent():
+    # the shape the tick writes (list_dispatch.block_facts): a block on an OPEN item is `waits_on` with `blocked` False.
+    # 2026-11-30 2:01 AM PST: two such tickets went to Codex (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
+    cases = {"W1": item(waits_on=["RIMMANDRAKE_BUILD_THE_TABLE_FIRST"]), "W2": item(blocked=True),
+             "W3": item(wait_until=NOW + 3600)}
+    for iid, it in cases.items():
+        ok, why = CL.eligible(it, CL.check_rx(cfg()), NOW)
+        assert not ok and "parked" in why, (iid, why)
+        fxo = Fx()
+        tick({iid: it}, fxo)
+        assert fxo.codex == [], (iid, "sent to Codex while parked", fxo.codex)
+    # the real tick facts: a ticket blocked on an open item reads waits_on, blocked False (the shape tested above)
+    import model as LM
+    from rimflow import priority as PR
+    a = LM.Item("A", 0)
+    a.state, a.blocked, a.blocked_on, a.blocked_kind = "proposed", True, "B", "item"
+    b = LM.Item("B", 1)
+    b.state = "proposed"
+
+    class W(object):
+        items = {"A": a, "B": b}
+    assert PR.block_holds(W, a, NOW)
+    assert LD.block_facts(W, a, NOW) == (["B"], False), LD.block_facts(W, a, NOW)
+    # an unparked ticket still goes (a wait that has passed, an empty waits_on)
+    assert CL.eligible(item(waits_on=[], wait_until=NOW - 60), CL.check_rx(cfg()), NOW)[0]
+
+
+def t_a_parked_tickets_result_is_not_landed():
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job = _job(tmp)
+    assert CL.work(job, _work_fx(tmp, "holds")[1])["state"] == "built"
+    for park in ({"waits_on": ["RIMMANDRAKE_BUILD_THE_TABLE_FIRST"]}, {"blocked": True}, {"wait_until": NOW + 3600}):
+        fresh_state()
+        st = {"codex_lane": {"items": {"A": {"state": "sent", "job": job, "unit": "u", "at": NOW - 60}}}}
+        LD._write(os.path.join(LD.sdir(), "state.json"), st)
+        fxo = Fx()
+        LD.tick(cfg(), True, fx=fxo.tick_fx({"A": item(**park)}), now=NOW)
+        assert fxo.landers == [], (park, "a lander for a parked ticket", fxo.landers)
+        assert fxo.codex == [], (park, fxo.codex)
+        rec = LD._read(os.path.join(LD.sdir(), "state.json"), {})["codex_lane"]["items"]["A"]
+        assert rec["state"] == "built", (park, rec)
+        # unparked at a later tick: its one lander goes
+        fxo2 = Fx()
+        LD.tick(cfg(), True, fx=fxo2.tick_fx({"A": item()}), now=NOW + 600)
+        assert len(fxo2.landers) == 1, (park, fxo2.landers)
+
+
 def _job(tmp, effect=CHECK):
     job = os.path.join(tmp, "job")
     os.makedirs(job, exist_ok=True)
@@ -422,6 +469,7 @@ def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
              t_a_member_of_a_live_bundle_or_run_is_never_sent, t_room_ample_sends_none, t_a_mod_ticket_is_never_sent,
+             t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
