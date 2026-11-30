@@ -53,12 +53,15 @@ class Fake(threading.Thread):
             return {"success": True, "sizeX": MAP, "sizeZ": MAP}
         if tool == "jawa/build_batch":
             return {"success": True, "placed": 2, "failed": 0}
-        if tool == "jawa/mod_settings_field":
-            if a.get("action") == "set":
+        if tool == "jawa/mod_settings_fields":
+            # the batch tool joint_check._probe posts through (77d9661818): the read comes before the set, so a request
+            # answers the serial it found, and the next read sees the bumped serial and the request's result
+            before = str(self.serial)
+            if a.get("setField"):
                 self.serial += 1
-                self.result = json.dumps(self.joints if a.get("value") == "joints" else {"success": True})
-                return {"success": True}
-            return {"success": True, "value": self.serial if a.get("field") == "serial" else self.result}
+                self.result = json.dumps(self.joints if a.get("setValue") == "joints" else {"success": True})
+                return {"success": True, "values": {"serial": before}, "set": {"field": a["setField"]}}
+            return {"success": True, "values": {"serial": before, "result": self.result}}
         return {"success": True}
 
     def serve(self, conn):
