@@ -1,0 +1,3 @@
+A launched (detached) run never renews its rimflow lease, so the lease lapses 45 min after the take while the run still works; its run record lives only on the machine that launched it. Before 8f53feb940 a bundle on the other machine could take the ticket and redo the work (2026-11-30: the early-look ticket was built twice). work_bundle.lease_hold now holds a lapsed lease whose role_unit names a run until a 'DETACHED run <unit> ended' note or 5 h. A second item claimed by hand inside one brief gets no end note of its own: it stays held the full 5 h.
+item: RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP
+home: design/specs/2026-11-24-work-bundles/boundary.md
