@@ -760,6 +760,9 @@ def _launch_door(env):
     Conductor window: the planted brief must come back before the start (exit 5). Then as a launched run: it must start
     and return the fault after. The first play sends nothing, so the second still reads the planted sentence."""
     code = ("import sys; sys.path.insert(0, %r); import detached_helper as D; D.launch = D.OWN_LAUNCH = lambda *a, **k: (0, 'started');"
+            # the planted launch starts nothing, so the real machine's load is no part of the recheck: an idle stand-in
+            # reading, or the hand-launch load hold (exit 2) reads as a broken door whenever the machine is over its line
+            "D.LOAD_READER = lambda: {'load1': 0.0, 'load5': 0.0, 'load15': 0.0, 'cores': 64};"
             "sys.exit(D.main(['launch', '--seat', 'BENCH', '--item', 'PLANT_A_LAUNCH_RECHECK', '--budget-usd', '0', '--brief', %r]))"
             % (RIMFLOW, PLANT))
     conductor = {k: v for k, v in env.items() if k != "RM_ROLE_UNIT"}
