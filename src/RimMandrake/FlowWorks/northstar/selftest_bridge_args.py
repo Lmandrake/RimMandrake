@@ -24,6 +24,8 @@ DRIVERS = tuple(sorted(
     if not os.path.basename(f).startswith("selftest_") and JAWA.search(open(f, encoding="utf-8").read())))
 # a driver's own call() wrapper consumes these before the bridge sees them (validation_core's _answer, concept_scenes' allow_refusal)
 LOCAL_KW = ("_answer", "allow_refusal")
+# RimBridge.call(self, tool, params=None, check=True) (Utils/rimbridge_client.py): its own keyword beside a params dict
+CLIENT_KW = ("check",)
 # bridge tools that live in the core RimBridge server, not in JawaBench.BridgeTools: not checkable here
 EXTERNAL_OK = ()
 
@@ -50,7 +52,13 @@ def check_source(src, sigs, name="<src>"):
             if tool not in sigs:
                 out.append("%s:%d unknown tool %s" % (name, n.lineno, tool))
                 continue
-            bad = [k.arg for k in n.keywords if k.arg and k.arg not in LOCAL_KW and k.arg not in sigs[tool]]
+            if len(n.args) > 1 and isinstance(n.args[1], ast.Dict):
+                # RimBridge.call(tool, params, check=...): the dict's keys reach the bridge, a keyword is the client's own
+                keys = [k.value for k in n.args[1].keys if isinstance(k, ast.Constant) and isinstance(k.value, str)]
+                bad = [k for k in keys if k not in sigs[tool]]
+                bad += [k.arg for k in n.keywords if k.arg and k.arg not in CLIENT_KW]
+            else:
+                bad = [k.arg for k in n.keywords if k.arg and k.arg not in LOCAL_KW and k.arg not in sigs[tool]]
             if bad:
                 out.append("%s:%d %s has no parameter %s (declared: %s)" % (name, n.lineno, tool, bad, sigs[tool]))
     return out
@@ -74,6 +82,15 @@ check("control: the right names pass", check_source('B.call("jawa/set_draft", pa
 check("the driver glob found the drivers (not an empty loop)", len(DRIVERS) >= 15, DRIVERS)
 check("a single-quoted driver is covered (concept_scenes.py, the Stage 3 scenes)", "concept_scenes.py" in DRIVERS, DRIVERS)
 check("can-fail: a single-quoted wrong name is caught", check_source("S.call('jawa/set_draft', pawnId=1, draft=True)", sigs) != [])
+# RimBridge.call(tool, params=None, check=True) (rimbridge_client.py): with the params as a positional dict, `check=` is the
+# client's own argument and the dict's keys are what the bridge gets (visit 14 note: water_one_surface_live.py's check=False
+# was read as a bridge parameter)
+check("control: the client's check= beside a params dict passes",
+      check_source('B.call("jawa/set_draft", {"pawnId": 1, "drafted": True}, check=False)', sigs) == [])
+check("can-fail: a wrong name inside a params dict is caught",
+      check_source('B.call("jawa/set_draft", {"pawnId": 1, "draft": True}, check=False)', sigs) != [])
+check("can-fail: a stray keyword beside a params dict is caught",
+      check_source('B.call("jawa/set_draft", {"pawnId": 1, "drafted": True}, drafted=True)', sigs) != [])
 
 
 def returned_fields(tool):

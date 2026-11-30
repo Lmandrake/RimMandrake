@@ -254,8 +254,10 @@ def faults(w, proof, ox, oz, need, fails):
     res["STEEL_WINCH_LINKS"] = (need(kv.get("winch") == "True", "can-fail: a steel winch does link", t), t)
     # 3 the order shows itself: the selected winch's readout names the order
     proof("ProofOrder", "%d,%d;raise" % (X + 1, Z))
-    info = w.call("jawa/list_things", rect="%d,%d,%d,%d" % (X, Z - 1, 1, 3), limit=20, includeInspect=True) or {}
-    texts = [str(i.get("inspect") or i.get("inspectString") or "") for i in info.get("things") or []]
+    # jawa/inspect_string is the inspect pane (list_things has no inspect text): `inspect` is the pane's lines, as a list
+    info = w.call("jawa/inspect_string", rect="%d,%d,%d,%d" % (X, Z - 1, 1, 3), limit=20) or {}
+    texts = ["\n".join(map(str, i.get("inspect") or [])) if isinstance(i.get("inspect"), list) else str(i.get("inspect") or "")
+             for i in info.get("things") or []]
     hit = [s for s in texts if "Raise ordered" in s]
     line = w.call("jawa/static_call", type="RimMandrake.FlowWorks.Pits.RM_DrawbridgeProofs", method="ProofOrderLine", args="%d,%d" % (X + 1, Z)) or {}
     txt = str(line.get("result") or line)
