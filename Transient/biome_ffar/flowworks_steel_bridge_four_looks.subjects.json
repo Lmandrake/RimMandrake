@@ -11,7 +11,7 @@
    "slug": "flowworks_steel_bridge_four_looks",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks steel bridge, four looks: railings and cables \u2014 game art",
+   "title": "FlowWorks steel bridge, four looks: railings and cables — game art",
    "lead_html": "<p>Your walk 5, station 52: <i>\"Steel bridge railings on looks stupid: they are like wooden railroad ties on a steel bridge, they should be a steel fence, save for heavy bridge. The chains in the air for the steel bridge are ridiculously large (each link is huge), should just be steel cabling. Industrial cabling also is ridiculously large. Modern look seems reasonable. Futuristic should have even thinner lines and seem sleek, elegant, almost spider-web-like.\"</i></p><p>One row per look. Each picture is one bridge over a pit, railings off above and on below, a vanilla human on the deck. The <b>_now</b> picture is what ships. A and B are new: a steel-fence railing and thin steel cable. Towers, deck and anchors are the shipped art. A judge that did not draw them (GPT) kept every option shown. In round 1 it sent the four Scrapper and Industrial options back, because the rear hangers stopped short of the deck. Now they land on the deck rail. Each row is prefilled with a guess only. Nothing is installed until you pick; the next FlowWorks version takes the pick.</p>",
    "rows": [
     {
@@ -318,23 +318,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A and B are the new pictures on this row; 'keep what ships now' is the _now picture.",
+    "explain": "A and B are the new pictures on this row; 'keep what ships now' is the _now picture. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
-     ],
-     [
-      "C",
-      "use option C"
-     ],
-     [
-      "D",
-      "use option D"
+      "use the _B picture"
      ],
      [
       "ship",

@@ -11,7 +11,7 @@
    "slug": "flowworks_corpse_under_tar_sign",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks: the sign over a body under tar \u2014 game art",
+   "title": "FlowWorks: the sign over a body under tar — game art",
    "lead_html": "<p>A living pawn fully under tar shows a ring of froth and bubbles; a dead body shows nothing, so the player cannot find it (next-version README). Options for a corpse sign that reads different: a still shape or a stain, no froth, no bubbles. Each picture: the living sign as it ships (left) and the corpse sign (right) on a tar pool, a vanilla human beside it for scale. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -86,19 +86,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A, B or C is the corpse sign, named by the letter in the file names.",
+    "explain": "A or B is the corpse sign, named by the letter in the file names. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
-     ],
-     [
-      "C",
-      "use option C"
+      "use the _B picture"
      ],
      [
       "ship",

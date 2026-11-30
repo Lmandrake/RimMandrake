@@ -11,7 +11,7 @@
    "slug": "flowworks_heavy_bridge_four_looks",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks heavy bridge, four looks: cables, railings kept \u2014 game art",
+   "title": "FlowWorks heavy bridge, four looks: cables, railings kept — game art",
    "lead_html": "<p>Your walk 5, station 52, on the heavy bridge: the railings should be a steel fence <i>\"save for heavy bridge\"</i>, so the heavy bridge keeps its railings. The chain and the thick Industrial cable are the same as on the steel bridge, so they thin here too.</p><p>One row per look. Each picture is one bridge over a pit, railings off above and on below, a vanilla human on the deck. The <b>_now</b> picture is what ships. Option A changes only the cable. Heavy Modern and heavy Futuristic ship as a plain deck with no towers and no cables. They are shown for review, and no new picture is offered for them. Pick 'redraw' to have them drawn with towers like the Scrapper and Industrial heavy bridges. A judge that did not draw the options (GPT) kept each option. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -262,23 +262,11 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A is the new picture on this row; 'keep what ships now' is the _now picture.",
+    "explain": "A is the new picture on this row; 'keep what ships now' is the _now picture. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
-     ],
-     [
-      "B",
-      "use option B"
-     ],
-     [
-      "C",
-      "use option C"
-     ],
-     [
-      "D",
-      "use option D"
+      "use the _A picture"
      ],
      [
       "ship",

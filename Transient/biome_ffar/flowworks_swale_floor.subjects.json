@@ -11,7 +11,7 @@
    "slug": "flowworks_swale_floor",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks: the swale as a soaking floor \u2014 game art",
+   "title": "FlowWorks: the swale as a soaking floor — game art",
    "lead_html": "<p>Your words, 2026-11-14: <i>\"The Swale should be a floor-tile type that encourages rapid water absorption and transforms nearby terrain to fertile soil, not a weird metal slide-looking piece of furniture.\"</i> Three floor textures, each laid as a line of six cells across vanilla soil. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick; the installed columns are today's metal swale.</p>",
    "rows": [
     {
@@ -100,19 +100,19 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A, B or C is the floor texture, named by the letter in the file names.",
+    "explain": "A, B or C is the floor texture, named by the letter in the file names. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "C",
-      "use option C"
+      "use the _C picture"
      ],
      [
       "ship",

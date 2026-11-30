@@ -11,7 +11,7 @@
    "slug": "flowworks_concealed_pit_tell",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks concealed pit lid: the edge tell \u2014 game art",
+   "title": "FlowWorks concealed pit lid: the edge tell — game art",
    "lead_html": "<p>Your walk 5, station 44: <i>\"Concealed pits should literally look like their surrounding ground cover (i.e. concealed) with only minor \"tells\" to show how it's different (such as tarp-like ragged edges all around the edge of the region). You shouldn't see all of this infrastructure at all.\"</i></p><p>The concealed lid is a new design, so this sheet offers options, not one answer. In every picture the covered region (3 x 4 cells) shows the ground's own terrain, the same as around it. The only art is the tell along its edge. Each option is shown over soil, sand and grass (left to right), with a vanilla human for scale. A judge that did not draw them (GPT) kept all four. Nothing is installed until you pick; the next FlowWorks version builds the lid.</p>",
    "rows": [
     {
@@ -114,23 +114,23 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A to D are the four ways to draw the tell, named by the letter in the file names.",
+    "explain": "A to D are the four ways to draw the tell, named by the letter in the file names. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "C",
-      "use option C"
+      "use the _C picture"
      ],
      [
       "D",
-      "use option D"
+      "use the _D picture"
      ],
      [
       "redraw",

@@ -11,7 +11,7 @@
    "slug": "flowworks_tossed_flame",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks tossed flame: the object and its trail \u2014 game art",
+   "title": "FlowWorks tossed flame: the object and its trail — game art",
    "lead_html": "<p>Your walk 5, station 84: <i>\"We need to add an animation of \"tossing a flame\" as a small burning object trailing cinders/smoke rather than just having fire simply appear at the indicated spot.\"</i></p><p>Two choices, one per row: the burning OBJECT (A, B or C, each shown with the same trail), and its TRAIL (A or B, each shown behind the same object). Each picture is one frame of the flight at true scale, with a vanilla human. A judge that did not draw them (GPT) kept all five. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -168,19 +168,19 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "Pick one letter per row: the object row and the trail row are separate choices.",
+    "explain": "Pick one letter per row: the object row and the trail row are separate choices. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "C",
-      "use option C"
+      "use the _C picture"
      ],
      [
       "redraw",

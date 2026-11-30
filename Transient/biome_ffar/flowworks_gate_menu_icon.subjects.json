@@ -11,7 +11,7 @@
    "slug": "flowworks_gate_menu_icon",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks: the drawbridge gate menu icon \u2014 game art",
+   "title": "FlowWorks: the drawbridge gate menu icon — game art",
    "lead_html": "<p>Found while reading the FlowWorks defs for this art pass: the drawbridge gate's build-menu icon is vanilla's plain door, although the gate draws its own pictures. New icons drawn from the gate's own picture. A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick; the installed column is vanilla's door.</p>",
    "rows": [
     {
@@ -86,15 +86,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A or B is a new icon; 'keep what ships now' keeps vanilla's door icon.",
+    "explain": "A or B is a new icon; 'keep what ships now' keeps vanilla's door icon. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "ship",

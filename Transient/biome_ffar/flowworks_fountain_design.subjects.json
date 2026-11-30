@@ -11,7 +11,7 @@
    "slug": "flowworks_fountain_design",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks fountain: pick its design \u2014 game art",
+   "title": "FlowWorks fountain: pick its design — game art",
    "lead_html": "<p>The fountain that pumps its own rain (FlowWorks 0.2.0), your words of 2026-10-23: <i>\"simple fountains that allow their water to fall out and flow over the ground. The water can be captured in a surrounding ditch then pumped back to the fountain\"</i>.</p><p>Three designs, drawn 2026-10-23 and never ruled. Today's judge (GPT) refused all three for a drawn black outline. Each was redrawn once without it, and the judge kept all three. Each one spills its water out through a front spillway onto the ground. Pick one design. After your pick come its dry picture (fountain off) and its falling-water frames. The fountain has no def yet, so this row is keyed to the liquid pump that sends the water back (the installed columns are the pump's). Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -100,19 +100,19 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A, B or C is the fountain design, named by the letter in the file names.",
+    "explain": "A, B or C is the fountain design, named by the letter in the file names. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use design A"
+      "use the _A design"
      ],
      [
       "B",
-      "use design B"
+      "use the _B design"
      ],
      [
       "C",
-      "use design C"
+      "use the _C design"
      ],
      [
       "redraw",

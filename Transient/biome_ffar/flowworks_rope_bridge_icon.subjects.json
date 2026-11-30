@@ -11,7 +11,7 @@
    "slug": "flowworks_rope_bridge_icon",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks: the rope bridge menu icon \u2014 game art",
+   "title": "FlowWorks: the rope bridge menu icon — game art",
    "lead_html": "<p>The rope bridge's build-menu icon is art you kept (2026-10-25): it is offered first, as 'keep what ships now'. A new candidate sits beside it (a second was refused by the judge). A judge that did not draw them (GPT) checked each one. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -86,23 +86,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A or B is a new icon; 'keep what ships now' keeps the icon you kept.",
+    "explain": "A is the one new icon (a rope span between two posts); 'keep the icon you kept' keeps the icon you kept on 2026-10-25. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
-     ],
-     [
-      "B",
-      "use option B"
-     ],
-     [
-      "C",
-      "use option C"
+      "use the new icon _A (a rope span between two posts)"
      ],
      [
       "ship",
-      "keep what ships now"
+      "keep the icon you kept"
      ],
      [
       "redraw",

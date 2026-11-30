@@ -11,7 +11,7 @@
    "slug": "flowworks_placeholder_arts",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks: four placeholder arts redrawn \u2014 game art",
+   "title": "FlowWorks: four placeholder arts redrawn — game art",
    "lead_html": "<p>The four placeholder or borrowed arts of the FlowWorks 0.2.0 ticket RIMMANDRAKE_REDRAW_FLOWWORKS_FOUR_PLACEHOLDER_ARTS_FOR_ZERO_TWO: the gravel pile (today vanilla rubble), the sunk geyser's plume bubble (today Biotech's vat bubble), the Modern hose reel's paid-out hose (beige behind a red drum), and the icons of every four-looks menu. One row per art. A judge that did not draw them (GPT) kept every option shown; plume bubble B was refused (it read as splashes, not bubbles) and is not offered. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -290,15 +290,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A and B are the new pictures on each row, named by the letter in their file names.",
+    "explain": "A and B are the new pictures on each row, named by the letter in their file names. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "ship",

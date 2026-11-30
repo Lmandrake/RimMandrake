@@ -11,7 +11,7 @@
    "slug": "flowworks_tank_fill_gauge",
    "subjects": true,
    "ground_terrain": "Soil",
-   "title": "FlowWorks tanks: the fill gauge on the side \u2014 game art",
+   "title": "FlowWorks tanks: the fill gauge on the side — game art",
    "lead_html": "<p>His words, 2026-11-23: <i>\"Tanks SHOULD have a clear indicator on the side showing how full they are and what color the liquid is. ... it is also a must.\"</i> and <i>\"No, the indicator would be vertical actually, so you feel like you're peeking in to see actual liquid inside.\"</i></p><p>One row per tank look; each picture shows the tank you picked twice: water at 70 percent (left) and fuel at 30 percent (right). A: an inset vertical window in the shell. B: an external sight-glass tube on two valve blocks. The game would draw the liquid at its real level and colour. The churn while filling and the live graph on the Futuristic tank are design ideas, not pictures, so they are not on this sheet. A judge that did not draw them (GPT) kept all eight. Nothing is installed until you pick.</p>",
    "rows": [
     {
@@ -346,15 +346,15 @@
    "question": {
     "key": "pick",
     "label": "Which picture should this use?",
-    "explain": "A and B are the two gauge forms; 'keep what ships now' is the tank with no gauge.",
+    "explain": "A and B are the two gauge forms; 'keep what ships now' is the tank with no gauge. The letters _A, _B ... are the marks in the file names of the new pictures under 'reference pictures'; they are not the lettered picture columns above them.",
     "options": [
      [
       "A",
-      "use option A"
+      "use the _A picture"
      ],
      [
       "B",
-      "use option B"
+      "use the _B picture"
      ],
      [
       "ship",
