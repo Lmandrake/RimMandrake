@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.2.0",
-  "stage": "his_walk",
-  "stage_label": "His live walk (Stage 8)",
-  "since": "2026-11-29T16:03:52-08:00",
-  "since_from": "advance by BENCH",
+  "stage": "in_game",
+  "stage_label": "In-game acceptance (Stage 6)",
+  "since": "2026-11-29T16:56:29-08:00",
+  "since_from": "advance by DISPATCH",
   "at_door": false,
   "seeded": {
     "at": "2026-11-26T13:25:45-08:00",
@@ -129,6 +129,22 @@
         "walk_checks_stand",
         "walk_brief",
         "walk_items_closed"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "in_game",
+      "at": "2026-11-29T16:56:29-08:00",
+      "by": "DISPATCH",
+      "why": "in-game checks are owed before he walks (P_mapgen_log, sc_grass_seen_under_ash, sc_smoke_weather_chokes): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)",
+      "unit": null,
+      "item": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
       ]
     }
   ]
