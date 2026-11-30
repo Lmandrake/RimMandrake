@@ -22,6 +22,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 PAGE = os.path.join(REPO, "design", "specs", "2026-11-19-control-acts-export", "boundary.md")
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import boundary_check as B  # noqa: E402
+sys.path.insert(0, os.path.dirname(HERE))
+from settings_source import SETTINGS as LIVE_SETTINGS  # noqa: E402
 
 RUN_ONE = r"""
 import shutil, sys
@@ -82,9 +84,16 @@ def main():
         return 3
     tmp = tempfile.mkdtemp(prefix="acts_export_breaks_")
     try:
+        src = os.path.join(REPO, "src", "RimMandrake")
+
+        def skip(folder, names):
+            """__pycache__, and the fleet's live settings files (settings_source.SETTINGS): the door's guard refuses
+            a test that opens one, and the copy's tests read their fixtures instead."""
+            rel = os.path.relpath(folder, src).replace(os.sep, "/")
+            return {n for n in names if n == "__pycache__" or "%s/%s" % (rel, n) in LIVE_SETTINGS}
         for d in ("rimflow", "Utils", "contracts"):
-            shutil.copytree(os.path.join(REPO, "src", "RimMandrake", d), os.path.join(tmp, "src", "RimMandrake", d),
-                            symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(os.path.join(src, d), os.path.join(tmp, "src", "RimMandrake", d), symlinks=True,
+                            ignore=skip)
         rimflow = os.path.join(tmp, "src", "RimMandrake", "rimflow")
         target = os.path.join(rimflow, "control_acts_export.py")
         with open(target, encoding="utf-8") as f:

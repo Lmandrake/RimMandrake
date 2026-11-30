@@ -25,7 +25,8 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import boundary_check as B  # noqa: E402
 
 COPY = ("src/RimMandrake/rimflow/probe_result.py", "src/RimMandrake/rimflow/selftest_probe_result.py",
-        "src/RimMandrake/Utils/could_not_look_lint.py", "src/RimMandrake/Utils/publish_tree_checks.json")
+        "src/RimMandrake/Utils/could_not_look_lint.py", "src/RimMandrake/Utils/publish_tree_checks.json",
+        "src/RimMandrake/Utils/shared_lists.py")    # the lint reads pipeline_tests.d through it
 TYPE, LINT = COPY[0], COPY[2]
 BREAKS = {}     # promise -> (the break in one line, file, [(text, its replacement)])
 
