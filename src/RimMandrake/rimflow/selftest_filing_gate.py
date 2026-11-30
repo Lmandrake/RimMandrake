@@ -683,6 +683,14 @@ def t_a_held_game_is_not_a_reason():
                                                    "game_lock.py, held for its whole run").ok)
     check("real 16 (a game named, not held) is not refused for a held game",
           "game_lock.py run" not in gate(not_now=real(16)).text)
+    # RIMMANDRAKE_RULE_LONG_PLAY_BARS_TWENTY_ARE_CLEANSED, 2026-11-30: "game work" is a mod's work under the owner's game
+    # work pause (list_dispatch.json), not a machine that a run waits for with game_lock.py.
+    for txt in ("other-mod: held by the owner's game work pause (advancing: Pyrelands, FlowWorks)",
+                "other-mod: the game work of Graffiti is held until he lifts the pause"):
+        check("the game work pause is not read as a held game: %s" % txt[11:50],
+              "game_lock.py run" not in gate(not_now=txt).text, gate(not_now=txt).text)
+    check("a held game is still refused beside the words 'game work'",
+          "game_lock.py run" in gate(not_now="no-tool: ArchBig is held by another run, so the game work waits").text)
 
 
 def t_a_workaround_is_refused():

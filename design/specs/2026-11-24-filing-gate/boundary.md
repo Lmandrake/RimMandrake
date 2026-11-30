@@ -89,7 +89,8 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   list". Evidence that names a looser bar, or does not name the Conductor, goes to the judge.
 - **a-held-game-is-not-a-reason.** A set-down of any class but `files-held` whose evidence says a game is held, busy or
   not free is refused. The refusal says to wait with `game_lock.py run <game> --for "<what>" -- <command>`. Real text:
-  "no free game: ArchBig and ArchSmall were both held".
+  "no free game: ArchBig and ArchSmall were both held". The words "game work" name a mod's work under the owner's game
+  work pause, not a game, so "held by the owner's game work pause" is not refused for a held game.
 - **a-workaround-is-refused.** A set-down whose evidence says that the run worked around the fault is refused: a hand
   workaround with no permanent fix is not allowed. Real text: "worked around in this run".
 - **a-set-down-that-did-not-look-is-refused.** A set-down whose evidence says that the run did not read, try, look or
