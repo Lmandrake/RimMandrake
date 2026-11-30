@@ -23,6 +23,9 @@ for _p in (HERE, RIMFLOW):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 os.environ["RM_UNDER_SELFTEST"] = "1"
+# the planted games are letters a and b of Archmagi (ArchBig, ArchSmall); game_names reads the letter by this host, so on
+# SteveDesktop they read Steve1 and Steve2 and three checks went red there only (2026-11-29, a SteveDesktop ./publish)
+os.environ["RM_HOST"] = "archmagi"
 try:
     import maturation_restricted as R  # noqa: E402
 except ImportError:
