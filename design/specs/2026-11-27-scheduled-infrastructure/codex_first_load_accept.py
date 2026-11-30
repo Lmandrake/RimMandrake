@@ -3,7 +3,7 @@
 
 Item RIMMANDRAKE_REVIEW_NEW_SCRIPTS_THROUGH_CODEX_EIGHTY_THREE_UNREAD (filed by
 RIMMANDRAKE_READY_ALL_SCHEDULED_INFRASTRUCTURE_HE_SAID_MAX_SPEED). The list `codex_first_load.txt` beside this file
-holds the pipeline-machinery scripts (pipeline_files of src/RimMandrake/Utils/pipeline_tests.json, .py, not selftests)
+holds the pipeline-machinery scripts (pipeline_files of src/RimMandrake/Utils/pipeline_tests.d/, .py, not selftests)
 that origin/main added from 2026-11-19 7:40 PM to 2026-11-26 9:03 PM PST and that still existed on 2026-11-27.
 
     python3 design/specs/2026-11-27-scheduled-infrastructure/codex_first_load_accept.py
