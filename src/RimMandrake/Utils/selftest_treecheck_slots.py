@@ -484,10 +484,9 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
               "a-one-tree-machine-checks-text-in-its-slot: sanity: the planted holder holds the one slot")
         open(rules, "a").write("- A new rule.\n")
         t0 = time.time()
-        # budget: danger=a publish that never takes the freed slot holds the test; evidence=the holder frees it after 6 s;
-        # budget: longest=about 7 s (the hold and one text publish)
         r = subprocess.run([sys.executable, os.path.join(HERE, "publish.py"), "-m", "rule text", rules], cwd=work,
-                           env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
+                           env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                           timeout=time_budget.CALL_S)
         s, out = time.time() - t0, r.stdout
         ends = [t for t, k, _n in events(log) if k == "out"]
         check("for a tree-check slot" in out and "PUBLISHED" in out and "tree checks: 1 green" in out
