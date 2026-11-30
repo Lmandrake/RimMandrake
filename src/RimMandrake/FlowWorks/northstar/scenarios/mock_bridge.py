@@ -197,6 +197,14 @@ class MockBridge(object):
             cyc = CYCLES[pre]
             self.gz[key] = cyc[(cyc.index(self.gz[key]) + 1) % len(cyc)]
             return self._ok()
+        if t == "jawa/mod_settings_fields" and str(kw.get("typeName", "")).endswith("HoseProbe"):
+            # the batch tool joint_check._probe posts through (77d9661818): the fields are read BEFORE the set
+            vals = {f: self.hp.get(f) for f in str(kw.get("fields", "")).split(",") if f}
+            if kw.get("setField") == "request":
+                self.hp["request"] = kw.get("setValue")
+                self.hp["serial"] += 1
+                self.hp["result"] = json.dumps(dict(success=True, mock=True, cmd=kw.get("setValue")))
+            return self._ok(values=vals)
         if t == "jawa/mod_settings_field" and str(kw.get("typeName", "")).endswith("HoseProbe"):
             f = kw.get("field")
             if kw.get("action") == "set" and f == "request":
