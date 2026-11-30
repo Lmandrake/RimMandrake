@@ -13,12 +13,12 @@ page's tests file, which that file's `main()` runs (names it, or the def it is b
                                                            row in boundary_pages.json, the page list beside this file
 
 Exit 0: `promises covered N of N`. 1: a promise has no test, or one `main()` never runs (each named; `promises covered
-N of M`). 0 also: PLANNED, a page before its code (a `PLANNED:` line that names its build item, and a tests file
-not yet written; once the tests file exists the line changes nothing). 3: UNREADABLE, the page or tests file could not
-be read or parsed, its `main()` is absent or a promised
-test runs only with a runtime CLI option (`runtime_optional_test_counted`), its test selection is dynamic, a page has
-no row in boundary_pages.json, or that file cannot be read (cause named, no count printed). 4: NO PROMISES, the page
-lists none.
+N of M`). 0 also: PLANNED, a page before its code (a `PLANNED:` line that names its build item, and a tests file not
+yet written; once the tests file exists the line changes nothing); and a promise whose entry line says `(PLANNED:
+<ITEM>)` and has no test yet counts planned, not missing (`promises covered N of M, K planned`). 3: UNREADABLE, the
+page or tests file could not be read or parsed, its `main()` is absent or a promised test runs only with a runtime CLI
+option (`runtime_optional_test_counted`), its test selection is dynamic, a page has no row in boundary_pages.json, or
+that file cannot be read (cause named, no count printed). 4: NO PROMISES, the page lists none.
 """
 import argparse
 import ast
@@ -38,6 +38,8 @@ ENTRY_RX = re.compile(r"^- \*\*(.+?)[.:]?\*\*")
 # A page before its code (standing_rulings.md §A boundary page before pipeline code, Decision 1: the page comes first)
 # says so on a line of its own and names the item that builds it (RIMMANDRAKE_LET_PAGE_LAND_BEFORE_ITS_CODE_PLANNED_LINE).
 PLANNED_RX = re.compile(r"^PLANNED:.*?\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\b", re.M)
+# A promise that a later item of a staged build builds says so on its entry line: `- **name.** (PLANNED: <ITEM>) ...`.
+PLANNED_ENTRY_RX = re.compile(r"\(PLANNED:\s*([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\)")
 
 
 class Unreadable(Exception):
@@ -99,6 +101,21 @@ def promises(page):
             out.append(m.group(1).strip())
     if not seen:
         raise Unreadable("%s: no `## PROMISES` section, so it is not a boundary page this tool can read" % page)
+    return out
+
+
+def planned_entries(page):
+    """-> {promise name: the item that its entry line's `(PLANNED: <ITEM>)` names}. Raises Unreadable."""
+    try:
+        with open(page, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except (OSError, UnicodeDecodeError) as e:
+        raise Unreadable("%s: %s" % (page, e))
+    out = {}
+    for ln in lines:
+        m, p = ENTRY_RX.match(ln), PLANNED_ENTRY_RX.search(ln)
+        if m and p:
+            out[m.group(1).strip()] = p.group(1)
     return out
 
 
@@ -200,11 +217,17 @@ def check(page, tests):
     if not names:
         print("NO PROMISES on %s: its PROMISES section lists no `- **name.**` entry" % page)
         return 4
+    later = planned_entries(page)
     missing = [p for p in names if test_name(p) not in run]
+    staged = [p for p in missing if p in later]
+    missing = [p for p in missing if p not in later]
+    for p in staged:
+        print("PLANNED promise %s: %s builds it; no test %s yet" % (p, later[p], test_name(p)))
     for p in missing:
         print("FAIL promise %s: %s %s in %s" % (p, "main() never runs test" if test_name(p) in have else "no test",
                                                 test_name(p), tests))
-    print("promises covered %d of %d  (%s)" % (len(names) - len(missing), len(names), page))
+    print("promises covered %d of %d%s  (%s)" % (len(names) - len(missing) - len(staged), len(names),
+                                                ", %d planned" % len(staged) if staged else "", page))
     return 1 if missing else 0
 
 

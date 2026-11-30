@@ -3118,7 +3118,9 @@ repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/0
   - One fresh reader that did not write the page reads it before code is cut to it.
   - A page that lands before its code has a line of its own that starts `PLANNED:` and names the item that builds it.
     While the page's registered tests file does not exist, `boundary_check.py` reads the page PLANNED and passes it.
-    Once the tests file exists, the line changes nothing.
+    Once the tests file exists, the line changes nothing. When several items build one page in turn, a promise that a
+    later item builds carries `(PLANNED: <ITEM>)` on its entry line. It counts planned, not missing, until its test
+    exists. The item that writes the test removes the mark.
   - The cost that he accepted: *"New code that kills runs goes live in half a day, not one hour."*
 - **Decision 2, when code is clean**, is now his ruling of 2026-11-19 for all code. The promises are tested. The
   reviewer fixes a significant finding, and one blind reread checks the fix (§Code is clean when its promises are

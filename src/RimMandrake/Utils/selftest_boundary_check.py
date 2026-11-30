@@ -171,6 +171,25 @@ def a_page_before_its_code(td, write):
     rc, out = run(page, "--tests", absent)
     check(rc == 1 and "promises covered 1 of 2" in out and "t_a_missing_row_stops" in out and "PLANNED" not in out,
           "once the tests file exists, the PLANNED line changes nothing: an untested promise is exit 1", (rc, out))
+    # A page built by several items in turn: a promise that a later item builds says so on its own entry line, so the
+    # first item can land its tests file without tests of promises that it does not build.
+    staged = ("# BOUNDARY: a store built in steps\n\n## PROMISES\n\n- **a-write-is-typed.** a.\n"
+              "- **a-missing-row-stops.** %s b.\n")
+    write(page, staged % "(PLANNED: RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE)")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 0 and "promises covered 1 of 2, 1 planned" in out and "RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE"
+          in out and "t_a_missing_row_stops" in out and "FAIL" not in out,
+          "an untested promise whose entry is PLANNED with its item: exit 0, counted planned, its item named", (rc, out))
+    write(page, staged % "(PLANNED: later)")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 1 and "FAIL promise a-missing-row-stops" in out,
+          "a PLANNED entry that names no item is an untested promise: exit 1", (rc, out))
+    write(absent, "def t_a_write_is_typed():\n    pass\n\n\ndef t_a_missing_row_stops():\n    pass\n\n\n"
+                  "def main():\n    t_a_write_is_typed()\n    t_a_missing_row_stops()\n")
+    write(page, staged % "(PLANNED: RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE)")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 0 and "promises covered 2 of 2" in out and " planned" not in out,
+          "a PLANNED entry whose test exists is covered like any other", (rc, out))
 
 
 def main():
