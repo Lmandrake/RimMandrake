@@ -1,0 +1,2 @@
+A ticket whose shape routes a part to the owner stays 'routed' in the ticket lane after he answers; notes and a new home do not clear it. The party that answers shapes the item again: rimflow shape <ID> --parts with one part that has a cmd: or path-has: check and route null. Seen 2026-11-29 on the rope bridge icon ticket; a sort to the lane (conductor_stops.py sort --to lane) also shows only at the lane's next reading.
+home: NONE
