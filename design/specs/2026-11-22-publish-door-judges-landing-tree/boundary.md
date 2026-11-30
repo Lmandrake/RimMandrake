@@ -7,20 +7,22 @@ refusal named the ledger, and the real repair was `./sync`. Each promise has a t
 `src/RimMandrake/Utils/selftest_publish_tree_checks.py`. This page covers only the parts named; the rest of the file
 has no page.
 
+Publish replays local commits before the polish, whole-tree and pipeline checks. A conflict or local merge
+that stops replay refuses the publish with the local commits intact. The ordering is tested by
+`src/RimMandrake/Utils/selftest_publish_conflict_first.py`.
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-clone-with-a-commit-at-head.** A git work tree whose top is the repo top, with a commit at HEAD. A plain folder
   (a test fixture with no git) is judged where it stands, as before.
-- **an-origin-that-may-be-ahead.** `origin/main` may hold commits HEAD lacks. The door fetches it first; a fetch that
-  fails leaves the last tracking ref, and the door judges against that.
+- **an-origin-that-may-be-ahead.** `origin/main` may hold commits HEAD lacks. Publish requires a successful fetch
+  before the checks. Standalone whole-tree checks use the last tracking ref when a fetch fails.
 
 ## DOES NOT SURVIVE (not promised)
 
 - **origin-moving-between-the-door-and-the-push.** The door judges the replay onto the origin it fetched. If origin
   moves again before the push, `land` replays onto the newer tip and nothing re-runs the checks. The window is the
   checks' own wall time (about 15-30 s).
-- **a-replay-that-stops-on-a-conflict.** When the local commits cannot be replayed onto origin (a real conflict, a
-  merge commit), the door judges HEAD as before, and `land` then refuses on the conflict itself.
 - **the-pipeline-checks.** `pipeline_checks` still judges HEAD and excuses a red its merge base shares
   (`split_pre_existing`). The whole-tree checks have no such excuse, by the owner's card of 2026-11-12 ("refuses on
   red"); this page does not change that.

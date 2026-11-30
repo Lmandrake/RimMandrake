@@ -958,7 +958,7 @@ def warn_owner_shard(top, named):
 TREE_CHECKS = os.path.join("src", "RimMandrake", "Utils", "publish_tree_checks.json")
 
 
-def tree_checks(top, changed, gate=None):
+def tree_checks(top, changed, gate=None, *, landing=None):
     """Owner by card 2026-11-12 ~8:25 PM PST: publish runs the fast whole-tree checks and refuses on red, naming it
     (validation_map_and_rules.md rule 10). The list is TREE_CHECKS; a repo without it (a test fixture) runs nothing.
     `changed`: the paths the local commits touch; only skip_when_only paths -> nothing runs. A check that times out
@@ -977,7 +977,7 @@ def tree_checks(top, changed, gate=None):
     if gate is not None:
         gate.take("tree checks")                         # the full checkout and the checks wait for a machine slot
     if is_clone_top(top):
-        rev, what = landing_rev(top)
+        rev, what = landing or landing_rev(top)
         with full_head_tree(top, rev=rev, what=what, lands=True) as full:
             cfg = _committed(full, TREE_CHECKS)         # the landing tree's own list: its tests are the ones checked out
             return _run_tree_checks(full, cfg) if cfg else None
@@ -1001,25 +1001,21 @@ def runs_no_tree_check(top, changed, skip_globs):
     return True
 
 
-def landing_rev(top):
-    """-> (rev, what): the commit the whole-tree checks judge. When HEAD is behind a fresh origin/main, HEAD's local
-    commits replayed onto it (replay(), the same plumbing land() uses; nothing moves), so a red origin has since
-    repaired does not refuse sound work, and a red origin brings in is seen before it lands
-    (RIMMANDRAKE_CHECK_PUBLISH_TREE_ON_REBASED_HEAD_NOT_STALE: a clone 19 behind was refused twice for ledger lines
-    origin had restored; the whole-tree checks take no pre-existing excuse). Otherwise HEAD, as before, also when the
-    replay cannot be made (land() then refuses on that conflict itself)."""
-    run(top, "fetch", "-q", REMOTE, check=False)         # unreachable: the last tracking ref is the best known origin
+def landing_rev(top, *, require_fetch=False):
+    """-> (rev, what): HEAD or its replay onto origin/main, with no move of the branch, index or working tree.
+    Publish requires a fresh fetch before checking the replay. Standalone whole-tree checks can use the last
+    tracking ref if a fetch fails. A replay that cannot be made raises Refuse before either door runs."""
+    run(top, "fetch", "-q", REMOTE, check=require_fetch)
     _, track, _label = target_ref(top)
     if not ref_exists(top, track):
         return "HEAD", "HEAD"
     up, head = out(top, "rev-parse", track), out(top, "rev-parse", "HEAD")
     if is_ancestor(top, up, head):
-        return "HEAD", "HEAD"
+        return head, "HEAD"
     try:
         tip, _rebuilt = replay(top, up, head, say=lambda *_a: None)
-    except (Refuse, subprocess.SubprocessError) as e:
-        print("tree checks: HEAD cannot be replayed onto origin/main %s (%s); judging HEAD" % (up[:12], e))
-        return "HEAD", "HEAD"
+    except subprocess.SubprocessError as e:
+        raise Refuse("replaying HEAD onto origin/main %s failed: %s" % (up[:12], e)) from e
     return tip, "HEAD replayed onto origin/main %s" % up[:12]
 
 
@@ -1028,18 +1024,18 @@ TREECHECK_GATE = ".treecheck-slots"      # under RM_ROOT: one line per machine (
 CHECK_GATE = ".check-slots"              # under RM_ROOT: the machine's bound on live door checks (treecheck_slots.check_slot)
 
 
-def door_checks(top, changed):
+def door_checks(top, changed, *, landing=None):
     """The whole-tree checks, then the pipeline checks, under one per-machine slot (treecheck_slots.SLOTS run at once,
     the rest wait first come first served; RIMMANDRAKE_THROTTLE_TREECHECKS_WHEN_DISK_SATURATES_HANG_GUARDS_FIRE: six at
     once saturated SteveDesktop's disk, 2026-11-24). A change that runs no door check takes no slot. Page:
     design/specs/2026-11-24-treecheck-slots/boundary.md. A text-only change takes text_door instead, with no slot.
     Raises Refuse as tree_checks and pipeline_checks do."""
-    if text_door(top, changed):
+    if text_door(top, changed, landing=landing):
         return
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import treecheck_slots
     with treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE)) as gate:
-        tree_checks(top, changed, gate)
+        tree_checks(top, changed, gate, landing=landing)
         pipeline_checks(top, changed, gate)
 
 
@@ -1059,7 +1055,7 @@ def text_only(changed, skip_globs, pipeline_globs):
                               and not any(fnmatch.fnmatch(p, g) for g in pipeline_globs) for p in rest)
 
 
-def text_door(top, changed):
+def text_door(top, changed, *, landing=None):
     """The door of a text-only change (text_only): no tree-check slot. It runs the whole-tree checks that read text
     (every check not marked `"reads_text": false` in publish_tree_checks.json) and the pipeline tests whose `inputs`
     the change matches (`any_change`), on the machine's text tree (full_head_tree lane TEXT_LANE: one kept full checkout,
@@ -1073,21 +1069,22 @@ def text_door(top, changed):
     pcfg = json.load(open(pp, encoding="utf-8")) if os.path.isfile(pp) else {}
     if not text_only(changed, tcfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ())):
         return False
-    if os.environ.get(TEXT_IN_SLOT_ENV, "").strip() and is_clone_top(top):
+    clone = is_clone_top(top)
+    if clone:
+        rev, what = landing or landing_rev(top)
+    if clone and os.environ.get(TEXT_IN_SLOT_ENV, "").strip():
         print("door: a text-only change (%d path(s)): this machine keeps one check tree (%s), so the checks that read "
               "text wait for its tree-check slot and run on its kept tree" % (len(changed), TEXT_IN_SLOT_ENV), flush=True)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import treecheck_slots
         with treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE)) as gate:
             gate.take("text checks")
-            rev, what = landing_rev(top)
             with full_head_tree(top, rev=rev, what=what, lands=True) as full:
                 _text_checks(top, full, changed, committed=True)
         return True
     print("door: a text-only change (%d path(s)): the checks that read text run on the machine's text tree, with no "
           "tree-check slot" % len(changed), flush=True)
-    if is_clone_top(top):
-        rev, what = landing_rev(top)
+    if clone:
         with full_head_tree(top, rev=rev, what=what, lands=True, lane=TEXT_LANE) as full:
             _text_checks(top, full, changed, committed=True)
     else:
@@ -2184,10 +2181,13 @@ def _publish(top, paths, msg, cwd=None):
                             "record: publish them first, without the skip" if fetched else
                             "%s could not be fetched, so whether earlier local commits would land past the door with no "
                             "record cannot be told" % track, _undo(top, made, named)))
+    # A landing conflict leaves the local commit intact, as it does in land(). Check before entering the
+    # door's rollback scope or asking for a check slot, including when no whole-tree check is selected.
+    landing = landing_rev(top, require_fetch=True)
     changed = _changed_since_origin(top)
     try:
         polish_door_check(top)
-        door_checks(top, changed)
+        door_checks(top, changed, landing=landing)
     except Refuse as e:
         if not made:
             raise
