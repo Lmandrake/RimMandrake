@@ -36,8 +36,8 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_early_l
 - **a-recorded-look-shows-one-ready-line.** A marked version with its record, not skipped and not looked, before his
   walk, gives one "early look ready" row under "Ready for his review", with the game and the save.
 - **an-unmarked-version-shows-no-line.** An unmarked version gives no row, even with a record.
-- **a-skip-or-a-look-removes-the-line.** `skip <Mod> --why` records the skip and `looked <Mod> --said` records his
-  words. After either, the version gives no row. A record of another version gives no row.
+- **a-skip-or-a-look-removes-the-line.** `skip <Mod> --why` records the skip and `looked <Mod> --findings` records
+  his words. After either, the version gives no row. A record of another version gives no row.
 - **his-words-reach-the-fixer.** After `looked`, the offline-build brief and the in-game brief of that version carry
   his words as findings that move no stage.
 - **no-stage-exit-reads-the-look.** The exit readers and the move gate (`read_exit`, `read_ingame_exit`,

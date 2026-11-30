@@ -3557,7 +3557,7 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
   the save. The line goes away when he skips or looks, or when the version reaches his walk.
 - The pipeline never waits for the look. No stage reads it. No exit condition names it.
 - The Conductor offers the look when he is at the desk. If he says he has no time, the Conductor records the skip
-  (`early_look.py skip <Mod> --why "..."`). What he says in a look is recorded with `early_look.py looked <Mod> --said
-  "..."`. The mod's next builder and in-game driver briefs carry his words as findings. The findings move no stage.
+  (`early_look.py skip <Mod> --why "..."`). What he says in a look is recorded with `early_look.py looked <Mod>
+  --findings "..."`. The mod's next builder and in-game driver briefs carry his words as findings. The findings move no stage.
 - He walks the finished version as before. The early look does not replace his walk.
 - Code and promises: `design/specs/2026-11-30-early-look/boundary.md`.

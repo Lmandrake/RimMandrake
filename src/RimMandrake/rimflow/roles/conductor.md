@@ -366,7 +366,7 @@ launch, FlowWorks + GSS (Gimme Some Slack) included. The earlier pipelines are r
   it.
 - When he says he has no time, record the skip: `python3 src/RimMandrake/rimflow/early_look.py skip <Mod> --why
   "<his words or: no time>"`. The line goes away.
-- After a look, record his words: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --said "<his words>"`.
+- After a look, record his words: `python3 src/RimMandrake/rimflow/early_look.py looked <Mod> --findings "<his words>"`.
   The mod's next builder and in-game driver read them as findings. They move no stage. Commit and publish the record.
 - You may add or remove the mark of a version (`early_look.py mark|unmark <Mod> <version> --why "..."`).
   Commit ba609865bd deleted that file. Read it with

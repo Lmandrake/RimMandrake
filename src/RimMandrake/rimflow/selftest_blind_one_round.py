@@ -3,7 +3,7 @@
 
 Item RIMMANDRAKE_TRIM_BLIND_CHALLENGE_ONE_ROUND_NEW_TESTS_ONLY. Each test is named for a promise of
 design/specs/2026-11-30-one-blind-round-new-tests/boundary.md. Every fixture is a temp tree; the previous version's
-pass tag is a dict served in place of git (maturation._git_show); the refusal store and the dispatch state point at
+pass tag is a dict served in place of git (maturation._tag_show); the refusal store and the dispatch state point at
 the temp tree. Offline, no game, no model.
 """
 
@@ -175,12 +175,12 @@ def t_a_next_version_challenges_only_new_or_changed_bars(root):
 
 def t_an_unreadable_previous_version_narrows_nothing(root):
     make(root)
-    was = M._git_show
-    M._git_show = fake_show(None)
+    was = M._tag_show
+    M._tag_show = fake_show(None)
     try:
         sc = M.round_scope(root, MOD)
     finally:
-        M._git_show = was
+        M._tag_show = was
     check(sorted(sc["in"]) == ["A", "B", "C", "D", "E", "F"] and sc["could_not_look"],
           "an unreadable previous table puts every bar in scope and names why (%s)" % sc["could_not_look"])
 
@@ -235,8 +235,8 @@ def t_a_re_entry_after_the_round_opens_no_round(root):
 
 def t_a_version_with_nothing_new_opens_no_round(root):
     same = {"version/test_table.json": copy.deepcopy(PREV["version/test_table.json"]), "tree.json": tree("B as it was")}
-    was = M._git_show
-    M._git_show = fake_show(same)
+    was = M._tag_show
+    M._tag_show = fake_show(same)
     try:
         make(root, stage="offline_build", cycles={"visit": 0, "total": 0},
              tt=copy.deepcopy(PREV["version/test_table.json"]), cur_tree=tree("B as it was"))
@@ -248,7 +248,7 @@ def t_a_version_with_nothing_new_opens_no_round(root):
         bf = M.blind_facts(root, MOD)
         check(bf.get("owed") == "exit met", "its blind facts read the exit met (%s)" % bf.get("owed"))
     finally:
-        M._git_show = was
+        M._tag_show = was
 
 
 def t_the_exit_still_asks_each_repair_validated(root):
@@ -270,8 +270,8 @@ def main():
     os.environ.update(env)
     for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE", "RM_MATURATION_DISPATCH_DIR"):
         os.makedirs(env[k], exist_ok=True)
-    was = (M._git_show, M.certificate)
-    M._git_show = fake_show(PREV)
+    was = (M._tag_show, M.certificate)
+    M._tag_show = fake_show(PREV)
     M.certificate = lambda r, m, to="blind_challenge": {"ok": True, "rows": []}   # the door's own tests hold it
     try:
         for t in (t_a_first_version_challenges_every_bar, t_a_next_version_challenges_only_new_or_changed_bars,
@@ -283,7 +283,7 @@ def main():
             except Exception as e:  # noqa: BLE001  a test that raises is red, named
                 check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
     finally:
-        M._git_show, M.certificate = was
+        M._tag_show, M.certificate = was
         for k, v in was_env.items():
             if v is None:
                 os.environ.pop(k, None)

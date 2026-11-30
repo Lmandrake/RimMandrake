@@ -18,8 +18,8 @@ thus skip it. It will be opportunistic."
 
   early_look.py mark <Mod> <version> --why "..."     add the mark (the Conductor's act)
   early_look.py unmark <Mod> <version> --why "..."   remove it
-  early_look.py skip <Mod> --why "..." [--said "..."]   he has no time: the line goes away
-  early_look.py looked <Mod> --said "<his words>"    he looked: his words go to the mod's fixer as findings
+  early_look.py skip <Mod> --why "..."               he has no time: the line goes away
+  early_look.py looked <Mod> --findings "..."        he looked: what he said goes to the mod's fixer as findings
   early_look.py status [<Mod>...]                    what each mod's early look stands at
 """
 
@@ -251,11 +251,11 @@ def main(argv=None):
         x.add_argument("--why", required=True)
     x = sub.add_parser("skip")
     x.add_argument("mod")
-    x.add_argument("--why", required=True, help="why it is skipped (his words, or that he has no time)")
-    x.add_argument("--said", help="his words, when he said something")
+    x.add_argument("--why", required=True, help="why it is skipped (that he has no time, in his words or yours)")
     x = sub.add_parser("looked")
     x.add_argument("mod")
-    x.add_argument("--said", required=True, help="what he said in the look: it goes to the fixer as findings")
+    x.add_argument("--findings", required=True, help="what he said in the look (his words where you have them): it "
+                   "goes to the mod's next builder and in-game driver as findings")
     x = sub.add_parser("status")
     x.add_argument("mods", nargs="*")
     a = ap.parse_args(argv)
@@ -263,7 +263,7 @@ def main(argv=None):
     if a.cmd in ("mark", "unmark"):
         print(set_mark(root, a.mod, a.version, a.cmd == "mark", a.why))
     elif a.cmd in ("skip", "looked"):
-        print(answer(root, a.mod, "skipped" if a.cmd == "skip" else "looked", said=a.said,
+        print(answer(root, a.mod, "skipped" if a.cmd == "skip" else "looked", said=getattr(a, "findings", None),
                      why=getattr(a, "why", None)))
     else:
         print("\n".join(status(root, a.mods or _mods(root))) or "no mod has a stage record")

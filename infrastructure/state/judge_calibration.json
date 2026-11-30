@@ -2117,7 +2117,7 @@
    ],
    "hash": "31beefad27fdce77",
    "last_run": {
-    "at": "2026-11-30T01:22:23Z",
+    "at": "2026-11-30T09:44:28Z",
     "cases": "822 planted case(s) ran and came out as planted",
     "exit": 0,
     "out": "evidence corpus: 55 false closes, 55 rejected; 767 valid closes, 767 accepted - OK",
@@ -2481,9 +2481,9 @@
     "src/RimMandrake/rimflow/selftest_maturation.py",
     "--submit"
    ],
-   "hash": "e635716f1c9b4b75",
+   "hash": "806a9463f63d49cf",
    "last_run": {
-    "at": "2026-11-30T01:22:23Z",
+    "at": "2026-11-30T09:44:28Z",
     "cases": "3 planted case(s) ran and came out as planted",
     "exit": 0,
     "out": "ALL PASS",
@@ -2519,7 +2519,7 @@
      "id": "locked_version_passes"
     }
    ],
-   "reset_at": "2026-11-30T01:22:23Z",
+   "reset_at": "2026-11-30T09:44:28Z",
    "status": "CALIBRATED",
    "was": "CALIBRATED"
   },

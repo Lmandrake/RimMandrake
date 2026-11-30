@@ -3653,13 +3653,13 @@ WORD_KEYS = ("experience", "text", "statement", "criterion")    # where a bar's 
 TEST_SIG_KEYS = ("kind", "stage", "file", "command", "reads")   # what makes a check the same check
 
 
-def _git_show(rev, path):
+def _tag_show(rev, path):
     """-> the text of path at rev in this repo, or raises OSError naming why. A selftest replaces it."""
     import time_budget      # the call class: a hang guard, never a speed bar
     r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (rev, path)], capture_output=True, text=True,
                        timeout=time_budget.CALL_S)
     if r.returncode != 0:
-        raise OSError("git show %s:%s: %s" % (rev, path, (r.stderr or "").strip()[:200] or "rc %d" % r.returncode))
+        raise OSError("git show %s:%s: %s" % (rev, path, (r.stderr or "").strip() or "rc %d" % r.returncode))
     return r.stdout
 
 
@@ -3713,7 +3713,7 @@ def round_scope(root, mod, tt=None, rec=None):
         return every("first version: every bar is new")
     base = "design/concepts/%s/" % mod
     try:
-        ptt = json.loads(_git_show(out["tag"], base + "version/test_table.json"))
+        ptt = json.loads(_tag_show(out["tag"], base + "version/test_table.json"))
         if not isinstance(ptt, dict):
             raise ValueError("the previous test table is not an object")
     except (OSError, ValueError) as e:
@@ -3728,7 +3728,7 @@ def round_scope(root, mod, tt=None, rec=None):
         k = (where, name)
         if k not in docs:
             try:
-                txt = _git_show(out["tag"], base + name) if where == "prev" else read_text(root, mod, name)
+                txt = _tag_show(out["tag"], base + name) if where == "prev" else read_text(root, mod, name)
                 docs[k] = json.loads(txt) if txt else None
             except (OSError, ValueError):
                 docs[k] = None
