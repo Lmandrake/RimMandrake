@@ -1,0 +1,25 @@
+{
+ "sheet": "flowworks_drawbridge_shores_looks_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T17:01:02-0800",
+ "caught": "The judge first answered UNSURE on all five for a missing 32 px/cell play-zoom copy (a form fault); judge.py now attaches one to every candidate, and the second look kept all five. Seat-side fix before judging: the raised leaf edge was painted timber brown on the steel looks; now steel grey.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_DrawbridgeWinch_Steel": {
+   "fp": "1dd49f4be83ccc85",
+   "verdict": "OK",
+   "note": "the four looks (installed look art, never drawn in game) with clean shores, one set accepted together; judge KEEP on all four; the winch columns above are the winch defs own pictures"
+  },
+  "RM_DrawbridgeWinch_Timber": {
+   "fp": "244bfdf3ed7bff43",
+   "verdict": "OK",
+   "note": "now and A (clean shores): same object, the timber drawbridge he walked; lowered over raised; judge KEEP, judge pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g2_drawbridge.json)"
+  }
+ },
+ "dropped": []
+}

@@ -1,0 +1,96 @@
+{
+  "verdicts": [
+    {
+      "candidate": "drawbridge_Timber_A_clean_shores.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Both states retain the connected frame, leaf, hauling ropes and winch. The disconnected western planks and eastern grey footing are gone; the two pegs remain.",
+      "redo_brief": "",
+      "notes": "Preserves the timber art and winch the owner praised."
+    },
+    {
+      "candidate": "drawbridge_Timber_A_clean_shores_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "At play zoom, the lowered span, raised leaf, frame and winch remain distinguishable. Both shores are clear of the unwanted flooring.",
+      "redo_brief": "",
+      "notes": "Small pegs remain visible."
+    },
+    {
+      "candidate": "drawbridge_Scrapper_clean.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Patched timber, rusty plates and lashings form a recognizable scrap-built drawbridge in both states. The hinge and hauling lines remain connected; neither shore has an added pad.",
+      "redo_brief": "",
+      "notes": "Distinct material treatment without changing the bridge's identity."
+    },
+    {
+      "candidate": "drawbridge_Scrapper_clean_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The wooden span and rust patches remain readable at play zoom. The raised leaf, support and winch retain coherent silhouettes.",
+      "redo_brief": "",
+      "notes": "Fine lashings recede at this scale; that is polish, not a failure."
+    },
+    {
+      "candidate": "drawbridge_Industrial_clean.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Dark metal panels, structural bands and hazard stripes clearly distinguish the Industrial look. Both states show connected supports and cables, with only pegs on the distant shore.",
+      "redo_brief": "",
+      "notes": "Hazard stripes provide especially clear large shapes."
+    },
+    {
+      "candidate": "drawbridge_Industrial_clean_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The metal leaf and yellow markings remain distinct at play zoom. Both bridge states read clearly against the moat and bank.",
+      "redo_brief": "",
+      "notes": "Strongest immediate distinction among the alternative looks."
+    },
+    {
+      "candidate": "drawbridge_Modern_clean.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Restrained metal panels, a framed support and a mechanical winch read as contemporary construction. The frame joins the hinge assembly in both states; unwanted shore flooring is absent.",
+      "redo_brief": "",
+      "notes": "Meets the Modern requirement through construction and materials."
+    },
+    {
+      "candidate": "drawbridge_Modern_clean_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The silver leaf remains clearly separated from the blue moat. The lowered span and raised leaf are readable, and the winch remains recognizable.",
+      "redo_brief": "",
+      "notes": "Plain panels retain clear shapes rather than becoming grey mud."
+    },
+    {
+      "candidate": "drawbridge_Futuristic_clean.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Pale segmented panels, angular framing and teal insets distinguish the Futuristic look. The leaf, hinge, support and cables remain connected in both states; both shores are clean.",
+      "redo_brief": "",
+      "notes": "The wooden winch makes the technology mix conspicuous, but no supplied requirement forbids it."
+    },
+    {
+      "candidate": "drawbridge_Futuristic_clean_play.png",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The pale leaf and angular silhouette remain readable at play zoom. Both states retain visible supports, hauling lines and separate distant pegs.",
+      "redo_brief": "",
+      "notes": "Teal details become subtle; the pale panel design still distinguishes the look."
+    }
+  ],
+  "pick": "drawbridge_Timber_A_clean_shores.png",
+  "pick_why": "Directly resolves the owner's shore complaints while preserving the bridge and winch he explicitly praised; its play-scale companion remains clear."
+}

@@ -1,0 +1,31 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A is the new picture(s) on the row; 'keep what ships now' is the _now picture.",
+ "options": [
+  [
+   "A",
+   "use the new picture(s) on this row"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_DrawbridgeWinch_Timber": {
+   "prefill": "A",
+   "why": "judge pick: it answers your shore notes and keeps the drawbridge and winch you praised",
+   "context": "The timber drawbridge you walked. _now: as it ships (pad, gate leaves, grey footing). A: clean shores (the gate still closes the passage while the leaf is up; only its picture is gone)."
+  },
+  "RM_DrawbridgeWinch_Steel": {
+   "prefill": "A",
+   "why": "guess: these pictures are already installed, and only their wiring is owed; A accepts all four",
+   "context": "The drawbridge in the four looks, with clean shores: the leaf, winch, frame and pegs of each look (pictures installed since 2026-10-22, never drawn, because the material's picture outranks the look). The steel looks haul with steel cable; Scrapper hauls with rope. You ruled that wooden bridges need no looks, so these looks are for the steel drawbridge. A accepts all four looks together; write in the note any look to redraw."
+  }
+ }
+}

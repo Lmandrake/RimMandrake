@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T16:52:24-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_drawbridge_shores_looks"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_drawbridge_shores_looks": {
+   "label": "FlowWorks drawbridge: clean shores and four looks",
+   "slug": "flowworks_drawbridge_shores_looks",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks drawbridge: clean shores and four looks \u2014 game art",
+   "lead_html": "<p>Your walk 5, station 31: <i>\"E/W drawbridge looks great, but it cannot change look yet.\"</i> / <i>\"the thin wooden planks are just flooring (so just let the player make flooring) and the larger planks don't seem to have any meaning at all, nor are they connected.\"</i> / <i>\"On the distant shore, the ground is shown as bare grey with photo-realistic pegs. Just the pegs should be shown\"</i>.</p><p>The thin planks were the threshold pad under the hinge square. The larger planks were the gate leaves, seen edge-on. The grey was the footing under the mooring pegs. With <b>clean shores</b>, all three are gone: the hinge frame, the winch, the leaf, the lines and the two pegs stand on your own ground. The leaf and its lowering are unchanged. Each picture shows the leaf lowered (top) and raised (bottom), with a vanilla human on the hinge bank. A judge that did not make them (GPT) kept every picture. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_DrawbridgeWinch_Timber",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "timber drawbridge winch house",
+     "defNames": [
+      "RM_DrawbridgeWinch_Timber"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Timber",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_DrawbridgeWinch_Timber"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_DrawbridgeWinch_Timber found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Timber_now.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Timber_A_clean_shores.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_DrawbridgeWinch_Steel",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "steel drawbridge winch house",
+     "defNames": [
+      "RM_DrawbridgeWinch_Steel"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Steel",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_DrawbridgeWinch_Steel"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_DrawbridgeWinch_Steel found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Scrapper_clean.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Industrial_clean.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Modern_clean.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Futuristic_clean.png",
+       "size": {
+        "drawSize": [
+         9,
+         10
+        ],
+        "footprint": [
+         9,
+         10
+        ],
+        "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A is the new picture(s) on the row; 'keep what ships now' is the _now picture.",
+    "options": [
+     [
+      "A",
+      "use the new picture(s) on this row"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_DrawbridgeWinch_Timber": {
+      "prefill": "A",
+      "why": "judge pick: it answers your shore notes and keeps the drawbridge and winch you praised",
+      "context": "The timber drawbridge you walked. _now: as it ships (pad, gate leaves, grey footing). A: clean shores (the gate still closes the passage while the leaf is up; only its picture is gone)."
+     },
+     "RM_DrawbridgeWinch_Steel": {
+      "prefill": "A",
+      "why": "guess: these pictures are already installed, and only their wiring is owed; A accepts all four",
+      "context": "The drawbridge in the four looks, with clean shores: the leaf, winch, frame and pegs of each look (pictures installed since 2026-10-22, never drawn, because the material's picture outranks the look). The steel looks haul with steel cable; Scrapper hauls with rope. You ruled that wooden bridges need no looks, so these looks are for the steel drawbridge. A accepts all four looks together; write in the note any look to redraw."
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "RM_DrawbridgeWinch_Timber": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Timber_now.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Timber_A_clean_shores.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  }
+ ],
+ "RM_DrawbridgeWinch_Steel": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Scrapper_clean.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Industrial_clean.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Modern_clean.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g2_options/drawbridge_Futuristic_clean.png",
+   "size": {
+    "drawSize": [
+     9,
+     10
+    ],
+    "footprint": [
+     9,
+     10
+    ],
+    "source": "offline scene, two 9 x 5 cell scenes: leaf LOWERED (top) over leaf RAISED (bottom); drawn by Drawbridge/frame_geometry.py, the C# frame math's copy; flat stand-in ground"
+   }
+  }
+ ]
+}
