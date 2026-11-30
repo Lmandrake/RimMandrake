@@ -34,11 +34,21 @@ The four works are the Desal Plant, the Detox Works, the Pumping Station and the
 - Wrecked must be wrecked much further than the image of 2026-11-29, so that Kludged and Repaired have room.
 - His earlier rule still stands: Wrecked, Kludged and Repaired are one machine, made from the pristine one, with wounds
   that agree across the facings.
-- Read the art that he tried in the original wrecked machine spec first: the folder
-  `design/specs/2026-11-26-wrecked-machines-fable`. It shows the progression that he sought. He says it is not perfect.
+- Read the art that he tried in the original wrecked machine spec first. It shows the progression that he sought. He
+  says it is not perfect. The Conductor's reading of "the original wrecked machine spec" (not yet confirmed by him): the
+  first WreckedMachines design (`src/RimMandrake/WreckedMachines/DESIGN.md`,
+  `design/Jawa/wrecked_machines_resurrection.md`), whose art is the pilot smelter in three levels and four facings:
+  `src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/`, `Kludged/` and
+  `Repaired/`. The prompts that made the pictures are in
+  `src/RimMandrake/WreckedMachines/art_source/AutomatedSmelter/briefs/`. The folder
+  `design/specs/2026-11-26-wrecked-machines-fable` holds one ticket page and no art.
+- What the smelter pictures show, and the tar refinery image of 2026-11-29 does not: each level changes the whole
+  surface of the machine, not a few places on it. Wrecked is rust all over, with black holes through the shell and
+  parts gone. Kludged is covered in wrong plates, straps, hoses and a bolted-on box, with fire in the gaps. Repaired
+  still shows patches of the wrong colour over the old holes.
 - He allows the guidance paragraphs to be improved for the best product. Keep his words here unchanged; write an
   improved prompt beside them, and say what changed.
 
-## Not launched yet
+## The redraw
 
-Owed item: `RIMMANDRAKE_LAUNCH_TAR_REFINERY_FOUR_LEVELS_REDRAW_HIS_GUIDANCE`.
+Ticket: `RIMMANDRAKE_REDRAW_TAR_REFINERY_FOUR_LEVELS_EACH_READS_LOUDLY`.
