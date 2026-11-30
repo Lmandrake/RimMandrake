@@ -3,6 +3,14 @@
 All counts are measured from the ledger. The kept list is on the ledger. Print it with
 `python3 src/RimMandrake/rimflow/list_home.py counts` (or `list`, `list --home mod:FlowWorks`, `no-home`).
 
+The counts below are the reading of 2026-11-23. They are not the live state. For the live state, run `list_home.py
+counts`. Since 2026-11-26 the Workshop Pipeline works this list by program (`list_dispatch.onboard_step`, 5fa5ae8a34). For a
+pipeline or machine home, the lane starts one onboarding run. That run sorts the old tickets of the home against the code
+of now, groups the rest, and fixes each group as one work bundle. A mod home's old tickets go into that mod's own bundle,
+under that mod's own gates (hold, readiness list). Game-needs homes start only while `onboard_classes.game` in
+`src/RimMandrake/rimflow/list_dispatch.json` reads `on`. So nothing on this page waits for a hand, and the step below
+where the Conductor puts a command in the press is retired.
+
 **The set.** 1,105 open tickets that were filed before Shape went live (2026-11-23, 6:00 AM PST). 923 of them are what is
 left of the 936 (13 closed since). The other 182 were outside the 936 because they wait on something. They are just as
 old, so they got homes too.
