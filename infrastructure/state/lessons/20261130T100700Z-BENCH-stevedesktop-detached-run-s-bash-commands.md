@@ -1,0 +1,3 @@
+On SteveDesktop a detached run's Bash commands never see testcentre_env.sh: Claude Code's shell snapshot (~/.claude/shell-snapshots/snapshot-bash-*.sh) exports PATH only, and its non-interactive bash reads no .bashrc. A machine setting that a run's own ./publish or tool must read reaches it only through the unit's environment (detached_helper.MACHINE_ENV, --setenv). Measured 2026-11-30: runs published with two tree-check slots and made a text tree while RM_TREECHECK_SLOTS=1 sat in testcentre_env.sh. Also: git sparse-checkout disable leaves .git/info/sparse-checkout in place, so that file alone does not mean a clone is slim; read core.sparseCheckout.
+item: RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS
+home: infrastructure/stevedesktop/RUNBOOK.md
