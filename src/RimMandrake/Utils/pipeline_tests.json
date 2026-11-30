@@ -325,7 +325,7 @@
     {"test": "src/RimMandrake/rimflow/selftest_pipeline_control.py", "seconds": 2.4},
     {"test": "src/RimMandrake/rimflow/selftest_run_rules_keys.py", "seconds": 1.0},
     {"test": "src/RimMandrake/rimflow/selftest_control.py", "seconds": 40},
-    {"test": "src/RimMandrake/rimflow/selftest_control_settings.py", "seconds": 5, "inputs": ["pipe", "src/RimMandrake/rimflow/control.py", "src/RimMandrake/rimflow/control_settings.py", "src/RimMandrake/rimflow/control_acts_export.py", "src/RimMandrake/rimflow/pipeline_control.py", "design/specs/2026-11-29-one-control-store/boundary.md"]},
+    {"test": "src/RimMandrake/rimflow/selftest_control_settings.py", "seconds": 5, "inputs": ["pipe", "src/RimMandrake/rimflow/control.py", "src/RimMandrake/rimflow/control_settings.py", "src/RimMandrake/rimflow/control_acts_export.py", "src/RimMandrake/rimflow/delegated_digest.py", "src/RimMandrake/contracts/blind.py", "src/RimMandrake/rimflow/pipeline_control.py", "design/specs/2026-11-29-one-control-store/boundary.md"]},
     {"test": "src/RimMandrake/Utils/boundary_check.py", "inputs": ["design/specs/*/boundary.md", "src/RimMandrake/Utils/boundary_pages.json"], "seconds": 0.1},
     {"test": "src/RimMandrake/rimflow/selftest_probe_result.py", "seconds": 0.2},
     {"test": "src/RimMandrake/rimflow/selftest_control_acts_export.py", "seconds": 1.6},

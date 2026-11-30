@@ -314,7 +314,10 @@ is running).
    - (d) Deliver the daily digest once (`Transient/delegated_digest_<date>.md`, built by a program). Deliver each
      `ceiling release` line on it WITH its spend. Read the spend yourself from `maturation_dispatch.py releases` (owner
      by card 2026-11-15: the release reaches his digest with the spend; the page itself is token-blind, you are not).
-     A token-blind page shows no token or spend figure.
+     A token-blind page shows no token or spend figure. When the page has a `store act` section, give him also the
+     owner's file `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`, with its full native path: each
+     act of the store since the last digest, with its setting, before, after, who and `./pipe undo` command. Give that
+     file to him only; never paste it into a brief.
    - (e) **report:** append 3-5 lines to `D:\ClaudeWork\rimmandrake\conductor\log.md`. Write the local time, from `date` in the same command, what you
      found and what you filed (with item ids). Never estimate a time from earlier output: take every time that you write in a note, a brief or a log from `date` in the same command. Also write what the window should raise with him first. If an
      input was missing, write `UNMEASURED` in its place. The log is the report of the check. The window reads the last 40 lines of the log at wake.
@@ -659,7 +662,8 @@ Agents decide nearly everything. Only five acts still need him: `design/RimMandr
   - You never ratify him, and you never re-derive what he already settled.
   - A program builds his daily digest of delegated calls: `delegated_digest.py` writes `Transient/delegated_digest_<date>.md`
     once a day. When the digest is due, or when he asks for it, open the newest file and give him that file, with its full
-    native path. Never assemble the digest by hand from the ledger, and never regroup, rewrite or replace the file. No
+    native path, and the store acts file of the same date as in scheduled check (d). Never assemble the digest by hand
+    from the ledger, and never regroup, rewrite or replace the file. No
     cross-check against the ledger is owed.
   - If the digest file of the day is missing, run the program yourself in `/home/mandrake/rm/bench`, then give him the
     file that the program writes: `python3 src/RimMandrake/rimflow/delegated_digest.py`. If the program fails, or

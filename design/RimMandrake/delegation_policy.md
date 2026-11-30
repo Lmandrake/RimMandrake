@@ -224,6 +224,10 @@ builds the digest from these sources:
 - the maturation ceiling releases (`maturation_dispatch.py release`, class `ceiling release`: mod, stage and who).
   `maturation_dispatch.py releases` lists the spend. The spend is never on the token-blind page. The Conductor adds the
   spend when it delivers the digest.
+- every act of the control store (`./pipe`) since the last digest. The token-blind page shows only their count and
+  where they are. Each act, with its setting, its value before and after, who wrote it and its `./pipe undo` command,
+  goes to the owner's file `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`, because a value can be
+  an account figure.
 
 Before anyone reports a zero-line digest as zero, check the digest against a known delegated event.
 

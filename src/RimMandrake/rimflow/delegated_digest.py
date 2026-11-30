@@ -36,6 +36,11 @@ Sources (each read whole; the window is decided centrally, below):
   deletion     the mod-ledger deletion monitor's FLAGGED rows (modledger.deletions: a deleted JUDGE or OWNER entry, a
                deleted open finding): mod, shard class, entry kind, was open. No entry text, subject or commit subject
                reaches the page. Identity = commit + entry id. A git failure reads UNMEASURED git_failed.
+  store_act    every act of the control store (control.db; promise every-act-reaches-the-digest-with-its-undo of
+               design/specs/2026-11-29-one-control-store/boundary.md). Identity = act id. The page shows only the count
+               and where the acts are: each act (setting, before, after, who, its `./pipe undo` command) goes to the
+               owner's file OWNER_DIR/store_acts_<date>.md, never to the page (the Conductor, 2026-11-30: a value may be
+               an account figure). Acts before the first digest that read this source are not listed.
 
 The window (review gpt_review_digest_2026-10-27 findings 2, 4-8): state at
 D:\\ClaudeWork\\rimmandrake\\delegated_digest\\state.json (scratch, never the repo) holds, per digest date, its
@@ -47,7 +52,9 @@ JSON, no readable time) is counted per source, never silently skipped. The floor
 re-included. Completion is the state entry, never the file's existence: the entry is written pending (with the page's
 sha256), then the page, then the entry is marked complete; a pending entry whose page matches its sha256 is
 reconciled to complete on the next run. --dry-run writes elsewhere (never the production directory) and never moves
-the state; only a dry run may take --since.
+the state; only a dry run may take --since. The store source begins at the cut of the last completed digest before
+it was added (`store_floor`). An entry is complete only when the page and the owner's store act file both match their
+recorded sha256.
 
 --pre-launch: a pre-step's non-zero exit stops the Conductor (role_launch.launch_argv), and a missing digest must not
 cost the owner his Conductor: in this mode ANY failure (bad arguments, an import, the page guard) writes the fixed
@@ -68,6 +75,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,6 +89,8 @@ STATE = os.path.join(SCRATCH, "state.json")
 DRY_DIR = os.path.join(SCRATCH, "dry")
 ERRORS = os.path.join(SCRATCH, "errors.log")
 LEFTOVERS = "/mnt/d/ClaudeWork/backups/leftovers/acts.jsonl"
+OWNER_DIR = "/mnt/d/ClaudeWork/rimmandrake/ops_watch/owner"     # the owner's folder: no launched agent is given it
+ACT_ID = re.compile(r"ct_[0-9]{6,}")
 RELEASES = os.path.join(os.environ.get("RM_MATURATION_DISPATCH_DIR") or os.path.join(
     os.environ.get("RM_DISPATCHER_STATE", "/mnt/d/ClaudeWork/rimmandrake/dispatcher"), "maturation"), "releases.jsonl")
 STATE_SCHEMA = "rimflow.delegated-digest-state/2"
@@ -88,8 +98,8 @@ STATE_SCHEMA = "rimflow.delegated-digest-state/2"
 # calls never reached a digest (DIGEST_GAPS_FIX_TWENTY_CALLS_WENT_MISSING). Both are read; blind.class_of classes the second.
 DELEGATED_PREFIXES = ("delegated:", "delegated backlog triage")
 SKIP_VERBS = {"lease", "renew", "release"}    # lease bookkeeping a claim already shows
-SOURCES = ("ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion")
-LATER_SOURCES = ("release", "deletion")     # added after digests were recorded: an older state entry may lack them
+SOURCES = ("ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion", "store_act")
+LATER_SOURCES = ("release", "deletion", "store_act")  # older state entries may lack these
 FAILED_TEXT = ("# Delegated digest %s NOT BUILT\n\nThe program failed; the error is in Operations' log. The Conductor "
                "started anyway. The next digest carries every record this one would have.\n")
 
@@ -378,13 +388,39 @@ def _shard_class(shard):
     return str(shard or "").split(".", 1)[0]
 
 
+def store_act_read(p=None):
+    """Every act of the control store, read only. An unreadable store is UNMEASURED, never empty."""
+    import control
+
+    try:
+        rows = control._q("SELECT id, ts, kind, scope, before, after, who FROM acts ORDER BY rev", p=p)
+    except control.Unreadable:
+        return _read("unmeasured", "error")
+    r = _read()
+    for row in rows:
+        try:
+            t = dt.datetime.fromtimestamp(row["ts"], dt.timezone.utc)
+            before, after = (json.loads(row[k]) if row[k] is not None else None for k in ("before", "after"))
+            aid = row["id"]
+            if not isinstance(aid, str) or not ACT_ID.fullmatch(aid):
+                raise ValueError("control act id")
+        except (ValueError, TypeError, OSError, OverflowError):
+            r["malformed"] += 1
+            continue
+        # the page's projection reads only `t` (blind.RAW_FIELDS); the rest is for the owner's file
+        r["items"].append((aid, t, {"source": "store_act", "t": t, "act_id": aid, "kind": row["kind"],
+                                    "scope": row["scope"], "before": before, "after": after, "who": row["who"]}))
+    return r
+
+
 def gather(events, root=ROOT, ddir=DELEGATED_DIR, leftovers=LEFTOVERS, added=None, commits=None, art_events=None,
            releases=RELEASES, deletions=None):
     """Every source read; each injectable for the selftest. events None = the ledger did not read."""
     marks, inst = art_reads(art_events)
     return {"ledger": ledger_read(events), "verdict": verdict_read(root, ddir, added),
             "commit": commit_read(root, commits), "marks": marks, "art_install": inst,
-            "leftovers": leftovers_read(leftovers), "release": release_read(releases), "deletion": deletion_read(root, deletions)}
+            "leftovers": leftovers_read(leftovers), "release": release_read(releases),
+            "deletion": deletion_read(root, deletions), "store_act": store_act_read()}
 
 
 # -------------------------------------------------------------------------------------------------- state -----
@@ -404,6 +440,7 @@ def load_state(path):
     if d.get("schema") != STATE_SCHEMA:
         raise ValueError("state schema %r is not %s" % (str(d.get("schema"))[:40], STATE_SCHEMA))
     _check_time(d.get("floor"), "floor", True)
+    _check_time(d.get("store_floor"), "store floor", True)
     if not isinstance(d.get("digests"), dict):
         raise ValueError("state digests is not an object")
     for date, e in d["digests"].items():
@@ -412,7 +449,7 @@ def load_state(path):
 
 
 ENTRY_REQUIRED = ("floor", "cut", "complete", "page_sha256", "seen", "sources")
-ENTRY_OPTIONAL = ("out",)                # an entry written before `out` existed is checked at today's path only
+ENTRY_OPTIONAL = ("out", "store_page")
 SOURCE_STATES = ("measured", "unmeasured")
 
 
@@ -434,6 +471,13 @@ def _check_entry(date, e):
         raise ValueError("state entry %s: page_sha256 is not 64 hex" % date)
     if "out" in e and not (isinstance(e["out"], str) and os.path.isabs(e["out"]) and e["out"].endswith(".md")):
         raise ValueError("state entry %s: out is not an absolute .md path" % date)
+    if "store_page" in e:
+        store = e["store_page"]
+        if not (isinstance(store, dict) and set(store) == {"out", "sha256"}
+                and isinstance(store["out"], str) and os.path.isabs(store["out"])
+                and os.path.basename(store["out"]) == "store_acts_%s.md" % date
+                and isinstance(store["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", store["sha256"])):
+            raise ValueError("state entry %s: invalid store act page" % date)
     src = e["sources"]
     if not (isinstance(src, dict) and set(SOURCES) - set(LATER_SOURCES) <= set(src) <= set(SOURCES)
             and all(v in SOURCE_STATES for v in src.values())):
@@ -483,16 +527,21 @@ def _page_ok(path, sha):
         return False
 
 
+def _digest_ok(entry, out):
+    path = entry.get("out") or out
+    companion = entry.get("store_page")
+    return (path and _page_ok(path, entry.get("page_sha256"))
+            and (companion is None or _page_ok(companion["out"], companion["sha256"])))
+
+
 def reconcile(st, date, out):
-    """Every pending entry whose page exists with the sha256 it recorded is complete (a run died after writing the
-    page). Each entry carries its page's path (`out`); an older entry without one is checked at `out` only when it
-    is `date`'s. -> True when the state changed."""
+    """Complete each pending entry whose recorded pages match their hashes. An older entry without a recorded path
+    uses `out` only for `date`. Return whether the state changed."""
     changed = False
     for d, e in st.get("digests", {}).items():
         if e.get("complete"):
             continue
-        path = e.get("out") or (out if d == date else None)
-        if path and _page_ok(path, e.get("page_sha256")):
+        if _digest_ok(e, out if d == date else None):
             e["complete"] = True
             changed = True
     return changed
@@ -545,7 +594,8 @@ def monitor_read():
         return None
 
 
-def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=None, asks=None, monitor=None):
+def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=None, asks=None, monitor=None,
+          store_floor=None):
     """-> (page text, {source: [identities on the page]}). asks: owner_asks(); None = that section is UNMEASURED.
     monitor: monitor_read(); None = the Temporary Work Bundle Monitor line reads UNMEASURED."""
     from contracts import blind as BL
@@ -559,12 +609,56 @@ def build(date, floor, cut, reads, seen_other=frozenset(), ids=None, resolve=Non
                 status[s]["newest"] = max(t for _i, t, _r in r["items"])
         seen[s] = []
         for ident, t, rec in r["items"]:
-            if ident in seen_other or t > cut or (floor is not None and t <= floor):
+            if (ident in seen_other or t > cut or (floor is not None and t <= floor)
+                    or (s == "store_act" and store_floor is not None and t <= store_floor)):
                 continue
             seen[s].append(ident)
             raw.append(rec)
     page = BL.project_digest(date, floor, cut, raw, status, ids, resolve, asks, monitor)
     return BL.render_digest(page), seen
+
+
+def _store_floor(st):
+    """-> the floor of the store source: the cut of the last complete digest from before the source (ISO), or None."""
+    if "store_floor" in st:
+        return st["store_floor"]
+    cuts = (e["cut"] for e in st["digests"].values() if e["complete"] and "store_act" not in e["sources"])
+    return max(cuts, key=utc, default=None)
+
+
+def _store_page(date, read, seen):
+    """The owner's file: one line per act on this digest, newest first: the act, its time, the setting (its scope),
+    before, after, who and the `./pipe undo` command (an import, a first row, has none)."""
+    def quoted(v):
+        # JSON escapes line breaks. Escape backticks so stored values stay inside the inline code span.
+        return "`" + json.dumps(v, sort_keys=True).replace("`", r"\u0060") + "`"
+
+    lines = [f"# Store acts for {date}\n", "Every act of the control store since the last digest, newest first. "
+             "To undo one, run its command with your reason.\n"]
+    if read["state"] != "measured":
+        lines.append("UNMEASURED. The control store could not be read; its acts come on the next digest that reads it.")
+    elif not seen:
+        lines.append("No store acts in this digest.")
+    ids = set(seen)
+    acts = sorted((act for ident, _, act in read["items"] if ident in ids), key=lambda act: act["t"], reverse=True)
+    for act in acts:
+        undo = ("no undo: a first row of a migration step" if act["kind"] == "import"
+                else f'`./pipe undo {act["act_id"]} --why "..."`')
+        lines.append(f'- {act["act_id"]} {act["t"].strftime("%Y-%m-%d %H:%M")} UTC | {quoted(act["scope"])} | '
+                     f'before {quoted(act["before"])} | after {quoted(act["after"])} | by {quoted(act["who"])} | {undo}')
+    return "\n".join(lines) + "\n"
+
+
+def _write_store_page(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = tempfile.NamedTemporaryFile(mode="w", dir=os.path.dirname(path), encoding="utf-8", newline="\n", delete=False)
+    try:
+        with tmp:
+            tmp.write(text)
+        os.replace(tmp.name, path)
+    finally:
+        if os.path.exists(tmp.name):
+            os.unlink(tmp.name)
 
 
 def _load_ledger(path=None):
@@ -623,7 +717,7 @@ def run(a, sources=None):
     entry = st["digests"].get(date)
     if entry and entry.get("complete") and not a.force and not a.dry_run:
         failed = os.path.join(out_dir, "delegated_digest_%s.FAILED.md" % date)
-        if _page_ok(entry.get("out") or out, entry.get("page_sha256")):
+        if _digest_ok(entry, out):
             if os.path.exists(failed):
                 os.remove(failed)
             print("delegated_digest: the %s digest is complete; one digest per day, nothing done" % date)
@@ -663,14 +757,26 @@ def run(a, sources=None):
         if lost:
             raise RuntimeError("refusing to rebuild the %s digest: %s read before and is UNMEASURED now, so its "
                                "records would leave the page and its identities the state" % (date, ", ".join(lost)))
+    store_floor = _store_floor(st)
     text, seen = build(date, floor, cut, reads, seen_elsewhere(st, date), ids, resolve, owner_asks(world, cut),
-                       monitor_read() if sources is None else None)
+                       monitor_read() if sources is None else None, store_floor=None if a.since else utc(store_floor))
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    store = reads.get("store_act")
+    if store is not None:
+        store_text = _store_page(date, store, seen["store_act"])
+        store_dir = os.path.join(out_dir, "owner") if a.dry_run else OWNER_DIR
+        store_out = os.path.abspath(os.path.join(store_dir, f"store_acts_{date}.md"))
     if not a.dry_run:
+        if "store_floor" not in st and store is not None and store["state"] == "measured":
+            st["store_floor"] = store_floor     # fixed by the first run that reads the store, never earlier
         st["digests"][date] = {"floor": iso(floor) if floor else None, "cut": iso(cut), "complete": False,
-                               "page_sha256": sha, "seen": seen, "out": os.path.abspath(out),
-                               "sources": {s: reads[s]["state"] if s in reads else "unmeasured" for s in SOURCES}}
-        save_state(a.state, st)                      # 1. pending, with the page's hash
+                               "page_sha256": sha, "seen": seen, "out": os.path.abspath(out), "sources": states}
+        if store is not None:
+            st["digests"][date]["store_page"] = {"out": store_out,
+                                                 "sha256": hashlib.sha256(store_text.encode("utf-8")).hexdigest()}
+        save_state(a.state, st)                      # 1. pending, with both page hashes
+    if store is not None:
+        _write_store_page(store_out, store_text)
     os.makedirs(out_dir, exist_ok=True)
     from contracts import blind_core as C
     # the page shows each sha and evidence path only as a handle E<n>; the map goes where Operations reads it (the

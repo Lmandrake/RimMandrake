@@ -480,6 +480,59 @@ def t_the_store_is_restored_from_the_acts_file(tmp):
     assert not (tmp / "forged.db").exists()
 
 
+def digest(tmp, date, cut, db):
+    """One daily digest over the store `db` alone (every other source read and empty; db None: a digest from before
+    the store source). -> (agents' page, owner file or None)."""
+    import delegated_digest as D
+    if D.SRC not in sys.path:
+        sys.path.insert(0, D.SRC)
+    from contracts import blind as BL
+    reads = {source: D._read() for source in D.SOURCES if source != "store_act"}
+    if db is not None:
+        reads["store_act"] = D.store_act_read(p=db)
+    out, owner = tmp / "out", tmp / "owner"
+    with patch.object(D, "OWNER_DIR", str(owner)):
+        code = D.main(["--date", date, "--cut", cut, "--state", str(tmp / "state.json"), "--out-dir", str(out),
+                       "--errors", str(tmp / "errors.log")], sources=(reads, BL.Identity(frozenset(), frozenset())))
+    assert code == 0
+    owner = owner / f"store_acts_{date}.md"
+    return ((out / f"delegated_digest_{date}.md").read_text(encoding="utf-8"),
+            owner.read_text(encoding="utf-8") if db is not None else None)
+
+
+def t_every_act_reaches_the_digest_with_its_undo(tmp):
+    import time
+    db = start(tmp, migrate=False)
+    S.migrate(STEP, root=tmp)      # an act before every digest that reads the store: never listed (the backlog)
+    digest(tmp, "2026-11-28", C.utc(time.time() + 1), None)
+    state = json.loads((tmp / "state.json").read_text(encoding="utf-8"))
+    del state["digests"]["2026-11-28"]["sources"]["store_act"]      # as a digest written before the source existed
+    (tmp / "state.json").write_text(json.dumps(state), encoding="utf-8")
+    (tmp / "other.json").write_text('{"switch": true}', encoding="utf-8")
+    with patch.object(C.time, "time", return_value=time.time() + 5):
+        imported = S.migrate("caps-and-limits", root=tmp)[0]
+    with patch.object(C.time, "time", return_value=time.time() + 6):
+        C.switch("mod:Graffiti", True, "a switch act", p=db)
+        first = S.set_values({TOTAL: 6, STEVE: 5}, WHY)
+    cut = C.utc(time.time() + 8)
+    page, owner = digest(tmp, "2026-11-30", cut, db)
+    for act in (imported, first):
+        line = next(ln for ln in owner.splitlines() if act["id"] in ln)
+        undo = "no undo" if act is imported else f"./pipe undo {act['id']} --why"
+        for part in (act["scope"], act["before"], act["after"], act["who"], undo):
+            assert part in line, (part, line)
+    assert len([ln for ln in owner.splitlines() if ln.startswith("- ct_")]) == 3, owner
+    assert "ct_0" not in page and '"lane.total"' not in page and "store acts" in page, page
+    assert "3 store act" in page and "ops_watch" in page, page
+    assert f"settings:{STEP}" not in owner, owner
+    with patch.object(C.time, "time", return_value=time.time() + 10):
+        later = S.set_values({"lane.ratio": 2.0}, WHY)
+    page, owner = digest(tmp, "2026-12-01", C.utc(time.time() + 20), db)
+    lines = [ln for ln in owner.splitlines() if "./pipe undo ct_" in ln]
+    assert len(lines) == 1 and later["id"] in lines[0] and '{"lane.ratio": 1.5}' in lines[0], owner
+    assert "1 store act" in page, page
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -498,6 +551,7 @@ def main():
         t_one_command_shows_every_value,
         t_every_act_is_copied_to_git,
         t_the_store_is_restored_from_the_acts_file,
+        t_every_act_reaches_the_digest_with_its_undo,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

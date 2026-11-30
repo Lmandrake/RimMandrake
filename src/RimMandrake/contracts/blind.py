@@ -157,9 +157,10 @@ State = Literal["proposed", "ready", "doing", "built", "validated", "done", "dro
 Needs = Literal["offline", "deploy", "game-up", "bridge", "harvest", "owner"]
 DigestClass = Literal["technical", "scope", "design", "art", "cosmetic", "art geometric correction", "art marks",
                       "bridge idle", "leftovers", "ceiling release", "evidence-for-ask", "conductor act", "ledger deletion",
-                      "unclassified"]
-POLICY_CLASSES = tuple(sorted(DigestClass.__args__[:-1], key=len, reverse=True))   # longest first: `art marks` > `art`
-Source = Literal["ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion"]
+                      "store act", "unclassified"]
+# longest first: `art marks` > `art`. The last two are no policy class: a store act is the program's, not a `delegated:` why.
+POLICY_CLASSES = tuple(sorted(DigestClass.__args__[:-2], key=len, reverse=True))
+Source = Literal["ledger", "verdict", "commit", "marks", "art_install", "leftovers", "release", "deletion", "store_act"]
 SOURCES = Source.__args__
 Decision = Literal["ACCEPT", "REGEN", "ESCALATE", "HOLD_ERROR", "HOLD_INPUT", "REDO", "KEEP", "REJECT", "PASS",
                    "FAIL", "PICK", "OTHER"]
@@ -315,6 +316,7 @@ RAW_FIELDS = {
     "leftovers": ("t", "kind", "archive"),
     "release": ("t", "mod", "stage", "by"),
     "deletion": ("t", "mod", "shard_class", "kind", "was_open"),
+    "store_act": ("t",),            # only the time: the act and its values go to the owner's file (delegated_digest)
 }
 
 
@@ -534,6 +536,8 @@ def _record(src, raw, verbs, ids, resolved):
                 dropped += int(val not in (None, ""))     # an unknown value is withheld and counted, never shown
         if isinstance(wo, bool):
             f["was_open"] = "was open" if wo else "was not open"
+    elif src == "store_act":
+        f["cls"] = "store act"
     return {k: v for k, v in f.items() if v is not None}, False, dropped
 
 
@@ -942,9 +946,10 @@ recommended decide yes how many whose The This Withheld ask block cut items ledg
 Temporary Work Bundle Monitor bundle bundles runs single ticket set downs day before judged sincere SINCERE NOT JUDGE
 COULD backward moves report Conductor reads full monitor
 tickets born polish changes fresh reader findings ripe files with regressed without LINE CROSSED per over two
+store act acts setting after undo command store_acts date ops_watch folder last Each who
 """.split())
 SRC_LABELS = ("ledger events", "judge verdict files", "Delegated commits", "art mark acts", "delegated art installs",
-              "leftover deletions", "ceiling releases", "ledger deletions")
+              "leftover deletions", "ceiling releases", "ledger deletions", "store acts")
 _SRC_LABEL = dict(zip(SOURCES, SRC_LABELS))
 _VERB_DOMAIN = []
 
@@ -1247,6 +1252,11 @@ def render_digest(page):
         if cls == "unclassified":
             P.lit(" (no policy class logged)")
         P.lit("\n\n")
+        if cls == "store act":      # the count and the place only: a value of a setting may be an account figure
+            P.num(len(rs), "class_records")
+            P.lit(" store act(s) since the last digest. Each act, with its setting, before, after, who and undo "
+                  "command, is in the owner file store_acts of this date in the ops_watch owner folder.\n\n")
+            continue
         for r in rs:
             _rec_line(P, r)
         P.lit("\n")

@@ -144,6 +144,9 @@ BASE = {
     "leftovers": {"t": T0, "kind": "save", "archive": "/mnt/d/ClaudeWork/backups/leftovers/a.zip"},
     "release": {"t": T0, "mod": "FlowWorks", "stage": "in_game", "by": "BENCH"},
     "deletion": {"t": T0, "mod": "FlowWorks", "shard_class": "JUDGE", "kind": "finding.open", "was_open": True},
+    # the act and its values are the owner file's (delegated_digest); the page reads only `t`
+    "store_act": {"t": T0, "act_id": "ct_000123", "kind": "set", "scope": "settings", "before": {"lane.total": 4},
+                  "after": {"lane.total": 6}, "who": "BENCH@Archmagi"},
 }
 STATUS = {s: {"state": "measured", "fault": "none", "malformed": 0, "all_time": 1} for s in BL.SOURCES}
 FIELDS = [(s, f) for s in BL.SOURCES for f in BL.RAW_FIELDS[s] if f != "t"]

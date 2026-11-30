@@ -110,8 +110,12 @@ Deterministic Python (his requirement):
   that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.
 - **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
-- **every-act-reaches-the-digest-with-its-undo.** (PLANNED: RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO) The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
-  one line for each act since the last digest: the setting, before, after, who, and the `./pipe undo <act>` command.
+- **every-act-reaches-the-digest-with-its-undo.** The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
+  one line for each act of the store since the last digest: the setting, before, after, who, and the `./pipe undo
+  <act>` command (an import, a first row, has none). The lines go to the owner's file
+  `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`; the token-blind page shows only their count and
+  where they are, because a value can be an account figure (the Conductor, 2026-11-30). The acts before the first
+  digest that reads the store are not listed.
 - **every-act-is-copied-to-git.** `rm-control-acts-export.timer` (`src/RimMandrake/rimflow/control_acts_export.py`)
   copies every act of a setting to `infrastructure/state/control/acts.jsonl`, as it does for the switches. A line of
   that file ends only at LF: a U+2028 inside the text of an act stays inside its line.
