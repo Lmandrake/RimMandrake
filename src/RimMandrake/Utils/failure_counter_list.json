@@ -185,13 +185,13 @@
    "n": 1,
    "why": "`done` is today(), which leaves out refused, never started and killed continuations (failure_class)"
   },
-  "src/RimMandrake/rimflow/maturation.py::gate_step::PC.used(mod, 'blind_cycles_total', blind.get('visit') or 0) >= PC.limit(mod, 'blind_cycles_total', CYCLE_LIMIT)": {
+  "src/RimMandrake/rimflow/maturation.py::gate_step::PC.used(mod, 'blind_cycles_total', blind.get('total') or 0) >= PC.limit(mod, 'blind_cycles_total', CYCLE_LIMIT)": {
    "n": 1,
-   "why": "blind cycles entered; a blind run that died is retried inside its own cycle (run_void, blind_auto key)"
+   "why": "blind rounds of the version (one round per version, his card of 2026-11-29); a blind run that died is retried inside its own round (run_void, blind_auto key)"
   },
-  "src/RimMandrake/rimflow/maturation_autonomy.py::_route::PC.used(mod, 'blind_cycles_total', f.get('visit') or 0) >= PC.limit(mod, 'blind_cycles_total', M.CYCLE_LIMIT)": {
+  "src/RimMandrake/rimflow/maturation_autonomy.py::_route::PC.used(mod, 'blind_cycles_total', f.get('total') or 0) >= PC.limit(mod, 'blind_cycles_total', M.CYCLE_LIMIT)": {
    "n": 1,
-   "why": "blind cycles entered; a blind run that died is retried inside its own cycle (run_void, blind_auto key)"
+   "why": "blind rounds of the version (one round per version, his card of 2026-11-29); a blind run that died is retried inside its own round (run_void, blind_auto key)"
   },
   "src/RimMandrake/rimflow/maturation_autonomy.py::tries_left::PC.used(mod, 'launch_tries', int(tries or 1)) < PC.limit(mod, 'launch_tries', int((cfg or {}).get('launch_tries', 3)))": {
    "n": 1,

@@ -1,7 +1,7 @@
 {
  "_doc": "Places could_not_look_lint.py found when it was born (2026-11-19, RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN), keyed file::function::shape with a count. A count is a list of places to read, not a count of bugs. Fixed places leave slack: could_not_look_lint.py --prune. `reasons` holds, per key, one line per place in source order, classed by reading it (RIMMANDRAKE_LAUNCH_LINT_READS_AFTER_HE_RULES_PAGE_STRICTNESS): RARE (only a rare failure reaches it; the component's boundary page lists it as not handled, owner by card 2026-11-19) or NOT A COLLAPSE (why). A third class, UNREAD (\"unread by owner's card 2026-11-19: only files that failed before are read\", RIMMANDRAKE_READ_ONLY_FILES_THAT_FAILED_PILOT_FOUND_ZERO), marks a place allowed without a reading: only the files where a could-not-look collapse was seen were read.",
  "places": {
-  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1,
+  "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": 1, "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": 1, "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": 1,
   "src/RimMandrake/rimflow/ticket_preflight.py::_split_def::or-empty": 1,
   "src/RimMandrake/Utils/door_reads.py::records::except-returns-empty": 1,
   "src/RimMandrake/rimflow/check_once.py::kept::except-returns-empty": 1,
@@ -330,6 +330,8 @@
   "src/RimMandrake/rimflow/maturation_dispatch.py::write_game_item_prose::except-returns-empty": 1
  },
  "reasons": {
+  "src/RimMandrake/rimflow/early_look.py::_read::except-returns-empty": ["NOT A COLLAPSE: None is \"the file is absent\" (FileNotFoundError only): an absent plan.md is no mark and an absent record is no save; every other OSError raises, and ready_rows names it as could not look (design/specs/2026-11-30-early-look/boundary.md)"],
+  "src/RimMandrake/rimflow/maturation.py::round_scope::or-empty": ["NOT A COLLAPSE: an absent stage record reads as no previous version, so every bar is in scope: the round is never narrowed by a failure to look (design/specs/2026-11-30-one-blind-round-new-tests/boundary.md an-unreadable-previous-version-narrows-nothing)"],
   "src/RimMandrake/rimflow/game_lock.py::_data_root::except-returns-empty": [
    "NOT A COLLAPSE: None is \"no data root to hand on\": run then starts CMD with the environment it had before, and a CMD that needs the root raises RmDataRootUnset by name itself (design/specs/2026-11-21-one-game-lock/boundary.md run-passes-the-data-root-to-cmd)"
   ],

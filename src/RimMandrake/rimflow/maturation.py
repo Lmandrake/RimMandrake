@@ -3655,7 +3655,9 @@ TEST_SIG_KEYS = ("kind", "stage", "file", "command", "reads")   # what makes a c
 
 def _git_show(rev, path):
     """-> the text of path at rev in this repo, or raises OSError naming why. A selftest replaces it."""
-    r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (rev, path)], capture_output=True, text=True, timeout=60)
+    import time_budget      # the call class: a hang guard, never a speed bar
+    r = subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (rev, path)], capture_output=True, text=True,
+                       timeout=time_budget.CALL_S)
     if r.returncode != 0:
         raise OSError("git show %s:%s: %s" % (rev, path, (r.stderr or "").strip()[:200] or "rc %d" % r.returncode))
     return r.stdout
