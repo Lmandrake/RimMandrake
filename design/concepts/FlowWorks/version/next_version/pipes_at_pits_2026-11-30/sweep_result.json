@@ -1,0 +1,387 @@
+{
+ "counts": {
+  "crossings": 3200,
+  "fuzz": 3000,
+  "region_scenes": 27,
+  "liquid_reads": 19200,
+  "dig_changes": 9516
+ },
+ "problems": [],
+ "problem_count": 0,
+ "feature_hits": {
+  "span": 1160,
+  "emerge": 15642,
+  "dive": 18675,
+  "buried": 18726,
+  "under_clear": 13280,
+  "under_opaque": 13280,
+  "riser_side": 9713,
+  "deep": 13997,
+  "jog": 2509,
+  "riser_south": 9061,
+  "riser_north": 9385,
+  "flat": 737,
+  "cap_floor": 1231,
+  "junction_floor": 1018
+ },
+ "redraw_radius_on_dig": 3,
+ "regions": [
+  {
+   "region": "flat",
+   "rule": "Ground everywhere: p = 0. One flat segment per straight run; a turn is a vertex.",
+   "drawn": "Today's pipe, unchanged.",
+   "placed": "Allowed (today).",
+   "reads": "A pipe on the ground.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "flat_x1.png",
+    "flat_x4.png"
+   ]
+  },
+  {
+   "region": "span",
+   "rule": "A straight gap of 1..2 dug cells between two ground cells, surface pipe, no turn or junction or deck inside: ONE level segment bank to bank (the pipe span that exists, 2 % sag), with its shadow on the floor.",
+   "drawn": "The span segment and its shadow; nothing on the floor.",
+   "placed": "Allowed on the gap cells (the pipe stands on the banks).",
+   "reads": "The pipe crosses the gap without going down.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "span_x1.png",
+    "span_x4.png"
+   ]
+  },
+  {
+   "region": "follow_shallow",
+   "rule": "A gap wider than the span, or with a turn or junction in it: p = d, the pipe lies on the floor; a riser at each wall. At 0.5-1 m the risers are short: the angle down and up.",
+   "drawn": "Run on the ground, a short riser over the side face (east-west) or the north face (north-south), a run on the floor, darkened half as much as the floor, a riser back up.",
+   "placed": "Allowed on every dug cell that holds no deck or cover.",
+   "reads": "The pipe dips through the canal and comes up the other side.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "follow_shallow_x1.png",
+    "follow_shallow_x4.png"
+   ]
+  },
+  {
+   "region": "follow_deep",
+   "rule": "The same rule at any depth: the riser is drawn over the wall art that the pit already draws (the north face is at most 0.62 of a cell, a side face 0.29). The climb is the face, not a length in metres.",
+   "drawn": "Riser over the side face (east-west) or down the north face (north-south); the climb out to the south is behind the south lining (0.045-0.08 cell) and reads only by its elbow and the change of shade.",
+   "placed": "Allowed.",
+   "reads": "The pipe climbs down the wall, runs on the floor, and climbs out.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "follow_deep_x1.png",
+    "follow_deep_x4.png"
+   ]
+  },
+  {
+   "region": "floor_north_wall",
+   "rule": "A floor run in a cell whose north side is a wall: the line runs through the middle of the visible floor, below the north face, never on the face. Where the line changes, a jog (a short diagonal) on the shallower side.",
+   "drawn": "Run on the floor below the face; jogs at the ends.",
+   "placed": "Allowed.",
+   "reads": "A pipe along the foot of the far wall, not painted on the wall.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "floor_north_wall_x1.png",
+    "floor_north_wall_x4.png"
+   ]
+  },
+  {
+   "region": "floor_side_wall",
+   "rule": "A floor run along a west or east wall: the line runs between the side faces.",
+   "drawn": "Run inside the side face.",
+   "placed": "Allowed.",
+   "reads": "A pipe along the foot of a side wall.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "floor_side_wall_x1.png",
+    "floor_side_wall_x4.png"
+   ]
+  },
+  {
+   "region": "convex_corner",
+   "rule": "A floor run past a convex corner (a shallower block poking into the pit): the corner piece counts as a north feature, so the line below a block and below its corner piece is one straight line; a jog where it ends.",
+   "drawn": "Run below the corner piece, jog after it.",
+   "placed": "Allowed.",
+   "reads": "The pipe skirts the corner.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "convex_corner_x1.png",
+    "convex_corner_x4.png"
+   ]
+  },
+  {
+   "region": "corner_floor",
+   "rule": "A turn on the floor: a vertex at the floor cell's line point.",
+   "drawn": "Run, turn, run.",
+   "placed": "Allowed.",
+   "reads": "A bend in the pit.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "corner_floor_x1.png",
+    "corner_floor_x4.png"
+   ]
+  },
+  {
+   "region": "corner_bank",
+   "rule": "A turn on the bank, then down into the pit: the turn is on the ground; the riser is on the wall it meets.",
+   "drawn": "Run, turn on the ground, riser down the north face.",
+   "placed": "Allowed.",
+   "reads": "The pipe turns at the edge and goes in.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "corner_bank_x1.png",
+    "corner_bank_x4.png"
+   ]
+  },
+  {
+   "region": "junction_floor",
+   "rule": "A junction on the floor: a joint at the line point; each branch follows its own cells.",
+   "drawn": "Three runs and a joint.",
+   "placed": "Allowed.",
+   "reads": "A tee in the pit.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "junction_floor_x1.png",
+    "junction_floor_x4.png"
+   ]
+  },
+  {
+   "region": "junction_gap",
+   "rule": "A junction inside a gap narrow enough to span: no span (a span has no joint in the air); the whole gap is followed.",
+   "drawn": "The follow picture, with the tee on the floor.",
+   "placed": "Allowed.",
+   "reads": "Joining a pipe in the gap pulls the run down to the floor.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "junction_gap_x1.png",
+    "junction_gap_x4.png"
+   ]
+  },
+  {
+   "region": "end_in_pit",
+   "rule": "A pipe that ends in the pit: a cap at the floor cell's line point.",
+   "drawn": "Riser, run, cap.",
+   "placed": "Allowed.",
+   "reads": "A pipe that stops in the pit (an outlet, a fixture).",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "end_in_pit_x1.png",
+    "end_in_pit_x4.png"
+   ]
+  },
+  {
+   "region": "rim",
+   "rule": "A pipe on the ground around a pit: p = 0; the pit draws its art inside its own cells, so nothing touches the pipe.",
+   "drawn": "Flat runs.",
+   "placed": "Allowed.",
+   "reads": "A pipe along the edge.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "rim_x1.png",
+    "rim_x4.png"
+   ]
+  },
+  {
+   "region": "stepped",
+   "rule": "A step between two floors: the same riser rule between two dug cells.",
+   "drawn": "Riser over the deeper floor's wall art.",
+   "placed": "Allowed.",
+   "reads": "The pipe steps down a stepped pit.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "stepped_x1.png",
+    "stepped_x4.png"
+   ]
+  },
+  {
+   "region": "under_clear",
+   "rule": "Liquid over the pipe: the pipe is a thing lying on the floor, drawn under the liquid's sheet by the shipped law (RM_SubmergeDraw: tinted by depth in a clear liquid). The pipe's line does not move with the level.",
+   "drawn": "Pipe under a blue sheet; the riser parts above the line drawn over it.",
+   "placed": "Allowed.",
+   "reads": "A pipe on the bottom of a pool.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "under_clear_x1.png",
+    "under_clear_x4.png"
+   ]
+  },
+  {
+   "region": "under_opaque",
+   "rule": "Opaque liquid (tar, oil) over the pipe: the sheet hides it (the shipped law); the pipe overlay shows it. The risers above the line stay drawn, so the player sees where it goes in and comes out.",
+   "drawn": "Map: the risers down to the line; the floor run hidden. Overlay: the whole run.",
+   "placed": "Allowed.",
+   "reads": "The pipe dives into the tar; the overlay shows its route.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "under_opaque_x1.png",
+    "under_opaque_x4.png",
+    "under_opaque_overlay_x4.png"
+   ]
+  },
+  {
+   "region": "span_over_liquid",
+   "rule": "A span over a full gap: the span is at ground height, never under the liquid.",
+   "drawn": "Span over the sheet.",
+   "placed": "Allowed.",
+   "reads": "A pipe across a brim-full ditch.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "span_over_liquid_x1.png",
+    "span_over_liquid_x4.png"
+   ]
+  },
+  {
+   "region": "deck_refused",
+   "rule": "A dug cell holds a pipe or a deck or cover, never both (nothing stands under a deck; a cover carries nothing): the later one is refused. Cross a decked pit on pipe poles.",
+   "drawn": "The blueprint refused, with its reason.",
+   "placed": "Refused on the decked cells (the pipe may end on the bank).",
+   "reads": "The refusal names pipe poles.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "deck_refused_x1.png",
+    "deck_refused_x4.png"
+   ]
+  },
+  {
+   "region": "dig_under",
+   "rule": "A pit dug under a pipe that exists, then filled in again: the function is read again from the new depths; no migration, no break. Only the pipe cells near the change are re-meshed (radius measured by the sweep).",
+   "drawn": "Before: flat. After the dig: the follow (or span) picture. After the fill: flat again.",
+   "placed": "The pipe stays. (Today the dig breaks it: RM_LineDigBreakMath.cs:14. The owner rules which stands.)",
+   "reads": "Digging under a pipe lowers it into the pit; filling the pit lifts it back.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "dig_under_x1.png",
+    "dig_under_x4.png",
+    "dig_under_after_x4.png"
+   ]
+  },
+  {
+   "region": "buried_hidden",
+   "rule": "A buried pipe (bury depth B, proposed 2 notches = 1 m) under ground: p = B > d, hidden. Where it meets a surface pipe, a dive collar on the shared edge (vanilla's hidden conduit pattern: not drawn on the map).",
+   "drawn": "Map: the surface pipe, a collar at each end of the buried run. Overlay: the whole run.",
+   "placed": "Allowed where the ground can be dug (the canal's own rule); refused on a deck or cover.",
+   "reads": "The pipe dives into the ground and comes up again.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "buried_hidden_x1.png",
+    "buried_hidden_x4.png",
+    "buried_hidden_overlay_x4.png"
+   ]
+  },
+  {
+   "region": "buried_under_canal",
+   "rule": "A buried pipe under a canal shallower than B: p = B > d, still hidden; nothing changes on the map.",
+   "drawn": "Map: collars only. Overlay: the run.",
+   "placed": "Allowed.",
+   "reads": "The buried pipe passes under the canal.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "buried_under_canal_x1.png",
+    "buried_under_canal_x4.png",
+    "buried_under_canal_overlay_x4.png"
+   ]
+  },
+  {
+   "region": "buried_exposed",
+   "rule": "A pit dug deeper than a buried pipe: inside the pit p = d (the pipe lies exposed on the floor); it leaves the earth on the wall at depth B, with a collar there, and climbs down the rest of the wall.",
+   "drawn": "Collar on the wall face at B, riser below it, run on the floor.",
+   "placed": "Allowed (re-read; nothing breaks).",
+   "reads": "Digging uncovered the buried pipe; it sticks out of the wall.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "buried_exposed_x1.png",
+    "buried_exposed_x4.png",
+    "buried_exposed_overlay_x4.png"
+   ]
+  },
+  {
+   "region": "deep_narrow",
+   "rule": "A gap wider than 2 at 20 m: followed. The picture is the same as at 2.5 m (the face saturates); the floor shade tells the depth. A player who wants it level builds pipe poles.",
+   "drawn": "As follow_deep, darker floor.",
+   "placed": "Allowed.",
+   "reads": "The pipe goes all the way down and back.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "deep_narrow_x1.png",
+    "deep_narrow_x4.png"
+   ]
+  },
+  {
+   "region": "lone_cell",
+   "rule": "A pipe cell with no pipe neighbour (alone on a floor or on the ground): a short capped stub through its line point (today's centre stub).",
+   "drawn": "A capped stub.",
+   "placed": "Allowed.",
+   "reads": "A single pipe piece.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "lone_cell_x1.png",
+    "lone_cell_x4.png"
+   ]
+  },
+  {
+   "region": "fitted_gap",
+   "rule": "A gap cell that a machine or fitting joins (8-way, from the bank): never spanned; followed, so the joint is on the floor, not in the air.",
+   "drawn": "The follow picture.",
+   "placed": "Allowed.",
+   "reads": "A machine joined in the gap pulls the run down.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "fitted_gap_x1.png",
+    "fitted_gap_x4.png"
+   ]
+  },
+  {
+   "region": "natural_water",
+   "rule": "Natural water (a lake, a river, the sea) is not a dug cell: the function reads it as ground, as the pit picture does. Placement stays today's: vanilla's terrain affordance decides (deep water carries none, so nothing stands on it; shallow water as today).",
+   "drawn": "Today's pipe where it may stand.",
+   "placed": "As today (vanilla affordance).",
+   "reads": "A pipe on a shallow ford, as today.",
+   "refused": null,
+   "note": "natural water reads as ground (d = 0), as the pit picture reads it",
+   "pictures": [
+    "natural_water_x1.png",
+    "natural_water_x4.png"
+   ]
+  },
+  {
+   "region": "trench_lengthwise",
+   "rule": "A pipe along a 1-wide trench: the line between both side faces (the visible floor is 0.42 cell wide at the deepest; the pipe is 0.14).",
+   "drawn": "Run in the trench.",
+   "placed": "Allowed.",
+   "reads": "A pipe laid in a trench.",
+   "refused": null,
+   "note": "",
+   "pictures": [
+    "trench_lengthwise_x1.png",
+    "trench_lengthwise_x4.png"
+   ]
+  }
+ ],
+ "span_max": 2
+}

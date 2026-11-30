@@ -1,0 +1,356 @@
+{
+ "rows": [
+  {
+   "scenario": "small pump, 4 sprinklers",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3995
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3995
+   }
+  },
+  {
+   "scenario": "basic pump, 900 sprinklers",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.889,
+    "flips": 0,
+    "tank_end_l": 0
+   },
+   "rate": {
+    "first_hour_share": 0.889,
+    "last_hour_share": 0.889,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.889,
+    "flips": 0,
+    "tank_end_l": 0
+   }
+  },
+  {
+   "scenario": "small pump, 1 fountain",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.7,
+    "flips": 126,
+    "tank_end_l": 30
+   },
+   "rate": {
+    "first_hour_share": 0.694,
+    "last_hour_share": 0.694,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.694,
+    "flips": 0,
+    "tank_end_l": 0
+   }
+  },
+  {
+   "scenario": "basic pump, 1 fountain",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3640
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3640
+   }
+  },
+  {
+   "scenario": "basic pump, 3 fountains",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.933,
+    "flips": 0,
+    "tank_end_l": 0
+   },
+   "rate": {
+    "first_hour_share": 0.926,
+    "last_hour_share": 0.926,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.926,
+    "flips": 0,
+    "tank_end_l": 0
+   }
+  },
+  {
+   "scenario": "3 basic pumps, 3 fountains",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   }
+  },
+  {
+   "scenario": "large pump, 3 fountains",
+   "tank_l": 4000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   }
+  },
+  {
+   "scenario": "basic pump, 3 fountains, 64 kL tank",
+   "tank_l": 64000.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 43800
+   },
+   "rate": {
+    "first_hour_share": 0.926,
+    "last_hour_share": 0.926,
+    "flips": 0,
+    "tank_end_l": 64000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 43800
+   }
+  },
+  {
+   "scenario": "basic pump, 1 fountain, no tank",
+   "tank_l": 0.0,
+   "source_m": 0.0,
+   "today": {
+    "first_hour_share": 0.0,
+    "last_hour_share": 0.0,
+    "flips": 0,
+    "tank_end_l": 0
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 0
+   },
+   "head": {
+    "first_hour_share": 0.0,
+    "last_hour_share": 0.0,
+    "flips": 0,
+    "tank_end_l": 0
+   }
+  },
+  {
+   "scenario": "basic pump at a 12 m pit, 1 fountain",
+   "tank_l": 4000.0,
+   "source_m": 12.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3640
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.0,
+    "flips": 1,
+    "tank_end_l": 0
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 0.0,
+    "flips": 1,
+    "tank_end_l": 0
+   }
+  },
+  {
+   "scenario": "large pump at a 12 m pit, 1 fountain",
+   "tank_l": 4000.0,
+   "source_m": 12.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3640
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 3640
+   }
+  },
+  {
+   "scenario": "basic + large at a 12 m pit, 3 fountains",
+   "tank_l": 4000.0,
+   "source_m": 12.0,
+   "today": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   },
+   "rate": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 4000
+   },
+   "head": {
+    "first_hour_share": 1.0,
+    "last_hour_share": 1.0,
+    "flips": 0,
+    "tank_end_l": 2920
+   }
+  }
+ ],
+ "problems": [],
+ "intake": [
+  {
+   "pool_depth_m": 4.0,
+   "surface_below_brim_m": 0.0,
+   "best_lift_m": 8.0,
+   "draws": true,
+   "reads": "drawing"
+  },
+  {
+   "pool_depth_m": 4.0,
+   "surface_below_brim_m": 3.0,
+   "best_lift_m": 8.0,
+   "draws": true,
+   "reads": "drawing"
+  },
+  {
+   "pool_depth_m": 12.0,
+   "surface_below_brim_m": 9.0,
+   "best_lift_m": 8.0,
+   "draws": false,
+   "reads": "too deep for the pumps on this net"
+  },
+  {
+   "pool_depth_m": 12.0,
+   "surface_below_brim_m": 9.0,
+   "best_lift_m": 20.0,
+   "draws": true,
+   "reads": "drawing"
+  },
+  {
+   "pool_depth_m": 4.0,
+   "surface_below_brim_m": 4.0,
+   "best_lift_m": 8.0,
+   "draws": false,
+   "reads": "dry"
+  }
+ ],
+ "recommended": [
+  {
+   "case": "small pump, 1 fountain + 1 sprinkler (reading point 8)",
+   "flow_share": {
+    "fountain": 0.691
+   },
+   "missed_sprinkler_pulses": 0,
+   "conserved_exact": true
+  },
+  {
+   "case": "basic pump, 3 fountains (1,000 L shared 3 ways: reading point 11)",
+   "flow_share": {
+    "f0": 0.926,
+    "f1": 0.926,
+    "f2": 0.926
+   },
+   "missed_sprinkler_pulses": 0,
+   "conserved_exact": true
+  },
+  {
+   "case": "water in the tanks, no oil; a water and an oil fountain (reading point 9)",
+   "flow_share": {
+    "water_f": 1.0,
+    "oil_f": 0.0
+   },
+   "missed_sprinkler_pulses": 0,
+   "conserved_exact": true
+  },
+  {
+   "case": "basic pump at a 12 m pit, 1 fountain, 4 kL tank",
+   "flow_share": {
+    "f": 0.046
+   },
+   "missed_sprinkler_pulses": 0,
+   "conserved_exact": true
+  }
+ ],
+ "today_heads_per_basic_pump": 800
+}
