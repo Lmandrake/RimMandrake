@@ -1,6 +1,6 @@
 # Explosive growth: a deep dive (2026-10-16)
 
-**Superseded as a direction by `design/RimMandrake/explosive_growth_consensus_2026-10-16.md`** (the owner's 16:21 statement of the original design, and the consensus model built on it). §1 stays as the measured build.
+**Superseded as a direction.** The direction that holds is `design/RimMandrake/explosive_growth_ruled_spec_2026-10-16.md`, built on the owner's rulings (`design/RimMandrake/explosive_growth_rulings_2026-10-16.md`). §1 is the build as measured on 2026-10-16, before the ruled rewrite (`846b07e973`); it is not the build of today.
 
 Item: `EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS`. Owner, 2026-10-16 15:53: *"I have SERIOUS concerns about
 explosive growth, so we need a deep dive on precisely what it's configured to do currently, what the original design

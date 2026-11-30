@@ -1,7 +1,9 @@
 # Explosive growth: the consensus model (2026-10-16)
 
-Item: `EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS`. Status: **PROPOSAL** for an owner sitting. It feeds a further
-design pass and a skeptical GPT review, so every number carries a tag:
+Item: `EXPLOSIVE_GROWTH_RETHINK_SERIOUS_CONCERNS`. Status: **SUPERSEDED.** The owner ruled the open questions by card
+(2026-10-16 and 2026-10-17). The rules that hold are in `design/RimMandrake/explosive_growth_rulings_2026-10-16.md` and
+`design/RimMandrake/explosive_growth_ruled_spec_2026-10-16.md`. Where this file and those files disagree, this file is
+wrong. The text below was the proposal for that sitting. Every number carries a tag:
 
 - **MEASURED**: read from a file, a def or the 1.6 source, with `file:line` or the def path.
 - **INFERRED**: worked out from measured values; the reasoning is given.

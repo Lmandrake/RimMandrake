@@ -5,6 +5,12 @@ light ruling). Where this spec and the rulings disagree, the rulings win and thi
 where they conflict: `explosive_growth_consensus_2026-10-16.md` (C), `explosive_growth_bench_design_pass_2026-10-16.md`
 (B), `explosive_growth_gpt_review_2026-10-16.md` (G).
 
+**Biome scope is reversed (2026-11-21).** `GUIDING_PRINCIPLES.md` entries 1 and 2 say that a mechanic works by its
+physical conditions, not by its biome. So the biome-scope lines below (§6 setting B, OQ-10, the "scope otherwise
+unchanged: our biomes" line, and the `HomeBiomes` gates) no longer hold as design. They stay as the current build until the
+conversion. The rows to convert are in `design/specs/2026-11-21-guiding-principles/conversion_list.md` (§ExplosiveGrowth,
+read by the first of its biome-mod readers to advance). The conversion moves no bar of a current Design Version.
+
 **Retired by the rulings, do not build:** the settled-wet state and its ×4 (W3: *"It always counts as fresh as long
 as it's there. It's continuous."*); re-arm timers and the pulse exploit arithmetic (moot without a settle state); the
 flat everyday ×4 band; the ×10 wet-jungle band (C1: ×4); a moisture overlay or wet-soil terrain (GM1); new desert rain
