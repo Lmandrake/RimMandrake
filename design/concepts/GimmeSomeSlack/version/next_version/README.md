@@ -80,3 +80,21 @@ Appended by `RIMMANDRAKE_CLOSE_SLACK_VERSION_ALL_REAL_WORK_ONE_RUN_ONE_CONTEXT` 
   0.2.0 verdicts stand until a change touches them, so the saving comes only at the next visit.
 - **Acceptance test:** the mod's test table holds one flight row, and an offline row for the other switch value that is
   red on a planted guard fault and green on the build.
+
+## Patch 0.2.1: power cords go into pipe devices at a corner, on a diagonal
+
+- **What:** the cord-entry contract (`Source/Core/CordEntry.cs`, `Source/CordEntryExtension.cs`): a device of any mod may
+  declare where a cord enters it; a `Corners` device takes its cord at a corner of its footprint on a diagonal, a conduit
+  run under it included, never through a pipe port. FlowWorks' pump, pumping stations and liquid works declare `Corners`
+  (guarded by MayRequire). Item `RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE`; built at `ac9d96bf60` and
+  `b1c4092b41`.
+- **Who, when, why a patch:** owner, his FlowWorks walk of 2026-11-29 2:18 PM PST (*"I've told you this before. The
+  electric cables need to go into pipe devices like pumps that take pipe connections in all directions from
+  diagonals..."*, `OWNER:1795990737436647888`); his yes to the mixed-mod rule at about 2:59 PM PST
+  (`OWNER:1795993180778967302`), whose text names this fix as patch 0.2.1 of Gimme Some Slack. 0.2.0 has passed.
+- **Proposed bar (a plain sentence):** a power cord goes into a pipe device such as a pump at a corner, on a diagonal,
+  never through a pipe port. His look: a Gimme Some Slack station on a joint walk with FlowWorks.
+- **Acceptance test:** `python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py` (green 13/13; red 13 on
+  the base); `selftest_gimmesomeslack.py` corner checks (red on the parent, green 5930/5930); live
+  `live_probes/cord_entry_pump_live.py` (MOD FAILURE on the first build, SUCCESS on `b1c4092b41`; evidence
+  `../evidence/cord_entry_live_20261129/`).

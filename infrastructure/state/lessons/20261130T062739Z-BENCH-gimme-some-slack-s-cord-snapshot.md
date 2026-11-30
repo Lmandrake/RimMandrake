@@ -1,0 +1,3 @@
+Gimme Some Slack's cord snapshot reads a PassThroughOnly device (FlowWorks' pump, the vanilla Heater) as open ground, so a conduit under it is drawn as a plain cord along the cell's centre line, straight through two opposite faces, to a junction under the device; an offline lab scene that marks the device's cell SetBlocked(Device) models an impassable machine and cannot show this. Measured live on Steve1 2026-11-29 (cord_entry_pump_live.py run 2): the offline corner checks were green while the live pump still took its cord through two flanges. Before calling a cord-geometry fix done, read the device's passability and stage it live once.
+item: RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE
+home: skills/rimworld-modding/references/project-engine-facts.md
