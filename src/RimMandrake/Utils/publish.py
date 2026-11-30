@@ -1687,7 +1687,7 @@ def _take_kept(top, gitdir):
     except OSError as e:
         return None, None, "the machine's kept-tree folder %s cannot be made: %s" % (root, e)
     me = os.path.realpath(top)
-
+    _drop_extra_kept(root)
     names = sorted((CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())),
                    key=lambda n: _kept_top_of(os.path.join(root, n)) != me)
     for n in names:
@@ -1695,6 +1695,40 @@ def _take_kept(top, gitdir):
         if fd is not None:
             return os.path.join(root, n), fd, None
     return None, None, "all %d of the machine's kept trees are in use" % len(names)
+
+
+def _drop_extra_kept(root):
+    """Remove each kept tree under `root` that this machine's settings do not keep: a slot tree past kept_n(), and the
+    text tree when the text door takes the slot (TEXT_IN_SLOT_ENV). A held tree stays (its flock is tried, never waited
+    for). A publish that ran without the machine's settings makes such a tree, and a kept tree stays for good, so on
+    SteveDesktop's 80 GB disk the owner's one check tree (card of 2026-11-29) became two again on 2026-11-30."""
+    keep = {CHECKTREE_PREFIX + "kept-%d" % i for i in range(kept_n())}
+    try:
+        names = os.listdir(root)
+    except OSError:
+        return
+    for n in names:
+        extra = (n.startswith(CHECKTREE_PREFIX + "kept-") and n not in keep) or \
+            (n == TEXT_LANE and os.environ.get(TEXT_IN_SLOT_ENV, "").strip())
+        p = os.path.join(root, n)
+        if not extra or n.endswith(".lock") or not os.path.isdir(p):
+            continue
+        try:
+            fd = os.open(p + ".lock", os.O_CREAT | os.O_RDWR, 0o644)
+        except OSError:
+            continue
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            os.close(fd)
+            continue
+        try:
+            _rmtree_hard(p)
+            # the lock file stays: a waiter holds its inode open, and a new file would let a newcomer lock another one
+            print("tree checks: removed the kept tree %s, which this machine's settings do not keep (%s)"
+                  % (n, "FAILED" if os.path.lexists(p) else "gone"), flush=True)
+        finally:
+            os.close(fd)
 
 
 def _drop_clone_kept(gitdir):

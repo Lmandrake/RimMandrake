@@ -86,7 +86,10 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
 - **a-one-tree-machine-checks-text-in-its-slot.** A machine can be set to keep one check tree: `RM_TREECHECK_SLOTS=1`
   and `PUBLISH_TEXT_IN_SLOT=1` (`publish.py TEXT_IN_SLOT_ENV`). There a text-only publish waits for the one tree-check
   slot, says so, and runs its text checks on the slot's kept tree (`rm-treecheck-kept-0`). The machine makes no text
-  tree. The promise above (a text publish passes held slots) does not hold on such a machine. Design (2026-11-30,
+  tree. A publish there that takes a kept tree first removes each free tree that the settings do not keep (a slot tree
+  past the one, the text tree), under its lock; a held one stays (`publish.py _drop_extra_kept`). On 2026-11-30 a run
+  launched before its launcher carried the settings made the text tree again on SteveDesktop, and a kept tree stays for
+  good. The promise above (a text publish passes held slots) does not hold on such a machine. Design (2026-11-30,
   `RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS`): the owner's card of 2026-11-29, "One check tree, and
   repack", for SteveDesktop's 80 GB disk, which held three trees of 5.2 GB (two slot trees and the text tree). The cost
   that he accepted: publishes there check one at a time, so a text publish waits behind code publishes. Set in

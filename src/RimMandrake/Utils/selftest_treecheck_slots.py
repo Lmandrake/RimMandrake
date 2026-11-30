@@ -470,6 +470,14 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
     g("push", "-q", "origin", "HEAD:main", cwd=seed)
     g("pull", "-q", "--ff-only", cwd=work)
     kept = os.path.join(tmp, "kept")
+    # trees a publish without the machine's settings made (2026-11-30 on SteveDesktop: a run launched before its
+    # launcher carried them made the text tree again): the free one goes, a held one stays
+    for n in (P.CHECKTREE_PREFIX + "kept-1", P.TEXT_LANE):
+        os.makedirs(os.path.join(kept, n, "sub"))
+        open(os.path.join(kept, n + ".lock"), "w").close()
+    import fcntl
+    held_fd = os.open(os.path.join(kept, P.TEXT_LANE + ".lock"), os.O_RDWR)
+    fcntl.flock(held_fd, fcntl.LOCK_EX)
     root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holder = drive(root, 1, "H1", 6, log)
     env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1", PUBLISH_INLINE="1",
@@ -494,10 +502,15 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
               "a-one-tree-machine-checks-text-in-its-slot: a text publish waited for the one slot, then landed in %.1f s "
               "with its text check green (%r)" % (s, out.strip()[-400:]))
         trees = sorted(os.listdir(kept)) if os.path.isdir(kept) else []
-        check(P.TEXT_LANE not in trees and P.CHECKTREE_PREFIX + "kept-0" in trees,
+        check(P.CHECKTREE_PREFIX + "kept-0" in trees and "the kept tree %skept-0" % P.CHECKTREE_PREFIX in out
+              and "the kept tree " + P.TEXT_LANE not in out,
               "a-one-tree-machine-checks-text-in-its-slot: the text checks ran on the one kept tree, and no text tree "
               "was made (%r)" % trees)
+        check(P.CHECKTREE_PREFIX + "kept-1" not in trees and P.TEXT_LANE in trees,
+              "a-one-tree-machine-checks-text-in-its-slot: a free tree beyond the machine's one is removed, a held one "
+              "stays (%r)" % trees)
     finally:
+        os.close(held_fd)
         holder.kill()
         holder.communicate()
 
