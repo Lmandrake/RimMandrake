@@ -1,0 +1,139 @@
+{
+ "pens": [
+  {
+   "pen": "pen_01_RSW_Gizka",
+   "n": 6,
+   "kinds": [
+    "RSW_Gizka"
+   ]
+  },
+  {
+   "pen": "pen_02_RSW_Nuna",
+   "n": 6,
+   "kinds": [
+    "RSW_Nuna"
+   ]
+  },
+  {
+   "pen": "pen_03_RM_FireHawk",
+   "n": 6,
+   "kinds": [
+    "RM_FireHawk"
+   ]
+  },
+  {
+   "pen": "pen_04_RSW_Iriaz",
+   "n": 6,
+   "kinds": [
+    "RSW_Iriaz"
+   ]
+  },
+  {
+   "pen": "pen_05_RM_FireWasp",
+   "n": 6,
+   "kinds": [
+    "RM_FireWasp"
+   ]
+  },
+  {
+   "pen": "pen_06_RSW_Anooba",
+   "n": 6,
+   "kinds": [
+    "RSW_Anooba"
+   ]
+  },
+  {
+   "pen": "pen_07_RM_Sytheclaw",
+   "n": 6,
+   "kinds": [
+    "RM_Sytheclaw"
+   ]
+  },
+  {
+   "pen": "pen_08_RM_Ashwallow",
+   "n": 6,
+   "kinds": [
+    "RM_Ashwallow"
+   ]
+  },
+  {
+   "pen": "pen_09_RM_Emberscythe",
+   "n": 6,
+   "kinds": [
+    "RM_Emberscythe"
+   ]
+  },
+  {
+   "pen": "pen_10_RM_Flamefang",
+   "n": 6,
+   "kinds": [
+    "RM_Flamefang"
+   ]
+  },
+  {
+   "pen": "pen_11_RM_Ullai",
+   "n": 6,
+   "kinds": [
+    "RM_Ullai"
+   ]
+  },
+  {
+   "pen": "pen_12_RSW_Orray",
+   "n": 6,
+   "kinds": [
+    "RSW_Orray"
+   ]
+  },
+  {
+   "pen": "pen_13_RM_Barbslinger",
+   "n": 6,
+   "kinds": [
+    "RM_Barbslinger"
+   ]
+  },
+  {
+   "pen": "pen_14_RSW_Dalgo",
+   "n": 6,
+   "kinds": [
+    "RSW_Dalgo"
+   ]
+  },
+  {
+   "pen": "pen_15_RSW_Zeer",
+   "n": 6,
+   "kinds": [
+    "RSW_Zeer"
+   ]
+  },
+  {
+   "pen": "pen_16_RM_FurnaceBeast",
+   "n": 6,
+   "kinds": [
+    "RM_FurnaceBeast"
+   ]
+  }
+ ],
+ "ash_probe": {
+  "dirty_write": [
+   [
+    {
+     "x": 49,
+     "z": 80,
+     "requestedDepth": 0.74,
+     "actualDepth": 0.74
+    }
+   ],
+   -0.0127739608,
+   [
+    {
+     "x": 49,
+     "z": 80,
+     "requestedDepth": 0.75,
+     "actualDepth": 0.75
+    }
+   ],
+   "1 cell(s) written on the sand grid."
+  ],
+  "note": "mapTotalDepth after one 0.75->0.74 write on the loaded walk save: vanilla SandGrid forgets totalDepth on load"
+ }
+}

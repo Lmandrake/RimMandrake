@@ -14,7 +14,7 @@ things, the build match, the journal, `git log` on `D:\Luke\dev\RimMandrake\src\
   same map with the smoke weather forced and locked (station 8). Smoke is map-wide, so it has its own save.
 - **The mod list:** the Pyrelands small list, tier `pyrelands` (19 mods, all five expansions, the advanced-zoom mod and
   Character Editor), `D:\Luke\dev\RimMandrake\design\concepts\Pyrelands\version\small_list.json`. ArchSmall already runs
-  this tier. The walk build is Pyrelands at commit 720a3efbce (composed mod hash 3e98ad7e).
+  this tier. The walk build was Pyrelands at commit 720a3efbce (composed mod hash 3e98ad7e); ArchSmall now runs 235a595465, which adds only the ash-cover fix below.
 - **Sign books:** each station has a sign book that says what to look at, what to do and what to decide. The sidecar is
   `D:\ClaudeWork\rimmandrake\instances\b\JawaBenchReviewSigns\PYRELANDS_0.2.0_VISIT1_WALK_SIGNED.txt`.
 - **Where to look first:** station 1 (burn front) at the map's south-west, then east along the row. The sign cells
@@ -111,12 +111,16 @@ Look notes for Pyrelands: no pass of his is pinned (version/pins.json holds none
 
 ## What I noticed first
 
-- **The smoke station's capture shows a clear sky.** In
-  `D:\Luke\dev\RimMandrake\design\concepts\Pyrelands\version\in_game\visit_1\evidence\walk\station_8_smoke.jpg` the ground
-  reads as a sunny day: the picture was taken the instant the weather was forced, before a weather fades in. The scene's
-  own blind judge read smoke in the visit's runs (`...\evidence\judges\smoke_sky_5.txt`: "A diffuse brown-grey haze dims the
-  landscape"). The sign says so too: unpause for a few hours at speed 3 before you decide. No ticket: the save and the
-  mod are right; only the record picture is early [guess ~80%].
+- **Smoke, seen in the companion save itself** (2026-11-29, item RIMMANDRAKE_STAGE_PYRELANDS_WALK_ON_ARCHSMALL_PENS_SMOKE_UNREAD).
+  The companion was loaded on ArchSmall and run 3 in-game hours (not saved): a brown-grey haze dims the whole view
+  (`D:\Luke\dev\RimMandrake\design\concepts\Pyrelands\version\in_game\visit_1\evidence\walk\station_8_smoke.jpg`, now the 3-hour
+  picture); the colonist in the open carries choking smoke 0.19 (Breathing 90%, Moving 86%), the one in the roofed room carries
+  none [measured]. The open colonist is drafted at the load; vanilla undrafts an idle colonist after a while, and she then
+  walks off the station (she had left it by 7 hours).
+- **The ash cover was invisible on every loaded save; fixed before your walk.** On the first load of the walk save the
+  deep ash at stations 5 and 7 drew black: vanilla's sand grid forgets its running total on a load, and the ash layer hid
+  itself on that total. Fixed in 235a595465 (the layer reads its own cells); the walk game runs the fixed build. The walk save
+  itself is unchanged.
 - **Grass under ash reads clearly** at station 7: a grey-dusted patch of grass, plainly grass, beside the bare-ash
   control. This was the fault the visit found and fixed (e9c73fc708).
 - **Roofed grass AFTER** (station 4a) reads as a mat of dark, dead grass, not the "barren nothing" of your 0.1.0 walk.

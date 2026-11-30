@@ -1,0 +1,91 @@
+{
+ "load": true,
+ "t0": {
+  "tick": 679602,
+  "read": {
+   "open": {
+    "x": 108,
+    "z": 90,
+    "drafted": null,
+    "hediffs": [
+     [
+      "Scratch",
+      2.0
+     ],
+     [
+      "Scratch",
+      3.0
+     ]
+    ],
+    "caps": {
+     "Moving": 0.94,
+     "Breathing": 1.0
+    },
+    "health_seen": true
+   },
+   "roofed": {
+    "x": 116,
+    "z": 90,
+    "drafted": null,
+    "hediffs": [
+     [
+      "Gunshot",
+      4.0
+     ]
+    ],
+    "caps": {
+     "Moving": 1.0,
+     "Breathing": 1.0
+    },
+    "health_seen": true
+   }
+  }
+ },
+ "t3h": {
+  "tick": 687102,
+  "weather": "RM_FE_Weather_Smoke",
+  "read": {
+   "open": {
+    "x": 108,
+    "z": 90,
+    "drafted": null,
+    "hediffs": [
+     [
+      "Scratch",
+      2.0
+     ],
+     [
+      "Scratch",
+      3.0
+     ],
+     [
+      "RM_FE_SmokeChoke",
+      0.186649919
+     ]
+    ],
+    "caps": {
+     "Moving": 0.86,
+     "Breathing": 0.9
+    },
+    "health_seen": true
+   },
+   "roofed": {
+    "x": 116,
+    "z": 90,
+    "drafted": null,
+    "hediffs": [
+     [
+      "Gunshot",
+      4.0
+     ]
+    ],
+    "caps": {
+     "Moving": 1.0,
+     "Breathing": 1.0
+    },
+    "health_seen": true
+   }
+  },
+  "shot": true
+ }
+}
