@@ -12,7 +12,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Scope: the biome alone; the Deep
   Desert Tribes are a separate mod (`design/concepts/PyrelandsMechanics`), started only after this version passes.
   Code exists: `src/RimMandrake/Pyrelands/` (packageId `mandrake.rm.pyrelands`, ships composed in `mandrake.rm.biomes`).
-- **Stage now:** Stage 6, in-game acceptance, since 2026-11-29 4:56 PM PST (`version/stage_record.json`).
+- **Stage now:** Version passed on his word, since 2026-11-29 6:05 PM PST (`version/stage_record.json`).
 - **Bars:** 42 (21 inventory rows of `record.json` + 21 leaves of `tree.json`), as `version/bars.md` counts them; 41 at
   the lock, `inv_firehawk_hunt_rewards` added by his card 2026-11-14.
   Two inventory rows (`inv_firebreak_firefoam`, `inv_lightning_breaker`) are scope `out`: cut, kept only as absence checks.
@@ -29,7 +29,7 @@ Pyrelands is not the pilot. It advances beside the pilot (Explosive Knockback), 
   14 PROBLEM, 3 CORRECTION, 1 POLISH (g3). By his card 2026-11-15 12:22 PM PST the 17 are fixed in one locked change
   (`RIMMANDRAKE_FIX_PYRELANDS_ROUND_SIX_SEVENTEEN_GAPS`); g3 stays in `version/polish.md`, out of passing.
 - **Held look statements for this mod:** 0 (measured).
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 4:56 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:05 PM PST).
 
 ### The vision (his root paragraph, approved by card 2026-11-06, OWNER:1793950669508519029)
 
@@ -667,4 +667,35 @@ the tree, record and test-table edits, the re-pin and the lock-bars add are queu
 - Checks passed: order, by, version, hold.
 - Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-11-29 4:03 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 4:03 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-11-29 6:01 PM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by CONDUCTOR)
+
+- Why: his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.' Hand act; the judgement to build in: the tick moved the mod back to in_game after his walk was staged, so his verdict found no his_walk stage (fold item filed in this turn)
+- Checks passed: order, by, version, hold, road_back_items, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: in-game visit 1 ended 42 of 42 passing on the walk build (steward run rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1795995356, 3:46 PM PST 2026-11-29). After the ash-cover fix 235a595465 the tick owed 3 checks for visit 2 (P_mapgen_log, sc_grass_seen_under_ash, sc_smoke_weather_chokes); the staging run rm-detached-bench-rimmandrake-stage-pyrelands-walk-on-arch-1795997885 runs them now on ArchBig and records their rows. He walked the staged build on ArchSmall and saw grass under ash and the smoke hediff himself; his walk verdict replaces the wait for visit 2
+- Owner said: OWNER:1796003982675770562
+- build match on his word (OWNER:1796003982675770562, 2026-11-29T18:01:39-08:00): 0 check(s) nobody ran on the walked build: none listed; reading: visit 2 has no Exit block to read.
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-11-29 4:56 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 4:56 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-11-29 6:03 PM PST, stage change: Walk brief (Stage 7) to His live walk (Stage 8) (by CONDUCTOR)
+
+- Why: his walk verdict of about 6:00 PM PST 2026-11-29 on the staged build; walk_checks_stand passes on his word: he walked and passed the build; arrival_2.md records the finished walk (the brief he walked with is arrival_1.md)
+- Checks passed: order, by, version, hold, walk_checks_stand, walk_brief, walk_items_closed.
+- Owner said: OWNER:1796003982675770562
+- walk_checks_stand on his word (OWNER:1796003982675770562, 2026-11-29T18:03:06-08:00): the checks owed on the walked build could not be read; reading: could not look: visit 2 gives no build match (its exit reads absent).
+- Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-11-29 6:01 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:01 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-11-29 6:05 PM PST, stage change: His live walk (Stage 8) to Version passed (Passed) (by CONDUCTOR)
+
+- Why: his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.'
+- Checks passed: order, by, version, hold, owner_said, walk_build, raid_bars_decided, pass_record_new.
+- Owner said: OWNER:1796003982675770562
+- walk_checks_stand on his word (OWNER:1796003982675770562, 2026-11-29T18:03:06-08:00): the checks owed on the walked build could not be read; reading: could not look: visit 2 gives no build match (its exit reads absent).
+- Was, "Stage now": - **Stage now:** Stage 8, his live walk, since 2026-11-29 6:03 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-29 6:03 PM PST).
 - Record: `version/stage_record.json`.

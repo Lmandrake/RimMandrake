@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.2.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-11-29T16:56:29-08:00",
-  "since_from": "advance by DISPATCH",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-11-29T18:05:38-08:00",
+  "since_from": "advance by CONDUCTOR",
   "at_door": false,
   "seeded": {
     "at": "2026-11-26T13:25:45-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 1,
+  "pre_human_arrivals": 2,
   "spend": [],
   "moves": [
     {
@@ -145,6 +145,90 @@
         "by",
         "version",
         "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T18:01:39-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.' Hand act; the judgement to build in: the tick moved the mod back to in_game after his walk was staged, so his verdict found no his_walk stage (fold item filed in this turn)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "in-game visit 1 ended 42 of 42 passing on the walk build (steward run rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1795995356, 3:46 PM PST 2026-11-29). After the ash-cover fix 235a595465 the tick owed 3 checks for visit 2 (P_mapgen_log, sc_grass_seen_under_ash, sc_smoke_weather_chokes); the staging run rm-detached-bench-rimmandrake-stage-pyrelands-walk-on-arch-1795997885 runs them now on ArchBig and records their rows. He walked the staged build on ArchSmall and saw grass under ash and the smoke hediff himself; his walk verdict replaces the wait for visit 2",
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1796003982675770562",
+        "clause": "build_match",
+        "to_run": [],
+        "deploy": null,
+        "reading": "visit 2 has no Exit block to read"
+      }
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T18:03:06-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29 on the staged build; walk_checks_stand passes on his word: he walked and passed the build; arrival_2.md records the finished walk (the brief he walked with is arrival_1.md)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1796003982675770562",
+        "clause": "walk_checks_stand",
+        "to_run": [],
+        "unread": [
+          "visit 2 gives no build match (its exit reads absent)"
+        ],
+        "deploy": null,
+        "reading": "could not look: visit 2 gives no build match (its exit reads absent)"
+      }
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-11-29T18:05:38-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of about 6:00 PM PST 2026-11-29: 'The core mechanics are all a pass. There is polishing needed on tunable parameters and visual effects. That should not hold up this mod's advancement.'",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1796003982675770562"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "owner_said",
+        "walk_build",
+        "raid_bars_decided",
+        "pass_record_new"
       ]
     }
   ]
