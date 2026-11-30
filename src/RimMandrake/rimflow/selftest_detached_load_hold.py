@@ -81,6 +81,44 @@ def t_a_programs_launch_is_never_held():
           "program: a --by-program launch starts at a load over the line (rc %s, %r)" % (rc, text[:160]))
 
 
+def t_the_mod_ticks_own_launch_is_a_programs_launch():
+    # 2026-11-29: the Maturation tick's local steward and fixer launches (maturation_autonomy.launch_brief, no --host)
+    # carried no --by-program, so the hand hold refused Pyrelands's road-back fixer at 14.9 on 14 cores after the
+    # tick's own load gate had placed it (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_NINE)
+    os.environ.setdefault("MATURATION_BRIEF_DIR", os.path.join(TMP, "briefs"))
+    import maturation_autonomy as MA
+    local = None
+    for host in (None, "SteveDesktop"):
+        seen = []
+        MA.launch_brief("SOME_ITEM_TO_BUILD", "b", "sonnet", 1000, runner=lambda argv, **k: seen.append(argv) or
+                        type("R", (), {"returncode": 0, "stdout": "DETACHED stub", "stderr": ""})(), host=host)
+        argv = seen[0] if seen else []
+        check(argv[argv.index("--by-program") + 1:][:1] == ["maturation"] if "--by-program" in argv else False,
+              "tick: the mod tick's launch (host %s) names --by-program maturation (%r)" % (host, argv[2:]))
+        local = argv if host is None else local
+    rc, text, calls = cli_argv((local or [None, None, "launch"])[2:], reading(LINE + 20, LINE + 20))
+    check(rc == 0 and len(calls) == 1 and "HELD" not in text,
+          "tick: the mod tick's local launch starts at a load over the line (rc %s, %r)" % (rc, text[:200]))
+
+
+def cli_argv(argv, reader):
+    """main(argv) with launch() and the load reader stood in -> (rc, text, [launch kwargs])."""
+    calls = []
+    real_launch, real_reader = DH.launch, DH.LOAD_READER
+    DH.launch = lambda *a, **k: calls.append(k) or (0, "DETACHED stub")
+    DH.LOAD_READER = reader
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            try:
+                rc = DH.main(argv)
+            except SystemExit as e:
+                rc = e.code
+    finally:
+        DH.launch, DH.LOAD_READER = real_launch, real_reader
+    return rc, buf.getvalue(), calls
+
+
 def t_under_the_line_a_hand_launch_starts():
     rc, text, calls = cli([], reading(LINE - 1, LINE - 1))
     check(rc == 0 and len(calls) == 1 and "NOTE: the hand launch" not in text and "HELD" not in text
@@ -135,6 +173,7 @@ def main():
     t_a_hand_launch_over_the_line_is_held_with_its_path_to_pass()
     t_a_named_reason_starts_it_and_the_record_keeps_it()
     t_a_programs_launch_is_never_held()
+    t_the_mod_ticks_own_launch_is_a_programs_launch()
     t_under_the_line_a_hand_launch_starts()
     t_a_load_that_cannot_be_read_is_said_and_the_launch_goes_on()
     t_a_host_launch_carries_the_reason_to_the_host()

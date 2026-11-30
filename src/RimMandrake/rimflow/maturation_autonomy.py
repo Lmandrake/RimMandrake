@@ -2409,14 +2409,16 @@ def launch_brief(item, text, model, cap, seat="BENCH", runner=subprocess.run, en
     text = card_brief(item, text)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
-    argv = [sys.executable, M.detached_helper_path(), "launch", "--seat", seat, "--item", item, "--brief-file", path,
-            "--model", model, "--budget-usd", "%g" % RL.weighted_to_list_usd(cap)]   # cap: weighted tokens
+    # --by-program on every launch: the tick placed it under its own load gate (stage_host), so detached_helper's hand
+    # load hold never holds it again (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_NINE)
+    argv = [sys.executable, M.detached_helper_path(), "launch", "--by-program", "maturation", "--seat", seat, "--item",
+            item, "--brief-file", path, "--model", model, "--budget-usd", "%g" % RL.weighted_to_list_usd(cap)]   # cap: weighted tokens
     for k, v in sorted((env or {}).items()):        # a pilot holder's RM_MODLEDGER_WRITER (maturation_dispatch.ledger_open)
         argv += ["--env", "%s=%s" % (k, v)]
     if session:     # a pilot holder's recorded session (modledger.resume_plan), resumed
         argv += ["--resume", session, "--planned-resume"]     # resume_plan decided it: not the 150k continuation rule
     if host and not session:     # a session's transcript is on this machine: a resumed run never goes to a host
-        argv += ["--host", host, "--by-program", "maturation"]
+        argv += ["--host", host]
     r = runner(argv, capture_output=True, text=True, timeout=10800, stdin=subprocess.DEVNULL)  # budget: class=launch
     m = re.search(r"^DETACHED (\S+)", r.stdout or "", re.M)
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip(), (m.group(1) if m and not r.returncode else None)

@@ -3,7 +3,7 @@
 Version 0.1.0.
 
 Code: `src/RimMandrake/rimflow/detached_helper.py` (`hand_load_hold`, `LOAD_READER`, `main`'s `--despite-load`,
-`launch_on_host`), `src/RimMandrake/rimflow/run_host.py` (`plan` `despite_load`) and the line in
+`launch_on_host`), `src/RimMandrake/rimflow/run_host.py` (`plan` `despite_load`), `src/RimMandrake/rimflow/maturation_autonomy.py` (`launch_brief`, a program's caller) and the line in
 `src/RimMandrake/rimflow/machine_line.py` (`hand_hold`; its page is
 `design/specs/2026-11-29-machine-load-watch/boundary.md`). Tests: `src/RimMandrake/rimflow/selftest_detached_load_hold.py`
 (the real `detached_helper.main` with the load reader and `launch()` stood in). Item:
@@ -43,6 +43,10 @@ Offline simulation: yes. The test runs the real `detached_helper.main` with the 
 - **a-named-reason-starts-it-and-the-record-keeps-it.** With `--despite-load WHY` the launch starts and its record
   fields carry WHY and the reading.
 - **a-programs-launch-is-never-held.** A launch with `--by-program` starts at the same load.
+- **the-mod-ticks-own-launch-is-a-programs-launch.** The Maturation tick's launch
+  (`maturation_autonomy.launch_brief`, a local one and a `--host` one) names `--by-program maturation`, so a steward or
+  fixer that the tick's own load gate placed is never held here (Pyrelands's road-back fixer was held at 14.9 on 14
+  cores, 2026-11-29).
 - **under-the-line-a-hand-launch-starts.** Under the line the launch starts with no note.
 - **a-load-that-cannot-be-read-is-said-and-the-launch-goes-on.** A reading that could not look starts the launch and
   says so.
