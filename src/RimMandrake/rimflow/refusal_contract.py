@@ -622,11 +622,9 @@ def calibration_root():
 
 
 def _family_files(path):
-    """-> {family: file} of a folder registry; a name that starts with _ or . is not a family."""
-    try:
-        names = sorted(os.listdir(path))
-    except OSError:
-        return {}
+    """-> {family: file} of a folder registry; a name that starts with _ or . is not a family. An unreadable folder
+    raises: it is not an empty registry."""
+    names = sorted(os.listdir(path))
     return {n[:-5]: os.path.join(path, n) for n in names if n.endswith(".json") and n[:1] not in "_."}
 
 
