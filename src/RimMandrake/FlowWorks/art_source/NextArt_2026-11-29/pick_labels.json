@@ -1,0 +1,336 @@
+{
+ "flowworks_rope_bridge_icon": {
+  "title": "Rope bridge menu icon: keep the icon you kept, or use the new one",
+  "rows": {
+   "RM_SuspensionDeck_Rope": {
+    "heading": "The rope bridge's build-menu icon",
+    "per_line": 2,
+    "now_label": "now: the icon you kept",
+    "marks": {
+     "A": "a short rope span between two posts"
+    }
+   }
+  }
+ },
+ "flowworks_steel_bridge_four_looks": {
+  "title": "Steel bridge, four looks: one pick per look. Each picture: railings off above, railings on below",
+  "rows": {
+   "RM_SuspensionDeck_Steel_Scrapper": {
+    "heading": "Scrapper look",
+    "per_line": 3,
+    "marks": {
+     "A": "welded scrap-pipe railing; the chain becomes a thin rusty wire rope",
+     "B": "angle-iron posts and mesh panels; the chain becomes a thin rusty wire rope"
+    }
+   },
+   "RM_SuspensionDeck_Steel_Industrial": {
+    "heading": "Industrial look",
+    "per_line": 3,
+    "marks": {
+     "A": "slate-grey posts with hazard bands and rails; a thin black cable",
+     "B": "gunmetal posts, bar-mesh panels, yellow top rail; a thin black cable"
+    }
+   },
+   "RM_SuspensionDeck_Steel_Modern": {
+    "heading": "Modern look"
+   },
+   "RM_SuspensionDeck_Steel_Futuristic": {
+    "heading": "Futuristic look",
+    "per_line": 3,
+    "marks": {
+     "A": "cables a third as thick, slim posts, thin white rods with a cyan light line",
+     "B": "the same thin cables plus stays fanned from each tower (a web); a criss-cross cable railing"
+    }
+   }
+  }
+ },
+ "flowworks_heavy_bridge_four_looks": {
+  "title": "Heavy bridge, four looks: one pick per look (railings kept). Each picture: railings off above, railings on below",
+  "rows": {
+   "RM_SuspensionDeck_Heavy_Scrapper": {
+    "heading": "Scrapper look",
+    "per_line": 2,
+    "marks": {
+     "A": "the chain becomes a thin steel wire rope; everything else kept"
+    }
+   },
+   "RM_SuspensionDeck_Heavy_Industrial": {
+    "heading": "Industrial look",
+    "per_line": 2,
+    "marks": {
+     "A": "the thick black rope becomes a black steel cable, half as thick"
+    }
+   },
+   "RM_SuspensionDeck_Heavy_Modern": {
+    "heading": "Modern look"
+   },
+   "RM_SuspensionDeck_Heavy_Futuristic": {
+    "heading": "Futuristic look"
+   }
+  }
+ },
+ "flowworks_drawbridge_shores_looks": {
+  "title": "Drawbridge: clean shores, and the steel drawbridge's four looks. Each picture: leaf lowered above, leaf raised below",
+  "rows": {
+   "RM_DrawbridgeWinch_Timber": {
+    "heading": "The timber drawbridge you walked",
+    "per_line": 2,
+    "now_label": "now: as it ships, with its pad, gate leaves and grey footing",
+    "marks": {
+     "A": "clean shores: no pad, leaves or footing drawn (the gate still closes the passage)"
+    }
+   },
+   "RM_DrawbridgeWinch_Steel": {
+    "heading": "The steel drawbridge in four looks, with clean shores: A accepts all four together",
+    "per_line": 2,
+    "now": "one steel picture in every look; these four are installed but never drawn",
+    "pictures": {
+     "drawbridge_Scrapper_clean.png": {
+      "mark": "A",
+      "label": "Scrapper look: hauls with rope"
+     },
+     "drawbridge_Industrial_clean.png": {
+      "mark": "A",
+      "label": "Industrial look: steel cable"
+     },
+     "drawbridge_Modern_clean.png": {
+      "mark": "A",
+      "label": "Modern look: steel cable"
+     },
+     "drawbridge_Futuristic_clean.png": {
+      "mark": "A",
+      "label": "Futuristic look: steel cable"
+     }
+    }
+   }
+  }
+ },
+ "flowworks_concealed_pit_tell": {
+  "title": "Concealed pit lid: how its edge shows on the ground",
+  "rows": {
+   "RM_PitCover_PlankLattice": {
+    "heading": "The edge tell. Each picture: soil, sand, and grass on soil, a covered 3 x 4 pit in each, a human beside it",
+    "per_line": 2,
+    "now": "today's plank lattice lid, which the new lid replaces",
+    "marks": {
+     "A": "a ragged, frayed tarp edge (your example; the boldest)",
+     "B": "a thin sunken seam with loose clods",
+     "C": "a sparse line of dry brush",
+     "D": "small stakes and a cord over a tucked tarp edge"
+    }
+   }
+  }
+ },
+ "flowworks_tossed_flame": {
+  "title": "Tossed flame: two picks, the burning object and the trail behind it",
+  "rows": {
+   "Spark": {
+    "heading": "The object a colonist tosses (each shown with trail B)",
+    "per_line": 2,
+    "now": "nothing is drawn in flight",
+    "marks": {
+     "A": "a bundle of oil-soaked rags tied with wire",
+     "B": "a small clay pot of burning pitch",
+     "C": "a short burning brand with a cloth-wrapped tip"
+    }
+   },
+   "Fire": {
+    "heading": "The trail behind it, until it lands (each shown behind object A)",
+    "per_line": 2,
+    "now": "no trail; vanilla fire appears where it lands",
+    "marks": {
+     "A": "a thin pale wisp with glowing cinders",
+     "B": "a ribbon of dark smoke with embers"
+    }
+   }
+  }
+ },
+ "flowworks_placeholder_arts": {
+  "title": "Four placeholder arts: one pick per art",
+  "rows": {
+   "RM_Gravel": {
+    "heading": "The gravel item dug from pits (one cell)",
+    "per_line": 3,
+    "now": "it borrows vanilla's rubble picture",
+    "marks": {
+     "A": "a heap of angular grey chips with larger shards",
+     "B": "a low pile of broken stone and darker rock"
+    }
+   },
+   "RM_Fleck_LiquidBubble": {
+    "heading": "The bubbles a sunk geyser sends up (in a 3 x 2 cell pool)",
+    "per_line": 3,
+    "now": "they borrow Biotech's vat bubble",
+    "marks": {
+     "A": "a clear hot-water bubble with a bright highlight and a pale rim"
+    }
+   },
+   "RM_HoseReel_Modern": {
+    "heading": "The hose that the Modern reel lays out (its drum is red)",
+    "per_line": 2,
+    "now_label": "now: the laid hose is beige",
+    "marks": {
+     "A": "the laid hose in the drum's red",
+     "B": "a sun-faded red"
+    }
+   },
+   "RM_UniversalPipe": {
+    "heading": "The look icons of every four-looks menu (left to right: Scrapper, Industrial, Modern, Futuristic)",
+    "per_line": 2,
+    "now": "each menu shows each look's own thing",
+    "marks": {
+     "A": "emblems: scrap plate, hazard gear, blue pipe elbow, white hexagon",
+     "B": "round badges: scrap disc, hazard ring, blue enamel, white disc with a cyan ring"
+    }
+   }
+  }
+ },
+ "flowworks_tank_fill_gauge": {
+  "title": "Tank fill gauge: one pick per tank look. Each picture: two tanks, water 70 percent and fuel 30 percent",
+  "rows": {
+   "RM_LiquidTank_Scrapper": {
+    "heading": "Scrapper tank",
+    "per_line": 3,
+    "now_label": "now: no gauge",
+    "marks": {
+     "A": "an inset window",
+     "B": "a sight-glass tube"
+    }
+   },
+   "RM_LiquidTank_Industrial": {
+    "heading": "Industrial tank",
+    "per_line": 3,
+    "now_label": "now: no gauge",
+    "marks": {
+     "A": "an inset window",
+     "B": "a sight-glass tube"
+    }
+   },
+   "RM_LiquidTank_Modern": {
+    "heading": "Modern tank",
+    "per_line": 3,
+    "now_label": "now: no gauge",
+    "marks": {
+     "A": "an inset window",
+     "B": "a sight-glass tube"
+    }
+   },
+   "RM_LiquidTank_Futuristic": {
+    "heading": "Futuristic tank",
+    "per_line": 3,
+    "now_label": "now: no gauge",
+    "marks": {
+     "A": "an inset window",
+     "B": "a sight-glass tube"
+    }
+   }
+  }
+ },
+ "flowworks_fountain_design": {
+  "title": "Fountain: which design is drawn next (its water frames follow the pick)",
+  "rows": {
+   "RM_LiquidPump": {
+    "heading": "The fountain, as it plays (1 x 1.5 cells)",
+    "per_line": 3,
+    "now": "there is no fountain yet",
+    "marks": {
+     "A": "a tiered bowl",
+     "B": "a spout pillar with two arcs",
+     "C": "a cairn spring: water steps down stacked stones"
+    }
+   }
+  }
+ },
+ "flowworks_gravship_turned_works": {
+  "title": "Four works in every facing: accept each set, or name a facing to redraw. Each set: Kludged above, Repaired below",
+  "rows": {
+   "RM_DesalPlant_Repaired": {
+    "heading": "Desalination plant",
+    "per_line": 1,
+    "now": "only the Repaired south picture is drawn",
+    "pictures": {
+     "DesalPlant_set.png": {
+      "mark": "A",
+      "label": "accept the set of four facings, both states"
+     }
+    }
+   },
+   "RM_DetoxWorks_Repaired": {
+    "heading": "Detox works (settling tanks and filter beds)",
+    "per_line": 1,
+    "now": "only the Repaired south picture is drawn",
+    "pictures": {
+     "DetoxWorks_set.png": {
+      "mark": "A",
+      "label": "accept the set of four facings, both states"
+     }
+    }
+   },
+   "RM_PumpingStation_Repaired": {
+    "heading": "Pumping station",
+    "per_line": 1,
+    "now": "only the Repaired south picture is drawn",
+    "pictures": {
+     "PumpingStation_set.png": {
+      "mark": "A",
+      "label": "accept the set of four facings, both states"
+     }
+    }
+   },
+   "RM_TarRefinery_Repaired": {
+    "heading": "Tar refinery",
+    "per_line": 1,
+    "now": "only the Repaired south picture is drawn",
+    "pictures": {
+     "TarRefinery_set.png": {
+      "mark": "A",
+      "label": "accept the set of four facings, both states"
+     }
+    }
+   }
+  }
+ },
+ "flowworks_corpse_under_tar_sign": {
+  "title": "Sign over a body under tar: which sign shows it",
+  "rows": {
+   "RM_Filth_Tar": {
+    "heading": "A dead body under tar (a 4 x 3 cell tar pool)",
+    "per_line": 2,
+    "now": "plain tar; nothing shows the body",
+    "marks": {
+     "A": "a body-shaped hump under the tar",
+     "B": "a dull ash-dusted stain"
+    }
+   }
+  }
+ },
+ "flowworks_swale_floor": {
+  "title": "Swale as a soaking floor: which floor texture",
+  "rows": {
+   "RM_Swale": {
+    "heading": "The swale floor (a line of six swale cells across vanilla soil)",
+    "per_line": 3,
+    "now": "today's metal swale, which the floor replaces",
+    "marks": {
+     "A": "mulch over dark moist loam",
+     "B": "a grassy damp channel",
+     "C": "a gravel soaking bed over wet soil"
+    }
+   }
+  }
+ },
+ "flowworks_gate_menu_icon": {
+  "title": "Drawbridge gate menu icon: a new icon, or keep the door",
+  "rows": {
+   "RM_DrawbridgeGate": {
+    "heading": "The gate's build-menu icon",
+    "per_line": 3,
+    "now": "vanilla's door icon",
+    "marks": {
+     "A": "the gate closed in its frame",
+     "B": "the gate half open"
+    }
+   }
+  }
+ }
+}
