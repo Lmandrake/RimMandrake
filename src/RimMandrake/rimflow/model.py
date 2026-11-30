@@ -2821,12 +2821,13 @@ def _apply_item_verb(ev, index, item, seat, world):
         to("doing")
         item.started_at = ev["ts"]
     elif verb == "wait":
-        if item.state not in ("ready", "doing"):
-            path = (" To park it on its trigger: `rimflow claim %s`, then `rimflow wait %s --until ... "
-                    "--reason ...`, then `rimflow release %s --token <the claim's token>` (the wait stays; "
-                    "the item reads ready)." % (item.id, item.id, item.id)) if item.state == "proposed" else ""
-            raise TransitionError("%s is `%s`: only started work waits (ready or doing).%s"
-                                  % (item.id, item.state, path))
+        # A proposed item waits too: the list lanes take proposed tickets as they stand, and a filing run must park one
+        # with no claim (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY: the claim, wait, release path cost
+        # a publish each, and a lane took a ticket in the gap). A seat's queue never offers a proposed item, so its
+        # wait counts nowhere there (priority.wait_running).
+        if item.state not in ("proposed", "ready", "doing"):
+            raise TransitionError("%s is `%s`: only open, unfinished work waits (proposed, ready or doing)."
+                                  % (item.id, item.state))
         item.wait_until, item.wait_reason, item.wait_at = ev["until"], ev["reason"], ev.get("ts")
     elif verb == "unwait":
         item.wait_until = item.wait_reason = item.wait_at = None
@@ -3284,6 +3285,22 @@ def check(ev, world=None, path=None):
     stamped = dict(ev, ts=ev.get("ts") or now())
     validate(stamped)
     _apply(stamped, 0, copy.deepcopy(world), True)
+    return True
+
+
+def check_chain(evs, world=None, path=None):
+    """Would these events, written in this order, all be accepted? Raises the first refusal, else True. Each event is
+    applied to one copy of the world after the ones before it, so a later event sees the earlier ones (a block on the
+    item that the first event files). Writes nothing (`rimflow file --blocked-on/--wait-until`)."""
+    if world is None:
+        world = replay(path=path)
+    del OVERRIDE_NOTICES[:]
+    w = copy.deepcopy(world)
+    for i, ev in enumerate(evs):
+        stamped = dict(ev, ts=ev.get("ts") or now())
+        validate(stamped)
+        _apply(stamped, i, w, True)
+    del OVERRIDE_NOTICES[:]             # a dry chain stamps no notice on the writes that follow it
     return True
 
 

@@ -244,17 +244,21 @@ def t_cross_seat_claim_is_still_refused():
             "CHECK took over BUILD's live item")
 
 
-def t_wait_on_proposed_names_its_path_to_pass():
-    """RIMMANDRAKE_NAME_CLAIM_WHEN_WAIT_REFUSES_PROPOSED_OWED_ITEM: owed items are filed
-    `proposed`, and `wait` refuses them; the refusal must say how to pass (claim, then wait,
-    then release), or a sweep that parks an owed item on its trigger has nothing to act on."""
+def t_a_proposed_item_takes_a_wait():
+    """RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY: list tickets are filed `proposed` and the lanes take
+    them as they stand, so a wait must park a proposed item with no claim. Refusing it made a filing run claim, wait
+    and release each of 12 ordered tickets in separate publishes on 2026-11-30, and a lane took one in the gap. A
+    finished item still takes no wait."""
     evs = [filed("PROPOSED_OWED_ITEM_1", seat="BUILD", for_="BUILD"),
            ev(seat="BUILD", event="wait", id="PROPOSED_OWED_ITEM_1",
               until="2099-01-01T00:00:00Z", reason="r")]
-    refuses(lambda: model.replay(evs, strict=True), "claim",
-            "a proposed item took a wait")
-    refuses(lambda: model.replay(evs, strict=True), "release",
-            "a proposed item took a wait")
+    w = model.replay(evs, strict=True)
+    it = w.items["PROPOSED_OWED_ITEM_1"]
+    assert it.state == "proposed" and it.wait_until == "2099-01-01T00:00:00Z", (it.state, it.wait_until)
+    done = [filed("FINISHED_ITEM_WAITS_1", seat="BUILD", for_="BUILD"),
+            ev(seat="BUILD", event="drop", id="FINISHED_ITEM_WAITS_1", reason="not worth the touch: test"),
+            ev(seat="BUILD", event="wait", id="FINISHED_ITEM_WAITS_1", until="2099-01-01T00:00:00Z", reason="r")]
+    refuses(lambda: model.replay(done, strict=True), "waits", "a dropped item took a wait")
 
 
 def t_filing_for_another_seat_is_fine():

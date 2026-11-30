@@ -918,10 +918,22 @@ def t_the_other_doors_take_the_same_check():
     check("the owner, the window and a program pass", defer("wait", real_wait, owner=True).go and
           defer("wait", real_wait, unit="").go and defer("wait", real_wait, program="p.f").go)
     src = open(CLI, encoding="utf-8").read()
-    for head in ("def cmd_wait(args, seat):", "def cmd_block(args, seat):", "def _simple_run(verb, extra, args, seat, pf):"):
+    # cmd_wait and cmd_block build their event in a helper that `file --blocked-on/--wait-until` shares
+    # (design/specs/2026-11-30-file-carries-its-order): the door is in the helper, which writes nothing, and the verb
+    # calls the helper before it writes
+    for head, helper in (("def cmd_wait(args, seat):", "def _wait_event("), ("def cmd_block(args, seat):", "def _block_event("),
+                         ("def _simple_run(verb, extra, args, seat, pf):", None)):
         body = _body(src, head)
-        check("%s calls the defer door before it writes" % head[4:].split("(")[0],
-              0 <= body.find("_defer_door(") < body.find("_emit("), None)
+        if helper is None:
+            ok = 0 <= body.find("_defer_door(") < body.find("_emit(")
+        else:
+            hb = _body(src, helper)
+            ok = (0 <= body.find(helper[4:]) < body.find("_emit(") and hb.find("_defer_door(") >= 0
+                  and hb.find("_emit(") < 0)
+        check("%s calls the defer door before it writes" % head[4:].split("(")[0], ok, None)
+    body = _body(src, "def _file(args, seat, w, pf):")
+    check("file's order is built before the file event is written",
+          0 <= body.find("_filing_order(") < body.find("_emit(ev"), None)
     fresh_cli("wait")
     win, _ = cli_env("wait", unit="")
     cli(win, "file", ID, "--for", "CONDUCTOR", "--title", "probe")

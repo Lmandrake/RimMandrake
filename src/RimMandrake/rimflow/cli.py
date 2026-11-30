@@ -2152,11 +2152,22 @@ def _file(args, seat, w, pf):
               % (fw, args.id, fw, args.for_))
         args.for_ = fw
     ev["for"] = args.for_
+    order = _filing_order(args, seat, w)     # checked before any write: a refused order writes nothing at all
     pf.run(kind=args.kind or "task", needs=args.needs or "offline", items=_pf_items(w))
     ev.update(pf.fields())
+    if order:               # the model's own refusal of the order (a seat that may not block this item) writes nothing
+        try:
+            model.check_chain([{k: v for k, v in e.items() if v is not None and v != "" and v is not False}
+                               for e in [ev] + order], _replay_now())
+        except model.LedgerError as e:
+            die("file refused: its order cannot be written: %s\nNothing was written." % e)
     _emit(ev, w, quiet=True)
+    for oev in order:       # the same command, the same shard: one --publish lands the ticket with its order
+        _emit(oev, w, quiet=True)
     _filed_through_door(args.id, fg)
-    print("%s filed for %s, state proposed." % (args.id, args.for_))
+    print("%s filed for %s, state proposed%s." % (args.id, args.for_, "".join(
+        ", blocked on %s" % ", ".join([o["on"]] + (o.get("also_on") or [])) if o["event"] == "block" else
+        ", waiting until %s" % o["until"] for o in order)))
     pf.gate("F3", _prooflint_say, args.id, None, "filed",
             judge=lambda bad: ("UNMEASURED", "the lint could not run") if bad is None else _judge_list("proof lines the lane refuses")(bad))
     _replaces(args, seat, w)
@@ -2205,6 +2216,27 @@ def _file(args, seat, w, pf):
         print("     what you were looking at when you filed it.")
         print("   items/%s.md   (optional; the item is already claimable)" % args.id)
     return 0
+
+
+def _filing_order(args, seat, w):
+    """-> [block event, wait event] that `file --blocked-on/--wait-until` writes after the file event, each checked as
+    `block` and `wait` check it, or `die` before anything is written. Failure that happened, 2026-11-30: a run filed 19
+    ordered tickets and wrote their order in later publishes; a lane took one in the gap
+    (design/specs/2026-11-30-file-carries-its-order/boundary.md)."""
+    out = []
+    ons = getattr(args, "blocked_on", None) or []
+    if ons:
+        why = getattr(args, "block_reason", None) or "filed in order: follows %s" % ", ".join(dict.fromkeys(ons))
+        out.append(_block_event(w, seat, args.id, why, ons, getattr(args, "block_until", None), None, None))
+    elif getattr(args, "block_until", None) or getattr(args, "block_reason", None):
+        die("file: --block-until and --block-reason go with --blocked-on <ITEM> (the predecessor). Nothing was written.")
+    if getattr(args, "wait_until", None):
+        if not (getattr(args, "wait_reason", None) or "").strip():
+            die("file --wait-until takes --wait-reason \"<who acts next and on what>\". Nothing was written.")
+        out.append(_wait_event(seat, args.id, args.wait_until, args.wait_reason))
+    elif getattr(args, "wait_reason", None):
+        die("file: --wait-reason goes with --wait-until <date>. Nothing was written.")
+    return out
 
 
 def _effect_gate(check, holds_why, filed_ts):
@@ -2511,11 +2543,23 @@ def cmd_block(args, seat):
     Merged histories the write path never saw are flagged at read time
     (priority.block_diagnostics, in `why` and `next --bench`)."""
     _, w = load()
-    ons = list(dict.fromkeys(getattr(args, "on", None) or []))
+    ev = _block_event(w, seat, args.id, args.reason, getattr(args, "on", None), getattr(args, "until", None),
+                      getattr(args, "kind", None), getattr(args, "lift_at", None))
+    _emit(ev, w, quiet=True)
+    after = _replay_now()
+    it = after.items.get(args.id)
+    print("block %s -> %s" % (args.id, it.state if it else "?"))
+    e = priority.frontier_entry(after, it) if it is not None else None
+    if e:
+        print("⚠️  already ended: " + priority.frontier_line(it, e[0], e[1]))
+    return 0
+
+
+def _block_event(w, seat, iid, reason, ons, until, kind, lift_at):
+    """-> the block event of `iid` that `rimflow block` writes, checked against world `w`, or `die` with the refusal.
+    Writes nothing: `block` and `file --blocked-on` emit it (design/specs/2026-11-30-file-carries-its-order)."""
+    ons = list(dict.fromkeys(ons or []))
     on = ons[0] if ons else None
-    until = getattr(args, "until", None)
-    kind = getattr(args, "kind", None)
-    lift_at = getattr(args, "lift_at", None)
     if kind and kind != "item" and ons:
         die("`block --on` names predecessor items, so it is --kind item (got --kind %s)." % kind)
     if kind == "item" and not ons:
@@ -2536,7 +2580,7 @@ def cmd_block(args, seat):
         die("`block` refused: kind other names no lift event, so nothing would ever release it. Say what lifts it: "
             "--on <ITEM> (a predecessor), --kind time --lift-at <date>, --kind owner (he decides), or --kind "
             "judge|live|external.")
-    cur = w.items.get(args.id)
+    cur = w.items.get(iid)
     if cur is not None and cur.blocked:
         print("replaces the current block: on %s (until %s): %s"
               % (cur.blocked_on or "(nothing named)",
@@ -2544,7 +2588,7 @@ def cmd_block(args, seat):
                  fulltext.clip(cur.blocked_reason, 100, "rimflow show %s" % cur.id)))
     for on in ons:
         tgt = w.items.get(on)
-        if on == args.id:
+        if on == iid:
             die("cycle refused: %s -> %s. An item cannot wait on itself." % (on, on))
         if tgt is None:
             # another clone may have filed it unpulled; the frontier resolves it at read time
@@ -2558,9 +2602,9 @@ def cmd_block(args, seat):
                              % (on, succ.id, succ.state, until or "done",
                                 "; it is dropped, so it shows as `confirm`" if succ.state == "dropped"
                                 and not priority.ended_by_drop(succ) else ""))
-            cyc = ([args.id, on, args.id] if succ.id == args.id else
+            cyc = ([iid, on, iid] if succ.id == iid else
                    None if succ.state in priority.SATISFIES.get(until or "done", ("done",)) else
-                   priority.wait_cycle(w, args.id, succ.id))
+                   priority.wait_cycle(w, iid, succ.id))
             if cyc:
                 die("cycle refused: %s. Nothing on it could ever finish first." % " -> ".join(cyc))
         elif tgt.state in priority.DEAD:
@@ -2569,45 +2613,45 @@ def cmd_block(args, seat):
                              % (on, tgt.state, (" (successor %s)" % tgt.superseded_by)
                                 if tgt.superseded_by else ""))
         elif tgt.state not in priority.SATISFIES[until or "done"]:
-            cyc = priority.wait_cycle(w, args.id, on)
+            cyc = priority.wait_cycle(w, iid, on)
             if cyc:
                 die("cycle refused: %s. Nothing on it could ever finish first."
                     % " -> ".join(cyc))
     on = ons[0] if ons else None
     if (kind or ("item" if ons else "other")) != "item":   # a block on a predecessor item names what lifts it
-        _defer_door("block", args.id, args.reason)       # a helper's block is a set-down (filing_gate.at_defer)
-    ev = {"seat": seat, "event": "block", "id": args.id, "reason": args.reason, "on": on,
+        _defer_door("block", iid, reason)       # a helper's block is a set-down (filing_gate.at_defer)
+    ev = {"seat": seat, "event": "block", "id": iid, "reason": reason, "on": on,
           "until": until if until != "done" else None}   # default stays old-reader-identical
     for k, v in (("kind", kind), ("lift_at", lift_at), ("also_on", ons[1:] or None)):
         if v:
             ev[k] = v
-    _emit(ev, w, quiet=True)
-    after = _replay_now()
-    it = after.items.get(args.id)
-    print("block %s -> %s" % (args.id, it.state if it else "?"))
-    e = priority.frontier_entry(after, it) if it is not None else None
-    if e:
-        print("⚠️  already ended: " + priority.frontier_line(it, e[0], e[1]))
-    return 0
+    return ev
 
 
 def cmd_wait(args, seat):
     """A dated wait on a slow external (RO2)."""
-    day = model.iso_epoch(args.until)
-    if day is None:
-        die("wait --until %r is not a date (YYYY-MM-DD or ISO time). A wait with no date is a block." % args.until)
-    until = datetime.datetime.fromtimestamp(day, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with lease.dispatch_lock():
         _, w = load()
-        now, it = model.epoch_now(), w.items.get(args.id)
-        if it is None:
+        if args.id not in w.items:
             die("%s has never been filed." % args.id)
-        if day <= now:
-            die("wait --until %s is not ahead of now: a wait frees a place only while its date runs." % until)
-        _defer_door("wait", args.id, args.reason)    # a helper's wait is a set-down (filing_gate.at_defer)
-        _emit({"seat": seat, "event": "wait", "id": args.id, "until": until, "reason": args.reason}, w, quiet=True)
-    print("wait %s until %s" % (args.id, until))
+        ev = _wait_event(seat, args.id, args.until, args.reason)
+        _emit(ev, w, quiet=True)
+    print("wait %s until %s" % (args.id, ev["until"]))
     return 0
+
+
+def _wait_event(seat, iid, until_arg, reason):
+    """-> the wait event of `iid` that `rimflow wait` writes, or `die` with the refusal (a date that cannot be read or
+    is not ahead of now, a reason the defer door refuses). Writes no ledger event: `wait` and `file --wait-until` emit
+    it (design/specs/2026-11-30-file-carries-its-order)."""
+    day = model.iso_epoch(until_arg)
+    if day is None:
+        die("wait --until %r is not a date (YYYY-MM-DD or ISO time). A wait with no date is a block." % until_arg)
+    until = datetime.datetime.fromtimestamp(day, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if day <= model.epoch_now():
+        die("wait --until %s is not ahead of now: a wait frees a place only while its date runs." % until)
+    _defer_door("wait", iid, reason)    # a helper's wait is a set-down (filing_gate.at_defer)
+    return {"seat": seat, "event": "wait", "id": iid, "until": until, "reason": reason}
 
 
 def _print_frontier(w, seat):
@@ -5245,6 +5289,17 @@ def build_parser():
                         "item when the check holds (list_effect.py)")
     s.add_argument("--holds-why", dest="holds_why", metavar="WHY",
                    help="the check holds already: why it cannot be seen failing (recorded beside it)")
+    s.add_argument("--blocked-on", dest="blocked_on", action="append", metavar="ITEM",
+                   help="file it blocked on this predecessor item, in the same act and publish (repeat for several): no "
+                        "lane sees the ticket without its order. Checked as `block --on` checks it")
+    s.add_argument("--block-until", dest="block_until", choices=model.BLOCK_UNTIL,
+                   help="with --blocked-on: the level of the predecessor that ends the block (default done)")
+    s.add_argument("--block-reason", dest="block_reason",
+                   help="with --blocked-on: the block's reason (default: filed in order: follows <ITEM>)")
+    s.add_argument("--wait-until", dest="wait_until", metavar="DATE",
+                   help="file it with a dated wait, in the same act and publish (YYYY-MM-DD or ISO time, ahead of now); "
+                        "takes --wait-reason")
+    s.add_argument("--wait-reason", dest="wait_reason", help="with --wait-until: who acts next and on what")
 
     s = add("effect", "give an item its outcome check (the list_effect tick closes it when the check holds), or "
             "--clear it", cmd_effect)
