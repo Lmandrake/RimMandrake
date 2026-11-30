@@ -1,0 +1,2 @@
+A lane that reads list_dispatch tick facts must read waits_on as well as blocked: block_facts writes a block on an OPEN item as waits_on=[ids] with blocked False, so a check of blocked alone lets the most common block through (codex_lane took two blocked tickets on 2026-11-30). To tell when a ledger commit reached origin, read the descendants by other writers on the linear history, not the commit's own date.
+item: RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY
