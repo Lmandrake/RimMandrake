@@ -118,6 +118,33 @@ finally:
 _spawned = {tuple(p) for p in _games[-1].pawns.values()} if _games else set()
 check("the walk map's joint row stages both swimmers (placed after the staging's clock steps)",
       _rc == 0 and {(143, 19), (143, 25)} <= _spawned, (_rc, sorted(_spawned)))
+# A partial map (--only) is not his walk (nightly red 2026-11-30, SELFTEST_FIX_WALK_MAP_GIUV): the 79 stations it does not stage
+# are not "removed since his last look", and its save must not become the last look that the next whole map is labelled against.
+import look_changed_labels as _LC  # noqa: E402  (look_labels put Utils on the path)
+_part = W.WalkStage(None, False)
+_part.stations = [dict(st) for st in W.plan(["joint"]).stations]
+_whole = W.WalkStage(None, False)
+_whole.stations = [dict(st) for st in W.plan(["joint"]).stations]
+_part.partial = True
+with contextlib.redirect_stdout(io.StringIO()):
+    W.look_labels(_part)
+    W.look_labels(_whole)
+_last = _LC.label_cells("FlowWorks", W.look_cells(_whole.stations))
+check("a partial map lists no station as removed since his last look", not _part.look_notes and not _part.notes,
+      (_part.look_notes[:2], _part.notes))
+check("can-fail: the same stations as a whole map list his removed stations", not _last.get("last_look")
+      or bool(_whole.look_notes), (_last.get("last_look"), len(_whole.look_notes)))
+_rec, _real_rec = [], _LC.record
+_LC.record = lambda *a, **k: _rec.append(a) or "x"
+try:
+    with contextlib.redirect_stdout(io.StringIO()):
+        W.record_look(_part, "PARTIAL")
+        _n_part = len(_rec)
+        W.record_look(_whole, "WHOLE")
+finally:
+    _LC.record = _real_rec
+check("a partial map's save is not recorded as his look; a whole map's is", (_n_part, len(_rec)) == (0, 1), (_n_part, len(_rec)))
+
 # station 83 (2026-11-28): an inline comment after the rect swallowed the first half of the sign's LOOK text, so the sign read
 # "its reel to a tank on the east." A sign that starts mid-sentence (lower case) lost its start. Seen red on the parent of the fix.
 _cut = [(st["n"], st["text"][:40]) for st in W.plan(None).stations if not (str(st.get("text") or "")[:1].isupper() or str(st.get("text") or "")[:1].isdigit())]

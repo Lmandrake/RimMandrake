@@ -889,6 +889,10 @@ def look_labels(s):
         s.notes.append("look labels NOT set (could not look): %s" % "; ".join(res["why"])[:200])
         return {}
     s.look_notes = res.get("notes") or []
+    if getattr(s, "partial", False) and s.look_notes:  # --only: the rows not staged are absent, not removed
+        s.say("LOOK LABELS: a partial map (--only); %d unstaged station(s) of his last look are not reported removed"
+              % len(s.look_notes))
+        s.look_notes = []
     if s.look_notes:     # no notes sign is built yet: say so loudly, never drop his removed cells silently
         s.notes.append("%d removed-since-your-last-look line(s) NOT on a notes sign: %s" % (len(s.look_notes), s.look_notes[:3]))
     s.say("LOOK LABELS: last look %s; %d new, %d changed, %d removed" % (res.get("last_look"),
@@ -900,6 +904,9 @@ def look_labels(s):
 def record_look(s, name):
     """Write look_cells/<save>.json once the save is on disk: the cells he will look at."""
     import look_changed_labels as LC  # noqa: E402  (look_labels put Utils on the path)
+    if getattr(s, "partial", False):  # a partial save is not his walk: recorded, the next whole map would read as all new
+        s.say("LOOK CELLS not recorded: a partial map (--only) is not his walk")
+        return
     s.say("LOOK CELLS -> %s" % LC.record("FlowWorks", name, look_cells(s.stations)))
 
 
@@ -969,6 +976,7 @@ def main(argv=None):
     out = a.out or os.path.join(C.REPO, "Transient", "walk_map_mock" if a.mock else "walk_map")
     w = C.make_walk(a, os.path.join(out, "_work"))
     s = WalkStage(w, False)
+    s.partial = bool(only)
     if a.load and not a.mock:
         w.call("rimworld/load_game", saveName=a.load, ignoreModCompatibility=True)
         from await_lifecycle import await_lifecycle  # noqa: E402
