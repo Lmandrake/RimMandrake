@@ -66,8 +66,11 @@ def check_source(probs):
     src = _sources()
     blob = "\n".join(src.values())
     for tool, (single, helper, batch_m, single_m) in TOOLS.items():
-        if blob.count('"%s"' % tool) != 1:
-            probs.append("%s: declared %d times in the companion source, want exactly 1" % (tool, blob.count('"%s"' % tool)))
+        # a declaration is the [Tool("<name>" attribute (build.py reads only that first argument); a mention in a
+        # list, such as JawaBenchRunLockCore.Reads, is not a second declaration
+        declared = len(re.findall(r'\[Tool\(\s*"%s"' % re.escape(tool), blob))
+        if declared != 1:
+            probs.append("%s: declared %d times in the companion source, want exactly 1" % (tool, declared))
         if not tool.split("/", 1)[1].startswith(READ_ONLY_PREFIXES):
             probs.append("%s: name fails the client's read-only prefixes %s" % (tool, READ_ONLY_PREFIXES))
         for m in (batch_m, single_m):
