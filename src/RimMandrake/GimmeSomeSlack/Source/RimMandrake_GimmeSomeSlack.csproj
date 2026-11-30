@@ -46,6 +46,7 @@
     <Compile Include="CordUnderLiquid.cs" />
     <Compile Include="Core\ConduitPlacementGate.cs" />
     <Compile Include="Core\CordGraph.cs" />
+    <Compile Include="Core\CordEntry.cs" />
     <Compile Include="Core\CordShapeAudit.cs" />
     <Compile Include="Core\CordPlugExit.cs" />
     <Compile Include="Core\CordLiveEnd.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="GimmeSomeSlackMod.cs" />
     <Compile Include="..\..\_Shared\HarmonyResilience\PatchApplier.cs" Link="Shared\PatchApplier.cs" />
     <Compile Include="ConduitVisuals.cs" />
+    <Compile Include="CordEntryExtension.cs" />
     <Compile Include="RuinHookupProof.cs" />
     <Compile Include="CordMaterials.cs" />
     <Compile Include="StyleProbe.cs" />

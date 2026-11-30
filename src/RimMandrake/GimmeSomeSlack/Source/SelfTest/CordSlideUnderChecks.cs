@@ -5,6 +5,13 @@
 //   diagonal the cord's last run outside the footprint comes in at a diagonal (30-60 degrees off the side's normal)
 //   under    the cord ends at the footprint centroid, drawn at Conduits altitude, below the Building layer
 //   can fail SlideUnder off brings back the straight, edge-midpoint plug (the screenshot)
+// RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE (owner walk of FlowWorks 2026-11-29, pasted_image_10: a cord
+// straight up into a pump's south flange again): "The electric cables need to go into pipe devices like pumps that take pipe
+// connections in all directions from diagonals". A device that declares CordEntryMode.Corners (the cord-entry contract):
+//   corner   a lead from a conduit beside it meets the footprint at a cell corner, clear of every port midpoint, on a diagonal
+//   under    a conduit run that goes on UNDER it (the walk's case) draws no device stub on a face midpoint: it enters at a
+//            corner like a lead, at a diagonal
+//   default  a device with no declaration keeps the slide point (the checks above, and SideKept below)
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -96,6 +103,80 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(offCentre == 0 && DrawOrder.LayerConduits < LayerBuilding, $"under: {offCentre}/{ends} cords end off the centroid; cord layer {DrawOrder.LayerConduits} vs Building {LayerBuilding}");
             Check(onFlangeOld >= 8, $"can fail: SlideUnder off plugs {onFlangeOld} cords into a port midpoint (screenshot 20261023070639_1)");
             Console.WriteLine($"  slideunder: {ends} pump ends, {onFlange} on a flange, {square} square; old rule {onFlangeOld} on a flange");
+            RunCorners();
+        }
+
+        /// <summary>Distance from v to the nearest lattice corner on the footprint's perimeter.</summary>
+        private static double CornerGap(MachineInfo m, V2 v)
+        {
+            double best = double.MaxValue;
+            for (int i = 0; i <= m.W; i++)
+                for (int j = 0; j <= m.H; j++)
+                    if (i == 0 || j == 0 || i == m.W || j == m.H) best = Math.Min(best, V2.Dist(v, new V2(m.X0 + i, m.Z0 + j)));
+            return best;
+        }
+
+        /// <summary>The walk's case: a battery's conduit runs up to the pump from side d and on under it (the pump's own cell is
+        /// conduit too, hidden under the device, and is the pump's hookup, as vanilla connects a machine over a conduit).</summary>
+        private static CordWorld UnderScene(int side, int w, int h, out MachineInfo pump)
+        {
+            CordWorld wd = Scene(side, w, h, out pump);
+            Cell under = side == 0 ? new Cell(10, 10) : side == 1 ? new Cell(10, 10 + h - 1) : side == 2 ? new Cell(10, 10) : new Cell(10 + w - 1, 10);
+            wd.SetConduit(under);
+            pump.Hookups.Clear();
+            pump.Hookups.Add(under);
+            return wd;
+        }
+
+        private static void RunCorners()
+        {
+            const string Def = "Test_FourPortPump";
+            CordEntry.Clear();
+            CordEntry.Declare(Def, CordEntryMode.Corners);
+            try
+            {
+                foreach (bool under in new[] { false, true })
+                {
+                    int ends = 0, offCorner = 0, onPort = 0, square = 0, stubs = 0;
+                    var msg = new List<string>();
+                    foreach (var size in new[] { (1, 1), (2, 2), (3, 2) })
+                        for (int side = 0; side < 4; side++)
+                        {
+                            MachineInfo pump;
+                            CordWorld w = under ? UnderScene(side, size.Item1, size.Item2, out pump) : Scene(side, size.Item1, size.Item2, out pump);
+                            pump.DefName = Def;
+                            var ports = PortMidpoints(pump);
+                            V2 nrm = side == 0 ? new V2(0, 1) : side == 1 ? new V2(0, -1) : side == 2 ? new V2(1, 0) : new V2(-1, 0);
+                            CordGraph g = CordGraph.Reduce(w, 1, CordGraph.TangleMin, CordGraph.SpurMax, true, null);
+                            stubs += g.Nodes.Values.Count(n => n.Type == NodeType.StubDevice && pump.Contains(n.Buried));
+                            Ends(new CordBuilder().Build(w, new BuildOptions(), c => true), pump, (last, run, end, lay) =>
+                            {
+                                ends++;
+                                double cg = CornerGap(pump, last), pg = ports.Min(p => V2.Dist(p, last));
+                                if (cg > 0.2) { offCorner++; msg.Add($"{size} side {side}: crosses at {last}, {cg:0.00} from a corner"); }
+                                if (pg < 0.35) { onPort++; msg.Add($"{size} side {side}: crosses {pg:0.00} from a port midpoint"); }
+                                double cos = (run.X * nrm.X + run.Z * nrm.Z) / Math.Max(1e-9, run.Len);
+                                double ang = Math.Acos(Math.Max(-1, Math.Min(1, cos))) * 180 / Math.PI;
+                                if (ang < 30 || ang > 60) { square++; msg.Add($"{size} side {side}: approach {ang:0} deg off the normal (lay {lay})"); }
+                            });
+                        }
+                    string tag = under ? "corners, run under" : "corners, lead beside";
+                    Check(ends >= 12 && offCorner == 0 && onPort == 0, $"{tag}: {offCorner}/{ends} cords cross off a corner, {onPort} near a port" + (msg.Count > 0 ? ": " + string.Join("; ", msg.Take(6)) : ""));
+                    Check(ends >= 12 && square == 0, $"{tag}: {square}/{ends} cords come in square, not diagonal");
+                    Check(stubs == 0, $"{tag}: {stubs} device stubs on a face of a corner-entry device");
+                    Console.WriteLine($"  slideunder {tag}: {ends} ends, {offCorner} off a corner, {onPort} near a port, {square} square, {stubs} stubs");
+                }
+                // default: the same pump with no declaration keeps the slide point (0.18 into the cell), as before the contract
+                int kept = 0, all = 0;
+                foreach (int side in new[] { 0, 1, 2, 3 })
+                {
+                    CordWorld w = Scene(side, 1, 1, out MachineInfo p);
+                    p.DefName = "Test_Undeclared";
+                    Ends(new CordBuilder().Build(w, new BuildOptions(), c => true), p, (last, run, end, lay) => { all++; if (CornerGap(p, last) > 0.12) kept++; });
+                }
+                Check(all >= 4 && kept == all, $"default: {kept}/{all} cords into an undeclared pump keep the slide point off the corner");
+            }
+            finally { CordEntry.Clear(); }
         }
     }
 }

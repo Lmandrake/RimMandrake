@@ -150,7 +150,14 @@ namespace RimMandrake.GimmeSomeSlack.Core
         private readonly ICollection<string> straightPlug;
 
         /// <summary>Does a cord into this machine slide under it (not a lamp, not a drawn connector such as the tap clamp)?</summary>
-        internal bool Slides(MachineInfo m) => slideUnder && m != null && m.Kind != MachineKind.Lamp && !m.Foot && !m.SidePorts && !straightPlug.Contains(m.Id ?? "");
+        /// A device that declares <see cref="CordEntryMode.Corners"/> slides whatever the setting: its declaration says a cord into
+        /// the middle of a side lands on a pipe port (RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE).
+        internal bool Slides(MachineInfo m) => SlidesBy(slideUnder, m, straightPlug);
+
+        /// <summary>The one rule of <see cref="Slides"/>, also read by CordBuilder's graph inputs.</summary>
+        internal static bool SlidesBy(bool slideUnder, MachineInfo m, ICollection<string> straightPlug) =>
+            m != null && (slideUnder || CordEntry.AtCorners(m.DefName)) && m.Kind != MachineKind.Lamp && !m.Foot && !m.SidePorts
+            && (straightPlug == null || !straightPlug.Contains(m.Id ?? ""));
 
         internal static CordGraph Reduce(CordWorld world, ulong seed = 1, int tangleMin = TangleMin, int spurMax = SpurMax, bool slideUnder = true,
                                          ICollection<string> straightPlug = null) =>
@@ -196,6 +203,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
             }
 
             foreach (Cell c in Cells) Adj(Vid(c));
+            Dictionary<Cell, MachineInfo> cornerUnder = CornerUnder(world);
             var sorted = Cells.ToList();
             sorted.Sort();
             foreach (Cell c in sorted)
@@ -209,6 +217,17 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     else
                     {
                         Cell w = bq ? c : q, hid = bq ? q : c;
+                        // a run that goes on under a device declaring corner entry is a lead into that device from w, plugged at
+                        // a corner (PlugPoint), never a device stub on the face midpoint, where its pipe port sits (owner
+                        // 2026-11-29, his walk of FlowWorks: the cord ran straight into a pump's south flange)
+                        if (cornerUnder.TryGetValue(hid, out MachineInfo cm))
+                        {
+                            VId mv = VId.Mach(cm.Id);
+                            MachineOf[mv] = cm;
+                            Link(Vid(w), mv, w, null);
+                            Link(mv, Vid(hid), null, hid);
+                            continue;
+                        }
                         VId s = VId.S(w, hid);
                         Link(Vid(w), s, w, null);
                         Link(s, Vid(hid), null, hid);
@@ -263,6 +282,23 @@ namespace RimMandrake.GimmeSomeSlack.Core
         }
 
         private readonly HashSet<VId> machineStubs = new HashSet<VId>();
+
+        /// <summary>Every conduit cell hidden under a device that declares <see cref="CordEntryMode.Corners"/>, with its device.</summary>
+        internal static Dictionary<Cell, MachineInfo> CornerUnder(CordWorld world)
+        {
+            var o = new Dictionary<Cell, MachineInfo>();
+            foreach (MachineInfo m in world.Machines)
+            {
+                if (m.Id == null || !CordEntry.AtCorners(m.DefName)) continue;
+                for (int x = m.X0; x < m.X0 + m.W; x++)
+                    for (int z = m.Z0; z < m.Z0 + m.H; z++)
+                    {
+                        var c = new Cell(x, z);
+                        if (world.IsConduit(c) && world.IsBuried(c) && world.BuriedKind(c) == BlockKind.Device && !o.ContainsKey(c)) o[c] = m;
+                    }
+            }
+            return o;
+        }
 
         /// <summary>The conduit cell under machine m that the run through hookup h goes on into, if any.</summary>
         private Cell? UnderOwn(MachineInfo m, Cell h)
@@ -734,8 +770,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
             else if (hx <= x0) { qx = x0 - 0.08; sideX = true; }
             else if (hz >= z1) { qz = z1 + 0.08; sideZ = true; }
             else if (hz <= z0) { qz = z0 - 0.08; sideZ = true; }
-            if (slide && sideZ) qx = SlideAlong(hx, x0, x1, m);
-            else if (slide && sideX) qz = SlideAlong(hz, z0, z1, m);
+            double frac = CordEntry.AtCorners(m.DefName) ? CornerFrac : SlideFrac;
+            if (slide && sideZ) qx = SlideAlong(hx, x0, x1, m, frac);
+            else if (slide && sideX) qz = SlideAlong(hz, z0, z1, m, frac);
             return new V2(qx, qz);
         }
 
@@ -776,15 +813,19 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>How far into its cell (along the side) a sliding plug point sits: well clear of the 0.5 midpoint.</summary>
         public const double SlideFrac = 0.18;
 
+        /// <summary>How far into its cell a plug point of a corner-entry device sits (<see cref="CordEntryMode.Corners"/>): at the
+        /// cell's corner, half a cell from the port midpoint, so the 45 degree arrival comes in off the corner.</summary>
+        public const double CornerFrac = 0.06;
+
         /// <summary>The along-side coordinate of a sliding plug point: in the footprint cell facing the hookup, SlideFrac in from
         /// the cell's OUTER corner side (away from the centroid), so the diagonal arrival heads in toward the middle; a cell
         /// centred on the centroid picks its side by the footprint's position (deterministic).</summary>
-        private static double SlideAlong(double h, double lo, double hi, MachineInfo m)
+        private static double SlideAlong(double h, double lo, double hi, MachineInfo m, double frac = SlideFrac)
         {
             double k = Math.Floor(Geo.Clamp(h, lo + 0.01, hi - 0.01));
             double mid = (lo + hi) / 2, cc = k + 0.5;
             bool low = cc < mid - 1e-6 || (Math.Abs(cc - mid) <= 1e-6 && ((m.X0 + m.Z0) & 1) == 0);
-            return low ? k + SlideFrac : k + 1 - SlideFrac;
+            return low ? k + frac : k + 1 - frac;
         }
 
         /// <summary>A one-cell lamp base needs a direct approach. Ordinary machines retain their diagonal flange entry.</summary>
@@ -850,11 +891,13 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     p = lc.Centre + toward * 0.3;
                 }
             }
-            // a machine with several hookups: plug toward THIS edge's hookup cell
-            if (v.T == 'm' && nd.Machine.Hookups.Count > 1)
+            // a machine with several hookups, or a run under a corner-entry device (its lead's cell is no hookup): plug toward
+            // THIS edge's cell
+            if (v.T == 'm')
             {
                 VId nxt = e.Via.Count > 0 ? (atA ? e.Via[0] : e.Via[e.Via.Count - 1]) : (atA ? e.B : e.A);
-                if (linkCell.TryGetValue((nxt, v), out Cell hc)) p = MachinePlugPoint(World, nd.Machine, hc, Slides(nd.Machine));
+                if (linkCell.TryGetValue((nxt, v), out Cell hc) && (nd.Machine.Hookups.Count > 1 || !nd.Machine.Hookups.Contains(hc)))
+                    p = MachinePlugPoint(World, nd.Machine, hc, Slides(nd.Machine));
             }
             return p;
         }

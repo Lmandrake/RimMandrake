@@ -4,6 +4,8 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- 2026-11-29: the liquid pump, the pumping stations and the three liquid works declare Gimme Some Slack's corner cord entry
+  (guarded by MayRequire): a power cord comes in at a corner on a diagonal, never through a pipe port.
 - 2026-11-23: melee across a pit's edge needs reach: a creature strikes up or down only where its own body could climb that
   step, so a large one reaches down to a small one that cannot reach back (setting "Melee across a pit's edge needs reach").
 - 2026-10-16: River Colors merged in (was its own mod, `mandrake.rut.rivercolors`, `src/RimUtinni/RiverColors`):

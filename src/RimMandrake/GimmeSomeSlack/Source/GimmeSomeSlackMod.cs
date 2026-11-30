@@ -257,7 +257,7 @@ namespace RimMandrake.GimmeSomeSlack
             list.CheckboxLabeled("Needless conduit stubs become pointless loops", ref needlessLoops);
             list.CheckboxLabeled("Cords dive under walls and water where they must (a plate marks each wall crossing)", ref diveThrough);
             list.CheckboxLabeled("Cords slide under buildings at a diagonal (never onto a pipe or hose port)", ref slideUnder,
-                    "On: a cord comes in at a slant, off the middle of the building's side where pipe and hose ports sit, and runs on under it. Off: the straight plug into the middle of the side.");
+                    "On: a cord comes in at a slant, off the middle of the building's side where pipe and hose ports sit, and runs on under it. Off: the straight plug into the middle of the side. A device whose ports sit on every side (a pump) keeps its corner entry either way.");
             }
             using (Dependent(list, "tangleMin"))
             {

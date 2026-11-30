@@ -45,6 +45,13 @@
         <li>RM_RuinDrawsConduit</li>
       </buildingTags>
     </building>
+    <modExtensions>
+      <!-- Gimme Some Slack's cord-entry contract (RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE): pipes join on
+           every side, so its power cord comes in at a corner on a diagonal, never through a pipe port. Skipped without it. -->
+      <li Class="RimMandrake.GimmeSomeSlack.CordEntryExtension" MayRequire="mandrake.rm.gimmesomeslack">
+        <entry>Corners</entry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef Name="RM_LiquidWorksBase" ParentName="BuildingBase" Abstract="True">
@@ -71,6 +78,13 @@
     <building>
       <expandHomeArea>true</expandHomeArea>
     </building>
+    <modExtensions>
+      <!-- Gimme Some Slack's cord-entry contract (RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE): pipes join on
+           every side, so its power cord comes in at a corner on a diagonal, never through a pipe port. Skipped without it. -->
+      <li Class="RimMandrake.GimmeSomeSlack.CordEntryExtension" MayRequire="mandrake.rm.gimmesomeslack">
+        <entry>Corners</entry>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- desal plant: WRECKED. Rubble; build the kludged works over it. Scattered by RM_LiquidWorksScatter. -->

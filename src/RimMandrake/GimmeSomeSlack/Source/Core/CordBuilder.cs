@@ -1130,8 +1130,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 nums.Add(m.SidePorts ? 1 : 0);
                 // MachinePlugPoint reads terrain outside the conduit cells. Record its selected positions so a wall
                 // built or removed beside a machine cannot reuse a graph with the previous approach.
-                bool slides = opt.SlideUnder && m.Kind != MachineKind.Lamp && !m.Foot && !m.SidePorts
-                    && (opt.StraightPlugIds == null || !opt.StraightPlugIds.Contains(m.Id ?? ""));
+                bool slides = CordGraph.SlidesBy(opt.SlideUnder, m, opt.StraightPlugIds);
+                bool corners = CordEntry.AtCorners(m.DefName);
+                nums.Add(corners ? 1 : 0);
                 for (int hi = 0; hi < Math.Max(1, m.Hookups.Count); hi++)
                 {
                     Cell h = m.Hookups.Count == 0 ? new Cell(m.X0, m.Z0) : m.Hookups[hi];
@@ -1139,6 +1140,18 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     nums.Add(BitConverter.DoubleToInt64Bits(p.X));
                     nums.Add(BitConverter.DoubleToInt64Bits(p.Z));
                 }
+                // a corner-entry device's leads from a run under it start in the open conduit cells round its footprint
+                // (CordGraph.CornerUnder): their plug points read the ground there too
+                if (corners)
+                    for (int x = m.X0 - 1; x <= m.X0 + m.W; x++)
+                        for (int z = m.Z0 - 1; z <= m.Z0 + m.H; z++)
+                        {
+                            var c = new Cell(x, z);
+                            if (m.Contains(c) || !w.IsConduit(c) || w.IsBuried(c)) continue;
+                            V2 p = CordGraph.MachinePlugPoint(w, m, c, slides);
+                            nums.Add(BitConverter.DoubleToInt64Bits(p.X));
+                            nums.Add(BitConverter.DoubleToInt64Bits(p.Z));
+                        }
             }
         }
 
