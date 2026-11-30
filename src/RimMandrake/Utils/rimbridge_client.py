@@ -109,6 +109,7 @@ __all__ = ["RimBridge", "RimBridgeError", "discover_from_log", "DEFAULT_PLAYER_L
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 5174
+LIVE_GAME_PORTS = (DEFAULT_PORT, DEFAULT_PORT + 1)     # ArchBig and ArchSmall (game_instance.port: BASE_PORT + letter)
 DEFAULT_TOKEN = ""
 
 # RM_GAME_LOGDIR names this machine's Player.log folder (game_paths, GAME_PATHS_REWIRE_ONE_ENV_PER_MACHINE); when it
@@ -1105,7 +1106,14 @@ class RimBridge:
     # -- lifecycle ---------------------------------------------------------
 
     def connect(self):
-        """Open the socket and complete session/hello. Raises on refusal."""
+        """Open the socket and complete session/hello. Raises on refusal. Under the door's flag a connect to a live game's
+        port raises TEST READ LIVE STATE (rimflow/test_process.refuse_live_read); a test's own fake port passes."""
+        if self.port in LIVE_GAME_PORTS:
+            rimflow = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+            if rimflow not in sys.path:
+                sys.path.insert(0, rimflow)
+            import test_process
+            test_process.refuse_live_read("a live game (the bridge on port %d)" % self.port)
         try:
             self.sock = socket.create_connection((self.host, self.port),
                                                  timeout=self.connect_timeout)

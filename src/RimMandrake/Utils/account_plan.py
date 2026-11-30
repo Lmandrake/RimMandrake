@@ -639,7 +639,9 @@ def gather(now=None, slow=False) -> dict:
             if entry_points(s) is not None:
                 entry[s["use"]] = entry_level(series, sws, s["use"])
     try:
-        load = os.getloadavg()[0]
+        sys.path.insert(0, str(HERE.parent / "rimflow")) if str(HERE.parent / "rimflow") not in sys.path else None
+        import machine_line         # the one load reader (guarded under the door's flag)
+        load = machine_line.loadavg()[0]
     except OSError:
         load = None
     return {"now": now, "live": live, "live_why": AL.why_of(ans) if not live else "", "runs": runs,

@@ -8,6 +8,9 @@ throwaway check root, fake lane facts and a fake launch. Written before the code
 """
 import json
 import os
+# The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
+# brings a quiet machine, so no verdict here moves with the load.
+os.getloadavg = lambda: (0.5, 0.5, 0.5)
 import re
 import shutil
 import subprocess

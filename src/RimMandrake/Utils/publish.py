@@ -1918,6 +1918,15 @@ ENOMEM_RX = re.compile(r"^OSError: \[Errno 12\]|^MemoryError\b")
 CHECK_CAP_S = 6000
 
 
+def door_env():
+    """The environment of each check the door runs: the publisher's, less its ledger identity and game choice, plus the
+    door's flag (rimflow/test_process.DOOR_MARK): a check that reads the live load, account or game is red at its first
+    run, never only when the machine is busy (RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR)."""
+    env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE}
+    env["RM_DOOR_NO_LIVE_READS"] = "1"      # test_process.DOOR_MARK
+    return env
+
+
 def died_on_enomem(rc, output):
     last = (output.strip().splitlines() or [""])[-1]
     return rc not in (0, None) and bool(ENOMEM_RX.match(last))
@@ -1931,7 +1940,7 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
     import treecheck_slots      # each check holds one of the machine's check slots while it runs, across all publishes
     from selftest_own_dirs import own_dir   # a check tree that names its owner (its name is historical: not only tests)
     limit = cfg.get("timeout_s", CHECK_CAP_S)
-    env = {k: v for k, v in os.environ.items() if k not in LEDGER_IDENTITY + GAME_CHOICE}
+    env = door_env()
 
     recorded = {}                       # a tree -> its tree_blobs, read once, for the pipeline tests' read records
 

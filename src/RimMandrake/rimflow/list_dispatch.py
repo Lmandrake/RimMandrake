@@ -495,9 +495,10 @@ def host_facts(cfg, live, runner=None):
 
 def load_now():
     """-> probe_result: the larger of the 1 and 5 minute load averages, or could_not_look(cause)."""
+    import machine_line
     import probe_result as PR
     try:
-        return PR.value(max(os.getloadavg()[:2]))
+        return PR.value(max(machine_line.loadavg()[:2]))
     except OSError as e:
         return PR.could_not_look("%s" % e)
 

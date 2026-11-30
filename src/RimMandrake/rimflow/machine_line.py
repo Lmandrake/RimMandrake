@@ -70,10 +70,29 @@ def parse(text):
     return {"load1": l1, "load5": l5, "load15": l15, "cores": cores}
 
 
-def read_local(getloadavg=os.getloadavg, cpu_count=os.cpu_count):
-    """-> this machine's reading, or {"could_not_look": why}."""
+try:
+    import posix                # os.getloadavg IS posix.getloadavg; a test's stub replaces the os attribute only
+    _LIVE_LOADAVG = posix.getloadavg
+except (ImportError, AttributeError):
+    _LIVE_LOADAVG = getattr(os, "getloadavg", None)
+
+
+def loadavg():
+    """os.getloadavg(): the one reader of this machine's load. Under the door's flag (test_process.DOOR_MARK) the live
+    reading raises TEST READ LIVE STATE (test_process.TestReadLiveState); a stubbed os.getloadavg passes."""
+    if os.getloadavg is _LIVE_LOADAVG:
+        import sys
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import test_process
+        test_process.refuse_live_read("the machine load (os.getloadavg)")
+    return os.getloadavg()
+
+
+def read_local(getloadavg=None, cpu_count=os.cpu_count):
+    """-> this machine's reading, or {"could_not_look": why}. getloadavg None: loadavg() (guarded under the door)."""
     try:
-        l1, l5, l15 = getloadavg()
+        l1, l5, l15 = (getloadavg or loadavg)()
     except OSError as e:
         return {"could_not_look": "the load average could not be read: %s" % e}
     cores = cpu_count()

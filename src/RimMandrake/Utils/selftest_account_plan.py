@@ -12,6 +12,9 @@ import io
 import itertools
 import json
 import os
+# The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
+# brings a quiet machine, so no verdict here moves with the load.
+os.getloadavg = lambda: (0.5, 0.5, 0.5)
 import stat
 import subprocess
 import sys

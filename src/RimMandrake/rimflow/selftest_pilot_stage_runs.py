@@ -6,6 +6,9 @@ step 5). Offline, on a temp root; no claude, unit or landing is started.
     python3 src/RimMandrake/rimflow/selftest_pilot_stage_runs.py
 """
 import os
+# The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
+# brings a quiet machine, so no verdict here moves with the load.
+os.getloadavg = lambda: (0.5, 0.5, 0.5)
 import shutil
 import sys
 import tempfile

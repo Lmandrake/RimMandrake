@@ -16,6 +16,14 @@ split shared lists (last: it moves pipeline_tests.json, which the others edit).
   act_details not taken. Fixed a Codex fault the test found: a run that did not read the store froze store_floor at
   None (the whole backlog would list). Test red first (no store_act_read); planted faults red (no undo, lines on page,
   no store floor). selftest_blind_contract BASE gained store_act. Live dry run: 8 acts since today's digest.
-- Others: classed REAL, not yet started.
+  Published 552d79ed50d1; closed.
+- `RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR`: REAL. test_process.refuse_live_read under RM_DOOR_NO_LIVE_READS
+  (set by publish.door_env); machine_line.loadavg is the one load reader (4 direct os.getloadavg sites moved);
+  account_live.read and RimBridge.connect on live ports ask it. Page design/specs/2026-11-30-door-live-read-guard/.
+  selftest_live_read_guard.py red first (6 of 6), green after. All 332 door checks run under the flag: 327 green, 5 red,
+  all five the guard's (selftest_account_end, _account_plan, _list_dispatch, _list_shape, _pilot_stage_runs); each now
+  brings a quiet load. Fault found and fixed test first: the guard took a stub set before import as live (now compares
+  with posix.getloadavg).
+- Next: form-lint keeps commit, calibration file out of git, split shared lists.
 
-Context after group 2: moderate.
+Context after group 3: about 330k.

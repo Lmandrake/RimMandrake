@@ -26,6 +26,15 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+
+def _load1():
+    """The 1 minute load through the one load reader (rimflow/machine_line.loadavg, guarded under the door's flag)."""
+    rimflow = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "rimflow")
+    if rimflow not in sys.path:
+        sys.path.insert(0, rimflow)
+    import machine_line
+    return machine_line.loadavg()[0]
 from tcommon import cfg, read_json, utc_day, write_json_atomic  # noqa: E402
 
 HOME = os.path.expanduser("~")
@@ -138,7 +147,7 @@ def wsl_host() -> dict:
     return {"src": "wsl_host", "ts": time.time(), "mem_total": mi.get("MemTotal"), "mem_avail": mi.get("MemAvailable"),
             "swap_used": (mi.get("SwapTotal", 0) - mi.get("SwapFree", 0)) if mi else None,
             "disk_total": vs.f_blocks * vs.f_frsize, "disk_free": vs.f_bavail * vs.f_frsize,
-            "disk_used": (vs.f_blocks - vs.f_bfree) * vs.f_frsize, "load1": os.getloadavg()[0]}
+            "disk_used": (vs.f_blocks - vs.f_bfree) * vs.f_frsize, "load1": _load1()}
 
 
 def collect(st: dict) -> list[dict]:

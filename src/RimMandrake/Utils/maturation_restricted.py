@@ -329,7 +329,8 @@ def read_load(ctx):
         if ctx.get("load"):
             l1, l5, ncpu = ctx["load"]()
         else:
-            l1, l5, _l15 = os.getloadavg()
+            import machine_line         # the one load reader (guarded under the door's flag)
+            l1, l5, _l15 = machine_line.loadavg()
             ncpu = os.cpu_count()
     except OSError as e:
         raise CouldNotLook("the load average: %s" % e)

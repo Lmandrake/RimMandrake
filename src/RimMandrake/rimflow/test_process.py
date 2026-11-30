@@ -10,6 +10,13 @@ The doors to a live effect ask here, each in one line: control.launch_unit (a re
 ledger), conductor_log_guard.refuse_if_test (the Conductor's log). A test that wants an effect brings its own target: a
 runner, a ledger path, a log path. Page: design/specs/2026-11-18-pipeline-control-surface/boundary.md.
 
+A live READ is refused only under the door's flag, DOOR_MARK, which ./publish sets on each check it runs
+(publish.door_env): the readers of the machine load (machine_line.loadavg), of the live account (account_live.read)
+and of a live game (rimbridge_client.RimBridge.connect) ask refuse_live_read and raise TestReadLiveState. A test that
+read the live load went red only when the machine was busy (census.md table 5 of
+design/specs/2026-11-29-one-control-store/); under the flag it is red at its first run. Item
+RIMMANDRAKE_GUARD_LIVE_READS_IN_TESTS_FAIL_AT_AUTHOR; test selftest_live_read_guard.py.
+
 A parent whose /proc entry cannot be read ends the walk as "not a test": the walk guards against a leak and must never
 stop real work on a reading it could not make.
 """
@@ -17,10 +24,16 @@ import os
 import sys
 
 MARK = "RM_UNDER_SELFTEST"
+DOOR_MARK = "RM_DOOR_NO_LIVE_READS"
 
 
 class TestLiveEffect(OSError):
     """A test process tried to make a live effect."""
+
+
+class TestReadLiveState(RuntimeError):
+    """A check run by the door read the live machine. Not an OSError: a reader's `except OSError` must not turn it into
+    a could-not-look and pass."""
 
 
 def _test_program(argv):
@@ -55,6 +68,13 @@ def under_test():
             os.environ[MARK] = "1"      # this process's own children need no walk
             return True
     return False
+
+
+def refuse_live_read(what):
+    """Raise TestReadLiveState under the door's flag. `what` names the live state the caller was about to read."""
+    if os.environ.get(DOOR_MARK):
+        raise TestReadLiveState("TEST READ LIVE STATE: %s. A check run by ./publish brings its own reading (a stub, a "
+                                "fixture, a fake); the live value differs from run to run." % what)
 
 
 def refuse(what, repair):

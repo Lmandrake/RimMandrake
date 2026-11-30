@@ -75,6 +75,9 @@ def parse(rc, out):
 def read(target=None, exe_path=None, run=None, timeout=DEADLINE_S):
     """The live account of this machine (target None) or of `target` over ssh -> a probe_result answer.
     run(argv, timeout) -> (rc, stdout) is a caller's own world seam; exe_path overrides the switcher's path."""
+    if run is None and (target or not (exe_path or os.environ.get("RM_CLAUDE_ACCOUNT"))):
+        import test_process     # a check run by the door brings its own switcher (run=, exe_path, RM_CLAUDE_ACCOUNT)
+        test_process.refuse_live_read("the live account of %s (claude-account status)" % (target or "this machine"))
     if target:
         argv = SSH + [target, "bash -lc " + shlex.quote("claude-account --json status")]
     else:
