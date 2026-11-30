@@ -33,10 +33,10 @@ game.
 
 | look | rows of the pawn below the deck's south edge (of 60 a cell) | capture, railings on | the same with the rows drawn |
 |---|---|---|---|
-| Scrapper | 12 (0.20 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Scrapper_rails_on.png` | `...\part1_ingame\Scrapper_rails_on_marked.png` |
-| Industrial | 9 (0.15 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Industrial_rails_on.png` | `...\part1_ingame\Industrial_rails_on_marked.png` |
-| Modern | 12 (0.20 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Modern_rails_on.png` | `...\part1_ingame\Modern_rails_on_marked.png` |
-| Futuristic | 11 (0.18 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Futuristic_rails_on.png` | `...\part1_ingame\Futuristic_rails_on_marked.png` |
+| Scrapper | 12 (0.20 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Scrapper_rails_on.png` | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Scrapper_rails_on_marked.png` |
+| Industrial | 9 (0.15 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Industrial_rails_on.png` | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Industrial_rails_on_marked.png` |
+| Modern | 12 (0.20 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Modern_rails_on.png` | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Modern_rails_on_marked.png` |
+| Futuristic | 11 (0.18 cell) | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Futuristic_rails_on.png` | `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\Futuristic_rails_on_marked.png` |
 
 In the marked pictures, cyan is the deck picture's south edge and red is the pawn's lowest row. The readings are in
 `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\part1_ingame\measure.json`.
@@ -57,7 +57,7 @@ In the marked pictures, cyan is the deck picture's south edge and red is the paw
   unchanged; Modern keeps what ships.
 - The pawn in the pre-render stands where the README entry says the game will draw it: its lowest row on the deck's
   south edge row (16 px of 128 higher than before). Each pick image says so.
-- The 256 px south layers for the install: `redraw_1130/steel_<Look>[_<pick>]_rail_south_on_deck.png`. Not installed:
+- The 256 px south layers for the install: `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_<Look>[_<pick>]_rail_south_on_deck.png`. Not installed:
   the install needs the C# of the README entry.
 
 The measurement (`redraw_1130.py measure`, from alpha; `redraw_1130/measure_steel.json`), at 256 px a cell:
@@ -78,22 +78,22 @@ Pictures (each: railings off above, railings on below; and a 2x close-up, before
 
 | look | redraw | close-up |
 |---|---|---|
-| Scrapper A | `redraw_1130/steel_Scrapper_A_foot_on_deck.png` | `redraw_1130/steel_Scrapper_A_closeup.png` |
-| Industrial B | `redraw_1130/steel_Industrial_B_foot_on_deck.png` | `redraw_1130/steel_Industrial_B_closeup.png` |
-| Modern (ships) | `redraw_1130/steel_Modern_foot_on_deck.png` | `redraw_1130/steel_Modern_closeup.png` |
-| Futuristic B | `redraw_1130/steel_Futuristic_B_foot_on_deck.png` | `redraw_1130/steel_Futuristic_B_closeup.png` |
+| Scrapper A | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Scrapper_A_foot_on_deck.png` | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Scrapper_A_closeup.png` |
+| Industrial B | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Industrial_B_foot_on_deck.png` | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Industrial_B_closeup.png` |
+| Modern (ships) | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Modern_foot_on_deck.png` | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Modern_closeup.png` |
+| Futuristic B | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Futuristic_B_foot_on_deck.png` | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\steel_Futuristic_B_closeup.png` |
 
 ## Part 3: his picks, installed
 
 Each through `art.py install` with his words as `--owner-said` (art ledger `infrastructure/state/art/events/BENCH.jsonl`),
-landed at `46ab553b0a`. Paths are under `src/RimMandrake/FlowWorks/Textures/`.
+landed at `46ab553b0a`. The paths are in the repo (its read-only copy on this machine is `D:\Luke\dev\RimMandrake\`).
 
 | his words | installed | notes |
 |---|---|---|
-| "Tar body, pick A (short rounded)." | `RimMandrake/FlowWorks/UnderLiquid/RM_HiddenBodySign.png` | a new path: no code draws a corpse sign yet (README entries on the sign) |
-| "For the firehose, option C." | `RimMandrake/FlowWorks/Hose/Styles/Modern/` `Reel_Deployed`, `_north`, `_south`, `Reel_PumpHookup`, `_north`, `_south`, `Strand_Flat`, `Strand_Plump` | the warmer tan hose, red flanges, bright metal; every facing and both strands |
-| "Steel drawbridge, modern: option B." | `Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_Open_Modern_east.png` | the game shows it only once a steel drawbridge's look outranks its material (README entry) |
-| "Futuristic tank: Option A3." | `RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank.png` | no bar; until the gauge code lands, the Futuristic tank shows no level |
+| "Tar body, pick A (short rounded)." | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Textures\RimMandrake\FlowWorks\UnderLiquid\RM_HiddenBodySign.png` | a new path: no code draws a corpse sign yet (README entries on the sign) |
+| "For the firehose, option C." | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Textures\RimMandrake\FlowWorks\Hose\Styles\Modern\` : `Reel_Deployed.png`, `Reel_Deployed_north.png`, `Reel_Deployed_south.png`, `Reel_PumpHookup.png`, `Reel_PumpHookup_north.png`, `Reel_PumpHookup_south.png`, `Strand_Flat.png`, `Strand_Plump.png` | the warmer tan hose, red flanges, bright metal; every facing and both strands |
+| "Steel drawbridge, modern: option B." | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Textures\Things\Building\FlowWorks\Drawbridge\RM_DrawbridgeGate_Open_Modern_east.png` | the game shows it only once a steel drawbridge's look outranks its material (README entry) |
+| "Futuristic tank: Option A3." | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\Textures\RimMandrake\FlowWorks\Tank\Futuristic\RM_LiquidTank.png` | no bar; until the gauge code lands, the Futuristic tank shows no level |
 | "Fountain: Approved, these are all excellent and should be kept as valid variants for the fountain." | nothing: no fountain building exists | recorded in the README entry "The fountain has three alternative designs"; the animation is his design with the Conductor |
 
 No review sheet held these decisions as a decisions file, so `art.py enact` had nothing to carry out. No selftest pins
@@ -107,10 +107,10 @@ game draws a pipe under a building; the charged hose laid from the reel's outlet
 
 | look | composed picture | judge |
 |---|---|---|
-| Scrapper | `redraw_1130/reel_Scrapper_deployed.png` | KEEP: the pipe's end is hidden, the hose leaves the outlet |
-| Industrial | `redraw_1130/reel_Industrial_deployed.png` | KEEP, the judge's pick: "It conceals the supply connection and makes the reel-to-hose connection especially clear at both scales." |
-| Modern (his pick C) | `redraw_1130/reel_Modern_deployed.png` | REDO: "The blue incoming pipe remains visible horizontally through the open frame beneath the drum, above the pedestal." |
-| Futuristic | `redraw_1130/reel_Futuristic_deployed.png` | KEEP |
+| Scrapper | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Scrapper_deployed.png` | KEEP: the pipe's end is hidden, the hose leaves the outlet |
+| Industrial | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Industrial_deployed.png` | KEEP, the judge's pick: "It conceals the supply connection and makes the reel-to-hose connection especially clear at both scales." |
+| Modern (his pick C) | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Modern_deployed.png` | REDO: "The blue incoming pipe remains visible horizontally through the open frame beneath the drum, above the pedestal." |
+| Futuristic | `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Futuristic_deployed.png` | KEEP |
 
 Verdict record: `flowworks_next_art_redraw_1130_reels.json`.
 
@@ -120,10 +120,10 @@ shows through the frame. The other three looks have a solid frame and base there
 
 The redraw (an image edit of his pick C through Codex `$imagegen`, `redraw_1130/gen_reel_modern.py`):
 
-- Try 1, a wide plinth under the frame (`redraw_1130/reel_Modern_deployed_wide_base.png`): the pipe still showed under
+- Try 1, a wide plinth under the frame (`D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Modern_deployed_wide_base.png`): the pipe still showed under
   the drum. Seen by its maker; not offered.
 - Try 2, the plinth and a solid back panel between the flanges behind the drum
-  (`redraw_1130/reel_Modern_deployed_back_panel.png`, the picture alone `redraw_1130/Reel_Deployed_Modern_back_panel.png`):
+  (`D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\reel_Modern_deployed_back_panel.png`, the picture alone `D:\Luke\dev\RimMandrake\src\RimMandrake\FlowWorks\art_source\NextArt_2026-11-29\redraw_1130\Reel_Deployed_Modern_back_panel.png`):
   the pipe's end is hidden. The judge's check of the repair: KEEP, "The east pipe disappears behind the solid reel panel,
   hiding its end. The tan deployed hose connects continuously to the west outlet." (`flowworks_next_art_redraw_1130_reel_modern_redraw.json`).
   Offered on the pick image above. Nothing is installed: his pick C is kept art, and it changes only on his pick. If he
