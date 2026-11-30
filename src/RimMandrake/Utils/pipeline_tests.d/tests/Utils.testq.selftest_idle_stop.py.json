@@ -3,6 +3,8 @@
   "seconds": 2,
   "inputs": [
     "src/RimMandrake/Utils/testq/idle_stop.py",
-    "src/RimMandrake/Utils/testq/testq.py"
-  ]
+    "src/RimMandrake/Utils/testq/testq.py",
+    "infrastructure/stevedesktop/rw_game.sh"
+  ],
+  "any_change": true
 }

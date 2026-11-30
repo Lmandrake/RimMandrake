@@ -4,5 +4,6 @@
     "src/RimMandrake/Utils/game_watcher.py",
     "src/RimMandrake/rimflow/alarm_routes.json",
     "design/specs/2026-11-24-game-watch-tick/boundary.md"
-  ]
+  ],
+  "seconds": 1
 }
