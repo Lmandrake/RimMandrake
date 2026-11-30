@@ -821,19 +821,21 @@ def do_switch(ctx, on, t, why, owner_said=None):
             "undo: pipe %s %s --why \"...\"" % ("off" if on else "on", t)]
 
 
-def do_undo(act_id, why, owner_said=None):
+def do_undo(act_id, why, owner_said=None, by_card=None, per_ruling=None):
     """`pipe undo <act>`: a control-store act (ct_...) is undone there (control.undo, a compensating act refused with
     the later acts it would break); a pc_ act is one of this journal's (the queue, until slice 3)."""
     if not str(act_id).startswith("pc_"):
         C = _C()
         try:
-            r = C.undo(act_id, why, owner_said=owner_said)
+            r = C.undo(act_id, why, owner_said=owner_said, by_card=by_card, per_ruling=per_ruling)
         except C.Unreadable as e:
             raise Unreadable("the control store: %s" % e)
         if not r["ok"]:
             raise Refused(r["why"])
         return [r["line"], "act %s rev %s at %s" % (r["act"]["id"], r["act"]["rev"], r["act"]["at_pacific"]),
                 "(an undo is itself an act: pipe log)"]
+    if by_card is not None or per_ruling is not None:
+        raise Refused("this journal does not record --by-card or --per-ruling")
     js = journal()
     a = next((x for x in js if x.get("id") == act_id), None)
     if not a:
@@ -946,8 +948,14 @@ def main(argv=None):
     p.add_argument("-n", type=int, default=10)
     p = why(sub.add_parser("undo"))
     p.add_argument("act_id")
+    p.add_argument("--by-card")
+    p.add_argument("--per-ruling")
     a = ap.parse_args(argv)
     try:
+        if a.verb == "undo":
+            lines = do_undo(a.act_id, a.why, a.owner_said, a.by_card, a.per_ruling)
+            print("\n".join(lines))
+            return 0
         ctx = Ctx()
         if a.verb == "show":
             lines = do_show(ctx, a.mod)
@@ -980,8 +988,6 @@ def main(argv=None):
             lines = do_switch(ctx, a.verb == "on", a.target, a.why, a.owner_said)
         elif a.verb == "log":
             lines = do_log(a.n)
-        elif a.verb == "undo":
-            lines = do_undo(a.act_id, a.why, a.owner_said)
     except Refused as e:
         print("pipe: refused: %s" % e)
         return 2

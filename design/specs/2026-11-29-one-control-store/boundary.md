@@ -1,18 +1,15 @@
 # BOUNDARY: one control store for the settings of both pipelines, Design Version 0.1.0
 
-PLANNED: no code yet; RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME builds the first part.
-
-Code (to be built): `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
-the stop, the census, the migration steps, the restore) and `src/RimMandrake/rimflow/control_snapshot.py` (the one copy
-that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
+Code: `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
+the stop, the census and the migration steps). Later tickets add restore and `src/RimMandrake/rimflow/control_snapshot.py`
+(the one copy that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
 
 Tests: each promise below is owed a test of its name in `src/RimMandrake/rimflow/selftest_control_settings.py`.
-`src/RimMandrake/Utils/boundary_check.py` reads the page PLANNED until that file exists. After that, a promise whose
-entry says `(PLANNED: <ITEM>)` is built by that item, and counts planned until its test exists. The item that builds
-the test removes the mark in the same commit. A promise built across several move steps is marked with its first step;
-each later step extends its test.
+`src/RimMandrake/Utils/boundary_check.py` counts a promise whose entry says `(PLANNED: <ITEM>)` as planned until its
+test exists. The item that builds the test removes the mark in the same commit. A promise built across several move
+steps is marked with its first step. Each later step extends its test.
 
 Items: written by `RIMMANDRAKE_WRITE_CONTROL_STORE_PAGE_AND_TICKETS_HE_RULED`, Mon 2026-11-30. The design and its
 measurements: `options.md`, `census.md` and `02m-remeasure.md` beside this page. The owner's four answers by card, about

@@ -60,7 +60,9 @@ unit name when the store cannot be read (emergency stopping never waits on it).
   pipe stop <scope|unit> --write-now|--at-easy-spot|--kill --why ... [--deadline 5m]
   pipe show [Mod] [--json]   pipe why <Mod>   pipe log [-n N]
   pipe void <run> --why ...   pipe grant <Mod> look +N --why ... --owner-said ...|--per-ruling ...
-  pipe set|add|reset|limit|queue|undo ...   (consumable counts, limits and the queue: pipeline_control.py)
+  pipe settings [name]   pipe set <name> <value> --why ... [--rev N]
+  pipe set|add|reset|limit|queue ...   (consumable counts, limits and the queue: pipeline_control.py)
+  pipe undo <act> --why ...
   pipe model <Mod> <fable|default> --why ...   that mod's builders on that model, their caps scaled to its price
   pipe init [--import]   pipe doctor
 Exit codes: 0 done, 2 refused, 3 could not look (the store is unreadable), 4 failed (an error that is neither).
@@ -132,11 +134,15 @@ ESCALATE_SLACK_S = 2.0              # a deadline timer may fire this early again
 UNM = "UNMEASURED"
 LIVE_STATES = ("admitted", "started")
 NEVER_RAN = ("fail_launch", "refused")    # its unit ended without its payload (a cancelled or abandoned one may still start: fenced)
+SETTINGS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS settings (
+  name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL, rev INTEGER NOT NULL, act TEXT NOT NULL REFERENCES acts(id))
+"""
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT);
 CREATE TABLE IF NOT EXISTS acts (id TEXT PRIMARY KEY, rev INTEGER NOT NULL UNIQUE, ts REAL NOT NULL, at TEXT,
   at_pacific TEXT, who TEXT, kind TEXT NOT NULL, scope TEXT, before TEXT, after TEXT, why TEXT NOT NULL, owner_said TEXT,
-  per_ruling TEXT, idem TEXT UNIQUE, undoes TEXT);
+  per_ruling TEXT, idem TEXT UNIQUE, undoes TEXT, by_card TEXT);
 CREATE TABLE IF NOT EXISTS switches (scope TEXT NOT NULL, layer TEXT NOT NULL, why TEXT NOT NULL, said TEXT, date TEXT,
   until REAL, act TEXT, at_pacific TEXT, who TEXT, extra TEXT, PRIMARY KEY (scope, layer));
 CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, family TEXT NOT NULL, mod TEXT,
@@ -162,7 +168,7 @@ CREATE TABLE IF NOT EXISTS queue (mod TEXT PRIMARY KEY, pos REAL, member INTEGER
 CREATE INDEX IF NOT EXISTS runs_state ON runs (state);
 CREATE INDEX IF NOT EXISTS res_acct ON reservations (mod, resource, win, state);
 CREATE INDEX IF NOT EXISTS stops_unit ON stops (unit, state);
-"""
+""" + SETTINGS_SCHEMA + ";"
 
 
 class Unreadable(Exception):
@@ -337,7 +343,8 @@ def rev(c):
     return int(c.execute("SELECT v FROM meta WHERE k='rev'").fetchone()[0])
 
 
-def _act(c, kind, scope, before, after, why, owner_said=None, per_ruling=None, idem=None, undoes=None, now=None):
+def _act(c, kind, scope, before, after, why, owner_said=None, per_ruling=None, idem=None, undoes=None, now=None,
+         *, by_card=None):
     """Write one act inside the caller's transaction (bumps the revision). -> the act row as a dict."""
     if not (isinstance(why, str) and why.strip()):
         raise Refused("--why is required")
@@ -349,6 +356,10 @@ def _act(c, kind, scope, before, after, why, owner_said=None, per_ruling=None, i
            "scope": scope, "before": json.dumps(before, sort_keys=True, default=str),
            "after": json.dumps(after, sort_keys=True, default=str), "why": why.strip(), "owner_said": owner_said,
            "per_ruling": per_ruling, "idem": idem, "undoes": undoes}
+    if by_card is not None:
+        if not any(col["name"] == "by_card" for col in c.execute("PRAGMA table_info(acts)")):
+            c.execute("ALTER TABLE acts ADD COLUMN by_card TEXT")
+        row["by_card"] = by_card
     c.execute("INSERT INTO acts (%s) VALUES (%s)" % (",".join(row), ",".join("?" * len(row))), list(row.values()))
     return row
 
@@ -1224,7 +1235,7 @@ def cmd_model(o):
             "undo: pipe model %s %s --why \"...\"" % (m, r["before"] or "default")]
 
 
-def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, base=0):
+def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, base=0, *, by_card=None):
     """`pipe undo <act>`: a compensating act (critique 16). A count or limit adjustment stops counting; a grant gets
     its negative (a look already consumed shows as a deficit); an OFF is lifted only while it is still the switch's
     own act. Refused, naming why, when a later act depends on it, when it was already undone, or for an act no undo
@@ -1232,7 +1243,7 @@ def undo(act_id, why, owner_said=None, per_ruling=None, p=None, now=None, base=0
     says so and names the resume command; his stop (--owner-said) is withdrawn only by his word. -> {"ok", "why", "act",
     "line", "after"}."""
     now = time.time() if now is None else now
-    r = _undo(act_id, why, owner_said, per_ruling, p, now, base)
+    r = _undo(act_id, why, owner_said, per_ruling, p, now, base, by_card=by_card)
     if r["ok"] and r["act"]["scope"] == "all":   # the permit follows an undone all-switch too (permit-never-ghosts)
         permit_sync(p=p, now=now)
     for unit, order in r.pop("timers", ()):   # after withdrawal commits, even an already-fired timer sees it
@@ -1248,7 +1259,7 @@ def _shown(scope):
     return game_names.show_scope(scope)
 
 
-def _undo(act_id, why, owner_said, per_ruling, p, now, base):
+def _undo(act_id, why, owner_said, per_ruling, p, now, base, *, by_card=None):
     no = lambda w: {"ok": False, "why": w, "act": None, "line": "NOT undone: " + w, "after": None}
     with txn(p) as c:
         a = c.execute("SELECT * FROM acts WHERE id=?", (act_id,)).fetchone()
@@ -1260,6 +1271,16 @@ def _undo(act_id, why, owner_said, per_ruling, p, now, base):
         prior = c.execute("SELECT id FROM acts WHERE undoes=?", (act_id,)).fetchone()
         if prior:
             return no("%s is already undone (by %s)" % (act_id, prior[0]))
+        if a["scope"] == "settings" and a["kind"] in ("set", "undo"):
+            import control_settings as S
+            try:
+                u = S.undo_in_transaction(c, a, why, owner_said=owner_said, by_card=by_card,
+                                          per_ruling=per_ruling, now=now)
+            except Refused as e:
+                return no(str(e))
+            return {"ok": True, "why": None, "act": u, "after": json.loads(u["after"]), "line": S.write_lines(u)[0]}
+        if by_card is not None:
+            return no("--by-card is supported for settings acts")
         adj = c.execute("SELECT * FROM adjustments WHERE act=?", (act_id,)).fetchone() if _has_adj(c) else None
         if adj:
             adj = dict(adj)
@@ -1616,6 +1637,9 @@ def export_acts(path, p=None):
     tmp = "%s.tmp.%d" % (path, os.getpid())
     with open(tmp, "w", encoding="utf-8") as f:
         for r in rows:
+            # Adding card provenance must preserve the bytes of acts already published.
+            if r.get("by_card") is None:
+                r.pop("by_card", None)
             f.write(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n")
         f.flush()
         os.fsync(f.fileno())
@@ -1713,7 +1737,9 @@ def look_window(st):
 def admit(spec, p=None, now=None):
     """The one admission point. In ONE transaction: refuse on any live switch in the run's scopes, on a unit already
     admitted, or on any account without enough; else reserve every resource and write the run (state admitted) with
-    its launch intent. -> {"ok", "run", "why", "rev"}. A refusal consumes nothing. Raises Unreadable."""
+    its launch intent. A caller may give spec["settings"] as the names and values its launch decision used.
+    Admission verifies them in the same transaction. -> {"ok", "run", "why", "rev"}.
+    A refusal consumes nothing. Raises Unreadable."""
     now = time.time() if now is None else now
     spec = dict(spec)
     if spec.get("family") not in FAMILIES or not spec.get("unit"):
@@ -1721,7 +1747,16 @@ def admit(spec, p=None, now=None):
     if spec.get("mod"):
         spec["mod"] = key(spec["mod"])
     reaped = []
-    out = _admit(spec, now, p, reaped)
+    try:
+        out = _admit(spec, now, p, reaped)
+    except Unreadable as e:
+        if not spec.get("settings"):
+            raise
+        import control_settings as S
+        if isinstance(e, S.SettingUnreadable):
+            raise
+        names = ", ".join(spec["settings"])
+        raise S.SettingUnreadable(f"{names}: {e}") from e
     for x in dict.fromkeys(reaped):     # after the commit: a dead holder's look released is a metered fault
         _fault_alarm(x, p)
     return out
@@ -1729,8 +1764,13 @@ def admit(spec, p=None, now=None):
 
 def _admit(spec, now, p, reaped):
     with txn(p) as c:
-        rows = blocking_run(c, spec, now)
-        why = describe(rows[0]) if rows else None
+        why = None
+        if spec.get("settings"):
+            import control_settings as S
+            why = S.admission_refusal(c, spec["settings"])
+        if not why:
+            rows = blocking_run(c, spec, now)
+            why = describe(rows[0]) if rows else None
         rid = "run_%s" % spec["unit"]
         replaced = None
         if not why:
@@ -3269,6 +3309,10 @@ def doctor():
 
 def main(argv=None):
     av = list(sys.argv[1:] if argv is None else argv)
+    if av[:1] in (["set"], ["settings"]):
+        import control_settings as S
+        if av[0] == "settings" or S.handles_set(av[1:]):
+            return S.pipe(av)
     if av[:1] in (["set"], ["add"], ["reset"], ["limit"], ["undo"]):
         sys.path.insert(0, HERE) if HERE not in sys.path else None
         import pipeline_control as PC
@@ -3284,7 +3328,8 @@ def main(argv=None):
             sys.stderr.write(text + "\n")
         return code
     import argparse  # only the CLI parses arguments; game_lock imports this module for its control-store read
-    ap = argparse.ArgumentParser(prog="pipe", description=__doc__.split("\n\n")[0])
+    ap = argparse.ArgumentParser(prog="pipe", description=__doc__.split("\n\n")[0],
+                                 epilog="Typed settings: pipe settings [name] or pipe set NAME VALUE --why REASON.")
     ap.add_argument("--json", action="store_true")
     sub = ap.add_subparsers(dest="verb", required=True)
 
@@ -3424,4 +3469,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.modules.setdefault("control", sys.modules[__name__])
     sys.exit(main())

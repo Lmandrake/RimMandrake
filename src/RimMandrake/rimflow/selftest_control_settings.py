@@ -1,0 +1,424 @@
+#!/usr/bin/env python3
+"""Exercise typed control settings with scratch stores and named fixtures."""
+import ast
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, redirect_stderr, redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Barrier
+from unittest.mock import patch
+
+import control as C
+import control_settings as S
+
+
+ROOT = Path(C.REPO)
+SOURCE = "lane.json"
+STEP = "ticket-lane-steering"
+ENABLED = "lane.enabled"
+TOTAL = "lane.total"
+STEVE = "lane.steve"
+SOURCE_VALUES = {"enabled": True, "total": 4, "hosts": {"SteveDesktop": {"slots": 2}},
+                 "ratio": 1.5, "mode": "open", "tags": ["one"], "weights": {"probe": 2}, "note": "order"}
+WHY = "exercise the settings store"
+PRODUCTION_DECLARATIONS = S.DECLARATIONS
+
+
+def declared(name, value_type, key, group=1, **extra):
+    return S.Declaration(name, value_type, group, "launches beyond available room", "fixture capacity",
+                         STEP, SOURCE, key, **extra)
+
+
+def declarations():
+    return S.registry([
+        declared(ENABLED, S.ValueType("bool"), ("enabled",)),
+        declared(TOTAL, S.ValueType("int", bounds=(0, 8)), ("total",), rules=("steve-fits-total",)),
+        declared(STEVE, S.ValueType("int", bounds=(0, 8)), ("hosts", "SteveDesktop", "slots")),
+        declared("lane.ratio", S.ValueType("float", bounds=(0, 3)), ("ratio",)),
+        declared("lane.mode", S.ValueType("enum", choices=("open", "hold")), ("mode",)),
+        declared("lane.tags", S.ValueType("list", item=S.ValueType("str", bounds=(1, 12)), bounds=(0, 4)), ("tags",)),
+        declared("lane.weights", S.ValueType("map", item=S.ValueType("int", bounds=(0, 5)), keys=("probe",)), ("weights",)),
+        declared("lane.note", S.ValueType("str", bounds=(1, 40)), ("note",)),
+        S.Declaration("other.switch", S.ValueType("bool"), 2, "runs unbounded", "fixture",
+                      "caps-and-limits", "other.json", ("switch",)),
+        S.Declaration("schedule.switch", S.ValueType("bool"), 3, "unwanted wakes", "fixture",
+                      "role-schedule", "schedule.json", ("switch",)),
+    ])
+
+
+def steve_fits_total(values):
+    return values[STEVE] <= values[TOTAL]
+
+
+def refused(error, fn, *words):
+    try:
+        fn()
+    except error as exc:
+        assert all(word in str(exc) for word in words), str(exc)
+    else:
+        raise AssertionError(f"expected {error.__name__} mentioning {words}")
+
+
+def command(fn, *args):
+    out = io.StringIO()
+    with redirect_stdout(out), redirect_stderr(out):
+        code = fn(list(args))
+    return code, out.getvalue()
+
+
+def start(tmp, *, migrate=True, legacy=False):
+    db = tmp / "control.db"
+    if legacy:
+        with closing(sqlite3.connect(db)) as c, c:
+            c.executescript("""
+                CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT);
+                INSERT INTO meta VALUES ('schema', '1'), ('rev', '0');
+                CREATE TABLE acts (id TEXT PRIMARY KEY, rev INTEGER NOT NULL UNIQUE, ts REAL NOT NULL, at TEXT,
+                    at_pacific TEXT, who TEXT, kind TEXT NOT NULL, scope TEXT, before TEXT, after TEXT,
+                    why TEXT NOT NULL, owner_said TEXT, per_ruling TEXT, idem TEXT UNIQUE, undoes TEXT);
+            """)
+    else:
+        C.init(db)
+    os.environ["RM_CONTROL_DB"] = str(db)
+    (tmp / SOURCE).write_text(json.dumps(SOURCE_VALUES), encoding="utf-8")
+    if migrate:
+        S.migrate(STEP, root=tmp)
+    return db
+
+
+def acts(db):
+    with closing(C.connect(db)) as c:
+        return C.rev(c), [dict(row) for row in c.execute("SELECT * FROM acts ORDER BY rev")]
+
+
+def accesses(path):
+    return ast.walk(ast.parse(path.read_text(encoding="utf-8"), filename=str(path)))
+
+
+def deterministic(nodes):
+    blocked = {"claude", "codex", "gpt_consult", "openai", "anthropic", "claude_cli", "codex_cli", "model_client"}
+    for node in nodes:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [alias.name for alias in node.names] + [getattr(node, "module", "") or ""]
+            assert not any(blocked.intersection(name.lower().split(".")) for name in names), names
+        if isinstance(node, ast.Call):
+            for part in ast.walk(node):
+                if isinstance(part, (ast.Name, ast.Attribute)):
+                    name = part.id if isinstance(part, ast.Name) else part.attr
+                    assert name.lower() not in blocked, ast.unparse(node)
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    value = part.value
+                    assert Path(value).name.lower() not in blocked and not value.endswith(".md"), ast.unparse(node)
+
+
+def t_every_act_is_a_program(tmp):
+    deterministic(accesses(Path(S.__file__)))
+    for node in accesses(Path(C.__file__)):
+        if isinstance(node, ast.FunctionDef) and node.name in {"admit", "_admit", "_act", "export_acts"}:
+            deterministic(ast.walk(node))
+    for path in S.setting_readers(ROOT):
+        deterministic(accesses(ROOT / path))
+    for source in ("subprocess.run(['codex'])", "from openai import OpenAI", "Path('policy.md').read_text()"):
+        refused(AssertionError, lambda: deterministic(ast.walk(ast.parse(source))))
+
+
+def t_a_setting_is_declared_in_code(tmp):
+    real = PRODUCTION_DECLARATIONS
+    assert any(d.source.endswith("list_dispatch.json") for d in real.values())
+    assert all(d.name == name and d.danger and d.evidence and d.group in (1, 2, 3) for name, d in real.items())
+    entry = declared(TOTAL, S.ValueType("int", bounds=(0, 8)), ("total",))
+    refused(ValueError, lambda: S.registry([entry, entry]), TOTAL)
+    for field, value in {"name": "", "value_type": None, "group": 0, "danger": "", "evidence": "",
+                         "step": "", "source": "", "key": ()}.items():
+        refused(ValueError, lambda: S.registry([S.Declaration(**{**vars(entry), field: value})]), field)
+    refused(ValueError, lambda: S.ValueType("int"), "bounds")
+    refused(ValueError, lambda: S.ValueType("map", item=S.ValueType("bool")), "keys")
+
+
+def t_a_write_is_checked_against_its_declaration(tmp):
+    db = start(tmp)
+    snapshot = acts(db)
+    for name, value, allowed in (
+        (TOTAL, True, "0"), (TOTAL, 9, "8"), (ENABLED, 1, "bool"), ("lane.ratio", float("nan"), "float"),
+        ("lane.ratio", "2", "float"), ("lane.mode", "later", "open"), ("lane.tags", ["ok", 1], "str"),
+        ("lane.weights", {"wrong": 2}, "probe"), ("lane.weights", {"probe": 6}, "5"), ("lane.note", "", "str"),
+    ):
+        refused(C.Refused, lambda: S.set_values({name: value}, WHY), name, str(value), allowed)
+    refused(C.Refused, lambda: S.setting("lane.enabld"), "lane.enabld", ENABLED)
+    refused(C.Refused, lambda: S.set_values({ENABLED: False, "lane.typo": 1}, WHY), "lane.typo")
+    assert acts(db) == snapshot and S.setting(ENABLED) is True
+    code, output = command(C.main, "set", ENABLED, "false")
+    assert code == C.REFUSED and "--why" in output and acts(db) == snapshot
+    for name, text, value in (("lane.ratio", "2", 2.0), ("lane.note", "false", "false"),
+                              ("lane.mode", "hold", "hold"), ("lane.tags", '["a"]', ["a"]),
+                              ("lane.weights", '{"probe": 3}', {"probe": 3})):
+        code, output = command(C.main, "set", name, text, "--why", WHY)
+        assert code == 0, output
+        assert S.setting(name) == value and type(S.setting(name)) is type(value)
+
+
+def t_a_write_checks_rules_across_settings(tmp):
+    db = start(tmp)
+    snapshot = acts(db)
+    refused(C.Refused, lambda: S.set_values({STEVE: 5}, WHY), STEVE, "5", "steve-fits-total")
+    assert acts(db) == snapshot and S.setting(STEVE) == 2
+    S.set_values({STEVE: 5, TOTAL: 5}, WHY)
+    refused(C.Refused, lambda: S.set_values({TOTAL: 4}, WHY), TOTAL, "steve-fits-total")
+    assert S.setting(TOTAL) == 5 and S.setting(STEVE) == 5
+
+
+def t_a_stale_write_is_refused(tmp):
+    db = start(tmp)
+    revision, _ = acts(db)
+    intervening = C.note("note", "probe", "an act outside the settings table", p=db)
+    code, output = command(C.main, "set", ENABLED, "false", "--rev", str(revision), "--why", WHY)
+    assert code == C.REFUSED and intervening["id"] in output, output
+    assert S.setting(ENABLED) is True and acts(db)[0] == intervening["rev"]
+    code, output = command(C.main, "set", ENABLED, "false", "--rev", str(intervening["rev"]), "--why", WHY)
+    assert code == 0 and S.setting(ENABLED) is False, output
+    revision, _ = acts(db)
+    ready = Barrier(2, timeout=5)  # budget: fixture
+
+    def write(value):
+        ready.wait()
+        try:
+            return S.set_values({TOTAL: value}, WHY, expected_rev=revision)
+        except C.Refused as exc:
+            return str(exc)
+
+    with ThreadPoolExecutor(max_workers=2) as callers:
+        results = list(callers.map(write, (5, 6)))
+    winner, = (r for r in results if isinstance(r, dict))
+    loser, = (r for r in results if isinstance(r, str))
+    assert winner["id"] in loser and acts(db)[0] == winner["rev"] == revision + 1
+
+
+def t_an_act_binds_at_the_next_launch_decision(tmp):
+    db = start(tmp, migrate=False)
+    with patch.dict(S.DECLARATIONS, PRODUCTION_DECLARATIONS, clear=True):
+        name = "ticket_lane.enabled"
+        d = S.DECLARATIONS[name]
+        source = tmp / d.source
+        source.parent.mkdir(parents=True)
+        source.write_text('{"enabled": true}', encoding="utf-8")
+        with patch.dict(S.DECLARATIONS, {name: d}, clear=True):
+            S.migrate(d.step, root=tmp)
+        spec = {"family": "probe", "unit": "settings-probe", "settings": {name: True}}
+        assert S.setting(name) is True
+        S.set_values({name: False}, WHY)
+        child = subprocess.run([sys.executable, "-c", "import control_settings as s; print(s.setting('ticket_lane.enabled'))"],
+                               cwd=Path(S.__file__).parent, check=True, capture_output=True, text=True)
+        assert child.stdout.strip() == "False"
+        original = S.setting
+
+        def read_in_transaction(name, *, conn):
+            assert conn.in_transaction
+            return original(name, conn=conn)
+
+        with patch.object(S, "setting", side_effect=read_in_transaction):
+            result = C.admit(spec, p=db)
+            assert not result["ok"] and name in result["why"]
+            assert C.run_state("run_settings-probe", p=db) is None
+        S.set_values({name: True}, WHY)
+        with patch.object(S, "setting", side_effect=read_in_transaction):
+            assert C.admit(spec, p=db)["ok"]
+
+
+def t_one_act_one_record(tmp):
+    db = start(tmp)
+    before, prior = acts(db)
+    code, output = command(C.main, "set", TOTAL, "6", STEVE, "5", "--why", WHY, "--owner-said", "my words",
+                           "--by-card", "CARD-1", "--per-ruling", "ruling-1")
+    assert code == 0, output
+    revision, rows = acts(db)
+    assert rows[:-1] == prior and revision == before + 1
+    row = rows[-1]
+    assert json.loads(row["before"]) == {TOTAL: 4, STEVE: 2}
+    assert json.loads(row["after"]) == {TOTAL: 6, STEVE: 5}
+    assert row["who"] == C.who() and row["at"].endswith("Z") and row["at_pacific"].endswith(("PST", "PDT"))
+    assert (row["why"], row["owner_said"], row["by_card"], row["per_ruling"]) == (WHY, "my words", "CARD-1", "ruling-1")
+    assert row["rev"] == revision and row["id"] in output and "undo" in output
+
+
+def t_undo_is_a_new_act(tmp):
+    db = start(tmp)
+    act = S.set_values({TOTAL: 6, STEVE: 5}, WHY)
+    revision, prior = acts(db)
+    code, output = command(C.main, "undo", act["id"], "--why", "restore both", "--by-card", "CARD-2")
+    assert code == 0, output
+    after, rows = acts(db)
+    assert after == revision + 1 and rows[:-1] == prior
+    assert rows[-1]["kind"] == "undo" and rows[-1]["undoes"] == act["id"] and rows[-1]["by_card"] == "CARD-2"
+    assert (S.setting(TOTAL), S.setting(STEVE)) == (4, 2)
+    another = S.set_values({TOTAL: 6}, WHY)
+    S.set_values({STEVE: 5}, WHY)
+    code, output = command(C.main, "undo", another["id"], "--why", "would break the rule")
+    assert code == C.REFUSED and "steve-fits-total" in output and S.setting(TOTAL) == 6, output
+
+
+def t_an_unreadable_store_starts_nothing(tmp):
+    missing = tmp / "absent.db"
+    corrupt = tmp / "corrupt.db"
+    corrupt.write_text("this is not SQLite", encoding="utf-8")
+    locked = tmp / "locked.db"
+    C.init(locked)
+    spec = {"family": "probe", "unit": "unreadable-probe", "settings": {ENABLED: True}}
+    for db, cause in ((missing, "does not exist"), (corrupt, "corrupt")):
+        refused(S.SettingUnreadable, lambda: S.setting(ENABLED, p=db), ENABLED, cause)
+        refused(S.SettingUnreadable, lambda: C.admit(spec, p=db), ENABLED, cause)
+    with closing(sqlite3.connect(locked, isolation_level=None)) as c:
+        c.execute("PRAGMA journal_mode=DELETE")
+        c.execute("BEGIN EXCLUSIVE")
+        refused(S.SettingUnreadable, lambda: S.setting(ENABLED, p=locked), ENABLED, "locked")
+    assert not missing.exists() and C.run_state("run_unreadable-probe", p=locked) is None
+
+
+def t_a_missing_row_is_a_stop(tmp):
+    db = start(tmp, migrate=False)
+    for fn in (lambda: S.setting(ENABLED), lambda: S.set_values({ENABLED: True}, WHY)):
+        refused(S.SettingMissing, fn, ENABLED, "control_settings.py migrate " + STEP)
+    result = C.admit({"family": "probe", "unit": "missing-setting", "settings": {ENABLED: True}}, p=db)
+    assert not result["ok"] and ENABLED in result["why"] and STEP in result["why"]
+    assert C.run_state("run_missing-setting", p=db) is None and acts(db) == (0, [])
+
+
+def no_fallback(nodes):
+    for node in nodes:
+        if isinstance(node, ast.ExceptHandler) and node.type:
+            names = {n.id if isinstance(n, ast.Name) else n.attr for n in ast.walk(node.type)
+                     if isinstance(n, (ast.Name, ast.Attribute))}
+            if names & {"SettingMissing", "SettingUnreadable"}:
+                last = node.body[-1]
+                stops = isinstance(last, ast.Raise) or (
+                    isinstance(last, ast.Return) and isinstance(last.value, ast.Dict)
+                    and any(isinstance(k, ast.Constant) and k.value == "ok" and isinstance(v, ast.Constant)
+                            and v.value is False for k, v in zip(last.value.keys, last.value.values)))
+                assert stops, ast.unparse(node)
+
+
+def t_no_reader_falls_back_to_a_default(tmp):
+    assert "default" not in S.Declaration.__dataclass_fields__
+    for path in S.setting_readers(ROOT):
+        no_fallback(accesses(ROOT / path))
+    for fallback in ("return True", "value = True", "pass"):
+        refused(AssertionError, lambda: no_fallback(ast.walk(ast.parse(
+            f"try:\n    setting('lane.enabled')\nexcept SettingMissing:\n    {fallback}\n"))))
+    db = start(tmp, migrate=False, legacy=True)
+    refused(S.SettingMissing, lambda: S.setting(ENABLED), ENABLED, STEP)
+    with closing(C.connect(db)) as c:
+        assert c.execute("SELECT name FROM sqlite_master WHERE name='settings'").fetchone() is None
+
+
+def t_only_a_migration_step_writes_a_first_row(tmp):
+    db = start(tmp, migrate=False, legacy=True)
+    code, output = command(C.main, "set", ENABLED, "true", "--why", WHY)
+    assert code == C.REFUSED and ENABLED in output and STEP in output, output
+    broken = {**SOURCE_VALUES, "total": -1}
+    (tmp / SOURCE).write_text(json.dumps(broken), encoding="utf-8")
+    refused(C.Refused, lambda: S.migrate(STEP, root=tmp), TOTAL)
+    (tmp / SOURCE).write_text(json.dumps({**SOURCE_VALUES, "total": 1}), encoding="utf-8")
+    refused(C.Refused, lambda: S.migrate(STEP, root=tmp), "steve-fits-total")
+    assert acts(db) == (0, [])
+    (tmp / SOURCE).write_text(json.dumps(SOURCE_VALUES), encoding="utf-8")
+    with patch.object(S, "REPO", tmp):
+        code, output = command(S.main, "migrate", STEP)
+    assert code == 0, output
+    rev, rows = acts(db)
+    assert rev == 1 and len(rows) == 1 and rows[0]["kind"] == "import"
+    assert STEP in rows[0]["scope"] and SOURCE in rows[0]["why"]
+    assert json.loads(rows[0]["before"]) == {} and S.setting(ENABLED) is True
+    with patch.object(S, "REPO", tmp):
+        code, output = command(S.main, "migrate", STEP)
+    assert "already" in output and acts(db) == (rev, rows), output
+    export = tmp / "acts.jsonl"
+    C.export_acts(export, p=db)
+    published = export.read_bytes()
+    S.set_values({ENABLED: False}, WHY, by_card="CARD-3")
+    C.export_acts(export, p=db)
+    assert export.read_bytes().startswith(published), "adding card provenance changed a previously exported act"
+    assert json.loads(export.read_bytes().splitlines()[-1])["by_card"] == "CARD-3"
+
+
+def t_the_census_names_each_unmoved_setting(tmp):
+    subprocess.run(["git", "init", "-q", str(tmp)], check=True)
+    source = tmp / SOURCE
+    source.write_text(json.dumps(SOURCE_VALUES), encoding="utf-8")
+    reader = tmp / "reader.py"
+    reader.write_text("import json\nconfig = json.load(open('lane.json'))\nprint(config['enabled'])\n", encoding="utf-8")
+    indirect = tmp / "indirect.py"
+    indirect.write_text("from reader import config\nprint(config.get('total'))\n", encoding="utf-8")
+    unrelated = tmp / "definitions.py"
+    unrelated.write_text("import json\nprint(json.load(open('lane.json'))['definition'])\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(tmp), "add", SOURCE, reader.name, indirect.name, unrelated.name], check=True)
+    with patch.object(S, "REPO", tmp), patch.dict(os.environ, {"RM_CONTROL_DB": str(tmp / "never-open.db")}):
+        code, output = command(S.main, "census", "--step", STEP)
+        assert code == 1 and all(s in output for s in (ENABLED, TOTAL, STEVE, reader.name, indirect.name)), output
+        assert unrelated.name not in output, output
+        assert not (tmp / "never-open.db").exists()
+        code, output = command(S.main, "census", "--step", "slot-allocator")
+        assert code == 1 and "slot-allocator" in output and "no setting" in output, output
+        source.write_text("not JSON", encoding="utf-8")
+        code, output = command(S.main, "census", "--step", STEP)
+        assert code == 2 and SOURCE in output, output
+        source.write_text("{}", encoding="utf-8")
+        code, output = command(S.main, "census", "--step", STEP)
+        assert code == 1 and reader.name in output, output
+        indirect.write_text("from control_settings import setting\nprint(setting('lane.total'))\n", encoding="utf-8")
+        reader.write_text("from control_settings import setting\nprint(setting('lane.enabled'))\n", encoding="utf-8")
+        assert command(S.main, "census", "--step", STEP)[0] == 0
+        assert reader.name in S.setting_readers(tmp)
+
+
+def t_one_command_shows_every_value(tmp):
+    start(tmp)
+    for filename in ("other.json", "schedule.json"):
+        (tmp / filename).write_text('{"switch": false}', encoding="utf-8")
+    S.migrate("caps-and-limits", root=tmp)
+    act = S.set_values({ENABLED: False}, WHY)
+    code, output = command(C.main, "settings")
+    assert code == 0 and all(name in output for name in S.DECLARATIONS), output
+    assert all(word in output for word in ("false", "MISSING", "role-schedule", "other.switch", WHY,
+                                           act["who"], act["at"], act["at_pacific"])), output
+    code, output = command(C.main, "settings", ENABLED)
+    assert code == 0 and ENABLED in output and STEVE not in output, output
+    code, output = command(C.main, "settings", "lane.enabld")
+    assert code == C.REFUSED and ENABLED in output, output
+    S.migrate("role-schedule", root=tmp)
+    code, output = command(C.main, "settings", "schedule.switch")
+    assert code == 0 and "schedule.switch = false" in output, output
+
+
+def main():
+    tests = (
+        t_every_act_is_a_program,
+        t_a_setting_is_declared_in_code,
+        t_a_write_is_checked_against_its_declaration,
+        t_a_write_checks_rules_across_settings,
+        t_a_stale_write_is_refused,
+        t_an_act_binds_at_the_next_launch_decision,
+        t_one_act_one_record,
+        t_undo_is_a_new_act,
+        t_an_unreadable_store_starts_nothing,
+        t_a_missing_row_is_a_stop,
+        t_no_reader_falls_back_to_a_default,
+        t_only_a_migration_step_writes_a_first_row,
+        t_the_census_names_each_unmoved_setting,
+        t_one_command_shows_every_value,
+    )
+    rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
+    for test in tests:
+        with TemporaryDirectory(prefix="settings-selftest-") as tmp, patch.dict(os.environ, {"RM_UNDER_SELFTEST": "1"}), \
+                patch.object(S, "DECLARATIONS", declarations()), patch.object(S, "RULES", {rule.name: rule}):
+            test(Path(tmp))
+        print("ok", test.__name__)
+    print(f"{len(tests)} settings promises passed")
+
+
+if __name__ == "__main__":
+    main()
