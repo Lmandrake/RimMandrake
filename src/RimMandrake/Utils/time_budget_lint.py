@@ -105,7 +105,9 @@ def parse_tag(text):
     m = re.search(r"\bclass=([a-z_]+)", text or "")
     if m:       # a class names its danger and its longest real run once (time_budget.CLASSES)
         c = time_budget.CLASSES.get(m.group(1))
-        return {"danger": c["danger"], "longest": float(c["longest_s"]), "state": "RECORD", "stays": ""} if c else None
+        st = re.search(r"\bstays=(.*)$", text)
+        return {"danger": c["danger"], "longest": float(c["longest_s"]), "state": "RECORD",
+                "stays": st.group(1).strip() if st else ""} if c else None
     if not text or "danger=" not in text:
         return None
     f = dict((m.group(1), m.group(2).strip()) for m in re.finditer(

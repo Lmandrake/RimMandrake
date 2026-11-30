@@ -1,2 +1,1 @@
 - src/RimMandrake/Utils/time_budget_lint.py: 160 a class's own `s` in time_budget.CLASSES is never held to FACTOR times its `longest_s` (a dict key `s` has no telling name), and a name such as RIMFLOW_S reads green; risk: rimflow stands at 300 s over 28.3 s (10.6 times), so a new longest_s over 30 s leaves every RIMFLOW_S caller tight with the lint green.
-- src/RimMandrake/Utils/time_budget_lint.py: 108 `class=<c>; stays=<reason>` drops the `stays` (a class tag returns stays ""), though the docstring reads as if `stays` follows any tag; no call site writes it today.

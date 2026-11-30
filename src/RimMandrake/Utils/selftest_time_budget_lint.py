@@ -62,6 +62,8 @@ def t_tight_is_refused():
           "tight-is-refused: the metronome's 4 s over a 5.7 s run")
     check(len(py(CALL % (str(T.PUBLISH_S // 20), "  # budget: class=publish"))) == 1 and
           py(CALL % (str(T.PUBLISH_S), "  # budget: class=publish")) == [], "tight-is-refused: a class's own longest run")
+    check(py(CALL % (str(T.PUBLISH_S // 20), "  # budget: class=publish; stays=an owner's limit")) == [],
+          "tight-is-refused: `stays=` after a class keeps the number, as the docstring says")
 
 
 def t_one_constant():
