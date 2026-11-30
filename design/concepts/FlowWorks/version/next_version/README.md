@@ -524,3 +524,20 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **Check:** offline, each works' three state defs carry one size; a Kludged works turned 90 degrees over its wreck is
   refused; then the live station tests on the new cells, and a look.
 - A new footprint is a Divergent change. It moves no bar of FlowWorks 0.1.0.
+
+### A liquid intake that is built in a deep pool and feeds the pipes
+- **He said (2026-11-30, about 6:15 AM PST):** *"We also need to make liquid intakes for deep pools a structure that can
+  be built, so pipes can simply "draw from" large deep bodies. It would be designed to be buildable in deep liquid and
+  provide a source for the network that pipes can connect to."*
+- **The player sees:** a structure that stands in a deep body of liquid. A pipe connects to it, and the pipe network
+  draws from the body through it.
+- **What exists today:** `RM_LiquidPump` lifts liquid from an excavated cell in its own reach into the tanks on its net
+  (`infrastructure/state/items/closed/FOUNTAIN_LOOP_BUILD_PUMPS_ITS_OWN_RAIN.md`, "Return"). No building of FlowWorks is
+  built in deep liquid.
+- **What a builder must do:** a building that can be placed on a deep liquid cell, with a pipe port; the net draws from
+  the body's volume through the same draw that the pump uses, so the ledger stays exact. It goes with the fountain
+  design (`fountain_design_2026-11-30.md`), the buried pipe and the pipe that meets a pit.
+- **Open, for the design with him:** whether the intake lifts by itself or needs a pump on its pipe; how deep is
+  "deep"; what a natural deep body gives while still natural water is not yet a filled pit
+  (`RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PITS_NOT_FLAT_PONDS`); what the intake does when the level falls below it.
+- **Check:** a pool, an intake, a pipe and a tank: the tank fills and the pool's level falls by the same volume.
