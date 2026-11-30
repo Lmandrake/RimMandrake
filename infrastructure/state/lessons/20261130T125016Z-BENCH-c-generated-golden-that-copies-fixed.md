@@ -1,0 +1,3 @@
+A C#-generated golden that copies a fixed list of production sources into a harness goes stale twice when a hashed file starts calling a new class: the hash moves and the harness no longer compiles. Add the new class's file (and its own callees, as the compiler names them) to SOURCES, then regenerate. spike_parity/gen_golden.py needed RM_UnderLiquid, RM_PitReliefMath and RM_DigDepthMath after 52182cca96. dotnet.exe is at /mnt/c/Program Files/dotnet/dotnet.exe on SteveDesktop (WINBUILD_DOTNET).
+item: SELFTEST_FIX_SPIKE_FLOAT32_PARITY_WRFS
+home: src/RimMandrake/FlowWorks/Tools/spike_parity/gen_golden.py
