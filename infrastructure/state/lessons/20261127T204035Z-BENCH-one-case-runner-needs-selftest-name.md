@@ -1,3 +1,5 @@
 A script that runs one case of a rimflow selftest must have a name that matches selftest*.py. filing_gate.run_unit() looks for a selftest program in the process line. When the name does not match, a fixture 'rimflow file' that sets RM_ROLE_UNIT is gated as a real helper run: it exits 6, and it writes a refusal row into the real dispatcher state (/mnt/d/ClaudeWork/rimmandrake/dispatcher/filing_refusals/<unit>.jsonl). Seen 2026-11-27: run_lapsed_case.py failed this way, and selftest_lease_onecase.py passed.
+- Filed 2026-11-29 (RIMMANDRAKE_STEADY_LEASE_RENEW_TEST_WALL_CLOCK_SIX_SECONDS): a script that drives a selftest's cases from inside a helper run must be named selftest*.py. filing_gate.run_unit finds the test program by its file name. A script with another name passes the helper's RM_ROLE_UNIT on to the fixture CLI, and then every fixture 'rimflow file' is refused with exit 6.
+item: RIMMANDRAKE_STEADY_LEASE_RENEW_TEST_WALL_CLOCK_SIX_SECONDS
 item: RIMMANDRAKE_READ_FIX_D89E0951B8_WITH_FRESH_EYES
 home: skills/using-rimflow/references/traps.md

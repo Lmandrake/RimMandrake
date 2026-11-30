@@ -1,3 +1,7 @@
+On a slim helper clone (no media on disk), selftests that check art exists go red for the clone, not the mod or the code: selftest_pyrelands_round6_gaps.py reads g9 (AshwallowDome sprite not on disk) and g12 (git read of post-approval art sees 0 paths) red. Those reds are the clone's, not the mod's. Run scratch_clone.py shape . --full (or the test on a git archive of HEAD) before you judge such a selftest or call its red a code fault.
 On a slim helper clone (no media), selftest_pyrelands_round6_gaps.py reads g9 (AshwallowDome sprite not on disk) and g12 (git read of post-approval art sees 0 paths) red. Those reds are the clone's, not the mod's. Run scratch_clone.py shape . --full before you judge that selftest.
+- Filed 2026-11-28 (RIMMANDRAKE_READ_FIX_30939D60FF_WITH_FRESH_EYES): in a slim helper clone (media absent on disk), FlowWorks selftests that check art exists go red (selftest_review_map inventory blind, selftest_hose_pipe_saddle art_*_saddle_exists, selftest_hose_port P6): that red is the clone, not the code. A reader or fixer runs those tests after scratch_clone.py shape . --full, or on a git archive of HEAD, before it calls a red a code fault. Its author's note: "distinct: the existing slim-clone lesson is about folder moves leaving media behind; this one is about art-existence selftests reading red".
+item: RIMMANDRAKE_READ_FIX_30939D60FF_WITH_FRESH_EYES
 item: SELFTEST_FIX_PYRELANDS_ROUND6_GAPS_YLCL
+home: skills/clone-landing-commits/SKILL.md
 home: skills/clone-landing-commits
