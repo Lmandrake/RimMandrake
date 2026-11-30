@@ -3,6 +3,11 @@
 This page is the neutral statement of the problem. It holds the owner's words and the measurements, and no pick.
 The measurements are in `census.md` beside this file.
 
+This is the text that the reviewer saw on 2026-11-29. Three of its figures were made more exact afterwards, and
+`census.md` and `options.md` hold the exact ones: red behaviour tests are 11 of 337 (3%) with 22 more of unknown
+class; "only 31 tests really read that file" is a lower bound; "125 against 130" was computed, and 113 to 127 is the
+range over four settings files.
+
 ## The owner's words (Sun 2026-11-29, Pacific time)
 
 About 5:20 PM PST, after a publish was undone a second time by one self-test:

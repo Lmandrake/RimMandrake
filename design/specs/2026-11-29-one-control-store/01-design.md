@@ -3,6 +3,21 @@
 Inputs: `00-problem.md` (the owner's words, the system) and `census.md` (the measurements). The three options were
 set before the blind review was read; this page was written down after it. Nothing here is built.
 
+**This is the text that the reviewer saw at 6:42 PM PST 2026-11-29. The page for the owner is `options.md`.** The
+review and the re-measure (`02m-remeasure.md`) found these statements of this page wrong, and `options.md` corrects
+each:
+
+- §3, the seed rule: a reader must not write a starting value for a missing row. A missing row is a stop.
+- §1 and §8, "98%" and "at most 2%": 2 of the 337 refusals seen were about a settings file. The true share is
+  unmeasured, because the search is a floor.
+- §4 option A, group 1: its files carry 24 of the 37 steering acts, not all but 11.
+- §4 option A, the second machine: SteveDesktop cannot ask Archmagi over SSH today (its key is refused). Archmagi
+  sends one copy of all values.
+- §4, the costs of options B and C: from the stated basis they are 8 to 21 and 46 to 119 million weighted tokens.
+- §5 and §8, "125 to 216 tests": one settings file alone selects 113 to 127 tests (computed); 173 and 216 were
+  measured for a commit that also changed `CLAUDE.md`.
+- §8, "a test process cannot read the live store": only a test that uses the store's own accessor is kept out.
+
 ## 1. The problem, restated
 
 The owner wants one authority that sets reality for both pipelines. Success is three things that a program can check:

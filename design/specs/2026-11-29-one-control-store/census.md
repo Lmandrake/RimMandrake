@@ -54,7 +54,7 @@ The store is one SQLite file, commanded by `./pipe`. Design Version 0.1.0, built
 | `mod_models` | 0 | a mod's builders pinned to a model | `./pipe model` |
 | `faults` | 1 | the system-fault meter | the settlement |
 
-All rows MEASURED, 6:16 PM PST 2026-11-29.
+All rows MEASURED, 6:16 PM PST 2026-11-29. A second read at 6:40 PM PST found 1,991 runs: three were admitted between.
 
 - Acts by kind: off 140, on 128, stop 45, account_end 11, void 10, import 9, hold 8, escalate 5, limit 4, undo 3,
   reset 2, model 2, set 1 [MEASURED]. First act 2026-11-18, last 2026-11-29: 368 acts in 11 days, about 33 a day.
