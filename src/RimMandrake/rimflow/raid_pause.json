@@ -1,5 +1,6 @@
 {
  "paused": true,
+ "since": "2026-11-23",
  "why": "owner, 2026-11-23: \"no raid tests until we have better tools, pause them for now\"; lifted when the Bridge 2 scene library holds a raid still (design/specs/2026-11-23-bridge-v2/)",
  "lift": "python3 src/RimMandrake/rimflow/raid_pause.py lift --why \"...\"",
  "allow": [

@@ -1287,11 +1287,12 @@ PAUSE_KEY = "code_review_pause"
 PAUSE_PREFIX = "code review is paused: "
 
 
-def _pause_setting():
-    """-> the pause setting of list_dispatch.json: None when the file is readable and has no such key, else {"on": bool,
-    "reason": str, "id_patterns": [str]} as written. Raises when the file cannot be read or the setting is malformed: a
-    pause that cannot be read is never "off" (CLAUDE.md: could not look, failed, zero and empty are four answers)."""
-    with open(CFG_PATH, encoding="utf-8") as f:
+def _pause_setting(path=None):
+    """-> the pause setting of list_dispatch.json (or of `path`): None when the file is readable and has no such key, else
+    {"on": bool, "reason": str, "id_patterns": [str]} as written. Raises when the file cannot be read or the setting is
+    malformed: a pause that cannot be read is never "off" (CLAUDE.md: could not look, failed, zero and empty are four
+    answers)."""
+    with open(path or CFG_PATH, encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))
@@ -1377,14 +1378,22 @@ def pause_reading(items):
             "held": sum(1 for d in (items or {}).values() if str((d or {}).get("off") or "").startswith(PAUSE_PREFIX))}
 
 
-def set_pause(text, on, reason, key=PAUSE_KEY):
+def set_pause(text, on, reason, key=PAUSE_KEY, now=None):
     """-> list_dispatch.json's `text` with its one `key` line (code_review_pause or game_work_pause) set on or off (and
-    `reason`, when given). Every other line stays byte for byte. Raises ValueError when the file has no such line."""
+    `reason`, when given). Every other line stays byte for byte. Raises ValueError when the file has no such line.
+    A pause turned on from off gets `since` (now, Pacific ISO); one already on keeps its `since`; off drops it. The
+    "Restricted now" section of MATURATION_NOW prints it (design/specs/2026-11-29-restricted-now-section/boundary.md)."""
     rx = re.compile(r'^(\s*"%s":\s*)(\{.*\})(,?\s*)$' % re.escape(key), re.M)
     m = rx.search(text)
     if not m:
         raise ValueError('no one-line `"%s": {"on": true, "reason": "...", ...},` in the settings file; add one' % key)
     cur = json.loads(m.group(2))
+    if on and not cur.get("on"):
+        from zoneinfo import ZoneInfo
+        cur["since"] = dt.datetime.fromtimestamp(time.time() if now is None else now,
+                                                 ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")
+    elif not on:
+        cur.pop("since", None)
     cur["on"] = bool(on)
     if reason:
         cur["reason"] = reason

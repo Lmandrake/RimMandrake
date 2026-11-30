@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -266,6 +267,10 @@ def main(argv=None, root=REPO, runner=subprocess.run, env=None, path=None):
     except (OSError, ValueError, AssertionError):
         d = {"allow": [], "chains": {}}
     if a.cmd in ("lift", "pause"):
+        if a.cmd == "pause" and d.get("paused") is not True:    # the "Restricted now" section prints since when
+            d["since"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        elif a.cmd == "lift":
+            d.pop("since", None)
         d["paused"], d["why"] = a.cmd == "pause", a.why.strip()
     else:
         d.setdefault("paused", True)
