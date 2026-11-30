@@ -1,7 +1,7 @@
 # WB-cause-RIMMANDRAKE-WRITE-CONTROL-STORE-PAGE-AND-TICKETS-HE-RULED-20261130-113135
 
-State: working; restart from here (groups 1 to 4 done). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit, calibration file out of git,
-split shared lists (last: it moves pipeline_tests.json, which the others edit).
+State: working; restart from here (groups 1 to 5 done). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit,
+split shared lists (restart 1 took it before the calibration file, on the launcher's word), calibration file out of git.
 
 - `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE`: REAL. Ported the reverted 19836b38c778 onto the settings
   table of 6f35226887bd (import inserts, set/undo update with a check of each before value). Tests
@@ -33,10 +33,31 @@ split shared lists (last: it moves pipeline_tests.json, which the others edit).
   Live: the publish of 941528ad945 met a real could_not_look_lint red and kept the commit. The polish door left out of
   FORM_CHECKS: selftest_polish_door holds its undo, and the census does not class it. Published a8fb58b625c1; closed.
 - Blind review filed: new_machinery_review.py file 8a60af155ea 552d79ed50d 8b77f4dd98a 941528ad945 a8fb58b625c.
+- `RIMMANDRAKE_SPLIT_SHARED_LISTS_ONE_FILE_PER_ROW`: REAL. `src/RimMandrake/Utils/shared_lists.py` (page
+  design/specs/2026-11-30-shared-lists-one-file-per-row/) reads, writes and adds rows: pipeline_tests.d/{_config.json,
+  tests/<row>.json, pipeline_files/<row>.json}, boundary_pages.d/{_config.json, <row>.json}; row_name is the key with
+  src/RimMandrake/ or design/specs/ off, / as ., Windows-illegal characters as _ plus a sha1 suffix. Migrated 309 test
+  rows, 322 globs, 316 pages, each equal to the old lists. Every reader moved (publish.pipeline_cfg, boundary_check,
+  could_not_look_lint, failure_counter_lint, time_budget_lint, known_results_rerun, nightly_scope, new_machinery_review,
+  store_write_census, land.sh + land_door.py reading the landing tree with git, about 12 selftests and acceptance
+  scripts). selftest_shared_lists red first (no module; then a glob whose row file starts with _ read as prose), 8
+  tests green, a real git merge of four writers clean and the same row a conflict. Fixed on the way: selftest_nightly_scope's
+  door-order regex (red on HEAD since 3da842776ef), control_acts_export_breaks' copy of the live settings (refused by
+  the door's guard), probe_result_promise_breaks' copy lacked shared_lists.py. Polish done and removed: code_review_status
+  reads off-glob pages, land.sh -z for quoted paths, time_budget_lint keeps stays= after class=, new_machinery_review
+  _field, four pipeline rows. Left on polish.md with their reasons: publish.py's three ledger-write lines (one says it
+  stays; one is a not-handled guarded by ledger_lint; one a WARNING wording), boundary_check _offline_names (no
+  registered selftest reaches it), failure_counter_lint shell counters (a feature), seat_dirt.py (another file).
+  Published 3ec47f815d4..f184ada2099 (196 door tests green), 23d703445cc (lessons), c050347ec07 (new_machinery_review
+  counts no list row as machinery: the 949 rows made a 171 kB title the ledger refused). Closed by list_dispatch;
+  fresh readers and the blind review filed.
+  Still naming pipeline_tests.json in prose: selftest_calibration_rows_current.py:11, selftest_maturation.py:2342,
+  selftest_red_dispatch_build_live.py:258: fix them inside the calibration member, which touches those files.
 
 ## Next, in order
 
-1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (not claimed yet). Measured: of 179 commits to
+1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (not claimed yet). The pipeline list is now
+   pipeline_tests.d/: edit its rows with shared_lists.py, not the old file. Measured: of 179 commits to
    infrastructure/state/judge_calibration.json in 14 days, maturation_advance changed in 132 and evidence_gate in 104:
    the two free_check families, whose rows a program rebuilds at no cost. The other 10 families are model_check: their
    status, hash, last_run, was and reset_at are records of paid model runs that no generator rebuilds (skill
@@ -53,8 +74,5 @@ split shared lists (last: it moves pipeline_tests.json, which the others edit).
      acceptance/advance_calibration_bound_accept.py, acceptance/calibration_registry_door_accept.py, the
      pipeline_tests.json inputs and pipeline_files row, publish.FORM_CHECKS (selftest_calibration_rows_current.py may
      leave it), maturation.py comments, docs. About 15 tests use RM_JUDGE_CALIBRATION or load_calibration: run them.
-2. `RIMMANDRAKE_SPLIT_SHARED_LISTS_ONE_FILE_PER_ROW` (not claimed yet): boundary_pages.json and pipeline_tests.json
-   become boundary_pages.d/ and pipeline_tests.d/, one file per row, with their readers and lints moved. Do it last:
-   it moves the rows that every other change edits. Find readers with git grep for both names.
 
-Context after group 4: 389k of the 500k line; saved here, so the next group starts fresh.
+Context after group 5 (restart 1): saved here, so the next group starts fresh.
