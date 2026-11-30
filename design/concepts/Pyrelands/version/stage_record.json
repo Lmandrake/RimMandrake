@@ -2,9 +2,9 @@
   "schema": 1,
   "mod": "Pyrelands",
   "version": "0.2.0",
-  "stage": "pre_human",
-  "stage_label": "Walk brief (Stage 7)",
-  "since": "2026-11-29T15:46:42-08:00",
+  "stage": "his_walk",
+  "stage_label": "His live walk (Stage 8)",
+  "since": "2026-11-29T16:03:52-08:00",
   "since_from": "advance by BENCH",
   "at_door": false,
   "seeded": {
@@ -110,6 +110,25 @@
         "exit_met",
         "build_match",
         "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T16:03:52-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_1 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-pyrelands-pre-human-1795996152",
+      "item": "RIMMANDRAKE_STEWARD_PYRELANDS_PRE_HUMAN_STAGE_RUN_THREE",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
       ]
     }
   ]
