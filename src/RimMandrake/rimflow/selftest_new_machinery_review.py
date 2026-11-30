@@ -18,14 +18,16 @@ import shared_lists  # noqa: E402
 SCRIPT = FLOW + "new_tool.py"
 OTHER = FLOW + "new_helper.sh"
 CLEAN = FLOW + "new_clean.py"
+ROWS = [shared_lists.PIPELINE_DIR + "/tests/rimflow.selftest_new.py.json", shared_lists.PAGES_DIR + "/x.boundary.md.json"]
 FLAGGED = FLOW + "new_flagged.py"
 WRITER = "rm-detached-bench-writer-1795700000"
 REVIEWER = "rm-detached-bench-reviewer-1795700001"
 
 
 @contextmanager
-def history():
-    """A local origin/main with one new-script run, then an edit-only run and an unpublished addition."""
+def history(rows=False):
+    """A local origin/main with one new-script run, then an edit-only run and an unpublished addition. rows: the first
+    run also adds a row file of each shared list, and pipeline_files names the list folders (as the real list does)."""
     with TemporaryDirectory(dir=REPO) as tmp:
         def git(*args, **kw):
             return subprocess.run(["git", *args], cwd=tmp, check=True, capture_output=True, text=True, **kw).stdout
@@ -44,11 +46,14 @@ def history():
         edit = FLOW + "old.py"
         deleted = FLOW + "new_deleted.py"
         base = changes(main, [edit])
-        first = changes(main, [SCRIPT, CLEAN, FLAGGED, deleted, "src/unmatched.py"], parent=base)
+        added = [SCRIPT, CLEAN, FLAGGED, deleted, "src/unmatched.py"] + (ROWS if rows else [])
+        first = changes(main, added, parent=base)
         second = changes(main, [OTHER], [deleted], parent=first)
         edited = changes(main, [edit], parent=second, content="y")
         unpublished = changes("refs/heads/unpublished", [FLOW + "new_unpublished.py"])
-        shared_lists.write_pipeline_tests(str(tmp), {"pipeline_files": [FLOW + "*.py", FLOW + "new_*.sh"]})
+        globs = [FLOW + "*.py", FLOW + "new_*.sh"] + ([d + "/*" for d in (shared_lists.PIPELINE_DIR,
+                                                                         shared_lists.PAGES_DIR)] if rows else [])
+        shared_lists.write_pipeline_tests(str(tmp), {"pipeline_files": globs})
         yield tmp, first, second, edited, unpublished
 
 
@@ -104,6 +109,16 @@ def t_a_run_that_adds_a_pipeline_script_files_one_review_ticket():
         assert rules.NEW_MACHINERY_RULE in BN.skeleton(kind, iid), kind
     for path in ("CLAUDE.md", "design/RimMandrake/standing_rulings.md"):
         assert rules.NEW_MACHINERY_RULE in " ".join((REPO / path).read_text(encoding="utf-8").split()), path
+
+
+def t_a_list_row_is_data_not_machinery():
+    """A row file of pipeline_tests.d or boundary_pages.d (one file per row) is data: a run that adds rows files no
+    review of them (2026-11-30: the split added 949 row files and the review's title outgrew the ledger line)."""
+    import new_machinery_review as NR
+
+    with history(rows=True) as (root, first, second, _, _):
+        iid, it = ticket([first, second], root)
+    assert NR.parse_title(it["title"]) == ([OTHER, SCRIPT], WRITER), it
 
 
 def t_a_run_that_only_edits_files_none():
@@ -230,7 +245,8 @@ def t_the_writing_run_is_never_the_reviewer():
 
 
 def main():
-    tests = [t_a_run_that_adds_a_pipeline_script_files_one_review_ticket, t_a_run_that_only_edits_files_none,
+    tests = [t_a_run_that_adds_a_pipeline_script_files_one_review_ticket, t_a_list_row_is_data_not_machinery,
+             t_a_run_that_only_edits_files_none,
              t_the_lane_offers_the_review_ticket, t_the_reviews_of_a_day_fold_into_one_bundle,
              t_the_ticket_check_holds_on_a_review_record,
              t_the_writing_run_is_never_the_reviewer]

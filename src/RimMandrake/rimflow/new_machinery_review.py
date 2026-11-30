@@ -27,8 +27,13 @@ def git(root, *args):
                           timeout=time_budget.CALL_S).stdout
 
 
+# a row of the pipeline test list or the boundary page list (one file per row) is data, not machinery
+ROWS = (shared_lists.PIPELINE_DIR + "/", shared_lists.PAGES_DIR + "/")
+
+
 def additions(root, commits):
-    """Find matching paths added by the supplied commits and still on the local origin/main."""
+    """Find matching paths added by the supplied commits and still on the local origin/main; list rows (ROWS) are
+    data and never count."""
     origin = git(root, "rev-parse", "--verify", "origin/main").strip()
     globs = shared_lists.need_pipeline_tests(str(root))["pipeline_files"]
     paths = set()
@@ -44,7 +49,8 @@ def additions(root, commits):
             raise
         added = git(root, "show", "--format=", "--diff-merges=first-parent", "--no-renames", "--diff-filter=A",
                     "--name-only", "-z", sha, "--")
-        paths.update(p for p in added.split("\0") if p and any(fnmatch(p, pattern) for pattern in globs))
+        paths.update(p for p in added.split("\0") if p and any(fnmatch(p, pattern) for pattern in globs)
+                     and not p.startswith(ROWS))
     if paths:
         present = git(root, "--literal-pathspecs", "ls-tree", "-rz", "--name-only", origin, "--", *sorted(paths))
         paths.intersection_update(present.split("\0"))
