@@ -2016,6 +2016,42 @@ def t_the_live_replay_reads_close_to_the_lane():
 
 
 
+def t_a_lapsed_run_lease_holds_its_ticket():
+    """2026-11-30: a run on Archmagi took RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP as the second item of its
+    brief (lease 08:43Z, role_unit set). A launched run never renews, so the lease lapsed at 09:28Z; its record lives on
+    Archmagi, so run_holds on SteveDesktop could not see it. At 09:35Z the SteveDesktop onboarding bundle took the item and
+    built the same work again. A lapsed lease of a launched run holds until a note says that run ended."""
+    import inspect
+    import list_dispatch as LD
+    W = WB()
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))  # noqa: E731
+    unit = "rm-detached-bench-trim-blind-1796028083"
+
+    def leased(taken_ago, role_unit=unit, life=2700, state="doing"):
+        t = NOW - taken_ago
+        return item("LX", state=state, owner="BENCH", lease={"token": "BENCH.pid1.aa", "seat": "BENCH", "taken": iso(t),
+                                                         "expires": iso(t + life), "renewed": iso(t), "released": None,
+                                                         "role_unit": role_unit})
+    lapsed = leased(52 * 60)
+    why = W.lease_hold(lapsed, NOW, set())
+    chk(lambda: isinstance(why, str) and unit in why, "a lapsed lease of a launched run with no end note holds (%r)" % why)
+    end = [{"event": "note", "id": "OTHER", "text": "DETACHED run %s ended success (exited 0) after 4000 s" % unit}]
+    chk(lambda: W.ended_runs(end) == {unit} and W.lease_hold(lapsed, NOW, W.ended_runs(end)) is None,
+        "its end note (on any item: the run's own) frees it")
+    chk(lambda: W.lease_hold(leased(W.REMOTE_QUIET_S + 60), NOW, set()) is None,
+        "past the remote quiet time it holds no more (a run that died with no note)")
+    chk(lambda: W.lease_hold(leased(52 * 60, role_unit=""), NOW, set()) is None,
+        "a window's lapsed lease holds nothing: a window renews, or it is gone")
+    chk(lambda: W.lease_hold(leased(60), NOW, set()) is True, "a live lease holds, as before")
+    chk(lambda: W.lease_hold(leased(52 * 60, state="ready"), NOW, set()) is None, "an item not doing is not held")
+    ready, out = W.ready_split(["LX"], {"LX": lapsed}, NOW, refused=lambda i: None, held=lambda i: None,
+                               leased=lambda it: W.lease_hold(it, NOW, set()))
+    chk(lambda: ready == [] and unit in out.get("LX", ""), "ready_split leaves it out, the run named (%s)" % out)
+    src = inspect.getsource(LD.onboard_facts) + inspect.getsource(W.cmd_launch) + inspect.getsource(W.mod_members)
+    chk(lambda: src.count("lease_hold(") >= 3 and "ended_runs(" in src,
+        "the onboarding left_out, the hand launch and the mod's bundle all read lease_hold")
+
+
 def main():
     for t in [t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
               t_ready_members_only, t_one_live_bundle_per_system, t_the_record_is_written_at_launch,
@@ -2043,7 +2079,7 @@ def main():
               t_a_routed_member_has_an_outcome, t_a_rehomed_member_has_an_outcome,
               t_an_onboarding_on_a_host_keeps_its_old_tickets,
               t_the_page_shows_each_onboarding_run, t_the_mods_own_bundle_onboards_its_old_tickets,
-              t_an_owed_ticket_joins_no_run, t_a_hand_launch_and_a_bundle_never_take_one_ticket,
+              t_an_owed_ticket_joins_no_run, t_a_hand_launch_and_a_bundle_never_take_one_ticket, t_a_lapsed_run_lease_holds_its_ticket,
               t_a_mod_bundle_takes_an_old_ticket_past_a_block_with_no_end,
               t_a_code_bundle_gets_one_fresh_read, t_every_lane_ticket_has_a_real_home,
               t_a_home_holds_until_five_or_the_hold_time, t_the_replay_of_nov_27_reads_a_median_of_five,

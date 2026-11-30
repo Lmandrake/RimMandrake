@@ -435,6 +435,49 @@ REMOTE_QUIET_S = 5 * 3600
 CITE_RX = re.compile(r"work bundle (WB-[A-Za-z0-9-]+?-\d{8}-\d{6})")
 
 
+RUN_ENDED_RX = re.compile(r"^DETACHED run (\S+) ended\b")     # detached_helper.finish's note on the run's item
+
+
+def ended_runs(events):
+    """-> the units whose finish note ("DETACHED run <unit> ended ...", detached_helper) is on the ledger. Pure."""
+    out = set()
+    for e in events:
+        if e.get("event") == "note":
+            m = RUN_ENDED_RX.match(str(e.get("text") or ""))
+            if m:
+                out.add(m.group(1))
+    return out
+
+
+def lease_hold(it, now, ended):
+    """-> True when `it` is doing under a live lease; the reason when a launched run took its lease and may still work it
+    though the lease lapsed; else None. A launched run never renews its lease (45 min), and its record lives on the
+    machine that launched it, so run_holds cannot see a run on the other machine. Such a lease holds while no finish note
+    names its unit (`ended`, ended_runs) and for REMOTE_QUIET_S after it was taken. Case: a run on Archmagi took
+    RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP as the second item of its brief at 08:43Z; the lease lapsed at
+    09:28Z; a SteveDesktop onboarding bundle took the item at 09:35Z and built the same work again (2026-11-30)."""
+    import model as LM
+    if _g(it, "state") != "doing":
+        return None
+    st = LM.lease_status(it, now)
+    if st == "live":
+        return True
+    if st != "lapsed":                  # never leased, or released
+        return None
+    ls = _g(it, "lease")                # lease_status read it: a dict
+    unit = str(ls.get("role_unit") or "").strip()
+    if not unit or unit in ended:
+        return None
+    try:
+        taken = _ts(ls.get("taken"))
+    except ValueError:                  # could not look when the run took it: it holds, and says so
+        return "the launched run %s holds its lease; when it took it cannot be read (%r)" % (unit, ls.get("taken"))
+    if now - taken > REMOTE_QUIET_S:
+        return None
+    return ("the launched run %s took it at %s; its lease lapsed (a launched run does not renew) and no note says the "
+            "run ended" % (unit, ls.get("taken")))
+
+
 def cited_live(events, now, local, systems):
     """-> {system: bundle id} for each of `systems` whose bundle a ledger event (why, text or reason) cited within
     REMOTE_QUIET_S and this store (`local`, {id: record}) does not hold: a local record's state is the truth for a
@@ -476,7 +519,8 @@ def new_record(system, members, why, pipeline, now, launched_by=None, onboard=Fa
 
 def ready_split(ids, items, now, refused, held, leased, stale=None):
     """-> ([ready ids], {left-out id: reason}). refused(id) -> the refusal text since its last other event or None;
-    held(id) -> the owner's hold text or None; leased(item) -> True under another live lease. stale(item) -> why its
+    held(id) -> the owner's hold text or None; leased(item) -> True under another live lease, or the reason a run holds
+    it (lease_hold: a launched run whose lease lapsed). stale(item) -> why its
     block has no end and is idle past the age line (list_dispatch.endless_stale), or None: such a block does not keep
     the ticket out; the run settles it first (mod_members)."""
     ready, out = [], {}
@@ -488,7 +532,8 @@ def ready_split(ids, items, now, refused, held, leased, stale=None):
         except ValueError:
             out[i] = "its wait date %r cannot be read" % wu
             continue
-        why = (("it is under another live lease (%s)" % _g(it, "owner")) if leased(it) else
+        lw = leased(it)
+        why = ((lw if isinstance(lw, str) else "it is under another live lease (%s)" % _g(it, "owner")) if lw else
                ("it waits until %s: %s" % (wu, _g(it, "wait_reason") or "no reason given")) if ahead else
                ("it is blocked: %s" % (_g(it, "blocked_reason") or "no reason given"))
                if _g(it, "blocked") and not (stale and stale(it)) else
@@ -1195,7 +1240,7 @@ def cmd_launch(o):
     got = bundle_command(system, ids, w.items, o.why, now, prose_of=prose, run_effect=LE.run, run_script_fn=run_script,
                          sha=sha or "HEAD", dry=bool(fault), refused=ref.get,
                          held=lambda i: None if mod else member_held(w.items[i], reading, MOH.held),
-                         leased=lambda it: _g(it, "state") == "doing" and LM.lease_status(it, now) == "live",
+                         leased=lambda it, _e=ended_runs(LM.read()): lease_hold(it, now, _e),
                          launcher=lambda r, b: launch_run(r, b, mod=mod), pipeline="maturation" if mod else "workshop",
                          onboard=bool(getattr(o, "onboard", False)))
     for r in got["rows"]:
@@ -1717,8 +1762,9 @@ def mod_members(mod, exclude, now, items=None, reading=None, prose_of=None, refu
         items = w.items
         _m, reading = mod_reader()
         prose_of = prose_reader()
-        refused = refusals(LM.read())
-        leased = lambda it: _g(it, "state") == "doing" and LM.lease_status(it, now) == "live"  # noqa: E731
+        evs = LM.read()
+        refused = refusals(evs)
+        leased = lambda it, _e=ended_runs(evs): lease_hold(it, now, _e)  # noqa: E731
         if onboard and stale is None:
             cfg = _lane_cfg()
             stale = lambda it: LD.endless_stale(it, op.last.get(_g(it, "id")), now, cfg)  # noqa: E731

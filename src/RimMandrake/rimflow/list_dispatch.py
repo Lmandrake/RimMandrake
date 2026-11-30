@@ -2110,13 +2110,16 @@ def onboard_facts_safe(fn):
 
 def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundles, mods):
     """-> work_bundle.onboard_homes over the open old tickets of the ledger, with `items` ({id: {"title", "state"}}) for
-    the brief. A ticket is left out, with its reason, under a live lease, with a wait ahead, blocked or waiting on an
+    the brief. A ticket is left out, with its reason, under a live lease or a launched run's lapsed one
+    (work_bundle.lease_hold), with a wait ahead, blocked or waiting on an
     open item, `pipe off`, held by the owner, refused by a bundle since its last other event, or in a live bundle."""
     import model as LM
     import mod_work as MW
     import work_bundle as WB
     old = {i: x for i, x in open_.items() if WB.is_old(x)}
-    ref = WB.refusals(LM.read())
+    evs = LM.read()
+    ref = WB.refusals(evs)
+    ended = WB.ended_runs(evs)
     busy = {}
     for b in bundles.values():
         if b.get("state") in WB.LIVE_STATES:
@@ -2135,8 +2138,9 @@ def onboard_facts(open_, now, cfg, systems, ordered, w, mw_mods, mw_cause, bundl
 
     def left_out(i):
         x = old[i]
-        if LM.lease_status(x, now) == "live" and x.state == "doing":
-            return "it is under a live lease (%s)" % x.owner
+        lw = WB.lease_hold(x, now, ended)       # a live lease, or a launched run whose lease lapsed
+        if lw:
+            return lw if isinstance(lw, str) else "it is under a live lease (%s)" % x.owner
         if x.wait_until:
             t = LM.epoch(x.wait_until)
             if t is None or t > now:

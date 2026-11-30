@@ -402,6 +402,15 @@ checked against the lane of those days; every other use of the replay has no wai
   a program (`--by-program`) or from inside a run is not refused here. Not covered: a bundle or a run on another host
   (SteveDesktop's own store), and `holder_bundle` (the Maturation Pipeline's road back). Test:
   `t_a_hand_launch_and_a_bundle_never_take_one_ticket`.
+- **a-lapsed-run-lease-holds-its-ticket.** A launched run never renews its lease, so the lease lapses after 45 minutes
+  while the run still works, and the run's record lives only on the machine that launched it. So a ticket that is
+  `doing` under a lapsed lease whose `role_unit` names a run is held (`work_bundle.lease_hold`), with the run named,
+  until a note `DETACHED run <unit> ended` is on the ledger (`ended_runs`, on any item) or for `REMOTE_QUIET_S` after
+  the take. A lapsed lease with no `role_unit` (a window's) holds nothing. The onboarding run's `left_out`
+  (`list_dispatch.onboard_facts`), the hand launch (`cmd_launch`) and the mod's bundle (`mod_members`) read it. The case:
+  on 2026-11-30 a SteveDesktop onboarding bundle took `RIMMANDRAKE_OFFER_EARLY_LOOK_ON_VISUAL_MODS_HE_MAY_SKIP` 7 minutes
+  after the lease of an Archmagi run lapsed, and built that run's work a second time. Test:
+  `t_a_lapsed_run_lease_holds_its_ticket`.
 - **the-live-replay-reads-close-to-the-lane.** On the frozen fixture, the `live` rule's replay of Nov 27 reads the live
   lane's median (1) and its share of singles within 10 points, and one bundle per system for a whole day reads median 1
   on Nov 25, 26 and 27. Test: `t_the_live_replay_reads_close_to_the_lane`.
