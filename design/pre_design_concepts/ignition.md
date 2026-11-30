@@ -1220,6 +1220,10 @@ air: wind, smoke, gas, lungs. The second mod needs a name, which is his.
   fire still burns with the wind and draws plain plumes.
 - *The rules.* Entry 5 is easier: two smaller loads with two switches. The cost is two pipeline units, two settings
   pages, and one more boundary: smoke is fire's product, and now it crosses a mod line.
+- *Loaded for which effect.* The air mod for smoke, gas, the lungs and the wind line. Ignition for fire that runs
+  with the wind, embers, ash and the tools. Pyrelands would require both.
+- *A vanilla map.* With both: the whole show. With the air alone: vanilla fire that smokes and harms, and a wind
+  to read. With Ignition alone: wind-shaped fire and plain plumes, with no harm from smoke.
 - *A variant with three:* ash as its own small kit beside Moving Dunes. I do not see what it buys.
 
 **The Air in FlowWorks, the Fire in Ignition.** His suspicion at the Pyrelands walk ("I suspect it's all part of
@@ -1230,6 +1234,8 @@ FlowWorks' air.
   in pipes as a natural step. It loses: it grows, and it is already our largest mod (about 130,000 lines of C#,
   MEASURED in the census). Ignition, Pyrelands and Explosive Knockback then need FlowWorks for any smoke. Explosive
   Knockback does not depend on FlowWorks today.
+- *Loaded for which effect.* FlowWorks for any smoke or gas that harms, for sealed rooms and for the wind that moves
+  them. Ignition for fire behaviour, embers, ash and the tools.
 - *A vanilla map.* Fire from Ignition alone; smoke that harms only with FlowWorks.
 - *The rules.* All hold. The cost is the queue: every smoke waits for FlowWorks' next version, which is not opened.
 
@@ -1243,6 +1249,22 @@ FlowWorks' air.
   require it, as the census reads it to require FlowWorks (an ESTIMATE there).
 - *Direct Sun has the same open question*, and its ruling says not to do the work of a stand-alone mod yet and not
   to remove that option. The same care applies here. The two answers probably match.
+
+### How every map sits with the rules that do not change between maps
+
+- **Entry 2 and entry 4** (no effect without a meaning; an effect that implies harm is true). On every map the
+  smoke that looks harmful harms, and decoration stays plain decoration. The maps differ only in how soon each
+  mod's picture and its air agree: at once where Ignition owns the thing, at that mod's next version where it
+  declares.
+- **Entry 3** (a limit lives in the world). The brakes are the same on every map and the player can fight each:
+  burned ground does not burn; wet ground does not catch; rain, walls, shut doors and masks stop smoke; wind and
+  open air thin gas; a cap stops a vent.
+- **Direct Sun.** On every map heat stays one kind, and smoke may dim the sun and never moves a shadow.
+- **Mod Settings.** On every map each system is a plain on/off, default on, with no biome in it: the wind, smoke
+  that harms, fire that follows the wind, embers, ash from fires, wind on vanilla gases. With every switch off the
+  game is vanilla's. The Whole Fire has the longest page; Two Mods has two pages.
+- **Testing.** By his ruling each mechanic is tested in game on its home biome. For most of Ignition that home is
+  the Pyrelands, and for gas it is a map with a geyser.
 
 ### The name and the tier
 
