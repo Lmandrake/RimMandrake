@@ -1,0 +1,3 @@
+A chained Codex $imagegen edit (state B drawn from state A) redraws the whole machine up to 25% larger and higher at each step, so the levels outgrow the footprint. Pass the pristine picture of the same facing as an extra image, named as a size holder only, and fit each result back by a scale and shift search (0.75..1.25, phase correlation and bottom-centre shift, best alpha IoU). Measured on the tar refinery, 2026-11-30: silhouette overlap with pristine went from 0.70 to 0.84-0.90.
+item: RIMMANDRAKE_REDRAW_TAR_REFINERY_FOUR_LEVELS_EACH_READS_LOUDLY
+home: skills/generating-rimworld-sprites/SKILL.md
