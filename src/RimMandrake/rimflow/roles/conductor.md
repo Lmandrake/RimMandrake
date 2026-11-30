@@ -194,7 +194,7 @@ How this window ends and comes back. The mechanics, hooks, settings and his word
 - The Dispatcher launches only the `quick_checks_local` runs. A quick run starts also while the `CONDUCTOR` window is
   live, because nothing else prompts that window at 08:00 or 20:00. The hold in the schedule (`window_name` "AGENT
   CONDUCTOR") never matches the `CONDUCTOR` window (`selftest_conductor_identity.py`). The quick run writes its findings
-  in the Conductor log, and the window reads them.
+  in the Conductor log `D:\ClaudeWork\rimmandrake\conductor\log.md`, and the window reads them.
   - The Dispatcher may refuse or stop a quick run. The allocator may give a scheduled run fewer helpers. Those acts
     are theirs, never yours.
   - When a helper launch is refused, tell him once, in one line, and continue your work.
