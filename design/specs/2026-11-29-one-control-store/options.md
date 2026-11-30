@@ -1,7 +1,13 @@
 # One control store for both pipelines: the options, with costs
 
 Item `RIMMANDRAKE_DESIGN_ONE_CONTROL_STORE_OPTIONS_WITH_COSTS_BOTH_PIPELINES`. Written Sun 2026-11-29, 6:14 PM to
-6:52 PM PST. This page is design text. Nothing was changed, and no ticket was filed.
+6:52 PM PST. This page is design text.
+
+**Decided.** The owner answered decisions 1 to 4 by card at about 12:10 AM PST Mon 2026-11-30 (the card is on
+`RIMMANDRAKE_BRING_CONTROL_STORE_OPTIONS_AFTER_WALK_ONE_TRUTH`). The Conductor decided decision 5. Each answer is in
+§8. The boundary page of the store is `boundary.md` beside this page. Its tickets were filed by
+`RIMMANDRAKE_WRITE_CONTROL_STORE_PAGE_AND_TICKETS_HE_RULED`. Sections 4, 7 and 9 below say where his answer to
+decision 2 (all three groups) changes them.
 
 The long tables are in `census.md` beside this page. Each number carries one mark:
 
@@ -164,7 +170,10 @@ lives and in how a reader reaches it.
      the load line. Also the advancing list, your holds, the SteveDesktop switch and the raid pause. These files took
      24 of the 37 steering acts [MEASURED].
   2. The limits and caps: run caps, the stage ceiling, runs per visit, bundle sizes.
-  3. The account plan, the role schedule and the slot allocator. See decision 2.
+  3. The account plan, the role schedule and the slot allocator. See decision 2. **He chose all three groups.** So
+     group 3 moves too, last, one component at a time: the slot allocator, then the role schedule, then the account
+     plan. `./acct` stays, as a command on the store. Each step of group 3 shows equal decisions in the offline
+     replay before it lands, and has a tested undo (`boundary.md` §MIGRATION).
 - **The second machine.** Archmagi admits every run, also a run that works on SteveDesktop [MEASURED]. Archmagi sends
   SteveDesktop one copy of all values, with its revision and time, at each act and each minute. SteveDesktop's own
   test lane reads that copy. If the copy is too old, the lane starts nothing and says so.
@@ -174,13 +183,16 @@ lives and in how a reader reaches it.
   No test, conflict or slot wait can refuse or delay a steering act. Your holds and the advancing list get one home.
 - **Cost** [ESTIMATE]. 7 to 10 build runs and 6 to 7 fresh reads: 21 to 43 million weighted tokens. 4 to 6 days.
   Basis: a build run costs 2.0 to 3.5 million weighted tokens, and a fresh read 1.2 million [MEASURED, 830 runs].
+  With group 3 (his answer): about 3 to 5 more build runs [ESTIMATE], so about 27 to 61 million weighted tokens in
+  all [ESTIMATE: 3 to 5 runs at 2.0 to 3.5 million each, on top of the range above].
 - **Risks.**
   - A reader still reads the old file, and two values disagree. Guard: the key leaves the file in the same commit.
   - A clone on an older commit keeps its old file until its run ends.
   - A value can be valid alone and wrong with another value. The store needs rules across settings.
   - The store is one file on one machine. Guard: the copy of acts in git, and a tested restore.
   - A new setting needs two steps: the code with its declaration, then the migration step. Today one commit does both.
-- **Does not solve.** 335 of the 337 refusals seen. The accounts and the game locks stay apart unless group 3 moves.
+- **Does not solve.** 335 of the 337 refusals seen. The game locks stay apart: a lock says who holds a game now, and
+  it is not a setting. The accounts move with group 3.
 
 ### Option B: one settings file in git, with one writer and the ledger's door
 
@@ -284,6 +296,9 @@ lives and in how a reader reaches it.
 
 **Build option A, groups 1 and 2. Do the door work beside it, because the door work removes more pain.**
 
+He took option A and the door work beside it, and moved group 3 too. The ticket list below is the list as filed; the
+list put to him had 16 tickets, and the changes are named under it.
+
 The reason: option A finishes what you ordered on 2026-11-18, at the lowest cost that gives instant steering. Its
 parts exist: the store, the act record, the copy to git and the one launch gate. Each test already gets a store of
 its own.
@@ -299,15 +314,22 @@ The order of work, as tickets that you could approve. None is filed.
 
 *Then: the store, in this order.*
 
-4. `RIMMANDRAKE_WRITE_SETTINGS_PAGE_FOR_STORE_BEFORE_ANY_CODE` (the boundary page, with its fresh reader)
-5. `RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME` (the table, the commands, the stop, the migration step)
+4. The boundary page: `boundary.md`, written by `RIMMANDRAKE_WRITE_CONTROL_STORE_PAGE_AND_TICKETS_HE_RULED`, with its
+   fresh reader ticket. No ticket of its own.
+5. `RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME` (the declarations, the table, the commands, the check,
+   the stop, the census, the migration step machinery)
 6. `RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES`
+6a. `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE` (new: option A's risk "one file on one machine")
+6b. `RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO` (new: his answer to decision 4)
 7. `RIMMANDRAKE_MOVE_TICKET_LANE_STEERING_INTO_STORE`
 8. `RIMMANDRAKE_MOVE_MOD_PIPELINE_STEERING_INTO_STORE`
 9. `RIMMANDRAKE_MOVE_HOLDS_AND_PAUSES_INTO_STORE_ONE_HOME`
 10. `RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS`
 11. `RIMMANDRAKE_MOVE_CAPS_AND_LIMITS_INTO_STORE_SECOND_GROUP`
-12. `RIMMANDRAKE_SHOW_ACCOUNT_PLAN_AND_SCHEDULE_IN_PIPE_SHOW`
+12. Group 3, in place of `RIMMANDRAKE_SHOW_ACCOUNT_PLAN_AND_SCHEDULE_IN_PIPE_SHOW` (his answer to decision 2):
+    - 12a. `RIMMANDRAKE_MOVE_SLOT_ALLOCATOR_RULES_INTO_STORE_REPLAY_EQUAL`
+    - 12b. `RIMMANDRAKE_MOVE_ROLE_SCHEDULE_INTO_STORE_REPLAY_EQUAL`
+    - 12c. `RIMMANDRAKE_MOVE_ACCOUNT_PLAN_INTO_STORE_ACCT_STAYS_UNDO_TESTED` (last)
 
 *Beside the store (other files, so other runs can do them at the same time).*
 
@@ -316,7 +338,7 @@ The order of work, as tickets that you could approve. None is filed.
 15. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE`
 16. `RIMMANDRAKE_MEASURE_CONFLICTS_AGAIN_THEN_RULE_ON_MERGE_LANE`
 
-**The migration, step by step** (tickets 7 to 11; each step is one group of settings)
+**The migration, step by step** (tickets 7 to 12c; each step is one group of settings)
 
 - The step imports the values and moves the readers. It removes the keys from the file in the same commit.
 - What breaks on the way: a reader that was missed fails at once and names its key. That is the aim.
@@ -339,33 +361,54 @@ The order of work, as tickets that you could approve. None is filed.
 
 ## 8. The decisions that are yours
 
-1. **Which option.**
+1. **Which option.** **His answer: "Extend the database (Recommended)", option A.** The option's description, word
+   for word: "Why: it finishes instant steering at the lowest cost. Buys: a change binds at the next launch with no
+   publish; one command shows every value, who set it and why. Costs: 21 to 43 million weighted tokens, 4 to 6 days
+   (estimate); the truth is one file on Archmagi, with a copy of every act in git."
    - A (recommended): instant steering, 21 to 43 million weighted tokens, one machine holds the truth.
    - B: cheapest, history native to git; an act binds in minutes, and there are two stores.
    - C: one program for everything; 46 to 119 million, and the fleet stops when the program stops.
-2. **How far the move goes.**
+2. **How far the move goes.** **His answer: "All three groups".** The option's description, word for word: "Why: one
+   store in the full sense. Buys: accounts and schedules are read and changed in the same place. Costs: about 3 to 5
+   more build runs (estimate), and it rewires the account plan that the whole fleet depends on." He picked this in
+   place of the recommended groups 1 and 2.
    - Groups 1 and 2 (recommended): all steering of both pipelines. The accounts keep `./acct`. Gain: low risk.
      Cost: "one store" is true for the pipelines, and not for the accounts and the game locks.
    - Also the account plan and the schedules: one store in the full sense. Cost: about 3 to 5 more build runs
      [ESTIMATE]. It also changes the account plan. That plan is five days old, and a fault in it stops the fleet.
-3. **What SteveDesktop does when Archmagi does not answer.**
+3. **What SteveDesktop does when Archmagi does not answer.** **His answer: "Stop new work, say so (Recommended)".**
+   The option's description, word for word: "Why: one truth, so SteveDesktop never starts work that you stopped.
+   Buys: a stop is a stop on both machines. Costs: SteveDesktop sits idle while Archmagi is off."
    - It stops new work and says so (recommended). Gain: one truth. Cost: SteveDesktop idles while Archmagi is off.
    - It keeps its last known values for a set time. Gain: it keeps working. Cost: it can start work that you stopped.
-4. **Does a steering act bind at once?**
+4. **Does a steering act bind at once?** **His answer: "At once, in your digest (Recommended)".** The option's
+   description, word for word: "Why: you asked for instant response. Buys: a stop or a change acts at the next launch,
+   and each act reaches your daily digest with its undo. Costs: a wrong value also binds at once; the guard is a type
+   and range check at the write."
    - At once, and it is in your daily digest (recommended; your order of 2026-11-18 asked for instant response).
    - Or a draft, a diff and a second step for some settings. Gain: a look before it binds. Cost: slower, more ceremony.
-5. **Where the door work goes.**
+5. **Where the door work goes.** **The Conductor's call: beside the store, and the three small repairs of the door
+   first.**
    - Beside the store (recommended): the three small repairs first, then tickets 13 to 16 in other runs.
    - After the store: fewer writers at one time. Cost: about 48 refusals a day go on [MEASURED: 337 in 7 days].
    - Before the store: the larger pain goes first. Cost: your ruling on the store waits.
 
+**His requirement for the build**, typed after the card: "Please ensure that the new central authority database is
+deterministic python, not just more LLM prose. I think that's what you were already saying, but ensure it is so as
+much as possible within design reason." `boundary.md` holds it as the promise `every-act-is-a-program`, and names
+each rule that cannot be a program, with its reason.
+
 ## 9. Offline simulation: yes
 
 - **What it covers.** The migration. Each step must leave every launch decision of both ticks as it was.
-- **Its form.** The real code against a fake clock. Three sweeps exist: `src/RimMandrake/rimflow/tick_sweep.py` (the
-  Maturation tick), `src/RimMandrake/rimflow/lane_sweep.py` (the Workshop tick) and
-  `src/RimMandrake/Utils/testq/steve_lane_sweep.py` (the SteveDesktop test lane). Each runs once with the settings
-  file and once with the store. The decisions must be equal.
+- **Its form.** The real code against a fake clock. Four sweeps exist: `src/RimMandrake/Utils/tick_sweep.py` (the
+  Maturation tick), `src/RimMandrake/rimflow/lane_sweep.py` (the Workshop tick),
+  `src/RimMandrake/Utils/testq/steve_lane_sweep.py` (the SteveDesktop test lane) and
+  `src/RimMandrake/Utils/account_plan_sweep.py` (the account plan's timed pass, which group 3 now needs). Each runs
+  once with the settings file and once with the store. The decisions must be equal.
+- **Group 3 adds two replays.** The slot allocator and the role schedule have no sweep. Their steps each build one:
+  the real decision code over recorded readings on a fake clock, once with the old file and once with the store.
+  Each step of group 3 also runs its undo in the replay.
 - **Also by simulation:** the stop when the store cannot be read, a missing row, and a copy on SteveDesktop that is
   too old. Each is a case of the sweep with a stand-in store.
 - **Not by simulation:** the real send of the copy to SteveDesktop. One live reading checks it.
