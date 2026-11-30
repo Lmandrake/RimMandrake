@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_failed_before_reads.py",
+  "seconds": 0.2
+}

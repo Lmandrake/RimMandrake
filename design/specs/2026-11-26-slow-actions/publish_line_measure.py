@@ -7,7 +7,6 @@ Read-only: it reads the door-reads store and git; it runs no test. Used by publi
     python3 design/specs/2026-11-26-slow-actions/publish_line_measure.py [N commits, default 25]
 """
 import collections
-import json
 import os
 import subprocess
 import sys
@@ -23,8 +22,7 @@ def git(*a):
 
 
 def main(n=25):
-    cfg = P.load_tests_cfg() if hasattr(P, "load_tests_cfg") else json.load(
-        open(os.path.join(ROOT, "src", "RimMandrake", "Utils", "pipeline_tests.json")))
+    cfg = P.pipeline_cfg(ROOT)
     store = os.path.join(P.RM_ROOT, P.DOOR_READS)
     shas = [s for s in git("log", "--format=%H %s", "-400", "origin/main").splitlines() if " ledger:" not in s
             and " conversations:" not in s][:n * 3]

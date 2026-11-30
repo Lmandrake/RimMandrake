@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_continuation_progress.py",
+  "seconds": 5
+}

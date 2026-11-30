@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_road_back_hold.py",
+  "inputs": [
+    "design/specs/2026-11-25-tick-launches-road-back-hold/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/work_bundle.py"
+  ],
+  "seconds": 1
+}

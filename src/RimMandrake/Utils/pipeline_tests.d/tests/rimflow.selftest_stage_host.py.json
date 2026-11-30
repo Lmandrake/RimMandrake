@@ -1,0 +1,17 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stage_host.py",
+  "seconds": 8,
+  "inputs": [
+    "design/specs/2026-11-29-stage-host/boundary.md",
+    "src/RimMandrake/rimflow/stage_host.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/selftest_maturation.py"
+  ],
+  "_why": "RIMMANDRAKE_PLACE_OFFLINE_MOD_STAGES_ON_STEVEDESKTOP_HE_RELEASED: SteveDesktop sat under half its slots in 160 of 169 hours while the Maturation tick started every mod run on Archmagi, 35 of those hours over its load line (2026-11-22 to 29)"
+}

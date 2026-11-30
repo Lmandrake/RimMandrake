@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md",
+  "tests": "src/RimMandrake/Utils/artpipe/selftest_artpipe_signin.py"
+}

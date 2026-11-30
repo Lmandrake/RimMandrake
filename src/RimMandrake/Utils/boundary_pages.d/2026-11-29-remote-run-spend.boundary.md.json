@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-remote-run-spend/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_remote_run_spend.py"
+}

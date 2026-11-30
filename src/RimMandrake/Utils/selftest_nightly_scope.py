@@ -195,6 +195,7 @@ check("5 after the resume the gates open", not OW.nightly_held() and not RD.nigh
 
 # ---- 6. the door -----------------------------------------------------------------------------------------------------
 import publish as P   # noqa: E402
+import shared_lists as SL   # noqa: E402
 D = os.path.join(TMP, "door")
 put(D, "src/RimMandrake/rimflow/maturation_fix.py", "def f():\n    return 1\n")
 put(D, "src/RimMandrake/rimflow/selftest_maturation_fix.py",
@@ -202,13 +203,13 @@ put(D, "src/RimMandrake/rimflow/selftest_maturation_fix.py",
 put(D, "src/RimMandrake/rimflow/selftest_live_one.py", "import sys\nsys.exit(1)\n")
 put(D, "src/RimMandrake/Utils/other.py", "x = 1\n")
 put(D, "src/RimMandrake/rimflow/selftest_any_change.py", "import sys\nsys.exit(1)\n")
-put(D, P.PIPELINE_TESTS, json.dumps({"nightly": False, "timeout_s": 60,
-                                     "pipeline_files": ["src/RimMandrake/rimflow/maturation*.py"],
-                                     "tests": [{"test": "src/RimMandrake/rimflow/selftest_maturation_fix.py"},
-                                               {"test": "src/RimMandrake/rimflow/selftest_live_one.py"},
-                                               {"test": "src/RimMandrake/rimflow/selftest_any_change.py",
-                                                "any_change": True, "inputs": ["src/RimMandrake/Utils/*.py"]}],
-                                     "live_excluded": {"src/RimMandrake/rimflow/selftest_live_one.py": "live"}}))
+SL.write_pipeline_tests(D, {"nightly": False, "timeout_s": 60,
+                            "pipeline_files": ["src/RimMandrake/rimflow/maturation*.py"],
+                            "tests": [{"test": "src/RimMandrake/rimflow/selftest_maturation_fix.py"},
+                                      {"test": "src/RimMandrake/rimflow/selftest_live_one.py"},
+                                      {"test": "src/RimMandrake/rimflow/selftest_any_change.py",
+                                       "any_change": True, "inputs": ["src/RimMandrake/Utils/*.py"]}],
+                            "live_excluded": {"src/RimMandrake/rimflow/selftest_live_one.py": "live"}})
 subprocess.run(["git", "init", "-q", D], check=True)
 subprocess.run(["git", "-C", D, "add", "-A"], check=True)
 try:
@@ -229,7 +230,7 @@ put(D, "src/RimMandrake/rimflow/maturation_fix.py", "def f():\n    return 2   # 
 check("6 the same change, fixed, passes the door", P.pipeline_checks(D, ["src/RimMandrake/rimflow/maturation_fix.py"]) > 0)
 check("6 a live_excluded test never runs at the door",
       [c["test"] for c in P.pipeline_selection(D, ["src/RimMandrake/rimflow/maturation_fix.py"],
-                                               json.load(open(os.path.join(D, P.PIPELINE_TESTS))))]
+                                               SL.read_pipeline_tests(D))]
       == ["src/RimMandrake/rimflow/selftest_maturation_fix.py"])
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 tc = json.load(open(os.path.join(REPO, P.TREE_CHECKS), encoding="utf-8"))
@@ -253,10 +254,12 @@ TREE_13 = (
 )
 gone = [t for t in TREE_13 if t not in {c.get("test") for c in tc["checks"]}]
 check("6 the 13 publish tree checks stay, and publish still runs them before the pipeline checks",
-      len(TREE_13) == 13 and not gone   # in order, at any indent (c3dfdd7293 moved both into a try)
-      and re.search(r"\n([ \t]+)tree_checks\(top, changed(?:, gate)?\)\n\1pipeline_checks\(top, changed(?:, gate)?\)\n", src) is not None,
+      len(TREE_13) == 13 and not gone   # in order, at any indent (c3dfdd7293 moved both into a try; 3da842776ef
+      # passes the landing to tree_checks)
+      and re.search(r"\n([ \t]+)tree_checks\(top, changed(?:, gate)?(?:, landing=landing)?\)\n"
+                r"\1pipeline_checks\(top, changed(?:, gate)?\)\n", src) is not None,
       gone or len(tc["checks"]))
-pc = json.load(open(os.path.join(REPO, P.PIPELINE_TESTS), encoding="utf-8"))
+pc = SL.need_pipeline_tests(REPO)
 check("6 the shipped pipeline set is out of the nightly (one line, nightly: false) and lists only existing tests",
       pc["nightly"] is False and all(os.path.isfile(os.path.join(REPO, c["test"])) for c in pc["tests"])
       and all(os.path.isfile(os.path.join(REPO, t)) for t in pc["live_excluded"]))

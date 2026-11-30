@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conversion_owed.py",
+  "seconds": 0.5
+}

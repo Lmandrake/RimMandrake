@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/gate_previews_accept.py",
+  "seconds": 1.5
+}

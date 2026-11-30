@@ -6,14 +6,13 @@ An offline test that is not named selftest* is not a test process to control.db_
 store. guard_pilot_launch_live_run_accept.py did, through pick_game's default per-game hold, and went red at the
 ./publish door every time the owner's walk held ArchBig (`./pipe off game:ArchBig`).
 
-For every offline test in pipeline_tests.json (live_excluded left out) whose file name does not start with selftest,
+For every offline test in pipeline_tests.d (live_excluded left out) whose file name does not start with selftest,
 this runs it twice, with RM_CONTROL_DB on a store of its own: once empty, once with every game held. The two exit codes
 must agree. A test that cannot be started is a FAIL with its cause, never a pass.
 
     python3 src/RimMandrake/rimflow/selftest_offline_tests_sealed_from_game_holds.py              (exit 0 = PASS)
     python3 ... --rev <git rev>     check the tests as they were at that rev (the instance: 98972d03bf~1 is red)
 """
-import json
 import os
 import subprocess
 import sys
@@ -23,12 +22,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 import control as C     # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+import shared_lists     # noqa: E402
 
 GAMES = ("a", "b")
 
 
 def offline_tests():
-    d = json.load(open(os.path.join(REPO, "src/RimMandrake/Utils/pipeline_tests.json")))
+    d = shared_lists.need_pipeline_tests(REPO)
     live = set(d.get("live_excluded") or {})
     return [(t["test"], list(t.get("args") or [])) for t in d["tests"]
             if t["test"] not in live and not os.path.basename(t["test"]).startswith("selftest")]

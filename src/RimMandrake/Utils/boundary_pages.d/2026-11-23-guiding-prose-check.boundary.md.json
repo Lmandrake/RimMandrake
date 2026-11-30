@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-guiding-prose-check/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_guiding_prose.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-pushover-critical-alerts/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_pager.py"
+}

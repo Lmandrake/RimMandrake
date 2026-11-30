@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_live_steward_card_brief.py",
+  "inputs": [
+    "design/specs/2026-11-20-tick-live-steward-and-card-brief/boundary.md"
+  ],
+  "seconds": 0.3
+}

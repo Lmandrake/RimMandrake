@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-walk-result/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_walk_result.py"
+}

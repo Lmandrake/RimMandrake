@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_road_back_holder_first.py",
+  "inputs": [
+    "design/specs/2026-11-20-road-back-holder-first/boundary.md"
+  ],
+  "seconds": 0.3
+}

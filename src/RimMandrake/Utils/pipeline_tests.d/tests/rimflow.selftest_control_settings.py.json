@@ -1,0 +1,20 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_control_settings.py",
+  "seconds": 5,
+  "inputs": [
+    "pipe",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control_acts_export.py",
+    "src/RimMandrake/rimflow/delegated_digest.py",
+    "src/RimMandrake/contracts/blind.py",
+    "src/RimMandrake/rimflow/pipeline_control.py",
+    "design/specs/2026-11-29-one-control-store/boundary.md",
+    "src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py",
+    "src/RimMandrake/Utils/door_reads.py",
+    "src/RimMandrake/Utils/door_reads_hook/*.py",
+    "src/RimMandrake/rimflow/settings_source.py",
+    "src/RimMandrake/rimflow/test_process.py",
+    "src/RimMandrake/rimflow/fixtures/settings/**"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-art-auto-judge/boundary.md",
+  "tests": "src/RimMandrake/Utils/art_eval/selftest_auto_judge.py"
+}

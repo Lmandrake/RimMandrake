@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_owner_hold.py",
+  "seconds": 0.4
+}

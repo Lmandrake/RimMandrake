@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-serve-off-helper-clones/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_serve_pool_clone_gate.py"
+}

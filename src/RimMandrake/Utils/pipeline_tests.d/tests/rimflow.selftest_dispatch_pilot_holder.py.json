@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_pilot_holder.py",
+  "seconds": 2.5
+}

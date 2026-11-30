@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_ask_lane.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/host_facts.py",
+    "src/RimMandrake/Utils/testq/ask.py",
+    "src/RimMandrake/Utils/testq/visit_feed.py",
+    "design/specs/2026-11-24-ask-lane-after-host-facts/boundary.md"
+  ]
+}

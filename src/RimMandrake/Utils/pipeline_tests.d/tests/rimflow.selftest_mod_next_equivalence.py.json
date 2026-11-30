@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_next_equivalence.py",
+  "inputs": [
+    "design/specs/2026-11-22-mod-next/recorded_inputs.json",
+    "infrastructure/state/control/acts.jsonl"
+  ],
+  "seconds": 30
+}

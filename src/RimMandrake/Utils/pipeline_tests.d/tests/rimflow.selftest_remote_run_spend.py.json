@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_remote_run_spend.py",
+  "seconds": 0.2,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "design/specs/2026-11-29-remote-run-spend/boundary.md"
+  ],
+  "_why": "the page's promises ran at no door: a planted removal of remote_live_status's token copy and backfill_cost's host_end branch published green (2026-11-29 blind review)"
+}

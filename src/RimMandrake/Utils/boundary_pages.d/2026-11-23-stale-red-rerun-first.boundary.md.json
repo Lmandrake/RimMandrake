@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-stale-red-rerun-first/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stale_red_rerun_first.py"
+}

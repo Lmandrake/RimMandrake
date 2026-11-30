@@ -6,7 +6,7 @@ are measured, not matched from source text and not kept on a hand allowlist, whi
     python3 src/RimMandrake/rimflow/store_write_census.py [--root R] [--workers N] [--out record.json]
 
 The old stores are stage.json, journal.md and version/stage_record.json (the cutover moves them into modledger). The
-census runs the pipeline selftests (Utils/pipeline_tests.json, its live_excluded left out) and every candidate's own
+census runs the pipeline selftests (Utils/pipeline_tests.d, its live_excluded left out) and every candidate's own
 selftest_<stem>.py / selftest_<stem>_*.py, each with store_census_hook/ first on PYTHONPATH, whose sitecustomize records
 each open-for-writing of a store (and each rename onto one) with the modules on the stack, and which functions started.
 Before the record is trusted, a planted writer is run the same way and must be caught.
@@ -49,6 +49,9 @@ import sys
 import tempfile
 import time
 import tokenize
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Utils"))
+import shared_lists  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -185,10 +188,9 @@ def fingerprint(root):
     """sha256 over every .py under src/RimMandrake and the pipeline test list: a record read later is trusted only on
     the same code and the same tests."""
     h = hashlib.sha256()
-    cfg = os.path.join(root, "src", "RimMandrake", "Utils", "pipeline_tests.json")
-    if os.path.isfile(cfg):
-        with open(cfg, "rb") as f:
-            h.update(b"pipeline_tests.json" + hashlib.sha256(f.read()).digest())
+    rows = shared_lists.digest(root, shared_lists.PIPELINE_DIR)      # '' when the tree has no list
+    if rows:
+        h.update(b"pipeline_tests.d" + rows.encode())
     for rel in _walk(root):
         h.update(rel.encode())
         with open(os.path.join(root, rel), "rb") as f:
@@ -198,12 +200,10 @@ def fingerprint(root):
 
 def select_tests(root, cands):
     """-> ([{"test", "args"}], [missing configured tests], why_none): the pipeline tests (live_excluded out) and each
-    candidate's own selftests. Raises ValueError/OSError when pipeline_tests.json cannot be read."""
+    candidate's own selftests. Raises ValueError/OSError when pipeline_tests.d cannot be read."""
     tests, live, missing = {}, {}, []
-    cfg_path = os.path.join(root, "src", "RimMandrake", "Utils", "pipeline_tests.json")
-    if os.path.isfile(cfg_path):
-        with open(cfg_path, encoding="utf-8") as f:
-            cfg = json.load(f)
+    cfg = shared_lists.read_pipeline_tests(root)
+    if cfg is not None:
         live = cfg.get("live_excluded") or {}
         for c in cfg.get("tests", ()):
             if c["test"] in live:
@@ -302,10 +302,9 @@ def census(root=REPO, workers=6, hook_dir=None, timeout=None):
             cands = candidates(root)
             real = {rel: file_sha(os.path.join(root, rel)) for rel in _walk(root)}
             tests, rec["missing_tests"], why = select_tests(root, cands)
-            cfg_path = os.path.join(root, "src", "RimMandrake", "Utils", "pipeline_tests.json")
-            if timeout is None and os.path.isfile(cfg_path):
-                with open(cfg_path, encoding="utf-8") as f:
-                    timeout = json.load(f).get("timeout_s", 180)
+            cfg = shared_lists.read_pipeline_tests(root)
+            if timeout is None and cfg is not None:
+                timeout = cfg.get("timeout_s", 180)
             rec["fingerprint"] = fingerprint(root)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
             rec["cause"] = "could not read the tree or its test list: %s: %s" % (type(e).__name__, e)

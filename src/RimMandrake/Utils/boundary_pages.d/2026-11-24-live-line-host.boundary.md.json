@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-live-line-host/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_line_host.py"
+}

@@ -8,7 +8,7 @@ mods in production. Code is too fluid otherwise. Wrong phase."
 FINISHED: design/concepts/<Mod>/version/stage_record.json reads stage "passed", or a record maturation.py next-version
 kept (version/stage_record_<v>.json) does: a passed version stays finished while the next one is in production. A mod
 still in production is never in the set, and process machinery (Utils, rimflow, hooks, skills) belongs to no mod, so it
-is never in it either (the pipeline's own tests are checked at the door instead: pipeline_tests.json, publish.py).
+is never in it either (the pipeline's own tests are checked at the door instead: pipeline_tests.d, publish.py).
 A mod's tests: every selftest*.py under src/<tier>/<Mod>/ at any depth, plus src/RimMandrake/Utils/selftest_<mod>.py and
 selftest_<mod>_*.py (the lint and fuzz harnesses' convention), <mod> lowercased.
 
@@ -84,12 +84,13 @@ def tests_for(root=REPO):
 
 
 def pipeline_nightly(root=REPO):
-    """The pipeline's tests, only when pipeline_tests.json says "nightly": true (false today: they are checked at the
+    """The pipeline's tests, only when pipeline_tests.d says "nightly": true (false today: they are checked at the
     door instead)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shared_lists
     try:
-        with open(os.path.join(root, "src", "RimMandrake", "Utils", "pipeline_tests.json"), encoding="utf-8") as f:
-            cfg = json.load(f)
-    except (OSError, ValueError):
+        cfg = shared_lists.read_pipeline_tests(root) or {}
+    except ValueError:
         return []
     return sorted(c["test"] for c in cfg.get("tests", ()) if cfg.get("nightly") is True)
 

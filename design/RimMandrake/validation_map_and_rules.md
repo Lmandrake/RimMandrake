@@ -245,7 +245,7 @@ ops-watch back on (after the clean-up)"*. Its replacement, `rm-ops-reds.timer` (
 His card (ledger OWNER note 2026-11-13T04:34:04Z on this item, card of 2026-11-12 ~8:25 PM PST): *Whole-tree checks → "Publish runs the fast ones and refuses on red"*. `./publish` runs the
 whole-tree checks listed in `src/RimMandrake/Utils/publish_tree_checks.json` (each timed; the list's total stays under
 about 30 s) and refuses on a red, naming the check and its fix. A check too slow for that list runs at the door only
-when a file that it reads changes (`src/RimMandrake/Utils/pipeline_tests.json`, `any_change`). It does not stay in the
+when a file that it reads changes (`src/RimMandrake/Utils/pipeline_tests.d/`, `any_change`). It does not stay in the
 nightly sweep: since 2026-11-15 the nightly checks finished mods only, so a check left there runs nowhere.
 
 ### Rule 11. A flyer's flight state may be read with the game paused, without him

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_prove_stage_map_rows.py",
+  "seconds": 0.3,
+  "inputs": [
+    "src/RimMandrake/bridgetools/prove_stage_map.py"
+  ]
+}

@@ -57,7 +57,7 @@ refused a fifth run at its disk floor.
 - The pool's `shed` removes every check tree in a clone it hands to the next run; the machine's trees are not in the
   clone. The next run's first publish reuses a machine tree; promise 2 makes it exact first.
 
-- `publish.py` and this page's selftest are pipeline files (`pipeline_tests.json`), so a change to either runs this
+- `publish.py` and this page's selftest are pipeline files (`pipeline_tests.d`), so a change to either runs this
   selftest at the door. `publish.py` was not one before: the slots selftest named it as an input, and that input could
   never fire. `scratch_clone.py` stays out: as a pipeline file it reads red on 14 older lines in the could-not-look and
   time-budget lints (measured 2026-11-25), so a change to `shed` runs this selftest only by hand.

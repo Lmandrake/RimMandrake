@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-seal-steward-section/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_seal_steward_section.py"
+}

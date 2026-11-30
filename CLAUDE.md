@@ -842,7 +842,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Code with no page reads NO PAGE. It is not DIRTY. It gets its page when someone next changes it, or when it is on a
   mod's next-step path. Do not write pages for untouched code.
 - Before you write new pipeline code, write its page. Pipeline machinery is any file that `pipeline_files` matches in
-  `src/RimMandrake/Utils/pipeline_tests.json`.
+  `src/RimMandrake/Utils/pipeline_tests.d/`. That list and `boundary_pages.d/` hold one file per row: add a row with
+  `python3 src/RimMandrake/Utils/shared_lists.py add-test|add-file|add-page`.
 - Codex and GPT may review pipeline code. Each such review uses `src/RimMandrake/rimflow/roles/code_review.md` or a
   prompt that carries the same significance rule, stop level and polish route. A finding that is not significant is
   one line on `polish.md`, under the polish rule. Such a finding is never a ticket. Codex does not apply this rule by
@@ -923,7 +924,7 @@ rimflow …                                           the ledger: file/claim/clo
 rimflow pilot [<ID>]                                Test Pilot: 3 non-pass runs in a row or live-only defect → spawn rm-testpilot
 python3 src/RimMandrake/Utils/run_selftests.py --only <tests>   before a commit: only the tests for what you changed;
                                                      the nightly checks FINISHED mods only (`nightly_scope.py show`);
-                                                     pipeline tests run at ./publish (pipeline_tests.json)
+                                                     pipeline tests run at ./publish (pipeline_tests.d/)
 python3 src/RimMandrake/Utils/system_screenshot.py <out.bmp>   OS desktop capture; always allowed, do not ask
 python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click for dialogs a
                                                      bridge call can't reach

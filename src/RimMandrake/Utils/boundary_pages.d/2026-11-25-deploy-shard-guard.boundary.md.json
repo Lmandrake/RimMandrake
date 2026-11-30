@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-deploy-shard-guard/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ledger_sparse_deploy.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-door-live-read-guard/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_read_guard.py"
+}

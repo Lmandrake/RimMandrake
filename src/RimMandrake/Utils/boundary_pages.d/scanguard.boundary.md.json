@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/scanguard/boundary.md",
+  "tests": ".claude/hooks/selftest_block_blind_scan.py"
+}

@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_job.py",
+  "seconds": 12,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/publish_job.py",
+    "src/RimMandrake/Utils/treecheck_slots.py",
+    "design/specs/2026-11-29-publish-outlives-its-caller/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_KEEP_PUBLISH_ALIVE_PAST_TEN_MINUTE_COMMAND_KILL: three publishes waited for a tree-check slot past their command's 10-minute limit on 2026-11-29 and died with the commit made but not landed"
+}

@@ -12,7 +12,7 @@ the page has no LIFE CYCLES.
 - **a-read-of-the-outside-world.** A function that reads systemd, a file, the store or another program returns one of
   four answers: `value(x)`, `empty()`, `could_not_look(cause)`, `failed(cause)`. Any Python value may be a value.
 - **pipeline-python-files.** The lint reads the `.py` files matched by `pipeline_files` in
-  `src/RimMandrake/Utils/pipeline_tests.json` (selftests skipped), or only the files named after `--files`.
+  `src/RimMandrake/Utils/pipeline_tests.d` (selftests skipped), or only the files named after `--files`.
 
 ## DOES NOT SURVIVE (not promised)
 

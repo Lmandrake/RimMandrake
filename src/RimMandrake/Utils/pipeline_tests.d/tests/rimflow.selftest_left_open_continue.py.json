@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_left_open_continue.py",
+  "seconds": 1.5
+}

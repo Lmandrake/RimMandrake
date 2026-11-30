@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-scene-size/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_scene_size.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-designer-stage-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_designer_stage_reads.py"
+}

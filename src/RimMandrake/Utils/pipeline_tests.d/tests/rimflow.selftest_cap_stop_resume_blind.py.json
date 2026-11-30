@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_cap_stop_resume_blind.py",
+  "seconds": 3
+}

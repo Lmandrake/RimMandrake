@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_detached_helper.py",
+  "seconds": 2.6
+}

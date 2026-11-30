@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_blind_one_round.py",
+  "seconds": 6,
+  "inputs": [
+    "design/specs/2026-11-30-one-blind-round-new-tests/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json"
+  ],
+  "_why": "RIMMANDRAKE_TRIM_BLIND_CHALLENGE_ONE_ROUND_NEW_TESTS_ONLY: his card of 2026-11-29, one blind round per version on the bars new or changed (2026-11-30)"
+}

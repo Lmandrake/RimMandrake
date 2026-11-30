@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-dispatch-game-item-prose/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py"
+}

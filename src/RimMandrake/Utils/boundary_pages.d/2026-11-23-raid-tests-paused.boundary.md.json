@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-raid-tests-paused/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_raid_pause.py"
+}

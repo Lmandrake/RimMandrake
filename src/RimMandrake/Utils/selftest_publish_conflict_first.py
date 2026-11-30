@@ -10,10 +10,11 @@ import tempfile
 from unittest.mock import patch
 
 import publish as P
+import shared_lists
 import treecheck_slots
 
 LIST_DISPATCH = "src/RimMandrake/rimflow/list_dispatch.json"
-BOUNDARY_PAGES = "src/RimMandrake/Utils/boundary_pages.json"
+BOUNDARY_PAGES = shared_lists.PAGES_DIR + "/" + shared_lists.row_name("design/specs/a/boundary.md")   # one row
 
 
 def git(repo, *args):
@@ -51,10 +52,11 @@ def histories(root, path, *, whole_tree=True, conflict=True):
             f"    log.write({(name + ' ')!r} + str(Path('upstream.txt').is_file()) + '\\n')\n"
         )
         write(origin, test, source)
-        write(origin, config, json.dumps({
-            "timeout_s": 20,
-            key: [{"test": test, "inputs": [path], "any_change": True}],
-        }))
+        cfg = {"timeout_s": 20, key: [{"test": test, "inputs": [path], "any_change": True}]}
+        if name == "pipeline":
+            shared_lists.write_pipeline_tests(str(origin), cfg)
+        else:
+            write(origin, config, json.dumps(cfg))
     base = snapshot(origin, "base")
     git(origin, "update-ref", "HEAD", base)
     git(root, "clone", "-q", str(origin), str(work))

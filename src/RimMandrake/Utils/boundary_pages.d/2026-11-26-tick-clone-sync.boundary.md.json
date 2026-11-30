@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-tick-clone-sync/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_dispatch_clone_sync.py"
+}

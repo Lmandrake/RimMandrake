@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-one-game-lock/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_game_lock.py"
+}

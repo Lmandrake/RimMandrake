@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_testq_host_switch.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/host_work_switch*",
+    "src/RimMandrake/Utils/testq/pipeline_admit.py",
+    "src/RimMandrake/Utils/testq/testq.py",
+    "src/RimMandrake/Utils/testq/steward.py",
+    "src/RimMandrake/Utils/testq/ingest.py",
+    "design/specs/2026-11-25-stevedesktop-work-vetted/testq/boundary.md"
+  ],
+  "seconds": 8,
+  "_why": "RIMMANDRAKE_VET_WORK_BOUND_FOR_STEVEDESKTOP_HE_SAW_FIREHAWK_AGAIN: the filler started a DivingInteraction guard job on SteveDesktop at 12:00 PM PST 2026-11-25 after fill.stop was removed; a harness repair re-ran a passed chain"
+}

@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_bar_rule_tuning_numbers.py",
+  "seconds": 0.5
+}

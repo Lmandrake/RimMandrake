@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-bridge-v2-watcher/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_game_watcher.py"
+}

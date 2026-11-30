@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-coverage-signoff-and-slots/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_coverage_signoff.py"
+}

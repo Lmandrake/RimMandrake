@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_designer_mend.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/role_launch.py",
+    "design/specs/2026-11-24-designer-mends-in-its-session/boundary.md"
+  ]
+}

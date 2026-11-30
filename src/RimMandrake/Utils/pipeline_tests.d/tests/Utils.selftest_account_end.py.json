@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_account_end.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/account_end*.py",
+    "src/RimMandrake/Utils/account_actuator.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/account_plan.seed.json",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "design/specs/2026-11-24-account-end/boundary.md"
+  ]
+}

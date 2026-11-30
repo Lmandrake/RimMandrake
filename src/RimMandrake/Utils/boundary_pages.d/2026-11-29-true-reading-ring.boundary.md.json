@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-true-reading-ring/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_true_reading_ring.py"
+}

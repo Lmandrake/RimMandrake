@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-machine-load-watch/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_ops_watch_machine_load.py"
+}

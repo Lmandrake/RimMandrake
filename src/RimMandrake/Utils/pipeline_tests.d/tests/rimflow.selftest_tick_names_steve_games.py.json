@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_names_steve_games.py",
+  "inputs": [
+    "design/specs/2026-11-23-tick-names-steve-games/boundary.md"
+  ],
+  "seconds": 4.0
+}

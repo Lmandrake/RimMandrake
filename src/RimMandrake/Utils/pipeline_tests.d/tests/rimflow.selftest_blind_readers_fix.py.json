@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_blind_readers_fix.py",
+  "inputs": [
+    "design/specs/2026-11-25-blind-readers-fix/boundary.md"
+  ],
+  "seconds": 0.5
+}

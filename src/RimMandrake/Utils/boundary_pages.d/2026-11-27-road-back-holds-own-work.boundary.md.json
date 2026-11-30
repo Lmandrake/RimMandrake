@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-road-back-holds-own-work/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_road_back_holds_own_work.py"
+}

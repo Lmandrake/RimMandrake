@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_shared_lists.py",
+  "seconds": 2,
+  "inputs": [
+    "design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md",
+    "src/RimMandrake/Utils/pipeline_tests.d/*",
+    "src/RimMandrake/Utils/boundary_pages.d/*"
+  ],
+  "_why": "RIMMANDRAKE_SPLIT_SHARED_LISTS_ONE_FILE_PER_ROW: the two shared lists, one file per row"
+}

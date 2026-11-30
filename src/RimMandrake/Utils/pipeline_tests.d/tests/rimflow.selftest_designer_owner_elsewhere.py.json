@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_designer_owner_elsewhere.py",
+  "seconds": 0.7
+}

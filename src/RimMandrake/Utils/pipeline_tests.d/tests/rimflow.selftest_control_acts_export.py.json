@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_control_acts_export.py",
+  "seconds": 1.6
+}

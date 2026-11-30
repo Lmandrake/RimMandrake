@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-weekly-crystallize-run/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_crystallize_weekly.py"
+}

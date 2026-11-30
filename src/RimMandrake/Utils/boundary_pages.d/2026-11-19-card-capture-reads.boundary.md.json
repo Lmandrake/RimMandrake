@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-card-capture-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_card_capture_reads.py"
+}

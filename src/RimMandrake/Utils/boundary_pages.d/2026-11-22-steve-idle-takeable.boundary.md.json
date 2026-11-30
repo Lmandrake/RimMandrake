@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-steve-idle-takeable/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_steve_idle_takeable.py"
+}

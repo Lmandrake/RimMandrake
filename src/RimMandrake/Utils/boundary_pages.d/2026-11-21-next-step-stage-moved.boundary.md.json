@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-next-step-stage-moved/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_next_step_stage_moved.py"
+}

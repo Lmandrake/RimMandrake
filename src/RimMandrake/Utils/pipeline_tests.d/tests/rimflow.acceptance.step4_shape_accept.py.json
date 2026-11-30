@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/step4_shape_accept.py",
+  "seconds": 1
+}

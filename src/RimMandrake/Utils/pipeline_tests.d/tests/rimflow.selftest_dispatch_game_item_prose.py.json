@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py",
+  "inputs": [
+    "design/specs/2026-11-29-dispatch-game-item-prose/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/Utils/testq/ingest.py",
+    "src/RimMandrake/rimflow/ticket_preflight.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_ONE_SHARE: the claim preflight refused the Pyrelands visit 1 driver and its share run on E12, because the Dispatch step filed both game-up items with no prose (2026-11-29)"
+}

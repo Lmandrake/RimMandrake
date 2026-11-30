@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_account_actuator_drain.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/account_actuator.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/account_plan.seed.json",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-20-account-drain/boundary.md"
+  ]
+}

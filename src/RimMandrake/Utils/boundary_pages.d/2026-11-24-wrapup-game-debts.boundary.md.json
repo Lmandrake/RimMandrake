@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-wrapup-game-debts/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wrapup_void_relaunch.py"
+}

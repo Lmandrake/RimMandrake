@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-new-machinery-review/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_new_machinery_review.py"
+}

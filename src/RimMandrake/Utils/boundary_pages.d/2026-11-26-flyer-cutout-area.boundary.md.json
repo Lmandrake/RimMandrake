@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-flyer-cutout-area/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_flyer_cutout_area.py"
+}

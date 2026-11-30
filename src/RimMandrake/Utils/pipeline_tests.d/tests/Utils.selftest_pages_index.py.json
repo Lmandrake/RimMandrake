@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_pages_index.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/pages_index.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/Utils/codebase_now.py",
+    "src/RimMandrake/Utils/ops_watch.py",
+    "design/specs/2026-11-24-monitors-consolidated/boundary.md"
+  ]
+}

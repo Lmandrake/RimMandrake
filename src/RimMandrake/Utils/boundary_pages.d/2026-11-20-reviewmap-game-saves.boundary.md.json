@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-reviewmap-game-saves/boundary.md",
+  "tests": "src/RimMandrake/Utils/modcheck/selftest_reviewmap_game_saves.py"
+}

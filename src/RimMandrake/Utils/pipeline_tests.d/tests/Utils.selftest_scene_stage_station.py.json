@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_stage_station.py",
+  "seconds": 0.2,
+  "inputs": [
+    "src/RimMandrake/Utils/scene*",
+    "design/specs/2026-11-23-scene-library/boundary.md"
+  ]
+}

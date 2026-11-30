@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-time-budgets/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_time_budget_lint.py"
+}

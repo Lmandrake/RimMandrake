@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_scene_look_calibration.py",
+  "seconds": 0.5
+}

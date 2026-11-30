@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-vv-negative-control/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_vv_negative_control.py"
+}

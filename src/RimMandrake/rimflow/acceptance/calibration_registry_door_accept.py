@@ -14,7 +14,6 @@ unrelated .json file selects nothing (so "select it for everything" does not pas
 
 Expected on a correct result: `PASS 3/3`. The builder does not edit this file.
 """
-import json
 import os
 import sys
 
@@ -23,7 +22,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 import publish as P  # noqa: E402
 
 TEST = "src/RimMandrake/rimflow/selftest_calibration_rows_current.py"
-cfg = json.load(open(os.path.join(ROOT, P.PIPELINE_TESTS), encoding="utf-8"))
+cfg = P.pipeline_cfg(ROOT)      # pipeline_tests.d, one file per row
 
 
 def selected(path):

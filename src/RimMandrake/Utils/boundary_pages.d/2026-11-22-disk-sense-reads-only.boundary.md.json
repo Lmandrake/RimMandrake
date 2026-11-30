@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-disk-sense-reads-only/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_disk_sense.py"
+}

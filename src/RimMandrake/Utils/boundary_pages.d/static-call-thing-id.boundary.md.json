@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/static-call-thing-id/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_static_call_args_core.py"
+}

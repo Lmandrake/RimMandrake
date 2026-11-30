@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_pipeline_pause.py",
+  "seconds": 10.1
+}

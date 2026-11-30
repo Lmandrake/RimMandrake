@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ops_escalate.py",
+  "inputs": [
+    "design/specs/2026-11-26-ops-sonnet-revisits-escalate/boundary.md",
+    "src/RimMandrake/rimflow/ops_escalate.py",
+    "src/RimMandrake/rimflow/dispatcher_schedule.json",
+    "src/RimMandrake/rimflow/roles/operations.md"
+  ],
+  "seconds": 9.0
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-codex-lane/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_codex_lane.py"
+}

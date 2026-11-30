@@ -11,7 +11,7 @@
 # realigns the clone's main with `git reset --keep` only when every local commit is already upstream, else
 # says why not (stderr). LAND_SYNC=0 skips that. stdout stays the one PUBLISHED line.
 # In a helper run (RM_ROLE_UNIT set), a landing that changes a path ./publish runs pipeline tests for (land_door.py
-# reads the landing tree's pipeline_tests.json) is REFUSED and names ./publish: land.sh runs no door checks, and a
+# reads the landing tree's pipeline_tests.d) is REFUSED and names ./publish: land.sh runs no door checks, and a
 # second door would drift from publish.py's (RIMMANDRAKE_GATE_HELPER_LAND_SH_RED_LINT_SLIPPED_PAST). An unreadable
 # list is COULD NOT LOOK, exit 5, and nothing lands. Page: design/specs/2026-11-28-land-sh-helper-door/boundary.md.
 # Env: LAND_REPO (default: the clone the cwd is in), LAND_REMOTE (origin), LAND_BRANCH (main), LAND_SYNC (1).
@@ -47,17 +47,15 @@ covered() {
 }
 
 TMPB="${TMPDIR:-/tmp}/land.$$"; IDX="$TMPB.idx"
-trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.cfg" "$TMPB.hits" "$IDX"' EXIT
+trap 'rm -f "$TMPB" "$TMPB.push" "$TMPB.door" "$TMPB.hits" "$IDX"' EXIT
 
 # a helper run lands no path that ./publish checks at its door: refuse it and name ./publish
 door() {
   [ -n "${RM_ROLE_UNIT:-}" ] || return 0
-  PT=src/RimMandrake/Utils/pipeline_tests.json
-  git cat-file -e "$T:$PT" 2>/dev/null || return 0          # a tree with no pipeline list has no pipeline checks
-  git show "$T:$PT" > "$TMPB.cfg" 2>/dev/null || cnl "cannot read $PT of the landing tree; nothing landed"
   git -c core.quotePath=false diff-tree --no-commit-id --name-only -r "$UP" "$T" > "$TMPB.door" \
     || cnl "cannot list the paths this landing changes; nothing landed"
-  rc=0; python3 "$HERE/land_door.py" "$TMPB.cfg" < "$TMPB.door" > "$TMPB.hits" || rc=$?
+  # land_door.py reads the landing tree's pipeline_tests.d (one file per row) with git; no list there: exit 0
+  rc=0; python3 "$HERE/land_door.py" "$T" < "$TMPB.door" > "$TMPB.hits" || rc=$?
   case $rc in
     0) return 0;;
     3) die "this helper run ($RM_ROLE_UNIT) lands pipeline paths, which ./publish checks at its door and land.sh does not: \

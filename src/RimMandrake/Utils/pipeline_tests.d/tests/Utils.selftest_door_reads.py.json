@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_door_reads.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/door_reads_hook/*.py",
+    "design/specs/2026-11-26-door-reads/boundary.md"
+  ]
+}

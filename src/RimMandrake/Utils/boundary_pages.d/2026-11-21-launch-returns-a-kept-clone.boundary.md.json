@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-launch-returns-a-kept-clone/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_detached_helper.py"
+}

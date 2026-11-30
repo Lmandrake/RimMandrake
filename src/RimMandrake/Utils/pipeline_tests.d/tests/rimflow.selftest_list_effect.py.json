@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_list_effect.py",
+  "seconds": 4
+}

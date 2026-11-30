@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_source_escapes.py",
+  "seconds": 4,
+  "inputs": [
+    "*.py"
+  ],
+  "_why": "RIMMANDRAKE_REPAIR_FLOWWORKS_REPIN_REFUSAL_AND_ESCAPE_WARNING: an invalid escape's SyntaxWarning failed a run-end publish note (2026-11-25T09:33Z); every tracked .py compiles with SyntaxWarning as an error"
+}

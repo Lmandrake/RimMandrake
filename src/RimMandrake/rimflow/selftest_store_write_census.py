@@ -259,13 +259,19 @@ if C is not None:
     ok(blind.get("status") == "could_not_look" and "probe" in (blind.get("cause") or ""),
        "a hook that cannot run is could_not_look with its cause (%r: %r)" % (blind.get("status"), blind.get("cause")))
 
-    def utils(root, text):
-        d = os.path.join(root, "src", "RimMandrake", "Utils")
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "pipeline_tests.json"), "w") as f:
-            f.write(text)
+    def utils(root, cfg):
+        """Write the pipeline list `cfg` (a dict) as its folder, one file per row; a str is written as a bad row."""
+        sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+        import shared_lists
+        if isinstance(cfg, dict):
+            shared_lists.write_pipeline_tests(root, cfg)
+            return
+        shared_lists.write_pipeline_tests(root, {})
+        os.makedirs(os.path.join(root, shared_lists.PIPELINE_DIR, "tests"), exist_ok=True)
+        with open(os.path.join(root, shared_lists.PIPELINE_DIR, "tests", "bad.json"), "w") as f:
+            f.write(cfg)
     rm = fixture(["fx_helper.py"])
-    utils(rm, json.dumps({"tests": [{"test": "src/RimMandrake/Utils/selftest_gone.py"}]}))
+    utils(rm, {"tests": [{"test": "src/RimMandrake/Utils/selftest_gone.py"}]})
     rb = fixture(["fx_reader.py", "selftest_fx_reader.py"])
     utils(rb, "{not json")
     roots += [rm, rb]
@@ -273,7 +279,7 @@ if C is not None:
     ok(a.get("status") == "could_not_look" and "missing" in (a.get("cause") or ""),
        "a configured test that does not exist, and nothing else to run, is could_not_look (%r)" % a.get("cause"))
     ok(b.get("status") == "could_not_look" and "test list" in (b.get("cause") or ""),
-       "an unreadable pipeline_tests.json is could_not_look, not a crash (%r)" % b.get("cause"))
+       "an unreadable pipeline_tests.d row is could_not_look, not a crash (%r)" % b.get("cause"))
 
 # the oracle's four answers, by exit code
 r1 = fixture(ALL)
@@ -317,9 +323,9 @@ if C is not None:
         json.dump(good, f)
     rc, out = oracle(r2, args=("--writers-only", "--census", forged))
     ok(rc == 2, "oracle --census: a whole record of this tree is read as measured (exit %s: %s)" % (rc, tail(out)))
-    utils(r2, json.dumps({"tests": [{"test": "src/RimMandrake/rimflow/selftest_fx_reader.py"}]}))
+    utils(r2, {"tests": [{"test": "src/RimMandrake/rimflow/selftest_fx_reader.py"}]})
     rc, out = oracle(r2, args=("--writers-only", "--census", forged))
-    ok(rc == 3 and "other code" in out, "oracle --census: a record taken before pipeline_tests.json changed is "
+    ok(rc == 3 and "other code" in out, "oracle --census: a record taken before pipeline_tests.d changed is "
        "COULD NOT LOOK (exit %s: %s)" % (rc, tail(out)))
 
 # the store clauses: a JSON view must be an object, an archive must be a file

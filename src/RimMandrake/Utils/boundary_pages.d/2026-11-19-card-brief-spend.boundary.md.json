@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-card-brief-spend/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_card_brief_spend.py"
+}

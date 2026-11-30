@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_boundary_check.py",
+  "inputs": [
+    "src/RimMandrake/Utils/boundary_pages.d/*"
+  ],
+  "seconds": 0.5
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-sheet-server-hook/boundary.md",
+  "tests": ".claude/hooks/selftest_block_sheet_server_start.py"
+}

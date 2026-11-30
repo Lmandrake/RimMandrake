@@ -1,0 +1,8 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/census_window_accept.py",
+  "seconds": 5,
+  "inputs": [
+    "design/specs/2026-11-23-agent-work-to-code/census/window.py",
+    "src/RimMandrake/rimflow/role_launch.py"
+  ]
+}

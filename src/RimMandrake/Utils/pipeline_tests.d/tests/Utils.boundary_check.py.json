@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/boundary_check.py",
+  "inputs": [
+    "design/specs/*/boundary.md",
+    "src/RimMandrake/Utils/boundary_pages.d/*"
+  ],
+  "seconds": 0.1
+}

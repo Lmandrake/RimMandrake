@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_run_seconds.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/testdata/run_seconds_transcript.jsonl"
+  ]
+}

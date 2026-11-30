@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stage_move_ledger.py",
+  "seconds": 0.5
+}

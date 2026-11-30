@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_coverage_judge_reads_only.py",
+  "inputs": [
+    "design/specs/2026-11-20-coverage-judge-reads-only/boundary.md"
+  ],
+  "seconds": 0.2
+}

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_progress_guard.py",
+  "seconds": 40,
+  "inputs": [
+    "src/RimMandrake/Utils/waitalive.py",
+    "design/specs/2026-11-24-progress-guard/boundary.md"
+  ]
+}

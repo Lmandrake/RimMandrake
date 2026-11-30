@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-red-dispatch-rerun-and-live-build/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_red_dispatch_build_live.py"
+}

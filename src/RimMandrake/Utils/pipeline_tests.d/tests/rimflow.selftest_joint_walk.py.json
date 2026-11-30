@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_joint_walk.py",
+  "inputs": [
+    "design/specs/2026-11-28-joint-walk/boundary.md",
+    "src/RimMandrake/Utils/walk_stage.py",
+    "src/RimMandrake/Utils/small_list.py",
+    "src/RimMandrake/Utils/modset_builder.py",
+    "src/RimMandrake/rimflow/maturation.py"
+  ],
+  "seconds": 3
+}

@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_holder_live_brief.py",
+  "seconds": 1.0
+}

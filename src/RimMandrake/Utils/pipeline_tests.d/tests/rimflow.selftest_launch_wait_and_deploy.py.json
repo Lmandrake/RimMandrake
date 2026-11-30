@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py",
+  "inputs": [
+    "design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md",
+    "design/specs/2026-11-20-launch-refusal-wait-and-deploy/plan_2026-11-20.txt"
+  ],
+  "seconds": 1.0
+}

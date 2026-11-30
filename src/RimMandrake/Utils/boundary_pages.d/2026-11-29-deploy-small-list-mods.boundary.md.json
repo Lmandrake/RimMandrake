@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-deploy-small-list-mods/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_deploy_small_list.py"
+}

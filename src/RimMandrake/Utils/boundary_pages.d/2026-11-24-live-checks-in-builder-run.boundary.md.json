@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-live-checks-in-builder-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_checks_in_builder_run.py"
+}

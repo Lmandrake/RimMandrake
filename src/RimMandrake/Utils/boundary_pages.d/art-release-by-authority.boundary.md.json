@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/art-release-by-authority/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_release_by_card.py"
+}

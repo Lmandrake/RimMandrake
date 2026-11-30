@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_conductor_waits_taken.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-wake-state-changes-only/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_run_end_wake_slim.py"
+}

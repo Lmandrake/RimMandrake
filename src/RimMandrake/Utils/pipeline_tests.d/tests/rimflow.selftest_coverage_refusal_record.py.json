@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_coverage_refusal_record.py",
+  "seconds": 0.5
+}

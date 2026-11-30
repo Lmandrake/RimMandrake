@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-his-word-passes-build-match/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_his_word_build_match.py"
+}

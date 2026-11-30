@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_road_back_holds_own_work.py",
+  "inputs": [
+    "design/specs/2026-11-27-road-back-holds-own-work/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py"
+  ],
+  "seconds": 0.3
+}

@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/guard_certificate_resume_accept.py",
+  "seconds": 1.0
+}

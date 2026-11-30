@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-half-made-pool-clone/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_take_clone_half_made.py"
+}

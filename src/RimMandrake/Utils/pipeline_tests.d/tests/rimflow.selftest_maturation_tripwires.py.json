@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_tripwires.py",
+  "inputs": [
+    "design/specs/2026-11-19-maturation-tripwires/boundary.md"
+  ],
+  "seconds": 1.5
+}

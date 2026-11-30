@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_unit_priority.py",
+  "inputs": [
+    "src/RimMandrake/Utils/systemd/rm-scratch-reap.service"
+  ],
+  "seconds": 0.2
+}

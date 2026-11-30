@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_flight_frames.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/flight_frames.py",
+    "src/RimMandrake/Utils/scene_cond.py",
+    "src/RimMandrake/Utils/conds.py",
+    "src/RimMandrake/Utils/art/selftest_flier_frames_present.py"
+  ]
+}

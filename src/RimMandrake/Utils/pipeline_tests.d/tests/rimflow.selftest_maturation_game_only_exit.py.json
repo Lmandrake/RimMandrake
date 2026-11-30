@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_game_only_exit.py",
+  "seconds": 0.3
+}

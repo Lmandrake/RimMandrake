@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_steve_lane_sweep.py",
+  "args": [
+    "--quick"
+  ],
+  "seconds": 35,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/testq.py",
+    "src/RimMandrake/Utils/testq/lane_stop.py",
+    "src/RimMandrake/Utils/testq/idle_stop.py",
+    "src/RimMandrake/Utils/testq/schema.py",
+    "src/RimMandrake/Utils/testq/steve_lane_sweep.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/account_plan_sweep.py",
+    "design/specs/2026-11-27-steve-lane-sweep/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_BUILD_STEVE_LANE_SWEEP_PAUSE_HELD_49_HOURS: a lane pause held 49.3 h (2026-11-15..17), one refusal 47 times in 11 h (2026-11-23), the account gate refused SteveDesktop 3.6 h (2026-11-26); --quick measured 35 s on 14 CPUs"
+}

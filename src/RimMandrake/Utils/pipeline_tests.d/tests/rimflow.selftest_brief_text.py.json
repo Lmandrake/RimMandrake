@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_brief_text.py",
+  "inputs": [
+    "design/specs/2026-11-24-brief-text-hash/boundary.md"
+  ],
+  "seconds": 1
+}

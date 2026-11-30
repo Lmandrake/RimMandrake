@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_stage_map_terrain.py",
+  "seconds": 0.3,
+  "inputs": [
+    "src/RimMandrake/Utils/stage_map.py"
+  ]
+}

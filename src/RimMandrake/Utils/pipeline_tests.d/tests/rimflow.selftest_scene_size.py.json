@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_scene_size.py",
+  "inputs": [
+    "design/specs/2026-11-24-scene-size/boundary.md"
+  ],
+  "seconds": 4
+}

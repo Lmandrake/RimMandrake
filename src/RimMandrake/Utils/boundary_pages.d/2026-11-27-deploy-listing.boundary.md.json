@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-deploy-listing/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_deploy_listing.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-game-names/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_game_names.py"
+}

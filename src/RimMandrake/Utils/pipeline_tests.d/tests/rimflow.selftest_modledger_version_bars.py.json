@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_modledger_version_bars.py",
+  "inputs": [
+    "design/specs/2026-11-25-ledger-follows-version-bars/boundary.md",
+    "src/RimMandrake/rimflow/modledger.py",
+    "src/RimMandrake/rimflow/modledger_backfill.py",
+    "src/RimMandrake/rimflow/maturation.py"
+  ],
+  "seconds": 0.5
+}

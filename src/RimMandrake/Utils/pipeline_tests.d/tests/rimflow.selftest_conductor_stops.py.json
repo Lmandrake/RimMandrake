@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_stops.py",
+  "inputs": [
+    "design/specs/2026-11-26-conductor-stops/boundary.md"
+  ],
+  "seconds": 1
+}

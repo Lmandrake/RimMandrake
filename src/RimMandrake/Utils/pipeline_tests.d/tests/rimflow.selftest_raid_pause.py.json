@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_raid_pause.py",
+  "inputs": [
+    "design/specs/2026-11-23-raid-tests-paused/boundary.md",
+    "src/RimMandrake/Utils/rimbridge_client.py",
+    "src/RimMandrake/Utils/testq/pipeline_admit.py",
+    "src/RimMandrake/Utils/modcheck/suite.py",
+    "src/RimMandrake/Utils/modcheck/runner.py",
+    ".claude/agents/rm-bridge.md",
+    "src/RimMandrake/rimflow/roles/builder.md"
+  ],
+  "seconds": 2
+}

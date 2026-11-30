@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-lane-bundle-sweep/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_lane_sweep.py"
+}

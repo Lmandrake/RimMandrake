@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-tick-children-own-cgroup/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_own_cgroup.py"
+}

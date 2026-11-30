@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_host_work_switch.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/host_work_switch*",
+    "src/RimMandrake/rimflow/work_bundle.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "design/specs/2026-11-25-stevedesktop-work-vetted/boundary.md"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_VET_WORK_BOUND_FOR_STEVEDESKTOP_HE_SAW_FIREHAWK_AGAIN: the owner's pipeline-only order had no switch a program read, and bundles took old unvetted tickets (2026-11-25)"
+}

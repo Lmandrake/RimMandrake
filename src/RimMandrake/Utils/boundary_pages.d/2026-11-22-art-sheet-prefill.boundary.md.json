@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-art-sheet-prefill/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_prefill_keep_ts.py"
+}

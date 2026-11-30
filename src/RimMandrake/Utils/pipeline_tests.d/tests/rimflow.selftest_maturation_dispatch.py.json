@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_dispatch.py",
+  "seconds": 73.3
+}

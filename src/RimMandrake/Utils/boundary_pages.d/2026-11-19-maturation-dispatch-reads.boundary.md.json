@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-maturation-dispatch-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_maturation_dispatch_reads.py"
+}

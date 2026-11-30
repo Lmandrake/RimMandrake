@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_declaration_check.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/testdata/declaration_check_pyrelands_20261124.json",
+    "design/specs/2026-11-24-declaration-check/boundary.md"
+  ]
+}

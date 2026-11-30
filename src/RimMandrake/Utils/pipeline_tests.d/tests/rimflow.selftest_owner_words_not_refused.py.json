@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_owner_words_not_refused.py",
+  "seconds": 6
+}

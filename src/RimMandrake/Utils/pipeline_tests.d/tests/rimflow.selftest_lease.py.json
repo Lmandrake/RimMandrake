@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_lease.py",
+  "seconds": 29,
+  "inputs": [
+    "src/RimMandrake/rimflow/lease.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/selftest_lease.py"
+  ]
+}

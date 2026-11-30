@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-maturation-pass-tag/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_maturation_pass_tag.py"
+}

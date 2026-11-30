@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py",
+  "inputs": [
+    "design/specs/2026-11-23-one-live-run-per-mod/boundary.md",
+    "src/RimMandrake/Utils/maturation_now.py"
+  ],
+  "seconds": 14
+}

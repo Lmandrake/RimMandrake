@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-role-launch-prompt-by-file/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_role_launch_long_prompt.py"
+}

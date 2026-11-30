@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_land.py",
+  "seconds": 11.2,
+  "inputs": [
+    "src/RimMandrake/Utils/land.sh",
+    "src/RimMandrake/Utils/seat_sync.py"
+  ]
+}

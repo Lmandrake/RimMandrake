@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_live_kinds.py",
+  "inputs": [
+    "design/specs/2026-11-23-live-kinds-exit-reader/boundary.md",
+    "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+    "src/RimMandrake/Utils/testq/testq.py"
+  ],
+  "seconds": 27
+}

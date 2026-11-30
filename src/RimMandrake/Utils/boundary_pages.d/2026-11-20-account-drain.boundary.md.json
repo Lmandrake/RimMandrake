@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-account-drain/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_account_actuator_drain.py"
+}

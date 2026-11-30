@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_compare.py",
+  "seconds": 0.2,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_compare.py",
+    "design/specs/2026-11-24-play-vs-step/boundary.md"
+  ]
+}

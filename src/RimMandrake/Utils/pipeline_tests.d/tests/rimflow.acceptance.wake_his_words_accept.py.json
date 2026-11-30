@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/wake_his_words_accept.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/wake_words.py",
+    "src/RimMandrake/rimflow/seat_restart.py"
+  ],
+  "seconds": 4
+}

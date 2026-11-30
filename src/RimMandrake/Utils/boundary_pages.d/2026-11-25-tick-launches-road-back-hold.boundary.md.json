@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-tick-launches-road-back-hold/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_dispatch_road_back_hold.py"
+}

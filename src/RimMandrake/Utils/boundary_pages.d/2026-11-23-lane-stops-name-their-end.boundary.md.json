@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-lane-stops-name-their-end/boundary.md",
+  "tests": "src/RimMandrake/Utils/testq/selftest_lane_stop.py"
+}

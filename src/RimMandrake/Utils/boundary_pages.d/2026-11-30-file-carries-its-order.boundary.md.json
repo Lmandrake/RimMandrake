@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-file-carries-its-order/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_file_order.py"
+}

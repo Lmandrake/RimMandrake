@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-wrong-check-fixed-in-sitting/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py"
+}

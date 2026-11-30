@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_release_live_run.py",
+  "inputs": [
+    "design/specs/2026-11-29-release-live-run/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/selftest_visit_share.py",
+    "src/RimMandrake/rimflow/selftest_maturation.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_KEEP_CEILING_RELEASE_VALID_WHILE_LIVE_RUN_SPENDS: release rel-953a3da217d0 read stale while the FlowWorks visit driver it was made beside kept spending, so no share ran on a free ArchSmall (2026-11-29)"
+}

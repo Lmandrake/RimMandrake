@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-consumable-readers/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_pipeline_control.py"
+}

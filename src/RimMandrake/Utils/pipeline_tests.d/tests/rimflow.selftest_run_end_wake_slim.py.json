@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_run_end_wake_slim.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/run_end_wake.py",
+    "design/specs/2026-11-26-wake-state-changes-only/boundary.md"
+  ],
+  "seconds": 1
+}

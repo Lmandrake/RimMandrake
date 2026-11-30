@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_look_notes.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/look_notes.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "design/specs/2026-11-26-look-notes-moved-pins/boundary.md"
+  ]
+}

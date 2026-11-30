@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_resume_voided_blind_judge.py",
+  "seconds": 8.0
+}

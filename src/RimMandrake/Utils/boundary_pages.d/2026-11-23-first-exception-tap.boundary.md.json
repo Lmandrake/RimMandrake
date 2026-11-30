@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-first-exception-tap/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_first_exception_core.py"
+}

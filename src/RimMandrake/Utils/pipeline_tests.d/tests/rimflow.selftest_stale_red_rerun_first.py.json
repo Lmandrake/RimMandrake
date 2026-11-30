@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stale_red_rerun_first.py",
+  "inputs": [
+    "design/specs/2026-11-23-stale-red-rerun-first/boundary.md"
+  ],
+  "seconds": 0.2
+}

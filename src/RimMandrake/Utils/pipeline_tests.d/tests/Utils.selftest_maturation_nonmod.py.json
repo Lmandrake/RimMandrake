@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_nonmod.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/maturation_nonmod.py",
+    "src/RimMandrake/Utils/maturation_trend.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/item_identity.py",
+    "src/RimMandrake/rimflow/list_pipeline.py",
+    "design/specs/2026-11-22-non-mod-pipeline-section/boundary.md",
+    "src/RimMandrake/rimflow/early_look.py"
+  ]
+}

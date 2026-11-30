@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-stage-ceiling/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stage_ceiling_arrival.py"
+}

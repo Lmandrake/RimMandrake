@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_designer_stage.py",
+  "seconds": 3.3
+}

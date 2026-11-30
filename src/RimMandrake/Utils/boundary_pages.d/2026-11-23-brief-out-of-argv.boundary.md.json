@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-brief-out-of-argv/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_detached_helper.py"
+}

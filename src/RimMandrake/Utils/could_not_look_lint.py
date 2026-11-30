@@ -2,7 +2,7 @@
 """Lint: "could not look" read as "nothing there" in pipeline code (RIMMANDRAKE_SHARE_PROBE_RESULT_TYPE_NINE_FILES_ROLL_OWN).
 
 Page: design/specs/2026-11-19-probe-result/boundary.md; design 01-design.md §5.5 part 2 (review-growth-cycle). Built like
-call_deadline_lint.py. In the .py files matched by `pipeline_files` in pipeline_tests.json (selftests skipped), two
+call_deadline_lint.py. In the .py files matched by `pipeline_files` in pipeline_tests.d (selftests skipped), two
 shapes are found by AST (comments and docstrings never trip them):
 
   or-empty               `<call> or []`, also `{}`, `()`, `0`, `None`, `""`, `list()`/`dict()`/`set()`: a read that
@@ -32,7 +32,10 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-PIPELINE_TESTS = os.path.join(HERE, "pipeline_tests.json")
+sys.path.insert(0, HERE)
+import shared_lists  # noqa: E402
+
+PIPELINE_TESTS = os.path.join(REPO, shared_lists.PIPELINE_DIR)
 ALLOWLIST = os.path.join(HERE, "could_not_look_allowlist.json")
 EMPTY_CALLS = {"list", "dict", "set", "tuple", "str"}
 DEFS = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
@@ -98,8 +101,7 @@ def places_in(path):
 
 def pipeline_py(repo=REPO):
     """-> the repo-relative non-selftest .py files pipeline_files names. Raises OSError/ValueError/KeyError."""
-    with open(os.path.join(repo, os.path.relpath(PIPELINE_TESTS, REPO)), encoding="utf-8") as fh:
-        globs = json.load(fh)["pipeline_files"]
+    globs = shared_lists.need_pipeline_tests(repo)["pipeline_files"]
     files = {os.path.relpath(p, repo).replace(os.sep, "/") for g in globs for p in glob.glob(os.path.join(repo, g))}
     return sorted(f for f in files if f.endswith(".py") and not os.path.basename(f).startswith("selftest"))
 

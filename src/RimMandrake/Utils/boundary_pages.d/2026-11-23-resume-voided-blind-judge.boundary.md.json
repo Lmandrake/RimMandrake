@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-resume-voided-blind-judge/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_resume_voided_blind_judge.py"
+}

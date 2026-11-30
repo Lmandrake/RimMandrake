@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-fast-add-lane/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_fast_add.py"
+}

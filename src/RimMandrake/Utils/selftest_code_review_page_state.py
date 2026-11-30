@@ -171,7 +171,7 @@ def t_could_not_look_is_its_own_answer():
     root("nolist", {"design/specs/p/boundary.md": "tests/t_p.py"})
     CRS.PAGES = {}
     old = CRS.BC.PAGES_UNREADABLE
-    CRS.BC.PAGES_UNREADABLE = "boundary_pages.json: planted parse error"
+    CRS.BC.PAGES_UNREADABLE = "boundary_pages.d: planted parse error"
     try:
         rc, rows = check("src/pkg/one.py")
     finally:

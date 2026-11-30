@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-stage-host/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_stage_host.py"
+}

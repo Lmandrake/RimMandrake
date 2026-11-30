@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-list-drift-at-launch/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_list_drift_at_launch.py"
+}

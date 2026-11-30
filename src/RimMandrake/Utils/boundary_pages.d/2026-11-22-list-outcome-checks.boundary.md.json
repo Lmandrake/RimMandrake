@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-list-outcome-checks/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_list_effect.py"
+}

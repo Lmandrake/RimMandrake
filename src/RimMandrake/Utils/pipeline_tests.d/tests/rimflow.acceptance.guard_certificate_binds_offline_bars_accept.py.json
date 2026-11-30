@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/guard_certificate_binds_offline_bars_accept.py",
+  "seconds": 0.5
+}

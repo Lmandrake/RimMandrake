@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-detached-game-env/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_detached_game_env.py"
+}

@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_account_plan_sweep.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/account_plan_sweep.py",
+    "src/RimMandrake/Utils/selftest_account_plan_sweep.py",
+    "src/RimMandrake/Utils/account_actuator.py",
+    "src/RimMandrake/Utils/account_end.py",
+    "src/RimMandrake/Utils/account_usage.py",
+    ".claude/hooks/switch_checkpoint_signal.py"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-preflight-stops-at-pickup/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_preflight_enforce.py"
+}

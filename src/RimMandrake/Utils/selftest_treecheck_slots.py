@@ -125,9 +125,9 @@ def door_repo(tmp, pipeline=False):
     json.dump({"timeout_s": 120, "skip_when_only": ["ledger/*.jsonl"], "checks": [{"test": "probe.py", "fix": "f"}]},
               open(os.path.join(repo, P.TREE_CHECKS), "w"))
     if pipeline:
-        json.dump({"timeout_s": 120, "pipeline_files": ["pipe/*.py"],
-                   "tests": [{"test": "probe.py", "inputs": ["pipe/*.py"]}]},
-                  open(os.path.join(repo, P.PIPELINE_TESTS), "w"))
+        import shared_lists
+        shared_lists.write_pipeline_tests(repo, {"timeout_s": 120, "pipeline_files": ["pipe/*.py"],
+                                                 "tests": [{"test": "probe.py", "inputs": ["pipe/*.py"]}]})
     os.makedirs(os.path.join(repo, "pipe"))
     open(os.path.join(repo, "pipe", "a.py"), "w").write("x = 1\n")
     g("init", "-q", "-b", "main", repo, cwd=tmp)

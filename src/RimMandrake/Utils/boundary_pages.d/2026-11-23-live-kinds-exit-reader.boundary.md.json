@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-live-kinds-exit-reader/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_kinds.py"
+}

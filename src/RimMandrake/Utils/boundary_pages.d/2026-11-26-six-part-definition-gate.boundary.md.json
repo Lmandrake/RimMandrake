@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-six-part-definition-gate/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_definition_gate.py"
+}

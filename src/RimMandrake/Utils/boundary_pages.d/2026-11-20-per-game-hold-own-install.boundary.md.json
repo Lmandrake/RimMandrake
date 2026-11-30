@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-per-game-hold-own-install/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_game_hold_split_install.py"
+}

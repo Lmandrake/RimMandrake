@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_modledger_backfill.py",
+  "seconds": 0.4
+}

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_modset_about_enomem.py",
+  "inputs": [
+    "src/RimMandrake/Utils/modset_builder.py"
+  ],
+  "seconds": 0.3
+}

@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_reviewer_not_author.py",
+  "inputs": [
+    "design/specs/2026-11-29-reviewer-not-maker/boundary.md",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/code_review_status.py",
+    "src/RimMandrake/Utils/review_identity.py"
+  ],
+  "seconds": 3,
+  "_why": "CODE_REVIEW_ENFORCE_REVIEWER_NOT_AUTHOR: the r9 hose fixer marked its own 10 files clean (2bb9d38c30) and the next reviewer skipped them; fresh_reader.py file then owes such a file no reader"
+}

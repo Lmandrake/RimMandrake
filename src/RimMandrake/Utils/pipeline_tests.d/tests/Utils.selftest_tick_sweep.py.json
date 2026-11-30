@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_tick_sweep.py",
+  "seconds": 13,
+  "inputs": [
+    "design/specs/2026-11-27-tick-sweep/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_BUILD_TICK_SWEEP_SLACK_KEPT_TICKETS_45_HOURS: the real maturation tick over a simulated day; a passed mod kept 2 tickets 45 h, a lane refusal spent visit checks, a steward held a deploy it may not do (2026-11-24); the imports tie it to maturation_dispatch, maturation_autonomy, conductor_stops and visit_feed; measured 12.9 s"
+}

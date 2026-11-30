@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-ceiling-raise-free-game/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ceiling_raise.py"
+}

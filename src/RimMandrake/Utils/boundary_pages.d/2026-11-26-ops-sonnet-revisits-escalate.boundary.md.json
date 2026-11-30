@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-ops-sonnet-revisits-escalate/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ops_escalate.py"
+}

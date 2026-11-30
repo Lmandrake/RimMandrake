@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-judge-start-keeps-pass/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_judge_start_keeps_pass.py"
+}

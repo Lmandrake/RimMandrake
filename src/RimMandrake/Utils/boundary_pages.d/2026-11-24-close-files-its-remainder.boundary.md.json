@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-close-files-its-remainder/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_close_remainder.py"
+}

@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_build_match.py",
+  "seconds": 0.1
+}

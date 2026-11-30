@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_fast_add.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/fast_add.py",
+    "src/RimMandrake/rimflow/roles/fast_add.md",
+    "src/RimMandrake/rimflow/bar_rule.py",
+    "src/RimMandrake/rimflow/mod_owner_hold.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/rimflow/item_identity.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "design/specs/2026-11-28-fast-add-lane/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_BUILD_FAST_ADD_LANE_ONE_IDEA_NOT_WHOLE_PIPELINE: one small idea of his to the game without every stage (2026-11-28)"
+}

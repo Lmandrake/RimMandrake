@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_coverage_signoff.py",
+  "inputs": [
+    "design/specs/2026-11-19-coverage-signoff-and-slots/boundary.md"
+  ],
+  "seconds": 0.1
+}

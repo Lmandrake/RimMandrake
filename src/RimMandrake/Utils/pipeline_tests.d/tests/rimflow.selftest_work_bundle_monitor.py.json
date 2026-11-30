@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_work_bundle_monitor.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/work_bundle_monitor*",
+    "design/specs/2026-11-25-temporary-work-bundle-monitor/boundary.md",
+    "src/RimMandrake/contracts/blind.py",
+    "src/RimMandrake/contracts/blind_core.py",
+    "src/RimMandrake/rimflow/delegated_digest.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "src/RimMandrake/rimflow/role_launch.py"
+  ],
+  "seconds": 1
+}

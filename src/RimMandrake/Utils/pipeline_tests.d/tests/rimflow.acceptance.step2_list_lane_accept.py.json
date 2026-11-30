@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/step2_list_lane_accept.py",
+  "seconds": 1
+}

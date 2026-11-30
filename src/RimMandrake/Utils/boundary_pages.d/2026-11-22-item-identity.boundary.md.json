@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-item-identity/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_item_identity.py"
+}

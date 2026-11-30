@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/art-x-delete/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_x_ban_hardening.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-code-review-calibration/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_code_review_calibration.py"
+}

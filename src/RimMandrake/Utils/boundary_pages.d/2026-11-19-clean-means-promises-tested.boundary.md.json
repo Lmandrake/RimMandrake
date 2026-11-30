@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-clean-means-promises-tested/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_code_review_page_state.py"
+}

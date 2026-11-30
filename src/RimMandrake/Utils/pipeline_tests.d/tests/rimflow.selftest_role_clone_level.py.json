@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_role_clone_level.py",
+  "seconds": 6.0
+}

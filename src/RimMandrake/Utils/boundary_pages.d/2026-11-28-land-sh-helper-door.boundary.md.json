@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-land-sh-helper-door/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_land_door.py"
+}

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_guard_relation.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/gaps.py",
+    "src/RimMandrake/rimflow/rerun_relation.py"
+  ]
+}

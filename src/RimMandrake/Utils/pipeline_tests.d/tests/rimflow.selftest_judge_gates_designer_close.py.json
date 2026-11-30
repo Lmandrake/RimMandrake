@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_gates_designer_close.py",
+  "inputs": [
+    "design/specs/2026-11-19-judge-gates-and-designer-close/boundary.md"
+  ],
+  "seconds": 0.7
+}

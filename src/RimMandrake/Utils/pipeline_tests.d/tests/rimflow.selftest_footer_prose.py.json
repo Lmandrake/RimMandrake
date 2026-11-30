@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_footer_prose.py",
+  "seconds": 6,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/brief_commands.py",
+    "src/RimMandrake/rimflow/fixer_rule.py",
+    "src/RimMandrake/rimflow/form_fault.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/Utils/lessons.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/guiding_prose*",
+    "design/specs/2026-11-19-plain-english-rule-docs/rule_doc_lint.py",
+    "LEXICON.md",
+    "design/specs/2026-11-26-footer-prose/boundary.md"
+  ]
+}

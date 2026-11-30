@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_record_readers.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/stop_resume.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/Utils/fleet_mods.py",
+    "design/specs/2026-11-24-record-readers/boundary.md"
+  ]
+}

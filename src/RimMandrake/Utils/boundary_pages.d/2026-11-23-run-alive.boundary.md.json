@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-run-alive/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_run_alive.py"
+}

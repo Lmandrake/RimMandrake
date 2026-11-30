@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-wake-his-words/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wake_words.py"
+}

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_follow_through.py",
+  "inputs": [
+    "design/specs/2026-11-23-follow-through-audit/boundary.md",
+    "src/RimMandrake/Utils/follow_through_reader.md"
+  ],
+  "seconds": 2
+}

@@ -1,0 +1,9 @@
+{
+  "test": ".claude/hooks/selftest_block_orphan_item_prose.py",
+  "seconds": 6.3,
+  "any_change": true,
+  "inputs": [
+    ".claude/hooks/block_orphan_item_prose.py"
+  ],
+  "_why": "RIMMANDRAKE_CLEAN_NIGHTLY_SWEEP_ONCE_THEN_RED_RINGS: a whole-tree guard too slow for publish_tree_checks.json was named nightly_only, but the nightly checks finished mods only since 2026-11-15, so it ran nowhere and went red on main unseen (2026-11-26). any_change: it runs at the door when a file it reads changes. The guard itself runs in pre-push; its selftest runs when the guard changes."
+}

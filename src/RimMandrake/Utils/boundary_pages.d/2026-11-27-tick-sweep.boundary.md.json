@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-tick-sweep/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_tick_sweep.py"
+}

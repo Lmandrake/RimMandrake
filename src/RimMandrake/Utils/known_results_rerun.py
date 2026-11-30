@@ -5,7 +5,7 @@ The outcome check of RIMMANDRAKE_KEY_TESTQ_SKIP_CACHE_ON_INPUTS. It runs a fixed
 back, on a fresh private ledger. Nothing changes between the two runs, so every test that the second run runs again had
 only the instrument's reasons to run. The check holds when the second run answers at least BAR of the sample.
 
-The sample is every STRIDE-th test of pipeline_tests.json (the tests ./publish runs, so the reruns that happen most).
+The sample is every STRIDE-th test of pipeline_tests.d (in row file name order) (the tests ./publish runs, so the reruns that happen most).
 It is a stride over the list, never a hand-picked set of tests known to cache.
 
 Measured 2026-11-26 on SteveDesktop, 39 tests (stride 6): 5 of 39 answered before the fix (all 34 refusals carried the
@@ -27,7 +27,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 RUNNER = HERE / "run_selftests.py"
-PIPELINE_TESTS = HERE / "pipeline_tests.json"
+sys.path.insert(0, str(HERE))
+import shared_lists  # noqa: E402
+
 STRIDE = 12             # about 20 tests: two runs fit well inside list_effect's 600 s cmd deadline
 BAR = 1 / 4             # stride 12, 2026-11-26: 2 of 20 answered before the fix, 7 of 20 after it. A quarter (5) lies
                         # between the two with room on both sides for a test that a busy machine refuses once
@@ -36,7 +38,7 @@ LINE = re.compile(r"known results: (\d+)/(\d+) answered")
 
 
 def sample(stride: int) -> list:
-    tests = [t.get("test") for t in json.loads(PIPELINE_TESTS.read_text())["tests"]]
+    tests = [t.get("test") for t in shared_lists.need_pipeline_tests(str(REPO))["tests"]]
     return [t for t in tests[::stride] if t and (REPO / t).is_file()]
 
 
@@ -66,7 +68,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     tests = sample(a.stride)
     if not tests:
-        print("UNMEASURED: no sample (pipeline_tests.json names no test file that exists)")
+        print("UNMEASURED: no sample (pipeline_tests.d names no test file that exists)")
         return 2
     # The ledger must live on a local disk: /mnt is outside what the tracer can follow, and the runner's own default
     # state stays untouched so this check never seeds or reads the ledger of real runs.

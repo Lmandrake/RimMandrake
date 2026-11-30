@@ -1066,9 +1066,17 @@ def landing_rev(top, *, require_fetch=False):
     return tip, "HEAD replayed onto origin/main %s" % up[:12]
 
 
-PIPELINE_TESTS = os.path.join("src", "RimMandrake", "Utils", "pipeline_tests.json")
+PIPELINE_TESTS = os.path.join("src", "RimMandrake", "Utils", "pipeline_tests.d")   # one file per row (shared_lists.py)
 TREECHECK_GATE = ".treecheck-slots"      # under RM_ROOT: one line per machine (treecheck_slots.py)
 CHECK_GATE = ".check-slots"              # under RM_ROOT: the machine's bound on live door checks (treecheck_slots.check_slot)
+
+
+def pipeline_cfg(tree):
+    """-> the pipeline test list of the tree at `tree` (shared_lists.read_pipeline_tests: the folder PIPELINE_TESTS, one
+    file per row), or None when the tree has none. Raises shared_lists.Unreadable (a ValueError) when a row is bad."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shared_lists
+    return shared_lists.read_pipeline_tests(tree)
 
 
 def door_checks(top, changed, *, landing=None):
@@ -1112,9 +1120,8 @@ def text_door(top, changed, *, landing=None):
     if not os.path.isfile(os.path.join(top, TREE_CHECKS)):
         return False
     tcfg = json.load(open(os.path.join(top, TREE_CHECKS), encoding="utf-8"))
-    pp = os.path.join(top, PIPELINE_TESTS)
-    pcfg = json.load(open(pp, encoding="utf-8")) if os.path.isfile(pp) else {}
-    if not text_only(changed, tcfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ())):
+    pcfg = pipeline_cfg(top)                   # None: no pipeline list here, so no path is a pipeline file
+    if not text_only(changed, tcfg.get("skip_when_only", ()), pcfg["pipeline_files"] if pcfg else ()):
         return False
     clone = is_clone_top(top)
     if clone:
@@ -1148,7 +1155,7 @@ def _text_checks(top, tree, changed, committed=False):
         checks = [c for c in tcfg.get("checks", ()) if c.get("reads_text", True) is not False]
         if checks:
             _run_tree_checks(tree, dict(tcfg, checks=checks))
-    pcfg = _committed(tree, PIPELINE_TESTS)
+    pcfg = pipeline_cfg(tree)
     if not pcfg or not _any_change_hit(changed, pcfg):
         return
     if os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip():
@@ -1212,7 +1219,7 @@ def pipeline_selection(top, changed, cfg):
 
 
 def _any_change_hit(changed, cfg):
-    """True when a test marked `any_change` in pipeline_tests.json has an `inputs` glob that the change matches. Such a
+    """True when a test marked `any_change` in pipeline_tests.d has an `inputs` glob that the change matches. Such a
     test guards a rule over files that are not all pipeline files (selftest_no_bare_cuts: a cut can land in any rimflow or
     Utils tool), so it runs at the door even when no pipeline_files path changed."""
     return any(c.get("any_change") and fnmatch.fnmatch(p, g) for c in cfg.get("tests", ())
@@ -1220,17 +1227,16 @@ def _any_change_hit(changed, cfg):
 
 
 def pipeline_checks(top, changed, gate=None):
-    """The Maturation Pipeline's tests at the door (pipeline_tests.json; owner by card 2026-11-15, nightly is the wrong
-    phase for fluid code): a change touching a pipeline file runs the pipeline tests whose inputs it touches and
-    refuses on a red. -> seconds added (0.0 when nothing ran), or raises Refuse."""
-    cfg_path = os.path.join(top, PIPELINE_TESTS)
-    if not os.path.isfile(cfg_path) or changed == []:
+    """The Maturation Pipeline's tests at the door (pipeline_tests.d, one file per row; owner by card 2026-11-15,
+    nightly is the wrong phase for fluid code): a change touching a pipeline file runs the pipeline tests whose inputs
+    it touches and refuses on a red. -> seconds added (0.0 when nothing ran), or raises Refuse."""
+    if not os.path.isdir(os.path.join(top, PIPELINE_TESTS)) or changed == []:
         return 0.0
     skip = os.environ.get("RM_PUBLISH_SKIP_PIPELINE_CHECKS", "").strip()
     if skip:
         print("pipeline checks SKIPPED by RM_PUBLISH_SKIP_PIPELINE_CHECKS: %s" % skip)
         return 0.0
-    cfg = json.load(open(cfg_path, encoding="utf-8"))
+    cfg = pipeline_cfg(top)
     if changed is None:     # no origin/main to diff against: what the change touches is unknown, so nothing is skipped
         print("pipeline checks: the change set is unknown (no origin/main here), so every pipeline test runs")
     elif not any(fnmatch.fnmatch(p, g) for p in changed for g in cfg.get("pipeline_files", ())) \
@@ -1241,7 +1247,7 @@ def pipeline_checks(top, changed, gate=None):
     base = door_base(top)
     if is_clone_top(top):
         with full_head_tree(top) as full:
-            cfg = _committed(full, PIPELINE_TESTS)
+            cfg = pipeline_cfg(full)
             return _run_pipeline_checks(full, changed, cfg, base, committed=True) if cfg else 0.0
     return _run_pipeline_checks(top, changed, cfg, base)
 

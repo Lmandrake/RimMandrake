@@ -75,8 +75,10 @@ def page(rel, *names):
 
 
 def listed(rel):
-    """A test file exists and src/RimMandrake/Utils/pipeline_tests.json runs it at ./publish."""
+    """A test file exists and src/RimMandrake/Utils/pipeline_tests.d (one file per row) runs it at ./publish."""
     if not os.path.isfile(os.path.join(REPO, rel)):
         raise RuntimeError("no file %s" % rel)
-    with open(os.path.join(REPO, "src/RimMandrake/Utils/pipeline_tests.json"), encoding="utf-8") as f:
-        return rel in f.read()
+    import sys
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import shared_lists
+    return any(t["test"] == rel for t in shared_lists.need_pipeline_tests(REPO)["tests"])

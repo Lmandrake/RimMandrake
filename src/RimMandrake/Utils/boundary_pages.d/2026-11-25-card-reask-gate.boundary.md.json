@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-card-reask-gate/boundary.md",
+  "tests": ".claude/hooks/selftest_block_reasked_card.py"
+}

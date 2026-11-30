@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_shared_lists.py"
+}

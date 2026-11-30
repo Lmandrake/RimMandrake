@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_idle_stop.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/idle_stop.py",
+    "src/RimMandrake/Utils/testq/testq.py"
+  ]
+}

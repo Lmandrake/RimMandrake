@@ -95,10 +95,11 @@ def t_the_ledger_view_repair_reads_only_stale_or_missing_views(a, b):
 def t_every_form_check_is_on_a_door_list(a, b):
     """A name in FORM_CHECKS that no door list runs would never keep a commit: a typo hides a class."""
     import json
+    import shared_lists
     top = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
     listed = set()
-    for rel in (P.TREE_CHECKS, "src/RimMandrake/Utils/pipeline_tests.json"):
-        d = json.load(open(os.path.join(top, rel), encoding="utf-8"))
+    for d in (json.load(open(os.path.join(top, P.TREE_CHECKS), encoding="utf-8")),
+              shared_lists.need_pipeline_tests(top)):
         listed |= {os.path.basename(c["test"] if isinstance(c, dict) else c) for c in d.get("checks", d.get("tests", []))}
     missing = sorted(set(P.FORM_CHECKS) - listed)
     assert not missing, missing

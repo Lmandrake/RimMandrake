@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_scene_judge.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene*",
+    "design/specs/2026-11-23-bridge-v2/boundary.md",
+    "design/specs/2026-11-23-scene-judge/boundary.md"
+  ]
+}

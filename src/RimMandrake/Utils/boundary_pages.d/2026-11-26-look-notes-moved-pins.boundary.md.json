@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-look-notes-moved-pins/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_look_notes.py"
+}

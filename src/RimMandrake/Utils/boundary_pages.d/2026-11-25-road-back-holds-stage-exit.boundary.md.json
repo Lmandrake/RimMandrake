@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-road-back-holds-stage-exit/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_maturation_road_back_hold.py"
+}

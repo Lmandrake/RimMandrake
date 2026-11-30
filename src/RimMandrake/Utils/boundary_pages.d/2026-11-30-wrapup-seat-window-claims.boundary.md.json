@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-wrapup-seat-window-claims/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wrapup_seat_window_carries_claims.py"
+}

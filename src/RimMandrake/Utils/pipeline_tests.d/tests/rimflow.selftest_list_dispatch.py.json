@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_list_dispatch.py",
+  "inputs": [
+    "design/specs/2026-11-23-list-dispatch/boundary.md",
+    "src/RimMandrake/Utils/ops_watch_rules.json",
+    "src/RimMandrake/Utils/ops_watch.py"
+  ],
+  "seconds": 1
+}

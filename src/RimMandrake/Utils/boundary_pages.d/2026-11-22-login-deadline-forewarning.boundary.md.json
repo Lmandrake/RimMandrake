@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-login-deadline-forewarning/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_login_deadline.py"
+}

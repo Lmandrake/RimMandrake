@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_lock_with_owner.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene.py",
+    "src/RimMandrake/Utils/scene_world.py",
+    "src/RimMandrake/rimflow/game_lock.py",
+    "src/RimMandrake/rimflow/control.py",
+    "design/specs/2026-11-23-scene-library/boundary.md"
+  ]
+}

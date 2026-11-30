@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_names.py",
+  "inputs": [
+    "design/specs/2026-11-20-tick-names-never-refused/boundary.md",
+    "design/concepts"
+  ],
+  "seconds": 3.0
+}

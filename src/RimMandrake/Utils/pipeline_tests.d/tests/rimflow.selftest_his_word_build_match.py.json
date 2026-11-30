@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_his_word_build_match.py",
+  "inputs": [
+    "design/specs/2026-11-29-his-word-passes-build-match/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/build_match.py",
+    "src/RimMandrake/rimflow/selftest_maturation.py"
+  ],
+  "seconds": 10,
+  "_why": "RIMMANDRAKE_LET_HIS_WORD_PASS_BUILD_MATCH_HE_WALKS_ON_HIS_OK: his card \"My ok: walk the current build\" could not move FlowWorks past build_match, a clause with no owner override (2026-11-29)"
+}

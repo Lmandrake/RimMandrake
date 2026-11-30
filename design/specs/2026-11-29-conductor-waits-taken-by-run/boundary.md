@@ -6,7 +6,7 @@ Code: `src/RimMandrake/rimflow/list_dispatch.py` (the `take` row and `TAKE`), `s
 (`names_conductor`, `window_act`, `take_late`, `take_check_main`), `src/RimMandrake/rimflow/take_check.py` (the item's
 outcome check), `src/RimMandrake/rimflow/model.py` (the `wait_at`
 and `window_note` fields of an item), `src/RimMandrake/rimflow/reconcile.py` (`assess`).
-Tests: `selftest_conductor_waits_taken.py` (registered in `boundary_pages.json`) runs, for each promise, the case of the
+Tests: `selftest_conductor_waits_taken.py` (registered in `boundary_pages.d`) runs, for each promise, the case of the
 same name in `selftest_list_dispatch.py`, `selftest_owed_view.py` or `selftest_reconcile_check_decides.py`.
 
 ## Why

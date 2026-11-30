@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-seat-restart-reads/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_seat_restart_reads.py"
+}

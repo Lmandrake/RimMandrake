@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_codex_review_fixes.py",
+  "seconds": 0.9
+}

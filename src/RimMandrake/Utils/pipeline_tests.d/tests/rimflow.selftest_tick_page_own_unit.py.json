@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tick_page_own_unit.py",
+  "seconds": 2.3
+}

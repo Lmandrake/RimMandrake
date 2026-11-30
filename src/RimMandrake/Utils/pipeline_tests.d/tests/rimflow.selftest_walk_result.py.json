@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_walk_result.py",
+  "inputs": [
+    "design/specs/2026-11-22-walk-result/boundary.md"
+  ],
+  "seconds": 3
+}

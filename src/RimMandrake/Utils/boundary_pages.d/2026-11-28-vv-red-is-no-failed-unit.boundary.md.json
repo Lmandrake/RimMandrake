@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-vv-red-is-no-failed-unit/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_vv_red_is_no_failed_unit.py"
+}

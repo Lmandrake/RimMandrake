@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_rerun_relation.py",
+  "seconds": 3
+}

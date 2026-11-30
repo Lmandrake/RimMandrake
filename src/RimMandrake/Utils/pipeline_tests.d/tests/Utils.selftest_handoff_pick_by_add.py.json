@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_handoff_pick_by_add.py",
+  "inputs": [
+    "src/RimMandrake/Utils/handoff.py",
+    "src/RimMandrake/Utils/selftest_handoff_pick_by_add.py"
+  ],
+  "seconds": 2
+}

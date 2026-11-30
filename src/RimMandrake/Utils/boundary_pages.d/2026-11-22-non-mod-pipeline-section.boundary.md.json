@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-non-mod-pipeline-section/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_maturation_nonmod.py"
+}

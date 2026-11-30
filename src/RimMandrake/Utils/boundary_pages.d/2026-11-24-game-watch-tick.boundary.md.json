@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-game-watch-tick/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_game_watch_tick.py"
+}

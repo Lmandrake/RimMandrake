@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-ledger-write-lands-its-shard/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ledger_landing.py"
+}

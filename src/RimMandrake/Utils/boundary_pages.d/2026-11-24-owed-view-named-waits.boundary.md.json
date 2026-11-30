@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-owed-view-named-waits/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_owed_view.py"
+}

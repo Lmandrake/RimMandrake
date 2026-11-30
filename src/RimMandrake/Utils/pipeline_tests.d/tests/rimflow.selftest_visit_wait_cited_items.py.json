@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_visit_wait_cited_items.py",
+  "inputs": [
+    "design/specs/2026-11-21-visit-wait-cited-items/boundary.md"
+  ],
+  "seconds": 0.3
+}

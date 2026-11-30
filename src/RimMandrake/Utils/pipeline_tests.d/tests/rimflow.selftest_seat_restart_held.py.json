@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_seat_restart_held.py",
+  "seconds": 1.7
+}

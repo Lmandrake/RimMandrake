@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/guard_judge_certificate_accept.py",
+  "args": [
+    "--red-seen"
+  ],
+  "seconds": 0.4
+}

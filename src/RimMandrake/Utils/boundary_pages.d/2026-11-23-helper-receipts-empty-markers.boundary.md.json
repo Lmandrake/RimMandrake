@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-helper-receipts-empty-markers/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_helper_receipts.py"
+}

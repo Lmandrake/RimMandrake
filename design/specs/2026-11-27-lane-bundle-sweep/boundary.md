@@ -95,4 +95,4 @@ The stand-ins replace only what touches the world:
 
 - **a sweep:** per regime a fresh temp folder; seed the tickets; 144 times: the due run ends and continuation steps,
   `list_dispatch.tick`, the checks, the Conductor stand-in; then the Conductor log's counts; the folder is deleted.
-- **at `./publish`:** `pipeline_tests.json` runs the selftest when a lane file changes (about 9 s).
+- **at `./publish`:** `pipeline_tests.d` runs the selftest when a lane file changes (about 9 s).

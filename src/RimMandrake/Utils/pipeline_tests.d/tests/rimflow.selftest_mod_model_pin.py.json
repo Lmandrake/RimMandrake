@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_model_pin.py",
+  "seconds": 14
+}

@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_lane_sweep.py",
+  "seconds": 9,
+  "inputs": [
+    "src/RimMandrake/rimflow/lane_sweep.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/work_bundle.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/conductor_stops.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-27-lane-bundle-sweep/boundary.md"
+  ],
+  "_why": "RIMMANDRAKE_BUILD_LANE_BUNDLE_SWEEP_FIVE_STUCK_STATES_SEEN: five stuck states measured live (evidence rank 2; WB-mod-FlowWorks-20261126-113858 logged 5 of at most 3 today); measured 8.9 s on 14 CPUs"
+}

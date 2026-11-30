@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-footer-prose/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_footer_prose.py"
+}

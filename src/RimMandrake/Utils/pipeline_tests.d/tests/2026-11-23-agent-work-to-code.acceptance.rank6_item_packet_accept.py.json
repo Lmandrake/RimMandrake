@@ -1,0 +1,11 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank6_item_packet_accept.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/item_packet.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/spend_talk.py",
+    "src/RimMandrake/rimflow/model.py",
+    "design/specs/2026-11-23-item-packet/boundary.md"
+  ]
+}

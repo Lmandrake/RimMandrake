@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_game_watcher.py",
+  "inputs": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsSampler.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchTpsWatchdog.cs",
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchFirstException.cs",
+    "design/specs/2026-11-23-bridge-v2-watcher/boundary.md"
+  ]
+}

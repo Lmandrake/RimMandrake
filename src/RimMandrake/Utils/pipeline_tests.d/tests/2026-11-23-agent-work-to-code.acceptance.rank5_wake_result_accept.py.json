@@ -1,0 +1,9 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank5_wake_result_accept.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/run_end_wake.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-23-wake-carries-result/boundary.md"
+  ],
+  "seconds": 3
+}

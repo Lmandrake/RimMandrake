@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-visit-wait-cited-items/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_visit_wait_cited_items.py"
+}

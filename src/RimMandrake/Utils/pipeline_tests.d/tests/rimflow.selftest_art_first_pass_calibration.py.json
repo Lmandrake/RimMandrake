@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_art_first_pass_calibration.py",
+  "inputs": [
+    "infrastructure/state/art_eval/regression.jsonl",
+    "design/specs/2026-11-24-first-pass-calibration/boundary.md"
+  ],
+  "seconds": 8
+}

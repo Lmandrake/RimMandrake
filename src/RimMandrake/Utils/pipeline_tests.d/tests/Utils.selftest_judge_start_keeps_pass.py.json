@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_judge_start_keeps_pass.py",
+  "seconds": 27,
+  "inputs": [
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "design/specs/2026-11-27-judge-start-keeps-pass/boundary.md"
+  ]
+}

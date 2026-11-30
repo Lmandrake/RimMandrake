@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_runner_tmp.py",
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "design/specs/2026-11-28-reap-runner-tmpdir/boundary.md"
+  ],
+  "seconds": 3
+}

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_close_check.py",
+  "inputs": [
+    "design/specs/2026-11-23-close-check/boundary.md"
+  ],
+  "seconds": 1
+}

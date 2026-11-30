@@ -2,7 +2,6 @@
 """Offline promises of the new-machinery review boundary."""
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from io import StringIO
-import json
 import os
 from pathlib import Path
 import shlex
@@ -14,7 +13,8 @@ from unittest.mock import patch
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 FLOW = "src/RimMandrake/rimflow/"
-CONFIG = "src/RimMandrake/Utils/pipeline_tests.json"
+sys.path.insert(0, str(REPO / "src/RimMandrake/Utils"))
+import shared_lists  # noqa: E402
 SCRIPT = FLOW + "new_tool.py"
 OTHER = FLOW + "new_helper.sh"
 CLEAN = FLOW + "new_clean.py"
@@ -48,9 +48,7 @@ def history():
         second = changes(main, [OTHER], [deleted], parent=first)
         edited = changes(main, [edit], parent=second, content="y")
         unpublished = changes("refs/heads/unpublished", [FLOW + "new_unpublished.py"])
-        cfg = Path(tmp, CONFIG)
-        cfg.parent.mkdir(parents=True)
-        cfg.write_text(json.dumps({"pipeline_files": [FLOW + "*.py", FLOW + "new_*.sh"]}), encoding="utf-8")
+        shared_lists.write_pipeline_tests(str(tmp), {"pipeline_files": [FLOW + "*.py", FLOW + "new_*.sh"]})
         yield tmp, first, second, edited, unpublished
 
 

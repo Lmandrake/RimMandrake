@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/modcheck/selftest_compose_only.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/modcheck/runner.py",
+    "src/RimMandrake/Utils/modcheck/cli.py"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py",
+  "inputs": [
+    "design/specs/2026-11-27-lock-commit-is-landed/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py"
+  ],
+  "seconds": 2
+}

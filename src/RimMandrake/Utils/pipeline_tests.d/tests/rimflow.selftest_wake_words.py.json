@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_wake_words.py",
+  "inputs": [
+    "design/specs/2026-11-23-wake-his-words/boundary.md"
+  ],
+  "seconds": 0.5
+}

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_calibration_rows_current.py",
+  "inputs": [
+    "infrastructure/state/judge_calibration.json",
+    "src/RimMandrake/rimflow/evidence_gate_corpus.json"
+  ],
+  "seconds": 0.1
+}

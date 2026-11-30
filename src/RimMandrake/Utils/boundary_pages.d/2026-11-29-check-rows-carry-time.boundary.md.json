@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-check-rows-carry-time/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_check_rows_carry_time.py"
+}

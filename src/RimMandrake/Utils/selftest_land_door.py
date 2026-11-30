@@ -2,7 +2,6 @@
 """Selftest for the helper-run door of land.sh (land_door.py): in a helper run (RM_ROLE_UNIT set) a landing that
 changes a path ./publish runs pipeline tests for is refused and names ./publish; any other landing lands as today; an
 unreadable pipeline list is COULD NOT LOOK and nothing lands. Page: design/specs/2026-11-28-land-sh-helper-door/boundary.md."""
-import json
 import os
 import subprocess
 import sys
@@ -10,6 +9,9 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import shared_lists  # noqa: E402
+
 LAND = HERE / "land.sh"
 FAILS = []
 
@@ -36,7 +38,7 @@ PIPE_CFG = {"pipeline_files": ["pipe/*.py"],
             "tests": [{"test": "pipe/selftest_x.py", "inputs": ["rules/*.md"], "any_change": True},
                       {"test": "pipe/selftest_y.py", "inputs": ["notes/*.md"]}]}
 HELPER = {"RM_ROLE_UNIT": "rm-detached-test", "LAND_SYNC": "0"}
-PT = "src/RimMandrake/Utils/pipeline_tests.json"
+PT = shared_lists.PIPELINE_DIR       # one file per row (shared_lists.py)
 TD = None
 
 
@@ -45,8 +47,7 @@ def fixture(name):
     o, s, p = f"{TD}/{name}.git", f"{TD}/{name}-s", f"{TD}/{name}-p"
     git(TD, "init", "-q", "--bare", "-b", "main", o)
     git(TD, "clone", "-q", o, s)
-    Path(s, os.path.dirname(PT)).mkdir(parents=True)
-    Path(s, PT).write_text(json.dumps(PIPE_CFG))
+    shared_lists.write_pipeline_tests(s, PIPE_CFG)
     for d in ("pipe", "rules", "notes"):
         Path(s, d).mkdir()
     Path(s, "pipe/p.py").write_text("x = 1\n"); Path(s, "other.txt").write_text("o\n")
@@ -90,7 +91,7 @@ def t_a_helper_landing_of_other_paths_lands_as_today():
     check(r.returncode == 0 and r.stdout.startswith("PUBLISHED"), "helper run, a plain test's input that no pipeline glob names: lands")
     # a landing tree with no pipeline list (a repo without one): nothing to check, as ./publish runs nothing there
     git(p, "pull", "-q", "--ff-only", "origin", "main")
-    git(p, "rm", "-q", "--", PT); git(p, "commit", "-q", "-m", "no list"); git(p, "push", "-q", "origin", "HEAD:main")
+    git(p, "rm", "-rq", "--", PT); git(p, "commit", "-q", "-m", "no list"); git(p, "push", "-q", "origin", "HEAD:main")
     Path(s, "pipe/p.py").write_text("x = 4\n")
     r = land(s, "-m", "pipe with no list", "pipe/p.py", env=HELPER)
     check(r.returncode == 0 and r.stdout.startswith("PUBLISHED"), "helper run, a tree with no pipeline list: lands")
@@ -110,8 +111,8 @@ def t_a_landing_outside_a_helper_run_lands_as_today():
 
 def t_an_unreadable_pipeline_list_is_could_not_look():
     o, s, p = fixture("broken")
-    Path(p, PT).write_text("{not json")
-    git(p, "commit", "-q", "-m", "break list", "--", PT); git(p, "push", "-q", "origin", "HEAD:main")
+    Path(p, PT, "tests", "bad.json").write_text("{not json")
+    git(p, "add", "--", PT); git(p, "commit", "-q", "-m", "break list", "--", PT); git(p, "push", "-q", "origin", "HEAD:main")
     t1 = tip(o)
     Path(s, "other.txt").write_text("o3\n")
     r = land(s, "-m", "other while list broken", "other.txt", env=HELPER)
@@ -120,11 +121,11 @@ def t_an_unreadable_pipeline_list_is_could_not_look():
 
 
 def t_the_door_names_the_paths_publish_checks():
-    """land_door.pipeline_hits keeps publish.py's two conditions of pipeline_checks, on the real pipeline_tests.json."""
+    """land_door.pipeline_hits keeps publish.py's two conditions of pipeline_checks, on the real pipeline_tests.d."""
     sys.path.insert(0, str(HERE))
     import land_door
     import publish
-    real = json.loads((HERE / "pipeline_tests.json").read_text(encoding="utf-8"))
+    real = shared_lists.need_pipeline_tests()
     sample = ["src/RimMandrake/rimflow/lane_sweep.py", "src/RimMandrake/Utils/publish.py", "README.md",
               "design/concepts/Pyrelands/stage.json", "design/concepts/Pyrelands/version/stage_record.json",
               "infrastructure/state/ledger/events/BENCH.jsonl", "conversations/x.md"]

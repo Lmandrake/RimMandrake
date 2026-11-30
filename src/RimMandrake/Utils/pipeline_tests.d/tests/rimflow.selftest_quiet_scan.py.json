@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_quiet_scan.py",
+  "inputs": [
+    "design/specs/2026-11-24-quiet-scan/boundary.md",
+    "src/RimMandrake/rimflow/roles/quiet_scan.md"
+  ],
+  "seconds": 2
+}

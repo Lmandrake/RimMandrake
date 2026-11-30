@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_trend.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/maturation_trend.py",
+    "src/RimMandrake/Utils/maturation_nonmod.py",
+    "src/RimMandrake/rimflow/item_identity.py",
+    "src/RimMandrake/rimflow/model.py",
+    "design/specs/2026-11-23-ticket-trend-graph/boundary.md"
+  ]
+}

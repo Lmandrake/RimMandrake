@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_walk_small_list.py",
+  "inputs": [
+    "design/specs/2026-11-24-full-list-walk-not-per-mod/boundary.md"
+  ],
+  "seconds": 2
+}

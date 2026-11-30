@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-refused-start-leaves-no-stage-entry/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_designer_stage.py"
+}

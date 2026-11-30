@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_mutants.py",
+  "seconds": 0.3,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_mutants.py",
+    "src/RimMandrake/Utils/scene_compare.py",
+    "src/RimMandrake/rimflow/scene_verdicts.py",
+    "design/specs/2026-11-23-bridge-v2/boundary.md"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-deviation-record/boundary.md",
+  "tests": "src/RimMandrake/bridgetools/selftest_deviation_record.py"
+}

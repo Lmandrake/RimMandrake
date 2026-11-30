@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_form_lint_keeps_commit.py",
+  "seconds": 40,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/publish_tree_checks.json",
+    "src/RimMandrake/Utils/selftest_publish.py"
+  ],
+  "_why": "RIMMANDRAKE_KEEP_COMMIT_ON_FORM_LINT_REPAIR_MECHANICAL_ONES: a form red keeps the commit; a mechanical one is repaired and lands"
+}

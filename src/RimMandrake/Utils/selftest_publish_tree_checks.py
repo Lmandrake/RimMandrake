@@ -23,6 +23,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import publish as P  # noqa: E402
+import shared_lists  # noqa: E402
 # the kept check tree and its lock stay in a clone by design (design/specs/2026-11-25-treecheck-kept-tree/boundary.md)
 KEPT = (P.CHECKTREE_KEPT, P.CHECKTREE_KEPT_LOCK)
 
@@ -201,9 +202,8 @@ sys.exit(1 if pipe.FAULTS else 0)
 def pipe_repo(tmp, name, base_faults, after_faults, remote=True, new_test=False):
     """-> a work clone whose origin/main holds pipe.py with base_faults and whose HEAD commit makes it after_faults."""
     up = os.path.join(tmp, name + "_up")
-    os.makedirs(os.path.join(up, os.path.dirname(P.PIPELINE_TESTS)))
-    json.dump({"timeout_s": 30, "pipeline_files": ["src/*.py"], "tests": [{"test": "src/selftest_pipe.py"}]},
-              open(os.path.join(up, P.PIPELINE_TESTS), "w"))
+    shared_lists.write_pipeline_tests(up, {"timeout_s": 30, "pipeline_files": ["src/*.py"],
+                                           "tests": [{"test": "src/selftest_pipe.py"}]})
     script(up, os.path.join("src", "pipe.py"), "FAULTS = %r\n" % (base_faults,))
     if not new_test:
         script(up, os.path.join("src", "selftest_pipe.py"), PIPE_TEST)

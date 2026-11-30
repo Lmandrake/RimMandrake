@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_offline_stage_road_back.py",
+  "seconds": 1.5
+}

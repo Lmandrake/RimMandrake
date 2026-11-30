@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-hard-restart-notice-defers/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_seat_restart.py"
+}

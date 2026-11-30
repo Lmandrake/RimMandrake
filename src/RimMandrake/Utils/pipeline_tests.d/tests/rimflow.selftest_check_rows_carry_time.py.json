@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_check_rows_carry_time.py",
+  "inputs": [
+    "design/specs/2026-11-29-check-rows-carry-time/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/Utils/testq/visit_rows.py",
+    "src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py"
+  ],
+  "seconds": 1,
+  "_why": "RIMMANDRAKE_STAMP_CHECK_ROWS_WITH_TIME_STALL_READ_LIVE: FlowWorks visit 14 sat 25 h with no driver, and its untimed check rows could not show the stall after the fact (2026-11-29)"
+}

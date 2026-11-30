@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-22-units-one-folder/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_units_one_folder.py"
+}

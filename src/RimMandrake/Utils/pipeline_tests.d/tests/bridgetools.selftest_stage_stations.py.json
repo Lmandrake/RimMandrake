@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_stage_stations.py",
+  "seconds": 0.1,
+  "inputs": [
+    "src/RimMandrake/Utils/scene_stations.py",
+    "design/specs/2026-11-23-bridge-v2/boundary.md"
+  ]
+}

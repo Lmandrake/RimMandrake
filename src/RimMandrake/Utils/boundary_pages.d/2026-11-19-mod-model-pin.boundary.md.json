@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-mod-model-pin/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_mod_model_pin.py"
+}

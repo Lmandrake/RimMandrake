@@ -3,9 +3,9 @@
 
 Item RIMMANDRAKE_SHARE_ONE_FAILURE_CLASSIFIER_EVERY_COUNTER_ROLLED_ITS_OWN; page
 design/specs/2026-11-23-one-failure-classifier/boundary.md (the-lint-refuses-a-new-counter). Runs at ./publish
-(pipeline_tests.json, through selftest_failure_counter_lint.py).
+(pipeline_tests.d, through selftest_failure_counter_lint.py).
 
-By AST, over pipeline machinery (ROOTS, and every pipeline_files path of pipeline_tests.json): a comparison of a counted
+By AST, over pipeline machinery (ROOTS, and every pipeline_files path of pipeline_tests.d): a comparison of a counted
 bad outcome with a limit (`fails >= 2`, `len(dead) >= LIMIT`, `rec["tries"] < MAX_TRIES`), and a retry loop
 (`for attempt in range(TRIES)`). Its enclosing function must call failure_class (an `FC.` or `failure_class.` name), or
 the counter sits in failure_counter_list.json with its reason: what it counts, and why no outcome of the work is spent.
@@ -40,8 +40,9 @@ OPS = (ast.GtE, ast.Gt, ast.Lt, ast.LtE)
 
 
 def files(repo=REPO):
-    with open(os.path.join(repo, "src/RimMandrake/Utils/pipeline_tests.json"), encoding="utf-8") as f:
-        pats = list(ROOTS) + [p for p in json.load(f)["pipeline_files"] if p.endswith(".py")]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import shared_lists
+    pats = list(ROOTS) + [p for p in shared_lists.need_pipeline_tests(repo)["pipeline_files"] if p.endswith(".py")]
     out = set()
     for d in sorted({os.path.dirname(p) for p in pats}):
         if not os.path.isdir(os.path.join(repo, d)):

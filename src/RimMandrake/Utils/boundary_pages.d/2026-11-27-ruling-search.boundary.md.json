@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-ruling-search/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_ruling_search.py"
+}

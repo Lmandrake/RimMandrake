@@ -19,7 +19,7 @@ most pipeline files, so the time falls less than the count.
 
 ## ACCEPTS (the only inputs this is built for)
 
-- **pipeline-tests-run-by-the-door.** Python tests that `publish.py` runs from `pipeline_tests.json`, in a check tree
+- **pipeline-tests-run-by-the-door.** Python tests that `publish.py` runs from `pipeline_tests.d`, in a check tree
   that is a git work tree, with `RM_ROOT` naming the machine's state folder (`RM_ROOT/door-reads/`).
 - **python-with-audit-hooks.** Python 3.8 or later; the hook uses `sys.addaudithook`.
 

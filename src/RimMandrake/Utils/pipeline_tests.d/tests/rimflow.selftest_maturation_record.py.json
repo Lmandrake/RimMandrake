@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_record.py",
+  "inputs": [
+    "design/specs/2026-11-19-maturation-record/boundary.md"
+  ],
+  "seconds": 1.6
+}

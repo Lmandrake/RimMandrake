@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-one-blind-round-new-tests/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_blind_one_round.py"
+}

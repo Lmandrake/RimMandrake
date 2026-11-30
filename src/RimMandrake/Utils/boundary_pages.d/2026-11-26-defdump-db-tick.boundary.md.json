@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-defdump-db-tick/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_defdump_db_tick.py"
+}

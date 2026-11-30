@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_game_lock.py",
+  "seconds": 60
+}

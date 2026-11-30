@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_visit_share.py",
+  "inputs": [
+    "design/specs/2026-11-28-visit-share-free-game/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/run_void.py",
+    "src/RimMandrake/rimflow/maturation_hands.py",
+    "src/RimMandrake/rimflow/model.py"
+  ],
+  "seconds": 3,
+  "_why": "RIMMANDRAKE_SPREAD_VISIT_CHECKS_THREE_GAMES_IDLE_ONE_DRIVES_FORTY: ArchSmall sat FREE while FlowWorks visit 14 ran its checks one by one on ArchBig (2026-11-28)"
+}

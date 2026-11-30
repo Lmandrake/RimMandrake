@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_waitalive.py",
+  "seconds": 18,
+  "inputs": [
+    "src/RimMandrake/Utils/waitalive.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-23-long-waits/boundary.md",
+    "design/specs/2026-11-23-long-waits/experiment.json"
+  ]
+}

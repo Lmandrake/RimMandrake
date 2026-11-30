@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_check_tree_owner.py",
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/selftest_own_dirs.py",
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py",
+    "design/specs/2026-11-27-check-tree-owner/boundary.md"
+  ],
+  "seconds": 2
+}

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py",
+  "inputs": [
+    "design/specs/2026-11-19-failed-before-reads/boundary.md"
+  ],
+  "seconds": 0.5
+}

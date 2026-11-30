@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/testq/selftest_stage6_checks.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/Utils/testq/stage6_checks.py",
+    "src/RimMandrake/Utils/testq/stage6_site.py",
+    "src/RimMandrake/Utils/testq/proof_build.py",
+    "src/RimMandrake/Utils/testq/visit_rows.py",
+    "src/RimMandrake/Utils/testq/visit_feed.py",
+    "src/RimMandrake/Utils/testq/testq_blocks.py",
+    "infrastructure/stevedesktop/worker.py"
+  ]
+}

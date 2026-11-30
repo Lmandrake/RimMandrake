@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_work_bundle.py",
+  "inputs": [
+    "design/specs/2026-11-24-work-bundles/boundary.md",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/left_open_continue.py"
+  ],
+  "seconds": 2
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-treecheck-slots/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_treecheck_slots.py"
+}

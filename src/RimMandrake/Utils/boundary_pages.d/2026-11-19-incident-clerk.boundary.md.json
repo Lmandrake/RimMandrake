@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-incident-clerk/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_incident_clerk.py"
+}

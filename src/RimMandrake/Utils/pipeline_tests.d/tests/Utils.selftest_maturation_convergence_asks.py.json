@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_convergence_asks.py",
+  "seconds": 0.2,
+  "inputs": [
+    "src/RimMandrake/Utils/maturation_convergence.py",
+    "design/specs/2026-11-27-maturation-convergence-asks/boundary.md"
+  ]
+}

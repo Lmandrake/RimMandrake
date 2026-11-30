@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-asks-on-empty-game/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_asks_on_empty_game.py"
+}

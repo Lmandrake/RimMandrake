@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_incident_clerk.py",
+  "inputs": [
+    "design/specs/2026-11-19-incident-clerk/boundary.md",
+    "src/RimMandrake/rimflow/alarm_routes.json"
+  ],
+  "seconds": 1.0
+}

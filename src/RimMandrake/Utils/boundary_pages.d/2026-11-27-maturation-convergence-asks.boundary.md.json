@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-maturation-convergence-asks/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_maturation_convergence_asks.py"
+}

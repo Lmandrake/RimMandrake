@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-family-clean/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_family_clean.py"
+}

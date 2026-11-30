@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_red_seen_restore.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/plant_record.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/Utils/publish.py",
+    "design/specs/2026-11-27-red-seen-plant-record/boundary.md"
+  ],
+  "seconds": 6
+}

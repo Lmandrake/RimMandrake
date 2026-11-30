@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 import publish as P  # noqa: E402
 
 REG = os.path.join(ROOT, "infrastructure", "state", "judge_calibration.json")
-cfg = json.load(open(os.path.join(ROOT, P.PIPELINE_TESTS), encoding="utf-8"))
+cfg = P.pipeline_cfg(ROOT)      # pipeline_tests.d, one file per row
 # whole rows, not names: the door runs a row's "args" too (publish._run_tree_checks), and a row run without them reads
 # red in both runs here (guard_judge_certificate_accept.py needs --red-seen), so this test could only say UNMEASURED
 sel = P.pipeline_selection(ROOT, ["src/RimMandrake/rimflow/maturation.py"], cfg)

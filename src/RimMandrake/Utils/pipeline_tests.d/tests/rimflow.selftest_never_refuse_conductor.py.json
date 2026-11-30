@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_never_refuse_conductor.py",
+  "seconds": 7.0,
+  "inputs": [
+    "src/RimMandrake/rimflow/principal.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/maturation_hands.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/mod_owner_hold.py",
+    "src/RimMandrake/rimflow/ruling_fast.py",
+    "src/RimMandrake/rimflow/selftest_ruling_fast.py",
+    "design/specs/2026-11-21-never-refuse-the-conductor/boundary.md"
+  ]
+}

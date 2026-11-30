@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_wake_reads_once.py",
+  "inputs": [
+    "src/RimMandrake/rimflow/seat_restart.py",
+    "src/RimMandrake/rimflow/wake_words.py",
+    "src/RimMandrake/rimflow/owed.py",
+    "src/RimMandrake/Utils/handoff.py",
+    "design/specs/2026-11-26-wake-reads-once/boundary.md"
+  ],
+  "seconds": 2
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-repair-at-the-refusal/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_repair_at_refusal.py"
+}

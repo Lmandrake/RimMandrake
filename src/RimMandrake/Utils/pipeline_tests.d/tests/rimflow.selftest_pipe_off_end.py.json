@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_pipe_off_end.py",
+  "inputs": [
+    "design/specs/2026-11-26-pipe-off-end/boundary.md"
+  ],
+  "seconds": 2
+}

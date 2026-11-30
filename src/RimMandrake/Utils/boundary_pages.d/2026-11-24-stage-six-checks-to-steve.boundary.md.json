@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-stage-six-checks-to-steve/boundary.md",
+  "tests": "src/RimMandrake/Utils/testq/selftest_stage6_checks.py"
+}

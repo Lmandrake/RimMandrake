@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-stevedesktop-work-vetted/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_host_work_switch.py"
+}

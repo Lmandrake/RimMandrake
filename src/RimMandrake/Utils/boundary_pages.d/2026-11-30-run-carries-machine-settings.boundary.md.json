@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-run-carries-machine-settings/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_detached_helper.py"
+}

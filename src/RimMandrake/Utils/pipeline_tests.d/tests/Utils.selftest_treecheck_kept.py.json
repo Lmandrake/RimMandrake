@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_treecheck_kept.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/scratch_clone.py",
+    "design/specs/2026-11-25-treecheck-kept-tree/boundary.md"
+  ]
+}

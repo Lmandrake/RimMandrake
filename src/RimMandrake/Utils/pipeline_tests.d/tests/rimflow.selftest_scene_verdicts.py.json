@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_scene_verdicts.py",
+  "seconds": 2,
+  "inputs": [
+    "design/specs/2026-11-23-scene-verdicts/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py"
+  ]
+}

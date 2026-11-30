@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-20-launch-refusal-wait-and-deploy/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_launch_wait_and_deploy.py"
+}

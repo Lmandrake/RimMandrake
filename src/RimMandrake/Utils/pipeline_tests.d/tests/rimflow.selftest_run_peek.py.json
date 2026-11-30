@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_run_peek.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/run_peek.py",
+    "src/RimMandrake/rimflow/run_alive.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "design/specs/2026-11-25-run-peek/boundary.md"
+  ]
+}

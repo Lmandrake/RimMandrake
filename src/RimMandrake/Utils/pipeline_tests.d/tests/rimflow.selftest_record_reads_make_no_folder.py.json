@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py",
+  "seconds": 0.3,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-28-record-reads-make-no-folder/boundary.md"
+  ]
+}

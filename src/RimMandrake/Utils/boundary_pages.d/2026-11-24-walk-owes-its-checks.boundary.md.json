@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-walk-owes-its-checks/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_walk_owes_checks.py"
+}

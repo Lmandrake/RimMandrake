@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ceiling_raise.py",
+  "inputs": [
+    "design/specs/2026-11-29-ceiling-raise-free-game/boundary.md",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.json",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/selftest_visit_share.py",
+    "src/RimMandrake/rimflow/selftest_maturation_dispatch.py"
+  ],
+  "seconds": 30,
+  "_why": "RIMMANDRAKE_RAISE_SPENT_STAGE_CEILING_FREE_GAME_SAT_IDLE: the FlowWorks Stage 6 ceiling held its share run for hours while ArchSmall sat free, and nothing told the Conductor (2026-11-28)"
+}

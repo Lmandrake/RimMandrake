@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_exit_reasons_shown.py",
+  "inputs": [
+    "design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py"
+  ],
+  "seconds": 1,
+  "_why": "RIMMANDRAKE_COUNT_EXIT_REASONS_PAST_THE_FIRST_THREE: FlowWorks visit 14 held five exit reasons and every line read showed three, with no word of the other two (2026-11-29)"
+}

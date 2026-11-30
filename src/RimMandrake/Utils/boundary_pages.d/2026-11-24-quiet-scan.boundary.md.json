@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-quiet-scan/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_quiet_scan.py"
+}

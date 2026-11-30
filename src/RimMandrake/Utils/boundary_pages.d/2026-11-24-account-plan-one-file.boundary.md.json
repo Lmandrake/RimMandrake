@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-account-plan-one-file/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_account_plan.py"
+}

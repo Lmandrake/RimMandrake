@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_mod_next.py",
+  "inputs": [
+    "design/specs/2026-11-22-mod-next/boundary.md"
+  ],
+  "seconds": 3.0
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-vanilla-beast-route-leaks/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_vanilla_beast_cut.py"
+}

@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_game_deploy_unit.py",
+  "inputs": [
+    "design/specs/2026-11-24-game-deploy-own-unit/boundary.md"
+  ],
+  "seconds": 15
+}

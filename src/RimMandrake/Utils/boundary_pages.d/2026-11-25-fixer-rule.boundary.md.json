@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-fixer-rule/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_fixer_rule.py"
+}

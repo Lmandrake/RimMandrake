@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-never-refuse-the-conductor/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_never_refuse_conductor.py"
+}

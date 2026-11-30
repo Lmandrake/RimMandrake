@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_look_changed_labels.py",
+  "inputs": [
+    "design/specs/2026-11-26-look-changed-labels/boundary.md"
+  ],
+  "seconds": 0.5
+}

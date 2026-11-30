@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-21-northstar-run-exit-codes/boundary.md",
+  "tests": "src/RimMandrake/Utils/northstar_driver/selftest_run_exit_codes.py"
+}

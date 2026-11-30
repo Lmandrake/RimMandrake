@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-wrapup-game-release/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wrapup_restore_at_release.py"
+}

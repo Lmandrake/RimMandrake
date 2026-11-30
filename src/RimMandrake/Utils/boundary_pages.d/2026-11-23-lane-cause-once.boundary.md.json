@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-lane-cause-once/boundary.md",
+  "tests": "src/RimMandrake/Utils/testq/selftest_testq_steward.py"
+}

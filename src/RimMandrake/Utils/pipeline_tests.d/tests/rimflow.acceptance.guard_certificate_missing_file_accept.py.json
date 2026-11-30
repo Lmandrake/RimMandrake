@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/guard_certificate_missing_file_accept.py",
+  "seconds": 1.0
+}

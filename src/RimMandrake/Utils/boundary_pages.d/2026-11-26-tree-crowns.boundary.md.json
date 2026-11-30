@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-tree-crowns/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_tree_crowns.py"
+}

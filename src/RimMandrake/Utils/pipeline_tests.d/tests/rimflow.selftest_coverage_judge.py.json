@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_coverage_judge.py",
+  "seconds": 0.1
+}

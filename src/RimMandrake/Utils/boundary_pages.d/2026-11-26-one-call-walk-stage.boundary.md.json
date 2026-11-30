@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-one-call-walk-stage/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_walk_stage.py"
+}

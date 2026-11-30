@@ -19,7 +19,8 @@ folder.
 - **a-helper-run.** A process with `RM_ROLE_UNIT` set and not empty. `detached_helper.py` sets it on every detached
   run, and each child of the run inherits it.
 - **a-landing-tree-with-its-pipeline-list.** The tree that land.sh would push, with
-  `src/RimMandrake/Utils/pipeline_tests.json` in it, or without it.
+  `src/RimMandrake/Utils/pipeline_tests.d/` (one file per row, read with git by `shared_lists.read_pipeline_tests_at`)
+  in it, or without it.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -47,7 +48,7 @@ folder.
 - **an-unreadable-pipeline-list-is-could-not-look.** In a helper run, when the pipeline list of the landing tree cannot
   be read or parsed, or `land_door.py` cannot run, land.sh prints `COULD NOT LOOK`, exits 5 and pushes nothing. It
   never lands as if no path matched.
-- **the-door-names-the-paths-publish-checks.** On the real `pipeline_tests.json`, `land_door.pipeline_hits` names the
+- **the-door-names-the-paths-publish-checks.** On the real `pipeline_tests.d`, `land_door.pipeline_hits` names the
   same paths as the two conditions of `publish.pipeline_checks`.
 
 Later lists beside this page: `polish.md`; `next_version.md` (none yet).

@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_convergence.py",
+  "seconds": 0.4
+}

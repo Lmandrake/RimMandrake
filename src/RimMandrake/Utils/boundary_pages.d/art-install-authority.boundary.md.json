@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/art-install-authority/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_art_install_authority.py"
+}

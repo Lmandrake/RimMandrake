@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scene_library_no_litter.py",
+  "inputs": [
+    "src/RimMandrake/Utils/selftest_scene_library.py",
+    "src/RimMandrake/Utils/selftest_own_dirs.py"
+  ],
+  "seconds": 2
+}

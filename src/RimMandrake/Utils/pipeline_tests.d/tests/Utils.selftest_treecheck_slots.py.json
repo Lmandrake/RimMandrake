@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_treecheck_slots.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py",
+    "design/specs/2026-11-24-treecheck-slots/boundary.md"
+  ]
+}

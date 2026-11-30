@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_modledger_round4.py",
+  "seconds": 0.5
+}

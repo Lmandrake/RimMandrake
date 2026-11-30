@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_card_capture.py",
+  "seconds": 2.2
+}

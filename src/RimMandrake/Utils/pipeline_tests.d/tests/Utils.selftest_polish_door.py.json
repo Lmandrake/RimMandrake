@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_polish_door.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/polish_door.py",
+    "src/RimMandrake/Utils/publish.py",
+    "design/specs/2026-11-25-polish-door/boundary.md"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-whea-quiet-check/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_ops_whea_quiet.py"
+}

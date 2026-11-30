@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_land_door.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/land.sh",
+    "src/RimMandrake/Utils/pipeline_tests.d/*",
+    "design/specs/2026-11-28-land-sh-helper-door/boundary.md"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_deploy_small_list.py",
+  "inputs": [
+    "design/specs/2026-11-29-deploy-small-list-mods/boundary.md"
+  ],
+  "seconds": 0.6,
+  "_why": "RIMMANDRAKE_DEPLOY_SMALL_LIST_MODS_BEFORE_VISIT_ASH_FIX_NEVER_REACHED_GAME: a visit deploys every repo mod of its small list and a row records the build of each; FlowWorks visit 14 reran on a Pyrelands DLL older than main (2026-11-29); measured 0.5 s"
+}

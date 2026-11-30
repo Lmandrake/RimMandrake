@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/lint_reads_dispatch_trio_breaks_accept.py",
+  "inputs": [
+    "design/specs/2026-11-19-maturation-dispatch-reads/boundary.md",
+    "design/specs/2026-11-19-card-capture-reads/boundary.md"
+  ],
+  "seconds": 0.5
+}

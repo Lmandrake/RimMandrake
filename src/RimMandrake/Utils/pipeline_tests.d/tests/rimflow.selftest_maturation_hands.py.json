@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_maturation_hands.py",
+  "seconds": 0.1
+}

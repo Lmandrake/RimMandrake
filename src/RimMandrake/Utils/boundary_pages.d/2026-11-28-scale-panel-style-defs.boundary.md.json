@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-scale-panel-style-defs/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_scale_style_defs.py"
+}

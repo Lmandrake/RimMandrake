@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/step5_follow_through_accept.py",
+  "seconds": 1
+}

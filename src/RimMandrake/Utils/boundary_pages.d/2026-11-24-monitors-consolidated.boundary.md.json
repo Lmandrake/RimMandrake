@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-monitors-consolidated/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_pages_index.py"
+}

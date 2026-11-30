@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-29-art-sheet-sibling-keeps/boundary.md",
+  "tests": "src/RimMandrake/Utils/art/selftest_sheet_sibling_keeps.py"
+}

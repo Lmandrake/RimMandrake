@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_check_once.py",
+  "inputs": [
+    "design/specs/2026-11-27-check-once/boundary.md",
+    "src/RimMandrake/rimflow/check_reads_hook/sitecustomize.py",
+    "src/RimMandrake/rimflow/list_effect.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_shape.py"
+  ],
+  "seconds": 12
+}

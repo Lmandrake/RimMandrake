@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_dispatch_two_games.py",
+  "seconds": 3.8
+}

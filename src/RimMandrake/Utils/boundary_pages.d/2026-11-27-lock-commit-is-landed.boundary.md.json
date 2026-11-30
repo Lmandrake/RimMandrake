@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-lock-commit-is-landed/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_lock_commit_is_landed.py"
+}

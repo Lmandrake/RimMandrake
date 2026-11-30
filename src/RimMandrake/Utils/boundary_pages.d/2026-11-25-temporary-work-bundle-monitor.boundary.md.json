@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-25-temporary-work-bundle-monitor/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_work_bundle_monitor.py"
+}

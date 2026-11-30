@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_void_counters.py",
+  "seconds": 10.0
+}

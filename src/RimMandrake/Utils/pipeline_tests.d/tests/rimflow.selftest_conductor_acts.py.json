@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_conductor_acts.py",
+  "seconds": 0.2
+}

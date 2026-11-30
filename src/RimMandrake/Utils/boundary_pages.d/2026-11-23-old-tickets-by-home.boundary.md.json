@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-old-tickets-by-home/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_list_home.py"
+}

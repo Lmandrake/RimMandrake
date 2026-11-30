@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-28-record-reads-make-no-folder/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py"
+}

@@ -1,0 +1,13 @@
+{
+  "test": "design/specs/2026-11-23-agent-work-to-code/acceptance/rank10_sign_of_life_accept.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/run_alive.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/modledger.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/spend_talk.py",
+    "src/RimMandrake/Utils/systemd/rm-run-alive.*",
+    "design/specs/2026-11-23-run-alive/boundary.md"
+  ]
+}

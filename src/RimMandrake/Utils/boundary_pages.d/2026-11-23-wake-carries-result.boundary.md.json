@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-wake-carries-result/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_run_end_wake_result.py"
+}

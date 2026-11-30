@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_take_clone_half_made.py",
+  "seconds": 4,
+  "inputs": [
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "design/specs/2026-11-23-half-made-pool-clone/boundary.md"
+  ]
+}

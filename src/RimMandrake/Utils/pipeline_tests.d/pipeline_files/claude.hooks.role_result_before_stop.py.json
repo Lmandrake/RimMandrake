@@ -1,0 +1,3 @@
+{
+  "glob": ".claude/hooks/role_result_before_stop.py"
+}

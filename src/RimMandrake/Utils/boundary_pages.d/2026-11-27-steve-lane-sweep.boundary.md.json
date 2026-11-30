@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-steve-lane-sweep/boundary.md",
+  "tests": "src/RimMandrake/Utils/testq/selftest_steve_lane_sweep.py"
+}

@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-first-pass-calibration/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_art_first_pass_calibration.py"
+}

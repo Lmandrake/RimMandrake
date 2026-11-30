@@ -43,10 +43,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import time_budget  # noqa: E402
+import shared_lists  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 KNOWN = os.path.join(HERE, "time_budgets.json")
-PIPELINE = "src/RimMandrake/Utils/pipeline_tests.json"
 # machinery that ends work by the clock and is not in pipeline_files
 ALSO = ("src/RimMandrake/Utils/publish.py", "src/RimMandrake/Utils/publish_tree_checks.json", "src/RimMandrake/Utils/run_selftests.py",
         "src/RimMandrake/Utils/call_deadline_lint.py", "src/RimMandrake/Utils/progress_guard.py",
@@ -264,7 +264,7 @@ def scope_files(repo=REPO, files=None):
         if r.returncode != 0:
             return None
         files = [f for f in r.stdout.split("\0") if f]
-    globs = tuple(json.load(open(os.path.join(repo, PIPELINE), encoding="utf-8"))["pipeline_files"]) + ALSO
+    globs = tuple(shared_lists.need_pipeline_tests(repo)["pipeline_files"]) + ALSO
     return [f for f in files if any(fnmatch.fnmatch(f, g) for g in globs)
             and not f.startswith(("src/RimMandrake/Utils/scene_contracts/", "infrastructure/state/",
                                   "src/RimMandrake/rimflow/fixtures/settings/"))

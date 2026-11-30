@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_game_hold_split_install.py",
+  "seconds": 2.5
+}

@@ -9,27 +9,30 @@ page's tests file, which that file's `main()` runs (names it, or the def it is b
 
   boundary_check.py <boundary.md> --tests <selftest.py>    one page
   boundary_check.py                                        every design/specs/*/boundary.md (what ./publish runs on a
-                                                           change to one, pipeline_tests.json); each must have its
-                                                           row in boundary_pages.json, the page list beside this file
+                                                           change to one, pipeline_tests.d); each must have its
+                                                           row in boundary_pages.d/, the page list beside this file
+                                                           (one file per row: shared_lists.py add-page)
 
 Exit 0: `promises covered N of N`. 1: a promise has no test, or one `main()` never runs (each named; `promises covered
 N of M`). 0 also: PLANNED, a page before its code (a `PLANNED:` line that names its build item, and a tests file not
 yet written; once the tests file exists the line changes nothing); and a promise whose entry line says `(PLANNED:
 <ITEM>)` and has no test yet counts planned, not missing (`promises covered N of M, K planned`). 3: UNREADABLE, the
 page or tests file could not be read or parsed, its `main()` is absent or a promised test runs only with a runtime CLI
-option (`runtime_optional_test_counted`), its test selection is dynamic, a page has no row in boundary_pages.json, or
-that file cannot be read (cause named, no count printed). 4: NO PROMISES, the page lists none.
+option (`runtime_optional_test_counted`), its test selection is dynamic, a page has no row in boundary_pages.d/, or
+a row there cannot be read (cause named, no count printed). 4: NO PROMISES, the page lists none.
 """
 import argparse
 import ast
 import glob
-import json
 import os
 import re
 import sys
 
 TOP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-PAGES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "boundary_pages.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shared_lists  # noqa: E402
+
+PAGES_DIR = os.path.join(TOP, shared_lists.PAGES_DIR)
 
 
 SECTIONS = ("PROMISES", "SURVIVES")
@@ -46,38 +49,24 @@ class Unreadable(Exception):
     pass
 
 
-def load_pages(path):
-    """-> {page: tests file}, repo-relative, from the data file at `path` (a JSON object; a key that starts with `_` is
-    prose). Raises Unreadable, the cause named, when the file cannot be read or parsed, is not an object, names a page
-    twice, or gives a tests file that is not a non-empty string."""
-    def no_twins(pairs):
-        seen = {}
-        for k, v in pairs:
-            if k in seen:
-                raise Unreadable("%s: page %s is named twice" % (path, k))
-            seen[k] = v
-        return seen
+def load_pages(root=TOP):
+    """-> {page: tests file}, repo-relative, from the folder boundary_pages.d/ of the tree at `root`, one file per row
+    (shared_lists.read_boundary_pages). Raises Unreadable, the cause named, when the folder is absent, a row cannot be
+    read or parsed, is not an object, names a page that another row names, or gives a tests file that is not a
+    non-empty string."""
     try:
-        with open(path, encoding="utf-8") as f:
-            rows = json.load(f, object_pairs_hook=no_twins)
-    except (OSError, ValueError) as e:
-        raise Unreadable("%s: %s" % (path, e))
-    if not isinstance(rows, dict):
-        raise Unreadable("%s: not a JSON object of page -> tests file" % path)
-    pages = {}
-    for k, v in rows.items():
-        if k.startswith("_"):
-            continue
-        if not isinstance(v, str) or not v:
-            raise Unreadable("%s: page %s has no tests file (got %r)" % (path, k, v))
-        pages[k] = v
+        pages = shared_lists.read_boundary_pages(root)
+    except shared_lists.Unreadable as e:
+        raise Unreadable("%s: %s" % (shared_lists.PAGES_DIR, e))
+    if pages is None:
+        raise Unreadable("%s: no such folder under %s" % (shared_lists.PAGES_DIR, root))
     return pages
 
 
-# page -> its tests file, repo-relative, from PAGES_FILE. A new boundary page adds its row there, not here.
-# PAGES_UNREADABLE holds the cause when the data file cannot be read; main() then answers UNREADABLE (exit 3).
+# page -> its tests file, repo-relative, from PAGES_DIR. A new boundary page adds its row there, not here.
+# PAGES_UNREADABLE holds the cause when a row cannot be read; main() then answers UNREADABLE (exit 3).
 try:
-    PAGES, PAGES_UNREADABLE = load_pages(PAGES_FILE), None
+    PAGES, PAGES_UNREADABLE = load_pages(), None
 except Unreadable as _e:
     PAGES, PAGES_UNREADABLE = {}, str(_e)
 
@@ -246,7 +235,7 @@ def main(argv=None):
     rcs = [check(os.path.join(TOP, p), os.path.join(TOP, t)) for p, t in PAGES.items()]
     for p in sorted(glob.glob(os.path.join(TOP, "design", "specs", "*", "boundary.md"))):
         if os.path.relpath(p, TOP).replace(os.sep, "/") not in PAGES:
-            print("UNREADABLE %s: no tests file registered for it in boundary_pages.json" % p)
+            print("UNREADABLE %s: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % p)
             rcs.append(3)
     return max(rcs)
 

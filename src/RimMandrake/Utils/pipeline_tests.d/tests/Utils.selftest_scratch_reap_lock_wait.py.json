@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_scratch_reap_lock_wait.py",
+  "inputs": [
+    "src/RimMandrake/Utils/scratch_reap.py",
+    "design/specs/2026-11-27-reap-apply-waits-out-dry-run/boundary.md"
+  ],
+  "seconds": 6
+}

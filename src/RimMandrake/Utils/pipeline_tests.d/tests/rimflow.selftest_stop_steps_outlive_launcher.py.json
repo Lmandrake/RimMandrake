@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_stop_steps_outlive_launcher.py",
+  "seconds": 2.0
+}

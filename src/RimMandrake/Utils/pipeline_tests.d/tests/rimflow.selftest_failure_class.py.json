@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_failure_class.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/failure_class.py",
+    "src/RimMandrake/rimflow/live_kinds.py",
+    "src/RimMandrake/Utils/testq/invalid_class.py"
+  ]
+}

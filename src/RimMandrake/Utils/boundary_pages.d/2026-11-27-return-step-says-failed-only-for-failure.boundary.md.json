@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-27-return-step-says-failed-only-for-failure/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_detached_helper.py"
+}

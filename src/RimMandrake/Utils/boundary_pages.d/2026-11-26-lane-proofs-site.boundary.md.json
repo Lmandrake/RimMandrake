@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-lane-proofs-site/boundary.md",
+  "tests": "infrastructure/stevedesktop/selftest_steve_worker_proof_site.py"
+}

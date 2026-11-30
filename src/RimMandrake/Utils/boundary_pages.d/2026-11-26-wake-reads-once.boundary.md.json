@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-26-wake-reads-once/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wake_reads_once.py"
+}

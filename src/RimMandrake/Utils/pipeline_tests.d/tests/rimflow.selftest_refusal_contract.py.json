@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_refusal_contract.py",
+  "seconds": 0.1
+}

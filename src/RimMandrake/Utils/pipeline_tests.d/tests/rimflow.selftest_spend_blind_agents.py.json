@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_spend_blind_agents.py",
+  "seconds": 8
+}

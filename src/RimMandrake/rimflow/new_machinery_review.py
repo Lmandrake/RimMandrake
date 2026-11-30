@@ -2,7 +2,6 @@
 """File and launch the blind Opus review of new pipeline machinery."""
 import argparse
 from fnmatch import fnmatch
-import json
 import os
 from pathlib import Path
 import re
@@ -13,9 +12,11 @@ import sys
 import fresh_reader as FR
 import time_budget
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Utils"))
+import shared_lists  # noqa: E402
+
 TOOL = "src/RimMandrake/rimflow/new_machinery_review.py"
 ROLE = "src/RimMandrake/rimflow/roles/code_review.md"
-CONFIG = "src/RimMandrake/Utils/pipeline_tests.json"
 PREFIX = "Blind review of new machinery: "
 RUN_KEYS = ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "CLAUDE_CODE_SESSION_ID", "CLAUDE_SESSION_ID", "CODEX_THREAD_ID")
 NOT_NOW = "independent: the blind code review belongs to a fresh Opus run that did not write the machinery"
@@ -29,7 +30,7 @@ def git(root, *args):
 def additions(root, commits):
     """Find matching paths added by the supplied commits and still on the local origin/main."""
     origin = git(root, "rev-parse", "--verify", "origin/main").strip()
-    globs = json.loads(Path(root, CONFIG).read_text(encoding="utf-8"))["pipeline_files"]
+    globs = shared_lists.need_pipeline_tests(str(root))["pipeline_files"]
     paths = set()
     for commit in commits:
         if not re.fullmatch(r"[0-9a-fA-F]{7,40}", commit):

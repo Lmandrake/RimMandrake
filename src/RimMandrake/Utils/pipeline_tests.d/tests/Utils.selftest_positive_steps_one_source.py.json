@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_positive_steps_one_source.py",
+  "seconds": 1.0,
+  "inputs": [
+    ".claude/rm_positive_steps.md",
+    ".claude/agents/rm-builder.md",
+    ".claude/agents/rm-fixer.md",
+    "src/RimMandrake/rimflow/roles/builder.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/testpilot_route.py",
+    "design/specs/2026-11-19-positive-steps-one-source/boundary.md"
+  ]
+}

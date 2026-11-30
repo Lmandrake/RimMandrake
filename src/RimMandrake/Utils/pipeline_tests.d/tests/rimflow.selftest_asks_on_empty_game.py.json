@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_asks_on_empty_game.py",
+  "seconds": 0.5
+}

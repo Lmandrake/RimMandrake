@@ -1,0 +1,9 @@
+{
+  "test": ".claude/hooks/selftest_filing_refusal_before_stop.py",
+  "inputs": [
+    "design/specs/2026-11-24-filing-gate/boundary.md",
+    "src/RimMandrake/rimflow/filing_gate.py",
+    ".claude/settings.json"
+  ],
+  "seconds": 0.6
+}

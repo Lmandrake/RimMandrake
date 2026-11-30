@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/rimflow/acceptance/guard_pilot_launch_live_run_accept.py",
+  "seconds": 0.5
+}

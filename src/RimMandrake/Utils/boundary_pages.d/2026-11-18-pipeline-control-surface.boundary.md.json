@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-18-pipeline-control-surface/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_control.py"
+}

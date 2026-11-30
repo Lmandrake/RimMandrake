@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_walk_twins.py",
+  "inputs": [
+    "design/specs/2026-11-24-walk-save-start-twin/boundary.md"
+  ],
+  "seconds": 1
+}

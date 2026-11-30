@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_ledger_landing.py",
+  "seconds": 6.0,
+  "inputs": [
+    "src/RimMandrake/rimflow/ledger_landing.py",
+    "src/RimMandrake/rimflow/selftest_ledger_landing_recorded.jsonl",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/Utils/publish.py",
+    "design/specs/2026-11-22-ledger-write-lands-its-shard/boundary.md"
+  ]
+}

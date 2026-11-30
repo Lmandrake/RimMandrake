@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-card-stamp-fit/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_card_capture.py"
+}

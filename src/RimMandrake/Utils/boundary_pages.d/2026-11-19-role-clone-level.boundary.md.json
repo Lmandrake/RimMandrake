@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-role-clone-level/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_role_clone_level.py"
+}

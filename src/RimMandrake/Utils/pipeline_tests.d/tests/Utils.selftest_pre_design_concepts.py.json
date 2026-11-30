@@ -1,0 +1,12 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_pre_design_concepts.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/Utils/pre_design_concepts.py",
+    "src/RimMandrake/Utils/maturation_now.py",
+    "design/pre_design_concepts/*.md",
+    "design/specs/2026-11-26-pre-design-concepts/boundary.md"
+  ],
+  "any_change": true,
+  "_why": "RIMMANDRAKE_BUILD_IDEAS_LIST_AT_INTAKE_TWO_IDEAS_SAT_UNPLACED: the Pre-Design Concepts store, its program and its count on MATURATION_NOW (2026-11-26)"
+}

@@ -631,7 +631,7 @@ answers, run `python3 src/RimMandrake/Utils/code_review_status.py --help`.
 - Exit 0 CLEAN.
 - Exit 1 DIRTY: a promise has no test, or the tests file of the page fails.
 - Exit 3 UNREADABLE: a page or a tests file could not be read or run. Exit 3 also means that a page is not registered
-  in `src/RimMandrake/Utils/boundary_pages.json`, or that `boundary_pages.json` cannot be read.
+  in `src/RimMandrake/Utils/boundary_pages.d/` (one file per row), or that a row there cannot be read.
 - Exit 4 NO PAGE.
 
 `check` runs the tests file of each page that names the path, once per call. The page of `check` itself is
@@ -2632,7 +2632,7 @@ The earlier agreements that he cites:
 - his card of 2026-11-12 (rule 2d, `design/specs/2026-11-13-maturation-pipeline.md`): *"Piecemeal revalidation of
   specific touched line items is crucial"*;
 - his live-run ruling of 2026-10-25 (the next paragraph holds its words);
-- `run_selftests.py --only <tests>` with `pipeline_tests.json` (only the tests for what you changed).
+- `run_selftests.py --only <tests>` with `pipeline_tests.d/` (only the tests for what you changed).
 
 **The live-run ruling of 2026-10-25, merged here 2026-11-23.** *"Targeted runs should always have been policy."* Then:
 *"When we're building out content we should be focusing aggressive testing only on the highest value informative tests
@@ -2908,9 +2908,10 @@ instead.
 - **The pipeline's own tests run at the door**, which is `./publish`.
   - A publish that touches a Maturation Pipeline file runs each pipeline test whose inputs the publish touches. A red
     test refuses the publish.
-  - The list is `src/RimMandrake/Utils/pipeline_tests.json`. The code is `publish.py pipeline_checks`.
-  - A test that reads live state is listed in that file and excluded.
-  - `"nightly": true` in that file puts the pipeline tests back in the nightly.
+  - The list is `src/RimMandrake/Utils/pipeline_tests.d/`, one file per row (`shared_lists.py`). The code is
+    `publish.py pipeline_checks`.
+  - A test that reads live state is listed in its `_config.json` (`live_excluded`) and excluded.
+  - `"nightly": true` in that `_config.json` puts the pipeline tests back in the nightly.
 - **What stays:**
   - the publish tree checks (13 on the day of the ruling, 22 on 2026-11-24, in
     `src/RimMandrake/Utils/publish_tree_checks.json`);
@@ -3096,7 +3097,7 @@ the question: four Codex reviews of the control store made 15, 11 and 15 claims,
 repair drew new claims [measured, `design/specs/2026-11-18-review-growth-cycle/00-problem.md`]. Design:
 `design/specs/2026-11-18-review-growth-cycle/01-design.md`, section 5.
 
-"Pipeline machinery" below means a file matched by `pipeline_files` in `src/RimMandrake/Utils/pipeline_tests.json`.
+"Pipeline machinery" below means a file matched by `pipeline_files` in `src/RimMandrake/Utils/pipeline_tests.d/`.
 
 - **Decision 1, the page comes before the code.** Card: *"Before a helper writes new pipeline code, what do we do
   first?"* He picked *"Write a one-page list (Recommended)"*: *"The page lists what the code accepts, which failures

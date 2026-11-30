@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-24-live-gate-on-pipeline-host/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_live_where_run.py"
+}

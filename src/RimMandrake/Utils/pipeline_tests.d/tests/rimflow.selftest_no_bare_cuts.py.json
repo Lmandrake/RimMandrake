@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_no_bare_cuts.py",
+  "seconds": 2,
+  "any_change": true,
+  "inputs": [
+    "src/RimMandrake/rimflow/*.py",
+    "src/RimMandrake/Utils/*.py"
+  ],
+  "_why": "RIMMANDRAKE_GUARD_TEXT_CUTS_AT_PUBLISH_THIRTY_NINE_RETURNED: 39 bare cuts of stored text came back in 9 files within one afternoon of the sweep that removed them, because nothing ran the lint at the door. any_change: a cut can land in any rimflow or Utils tool, pipeline file or not, so a change to any file the lint scans runs it (publish.py pipeline_selection)."
+}

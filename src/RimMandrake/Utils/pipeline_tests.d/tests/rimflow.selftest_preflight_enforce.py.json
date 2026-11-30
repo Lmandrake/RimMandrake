@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_preflight_enforce.py",
+  "inputs": [
+    "design/specs/2026-11-26-preflight-stops-at-pickup/boundary.md",
+    "src/RimMandrake/rimflow/ticket_preflight.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/principal.py",
+    "src/RimMandrake/rimflow/acceptance/preflight_enforce_accept.py"
+  ],
+  "seconds": 6
+}

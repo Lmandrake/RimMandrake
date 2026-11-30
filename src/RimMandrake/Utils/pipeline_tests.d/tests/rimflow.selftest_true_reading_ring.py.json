@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_true_reading_ring.py",
+  "seconds": 2,
+  "inputs": [
+    "design/specs/2026-11-29-true-reading-ring/boundary.md",
+    "src/RimMandrake/rimflow/model.py",
+    "src/RimMandrake/rimflow/cli.py"
+  ],
+  "_why": "RIMMANDRAKE_COUNT_TRUE_ALARM_RING_NOT_AS_DEAD_FIX: the 2026-11-29 ring of OPS_SEAT_CLONE_DIRT_RESTORE_VTLF read real state truly, and the guard gate counted it a death no honest guard could answer (2026-11-29)"
+}

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_crystallize_weekly.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/crystallize_weekly.py",
+    "src/RimMandrake/Utils/pre_design_concepts.py",
+    "design/specs/2026-11-25-weekly-crystallize-run/boundary.md"
+  ],
+  "_why": "the weekly Pre-Design Concepts card line rides the Crystallize tick (2026-11-26)"
+}

@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/bridgetools/selftest_bridge_hooks.py",
+  "seconds": 124,
+  "any_change": true,
+  "inputs": [
+    "src/RimMandrake/bridgetools/JawaBench.BridgeTools/*.cs",
+    "src/RimMandrake/bridgetools/HOOKS.md"
+  ],
+  "_why": "RIMMANDRAKE_CLEAN_NIGHTLY_SWEEP_ONCE_THEN_RED_RINGS: a whole-tree guard too slow for publish_tree_checks.json was named nightly_only, but the nightly checks finished mods only since 2026-11-15, so it ran nowhere and went red on main unseen (2026-11-26). any_change: it runs at the door when a file it reads changes. Red at 886f19ec7d's parent: JawaBenchHealth.cs lost two hooks that HOOKS.md still listed."
+}

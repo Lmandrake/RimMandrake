@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-23-scene-verdicts/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_scene_verdicts.py"
+}

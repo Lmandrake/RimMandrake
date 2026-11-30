@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-19-rule-homes-in-briefs/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_rule_homes_in_briefs.py"
+}
