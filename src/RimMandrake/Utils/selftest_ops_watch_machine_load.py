@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""selftest_ops_watch_machine_load.py -- ops watch rings when a machine's load stays over its line.
+
+Page: design/specs/2026-11-29-machine-load-watch/boundary.md (item
+RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP). Each case stands in every machine's reading
+(RM_OPS_LOADAVG: what `cat /proc/loadavg; nproc` prints), runs the real `ops_watch.py run --family disk` CLI into a temp
+store on the shipped rules, and reads what the pass wrote. Nothing is filed: alarms.json holds a crossing as PENDING.
+The loads are set from the shipped line (list_dispatch.json machine_load_per_core), so a new line moves no case. No ssh
+runs."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "rimflow"))
+import ops_watch as OW  # noqa: E402
+import machine_line as ML  # noqa: E402
+
+TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_load_"))
+FAILS = []
+KEY = OW.LOAD_KEY
+RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+TG = [t for t in RULES["targets"] if isinstance(t, dict) and t.get("key") == KEY]
+PER = float(ML.lane_cfg()["machine_load_per_core"])
+# the hosts as Archmagi reads them: on a host itself (this test on SteveDesktop) its own name is "here", not a host
+import socket  # noqa: E402
+_real_hostname = socket.gethostname
+socket.gethostname = lambda: "archmagi-selftest"
+try:
+    HOSTS = [k for k, _n, _t in OW.load_hosts() if k != "here"]
+    DOORS = {k: t for k, _n, t in OW.load_hosts() if k != "here"}
+finally:
+    socket.gethostname = _real_hostname
+ENV = {"RM_POOL_ROOT": str(TMP / "pool"), "RM_SCRATCH_ROOT": str(TMP / "scratch"), "RM_OBJSTORE_STATE": str(TMP / "objstore"),
+       "RM_SESSION_GLOB": str(TMP / "none/*"), "RM_OPS_DISKS": "root=/", "RM_OPS_WHEA_EVENTS": str(TMP / "whea.txt")}
+(TMP / "pool").mkdir()
+(TMP / "scratch").mkdir()
+(TMP / "whea.txt").write_text("END|0\r\n", encoding="utf-8")
+
+
+def check(name, cond, detail=""):
+    print(("PASS  " if cond else "FAIL  ") + name + ("" if cond else "  %s" % str(detail)[:600]))
+    if not cond:
+        FAILS.append(name)
+
+
+def text(l1, l5, l15, cores):
+    return "%.2f %.2f %.2f 3/900 12345\n%d\n" % (l1, l5, l15, cores)
+
+
+def quiet(cores):
+    return text(0.5, 0.5, 0.5, cores)
+
+
+def cli_pass(name, readings):
+    """readings: {machine key: text}; a key left out reads blind. -> (the pass's points from status.json, alarms.json,
+    digest_blind.md)."""
+    d = TMP / name
+    d.mkdir()
+    (d / "runs.jsonl").write_text("")
+    ops = d / "ops"
+    env = {**os.environ, **ENV, "RM_SCRATCH_REAP_RUNS": str(d / "runs.jsonl"), "RM_OPS_WATCH_DIR": str(ops),
+           "RM_OPS_LOADAVG": json.dumps(readings)}
+    env.pop("METRONOME_DEADLINE", None)
+    r = subprocess.run([sys.executable, str(HERE / "ops_watch.py"), "run", "--family", "disk"], env=env,
+                       capture_output=True, text=True, timeout=600)   # hang guard: a disk pass reads in seconds
+    assert r.returncode == 0, r.stderr[-800:]
+    pts = json.loads((ops / "status.json").read_text())["points"]
+    kpis = json.loads((ops / "digest.json").read_text())["kpis"]
+    check("%s: the digest holds the pass's load points" % name, all(k in kpis for k in pts if k.startswith("disk.load")),
+          sorted(kpis)[:20])
+    blind = (ops / "digest_blind.md").read_text() if (ops / "digest_blind.md").exists() else ""
+    return pts, json.loads((ops / "alarms.json").read_text()), blind
+
+
+def alarms_for(al):
+    return [a for k, a in al.items() if KEY in k and isinstance(a, dict)]
+
+
+def all_quiet():
+    return dict({"here": quiet(14)}, **{h: quiet(18) for h in HOSTS})
+
+
+def t_a_load_that_stays_over_the_line_rings_one_alarm():
+    line = PER * 14
+    k, al, _b = cli_pass("over", dict(all_quiet(), here=text(line + 9, line + 6, line + 2, 14)))
+    pt = k.get(KEY) or {}
+    check("over: disk.load_over_line reads 1, MEASURED", pt.get("m") == "MEASURED" and pt.get("v") == 1, pt)
+    cause = str((pt.get("x") or {}).get("cause"))
+    check("over: the cause names the loads and the line", ("%.1f" % (line + 6)) in cause and ("%g" % line) in cause, cause)
+    check("over: the alarms file holds the alarm", len(alarms_for(al)) == 1, al)
+
+
+def t_a_burst_that_has_not_stayed_rings_nothing():
+    line = PER * 14
+    k, al, _b = cli_pass("burst", dict(all_quiet(), here=text(line + 9, line + 3, line - 4, 14)))
+    pt = k.get(KEY) or {}
+    check("burst: 5 min over, 15 min under reads 0, MEASURED", pt.get("m") == "MEASURED" and pt.get("v") == 0, pt)
+    check("burst: no alarm", not alarms_for(al), al)
+
+
+def t_a_machine_that_cannot_be_read_is_unmeasured_never_zero():
+    k, al, _b = cli_pass("blind_all", {})
+    pt = k.get(KEY) or {}
+    check("blind: no machine read -> disk.load_over_line UNMEASURED", pt.get("m") == "UNMEASURED", pt)
+    check("blind: no machine read -> disk.load5_here UNMEASURED", (k.get("disk.load5_here") or {}).get("m") == "UNMEASURED",
+          k.get("disk.load5_here"))
+    check("blind: no alarm from a blind reading", not alarms_for(al), al)
+    k, al, _b = cli_pass("blind_bad", {"here": "garbage\n"})
+    check("blind: a reading that does not parse is UNMEASURED, not 0",
+          (k.get("disk.load5_here") or {}).get("m") == "UNMEASURED", k.get("disk.load5_here"))
+    def no_proc():
+        raise OSError("no /proc")
+    check("blind: machine_line.read_local says an unreadable load",
+          "could_not_look" in ML.read_local(getloadavg=no_proc, cpu_count=lambda: 4))
+
+
+def in_process(readings):
+    """load_reading on this process's clock with every reading stood in and this machine named as Archmagi is."""
+    old = os.environ.get("RM_OPS_LOADAVG")
+    os.environ["RM_OPS_LOADAVG"] = json.dumps(readings)
+    socket.gethostname = lambda: "archmagi-selftest"
+    try:
+        return OW.load_reading(0)
+    finally:
+        socket.gethostname = _real_hostname
+        if old is None:
+            del os.environ["RM_OPS_LOADAVG"]
+        else:
+            os.environ["RM_OPS_LOADAVG"] = old
+
+
+def t_each_host_is_read_at_its_own_line():
+    check("hosts: list_dispatch.json names at least one host, each with an ssh door", bool(HOSTS) and all(DOORS.values()),
+          DOORS)
+    if not HOSTS:
+        return
+    h = HOSTS[0]
+    line = PER * 18
+    k = in_process(dict(all_quiet(), **{h: text(line + 5, line + 4, line + 1, 18)}))
+    check("hosts: a host over its own line (18 cores) counts while here is quiet", (k.get(KEY) or {}).get("v") == 1, k)
+    hp = k.get("disk.load5_%s" % h) or {}
+    check("hosts: the host's point carries its cores and its own line",
+          (hp.get("x") or {}).get("cores") == 18 and (hp.get("x") or {}).get("line") == line, hp)
+    mid = PER * 14 + 1      # over 14 cores' line, under 18 cores' line
+    k = in_process(dict(all_quiet(), **{h: text(mid, mid, mid, 18)}))
+    check("hosts: a load over 14 cores' line but under the host's own 18 cores' line counts nothing",
+          (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+    k = in_process({"here": quiet(14)})
+    pt = k.get(KEY) or {}
+    check("hosts: a host that cannot be read is named under unread, the rest still measured",
+          pt.get("m") == "MEASURED" and pt.get("v") == 0 and len((pt.get("x") or {}).get("unread") or []) == len(HOSTS)
+          and (k.get("disk.load5_%s" % h) or {}).get("m") == "UNMEASURED", pt)
+    socket.gethostname = lambda: h
+    try:
+        here_is_host = [x for x, _n, _t in OW.load_hosts()]
+    finally:
+        socket.gethostname = _real_hostname
+    check("hosts: on the host itself, the host is read once, as here", here_is_host == ["here"], here_is_host)
+
+
+def t_a_pass_off_the_live_store_never_reaches_a_real_host():
+    if not HOSTS:
+        check("off-live: (no host to read)", False, HOSTS)
+        return
+    ran, real_run = [], OW.subprocess.run
+    old = {k: os.environ.get(k) for k in ("RM_OPS_LOADAVG", "RM_OPS_WATCH_DIR")}
+    os.environ.pop("RM_OPS_LOADAVG", None)
+    os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "off_live")
+    OW.subprocess.run = lambda *a, **k: ran.append(a) or (_ for _ in ()).throw(AssertionError("ssh ran"))
+    socket.gethostname = lambda: "archmagi-selftest"
+    try:
+        k = OW.load_reading(0)
+    finally:
+        OW.subprocess.run, socket.gethostname = real_run, _real_hostname
+        for n, v in old.items():
+            if v is None:
+                os.environ.pop(n, None)
+            else:
+                os.environ[n] = v
+    hp = k.get("disk.load5_%s" % HOSTS[0]) or {}
+    check("off-live: a pass on a temp store runs no ssh and reads the host UNMEASURED, saying why",
+          not ran and hp.get("m") == "UNMEASURED" and "not the live store" in str(hp.get("why")), (ran, hp))
+    check("off-live: this machine is still read", (k.get("disk.load5_here") or {}).get("m") == "MEASURED",
+          k.get("disk.load5_here"))
+
+
+def t_the_load_series_reaches_the_digest():
+    k, _al, blind = cli_pass("digest", all_quiet())
+    check("digest: disk.load5_here and disk.load_over_line are KPIs of the pass",
+          (k.get("disk.load5_here") or {}).get("m") == "MEASURED" and (k.get(KEY) or {}).get("v") == 0, k.get(KEY))
+    check("digest: the token-blind allow-list names the load keys",
+          {KEY, "disk.load5_here"} <= OW.BLIND_KEYS and all("disk.load5_%s" % h in OW.BLIND_KEYS for h in HOSTS), HOSTS)
+    check("digest: the blind digest shows the load", "load here 0.5 (5 min), machines over their load line 0" in blind,
+          blind[:400])
+
+
+def t_the_line_is_the_lanes_own():
+    check("line: per core times cores", ML.line_of(14, {"machine_load_per_core": 1})[0] == 14.0
+          and ML.line_of(18, {"machine_load_per_core": 2})[0] == 36.0)
+    check("line: the shipped key is the lane gate's key (list_dispatch.machine_load reads machine_load_per_core)",
+          "machine_load_per_core" in (HERE.parent / "rimflow" / "list_dispatch.py").read_text(encoding="utf-8")
+          and ML.line_of(14)[0] == PER * 14, ML.line_of(14))
+    for bad in ({}, {"machine_load_per_core": 0}, {"machine_load_per_core": "two"}):
+        ln, _p, why = ML.line_of(14, bad)
+        check("line: %r is no line, with its cause" % (bad,), ln is None and why, why)
+    ln, _p, why = ML.line_of(None, {"machine_load_per_core": 1})
+    check("line: no core count is no line, with its cause", ln is None and "core" in why, why)
+    over, _w = ML.sustained_over({"load1": 1, "load5": 14, "load15": 14, "cores": 14}, {"machine_load_per_core": 1})
+    check("line: at the line counts as over (the lane gate's >=)", over is True)
+
+
+def t_the_alarm_name_mints():
+    check("target: one alarm target on disk.load_over_line, > 0, MEASURED only",
+          len(TG) == 1 and TG[0].get("alarm") is True and TG[0]["op"] == ">" and TG[0]["value"] == 0
+          and TG[0].get("marks") == ["MEASURED"], TG)
+    if TG:
+        import ops_ledger as PC
+        n = "%s_%s" % (TG[0]["name"], OW.alarm_twist(TG[0]["name"]))
+        probs = PC._model().mint_problems(n, set())
+        check("target: its item name mints as filed (%s)" % n, not probs, probs)
+
+
+def main():
+    t_a_load_that_stays_over_the_line_rings_one_alarm()
+    t_a_burst_that_has_not_stayed_rings_nothing()
+    t_a_machine_that_cannot_be_read_is_unmeasured_never_zero()
+    t_each_host_is_read_at_its_own_line()
+    t_a_pass_off_the_live_store_never_reaches_a_real_host()
+    t_the_load_series_reaches_the_digest()
+    t_the_line_is_the_lanes_own()
+    t_the_alarm_name_mints()
+    print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

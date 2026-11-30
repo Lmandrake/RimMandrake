@@ -297,6 +297,8 @@
   "design/specs/2026-11-28-record-reads-make-no-folder/boundary.md": "src/RimMandrake/rimflow/selftest_record_reads_make_no_folder.py",
   "design/specs/2026-11-29-remote-run-spend/boundary.md": "src/RimMandrake/rimflow/selftest_remote_run_spend.py",
   "design/specs/2026-11-29-stage-host/boundary.md": "src/RimMandrake/rimflow/selftest_stage_host.py",
+  "design/specs/2026-11-29-machine-load-watch/boundary.md": "src/RimMandrake/Utils/selftest_ops_watch_machine_load.py",
+  "design/specs/2026-11-29-hand-launch-load-hold/boundary.md": "src/RimMandrake/rimflow/selftest_detached_load_hold.py",
   "design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md": "src/RimMandrake/rimflow/selftest_exit_reasons_shown.py",
   "design/specs/2026-11-29-his-word-passes-build-match/boundary.md": "src/RimMandrake/rimflow/selftest_his_word_build_match.py",
   "design/specs/2026-11-29-conductor-waits-taken-by-run/boundary.md": "src/RimMandrake/rimflow/selftest_conductor_waits_taken.py"

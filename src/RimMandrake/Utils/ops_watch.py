@@ -20,6 +20,8 @@ rimflow/dispatcher_schedule.json "measure":
              disk        free GB on / (WSL ext4), C:, D:; D: used GB (agent storage growth); scratch under the reaper
                          (the last line of rm-scratch-reap's runs.jsonl, written hourly: no 160 s dry run here)
                          clones outside the pool cap (scratch_outside: the reaper's sanity record, read only)
+                         machine load: each machine's 1/5/15 minute load averages (here, and each list_dispatch.json
+                         host over ssh) against its line (rimflow/machine_line.py), and how many stay over it
              timers      systemctl --user: failed units, timers overdue
              flow        the rimflow ledger (the dispatch clone's local origin/main): untriaged findings,
                          closes and verify passes in 24 h, lapsed leases
@@ -2054,13 +2056,123 @@ def whea_quiet(now, hours=WHEA_QUIET_HOURS):
             len(hit), hours, sorted({e[0] for e in hit}), iso(max(e[2] for e in hit)))
     return 0, "QUIET: no drive WHEA event in %d h (Windows listed %d in %d days)" % (hours, len(evs), WHEA_DAYS)
 
+# ---- machine load (RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP; page
+# design/specs/2026-11-29-machine-load-watch/boundary.md). 2026-11-29 Archmagi's load read 38 to 50 on 14 cores for hours
+# and nothing rang; under it rm-family-clean.service failed with ENOMEM on D: (4:02 AM PST) and a copy to D: ended a vv
+# matrix rerun (5:00 AM PST). The line is the lane's own (rimflow/machine_line.py: list_dispatch.json
+# machine_load_per_core times the cores).
+LOAD_KEY = "disk.load_over_line"
+LOAD_SSH_MAX_S = 30.0       # hang guard of one ssh reading, the seat probe's own bound through the same door: a hung host
+                            # held the seat probe's ssh to the beat's kill every beat (steve_seat_probe's docstring)
+LOAD_SSH_RESERVE_S = 2.0    # inside a beat: room left after the ssh for the family to write its points
+LOAD_SSH_MIN_S = 2.0        # a reading given less than this would read a slow ssh as a blind host
+
+
+def _machine_line():
+    rf = str(HERE.parent / "rimflow")
+    if rf not in sys.path:
+        sys.path.insert(0, rf)
+    import machine_line
+    return machine_line
+
+
+def load_hosts():
+    """-> [(key part, display name, ssh target or None)]: this machine first ("here"), then each host of
+    list_dispatch.json `hosts` that has an ssh door (run_host.HOSTS) and is not this machine."""
+    ML = _machine_line()
+    import socket
+    me = (socket.gethostname() or "").strip().lower()
+    out = [("here", socket.gethostname() or "this machine", None)]
+    try:
+        cfg = ML.lane_cfg()
+    except (OSError, ValueError) as e:     # the hosts cannot be listed: one blind row says so, never a silent skip
+        return out + [("lanehosts", "the hosts of list_dispatch.json (%s)" % e, None)]
+    try:
+        import run_host
+        doors, names = run_host.HOSTS, run_host.NAMES
+    except Exception:  # noqa: BLE001 - no door module: the hosts read blind below, never silently skipped
+        doors, names = {}, {}
+    for name in sorted(cfg.get("hosts") or {}):
+        k = re.sub(r"[^a-z0-9]+", "", name.lower())
+        if k and k != re.sub(r"[^a-z0-9]+", "", me):
+            out.append((k, names.get(name.lower(), name), doors.get(name.lower())))
+    return out
+
+
+def load_text(key, target, budget_s):
+    """-> (text of machine_line.REMOTE_CMD's output, or None, why not). RM_OPS_LOADAVG (a JSON {key: text}) stands in
+    for every machine (a test); else /proc/loadavg and the core count here, and ssh for a host, on the live store only."""
+    canned = os.environ.get("RM_OPS_LOADAVG")
+    if canned:
+        try:
+            d = json.loads(canned)
+        except ValueError as e:
+            return None, "RM_OPS_LOADAVG is not JSON: %s" % e
+        return (d[key], None) if isinstance(d, dict) and isinstance(d.get(key), str) else (
+            None, "RM_OPS_LOADAVG has no reading of %s" % key)
+    ML = _machine_line()
+    if target is None and key == "here":
+        r = ML.read_local()
+        if "could_not_look" in r:
+            return None, r["could_not_look"]
+        return "%s %s %s\n%d" % (r["load1"], r["load5"], r["load15"], r["cores"]), None
+    if not target:
+        return None, "no ssh door for %s (rimflow/run_host.py HOSTS)" % key
+    if not live_store():    # a test's or a sample's pass on its own store never reaches a real host
+        return None, "a pass on %s, not the live store: no ssh to %s" % (ops_dir(), key)
+    if budget_s < LOAD_SSH_MIN_S:
+        return None, "the beat left %.1f s, under the %.0f s an ssh reading needs" % (budget_s, LOAD_SSH_MIN_S)
+    try:
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=%d" % max(1, min(10, int(budget_s))),
+                            target, ML.REMOTE_CMD], capture_output=True, text=True, timeout=budget_s,
+                           stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return None, "ssh %s: %s" % (target, e)
+    if r.returncode:
+        return None, "ssh %s exit %d: %s" % (target, r.returncode, ((r.stderr or "") + (r.stdout or "")).strip())
+    return r.stdout, None
+
+
+def load_reading(now):
+    """disk.load5_<machine> (the 5 minute load average, with the 1 and 15 minute ones, the cores and the line beside it)
+    for this machine and each host, and LOAD_KEY: how many machines have their 5 and 15 minute loads at or over their
+    line (machine_line.sustained_over), with a cause that names each. A machine that cannot be read is UNMEASURED and
+    named under `unread`; with none read, LOAD_KEY is UNMEASURED too: no reading is never 0."""
+    ML = _machine_line()
+    dl = beat_deadline()
+    budget = LOAD_SSH_MAX_S if dl is None else min(LOAD_SSH_MAX_S, dl - time.time() - LOAD_SSH_RESERVE_S)
+    out, over, unread, read = {}, [], [], 0
+    for key, name, target in load_hosts():
+        text, why = load_text(key, target, budget)
+        r = ML.parse(text) if text is not None else {"could_not_look": why}
+        hit, said = ML.sustained_over(r)
+        if hit is None:
+            out["disk.load5_%s" % key] = U("%s: %s" % (name, said), "load")
+            unread.append("%s (%s)" % (name, said))
+            continue
+        read += 1
+        line, per, _ = ML.line_of(r["cores"])
+        out["disk.load5_%s" % key] = M(round(r["load5"], 2), "5 minute load average on %s" % name, machine=name,
+                                       load1=r["load1"], load15=r["load15"], cores=r["cores"], line=line, over=hit)
+        if hit:
+            over.append("%s %s" % (name, said))
+    if not read:
+        out[LOAD_KEY] = U("no machine's load could be read: %s" % "; ".join(unread), "machines")
+        return out
+    cause = ("machine load over its line: " + "; ".join(over)) if over else "no machine over its load line"
+    out[LOAD_KEY] = M(len(over), "machines whose 5 and 15 minute loads are at or over their line", over=over,
+                      unread=unread, cause=cause + ("; not read: " + "; ".join(unread) if unread else ""))
+    return out
+
+
 def c_disk(now, rules, ctx):
     # The three slow reads wait on subprocesses (find over the pool, git over the scratch clones and the seat and role
     # clones). They start first and overlap the rest: in series they took 21-29 s at load 45 on 2026-11-22, past the
     # sense phase's 15 s kill (RIMMANDRAKE_UNBLIND_OPS_DISK_FAMILY_TWENTY_OVERRUNS_STRAIGHT).
     from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    ex = ThreadPoolExecutor(max_workers=3)
+    ex = ThreadPoolExecutor(max_workers=4)
+    f_load = ex.submit(load_reading, now)       # an ssh to each host: overlaps the slow reads below
     try:
         import scratch_clone
         try:
@@ -2074,7 +2186,12 @@ def c_disk(now, rules, ctx):
         f_pool = f_scr = e
     f_seat = ex.submit(seat_dirt_reading)
     try:
-        return _c_disk(now, rules, ctx, f_pool, f_scr, f_seat)
+        out = _c_disk(now, rules, ctx, f_pool, f_scr, f_seat)
+        try:
+            out.update(f_load.result())
+        except Exception as e:  # noqa: BLE001 - this reading failing never costs the family's other points
+            out[LOAD_KEY] = U("%s: %s" % (type(e).__name__, e), "machines")
+        return out
     finally:
         ex.shutdown(wait=True)
 
@@ -5167,6 +5284,7 @@ disk.scratch_dirty_end disk.scratch_dirty_start disk.scratch_ok_age_h disk.scrat
 disk.scratch_outside_distressed disk.scratch_refused_gb disk.scratch_total_gb
 disk.pool_breach disk.pool_clones disk.pool_gb disk.pool_oldest_h disk.seat_dirt
 disk.whea_blind disk.whea_corrected_24h disk.whea_severe_24h
+disk.load_over_line disk.load5_here disk.load5_stevedesktop
 flow.closes_24h flow.lapsed_leases flow.untriaged_findings flow.verify_pass_24h
 process.share_24h process.share_7d
 production.A1 production.A2 production.A3 production.A4 production.A5
@@ -5220,6 +5338,7 @@ def blind_digest_md(dg, rules):
           "disk free / %s GB, C: %s GB, D: %s GB, scratch %s GB, pool %s clones %s GB oldest %s h" % (
               g("disk.root_free_gb"), g("disk.c_free_gb"), g("disk.d_free_gb"), g("disk.scratch_total_gb"),
               g("disk.pool_clones"), g("disk.pool_gb"), g("disk.pool_oldest_h")),
+          "load here %s (5 min), machines over their load line %s" % (g("disk.load5_here"), g(LOAD_KEY)),
           st_headline(g),
           "%d flag(s), %d alarm(s) open, %d pending" % (
               len(fl), len(opened), len([a for a in al.values() if a.get("state") == "PENDING"]))]

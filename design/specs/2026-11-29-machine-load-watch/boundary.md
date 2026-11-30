@@ -1,0 +1,85 @@
+# Machine load watch: ops watch rings when a machine stays over its load line, and a hand launch holds there, boundary page
+
+Version 0.1.0.
+
+Code: `src/RimMandrake/rimflow/machine_line.py` (the line and the two verdicts), with its seams in
+`src/RimMandrake/Utils/ops_watch.py` (`load_hosts`, `load_text`, `load_reading`, called from `c_disk`; the target
+`disk.load_over_line` in `src/RimMandrake/Utils/ops_watch_rules.json`), `src/RimMandrake/rimflow/detached_helper.py`
+(`hand_load_hold`, `LOAD_READER`, `main`'s `--despite-load`, `launch_on_host`) and `src/RimMandrake/rimflow/run_host.py`
+(`plan` `despite_load`). Tests: `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` (the real `ops_watch.py run
+--family disk` CLI with each machine's reading stood in). The hand launch's hold has its own page and tests:
+`design/specs/2026-11-29-hand-launch-load-hold/boundary.md`. Item:
+`RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP`.
+
+Why: on 2026-11-29 Archmagi's load read 38 to 50 on 14 cores for hours and nothing rang. Ops watch had no load reading
+and no load rule, and `detached_helper.py launch` (the Conductor's hand launches) read no load, so only the lane tick
+and the mod tick held new starts. Under that load `rm-family-clean.service` failed with ENOMEM on D: at 4:02 AM PST, and
+a copy to D: that ran out of memory ended a vv matrix rerun at 5:00 AM PST. The owner: "Why is archmagi's limit so
+high?! Stop dispatching new work please until it reduces. This is crazy. I thought dispatch and operations were
+supposed to handle precisely this. Load limit."
+
+## The rule
+
+A machine's line is `list_dispatch.json` `machine_load_per_core` times its cores: the key that the lane's own gate
+(`list_dispatch.machine_load`) reads, so the lane, the mod tick (through the lane's line), ops watch and a hand launch
+hold at one line.
+
+- Ops watch, on each pass of its disk family, reads the 1, 5 and 15 minute load averages of this machine and of each
+  host of `list_dispatch.json` `hosts` (over ssh, through `run_host.HOSTS`). It writes `disk.load5_<machine>` and
+  `disk.load_over_line`, the count of machines whose 5 minute and 15 minute loads are both at or over their line. Over
+  0 it rings one alarm (`OPS_MACHINE_LOAD_SHED_OVER_LINE`); the alarm machinery files it once and re-arms after four clear
+  passes. The 15 minute average is what says that the 5 minute load has stayed over the line: a burst of builds lifts
+  the 5 minute average and not yet the 15 minute one.
+- A hand launch (`detached_helper.py launch` with no `--by-program`) on this machine holds while the larger of the 1 and
+  5 minute load averages is at or over the line (the lane gate's reading). The hold exits 2 and names its paths to pass:
+  later, another machine (`--host`), or `--despite-load "<why>"`, which starts the run and keeps the reason and the
+  reading on its run record. A `--host` launch passes the reason to the host's own launcher, which holds at the host's
+  own line.
+
+Offline simulation: yes. The ops watch test runs the real `ops_watch.py run --family disk` CLI into a temporary store
+with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms file. The launch test runs the real
+`detached_helper.main` with the load reader and `launch()` stood in.
+
+## ACCEPTS
+
+- `machine_line.parse(text)`: the output of `cat /proc/loadavg; nproc`.
+- `machine_line.read_local()`: this machine's `os.getloadavg()` and `os.cpu_count()`.
+- `machine_line.line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`: `cfg` is
+  `list_dispatch.json` as a dict, read from disk when absent.
+- `RM_OPS_LOADAVG`: a JSON object `{machine key: text}` that stands in for every machine's reading (a test).
+- `detached_helper.LOAD_READER`: a function that returns a reading (a test). Without it, a test's stand-in `launch()`
+  reads no machine.
+
+## DOES NOT SURVIVE (not handled)
+
+- **a-host-without-proc-loadavg.** A host whose shell has no `/proc/loadavg` or `nproc` (not Linux) reads UNMEASURED on
+  every pass.
+- **a-load-from-outside-wsl.** The load averages are WSL's own. Windows work outside WSL (a game, a Windows build) is
+  not in them.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-load-that-stays-over-the-line-rings-one-alarm.** With this machine's 5 and 15 minute loads over its line, the
+  real disk pass writes `disk.load_over_line` 1, MEASURED, with a cause that names the machine and its loads, and the
+  alarms file holds the alarm for it.
+- **a-burst-that-has-not-stayed-rings-nothing.** With the 5 minute load over the line and the 15 minute load under it,
+  the pass writes 0 and holds no alarm.
+- **a-machine-that-cannot-be-read-is-unmeasured-never-zero.** A machine with no reading reads UNMEASURED and is named
+  under `unread`; with no machine read, `disk.load_over_line` is UNMEASURED and holds no alarm.
+- **each-host-is-read-at-its-own-line.** A host of `list_dispatch.json` `hosts` is read too, against its own cores: a
+  host over its line rings while this machine is under its line.
+- **a-pass-off-the-live-store-never-reaches-a-real-host.** A pass whose store is not the live store (a test, a sample)
+  runs no ssh: each host reads UNMEASURED and says why, and this machine is still read.
+- **the-load-series-reaches-the-digest.** `disk.load5_here` and `disk.load_over_line` stand in the pass's digest, and
+  the token-blind digest's allow-list names them.
+- **the-line-is-the-lanes-own.** `machine_line.line_of` is `machine_load_per_core` times the cores, the same key the
+  lane gate reads; a missing or bad key or core count is no line, with its cause.
+- **the-alarm-name-mints.** The target's name mints as an item name.
+
+## LIMITS
+
+- `ops_watch.LOAD_SSH_MAX_S` (30 s): the hang guard of one ssh reading of a host, the seat probe's own bound through the
+  same door (`steve_seat_probe`). Danger: a hung host holds the disk family past the sense beat's kill. Evidence: a hung
+  host held the seat probe's 30 s ssh to the beat's kill on every beat (`steve_seat_probe`'s docstring). Inside a beat
+  the ssh ends `LOAD_SSH_RESERVE_S` before the beat's kill, so the beat, not this number, bounds it there. The time a
+  reachable host takes to answer is UNMEASURED.

@@ -2952,7 +2952,8 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
         pl = run_host.plan(args.host, args.item, fh.name, facts, model=args.model, budget=args.budget_usd,
                            seat=args.seat.upper(), next_act_owner=args.next_act_owner,
                            env=["%s=%s" % kv for kv in env.items()], effort=args.effort,
-                           by_program=getattr(args, "by_program", None))
+                           by_program=getattr(args, "by_program", None),
+                           despite_load=getattr(args, "despite_load", None))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
@@ -2985,6 +2986,34 @@ def env_of(args):
     if getattr(args, "read_only", False):
         env[READ_ONLY_ENV] = "1"
     return env
+
+
+LOAD_READER = None      # a test's stand-in for machine_line.read_local (a reading dict, or {"could_not_look": why})
+
+
+def hand_load_hold(args, reader=None):
+    """-> (held text or None, note or None, extra fields for the run's record). A hand launch (no --by-program) on this
+    machine holds while its load is at or over the machine's line (machine_line.hand_hold: list_dispatch.json
+    machine_load_per_core times the cores, the lane gate's own line); --despite-load WHY launches anyway and the record
+    keeps WHY and the reading. A program's launch passed its own load gate and is never held here. A load that cannot be
+    read is said and the launch goes on. With no stand-in reader, a test's stand-in launch() reads no machine.
+    Page: design/specs/2026-11-29-hand-launch-load-hold/boundary.md."""
+    import machine_line as ML
+    import socket
+    if getattr(args, "by_program", None):
+        return None, None, {}
+    reader = reader or LOAD_READER
+    if reader is None:
+        if launch is not OWN_LAUNCH:    # a test's stand-in starts nothing: the real machine's load is no fixture
+            return None, None, {}
+        reader = ML.read_local
+    r = reader()
+    held, note = ML.hand_hold(r, host=socket.gethostname() or "this machine")
+    why = (getattr(args, "despite_load", None) or "").strip()
+    if held and why:
+        return None, "NOTE: %s %r passed the machine's load line hold. %s" % (ML.FLAG, why, held), {
+            "despite_load": why, "load_at_launch": r}
+    return held, note, {}
 
 
 def hand_admit_of(args):
@@ -3036,6 +3065,9 @@ def main(argv=None):
     a.add_argument("--by-program", metavar="NAME",
                    help="a program wrote the brief (work_bundle, maturation, list_dispatch, ...): its prose faults are "
                         "never returned before the start, even from the Conductor window; they print as a note after")
+    a.add_argument("--despite-load", metavar="WHY",
+                   help="a hand launch over the machine's load line (list_dispatch.json machine_load_per_core times the "
+                        "cores) is held; WHY starts it anyway and is kept on the run record")
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
@@ -3074,6 +3106,7 @@ def main(argv=None):
         if budget is None and args.resume:
             budget, src = earlier_cap(args.resume)
             carried = "" if budget is None else "spend cap %g carried from %s (the run this resumes)\n" % (budget, src)
+        held, load_note, load_extra = hand_load_hold(args)
         if bad:
             rc, text = 2, "REFUSED: --env takes RM_ variables only, not %s" % ", ".join(bad)
         elif budget is None and args.resume:
@@ -3084,8 +3117,11 @@ def main(argv=None):
                            "none; there is no default (design/specs/2026-11-19-launch-spend-cap/boundary.md)")
         elif budget < 0:
             rc, text = 2, "REFUSED: --budget-usd %g is negative (0 = no cap)" % budget
+        elif held:
+            rc, text = 2, held
         else:
             extra = {"continue_on_cap": args.continue_on_cap} if args.continue_on_cap > 0 else {}
+            extra.update(load_extra)
             if args.effort:
                 extra["effort"] = args.effort
             if args.next_act_owner:
@@ -3108,6 +3144,8 @@ def main(argv=None):
                                   skip_launch_checks=args.skip_launch_checks, env=env, resume_session=session,
                                   extra=extra or None, admit=hand_admit_of(args))
                 text = (first + "\n" if first else "") + carried + text
+            if load_note:
+                text += "\n" + load_note
             if rc == 0 and launch is OWN_LAUNCH:     # the writer reads the faults of the brief's new sentences; it refuses nothing
                 prose = prose_after(written, args.item, pre)
                 text += "\n" + prose if prose else ""

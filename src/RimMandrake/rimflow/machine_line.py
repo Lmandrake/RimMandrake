@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""machine_line: one machine's load line, read the same way by ops watch's alarm and by a hand launch's hold.
+
+Page: design/specs/2026-11-29-machine-load-watch/boundary.md. Item:
+RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP.
+
+The line is list_dispatch.json `machine_load_per_core` times the machine's cores: the same key that the lane's own gate
+(list_dispatch.machine_load) reads, so the lane, ops watch and a hand launch hold at one line. A reading is
+{"load1", "load5", "load15", "cores"}, or {"could_not_look": why}: a load that cannot be read is said, never read as 0.
+
+  hand_hold(reading, cfg)   -> (held text or None, note or None): a hand launch holds while the larger of the 1 and 5
+                               minute load averages is at or over the line (the lane gate's own reading)
+  sustained_over(reading, cfg) -> (over, why): ops watch rings while the 5 minute load AND the 15 minute load are at or
+                               over the line: the 15 minute average says the 5 minute load has stayed there, so one
+                               burst of builds does not ring
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = os.path.join(HERE, "list_dispatch.json")
+# what a host prints for its reading over ssh: /proc/loadavg's line, then its core count
+REMOTE_CMD = "cat /proc/loadavg; nproc"
+FLAG = "--despite-load"
+
+
+def lane_cfg(path=CFG):
+    """-> list_dispatch.json as a dict. Raises OSError or ValueError when it cannot be read."""
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
+    if not isinstance(d, dict):
+        raise ValueError("%s holds %s, not an object" % (path, type(d).__name__))
+    return d
+
+
+def line_of(cores, cfg=None):
+    """-> (line, per core, why not). The line is machine_load_per_core times cores; None with the cause when either
+    cannot be read. Pure when cfg is given."""
+    if cfg is None:
+        try:
+            cfg = lane_cfg()
+        except (OSError, ValueError) as e:
+            return None, None, "list_dispatch.json could not be read: %s" % e
+    per = cfg.get("machine_load_per_core")
+    if not isinstance(per, (int, float)) or isinstance(per, bool) or per <= 0:
+        return None, None, "list_dispatch.json machine_load_per_core is %r, not a number over 0" % (per,)
+    if not isinstance(cores, int) or isinstance(cores, bool) or cores <= 0:
+        return None, per, "the core count could not be read (%r)" % (cores,)
+    return float(per) * cores, float(per), None
+
+
+def parse(text):
+    """-> a reading from REMOTE_CMD's output (/proc/loadavg's line, then nproc), or {"could_not_look": why}."""
+    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
+    if len(lines) < 2:
+        return {"could_not_look": "the load reading has %d line(s), want the loadavg line and the core count" % len(lines)}
+    f = lines[0].split()
+    try:
+        l1, l5, l15 = (float(x) for x in f[:3])
+        cores = int(lines[1])
+    except (ValueError, IndexError):
+        return {"could_not_look": "the load reading %r does not parse" % "\n".join(lines[:2])}
+    if any(x != x or x < 0 for x in (l1, l5, l15)) or cores <= 0:
+        return {"could_not_look": "the load reading %r is out of range" % "\n".join(lines[:2])}
+    return {"load1": l1, "load5": l5, "load15": l15, "cores": cores}
+
+
+def read_local(getloadavg=os.getloadavg, cpu_count=os.cpu_count):
+    """-> this machine's reading, or {"could_not_look": why}."""
+    try:
+        l1, l5, l15 = getloadavg()
+    except OSError as e:
+        return {"could_not_look": "the load average could not be read: %s" % e}
+    cores = cpu_count()
+    if not cores:
+        return {"could_not_look": "the core count could not be read"}
+    return {"load1": float(l1), "load5": float(l5), "load15": float(l15), "cores": int(cores)}
+
+
+def _loads(r):
+    return "1 min %.1f, 5 min %.1f, 15 min %.1f on %d cores" % (r["load1"], r["load5"], r["load15"], r["cores"])
+
+
+def sustained_over(reading, cfg=None):
+    """-> (over, why). Over: the 5 minute and the 15 minute load averages are both at or over the line. A reading or a
+    line that cannot be read -> (None, its cause): no verdict. Pure when cfg is given."""
+    if "could_not_look" in reading:
+        return None, reading["could_not_look"]
+    line, per, why = line_of(reading.get("cores"), cfg)
+    if line is None:
+        return None, why
+    over = reading["load5"] >= line and reading["load15"] >= line
+    return over, "%s: %s the line of %g (%g per core, list_dispatch.json machine_load_per_core)" % (
+        _loads(reading), "the 5 and 15 minute loads are at or over" if over else "under", line, per)
+
+
+def hand_hold(reading, cfg=None, host="this machine"):
+    """-> (held, note). held: the text of a hold when the larger of the 1 and 5 minute load averages is at or over the
+    line, with its path to pass (FLAG and a reason). note: a could-not-look line, and the launch goes on. Pure when cfg
+    is given."""
+    if "could_not_look" in reading:
+        return None, "NOTE: the hand launch's load hold did not look (%s); the launch goes on" % reading["could_not_look"]
+    line, per, why = line_of(reading.get("cores"), cfg)
+    if line is None:
+        return None, "NOTE: the hand launch's load hold did not look (%s); the launch goes on" % why
+    if max(reading["load1"], reading["load5"]) < line:
+        return None, None
+    return ("HELD: the load on %s (%s) is at or over its line of %g (%g per core, list_dispatch.json "
+            "machine_load_per_core), and a hand launch waits while it is. "
+            "Launch it later, start it on a machine under its line (--host NAME), or, if it must start now, name why: "
+            "%s \"<why it cannot wait>\"" % (host, _loads(reading), line, per, FLAG)), None
