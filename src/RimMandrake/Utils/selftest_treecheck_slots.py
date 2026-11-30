@@ -40,6 +40,11 @@ os.environ["PUBLISH_RM_ROOT"] = BASE
 os.environ.pop(TS.HELD_ENV, None)
 CHECK_HELD = "RM_PUBLISH_CHECK_SLOT_HELD"   # set in a door check's env: this selftest may itself run as one
 os.environ.pop(CHECK_HELD, None)
+# a machine's own settings (detached_helper.MACHINE_ENV, carried into every run since f7983efec6) are no input of these
+# cases: each case that needs one sets it. On SteveDesktop the inherited PUBLISH_TEXT_IN_SLOT=1 made the cases of a
+# text publish past held slots red there, and only there (2026-11-30, RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
+for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS"):
+    os.environ.pop(_k, None)
 import publish as P  # noqa: E402  (after treecheck_slots is in sys.modules: publish uses the module under test)
 import time_budget  # noqa: E402
 P.RM_ROOT = BASE
