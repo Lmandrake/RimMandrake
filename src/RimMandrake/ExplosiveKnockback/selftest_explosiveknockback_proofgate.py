@@ -69,6 +69,9 @@ def has(heap, name):
     return (b"\0" + name.encode() + b"\0") in heap
 
 
+BUILD_HANG_GUARD_S = 5400
+
+
 def build_proof_dll():
     """Proof build into scratch (own OutputPath and obj dir): the clone's Assemblies/ is never touched."""
     root = os.environ.get("WINBUILD_ROOT", "/mnt/d/ClaudeWork/rimmandrake/build")
@@ -78,9 +81,16 @@ def build_proof_dll():
     if os.path.exists(dll):
         os.remove(dll)
     proj = os.path.join(HERE, "Source", "RimMandrake_ExplosiveKnockback.csproj")
-    r = subprocess.run([sys.executable, os.path.join(UTILS, "winbuild.py"), proj, "--", "-p:RmProofs=true",
-                        "-p:OutputPath=%s\\" % win(out), "-p:IntermediateOutputPath=obj\\RmProofs\\"],
-                       capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=400)
+    # budget: danger=a winbuild that hangs holds a worker with no end; evidence=nightly 2026-11-30 CRASHed at the old
+    # budget: 400 s (a speed bar: the build ran under 6 workers at load, wall 3903 s) while the build is 5 s when quiet;
+    # budget: longest=>400s under nightly load. A hang guard below the runner's 6000 s PER_TEST_TIMEOUT_S, and a timeout
+    # budget: is UNMEASURED (no verdict), never a crash.
+    try:
+        r = subprocess.run([sys.executable, os.path.join(UTILS, "winbuild.py"), proj, "--", "-p:RmProofs=true",
+                            "-p:OutputPath=%s\\" % win(out), "-p:IntermediateOutputPath=obj\\RmProofs\\"],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=BUILD_HANG_GUARD_S)
+    except subprocess.TimeoutExpired:
+        return None, "proof build did not finish in %d s (hang guard; no verdict)" % BUILD_HANG_GUARD_S
     if r.returncode or not os.path.exists(dll):
         tail = "\n".join(((r.stdout or "") + (r.stderr or "")).splitlines()[-8:])
         return None, "proof build failed (%d): %s" % (r.returncode, tail)
