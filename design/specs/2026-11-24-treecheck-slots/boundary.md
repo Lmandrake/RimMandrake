@@ -184,3 +184,9 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   line at 0 s and 30 s, and took a slot after 51 s and 52 s.
 - The selftest was red on the code before the gate (`evidence/selftest_red_old_publish.txt`: 4 probes at once) and
   caught 4 of 4 plants (`evidence/selftest_mutants.txt`).
+- 2026-11-30, SteveDesktop (`RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`): the five load promises were red
+  on the code before the load reading (7 FAIL lines from `selftest_publish_load_pace.py` with origin's
+  `treecheck_slots.py`, `codex_lane.py` and `machine_line.py`), and `selftest_treecheck_slots.py --mutants` caught 13
+  of 13 plants, among them the five load plants. Before this run the harness did not end under
+  `dead-holder-never-freed`: the close test's killed holders held the shared gate root, and the one-tree publish waited
+  until the 1800 s hang guard ended the copy. The publish tests now each use a gate root of their own.

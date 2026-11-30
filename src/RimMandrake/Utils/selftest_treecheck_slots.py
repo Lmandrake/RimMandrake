@@ -326,10 +326,12 @@ def t_a_close_publish_passes_held_slots(tmp):
     a publish of new live item prose is still checked (it is text, so text_door runs its checks: a-text-publish-passes-
     held-slots; selftest_retired_era_gone judges item file names)."""
     work = landing_clone(tmp)
-    root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
+    # a gate of this test's own: a holder that a plant leaves behind never reaches the next test (2026-11-30: under
+    # dead-holder-never-freed the close test's killed holders held BASE's slots, and the one-tree publish waited 30 min)
+    root, log = os.path.join(tmp, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holders = [drive(root, 2, "H%d" % i, 600, log) for i in (1, 2)]
     # PUBLISH_INLINE: these promises are about the door; a killed call here must end its publish (publish_job.py)
-    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
+    env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
     env.pop(TS.HELD_ENV, None)
 
     def pub(args, wait_s):
@@ -407,10 +409,12 @@ def t_a_text_publish_passes_held_slots(tmp):
     g("commit", "-q", "-m", "text and code checks", cwd=seed)
     g("push", "-q", "origin", "HEAD:main", cwd=seed)
     g("pull", "-q", "--ff-only", cwd=work)
-    root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
+    # a gate of this test's own: a holder that a plant leaves behind never reaches the next test (2026-11-30: under
+    # dead-holder-never-freed the close test's killed holders held BASE's slots, and the one-tree publish waited 30 min)
+    root, log = os.path.join(tmp, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holders = [drive(root, 2, "H%d" % i, 600, log) for i in (1, 2)]
     # PUBLISH_INLINE: these promises are about the door; a killed call here must end its publish (publish_job.py)
-    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
+    env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="2", PUBLISH_INLINE="1")
     env.pop(TS.HELD_ENV, None)
 
     def pub(args, wait_s):
@@ -486,9 +490,11 @@ def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
     import fcntl
     held_fd = os.open(os.path.join(kept, P.TEXT_LANE + ".lock"), os.O_RDWR)
     fcntl.flock(held_fd, fcntl.LOCK_EX)
-    root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
+    # a gate of this test's own: a holder that a plant leaves behind never reaches the next test (2026-11-30: under
+    # dead-holder-never-freed the close test's killed holders held BASE's slots, and the one-tree publish waited 30 min)
+    root, log = os.path.join(tmp, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
     holder = drive(root, 1, "H1", 6, log)
-    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1", PUBLISH_INLINE="1",
+    env = dict(os.environ, PUBLISH_RM_ROOT=tmp, RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1", PUBLISH_INLINE="1",
                PUBLISH_KEPT_ROOT=kept)
     env.pop(TS.HELD_ENV, None)
     rules = os.path.join(work, "design", "rules.md")
@@ -678,10 +684,13 @@ def load_run(tmp, fake, n=3, hold=0.8, holders=0):
     return d, log, hs, runner(d, n, hold, env)
 
 
-def finish(p, what, timeout=60):
+# budget: danger=a runner that never takes a slot once the holders are gone (the load-holds-alone plant) holds the test
+# budget: with no end; evidence=that plant, 2026-11-30; longest=3.2s (three 0.8 s probes one at a time), 18x
+FINISH_S = 60
+
+
+def finish(p, what, timeout=FINISH_S):
     try:
-        # budget: danger=a runner that never takes a slot once the holders are gone (the load-holds-alone plant) holds
-        # budget: the test with no end; evidence=that plant, 2026-11-30; longest=3.2s (three 0.8 s probes one at a time), 18x
         return p.communicate(timeout=timeout)[0]
     except subprocess.TimeoutExpired:
         p.kill()
@@ -843,8 +852,12 @@ def mutants():
         p = os.path.join(tmp, label, "treecheck_slots.py")
         os.makedirs(os.path.dirname(p))
         open(p, "w").write(text)
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(env, TREECHECK_SLOTS_UNDER_TEST=p),
-                           capture_output=True, text=True, timeout=time_budget.CALL_S)
+        try:
+            r = subprocess.run([sys.executable, os.path.abspath(__file__)], env=dict(env, TREECHECK_SLOTS_UNDER_TEST=p),
+                               capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except subprocess.TimeoutExpired as e:   # a plant that hangs a case names no red: a MISS, said, not a crash
+            o = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+            return None, o + "\n(the copy %s ran past %d s and was ended)" % (label, time_budget.CALL_S)
         return r.returncode, r.stdout + r.stderr
     rc, o = run_copy(src, "control")
     if rc != 0:
