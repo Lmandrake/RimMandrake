@@ -105,8 +105,9 @@ FORM_CHECKS = frozenset({
     "could_not_look_lint.py", "selftest_time_budget_lint.py", "selftest_retired_era_gone.py",
     "selftest_call_deadline_lint.py", "failure_counter_lint.py",        # form lints: how code is written or listed
     "boundary_check.py",                                                 # a promise on a boundary page with no test
-    "selftest_calibration_rows_current.py", "selftest_modledger_tree.py",    # a generated file in git is stale
-})          # the polish door is not here: its refusal takes the commit off HEAD (selftest_polish_door.py)
+    "selftest_modledger_tree.py",                                        # a generated file in git is stale
+})          # the polish door is not here: its refusal takes the commit off HEAD (selftest_polish_door.py);
+#             nor selftest_calibration_rows_current.py: its free rows are generated where read, so its red is a real one
 _VIEW_REPAIR = re.compile(r"^FAIL\s+VIEW_(?:STALE|MISSING)\s.*modledger\.py views --mod (\S+)\s*$", re.M)
 
 

@@ -2,7 +2,7 @@
 """coverage_calibration.py - the coverage judge's planted cases (RIMMANDRAKE_EARN_CALIBRATION_BOTH_WAYS).
 
 A gate is only a gate if its judge is trustworthy both ways (his card 2026-11-14, spec Q7 "Keep both"). This is the
-`model_check` of the `coverage_judge` row in infrastructure/state/judge_calibration.json: it stages small planted concepts
+`model_check` of the `coverage_judge` row in infrastructure/state/judge_calibration/coverage_judge.json: it stages small planted concepts
 in a temp tree (the real role files copied in), puts each to the coverage judge with its real prompt and schema
 (coverage_judge.prompt, SCHEMA, MODEL), and writes one result row per case to $RM_CALIBRATION_RESULTS:
 

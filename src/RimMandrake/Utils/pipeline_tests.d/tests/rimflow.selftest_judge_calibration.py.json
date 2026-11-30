@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_calibration.py",
+  "seconds": 0.5,
+  "inputs": [
+    "infrastructure/state/judge_calibration/*.json"
+  ],
+  "_why": "the calibration registry folder: no generated field in git, free rows generated where read"
+}

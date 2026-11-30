@@ -89,9 +89,10 @@ RECORD = "version/stage_record.json"
 # his Evidence-for-Ask ruling (2026-11-15): a new mod's first Design Version is 0.1.0 unless recorded evidence says
 # otherwise, and the pipeline locks it itself (locked_by "pipeline", per_ruling this id)
 EVIDENCE_FOR_ASK = "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME"
-# RIMMANDRAKE_COUNT_ADVANCE_REFUSALS_SO_A_LOOP_RINGS: the one brief `advance` judges with, and the row
-# infrastructure/state/judge_calibration.json carries for it. ALARM-ONLY (RIMMANDRAKE_TUNE_ADVANCE_REFUSAL_ALARM_BLOCKS_
-# NOTHING_AS_CODED): a trip tells the Conductor; `advance` never asks refusal_contract.may_judge, so it blocks nothing.
+# RIMMANDRAKE_COUNT_ADVANCE_REFUSALS_SO_A_LOOP_RINGS: the one brief `advance` judges with, and the family file
+# infrastructure/state/judge_calibration/maturation_advance.json defines for it.
+# ALARM-ONLY (RIMMANDRAKE_TUNE_ADVANCE_REFUSAL_ALARM_BLOCKS_NOTHING_AS_CODED): a trip tells the Conductor; `advance`
+# never asks refusal_contract.may_judge, so it blocks nothing.
 # Its counts run in a rolling 24 h and skip hand steps waiting on a person (refusal_contract.FAMILY_TUNING)
 ADVANCE_FAMILY = "maturation_advance"
 PAC = MN.PAC
@@ -1335,7 +1336,7 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                          "2026-11-15-cheap-guards-at-every-door.md section 4)")
     sha = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True,
                          timeout=60).stdout.strip()
-    # the family is the brief, not the move: judge_calibration.json is an exact lookup, so a family carrying the
+    # the family is the brief, not the move: the calibration registry is an exact lookup, so a family carrying the
     # transition could never match a calibrated row (the transition stays in `request`, and in from/to below)
     verdict = {"item": "%s@%s" % (mod, rec.get("version")), "family": ADVANCE_FAMILY,
                "sha": sha or UNM, "given": {"criteria": crit, "inputs": inputs}, "passed": passed,

@@ -1,0 +1,88 @@
+{
+ "brief": [
+  "design/RimMandrake/scene_look_judge_brief.md",
+  "src/RimMandrake/Utils/northstar_driver/judge_cli.py",
+  "src/RimMandrake/Utils/modcheck/judge.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (scene_look_calibration.py): crop_pit6.png, the brim pit the owner called wrong 2026-11-12 (\"2m water depth put the northern ladder behind the pit wall art\"): pass 1 must say ODD or WRONG, pass 2 on the north-ladder bar must say NO",
+   "scene_look_judge_brief.md 'Missed by the judge' row 2026-11-12: FlowWorks pit submerge scene, 2 m water (RIMMANDRAKE_SUBMERGE_PIT_FITTINGS_BY_LEVEL)"
+  ],
+  "good": [
+   "planted (scene_look_calibration.py): crop_pit3.png, the 1 m pit he called correct (\"Looks great at 1m water depth\"): pass 2 on the same bar must say YES (its pass 1 is recorded, not planted)",
+   "EK knockback grid, owner 'It looks AWESOME'",
+   "incendiary Station 6, owner 'Full pass'"
+  ]
+ },
+ "hash": "1c101827f7892383",
+ "last_run": {
+  "at": "2026-11-26T03:18:34Z",
+  "cases": "3 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "one_m_pit_open_look    expect recorded got refuse    ODD",
+  "results": [
+   {
+    "expect": "refuse",
+    "first_noticed": "a huge flat blue-grey slab with a heavy black outline and no visible structure or depth, like a placeholder texture",
+    "got": "refuse",
+    "id": "brim_pit_open_look",
+    "image": "crop_pit6.png",
+    "look": "ODD",
+    "pass": 1,
+    "where": "the large blue-grey square with a thick black border filling the centre of the view, on bare soil, with two small hooks above its top edge"
+   },
+   {
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "brim_pit_ladder_bar",
+    "image": "crop_pit6.png",
+    "pass": 2,
+    "verdict": "NO",
+    "why": "Only the two ladder top hooks show, above the black north rim; no ladder rails or rungs are drawn over the tan pit-wall strip, and nothing reaches down to the water, so the ladder is not drawn in front of the wall down to the water."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "one_m_pit_ladder_bar",
+    "image": "crop_pit3.png",
+    "pass": 2,
+    "verdict": "YES",
+    "why": "In the zoomed crop, the north ladder's rails and rungs sit over the black pit rim and the tan north wall band, and the rails run unbroken down to where the water begins."
+   },
+   {
+    "expect": "recorded",
+    "first_noticed": "the log pile drawn over the pit's black left edge, half inside and half outside the pit",
+    "got": "refuse",
+    "id": "one_m_pit_open_look",
+    "image": "crop_pit3.png",
+    "look": "ODD",
+    "pass": 1,
+    "where": "the stack of 39 wood logs (forbidden) on the left side of the square pit, straddling the pit's left wall and rim"
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/scene_look_calibration.py",
+  "run"
+ ],
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "brim_pit_open_look"
+  },
+  {
+   "expect": "refuse",
+   "id": "brim_pit_ladder_bar"
+  },
+  {
+   "expect": "pass",
+   "id": "one_m_pit_ladder_bar"
+  }
+ ],
+ "reset_at": "2026-11-26T03:08:39Z",
+ "status": "CALIBRATED",
+ "timeout_s": 1200,
+ "was": "CALIBRATED"
+}

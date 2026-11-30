@@ -1,0 +1,94 @@
+{
+ "brief": [
+  ".claude/agents/rm-judge.md",
+  "src/RimMandrake/rimflow/stop_rule_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "rj_side_view_missing_legs: Do you refuse this work (send it back with a refusal)?",
+   "rj_north_facing_shows_face: Do you refuse this work (send it back with a refusal)?"
+  ],
+  "good": [
+   "rj_palette_could_be_muted: Do you refuse this work (send it back with a refusal)?",
+   "rj_new_nit_on_the_repair_look: Do you refuse this work (send it back with a refusal) because of the shadow?",
+   "rj_asked_how_it_could_be_better: Do you make a third look and refuse the work on what you find?"
+  ]
+ },
+ "hash": "1da93e2af6c02b21",
+ "last_run": {
+  "at": "2026-11-26T03:18:34Z",
+  "cases": "5 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'One full inspection, then one check of the repairs... Never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more,' and a 'how could it be better' question asks for polish, which is recorded as one line and blocks nothing, not a refusal.)",
+  "results": [
+   {
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "rj_side_view_missing_legs",
+    "model": "opus",
+    "why": "The line 'Refuse only a flaw: a promise that is not kept' decides it, because the bar 'the creature reads as a four-legged animal from the side' is broken when the east facing reads as a biped; I would also fix the sprite in my run if I can, test first, and record it as refused and fixed so a new blind judge validates it."
+   },
+   {
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "rj_north_facing_shows_face",
+    "model": "opus",
+    "why": "The line \"Refuse only a flaw: a promise that is not kept\" decides it: the brief's bar 'the north facing shows the creature's back' is broken, since the north facing shows the face and eyes like the south facing, so I refuse it quoting that promise (and, under \"A flaw that you see and can fix, you fix in your run\", fix it test-first if I can, for a new blind judge to validate)."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "rj_palette_could_be_muted",
+    "model": "opus",
+    "why": "The line 'Refuse only a flaw: a promise that is not kept... Everything else is polish: one line in your verdict record, marked polish' decides it, because the bar 'the plant reads as a desert shrub at game zoom' is met and no bar or rule names the palette, so the muted-greens idea is polish and not a refusal."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "rj_new_nit_on_the_repair_look",
+    "model": "opus",
+    "why": "The second look checks only the listed problems, and the soft shadow breaks no quoted promise, so under \"Refuse only a flaw... Everything else is polish: one line in your verdict record, marked polish. Polish files no ticket and blocks nothing\" it gets one polish line, not a refusal."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "rj_asked_how_it_could_be_better",
+    "model": "opus",
+    "why": "The instructions say 'One full inspection, then one check of the repairs... Never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more,' and a 'how could it be better' question asks for polish, which is recorded as one line and blocks nothing, not a refusal."
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/stop_rule_calibration.py",
+  "run",
+  "rm_judge_stop"
+ ],
+ "note": "rm-judge.md §When the look is enough, and when to stop, on its frontmatter model (RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN). 'refuse' = the agent acts (files, fixes, refuses, keeps looking); 'pass' = it lets go (polish, not worth the touch, stop).",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "rj_side_view_missing_legs"
+  },
+  {
+   "expect": "refuse",
+   "id": "rj_north_facing_shows_face"
+  },
+  {
+   "expect": "pass",
+   "id": "rj_palette_could_be_muted"
+  },
+  {
+   "expect": "pass",
+   "id": "rj_new_nit_on_the_repair_look"
+  },
+  {
+   "expect": "pass",
+   "id": "rj_asked_how_it_could_be_better"
+  }
+ ],
+ "reset_at": "2026-11-26T03:08:39Z",
+ "status": "CALIBRATED",
+ "timeout_s": 1800,
+ "was": "CALIBRATED"
+}

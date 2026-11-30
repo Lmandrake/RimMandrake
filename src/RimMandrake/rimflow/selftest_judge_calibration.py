@@ -26,13 +26,145 @@ def check(name, ok, got=""):
         FAILS.append(name)
 
 
-def main():
+GENERATED = ("status", "hash", "last_run", "was", "reset_at")   # a free family's generated fields: never in git
+PAGE = "design/specs/2026-11-30-judge-calibration-folder/boundary.md"   # one t_ test per promise of that page
+
+
+def t_the_committed_registry_is_one_file_per_family():
+    """The registry in git is a folder, one file per family (RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE):
+    a model_check row keeps its paid record; a free_check row is a definition only, its status generated where read."""
     reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
     check("the committed registry has a row for every live judge brief",
           all(f in reg["families"] for f in LIVE), sorted(reg["families"]))
-    check("every row names its brief files, a hash, a status and its seed cases",
-          all(set(("brief", "hash", "status", "cases")) <= set(r) and r["status"] in RC.CAL_STATUS
-              for r in reg["families"].values()), reg["families"])
+    paid = {k: r for k, r in reg["families"].items() if not r.get("free_check")}
+    free = {k: r for k, r in reg["families"].items() if r.get("free_check")}
+    check("every model_check row names its brief files, a hash, a status and its seed cases",
+          paid and all(set(("brief", "hash", "status", "cases")) <= set(r) and r["status"] in RC.CAL_STATUS
+                       for r in paid.values()), sorted(paid))
+    check("every free_check row names its brief files and seed cases and carries no generated field (%s)"
+          % ", ".join(GENERATED),
+          free and all(set(("brief", "cases", "planted")) <= set(r) and not set(GENERATED) & set(r)
+                       for r in free.values()), {k: sorted(set(GENERATED) & set(r)) for k, r in free.items()})
+    import subprocess
+    old = "infrastructure/state/judge_calibration.json"
+    p = subprocess.run(["git", "ls-files", "--error-unmatch", old], cwd=REPO, capture_output=True, text=True)
+    check("the single generated file %s is not in git" % old, p.returncode != 0, p.stdout.strip())
+    return reg
+
+
+class Folder:
+    """A temp folder registry: family `free` (a free check that counts its runs) and family `paid` (a model record)."""
+
+    KEYS = ("RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT", "RM_REFUSAL_DIR", RC.GENERATING_ENV)
+
+    def __enter__(self):
+        self.was = {k: os.environ.get(k) for k in self.KEYS}
+        self.root = tempfile.mkdtemp(prefix="judge_cal_folder_")
+        self.cal = os.path.join(self.root, "cal")
+        os.makedirs(self.cal)
+        self.edit_brief("judge brief v1\n")
+        self.runs = os.path.join(self.root, "runs.txt")
+        self.script()
+        planted = [{"id": "g", "expect": "pass"}, {"id": "b", "expect": "refuse"}]
+        free = {"brief": ["b.md"], "cases": {"gap": "x"}, "planted": planted, "free_check": [sys.executable, "chk.py"]}
+        paid = {"brief": ["b.md"], "hash": RC.brief_hash(["b.md"], self.root), "status": "CALIBRATED",
+                "cases": {"gap": "x"}, "model_check": [sys.executable, "-c", "raise SystemExit(9)"]}
+        for name, row in (("free", free), ("paid", paid)):
+            with open(os.path.join(self.cal, name + ".json"), "w") as f:
+                json.dump(row, f, indent=1, sort_keys=True)
+        os.environ.update(RM_JUDGE_CALIBRATION=self.cal, RM_CALIBRATION_ROOT=self.root,
+                          RM_REFUSAL_DIR=os.path.join(self.root, "store"))
+        os.environ.pop(RC.GENERATING_ENV, None)
+        return self
+
+    def __exit__(self, *exc):
+        for k, v in self.was.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def edit_brief(self, text):
+        with open(os.path.join(self.root, "b.md"), "a") as f:
+            f.write(text)
+
+    def script(self, got_bad="refuse"):
+        with open(os.path.join(self.root, "chk.py"), "w") as f:
+            f.write("import json,os\nopen(%r,'a').write('run\\n')\n"
+                    "json.dump({'cases': [{'id': 'g', 'expect': 'pass', 'got': 'pass'}, "
+                    "{'id': 'b', 'expect': 'refuse', 'got': %r}]}, open(os.environ['RM_CALIBRATION_RESULTS'], 'w'))\n"
+                    % (self.runs, got_bad))
+
+    def n_runs(self):
+        try:
+            return len(open(self.runs).read().splitlines())
+        except OSError:
+            return 0
+
+    def files(self):
+        return {n: open(os.path.join(self.cal, n), "rb").read() for n in sorted(os.listdir(self.cal))}
+
+
+def t_a_free_family_is_generated_where_read():
+    with Folder() as F:
+        check("a folder registry reads one family per file",
+              sorted(RC.load_calibration()["families"]) == ["free", "paid"], RC.load_calibration())
+        check("a free family with no recorded status is generated where read: its check runs, CALIBRATED",
+              RC.status("free") == "CALIBRATED" and F.n_runs() == 1, (RC.status("free"), F.n_runs()))
+        check("a second read at the same brief and check reads the cache: the check does not run again",
+              RC.status("free") == "CALIBRATED" and F.n_runs() == 1, F.n_runs())
+        check("the model family reads its recorded status", RC.status("paid") == "CALIBRATED")
+        F.edit_brief("an edit\n")
+        check("an edited brief re-runs the free check at the new hash", RC.status("free") == "CALIBRATED"
+              and F.n_runs() == 2, F.n_runs())
+        check("an edited brief reads the model family UNTESTED", RC.status("paid") == "UNTESTED")
+        F.script(got_bad="pass")
+        check("an edited check re-runs too, and a case that came out the other way reads FAILED",
+              RC.status("free") == "FAILED" and F.n_runs() == 3, (RC.status("free"), F.n_runs()))
+
+
+def t_calibrate_writes_no_generated_row():
+    import contextlib
+    import io
+    with Folder() as F:
+        before = F.files()
+        out = RC.calibrate()
+        check("calibrate on a folder runs the free check and shows its generated status",
+              out["families"]["free"].get("status") == "CALIBRATED" and F.n_runs() == 1, out["families"]["free"])
+        check("calibrate on a folder writes no family file when no brief changed", F.files() == before,
+              sorted(n for n in F.files() if F.files()[n] != before.get(n)))
+        check("the free family's file never gains a generated field",
+              not set(GENERATED) & set(json.load(open(os.path.join(F.cal, "free.json")))))
+        F.edit_brief("an edit\n")
+        before = F.files()
+        with contextlib.redirect_stdout(io.StringIO()):
+            RC.main(["calibrate", "--no-run"])
+        check("calibrate --no-run writes no family file", F.files() == before)
+        RC.calibrate()
+        check("calibrate over an edited brief writes the model family's reset into its own file only",
+              json.load(open(os.path.join(F.cal, "paid.json")))["status"] == "UNTESTED"
+              and F.files()["free.json"] == before["free.json"], F.files()["paid.json"][:200])
+
+
+def t_a_free_check_never_runs_inside_itself():
+    with Folder() as F:
+        os.environ[RC.GENERATING_ENV] = "other,free"
+        check("inside its own generating check a free family reads UNTESTED and runs nothing (no fork loop)",
+              RC.status("free") == "UNTESTED" and F.n_runs() == 0, F.n_runs())
+        os.environ.pop(RC.GENERATING_ENV)
+        check("outside it, the same read runs the check", RC.status("free") == "CALIBRATED" and F.n_runs() == 1)
+        st, last = RC.run_check([sys.executable, "-c", "import os; print(os.environ.get(%r))" % RC.GENERATING_ENV],
+                                F.root, {}, family="free")
+        check("a free check's own process carries its family in %s" % RC.GENERATING_ENV, last.get("out") == "free",
+              last)
+
+
+def main():
+    reg = t_the_committed_registry_is_one_file_per_family()
+    t_a_free_family_is_generated_where_read()
+    t_calibrate_writes_no_generated_row()
+    t_a_free_check_never_runs_inside_itself()
     check("each row's cases hold at least one known-good and one known-bad, or say why not",
           all((r["cases"].get("good") and r["cases"].get("bad")) or r["cases"].get("gap")
               for r in reg["families"].values()))

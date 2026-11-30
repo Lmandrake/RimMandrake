@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """code_review_calibration.py - the `code_review` family's calibration (RIMMANDRAKE_WRITE_REVIEW_BRIEF_CALIBRATE_ON_THIRTY_FIVE_CLAIMS).
 
-The `model_check` of the `code_review` row in infrastructure/state/judge_calibration.json. Codex is handed the review
+The `model_check` of the `code_review` row in infrastructure/state/judge_calibration/code_review.json. Codex is handed the review
 brief (roles/code_review.md) and the control store's page (design/specs/2026-11-18-pipeline-control-surface/
 boundary.md) and sorts the 35 claims of code_review_calibration_set.json (id and claim text only; the labels stay
 here) as problem, polish or next_version. It reads no code: the call runs `gpt_consult.py --lockdown` (no tools).

@@ -89,7 +89,7 @@ def contract_cases():
 
 
 def registry_cases(AC):
-    reg = json.load(open(os.path.join(REPO, "infrastructure/state/judge_calibration.json")))
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
     row = reg["families"].get("art_judge_brief") or {}
     check("registry: art_judge_brief names art_calibration.py as its model_check",
           row.get("model_check") == ["python3", "src/RimMandrake/rimflow/art_calibration.py", "run"], row.get("model_check"))

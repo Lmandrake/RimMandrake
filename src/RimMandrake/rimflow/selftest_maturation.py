@@ -2083,7 +2083,7 @@ def ingame_main():
 #
 # Watched failing on the base 84ca416f3a, where `--submit` was not a mode at all: the flag fell through to main() and
 # the store directory was never created. Written before maturation.py submitted anything.
-FAM = "maturation_advance"          # the brief advance judges with; judge_calibration.json is an exact lookup
+FAM = "maturation_advance"          # the brief advance judges with; the calibration registry is an exact lookup
 ITEM0 = "SpineTestMod@0.1.0"
 
 
@@ -2339,7 +2339,7 @@ MODES = ("--ingame", "--blind", "--launch", "--submit")
 
 
 def every_mode():
-    """The door runs a test file with no arguments (pipeline_tests.json), so the bare run is EVERY mode, each in its own
+    """The door runs a test file with no arguments (its row in Utils/pipeline_tests.d/), so the bare run is EVERY mode, each in its own
     process: a fault in one reader alone must turn the door red (RIMMANDRAKE_RUN_SELFTEST_MODES_AT_THE_DOOR).
     -> 0 only if the default run and every mode passed; a mode that did not run to a verdict is a failure, never silence."""
     rc = main()

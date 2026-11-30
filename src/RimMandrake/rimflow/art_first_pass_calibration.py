@@ -2,7 +2,7 @@
 """art_first_pass_calibration.py - the art-eval first pass's planted cases
 (RIMMANDRAKE_CALIBRATE_FIRST_PASS_AND_SCENE_LOOK_BRIEFS_READ_UNTESTED).
 
-The `model_check` of the `art_eval_first_pass` row in infrastructure/state/judge_calibration.json. Page:
+The `model_check` of the `art_eval_first_pass` row in infrastructure/state/judge_calibration/art_eval_first_pass.json. Page:
 design/specs/2026-11-24-first-pass-calibration/boundary.md. Each regression row (infrastructure/state/art_eval/
 regression.jsonl, less his `taste` rows) goes to one fresh Opus through production's own card, prompt, schema check and
 policy (src/RimMandrake/Utils/art_eval: cards, runner, policy), as race.py judges a row: the picture alone, no

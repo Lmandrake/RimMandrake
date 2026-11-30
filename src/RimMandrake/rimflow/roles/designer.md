@@ -115,7 +115,7 @@ without a valid result is a retry that has spent budget.
     alarm: the concept reads blocked, and `coverage_judge.py` raises one alarm row for it.
 - **A coverage refusal must carry its path to pass.** Each gap is a refusal record. The record holds `would_pass`,
   `smallest_fix` and a verdict on the criterion. A malformed refusal is refused itself and does not send you back.
-  Neither does a refusal from an uncalibrated coverage brief (`judge_calibration.json`). A gap that calls its criterion
+  Neither does a refusal from an uncalibrated coverage brief (`infrastructure/state/judge_calibration/coverage_judge.json`). A gap that calls its criterion
   flawed goes to the criteria fixer, not to you.
 - **An input that changes invalidates what depended on it.** A new owner event on the item reopens stage 2 and every
   stage after it. An edited tree, sheet, scene or floor file reopens stage 3. The packet tells you when and why.

@@ -30,7 +30,7 @@ def selected(path):
 
 
 rows = [("a registry-only change selects the calibration-rows test",
-         TEST in selected("infrastructure/state/judge_calibration.json")),
+         TEST in selected("infrastructure/state/judge_calibration/maturation_advance.json")),
         ("an evidence_gate_corpus.json change selects the calibration-rows test",
          TEST in selected("src/RimMandrake/rimflow/evidence_gate_corpus.json")),
         ("an unrelated .json change selects nothing", selected("src/RimMandrake/rimflow/mod_owner_hold_unrelated.json")

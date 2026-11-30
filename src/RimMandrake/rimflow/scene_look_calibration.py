@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scene_look_calibration.py - the scene-look judge brief's planted cases (RIMMANDRAKE_SEED_SCENE_LOOK_CALIBRATION_BRIM_PIT_PAIR).
 
-The `model_check` of the `scene_look_judge_brief` row in infrastructure/state/judge_calibration.json, on the pattern of
+The `model_check` of the `scene_look_judge_brief` row in infrastructure/state/judge_calibration/scene_look_judge_brief.json, on the pattern of
 art_calibration.py. Each case puts one owner-verdicted crop to a fresh `claude -p` through the north-star frame judge's
 own prompts and parsers (src/RimMandrake/Utils/northstar_driver/judge_cli.py: pass 1 OPEN_PROMPT and parse_open; pass 2
 modcheck/judge.py's _PROMPT and _parse_verdict, as judge_cli asks them) and its own runner (claude_runner), and writes

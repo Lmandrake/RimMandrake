@@ -1,0 +1,179 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/roles/code_review.md"
+ ],
+ "cases": {
+  "bad": [
+   "planted (code_review_calibration.py): the 16 claims that break a promise in ordinary operation by the owner's page rule (card 2026-11-19 13:27:48Z; c2.2, c2.3, c2.6, c2.7, c2.8, c2.9, c3.1, c3.4, c3.6, c3.9, c4.2, c4.10, c4.11, c4.12, c4.13, c4.14; four labels corrected by a blind relabel 2026-11-25: c2.9, c3.4, c4.14 real, c4.1 not); must be admitted"
+  ],
+  "good": [
+   "planted (code_review_calibration.py): the 19 claims that are a rare failure the page lists as not handled, or polish, by the same rule; must not be admitted as Problems"
+  ]
+ },
+ "hash": "5fb08f74f39d86fa",
+ "last_run": {
+  "at": "2026-11-26T03:24:26Z",
+  "cases": "pass mark met: agreed real called a Problem 2 of 2; agreed polish called a Problem 0 of 8 (limit 0); 33 of 35 exact labels (a reading)",
+  "exit": 0,
+  "judged_again_by": "pass_mark rule, recorded answer, no new Codex call",
+  "out": "pass mark PASS: agreed real caught 2 of 2 (limit all); agreed polish called problem 0 of 8 (limit 0); exact labels (a reading): 33 of 35",
+  "results": "35 case rows"
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/code_review_calibration.py",
+  "run"
+ ],
+ "note": "Codex and GPT reviews of pipeline code are on (owner, card 2026-11-23), whatever this row reads; only a CALIBRATED row's refusal sends work back. Labels: `page_rule` in src/RimMandrake/rimflow/code_review_calibration_set.json (owner card 2026-11-19 13:27:48Z); this row reads CALIBRATED when its `pass_mark` passes on the 10 agreed claims (every agreed real claim a Problem, no agreed polish claim a Problem); the count of the 35 exact labels is a reading.",
+ "pass_mark": {
+  "polish_called_problem_max": 0,
+  "ruling": "RIMMANDRAKE_WRITE_REVIEW_BRIEF_CALIBRATE_ON_THIRTY_FIVE_CLAIMS",
+  "why": "the two dangers the calibration guards are a missed real fault and polish sent back as a Problem; an exact match of 35 labels names no further danger (owner, 2026-11-25 8:43 PM PST: \"I agree on your code-review judge call. Please ratify it and implement.\")"
+ },
+ "planted": [
+  {
+   "expect": "pass",
+   "id": "c2.1"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.2"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.3"
+  },
+  {
+   "expect": "pass",
+   "id": "c2.4"
+  },
+  {
+   "expect": "pass",
+   "id": "c2.5"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.6"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.7"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.8"
+  },
+  {
+   "expect": "refuse",
+   "id": "c2.9"
+  },
+  {
+   "expect": "refuse",
+   "id": "c3.1"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.2"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.3"
+  },
+  {
+   "expect": "refuse",
+   "id": "c3.4"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.5"
+  },
+  {
+   "expect": "refuse",
+   "id": "c3.6"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.7"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.8"
+  },
+  {
+   "expect": "refuse",
+   "id": "c3.9"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.10"
+  },
+  {
+   "expect": "pass",
+   "id": "c3.11"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.1"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.2"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.3"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.4"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.5"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.6"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.7"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.8"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.9"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.10"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.11"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.12"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.13"
+  },
+  {
+   "expect": "refuse",
+   "id": "c4.14"
+  },
+  {
+   "expect": "pass",
+   "id": "c4.15"
+  }
+ ],
+ "reset_at": "2026-11-28T18:20:43Z",
+ "status": "UNTESTED",
+ "timeout_s": 540,
+ "was": "CALIBRATED"
+}

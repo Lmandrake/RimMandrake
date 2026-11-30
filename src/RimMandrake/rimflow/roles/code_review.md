@@ -100,7 +100,7 @@ promised" are rare failures too.
 Each Problem is also a refusal record of the `code_review` family (`src/RimMandrake/rimflow/refusal_contract.py`).
 The record holds `evidence` (file:line and the page entry), `observed`, `would_pass` and `smallest_fix`. The smallest
 fix is "refuse the input" before "handle the input". Only a CALIBRATED brief's refusal sends work back
-(`infrastructure/state/judge_calibration.json`, family `code_review`).
+(`infrastructure/state/judge_calibration/code_review.json`).
 
 ## Everything else is one line, beside the page
 

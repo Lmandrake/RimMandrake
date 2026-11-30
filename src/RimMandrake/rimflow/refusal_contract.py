@@ -39,7 +39,8 @@ answers a repeat (same item, clause, criterion hash, evidence content and sha) f
     python3 src/RimMandrake/rimflow/refusal_contract.py diffguard <old.json> <new.json> [--bars a,b] [--card R]
                                     [--second-read R]   classify a criteria change {clause: text}; exit 1 if refused
     python3 src/RimMandrake/rimflow/refusal_contract.py calibrate [--no-run | --model <family>]   the judge calibration
-                                    registry (infrastructure/state/judge_calibration.json): an edited brief resets to
+                                    registry (infrastructure/state/judge_calibration/, one file per family; a
+                                    free_check family's status is generated where read, never committed): an edited brief resets to
                                     UNTESTED (a .py docstring or comment is not brief text: brief_text.py),
                                     free deterministic checks run (--model runs a family's model_check, which
                                     spends); a check must show every planted case ran and came out as planted, both
@@ -603,8 +604,13 @@ def submit(verdict, given=None, now=None):
 # ---- judge calibration (T6, spec section 5) -----------------------------------------------------------------------
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-CALIBRATION_REL = "infrastructure/state/judge_calibration.json"
+# One file per family in git (RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE): a model_check family's file
+# keeps its definition and its paid record; a free_check family's file is a definition only, and its status is
+# generated where it is read (status, cached by the hash of its brief and its check). RM_JUDGE_CALIBRATION may name a
+# folder or one JSON file {"families": {...}} (the tests' form, which keeps recorded statuses).
+CALIBRATION_REL = "infrastructure/state/judge_calibration"
 CAL_STATUS = ("UNTESTED", "CALIBRATED", "FAILED")
+GENERATING_ENV = "RM_CALIBRATION_GENERATING"   # set in a free check's own process: its family does not run it again
 
 
 def calibration_path():
@@ -615,9 +621,30 @@ def calibration_root():
     return os.environ.get("RM_CALIBRATION_ROOT") or REPO
 
 
-def load_calibration(path=None):
+def _family_files(path):
+    """-> {family: file} of a folder registry; a name that starts with _ or . is not a family."""
     try:
-        with open(path or calibration_path(), encoding="utf-8") as f:
+        names = sorted(os.listdir(path))
+    except OSError:
+        return {}
+    return {n[:-5]: os.path.join(path, n) for n in names if n.endswith(".json") and n[:1] not in "_."}
+
+
+def load_calibration(path=None):
+    path = path or calibration_path()
+    if os.path.isdir(path):
+        fams = {}
+        for fam, fp in _family_files(path).items():
+            try:
+                with open(fp, encoding="utf-8") as f:
+                    row = json.load(f)
+            except (OSError, ValueError):
+                continue
+            if isinstance(row, dict):
+                fams[fam] = row
+        return {"families": fams}
+    try:
+        with open(path, encoding="utf-8") as f:
             reg = json.load(f)
     except (OSError, ValueError):
         return {"families": {}}
@@ -638,9 +665,60 @@ def brief_hash(files, root=None):
     return h.hexdigest()[:16]
 
 
+def generated(row):
+    """A free_check row with no recorded status: its status is generated where it is read, never stored in its file."""
+    return isinstance(row, dict) and bool(row.get("free_check")) and "status" not in row
+
+
+def free_key(row, root=None):
+    """-> the cache key of a generated row: its brief's text, its check's files (whole bytes) and its judging fields."""
+    root = root or calibration_root()
+    h = hashlib.sha256(brief_hash(row.get("brief") or [], root).encode())
+    for arg in row.get("free_check") or ():
+        h.update(str(arg).encode())
+        fp = os.path.join(root, str(arg))
+        if os.path.isfile(fp):
+            with open(fp, "rb") as f:
+                h.update(f.read())
+    h.update(json.dumps([row.get(k) for k in ("planted", "tolerate", "abstain", "pass_mark")], sort_keys=True).encode())
+    return h.hexdigest()[:16]
+
+
+def _cache_path(family):
+    return os.path.join(state_dir(), "calibration_cache", "%s.json" % family)
+
+
+def free_status(family, row, run=True, root=None):
+    """-> (status, last_run) of a generated row: the cache at its key, else (run True) its free check now, cached.
+    Inside its own check's process it reads UNTESTED and runs nothing: a check that reads its own family's status
+    would otherwise fork without end."""
+    root = root or calibration_root()
+    key = free_key(row, root)
+    try:
+        with open(_cache_path(family), encoding="utf-8") as f:
+            hit = json.load(f)
+        if isinstance(hit, dict) and hit.get("key") == key and hit.get("status") in CAL_STATUS:
+            return hit["status"], hit.get("last_run") or {}
+    except (OSError, ValueError):
+        pass
+    if not run or family in (os.environ.get(GENERATING_ENV) or "").split(","):
+        return "UNTESTED", {"cases": "not run here: generated where read (no cache at this brief and check)"}
+    st, last = run_check(row["free_check"], root, row, timeout=int(row.get("timeout_s") or 600),
+                         family=family)
+    last["at"] = iso(time.time())
+    try:
+        _write(_cache_path(family), {"key": key, "status": st, "last_run": last})
+    except OSError:
+        pass    # an unwritable cache costs one more run next time; the status stands
+    return st, last
+
+
 def status(family):
-    """-> the family's calibration status now: its recorded status if its brief is unchanged since, else UNTESTED."""
+    """-> the family's calibration status now: a generated row's status from its free check (cached), else its recorded
+    status if its brief is unchanged since, else UNTESTED."""
     row = load_calibration()["families"].get(family)
+    if generated(row):
+        return free_status(family, row)[0]
     if not isinstance(row, dict) or row.get("status") not in CAL_STATUS:
         return "UNTESTED"
     if row.get("hash") != brief_hash(row.get("brief") or [], calibration_root()):
@@ -740,15 +818,19 @@ def judge_row(row, results):
 
 # budget: danger=a calibration check that never ends holds the calibration; never reached in the 14 days to 2026-11-24; no
 # budget: record of its run
-def run_check(cmd, root, row, timeout=600):
-    """Run one calibration check with RESULTS_ENV set; judge its results by the registry row. -> (status, last_run)."""
+def run_check(cmd, root, row, timeout=600, family=None):
+    """Run one calibration check with RESULTS_ENV set; judge its results by the registry row. -> (status, last_run).
+    The check's process carries GENERATING_ENV with its family added (free_status reads it)."""
     import subprocess
     import tempfile
+    env = dict(os.environ)
+    if family:
+        env[GENERATING_ENV] = ",".join([f for f in (env.get(GENERATING_ENV) or "").split(",") if f] + [family])
     with tempfile.TemporaryDirectory() as tmp:
         res_path = os.path.join(tmp, "results.json")
+        env[RESULTS_ENV] = res_path
         try:
-            p = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout,
-                               env=dict(os.environ, **{RESULTS_ENV: res_path}))
+            p = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout, env=env)
             code, out = p.returncode, (p.stdout + p.stderr).strip()
         except (OSError, subprocess.SubprocessError) as e:
             code, out = None, str(e)
@@ -770,12 +852,25 @@ def run_check(cmd, root, row, timeout=600):
 def calibrate(path=None, root=None, run_free=True, now=None, model=()):
     """Re-read every row: an edited brief resets to UNTESTED; a row with a `free_check` command (deterministic, no
     model) is run; a family named in `model` has its `model_check` run (it spends: never by default). A check sets
-    its status by judge_cases over the case results it writes to $RM_CALIBRATION_RESULTS, at the current hash. Writes
-    the registry back. With run_free False and no model it only reports: nothing is written (`calibrate --no-run`)."""
+    its status by judge_cases over the case results it writes to $RM_CALIBRATION_RESULTS, at the current hash.
+    A single-file registry is written back whole. A folder registry writes only the file of a family whose row changed;
+    a generated row (free_check, no recorded status) is run into its cache and shown, never written into its file.
+    With run_free False and no model it only reports: nothing is written (`calibrate --no-run`)."""
     path, root = path or calibration_path(), root or calibration_root()
+    folder = os.path.isdir(path)
     reg = load_calibration(path)
+    before = json.loads(json.dumps(reg))
     at = iso(time.time() if now is None else now)
     for fam, row in reg["families"].items():
+        if folder and generated(row):
+            if run_free:
+                try:
+                    os.remove(_cache_path(fam))     # a calibrate run is a fresh run of the free check
+                except OSError:
+                    pass
+            st, last = free_status(fam, row, run=run_free, root=root)
+            row.update(status=st, last_run=last)     # shown, not written
+            continue
         h = brief_hash(row.get("brief") or [], root)
         if row.get("hash") != h:
             row.update(status="UNTESTED", was=row.get("status"), hash=h, reset_at=at)
@@ -783,8 +878,14 @@ def calibrate(path=None, root=None, run_free=True, now=None, model=()):
         if cmd:
             row["status"], row["last_run"] = run_check(cmd, root, row, timeout=int(row.get("timeout_s") or 600))
             row["last_run"]["at"] = at
-    if run_free or model:
+    if not (run_free or model):
+        return reg
+    if not folder:
         _write(path, reg)
+        return reg
+    for fam, row in reg["families"].items():
+        if not generated(before["families"].get(fam)) and row != before["families"].get(fam):
+            _write(os.path.join(path, fam + ".json"), row)
     return reg
 
 
@@ -1012,7 +1113,7 @@ def main(argv=None):
         reg = calibrate(run_free="--no-run" not in argv and not model, model=model)
         for fam, row in sorted(reg["families"].items()):
             lr = row.get("last_run") or {}
-            print("%-24s %-10s %s" % (fam, row["status"], lr.get("cases") or lr.get("out", "")))
+            print("%-24s %-10s %s" % (fam, row.get("status", "UNTESTED"), lr.get("cases") or lr.get("out", "")))
         try:
             import coverage_judge
             for f in coverage_judge.unproven_signatures(calibration_root()):

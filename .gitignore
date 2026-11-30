@@ -349,3 +349,6 @@ infrastructure/state/**/*.lock
 
 # art_eval shadow sheets copy replaced kept art out of the art store by sha (shadow.py); derived, never committed
 infrastructure/state/art_eval/runs/*/kept/
+
+# the judge calibration registry is a folder; this generated single file stays out of git
+infrastructure/state/judge_calibration.json

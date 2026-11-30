@@ -96,7 +96,7 @@ def t_planted_rows():
           [{"ACCEPT": "pass", "NOT_ACCEPT": "refuse"}[r["expect"]] for r in keep], pl)
     check("planted-rows: unique ids, both ways", len({p["id"] for p in pl}) == len(pl)
           and {p["expect"] for p in pl} == {"pass", "refuse"}, pl)
-    reg = json.load(open(os.path.join(REPO, RC.CALIBRATION_REL)))["families"]["art_eval_first_pass"]
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]["art_eval_first_pass"]
     check("planted-rows: the registry row lists the same cases", reg.get("planted") == pl, reg.get("planted"))
     check("planted-rows: the registry names this check", reg.get("model_check") ==
           ["python3", "src/RimMandrake/rimflow/art_first_pass_calibration.py", "run"], reg.get("model_check"))
@@ -175,7 +175,7 @@ def t_weak_is_no_verdict():
     """The ruling RIMMANDRAKE_RULE_ART_FIRST_PASS_WEAK_IS_NO_VERDICT: WEAK is a second look, not a verdict of the first
     pass. A case is wrong only when the first pass accepts a refused picture or sends back a kept one; a stated share of
     the refuse cases must come out refuse."""
-    row = json.load(open(os.path.join(REPO, RC.CALIBRATION_REL)))["families"]["art_eval_first_pass"]
+    row = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))["families"]["art_eval_first_pass"]
     pl, ab = F.planted(), row.get("abstain")
     check("weak-is-no-verdict: the registry row declares `second look` as no verdict, by the ruling",
           isinstance(ab, dict) and ab.get("answer") == "second look" and ab.get("ruling") ==

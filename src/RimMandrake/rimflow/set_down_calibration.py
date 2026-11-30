@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """set_down_calibration.py: run the set-down judge on the 25 real set-downs of 2026-11-25 and measure its agreement
-with the Conductor's classes. The model check of the row `set_down_judge` in infrastructure/state/judge_calibration.json
+with the Conductor's classes. The model check of the row `set_down_judge` in infrastructure/state/judge_calibration/set_down_judge.json
 (refusal_contract.py calibrate --model set_down_judge runs it; it spends 25 model calls).
 
 Item RIMMANDRAKE_TIGHTEN_SET_DOWN_CLASSES_ANY_TWELVE_LETTERS_PASS; page design/specs/2026-11-24-filing-gate/boundary.md.

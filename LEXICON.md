@@ -74,7 +74,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Disk floor** | The free space below which no new clone is made: `ops.disk_brake_free_gb` in `src/RimMandrake/Utils/slot_rules.json`. |
 | **Leave line** | The percent left on an account at which work moves to the next account (the `leave` of that account's step in the account plan; `./acct plan` prints it, `./acct line <account> <percent>` sets it). |
 | **Companion** | The JawaBench DLL that adds tools to the bridge (`skills/rimbridge-companion/SKILL.md`). |
-| **Calibrated brief** | A judge brief whose planted cases ran on its present text and came out as planted (`infrastructure/state/judge_calibration.json`). |
+| **Calibrated brief** | A judge brief whose planted cases ran on its present text and came out as planted (`infrastructure/state/judge_calibration/`, one file per family). |
 | **Design Version** | The numbered version of a mod's design that the mod is built towards (`CLAUDE.md` §Each mod has its own Design Version). |
 | **Operational item** | An item whose result must stay running: a hook, unit, timer or alarm. Its close names its live promise (`CLAUDE.md` §An operational item is done only when it is running). |
 | **Live promise** | The `--live` text of a close: what must stay alive and its last reading (`src/RimMandrake/rimflow/live_line.py`). |

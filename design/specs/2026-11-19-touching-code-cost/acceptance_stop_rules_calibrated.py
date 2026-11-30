@@ -2,7 +2,7 @@
 """Acceptance test of RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN.
 
 Each judging brief that got a stopping level on 2026-11-19 (standing_rulings.md §Touching code has a cost; if you see
-it, do it) is listed in a family of infrastructure/state/judge_calibration.json whose status, read by
+it, do it) is listed in a family of infrastructure/state/judge_calibration/ whose status, read by
 refusal_contract.status() at the brief's current hash, is CALIBRATED. The art judge brief also carries its stop rule.
 
 Expected on a correct result: PASS 6/6. On the base (2026-11-19, the filing commit) it reads FAIL with 0 or 1 of 7 (the retired Auditor's brief was the seventh until 2026-11-23).

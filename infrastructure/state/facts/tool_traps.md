@@ -115,9 +115,6 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
 
 ### Ledger, rimflow, handoffs and lessons
 
-- **`refusal_contract.py calibrate --help` runs the calibration.** The command ignores `--help`. The command runs every row's
-  free check and rewrites `infrastructure/state/judge_calibration.json` (measured 2026-11-21). Read the module's
-  docstring instead.
 - **`./pipe why <Mod>` and `./pipe show` cut the tick's reason line** (about 200 characters). The printed release
   command and the true cause sit past the cut. On 2026-11-20, the cut hid that FlowWorks was stuck at an offline stage,
   not waiting for a free game. Read `python3 src/RimMandrake/rimflow/maturation_dispatch.py status | grep "^<Mod>" |

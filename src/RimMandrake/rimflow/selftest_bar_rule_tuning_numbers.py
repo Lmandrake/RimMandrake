@@ -246,7 +246,7 @@ def run_cases():
 
         # 5. a later look may not raise a new gap on material that did not change. Only a CALIBRATED brief's refusal is
         # not advisory, and only a non-advisory refusal gets a delta look: the case stubs the status, so the live registry
-        # (infrastructure/state/judge_calibration.json, UNTESTED after any brief edit) does not decide it.
+        # (infrastructure/state/judge_calibration/, UNTESTED after any brief edit) does not decide it.
         CJ.delta_plan = real_delta
         real_status, CJ.RC.status = CJ.RC.status, (lambda family: "CALIBRATED")
         d = concept(root, "Foo5")

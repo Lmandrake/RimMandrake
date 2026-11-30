@@ -1,0 +1,375 @@
+{
+ "abstain": {
+  "answer": "second look",
+  "decided_share": {
+   "refuse": 0.5
+  },
+  "ruling": "RIMMANDRAKE_RULE_ART_FIRST_PASS_WEAK_IS_NO_VERDICT",
+  "why": "WEAK is a second look (GPT), not a verdict of the first pass (owner's option A, 2026-11-26 UTC); half the refuse cases must come out REALLY_BAD (3 of 6 did at 6ccd275b5b16)"
+ },
+ "brief": [
+  "skills/rimworld-art-evaluation/references/prompts/preamble.md",
+  "skills/rimworld-art-evaluation/references/prompts/opus_first_pass.md",
+  "skills/rimworld-art-evaluation/references/severity_policy.md",
+  "skills/rimworld-art-evaluation/references/templates/creature.md",
+  "skills/rimworld-art-evaluation/references/templates/plant.md"
+ ],
+ "cases": {
+  "bad": [
+   "infrastructure/state/art_eval/regression.jsonl rows expect NOT_ACCEPT, less `taste` rows (art_first_pass_calibration.py)"
+  ],
+  "good": [
+   "infrastructure/state/art_eval/regression.jsonl rows expect ACCEPT, less `taste` rows"
+  ]
+ },
+ "hash": "d3f859bdc46ba2ea",
+ "last_run": {
+  "at": "2026-11-26T09:02:56Z",
+  "cases": "0 of 11 planted case(s) came out the other way; 1 of 3 pass decided, 5 of 8 refuse decided; 5 answered 'second look', no verdict (row's abstain)",
+  "exit": 0,
+  "out": "first_pass_RSW_Porg_birdG_5ee3fc2dc2 expect refuse got refuse      band REALLY_BAD, model said really_bad, blocking [['FLYER_BODY_RIP', 0.9], ['FLYER_BODY_RIP', 0.8], ['FLYER_WING_SPECKS', 0.4], ['F_SIZE_JUMP', 0.6], ['FLYER_PART_MISSING', 0.35]]",
+  "results": [
+   {
+    "band": "GOOD",
+    "blocking": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "first_pass_RM_Shadefern_B",
+    "overall": "good",
+    "unreadable": []
+   },
+   {
+    "band": "REALLY_BAD",
+    "blocking": [
+     [
+      "STYLE_EARTHLY",
+      0.9
+     ],
+     [
+      "DEPARTURE_MISSING",
+      0.85
+     ],
+     [
+      "STYLE_CARTOON",
+      0.85
+     ],
+     [
+      "DESC_MISS",
+      0.75
+     ],
+     [
+      "F_INCONSISTENT",
+      0.75
+     ],
+     [
+      "F_TOPDOWN",
+      0.55
+     ],
+     [
+      "STYLE_OFF",
+      0.7
+     ]
+    ],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "first_pass_RM_Huldu_C",
+    "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "REALLY_BAD",
+    "blocking": [
+     [
+      "F_INCONSISTENT",
+      0.85
+     ],
+     [
+      "F_INCONSISTENT",
+      0.8
+     ],
+     [
+      "STYLE_OFF",
+      0.6
+     ],
+     [
+      "STYLE_CARTOON",
+      0.45
+     ],
+     [
+      "DEPARTURE_MISSING",
+      0.3
+     ],
+     [
+      "DEPARTURE_MISSING",
+      0.35
+     ],
+     [
+      "F_SIZE_JUMP",
+      0.35
+     ]
+    ],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "first_pass_RM_Ssurr_B",
+    "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "REALLY_BAD",
+    "blocking": [
+     [
+      "STYLE_EARTHLY",
+      0.85
+     ],
+     [
+      "F_INCONSISTENT",
+      0.5
+     ],
+     [
+      "STYLE_OFF",
+      0.6
+     ]
+    ],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "first_pass_RM_Vellak_B",
+    "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "STYLE_OFF",
+      0.7
+     ],
+     [
+      "STYLE_CARTOON",
+      0.6
+     ],
+     [
+      "ALPHA_HALO",
+      0.5
+     ],
+     [
+      "F_TOPDOWN",
+      0.4
+     ],
+     [
+      "F_INCONSISTENT",
+      0.35
+     ]
+    ],
+    "expect": "refuse",
+    "got": "second look",
+    "id": "first_pass_RM_Murrin_C",
+    "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "DESC_MISS",
+      0.35
+     ]
+    ],
+    "expect": "pass",
+    "got": "second look",
+    "id": "first_pass_RM_Dewblade_B",
+    "overall": "weak",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "F_SIZE_JUMP",
+      0.5
+     ],
+     [
+      "STYLE_CARTOON",
+      0.2
+     ]
+    ],
+    "expect": "pass",
+    "got": "second look",
+    "id": "first_pass_RM_DecayDrake_r2",
+    "overall": "good",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "STYLE_EARTHLY",
+      0.5
+     ],
+     [
+      "F_SIZE_JUMP",
+      0.6
+     ],
+     [
+      "F_INCONSISTENT",
+      0.25
+     ],
+     [
+      "ALPHA_HALO",
+      0.15
+     ]
+    ],
+    "expect": "refuse",
+    "got": "second look",
+    "id": "first_pass_RM_Peeper_r2",
+    "overall": "weak",
+    "unreadable": []
+   },
+   {
+    "band": "WEAK",
+    "blocking": [
+     [
+      "F_INCONSISTENT",
+      0.2
+     ]
+    ],
+    "expect": "refuse",
+    "got": "second look",
+    "id": "first_pass_RM_Danglemaw_r1",
+    "overall": "good",
+    "unreadable": []
+   },
+   {
+    "band": "REALLY_BAD",
+    "blocking": [
+     [
+      "FLYER_WING_BAKED",
+      0.8
+     ],
+     [
+      "F_NORTH_FACE",
+      0.65
+     ],
+     [
+      "F_INCONSISTENT",
+      0.65
+     ],
+     [
+      "F_SIZE_JUMP",
+      0.55
+     ],
+     [
+      "STYLE_OFF",
+      0.55
+     ],
+     [
+      "STYLE_CARTOON",
+      0.4
+     ],
+     [
+      "FLYER_BODY_RIP",
+      0.5
+     ],
+     [
+      "FLYER_WING_SPECKS",
+      0.5
+     ],
+     [
+      "FLYER_PART_MISSING",
+      0.35
+     ]
+    ],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "first_pass_RM_FireHawk_birdA_af2991860e",
+    "overall": "really_bad",
+    "unreadable": []
+   },
+   {
+    "band": "REALLY_BAD",
+    "blocking": [
+     [
+      "FLYER_BODY_RIP",
+      0.9
+     ],
+     [
+      "FLYER_BODY_RIP",
+      0.8
+     ],
+     [
+      "FLYER_WING_SPECKS",
+      0.4
+     ],
+     [
+      "F_SIZE_JUMP",
+      0.6
+     ],
+     [
+      "FLYER_PART_MISSING",
+      0.35
+     ]
+    ],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "first_pass_RSW_Porg_birdG_5ee3fc2dc2",
+    "overall": "really_bad",
+    "unreadable": []
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/art_first_pass_calibration.py",
+  "run"
+ ],
+ "note": "the answer is the band that production acts on (GOOD pass, REALLY_BAD refuse, WEAK second look); design/specs/2026-11-24-first-pass-calibration/boundary.md",
+ "planted": [
+  {
+   "expect": "pass",
+   "id": "first_pass_RM_Shadefern_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Huldu_C"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Ssurr_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Vellak_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Murrin_C"
+  },
+  {
+   "expect": "pass",
+   "id": "first_pass_RM_Dewblade_B"
+  },
+  {
+   "expect": "pass",
+   "id": "first_pass_RM_DecayDrake_r2"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Peeper_r2"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_Danglemaw_r1"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RM_FireHawk_birdA_af2991860e"
+  },
+  {
+   "expect": "refuse",
+   "id": "first_pass_RSW_Porg_birdG_5ee3fc2dc2"
+  }
+ ],
+ "reset_at": "2026-11-26T09:02:56Z",
+ "status": "CALIBRATED",
+ "timeout_s": 8400,
+ "was": "CALIBRATED"
+}

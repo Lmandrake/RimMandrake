@@ -255,7 +255,7 @@ def t_a_rerun_green_needs_every_test_pass_on_origin_main():
 
 
 def t_the_older_decisions_hold():
-    # budget: danger=a hung selftest_red_dispatch.py holds this test with no end; longest=0.3s (pipeline_tests.json)
+    # budget: danger=a hung selftest_red_dispatch.py holds this test with no end; longest=0.3s (its row in Utils/pipeline_tests.d/)
     r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_red_dispatch.py")], capture_output=True, text=True,
                        timeout=600, stdin=subprocess.DEVNULL)
     check("the-older-decisions-hold", r.returncode == 0, (r.stdout or "")[-400:])

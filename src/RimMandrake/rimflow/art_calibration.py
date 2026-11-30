@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """art_calibration.py - the art judge brief's planted cases (RIMMANDRAKE_BUILD_ART_BRIEF_CALIBRATION_NOTHING_TO_RUN).
 
-The `model_check` of the `art_judge_brief` row in infrastructure/state/judge_calibration.json, on the pattern of
+The `model_check` of the `art_judge_brief` row in infrastructure/state/judge_calibration/art_judge_brief.json, on the pattern of
 coverage_calibration.py: it stages each planted subject in a temp dir, puts it to a fresh Opus judge with the brief's
 real text (design/RimMandrake/art_judge_brief.md, whole), and writes one {id, expect, got} row per case to
 $RM_CALIBRATION_RESULTS. Every picture is art already made and already ruled by the owner (no art is generated):

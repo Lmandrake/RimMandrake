@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """guiding_prose_calibration.py - the planted cases of the guiding-prose reader (family guiding_prose_reader).
 
-The `model_check` of that row in infrastructure/state/judge_calibration.json: run only by `refusal_contract.py calibrate
+The `model_check` of that row in infrastructure/state/judge_calibration/guiding_prose_reader.json: run only by `refusal_contract.py calibrate
 --model guiding_prose_reader` (it spends: one Opus call per case, about 6 s each), never on a schedule. Each case is one
 section, put to the real brief (guiding_prose_reader.md), the real glossary and the real model by guiding_prose.read_faults.
 A `refuse` case came out as planted when the reader names the planted term (as whole words: `names`); a `pass` case when the reader names nothing.

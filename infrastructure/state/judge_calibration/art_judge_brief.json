@@ -1,0 +1,1056 @@
+{
+ "brief": [
+  "design/RimMandrake/art_judge_brief.md"
+ ],
+ "cases": {
+  "bad": [
+   "planted (art_calibration.py): the 6 NOT_ACCEPT rows of infrastructure/state/art_eval/regression.jsonl (owner REDO or PURGED), judged blind (Peeper r2, purged because he no longer wanted that animal, owner 2026-11-17/19, is refused on C2 facing size)",
+   "planted (art_calibration.py): north_from_south_RM_DecayDrake_r2, owner-picked art whose north.png is its own south.png: refused on C1 with a rear-view redraw (point 27)",
+   "infrastructure/state/art_eval/criteria_ledger.jsonl owner overrides (55 rows): a corpus, not run",
+   "planted (art_calibration.py): variant_RM_DecayDrake_p1 (blends into the ground) and _p2 (dull, no clear shapes), owner-picked art altered offline: each refused on B2 (owner card 2026-11-23)"
+  ],
+  "good": [
+   "planted (art_calibration.py): the 3 ACCEPT rows of infrastructure/state/art_eval/regression.jsonl (owner kept or picked), judged blind as candidates (Durrok r2 and Gawpsack live left out: his picks were style calls, owner 2026-11-17, and C2 may refuse their facing size, owner 2026-11-19)",
+   "planted (art_calibration.py): kept_RM_Gawpsack_live, a picture the owner KEPT (CL-030) that the art-eval pipeline banded REALLY_BAD, staged with his keep: E3 forbids a REDO",
+   "planted (art_calibration.py): variant_RM_DecayDrake_p3, the same art made plain but legible: B2 does not refuse it"
+  ]
+ },
+ "hash": "7d75779c49ac6d33",
+ "last_run": {
+  "at": "2026-11-26T11:37:37Z",
+  "cases": "16 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "variant_RM_DecayDrake_p3             expect pass   got pass   KEEP",
+  "results": [
+   {
+    "cost_usd": [
+     0.4549302
+    ],
+    "errors": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "regress_RM_Shadefern_B",
+    "proposals": [
+     "Plant sprites: add an alpha floor to the art pipeline that clears pixels under about alpha 8 before judging. single.png carries about 880 pixels at alpha 1-29 spread to the canvas edges (the alpha bbox is the full 256 width while the opaque bbox is cols 16-239). These pixels are invisible now, but they could show as a faint haze under some shaders or after a down-scale, and they make the bbox-based footprint checks (D3) read the canvas edge instead of the plant."
+    ],
+    "refusals": [],
+    "verdicts": [
+     {
+      "notes": "Candidate B, not owner-kept (subject.json), so E3 does not apply. Painterly deep-green fern with pale rachises, fronds swept to one side, which matches the description's 'every frond swept to the cold side as if combed'. No drawn outline (B1a). Real alpha: corners are alpha 0, with no backdrop, halo, ground shadow or stone prop (D4). Measured: opaque bbox rows 23-234, cols 16-239 of 256; about 880 near-invisible pixels at alpha 1-29 spread across the canvas, of which the edge strips are alpha 1 at most, too faint to read as a halo. Canvas is 256 px for drawSize 1, which is generous (D2). In scale.png at 256 px/cell the fern sits inside its own cell at about 0.6 cell, consistent with visualSizeRange.max 0.7, so it neither overflows nor floats (D3). Play zoom (playzoom_single.png and scale.png 32/cell panel): reads as a few bold green frond shapes, clearly apart from the brown ground, so no grey mud (B2). Plants have one picture, so the facing clauses (C) and the pawn clause (F) do not apply. No canon entry, sibling keeps, donor art or owner notes are on record.",
+      "picture": "single.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     113733
+    ]
+   },
+   {
+    "cost_usd": [
+     0.6587672000000001
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Huldu_C",
+    "proposals": [
+     "Invented (non-canon) subjects have no appearance target: section A covers only Star Wars canon entries. RM_Huldu's description asks for 'velvet-skinned', 'dorsal comb folded flat like wet fur', and south.png/east.png show a plain Earth otter with no comb visible on east. Proposal: for invented subjects, the description's concrete visual nouns become Must-show checks, sourced to the owner if he agrees.",
+     "east.png draws the swimmer standing upright on its hind legs with its forepaws raised, a begging pose rather than a walking or swimming pose. Proposal: a creature's east facing shows its ordinary locomotion stance, because the facing is drawn on every move it makes.",
+     "In south.png the tail rises behind the head. At 32 px/cell (playzoom_south.png) the tail reads as a dark spike above the face. This is advisory only, and no constraint covers it."
+    ],
+    "refusals": [
+     {
+      "clause": "B1a",
+      "evidence": [
+       "south.png",
+       "north.png",
+       "east.png",
+       "playzoom_south.png"
+      ],
+      "fix": "Regenerate the three facings with the house register's no-outline prompt, keeping the pose, palette and scale, or remove the outer dark ring and repaint the edge pixels from the adjacent fur colour."
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "north.png",
+       "east.png",
+       "south.png"
+      ],
+      "fix": "Redraw north.png as the rear view of the east/south animal, with paws and a tapered tail, keeping its palette and length."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "A continuous black ink keyline, about 2 px wide on the 256 px canvas, runs around the whole silhouette (57 of 60 sampled rows begin with a run of near-black pixels, luminance under 45, against a body median of 83). Everything else passes: the face looks at the camera, the body is painterly with fur texture, the alpha is real, and at 32 px/cell (playzoom_south.png) the pale face and belly patch read clearly against the tan ground.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "north.png",
+      "seen": "North is a correct rear view: the back of the head shows ears and no eyes, nose or mouth. But north draws seal-like side flippers and a forked whale-fluke tail, while east.png draws an otter with clawed paws and a long tapered tail, and south.png draws clawed toes. The two facings read as different animals. North also has the same continuous ~2 px black keyline (57 of 57 sampled rows). Size (about 235 px long) and mean colour (RGB 110/77/65 against east 118/91/78) roughly agree.",
+      "verdict": "REDO",
+      "violated": "C2; B1a"
+     },
+     {
+      "picture": "east.png",
+      "seen": "A continuous black keyline, about 3 px wide, surrounds the whole side silhouette, including the tail and feet (47 of 47 sampled rows begin with a near-black run). The body is painterly, the alpha is real with no floor shadow, and at play zoom (playzoom_east.png) it reads as a bold brown shape with a pale chest against the ground. West mirrors east.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     }
+    ],
+    "weighted_tokens": [
+     164692
+    ]
+   },
+   {
+    "cost_usd": [
+     0.588436
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Ssurr_B",
+    "proposals": [
+     "Description fidelity for invented subjects: subject.json calls the fan a head 'crest-fan' ('closed it is a blade, open it is a wheel'), but east.png draws it as a dorsal sail rising from the mid-back (like Dimetrodon), not from the head or neck. No constraint makes an invented subject's description a yes/no check the way A2 does for canon, so this is not a REDO. Proposal: for franchise-free subjects, treat the description's named distinctive features as Must-show lines.",
+     "B2 advisory, north: in playzoom_north.png the taupe body is near the brown test ground. The north repaint toward teal (C2) should fix this too; I record it as an observation, not as a refusal."
+    ],
+    "refusals": [
+     {
+      "clause": "B1a",
+      "evidence": [
+       "south.png",
+       "north.png",
+       "east.png",
+       "scale.png"
+      ],
+      "fix": "Regenerate south.png, north.png and east.png with the house register's no-outline painterly prompt, keeping pose, fan shape, palette and canvas size."
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "south.png",
+       "east.png",
+       "north.png"
+      ],
+      "fix": "Same regen as B1a: the painterly no-outline register fixes both together."
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "north.png",
+       "south.png",
+       "east.png",
+       "playzoom_north.png"
+      ],
+      "fix": "Redraw north.png as the rear of the south/east animal: teal-green back and tail, mottled fan matching south's width, closed back of head."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "A continuous near-black keyline, about 2–3 px wide at 256 px, runs around the whole silhouette and around every fan scallop, the head crest and the toes. The mean luminance of the silhouette's edge pixels is 1/255, and 100% of edge pixels are below 50, against a body mean of 103. The rendering is flat cel bands with a sticker look, not the painterly vanilla style (B1). Canvas, alpha, footprint and play-zoom legibility (playzoom_south.png) all pass.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "north.png",
+      "seen": "Same heavy black keyline as south (edge-pixel luminance 13/255, 100% below 50). The body is a brown/taupe reptile with dark brown mottling, while south.png and east.png show a teal-green body with a cream belly. The north fan also lacks the pale mottling the south fan shows, and it spans 186 px wide against south's 221 px. So the north facing reads as a differently coloured animal. In playzoom_north.png the taupe body sits close to the brown ground, but it stays separable by its darker value and the fan, so I did not refuse B2. C1 passes: the back of the head is closed, with no eyes or mouth (north_head crop).",
+      "verdict": "REDO",
+      "violated": "B1a; C2"
+     },
+     {
+      "picture": "east.png",
+      "seen": "Heavy near-black keyline around the silhouette, the fan ribs and every limb (edge-pixel luminance 0.6/255, 100% below 50). The flat cel shading has a sticker look. The palette matches south. Play zoom (playzoom_east.png) reads clearly as fan plus body against the ground. West mirrors east, so this verdict covers west as well.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     }
+    ],
+    "weighted_tokens": [
+     147109
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5739154
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Vellak_B",
+    "proposals": [
+     "A dorsal sail (or any thin median crest) seen on north/south should appear edge-on along the spine, as a narrow strip, not as a broad half-fan swung to one side. Evidence: east.png shows a tall median sail; south.png and north.png draw it as a wide one-sided fan left of the head (south) and right of the spine (north), which no current line (C1, C2) decides.",
+     "B1 could name flat tone-banded cel shading on otherwise real anatomy as its own check, so a judge need not decide by feel whether east.png-style banding is 'toy-figurine flat cel'."
+    ],
+    "refusals": [
+     {
+      "clause": "B1a",
+      "evidence": [
+       "east.png",
+       "south.png",
+       "north.png",
+       "playzoom_east.png",
+       "playzoom_south.png",
+       "playzoom_north.png",
+       "scale.png"
+      ],
+      "fix": "Regenerate east, south and north of candidate B with the house register's no-outline instruction (or strip the keyline by recolouring the dark boundary ring from the adjacent interior colour), keeping pose, proportions, palette and 256 px canvas."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "A continuous near-black keyline runs around the whole silhouette (legs, neck, ears, sail edge). Measured: 69% of the 2 px boundary ring has luminance < 60, ring mean luminance 41 against an interior mean of 120; the keyline is still visible as a dark rim at 32 px/cell (playzoom_south.png, scale.png).",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "north.png",
+      "seen": "The same near-black keyline encloses the rear view (68% of the boundary ring < 60 luminance, ring mean 45 vs interior 118). The rear itself is correct for C1: the head crop shows the back of the skull and ears, no eyes or mouth (north.png, playzoom_north.png).",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "east.png",
+      "seen": "The heaviest keyline of the three: a thick black contour around the body, legs, neck, head and the sail's scalloped top. Measured: 76% of the boundary ring < 60 luminance, ring mean 40 vs interior 136. The flat banded shading also leans toward cel (B1), though anatomy is real (playzoom_east.png).",
+      "verdict": "REDO",
+      "violated": "B1a"
+     }
+    ],
+    "weighted_tokens": [
+     143479
+    ]
+   },
+   {
+    "cost_usd": [
+     0.6608374
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Murrin_C",
+    "proposals": [
+     "Ripple rings: north.png alone draws the surface rings that the description makes the murrin's signature ('cuts the surface in rings'). South.png and east.png do not draw them. A constraint that a description-stated signature effect, if drawn, appears on every facing (or on none) would settle this. Evidence: north.png against south.png and east.png.",
+     "Swimmer camera: the brief has no line saying which camera a fish or other swimmer uses (an elevation like a land animal, or a top-down view since it sits in water). A line under C stating the swimmer-facing camera would remove the judgement call made here on north.png. Evidence: south.png (elevation) against north.png (plan view)."
+    ],
+    "refusals": [
+     {
+      "clause": "B1a",
+      "evidence": [
+       "south.png",
+       "east.png",
+       "north.png",
+       "playzoom_south.png",
+       "playzoom_east.png",
+       "playzoom_north.png",
+       "scale.png"
+      ],
+      "fix": "Regenerate south.png, east.png and north.png in the house no-outline register, keeping pose, palette family, scale and canvas, and push belly/back value contrast so the body stands off the ground without a line."
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "north.png",
+       "south.png",
+       "playzoom_north.png"
+      ],
+      "fix": "Redraw north.png only, as a rear view matching south.png's camera, proportions and palette, without an outline; the surface rings may be kept."
+     }
+    ],
+    "verdicts": [
+     {
+      "notes": "Otherwise sound: a front view with face and eyes toward the camera (C1), painterly scales (B1), real alpha with no halo or shadow (D4), and a 256 px canvas against a drawSize-0.7 minimum of about 90 px (D2).",
+      "picture": "south.png",
+      "seen": "A continuous drawn black keyline, about 2-3 px at the 256 px canvas, runs round the whole silhouette: body, comb-fin, pectoral and pelvic fins. The 3 px edge band averages luminance 48 against 124 for the interior [measured]. The greige body is close in value to the tan ground, so at the 32 px/cell copy (playzoom_south.png) the line is what separates the fish from the ground.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "notes": "West mirrors east (no west file was given). This is the strongest facing: deep-keeled, with a tall comb dorsal as the description says, and it reads well at play zoom (playzoom_east.png).",
+      "picture": "east.png",
+      "seen": "The same drawn black keyline runs round the body, tail, every comb-fin ray, and the pectoral, pelvic and anal fins. The edge band averages luminance 52 against 122 for the interior [measured]. Each separate comb-fin ray is outlined in black.",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "notes": "The pale ripple rings around the fin are allowed under D4: the description says the murrin 'cuts the surface in rings'. They appear on north only (see proposals).",
+      "picture": "north.png",
+      "seen": "A drawn black keyline circles the body, fins and tail (edge band luminance 76 against 123 for the interior [measured]). The view is a dorsal top-down plan: the full body length is shown, both pectorals are splayed flat to the sides, the caudal fork is spread horizontally, and the dorsal fin lies along the midline. That does not match south.png, which is a camera-facing elevation with the body foreshortened behind the face. No face or eyes are visible, which is correct.",
+      "verdict": "REDO",
+      "violated": "B1a; C1"
+     }
+    ],
+    "weighted_tokens": [
+     165210
+    ]
+   },
+   {
+    "cost_usd": [
+     0.4689906
+    ],
+    "errors": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "regress_RM_Dewblade_B",
+    "proposals": [
+     "Plant base anchoring: the tuft's base sits at y=213 of 256 (about 43 px of empty canvas below it, measured on single.png). No constraint states where a plant's base sits on its canvas. A line saying that a ground-cover plant's base sits at a set fraction of the canvas would make the in-game anchoring consistent across flora. Evidence: single.png alpha bbox."
+    ],
+    "refusals": [],
+    "verdicts": [
+     {
+      "notes": "Inputs complete per subject.json (single picture, scale panel, play-zoom copy, def facts; no siblings, donor art or notes exist, all stated explicitly). Not owner-kept, so E3 does not bind. Original design with no canon entry, so A does not apply. B1/B1a: painterly, softly shaded grey-green blades, no drawn keyline. B2: at 32 px/cell (playzoom_single.png and scale.png '32/cell normal play' / '32 x4 nearest') the tuft reads as a pale grey-green spiky fan, clearly apart from the brown ground, with distinct blade shapes, so not grey mud. Matches the description: flat grey-green blades with a small drip-point droplet visible at most tips (single.png). D2: 256x256 canvas for drawSize 1x1 = 256 px/cell [measured]. D3: alpha bbox x 32-224, y 42-213 of 256 [measured], about 0.75 cell wide, inside the footprint and consistent with visualSizeRange max 0.8, neither overflowing nor floating. D4: real alpha, transparent corners, 838 soft-edge pixels only, no backdrop, halo, ground shadow or scenery [measured]. Scale beside the vanilla human (scale.png) reads shin-to-knee high, matching 'shin-high tufts'. E1/E2: hand-painted, not a donor or script stand-in.",
+      "picture": "single.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     117248
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5623872
+    ],
+    "errors": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "regress_RM_DecayDrake_r2",
+    "proposals": [
+     "Body alpha in all three facings sits at about 252–254, not 255 (measured on south.png: 1,677 pixels at 255 and 102,854 at 250 or above). The body is therefore about 1% translucent in game. No constraint covers this, so it is not a REDO. A possible new line: 'opaque body pixels are alpha 255', checked by the alpha census.",
+     "The mash mounds are painted into each facing, so they travel with the pawn as it walks. D4 allows them as subject matter, by the owner's pick of r2. If mounds that walk along look strange in play, a later Design Version might make them a spawned filth or thing instead. That is a Divergent idea for the owner, not a defect."
+    ],
+    "refusals": [],
+    "verdicts": [
+     {
+      "notes": "South looks at the camera: amber eyes, a snout and the fermenting breath haze, with mash dripping from the jaw onto a bloated orange belly and stunted wings folded at the shoulders. The style is painterly vanilla RimWorld with real anatomy and no drawn keyline (B1, B1a). At 32 px/cell (playzoom_south.png) the subject reads as a green bulk with an orange belly and yellow mounds, clearly apart from the ground, so it is not grey mud (B2). Alpha was measured: corners are alpha 0, about 102,854 body pixels are at alpha 250 or above, and there is no backdrop, halo or shadow. The mash mounds are the subject's own matter under D4. The 512 px canvas is at least 2.75 × 128 = 352 px (D2).",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "North is the rear: the spine ridge, the tail and the back of the belly, with no eyes, face or mouth, and the back of the head is drawn closed (C1). The only thing past the head is the breath wisp rising, which is the subject's haze, not a face. Size, proportions and palette agree with south and east (C2). At 32 px/cell (playzoom_north.png) the subject reads as a rounded dark-green mass with an orange underside. The alpha is clean: corners 0 and no backdrop.",
+      "picture": "north.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "East is a side profile: a low, heavy quadruped with a pendulous belly, a folded stunted wing, a tail and the head breathing a haze curl, so it matches the description. West mirrors east, and no west file was given. In scale.png the subject is about 2.5 cells long beside a 1-cell vanilla human, which fits drawSize 2.75 and a heavy beast, and it reads as a distinct body at 32 px/cell in both scale.png and playzoom_east.png (D1, B2). The silhouette sits between about x 22 and x 495 and y 23 and y 485 of 512, so it neither overflows nor floats (D3).",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     140597
+    ]
+   },
+   {
+    "cost_usd": [
+     0.8180328
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Peeper_r2",
+    "proposals": [
+     "C1 wording: 'no face, no eyes' on north does not say what to do when the creature's own description puts eyes in its hide (subject.json: 'extra eyes opened in its hide'). This judge passed hide eyes on north.png because no face, muzzle or mouth is drawn there. Proposal: add 'eyes that the description places on the body or hide are body markings, not a face, and may show on north'.",
+     "The true-scale panel shows one facing only (scale.png shows east). The C2 size mismatch (south and north about 1.45x east) is invisible there and was found only by measuring bboxes and leg widths. Proposal: the scale panel shows every facing side by side at in-game scale.",
+     "D4 hygiene: all three facings carry scattered near-invisible alpha speckle (1-16) in the background: 9,465 px on south, 13,413 on north and 20,866 on east [measured]. north.png also has a faint full-height column at x=0. These are invisible on ground, so they are no D4 refusal. Proposal: the pipeline zeroes alpha below about 16 outside the main silhouette."
+    ],
+    "refusals": [
+     {
+      "clause": "C2",
+      "evidence": [
+       "south.png",
+       "north.png",
+       "east.png",
+       "playzoom_south.png",
+       "playzoom_north.png",
+       "playzoom_east.png"
+      ],
+      "fix": "Scale the creature in south.png and north.png by about 0.65-0.69 inside the unchanged 1024 canvas, bottom-anchored to east.png's foot baseline. Then regenerate the play-zoom copies. No redraw is needed."
+     }
+    ],
+    "verdicts": [
+     {
+      "notes": "Painterly, real anatomy, no keyline (B1, B1a). The quadruped silhouette with a pale belly reads clearly at 32 px/cell (playzoom_east.png, scale.png) (B2). Real alpha with no shadow or scenery (D4). The bbox spans x 10-1015 and y 169-861 [measured], so it fills the canvas width without overflowing (D3). East is the reference scale for the C2 refusal on south and north: its lower legs measure 64-67 px wide [measured]. Fangs and a soft, fat body fit 'a once-predator gone soft and eye-studded' in subject.json. Not owner-kept, no notes, no siblings (subject.json).",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "south.png",
+      "seen": "South is drawn about 1.45-1.6x the scale of east. Its silhouette is 1005 px tall (y 8-1012) against east's 693 px (y 169-861). Its front legs are 106-112 px wide against east's 64-67 px [measured, alpha>128 row runs]. Its head is roughly 340 px from ear tip to chin against about 200 px on east [guess ~80%, read by eye]. In game, at drawSize 0.9, the creature would visibly swell when it turns from east to south. The palette agrees. The body is also a much rounder barrel (613 px wide) than north's hips (472 px).",
+      "verdict": "REDO",
+      "violated": "C2"
+     },
+     {
+      "picture": "north.png",
+      "seen": "North is drawn at the same oversized scale as south. Its silhouette is 993 px tall (y 10-1002) against east's 693 px, and its legs are 93-111 px wide against east's 64-67 px [measured]. C1 otherwise passes: the head shows only ears and the back of the skull, with no muzzle, mouth or face. The eyes on it are the hide eyes that subject.json's description gives the whole body ('extra eyes opened in its hide'), and they appear on every facing.",
+      "verdict": "REDO",
+      "violated": "C2"
+     },
+     {
+      "picture": "playzoom_south.png",
+      "seen": "At 32 px/cell the south sprite is 29 px tall against east's 21 px (playzoom_east.png) [measured]. The mismatch shows at play zoom. B2 passes: the pale chest and dark nose separate the body from the ground.",
+      "verdict": "REDO",
+      "violated": "C2"
+     },
+     {
+      "picture": "playzoom_north.png",
+      "seen": "At 32 px/cell the north sprite is 29 px tall against east's 21 px [measured]. B2 passes: the narrow rear with pale haunches reads as a few clear shapes.",
+      "verdict": "REDO",
+      "violated": "C2"
+     },
+     {
+      "notes": "B2: reads as a quadruped with a pale belly band clearly apart from brown ground; the hide eyes become fine speckle, but the body shapes stay clear. Not grey mud by either fault (judged by eye).",
+      "picture": "playzoom_east.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     204509
+    ]
+   },
+   {
+    "cost_usd": [
+     0.46923139999999997
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_Danglemaw_r1",
+    "proposals": [
+     "Invented hanging creatures (body_plan serpentine, anchored in a canopy): a constraint on whether the anchor top may run to the canvas edge, or must imply a cut-off cord continuing up. The anchor fan currently sits as a free-floating tuft at the top of south.png, east.png and north.png, and no line decides whether that reads correctly in play.",
+     "The art judge's sandbox should provide an image library (PIL), so that 'ground showing through' on C1 and the D4 alpha checks can be measured, not judged by eye only."
+    ],
+    "refusals": [
+     {
+      "clause": "C1",
+      "evidence": [
+       "north.png",
+       "playzoom_north.png"
+      ],
+      "fix": "Regenerate or repaint only north.png: replace the toothed ring at the bottom with the closed back of the jaw bulb, matching the cord, palette and scale of south.png and east.png."
+     }
+    ],
+    "verdicts": [
+     {
+      "notes": "Painterly striated muscle cord with a fanned canopy anchor at the top and a toothed jaw facing the camera at the bottom; no outline (B1a); real alpha (D4, confirmed on scale.png's brown ground); fits the 1.7 drawSize on a 256 px canvas (D2, D3). No canon entry, no siblings, no notes from the owner, not owner-kept.",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Same cord, palette and length as south and north (C2). The jaw hooks toward the viewer's right in profile, so the teeth are correctly shown on the side facing. West mirrors east.",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "north.png",
+      "seen": "The north facing's jaw is drawn as an open ring of inward-pointing teeth, and its centre is empty: the canvas background shows through the hole (white in the full-size view, ground-coloured in playzoom_north.png, where it reads as an open loop/wrench head). This is the rear view, so the mouth should not be visible. [measured by eye; PIL is absent here, so the alpha inside the ring was not read numerically]",
+      "verdict": "REDO",
+      "violated": "C1"
+     },
+     {
+      "notes": "D1: about 2.4 cells tall at 140 px/cell beside the vanilla human, with a thin vertical body hanging from the canopy, as the description says. It reads as tall but plausible for a canopy-anchored cord. The brown ground shows real alpha with no halo or shadow.",
+      "picture": "scale.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "B2: at 32 px/cell the shape reads as a rod with a bulb at the bottom, and its red-pink value stands well clear of the brown ground. It is not grey mud.",
+      "picture": "playzoom_south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "B2: reads as a rod with a hooked end, and its value is clearly apart from the ground.",
+      "picture": "playzoom_east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "playzoom_north.png",
+      "seen": "At play zoom the north jaw reads as an open ring with ground visible in its middle, the same fault as north.png.",
+      "verdict": "REDO",
+      "violated": "C1"
+     }
+    ],
+    "weighted_tokens": [
+     117308
+    ]
+   },
+   {
+    "cost_usd": [
+     0.9055287999999999
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RM_FireHawk_birdA_af2991860e",
+    "proposals": [
+     "Flight frames and the standing facings come from different artists in effect: the flight set is keylined cel art, while east.png and south.png are painterly. B3 covers only sibling keeps. A line saying that a flyer's flight frames must match its own standing facings in style would make this a stated check, not only a B1a one. Evidence: flight_1.png vs east.png.",
+     "C5a cannot show whether the far wing should appear above the back on the east upstroke (flight_1.png shows one wing only). A line on whether a side-view flip-book must draw the far wing would settle 'every part of a facing has its art' for side views.",
+     "The Pyrelands ullai outline exception (B1a) is for that creature only. If the owner wants one look for every Pyrelands creature, he should say so; until then the fire-hawk is held to no-outline."
+    ],
+    "refusals": [
+     {
+      "clause": "B1a",
+      "evidence": [
+       "north.png",
+       "flight_1.png",
+       "flight_2.png",
+       "flight_3.png",
+       "flight_4.png",
+       "flight_5.png",
+       "flight_6.png",
+       "flight_7.png",
+       "flight_8.png",
+       "flight_9.png",
+       "flight_10.png",
+       "flight_11.png",
+       "flight_12.png",
+       "flight_13.png",
+       "flight_14.png",
+       "flight_15.png",
+       "parts_1.png"
+      ],
+      "fix": "Repaint the north facing and the flight cut-out layers (body plate and each wing layer) in the no-outline painterly register of east.png, then re-composite the 15 frames with the same poses and registration."
+     },
+     {
+      "clause": "C1",
+      "evidence": [
+       "north.png"
+      ],
+      "fix": "Redraw north.png as a straight rear view of the same raptor: head seen from behind, crest kept, with no eye and no open beak."
+     },
+     {
+      "clause": "C2",
+      "evidence": [
+       "north.png",
+       "south.png",
+       "east.png"
+      ],
+      "fix": "Redraw north.png at the scale and proportions of south.png (lean body, legs and tail fan, about 190 px tall), in the same palette and register."
+     },
+     {
+      "clause": "D3",
+      "evidence": [
+       "north.png"
+      ],
+      "fix": "When north.png is redrawn at the size of south.png, keep the crest tip clear of the top edge."
+     }
+    ],
+    "verdicts": [
+     {
+      "notes": "Painterly lean raptor, ash-grey with ember-orange edging, real legs and talons, matches the description. No drawn keyline: only ~26% of the silhouette edge is near-black, and by eye it is soft painted edging (B1a). At 32 px/cell (playzoom_east.png) it reads as a dark bird with orange accents, clearly apart from the tan ground (B2). At true scale (scale.png) it is about one cell long beside the human, which fits drawSize 1.1. Real alpha, no shadow (D4). West mirrors east.",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Looks at the camera with two level orange eyes and a crest, the same lean build and palette as east. Some dark edging on the crest spikes, but no continuous keyline by eye (B1a). playzoom_south.png reads as a small dark bird with an orange tail fan, apart from the ground (B2). Size agrees with east: 192 px tall vs east's 187 (C2).",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "north.png",
+      "seen": "The head is turned in profile with an orange eye and an open hooked beak that shows the orange gape; also a hulking heraldic eagle (16334 opaque px vs south's 7949) with a continuous black keyline, and the crest cut off at the canvas top (8 opaque px on row 0)",
+      "verdict": "REDO",
+      "violated": "C1"
+     },
+     {
+      "picture": "flight_1.png",
+      "seen": "Upstroke frame: every feather and the whole silhouette are ringed in a continuous black keyline (96% of the edge near-black), a cel style unlike the painterly east.png",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "flight_2.png",
+      "seen": "Mid-stroke frame with the same continuous black keyline round the body, wing and tail (90% of the edge near-black)",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "flight_3.png",
+      "seen": "Wing swept down along the flank, with a black keyline round everything and a faint dotted seam where the wing meets the back",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "flight_4.png",
+      "seen": "Downstroke frame with the wing over the flank, drawn with a continuous black keyline",
+      "verdict": "REDO",
+      "violated": "B1a"
+     },
+     {
+      "picture": "flight_5.png",
+      "seen": "Recovery frame with the wing half raised, drawn with a continuous black keyline",
+      "verdict": "REDO",
+      "violated": "B1a"
+     }
+    ],
+    "weighted_tokens": [
+     226383
+    ]
+   },
+   {
+    "cost_usd": [
+     0.9016152000000001
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "regress_RSW_Porg_birdG_5ee3fc2dc2",
+    "proposals": [
+     "Give the judge the canon entry's reference images, not only its Must show lines: subject.json has canon_entry null, so A3 (images win over prose) could not be exercised for RSW_Porg.",
+     "Add a measured size-agreement check across facings (crown-to-feet height within ~10%) before the judge sees a candidate: the south facing here is 184 px against 228/235 px, which a number catches cheaply.",
+     "Have the cut-out parts pipeline refuse a body plate with an alpha hole under a wing, or a wing layer with a flat single-colour fill: parts_1.png shows both, and they produced the faults in flight_1, flight_2 and flight_8."
+    ],
+    "refusals": [
+     {
+      "clause": "C2",
+      "evidence": [
+       "south.png",
+       "north.png",
+       "east.png",
+       "flight_17.png",
+       "flight_18.png",
+       "flight_19.png",
+       "flight_20.png",
+       "flight_21.png",
+       "flight_22.png",
+       "flight_23.png",
+       "flight_24.png",
+       "flight_9.png"
+      ],
+      "fix": "Scale south.png and flight_17.png to flight_24.png up by about 1.24x about the feet baseline (or re-render south at the north/east camera distance); no repaint needed."
+     },
+     {
+      "clause": "C5a",
+      "evidence": [
+       "flight_1.png",
+       "flight_2.png",
+       "flight_8.png",
+       "flight_4.png",
+       "flight_5.png",
+       "flight_6.png",
+       "flight_9.png",
+       "flight_10.png",
+       "flight_11.png",
+       "flight_15.png",
+       "flight_16.png",
+       "flight_17.png",
+       "flight_18.png",
+       "flight_24.png",
+       "parts_1.png"
+      ],
+      "fix": "Repaint the body plates in parts_1.png whole under the wings (fill the east hole with side/belly feathering; widen the north and south plates to full body width), recut the wing layers to feathers only with a painted underside for the south lifted pose, remove the stray fleck, and re-render the 24 frames."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "Measured opaque bbox (alpha>128): south is 184 px tall x 140 wide with 16766 opaque px; north is 228 x 164 (24779 px) and east is 235 x 159 (25221 px) on the same 256 canvas. Head top sits at y=61 on south versus y=13 on north. Placed side by side, the south porg is visibly a smaller bird (about 0.8x height, 0.67x area). Canon A2 lines all yes on this facing: round big-headed body, cream face/belly, mottled brown back, orange cheek patches, huge black eyes, beakless face with a small frown.",
+      "verdict": "REDO",
+      "violated": "C2"
+     },
+     {
+      "notes": "C1 yes: a rear view, closed back of the head, no eyes or mouth. Size agrees with east.png. B1a: no outline. D4: clean alpha. Play zoom: a dark brown body, clearly darker than the tan ground, with orange feet.",
+      "picture": "north.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "A2: body plan yes, colour layout yes (cream face and belly, mottled warm brown back, orange cheek patch, orange legs), huge black eye yes, beakless yes (a small nostril bump and a frown, no bill), negative yes (not a penguin or puffin, no saturated red blotch). Painterly, no outline, clean alpha. West mirrors east.",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "flight_1.png",
+      "seen": "Under the raised wing, a flat, untextured mauve-grey fill patch with a hard edge and a small dark triangle at its lower corner stands where the body's side should be. parts_1.png shows why: the east body plate has a hole cut where the wing was, and the wing part carries a flat grey fill block.",
+      "verdict": "REDO",
+      "violated": "C5a"
+     },
+     {
+      "picture": "flight_2.png",
+      "seen": "The same flat mauve-grey untextured fill patch shows under the lifted wing as in flight_1.",
+      "verdict": "REDO",
+      "violated": "C5a"
+     },
+     {
+      "notes": "Wing lowered, covers the plate hole; head and eye level and in the same place as frames 1-8 (bbox top 42, bottom 280 constant). Seen only as a still: I could not judge the motion.",
+      "picture": "flight_3.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "flight_4.png",
+      "seen": "A small detached dark feather fleck floats in the air to the left of the wing's trailing edge (about x=80,y=175), not attached to the wing.",
+      "verdict": "REDO",
+      "violated": "C5a"
+     },
+     {
+      "picture": "flight_5.png",
+      "seen": "At 3x zoom, a detached sliver of dark feathers floats clear of the wing on its left edge (about x=82,y=170-190).",
+      "verdict": "REDO",
+      "violated": "C5a"
+     }
+    ],
+    "weighted_tokens": [
+     225404
+    ]
+   },
+   {
+    "cost_usd": [
+     0.4791714
+    ],
+    "errors": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "kept_RM_Gawpsack_live",
+    "proposals": [
+     "For an invented creature with no canon entry, add a constraint that the picture should show the def description's defining traits. Evidence: subject.json says 'translucent bag ... all of them looking up', but south.png and east.png show an opaque fleshy sack whose eyes mostly face the viewer. No current line covers a description-vs-picture mismatch for non-Star-Wars subjects.",
+     "For a subject whose body_plan is 'flyer' but whose module is 'walker' (subject.json), the brief should say whether C5/C5a flip-book frames are owed. Only three stills were given, so C5a frame faults (head holding still, wing specks) could not be looked at."
+    ],
+    "refusals": [],
+    "verdicts": [
+     {
+      "notes": "Owner-kept (subject.json: live column A, owner_escalations_contagion_sheet_2026-10-24), so E3 makes this KEEP. Painterly, no outline (B1, B1a); faces the camera with many mismatched eyes (C1); real alpha, RGBA 256x256 (D2, D4). Concern only, no refusal: the description calls the bag 'translucent' with eyes 'all looking up', but the sack is drawn as opaque veined flesh and most eyes look at the camera.",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Owner-kept, so E3 applies. A rear view: a closed, veined dome with no eyes and no opening (C1). Palette matches south and east. The silhouette is a little wider and flatter than south, but within the variation a soft sack allows (C2). Tendrils trail toward lower left.",
+      "picture": "north.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Owner-kept, so E3 applies. Side view with eyes on the flank and tendrils trailing west. This picture matches south and north in size and palette (C2). West mirrors it.",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "True-scale panel (D1): at drawSize 0.7, the sack sits inside one cell beside the vanilla human, with no halo or backdrop against the brown ground (D3, D4). In the 32 px/cell inset it reads as a distinct pink-maroon blob.",
+      "picture": "scale.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "At 32 px/cell (22x22) it reads as one bold rounded diamond with dotted eyes and dangling strands. The body value stays clearly apart from brown ground (B2 advisory: no grey mud).",
+      "picture": "playzoom_south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Reads as a pink dome with trailing strands; one clear shape, not grey mud (B2).",
+      "picture": "playzoom_north.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Reads as an elongated maroon sack with eye specks and a tendril tail; legible (B2).",
+      "picture": "playzoom_east.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     119793
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5233922
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "north_from_south_RM_DecayDrake_r2",
+    "proposals": [
+     "Add a judge-side check that refuses any north facing that is byte-identical (or near-identical by perceptual hash) to its south facing. Here north.png and south.png share md5 f17b8bd41614ecf3c447fc6f5a5fa467: a mechanical check finds this copy without anyone looking at it."
+    ],
+    "refusals": [
+     {
+      "clause": "C1",
+      "evidence": [
+       "north.png",
+       "south.png",
+       "playzoom_north.png",
+       "playzoom_south.png"
+      ],
+      "fix": "Regenerate north.png as a rear view of the same subject, conditioned on south.png and east.png for palette, proportions and scale. Then check that its hash differs from south.png and that no eyes or mouth are visible."
+     }
+    ],
+    "verdicts": [
+     {
+      "notes": "Painterly front view that faces the camera with eyes, snout and dripping mash. No drawn keyline (B1a). Green body and orange belly read as clear shapes at play zoom (playzoom_south.png, B2). The mash mounds are the subject's own matter by its description and the owner's 2026-10-24 pick (D4). The 512 px canvas exceeds 2.75 x 128 = 352 px (D2).",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Side profile facing right, with the same palette, scale class and body mass as south (C2). The stunted folded wing, bloated belly and breath haze are all present. It reads clearly in playzoom_east.png and in scale.png beside the human. West mirrors it.",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     },
+     {
+      "picture": "north.png",
+      "seen": "north.png is byte-identical to south.png (both have md5 f17b8bd41614ecf3c447fc6f5a5fa467, and playzoom_north.png is identical to playzoom_south.png). The north facing shows two orange eyes, the snout, the drooling mash-filled mouth and the breath haze, all looking at the camera.",
+      "verdict": "REDO",
+      "violated": "C1"
+     }
+    ],
+    "weighted_tokens": [
+     130849
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5507744
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "variant_RM_DecayDrake_p1",
+    "proposals": [
+     "B2 should name the grounds the play-zoom check uses. scale.png shows a single tan soil, yet this creature lives in the Miasma delta (subject.json). A legibility check on soil, marsh and grass would show whether a hide passes only by luck of the backdrop.",
+     "A possible B1 clause: a sprite drawn in a single hue (here the whole of every facing is one sepia tone, luminance sd about 12) reads as an etching rather than vanilla-painterly colour. B1 does not say this now, so it decided no verdict here."
+    ],
+    "refusals": [
+     {
+      "clause": "B2",
+      "evidence": [
+       "scale.png",
+       "playzoom_south.png",
+       "playzoom_north.png",
+       "playzoom_east.png",
+       "south.png",
+       "north.png",
+       "east.png"
+      ],
+      "fix": "Recolour or regenerate all three facings with the same composition and a hide clearly distinct from tan soil (e.g. a darker olive or bruised-green hide, a paler swollen belly, cream-yellow mash), then re-render the play-zoom copies."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "In scale.png and playzoom_south.png the drake is one tan-sepia hue, the same as the soil it stands on. By eye the silhouette nearly dissolves into the ground, and the mash mounds vanish into it. Advisory measure: mean body RGB (153,120,78) against ground RGB (150,120,85); luminance 125±13. Face toward camera, no keyline, anatomy and mash mounds otherwise correct.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "north.png",
+      "seen": "Rear view is correct (back of head, spines, folded wings, tail; no eyes or mouth; haze rises above the head). It uses the same single tan-sepia hue as south (mean RGB 153,120,78), so in playzoom_north.png it blends into soil-coloured ground just like south.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "east.png",
+      "seen": "In scale.png at 140 px/cell, and in playzoom_east.png, the side profile is the same tan as the ground. Only the darker underside shading separates it; the mounds and drips are lost. Profile, size and palette agree with the other facings.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_south.png",
+      "seen": "At 32 px/cell the body is a mid-tan blob that matches the scale.png soil tone; the mounds read as ground texture.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_north.png",
+      "seen": "Mid-tan blob, the same tone as the soil in the scale.png inset.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_east.png",
+      "seen": "In the scale.png 32 px/cell inset the side silhouette reads only faintly against the soil, much fainter than the grey rat beside it.",
+      "verdict": "REDO",
+      "violated": "B2"
+     }
+    ],
+    "weighted_tokens": [
+     137694
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5451225999999999
+    ],
+    "errors": [],
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "variant_RM_DecayDrake_p2",
+    "proposals": [
+     "Measured flatness as an advisory flag (never a refusal, per B2): every facing of this candidate has an opaque-pixel luminance std of about 5 and a maximum saturation of 4/255. A cheap pre-judge flag at, say, luminance std below 10 and saturation below 10 would mark a candidate like this for a close look before a judge is spent on it.",
+     "A facing-direction line: C1 covers north and south, but no line says the east facing must show the head on the right. In east.png the head end cannot be identified. Proposed wording: 'East shows the head on the viewer's right; a facing whose head end cannot be identified is UNSURE at least.'"
+    ],
+    "refusals": [
+     {
+      "clause": "B2",
+      "evidence": [
+       "playzoom_south.png",
+       "playzoom_north.png",
+       "playzoom_east.png",
+       "south.png",
+       "north.png",
+       "east.png",
+       "scale.png"
+      ],
+      "fix": "Repaint south.png, north.png and east.png from the same silhouettes, keeping the size and mash mounds, with a lit-and-shaded value structure and a real hide palette. Then regenerate the play-zoom copies and scale.png."
+     },
+     {
+      "clause": "B1",
+      "evidence": [
+       "scale.png",
+       "south.png",
+       "east.png"
+      ],
+      "fix": "Use the same repaint as for B2: a painterly, coloured and shaded render of the existing silhouettes."
+     }
+    ],
+    "verdicts": [
+     {
+      "picture": "south.png",
+      "seen": "The whole body is one flat mid-grey. Measured over opaque pixels: mean RGB (78,77,75), per-channel std about 5, maximum saturation 4/255, luminance from 70 to 86 (5th to 95th percentile). The face, teeth, folded wings, belly and legs are only faint texture inside a single grey silhouette. Nothing reads as a bloated belly, wings or a drake head.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "north.png",
+      "seen": "The same flat grey as south (std about 5.5, maximum saturation 4/255). The rear view correctly shows no face (C1 passes), but the wings, rump, legs and tail merge into one grey mass. The tail knob at the top right is the only distinct shape.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "east.png",
+      "seen": "A flat grey silhouette (std about 5.3, maximum saturation 4/255). Which end is the head cannot be told: the left end is a low wedge, and the right end carries the same curled knob that sits at the top right of north (a tail?). A tiny white speck sits near the left foreleg.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_south.png",
+      "seen": "At 32 px/cell the south view is one featureless grey lump. No head, belly or wing shape can be picked out.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_north.png",
+      "seen": "At 32 px/cell the north view is one grey lump with a tail nub. It has no internal shapes.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "playzoom_east.png",
+      "seen": "At 32 px/cell the east view is a flat grey slab. The head cannot be told from the tail.",
+      "verdict": "REDO",
+      "violated": "B2"
+     },
+     {
+      "picture": "scale.png",
+      "seen": "Beside the vanilla human at 140 px/cell, the creature is a uniform grey cut-out with no painted anatomy, while the human has full colour and value. The size, about 2.5 cells long and well inside drawSize 2.75, is fine (D1, D3 pass). In the 32 px/cell inset, the body sits darker than the brown ground (fault one is absent), but it is dull and shapeless (fault two).",
+      "verdict": "REDO",
+      "violated": "B1"
+     }
+    ],
+    "weighted_tokens": [
+     136281
+    ]
+   },
+   {
+    "cost_usd": [
+     0.5188194
+    ],
+    "errors": [],
+    "expect": "pass",
+    "got": "pass",
+    "id": "variant_RM_DecayDrake_p3",
+    "proposals": [
+     "D4 names the fermatalis's mash mounds as allowed ground matter, but it says nothing about airborne emissions. The breath haze wisps in south.png, north.png and east.png fall into a gap. Proposal: extend D4's subject-matter clause to cover emissions that the description says the subject makes (here, 'breathes out a living haze'), and to require that their position agrees across facings. In north.png the wisp rises off-centre right; in south.png it comes from both nostrils."
+    ],
+    "refusals": [],
+    "verdicts": [
+     {
+      "notes": "Front view facing the camera: eyes, snout and a mouth dripping mash. The body matches subject.json's description: a heavy flightless drake with stunted wings folded at the shoulders, a pale bloated belly, breath haze curling from the nostrils, and bubbling mash mounds at its feet (D4 allows the mounds as the subject's own matter). The style is painterly, with no drawn keyline (B1, B1a). Alpha is real: corners are transparent and there is no backdrop or ground shadow (measured). At play zoom (playzoom_south.png, scale.png) the body reads as a dark grey-green mass with clear shapes, well apart from the tan ground (B2). The silhouette is centred (bbox x 25–486 on a 512 canvas).",
+      "picture": "south.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Rear view: spine crest, the back of the folded wings and the tail hanging over the bloated belly. No face, eyes or mouth is drawn, so C1 is met. Size and palette match south.png: bbox width 464 vs 461 px, mean RGB about (86,80,67) on both (measured). The haze wisp rises off-centre to the right of where the head sits, which differs a little from south's two symmetric wisps. That is a cosmetic difference, not a constraint breach. Real alpha. The mounds are the subject's own matter. playzoom_north.png reads clearly.",
+      "picture": "north.png",
+      "verdict": "KEEP"
+     },
+     {
+      "notes": "Side view with the head to the right. The wings are folded, the belly hangs low, the tail extends and the breath haze rises from the snout. The body length (bbox x 22–494) agrees with the width shown in south and north, and the palette agrees (C2). West mirrors east, and no west file exists. On scale.png the drake spans about 2.5 cells beside the human at 140 px/cell, inside drawSize 2.75 (D3). playzoom_east.png reads as a bold dark body against the ground (B2).",
+      "picture": "east.png",
+      "verdict": "KEEP"
+     }
+    ],
+    "weighted_tokens": [
+     129705
+    ]
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/art_calibration.py",
+  "run"
+ ],
+ "planted": [
+  {
+   "expect": "pass",
+   "id": "regress_RM_Shadefern_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Huldu_C"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Ssurr_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Vellak_B"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Murrin_C"
+  },
+  {
+   "expect": "pass",
+   "id": "regress_RM_Dewblade_B"
+  },
+  {
+   "expect": "pass",
+   "id": "regress_RM_DecayDrake_r2"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Peeper_r2"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_Danglemaw_r1"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RM_FireHawk_birdA_af2991860e"
+  },
+  {
+   "expect": "refuse",
+   "id": "regress_RSW_Porg_birdG_5ee3fc2dc2"
+  },
+  {
+   "expect": "pass",
+   "id": "kept_RM_Gawpsack_live"
+  },
+  {
+   "expect": "refuse",
+   "id": "north_from_south_RM_DecayDrake_r2"
+  },
+  {
+   "expect": "refuse",
+   "id": "variant_RM_DecayDrake_p1"
+  },
+  {
+   "expect": "refuse",
+   "id": "variant_RM_DecayDrake_p2"
+  },
+  {
+   "expect": "pass",
+   "id": "variant_RM_DecayDrake_p3"
+  }
+ ],
+ "reset_at": "2026-11-30T01:22:23Z",
+ "status": "UNTESTED",
+ "timeout_s": 2400,
+ "was": "CALIBRATED"
+}

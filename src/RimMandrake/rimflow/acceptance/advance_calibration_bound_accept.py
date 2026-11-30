@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Acceptance test for RIMMANDRAKE_RECHECK_ADVANCE_CALIBRATION_TEST_PASSES_WITHOUT_ROW.
 
-13db68e8ed made maturation advance refusals count by adding families.maturation_advance to
-infrastructure/state/judge_calibration.json; its own close says "what must stay true is the maturation_advance row
+13db68e8ed made maturation advance refusals count by adding families.maturation_advance to the judge
+calibration registry (now infrastructure/state/judge_calibration/, one file per family); its own close says "what must stay true is the maturation_advance row
 reading CALIBRATED". Nothing checks that: selftest_maturation.py --submit builds its own registry, and no timer runs
 `refusal_contract.py calibrate`. Measured 2026-11-18 on c32e228e91: with the row deleted, --submit reads ALL PASS, and
 the row's brief is maturation.py itself, so the next edit to maturation.py makes status() UNTESTED and every advance
 refusal silently advisory again.
 
 Passes when the pipeline door for a maturation.py change (publish.pipeline_selection) goes RED with
-RM_JUDGE_CALIBRATION pointing at a copy of the registry WITHOUT the row, and stays GREEN with the real registry (so a
+RM_JUDGE_CALIBRATION pointing at a copy of the registry folder WITHOUT the family's file, and stays GREEN with the real registry (so a
 fix that turns the door red for everything does not pass).
 
     python3 src/RimMandrake/rimflow/acceptance/advance_calibration_bound_accept.py     exit 0 = pass, 1 = fail
@@ -18,8 +18,8 @@ Expected on a correct result: `PASS the door refuses a maturation.py change once
 ~2 min (two door runs). The builder does not edit this file.
 """
 import concurrent.futures
-import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,7 +28,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 import publish as P  # noqa: E402
 
-REG = os.path.join(ROOT, "infrastructure", "state", "judge_calibration.json")
+REG = os.path.join(ROOT, "infrastructure", "state", "judge_calibration")   # one file per family
 cfg = P.pipeline_cfg(ROOT)      # pipeline_tests.d, one file per row
 # whole rows, not names: the door runs a row's "args" too (publish._run_tree_checks), and a row run without them reads
 # red in both runs here (guard_judge_certificate_accept.py needs --red-seen), so this test could only say UNMEASURED
@@ -53,10 +53,9 @@ def door(reg):
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    reg = json.load(open(REG, encoding="utf-8"))
-    reg["families"].pop("maturation_advance", None)
-    cut = os.path.join(tmp, "judge_calibration.json")
-    json.dump(reg, open(cut, "w", encoding="utf-8"), indent=1)
+    cut = os.path.join(tmp, "judge_calibration")       # the folder without the maturation_advance family's file
+    shutil.copytree(REG, cut)
+    os.remove(os.path.join(cut, "maturation_advance.json"))
     red_cut, slow_cut = door(cut)
     red_real, slow_real = door(REG)
 print("%d door tests for a maturation.py change; without the row: %d red %s; real registry: %d red %s%s" % (

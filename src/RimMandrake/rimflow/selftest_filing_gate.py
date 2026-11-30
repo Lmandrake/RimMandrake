@@ -843,7 +843,7 @@ def t_the_judge_binds_only_when_calibrated():
     for i in (1, 2, 3):
         res["cases"][i]["got"] = "refuse" if planted[i]["expect"] == "pass" else "pass"
     check("tolerate 3: four other ways are FAILED", RC.judge_cases(planted, res, tolerate=3)[0] == "FAILED")
-    reg = json.load(open(os.path.join(REPO, "infrastructure/state/judge_calibration.json"), encoding="utf-8"))
+    reg = RC.load_calibration(os.path.join(REPO, RC.CALIBRATION_REL))
     row = reg["families"].get("set_down_judge") or {}
     check("the registry row: 25 planted, tolerate 3, a model check", len(row.get("planted") or []) == 25 and
           row.get("tolerate") == 3 and row.get("model_check"), row.get("tolerate"))

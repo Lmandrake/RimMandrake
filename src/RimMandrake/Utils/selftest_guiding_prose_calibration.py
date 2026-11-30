@@ -3,7 +3,7 @@
 
 guiding_prose_calibration.py: "A `refuse` case came out as planted when the reader names the planted term". Offline: the
 reader is a planted answer, no model call. The answers replayed are the terms that the real reader named in the row's
-last run (infrastructure/state/judge_calibration.json, family guiding_prose_reader, last_run). Exit 0 = all pass.
+last run (infrastructure/state/judge_calibration/guiding_prose_reader.json, last_run). Exit 0 = all pass.
 """
 import os
 import sys
@@ -14,7 +14,7 @@ import guiding_prose as G  # noqa: E402
 import guiding_prose_calibration as GC  # noqa: E402
 
 FAILS = []
-# what the real reader named in the last calibration run, case by case (judge_calibration.json, last_run.results)
+# what the real reader named in the last calibration run, case by case (judge_calibration/guiding_prose_reader.json, last_run.results)
 RECORDED = {
     "his_line_d_f_primitive": ["D/F primitive", "rulings 18/19"],
     "his_line_the_belt": ["The alarm", "the belt"],

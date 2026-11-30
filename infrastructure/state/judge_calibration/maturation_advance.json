@@ -1,0 +1,32 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/maturation.py"
+ ],
+ "cases": {
+  "bad": [
+   "planted (selftest_maturation.py --submit): unlocked_version_refuses, a Designer->preflight move with VERSION.json state drafting; cached_repeat_still_refuses, the same refusal re-submitted on the same evidence (cached, not counted twice)"
+  ],
+  "good": [
+   "planted (selftest_maturation.py --submit): locked_version_passes, the same move once VERSION.json reads locked and the hand steps are done"
+  ]
+ },
+ "free_check": [
+  "python3",
+  "src/RimMandrake/rimflow/selftest_maturation.py",
+  "--submit"
+ ],
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "unlocked_version_refuses"
+  },
+  {
+   "expect": "refuse",
+   "id": "cached_repeat_still_refuses"
+  },
+  {
+   "expect": "pass",
+   "id": "locked_version_passes"
+  }
+ ]
+}

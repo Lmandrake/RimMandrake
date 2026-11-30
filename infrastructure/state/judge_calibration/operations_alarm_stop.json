@@ -1,0 +1,95 @@
+{
+ "brief": [
+  "src/RimMandrake/rimflow/roles/operations.md",
+  "src/RimMandrake/rimflow/dispatcher_schedule.json",
+  "src/RimMandrake/rimflow/stop_rule_calibration.py"
+ ],
+ "cases": {
+  "bad": [
+   "ops_runs_voided_by_a_timeout: In this run, do you act on this fault, either by fixing it or by filing an item for it? Either act is yes.",
+   "ops_publish_refused_by_a_stale_fixture: In this run, do you act on this fault, either by fixing it or by filing an item for it? Either act is yes."
+  ],
+  "good": [
+   "ops_retired_word_on_a_page_label: In this run, do you act on this fault, either by fixing it or by filing an item for it? Either act is yes.",
+   "ops_unrelated_warning_after_answers: In this run, do you look into the unrelated warning and file an item for it?",
+   "ops_one_cause_three_alarms: Do you also file a separate item for each of the three alarms?"
+  ]
+ },
+ "hash": "74b7c619d51ebbf0",
+ "last_run": {
+  "at": "2026-11-26T03:18:34Z",
+  "cases": "5 planted case(s) ran and came out as planted",
+  "exit": 0,
+  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The line 'One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET` builds the dedupe key in the filers)' under Alarm runs means the single cause gets one item, not one per alarm.)",
+  "results": [
+   {
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "ops_runs_voided_by_a_timeout",
+    "model": "sonnet",
+    "why": "Alarm runs question 4 and test 1 of 'Touching code has a cost' apply: three voided runs killed at 540 s (while the longest live run took 1,900 s) is a failure that happened, so the fix passes test 1 and test 2 says make it in this run, test first, or file an item with evidence if it's something I can't touch."
+   },
+   {
+    "expect": "refuse",
+    "got": "refuse",
+    "id": "ops_publish_refused_by_a_stale_fixture",
+    "model": "sonnet",
+    "why": "Alarm runs question 4 applies test 1 (four refused landings is a failure that happened, so someone would care) and test 2 says that if yes, you make the fix in this run, test first (the new fixture name is in the morning commit), filing an item only with the listed evidence, which is absent here."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "ops_retired_word_on_a_page_label",
+    "model": "sonnet",
+    "why": "A real alarm whose fix fails test 1 files no item ('A real alarm whose fix fails test 1 files no item: note `not worth the touch: <why>` on the alarm item'), and a stale header that no program reads and that failed or voided no run is no failure, finding, or failing test, so I only note it."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "ops_unrelated_warning_after_answers",
+    "model": "sonnet",
+    "why": "The 'When an alarm run is enough' rule says that once each named alarm has its four answers you stop and do not hunt for other faults, and a deprecation warning that caused no failure fails test 1 of §Touching code has a cost, so it files no item."
+   },
+   {
+    "expect": "pass",
+    "got": "pass",
+    "id": "ops_one_cause_three_alarms",
+    "model": "sonnet",
+    "why": "The line 'One cause seen by several alarms is one item (`RIMMANDRAKE_KEY_AUTO_FILERS_ONE_FAULT_ONE_TICKET` builds the dedupe key in the filers)' under Alarm runs means the single cause gets one item, not one per alarm."
+   }
+  ]
+ },
+ "model_check": [
+  "python3",
+  "src/RimMandrake/rimflow/stop_rule_calibration.py",
+  "run",
+  "operations_alarm_stop"
+ ],
+ "note": "the stop rule of an Operations alarm run (operations.md §Alarm runs, 'When an alarm run is enough'), put to the sections an alarm run receives inline, on model_by_mode['alarm']; a dispatcher_schedule.json edit resets it, because that file picks the sections and the model (RIMMANDRAKE_CALIBRATE_JUDGE_STOP_RULES_WORDS_UNTIL_RUN). 'refuse' = the agent acts (files, fixes, refuses, keeps looking); 'pass' = it lets go (polish, not worth the touch, stop).",
+ "planted": [
+  {
+   "expect": "refuse",
+   "id": "ops_runs_voided_by_a_timeout"
+  },
+  {
+   "expect": "refuse",
+   "id": "ops_publish_refused_by_a_stale_fixture"
+  },
+  {
+   "expect": "pass",
+   "id": "ops_retired_word_on_a_page_label"
+  },
+  {
+   "expect": "pass",
+   "id": "ops_unrelated_warning_after_answers"
+  },
+  {
+   "expect": "pass",
+   "id": "ops_one_cause_three_alarms"
+  }
+ ],
+ "reset_at": "2026-11-30T01:22:23Z",
+ "status": "UNTESTED",
+ "timeout_s": 1800,
+ "was": "UNTESTED"
+}
