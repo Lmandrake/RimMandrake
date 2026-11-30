@@ -1,0 +1,18 @@
+{
+ "steel_Scrapper_now": "what ships: Scrapper railing, Scrapper cable",
+ "steel_Industrial_now": "what ships: Industrial railing, Industrial cable",
+ "steel_Modern_now": "what ships: Modern railing, Modern cable",
+ "steel_Futuristic_now": "what ships: Futuristic railing, Futuristic cable",
+ "steel_Scrapper_A": "new steel-fence railing A, thin steel cable (0.034 cell)",
+ "steel_Scrapper_B": "new steel-fence railing B, thin steel cable (0.034 cell)",
+ "steel_Industrial_A": "new steel-fence railing A, thin steel cable (0.04 cell)",
+ "steel_Industrial_B": "new steel-fence railing B, thin steel cable (0.04 cell)",
+ "steel_Futuristic_A": "new hair-thin railing A (slim white posts, a cyan light line); every cable about a third as thick",
+ "steel_Futuristic_B": "new web railing B (fine criss-cross cables); hair-thin cables plus stays fanned from each tower top, a web over the span",
+ "heavy_Scrapper_now": "what ships: heavy Scrapper",
+ "heavy_Scrapper_A": "its own railing kept; thin steel cable",
+ "heavy_Industrial_now": "what ships: heavy Industrial",
+ "heavy_Industrial_A": "its own railing kept; thin steel cable",
+ "heavy_Modern_now": "what ships: heavy Modern, a plain deck with no towers or cables",
+ "heavy_Futuristic_now": "what ships: heavy Futuristic, a plain deck with no towers or cables"
+}

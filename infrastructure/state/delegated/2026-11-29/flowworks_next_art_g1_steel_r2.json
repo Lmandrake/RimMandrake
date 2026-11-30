@@ -1,0 +1,59 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@db00c8731d",
+ "subject": "the FlowWorks steel suspension bridge, Scrapper and Industrial looks: new railings and cables (round 2: the hanger feet now land on the deck rail, the round-1 REDO)",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/walks/flowworks_arrival_5/pasted_image_9.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_B_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "steel_Scrapper_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Thin steel cables replace the oversized chains. Hanger feet meet the deck rail. The added railing reads as a metal fence with posts and horizontal rails.",
+   "redo_brief": "",
+   "notes": "The railing is subtle at play zoom; its brighter metal contrasts with the weathered deck. Neither is a blocking flaw."
+  },
+  {
+   "candidate": "steel_Scrapper_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Thin cables and attached hangers preserve the suspension shape. The mesh railing reads as steel fencing and fits the patched, weathered bridge.",
+   "redo_brief": "",
+   "notes": "Mesh detail compresses at play zoom, but the fence strip remains readable."
+  },
+  {
+   "candidate": "steel_Industrial_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The cables are substantially thinner than the shipped version, with hanger feet meeting the deck rail. Metal fence rails and posts replace the heavy tie-like railing.",
+   "redo_brief": "",
+   "notes": "The railing-on difference is restrained at play zoom, but the bridge retains clear shapes."
+  },
+  {
+   "candidate": "steel_Industrial_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Thin suspension cables connect through hangers to the deck rail. The added mesh fence has metal posts and a yellow safety edge, visibly distinct from the railing-off half at play zoom.",
+   "redo_brief": "",
+   "notes": "The yellow edge draws more attention than A; this is a preference, not a brief violation."
+  }
+ ],
+ "pick": "steel_Industrial_B",
+ "pick_why": "Its steel fence reads most clearly at play zoom, while the thinner cables retain the suspension silhouette and visibly connected hangers."
+}

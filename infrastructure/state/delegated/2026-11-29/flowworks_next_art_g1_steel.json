@@ -1,0 +1,83 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@db00c8731d",
+ "subject": "the FlowWorks steel suspension bridge in its four looks (Scrapper, Industrial, Modern, Futuristic): new railings and cables",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/walks/flowworks_arrival_5/pasted_image_9.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Modern_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Futuristic_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Scrapper_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Scrapper_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Industrial_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Industrial_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Futuristic_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Futuristic_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/steel_Futuristic_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/steel_Futuristic_B_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "steel_Scrapper_A",
+   "verdict": "REDO",
+   "violated": "task: disconnected parts",
+   "quote": "a part floating or disconnected",
+   "seen": "In the railings-off half, the rear vertical suspenders end above the deck edge, leaving visible gaps beneath their tips. The oversized chains have otherwise been replaced successfully.",
+   "redo_brief": "Extend the rear suspenders to visible deck attachments, including when railings are off.",
+   "notes": "The thin steel cables and open metal railing answer the requested material change."
+  },
+  {
+   "candidate": "steel_Scrapper_B",
+   "verdict": "REDO",
+   "violated": "task: disconnected parts",
+   "quote": "a part floating or disconnected",
+   "seen": "The railings-off half has rear vertical suspenders terminating in open space above the deck. The railing-on half has a clearly recognizable metal mesh fence.",
+   "redo_brief": "Connect every rear suspender to the deck independently of the optional fence.",
+   "notes": "Preferred Scrapper railing: the mesh makes its steel-fence construction particularly clear."
+  },
+  {
+   "candidate": "steel_Industrial_A",
+   "verdict": "REDO",
+   "violated": "task: disconnected parts",
+   "quote": "a part floating or disconnected",
+   "seen": "Rear suspenders in the railings-off half stop above the deck's upper horizontal member, leaving a visible gap. Cable thickness is substantially improved.",
+   "redo_brief": "Continue the rear suspenders down to attached deck fittings in both railing states.",
+   "notes": "The restrained metal railing fits the Industrial structure."
+  },
+  {
+   "candidate": "steel_Industrial_B",
+   "verdict": "REDO",
+   "violated": "task: disconnected parts",
+   "quote": "a part floating or disconnected",
+   "seen": "The railings-off half retains gaps between the rear suspender tips and the deck. The mesh fence and yellow edge are readable in the railing-on play view.",
+   "redo_brief": "Attach the rear suspenders directly to the deck so removing the fence leaves no hanging ends.",
+   "notes": "Preferred Industrial railing: the fence reads clearly at play zoom."
+  },
+  {
+   "candidate": "steel_Futuristic_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Fine continuous suspension lines meet the deck; slim posts and cyan horizontal lines form a light metal barrier. The bright deck remains clearly readable at play zoom.",
+   "redo_brief": "",
+   "notes": "Answers the request for thinner, sleek and elegant construction."
+  },
+  {
+   "candidate": "steel_Futuristic_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Fine stays fan from the towers to the span, creating a connected web. The deck silhouette remains distinct at play zoom.",
+   "redo_brief": "",
+   "notes": "Strongest literal spider-web option. The overlapping diagonals are busier across the pawn and deck; that is a preference, not a refusal."
+  }
+ ],
+ "pick": "steel_Futuristic_A",
+ "pick_why": "Its delicate cables and restrained railing best combine the owner's requested thinness, elegance and play-scale clarity."
+}

@@ -1,0 +1,53 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A and B are the new pictures on this row; 'keep what ships now' is the _now picture.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "D",
+   "use option D"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Steel_Scrapper": {
+   "prefill": "B",
+   "why": "guess: the mesh panels read as a fence most clearly at play zoom (judge: B 'fits the patched, weathered bridge')",
+   "context": "Scrapper steel bridge. A: a railing of welded scrap pipe (grey steel, rust patches, bolted repair clamps). B: a railing of angle-iron posts and expanded-metal mesh panels. Both: the chain links become a thin, rust-flecked steel wire rope (about a third as thick)."
+  },
+  "RM_SuspensionDeck_Steel_Industrial": {
+   "prefill": "B",
+   "why": "judge pick: its steel fence reads most clearly at play zoom",
+   "context": "Industrial steel bridge. A: square slate-grey posts with hazard bands, a handrail, a mid rail and a kick plate. B: gunmetal posts with welded bar-mesh panels and a safety-yellow top rail. Both: the thick black rope becomes a thin black steel cable (about 40 percent as thick)."
+  },
+  "RM_SuspensionDeck_Steel_Modern": {
+   "prefill": "ship",
+   "why": "you said the Modern look seems reasonable; nothing new is offered",
+   "context": "Modern steel bridge, as it ships: shown so all four looks sit on one sheet. No new option."
+  },
+  "RM_SuspensionDeck_Steel_Futuristic": {
+   "prefill": "A",
+   "why": "judge pick: delicate cables and a restrained railing, clear at play zoom; B is the literal spider web",
+   "context": "Futuristic steel bridge. A: every cable about a third as thick, slim posts, a railing of hair-thin white rods with a cyan light line. B: the same hair-thin cables plus stays fanned from each tower top across the span, a web; a railing of fine criss-cross cables between slim graphite posts."
+  }
+ }
+}

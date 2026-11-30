@@ -1,0 +1,141 @@
+{
+ "biome": "SUBJECTS_flowworks_steel_bridge_four_looks",
+ "built": "2026-11-29T16:48:12-0800",
+ "census": "Transient/biome_ffar/flowworks_steel_bridge_four_looks.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_SuspensionDeck_Steel_Futuristic": {
+   "columns": {
+    "A": {
+     "single": "cc23558f6a00d2694c59e6ec7088377e37b304f32b268ffefcf907bacd3b17a6"
+    },
+    "B": {
+     "single": "424e18bd49c00a2de2581c3dea6857e965c7b5b06ca95c7676263b245bc57783"
+    },
+    "C": {
+     "single": "368acaca3b3f2cdec7f5d756dd6e829e87c65386e0525648b56e41012e782055"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Steel_Futuristic_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_steel_futuristic"
+  },
+  "RM_SuspensionDeck_Steel_Industrial": {
+   "columns": {
+    "A": {
+     "single": "52ccb3819a74dcb31b6fd0b82d7b4aa08a17edcaae13eaf28aa4c78b6b7adbd5"
+    },
+    "B": {
+     "single": "23f5451f219a619fb5dd021415f7c16dd62191f607f0c02cef139e5133065bd8"
+    },
+    "C": {
+     "single": "fb743469a086543177355f8cc247cb23dbe4fe6434854fb6fc39e3db70f94bb9"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Steel_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Steel",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Steel"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Steel_Industrial_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Steel_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_steel_industrial"
+  },
+  "RM_SuspensionDeck_Steel_Modern": {
+   "columns": {
+    "A": {
+     "single": "a57fd1ba0043637fd92a757331ccd1fb3988a83e24a32df4da26ceef0fd7a4d2"
+    },
+    "B": {
+     "single": "f544ef2083a0daa4bdf090c47ef686fafc943d3f095c2330865b604da589eaf4"
+    },
+    "C": {
+     "single": "84b1548db2dd1d2921ef50928e9e4ce9700d961e2a2d2048667ac777056fca79"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Steel_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Steel",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Steel"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Steel_Modern_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Steel_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_steel_modern"
+  },
+  "RM_SuspensionDeck_Steel_Scrapper": {
+   "columns": {
+    "A": {
+     "single": "075fea9635915c9e23f697a0ef92d8022c7353f8b3faf388a6f7664304716c04"
+    },
+    "B": {
+     "single": "b0cd4c902994ccfababd829445c94c12d837e2cb4facbcbdc4741946578c5a32"
+    },
+    "C": {
+     "single": "d0a9aeeeedc2ef8976770a42e4b870a430e6b9ce6d8a541e5ac251bfb661febb"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Steel_Scrapper_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_steel_scrapper"
+  }
+ },
+ "sheetId": "flowworks_steel_bridge_four_looks_sheet_2026-11-29",
+ "snapshotId": "6a7e7ec07fe6c02f"
+}

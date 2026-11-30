@@ -1,0 +1,35 @@
+{
+ "sheet": "flowworks_steel_bridge_four_looks_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T16:55:26-0800",
+ "caught": "GPT judge round 1 sent the four Scrapper and Industrial options back: with thin cables the rear hangers stopped short of the deck rail; their feet now land on the rail, round 2 KEEP. Seat-side fixes before any judging: the first Futuristic web (hangers twice as dense) read as a white cage, replaced by stays fanned from the tower tops; each option was rearranged from a 16-cell-wide pair (cropped to its left end at max zoom) to railings-off above railings-on.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Steel_Futuristic": {
+   "fp": "bdc36dc2479d5069",
+   "verdict": "OK",
+   "note": "now, A (hair-thin cables, white rod rail with cyan line), B (A plus stays fanned from the tower tops: a web; criss-cross cable rail); judge KEEP round 1 (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g1_steel.json), judge pick A"
+  },
+  "RM_SuspensionDeck_Steel_Industrial": {
+   "fp": "8597b6815833836a",
+   "verdict": "OK",
+   "note": "now, A (hazard-band posts, handrail, kick plate), B (bar-mesh panels, yellow top rail); thin black steel cable; judge KEEP round 2, judge pick B"
+  },
+  "RM_SuspensionDeck_Steel_Modern": {
+   "fp": "8bf4fe76a1302582",
+   "verdict": "OK",
+   "note": "what ships only; he said the Modern look seems reasonable; prefilled keep"
+  },
+  "RM_SuspensionDeck_Steel_Scrapper": {
+   "fp": "69e643dc1050ea2b",
+   "verdict": "OK",
+   "note": "now, A (welded pipe rail), B (mesh panel rail), all the same object (the Scrapper steel bridge); thin rust-flecked wire rope in A and B; judge KEEP round 2 (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g1_steel_r2.json); seat looked at full size and play zoom"
+  }
+ },
+ "dropped": []
+}

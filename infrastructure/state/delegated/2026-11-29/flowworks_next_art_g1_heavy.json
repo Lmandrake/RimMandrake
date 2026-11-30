@@ -1,0 +1,39 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@db00c8731d",
+ "subject": "the FlowWorks heavy bridge in its four looks: its own railings kept, thinner cables in Scrapper and Industrial",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "/mnt/d/ClaudeWork/rimmandrake/walks/flowworks_arrival_5/pasted_image_9.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Modern_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Futuristic_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/heavy_Scrapper_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/heavy_Industrial_A_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "heavy_Scrapper_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Full-resolution and play-zoom pictures show thin steel cables replacing the oversized chains, with connections to towers and anchors intact. The heavy bridge retains its own railings; both railing states remain readable.",
+   "redo_brief": "",
+   "notes": "The thinner cables are subdued at play zoom, but the suspension shape remains visible."
+  },
+  {
+   "candidate": "heavy_Industrial_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Full-resolution and play-zoom pictures show substantially thinner steel cables with continuous suspension curves and connected endpoints. The existing heavy railings remain intact, and the deck and towers read clearly.",
+   "redo_brief": "",
+   "notes": "Preserves the Industrial material character while reducing cable bulk."
+  }
+ ],
+ "pick": "heavy_Industrial_A",
+ "pick_why": "Its thinner cables remain especially clear at play zoom while preserving the heavy bridge\u2019s substantial structure and existing railings."
+}

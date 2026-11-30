@@ -1,0 +1,129 @@
+{
+ "biome": "SUBJECTS_flowworks_heavy_bridge_four_looks",
+ "built": "2026-11-29T16:51:48-0800",
+ "census": "Transient/biome_ffar/flowworks_heavy_bridge_four_looks.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_SuspensionDeck_Heavy_Futuristic": {
+   "columns": {
+    "A": {
+     "single": "f9d012f580624a47bf526572372a12478b4be2fbbbd55ded4e197414ca6cd2a2"
+    },
+    "B": {
+     "single": "00807c2d87e979d16999a79f14fd3fb29cf4922f5467becc351545201b245654"
+    },
+    "C": {
+     "single": "c48ebc63bc4de963d9bc4fefb438be5fa120625f54c013d4e09ff5b9ed125247"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Heavy_Futuristic_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_heavy_futuristic"
+  },
+  "RM_SuspensionDeck_Heavy_Industrial": {
+   "columns": {
+    "A": {
+     "single": "327de11a0c1999d4fdd8575e80b084e2a4ed24375108c4a2ae1bdbac18fee69a"
+    },
+    "B": {
+     "single": "9f025216bdaac94e85fb96934ba1105472d4823da4c29dc9e53aa8b4c4c75828"
+    },
+    "C": {
+     "single": "f7fd5edce043ab0cf04653bba06468c0536f90479500bc1e2b2194c165d3a5b3"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Heavy_Industrial_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_heavy_industrial"
+  },
+  "RM_SuspensionDeck_Heavy_Modern": {
+   "columns": {
+    "A": {
+     "single": "43d380f6504d78360394991a323481a00f457c0ca4a0d181f680c42039ae71eb"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Heavy_Atlas"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Heavy_Atlas",
+   "reserved": [
+    "A"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_heavy_modern"
+  },
+  "RM_SuspensionDeck_Heavy_Scrapper": {
+   "columns": {
+    "A": {
+     "single": "2738a4943ebf3bdbdbb2c4900a928da8d6f0677d51514c6594db88ea78cdbc07"
+    },
+    "B": {
+     "single": "06a748bcaaee55ab8e35291a5e4561a55a728c8a77f02e57e93e368cd26ccbb6"
+    },
+    "C": {
+     "single": "e05b9d983b182756906953b00b67e4a1e8f779827fda81afea1ead27834c021d"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy_Atlas",
+    "B": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy",
+    "C": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "IN GAME \u2014 FlowWorks",
+    "C": "render RM_SuspensionDeck_Heavy_Scrapper_rd1a"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy_Atlas",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "suspensiondeck_heavy_scrapper"
+  }
+ },
+ "sheetId": "flowworks_heavy_bridge_four_looks_sheet_2026-11-29",
+ "snapshotId": "1ab0699f8d69c81d"
+}

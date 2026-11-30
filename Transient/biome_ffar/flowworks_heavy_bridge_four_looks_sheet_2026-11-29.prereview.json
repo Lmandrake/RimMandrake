@@ -1,0 +1,35 @@
+{
+ "sheet": "flowworks_heavy_bridge_four_looks_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T16:55:26-0800",
+ "caught": "nothing dropped; GPT judge kept both new options on the first look. Heavy Modern and Futuristic ship as plain decks with no towers: shown for review only, no new picture offered (pick redraw to have them drawn).",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Heavy_Futuristic": {
+   "fp": "15951ef07d58d1ff",
+   "verdict": "FLAG",
+   "note": "what ships only: a plain truss deck, no towers or cables; same as Modern"
+  },
+  "RM_SuspensionDeck_Heavy_Industrial": {
+   "fp": "ee27a2c36de4d28d",
+   "verdict": "OK",
+   "note": "now and A (thinner black cable; railing kept); judge KEEP, judge pick"
+  },
+  "RM_SuspensionDeck_Heavy_Modern": {
+   "fp": "125d928c7522286c",
+   "verdict": "FLAG",
+   "note": "what ships only: a plain truss deck, no towers or cables; no fault was named, so no option was drawn; he may want it drawn like the Scrapper and Industrial heavy bridges"
+  },
+  "RM_SuspensionDeck_Heavy_Scrapper": {
+   "fp": "fa4a5b9ee09d92bf",
+   "verdict": "OK",
+   "note": "now and A (the chain becomes thin steel wire rope; his railing kept); judge KEEP (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g1_heavy.json)"
+  }
+ },
+ "dropped": []
+}

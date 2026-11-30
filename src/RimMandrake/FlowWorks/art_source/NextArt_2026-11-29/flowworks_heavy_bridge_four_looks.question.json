@@ -1,0 +1,53 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A is the new picture on this row; 'keep what ships now' is the _now picture.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "C",
+   "use option C"
+  ],
+  [
+   "D",
+   "use option D"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it"
+  ]
+ ],
+ "rows": {
+  "RM_SuspensionDeck_Heavy_Scrapper": {
+   "prefill": "A",
+   "why": "the chain links are what you called ridiculously large; A keeps everything else",
+   "context": "Scrapper heavy bridge. A: its own railing kept; the chain becomes a thin steel wire rope."
+  },
+  "RM_SuspensionDeck_Heavy_Industrial": {
+   "prefill": "A",
+   "why": "judge pick: the thinner cables stay clear at play zoom and the heavy structure is kept",
+   "context": "Industrial heavy bridge. A: its own railing kept; the thick black rope becomes a thinner black steel cable (half as thick)."
+  },
+  "RM_SuspensionDeck_Heavy_Modern": {
+   "prefill": "ship",
+   "why": "no fault named; shown for review",
+   "context": "Modern heavy bridge, as it ships: a plain truss deck, no towers, no cables."
+  },
+  "RM_SuspensionDeck_Heavy_Futuristic": {
+   "prefill": "ship",
+   "why": "no fault named; shown for review",
+   "context": "Futuristic heavy bridge, as it ships: a plain truss deck, no towers, no cables."
+  }
+ }
+}

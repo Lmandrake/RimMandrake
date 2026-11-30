@@ -1,0 +1,94 @@
+{
+ "RM_SuspensionDeck_Heavy_Scrapper": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_A.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  }
+ ],
+ "RM_SuspensionDeck_Heavy_Industrial": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_A.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  }
+ ],
+ "RM_SuspensionDeck_Heavy_Modern": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Modern_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  }
+ ],
+ "RM_SuspensionDeck_Heavy_Futuristic": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Futuristic_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     10
+    ],
+    "footprint": [
+     6,
+     10
+    ],
+    "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "verdicts": [
+    {
+      "candidate": "steel_Scrapper_A",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Thin steel cables replace the oversized chains. Hanger feet meet the deck rail. The added railing reads as a metal fence with posts and horizontal rails.",
+      "redo_brief": "",
+      "notes": "The railing is subtle at play zoom; its brighter metal contrasts with the weathered deck. Neither is a blocking flaw."
+    },
+    {
+      "candidate": "steel_Scrapper_B",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Thin cables and attached hangers preserve the suspension shape. The mesh railing reads as steel fencing and fits the patched, weathered bridge.",
+      "redo_brief": "",
+      "notes": "Mesh detail compresses at play zoom, but the fence strip remains readable."
+    },
+    {
+      "candidate": "steel_Industrial_A",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "The cables are substantially thinner than the shipped version, with hanger feet meeting the deck rail. Metal fence rails and posts replace the heavy tie-like railing.",
+      "redo_brief": "",
+      "notes": "The railing-on difference is restrained at play zoom, but the bridge retains clear shapes."
+    },
+    {
+      "candidate": "steel_Industrial_B",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Thin suspension cables connect through hangers to the deck rail. The added mesh fence has metal posts and a yellow safety edge, visibly distinct from the railing-off half at play zoom.",
+      "redo_brief": "",
+      "notes": "The yellow edge draws more attention than A; this is a preference, not a brief violation."
+    }
+  ],
+  "pick": "steel_Industrial_B",
+  "pick_why": "Its steel fence reads most clearly at play zoom, while the thinner cables retain the suspension silhouette and visibly connected hangers."
+}

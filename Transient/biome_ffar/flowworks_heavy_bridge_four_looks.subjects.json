@@ -1,0 +1,317 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T16:48:36-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_heavy_bridge_four_looks"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_heavy_bridge_four_looks": {
+   "label": "FlowWorks heavy bridge, four looks: cables, railings kept",
+   "slug": "flowworks_heavy_bridge_four_looks",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks heavy bridge, four looks: cables, railings kept \u2014 game art",
+   "lead_html": "<p>Your walk 5, station 52, on the heavy bridge: the railings should be a steel fence <i>\"save for heavy bridge\"</i>, so the heavy bridge keeps its railings. The chain and the thick Industrial cable are the same as on the steel bridge, so they thin here too.</p><p>One row per look. Each picture is one bridge over a pit, railings off above and on below, a vanilla human on the deck. The <b>_now</b> picture is what ships. Option A changes only the cable. Heavy Modern and heavy Futuristic ship as a plain deck with no towers and no cables. They are shown for review, and no new picture is offered for them. Pick 'redraw' to have them drawn with towers like the Scrapper and Industrial heavy bridges. A judge that did not draw the options (GPT) kept each option. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_SuspensionDeck_Heavy_Scrapper",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_SuspensionDeck_Heavy_Scrapper",
+     "defNames": [
+      "RM_SuspensionDeck_Heavy_Scrapper"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy_Atlas",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SuspensionDeck_Heavy_Scrapper"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SuspensionDeck_Heavy_Scrapper found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_now.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Scrapper_A.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_SuspensionDeck_Heavy_Industrial",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_SuspensionDeck_Heavy_Industrial",
+     "defNames": [
+      "RM_SuspensionDeck_Heavy_Industrial"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Atlas",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SuspensionDeck_Heavy_Industrial"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SuspensionDeck_Heavy_Industrial found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_now.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Industrial_A.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_SuspensionDeck_Heavy_Modern",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_SuspensionDeck_Heavy_Modern",
+     "defNames": [
+      "RM_SuspensionDeck_Heavy_Modern"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/SuspensionBridge/Modern/RM_SuspensionDeck_Heavy_Atlas",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SuspensionDeck_Heavy_Modern"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SuspensionDeck_Heavy_Modern found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Modern_now.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_SuspensionDeck_Heavy_Futuristic",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_SuspensionDeck_Heavy_Futuristic",
+     "defNames": [
+      "RM_SuspensionDeck_Heavy_Futuristic"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy_Atlas",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_SuspensionDeck_Heavy_Futuristic"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_SuspensionDeck_Heavy_Futuristic found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g1_options/heavy_Futuristic_now.png",
+       "size": {
+        "drawSize": [
+         6,
+         10
+        ],
+        "footprint": [
+         6,
+         10
+        ],
+        "source": "offline scene, two 6 x 5 cell scenes: railings OFF (top) over railings ON (bottom); drawn by JettyBridgeRedesign/gen_render.py, the renderer of his 2026-11-22 bridge picks"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A is the new picture on this row; 'keep what ships now' is the _now picture.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "C",
+      "use option C"
+     ],
+     [
+      "D",
+      "use option D"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it"
+     ]
+    ],
+    "rows": {
+     "RM_SuspensionDeck_Heavy_Scrapper": {
+      "prefill": "A",
+      "why": "the chain links are what you called ridiculously large; A keeps everything else",
+      "context": "Scrapper heavy bridge. A: its own railing kept; the chain becomes a thin steel wire rope."
+     },
+     "RM_SuspensionDeck_Heavy_Industrial": {
+      "prefill": "A",
+      "why": "judge pick: the thinner cables stay clear at play zoom and the heavy structure is kept",
+      "context": "Industrial heavy bridge. A: its own railing kept; the thick black rope becomes a thinner black steel cable (half as thick)."
+     },
+     "RM_SuspensionDeck_Heavy_Modern": {
+      "prefill": "ship",
+      "why": "no fault named; shown for review",
+      "context": "Modern heavy bridge, as it ships: a plain truss deck, no towers, no cables."
+     },
+     "RM_SuspensionDeck_Heavy_Futuristic": {
+      "prefill": "ship",
+      "why": "no fault named; shown for review",
+      "context": "Futuristic heavy bridge, as it ships: a plain truss deck, no towers, no cables."
+     }
+    }
+   }
+  }
+ }
+}
