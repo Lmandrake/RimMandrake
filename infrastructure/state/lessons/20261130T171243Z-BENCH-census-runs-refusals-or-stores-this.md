@@ -1,0 +1,3 @@
+A census of runs, refusals or stores on this project must read both machines: since 2026-11-24 SteveDesktop launches its own detached runs, admits them in its own control store, and keeps their transcripts in its own ~/.claude/projects. The census of 2026-11-29 read Archmagi only and undercounted conflicts by about 10% and missed 316 runs. SteveDesktop reaches Archmagi's transcripts and store with ssh mandrake@archmagi-wsl (Tailscale SSH); the Windows host archmagi refuses the key.
+item: RIMMANDRAKE_MEASURE_CONFLICTS_AGAIN_THEN_RULE_ON_MERGE_LANE
+home: skills/measuring-large-artifacts or infrastructure/state/facts/instrument_traps.md
