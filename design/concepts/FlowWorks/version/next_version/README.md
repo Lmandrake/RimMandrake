@@ -462,3 +462,25 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **What a builder must do:** the entry "A body fully under tar or another opaque liquid shows a sign" above draws its
   sign for every corpse, not only a humanlike one. The redraw of the sign picture is the item named above.
 - **Check:** offline, a dead animal and a dead colonist under tar each get the sign.
+
+### The tank fill gauge, one kind per tank look
+- **He said (about 11:20 PM PST 2026-11-29):** *"The tank fill gauge: Option b sight glass on scrapper and industrial,
+  option a inset window on modern and futuristic. Futuristic needs to be redone so it does not have a meaningless
+  horizontal bar that never moves (deceptive), then the inset window can be in the middle like Modern."*
+- **Pictures:** the options of `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/flowworks_tank_fill_gauge.references.json`:
+  the sight-glass tube (`_B`) for the Scrapper and Industrial tanks, the inset window (`_A`) for the Modern and
+  Futuristic tanks. The Futuristic tank body is redrawn first, without its bar, by
+  `RIMMANDRAKE_REDRAW_FUTURISTIC_TANK_NO_FAKE_BAR_WINDOW_MIDDLE`; its window then sits in the middle, as on the Modern tank.
+- **The player sees:** each liquid tank shows how full it is, in the colour of its liquid, on the tank's side.
+- **What a builder must do:** draw the gauge's level and colour from the tank's contents; today no tank shows a gauge.
+- **Check:** offline, the gauge's drawn level follows the tank's fill for two liquids; then look.
+
+### The fountain has three alternative designs
+- **He said (about 11:25 PM PST 2026-11-29):** *"Accept all three options as alternatives for fountains, but make their
+  basins at the same location in the graphic so they're aligned nicely."*
+- **Pictures:** the tiered bowl, the spout pillar with two arcs and the cairn spring, aligned on one basin by
+  `RIMMANDRAKE_ALIGN_THREE_FOUNTAIN_DESIGNS_BASINS_IN_ONE_PLACE` (its result page is
+  `art_fountain_three_aligned_2026-11-29.md` beside this file).
+- **The player sees:** a fountain can be any of the three designs, and a change of design leaves its basin in place.
+- **What a builder must do:** no fountain building exists yet; the building offers the three designs as alternatives.
+- **Check:** look at the three designs on one cell, one after another.
