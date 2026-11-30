@@ -84,7 +84,10 @@ def start_publisher():
         f.unlink()
     p = subprocess.Popen([sys.executable, "-c", PUBLISHER], env=dict(ENV, SEEN_DIR=str(SEEN)),
                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    started = wait_for(lambda: list(SEEN.glob("started.*")), "the publisher's check started")
+    # the check opens started.<pid> before it writes into it: a read in between gave Path("") (the cwd, which always
+    # exists), and the door read a flaky red "( left: True)" (2026-11-30, RELAPSE_DISK_FIX_DIED_TWICE's publish)
+    started = wait_for(lambda: [f for f in SEEN.glob("started.*") if f.read_text().strip()],
+                       "the publisher's check started and wrote its tree")
     check_pid = int(started[0].name.split(".")[1])
     tree = Path(started[0].read_text().strip())
     return p, check_pid, tree
