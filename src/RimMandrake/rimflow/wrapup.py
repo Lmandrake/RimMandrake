@@ -28,6 +28,8 @@ WHAT IT CENSUSES (one row each; act = cleaned | filed | carried | covered | ok |
   claims    (session) items this session claimed or started (its own `session`-stamped events; an unstamped line
             falls back to the seat, less the Relentless supervisor's starts) that are still `doing` and last taken by
             it: the supervisor shares the seat key, so a seat match alone blames the window for the robot's work.
+            A filed claim stops standing while another live window works in a seat clone that the session ran in (a
+            seat restart's next window carries the seat's claims: claim_carried_by_seat).
   tmp       (unit) the run's own TMPDIR: covered by run_tmp.sweep (each Relentless tick); a unit is still stopping when
             ExecStopPost runs, so run_tmp refuses to drop it here.
 
@@ -388,6 +390,35 @@ class World(object):
             return "live", "an open file description holds %s (the kernel reports no pid for it)" % lk
         return "live", "pid %d holds %s: its run, review or fleet is live" % (pid, lk)
 
+    def seat_window_live(self, clone, not_session):
+        """Does a live Claude window other than `not_session` work in this clone? Reads the windows' own records
+        (<CLAUDE_CONFIG_DIR or ~/.claude>/sessions/<pid>.json: pid, sessionId, cwd, procStart) and counts one only
+        while its pid runs with the same start time (a reused pid is not it). Raises when the folder or /proc cannot
+        be read: "could not look" is never "no window"."""
+        home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
+        folder = os.path.join(home, "sessions")
+        names = os.listdir(folder)              # raises when absent: could not look
+        if not os.path.isdir("/proc/self"):
+            raise OSError("no /proc")
+        root = os.path.realpath(clone)
+        for name in names:
+            if not name.endswith(".json"):
+                continue
+            s = _read_json(os.path.join(folder, name))
+            if not isinstance(s, dict) or s.get("sessionId") == not_session:
+                continue
+            cwd = os.path.realpath(str(s.get("cwd") or "/nonexistent"))
+            if cwd != root and not cwd.startswith(root + os.sep):
+                continue
+            try:
+                with open("/proc/%d/stat" % int(s.get("pid")), encoding="utf-8") as f:
+                    ticks = f.read().rsplit(")", 1)[1].split()[19]
+            except (OSError, TypeError, ValueError, IndexError):
+                continue                        # not running (or not ours to read)
+            if str(s.get("procStart") or "") == ticks:
+                return True
+        return False
+
     def owner_alive(self, debt):
         """RIMMANDRAKE_HOLD_WRAPUP_RESTORE_OFF_A_LIVE_OWNERS_DEBT: is the process that owes this debt still running?
         Only a `pid:N` owner is read (a unit or session owner -> None, unread). True when that process runs and was
@@ -632,10 +663,11 @@ def row_standing(world, row, rec):
         return bool(sh) and sh.get("holder") == ctx.get("holder") and sh.get("clone") in (rec.get("clones") or [])
     if k == "claims":
         try:
-            sess = rec.get("key") if rec.get("kind") == "session" else None
-            return any(i == row["what"] for i, _ in world.doing_claims(rec.get("seat"), 0, sess))
+            if not _claim_still_ours(world, row, rec):
+                return False
         except Exception:  # noqa: BLE001  unreadable: still standing (never clear on ignorance)
             return True
+        return not claim_carried_by_seat(world, rec)
     if k == "debt" and _held(row):             # a door or planned debt: until a write puts it back (paid(), restore)
         return os.path.exists(_p("debts", "filed", safe_key(row.get("token")) + ".json"))
     return True                                 # other debts, wrapup error: until someone resolves it
@@ -680,11 +712,41 @@ def pay_void_debts(world):
     return n
 
 
-def row_in_flight(world, row):
+def _claim_still_ours(world, row, rec):
+    """Is the filed claim's item still doing and last taken by the record's session (or seat)? Raises when unread."""
+    sess = rec.get("key") if rec.get("kind") == "session" else None
+    return any(i == row["what"] for i, _ in world.doing_claims(rec.get("seat"), 0, sess))
+
+
+def claim_carried_by_seat(world, rec):
+    """OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP_OCTB: a seat window's claims belong to its seat, like the seat clone's dirt
+    (check_clone). When a session that ran in a seat clone ends (a seat restart, /clear) and another live Claude window
+    works in that seat clone, that window carries the seat's claims: in flight, not debris. A window that ended for
+    good leaves no live window there, and its claims stand. An unread window reading is not carried."""
+    if rec.get("kind") != "session":
+        return False
+    for clone in rec.get("clones") or []:
+        if not is_seat_clone(clone):
+            continue
+        try:
+            if world.seat_window_live(os.path.realpath(clone), rec.get("key")):
+                return True
+        except Exception:  # noqa: BLE001  could not look: not carried (never clear on ignorance)
+            return False
+    return False
+
+
+def row_in_flight(world, row, rec=None):
     """A filed clone row whose dirt is still there while a live run owns the clone (its lock, or a process with its cwd
     inside): not standing, and NOT cleared either. RIMMANDRAKE_KEEP_IN_FLIGHT_DEBRIS_OPEN_SWEEP_BURIED_IT:
     sweep read such a record as "every filed row cleared" and resolved it, so the dirt the run left behind never
-    stood again. An unreadable reading is not in flight (row_standing already keeps that row standing)."""
+    stood again. An unreadable reading is not in flight (row_standing already keeps that row standing).
+    A filed claims row that the seat's live next window carries (claim_carried_by_seat) is in flight the same way."""
+    if row.get("kind") == "claims" and row.get("act") in STANDING and rec is not None:
+        try:
+            return _claim_still_ours(world, row, rec) and claim_carried_by_seat(world, rec)
+        except Exception:  # noqa: BLE001
+            return False
     if row.get("kind") != "clone" or row.get("act") not in STANDING:
         return False
     if check_clone(world, row["what"], False)["act"] not in ("filed", "unmeasured"):
@@ -726,7 +788,7 @@ def sweep(world=None):
         if not rec:                             # the aged debts: cleared only by paid() or `wrapup.py paid`
             left += bool(rows)
             continue
-        if rows or any(row_in_flight(world, r) for r in rec.get("rows", [])):
+        if rows or any(row_in_flight(world, r, rec) for r in rec.get("rows", [])):
             left += 1                           # standing, or in flight: a run that ends dirty must stand again
             continue
         _resolve(f, "every filed row cleared on re-measure")
