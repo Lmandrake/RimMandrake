@@ -216,6 +216,14 @@ def t_the_line_is_the_lanes_own():
     check("line: at the line counts as over (the lane gate's >=)", over is True)
 
 
+def t_the_alarm_reads_its_own_line():
+    """Its cases live in selftest_ops_alarm_line.py (the outcome check of RELAPSE_DISK_FIX_DIED_TWICE); run whole here."""
+    r = subprocess.run([sys.executable, str(HERE / "selftest_ops_alarm_line.py")], capture_output=True, text=True,
+                       timeout=900)   # hang guard: its one disk pass reads in seconds
+    check("alarm line: selftest_ops_alarm_line.py passes", r.returncode == 0,
+          "\n".join(ln for ln in (r.stdout + r.stderr).splitlines() if not ln.startswith("PASS"))[-600:])
+
+
 def t_the_alarm_name_mints():
     check("target: one alarm target on disk.load_over_line, > 0, MEASURED only",
           len(TG) == 1 and TG[0].get("alarm") is True and TG[0]["op"] == ">" and TG[0]["value"] == 0
@@ -235,6 +243,7 @@ def main():
     t_a_pass_off_the_live_store_never_reaches_a_real_host()
     t_the_load_series_reaches_the_digest()
     t_the_line_is_the_lanes_own()
+    t_the_alarm_reads_its_own_line()
     t_the_alarm_name_mints()
     print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0

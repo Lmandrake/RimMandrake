@@ -12,8 +12,11 @@ The line is list_dispatch.json `machine_load_per_core` times the machine's cores
                                minute load averages is at or over the line (the lane gate's own reading)
   over_line(reading, cfg)   -> (over, why): the same reading as hand_hold, for ./publish's check line
   sustained_over(reading, cfg) -> (over, why): ops watch rings while the 5 minute load AND the 15 minute load are at or
-                               over the line: the 15 minute average says the 5 minute load has stayed there, so one
-                               burst of builds does not ring
+                               over the ALARM line (alarm_line_of): the 15 minute average says the 5 minute load has
+                               stayed there, so one burst of builds does not ring
+  alarm_line_of(cores, cfg)  -> the alarm's own line: alarm_load_per_core times the cores, or the launch line when the
+                               key is absent. An alarm on the launch line itself relapses on every crossing, because
+                               the gates steer the load to that line (RELAPSE_DISK_FIX_DIED_TWICE)
 """
 import json
 import os
@@ -51,6 +54,25 @@ def line_of(cores, cfg=None):
         return None, None, "list_dispatch.json machine_load_per_core is %r, not a number over 0" % (per,)
     if not isinstance(cores, int) or isinstance(cores, bool) or cores <= 0:
         return None, per, "the core count could not be read (%r)" % (cores,)
+    return float(per) * cores, float(per), None
+
+
+def alarm_line_of(cores, cfg=None):
+    """-> (line, per core, why not): ops watch's alarm line. alarm_load_per_core times cores; with no such key, the
+    launch line (line_of). A key that is not a number at or over machine_load_per_core is no line, with its cause: an
+    alarm under the launch line rings on a load that the gates do not yet hold. Pure when cfg is given."""
+    if cfg is None:
+        try:
+            cfg = lane_cfg()
+        except (OSError, ValueError) as e:
+            return None, None, "list_dispatch.json could not be read: %s" % e
+    line, launch_per, why = line_of(cores, cfg)
+    if line is None or "alarm_load_per_core" not in cfg:
+        return line, launch_per, why
+    per = cfg.get("alarm_load_per_core")
+    if not isinstance(per, (int, float)) or isinstance(per, bool) or per < launch_per:
+        return None, None, ("list_dispatch.json alarm_load_per_core is %r, not a number at or over machine_load_per_core "
+                            "(%g)" % (per, launch_per))
     return float(per) * cores, float(per), None
 
 
@@ -106,16 +128,22 @@ def _loads(r):
 
 
 def sustained_over(reading, cfg=None):
-    """-> (over, why). Over: the 5 minute and the 15 minute load averages are both at or over the line. A reading or a
-    line that cannot be read -> (None, its cause): no verdict. Pure when cfg is given."""
+    """-> (over, why). Over: the 5 minute and the 15 minute load averages are both at or over the alarm line
+    (alarm_line_of). A reading or a line that cannot be read -> (None, its cause): no verdict. Pure when cfg is given."""
     if "could_not_look" in reading:
         return None, reading["could_not_look"]
-    line, per, why = line_of(reading.get("cores"), cfg)
+    if cfg is None:
+        try:
+            cfg = lane_cfg()
+        except (OSError, ValueError) as e:
+            return None, "list_dispatch.json could not be read: %s" % e
+    line, per, why = alarm_line_of(reading.get("cores"), cfg)
     if line is None:
         return None, why
+    key = "alarm_load_per_core" if "alarm_load_per_core" in cfg else "machine_load_per_core"
     over = reading["load5"] >= line and reading["load15"] >= line
-    return over, "%s: %s the line of %g (%g per core, list_dispatch.json machine_load_per_core)" % (
-        _loads(reading), "the 5 and 15 minute loads are at or over" if over else "under", line, per)
+    return over, "%s: %s the alarm line of %g (%g per core, list_dispatch.json %s)" % (
+        _loads(reading), "the 5 and 15 minute loads are at or over" if over else "under", line, per, key)
 
 
 def over_line(reading, cfg=None):

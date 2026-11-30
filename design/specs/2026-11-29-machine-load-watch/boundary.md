@@ -1,13 +1,14 @@
 # Machine load watch: ops watch rings when a machine stays over its load line, and a hand launch holds there, boundary page
 
-Version 0.1.0.
+Version 0.2.0.
 
 Code: `src/RimMandrake/rimflow/machine_line.py` (the line and the two verdicts), with its seams in
 `src/RimMandrake/Utils/ops_watch.py` (`load_hosts`, `load_text`, `load_reading`, called from `c_disk`; the target
 `disk.load_over_line` in `src/RimMandrake/Utils/ops_watch_rules.json`), `src/RimMandrake/rimflow/detached_helper.py`
 (`hand_load_hold`, `LOAD_READER`, `main`'s `--despite-load`, `launch_on_host`) and `src/RimMandrake/rimflow/run_host.py`
 (`plan` `despite_load`). Tests: `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` (the real `ops_watch.py run
---family disk` CLI with each machine's reading stood in). The hand launch's hold has its own page and tests:
+--family disk` CLI with each machine's reading stood in) and `src/RimMandrake/Utils/selftest_ops_alarm_line.py` (the
+alarm's own line, run whole by the first). The hand launch's hold has its own page and tests:
 `design/specs/2026-11-29-hand-launch-load-hold/boundary.md`. Item:
 `RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP`.
 
@@ -26,7 +27,11 @@ hold at one line.
 
 - Ops watch, on each pass of its disk family, reads the 1, 5 and 15 minute load averages of this machine and of each
   host of `list_dispatch.json` `hosts` (over ssh, through `run_host.HOSTS`). It writes `disk.load5_<machine>` and
-  `disk.load_over_line`, the count of machines whose 5 minute and 15 minute loads are both at or over their line. Over
+  `disk.load_over_line`, the count of machines whose 5 minute and 15 minute loads are both at or over their ALARM line:
+  `alarm_load_per_core` times the cores (`machine_line.alarm_line_of`), or the launch line when that key is absent. The
+  alarm has its own line because the launch gates steer the load to the launch line: an alarm on that same line rang on
+  the ordinary load of running work, and incident disk-20261130002131 relapsed twice in 24 h on 2026-11-30 with eight
+  acks that could only say wait (item RELAPSE_DISK_FIX_DIED_TWICE). Nothing that launches reads the alarm line. Over
   0 it rings one alarm (`OPS_MACHINE_LOAD_SHED_OVER_LINE`); the alarm machinery files it once and re-arms after four clear
   passes. The 15 minute average is what says that the 5 minute load has stayed over the line: a burst of builds lifts
   the 5 minute average and not yet the 15 minute one.
@@ -44,7 +49,7 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 
 - `machine_line.parse(text)`: the output of `cat /proc/loadavg; nproc`.
 - `machine_line.read_local()`: this machine's `os.getloadavg()` and `os.cpu_count()`.
-- `machine_line.line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`,
+- `machine_line.line_of(cores, cfg)`, `alarm_line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`,
   `over_line(reading, cfg)`: `cfg` is `list_dispatch.json` as a dict, read from disk when absent. `over_line` is the
   reading of `hand_hold` (the larger of the 1 and 5 minute loads at or over the line) as a verdict, read by `./publish`'s
   check line (`treecheck_slots.load_over`; its promises and tests are on
@@ -77,9 +82,19 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
   the token-blind digest's allow-list names them.
 - **the-line-is-the-lanes-own.** `machine_line.line_of` is `machine_load_per_core` times the cores, the same key the
   lane gate reads; a missing or bad key or core count is no line, with its cause.
+- **the-alarm-reads-its-own-line.** With `alarm_load_per_core` over `machine_load_per_core`, a load that stays between
+  the two lines rings nothing, and a load that stays at or over the alarm line rings, with a cause that names the alarm
+  line and its key; the load point carries `alarm_line` beside `line`. With no `alarm_load_per_core`, the alarm line is
+  the launch line. A value that is not a number at or over `machine_load_per_core` is no verdict, with its cause. The
+  hand hold and the publish check line still hold at the launch line.
 - **the-alarm-name-mints.** The target's name mints as an item name.
 
 ## LIMITS
+
+- `list_dispatch.json` `alarm_load_per_core`: the alarm's line. Danger: on 2026-11-29 Archmagi ran at 37 to 50 on 14
+  cores for hours, rm on D: returned ENOMEM (4:02 AM PST) and a copy to D: ran out of memory (5:00 AM PST); at 50 timing
+  tests read false reds (2026-11-23). On 2026-11-30 the load ran 14 to 34 for 5 h with no harm recorded. The number is
+  the Conductor's pick (RELAPSE_DISK_FIX_DIED_TWICE); until then it equals `machine_load_per_core`.
 
 - `ops_watch.LOAD_SSH_MAX_S` (30 s): the hang guard of one ssh reading of a host, the seat probe's own bound through the
   same door (`steve_seat_probe`). Danger: a hung host holds the disk family past the sense beat's kill. Evidence: a hung

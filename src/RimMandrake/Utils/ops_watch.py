@@ -2158,8 +2158,10 @@ def load_reading(now):
             continue
         read += 1
         line, per, _ = ML.line_of(r["cores"])
+        alarm_line, _ap, _ = ML.alarm_line_of(r["cores"])
         out["disk.load5_%s" % key] = M(round(r["load5"], 2), "5 minute load average on %s" % name, machine=name,
-                                       load1=r["load1"], load15=r["load15"], cores=r["cores"], line=line, over=hit)
+                                       load1=r["load1"], load15=r["load15"], cores=r["cores"], line=line,
+                                       alarm_line=alarm_line, over=hit)
         if hit:
             over.append("%s %s" % (name, said))
     if not read:
