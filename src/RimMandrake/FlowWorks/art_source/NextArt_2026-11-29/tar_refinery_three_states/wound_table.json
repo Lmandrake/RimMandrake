@@ -447,23 +447,23 @@
   "state": "Kludged",
   "site": "exchanger",
   "view": "north",
-  "visible": "partial",
-  "pixels": 6209,
+  "visible": "full",
+  "pixels": 23597,
   "box": [
-   604,
+   590,
    606,
-   676,
-   700
+   683,
+   884
   ],
   "words": "right, middle height",
-  "fx": 0.69,
-  "fy": 0.51
+  "fx": 0.68,
+  "fy": 0.34
  },
  {
   "state": "Kludged",
   "site": "exchanger",
   "view": "west",
-  "visible": "full",
+  "visible": "partial",
   "pixels": 10044,
   "box": [
    373,
@@ -566,17 +566,8 @@
   "state": "Wrecked",
   "site": "feed_tank_front_end",
   "view": "north",
-  "visible": "partial",
-  "pixels": 9138,
-  "box": [
-   679,
-   639,
-   846,
-   788
-  ],
-  "words": "right, middle height",
-  "fx": 0.87,
-  "fy": 0.45
+  "visible": "hidden",
+  "pixels": 0
  },
  {
   "state": "Wrecked",
@@ -749,23 +740,23 @@
   "state": "Wrecked",
   "site": "exchanger",
   "view": "north",
-  "visible": "partial",
-  "pixels": 6209,
+  "visible": "full",
+  "pixels": 23597,
   "box": [
-   604,
+   590,
    606,
-   676,
-   700
+   683,
+   884
   ],
   "words": "right, middle height",
-  "fx": 0.69,
-  "fy": 0.51
+  "fx": 0.68,
+  "fy": 0.34
  },
  {
   "state": "Wrecked",
   "site": "exchanger",
   "view": "west",
-  "visible": "full",
+  "visible": "partial",
   "pixels": 9956,
   "box": [
    373,

@@ -237,8 +237,9 @@ SITES = [
      "sel": whole("overhead_pipe", "drop_pipe", "column_cap", "fallen_pipe"),
      "parts": ["overhead_pipe", "drop_pipe", "column_cap", "platform"],
      "Repaired": "one new bright steel section in the overhead pipe between two fresh flanges",
-     "Kludged": "a bypass: the overhead pipe replaced by a thinner, sagging pipe of mismatched metal with a rubber hose "
-                "joint and two hose clamps",
+     "Kludged": "a bypass: the overhead pipe AND its vertical drop into the receiver both replaced by a thinner, "
+                "sagging pipe of mismatched metal with a rubber hose joint and two hose clamps; none of the original "
+                "grey pipe is left between the column top and the receiver",
      "Wrecked": "the overhead pipe span broken off at both ends (jagged stubs left at the column top and the receiver "
                 "top); the fallen span lies across the top of the low pump box"},
     {"site": "receiver_back", "on": "accumulator", "where": "the back side of the receiver vessel, from 30% to 70% of "
@@ -259,6 +260,18 @@ SITES = [
 ]
 
 
+# Where a pristine PAINTING departs from its blockout, the table follows the painting (measured by eye on the accepted
+# pristine picture, 1024 canvas). Each entry names why.
+OVERRIDES = {
+    ("exchanger", "north"): {"box": [590, 700, 684, 885],
+                             "why": "the pristine north painted the exchanger lower and fully in view, under the red "
+                                    "vessel, where the blockout hides it behind; judge round 1 found the edits cut off"},
+    ("feed_tank_front_end", "north"): {"visible": "hidden",
+                                       "why": "from the back the tank body covers its front end and the spill; the "
+                                              "blockout's sliver of spill invited a tar pool on the near side"},
+}
+
+
 def site_pixels(state, view, cache={}):
     """-> {site: bool mask of the pixels where that site is the nearest surface}, blockout image, id buffer."""
     key = (state, view)
@@ -277,6 +290,13 @@ def site_pixels(state, view, cache={}):
             continue
         sel = s["sel"](P, N, I_full, names)
         m = (win >= 0) & sel[np.maximum(win, 0)]
+        ov = OVERRIDES.get((s["site"], view))
+        if ov and ov.get("visible") == "hidden":
+            m = np.zeros_like(m)
+        elif ov and "box" in ov:
+            x0, y0, x1, y1 = ov["box"]
+            m = m.copy()
+            m[y0:y1, x0:x1] = True
         out[s["site"]] = m
     cache[key] = (out, img, ids)
     return cache[key]
@@ -319,7 +339,7 @@ def table():
     return rows
 
 
-def protected(state, view, rows, shrink=7):
+def protected(state, view, rows, shrink=3):
     """Pixels of parts that no wound listed in this state and facing names (eroded): an edit may not touch them."""
     names = [p[0] for p in PARTS]
     free = set()
@@ -360,6 +380,7 @@ def build():
     wmap = [{k: v for k, v in s.items() if k != "sel"} for s in SITES]
     (HERE / "wound_map.json").write_text(json.dumps({"parts": [[n, c, k, a] for n, c, k, a in PARTS],
                                                       "ghost_parts": GHOSTS, "sites": wmap,
+                                                      "overrides": {f"{k[0]} @ {k[1]}": v for k, v in OVERRIDES.items()},
                                                       "compass": "x 0..4 left end to right end of the south picture; "
                                                                  "y 0..2 front to back; z up; cells"},
                                                      indent=1) + "\n")

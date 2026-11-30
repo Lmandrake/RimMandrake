@@ -174,7 +174,8 @@ def edit_mask(state: str, view: str, pr: np.ndarray, ed: np.ndarray) -> tuple[np
     kept = (reconstruct(changed & table, changed) & ~prot) | table
     rejected = changed & ~kept
     m = Image.fromarray((kept * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(3))
-    return np.asarray(m).astype(float) / 255, {"changed_px": int(changed.sum()), "rejected_px": int(rejected.sum()), "blocked_on_unlisted_parts_px": int((changed & prot & ~table).sum()),
+    m = np.asarray(m).astype(float) / 255 * (~prot | table)    # the soft edge never reaches into a protected part
+    return m, {"changed_px": int(changed.sum()), "rejected_px": int(rejected.sum()), "blocked_on_unlisted_parts_px": int((changed & prot & ~table).sum()),
                                                "kept_beyond_table_px": int((kept & ~table).sum())}
 
 

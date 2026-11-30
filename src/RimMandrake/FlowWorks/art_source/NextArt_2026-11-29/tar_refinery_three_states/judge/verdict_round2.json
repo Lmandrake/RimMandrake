@@ -1,0 +1,40 @@
+{
+ "flaws": [
+  {
+   "state": "Kludged",
+   "site": "exchanger",
+   "facing": "north",
+   "status": "FIXED",
+   "seen": "The timber frame to the right of the column, under the red vessel, now holds mismatched scrap plates (grey, rust-red, galvanised), screwed into the old frame. No pristine fins are left. This matches the scrap plates in that frame in south, east and west."
+  },
+  {
+   "state": "Wrecked",
+   "site": "exchanger",
+   "facing": "north",
+   "status": "FIXED",
+   "seen": "The frame stands empty, its timber streaked dark with char. A few bent, torn fins hang from the top rail and the middle rail, and the dark inside of the frame shows through. This reads the same as the wrecked exchanger in south."
+  },
+  {
+   "state": "Wrecked",
+   "site": "feed_tank_front_end",
+   "facing": "north",
+   "status": "FIXED",
+   "seen": "The black tar pool at the near edge of the skid is gone. The skid under the back end cap is clean, and the tank body hides the front end and the spill, as the wound_map override (hidden) says. One small hairline crack was added on the back end cap. It is listed under new_flaws."
+  },
+  {
+   "state": "Kludged",
+   "site": "overhead_pipe",
+   "facing": "east",
+   "status": "NOT FIXED",
+   "seen": "The picture now shows one connected route: a thin grey pipe, two hose clamps, a black rubber hose joint and a rusty bent pipe run from the column-top flange to the tall vertical pipe and join it near its top. But that tall vertical drop into the receiver is still the original thick dark-grey pipe with its pristine domed cap. It is identical to the pristine east picture in width, colour and cap. The wound says 'none of the original grey pipe is left between the column top and the receiver'. South, west and the changed north all show the drop itself as thinner, rust-streaked, mismatched pipe. In east, the drop must be repainted as part of the bypass, and its pristine cap removed."
+  }
+ ],
+ "new_flaws": [
+  {
+   "picture": "TarRefinery_Wrecked_north.png",
+   "seen": "A small hairline crack sits on the feed tank's back end cap, to the left of the manway flange (about x 700-715, y 850-870 at 1024 px). No wound names the tank's back end. The feed_tank_front_end site is hidden in north, so the crack hints at back-end damage that no other facing has. The crack is minor (it is small and is not a tar pool), but it repeats on a smaller scale the near-side-leak problem that the removed pool had. Paint it out."
+  }
+ ],
+ "notes": "Kludged north also shows all its other named wounds on the correct sides: the bypass pipe (now thinner and rust-streaked, with a hose joint and clamps, from the column top over and down into the receiver), the crooked rust plate with a ratchet strap on the column's left side (its right flank, seen from the back), the corrugated sheet wired over the receiver, and the green salvaged tank on timber blocks at the right. Kludged east: the column flank is correctly unwounded (hidden), the corrugated sheet shows on the receiver at the left, and the scrap plates and the green tank are correct. Wrecked north: the overhead span is broken, with jagged stubs at the column top and the receiver top, the fallen span lies on the pump box, the column top is sooted, and the gash shows on the column's left side and the hole on the receiver. I found no floating parts and no wrong-side placements in the three changed pictures. Zoomed crops are in D:\\ClaudeWork\\scratch\\tarjudge.",
+ "model": "opus"
+}

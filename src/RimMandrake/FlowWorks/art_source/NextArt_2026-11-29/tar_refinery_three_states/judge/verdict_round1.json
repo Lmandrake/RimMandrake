@@ -1,0 +1,89 @@
+{
+ "q1": {
+  "Repaired": {
+   "same_machine": "YES",
+   "seen": "In all four facings the picture matches the pristine picture pixel for pixel, except at the three listed sites. Changed area per facing is 10k to 24k px. The sites are: the bright new section between flanges on the overhead pipe; the pale welded plate on the column's right flank; the welded plate on the receiver's back. Parts, proportions, canvas and camera are the same."
+  },
+  "Kludged": {
+   "same_machine": "YES",
+   "seen": "Only the listed sites differ from pristine. The feed tank is swapped for a green salvaged tank on timber blocks, which is the intended whole-part swap. The exchanger fins are replaced by scrap plates. A rust-red plate and a yellow ratchet strap are on the column. The overhead pipe is a copper, hose and galvanised bypass. Corrugated iron is wired over the receiver's back. The skid, column, ladder, platform, red vessel, pump box, tank frame, chimney and manifold are the same pixels in all four facings."
+  },
+  "Wrecked": {
+   "same_machine": "YES",
+   "seen": "This is still clearly the pristine machine. The changes are: soot on the top third of the column, the platform and the cap; a gash on the column flank; jagged stubs at the column top and the receiver top; the fallen span on the pump box; the feed tank's front end caved in, with a tar pool; the exchanger frame empty with bent fins; a hole in the receiver's back. Outside these sites, the only other changes are faint edge differences along the skid outline and the black tank's silhouette. No part moved or changed size."
+  }
+ },
+ "q2": {
+  "verdict": "MOSTLY",
+  "disagreements": [
+   {
+    "state": "Kludged",
+    "site": "exchanger",
+    "facing": "north",
+    "seen": "The finned panel to the right of the column, under the red vessel, has the pristine fins intact. South, east and west show scrap plates in that frame. The pristine north picture draws the exchanger openly, so the north picture must show it kludged too.",
+    "severity": "flaw"
+   },
+   {
+    "state": "Wrecked",
+    "site": "exchanger",
+    "facing": "north",
+    "seen": "The fins are intact, with only light scorch on the timber frame. South, east and west show the frame empty and charred with bent fins. From the back, the machine looks undamaged at this site.",
+    "severity": "flaw"
+   },
+   {
+    "state": "Wrecked",
+    "site": "feed_tank_front_end",
+    "facing": "north",
+    "seen": "The black tar pool is drawn at the NEAR edge of the skid, under the tank's back end cap, at the bottom right. The spill lies at the machine's front (y 0 to 0.4). In north the front is the far side, so the pool must be hidden behind the tank or show only at its far edge. The caved front end is correctly not visible. The pool is the only sign of this site, and it reads as a leak from the intact back end.",
+    "severity": "flaw"
+   },
+   {
+    "state": "Kludged",
+    "site": "overhead_pipe",
+    "facing": "east",
+    "seen": "The bypass runs from the column top over to the receiver's left shoulder and drops into it there. The original tall grey drop pipe still stands, unchanged and connected to nothing at its top. In south and west the drop pipe itself is replaced by the thin galvanised pipe. East therefore shows two pipes where the other facings show one.",
+    "severity": "flaw"
+   },
+   {
+    "state": "Kludged",
+    "site": "overhead_pipe",
+    "facing": "north",
+    "seen": "The vertical drop into the receiver keeps the original grey pipe under a copper elbow. South shows that drop as pale galvanised pipe. The materials of the bypass vary by facing.",
+    "severity": "polish"
+   },
+   {
+    "state": "Kludged",
+    "site": "column_right_flank",
+    "facing": "east",
+    "seen": "The plate is correctly hidden. But the ratchet strap goes around the whole column (south, north and west all show it), and there is no strap band on the column in east.",
+    "severity": "polish"
+   },
+   {
+    "state": "Kludged",
+    "site": "feed_tank",
+    "facing": "south",
+    "seen": "East shows a second rubber hose from the green tank's front side to the vertical front pipe, and west shows a second hose down the front-left edge. South shows only the hose from the tank top to the red vessel, and keeps a rigid pipe where that front hose would run.",
+    "severity": "polish"
+   },
+   {
+    "state": "Kludged",
+    "site": "feed_tank",
+    "facing": "west",
+    "seen": "The table says partial (middle, middle height). The green tank peeks out at the upper LEFT, behind the exchanger. Left is geometrically right: the pristine black tank peeks out at the same place. The table's horizontal place is the fault, not the picture.",
+    "severity": "polish"
+   },
+   {
+    "state": "Repaired",
+    "site": "column_right_flank",
+    "facing": "west",
+    "seen": "The patch is present, full, on the column face toward the camera, which is correct. By eye it sits nearer 70% of the column height than the 40 to 65% band. Not measured.",
+    "severity": "polish"
+   }
+  ]
+ },
+ "flaws": [],
+ "notes": "Every site is on the right side of the machine for its facing in all the other cells. Column right flank: right edge of the column in south, left edge in north, full in west, absent in east. Receiver back: hidden in south, full in north, left edge in east, right edge in west. Tar pool: south and east correct. Fallen span: on the pump box in south and north. The baseline (pristine) pictures have depth faults that the states inherit. They are not state faults, but they make some 'partial' entries in the wound table hard to honour. (a) Pristine north draws the pump box in front of the receiver, and the exchanger fully in view, but both parts are at the machine's front, so they should be behind. (b) Pristine east has a tall finned panel in a timber frame at the upper right that is not in the part model. All 16 PNGs hold 5k to 14k px of alpha 1 to 15 spread out to the canvas edges. The haze comes from pristine and is invisible in game; trim it at alpha < 16. Polish: the 'charred' frame of the Wrecked exchanger barely reads in south. The green tank's timber blocks do not show in east. No picture breaks a brief line: the camera is the building camera on all 16 (in south the depth of the skid reads about 1.15 cells for 2 cells); no part floats; real alpha; inside the 2 x 4 footprint.",
+ "method_works": "YES",
+ "why": "Starting from pristine and painting only the site regions gives the same machine in every state and facing. The diffs are confined to the listed sites, so the owner's main complaint (different machines per state) is solved. The rotation logic was right for 31 of the 35 checked site-facing cells (counting the Wrecked tar pool with feed_tank_front_end); four are wrong (the four 'flaw' rows above). Each is a local miss that a regen of that site region in that one picture can fix: the north exchanger in two states, a ghost part (the tar pool) placed on the wrong side of the north picture, and the east Kludged drop pipe left standing beside the bypass. None needs a new pristine.",
+ "model": "opus"
+}

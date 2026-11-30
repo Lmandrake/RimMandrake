@@ -4,10 +4,10 @@
    0,
    1
   ],
-  "raw_drift_outside_mask": 2.03,
+  "raw_drift_outside_mask": 2.11,
   "changed_px": 73764,
   "rejected_px": 6760,
-  "blocked_on_unlisted_parts_px": 1260,
+  "blocked_on_unlisted_parts_px": 1380,
   "kept_beyond_table_px": 5532,
   "check": [
    {
@@ -59,11 +59,11 @@
    -1,
    1
   ],
-  "raw_drift_outside_mask": 0.86,
+  "raw_drift_outside_mask": 0.92,
   "changed_px": 65812,
-  "rejected_px": 2264,
-  "blocked_on_unlisted_parts_px": 233,
-  "kept_beyond_table_px": 11658,
+  "rejected_px": 2270,
+  "blocked_on_unlisted_parts_px": 296,
+  "kept_beyond_table_px": 11652,
   "check": [
    {
     "site": "column_right_flank",
@@ -114,10 +114,10 @@
    0,
    0
   ],
-  "raw_drift_outside_mask": 2.37,
+  "raw_drift_outside_mask": 2.38,
   "changed_px": 13754,
   "rejected_px": 7994,
-  "blocked_on_unlisted_parts_px": 655,
+  "blocked_on_unlisted_parts_px": 814,
   "kept_beyond_table_px": 488,
   "check": [
    {
@@ -151,11 +151,11 @@
    0,
    1
   ],
-  "raw_drift_outside_mask": 2.46,
+  "raw_drift_outside_mask": 2.49,
   "changed_px": 15787,
-  "rejected_px": 11554,
-  "blocked_on_unlisted_parts_px": 5685,
-  "kept_beyond_table_px": 161,
+  "rejected_px": 11557,
+  "blocked_on_unlisted_parts_px": 5988,
+  "kept_beyond_table_px": 158,
   "check": [
    {
     "site": "column_right_flank",
@@ -188,11 +188,11 @@
    -1,
    1
   ],
-  "raw_drift_outside_mask": 3.49,
+  "raw_drift_outside_mask": 3.55,
   "changed_px": 25222,
-  "rejected_px": 16754,
-  "blocked_on_unlisted_parts_px": 4365,
-  "kept_beyond_table_px": 306,
+  "rejected_px": 16778,
+  "blocked_on_unlisted_parts_px": 4851,
+  "kept_beyond_table_px": 282,
   "check": [
    {
     "site": "column_right_flank",
@@ -209,7 +209,7 @@
    {
     "site": "receiver_back",
     "table": "full",
-    "changed_share": 0.164,
+    "changed_share": 0.163,
     "verdict": "PRESENT"
    },
    {
@@ -225,11 +225,11 @@
    -1,
    1
   ],
-  "raw_drift_outside_mask": 2.24,
+  "raw_drift_outside_mask": 2.33,
   "changed_px": 17363,
-  "rejected_px": 10919,
-  "blocked_on_unlisted_parts_px": 2677,
-  "kept_beyond_table_px": 577,
+  "rejected_px": 10937,
+  "blocked_on_unlisted_parts_px": 2917,
+  "kept_beyond_table_px": 559,
   "check": [
    {
     "site": "column_right_flank",
@@ -246,7 +246,7 @@
    {
     "site": "receiver_back",
     "table": "partial",
-    "changed_share": 0.161,
+    "changed_share": 0.16,
     "verdict": "PRESENT"
    },
    {
@@ -262,11 +262,11 @@
    0,
    0
   ],
-  "raw_drift_outside_mask": 1.67,
+  "raw_drift_outside_mask": 1.74,
   "changed_px": 57278,
-  "rejected_px": 7236,
-  "blocked_on_unlisted_parts_px": 1967,
-  "kept_beyond_table_px": 2996,
+  "rejected_px": 7362,
+  "blocked_on_unlisted_parts_px": 2803,
+  "kept_beyond_table_px": 2870,
   "check": [
    {
     "site": "column_right_flank",
@@ -308,14 +308,14 @@
  },
  "Kludged_east": {
   "shift": [
-   0,
-   1
+   1,
+   0
   ],
-  "raw_drift_outside_mask": 1.71,
-  "changed_px": 54888,
-  "rejected_px": 11367,
-  "blocked_on_unlisted_parts_px": 5822,
-  "kept_beyond_table_px": 3531,
+  "raw_drift_outside_mask": 1.87,
+  "changed_px": 50022,
+  "rejected_px": 11762,
+  "blocked_on_unlisted_parts_px": 3030,
+  "kept_beyond_table_px": 1034,
   "check": [
    {
     "site": "column_right_flank",
@@ -326,25 +326,25 @@
    {
     "site": "feed_tank",
     "table": "full",
-    "changed_share": 0.499,
+    "changed_share": 0.427,
     "verdict": "PRESENT"
    },
    {
     "site": "overhead_pipe",
     "table": "full",
-    "changed_share": 0.331,
+    "changed_share": 0.339,
     "verdict": "PRESENT"
    },
    {
     "site": "receiver_back",
     "table": "partial",
-    "changed_share": 0.253,
+    "changed_share": 0.358,
     "verdict": "PRESENT"
    },
    {
     "site": "exchanger",
     "table": "full",
-    "changed_share": 0.343,
+    "changed_share": 0.384,
     "verdict": "PRESENT"
    },
    {
@@ -360,11 +360,11 @@
    -1,
    1
   ],
-  "raw_drift_outside_mask": 2.65,
+  "raw_drift_outside_mask": 2.39,
   "changed_px": 66150,
-  "rejected_px": 13216,
-  "blocked_on_unlisted_parts_px": 5795,
-  "kept_beyond_table_px": 4052,
+  "rejected_px": 9208,
+  "blocked_on_unlisted_parts_px": 2040,
+  "kept_beyond_table_px": 3990,
   "check": [
    {
     "site": "column_right_flank",
@@ -387,13 +387,13 @@
    {
     "site": "receiver_back",
     "table": "full",
-    "changed_share": 0.379,
+    "changed_share": 0.378,
     "verdict": "PRESENT"
    },
    {
     "site": "exchanger",
-    "table": "partial",
-    "changed_share": 0.309,
+    "table": "full",
+    "changed_share": 0.351,
     "verdict": "PRESENT"
    },
    {
@@ -409,11 +409,11 @@
    -1,
    1
   ],
-  "raw_drift_outside_mask": 1.47,
+  "raw_drift_outside_mask": 1.53,
   "changed_px": 42289,
-  "rejected_px": 6849,
-  "blocked_on_unlisted_parts_px": 1759,
-  "kept_beyond_table_px": 7330,
+  "rejected_px": 7065,
+  "blocked_on_unlisted_parts_px": 2108,
+  "kept_beyond_table_px": 7114,
   "check": [
    {
     "site": "column_right_flank",
@@ -436,13 +436,13 @@
    {
     "site": "receiver_back",
     "table": "partial",
-    "changed_share": 0.246,
+    "changed_share": 0.244,
     "verdict": "PRESENT"
    },
    {
     "site": "exchanger",
-    "table": "full",
-    "changed_share": 0.56,
+    "table": "partial",
+    "changed_share": 0.559,
     "verdict": "PRESENT"
    },
    {
@@ -458,11 +458,11 @@
    0,
    1
   ],
-  "raw_drift_outside_mask": 2.52,
+  "raw_drift_outside_mask": 2.78,
   "changed_px": 83398,
-  "rejected_px": 14690,
-  "blocked_on_unlisted_parts_px": 4373,
-  "kept_beyond_table_px": 9543,
+  "rejected_px": 18566,
+  "blocked_on_unlisted_parts_px": 9752,
+  "kept_beyond_table_px": 1069,
   "check": [
    {
     "site": "column_right_flank",
@@ -472,9 +472,9 @@
    },
    {
     "site": "feed_tank_front_end",
-    "table": "partial",
-    "changed_share": 0.139,
-    "verdict": "MISSING"
+    "table": "hidden",
+    "changed_share": null,
+    "verdict": "ABSENT"
    },
    {
     "site": "overhead_pipe",
@@ -490,8 +490,8 @@
    },
    {
     "site": "exchanger",
-    "table": "partial",
-    "changed_share": 0.267,
+    "table": "full",
+    "changed_share": 0.349,
     "verdict": "PRESENT"
    },
    {
@@ -513,11 +513,11 @@
    1,
    3
   ],
-  "raw_drift_outside_mask": 2.35,
+  "raw_drift_outside_mask": 2.43,
   "changed_px": 69390,
-  "rejected_px": 21422,
-  "blocked_on_unlisted_parts_px": 9624,
-  "kept_beyond_table_px": 1976,
+  "rejected_px": 21550,
+  "blocked_on_unlisted_parts_px": 10599,
+  "kept_beyond_table_px": 1848,
   "check": [
    {
     "site": "column_right_flank",
@@ -540,12 +540,12 @@
    {
     "site": "receiver_back",
     "table": "partial",
-    "changed_share": 0.259,
+    "changed_share": 0.258,
     "verdict": "PRESENT"
    },
    {
     "site": "exchanger",
-    "table": "full",
+    "table": "partial",
     "changed_share": 0.51,
     "verdict": "PRESENT"
    },

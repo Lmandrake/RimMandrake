@@ -398,7 +398,7 @@
     "platform"
    ],
    "Repaired": "one new bright steel section in the overhead pipe between two fresh flanges",
-   "Kludged": "a bypass: the overhead pipe replaced by a thinner, sagging pipe of mismatched metal with a rubber hose joint and two hose clamps",
+   "Kludged": "a bypass: the overhead pipe AND its vertical drop into the receiver both replaced by a thinner, sagging pipe of mismatched metal with a rubber hose joint and two hose clamps; none of the original grey pipe is left between the column top and the receiver",
    "Wrecked": "the overhead pipe span broken off at both ends (jagged stubs left at the column top and the receiver top); the fallen span lies across the top of the low pump box"
   },
   {
@@ -442,5 +442,20 @@
    "Wrecked": "black soot and scorch all round the top third of the column and its platform"
   }
  ],
+ "overrides": {
+  "exchanger @ north": {
+   "box": [
+    590,
+    700,
+    684,
+    885
+   ],
+   "why": "the pristine north painted the exchanger lower and fully in view, under the red vessel, where the blockout hides it behind; judge round 1 found the edits cut off"
+  },
+  "feed_tank_front_end @ north": {
+   "visible": "hidden",
+   "why": "from the back the tank body covers its front end and the spill; the blockout's sliver of spill invited a tar pool on the near side"
+  }
+ },
  "compass": "x 0..4 left end to right end of the south picture; y 0..2 front to back; z up; cells"
 }
