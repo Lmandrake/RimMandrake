@@ -452,6 +452,57 @@ def t_a_text_publish_passes_held_slots(tmp):
             h.communicate()
 
 
+def t_a_one_tree_machine_checks_text_in_its_slot(tmp):
+    """A machine set to keep one check tree (RM_TREECHECK_SLOTS=1, PUBLISH_TEXT_IN_SLOT=1: SteveDesktop, his card of
+    2026-11-29 'One check tree, and repack'). While a planted holder holds the one slot, a text-only publish waits for
+    it and says so; when the slot frees, the publish lands with its text checks green, on the machine's one kept tree,
+    and the machine holds no text tree."""
+    work = landing_clone(tmp)
+    seed = os.path.join(tmp, "seed")
+    cfg = json.load(open(os.path.join(seed, P.TREE_CHECKS)))
+    cfg["checks"] = [{"test": "textcheck.py", "fix": "drop the word"}]
+    json.dump(cfg, open(os.path.join(seed, P.TREE_CHECKS), "w"))
+    open(os.path.join(seed, "textcheck.py"), "w").write(TEXT_CHECK)
+    os.makedirs(os.path.join(seed, "design"), exist_ok=True)
+    open(os.path.join(seed, "design", "rules.md"), "w").write("# Rules\n")
+    g("add", "-A", cwd=seed)
+    g("commit", "-q", "-m", "a text check", cwd=seed)
+    g("push", "-q", "origin", "HEAD:main", cwd=seed)
+    g("pull", "-q", "--ff-only", cwd=work)
+    kept = os.path.join(tmp, "kept")
+    root, log = os.path.join(BASE, P.TREECHECK_GATE), os.path.join(tmp, "held.log")
+    holder = drive(root, 1, "H1", 6, log)
+    env = dict(os.environ, PUBLISH_RM_ROOT=BASE, RM_TREECHECK_SLOTS="1", PUBLISH_TEXT_IN_SLOT="1", PUBLISH_INLINE="1",
+               PUBLISH_KEPT_ROOT=kept)
+    env.pop(TS.HELD_ENV, None)
+    rules = os.path.join(work, "design", "rules.md")
+    try:
+        deadline = time.time() + 20
+        while not any(k == "in" for _t, k, _n in events(log)) and time.time() < deadline:
+            time.sleep(0.05)
+        check(any(k == "in" for _t, k, _n in events(log)),
+              "a-one-tree-machine-checks-text-in-its-slot: sanity: the planted holder holds the one slot")
+        open(rules, "a").write("- A new rule.\n")
+        t0 = time.time()
+        # budget: danger=a publish that never takes the freed slot holds the test; evidence=the holder frees it after 6 s;
+        # budget: longest=about 7 s (the hold and one text publish)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "publish.py"), "-m", "rule text", rules], cwd=work,
+                           env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
+        s, out = time.time() - t0, r.stdout
+        ends = [t for t, k, _n in events(log) if k == "out"]
+        check("for a tree-check slot" in out and "PUBLISHED" in out and "tree checks: 1 green" in out
+              and ends and time.time() >= ends[0],
+              "a-one-tree-machine-checks-text-in-its-slot: a text publish waited for the one slot, then landed in %.1f s "
+              "with its text check green (%r)" % (s, out.strip()[-400:]))
+        trees = sorted(os.listdir(kept)) if os.path.isdir(kept) else []
+        check(P.TEXT_LANE not in trees and P.CHECKTREE_PREFIX + "kept-0" in trees,
+              "a-one-tree-machine-checks-text-in-its-slot: the text checks ran on the one kept tree, and no text tree "
+              "was made (%r)" % trees)
+    finally:
+        holder.kill()
+        holder.communicate()
+
+
 # a publish's check runner in its own process: _run_tree_checks of `n` probes in a plain folder, green or red
 RUNNER = r'''
 import importlib.util, os, sys
@@ -591,7 +642,7 @@ def main():
               t_a_waiter_shows_progress, t_one_publish_holds_one_slot_across_both_checks,
               t_a_check_under_a_held_slot_never_waits_again, t_a_publish_with_no_door_checks_takes_no_slot,
               t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots,
-              t_live_checks_never_exceed_the_machine_bound, t_a_check_inside_a_held_check_slot_never_waits,
+              t_a_one_tree_machine_checks_text_in_its_slot, t_live_checks_never_exceed_the_machine_bound, t_a_check_inside_a_held_check_slot_never_waits,
               t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:

@@ -13,7 +13,9 @@ Type=oneshot
 WorkingDirectory=%h/rm/runner
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 %h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all
+# testcentre_env.sh: a return publishes a run's work, and the machine's settings live there (RM_POOL_FLOOR_GB, one check
+# tree: RM_TREECHECK_SLOTS, PUBLISH_TEXT_IN_SLOT); a systemd unit gets none of them unless it sources the file
+ExecStart=/bin/bash -c '. %h/rm/runner/infrastructure/stevedesktop/testcentre_env.sh && exec /usr/bin/python3 %h/rm/runner/src/RimMandrake/rimflow/detached_helper.py return --all'
 Nice=10
 # budget: danger=a hung publish, git or finish holds this unit, and systemd starts no second run, so no stray clone is
 # budget: returned again; longest=289 s (one whole return, Archmagi, 14 days to 2026-11-24); 16 clones at most, 10x

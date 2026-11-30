@@ -1063,8 +1063,9 @@ def text_door(top, changed):
     """The door of a text-only change (text_only): no tree-check slot. It runs the whole-tree checks that read text
     (every check not marked `"reads_text": false` in publish_tree_checks.json) and the pipeline tests whose `inputs`
     the change matches (`any_change`), on the machine's text tree (full_head_tree lane TEXT_LANE: one kept full checkout,
-    reused, one text publish at a time), and refuses on a red as the ordinary door does. -> True when it took the change,
-    False when the ordinary door takes it (not text only, or no check list here)."""
+    reused, one text publish at a time), and refuses on a red as the ordinary door does. On a machine that keeps one
+    check tree (TEXT_IN_SLOT_ENV set) it waits for the tree-check slot and runs on the slot's kept tree instead. -> True
+    when it took the change, False when the ordinary door takes it (not text only, or no check list here)."""
     if not os.path.isfile(os.path.join(top, TREE_CHECKS)):
         return False
     tcfg = json.load(open(os.path.join(top, TREE_CHECKS), encoding="utf-8"))
@@ -1072,6 +1073,17 @@ def text_door(top, changed):
     pcfg = json.load(open(pp, encoding="utf-8")) if os.path.isfile(pp) else {}
     if not text_only(changed, tcfg.get("skip_when_only", ()), pcfg.get("pipeline_files", ())):
         return False
+    if os.environ.get(TEXT_IN_SLOT_ENV, "").strip() and is_clone_top(top):
+        print("door: a text-only change (%d path(s)): this machine keeps one check tree (%s), so the checks that read "
+              "text wait for its tree-check slot and run on its kept tree" % (len(changed), TEXT_IN_SLOT_ENV), flush=True)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import treecheck_slots
+        with treecheck_slots.Gate(os.path.join(RM_ROOT, TREECHECK_GATE)) as gate:
+            gate.take("text checks")
+            rev, what = landing_rev(top)
+            with full_head_tree(top, rev=rev, what=what, lands=True) as full:
+                _text_checks(top, full, changed, committed=True)
+        return True
     print("door: a text-only change (%d path(s)): the checks that read text run on the machine's text tree, with no "
           "tree-check slot" % len(changed), flush=True)
     if is_clone_top(top):
@@ -1458,6 +1470,11 @@ CHECKTREE_KEPT_LOCK = CHECKTREE_KEPT + ".lock"
 # The machine's one kept tree of text-only publishes (text_door), beside the slot trees under kept_root(); one text
 # publish holds it at a time and the next waits for it, saying so every PUSH_LOCK_SAY_S.
 TEXT_LANE = CHECKTREE_PREFIX + "text"
+# Set on a machine that keeps ONE check tree (SteveDesktop's testcentre_env.sh, with RM_TREECHECK_SLOTS=1; his card of
+# 2026-11-29 "One check tree, and repack": its 80 GB disk held three trees, 15 GB): text_door takes the tree-check slot
+# and the slot's kept tree, and the machine keeps no text tree. Its cost, which he accepted: a text publish there waits
+# in the slot's line behind code publishes.
+TEXT_IN_SLOT_ENV = "PUBLISH_TEXT_IN_SLOT"
 KEPT_ROOT_ENV = "PUBLISH_KEPT_ROOT"          # the machine's kept trees (default <RM_ROOT>/treecheck-kept)
 KEPT_N_ENV = "PUBLISH_KEPT_TREES"            # how many (default treecheck_slots.slots_n(): one per slot)
 KEPT_TOP = "rm-kept-top"                     # in a kept tree's .git: the clone it was last made exact for

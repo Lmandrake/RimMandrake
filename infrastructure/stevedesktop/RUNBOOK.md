@@ -530,8 +530,13 @@ RIMMANDRAKE_MOVE_STEVEDESKTOP_CLONES_TO_SSD_LINUX_DRIVE_SITS_ON_HARD_DISK holds 
 - **Space:** the disk is 79 GB. About 28 GB is fixed: `bench` 5.8, `store.git` 11, `runner` 5.6, `runner_b` 5.2
   (2026-11-25). `runner`, `runner_b`, `mirror.git` and every pool clone borrow `store.git`'s objects
   (`objects/info/alternates`; `store.git` never prunes, `scratch_clone.py` STORE config). So never delete or re-seed
-  `store.git` here without first `git repack -a -d` in each borrower. `./publish` keeps its two check trees for the
-  machine in `~/rm/treecheck-kept` (4.7 GB each, made once). A helper's pool clone is slim, about 1.5 GB, with no media
+  `store.git` here without first `git repack -a -d` in each borrower. `./publish` keeps ONE check tree for the machine
+  in `~/rm/treecheck-kept` (`rm-treecheck-kept-0`, about 5.2 GB, made once), by the owner's card of 2026-11-29 ("One
+  check tree, and repack"): `testcentre_env.sh` sets `RM_TREECHECK_SLOTS=1` and `PUBLISH_TEXT_IN_SLOT=1`, so publishes
+  here run their door checks one at a time and a text-only publish makes no text tree. A second tree there
+  (`rm-treecheck-kept-1`, `rm-treecheck-text`) means a publish ran without `testcentre_env.sh`: find the process and
+  make it source the file. Repack `store.git` with `git -C ~/rm/store.git repack -a -d --keep-unreachable` (it keeps
+  every object a borrower may need). A helper's pool clone is slim, about 1.5 GB, with no media
   files, unless it is a mod run (`detached_helper.clone_full`). `testcentre_env.sh` sets `RM_POOL_FLOOR_GB=12` for the
   pool, because the global floor (210 GB) is larger than this whole disk; its danger is written beside it.
 - **Room check:** `rm-pool-room.timer` (systemd --user, hourly) runs `~/.local/bin/rm_pool_room.py`. It writes

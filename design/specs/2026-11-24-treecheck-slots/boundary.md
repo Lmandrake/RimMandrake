@@ -83,6 +83,15 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   (with `selftest_conductor_authority.py`, 64.5 s, for `standing_rulings.md`). The two code publishes of the same
   run waited 443 s and 638 s for a slot.
 
+- **a-one-tree-machine-checks-text-in-its-slot.** A machine can be set to keep one check tree: `RM_TREECHECK_SLOTS=1`
+  and `PUBLISH_TEXT_IN_SLOT=1` (`publish.py TEXT_IN_SLOT_ENV`). There a text-only publish waits for the one tree-check
+  slot, says so, and runs its text checks on the slot's kept tree (`rm-treecheck-kept-0`). The machine makes no text
+  tree. The promise above (a text publish passes held slots) does not hold on such a machine. Design (2026-11-30,
+  `RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS`): the owner's card of 2026-11-29, "One check tree, and
+  repack", for SteveDesktop's 80 GB disk, which held three trees of 5.2 GB (two slot trees and the text tree). The cost
+  that he accepted: publishes there check one at a time, so a text publish waits behind code publishes. Set in
+  `infrastructure/stevedesktop/testcentre_env.sh`.
+
 - **live-checks-never-exceed-the-machine-bound.** Item: `RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY`.
   Each door check holds one of the machine's `checks_n()` check slots while it runs (`treecheck_slots.check_slot`,
   under `RM_ROOT/.check-slots/`). The bound is across every publish on the machine: the two slot holders, the text

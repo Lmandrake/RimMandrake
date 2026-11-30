@@ -37,8 +37,15 @@ unset _d
 # (ops.disk_brake_free_gb, 210 GB: one worst day of scratch growth on Archmagi's volume) is larger than this whole disk and
 # would refuse every new pool clone. The danger here is the ~/rm disk filling mid-run, which breaks every run on it, so the
 # floor keeps one run's worst growth free beyond the largest clone: a 4.8 GB fresh check tree (a red re-run's base tree
-# while both of the machine's kept trees in ~/rm/treecheck-kept are held; HEAD's commit re-runs in the checks' own tree)
-# plus a 7 GB Saves backup seen in one pool clone (2026-11-22). Not covered: two publishes whose red re-runs need a
-# fresh base tree at once (9.6 GB). The machine's two kept trees (9.6 GB) are made once and stay; rm-pool-room.timer
-# reads the room each hour.
+# while the machine's one kept tree in ~/rm/treecheck-kept is held; HEAD's commit re-runs in the checks' own tree)
+# plus a 7 GB Saves backup seen in one pool clone (2026-11-22). Not covered: two red re-runs that need a fresh base tree
+# at once (9.6 GB). The machine's one kept tree (5.2 GB) is made once and stays; rm-pool-room.timer reads the room each
+# hour.
 export RM_POOL_FLOOR_GB=12
+# One check tree on this machine, by the owner's card of 2026-11-29 ("One check tree, and repack"): three trees of 5.2 GB
+# (two slot trees and the text tree) filled 15 GB of the 80 GB disk. RM_TREECHECK_SLOTS=1: one publish at a time runs its
+# door checks (treecheck_slots.py), on one kept tree (publish.py kept_n). PUBLISH_TEXT_IN_SLOT=1: a text-only publish takes
+# that slot and tree too, so no text tree is made (design/specs/2026-11-24-treecheck-slots/boundary.md,
+# a-one-tree-machine-checks-text-in-its-slot). Cost he accepted: publishes here check one at a time.
+export RM_TREECHECK_SLOTS=1
+export PUBLISH_TEXT_IN_SLOT=1
