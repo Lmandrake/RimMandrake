@@ -36,8 +36,8 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
 
 ## DOES NOT SURVIVE
 
-- A Codex work unit killed between its check and its state write: the next tick reads the unit gone and the state
-  `sent`, and voids the try (no try spent); the scratch clone stays for the pool reaper (a clone that holds staged files and sits idle an hour reads as stranded work to the pool alarm: land it or bundle it).
+- A Codex work unit killed after its result is written and before its own free: the clone stays for the pool reaper.
+  A unit killed before its result is no longer here: see the promise **a killed units clone is freed**.
 - Two ticks in the same instant: `list_dispatch.py tick` holds its own lock, so this does not happen in ordinary use.
 - A Sonnet lander that dies: its own detached-helper record and the left-open route carry it.
 
@@ -87,6 +87,13 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   (`load_could_not_look`) and the lane goes on. Item `RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`: on
   Archmagi at 2:14 AM PST 2026-11-30, load 36.8 on 14 cores with 8 runs in flight, the lane read no load, and the
   Conductor switched `family:codex_lane` off by hand.
+- **a killed units clone is freed**: a work unit writes its clone's path in its job folder (`clone`) as soon as the
+  clone exists. When a tick reads a unit gone with no result and voids the try, it saves the clone's changes as
+  `patch.diff` in the job folder (unless a patch is there) and deletes the `cx-` clone; a dry tick deletes nothing.
+  Failure that happened, 2026-11-30: the Conductor stopped a Codex unit by hand at 2:30 AM PST; its clone stayed
+  with Codex's half-made change, and one idle hour later the pool alarm rang on it as stranded work
+  (`OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL`). Acceptance:
+  `design/specs/2026-11-27-codex-lane/acceptance/killed_unit_clone_freed_accept.py`.
 - **review goes by code review brief**: a review job inlines `roles/code_review.md`, each named file and its boundary
   page, and launches one Sonnet judge on the answer.
 
@@ -98,7 +105,8 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 - `sent` -> `built`: Codex ended and the check holds in the clone.
 - `sent` -> `failed`: Codex ended with no answer, an empty diff, or a check that does not hold. Final: the ticket
   goes back to the Claude lane.
-- `sent` -> `void`: the unit is gone with no result, or Codex gave no answer, or the gate refused. The next tick may
+- `sent` -> `void`: the unit is gone with no result (its clone is freed by that tick), or Codex gave no answer, or the
+  gate refused. The next tick may
   send it again (`void_seen`); after `max_voids_per_item` system failures in a row it is `stopped`, and the Claude lane
   takes it.
 - `built` -> `landing`: the Sonnet lander was launched. A ticket that is parked at the tick leaves it `built`. A refused launch leaves it `built` for the next tick whose

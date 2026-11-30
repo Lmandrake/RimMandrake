@@ -182,7 +182,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     """-> {"take", "send", "land", "rows"}. Pure over its arguments; edits cst (the lane's own state). take: the ids
     the Claude lane does not see this tick; send: new Codex jobs; land: built results whose lander starts now."""
     c = lane_cfg(cfg)
-    out = {"take": [], "send": [], "land": [], "rows": []}
+    out = {"take": [], "send": [], "land": [], "free": [], "rows": []}
     if not c.get("enabled"):
         return out
     recs = cst.setdefault("items", {})
@@ -212,6 +212,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             elif alive(r.get("unit")) is False:
                 r.update(state="void", why="its unit %s is gone with no result" % r.get("unit"), at=now,
                          voids=int(r.get("voids") or 0) + 1)
+                out["free"].append(r.get("job"))    # a killed unit never reached its own free_clone
             else:
                 live += 1
                 out["take"].append(iid)
@@ -389,6 +390,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
             recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now,
                              voids=int(r.get("voids") or 0) + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
+    for job in out.get("free") or ():
+        (fx.get("codex_free_job") or free_job_clone)(job)
     for iid in out["land"]:
         rec = recs[iid]
         try:
@@ -466,6 +469,38 @@ def make_clone(iid, job):
     if not path or not os.path.isdir(path[0]):
         raise RuntimeError("scratch_clone.py clone exit %s: %s" % (r.returncode, _one(r.stderr or r.stdout, 300)))
     return path[0]
+
+
+def clone_of(job_dir):
+    """-> the scratch clone path that work() wrote in the job folder (file `clone`), else None."""
+    try:
+        with open(os.path.join(job_dir or "", "clone"), encoding="utf-8") as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def free_job_clone(job_dir):
+    """Free the clone of a try whose unit was killed before its result (work() never reached its own free_clone).
+    The clone's changes go to <job>/patch.diff first, unless a patch is there already; a diff that cannot be made is
+    said in <job>/free.txt, and the clone is freed all the same: the try is void, and its job folder keeps the answer
+    and the events. Never raises."""
+    clone = clone_of(job_dir)
+    if not clone or not os.path.isdir(clone):
+        return
+    why = "freed"
+    try:
+        patch = os.path.join(job_dir, "patch.diff")
+        if not os.path.exists(patch):
+            make_diff(clone, patch)
+    except Exception as e:  # noqa: BLE001 - the clone goes all the same; the folder says why no patch
+        why = "freed with no patch: %s: %s" % (type(e).__name__, _one(e, 300))
+    free_clone(clone)
+    try:
+        with open(os.path.join(job_dir, "free.txt"), "w", encoding="utf-8") as f:
+            f.write("%s %s\n" % (why, clone))
+    except OSError:
+        pass
 
 
 def free_clone(clone):
@@ -548,6 +583,8 @@ def work(job_dir, fx=None):
     except Exception as e:  # noqa: BLE001 - no clone is a system failure, not the ticket's
         return done("void", "no scratch clone: %s: %s" % (type(e).__name__, _one(e, 300)))
     res["clone"] = clone
+    with open(os.path.join(job_dir, "clone"), "w", encoding="utf-8") as f:
+        f.write(clone)      # a tick frees it if this unit is killed before done() (free_job_clone)
     # the Codex child has full file access: its state paths point at a sandbox of this job (lesson of 2026-11-17)
     sandbox, saved = os.path.join(job_dir, "sandbox"), {k: os.environ.get(k) for k in SANDBOX_KEYS}
     for k in SANDBOX_KEYS:

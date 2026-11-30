@@ -458,6 +458,7 @@ def t_the_scratch_clone_is_freed_when_the_patch_is_saved():
         assert not os.path.exists(clone), ("clone kept", verdict, bool(diff))
         if diff:
             assert os.path.isfile(os.path.join(job, "patch.diff")), "the patch must stay"
+        assert CL.clone_of(job) == clone, ("the job folder names its clone", CL.clone_of(job))
     # a path that is no Codex scratch clone is never deleted
     other = os.path.join(tempfile.mkdtemp(dir=_TMP), "precious")
     os.makedirs(other)
@@ -498,6 +499,44 @@ def t_the_lane_starts_nothing_over_the_machine_line():
         assert bool(row.get("load_could_not_look")) == said, (load, row)
 
 
+def t_a_killed_units_clone_is_freed():
+    # a unit killed before its result (seen 2026-11-30 2:30 AM PST, a hand stop): the tick that voids the try saves the
+    # clone's diff in the job folder and frees the clone; one idle hour later the pool alarm rang on it (11:37Z)
+    import subprocess
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job = _job(tmp)
+    clone = os.path.join(tmp, "cx-a-456")
+    subprocess.run(["git", "init", "-q", clone], check=True)
+    subprocess.run(["git", "-C", clone, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty",
+                    "-m", "base"], check=True)
+    with open(os.path.join(clone, "half.py"), "w", encoding="utf-8") as f:
+        f.write("half a fix\n")
+    with open(os.path.join(job, "clone"), "w", encoding="utf-8") as f:
+        f.write(clone)
+    fresh_state()
+    LD._write(os.path.join(LD.sdir(), "state.json"),
+              {"codex_lane": {"items": {"A": {"state": "sent", "job": job, "unit": "dead", "at": NOW - 900}}}})
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item()})
+    fx["codex_alive"] = lambda unit: False
+    LD.tick(cfg(), True, fx=fx, now=NOW)
+    assert not os.path.exists(clone), "the clone of a killed unit is kept: the pool alarm reads it stranded"
+    with open(os.path.join(job, "patch.diff"), encoding="utf-8") as f:
+        assert "half a fix" in f.read(), "the killed unit's diff must stay in the job folder"
+    # a dry tick frees nothing
+    clone2 = os.path.join(tmp, "cx-a-789")
+    os.makedirs(os.path.join(clone2, ".git"))
+    with open(os.path.join(job, "clone"), "w", encoding="utf-8") as f:
+        f.write(clone2)
+    fresh_state()
+    LD._write(os.path.join(LD.sdir(), "state.json"),
+              {"codex_lane": {"items": {"A": {"state": "sent", "job": job, "unit": "dead", "at": NOW - 900}}}})
+    fx = Fx().tick_fx({"A": item()})
+    fx["codex_alive"] = lambda unit: False
+    LD.tick(cfg(), False, fx=fx, now=NOW)
+    assert os.path.isdir(clone2), "a dry tick deleted a clone"
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -507,7 +546,7 @@ def main():
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
              t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved,
-             t_the_lane_starts_nothing_over_the_machine_line)
+             t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:
