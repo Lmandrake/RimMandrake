@@ -355,3 +355,110 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **The player sees:** when a colonist tosses a flame, a small burning object flies from the colonist to the spot,
   trailing cinders and smoke, and the fire starts where it lands.
 - **Check:** look; a capture sequence of one toss at station 84.
+
+## His art picks of 2026-11-29 that need new code or a new def (FlowWorks next version)
+
+- **Decided:** his picks from the pick images of 2026-11-29 (`art_pick_images_2026-11-29.md` in this folder), typed about
+  11:00 PM PST 2026-11-29 (OWNER note on `RIMMANDRAKE_ENACT_FLOWWORKS_ART_PICKS_HIS_ELSE_THE_JUDGES`). Each pick below
+  has no def path that draws it today, or it changes how a thing draws. FlowWorks 0.1.0 passed, so these wait for the
+  scope page. They move no 0.1.0 bar.
+- **Installed now, not here:** heavy bridge Scrapper A and Industrial A, the gate menu icon B and gravel A
+  (`art_picks_2026-11-29.md` in this folder, `selftest_flowworks_art_picks_1129.py`).
+- **Not here:** the steel bridge railings, the sign over a body, the Modern hose reel and the Modern look of the steel
+  drawbridge. `RIMMANDRAKE_REDRAW_FLOWWORKS_ART_BY_HIS_NOTES_ON_PICKS` redraws those.
+- Each picture path is under `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/`.
+
+### The timber drawbridge draws clean shores (his pick A)
+- **He said:** *"Drawbridge clean shores."*
+- **Picture:** `g2_options/drawbridge_Timber_A_clean_shores.png` (the scene: leaf lowered above, leaf raised below).
+- **The player sees:** the timber drawbridge draws its frame, winch, leaf, lines and two pegs on the player's own
+  ground. No threshold pad, no gate leaves and no grey footing are drawn.
+- **What a builder must do:** stop the print of the pad (`RM_DrawbridgeArt.cs`, `art.Pad`) and of the footing
+  (`DrawbridgeArtPaths.Footing`), and stop the draw of the gate leaves (`Building_DrawbridgeGate.DrawAt`). The gate
+  still closes the passage while the leaf is up; only its picture goes. This is the picture of the entry "The east-west
+  drawbridge: pegs only on the shores, and a look choice" above.
+- **Check:** offline, the print of a timber drawbridge holds no pad, footing or gate-leaf material, and the gate still
+  blocks the path while the leaf is up; then look.
+
+### The steel drawbridge draws its look: Scrapper, Industrial and Futuristic (his pick A)
+- **He said:** *"Drawbridge: All option A's shown for each 4 styles approved and preferred, though Modern option A
+  should be closely examined where its gate sits wrt the bridge itself... something isn't right there. I think it's
+  missing a vertical support pole?"*
+- **Pictures:** `g2_options/drawbridge_Scrapper_clean.png`, `g2_options/drawbridge_Industrial_clean.png`,
+  `g2_options/drawbridge_Futuristic_clean.png`. The look pictures are installed since 2026-10-22. The sheet says that
+  the game never draws them, because the material's picture outranks the look.
+- **The player sees:** a steel drawbridge in the Scrapper, Industrial or Futuristic look draws that look's leaf, winch,
+  frame and pegs, with clean shores. The Scrapper look hauls with rope; the other looks haul with steel cable.
+- **What a builder must do:** let the look's picture win over the material's picture on `RM_DrawbridgeWinch_Steel` and
+  its leaf, and draw clean shores as in the entry above. The Modern look waits for its redraw (the item named above).
+- **Check:** offline, the art resolver returns each look's own installed picture for a steel drawbridge in that look;
+  then look, in each look.
+
+### The concealed pit lid's edge tell: small stakes and a cord (his pick D)
+- **He said:** *"Concealed pit lid: option D."*
+- **Pictures:** `g34_raw/tell_D_stake_cord.png` (the edge strip) and `g3_options/pitlid_D_stake_cord.png` (the scene
+  over soil, sand and grass).
+- **The player sees:** a covered pit looks like the ground around it. Along its edge are small dark stakes and a thin
+  cord over a tucked tarp edge.
+- **What a builder must do:** this is the tell of the entry "Concealed pits, his new design" above. Today's lid is a
+  plank-lattice building picture (`RM_PitCover_PlankLattice`). The new lid draws the ground's own terrain on its face and
+  lays the strip along every border cell edge. That needs the Designer pass of that entry first.
+- **Check:** look at a covered 3 x 4 region on soil, sand and grass at play zoom.
+
+### The swale floor: mulch over dark moist loam (his pick A)
+- **He said:** *"Swale: Option A."*
+- **Pictures:** `g9_11_options/swale_A_mulch_loam_texture.png` (1024 px; one cell is 1/16 of it) and
+  `g9_11_options/swale_A_mulch_loam.png` (six swale cells across vanilla Soil).
+- **The player sees:** the swale is a floor of damp mulch over dark loam.
+- **What a builder must do:** use this texture as the `texturePath` of the swale's TerrainDef when
+  `RIMMANDRAKE_REBUILD_SWALE_AS_SOAKING_FLOOR_NOT_FURNITURE` (above) rebuilds the swale as a floor. Today the swale is
+  a Building that draws one 1 x 1 picture. This texture tiles over 16 x 16 cells, so in that 1 x 1 picture it would
+  shrink 256 cells of mulch into one cell.
+- **Check:** the acceptance test of that entry; then look at a line of swale cells at play zoom.
+
+### The tossed flame: a bundle of oil-soaked rags with a ribbon of dark smoke (his picks A and B)
+- **He said:** *"Tossed flame: option A with option B smoke."*
+- **Pictures:** `g34_raw/flame_A_rag_bundle.png` (the object), `g34_raw/trail_B_smoke_ribbon.png` (the trail),
+  `g4_options/toss_A_rag_bundle.png` (the two together in flight).
+- **The player sees:** when a colonist tosses a flame (`RM_TossFlame`), a burning bundle of rags flies to the spot with
+  a ribbon of dark smoke and embers behind it, and the fire starts where it lands.
+- **What a builder must do:** today the toss draws nothing in flight. Build the flying object and its trail, as in the
+  entry "The toss-a-flame animation" above.
+- **Check:** look; a capture sequence of one toss.
+
+### One look icon per look in every four-looks menu: the emblems (his pick A)
+- **He said:** *"Four placeholder art (icons): Option A please."*
+- **Pictures:** `g5_options/icon_A_Scrapper.png`, `g5_options/icon_A_Industrial.png`, `g5_options/icon_A_Modern.png`,
+  `g5_options/icon_A_Futuristic.png` (128 px each: scrap plate, hazard gear, blue pipe elbow, white hexagon).
+- **The player sees:** every menu that offers the four looks shows the same emblem for each look.
+- **What a builder must do:** today each look option shows its thing's own picture (`StyleDef.UIIcon`, for example in
+  `PipeLook.cs`, `RM_Weir.cs` and `RM_SuspensionPatches.cs`). Add one shared piece that names the emblem of each look,
+  and make each four-looks menu use it. The build-menu picture of each styled thing stays. Gimme Some Slack's menus use
+  the same looks: under the rule for a need that crosses two mods, the mod whose code holds the shared piece is the home.
+- **Check:** offline, each four-looks menu's options read their icon from the shared piece; then look at one menu.
+
+### The south railing of the steel bridge draws over a pawn on the bridge
+- **He said:** *"Steel bridge: fence should not "lean away" from the bridge in both directions, but "lean away" to the
+  north and "lean over" to the south, like other game perspectives, and should be over walking pawns on the bridge
+  (from the south only of course)."*
+- **The player sees:** the north railing leans away from the viewer. The south railing leans toward the viewer and
+  draws over a pawn that walks on the bridge. The north railing never draws over a pawn.
+- **What a builder must do:** draw the south edge of `Building_SuspensionRailing` at an altitude above a pawn on the
+  deck, and the north edge below it. The redraw of the railing pictures is the item named above.
+- **Check:** offline, the south edge's altitude is above the pawn's and the north edge's is below; then look.
+
+### Neighbouring gravel piles join into one larger pile
+- **He said:** *"Gravel type A is better, and we should make neighboring piles join together into a larger pile
+  visually."*
+- **Picture:** the installed `Textures/Things/Item/Resource/FlowWorks/RM_Gravel.png` (his pick A).
+- **The player sees:** gravel stacks on cells side by side read as one larger heap, not a row of separate heaps.
+- **What a builder must do:** a linked or neighbour-aware graphic for `RM_Gravel`, with pictures for the joined edges.
+- **Check:** look at a 3 x 3 block of gravel stacks and at one lone stack.
+
+### The sign over a body under tar serves a dead animal too
+- **He said:** *"Sign over a body option A, though it should likely be more generic so we can use it for animals too."*
+- **The player sees:** any corpse fully under tar or another opaque liquid, of a person or of an animal, shows the same
+  sign.
+- **What a builder must do:** the entry "A body fully under tar or another opaque liquid shows a sign" above draws its
+  sign for every corpse, not only a humanlike one. The redraw of the sign picture is the item named above.
+- **Check:** offline, a dead animal and a dead colonist under tar each get the sign.
