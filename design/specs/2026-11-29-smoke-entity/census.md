@@ -253,6 +253,19 @@ events, smoke "all over". All three need the same parts, in some form:
   "sealed rooms". Entry 1 holds; §A need that crosses two mods is not engaged; GUIDING_PRINCIPLES entry 4 holds only if
   the hediff is added.
 
+### GUIDING_PRINCIPLES entry 2 (a visible effect with no meaning is removed, not confined)
+
+- **A and B hold it.** Smoke that the engine draws has a meaning in play (sight, lungs, wind), so it is no empty effect.
+  Pure decoration may stay (entry 2 keeps decorative atmosphere): river steam, rite puffs, the boil shroud. Two of our
+  rows come close to the line and the engine gives each a meaning or a plain label of decoration: the Long Shade haze,
+  which dims the light but draws no smoke and harms nobody, and the Explosive Knockback column, which looks like a dark
+  smoke and does nothing. Under A or B both can declare a thin real smoke. Neither is confined to a biome under any
+  option.
+- **C holds it only in part.** More vanilla `Smoke` flecks from every fire have no effect in play; they are atmosphere,
+  which entry 2 allows. But a dark plume over a burn that suggests "do not breathe this" and does nothing breaks entry 4
+  (an effect that implies harm is true), unless the BlindSmoke hediff is added, which then also chokes every smoke
+  grenade.
+
 ### Comparison
 
 | | A: in FlowWorks | B: its own contract engine | C: vanilla only |
