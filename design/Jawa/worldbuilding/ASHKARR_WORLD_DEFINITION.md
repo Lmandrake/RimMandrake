@@ -108,6 +108,45 @@ elevation but leaves temperature to the mod, the world will look right and be
 uninhabitable where the people are. This is exactly the kind of defect that passes every
 numeric check.
 
+## 2c. The planetary wind: two opposed cells that meet in the Stormwall
+
+This section is the single cited source for the wind of Ash'karr. The ruling is R4 of
+`design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md` (owner, 2026-09-07). He stated it again on 2026-11-30.
+
+**The owner's words, 2026-11-30:**
+
+> The mod should respect ANY instantaneous wind direction. But for our Utinni setting, there is an overall wind that
+> flows from the terminator to the sub-solar point (along the ground) because the air is so violently heated and raised
+> at the sub-solar point. Then it flows outward at high altitude (not player experienced) back to the terminator. The
+> same pattern repeats on the night side in reverse, with air falling at the coldest anti-solar point, then oozing back
+> to the terminator along the ground, then violently rising up at contact with the warmer day-side atmosphere, then
+> tumbling back to the anti-solar point at high altitude (not player experienced). The two atmospheres disagree in
+> vertical velocity at the terminator, producing a continuous storm-wall that makes for horrific weather over terminator
+> biomes and damages the ship if not prepared as it seeks to enter the night side.
+
+**The model, in arc** (arc 0 is the sub-solar point, arc 90 is the terminator, arc 180 is the anti-solar point):
+
+| where | at the ground (the player's wind) | at high altitude (the player never feels it) |
+|---|---|---|
+| day side, arc 0 to 90 | from the terminator toward the sub-solar point | from the sub-solar point out to the terminator |
+| the sub-solar point | the air is heated and rises | |
+| night side, arc 90 to 180 | from the anti-solar point toward the terminator | from the terminator back to the anti-solar point |
+| the anti-solar point | the coldest air falls | |
+| the terminator | the night-side ground wind meets the warm day-side air and rises | the two return flows part |
+
+- **On both sides the prevailing ground wind blows toward the sun.** A thing that the wind carries along the ground
+  (sand, ash, smoke, a leaning plant) goes toward the sub-solar point. Shadows point the other way.
+- **The Stormwall** stands at the terminator, all the way round. The two cells disagree there in vertical velocity. The
+  Stormwall gives the terminator biomes their weather: the volatile precipitates, the lightning. It damages a ship that
+  enters the night side unprepared.
+- **Ash and smoke that reach the desert against the ground wind** ride the high return flow of the day side (R4).
+- **The superrotating wind** is a periodic addition at altitude. It is why the world is not a clean bullseye. It is not
+  the planetary wind (R4).
+- **Local wind can dominate at the ground:** elevation, water and other local factors make local weather, and the high
+  mountain ranges are the extreme case (R4).
+- **For mods.** A mod of the generic tier reads the wind as it blows at each moment, from any direction, and names no
+  planet. The prevailing bearing above is data of the Utinni setting.
+
 ## 3. The gazetteer — every named place, in (arc, bearing)
 
 ### Water — 5.19% liquid, 6.46% counting ice

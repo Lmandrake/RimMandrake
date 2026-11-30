@@ -115,6 +115,9 @@ circulation. Owner's words, 2026-09-07:**
 (antistellar sink), `design/concepts/LongShade/rewrite_choices.md` (old Long Shade sheet; deleted 2026-11-28) (ash route), and the world-def's weather
 section, which should carry this model in full as the single cited source.
 
+**Carried, 2026-11-30:** `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §2c holds the model in full, with
+the owner's restatement of that day.
+
 ---
 
 ## R5 — FUEL: THE FINDING IS REJECTED. TWELVE SOURCES ARE EVIDENCE OF SCARCITY

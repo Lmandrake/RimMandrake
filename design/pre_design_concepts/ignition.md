@@ -60,6 +60,39 @@ does not only run from all this. The player reads it, fights it with water and w
 - **What does he watch first?** Smoke that he can see. Or the physics under it. Or one great scene (the Burn from
   upwind). Or the ash storm. Or the green geyser. Section 7 gives six ladders.
 
+## Settled by him on 2026-11-30
+
+His words, about 7:10 AM PST, after the Conductor's summary of the choices:
+
+> Whole fire selected, own mod. 3) Fire you can fight that's made vicious by the wind (and calmed by the calm). Plumes
+> to avoid, fire that visibly REACTS to the wind, pawns that scatter when terrible smoke plumes get in their eyes.
+> Finally gives a reason to wear gas masks. The mod should respect ANY instantaneous wind direction. But for our Utinni
+> setting, there is an overall wind that flows from the terminator to the sub-solar point (along the ground) because the
+> air is so violently heated and raised at the sub-solar point. Then it flows outward at high altitude (not player
+> experienced) back to the terminator. The same pattern repeats on the night side in reverse, with air falling at the
+> coldest anti-solar point, then oozing back to the terminator along the ground, then violently rising up at contact
+> with the warmer day-side atmosphere, then tumbling back to the anti-solar point at high altitude (not player
+> experienced). The two atmospheres disagree in vertical velocity at the terminator, producing a continuous storm-wall
+> that makes for horrific weather over terminator biomes and damages the ship if not prepared as it seeks to enter the
+> night side. This should already be in canon for the world, I've explained this verbatim. Please find that reference
+> and let's make sure it's up to modern snuff.
+
+What these words settle:
+
+- **Size (section 6, section 8):** the Whole Fire. One mod holds fire, smoke, gas and ash.
+- **Packaging:** a mod of its own, `mandrake.rm.ignition`, not a kit inside Baroque Biomes.
+- **What he watches first (section 7):** fire that he can fight, made vicious by the wind and calmed by the calm; plumes
+  to avoid; fire that visibly reacts to the wind; pawns that scatter when a terrible plume gets in their eyes; a reason
+  to wear a gas mask.
+- **The wind (section 8, "Which way does the planet's wind blow"):** Ignition reads the wind of the moment, from any
+  direction, and names no planet. The prevailing wind of the Utinni setting is ruled: the ground wind blows toward the
+  sub-solar point on both sides, and the Stormwall stands at the terminator. The single source is
+  `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md` §2c. Of the two texts that disagreed, the weather proposal
+  was corrected on 2026-11-30, and the default of Moving Dunes (`DuneWindBearing.cs`: away from the sun) is a ticket.
+
+Not yet answered by him: the smaller choices of section 8 (every vanilla fire, whether smoke and gas kill, when
+anything leaves Pyrelands, the tossed flame and FlowWorks, the engine).
+
 ## 1. His words
 
 From the OWNER shard, the `file` event of this item, 2026-11-30T03:53:11Z (about 7:53 PM PST 2026-11-29):

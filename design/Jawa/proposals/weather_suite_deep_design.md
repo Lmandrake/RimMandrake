@@ -156,10 +156,13 @@ worth a spike to confirm the comp exposes a clean external hook before committin
 ## 4. The great pressure tides — wind you can set a calendar by
 
 **The physics.** A tidally-locked atmosphere with a permanent hot pole and a
-permanent cold pole does not stay still: dayside air perpetually rises and flows
-toward the nightside aloft, nightside air sinks and flows back along the surface
-— a standing circulation cell, not a season-driven one, because nothing here
-changes with a year. Layer onto that the world's **rotation-free geometry**
+permanent cold pole does not stay still. There are two opposed circulation cells
+(owner, 2026-09-07 and 2026-11-30; `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md`
+§2c). On the day side the ground wind runs from the terminator to the sub-solar
+point, the air rises there, and it returns to the terminator at high altitude.
+On the night side the air sinks at the anti-solar point, runs along the ground
+to the terminator, rises in the Stormwall, and returns at high altitude. The
+cells stand all year, because nothing here changes with a year. Layer onto that the world's **rotation-free geometry**
 (no day/night cycle to break the pattern up) and the honest physical prediction
 is a **slow, planet-scale sloshing** — pressure building on one hemisphere,
 releasing toward the other, on a cycle set by the atmosphere's own thermal mass

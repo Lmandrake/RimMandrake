@@ -54,7 +54,7 @@ A biome is a *reasoned intersection* of a regime, a temperature, and an anomaly.
 
 **Energy regimes** — deep dayside (eternal noon, no diurnal cycle at all) · mid
 dayside · **terminator band** (permanent low-angle light, the water, and the
-day→night convection winds) · deep nightside (eternal dark, geothermal only).
+Stormwall, where the two wind cells meet: world definition §2c) · deep nightside (eternal dark, geothermal only).
 
 **Anomalies that break the ring** — water · volcanism/vents · altitude · impact
 scars · chemistry · wind corridors · and, uniquely to this world, **ancient wreck
