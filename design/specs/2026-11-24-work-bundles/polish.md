@@ -6,7 +6,4 @@
 
 ## (fresh read, WB-pipeline-read-rimflow-20261128-232156, 2026-11-28)
 
-- `src/RimMandrake/rimflow/selftest_work_bundle.py` line 267: the clause `W.live_bundles() == {} or ...` inside the check is redundant.
-- `src/RimMandrake/rimflow/selftest_work_bundle.py` line 1182: `live=lambda u: None is W.store_read("no-such")` is a constant True written the long way.
-- `src/RimMandrake/rimflow/selftest_work_bundle.py` line 1539: the onboarding-brief "no cap" check splits on spaces, so "cap," would pass; the regex at line 291 is the stricter form.
 - `boundary.md` DOES NOT SURVIVE: not handled: a lander that raises in `reader_step` (read as rc 4) has no test.

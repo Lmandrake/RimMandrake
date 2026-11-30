@@ -8,6 +8,7 @@ seen failing on the base (work_bundle.py absent).
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -264,7 +265,7 @@ def t_the_record_is_written_at_launch():
     on = W.store_read(bad["id"])
     chk(lambda: rc == 1 and on["state"] == "launch_failed" and "pool full" in on["launch_out"],
         "record: a launch that started nothing reads launch_failed with its output")
-    chk(lambda: W.live_bundles() == {} or "pipeline:judges" not in W.live_bundles(),
+    chk(lambda: "pipeline:judges" not in W.live_bundles(),
         "record: a launch_failed bundle is not live")
 
     def boom(rec, brief):
@@ -1179,7 +1180,7 @@ def t_a_bundle_on_another_host_launches_there():
         and by["H1"]["decision"] == "launched",
         "execute: each member the host took gets the bundle's attempt; one it left out gets none (%s)" % att)
     # the minutes before the worker's first ledger act: the marker is live, the members read in_bundle
-    runs = W.overlay({}, list(systems), W.all_bundles(), live=lambda u: None is W.store_read("no-such"))
+    runs = W.overlay({}, list(systems), W.all_bundles(), live=lambda u: True)
     chk(lambda: runs["H1"].get("bundle") == bid and "bundle" not in runs.get("H0", {}),
         "overlay: a member of a live remote bundle carries its id (%s)" % runs)
     chk(lambda: W.live_bundles().get("pipeline:hooks") == bid, "live_bundles: the remote marker holds its system")
@@ -1537,7 +1538,7 @@ def t_the_onboarding_brief_sorts_before_it_checks():
         and "roles/builder.md" in text[c:], "brief: step A (the sort) comes before step B (the checks) and step C (the work)")
     chk(lambda: FR.STATEMENT[:60] in text and "Old work is filtered" in text and W.POLISH_RULE[:50] in text,
         "brief: carries the fixer rule, the old-work filter and the polish rule")
-    chk(lambda: "$" not in text and "budget" not in text.lower() and "cap" not in text.lower().split(),
+    chk(lambda: "$" not in text and "budget" not in text.lower() and not re.search(r"(?i)\bcap\b", text),
         "brief: states no spend, cap or remainder")
     chk(lambda: "list_onboard.md" not in W.brief(dict(rec, onboard=False), items, {}),
         "brief: a bundle that is no onboarding run keeps the Work Bundle brief")
