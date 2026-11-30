@@ -1,7 +1,7 @@
 # BOUNDARY: one control store for the settings of both pipelines, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
-the stop, the census and the migration steps). Later tickets add restore and `src/RimMandrake/rimflow/control_snapshot.py`
+the stop, the census, the migration steps and the restore). A later ticket adds `src/RimMandrake/rimflow/control_snapshot.py`
 (the one copy that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
@@ -112,11 +112,16 @@ Deterministic Python (his requirement):
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
 - **every-act-reaches-the-digest-with-its-undo.** (PLANNED: RIMMANDRAKE_SEND_STORE_ACTS_TO_DAILY_DIGEST_WITH_UNDO) The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
   one line for each act since the last digest: the setting, before, after, who, and the `./pipe undo <act>` command.
-- **every-act-is-copied-to-git.** (PLANNED: RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE) `rm-control-acts-export.timer` copies every act of a setting to
-  `infrastructure/state/control/acts.jsonl`, as it does for the switches today.
-- **the-store-is-restored-from-the-acts-file.** (PLANNED: RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE) `control_settings.py restore --from <acts.jsonl> --to <new db>` replays
-  the acts into a new store. The values and the revision of the new store equal those of the store that wrote the file.
-  The restore never writes the live store in place.
+- **every-act-is-copied-to-git.** `rm-control-acts-export.timer` (`src/RimMandrake/rimflow/control_acts_export.py`)
+  copies every act of a setting to `infrastructure/state/control/acts.jsonl`, as it does for the switches. A line of
+  that file ends only at LF: a U+2028 inside the text of an act stays inside its line.
+- **the-store-is-restored-from-the-acts-file.** `control_settings.py restore --from <acts.jsonl> --to <new db>` replays
+  the acts into a new store. The settings (value, revision and act of each row), the acts and the revision of the new
+  store equal those of the store that wrote the file. The restore applies each settings act as the write applied it, and
+  refuses by line a file that the store could not have written (a missing revision, or a value before an act that is not
+  the value that the act says). The restore never writes a store in place: it refuses an existing file, the store of
+  this process and the live store. The restore does not rebuild the tables of `control.py` (switches, runs, holds): it
+  restores the settings.
 
 The copy to SteveDesktop (his answer to decision 3):
 

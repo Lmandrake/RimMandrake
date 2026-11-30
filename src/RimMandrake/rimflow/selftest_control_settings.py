@@ -394,6 +394,92 @@ def t_one_command_shows_every_value(tmp):
     assert code == 0 and "schedule.switch = false" in output, output
 
 
+def history(tmp):
+    """A store with an import, a switch act between settings acts, a set, its undo, and a last set whose why holds
+    U+2028 (a JSONL line ends only at LF). -> (db, settings rows, revision)."""
+    db = start(tmp)
+    C.switch("mod:Graffiti", True, "a switch act between settings acts", p=db, now=100)
+    act = S.set_values({TOTAL: 6, STEVE: 5}, WHY, owner_said="six and five")
+    assert C.undo(act["id"], "put both back", p=db)["ok"]
+    S.set_values({"lane.tags": ["one", "two"], "lane.weights": {"probe": 3}}, WHY)
+    S.set_values({"lane.ratio": 2.5}, "raise the ratio\u2028after review", per_ruling="ruling-1")
+    return db, settings_rows(db), acts(db)[0]
+
+
+def settings_rows(db):
+    with closing(C.connect(db)) as c:
+        return [dict(row) for row in c.execute("SELECT * FROM settings ORDER BY name")]
+
+
+def t_every_act_is_copied_to_git(tmp):
+    import control_acts_export as X
+    db, _, revision = history(tmp)
+    expected = acts(db)[1]
+    assert {row["scope"] for row in expected} >= {"settings", f"settings:{STEP}", "mod:Graffiti"}
+    for row in expected:
+        if row.get("by_card") is None:      # the export leaves out an empty card, as control.export_acts does
+            row.pop("by_card", None)
+    previous = "".join(json.dumps(act, sort_keys=True, ensure_ascii=False) + "\n" for act in expected[:-1])
+    replies = {"rev-parse": "base\n", "hash-object": "blob\n", "read-tree": "", "update-index": "",
+               "write-tree": "tree\n", "commit-tree": "new-tip\n"}
+    with patch.object(X, "_fetch"), patch.object(X, "_published", return_value=previous), \
+            patch.object(X, "_git", side_effect=lambda repo, op, *args, **kwargs: replies[op]) as git, \
+            patch.object(X.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as push:
+        code, lines = X.run(repo=str(tmp), store=db, reading=tmp / "reading.json")
+    assert code == X.OK and lines[-1] == "PUBLISHED new-tip", (code, lines)
+    blob = next(c.kwargs["inp"] for c in git.call_args_list if c.args[1] == "hash-object")
+    copied = [json.loads(line) for line in blob.split("\n") if line]
+    assert copied == expected
+    assert json.loads((tmp / "reading.json").read_text(encoding="utf-8"))["rev"] == revision
+    assert push.call_args_list[0].args[0] == ["git", "-C", str(tmp), "push", "-q", "origin", "new-tip:refs/heads/main"]
+
+
+def restore_command(source, destination):
+    return command(S.main, "restore", "--from", str(source), "--to", str(destination))
+
+
+def t_the_store_is_restored_from_the_acts_file(tmp):
+    db, rows, revision = history(tmp)
+    exported = tmp / "acts.jsonl"
+    assert C.export_acts(exported, p=db) == revision
+    db.unlink()
+    restored = tmp / "restored.db"
+    code, output = restore_command(exported, restored)
+    assert code == 0 and f"revision {revision}" in output, output
+    assert settings_rows(restored) == rows
+    assert acts(restored)[0] == revision
+    with patch.dict(os.environ, {"RM_CONTROL_DB": str(restored)}):
+        assert (S.setting("lane.ratio"), S.setting(TOTAL), S.setting("lane.tags")) == (2.5, 4, ["one", "two"])
+    again = tmp / "again.jsonl"
+    C.export_acts(again, p=restored)
+    assert again.read_bytes() == exported.read_bytes()
+    # It never writes over a store: not an existing file, not the store this process uses.
+    before = restored.read_bytes()
+    code, output = restore_command(exported, restored)
+    assert code != 0 and "already exists" in output and restored.read_bytes() == before, output
+    live = tmp / "live.db"
+    with patch.dict(os.environ, {"RM_CONTROL_DB": str(live)}):
+        code, output = restore_command(exported, live)
+    assert code != 0 and "control store path" in output and not live.exists(), output
+    with patch.object(C, "DEFAULT_DB", str(tmp / "default.db")):
+        code, output = restore_command(exported, tmp / "default.db")
+    assert code != 0 and not (tmp / "default.db").exists(), output
+    # A file that the store could not have written is refused by line, and leaves no store.
+    lines = exported.read_text(encoding="utf-8").split("\n")
+    gap = tmp / "gap.jsonl"
+    gap.write_text("\n".join(lines[:2] + lines[3:]), encoding="utf-8")
+    code, output = restore_command(gap, tmp / "gap.db")
+    assert code != 0 and "line 3" in output and not (tmp / "gap.db").exists(), output
+    last = json.loads(lines[revision - 1])
+    last["before"] = json.dumps({"lane.ratio": 9.0})
+    forged = tmp / "forged.jsonl"
+    forged.write_text("\n".join(lines[:revision - 1] + [json.dumps(last, sort_keys=True, ensure_ascii=False)]) + "\n",
+                      encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and f"line {revision}" in output and "lane.ratio" in output, output
+    assert not (tmp / "forged.db").exists()
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -410,6 +496,8 @@ def main():
         t_only_a_migration_step_writes_a_first_row,
         t_the_census_names_each_unmoved_setting,
         t_one_command_shows_every_value,
+        t_every_act_is_copied_to_git,
+        t_the_store_is_restored_from_the_acts_file,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

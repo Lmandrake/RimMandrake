@@ -13,6 +13,7 @@ from pathlib import Path
 import sqlite3
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(HERE, "..", "Utils")
@@ -551,6 +552,75 @@ def census(step=None, *, root=None):
     return (1, lines) if lines else (0, ["census: no unmoved keys, legacy readers or empty steps"])
 
 
+# ---------------------------------------------------------------- restore (the-store-is-restored-from-the-acts-file)
+
+def _replay_settings(conn, act):
+    """Apply one settings act as _write applied it: an import inserts first rows; a set or an undo updates rows whose
+    current values equal the act's before. A file that the store could not have written is refused."""
+    kind, after, before = act["kind"], json.loads(act["after"]), json.loads(act["before"])
+    if kind not in ("import", "set", "undo") or not isinstance(after, dict) or not isinstance(before, dict) or not after:
+        raise ValueError(f"settings act {act['id']} is not an import, a set or an undo of a map")
+    if (kind == "import") != (act["scope"] != SCOPE) or (kind != "import" and before.keys() != after.keys()):
+        raise ValueError(f"settings act {act['id']}: {kind} in scope {act['scope']} with keys {sorted(before)}")
+    for name, value in sorted(after.items()):
+        row = conn.execute("SELECT value FROM settings WHERE name=?", (name,)).fetchone()
+        if kind == "import":
+            if row is not None:
+                raise ValueError(f"{name} is imported twice")
+            conn.execute("INSERT INTO settings (name, value, rev, act) VALUES (?,?,?,?)",
+                         (name, _json(value), act["rev"], act["id"]))
+            continue
+        if row is None or row["value"] != _json(before[name]):
+            raise ValueError(f"{name} is {row['value'] if row else 'absent'} before {act['id']}, "
+                             f"the act says {_json(before[name])}")
+        conn.execute("UPDATE settings SET value=?, rev=?, act=? WHERE name=?",
+                     (_json(value), act["rev"], act["id"], name))
+
+
+def _replay(source, store):
+    """Replay every act of `source` into the new store `store`. -> its revision."""
+    C.init(store)
+    with source.open(encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    with C.txn(store) as conn:
+        columns = [row["name"] for row in conn.execute("PRAGMA table_info(acts)")]
+        for number, line in enumerate(lines, 1):
+            try:
+                act = json.loads(line)
+                if not isinstance(act, dict) or set(act) - set(columns) or set(columns) - set(act) - {"by_card"}:
+                    raise ValueError("not a whole act row")
+                if type(act["rev"]) is not int or act["rev"] != number or act["id"] != "ct_%06d" % number:
+                    raise ValueError("expected act ct_%06d at revision %d" % (number, number))
+                conn.execute("INSERT INTO acts (%s) VALUES (%s)" % (",".join(act), ",".join("?" * len(act))),
+                             list(act.values()))
+                if (act["scope"] or "").split(":", 1)[0] == SCOPE:
+                    _replay_settings(conn, act)
+            except (ValueError, TypeError, KeyError, sqlite3.Error) as exc:
+                raise C.Refused(f"{source} line {number}: {exc}") from exc
+        conn.execute("UPDATE meta SET v=? WHERE k='rev'", (str(len(lines)),))
+    with closing(sqlite3.connect(store)) as conn:
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    return len(lines)
+
+
+def restore(source, destination):
+    """Build a new store at `destination` from the acts export `source`. Never writes a store in place: an existing
+    file, the store this process uses and the live store are refused. -> the revision."""
+    source, destination = Path(source), Path(destination)
+    stores = {Path(p).resolve() for p in (C.DEFAULT_DB, os.environ.get("RM_CONTROL_DB")) if p}
+    if destination.resolve() in stores:
+        raise C.Refused(f"{destination} is a control store path; restore to a new path")
+    if os.path.lexists(destination):
+        raise C.Refused(f"{destination} already exists; restore to a new path")
+    with tempfile.TemporaryDirectory(prefix=".control-restore-", dir=destination.parent) as tmp:
+        staged = Path(tmp) / "restored.db"
+        revision = _replay(source, staged)
+        os.link(staged, destination)        # whole, and never over a file that appeared meanwhile
+    return revision
+
+
 def handles_set(args):
     """Dispatch two-or-more name/value pairs and the original MOD RESOURCE N form."""
     flags_with_values = {"--why", "--owner-said"}
@@ -618,9 +688,14 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("census").add_argument("--step")
     commands.add_parser("migrate").add_argument("step")
+    back = commands.add_parser("restore", help="build a new store from an acts export")
+    back.add_argument("--from", dest="source", required=True)
+    back.add_argument("--to", dest="destination", required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "census":
+        if args.command == "restore":
+            code, lines = C.OK, [f"restored revision {restore(args.source, args.destination)} to {args.destination}"]
+        elif args.command == "census":
             code, lines = census(args.step)
         else:
             act, already = migrate(args.step)
@@ -631,6 +706,9 @@ def main(argv=None):
     except C.Unreadable as exc:
         print(f"CONTROL UNREADABLE: {exc}")
         return C.UNREADABLE
+    except OSError as exc:
+        print(f"FAILED: {exc}")
+        return C.FAILED
     print("\n".join(lines))
     return code
 
