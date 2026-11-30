@@ -1,0 +1,3 @@
+A pinned art sheet built in a helper clone cannot be served from the seat clone after that helper clone returns to the pool: its img/ thumbnails and scale panels are untracked, so the sheet fails gate req 2 and 15 there (13 FlowWorks sheets, 2026-11-29). Repair: rebuild each sheet sheet-only in the seat clone from its committed <name>.subjects.json (art_sheet.generate_biome(biome, census, None, date, sheet_only=True)); the snapshot changes only 'built' and the decisions stay byte-identical.
+item: RIMMANDRAKE_SERVE_FLOWWORKS_ART_SHEETS_ONE_PICTURE_EACH_FOR_THE_LOOK
+home: skills/rimworld-review-sheets/references/traps.md
