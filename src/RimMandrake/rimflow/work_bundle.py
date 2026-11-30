@@ -517,6 +517,24 @@ def new_record(system, members, why, pipeline, now, launched_by=None, onboard=Fa
     return rec
 
 
+ITEM_FIELDS = ("state", "blocked", "blocked_on", "blocked_also", "blocked_kind", "blocked_until", "blocked_lift_at",
+               "blocked_reason", "wait_until", "wait_reason", "released_dependents", "superseded_by")
+
+
+def _item_view(items):
+    """-> `items` as start_check reads them: a ledger Item stays itself; a dict (a caller's plain record) is read as an
+    Item whose missing fields are absent."""
+    import types
+    if not any(isinstance(x, dict) for x in items.values()):
+        return items
+    def one(k, x):
+        d = dict.fromkeys(ITEM_FIELDS)
+        d.update(x)
+        d.setdefault("id", k)
+        return types.SimpleNamespace(**d)
+    return {k: one(k, x) if isinstance(x, dict) else x for k, x in items.items()}
+
+
 def ready_split(ids, items, now, refused, held, leased, stale=None):
     """-> ([ready ids], {left-out id: reason}). refused(id) -> the refusal text since its last other event or None;
     held(id) -> the owner's hold text or None; leased(item) -> True under another live lease, or the reason a run holds
@@ -524,15 +542,16 @@ def ready_split(ids, items, now, refused, held, leased, stale=None):
     block has no end and is idle past the age line (list_dispatch.endless_stale), or None: such a block does not keep
     the ticket out; the run settles it first (mod_members)."""
     import start_check as SC
+    view = _item_view(items)
     ready, out = [], {}
     for i in ids:
         it = items[i]
         lw = leased(it)
-        p = SC.check(items, it, now)        # the one answer of every launcher (design/specs/2026-11-30-one-start-check)
+        p = SC.check(view, view[i], now)        # the one answer of every launcher (design/specs/2026-11-30-one-start-check)
         if p is not None and p.kind == "blocked" and stale and stale(it):
             # an endless block idle past the age line lets an old ticket through (the run settles it first); a dated
             # wait ahead still keeps it out
-            p = SC.check_facts(dict(SC.facts(items, it, now), blocked=False), now)
+            p = SC.check_facts(dict(SC.facts(view, view[i], now), blocked=False), now)
         why = ((lw if isinstance(lw, str) else "it is under another live lease (%s)" % _g(it, "owner")) if lw else
                p.why if p is not None else refused(i) or held(i))
         if why:
