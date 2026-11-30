@@ -50,6 +50,13 @@ MANNER = {
     "RM_SuspensionDeck_Heavy_Scrapper": ("heavy_bridge_Scrapper_B", "Scrapper", "RM_SuspensionDeck_Heavy",
                                          "Scrapper/RM_SuspensionDeck_Steel_Post", "Chain"),
 }
+# style defName -> (cable file, cableThick, his picked file under art_source): a later pick of his that replaced the cable
+# of the 2026-11-22 pick (2026-11-29: "Heavy bridge Scrapper: option A. Industrial: option A."; the picked render,
+# NextArt_2026-11-29/g1_bridges.py heavy_<look>_A, draws the wire at cable_w x 1.0; selftest_flowworks_art_picks_1129.py)
+LATER_CABLE = {
+    "RM_SuspensionDeck_Heavy_Scrapper": ("WireScrapper", 0.0425, "NextArt_2026-11-29/g1_cables/wire_scrapper.png"),
+    "RM_SuspensionDeck_Heavy_Industrial": ("WireIndustrial", 0.05, "NextArt_2026-11-29/g1_cables/wire_industrial.png"),
+}
 PIECES = ("root", "mid", "tip", "solo")
 
 
@@ -120,7 +127,11 @@ def check(canfail=False):
         pairs = [(os.path.join(TEX, R, look, "%s_Strip_%s.png" % (base, p)),
                   os.path.join(GEN, "generated", "tiles", "%s_%s.png" % (key, p))) for p in PIECES]
         pairs.append((os.path.join(TEX, R, post_path + ".png"), os.path.join(GEN, "generated", "posts", post + ".png")))
-        pairs.append((os.path.join(TEX, R, "Cables", "RM_Cable_%s.png" % cab), os.path.join(GEN, "generated", "cables", cable + ".png")))
+        if style in LATER_CABLE:
+            cab, _, src = LATER_CABLE[style]
+            pairs.append((os.path.join(TEX, R, "Cables", "RM_Cable_%s.png" % cab), os.path.join(HERE, "art_source", src)))
+        else:
+            pairs.append((os.path.join(TEX, R, "Cables", "RM_Cable_%s.png" % cab), os.path.join(GEN, "generated", "cables", cable + ".png")))
         for inst, src in pairs:
             if not os.path.exists(inst):
                 fails.append("not installed: %s" % os.path.relpath(inst, HERE))
@@ -155,11 +166,14 @@ def check(canfail=False):
         if e is None:
             fails.append("%s: no RM_DeckArtExtension (the game draws the old art)" % style)
             continue
+        cab = LATER_CABLE[style][0] if style in LATER_CABLE else cab
         paths = {"strip": R + look + "/" + base + "_Strip", "post": R + post_path, "cable": R + "Cables/RM_Cable_" + cab}
         for k, v in paths.items():
             if e.findtext(k) != v:
                 fails.append("%s: %s is %r, want %r" % (style, k, e.findtext(k), v))
         _, _, want = want_ext(key)
+        if style in LATER_CABLE:
+            want["cableThick"] = LATER_CABLE[style][1]
         for k, v in want.items():
             got = e.findtext(k)
             if canfail and style.endswith("Futuristic") and k == "sagLow":

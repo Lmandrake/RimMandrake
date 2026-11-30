@@ -254,13 +254,13 @@
       <li Class="RimMandrake.FlowWorks.Pits.RM_DeckArtExtension">
         <strip>RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Heavy_Strip</strip>
         <post>RimMandrake/FlowWorks/SuspensionBridge/Scrapper/RM_SuspensionDeck_Steel_Post</post>
-        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Chain</cable>
+        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_WireScrapper</cable>  <!-- his pick A, 2026-11-29: the chain became a thin steel wire rope (g1_bridges.py heavy_Scrapper_A, cable_w 0.0425) -->
         <deckWidth>0.84</deckWidth>
         <postHeight>1.35</postHeight>
         <postWidth>0.13</postWidth>
         <postOut>0.09</postOut>
         <postInset>0.16</postInset>
-        <cableThick>0.114</cableThick>
+        <cableThick>0.0425</cableThick>
         <fan>1</fan>
         <doubled>true</doubled>
         <sagLow>0.22</sagLow>
@@ -285,13 +285,13 @@
       <li Class="RimMandrake.FlowWorks.Pits.RM_DeckArtExtension">
         <strip>RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Strip</strip>
         <post>RimMandrake/FlowWorks/SuspensionBridge/Industrial/RM_SuspensionDeck_Heavy_Post</post>
-        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Black</cable>
+        <cable>RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_WireIndustrial</cable>  <!-- his pick A, 2026-11-29: the thick black rope became a thin black steel cable (g1_bridges.py heavy_Industrial_A, cable_w 0.05) -->
         <deckWidth>0.84</deckWidth>
         <postHeight>1.35</postHeight>
         <postWidth>0.13</postWidth>
         <postOut>0.09</postOut>
         <postInset>0.16</postInset>
-        <cableThick>0.081</cableThick>
+        <cableThick>0.05</cableThick>
         <fan>1</fan>
         <doubled>true</doubled>
         <sagLow>0.22</sagLow>

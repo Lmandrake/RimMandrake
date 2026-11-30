@@ -99,7 +99,7 @@
 
   <!-- DRAWBRIDGE phase 6 (R7): the gate leaf, built in the wall line beside a leaf's hinge anchor (one per lane). It draws its
        picked art shut/open in its bridge's material and look (Building_DrawbridgeGate.DrawAt, DrawbridgeArtPaths.Gate); the
-       vanilla door below is the menu icon and the stand-in where no picture exists for a state. -->
+       vanilla door below is the stand-in where no picture exists for a state; the menu icon is his pick B. -->
   <ThingDef ParentName="DoorBase">
     <defName>RM_DrawbridgeGate</defName>
     <label>drawbridge gate</label>
@@ -112,7 +112,8 @@
         <enabled>false</enabled>
       </damageData>
     </graphicData>
-    <uiIconPath>Things/Building/Door/DoorSimple_MenuIcon</uiIconPath>
+    <!-- his pick B, 2026-11-29 ("Option B Drawbridge gate menu icon."): the gate half open -->
+    <uiIconPath>Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeGate_MenuIcon</uiIconPath>
     <stuffCategories>
       <li>Woody</li>
       <li>Metallic</li>

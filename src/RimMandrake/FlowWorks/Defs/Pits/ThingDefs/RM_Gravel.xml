@@ -2,16 +2,15 @@
 <!-- DIG_SPOIL_BUILD_GRAVEL_PAYS_ITS_WAY (owner 2026-10-25): "The gravel (broken rock) that it produces should be able to
      satisfy some recipies"; "it takes 1 gravel or 2 chunks to put it all back in again". Left by cuts through rock or rubble
      ground and by a rock wall mined without a chunk; spent filling pits back in. Not a StoneChunks thing: it is no chunk.
-     Placeholder art: vanilla rubble (art item filed). -->
+     Art: his pick A of 2026-11-29 ("Gravel type A is better"). -->
 <Defs>
   <ThingDef ParentName="ResourceBase">
     <defName>RM_Gravel</defName>
     <label>gravel</label>
     <description>Broken rock: the spoil of a pit cut through stone or rubble, or of a rock wall that gave no whole chunk. One load fills a dug pit back in a level, and some concrete-making recipes take it in place of a stone chunk.</description>
     <graphicData>
-      <texPath>Things/Filth/RubbleRock</texPath>
-      <graphicClass>Graphic_Random</graphicClass>
-      <color>(150,145,138)</color>
+      <texPath>Things/Item/Resource/FlowWorks/RM_Gravel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>25</stackLimit>
     <statBases>
