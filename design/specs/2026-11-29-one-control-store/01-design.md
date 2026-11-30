@@ -11,8 +11,8 @@ each:
 - §1 and §8, "98%" and "at most 2%": 2 of the 337 refusals seen were about a settings file. The true share is
   unmeasured, because the search is a floor.
 - §4 option A, group 1: its files carry 24 of the 37 steering acts, not all but 11.
-- §4 option A, the second machine: SteveDesktop cannot ask Archmagi over SSH today (its key is refused). Archmagi
-  sends one copy of all values.
+- §4 option A, the second machine: Archmagi's Windows host refuses SteveDesktop's key; Archmagi's WSL host takes
+  SteveDesktop's Tailscale SSH (`conflicts_remeasure.md` §5, 2026-11-30). Archmagi sends one copy of all values.
 - §4, the costs of options B and C: from the stated basis they are 8 to 21 and 46 to 119 million weighted tokens.
 - §5 and §8, "125 to 216 tests": one settings file alone selects 113 to 127 tests (computed); 173 and 216 were
   measured for a commit that also changed `CLAUDE.md`.
@@ -69,7 +69,8 @@ door have nothing to do with settings (98% of at least 337 in 7 days). A control
   2. The limits and caps: run caps, the stage ceiling, runs per visit, bundle sizes, retry bounds.
   3. Other stores: the account plan, the role schedule, the slot allocator. The game locks never move: a lock says
      who holds a game now, and it is not a setting.
-- **The second machine.** Every run is admitted on Archmagi, also a run that works on SteveDesktop. The test lane on
+- **The second machine.** Each machine admits the runs that it launches in its own store: SteveDesktop's store held
+  316 detached runs on 2026-11-30 (`conflicts_remeasure.md` §5). The test lane on
   SteveDesktop reads his holds, the advancing list and the work switch from its clone today. It would ask Archmagi
   over SSH at each decision (one round trip measured at 1.7 to 2.05 s). If Archmagi does not answer, the lane starts
   nothing and says so.

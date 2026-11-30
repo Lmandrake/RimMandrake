@@ -57,7 +57,8 @@ Sun 2026-11-29, by 5:31 PM PST (the time of the ledger event that holds the word
 7. 53 to 95 tickets a day change pipeline machinery [MEASURED]. So the door's records of what each test reads go out
    of date. The door then falls back to nearly every test.
 8. A refusal took the commit off the run's clone in 169 of the 337 cases [MEASURED].
-9. SteveDesktop reads its settings from its own clone. It cannot ask Archmagi: Archmagi refuses its key [MEASURED].
+9. SteveDesktop reads its settings from its own clone. Archmagi's Windows host refuses its key; Archmagi's WSL host
+   takes its Tailscale SSH [MEASURED, `conflicts_remeasure.md` §5].
 
 So your picture is right about the files, and the pain is wider than the files. One control store is needed. One
 control store will not stop most of the refusals. Section 5 holds the remedies for those.
@@ -174,7 +175,8 @@ lives and in how a reader reaches it.
      group 3 moves too, last, one component at a time: the slot allocator, then the role schedule, then the account
      plan. `./acct` stays, as a command on the store. Each step of group 3 shows equal decisions in the offline
      replay before it lands, and has a tested undo (`boundary.md` §MIGRATION).
-- **The second machine.** Archmagi admits every run, also a run that works on SteveDesktop [MEASURED]. Archmagi sends
+- **The second machine.** Each machine admits the runs that it launches in its own store: Archmagi's held 2,069 runs
+  and SteveDesktop's 316 detached runs on 2026-11-30 [MEASURED, `conflicts_remeasure.md` §5]. Archmagi sends
   SteveDesktop one copy of all values, with its revision and time, at each act and each minute. SteveDesktop's own
   test lane reads that copy. If the copy is too old, the lane starts nothing and says so.
 - **A detached run** reads through the same function, on the machine where it runs, at each decision. It keeps no
@@ -247,7 +249,8 @@ lives and in how a reader reaches it.
 
 ### 5.3 One integration lane for machinery
 
-- **Evidence.** 101 conflicts and 22 push-race refusals in 7 days [MEASURED]. 54 of the 101 conflicts name a generated
+- **Evidence.** 101 conflicts and 22 push-race refusals in 7 days on Archmagi [MEASURED, a floor; with SteveDesktop
+  about 112 and 24, `conflicts_remeasure.md`]. 54 of the 101 conflicts name a generated
   file, a shared list or a shared append file. 25 name code only.
 - **Pushback.** A lane moves each conflict to a run that knows less than the author. First remove the files that
   cause the conflicts: one file per row in place of each shared list, and no generated file in git.
@@ -286,7 +289,7 @@ lives and in how a reader reaches it.
 **What changed because of them:**
 
 - The rule for a missing row is now a stop. Only a recorded migration step writes a first row.
-- The second machine gets one copy of all values with its revision. Archmagi sends it; SteveDesktop cannot ask.
+- The second machine gets one copy of all values with its revision. Archmagi sends it.
 - Option A's cost now holds backup and restore, rules across settings, and clones on older commits.
 - Six census numbers were corrected, and three claims were made narrower (`02m-remeasure.md`).
 - The lane decision stays open until the conflicts are measured again.

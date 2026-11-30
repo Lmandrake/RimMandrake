@@ -19,7 +19,8 @@ from measured parts. UNMEASURED: nobody could look, and the line says where the 
   2026-11-29. 78 records were on disk, in five clones [MEASURED]. A helper clone that was returned takes its records
   with it, so the 78 are the runs of the clones that still exist. No older publish log exists.
 - **Refusals of 7 days.** A literal search of the Claude transcripts changed since 6:15 PM PST 2026-11-22
-  (2,774 files under `~/.claude/projects`, 0 unreadable). The search takes each tool result that holds `REFUSED` and
+  (2,774 files under `~/.claude/projects` on Archmagi, 0 unreadable). SteveDesktop's transcripts were not searched;
+  they held 22 more conflicts and 5 more push races in this window (`conflicts_remeasure.md` §1). The search takes each tool result that holds `REFUSED` and
   one of five publish texts. One row is one distinct refusal text. This run's own transcript is left out.
   - The count is a floor. A run that read its publish through `tail` or `grep` and cut the `REFUSED` line is not
     counted. Two such refusals of today are known from the job records (4:21 PM and 4:50 PM PST).
@@ -62,8 +63,8 @@ All rows MEASURED, 6:16 PM PST 2026-11-29. A second read at 6:40 PM PST found 1,
 - Both pipelines already launch through the store. `control.launch_unit` has 13 callers outside tests, and
   `detached_helper.py` (the launcher of the Workshop Pipeline) is one of them [MEASURED, a search for `launch_unit(`].
 - The store holds no setting of the Workshop Pipeline, and no setting of the Maturation Pipeline that is not per mod.
-- Every one of the 1,991 runs in the store was admitted on Archmagi (`host` column) [MEASURED]. A run that works on
-  SteveDesktop is admitted on Archmagi first. Families: detached 1,410, role 397, left_open_continue 89,
+- Every one of the 1,991 runs in Archmagi's store was admitted on Archmagi (`host` column) [MEASURED]. SteveDesktop
+  has its own store, which admits the detached runs that SteveDesktop launches (`conflicts_remeasure.md` §5). Families: detached 1,410, role 397, left_open_continue 89,
   cert_rerun 42, codex_lane 27, game_deploy 23, three others 1 each.
 - A test process never reaches the live store: `control.db_path()` gives it an empty store of its own [MEASURED, read
   of the code].
