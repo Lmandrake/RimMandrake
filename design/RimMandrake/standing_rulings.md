@@ -3530,7 +3530,8 @@ older weak test is not challenged again. I am about 65% sure nothing slips throu
   that did not make the repair validates each mod repair (§Touching code has a cost, the polish rule).
 - The exit of the blind challenge: the one round is done, and each repair has its fresh validation.
 - A move back into the blind challenge after the version's round is done (a road back from Stage 6 or his walk) opens
-  no new round. The Conductor's steward run (or the Conductor) confirms the move on to Stage 6.
+  no new round. The steward (the Conductor, or a capped run that the Dispatch tick launches for the Conductor's
+  hand step) confirms the move on to Stage 6.
 - A second round in the same version opens only on the Conductor's decision (`maturation.py advance <Mod> --to
   blind_challenge --conductor-decision "..."`, or `pipe add <Mod> blind_cycles_total -1`).
 - This ruling moves no bar of a mod. This ruling changes how much the pipeline challenges checks. This ruling replaced
