@@ -16,3 +16,11 @@ kit from `SETTINGS_KIT_BUILD_GREY_SWITCHES_AT_LAST` is wired into GSS and the Py
 ## criteria
 - `settings_audit.py` shows LeaningScrub `declared` with no notes.
 - `selftest_leaningscrub*.py` pass. Seeing it grey in game is part of the next bridge sitting, not this item.
+
+## refs
+file: src/RimMandrake/LeaningScrub/Source/RM_LeaningScrubMod.cs
+file: src/RimMandrake/LeaningScrub/Source/RM_LeaningScrub.csproj
+
+## verify
+- Offline (A1, built at d322f5f86c9e): `python3 src/RimMandrake/Utils/settings_audit.py` reads LeaningScrub `declared` with no notes.
+- Live (A2): in the Mod Options window of Leaning Scrub, untick the master switch: every other control greys, and its value is kept.
