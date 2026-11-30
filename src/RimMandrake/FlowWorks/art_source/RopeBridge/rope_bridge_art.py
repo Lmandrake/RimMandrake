@@ -15,7 +15,8 @@ Parts (texPaths under Textures/):
   Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope_Post                       a hand-rope post (foot at bottom)
   RimMandrake/FlowWorks/SuspensionBridge/Cables/RM_Cable_Rope                                  hemp rope, runs left to right
   Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionAnchor_Rope_{east,north,south}       bollards moved out to the sides
-  Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope                            the menu icon (runs north)
+  Things/Building/FlowWorks/SuspensionBridge/RM_SuspensionDeck_Rope                            a menu icon candidate (runs north);
+      not installed: the menu icon that ships is his pick A of 2026-11-29 (selftest_flowworks_rope_icon.py)
 Inputs are read from git (the pictures as they were at BASE), so a re-run after install makes the same bytes.
 """
 from __future__ import annotations

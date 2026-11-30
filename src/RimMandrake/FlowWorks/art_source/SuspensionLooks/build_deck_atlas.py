@@ -44,6 +44,18 @@ for look in LOOKS:
             src = f"RimMandrake/FlowWorks/SuspensionBridge/{look}/{part}_{tier}"
             if (TEXROOT / (src + ".png")).is_file():
                 JOBS.append((src, src + "_Atlas", 28))
+# A deck whose menu icon is no longer its deck picture keeps its atlas source here, by the texPath's file name
+# (sources/<name>.png): the rope bridge's menu icon became his pick A (2026-11-29), and its atlas (the blueprint) stays
+# the old plank deck he kept (ccefd127b84a). source_png() reads sources/ before Textures/.
+SOURCES = HERE / "sources"
+
+
+def source_png(src: str) -> Path:
+    """The picture a job's atlas is built from: sources/<name>.png when present, else the texture at src."""
+    own = SOURCES / (src.rsplit("/", 1)[-1] + ".png")
+    return own if own.is_file() else TEXROOT / (src + ".png")
+
+
 for tier in ("Rope", "Timber", "Steel", "Heavy", "SteelGrated", "HeavyGrated"):
     JOBS.append((f"{THINGS}/RM_SuspensionDeck_{tier}", f"{THINGS}/RM_SuspensionDeck_{tier}_Atlas", 26 if tier == "Rope" else 28))
 
@@ -164,7 +176,7 @@ def main():
     for src, dst, band in JOBS:
         if a.only and a.only not in dst:
             continue
-        atlas = build(TEXROOT / (src + ".png"), band)
+        atlas = build(source_png(src), band)
         out = HERE / "out" / (dst.replace("/", "_") + ".png")
         out.parent.mkdir(exist_ok=True)
         atlas.save(out)
@@ -174,7 +186,8 @@ def main():
             import artledger as L
             print("  ", L.install_image(TEXROOT / (dst + ".png"), atlas,
                                         reason="script:src/RimMandrake/FlowWorks/art_source/SuspensionLooks/build_deck_atlas.py",
-                                        provenance={"kind": "derived", "job": "suspension_deck_atlas", "from": src}))
+                                        provenance={"kind": "derived", "job": "suspension_deck_atlas", "from": src,
+                                                    "source_file": str(source_png(src).relative_to(REPO))}))
 
 
 if __name__ == "__main__":
