@@ -13,7 +13,9 @@ page's tests file, which that file's `main()` runs (names it, or the def it is b
                                                            row in boundary_pages.json, the page list beside this file
 
 Exit 0: `promises covered N of N`. 1: a promise has no test, or one `main()` never runs (each named; `promises covered
-N of M`). 3: UNREADABLE, the page or tests file could not be read or parsed, its `main()` is absent or a promised
+N of M`). 0 also: PLANNED, a page before its code (a `PLANNED:` line that names its build item, and a tests file
+not yet written; once the tests file exists the line changes nothing). 3: UNREADABLE, the page or tests file could not
+be read or parsed, its `main()` is absent or a promised
 test runs only with a runtime CLI option (`runtime_optional_test_counted`), its test selection is dynamic, a page has
 no row in boundary_pages.json, or that file cannot be read (cause named, no count printed). 4: NO PROMISES, the page
 lists none.
@@ -33,6 +35,9 @@ PAGES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "boundary_
 SECTIONS = ("PROMISES", "SURVIVES")
 HEAD_RX = re.compile(r"^##\s+(\S+)")
 ENTRY_RX = re.compile(r"^- \*\*(.+?)[.:]?\*\*")
+# A page before its code (standing_rulings.md §A boundary page before pipeline code, Decision 1: the page comes first)
+# says so on a line of its own and names the item that builds it (RIMMANDRAKE_LET_PAGE_LAND_BEFORE_ITS_CODE_PLANNED_LINE).
+PLANNED_RX = re.compile(r"^PLANNED:.*?\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,})\b", re.M)
 
 
 class Unreadable(Exception):
@@ -95,6 +100,16 @@ def promises(page):
     if not seen:
         raise Unreadable("%s: no `## PROMISES` section, so it is not a boundary page this tool can read" % page)
     return out
+
+
+def planned(page):
+    """-> the build item that the page's `PLANNED:` line names, or None (no such line, or it names no item)."""
+    try:
+        with open(page, encoding="utf-8") as f:
+            m = PLANNED_RX.search(f.read())
+    except (OSError, UnicodeDecodeError) as e:
+        raise Unreadable("%s: %s" % (page, e))
+    return m.group(1) if m else None
 
 
 def test_name(promise):
@@ -173,6 +188,11 @@ def check(page, tests):
     """-> exit code, printing the verdict for one page."""
     try:
         names = promises(page)
+        item = planned(page) if names and not os.path.exists(tests) else None
+        if item:
+            print("PLANNED %s: %d promises owed, no code yet; %s builds it, and its tests file %s is not written"
+                  % (page, len(names), item, tests))
+            return 0
         have, run = tests_in(tests, map(test_name, names))
     except Unreadable as e:
         print("UNREADABLE %s" % e)

@@ -144,6 +144,35 @@ def pages_live_in_data_file(td, write):
           (r.returncode, out[-400:]))
 
 
+def a_page_before_its_code(td, write):
+    """RIMMANDRAKE_LET_PAGE_LAND_BEFORE_ITS_CODE_PLANNED_LINE: the standing ruling (§A boundary page before pipeline
+    code, Decision 1) puts the page before the code, but a page whose tests file is not written yet read UNREADABLE and
+    ./publish refused it. A page with a `PLANNED:` line that names its build item reads PLANNED (exit 0) while its tests
+    file does not exist; once the tests file exists, the line changes nothing and each promise needs its test."""
+    page = os.path.join(td, "planned.md")
+    absent = os.path.join(td, "selftest_not_yet.py")
+    body = ("# BOUNDARY: a store not built yet\n\n%s\n## PROMISES\n\n- **a-write-is-typed.** a.\n"
+            "- **a-missing-row-stops.** b.\n")
+    write(page, body % "PLANNED: no code yet; RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME builds it.\n")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 0 and out.startswith("PLANNED") and "2 promises" in out
+          and "RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME" in out and "covered" not in out,
+          "a page before its code (PLANNED line, tests file not written): exit 0, PLANNED, its item and count named",
+          (rc, out))
+    write(page, body % "PLANNED: no code yet, someone builds it.\n")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 3 and "UNREADABLE" in out, "a PLANNED line that names no item: the missing tests file stays UNREADABLE",
+          (rc, out))
+    write(page, body % "")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 3 and "UNREADABLE" in out, "no PLANNED line: the missing tests file stays UNREADABLE", (rc, out))
+    write(page, body % "PLANNED: no code yet; RIMMANDRAKE_BUILD_TYPED_SETTINGS_IN_STORE_STOP_BY_NAME builds it.\n")
+    write(absent, "def t_a_write_is_typed():\n    pass\n\n\ndef main():\n    t_a_write_is_typed()\n")
+    rc, out = run(page, "--tests", absent)
+    check(rc == 1 and "promises covered 1 of 2" in out and "t_a_missing_row_stops" in out and "PLANNED" not in out,
+          "once the tests file exists, the PLANNED line changes nothing: an untested promise is exit 1", (rc, out))
+
+
 def main():
     td = tempfile.mkdtemp(prefix="selftest_boundary_check_")
     page, tests = os.path.join(td, "boundary.md"), os.path.join(td, "selftest_x.py")
@@ -207,6 +236,7 @@ def main():
           "(what ./publish runs) has a test for each promise", (rc, out[-600:]))
     page_only_change(td, write)
     pages_live_in_data_file(td, write)
+    a_page_before_its_code(td, write)
     import shutil
     shutil.rmtree(td, ignore_errors=True)
     print("FAILED %d" % len(FAILS) if FAILS else "PASS selftest_boundary_check")
