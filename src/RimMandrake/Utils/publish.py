@@ -101,14 +101,12 @@ class Refuse(Exception):
 # census.md table 4). A refusal whose every red check is named here keeps the commit on HEAD and names the repair; a
 # check in MECHANICAL is repaired by the door, which commits the repair and checks once more. Any other red (a
 # behaviour test) still takes the commit off HEAD.
-POLISH_DOOR = "polish_door"
 FORM_CHECKS = frozenset({
     "could_not_look_lint.py", "selftest_time_budget_lint.py", "selftest_retired_era_gone.py",
     "selftest_call_deadline_lint.py", "failure_counter_lint.py",        # form lints: how code is written or listed
     "boundary_check.py",                                                 # a promise on a boundary page with no test
     "selftest_calibration_rows_current.py", "selftest_modledger_tree.py",    # a generated file in git is stale
-    POLISH_DOOR,                                                         # a polish line about the run's own file
-})
+})          # the polish door is not here: its refusal takes the commit off HEAD (selftest_polish_door.py)
 _VIEW_REPAIR = re.compile(r"^FAIL\s+VIEW_(?:STALE|MISSING)\s.*modledger\.py views --mod (\S+)\s*$", re.M)
 
 
@@ -2223,16 +2221,14 @@ def _door_with_form_repair(top, changed, landing):
     repairs run, their paths are committed as one `form repair` commit, and the door checks run once more on the
     whole change. Raises Refuse as door_checks does."""
     try:
-        try:
-            polish_door_check(top)
-        except Refuse as e:
-            raise Refuse(str(e), reds=[POLISH_DOOR]) from None
+        polish_door_check(top)
         door_checks(top, changed, landing=landing)
         return
     except Refuse as e:
         if not (form_only(e) and all(os.path.basename(t) in MECHANICAL for t in e.reds)):
             raise
-        paths = sorted({p for t in e.reds for p in MECHANICAL[os.path.basename(t)](top, e.outputs.get(t, "")) or []})
+        # a repair returns the list of paths it changed; an empty list (nothing to repair) refuses below
+        paths = sorted({p for t in e.reds for p in MECHANICAL[os.path.basename(t)](top, e.outputs.get(t, ""))})
         fixed = commit(top, paths, "form repair: %s\n" % ", ".join(sorted(os.path.basename(t) for t in e.reds))) \
             if paths else None
         if not fixed:

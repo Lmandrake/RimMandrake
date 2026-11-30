@@ -100,7 +100,7 @@ def t_every_form_check_is_on_a_door_list(a, b):
     for rel in (P.TREE_CHECKS, "src/RimMandrake/Utils/pipeline_tests.json"):
         d = json.load(open(os.path.join(top, rel), encoding="utf-8"))
         listed |= {os.path.basename(c["test"] if isinstance(c, dict) else c) for c in d.get("checks", d.get("tests", []))}
-    missing = sorted(set(P.FORM_CHECKS) - listed - {P.POLISH_DOOR})
+    missing = sorted(set(P.FORM_CHECKS) - listed)
     assert not missing, missing
 
 

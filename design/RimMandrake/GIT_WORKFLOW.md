@@ -51,7 +51,7 @@ land.sh -m "subject" <path>...                  # land working-tree bytes of the
   2026-11-12; `validation_map_and_rules.md` rule 10).
 - After a red behaviour test, `./publish` takes the commit of this run off HEAD and leaves your files as they were. (If
   HEAD moved during the checks, the commit stays, and the refusal says so.) Fix, then publish the paths again.
-- After a red that is only a fault of form (a form lint, a promise with no test, a stale generated file, a polish line:
+- After a red that is only a fault of form (a form lint, a promise with no test, a stale generated file:
   `FORM_CHECKS` in `src/RimMandrake/Utils/publish.py`), the commit stays on HEAD. Repair what the fix line names, then
   publish the repaired paths. A stale mod-ledger view is repaired by `./publish` itself: it commits the rebuilt view as a
   `form repair` commit, checks once more and lands (page `design/specs/2026-11-30-form-fault-keeps-commit/boundary.md`).

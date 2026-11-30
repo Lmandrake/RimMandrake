@@ -10,10 +10,9 @@ it is found.
 
 ## ACCEPTS
 
-- **a-red-door-check.** A red whole-tree or pipeline check, named by its path, with its output; or a refusal of the
-  polish door (`polish_door`).
-- **the-form-list.** `FORM_CHECKS`: the form lints, `boundary_check.py`, the two stale-file checks and the polish door,
-  by file name. `MECHANICAL`: a check name and its repair, `repair(top, output) -> [changed paths]`.
+- **a-red-door-check.** A red whole-tree or pipeline check, named by its path, with its output. The polish door is not
+  one: its refusal takes the commit off HEAD, as before (`selftest_polish_door.py`).
+- **the-form-list.** `FORM_CHECKS`: the form lints, `boundary_check.py` and the two stale-file checks, by file name. `MECHANICAL`: a check name and its repair, `repair(top, output) -> [changed paths]`.
 
 ## DOES NOT SURVIVE
 
@@ -35,7 +34,7 @@ it is found.
   check, refuses with the commit kept.
 - **the-ledger-view-repair-reads-only-stale-or-missing-views.** `stale_view_mods` takes the mods of `VIEW_STALE` and
   `VIEW_MISSING` findings of `selftest_modledger_tree.py`, never of `VIEW_EDITED`.
-- **every-form-check-is-on-a-door-list.** Every name in `FORM_CHECKS` but the polish door is a check of a door list.
+- **every-form-check-is-on-a-door-list.** Every name in `FORM_CHECKS` is a check of a door list.
 
 ## OFFLINE SIMULATION: no
 
