@@ -59,6 +59,7 @@ LISTED = {
     "Core/CordBuilder.cs::incidentIndexes": "a ConditionalWeakTable: an entry dies with its graph",
     "Core/CordBuilder.cs::finalRepairOwn": "a [ThreadStatic] scratch list refilled on each use",
     "Core/CordBuilder.cs::HopWhy": "a debug trace hook, null in play",
+    "Core/CordBuilder.cs::DrawTrace": "a test hook set only by SelfTest/SlackTieChecks.cs inside a try and nulled in its finally: null in play",
     "Core/CordSlacken.cs::Why": "a debug trace hook (the geometry lab), null in play",
     "Core/CordShape.cs::UnkinkWhy": "a debug trace hook (the shape lab, GSS_UNKINK_TRACE), null in play",
     "Core/CordBuilder.cs::HeapWalkTrace": "a debug trace hook, null in play",
