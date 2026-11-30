@@ -1,0 +1,393 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T17:49:07-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_tank_fill_gauge"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_tank_fill_gauge": {
+   "label": "FlowWorks tanks: the fill gauge on the side",
+   "slug": "flowworks_tank_fill_gauge",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks tanks: the fill gauge on the side \u2014 game art",
+   "lead_html": "<p>His words, 2026-11-23: <i>\"Tanks SHOULD have a clear indicator on the side showing how full they are and what color the liquid is. ... it is also a must.\"</i> and <i>\"No, the indicator would be vertical actually, so you feel like you're peeking in to see actual liquid inside.\"</i></p><p>One row per tank look; each picture shows the tank you picked twice: water at 70 percent (left) and fuel at 30 percent (right). A: an inset vertical window in the shell. B: an external sight-glass tube on two valve blocks. The game would draw the liquid at its real level and colour. The churn while filling and the live graph on the Futuristic tank are design ideas, not pictures, so they are not on this sheet. A judge that did not draw them (GPT) kept all eight. Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_LiquidTank_Scrapper",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_LiquidTank_Scrapper",
+     "defNames": [
+      "RM_LiquidTank_Scrapper"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_LiquidTank_Scrapper"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_LiquidTank_Scrapper found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Scrapper_now.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Scrapper_A.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Scrapper_B.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_LiquidTank_Industrial",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_LiquidTank_Industrial",
+     "defNames": [
+      "RM_LiquidTank_Industrial"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_LiquidTank_Industrial"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_LiquidTank_Industrial found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Industrial_now.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Industrial_A.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Industrial_B.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_LiquidTank_Modern",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_LiquidTank_Modern",
+     "defNames": [
+      "RM_LiquidTank_Modern"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_LiquidTank_Modern"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_LiquidTank_Modern found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_now.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_A.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_B.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      }
+     ],
+     "reopen": true
+    },
+    {
+     "key": "RM_LiquidTank_Futuristic",
+     "kind": "other",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "RM_LiquidTank_Futuristic",
+     "defNames": [
+      "RM_LiquidTank_Futuristic"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_LiquidTank_Futuristic"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_LiquidTank_Futuristic found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_now.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_A.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_B.png",
+       "size": {
+        "drawSize": [
+         4,
+         2
+        ],
+        "footprint": [
+         4,
+         2
+        ],
+        "source": "two 2x2 tanks side by side: water 70 percent, fuel 30 percent"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A and B are the two gauge forms; 'keep what ships now' is the tank with no gauge.",
+    "options": [
+     [
+      "A",
+      "use option A"
+     ],
+     [
+      "B",
+      "use option B"
+     ],
+     [
+      "ship",
+      "keep what ships now"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_LiquidTank_Scrapper": {
+      "prefill": "A",
+      "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+      "context": "The Scrapper liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+     },
+     "RM_LiquidTank_Industrial": {
+      "prefill": "A",
+      "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+      "context": "The Industrial liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+     },
+     "RM_LiquidTank_Modern": {
+      "prefill": "A",
+      "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+      "context": "The Modern liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+     },
+     "RM_LiquidTank_Futuristic": {
+      "prefill": "A",
+      "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+      "context": "The Futuristic liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+     }
+    }
+   }
+  }
+ }
+}

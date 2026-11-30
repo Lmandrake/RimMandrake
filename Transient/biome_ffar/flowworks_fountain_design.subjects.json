@@ -1,0 +1,132 @@
+{
+ "schema": 1,
+ "generated": "2026-11-29T17:54:36-0800",
+ "git_head": null,
+ "biome_order": [
+  "SUBJECTS_flowworks_fountain_design"
+ ],
+ "biomes": {
+  "SUBJECTS_flowworks_fountain_design": {
+   "label": "FlowWorks fountain: pick its design",
+   "slug": "flowworks_fountain_design",
+   "subjects": true,
+   "ground_terrain": "Soil",
+   "title": "FlowWorks fountain: pick its design \u2014 game art",
+   "lead_html": "<p>The fountain that pumps its own rain (FlowWorks 0.2.0), your words of 2026-10-23: <i>\"simple fountains that allow their water to fall out and flow over the ground. The water can be captured in a surrounding ditch then pumped back to the fountain\"</i>.</p><p>Three designs, drawn 2026-10-23 and never ruled. Today's judge (GPT) refused all three for a drawn black outline. Each was redrawn once without it, and the judge kept all three. Each one spills its water out through a front spillway onto the ground. Pick one design. After your pick come its dry picture (fountain off) and its falling-water frames. The fountain has no def yet, so this row is keyed to the liquid pump that sends the water back (the installed columns are the pump's). Nothing is installed until you pick.</p>",
+   "rows": [
+    {
+     "key": "RM_LiquidPump",
+     "kind": "building",
+     "port": null,
+     "donors": [],
+     "pairing": {},
+     "placements": [],
+     "label": "liquid pump",
+     "defNames": [
+      "RM_LiquidPump"
+     ],
+     "commonality_max": null,
+     "twins": [],
+     "artpipe_state_jobs": [],
+     "canon": {
+      "entry": null,
+      "match": null,
+      "images": [],
+      "has_must_show": false,
+      "ruled": false,
+      "wookieepedia": null,
+      "canon_missing_entry": false
+     },
+     "art": {
+      "resources": [
+       {
+        "res": "Things/Building/FlowWorks/Machinery/RM_LiquidPump",
+        "role": "body",
+        "joined_by": "def",
+        "subjects": [
+         "RM_LiquidPump"
+        ]
+       }
+      ],
+      "searched": "live def dump: RM_LiquidPump found"
+     },
+     "reference_textures": [
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_A_r2.png",
+       "size": {
+        "drawSize": [
+         1,
+         1.5
+        ],
+        "footprint": [
+         1,
+         1.5
+        ],
+        "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_B_r2.png",
+       "size": {
+        "drawSize": [
+         1,
+         1.5
+        ],
+        "footprint": [
+         1,
+         1.5
+        ],
+        "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+       }
+      },
+      {
+       "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_C_r2.png",
+       "size": {
+        "drawSize": [
+         1,
+         1.5
+        ],
+        "footprint": [
+         1,
+         1.5
+        ],
+        "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+       }
+      }
+     ],
+     "reopen": true
+    }
+   ],
+   "question": {
+    "key": "pick",
+    "label": "Which picture should this use?",
+    "explain": "A, B or C is the fountain design, named by the letter in the file names.",
+    "options": [
+     [
+      "A",
+      "use design A"
+     ],
+     [
+      "B",
+      "use design B"
+     ],
+     [
+      "C",
+      "use design C"
+     ],
+     [
+      "redraw",
+      "none of these: redraw it (say what in the note)"
+     ]
+    ],
+    "rows": {
+     "RM_LiquidPump": {
+      "prefill": "A",
+      "why": "judge pick: the upper bowl, falling streams and ground spill read best at play zoom",
+      "context": "Which FOUNTAIN design? A: a tiered bowl. B: a spout pillar with two arcs. C: a cairn spring, water stepping down stacked stones. (The installed columns are the liquid pump, the loop's return pump, not a fountain.)"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@6d76025950",
+ "subject": "the Modern hose reel's paid-out hose (Strand_Flat / Strand_Plump), drawn by C# from the reel",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_A_Strand_Flat.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_A_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_A_Strand_Flat_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_B_Strand_Flat.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_B_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/reeltail_B_Strand_Flat_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "reeltail_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Red hose visually matches the drum, connects continuously to the reel, and remains distinct from the ground at play zoom. Checkerboard views show transparent space around the hose.",
+   "redo_brief": "",
+   "notes": "Directly answers the requested colour match. Fine diagonal texture is mostly lost at play zoom, without harming readability."
+  },
+  {
+   "candidate": "reeltail_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Muted red hose remains visibly related to the drum, connected to the reel, and distinguishable from the ground at play zoom. Checkerboard views show transparent space around the hose.",
+   "redo_brief": "",
+   "notes": "Sun-faded colouring is a valid option; its match to the drum is less immediate than A's."
+  }
+ ],
+ "pick": "reeltail_A",
+ "pick_why": "It resolves the red-drum/beige-tail mismatch most clearly while preserving the hose's connection, silhouette and play-scale readability.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "reeltail_A",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "The hose reads as red at both supplied scales and visually matches the drum. No vanilla-human comparison or checkerboard alpha view is visible in the supplied images.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the required vanilla-human scale panel or raw alpha view. The colour change answers the owner's matching request."
+    },
+    {
+     "candidate": "reeltail_B",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "The hose reads as faded red at both supplied scales, with a more subdued appearance than the drum. No vanilla-human comparison or checkerboard alpha view is visible in the supplied images.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given the required vanilla-human scale panel or raw alpha view. The faded colour remains recognizably related to the drum."
+    }
+   ],
+   "pick": "",
+   "pick_why": "Neither candidate clears the brief's mandatory input-completeness check; A provides the closer visible colour match."
+  },
+  {
+   "verdicts": [
+    {
+     "candidate": "reeltail_A",
+     "verdict": "REDO",
+     "violated": "Owner: connection",
+     "quote": "a part floating or disconnected",
+     "seen": "The red hose matches the drum, but a visible brown gap separates its left end from the reel in the scene and scale views.",
+     "redo_brief": "Adjust the C# strand placement or connection artwork so the paid-out hose visibly joins the reel outlet.",
+     "notes": "Colour, texture, play-zoom readability and the shown alpha are acceptable; retain this palette."
+    },
+    {
+     "candidate": "reeltail_B",
+     "verdict": "REDO",
+     "violated": "Owner: connection",
+     "quote": "a part floating or disconnected",
+     "seen": "The faded red hose remains recognizably related to the drum, but the same brown gap separates it from the reel.",
+     "redo_brief": "Adjust the C# strand placement or connection artwork so the paid-out hose visibly joins the reel outlet.",
+     "notes": "The faded palette is acceptable and remains readable; its weaker colour match is a preference, not a refusal."
+    }
+   ],
+   "pick": "",
+   "pick_why": "Neither passes the visible-connection requirement; A is the stronger colour match once that shared gap is repaired."
+  }
+ ]
+}

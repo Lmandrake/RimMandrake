@@ -1,0 +1,122 @@
+{
+ "RM_Gravel": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/gravel_A.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the gravel stack picture, one cell"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/gravel_B.png",
+   "size": {
+    "drawSize": [
+     1,
+     1
+    ],
+    "footprint": [
+     1,
+     1
+    ],
+    "source": "the gravel stack picture, one cell"
+   }
+  }
+ ],
+ "RM_Fleck_LiquidBubble": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/bubble_A_in_pool.png",
+   "size": {
+    "drawSize": [
+     3,
+     2
+    ],
+    "footprint": [
+     3,
+     2
+    ],
+    "source": "bubbles at their fleck size (0.18 cell) in a 3 x 2 cell pool, flat stand-in water"
+   }
+  }
+ ],
+ "RM_HoseReel_Modern": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_now.png",
+   "size": {
+    "drawSize": [
+     6,
+     2
+    ],
+    "footprint": [
+     6,
+     2
+    ],
+    "source": "the Modern reel and 4 cells of its paid-out hose, stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_A.png",
+   "size": {
+    "drawSize": [
+     6,
+     2
+    ],
+    "footprint": [
+     6,
+     2
+    ],
+    "source": "the Modern reel and 4 cells of its paid-out hose, stand-in ground"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/reeltail_B.png",
+   "size": {
+    "drawSize": [
+     6,
+     2
+    ],
+    "footprint": [
+     6,
+     2
+    ],
+    "source": "the Modern reel and 4 cells of its paid-out hose, stand-in ground"
+   }
+  }
+ ],
+ "RM_UniversalPipe": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/icons_A_set.png",
+   "size": {
+    "drawSize": [
+     4.5,
+     1
+    ],
+    "footprint": [
+     4.5,
+     1
+    ],
+    "source": "four 128 px menu icons, left to right Scrapper, Industrial, Modern, Futuristic (UI: no world size)"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/icons_B_set.png",
+   "size": {
+    "drawSize": [
+     4.5,
+     1
+    ],
+    "footprint": [
+     4.5,
+     1
+    ],
+    "source": "four 128 px menu icons, left to right Scrapper, Industrial, Modern, Futuristic (UI: no world size)"
+   }
+  }
+ ]
+}

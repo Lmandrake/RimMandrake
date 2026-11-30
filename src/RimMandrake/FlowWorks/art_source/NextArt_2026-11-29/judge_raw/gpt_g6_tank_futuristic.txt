@@ -1,0 +1,24 @@
+{
+  "verdicts": [
+    {
+      "candidate": "tank_Futuristic_A",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Attached vertical inset window shows blue liquid near 70% and amber liquid near 30%, with visible empty space above each. The gauge remains distinguishable at play zoom and fits the tank's finish.",
+      "redo_brief": "",
+      "notes": "The broad bezel makes the window easy to locate. No visible gauge-related alpha or attachment flaw."
+    },
+    {
+      "candidate": "tank_Futuristic_B",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Vertical sight tube shows the two liquid colours and different fill heights. Both end blocks visibly connect to the shell; the tube reads as attached hardware.",
+      "redo_brief": "",
+      "notes": "The narrower tube is less prominent at play zoom, but its liquid and empty portions remain distinguishable."
+    }
+  ],
+  "pick": "tank_Futuristic_A",
+  "pick_why": "Its larger, clearly framed window makes the liquid level and colour easier to find at play zoom while matching the approved shell."
+}

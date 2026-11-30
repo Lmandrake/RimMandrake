@@ -1,0 +1,45 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A and B are the new pictures on each row, named by the letter in their file names.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_Gravel": {
+   "prefill": "A",
+   "why": "judge pick: its spread of angular fragments reads most clearly as crushed rock",
+   "context": "The gravel item dug from pits. Today it borrows vanilla's rubble picture. A: a heap of angular grey chips with larger shards. B: a low pile of broken stone and darker rock."
+  },
+  "RM_Fleck_LiquidBubble": {
+   "prefill": "A",
+   "why": "judge KEEP; the only option left (B refused)",
+   "context": "The bubbles a sunk geyser sends up. Today they borrow Biotech's vat bubble. A: a clear hot-water bubble with a bright highlight and a pale rim. (B, a bursting bubble, was refused by the judge: it read as splashes.)"
+  },
+  "RM_HoseReel_Modern": {
+   "prefill": "A",
+   "why": "judge pick: matches the drum and reads at play zoom",
+   "context": "The Modern hose reel: its drum is a red firehose; the hose it lays out is beige (reeltail_now). A: the laid hose in the drum's red. B: a sun-faded red."
+  },
+  "RM_UniversalPipe": {
+   "prefill": "B",
+   "why": "judge pick: one round format makes a unified set; each look still differs",
+   "context": "The look icons of every four-looks menu (FlowWorks and Gimme Some Slack): today each menu shows each look's own thing. A: emblems (scrap plate, hazard gear, blue pipe elbow, white hexagon with a cyan line). B: round badges (riveted scrap disc, hazard ring, brushed aluminium with blue enamel, white disc with a cyan ring). The installed columns above are the pipe's own pictures."
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "sheet": "flowworks_fountain_design_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:03:16-0800",
+ "caught": "The 2026-10-23 designs were refused by today's judge for a drawn black outline (B1a, round 1); each redrawn once without it and kept (round 2).",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_LiquidPump": {
+   "fp": "44b53b08db270e15",
+   "verdict": "FLAG",
+   "note": "designs A, B, C (r2), the same object (the fountain); judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g7_fountain_r2.json). FLAG: the fountain has no def, so the row is keyed to the loop's return pump; the installed columns are the pump's"
+  }
+ },
+ "dropped": []
+}

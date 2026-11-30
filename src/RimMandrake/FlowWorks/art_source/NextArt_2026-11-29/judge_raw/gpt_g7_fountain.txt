@@ -1,0 +1,33 @@
+{
+  "verdicts": [
+    {
+      "candidate": "RM_Fountain_A",
+      "verdict": "REDO",
+      "violated": "B1a",
+      "quote": "The silhouette never rests on a drawn black outline or keyline.",
+      "seen": "The alpha panel shows continuous dark drawn contours around both stone bowls, including the exposed outer edges of the lower basin.",
+      "redo_brief": "Remove the stone's perimeter keylines; preserve the tiered bowls, connected waterfalls and ground spillway using shaded stone edges.",
+      "notes": "Answers the owner's fountain and overspill request. Water and tiers remain readable at play zoom. The outline criterion is applicable and attainable."
+    },
+    {
+      "candidate": "RM_Fountain_B",
+      "verdict": "REDO",
+      "violated": "B1a",
+      "quote": "The silhouette never rests on a drawn black outline or keyline.",
+      "seen": "Dark drawn keylines trace the pillar sides and the basin's exterior silhouette; these remain visible against the alpha checkerboard.",
+      "redo_brief": "Replace the pillar and basin perimeter keylines with material shading while preserving the connected spouts and ground spillway.",
+      "notes": "The simple construction and visible discharge answer the owner's request. The outline criterion is applicable and attainable."
+    },
+    {
+      "candidate": "RM_Fountain_C",
+      "verdict": "REDO",
+      "violated": "B1a",
+      "quote": "The silhouette never rests on a drawn black outline or keyline.",
+      "seen": "Black drawn contours outline the stacked stones and outer basin, with especially pronounced borders around the projecting stone corners.",
+      "redo_brief": "Remove silhouette keylines from the cairn and basin, retaining shaded stone joints, the descending cascade and ground spillway.",
+      "notes": "The connected cascade clearly communicates the requested fountain and overspill. The outline criterion is applicable and attainable."
+    }
+  ],
+  "pick": "",
+  "pick_why": "No candidate passes B1a in this set."
+}

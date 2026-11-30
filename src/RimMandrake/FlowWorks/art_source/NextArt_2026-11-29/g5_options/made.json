@@ -1,0 +1,11 @@
+{
+ "gravel_A": "the gravel pile, 256 px canvas, one cell",
+ "bubble_A_in_pool": "the plume bubble at its fleck size (0.18 cell), 14 of them in a 3 x 2 pool",
+ "gravel_B": "the gravel pile, 256 px canvas, one cell",
+ "bubble_B_in_pool": "the plume bubble at its fleck size (0.18 cell), 14 of them in a 3 x 2 pool",
+ "reeltail_now": "what ships: red drum, beige paid-out hose",
+ "reeltail_A": "paid-out hose recoloured to the drum's red (173, 50, 38) (matched)",
+ "reeltail_B": "paid-out hose recoloured to the drum's red (173, 50, 38) (sun-faded)",
+ "icons_A_set": "icon set A, left to right Scrapper, Industrial, Modern, Futuristic (128 px each)",
+ "icons_B_set": "icon set B, left to right Scrapper, Industrial, Modern, Futuristic (128 px each)"
+}

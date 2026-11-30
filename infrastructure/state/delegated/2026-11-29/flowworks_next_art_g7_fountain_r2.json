@@ -1,0 +1,54 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@825c4b782c",
+ "subject": "RM_Fountain (proposed, FlowWorks 0.2.0): a 1x1 stone fountain, drawSize 1 x 1.5 cells, drawn 0.25 cell north; its spillway lets water out onto the ground (round 2: redrawn without the drawn outline, the round-1 REDO B1a)",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "Transient/fountain_20261023/cand/RM_Fountain_A.png",
+  "Transient/fountain_20261023/cand/RM_Fountain_B.png",
+  "Transient/fountain_20261023/cand/RM_Fountain_C.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_A_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_r2_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_r2_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_A_r2_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_B_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_r2_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_r2_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_B_r2_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_C_r2.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_C_r2_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_C_r2_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/RM_Fountain_C_r2_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "RM_Fountain_A_r2",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The heavy outline is removed; shaded stone edges define the silhouette. Connected cascades feed the lower basin, whose front spillway visibly releases water onto the ground. The tiered form remains readable at play zoom.",
+   "redo_brief": "",
+   "notes": "B1a repair passes. Internal dark areas read as recesses and shadows."
+  },
+  {
+   "candidate": "RM_Fountain_B_r2",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The pillar and basin have shaded edges without a drawn black keyline. Both side streams connect their spouts to the basin, and the front spillway discharges beyond its rim. The pillar and water arcs remain distinct at play zoom.",
+   "redo_brief": "",
+   "notes": "B1a repair passes. Dark spout junctions read as construction recesses."
+  },
+  {
+   "candidate": "RM_Fountain_C_r2",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The stone silhouette is defined by value changes without a drawn outline. Water descends continuously over the connected tiers into the basin and exits through the front spillway. The stepped stone mass and central cascade remain readable at play zoom.",
+   "redo_brief": "",
+   "notes": "B1a repair passes. Dark stone joints read as gaps between blocks."
+  }
+ ],
+ "pick": "RM_Fountain_A_r2",
+ "pick_why": "Its distinct upper bowl, visible falling streams and clear ground spill communicate the owner's fountain and overspill idea especially well at play zoom."
+}

@@ -1,0 +1,30 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A, B or C is the fountain design, named by the letter in the file names.",
+ "options": [
+  [
+   "A",
+   "use design A"
+  ],
+  [
+   "B",
+   "use design B"
+  ],
+  [
+   "C",
+   "use design C"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_LiquidPump": {
+   "prefill": "A",
+   "why": "judge pick: the upper bowl, falling streams and ground spill read best at play zoom",
+   "context": "Which FOUNTAIN design? A: a tiered bowl. B: a spout pillar with two arcs. C: a cairn spring, water stepping down stacked stones. (The installed columns are the liquid pump, the loop's return pump, not a fountain.)"
+  }
+ }
+}

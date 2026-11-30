@@ -1,0 +1,35 @@
+{
+ "sheet": "flowworks_tank_fill_gauge_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:03:16-0800",
+ "caught": "nothing dropped; the gauges were first drawn too thin for play zoom (seat look) and widened before the judge saw them; judge KEEP on all eight.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_LiquidTank_Futuristic": {
+   "fp": "10618a8c92e08f3f",
+   "verdict": "OK",
+   "note": "now, A (inset window), B (sight tube) on the Futuristic tank, water 70 / fuel 30; same object; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g6_tank_futuristic.json)"
+  },
+  "RM_LiquidTank_Industrial": {
+   "fp": "f7b9cdad2e8058b6",
+   "verdict": "OK",
+   "note": "now, A (inset window), B (sight tube) on the Industrial tank, water 70 / fuel 30; same object; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g6_tank_industrial.json)"
+  },
+  "RM_LiquidTank_Modern": {
+   "fp": "df5dfa7308d54be6",
+   "verdict": "OK",
+   "note": "now, A (inset window), B (sight tube) on the Modern tank, water 70 / fuel 30; same object; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g6_tank_modern.json)"
+  },
+  "RM_LiquidTank_Scrapper": {
+   "fp": "bfa1baff5ff16dfc",
+   "verdict": "OK",
+   "note": "now, A (inset window), B (sight tube) on the Scrapper tank, water 70 / fuel 30; same object; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g6_tank_scrapper.json)"
+  }
+ },
+ "dropped": []
+}

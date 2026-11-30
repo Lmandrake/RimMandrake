@@ -1,0 +1,34 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@6d76025950",
+ "subject": "the look icons of every four-looks menu (FlowWorks and Gimme Some Slack): one icon per look",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/icons_A_set.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/icons_A_set_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/icons_B_set.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/icons_B_set_play.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "icons_A_set",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Rusted scrap plate, hazard-striped gear, smooth blue pipe elbow, and white hexagonal panel with a cyan seam. All four remain distinct in the reduced preview; no disconnected parts or heavy drawn outlines are visible.",
+   "redo_brief": "",
+   "notes": "The varied silhouettes aid recognition, though the set feels less visually unified than B. This is polish, not a refusal."
+  },
+  {
+   "candidate": "icons_B_set",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Rusty patched disc, bolted hazard-striped disc, blue inset with a polished metal bezel, and white disc with a luminous cyan rim. Each look remains distinguishable in the reduced preview, with coherent construction and clear shapes.",
+   "redo_brief": "",
+   "notes": "The shared circular format gives the menu a cohesive family while material, colour, and construction distinguish the four looks."
+  }
+ ],
+ "pick": "icons_B_set",
+ "pick_why": "Its consistent circular format makes the strongest unified menu set while preserving readable differences between all four looks."
+}

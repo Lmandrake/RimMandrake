@@ -1,0 +1,24 @@
+{
+  "verdicts": [
+    {
+      "candidate": "bubble_A_in_pool",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Translucent, enclosed bubbles with bright rims remain recognizable at true size and play zoom. Checkerboard views show transparency without scenery or a black outline.",
+      "redo_brief": "",
+      "notes": "The glossy finish suggests soap or glass slightly; this is polish, not a refusal."
+    },
+    {
+      "candidate": "bubble_B_in_pool",
+      "verdict": "REDO",
+      "violated": "E4",
+      "quote": "His note on a subject is a requirement, quoted verbatim. A candidate that ignores his note is REDO.",
+      "seen": "The requested bubble is depicted as an open liquid splash with a ragged lower edge and a curling upward jet. At play zoom, the repeated shapes read as small white splashes rather than bubbles.",
+      "redo_brief": "Draw a translucent gas bubble with a coherent enclosed volume and highlights that preserve its bubble identity at 0.18 cell.",
+      "notes": "The ticket requests bubbles for a sunk-geyser plume. Requiring recognizable bubbles is appropriate and attainable; no particular roundness or surface finish is required."
+    }
+  ],
+  "pick": "bubble_A_in_pool",
+  "pick_why": "It clearly reads as bubbles at the supplied game scales and has usable transparency."
+}

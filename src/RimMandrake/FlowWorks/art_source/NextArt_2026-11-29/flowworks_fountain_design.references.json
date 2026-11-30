@@ -1,0 +1,46 @@
+{
+ "RM_LiquidPump": [
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_A_r2.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_B_r2.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  },
+  {
+   "path": "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g7_options/RM_Fountain_C_r2.png",
+   "size": {
+    "drawSize": [
+     1,
+     1.5
+    ],
+    "footprint": [
+     1,
+     1.5
+    ],
+    "source": "the fountain's playing picture, 256 x 384 px, drawSize 1 x 1.5 cells on a 1x1 footprint"
+   }
+  }
+ ]
+}

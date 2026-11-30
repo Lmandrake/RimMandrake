@@ -1,0 +1,64 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@6d76025950",
+ "subject": "RM_Gravel, the FlowWorks gravel item (a stack of crushed rock dug from pits); one cell",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/gravel_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_A_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_A_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g5_options/gravel_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_B_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/gravel_B_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "gravel_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A cohesive pile of angular broken rock, with prominent pale shards readable at play zoom. Fits the cell; checkerboard shows clear surrounding alpha without scenery or a drawn outline.",
+   "redo_brief": "",
+   "notes": "Fine chips become texture at play zoom, while larger fragments preserve the rock-pile reading."
+  },
+  {
+   "candidate": "gravel_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "A low pile of fractured rock and smaller aggregate, with distinct large facets at play zoom. Fits the cell; surrounding alpha is clear, with no visible detached component or drawn outline.",
+   "redo_brief": "",
+   "notes": "The larger blocks and dark fines suggest coarser rubble, but still satisfy the broken-rock pile request."
+  }
+ ],
+ "pick": "gravel_A",
+ "pick_why": "Its fuller spread of angular fragments reads most clearly as a stack of crushed rock dug from pits.",
+ "earlier_rounds": [
+  {
+   "verdicts": [
+    {
+     "candidate": "gravel_A",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "Angular crushed-rock pile with larger slabs and many smaller fragments; recognizable as gravel at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given true-scale panel beside a vanilla human, required by D1. Fine fragments make this candidate visually busier."
+    },
+    {
+     "candidate": "gravel_B",
+     "verdict": "UNSURE",
+     "violated": "",
+     "quote": "",
+     "seen": "Coherent broken-rock pile with several bold rock masses and smaller gravel between them; clear shapes remain at play zoom.",
+     "redo_brief": "",
+     "notes": "UNSURE: not given true-scale panel beside a vanilla human, required by D1. Stronger large-shape readability than gravel_A."
+    }
+   ],
+   "pick": "",
+   "pick_why": "Neither can receive KEEP without the required true-scale comparison; gravel_B has stronger visual readability."
+  }
+ ]
+}

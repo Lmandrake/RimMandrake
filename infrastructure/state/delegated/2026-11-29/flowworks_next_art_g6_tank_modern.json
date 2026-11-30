@@ -1,0 +1,39 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@40ba7976b6",
+ "subject": "the FlowWorks liquid tank, Modern look (2x2): a fill gauge on its side",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_A_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_A_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Modern_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_B_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Modern_B_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "tank_Modern_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Attached vertical sight window shows distinct liquid colours and clearly different fill heights. Its broad opening remains readable at play zoom; the bezel sits against the shell without visible gaps or alpha artifacts.",
+   "redo_brief": "",
+   "notes": "The bezel is cleaner and less textured than the tank; this is polish."
+  },
+  {
+   "candidate": "tank_Modern_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Vertical sight-glass tube connects to upper and lower mounting blocks. Water and fuel show distinct colours and fill heights. The tube remains visible at play zoom, with no visibly floating parts or alpha artifacts.",
+   "redo_brief": "",
+   "notes": "The narrower opening makes liquid colour and level less prominent at play zoom than A."
+  }
+ ],
+ "pick": "tank_Modern_A",
+ "pick_why": "Its wider sight window communicates liquid colour and fill level more clearly at play zoom and directly conveys peeking inside the tank."
+}

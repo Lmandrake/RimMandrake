@@ -1,0 +1,45 @@
+{
+ "key": "pick",
+ "label": "Which picture should this use?",
+ "explain": "A and B are the two gauge forms; 'keep what ships now' is the tank with no gauge.",
+ "options": [
+  [
+   "A",
+   "use option A"
+  ],
+  [
+   "B",
+   "use option B"
+  ],
+  [
+   "ship",
+   "keep what ships now"
+  ],
+  [
+   "redraw",
+   "none of these: redraw it (say what in the note)"
+  ]
+ ],
+ "rows": {
+  "RM_LiquidTank_Scrapper": {
+   "prefill": "A",
+   "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+   "context": "The Scrapper liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+  },
+  "RM_LiquidTank_Industrial": {
+   "prefill": "A",
+   "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+   "context": "The Industrial liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+  },
+  "RM_LiquidTank_Modern": {
+   "prefill": "A",
+   "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+   "context": "The Modern liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+  },
+  "RM_LiquidTank_Futuristic": {
+   "prefill": "A",
+   "why": "judge pick: the wider window reads level and colour most clearly at play zoom",
+   "context": "The Futuristic liquid tank. _now: as it ships, no gauge. A: an inset window. B: a sight-glass tube."
+  }
+ }
+}

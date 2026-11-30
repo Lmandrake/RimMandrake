@@ -1,0 +1,39 @@
+{
+ "judge_model": "GPT via gpt_consult.py (codex exec, Linux side)",
+ "brief": "design/RimMandrake/art_judge_brief.md@40ba7976b6",
+ "subject": "the FlowWorks liquid tank, Futuristic look (2x2): a fill gauge on its side",
+ "item": "RIMMANDRAKE_DRAW_FLOWWORKS_NEXT_ART_SHEETS_HE_ORDERED_NOW",
+ "given": [
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_now.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_A.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_A_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_A_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_A_alpha.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/g6_options/tank_Futuristic_B.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_B_scale.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_B_play.png",
+  "src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-29/judge_panels/tank_Futuristic_B_alpha.png"
+ ],
+ "verdicts": [
+  {
+   "candidate": "tank_Futuristic_A",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Attached vertical inset window shows blue liquid near 70% and amber liquid near 30%, with visible empty space above each. The gauge remains distinguishable at play zoom and fits the tank's finish.",
+   "redo_brief": "",
+   "notes": "The broad bezel makes the window easy to locate. No visible gauge-related alpha or attachment flaw."
+  },
+  {
+   "candidate": "tank_Futuristic_B",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Vertical sight tube shows the two liquid colours and different fill heights. Both end blocks visibly connect to the shell; the tube reads as attached hardware.",
+   "redo_brief": "",
+   "notes": "The narrower tube is less prominent at play zoom, but its liquid and empty portions remain distinguishable."
+  }
+ ],
+ "pick": "tank_Futuristic_A",
+ "pick_why": "Its larger, clearly framed window makes the liquid level and colour easier to find at play zoom while matching the approved shell."
+}

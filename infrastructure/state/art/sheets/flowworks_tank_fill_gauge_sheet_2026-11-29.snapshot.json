@@ -1,0 +1,159 @@
+{
+ "biome": "SUBJECTS_flowworks_tank_fill_gauge",
+ "built": "2026-11-29T17:52:39-0800",
+ "census": "Transient/biome_ffar/flowworks_tank_fill_gauge.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_LiquidTank_Futuristic": {
+   "columns": {
+    "A": {
+     "single": "2a2b52bfdb180974b3d72e0a42df2b3d7d587bbd578b60b07e8d6c256b85828b"
+    },
+    "B": {
+     "single": "692f5e7c0c76b3818db5dd6f3a0c6e443e6ebe4e5de65dc774a7c0a5dcebddaa"
+    },
+    "C": {
+     "single": "a8ef89a150f7f8959822bbde0ef3cff6a1416e848373647a3da8e25f8385ed1d"
+    },
+    "D": {
+     "single": "bbf01b3a3cbb699887d0b97ac0a8035459c73fc1214ea70ac6a0775b86ff1263"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank",
+    "B": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank",
+    "C": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank",
+    "D": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_LiquidTank_lj_Futuristic",
+    "C": "render RM_LiquidTank_ports_Futuristic",
+    "D": "render fwart_RM_LiquidTank"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Tank/Futuristic/RM_LiquidTank",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "shownBase": [],
+   "subject_key": "liquidtank_futuristic"
+  },
+  "RM_LiquidTank_Industrial": {
+   "columns": {
+    "A": {
+     "single": "995bdc1c5d43f5c2f5de7250b89c22f7cfd693c060bc9aebd6af0f18ca8bed3f"
+    },
+    "B": {
+     "single": "d50afe05066204faba1e4e2dad82245754b7faf4b8185344b26baa19b8174aa0"
+    },
+    "C": {
+     "single": "2fc581ef4b806cd375df80336371b3081640848c47eaf9b02755145d1f2a2ebc"
+    },
+    "D": {
+     "single": "bbf01b3a3cbb699887d0b97ac0a8035459c73fc1214ea70ac6a0775b86ff1263"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank",
+    "B": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank",
+    "C": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank",
+    "D": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_LiquidTank_lj_Industrial",
+    "C": "render RM_LiquidTank_ports_Industrial",
+    "D": "render fwart_RM_LiquidTank"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Tank/Industrial/RM_LiquidTank",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "shownBase": [],
+   "subject_key": "liquidtank_industrial"
+  },
+  "RM_LiquidTank_Modern": {
+   "columns": {
+    "A": {
+     "single": "b40d192e6b77a6156c94c4de90fc0d7010cb784f1ce319d437a17f10892f439f"
+    },
+    "B": {
+     "single": "4735456ab540ba7657350f37e3f7645509185e791eeb40a66330a6288eda5d65"
+    },
+    "C": {
+     "single": "71ae75c9b61371ce19eefa1e2f5e3e7a40ec3761638bb91e8cc26ff6e0fa3aba"
+    },
+    "D": {
+     "single": "bbf01b3a3cbb699887d0b97ac0a8035459c73fc1214ea70ac6a0775b86ff1263"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank",
+    "B": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank",
+    "C": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank",
+    "D": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_LiquidTank_lj_Modern",
+    "C": "render RM_LiquidTank_ports_Modern",
+    "D": "render fwart_RM_LiquidTank"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Tank/Modern/RM_LiquidTank",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "shownBase": [],
+   "subject_key": "liquidtank_modern"
+  },
+  "RM_LiquidTank_Scrapper": {
+   "columns": {
+    "A": {
+     "single": "3d3fafcf6593c1389f5f7d8ada05135ef4451e7dc275faef276280791dd8fdb6"
+    },
+    "B": {
+     "single": "fb55c29d75ea66814bf2a4c7ca593fa0a847af77110f8239a050917872b081f9"
+    },
+    "C": {
+     "single": "bbf01b3a3cbb699887d0b97ac0a8035459c73fc1214ea70ac6a0775b86ff1263"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank",
+    "B": "RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank",
+    "C": "RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render RM_LiquidTank_ports_Scrapper",
+    "C": "render fwart_RM_LiquidTank"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Tank/Scrapper/RM_LiquidTank",
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "liquidtank_scrapper"
+  }
+ },
+ "sheetId": "flowworks_tank_fill_gauge_sheet_2026-11-29",
+ "snapshotId": "faa5db7963e30cb2"
+}

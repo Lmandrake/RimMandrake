@@ -1,0 +1,139 @@
+{
+ "biome": "SUBJECTS_flowworks_placeholder_arts",
+ "built": "2026-11-29T17:48:25-0800",
+ "census": "Transient/biome_ffar/flowworks_placeholder_arts.subjects.json",
+ "census_git_head": null,
+ "droppedAllRuled": [],
+ "loadOrder": "ModsConfig.FULL.LATEST.xml (live list has 21 mods \u2014 a test list): 315 active",
+ "noncanonOptions": {},
+ "rows": {
+  "RM_Fleck_LiquidBubble": {
+   "columns": {},
+   "graphic_of": {},
+   "labels": {},
+   "pools": [],
+   "res": null,
+   "reserved": [],
+   "shownBase": [],
+   "subject_key": "fleck_liquidbubble"
+  },
+  "RM_Gravel": {
+   "columns": {
+    "A": {
+     "single": "084195b2a48e58dafa6ff4d6df12c2a5a43db1ac9c307670ffb91d190a0a05ca"
+    },
+    "B": {
+     "single": "a1eb63feb0fbae90c50b38a45870427397dd0013470f147d07d2174f1bcfa4bb"
+    },
+    "C": {
+     "single": "1746b0f888be153997dc408124f74769d2ab648567fa1af3d13c2767f310c8fc"
+    }
+   },
+   "graphic_of": {
+    "A": "_byname",
+    "B": "_byname",
+    "C": "_byname"
+   },
+   "labels": {
+    "A": "render dregen_RM_ChillRimeTerrace_Gravel_v1",
+    "B": "render dregen_RM_FE_Ground_Gravel_Gravel_v1",
+    "C": "render dregen_RM_PumiceRubble_Gravel_v1"
+   },
+   "pools": [],
+   "res": null,
+   "reserved": [
+    "A",
+    "B",
+    "C"
+   ],
+   "shownBase": [],
+   "subject_key": "gravel"
+  },
+  "RM_HoseReel_Modern": {
+   "columns": {
+    "A": {
+     "north": "0d36da322ad949561e94975abefcfe94a3bc917588a1e2fa2cdc41058ee4b686",
+     "single": "bdb20a1e331251e3832e3211cf3db1e6623a28f151f0cc39eb49ea9279896fd0",
+     "south": "e63dbffde93659bc73454659b614f55e12723fd20e48fd1a029197878cddff18"
+    },
+    "B": {
+     "north": "8542aea77ce482a90b42e989efc041fa4b4a51a424bf966a25005b7e22bec752"
+    },
+    "C": {
+     "south": "55953a54feb8c5853639da365135d50685a0e105361495f6ba858347347ad465"
+    },
+    "D": {
+     "single": "0e45f54899ad8e486e67adb3436cd30c4e062c30d78874dbec3df81dfd1c22c2"
+    },
+    "E": {
+     "single": "f749397173516a0aaea167fde8e111ae9fca94b386a41cc4ce8088d9a49446f5"
+    },
+    "F": {
+     "single": "d2170b67339a16c770ed00f1f5777308a68cc7242b17b1872e1214ded20d177c"
+    },
+    "G": {
+     "single": "6057f25493479d7093089766ff1d5944de6a34ae7ba3ac52cd2184139d89fba4"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "B": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "C": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "D": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "E": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "F": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+    "G": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render reelns_modern_stored_north_v1",
+    "C": "render reelns_modern_stored_south_v1",
+    "D": "render hosereel_coupling_modern_pumphookup_a",
+    "E": "render hosereel_coupling_modern_pumphookup_b",
+    "F": "render RM_MessyConduit_Hose_Reel_PumpHookup_v2",
+    "G": "render RM_MessyConduit_Hose_Reel_PumpHookup"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Hose/Styles/Modern/Reel_PumpHookup",
+   "reserved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "shownBase": [],
+   "subject_key": "hosereel_modern"
+  },
+  "RM_UniversalPipe": {
+   "columns": {
+    "A": {
+     "single": "c2d00b3fc8d15a62709db7562a858146fd2edb8d6cbd21d4c8ac46cb6b9db93f"
+    },
+    "B": {
+     "single": "d9cbdabffc084f219703739100b8336dbd341ab07388fae470410f3a6bf73b05"
+    }
+   },
+   "graphic_of": {
+    "A": "RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_Atlas",
+    "B": "RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_Atlas"
+   },
+   "labels": {
+    "A": "IN GAME \u2014 FlowWorks",
+    "B": "render pipefit_atlas_scrapper_v1"
+   },
+   "pools": [],
+   "res": "RimMandrake/FlowWorks/Pipe/Scrapper/UniversalPipe_Atlas",
+   "reserved": [
+    "A",
+    "B"
+   ],
+   "shownBase": [],
+   "subject_key": "universalpipe"
+  }
+ },
+ "sheetId": "flowworks_placeholder_arts_sheet_2026-11-29",
+ "snapshotId": "5aea36a94ad31c65"
+}

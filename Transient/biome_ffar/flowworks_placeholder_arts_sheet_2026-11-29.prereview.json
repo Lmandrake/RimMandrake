@@ -1,0 +1,35 @@
+{
+ "sheet": "flowworks_placeholder_arts_sheet_2026-11-29.html",
+ "looked_by": "judge:gpt-6.1-sol",
+ "when": "2026-11-29T18:03:16-0800",
+ "caught": "Plume bubble B dropped: the judge refused it (E4, it reads as splashes, not bubbles); not redrawn, A answers the ticket. The reel tail was first refused for a gap between the reel and its hose, a fault of the staged scene, not the art: restaged and kept. The judge's earlier UNSURE answers were missing inputs (human panel, alpha view), now built by judge.py.",
+ "criteria": [
+  "renders, and is recognisable as the named thing",
+  "every candidate in a question depicts the same object",
+  "coupled states are offered as sets",
+  "does not repeat a ruling he already made"
+ ],
+ "rows": {
+  "RM_UniversalPipe": {
+   "fp": "87b7e7375939d590",
+   "verdict": "FLAG",
+   "note": "icon sets A and B (four looks each); judge KEEP, pick B (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g5_icons.json). FLAG: UI icons have no world size; shown beside the human only because the gate asks a size; the installed columns are the pipe, not icons"
+  },
+  "RM_Gravel": {
+   "fp": "27ac026d2c4b4236",
+   "verdict": "OK",
+   "note": "A and B: gravel piles, one cell; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g5_gravel.json)"
+  },
+  "RM_Fleck_LiquidBubble": {
+   "fp": "0654680c05f91f4b",
+   "verdict": "OK",
+   "note": "A only: bubbles at fleck size in a pool; judge KEEP; B dropped (REDO E4) (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g5_bubble.json)"
+  },
+  "RM_HoseReel_Modern": {
+   "fp": "30a92ac7e23c9df8",
+   "verdict": "OK",
+   "note": "now (beige tail), A (drum red), B (faded red); same object; judge KEEP, pick A (infrastructure/state/delegated/2026-11-29/flowworks_next_art_g5_reeltail.json)"
+  }
+ },
+ "dropped": []
+}

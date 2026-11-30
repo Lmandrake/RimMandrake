@@ -1,0 +1,24 @@
+{
+  "verdicts": [
+    {
+      "candidate": "tank_Scrapper_A",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Attached vertical inset window shows a higher blue liquid level and a lower amber level. Both colour and level remain distinguishable at play zoom. No visible floating parts or alpha defects.",
+      "redo_brief": "",
+      "notes": "The bezel looks smoother and less weathered than the tank; polish only."
+    },
+    {
+      "candidate": "tank_Scrapper_B",
+      "verdict": "KEEP",
+      "violated": "",
+      "quote": "",
+      "seen": "Vertical sight glass connects visibly to upper and lower mounting blocks. Blue liquid sits higher than amber liquid, with both colours visible at play zoom. No visible disconnected parts or alpha defects.",
+      "redo_brief": "",
+      "notes": "The narrower tube makes the liquid slightly harder to distinguish at play zoom. Its exposed hardware suits the Scrapper tank."
+    }
+  ],
+  "pick": "tank_Scrapper_A",
+  "pick_why": "Its wider inset window communicates liquid colour and fill level more clearly at play zoom and directly conveys peeking inside the tank."
+}
