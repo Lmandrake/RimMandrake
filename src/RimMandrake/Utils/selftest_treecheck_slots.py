@@ -45,6 +45,9 @@ os.environ.pop(CHECK_HELD, None)
 # text publish past held slots red there, and only there (2026-11-30, RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)
 for _k in ("PUBLISH_TEXT_IN_SLOT", "RM_TREECHECK_SLOTS", "RM_PUBLISH_CHECK_SLOTS"):
     os.environ.pop(_k, None)
+# the machine's real load is not the load under test: the door subprocesses here run with the load gate off, and the
+# check runners (RUNNER) read the fake load that TCSLOTS_FAKE_LOAD names (default: under the line)
+os.environ["RM_PUBLISH_LOAD_GATE"] = "0"
 import publish as P  # noqa: E402  (after treecheck_slots is in sys.modules: publish uses the module under test)
 import time_budget  # noqa: E402
 P.RM_ROOT = BASE
@@ -525,6 +528,9 @@ RUNNER = r'''
 import importlib.util, os, sys
 spec = importlib.util.spec_from_file_location("treecheck_slots", sys.argv[1]); m = importlib.util.module_from_spec(spec)
 sys.modules["treecheck_slots"] = m; spec.loader.exec_module(m)
+fake = os.environ.get("TCSLOTS_FAKE_LOAD", "under")      # over | under | blind: the load reading the checks see
+m.load_over = lambda: {"over": (True, "fake: 1 min 40.0 on 14 cores, at or over the line of 14"),
+                       "under": (False, None), "blind": (None, "fake: the load average could not be read")}[fake]
 sys.path.insert(0, sys.argv[2])
 import publish as P
 n, hold = int(sys.argv[4]), sys.argv[5]
@@ -654,13 +660,129 @@ def t_the_bound_is_sized_from_the_cores(tmp):
             os.environ["RM_PUBLISH_CHECK_SLOTS"] = saved
 
 
+def load_run(tmp, fake, n=3, hold=0.8, holders=0):
+    """n checks of one publish's runner under the fake load `fake`, with `holders` planted check-slot holders (each a
+    live process holding one of the machine's 4 check slots). -> (runner output, probe events, the holders' Popens,
+    the runner's Popen) once the runner has started; the caller ends the holders."""
+    d = probe_dir(tmp)
+    hlog, log = os.path.join(tmp, "holders.log"), os.path.join(tmp, "load.log")
+    root = os.path.join(tmp, getattr(P, "CHECK_GATE", ".check-slots"))
+    hs = [drive(root, 4, "H%d" % i, 60, hlog) for i in range(holders)]
+    deadline = time.time() + 20
+    while sum(1 for _t, k, _n in events(hlog) if k == "in") < holders and time.time() < deadline:
+        time.sleep(0.05)
+    env = dict(os.environ, TCSLOTS_PROBE_LOG=log, PUBLISH_RM_ROOT=tmp, RM_PUBLISH_CHECK_SLOTS="4",
+               TCSLOTS_FAKE_LOAD=fake)
+    env.pop(TS.HELD_ENV, None)
+    env.pop(CHECK_HELD, None)
+    return d, log, hs, runner(d, n, hold, env)
+
+
+def finish(p, what, timeout=60):
+    try:
+        # budget: danger=a runner that never takes a slot once the holders are gone (the load-holds-alone plant) holds
+        # budget: the test with no end; evidence=that plant, 2026-11-30; longest=3.2s (three 0.8 s probes one at a time), 18x
+        return p.communicate(timeout=timeout)[0]
+    except subprocess.TimeoutExpired:
+        p.kill()
+        return p.communicate()[0] + "\n(%s: still running after %d s)" % (what, timeout)
+
+
+def t_checks_wait_while_the_machine_is_over_its_line(tmp):
+    """While the machine's load is at or over its line and a check of another publish runs, a publish starts no new
+    check, though check slots are free (3 of 4 here). When that check ends, its checks run one at a time."""
+    _d, log, hs, p = load_run(tmp, "over", holders=1)
+    time.sleep(1.5)
+    started = sum(1 for _t, k, _n in events(log) if k == "start")
+    for h in hs:
+        h.kill()
+        h.communicate()
+    o = finish(p, "checks-wait-while-the-machine-is-over-its-line")
+    evs = events(log)
+    check(started == 0, "checks-wait-while-the-machine-is-over-its-line: no check started in 1.5 s while another ran "
+          "and the load was over the line, 3 of 4 slots free (%d started)" % started)
+    check("RUNNER GREEN" in o and max_overlap(evs) == 1 and sum(1 for e in evs if e[1] == "end") == 3,
+          "checks-wait-while-the-machine-is-over-its-line: after the other check ended, its 3 checks ran one at a time "
+          "(%d at most at once; %s)" % (max_overlap(evs), o.strip().splitlines()[-1:]))
+    lines = [ln for ln in o.splitlines() if "waiting" in ln and "line" in ln]
+    check(bool(lines) and "fake: 1 min 40.0" in lines[0], "checks-wait-while-the-machine-is-over-its-line: the waiting "
+          "line names the load and its line (%s)" % (lines[:1] or o.strip().splitlines()[:2]))
+
+
+def t_a_publish_always_moves_over_the_line(tmp):
+    """While the machine's load is over its line and no check of any publish runs, a publish starts its first check at
+    once, so the door always moves; its other checks wait for it (one at a time)."""
+    _d, log, _hs, p = load_run(tmp, "over")
+    o = finish(p, "a-publish-always-moves-over-the-line")
+    evs = events(log)
+    check("RUNNER GREEN" in o and sum(1 for e in evs if e[1] == "end") == 3 and max_overlap(evs) == 1,
+          "a-publish-always-moves-over-the-line: with no check running, its 3 checks ran, one at a time, over the line "
+          "(%d at most at once; %s)" % (max_overlap(evs), o.strip().splitlines()[-1:]))
+
+
+def t_under_the_line_the_count_bound_alone_holds(tmp):
+    """Under the line, a check waits only for the count bound: beside one running check of another publish, the 3
+    checks of a publish run at once in the 3 free slots of 4."""
+    _d, log, hs, p = load_run(tmp, "under", holders=1)
+    o = finish(p, "under-the-line-the-count-bound-alone-holds")
+    for h in hs:
+        h.kill()
+        h.communicate()
+    evs = events(log)
+    check("RUNNER GREEN" in o and max_overlap(evs) == 3, "under-the-line-the-count-bound-alone-holds: 3 checks at once "
+          "under the line beside one held slot (%d; %s)" % (max_overlap(evs), o.strip().splitlines()[-1:]))
+
+
+def t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on(tmp):
+    """A load that cannot be read is no verdict: the publish says so once and its checks run on the count bound alone."""
+    _d, log, hs, p = load_run(tmp, "blind", holders=1)
+    o = finish(p, "a-load-that-cannot-be-read-is-said-and-the-checks-go-on")
+    for h in hs:
+        h.kill()
+        h.communicate()
+    evs = events(log)
+    said = [ln for ln in o.splitlines() if "did not look" in ln]
+    check("RUNNER GREEN" in o and max_overlap(evs) == 3 and len(said) == 1,
+          "a-load-that-cannot-be-read-is-said-and-the-checks-go-on: 3 checks at once, %d 'did not look' line(s) "
+          "(want 1; %s)" % (len(said), o.strip().splitlines()[-2:]))
+
+
+def t_the_checks_read_the_machine_line(tmp):
+    """The gate's reading is the lane's: the larger of the 1 and 5 minute loads against list_dispatch.json
+    machine_load_per_core times the cores (machine_line.py). RM_PUBLISH_LOAD_GATE=0 turns it off for one machine."""
+    f = getattr(TS, "load_over", None)
+    if f is None:
+        check(False, "the-checks-read-the-machine-line: treecheck_slots has no load_over")
+        return
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
+    import machine_line as ML
+    line = ML.line_of(14)[0]
+    saved = os.environ.pop("RM_PUBLISH_LOAD_GATE", None)
+    try:
+        def r(l1, l5):
+            return lambda: {"load1": l1, "load5": l5, "load15": 0.0, "cores": 14}
+        check(f(read=r(line, 1.0))[0] is True and f(read=r(1.0, line))[0] is True and f(read=r(line - 0.1, 1.0))[0] is False,
+              "the-checks-read-the-machine-line: over at the line on the 1 or the 5 minute load, under below it (line %s)"
+              % line)
+        blind = f(read=lambda: {"could_not_look": "no loadavg"})
+        check(blind[0] is None and "no loadavg" in (blind[1] or ""), "the-checks-read-the-machine-line: a load that "
+              "cannot be read is no verdict, with its cause (%r)" % (blind,))
+        os.environ["RM_PUBLISH_LOAD_GATE"] = "0"
+        check(f(read=r(99.0, 99.0))[0] is False, "the-checks-read-the-machine-line: RM_PUBLISH_LOAD_GATE=0 turns it off")
+    finally:
+        os.environ["RM_PUBLISH_LOAD_GATE"] = saved if saved is not None else "0"
+
+
 def main():
     for t in (t_at_most_the_limit_run_at_once, t_waiters_go_first_come_first_served, t_a_dead_holder_frees_its_slot,
               t_a_waiter_shows_progress, t_one_publish_holds_one_slot_across_both_checks,
               t_a_check_under_a_held_slot_never_waits_again, t_a_publish_with_no_door_checks_takes_no_slot,
               t_a_close_publish_passes_held_slots, t_a_text_publish_passes_held_slots,
               t_a_one_tree_machine_checks_text_in_its_slot, t_live_checks_never_exceed_the_machine_bound, t_a_check_inside_a_held_check_slot_never_waits,
-              t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores):
+              t_a_waiting_check_says_so_once_per_interval, t_the_bound_is_sized_from_the_cores,
+              t_checks_wait_while_the_machine_is_over_its_line, t_a_publish_always_moves_over_the_line,
+              t_under_the_line_the_count_bound_alone_holds, t_a_load_that_cannot_be_read_is_said_and_the_checks_go_on,
+              t_the_checks_read_the_machine_line):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
@@ -694,6 +816,18 @@ PLANTS = [
      '        if self.throttle is None or self.throttle.ok():', '        if True:'),
     ("bound-not-from-cores", "the-bound-is-sized-from-the-cores",
      '    dflt = max(2, (os.cpu_count() or 4) // 2)', '    dflt = 32'),
+    ("load-ignored", "checks-wait-while-the-machine-is-over-its-line",
+     '                if ahead == 0 and not (over and self._holders()):', '                if ahead == 0:'),
+    ("load-holds-alone", "a-publish-always-moves-over-the-line",
+     '                if ahead == 0 and not (over and self._holders()):', '                if ahead == 0 and not over:'),
+    ("load-holds-under-the-line", "under-the-line-the-count-bound-alone-holds",
+     '                if ahead == 0 and not (over and self._holders()):',
+     '                if ahead == 0 and not self._holders():'),
+    ("blind-said-per-check", "a-load-that-cannot-be-read-is-said-and-the-checks-go-on",
+     '            first = self.throttle.first_blind() if self.throttle is not None else not self.blind_said',
+     '            first = True'),
+    ("load-switch-inverted", "the-checks-read-the-machine-line",
+     '    if os.environ.get(LOAD_GATE_ENV, "").strip() == "0":', '    if os.environ.get(LOAD_GATE_ENV, "").strip() != "0":'),
 ]
 UNPLANT_DROP = ('            os.close(self.fd)                            # closing releases the flock\n',
                 '            os.close(self.fd)\n            os.unlink(self.mpath)\n')

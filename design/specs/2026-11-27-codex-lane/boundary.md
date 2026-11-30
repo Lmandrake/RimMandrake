@@ -80,6 +80,13 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
 - **the scratch clone is freed when the patch is saved**: when a work unit ends (built, failed or void), it deletes
   its `cx-` scratch clone; the patch and the answer stay in the job folder. A path that is no `cx-` clone with a
   `.git` is never deleted.
+- **the lane starts nothing over the machine line**: while the machine's load is at or over its line
+  (`list_dispatch.machine_load`: the larger of the 1 and 5 minute load averages against `machine_load_per_core` times
+  the cores, the Claude lane's own gate), the lane starts no Codex unit and no lander. Its tickets stay the lane's and
+  wait (`codex_waits`, `codex_built`), with the load on the row. A load that cannot be read is said on the row
+  (`load_could_not_look`) and the lane goes on. Item `RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`: on
+  Archmagi at 2:14 AM PST 2026-11-30, load 36.8 on 14 cores with 8 runs in flight, the lane read no load, and the
+  Conductor switched `family:codex_lane` off by hand.
 - **review goes by code review brief**: a review job inlines `roles/code_review.md`, each named file and its boundary
   page, and launches one Sonnet judge on the answer.
 

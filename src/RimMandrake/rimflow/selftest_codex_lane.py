@@ -465,6 +465,39 @@ def t_the_scratch_clone_is_freed_when_the_patch_is_saved():
     assert os.path.isdir(other), "free_clone deleted a path that is no cx- scratch clone"
 
 
+def t_the_lane_starts_nothing_over_the_machine_line():
+    """While the machine's load is at or over its line (list_dispatch.machine_load: the larger of the 1 and 5 minute
+    loads against machine_load_per_core times the cores), the lane starts no Codex unit and no lander; the tickets stay
+    the lane's and wait. A load that cannot be read is said and the lane goes on."""
+    c = cfg()
+    line = float(c["machine_load_per_core"]) * 14
+    hot = dict(facts({"A": item()}), load=line)
+    out = CL.plan(c, {}, hot, NOW, (CL.SHORT, "short"), (True, ""), (True, ""), lambda u: True)
+    assert out["send"] == [] and "A" in out["take"], out
+    row = [r for r in out["rows"] if r["item"] == "A"][0]
+    assert row["decision"] == "codex_waits" and "line" in row["why"], row
+    # a built result waits for its lander too
+    cst = {"items": {"B": {"state": "built", "job": "/j", "unit": "u", "at": NOW - 60}}}
+    out = CL.plan(c, cst, dict(facts({"B": item()}), load=line + 3), NOW, (CL.SHORT, ""), (True, ""), (True, ""),
+                  lambda u: True)
+    assert out["land"] == [] and "B" in out["take"], out
+    assert [r for r in out["rows"] if r["item"] == "B"][0]["decision"] == "codex_built", out["rows"]
+    # the tick: over the line, neither lane starts anything
+    fresh_state()
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item()})
+    fx["facts"] = lambda st: hot
+    LD.tick(c, True, fx=fx, now=NOW)
+    assert fxo.codex == [] and fxo.claude == [] and fxo.landers == [], (fxo.codex, fxo.claude, fxo.landers)
+    # under the line it sends; a load that cannot be read is said on the row and the lane goes on
+    for load, said in ((line - 0.5, False), (None, True)):
+        out = CL.plan(c, {}, dict(facts({"A": item()}), load=load), NOW, (CL.SHORT, ""), (True, ""), (True, ""),
+                      lambda u: True)
+        assert out["send"] == ["A"], (load, out)
+        row = [r for r in out["rows"] if r["item"] == "A"][0]
+        assert bool(row.get("load_could_not_look")) == said, (load, row)
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -473,7 +506,8 @@ def main():
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
-             t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved)
+             t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved,
+             t_the_lane_starts_nothing_over_the_machine_line)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

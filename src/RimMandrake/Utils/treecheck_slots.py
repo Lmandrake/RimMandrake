@@ -10,6 +10,11 @@ The same line, per check: check_slot(root, what) holds one of checks_n() machine
 check, so the checks of every publish on the machine (the slot holders', the text door's, a red test's re-runs) are
 live at most checks_n() at a time. One publish's checks share one Throttle, so its waiting line is said once per SAY_S.
 
+The same line reads the machine's load (load_over: machine_line.py, list_dispatch.json machine_load_per_core times the
+cores, the lane's own line): while the load is at or over the line, a check takes no free slot while another check of any
+publish holds one. So over the line the machine's door runs one check at a time, and with no check running a publish
+always starts one. RM_PUBLISH_LOAD_GATE=0 turns the load reading off for one machine.
+
 Page: design/specs/2026-11-24-treecheck-slots/boundary.md (LIMITS names the danger and the measurement of SLOTS and of
 checks_n).
 Layout of `root`: slot.<i> (flocked by its holder; holds "pid argv"), queue/<time_ns>-<pid> (a waiter's ticket,
@@ -36,6 +41,31 @@ POLL_S = 0.2        # budget: ends no work: how often a waiter looks at the line
 # budget: publishes (2 slot holders at 6 checks each, the text door's 6 beside them): nothing bounded the checks across them
 CHECKS_ENV = "RM_PUBLISH_CHECK_SLOTS"
 CHECK_HELD_ENV = "RM_PUBLISH_CHECK_SLOT_HELD"   # in a check's env: its own door checks (a fixture publish) pass at once
+LOAD_GATE_ENV = "RM_PUBLISH_LOAD_GATE"          # "0": this machine's check line does not read the load
+_LANE_CFG = []                                  # list_dispatch.json, read once per process
+
+
+def load_over(read=None):
+    """-> (over, why) for the check line: over is True while the machine's load is at or over its line
+    (machine_line.over_line: the larger of the 1 and 5 minute loads against machine_load_per_core times the cores),
+    False under it or with the reading off (LOAD_GATE_ENV=0), None when the load or the line could not be read (why
+    says which). read: a stand-in for machine_line.read_local."""
+    if os.environ.get(LOAD_GATE_ENV, "").strip() == "0":
+        return False, None
+    try:
+        import machine_line as ML
+    except ImportError:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow"))
+        try:
+            import machine_line as ML
+        except ImportError as e:
+            return None, "machine_line.py could not be imported: %s" % e
+    if not _LANE_CFG:
+        try:
+            _LANE_CFG.append(ML.lane_cfg())
+        except (OSError, ValueError) as e:
+            return None, "list_dispatch.json could not be read: %s" % e
+    return ML.over_line((read or ML.read_local)(), _LANE_CFG[0])
 
 
 def slots_n():
@@ -62,6 +92,12 @@ class Throttle:
     """Shared by the threads of one publish: ok() is True at most once per say_s, so six waiting checks say one line."""
     def __init__(self, say_s=SAY_S):
         self.say_s, self.last, self.lock = say_s, None, threading.Lock()
+        self.blind_said = False     # the could-not-look line of the load reading: said once for the whole publish
+
+    def first_blind(self):
+        with self.lock:
+            first, self.blind_said = not self.blind_said, True
+            return first
 
     def ok(self):
         with self.lock:
@@ -92,14 +128,15 @@ def _try_lock(path, keep):
 
 class Gate:
     def __init__(self, root, n=None, say_s=SAY_S, poll_s=POLL_S, out=None, held_env=HELD_ENV, noun="tree-check slot",
-                 throttle=None):
+                 throttle=None, load=None):
         """held_env: the variable a holder sets in its process (so its children pass at once), or None for a gate one
         thread of many holds (check_slot: the holder passes its children the variable itself). throttle: a Throttle
-        shared by the gates of one publish, so they say one line between them."""
+        shared by the gates of one publish, so they say one line between them. load: None, or a callable -> (over,
+        why) (load_over): while over, the gate takes no free slot while another slot is held."""
         self.root, self.n = root, n if n is not None else slots_n()
         self.say_s, self.poll_s, self.out = say_s, poll_s, out or sys.stderr
-        self.held_env, self.noun, self.throttle = held_env, noun, throttle
-        self.fd, self.ours = None, False
+        self.held_env, self.noun, self.throttle, self.load = held_env, noun, throttle, load
+        self.fd, self.ours, self.blind_said = None, False, False
 
     def say(self, text):
         if self.throttle is None or self.throttle.ok():
@@ -145,6 +182,24 @@ class Gate:
                     out.append("?")
         return out
 
+    def _read_load(self):
+        """-> the load's why while it is at or over the line, else None. A reading that cannot be had is said once
+        (once per publish when the gates share a Throttle) and holds nothing."""
+        if self.load is None:
+            return None
+        try:
+            over, why = self.load()
+        except Exception as e:  # noqa: BLE001 - a reader that broke could not look; the checks go on
+            over, why = None, "%s: %s" % (type(e).__name__, e)
+        if over is None:
+            first = self.throttle.first_blind() if self.throttle is not None else not self.blind_said
+            self.blind_said = True
+            if first:
+                print("publish: the machine's load line did not look (%s); the checks run on the %s bound alone"
+                      % (why, self.noun), file=self.out, flush=True)
+            return None
+        return (why or "at or over the line") if over else None
+
     def take(self, what="tree checks"):
         if self.fd is not None or (self.held_env and os.environ.get(self.held_env)):
             return
@@ -164,7 +219,9 @@ class Gate:
             while self.fd is None:
                 live = self._live_tickets(qdir, mine)
                 ahead = live.index(mine) if mine in live else 0
-                if ahead == 0:
+                over = self._read_load()
+                # over the machine's load line, a free slot is taken only when no slot is held: one check at a time
+                if ahead == 0 and not (over and self._holders()):
                     for p in self._slot_paths():
                         fd = _try_lock(p, keep=True)
                         if fd != HELD:
@@ -180,8 +237,11 @@ class Gate:
                 now = time.monotonic() - began
                 if said is None or now >= said + self.say_s:
                     h = self._holders()
-                    if self.say("waiting %d s for a %s, %d ahead, %d running (%s); the %s start when one frees"
-                                % (now, self.noun, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what)):
+                    tail = ("; the machine's load is at or over its line (%s), so no %s is taken while one is "
+                            "held" % (over, self.noun)) if over else ""
+                    if self.say("waiting %d s for a %s, %d ahead, %d running (%s); the %s start when one frees%s"
+                                % (now, self.noun, ahead, len(h), ", ".join("pid " + x for x in h) or "none", what,
+                                   tail)):
                         said = now if said is None else said + self.say_s
                 time.sleep(self.poll_s)
         except OSError as e:                             # the line could not be read: could not look, not a refusal
@@ -217,14 +277,16 @@ class Gate:
 
 
 @contextlib.contextmanager
-def check_slot(root, what, throttle=None):
+def check_slot(root, what, throttle=None, load=None):
     """Hold one of the machine's checks_n() check slots under `root` for the with block (one door check). Waits first
     come first served, with no time limit; passes at once inside a held check slot (CHECK_HELD_ENV set: a check's own
-    fixture publish). The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
+    fixture publish). While the machine's load is at or over its line (load, default load_over), it takes a free slot
+    only when no check slot is held. The holder puts CHECK_HELD_ENV in its check's env itself. Thread-safe: each call is its own gate."""
     if os.environ.get(CHECK_HELD_ENV):
         yield
         return
-    g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle)
+    g = Gate(root, n=checks_n(), held_env=None, noun="check slot", throttle=throttle,
+             load=load if load is not None else load_over)
     try:
         g.take("checks of this publish (next: %s)" % what)
         yield

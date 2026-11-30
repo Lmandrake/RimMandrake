@@ -24,9 +24,15 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   live on, the slot frees, and the next publisher starts beside the orphans.
 - **a-gate-directory-that-cannot-be-opened.** Then the publish says so in one line and runs its checks without the
   gate, as before this page. Could not look is not a refusal.
-- **the-children-of-one-check.** The check line counts door checks, not their children. A check that starts many
-  children of its own (`selftest_scene_library.py` had over 15 copies live on 2026-11-29) still loads the machine past
-  its one slot.
+- **the-children-of-one-check.** The count bound counts door checks, not their children. The load reading counts them:
+  a check's children (and threads) are in the load average, so while they hold the load over the line no other check
+  starts. A check that starts its children while the machine is under the line can still carry it past the line;
+  nothing stops a check that runs. (`selftest_scene_library.py` had over 15 copies live on 2026-11-29, and one copy ran
+  as 9 processes on Archmagi at 1:52 AM PST 2026-11-30.)
+- **a-load-line-that-lags.** The reading is the larger of the 1 and 5 minute load averages, as the lane reads it. The
+  5 minute average stays over the line for some minutes after the load falls, and during that time the door runs one
+  check at a time. A burst of checks that start in the same second, before the average rises, is bounded only by
+  `checks_n()`.
 - **checks-outside-the-door.** `run_selftests.py` and a test that a helper runs by hand do not take a check slot.
 - **other-disk-load.** The gate counts only door checks. The pool monitor's `find` scans, builds and live games are
   not in it.
@@ -109,6 +115,22 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
   `waiting <s> s for a check slot, <N> ahead, <K> running (<holders>)`.
 - **the-bound-is-sized-from-the-cores.** With no setting, `checks_n()` is half the machine's cores, at least 2 (7 on
   Archmagi's 14 cores). `RM_PUBLISH_CHECK_SLOTS` sets another number for one machine.
+- **checks-wait-while-the-machine-is-over-its-line.** Item: `RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37`.
+  While the machine's load is at or over its line and a check of any publish holds a check slot, a check takes no free
+  check slot. It waits, and its waiting line names the load and the line. So over the line the machine's door runs
+  one check at a time. Measured failure: Archmagi, 1:52 AM PST 2026-11-30, load 37.6 (1 min) and 28.6 (5 min) on 14
+  cores against a line of 14, with five publishes at once and their pipeline checks the top processes;
+  `OPS_MACHINE_LOAD_SHED_OVER_LINE_TVCL` rang three times that night.
+- **a-publish-always-moves-over-the-line.** While the load is over the line and no check of any publish holds a check
+  slot, a publish starts its next check at once. The door never stops for the load.
+- **under-the-line-the-count-bound-alone-holds.** Under the line, a check waits only for a free one of the
+  `checks_n()` slots, as before the load reading.
+- **a-load-that-cannot-be-read-is-said-and-the-checks-go-on.** A load or a line that cannot be read is no verdict. The
+  publish says so once (`the machine's load line did not look (<why>)`) and its checks run on the count bound alone.
+- **the-checks-read-the-machine-line.** The reading is the lane's: the larger of the 1 and 5 minute load averages
+  against `list_dispatch.json` `machine_load_per_core` times the cores (`machine_line.over_line`, the reading of
+  `list_dispatch.machine_load` and of a hand launch's hold). `RM_PUBLISH_LOAD_GATE=0` turns the reading off for one
+  machine.
 
 ## LIMITS
 
@@ -148,6 +170,8 @@ Up to six door checks ran at once on one disk: the disk read 100% busy, load rea
     `publish.py` change drops from 228 to 102 tests). `selftest_conductor_authority.py`, the slowest test, drops from
     196 s to 64 s.
   - SLOTS stays 2. This measurement shows a long line, not a disk that two runs at once saturate.
+- **The load line** is `list_dispatch.json` `machine_load_per_core` times the cores, the lane's own line; this page adds
+  no number. Its danger and evidence are in `_machine_load_per_core_doc` there.
 - **`SAY_S = 30`**. Not a limit: the interval of the waiting line. The wait goes on.
 - **The wait itself has no limit.** It is a guard on progress: the line moves while the holders live, and each holder's
   work is bounded by the limits named above.

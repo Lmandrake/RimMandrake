@@ -189,9 +189,15 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     items = facts.get("items") or {}
     max_live = int(c.get("max_live", 2))
     max_voids = int(c.get("max_voids_per_item", 2))
+    # the ticket lane's own machine gate (list_dispatch.machine_load): over the line the lane starts no unit and no
+    # lander. RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37: Archmagi at load 37 on 14 cores, 2026-11-30, with
+    # Codex units and landers started past the gate that holds the Claude lane
+    import list_dispatch as LD
+    over, owhy, ocnl = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
 
     def row(iid, decision, why):
-        out["rows"].append({"item": iid, "decision": decision, "why": why})
+        out["rows"].append(dict({"item": iid, "decision": decision, "why": why},
+                                **({"load_could_not_look": ocnl} if ocnl else {})))
 
     live = 0
     for iid in sorted(recs):
@@ -229,6 +235,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             pw = parked(items[iid], now)
             if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
                 row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
+            elif over:
+                row(iid, "codex_built", "Codex's result passes its check; the lander waits: %s" % owhy)
             elif account[0]:
                 out["land"].append(iid)
                 row(iid, "codex_land", "Codex's result passes its check: one Sonnet lander reads and lands it")
@@ -258,6 +266,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         if not ok:
             continue
         out["take"].append(iid)
+        if over:
+            row(iid, "codex_waits", "the room is short; it waits: %s; nothing starts on this machine" % owhy)
+            continue
         if live >= max_live:
             row(iid, "codex_waits", "the room is short; it waits for a Codex slot (%d of %d live)" % (live, max_live))
             continue

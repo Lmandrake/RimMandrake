@@ -10,6 +10,7 @@ The line is list_dispatch.json `machine_load_per_core` times the machine's cores
 
   hand_hold(reading, cfg)   -> (held text or None, note or None): a hand launch holds while the larger of the 1 and 5
                                minute load averages is at or over the line (the lane gate's own reading)
+  over_line(reading, cfg)   -> (over, why): the same reading as hand_hold, for ./publish's check line
   sustained_over(reading, cfg) -> (over, why): ops watch rings while the 5 minute load AND the 15 minute load are at or
                                over the line: the 15 minute average says the 5 minute load has stayed there, so one
                                burst of builds does not ring
@@ -96,6 +97,20 @@ def sustained_over(reading, cfg=None):
     over = reading["load5"] >= line and reading["load15"] >= line
     return over, "%s: %s the line of %g (%g per core, list_dispatch.json machine_load_per_core)" % (
         _loads(reading), "the 5 and 15 minute loads are at or over" if over else "under", line, per)
+
+
+def over_line(reading, cfg=None):
+    """-> (over, why). Over: the larger of the 1 and 5 minute load averages is at or over the line (the lane gate's
+    reading, and the hand launch's). A reading or a line that cannot be read -> (None, its cause): no verdict. Used by
+    ./publish's check line (treecheck_slots.load_over). Pure when cfg is given."""
+    if "could_not_look" in reading:
+        return None, reading["could_not_look"]
+    line, per, why = line_of(reading.get("cores"), cfg)
+    if line is None:
+        return None, why
+    over = max(reading["load1"], reading["load5"]) >= line
+    return over, "%s: %s the line of %g (%g per core, list_dispatch.json machine_load_per_core)" % (
+        _loads(reading), "at or over" if over else "under", line, per)
 
 
 def hand_hold(reading, cfg=None, host="this machine"):

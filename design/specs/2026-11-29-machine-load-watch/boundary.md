@@ -44,8 +44,11 @@ with each machine's reading stood in (`RM_OPS_LOADAVG`), and reads the alarms fi
 
 - `machine_line.parse(text)`: the output of `cat /proc/loadavg; nproc`.
 - `machine_line.read_local()`: this machine's `os.getloadavg()` and `os.cpu_count()`.
-- `machine_line.line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`: `cfg` is
-  `list_dispatch.json` as a dict, read from disk when absent.
+- `machine_line.line_of(cores, cfg)`, `sustained_over(reading, cfg)`, `hand_hold(reading, cfg, host)`,
+  `over_line(reading, cfg)`: `cfg` is `list_dispatch.json` as a dict, read from disk when absent. `over_line` is the
+  reading of `hand_hold` (the larger of the 1 and 5 minute loads at or over the line) as a verdict, read by `./publish`'s
+  check line (`treecheck_slots.load_over`; its promises and tests are on
+  `design/specs/2026-11-24-treecheck-slots/boundary.md`).
 - `RM_OPS_LOADAVG`: a JSON object `{machine key: text}` that stands in for every machine's reading (a test).
 - `detached_helper.LOAD_READER`: a function that returns a reading (a test). Without it, a test's stand-in `launch()`
   reads no machine.
