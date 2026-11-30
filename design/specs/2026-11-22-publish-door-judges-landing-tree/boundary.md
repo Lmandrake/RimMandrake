@@ -48,5 +48,7 @@ has no page.
   a red that is green on its re-run leaves its reason to read. `selftest_lease.py` prints `FAIL <case>` and the assertion's
   text on the next line, and the door kept only the first: the red of `t_claim_hides_the_item_and_the_view_shows_it_active`
   at the door of 3d0e552e67 (2026-11-28 11:25 PM PST) has no recorded cause, and 256 runs here under 30-40 CPU burners did not
-  reproduce it (`RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT`). The comparison of a red with its base
-  (`red_signature`) still reads whole FAIL lines only.
+  reproduce it (`RIMMANDRAKE_STEADY_LEASE_CLAIM_TEST_FLAKED_AT_PUBLISH_DOOR_TONIGHT`). In the pipeline comparison with the
+  base, `red_signature` counts failed case names and keeps the full FAIL lines for the report. A new failed case, an extra
+  occurrence, a new crash, or a changed exit code still refuses. `src/RimMandrake/Utils/selftest_publish_red_case_names.py`
+  covers the comparison with changing load readings.

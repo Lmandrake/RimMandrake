@@ -1276,13 +1276,17 @@ def door_base(top):
 
 
 FAIL_RX = re.compile(r"\s*(FAIL|RED|BROKEN|STALE)")
+# Selftests put inline reasons after a separator or in a diagnostic parenthesis. A colon can be part of a prose name.
+CASE_DETAIL_RX = re.compile(
+    r"\t| {2,}| (?:\||--|—|->) | \((?=['\"]?HELD: the load on |(?:rc|run|load) -?\d|\{['\"])")
+CASE_SUMMARY_RX = re.compile(r"(?:FAIL(?:ED|URES)?|RED): \d+ (?:failure\(s\)|check\(s\)(?: failed)?|failed|red)")
 REASON_LINES, REASON_CHARS = 2, 300
 
 
 def red_reading(output, n=3):
     """-> the first n FAIL lines of a check's output, each followed by the lines under it that are indented deeper (its
     reason: selftest_lease.py prints "FAIL <case>" and the assertion's text on the next line), at most REASON_LINES of
-    them, REASON_CHARS characters each, joined with " | ". Only what a person reads: red_signature compares whole lines."""
+    them, REASON_CHARS characters each, joined with " | ". red_signature uses the case names for comparison."""
     lines, out = output.splitlines(), []
     for i, ln in enumerate(lines):
         if not FAIL_RX.match(ln):
@@ -1308,39 +1312,50 @@ READING_RX = re.compile(r"'\d+(?:\.\d+)?'|\b\d+(?:\.\d+)?\s?(?:ms|s|MB|GB|KB|%)(
 
 
 # 2026-11-24 on SteveDesktop: a Windows python's traceback spells the check tree \\wsl.localhost\Ubuntu\...\rm-treecheck-<random>,
-# which the tree's own path does not match, and a FAIL line can name a commit sha; both move between the two runs
-# a check tree, or a run of check trees nested in each other (HEAD's re-run sits inside the door's tree), in any spelling
+# which the tree's own path does not match. HEAD's re-run can also sit inside the door's tree.
 TREE_NAME_RX = re.compile(r"rm-treecheck-[A-Za-z0-9_]+(?:[\\/]+\.git[\\/]+rm-treecheck-[A-Za-z0-9_]+)*")
 SHA_RX = re.compile(r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b")
+# Older tests include an ACCEPT verdict and its commit in their undelimited output, including digit-only shas.
+ACCEPT_SHA_RX = re.compile(r"(\bACCEPT \S+ at )[0-9a-f]{7,40}\b")
 
 
 def _norm(ln, tree):
-    """What moves between two runs of the same code, blanked: the tree's own path, temp paths, measured readings
-    (READING_RX) and numbers of four or more digits (pids, timestamps, unit names). A short number (a count, a case number) is kept, so "unit 2" is not "unit 1"."""
+    """Blank paths and measured readings that can move between runs."""
     ln = ln.strip().replace(os.path.realpath(tree), "<TOP>").replace(tree, "<TOP>")
     ln = READING_RX.sub("R", ln)
     ln = TREE_NAME_RX.sub(CHECKTREE_PREFIX + "X", ln)     # the check tree's random name, in any spelling of its path
-    ln = SHA_RX.sub("N", ln)       # the token of a long number too: a sha can be all digits (836753201427)
-    return re.sub(r"\d{4,}", "N", TMP_RX.sub("<TMP>", ln))
+    return TMP_RX.sub("<TMP>", ln)
 
 
 def red_signature(o, tree, rc):
-    """-> (Counter of a red run's normalised FAIL lines and crash, {key: one raw line}), or (None, why) when the run gives
-    nothing to compare by (no FAIL line and no traceback): such a red is never proved pre-existing. A traceback counts
-    by its last 20 lines, so a crash after the same FAIL lines, or at another place, is a difference."""
-    import collections
-    lines = o.splitlines()
-    fails = [ln for ln in lines if FAIL_RX.match(ln)]
-    crash = "Traceback (most recent call last)" in o
-    if not fails and not crash:
-        return None, "it prints no FAIL line and no traceback to compare by"
-    keys = collections.Counter(_norm(ln, tree) for ln in fails)
-    raw = {_norm(ln, tree): ln.strip() for ln in fails}
-    if crash:
-        tail = [ln for ln in lines if ln.strip()][-20:]
-        k = "CRASH: " + " / ".join(_norm(ln, tree) for ln in tail)
+    """Count failed case names, any traceback, and the exit code, retaining raw lines for the refusal.
+
+    Undelimited legacy lines keep their text after normalizing known readings and paths. An aggregate alone gives
+    no case to compare. A traceback is compared separately from the preceding test output.
+    """
+    keys, raw = collections.Counter(), {}
+    lines = [ln.strip() for ln in o.splitlines() if ln.strip()]
+    crash_at = next((i for i, ln in enumerate(lines) if ln.startswith("Traceback (most recent call last):")), len(lines))
+    for ln in lines:
+        status = FAIL_RX.match(ln)
+        if not status or CASE_SUMMARY_RX.fullmatch(ln):
+            continue
+        body = ln[status.end():].removeprefix(":").lstrip()
+        if not body:
+            continue
+        name, *detail = CASE_DETAIL_RX.split(body, maxsplit=1)
+        if not detail:
+            name = ACCEPT_SHA_RX.sub(r"\g<1>N", _norm(name, tree))
+        key = (status[1], name)
+        keys[key] += 1
+        raw[key] = ln
+    if crash_at < len(lines):
+        tail = lines[max(crash_at, len(lines) - 20):]
+        k = "CRASH: " + " / ".join(re.sub(r"\d{4,}", "N", SHA_RX.sub("N", _norm(ln, tree))) for ln in tail)
         keys[k] += 1
-        raw[k] = "crash: " + (tail[-1].strip() if tail else "")
+        raw[k] = "crash: " + tail[-1]
+    if not keys:
+        return None, "it prints no FAIL line and no traceback to compare by"
     keys["exit %s" % rc] += 1
     raw["exit %s" % rc] = "exit %s" % rc
     return keys, raw
@@ -1378,11 +1393,8 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None):
     """RIMMANDRAKE_REPAIR_TWO_GAMES_DOOR_TEST_BLOCKS_EVERY_PUBLISH (A3, A4): re-run each red test on the base commit, in a
     throwaway shared clone, beside a run on HEAD's commit (_head_rerun_tree: the checks' own tree when the door ran on
     HEAD's commit, else another; the door's own run may have read the working tree; the comparison is commit to commit). red: [(c, output, rc)]. -> (still_red [(c, o, note)], pre_existing [(c, o, note)]).
-    Pre-existing only when red at both, with every FAIL line, crash and exit code of HEAD's run also in the base's
-    (red_signature); green there, anything new, absent there, green at HEAD's commit, past its time, nothing to compare
-    by, or no base to read stays red, its note saying which (a reading that could not be taken proves nothing). Known
-    limit: numbers of four or more digits are blanked (pids, timestamps), so a FAIL line that differs only in one reads
-    as the same line.
+    Pre-existing only when red at both, with every failed case occurrence, crash and exit code of HEAD's run also
+    in the base's (red_signature). Anything new, or no comparable red on the base, stays red with a note saying why.
     committed: the door's run was on a full checkout of HEAD's commit (is_clone_top), so a red there that is green on the
     re-run of HEAD's commit is a flaky reading of the commit that lands: it goes into `flaky` (a list the caller
     passes), warned, not refused. A plain folder's run read the working tree, and the same reading stays red.
@@ -1430,7 +1442,7 @@ def split_pre_existing(top, base, red, run_one, committed=False, flaky=None):
             continue
         new = [raw[k] for k in now if now[k] > was.get(k, 0)]
         if new:
-            still.append((c, o, "red on origin/main %s too, but these FAIL lines are new in this change: %s"
+            still.append((c, o, "red on origin/main %s too, but these failures are new in this change: %s"
                           % (sha[:10], " | ".join(new[:3]))))
         else:
             pre.append((c, o, "red the same way on origin/main %s before this change" % sha[:10]))
