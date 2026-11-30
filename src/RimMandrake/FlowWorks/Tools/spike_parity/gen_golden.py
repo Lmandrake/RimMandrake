@@ -5,7 +5,7 @@ mirror (fw_scenes_spikes.py) to bit for bit.
 
 Needs Windows dotnet.exe (WSL on archmagi): the cases are written here, Harness/ plus the production sources are
 copied to <agent storage>/rimmandrake/build/spike_parity (dotnet.exe cannot build from a \\\\wsl path), built and run
-there. Re-run whenever RM_SpikeDrawMath.cs, RM_SpikeStakes.cs, RM_WallFaceMath.cs, RM_Volume.cs or RM_StockMath.cs changes: the selftest
+there. Re-run whenever a file of SOURCES changes: the selftest
 refuses a golden whose source hash no longer matches.
 
 The Layout sweep holds: every distinct FloorRect rect x 3 variants x 2 seeds; rects on the wall-table values and their
@@ -35,8 +35,11 @@ sys.path.insert(0, str(HERE))
 import fw_scenes_spikes as spk  # noqa: E402
 from f64_mirror import layout_f64  # noqa: E402
 
+# RM_UnderLiquid / RM_PitReliefMath / RM_DigDepthMath: FloorRect reads the face sizes through RM_UnderLiquid.NorthFaceAt/SideFaceAt (stepped
+# pit, 52182cca96). The harness runs them Verse-free, so RM_UnderLiquid.Relief stays off: the mode the mirror claims.
 SOURCES = ("Source/Superdeep/RM_SpikeDrawMath.cs", "Source/Superdeep/RM_SpikeStakes.cs", "Source/RM_WallFaceMath.cs",
-           "Source/RM_Volume.cs", "Source/RM_StockMath.cs")
+           "Source/RM_Volume.cs", "Source/RM_StockMath.cs", "Source/Superdeep/RM_UnderLiquid.cs",
+           "Source/RM_PitReliefMath.cs", "Source/RM_DigDepthMath.cs")
 GOLDEN = TOOLS / "spike_parity_golden.json"
 SEEDS = (0, 1, 7, 42, 12345, -3)
 
