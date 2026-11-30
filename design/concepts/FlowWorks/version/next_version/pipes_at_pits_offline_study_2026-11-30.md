@@ -46,6 +46,11 @@ Paths are under `src/RimMandrake/FlowWorks/` unless stated.
   (`src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs:1049-1096`). It is already drawn from line
   segments. Pipe numbers: max span 12 cells, sag 2 %, girth 0.14 cell (`Source/Machinery/RM_PipePoleMath.cs:13,17,21`).
   A pipe span has a material per pipe look (`src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMaterials.cs:157-165`).
+- A suspension bridge's cables are drawn by the deck art from straight segments: `RM_DeckArt.Run`
+  (`Source/Pits/Suspension/RM_DeckArt.cs:661`) prints one textured segment from a point to a point, each end lifted on
+  screen by its own height, tiled along its length as rotated `Printer_Plane.PrintPlane` quads (`:686`), with a shadow
+  mode. This is the printer the pipe's segments need: the same call, the pipe-span material, and (because it prints
+  through `PrintPlane`) the submerge split applies to it as it does to every print on a dug cell.
 
 **A dug cell.**
 - Each cell holds a dug depth in notches (0.5 m) in a byte grid (`Source/RM_MapComponent_Excavation.cs:50`,
@@ -334,7 +339,7 @@ Pump (4):
 Intake (1):
 24. the intake def and its placement rule, registered as a fixed Intake port in the pump's sources.
 
-**Where it is not small:** case 12. Printing the pipe as a ribbon beside today's atlas means two pictures of one pipe meet
+**Where it is not small:** case 12, though less than it looks: the segment printer exists (`RM_DeckArt.Run`, above). Printing the pipe as a ribbon beside today's atlas means two pictures of one pipe meet
 at the rim. The ribbon's material is the pipe span's, already made and judged per look; but how the two meet can only be
 judged in the game. Budget one look at a station of each of the four pipe looks before the rest of the adapters are
 built. Every other case is a pure function with a golden table here, or a one-line change.
