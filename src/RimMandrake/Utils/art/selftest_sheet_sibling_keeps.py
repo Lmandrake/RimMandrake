@@ -32,6 +32,15 @@ class FakeIdx:
 
 def main():
     import art_sheet as A
+    if not hasattr(A, "sibling_keeps"):
+        check(False, "art_sheet.sibling_keeps exists (old behaviour: row shows its one slot only)")
+        return
+    t_species_siblings_shown_as_context(A)
+    t_look_folder_is_not_a_subject(A)
+
+
+def t_species_siblings_shown_as_context(A):
+    """A row built from one texPath shows the species' other live slots as context, never as options."""
     mod = "mods/SWBestiary"
     T = "swanimals/Varactyl/"
     live = {(mod, T + "Varactyl_m_south.png"): {"sha": "m1"},
@@ -43,9 +52,6 @@ def main():
     slots = {T + "Varactyl_m": [{"subject": "RSW_Varactyl", "role": "body"}],
              T + "Varactyl_f": [{"subject": "RSW_Varactyl#f", "role": "body"}],
              T + "VaractylV_E": [{"subject": "RSW_Varactyl#v", "role": "body"}]}
-    if not hasattr(A, "sibling_keeps"):
-        check(False, "art_sheet.sibling_keeps exists (old behaviour: row shows its one slot only)")
-        return
     sib = A.sibling_keeps(idx, {T + "Varactyl_m"}, ["RSW_Varactyl_m", "RSW_Varactyl"], slots)
     got = {s["label"]: s for s in sib}
     check({"Varactyl_f", "VaractylV_E", "Varactyl_Dessicated"} <= set(got), f"siblings found: {sorted(got)}")
@@ -61,6 +67,26 @@ def main():
     check(not A.all_options_ruled(cols + [{"faces": {"south": "new"}}], idx), "row with one new option stays")
     check(A.all_options_ruled([{"faces": {"south": "p"}}], FakeIdx({}, [], purged={"p"})), "purged options count as ruled")
     check(not A.all_options_ruled([], idx), "row with no options is not 'ruled'")
+
+
+def t_look_folder_is_not_a_subject(A):
+    """A look folder (Scrapper/Industrial/Modern/Futuristic, Styles) holds every building of that look, so a row in it must
+    not take the whole look as its siblings (FlowWorks heavy bridge sheet 2026-11-29: 191 'siblings' pushed the row's
+    question about 5000 px under its pictures). The subject is the folder above the look folder."""
+    mod, F = "mods/FlowWorks", "RimMandrake/FlowWorks/"
+    live = {(mod, F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy.png"): {"sha": "row"},
+            (mod, F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel.png"): {"sha": "steel"},
+            (mod, F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy.png"): {"sha": "heavymodern"},
+            (mod, F + "Faucet/Futuristic/RM_PipeFaucet.png"): {"sha": "faucet"},
+            (mod, F + "Hose/Styles/Futuristic/Binding.png"): {"sha": "hose"}}
+    sib = A.sibling_keeps(FakeIdx(live, prot=()), {F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy"},
+                          ["RM_SuspensionDeck_Heavy_Futuristic"], {})
+    res = sorted(s["res"] for s in sib)
+    check(not any("Faucet" in r or "Hose" in r for r in res),
+          f"look_folder_is_not_a_subject: other buildings of the same look are not siblings: {res}")
+    check(F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel" in res
+          and F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy" in res,
+          f"look_folder_is_not_a_subject: the same subject's other pictures and looks stay siblings: {res}")
 
 
 main()

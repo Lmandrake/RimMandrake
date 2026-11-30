@@ -269,6 +269,19 @@ def full_image(sha: str, imgdir: Path) -> str:
 
 GENERIC_DIRS = {"plant", "plants", "things", "thing", "item", "items", "building", "buildings", "animal", "animals",
                 "pawn", "pawns", "terrain", "filth", "mote", "motes", "projectile", "weapon", "weapons", "apparel"}
+# A look folder holds every building of that look, so it never names a subject: the subject is the folder above it
+# (FlowWorks heavy bridge sheet 2026-11-29: 191 look-mates listed as siblings).
+LOOK_DIRS = {"scrapper", "industrial", "modern", "futuristic", "styles"}
+
+
+def subject_dir(res: str) -> str | None:
+    """The lowercased folder that names a texPath's subject: its parent, skipping look folders. None at the top."""
+    parts = [x.lower() for x in res.split("/")[:-1]]
+    while parts and parts[-1] in LOOK_DIRS:
+        parts.pop()
+    return parts[-1] if parts else None
+
+
 FAM_RE = re.compile(r"_(north|east|south|west)(_r\d+)?$")
 _JOB_ROUND = re.compile(r"_r(\d+)$")
 
@@ -374,7 +387,7 @@ def sibling_keeps(idx, row_res, keys, slots: dict) -> list[dict]:
     CONTEXT labelled 'already approved' when protected, 'live in game' otherwise: never as options."""
     row_res = {r.lower() for r in row_res}
     kset = {L.subject_key(k) for k in keys if k}
-    folders = {r.split("/")[-2].lower() for r in row_res if "/" in r and r.split("/")[-2].lower() not in GENERIC_DIRS}
+    folders = {d for d in (subject_dir(r) for r in row_res) if d and d not in GENERIC_DIRS}
     cand = set()
     for tp, ss in slots.items():
         if tp.lower() not in row_res and any(L.subject_key(s["subject"]) in kset for s in ss):
@@ -384,8 +397,7 @@ def sibling_keeps(idx, row_res, keys, slots: dict) -> list[dict]:
         pt = L.parse_texfile(rel)
         if pt["mask"] or pt["res"].lower() in row_res:
             continue
-        parts = pt["res"].split("/")
-        if pt["res"].lower() in cand or (len(parts) > 1 and parts[-2].lower() in folders):
+        if pt["res"].lower() in cand or subject_dir(pt["res"]) in folders:
             live[pt["res"]].setdefault(pt["facing"], ev["sha"])
     out = []
     for res_, faces in sorted(live.items()):
