@@ -1,6 +1,6 @@
 # WB-cause-RIMMANDRAKE-WRITE-CONTROL-STORE-PAGE-AND-TICKETS-HE-RULED-20261130-113135
 
-State: working; restart from here (groups 1 to 5 done; the calibration member is the last). 6 members. Order: restore, digest, live-read guard, form-lint keeps commit,
+State: done (restart 2, 2026-11-30): all 6 members closed. 6 members. Order: restore, digest, live-read guard, form-lint keeps commit,
 split shared lists (restart 1 took it before the calibration file, on the launcher's word), calibration file out of git.
 
 - `RIMMANDRAKE_RESTORE_STORE_FROM_ACTS_FILE_BEFORE_ANY_MOVE`: REAL. Ported the reverted 19836b38c778 onto the settings
@@ -54,31 +54,21 @@ split shared lists (restart 1 took it before the calibration file, on the launch
   Still naming pipeline_tests.json in prose: selftest_calibration_rows_current.py:11, selftest_maturation.py:2342,
   selftest_red_dispatch_build_live.py:258: fix them inside the calibration member, which touches those files.
 
-## Next, in order
+- `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE`: REAL. The registry is
+  infrastructure/state/judge_calibration/, one file per family (page design/specs/2026-11-30-judge-calibration-folder/).
+  Model families keep their paid record; maturation_advance and evidence_gate hold their definition only, and
+  refusal_contract.status runs their free check, cached under RM_REFUSAL_DIR by the hash of brief, check files and
+  judging fields (fork guard RM_CALIBRATION_GENERATING). judge_calibration.json left git; .gitignore names it.
+  selftest_calibration_rows_current reads the generator with no cache and left publish.FORM_CHECKS.
+  selftest_judge_calibration red first, green after; 5 planted code faults and 3 planted data faults red.
+  advance_calibration_bound_accept.py was cut by the 10-min background limit (UNMEASURED); the cheaper test decided
+  its claim: the rows test is in the maturation.py door selection, red with no maturation_advance file, green on the
+  real folder. Readers moved (two acceptance scripts, four selftests); prose fixed (docstrings, LEXICON, two skills,
+  tool_traps' false --help bullet deleted, three lessons merged). Published 55fc2d1bb33, 26637469891 (could_not_look_lint),
+  db636cc317d (polish); closed. Blind review RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND filed.
+  Polish lines on maturation.py, publish.py, code_review.md and designer.md stay: my edits there are comments or
+  prose, and my tests do not cover the code that those lines name.
 
-1. `RIMMANDRAKE_STOP_COMMITTING_GENERATED_JUDGE_CALIBRATION_FILE` (claimed by restart 1 at 32c81c4da1c, no code yet).
-   The pipeline list is now pipeline_tests.d/: edit its rows with shared_lists.py, not the old file.
-   Measured 2026-11-30 07:53 PST at load 13: both free checks take about 1 s (`evidence_gate.py corpus check` 0 s,
-   `selftest_maturation.py --submit` 1 s, both rc 0), so status() may run a free check on a cache miss.
-   Callers of RC.status at run time: guiding_prose.py:442, coverage_judge.py:1791 and :2225, set_down_judge.py:249
-   (all model_check families today; maturation and evidence_gate read their rows through maturation.py).
-   `git grep -l 'judge_calibration|load_calibration|RM_JUDGE_CALIBRATION|calibrate('` names about 60 files: most
-   tests point RM_JUDGE_CALIBRATION at a temp single file, which the plan keeps. Measured: of 179 commits to
-   infrastructure/state/judge_calibration.json in 14 days, maturation_advance changed in 132 and evidence_gate in 104:
-   the two free_check families, whose rows a program rebuilds at no cost. The other 10 families are model_check: their
-   status, hash, last_run, was and reset_at are records of paid model runs that no generator rebuilds (skill
-   frozen-artifacts: never regenerate those away). Design (delegated: a choice between known fixes):
-   - the single file leaves git; `infrastructure/state/judge_calibration/<family>.json`, one per family, holds the
-     definition (brief, planted, cases, free_check or model_check, timeout_s, tolerate, pass_mark, abstain, note) and,
-     for a model_check family only, its paid record;
-   - a free_check family has no recorded status in git: refusal_contract.status() runs its free check where it is read,
-     cached under the agent storage root by brief hash;
-   - load_calibration() reads the folder, and still a single file that a test names with RM_JUDGE_CALIBRATION;
-     calibrate() writes one family file;
-   - selftest_calibration_rows_current.py reads status() (the generator), not a committed row;
-   - readers to move: refusal_contract.py (CALIBRATION_REL, calibration_path, load_calibration, status, calibrate),
-     acceptance/advance_calibration_bound_accept.py, acceptance/calibration_registry_door_accept.py, the
-     pipeline_tests.json inputs and pipeline_files row, publish.FORM_CHECKS (selftest_calibration_rows_current.py may
-     leave it), maturation.py comments, docs. About 15 tests use RM_JUDGE_CALIBRATION or load_calibration: run them.
+## Next
 
-Context after group 5 (restart 1): saved here, so the next group starts fresh.
+Nothing. The bundle's end files the fresh readers (work_bundle.reader_step).
