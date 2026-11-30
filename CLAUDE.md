@@ -187,7 +187,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   mid-session hooks and card gates: `infrastructure/agents/Agent_Policy.md`. `handoff.py` and two Conductor windows:
   `skills/using-rimflow/references/traps.md`.
 - Dumps and harvests go stale. Trust one only after its fingerprint matches the live mod set. The frozen `official`
-  dump (`observed/inventory/DefDump_OFFICIAL/`) is the only design target.
+  dump is the only design target.
 - Full text: `design/RimMandrake/standing_rulings.md` §Facts you cannot guess.
 
 ## North-star validation
@@ -209,7 +209,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 - Before you design or build a pit, read the item `infrastructure/state/items/closed/PIT_SUPERDEEP_COLLAPSE_1.md`. Then read
   `design/RimMandrake/standing_rulings.md` §A pit is a SUPERDEEP cell.
-- Do not act on the 1127-line spec `design/RimMandrake/pit_superdeep_collapse_spec.md` before you read the item. Ten
+- Do not act on the spec `design/RimMandrake/pit_superdeep_collapse_spec.md` before you read the item. Ten
   of the spec's answers changed after the spec was written.
 
 ## One Direct Sun, a pure function of geometry
@@ -237,7 +237,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The tiers are RimMandrake, RimStarWars and RimUtinni. The packageId is `mandrake.<tier>.<modname>`. The prefixes
   are `RM_`, `RSW_` and `RUT_`. The namespaces are `RimMandrake[.StarWars|.Utinni].<Mod>`.
 - "Jawa" is lore text only. Dev tooling is exempt.
-- The rename migration is done. A later rename is ordinary owed work. Delete any doc that still cites a rename gate.
+- The rename migration is done. A later rename is ordinary owed work. Delete any citation of a rename gate as a reason to wait.
 - Full text: `design/RimMandrake/standing_rulings.md` §Shipping names are three-tier.
 
 ## Sittings with the owner keep the advanced-zoom mod
@@ -346,7 +346,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - All other work goes in one list, the rimflow ledger. Write the work there. Close the work there.
 - A handoff, a log, a status page, a memory file, a result file or a reply does not hold owed work. If a debt is only
   in one of those, file it in the list.
-- A second pipeline works the list (the Workshop Pipeline in the plan). The Maturation Pipeline page shows it beside the
+- A second pipeline works the list (the Workshop Pipeline; the plan calls it the List Pipeline). The Maturation Pipeline page shows it beside the
   mod pipeline, with its stages. A request to repair the pipeline is work for the second pipeline.
 - The second pipeline, not a seat, answers these questions: what it does now, what is next, what closed, what stays
   open and why, what is escalated, what is ready for the owner's review.
@@ -397,7 +397,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   digest.
 - Five acts stay with the owner:
   1. a live flight test of a flyer;
-  2. a replacement of art that he kept (its open exceptions stay open);
+  2. a replacement of art that he kept, or the release of a keep mark (its open exceptions stay open);
   3. the pass at his walk (gameplay, fun, theme, UI);
   4. a money spend;
   5. publication outside the private repos.
@@ -408,8 +408,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Four acts also name `lost:` and `undo:` in the `--why`:
   - a cut of his OWNER bridge hold;
   - a change to the account order or the leave line of the shared account;
-  - a deletion of work that is not ours;
-  - a looser bar.
+  - a deletion or overwrite of work that is not ours;
+  - a looser or removed bar.
 - The Conductor reviews every card for the owner first. A card can be outside the five acts, with no evidence
   against the obvious answer. Then the Conductor acts now and alerts him after.
 - This does not change `~/.claude/CLAUDE.md` (no `push --force`) or physical acts (a login, a screen that he must
@@ -448,8 +448,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - Do not refuse to void a run because the record is frozen or append-only.
 - **The pipeline fixes its own defects.** This rule applies to any agent or program in the Maturation Pipeline. It
   covers defects in the pipeline's own machinery: code, tools, records, tests and the status page.
-  - When the fix is known, file the ticket with its acceptance test. Do the fix in the same run, tests first. Then
-    publish, and say so.
+  - When the fix is known and the defect passes test 1 (§Touching code has a cost), file the ticket with its
+    acceptance test. Do the fix in the same run, tests first. Then publish, and say so.
   - Hand off only with the evidence that §Touching code has a cost lists. Put the evidence on the ticket.
   - A hand workaround without the permanent fix is not allowed.
   - A mod's unbuilt bars still go through the stages. A mod fault that your run can fix, you fix in your run.
@@ -466,7 +466,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - This applies to every gate, hook, tool, tick and brief, and to every agent and program that they check.
 - A fault of form is a fault in how work is presented: a name, a flag, a missing paste, a missing section, a stale
   stamp, a file that a tool can make, a format.
-- A fault of substance is a fault in the work: the mod is wrong, the test is wrong, the run died, the machine failed.
+- A fault of substance is a fault in the work: the mod is wrong, the test is wrong, the run died, a machine or an
+  account failed without a plan. A wait that ends by itself is neither kind of fault.
 - A gate that finds a fault of form does one of two things, in this order:
   - the tool repairs the fault itself, writes a note, and the work continues;
   - the tool returns the fault and its repair to the same agent, in the same run. The agent repairs it and does the
@@ -532,7 +533,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
     reverted.
   - Polish that the run's own tests do not cover stays out of the files that the run did not otherwise change.
   - In a helper run, `./publish` refuses a new polish line that names a file of the run's changes and has no `risk:`
-    part, and hands the line back to the run (`polish_door.py`). Do the polish, remove the line, and publish again.
+    or `record:` part, and hands the line back to the run (`polish_door.py`). Do the polish, remove the line, and publish again.
 - Test 2: You are the fixer. When you find a fault, fix it in this run, test first. A later run knows less. Hand it on
   only with test-2 evidence. Write that evidence on the ticket. Test-2 evidence is one of these:
   - your verdict must stay independent of the work;
@@ -612,7 +613,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 ## No launched agent is told its spend
 
 - Never pass `claude --max-budget-usd`. With that flag, the harness states the spend every turn.
-- Never write spend, cap or remainder into a brief, footer, packet or resume prompt. A spend figure makes an agent less
+- Never write spend, cap or remainder into a brief, footer, packet or resume prompt, except in the save warning and
+  the emergency order (`standing_rulings.md` §No launched agent is told its spend). A spend figure makes an agent less
   creative and makes it obsess on cost.
 - For a hard cap, use `spend_watchdog.wrap(argv, cap_usd)`. It stops the run from outside.
 - Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.
@@ -637,7 +639,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - This is a user-level rule. Here, an operational item closes only with a promise. The promise names what must stay
   alive and its last reading.
 - Close it with `rimflow close <ID> --sha <sha> --live "unit=rm-foo.timer reading=<path> max_age=6h"`. The other
-  forms are `hook=<file>` and `once: <why>`.
+  forms are `unit=rm-foo.timer max_age=6h`, `hook=<file>`, `role=Operations max_age=2d` and `once: <why>`.
 - `rimflow` runs the check at close and refuses a close that it cannot prove.
 - `rm-deadman` (`deadman_check.py`) checks every promise again, for good. If the promise dies, it reopens the same item
   (`rimflow live --result broken`) and counts the outage.
@@ -848,7 +850,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   prompt that carries the same significance rule, stop level and polish route. A finding that is not significant is
   one line on `polish.md`, under the polish rule. Such a finding is never a ticket. Codex does not apply this rule by
   itself: it calls rare inputs Problems. So the run that reads a Codex review judges each Problem by the rule itself.
-  The measurement: `design/RimMandrake/standing_rulings.md` §Codex and GPT reviews of pipeline machinery.
+  The measurement: `design/RimMandrake/standing_rulings.md` §A boundary page before pipeline code, its item "Codex
+  and GPT reviews of pipeline machinery".
 - Before you spend a review on a file, check that the file is still reachable.
 - Full text: `design/RimMandrake/standing_rulings.md` §Code is clean when its promises are tested, and §A boundary
   page before pipeline code.
@@ -910,14 +913,16 @@ python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <name>   dry run; --ap
 python3 src/RimMandrake/Utils/winbuild.py <Mod|csproj>           C# build, staged on D:\ClaudeWork\rimmandrake\build
 ./mirror sync | status                              D:\…\RimMandrake as a writer-free origin/main export
 python3 src/RimMandrake/Utils/gpt_consult.py "q" -f <file>...  ask GPT via the one Codex door (Dispatch); files inlined
-./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; conductor.md §Commanding the pipeline)
+./pipe show|why|log|off|on|stop|void|grant ...     command the pipeline in one line (control.py; standing_rulings.md §One control store and pipe)
 python3 src/RimMandrake/Utils/scene.py help         write a live test on the scene library (ten names; `help <name>`)
 python3 src/RimMandrake/Utils/refresh.py            rebuild the offline def dump
-measure count <DefType>                             one line; never a bare number
+~/dev/MandrakeWorkflows/skills/measuring-large-artifacts/bin/measure count <DefType>   one line; never a bare number;
+                                                    `measure` is not on PATH
 python3 skills/rimworld-modding/scripts/validate_patch.py <path> --defs ...
 ./src/RimMandrake/Utils/show.sh <path>              open it in Explorer
 ./game --said "<his words>" up|down|loading         the moment he says it; bare ./game measures
-./game --why "<your reason>" down|loading|up        a reboot is yours to call; do not ask. Free the bridge first.
+./game --idle-ok --why "<your reason>" down|loading|up   a reboot is yours to call; do not ask. It takes the bridge;
+                                                    release it after (rimflow bridge release --mine).
 ./bridge [conductor|free]                           his override; bare ./bridge says who has it
 python3 src/RimMandrake/rimflow/game_lock.py query  who drives each game (claim|release|run): the one record
 rimflow …                                           the ledger: file/claim/close/drop/verify
