@@ -53,7 +53,7 @@ words or a draft line, no design. "On screen now" is read from the code; nobody 
 | Pyrelands | Grass and terrain fire smoke | built (vanilla only) | Vanilla `Fire` puffs: one grey `Smoke` fleck per fire now and then, **and none at all once the map has 15 or more fires** (MEASURED, RimSage `Fire.cs`, `FireCountParticlesOff = 15`). A real Pyrelands burn has more than 15 fires, so it shows no smoke (ESTIMATE ~95%, from the burn mechanics; fire counts UNMEASURED). | nothing | Fire |
 | Pyrelands | Ash fall, cinderfall, ash drift, black rain | built | Own two-layer weather overlays (flakes, streaks), ash cover drawn by `SectionLayer_PyrelandsAsh`, ash dust printed on grass | none from the air (ash lies on the ground; see section 7) | Weather, and each burnt cell |
 | Pyrelands | Fire-hawks "see smoke" | built | nothing | none | They read Fire things, not smoke (`JobGiver_RUT_FireHawkSeekBurn.cs`) |
-| FlowWorks | Burning tar, oil, chemfuel, astrofuel (`RM_LiquidFire`, the sheet fire) | built, 0.1.0 (version locked, not passed: MEASURED `VERSION.json`) | Flame (vanilla fire art on the non-ticking `RM_LiquidFlame`) and fire glow. **No smoke**: the flame Thing never ticks, so it throws nothing (MEASURED, `FlowWorks_LiquidFire.xml` `tickerType Never`; `RM_LiquidFire.cs` throws only `ThrowFireGlow`) | fire and heat only | Liquid fire |
+| FlowWorks | Burning tar, oil, chemfuel, astrofuel (`RM_LiquidFire`, the sheet fire) | built, 0.1.0 (passed at his walk 2026-11-29 3:15 PM PST: MEASURED, the stage record and tag `mod/FlowWorks/v0.1.0`) | Flame (vanilla fire art on the non-ticking `RM_LiquidFlame`) and fire glow. **No smoke**: the flame Thing never ticks, so it throws nothing (MEASURED, `FlowWorks_LiquidFire.xml` `tickerType Never`; `RM_LiquidFire.cs` throws only `ThrowFireGlow`) | fire and heat only | Liquid fire |
 | FlowWorks | Tar smoke and gas on the wind | designed (draft 2026-11-27; next-version entry in `design/concepts/FlowWorks/version/next_version/README.md`) | nothing yet | proposed: smoke in the lungs, up to collapse and (his choice) death; sight loss | Burning liquid |
 | FlowWorks | A failed liquid reaction vents gas (`RM_LiquidReaction`, `ventGas` default ToxGas, 40) | built | vanilla tox gas cloud | vanilla tox buildup (Biotech) | A vat |
 | FlowWorks | River steam ribbons (`RiverSteamHook`, `SmokeGrowing` flecks), coloured steam flecks, boiling water puffs | built | rising pale ribbons and puffs | none (decoration) | Hot water |
@@ -192,7 +192,8 @@ events, smoke "all over". All three need the same parts, in some form:
   on FlowWorks (MEASURED, its About.xml).
 - **Rough size**: the draft's FlowWorks 0.2.0 list, plus emitters for vanilla fire, the weather overlays and an
   explosion hook. FlowWorks today is about 130,000 lines of C# in 377 files (MEASURED, `wc`, without selftests).
-- **Risk**: FlowWorks 0.1.0 has not passed (MEASURED, its `VERSION.json` reads locked). Pyrelands' next smoke, The
+- **Risk**: FlowWorks 0.1.0 passed on 2026-11-29 and its 0.2.0 is not opened (MEASURED, the stage record; `VERSION.json`
+  still reads locked, and an earlier text of this page read that as not passed). Pyrelands' next smoke, The
   Forge's, The Sump's and Explosive Knockback's all wait for FlowWorks 0.2.0 to open, build and pass. "No mod waits for
   another mod" holds for walks, not for builds, but the effect is the same: one queue for every smoke. The largest mod
   grows larger.
@@ -285,7 +286,7 @@ FlowWorks as its first and largest emitter.**
 
 The reason: most of the smoke he asked for is not FlowWorks' smoke. Terrain fires, the Choking smoke weather, ash, the
 Forge's steam, blast smoke and the Long Shade haze come from Pyrelands, The Forge, Explosive Knockback and Long Shade.
-Under A each of those waits for FlowWorks 0.2.0, which waits for FlowWorks 0.1.0, and the largest mod grows. Under B the
+Under A each of those waits for FlowWorks 0.2.0, which is not opened, and the largest mod grows. Under B the
 emitters declare on their own defs, each at its own next version, and FlowWorks keeps its own part small: one extension
 on the flame Thing it already spawns per burning cell. The engine itself is the one in the 2026-11-27 draft (its kernel,
 wind law, sealed rooms and lung are good and carry over whole). Only its home moves. B is also the form that the
