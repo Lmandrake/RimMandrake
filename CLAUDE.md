@@ -613,9 +613,10 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 ## No launched agent is told its spend
 
 - Never pass `claude --max-budget-usd`. With that flag, the harness states the spend every turn.
-- Never write spend, cap or remainder into a brief, footer, packet or resume prompt, except in the save warning and
-  the emergency order (`standing_rulings.md` §No launched agent is told its spend). A spend figure makes an agent less
-  creative and makes it obsess on cost.
+- Never write spend, cap or remainder into a brief, footer, packet or resume prompt. A spend figure makes an agent less
+  creative and makes it obsess on cost. One exception: the switching plan sends a save warning and an emergency order to
+  live runs when an account has 1% to 3% left. These two orders carry the numbers (`standing_rulings.md` §No launched
+  agent is told its spend).
 - For a hard cap, use `spend_watchdog.wrap(argv, cap_usd)`. It stops the run from outside.
 - Full text: `design/RimMandrake/standing_rulings.md` §No launched agent is told its spend.
 
