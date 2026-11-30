@@ -269,17 +269,16 @@ def full_image(sha: str, imgdir: Path) -> str:
 
 GENERIC_DIRS = {"plant", "plants", "things", "thing", "item", "items", "building", "buildings", "animal", "animals",
                 "pawn", "pawns", "terrain", "filth", "mote", "motes", "projectile", "weapon", "weapons", "apparel"}
-# A look folder holds every building of that look, so it never names a subject: the subject is the folder above it
-# (FlowWorks heavy bridge sheet 2026-11-29: 191 look-mates listed as siblings).
+# A look folder holds every building of that look, and the folder above it every part of a family (SuspensionBridge: about
+# 280 pictures), so a texPath in a look folder is matched by no folder, only by the slot map (FlowWorks bridge sheets
+# 2026-11-29: 191, then 280 look-mates listed as siblings).
 LOOK_DIRS = {"scrapper", "industrial", "modern", "futuristic", "styles"}
 
 
 def subject_dir(res: str) -> str | None:
-    """The lowercased folder that names a texPath's subject: its parent, skipping look folders. None at the top."""
+    """The lowercased parent folder that names a texPath's subject. None at the top, or when the parent is a look folder."""
     parts = [x.lower() for x in res.split("/")[:-1]]
-    while parts and parts[-1] in LOOK_DIRS:
-        parts.pop()
-    return parts[-1] if parts else None
+    return parts[-1] if parts and parts[-1] not in LOOK_DIRS else None
 
 
 FAM_RE = re.compile(r"_(north|east|south|west)(_r\d+)?$")
@@ -397,7 +396,8 @@ def sibling_keeps(idx, row_res, keys, slots: dict) -> list[dict]:
         pt = L.parse_texfile(rel)
         if pt["mask"] or pt["res"].lower() in row_res:
             continue
-        if pt["res"].lower() in cand or subject_dir(pt["res"]) in folders:
+        sd = subject_dir(pt["res"])
+        if pt["res"].lower() in cand or (sd is not None and sd in folders):
             live[pt["res"]].setdefault(pt["facing"], ev["sha"])
     out = []
     for res_, faces in sorted(live.items()):

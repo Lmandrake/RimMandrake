@@ -22,8 +22,9 @@ page has no LIFE CYCLES. The rest of `art_sheet.py` is not on this page.
 
 - **species-siblings-shown-as-context.** A row built from one texPath lists the subject's other live slots (other sex,
   colour variant, corpse) as context, with the owner's keep marked, and never its own slot or another subject.
-- **look-folder-is-not-a-subject.** A look folder (Scrapper, Industrial, Modern, Futuristic, Styles) never names a
-  subject: the subject folder is the folder above it. So a row of one look lists the same subject's other pictures and
-  looks, never every other building of that look.
+- **look-folder-is-not-a-subject.** A texPath whose parent is a look folder (Scrapper, Industrial, Modern, Futuristic,
+  Styles) is matched by no folder, because a look folder holds every building of that look and the folder above it a
+  whole family of parts. Its row lists only the siblings that the slot map names. A row outside look folders keeps its
+  own folder match, and no look-folder texPath joins it.
 
 Later lists beside this page: `polish.md` and `next_version.md` (none yet).

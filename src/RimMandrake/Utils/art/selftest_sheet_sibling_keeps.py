@@ -70,23 +70,29 @@ def t_species_siblings_shown_as_context(A):
 
 
 def t_look_folder_is_not_a_subject(A):
-    """A look folder (Scrapper/Industrial/Modern/Futuristic, Styles) holds every building of that look, so a row in it must
-    not take the whole look as its siblings (FlowWorks heavy bridge sheet 2026-11-29: 191 'siblings' pushed the row's
-    question about 5000 px under its pictures). The subject is the folder above the look folder."""
-    mod, F = "mods/FlowWorks", "RimMandrake/FlowWorks/"
+    """A look folder (Scrapper/Industrial/Modern/Futuristic, Styles) holds every building of that look, and the folder above
+    it holds every part of a family (SuspensionBridge: about 280 pictures), so a row in a look folder matches no folder:
+    its siblings come from the slot map only (FlowWorks bridge sheets 2026-11-29: 191, then 280 'siblings' pushed the
+    row's question about 5000 px under its pictures). A row outside look folders keeps its folder match."""
+    mod, F, T = "mods/FlowWorks", "RimMandrake/FlowWorks/", "Things/Building/FlowWorks/"
     live = {(mod, F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy.png"): {"sha": "row"},
             (mod, F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel.png"): {"sha": "steel"},
+            (mod, F + "SuspensionBridge/Modern/RM_SuspensionDeck_Steel.png"): {"sha": "steelmodern"},
             (mod, F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy.png"): {"sha": "heavymodern"},
             (mod, F + "Faucet/Futuristic/RM_PipeFaucet.png"): {"sha": "faucet"},
-            (mod, F + "Hose/Styles/Futuristic/Binding.png"): {"sha": "hose"}}
-    sib = A.sibling_keeps(FakeIdx(live, prot=()), {F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy"},
-                          ["RM_SuspensionDeck_Heavy_Futuristic"], {})
-    res = sorted(s["res"] for s in sib)
-    check(not any("Faucet" in r or "Hose" in r for r in res),
-          f"look_folder_is_not_a_subject: other buildings of the same look are not siblings: {res}")
-    check(F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Steel" in res
-          and F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy" in res,
-          f"look_folder_is_not_a_subject: the same subject's other pictures and looks stay siblings: {res}")
+            (mod, F + "Hose/Styles/Futuristic/Binding.png"): {"sha": "hose"},
+            (mod, T + "SuspensionBridge/RM_SuspensionDeck_Rope_Atlas.png"): {"sha": "rope"},
+            (mod, T + "SuspensionBridge/RM_SuspensionAnchor_Rope.png"): {"sha": "anchor"}}
+    idx = FakeIdx(live, prot=())
+    slots = {F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy": [{"subject": "RM_SuspensionDeck_Heavy_Futuristic"}]}
+    res = sorted(s["res"] for s in A.sibling_keeps(idx, {F + "SuspensionBridge/Futuristic/RM_SuspensionDeck_Heavy"},
+                                                    ["RM_SuspensionDeck_Heavy_Futuristic"], slots))
+    check(res == [F + "SuspensionBridge/Modern/RM_SuspensionDeck_Heavy"],
+          f"look_folder_is_not_a_subject: a look-folder row lists only its slot-map siblings, no look-mates, no family: {res}")
+    rope = sorted(s["res"] for s in A.sibling_keeps(idx, {T + "SuspensionBridge/RM_SuspensionDeck_Rope_Atlas"},
+                                                     ["RM_SuspensionDeck_Rope"], {}))
+    check(rope == [T + "SuspensionBridge/RM_SuspensionAnchor_Rope"],
+          f"look_folder_is_not_a_subject: a row outside look folders keeps its own folder, and no look folder joins it: {rope}")
 
 
 main()
