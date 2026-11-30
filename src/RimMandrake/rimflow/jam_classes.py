@@ -24,6 +24,10 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -83,7 +87,7 @@ def defines(path, name):
 
 
 def target_names(rules_path=None):
-    with open(rules_path or OPS_RULES, encoding="utf-8") as f:
+    with open(settings_path(rules_path or OPS_RULES), encoding="utf-8") as f:
         rules = json.load(f)
     return {t.get("name") for t in rules.get("targets") or [] if isinstance(t, dict) and t.get("name")}
 
@@ -285,7 +289,7 @@ def census(reg, journal, now):
 def default_journal():
     root = os.environ.get("RM_RUNS_ROOT")
     if not root:
-        with open(OPS_RULES, encoding="utf-8") as f:
+        with open(settings_path(OPS_RULES), encoding="utf-8") as f:
             root = (json.load(f).get("relentless") or {}).get("root")
     if not root:
         raise SystemExit("jam_classes: no RM_RUNS_ROOT and ops_watch_rules.json relentless.root is unset")

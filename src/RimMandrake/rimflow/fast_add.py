@@ -35,6 +35,10 @@ import os
 import re
 import subprocess
 import sys
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -376,7 +380,7 @@ def brief_ctx(root, mod, place, f, said, why, others):
 # ---- open ----------------------------------------------------------------------------------------------------------
 
 def opus_cap():
-    with open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "list_dispatch.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(REPO, "src", "RimMandrake", "rimflow", "list_dispatch.json")), encoding="utf-8") as f:
         return json.load(f)["opus_cap_usd"]     # the one runaway-spend cap of an opus helper; its danger is doc'd there
 
 

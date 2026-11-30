@@ -23,6 +23,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -44,7 +47,7 @@ def check(ok, what):
 
 
 def schedule():
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as fh:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as fh:
         return json.load(fh)
 
 

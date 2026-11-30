@@ -11,6 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import scratch_clone as sc  # noqa: E402
@@ -40,7 +42,8 @@ def free_is(gb: float):
 
 for k in ("RM_POOL_MAX_CLONES", "RM_POOL_MAX_BYTES", "RM_POOL_FLOOR_GB"):
     os.environ.pop(k, None)
-REAL_RULES = getattr(sc, "SLOT_RULES", HERE / "slot_rules.json")
+SLOT_RULES_FIXTURE = FIXTURE_ROOT / "Utils/slot_rules.json"
+sc.SLOT_RULES = SLOT_RULES_FIXTURE
 
 
 def t_a_pool_of_normal_clones_with_free_disk_is_admitted():
@@ -68,10 +71,10 @@ def t_the_clone_count_limit_still_refuses():
 
 
 def t_the_floor_is_the_disk_low_line():
-    sc.SLOT_RULES = REAL_RULES
+    sc.SLOT_RULES = SLOT_RULES_FIXTURE
     floor = sc.pool_floor_bytes()
-    slot = json.loads(REAL_RULES.read_text())["ops"]["disk_brake_free_gb"]
-    rules = json.loads((HERE / "ops_watch_rules.json").read_text())
+    slot = json.loads(SLOT_RULES_FIXTURE.read_text())["ops"]["disk_brake_free_gb"]
+    rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
 
     def walk(x):
         if isinstance(x, dict):
@@ -98,7 +101,7 @@ def t_an_unreadable_floor_refuses_by_name():
         why = sc.pool_admit(root / "new") or ""
         check(str(bad) in why, f"an-unreadable-floor-refuses-by-name: file missing -> {why!r}")
     finally:
-        sc.SLOT_RULES = REAL_RULES
+        sc.SLOT_RULES = SLOT_RULES_FIXTURE
 
 
 def t_a_reading_under_the_floor_is_a_breach():

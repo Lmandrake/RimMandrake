@@ -44,6 +44,10 @@ import re
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -297,7 +301,7 @@ def designer_chain(mod, now, raw=False):
         import role_launch as RL
         with open(os.path.join(doorbell.state_dir(), "state.json"), encoding="utf-8") as f:
             allrs = json.load(f).get("roles") or {}
-        with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+        with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
             sched = json.load(f)
     except (OSError, ValueError, ImportError, AttributeError):
         return None
@@ -1184,7 +1188,7 @@ def pilot_after():
     last sitting that makes the next run a Test Pilot sitting (TEST_PILOT_WIRE_INTO_THE_PIPELINE_EARLY), reused
     unchanged, no new key (the Relentless freeze, 2026-11-06); 0 turns the step off; None when it cannot be read."""
     try:
-        with open(os.path.join(HERE, "run_rules.json"), encoding="utf-8") as fh:
+        with open(settings_path(os.path.join(HERE, "run_rules.json")), encoding="utf-8") as fh:
             return int(json.load(fh).get("pilot_after_live_fails") or 0)
     except (OSError, ValueError, TypeError):
         return None

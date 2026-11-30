@@ -63,6 +63,10 @@ import shlex
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 try:                                                    # python3 -m rimflow.cli
     from . import conductor_acts, principal, driver_lock, fulltext, game_lock, host_guard, lease, ledger_landing, model, owner_interaction, priority, probe, reconcile, testpilot_route
@@ -1167,7 +1171,7 @@ def _seat_focus(seat, path=None, world=None):
     path = path or os.environ.get("RIMFLOW_SCHEDULE") or os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "dispatcher_schedule.json")
     try:
-        with open(path) as f:
+        with open(settings_path(path)) as f:
             c = (json.load(f).get("seat_focus") or {}).get(seat)
     except FileNotFoundError:
         return None
@@ -1835,7 +1839,7 @@ def _reader_or_die(reader):
 
 def _schedule_or_none():
     try:
-        with open(os.path.join(_HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+        with open(settings_path(os.path.join(_HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return None

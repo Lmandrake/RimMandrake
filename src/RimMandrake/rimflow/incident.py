@@ -39,6 +39,10 @@ import os
 import re
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 try:                                    # whole text, never a silent cut (RIMMANDRAKE_STORE_TEXT_WHOLE_NO_CUTS)
     from . import fulltext
 except ImportError:
@@ -67,7 +71,7 @@ def iso(t):
 
 
 def load_table(path=None):
-    with open(path or os.environ.get("RIMFLOW_ROUTES") or ROUTES, encoding="utf-8") as f:
+    with open(settings_path(path or os.environ.get("RIMFLOW_ROUTES") or ROUTES), encoding="utf-8") as f:
         return json.load(f)
 
 

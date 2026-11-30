@@ -19,6 +19,9 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -46,7 +49,7 @@ def wake_world():
     home = tempfile.mkdtemp(prefix="cr-home-", dir=WORLD.name)
     state = tempfile.mkdtemp(prefix="cr-state-", dir=WORLD.name)
     clone = os.path.join(WORLD.name, "bench")
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         sched = json.load(f)
     sched["seat_restart"]["seats"]["BENCH"].update(clone=clone, seat_log=os.path.join(state, "conductor.md"))
     schedule = os.path.join(state, "schedule.json")
@@ -557,12 +560,12 @@ def test_soft_backstop_under_hold():
 
 
 def test_live_schedule():
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         b = json.load(f)["seat_restart"]["seats"]["BENCH"]
     check(b.get("hold_ceiling_tokens", 0) > b.get("backstop_hard_tokens", 0) and b.get("hold_max_s", 0) > 0, "live: a ceiling above the hard line")
-    check(SR.config(D.load_schedule(os.path.join(HERE, "dispatcher_schedule.json")))["BENCH"]["hold_ceiling_tokens"] == b["hold_ceiling_tokens"],
+    check(SR.config(D.load_schedule(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))["BENCH"]["hold_ceiling_tokens"] == b["hold_ceiling_tokens"],
           "config() carries it")
-    check("mode" in SR.default_obs(D.load_schedule(os.path.join(HERE, "dispatcher_schedule.json")), lambda *a: []),
+    check("mode" in SR.default_obs(D.load_schedule(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")), lambda *a: []),
           "the live tick reads the switch: without this hold is a test-only feature")
 
 
@@ -703,7 +706,7 @@ def test_only_the_switch_words():
     for said_ in ("ok", "okay", "yes", "go", "thanks", "sure", "stop", "wait", "reset", "no", "continue"):
         check(RM.mode_of_words(said_) is None, "%r is an ordinary reply, not the switch" % said_)
     # a goodbye outranks the switch in the hook: a message that is both closes out and sets nothing
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         sch_ = json.load(f)
     sch_["seat_restart"]["seats"]["BENCH"]["goodbye_phrases"] = list(sch_["seat_restart"]["seats"]["BENCH"].get("goodbye_phrases") or []) + ["hold"]
     tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
@@ -719,7 +722,7 @@ def test_only_the_switch_words():
 
 def test_status_line_says_past_the_ceiling():
     sl = os.path.join(WORLD.name, "src", "RimMandrake", "Utils", "statusline.py")
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         ceil = json.load(f)["seat_restart"]["seats"]["BENCH"]["hold_ceiling_tokens"]
 
     def line(used):

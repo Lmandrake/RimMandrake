@@ -14,6 +14,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RIMFLOW = HERE.parent / "rimflow"
@@ -26,7 +28,7 @@ import ops_watch as OW  # noqa: E402
 import ops_ledger as pc  # noqa: E402
 import role_use as RU  # noqa: E402
 
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 FAILS = []
 
 

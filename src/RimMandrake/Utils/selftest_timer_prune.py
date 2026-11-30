@@ -18,6 +18,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 FAILS = []
 RETIRED = ("rm-arena-anchor", "rm-replay-watch", "rm-v3-vs-v2", "claude-account-warm",
@@ -50,15 +52,14 @@ def names_in(text):
 
 
 # --- repo: the retired names are gone from what reads them
-for rel in ("deadman_check.py", "../rimflow/dispatcher_schedule.json"):
-    p = HERE / rel
+for p in (HERE / "deadman_check.py", FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"):
     check(not names_in(p.read_text(encoding="utf-8")), "%s names no retired timer" % p.name,
           names_in(p.read_text(encoding="utf-8")))
 # ops_clocks.json: its _doc and ops_clocks.UNIT_GLOBS name "account-plan" on purpose (an unclassified unit fails ops_clocks check)
 oc = json.loads((HERE / "systemd/ops_clocks.json").read_text(encoding="utf-8"))
 oc_names = names_in(json.dumps([oc["clocks"], oc["outside"]]))
 check(not oc_names, "ops_clocks.json clocks/outside name no retired timer", oc_names)
-sched = json.loads((HERE.parent / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+sched = json.loads((FIXTURE_ROOT / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
 check(all("v3_vs_v2" != r.get("name") for k in sched if isinstance(sched[k], list) for r in sched[k]
           if isinstance(r, dict)), "dispatcher_schedule has no v3_vs_v2 entry")
 # account-plan was reinstalled 2026-11-05 for the owner's week plan and is an Operations clock again (8c8051c883)

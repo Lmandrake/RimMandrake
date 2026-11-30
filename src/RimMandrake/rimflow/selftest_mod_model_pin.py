@@ -17,6 +17,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -293,7 +296,7 @@ def t_no_pin_reads_empty_not_unreadable():
 
 def designer_fixture():
     import designer_stage as DS
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         sch = json.load(f)
     row = next(r for r in sch["roles"] if isinstance(r, dict) and r.get("stage_machine") == "designer_stage")
     clone = os.path.join(TMP, "clone")

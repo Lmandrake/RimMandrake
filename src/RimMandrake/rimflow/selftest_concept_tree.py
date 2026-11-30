@@ -9,6 +9,9 @@ import shutil
 import sys
 import tempfile
 import types
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -699,7 +702,7 @@ def main():
               CT.leaf_errors(sweep, "tool", tiers, set()))
 
         # the role cannot start on its own
-        with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+        with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
             sched = json.load(f)
         # found by its ledger item, never by name: the owner is still choosing the name, and a rename must be
         # one edit to the row (name, instructions, off_file) plus a git mv of the role file

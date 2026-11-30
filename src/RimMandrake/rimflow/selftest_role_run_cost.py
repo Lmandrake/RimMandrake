@@ -21,6 +21,9 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -40,7 +43,7 @@ def check(ok, what):
 
 
 def real_ops():
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         sch = json.load(f)
     return next(r for r in sch["roles"] if r.get("name") == "Operations")
 

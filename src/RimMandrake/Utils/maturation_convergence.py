@@ -40,6 +40,12 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parent.parent / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -288,7 +294,7 @@ def quiet_mods(root, mods):
     (stage_record.json stage "passed") or an owner hold (mod_owner_hold.json). A record that cannot be read
     quiets nothing, so an unreadable stage never hides an ask (RIMMANDRAKE_HUSH_DIVERGING_ASKS_ON_PASSED_AND_HELD_MODS)."""
     out = {}
-    held, _ = _json(os.path.join(root, HOLD_FILE))
+    held, _ = _json(settings_path(os.path.join(root, HOLD_FILE)))
     for h in (held or {}).get("holds") or [] if isinstance(held, dict) else []:
         if isinstance(h, dict) and h.get("mod") in mods:
             out[h["mod"]] = "held by the owner"

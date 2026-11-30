@@ -25,6 +25,10 @@ import re
 import sys
 import time
 from pathlib import Path
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 DAY = 86400.0
 HERE = Path(__file__).resolve().parent
@@ -140,7 +144,7 @@ def main(argv=None):
     since = epoch(a.since) if a.since else until - 7 * DAY
     if until is None or since is None:
         ap.error("--since and --until are ISO UTC, 2026-11-01T14:24:59Z")
-    cfg = json.loads(RULES.read_text(encoding="utf-8"))["roles"]
+    cfg = json.loads(settings_path(RULES).read_text(encoding="utf-8"))["roles"]
     got = read(load_ledger(a.root), cfg, since, until)
     if a.json:
         print(json.dumps(got, indent=1))

@@ -14,6 +14,9 @@ RO5). The Auditor role itself retired 2026-11-23.
 import os
 import re
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -46,7 +49,7 @@ def read(path):
 
 def main():
     targets = [os.path.join(ROLES, n) for n in sorted(os.listdir(ROLES)) if n.endswith(".md")]
-    targets += [os.path.join(HERE, "dispatcher_schedule.json"),
+    targets += [str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"),
                 os.path.join(REPO, "design", "RimMandrake", "operating_requirements_2026-11-01.md")]
     check(len(targets) >= 4 and all(os.path.isfile(t) for t in targets),
           "L0 the instrument sees the role files, the schedule and the requirements (%d files)" % len(targets))

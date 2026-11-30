@@ -24,6 +24,8 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_dispatcher_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
@@ -1103,7 +1105,7 @@ def test_schedule_keeps_no_unread_helper_keys():
     # SCHEDULE_PRUNE_UNREAD_HELPER_KEYS_SIM_ONLY: helpers are bounded by block_agent_over_slots.py and helper_budget,
     # so a helper count here would only mislead. Coming back needs a reader, which is what these rows refuse.
     here = os.path.dirname(os.path.abspath(__file__))
-    keys = set(_schedule_keys(json.load(open(os.path.join(here, "dispatcher_schedule.json")))))
+    keys = set(_schedule_keys(json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))))
     check("roles" in keys and "run_token_cap" in keys, "key walk sees the schedule (sanity probe)")
     left = sorted(keys & set(PRUNED_SCHEDULE_KEYS))
     check(not left, "schedule holds none of the pruned keys: %s" % left)
@@ -1122,7 +1124,7 @@ OPS_CAPS_PINNED = {"run_token_cap": 600000, "economy_token_cap": 700000, "daily_
 
 
 def test_role_real_schedule_caps():
-    sch = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     roles = {r["name"]: r for r in sch["roles"]}
     c, o = roles["Conductor"], roles["Operations"]
     check(0 < c["quick_token_cap"] <= c["daily_token_cap"] and c["session_week_pct_cap"] is None,
@@ -1414,7 +1416,7 @@ def test_review_q():
               and "NOT LAUNCHED" in a[0]["why"], "Q5 %s appearing after decide: not launched" % label)
     # 6 + 7: the shipped schedule and role docs agree (cheaper readings)
     here = os.path.dirname(os.path.abspath(__file__))
-    real = {r["name"]: r for r in json.load(open(os.path.join(here, "dispatcher_schedule.json")))["roles"]}
+    real = {r["name"]: r for r in json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))["roles"]}
     ops_md = open(os.path.join(here, "roles", "operations.md"), encoding="utf-8").read()
     con_md = open(os.path.join(here, "roles", "conductor.md"), encoding="utf-8").read()
     check("07:30 and 19:30 local" not in ops_md and "skips this whole run" not in ops_md,
@@ -1520,7 +1522,7 @@ def test_review_r():
     check("KILLED" in out and time.time() - t < 15, "R-A a hung publish is killed at the tick budget: %s" % out)
     check(D.publish_bounded(0, 0, argv=["sleep", "30"]).startswith("publish skipped"), "R-A no budget left: no publish")
     # B: an Operations alarm run (or yesterday's late run) does not let the Conductor skip today's 07:30 run
-    real = {r["name"]: r for r in json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))["roles"]}
+    real = {r["name"]: r for r in json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))["roles"]}
     rc = dict(real["Conductor"], **CON_CAPS_PINNED, enabled=True, clone=os.path.join(TMP, "clone"), off_file=os.path.join(TMP, "CR_OFF"))
     ro = dict(real["Operations"], **OPS_CAPS_PINNED, caps_advisory=False, enabled=True, clone=os.path.join(TMP, "clone"), off_file=os.path.join(TMP, "OR_OFF"))
     t801 = at_local("08:00", 60)
@@ -1667,7 +1669,7 @@ def test_account_pick_rule():
           "bad rank are refused")
     # the real schedule: the rule is data, enabled, valid, and its lent rules are the allocator's file with the
     # owner's lent line (50% / 10% floor); no account is named in the schedule block
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     rule = sch.get("account_pick") or {}
     check(rule.get("enabled") and AP.validate(rule) == [], "schedule: account_pick enabled and valid")
     rules, fn2 = AP.load_lent(rule)
@@ -1866,7 +1868,7 @@ def test_role_read_ledger():
 
 
 def test_role_real_schedule_triggers():
-    sch = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     roles = {r["name"]: r for r in sch["roles"]}
     check("Arbiter" not in roles, "schedule: no Arbiter (retired: CONCEPT_LOCK_UNBLOCK_SIGNER_NEVER_CALLED)")
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -1909,7 +1911,7 @@ def test_review_t():
                                                 "week_left_m": "MEASURED", "at": "now"}, 1, 2, 3, "u").lower()
         check(not any(w in msg for w in ("token", "budget", "runway", "week left", "band", "stop at")),
               "F1: %s's launch message is token-blind" % r["name"])
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     aware = [r["name"] for r in sch["roles"] if r.get("token_aware")]
     check(aware == ["Conductor", "Operations"], "F1: in the schedule only the Conductor (owner 2026-10-31) and Operations are token_aware")
     # F2: no code claims a mid-run token stop
@@ -2322,7 +2324,7 @@ def test_review_w_alarm_rearm():
     check(RL.unlaunch(rs, unit) and rs["alarm_last_run"] == t and rs["alarms_seen"] == [],
           "W1: a launch that did not happen gives back the alarm and the gap clock")
     # the real schedule's Operations, enabled with both live runway alarms open: one run covers both
-    real = {r["name"]: r for r in json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))["roles"]}
+    real = {r["name"]: r for r in json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))["roles"]}
     ro = dict(real["Operations"], caps_advisory=False, enabled=True, clone=os.path.join(TMP, "clone"), off_file=os.path.join(TMP, "OR_OFF"))
     two = {"RUNWAY_LOW:accounts.lukas.runway": {"state": "OPEN", "for": "Operations"},
            "RUNWAY_LOW:codex.runway": {"state": "OPEN", "for": "Operations"}}
@@ -2378,7 +2380,7 @@ def test_review_x_alarm_flap():
     """Review X, X1: a runway alarm flapping near its line (open 15 min, clear 60 min, every 75 min, all day) must not
     crowd out the 07:30 / 19:30 scheduled runs: alarm runs reserve the scheduled runs' budget, and the schedule's
     alarm_runs_per_alarm_per_day / alarm_runs_per_day limit them."""
-    real = {r["name"]: r for r in json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))["roles"]}
+    real = {r["name"]: r for r in json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))["roles"]}
     ops = real["Operations"]
     check(isinstance(ops.get("alarm_runs_per_alarm_per_day"), int) and isinstance(ops.get("alarm_runs_per_day"), int)
           and 1 <= ops["alarm_runs_per_alarm_per_day"] <= ops["alarm_runs_per_day"],
@@ -2442,7 +2444,7 @@ WAVE1_ROLES = ("Conductor", "Operations")
 
 
 def shipped_schedule():
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         return json.load(f)
 
 

@@ -27,6 +27,7 @@ import rimbridge_client as RC  # noqa: E402
 
 M, MOD = K.M, K.MOD
 REAL_SWITCH = RP.SWITCH
+FIXTURE_SWITCH = os.path.join(HERE, "fixtures/settings/rimflow/raid_pause.json")    # a test names its fixture; the live switch is the fleet's
 RAIDS = [("jawa/fire_raid", {"dryRun": False}), ("jawa/raid_shape_fire", {"dryRun": "false"}),
          ("jawa/fire_incident", {"incidentDef": "RaidEnemy"}), ("jawa/storyteller_fire", {"incidentDef": "RaidEnemy", "dryRun": False}),
          ("jawa/incident_schedule", {"incidentDef": "RaidEnemy"}), ("jawa/spawn_mech_cluster", {}),
@@ -319,7 +320,7 @@ def t_switch_unreadable_is_paused():
         s = RP.switch()
         assert s["paused"] and s["unreadable"] and p in s["unreadable"], (body, s)
         assert client("jawa/fire_raid", {"dryRun": False}) == "refused"
-    assert json.load(open(REAL_SWITCH))["paused"] in (True, False)
+    assert json.load(open(FIXTURE_SWITCH))["paused"] in (True, False)
 
 
 def t_one_command_lifts():

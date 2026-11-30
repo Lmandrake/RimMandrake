@@ -36,6 +36,9 @@ import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -442,7 +445,7 @@ def acts_main():
            "acts 18: an act older than the census is recorded as folded by the census", (a3, MH.read_folds()))
 
         # the alarm: ops_watch reads the count; the rule has a fixed name
-        with open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json"), encoding="utf-8") as f:
+        with open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8") as f:
             targets = json.load(f).get("targets") or []
         rule = [t for t in targets if t.get("key") == "maturation.hand_acts_overdue"]
         ok(len(rule) == 1 and rule[0].get("name") == "OPS_MATURATION_HAND_ACT_UNFOLDED" and rule[0].get("alarm") is True

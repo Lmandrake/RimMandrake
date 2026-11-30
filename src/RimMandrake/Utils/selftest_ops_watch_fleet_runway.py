@@ -19,6 +19,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_fleet_runway_"))
@@ -29,7 +31,7 @@ import ops_watch as OW  # noqa: E402
 import slot_allocator as SA  # noqa: E402
 
 FIX = json.loads((HERE / "selftest_ops_watch_fleet_runway_20261117.json").read_text())
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text())
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
 PLAN, LIVE = FIX["plan"], FIX["live"]
 ROWS = sorted(({**r, "_t": OW.epoch(r["ts"])} for r in FIX["rows"]), key=lambda r: r["_t"])
 STOP1, STOP2 = (OW.epoch(s) for s in FIX["stops"])

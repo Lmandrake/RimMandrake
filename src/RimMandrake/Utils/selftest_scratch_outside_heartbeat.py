@@ -22,6 +22,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_scratch_outside_heartbeat_"))
@@ -44,7 +46,7 @@ import scratch_reap as SR  # noqa: E402
 
 FAILS = []
 BLIND = "disk.scratch_outside_blind"
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 LIMIT = RULES["ranges"]["disk.scratch_outside_cap"]["max_age_min"]
 
 

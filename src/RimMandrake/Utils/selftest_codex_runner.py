@@ -9,6 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "rimflow")]
 import agent_runner as AR
@@ -350,7 +352,7 @@ class CodexRunnerTests(unittest.TestCase):
         self.assertIsNone(RL.codex_stop({"runner": "codex"}, m(1)))
         self.assertIsNone(RL.codex_stop(cfg, {"state": "UNMEASURED"}))
         self.assertIsNone(RL.codex_stop(cfg, m(0.0, degraded="x")))
-        sch = json.load(open(HERE.parent / "rimflow" / "dispatcher_schedule.json"))
+        sch = json.load(open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"))
         dc = [r for r in sch["roles"] if r.get("name") == "DesignerCodex"][0]
         self.assertEqual((dc["runner"], dc["sweeps_runner"], dc["codex_stop_week_left_pct"]), ("codex", "codex", 25))
 

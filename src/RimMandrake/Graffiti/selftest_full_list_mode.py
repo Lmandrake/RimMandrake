@@ -498,7 +498,7 @@ def t8_supervisor_gates():
     import re
     import proof_lint
     import proof_lines
-    rules = json.load(open(os.path.join(ROOT, "src", "RimMandrake", "rimflow", "run_rules.json"), encoding="utf-8"))
+    rules = json.load(open(os.path.join(ROOT, "src/RimMandrake/rimflow/fixtures/settings/rimflow/run_rules.json"), encoding="utf-8"))
     lr = proof_lint.live_rules(rules)
     txt = open(os.path.join(PROOFS, ITEM + ".txt"), encoding="utf-8").read()
     crit = _criteria_text(open(os.path.join(PROOFS, ITEM + ".criteria"), encoding="utf-8").read())

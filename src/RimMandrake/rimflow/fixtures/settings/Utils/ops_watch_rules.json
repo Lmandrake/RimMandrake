@@ -1,0 +1,567 @@
+{
+ "_doc": "Rules for ops_watch.py (the Dispatcher's deterministic measurement arm, V3_ROLES_BUILD_EIGHT_CHAIRS_ONE_TABLE). Keys are glob patterns over point keys (family.name). Only MEASURED points feed the band, run and silent rules; a target names the marks it accepts. A target with alarm true files one rimflow item when the condition is NEW, and re-arms only after it clears. Its optional worse is the stated step ({\"factor\": 2}: doubled; {\"add\": 50}: 50 further, in the direction its op calls worse) past which an alarm still crossed is raised again (a note, a Conductor line, a fresh Operations run); a rise in severity does that with no step.",
+ "queues": [
+  {
+   "name": "artpipe",
+   "pending": "/mnt/d/ClaudeWork/rimmandrake/artpipe/pending",
+   "active": "/mnt/d/ClaudeWork/rimmandrake/artpipe/active",
+   "progress": [
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/done",
+    "/mnt/d/ClaudeWork/rimmandrake/artpipe/failed"
+   ]
+  },
+  {
+   "name": "testq",
+   "pending": "/mnt/d/ClaudeWork/rimmandrake/testq/pending",
+   "active": "/mnt/d/ClaudeWork/rimmandrake/testq/running",
+   "progress": [
+    "/mnt/d/ClaudeWork/rimmandrake/testq/done"
+   ],
+   "paused_file": "/mnt/d/ClaudeWork/rimmandrake/testq/paused.json",
+   "resumed_file": "/mnt/d/ClaudeWork/rimmandrake/testq/lane_resumed.json"
+  },
+  {
+   "name": "designer",
+   "_doc": "DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN: a concept whose stage.json reads status=ready waits on a run-now launch nobody schedules; pending since it last moved, the oldest ready concept's wait; DESIGNER_ANSWERED_MONITOR_WAITING_ON_NOBODY: a waiting_owner concept whose owner has answered (designer_stage.owner_moved) is pending too, since his answer; the Designer's off switch pauses it",
+   "reader": "designer_stage",
+   "paused_file": "/mnt/d/ClaudeWork/rimmandrake/designer/DESIGNER_OFF"
+  }
+ ],
+ "series_days": 8,
+ "steve_seats": {"_doc": "c_steve_seats: a seat is up when its tmux screen shows `ready`", "ssh": "mandrake@stevedesktop-wsl", "seats": ["seat-server", "seat-runner"], "ready": "Capacity:|Connected|Reconnected after|remote-control is active"},
+ "seats": {
+  "_doc": "c_seats (OP2 in operating_requirements_2026-11-01.md), read from the Dispatcher's journal.jsonl and state.json under RM_DISPATCHER_STATE or state_dir. Every limit is in the ranges block. Bringing the seat back is DI1's, not this metric's",
+  "state_dir": "/mnt/d/ClaudeWork/rimmandrake/dispatcher",
+  "journal_grace_s": 600,
+  "_journal_grace_s_doc": "rm-dispatcher.service's TimeoutStartSec: a tick that holds a ring in state.json has journalled it or died by then"
+ },
+ "guard_exempt_kinds": ["RUNWAY_LOW:*"],
+ "ranges": {
+  "roles.Operations.acted_share": {
+   "owner": "Operations",
+   "max_age_min": 60,
+   "why": "RO1: the share of Operations's outputs somebody later acted on. Report-only and coarse: under range two weeks running gets a named fix of its input or its reader from the Conductor, and nothing rings. 0.25 is a first line, set by hand from the 2026-11-01 reading, not a target.",
+   "classes": {
+    "under": {
+     "at_least": 0
+    },
+    "sane": {
+     "at_least": 0.25
+    }
+   }
+  },
+  "_doc": "OP1 in operating_requirements_2026-11-01.md: the watched metrics' classes as data, read by the collectors and by ops_watch.run, which stamps class, owner, ack_within_min and max_age_min on each reading. A metric fills only the classes it can act on, of idle, sane, distressed, emergency (roles.* alone: under, sane; under rings nothing, RO1 is report-only); every class is one of {\"at_least\": n}, the class of a reading from n up to the next class's n, or {\"in\": [text]} with one {\"otherwise\": true}. owner: who answers for it. ack_within_min: required with distressed or emergency. max_age_min: an older source reads UNMEASURED. idle_if: this metric reads idle while any metric named here does. why: a range change rewrites it. `ops_watch.py lint` and load_rules refuse a metric short of any of these. classes: a limit lives here and nowhere else",
+  "disk.scratch_outside_cap": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 150,
+   "why": "OP2: 279 clones once sat outside the pool cap, which counts runs/clones alone. The reading is rm_scratch_left of scratch_reap's last finished run in its sanity record: the rm/scratch clones it left that are not young work (a live run's young clones rang this 13 to 37 times over from 2026-11-19 to 11-25, all freed by their runs; OPS_SCRATCH_OUTSIDE_CAP_DRAIN_CLCI_TBVP). With no finished run, the newest phase's whole rm_scratch_clones. Distressed at 13, past the record's own end line of 8 (SCRATCH_DIRTY_END rings first); a quiet machine left 0 to 3 from 2026-11-21 to 11-29. max_age_min: two hourly reaper starts plus the timer's 5 min jitter and a margin, so one missed run is not an alarm and two are.",
+   "classes": {
+    "sane": {"at_least": 0},
+    "distressed": {"at_least": 13}
+   }
+  },
+  "disk.scratch_outside_blind": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 150,
+   "why": "The sanity record is missing, torn, stale or holds no reading: nothing can say the clones are inside the cap. Agrees with the disk.scratch_outside_blind target.",
+   "classes": {
+    "sane": {"at_least": 0},
+    "distressed": {"at_least": 1}
+   }
+  },
+  "disk.root_fall_gb": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "GROWER_ALARM_WIRE_NOBODY_READS_IT: fall_gb in the newest row of ~/.local/state/rm-scratch-reap/growth.jsonl (disk_grower, every rm-scratch-pressure tick of 10 min): how far the root fell below its peak in the grower's 30-min window AND is still down a tick later (held_fall_gb: peak minus the higher of this reading and the one before; OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING_QMOX, 2026-11-06: Relentless's walled-box churn swung free 750 -> 704 -> 750 -> 708 GB, reaped within a tick, and the raw fall alarmed on it; a row from before reads fall_gb). On 2026-11-04 it fell 578 -> 140 GB at ~3.3 GB/min, ~33 GB a tick, with pool and scratch flat, and the writer vanished unnamed. Distressed at disk_grower.FALL_GB (30), the line at which it captures; the selftest holds the two equal. max_age_min: three ticks.",
+   "classes": {
+    "sane": {"at_least": 0},
+    "distressed": {"at_least": 30}
+   }
+  },
+  "disk.root_fall_blind": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "growth.jsonl is missing, torn, stale or holds no fall_gb: nothing would name a fast root grower. Agrees with the disk.root_fall_blind target.",
+   "classes": {
+    "sane": {"at_least": 0},
+    "distressed": {"at_least": 1}
+   }
+  },
+  "queues.artpipe.stalled_min": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "QUEUE_ORPHAN_WEDGE_1: pending jobs with no claim, finish or heartbeat for 20 min. The daemon sat IDLE with 37 pending for 17 h behind an orphaned active/ job and a latched sandbox check.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 20
+    }
+   }
+  },
+  "queues.testq.stalled_min": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "QUEUE_ORPHAN_WEDGE_1: testq pending with nothing running or finishing for 20 min (a paused.json reads 0).",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 20
+    }
+   }
+  },
+  "queues.designer.stalled_min": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN: a concept at status=ready with no Designer run for 60 min. The Designer is run-now only, so nothing launches it (FlowWorks sat at stage 2 ready from 2026-11-04 13:02Z for 12 h+ while 14 FlowWorks build items were concept_refused); measured runs take 2 to 11 min. DESIGNER_ANSWERED_MONITOR_WAITING_ON_NOBODY: a waiting_owner concept whose owner has answered counts from his answer, since only a run's open moves it back to ready.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 60
+    }
+   }
+  },
+  "queues.blind": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 30,
+   "why": "A queue whose directories cannot be listed: nothing can say it is moving.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 1
+    }
+   }
+  },
+  "seats.paused": {
+   "owner": "Operations",
+   "max_age_min": 10,
+   "why": "A PAUSE file is a stop somebody chose: seats.idle_with_work_min reads idle, never distressed.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "idle": {
+     "at_least": 1
+    }
+   }
+  },
+  "seats.tick_age_s": {
+   "owner": "Operations",
+   "max_age_min": 10,
+   "why": "last_ok_tick in state.json. Older than max_age_min the source is frozen and seats.blind says so, so no class above sane is needed. The tick runs every 2 min.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    }
+   }
+  },
+  "seats.idle_with_work_min": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 10,
+   "idle_if": [
+    "seats.paused"
+   ],
+   "why": "DI1's 30 min, the owner's limit for FOUNDRY idle with work ready; the 2026-10-31 run crossed it at 14:44Z, before the idle_full_queue alarm of 14:55Z. Emergency at 2 h, four times that line.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 30
+    },
+    "emergency": {
+     "at_least": 120
+    }
+   }
+  },
+  "seats.blind": {
+   "owner": "Operations",
+   "ack_within_min": 30,
+   "max_age_min": 10,
+   "why": "The state or journal is missing, frozen or disagreeing: nothing can say the seats are sane. Agrees with the seats.blind target.",
+   "classes": {
+    "sane": {
+     "at_least": 0
+    },
+    "distressed": {
+     "at_least": 1
+    }
+   }
+  }
+ },
+ "roles": {
+  "_doc": "RO1, role_use.py: how the ledger shows a role's outputs. Report-only: the metric gates nothing and is no target. marked: the words a role's own output carries. coarse: the design's first reading of a role's items, a file event's why opening with the word; reported beside the marked count, acted_share does not use it. action_events: what counts as somebody acting on an item; a note, raise, lease or reassign moves no work.",
+  "week_days": 7,
+  "action_events": [
+   "claim",
+   "start",
+   "implemented",
+   "close",
+   "drop",
+   "supersede",
+   "verify"
+  ],
+  "roles": {
+   "Operations": {
+    "marked": "^Operations (diagnosis|run|alarm)|^OPS PROPOSAL|rm-role-operations-\\d",
+    "coarse": "(?i)^(operations\\b|ops )",
+    "not_output": "^dispatcher (alarm|role_done|role_launch|role_stop)"
+   }
+  }
+ },
+ "steve_incident": {"_doc": "item-id prefix of the steward's escalation items (testq/steward.py); steve.incident_unclaimed_min is the age of the oldest one no seat holds; owner_rung marks an OWNER rung (the steward's T+120 item before STEWARD_RUNG_FIX_ASKS_THE_WRONG_GROWNUP; that rung is now a told row for Operations), no seat's to claim, never counted", "prefix": "STEVE_LANE_UNSTICK_", "owner_rung": "_OWNER_"},
+ "band": {
+  "_doc": "a point outside the baseline mean +/- k sigma. Baseline: the last baseline_days of MEASURED points, minus the last exclude_recent_h; needs min_points. Sigma is floored (max of sigma_floor_rel x |mean| and sigma_floor_abs) so a flat series does not flag on noise.",
+  "baseline_days": 7,
+  "exclude_recent_h": 1,
+  "min_points": 20,
+  "k_sigma": 3.0,
+  "sigma_floor_rel": 0.05,
+  "sigma_floor_abs": 0.5,
+  "keys": ["*"],
+  "skip": ["*.hours_to_reset", "*.age_min", "*.heartbeat_age_min", "*.watch_age_min", "disk.*_used_gb", "disk.tmp_*", "disk.scratch_ok_age_h", "production.record_age_min", "steve.last_done_age_min", "disk.scratch_outside_*", "disk.load*", "seats.*", "roles.*"]
+ },
+ "run": {
+  "_doc": "n consecutive same-direction changes (equal neighbours collapse) in the KPI series named here; a drift the band cannot see yet.",
+  "n": 8,
+  "keys": ["accounts.*.runway", "codex.runway", "testing.nothing_h_7d", "process.share_7d", "flow.untriaged_findings", "flow.lapsed_leases", "production.P1", "production.P2", "production.P4", "production.V0", "production.D1", "production.A1", "production.G3", "production.G7", "production.O3", "tps.ratio_median", "disk.root_free_gb", "disk.scratch_total_gb", "tokentalk.*.share"]
+ },
+ "silent": {
+  "_doc": "a series that was MEASURED within the baseline and has not been MEASURED for its hours: the instrument went blind. A tokentalk.<group>.share whose group token_talk no longer lists (seats, roles) is retired, never silent (ops_watch.tt_retired).",
+  "default_h": 2,
+  "per_key": {"tps.*": 1000000, "codex.*": 1000000, "production.*": 3, "process.*": 6, "testing.*": 6, "accounts.*": 3, "tokentalk.*": 6, "seats.*": 1},
+  "keys": ["*"],
+  "skip": ["*._collector", "roles.*"]
+ },
+ "targets": [
+  {"key": "maturation.ingame_visit_owed_no_driver_min", "op": ">", "value": 30, "alarm": true, "tag": "INGAME_VISIT_NO_DRIVER", "name": "OPS_INGAME_VISIT_DRIVE", "marks": ["MEASURED"], "title_field": "said",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "RIMMANDRAKE_WATCH_INGAME_VISIT_OWED_NO_DRIVER_UNSEEN: a visit has owed bridge checks and had no driver for over 30 observed minutes. Read the visit and running units in maturation_dispatch.py status and the Arch driver locks in game_lock.py query all."},
+  {"key": "maturation.ingame_visit_stuck_h", "op": ">", "value": 4, "alarm": true, "tag": "INGAME_VISIT_STUCK", "name": "OPS_INGAME_VISIT_NO_PROGRESS", "marks": ["MEASURED"], "title_field": "said",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "RIMMANDRAKE_GRILL_OPERATIONS_SEVEN_DAYS_MISSES_AND_FALSE_ALARMS: an open in-game visit has owed bridge checks and none of its checks ran for over 4 h, whatever runs on the mod (the danger: FlowWorks visit 14 sat 21 h, 2026-11-27 4:48 PM to 2026-11-28 2:17 PM PST, with ArchBig and ArchSmall free, and the no-driver clock read busy every hour; the Conductor found it by hand). 4 h: a check takes minutes and the longest measured wait on a live rerun is 1.5 h. Read maturation_dispatch.py status for what the visit gate waits on (a spent stage ceiling, a certificate wait, a check with no route) and game_lock.py query all for a free game."},
+ {
+  "key": "maturation.idle_owed_max_min",
+  "op": ">",
+  "value": 60,
+  "alarm": true,
+  "worse": {
+   "add": 120
+  },
+  "tag": "MATURATION_IDLE",
+  "name": "OPS_MATURATION_IDLE_ADVANCING_MOD",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_WIRE_DISPATCH_TO_LAUNCH_BUILDERS_MODS_SAT_IDLE (the owner, 2026-11-14): an advancing mod at the offline build has had work owed (a build, a hand step, or ready to advance) with nothing running on it for over 60 min; `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` names the mod and the reason, and the Needs Conductor lines on MATURATION_NOW say what is owed"
+ },
+ {
+  "key": "maturation.clone_behind_min",
+  "op": ">",
+  "value": 15,
+  "alarm": true,
+  "worse": {
+   "add": 30
+  },
+  "tag": "DISPATCH_CLONE_BEHIND",
+  "name": "OPS_DISPATCH_CLONE_BEHIND_UNSTICK",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_UNJAM_DISPATCH_CLONE_TWO_WRITERS_BLOCK_EACH_REBASE: every timer runs from /home/mandrake/rm/dispatch, so behind origin/main they run old code while every other reading is sane (ahead 7 / behind 49 for 40 min, 2026-11-15 11:41-12:20 PST). Measured each minute by rm-maturation-dispatch's own fetch, counted from the first tick behind; it levels in one tick when its publishes land. `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` shows the clone line; `git -C /home/mandrake/rm/dispatch status` shows what blocks it. The line is 15 min: the danger is a clone stuck behind (40 min 2026-11-15, 86 min 2026-11-19); at 5 min, single readings of 5.4-7.0 min that level on the next tick opened OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW 22 times (selftest_dispatch_clone_behind_line)"
+ },
+ {
+  "key": "maturation.paused",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "MATURATION_PAUSED",
+  "name": "OPS_MATURATION_MOD_PAUSED",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING (the owner, 2026-11-15: \"at least then it's paused animation instead of manual replication of no automation\"): the Dispatch step has PAUSED a mod (a run that did not move it, an unreadable input, a hold, a spent steward or fixer); `python3 src/RimMandrake/rimflow/maturation_dispatch.py status` says why and what un-pauses it; one fixed id, a repeat reopens it"
+ },
+ {
+  "key": "maturation.list_gate_blind_passes",
+  "op": ">",
+  "value": 3,
+  "alarm": true,
+  "worse": {"factor": 2},
+  "tag": "LIST_GATE_BLIND",
+  "name": "OPS_LIST_GATE_HOLDS_READY_WORK_ON_COULD_NOT_LOOK",
+  "title_field": "said",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_SCOPE_COULD_NOT_LOOK_ONE_STRAY_FILE_HELD_ELEVEN_TICKETS: a list_dispatch gate held work on a reading that could not be made for more than 3 applied ticks in a row (the danger: 2026-11-24, 11 ready items held for about a day on 123 unreadable sign-of-life files and nobody was told). 3 ticks is 30 min at the 10 min timer; how often a blind tick clears by itself is UNMEASURED, and 30 min of held work is cheap beside a day. The title names the gate, the file and the count; `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
+ },
+ {
+  "key": "maturation.list_idle_room_held",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "LIST_IDLE_ROOM",
+  "name": "OPS_LANE_HOLDS_STARTABLE_WORK_BESIDE_IDLE_ROOM",
+  "title_field": "said",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_LOAD_IDLE_MACHINES_FORTY_TICKETS_WAIT_STEVEDESKTOP_RUNS_NOTHING: the newest applied list_dispatch tick held a startable ticket at a room gate for over 30 min while a free lane slot on Archmagi or SteveDesktop fitted it (the danger: 2026-11-28 7:45 PM PST seven tickets sat in bundle_hold up to 4 h while both machines had free slots, and nothing told; the owner saw it first). The 30 min (list_dispatch.IDLE_ALARM_S) is three ticks: a ticket ready for one tick before the lane starts it is no alarm. The lane tick also writes one Needs Conductor line per cause; this alarm is its one fixed item, a repeat reopens it. `python3 src/RimMandrake/rimflow/list_dispatch.py status` shows each held row"
+ },
+ {
+  "key": "maturation.stalled",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "MATURATION_STALLED",
+  "name": "OPS_MATURATION_MOD_STALLED",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING: a mod has had no running unit, no pause and no owner stop for 10 minutes (it waits on nothing named); `maturation_dispatch.py status` names it"
+ },
+ {
+  "key": "maturation.hand_acts_overdue",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "tag": "MATURATION_HAND_ACT",
+  "name": "OPS_MATURATION_HAND_ACT_UNFOLDED",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "RIMMANDRAKE_RECORD_HAND_ACTS_TICK_ONLY_SAW_ITS_OWN (the owner, 2026-11-15: the pipeline must do the right thing itself, \"NOT merely rely on Conductor/Owner to notice and request an inspection\"): a hand act on the Maturation Pipeline (a ceiling release, a clear, a coverage release, a hand-launched stage run, a hand move or close, a settings edit, a gap in the tick) has had no follow-up item and no census row for a day; `python3 src/RimMandrake/rimflow/maturation_hands.py list` names each one, and `fold <id> --item <ID>` closes it once the hand's judgement is built into the pipeline; one fixed id, a repeat reopens it"
+ },
+ {
+  "key": "wrapup.debris_standing",
+  "op": ">",
+  "value": 0,
+  "alarm": true,
+  "worse": {
+   "factor": 2
+  },
+  "tag": "WRAPUP_DEBRIS",
+  "name": "OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP",
+  "marks": [
+   "MEASURED"
+  ],
+  "why": "AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED: an agent ended and left debris its wrap-up could not clean (a dirty or unpushed clone, a bridge hold, a forced setting or staged scene, a claim still doing); `python3 src/RimMandrake/rimflow/wrapup.py list` names each, `sweep` clears what is gone, `resolve` the rest"
+ },
+  {"key": "queues.artpipe.signins_bad", "op": ">", "value": 0, "alarm": true, "tag": "ART_SIGNIN_BAD", "name": "RIMMANDRAKE_ALARM_ART_WORKER_SIGNIN_DEAD_OR_SHARED", "marks": ["MEASURED"],
+   "why": "RIMMANDRAKE_MOVE_ALL_CODEX_WORK_TO_WSL_ONE_DISPATCH_DOOR_ONE_LOGIN: the one Codex sign-in folder (questions, pictures and agent runs) holds no sign-in, a torn one, or one that the server refused on the last call that could tell. x.bad names the folder and the verdict; python3 src/RimMandrake/Utils/artpipe/signin_health.py prints it. Repair: python3 ~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py renew (the agent may finish it in his signed-in Chrome; his 2026-11-21 ruling); never copy an auth.json. Page: design/specs/2026-11-24-art-daemon-over-the-one-door/boundary.md"},
+  {
+   "key": "queues.artpipe.stalled_min",
+   "op": ">",
+   "value": 20,
+   "alarm": true,
+   "worse": {"factor": 2},
+   "tag": "QUEUE_STALLED",
+   "name": "OPS_ARTPIPE_UNSTICK",
+   "marks": [
+    "MEASURED"
+   ],
+   "why": "QUEUE_ORPHAN_WEDGE_1: artpipe has pending work and nothing claimed, finished or heartbeating for over 20 min while its console reads calm idle"
+  },
+  {
+   "key": "queues.testq.stalled_min",
+   "op": ">",
+   "value": 20,
+   "alarm": true,
+   "worse": {"factor": 2},
+   "tag": "QUEUE_STALLED",
+   "name": "OPS_TESTQ_UNSTICK",
+   "marks": [
+    "MEASURED"
+   ],
+   "why": "QUEUE_ORPHAN_WEDGE_1: testq has pending work and nothing claimed, finished or heartbeating for over 20 min while its console reads calm idle"
+  },
+  {
+   "key": "queues.designer.stalled_min",
+   "op": ">",
+   "value": 60,
+   "alarm": true,
+   "tag": "QUEUE_STALLED",
+   "name": "OPS_DESIGNER_UNSTICK_READY_AND_WAITING",
+   "marks": [
+    "MEASURED"
+   ],
+   "why": "DESIGNER_STALL_MONITOR_READY_AND_FORGOTTEN: a concept has read status=ready (or waiting_owner with his answer in, DESIGNER_ANSWERED_MONITOR_WAITING_ON_NOBODY) for over 60 min with no Designer run; find the concept (status ready or waiting_owner in the Designer clone's design/concepts/*/stage.json; `designer_stage.py status <dir>`) and launch it (`role_launch.py run-now --role Designer --concept design/concepts/<Mod>`) or set its real state"
+  },
+  {
+   "key": "queues.blind",
+   "op": ">",
+   "value": 0,
+   "alarm": true,
+   "tag": "QUEUE_BLIND",
+   "name": "OPS_QUEUES_READING_RESTORE",
+   "marks": [
+    "MEASURED"
+   ],
+   "why": "a watched queue's directories cannot be read"
+  },
+  {"key": "accounts.*.runway", "op": "<", "value": 1.0, "alarm": true, "worse": {"factor": 2}, "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"],
+   "why": "owner brief 2026-10-26: an account whose runway is below 1 runs out before its weekly reset"},
+  {"key": "accounts.fleet_stop_h", "op": "<", "value": 4.0, "alarm": true, "tag": "FLEET_STOP_NEAR", "name": "OPS_FLEET_STOP_NEAR", "marks": ["MEASURED", "ESTIMATE"],
+   "why": "RIMMANDRAKE_READ_FLEET_MOVED_RUNWAY_IDLE_ACCOUNT_READS_TEN (owner, by card 2026-11-19, 'Build it now'): at the fleet's measured burn the switching plan has no account to run on within 4 h. Nothing warned before the stops of 2026-11-17 03:35 and 05:50 PST; replayed on the recorded readings it reads under 4 from 22:50 PST the night before, 4.8 h ahead of the first. accounts.*.moved_runway has no target of its own: a candidate under 1 is the plan's normal drain, one account after another; the danger is the pool running dry, which is this reading"},
+  {"key": "codex.runway", "op": "<", "value": 1.0, "alarm": true, "worse": {"factor": 2}, "tag": "RUNWAY_LOW", "name": "OPS_RUNWAY_RESCUE", "marks": ["MEASURED", "ESTIMATE"],
+   "why": "owner brief 2026-10-26: Codex runs out before its weekly reset"},
+  {"key": "disk.scratch_outside_distressed", "op": ">", "value": 0, "alarm": true, "tag": "SCRATCH_OUTSIDE_CAP", "name": "OPS_SCRATCH_OUTSIDE_CAP_DRAIN", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "OP2: helper clones are piling up where the pool cap cannot see them. The count is in the title; the limit is in the ranges block; the source is ~/.local/state/rm-scratch-reap/sanity.json"},
+  {"key": "disk.scratch_outside_blind", "op": ">", "value": 0, "alarm": true, "tag": "SCRATCH_OUTSIDE_BLIND", "name": "OPS_SCRATCH_OUTSIDE_READING_RESTORE", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "OP2: the scratch_reap sanity record is missing, torn, stale or empty of the count, or the disk collector did not run. Nothing can say the clones are inside the cap until it is seen again; the cause names which"},
+  {"key": "disk.root_fall_distressed", "op": ">", "value": 0, "alarm": true, "tag": "ROOT_GROWER", "name": "OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "GROWER_ALARM_WIRE_NOBODY_READS_IT: the root disk is falling fast (30 GB within 30 min, still down a tick later; a dip given back within a tick is reclaimed churn, captured but not alarmed). The title names the top writers disk_grower caught at that tick (pid, GB, systemd unit, cwd, command) from ~/.local/state/rm-scratch-reap/growth_capture.json; every capture is in growth_captures.jsonl. Not scratch if disk.pool_gb and disk.scratch_total_gb are flat: no reaper frees it, stop the writer"},
+  {"key": "disk.root_fall_blind", "op": ">", "value": 0, "alarm": true, "tag": "ROOT_GROWTH_BLIND", "name": "OPS_ROOT_GROWTH_RESTORE_GONE_QUIET", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "~/.local/state/rm-scratch-reap/growth.jsonl is missing, torn or stale: rm-scratch-pressure.timer (scratch_reap pressure -> disk_grower.tick) has stopped writing it, and a fast root fall would go unnamed. The cause names which"},
+  {"key": "disk.whea_corrected_24h", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "WHEA_CORRECTED", "name": "OPS_WHEA_DIAGNOSE_THIRTY_A_DAY", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "DDRIVE_PCIE_MONITOR_CORRECTED_FOR_NOW: Archmagi's D: NVMe (Kingston SFYRD4000G, PCI bus 3, root port 0:6.3 Intel AE4E) logs WHEA-Logger 17, corrected PCIe AER errors (6-17 a day, 2026-10-26..11-04). D: holds every repo and ClaudeWork. Over 30 in a rolling 24 h the link is degrading faster than its October rate: back up D:, consider PCIe ASPM off for that root port, reseat at the next hardware sitting. The point's by_day_utc holds the 8-day curve"},
+  {"key": "disk.whea_severe_24h", "op": ">", "value": 0, "alarm": true, "tag": "WHEA_SEVERE", "name": "OPS_WHEA_FATAL_DIAGNOSE_HW_QUIT", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "DDRIVE_PCIE_MONITOR_CORRECTED_FOR_NOW: a WHEA-Logger 18 or 20 (fatal), a Level Critical/Error WHEA event, or a 19 (a corrected machine check: the CPU, not the drive, so new trouble) in the last 24 h. An uncorrected error on the D: NVMe link can lose writes to every repo and ClaudeWork: back up D: before anything else"},
+  {"key": "disk.whea_blind", "op": ">", "value": 0, "alarm": true, "tag": "WHEA_BLIND", "name": "OPS_WHEA_COUNT_RESTORE_LOG_DARK", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "DDRIVE_PCIE_MONITOR_CORRECTED_FOR_NOW: the System event log query (powershell.exe Get-WinEvent, WHEA-Logger, 8 days) failed, timed out or returned an unreadable answer: nothing would see the D: NVMe errors rise. The cause names which"},
+  {"key": "disk.load_over_line", "op": ">", "value": 0, "alarm": true, "tag": "MACHINE_LOAD", "name": "OPS_MACHINE_LOAD_SHED_OVER_LINE", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP (page design/specs/2026-11-29-machine-load-watch/boundary.md): a machine's 5 minute and 15 minute load averages are both at or over its line, list_dispatch.json machine_load_per_core times its cores (rimflow/machine_line.py, the lane gate's own line). The 15 minute average says the load has stayed there, so a burst of builds does not ring. The danger: 2026-11-29 Archmagi read 38 to 50 on 14 cores for hours and nothing rang; under it rm-family-clean.service failed with ENOMEM on D: at 4:02 AM PST and a copy to D: ended a vv matrix rerun at 5:00 AM PST. The lane and the mod tick already start nothing there; a hand launch holds too (detached_helper.py --despite-load). Name what holds the load (uptime; ps -eo pid,pcpu,etime,args --sort=-pcpu | head) and end it or move it to a host under its line. The cause names each machine and its loads"},
+  {"key": "seats.distressed", "op": ">", "value": 0, "alarm": true, "tag": "SEAT_IDLE_WITH_WORK", "name": "OPS_SEAT_UNSTICK", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "OP2: FOUNDRY sat idle with work ready on 2026-10-30 and 10-31, rung, and nothing brought it back. The seat and the minutes are in the title; the limits are in the ranges block"},
+  {"key": "seats.blind", "op": ">", "value": 0, "alarm": true, "tag": "SEATS_BLIND", "name": "OPS_SEATS_READING_RESTORE", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "OP2: the Dispatcher's state or journal is missing, frozen or disagreeing, or the collector did not run. Nothing can say the seats are sane until it is seen again; the cause names which source"},
+  {"key": "sense.families_blind", "op": ">", "value": 0, "alarm": true, "tag": "SENSE_FAMILIES_BLIND", "name": "OPS_SENSE_FAMILY_READING_RESTORE", "marks": ["MEASURED"], "title_field": "cause",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "RIMMANDRAKE_WATCH_OPS_SENSE_OVERRUN_MOST_FAMILIES_BLIND: a family's sense pass was killed or never ran for longer than the round robin's bound, so its points read UNMEASURED and its own alarms cannot fire (2026-11-22: 87 of 136 sense runs killed in 3 h, SteveDesktop idle 5.5 h with no alarm). The cause names each family, its age, its kills and the stage the last kill cut"},
+  {"key": "steve.seats_absent_min", "op": ">", "value": 10, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_SEATS", "name": "OPS_STEVE_SEATS_RESTORE", "marks": ["MEASURED"], "title_field": "said",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "owner 2026-10-31: SteveDesktop is ours and no step may need a hand at its keyboard. The logon task \\Claude Fleet returns both seats in about 2 min after a boot; past 10 min they are not coming back alone"},
+  {"key": "steve.unowned_stall_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_STALL", "name": "OPS_STEVE_UNSTICK", "marks": ["MEASURED"],
+   "why": "owner brief: Steve lane stalled over 30 min. Counted only where the steward is not already escalating it (a fault with no steward incident, or the steward AND its watcher both silent)"},
+  {"key": "steve.incident_unclaimed_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_INCIDENT_UNCLAIMED", "name": "OPS_STEVE_UNSTICK_UNCLAIMED", "marks": ["MEASURED"],
+   "why": "owner 2026-10-28 15:50 PDT: 'Keep SteveDesktop busy. Man I'm tired of saying that.' The lane sat PAUSED 21 min under an open STEVE_LANE_UNSTICK_* item nobody claimed and steve.unowned_stall_min stayed 0 (the steward had escalated). 30 min, not the first 10 (OPS_STEVE_UNSTICK_UNCLAIMED_FDBF): the item is born at the steward's T+10 and its T+30 wake claims it at age 20 to 25 min, so 10 alarmed on ladders that worked and a lane that came back by itself (20.3, 22.2, 17.8) and 30 keeps every one that failed (38.9, 55.8, 348.8). Must stay above the ladder gap (L2_S - L1_S, testq/steward.py), selftest_ops_watch checks it"},
+  {"key": "steve.idle_with_takeable_min", "op": ">", "value": 30, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_IDLE_TAKEABLE", "name": "OPS_STEVE_FEED_IDLE_LANE", "marks": ["MEASURED", "ESTIMATE"], "title_field": "said",
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "RIMMANDRAKE_WATCH_STEVE_LANE_IDLE_WHILE_VISIT_CHECKS_WAIT. The danger: the lane idle or on filler while an in-game visit's checks that carry a testq block wait for it, the visit unable to finish. Measured 2026-11-22: SteveDesktop BRAKED or on filler for 5.5 h (21:14Z-02:45Z) with 28 Pyrelands and 6 FlowWorks checks waiting, and no reading fired (the queue's stall reads only queued jobs; these were never queued). The line is the owner brief's for the Steve lane, stalled over 30 min (as steve.unowned_stall_min); the clock restarts at each commissioned job's finish, so a lane between real jobs does not cross it. ESTIMATE counts: unreadable done records can only overstate a wait, never hide one. Act: queue the visit's waiting chains on the lane ahead of filler (RIMMANDRAKE_ROUTE_VISIT_TESTQ_CHECKS_AHEAD_OF_FILLER), or lift the brake"},
+  {"key": "steve.invalid_share_24h", "op": ">=", "value": 0.15, "alarm": true, "worse": {"add": 0.1}, "tag": "STEVE_INVALID_SHARE", "name": "OPS_STEVE_DIAGNOSE_INVALID_SHARE", "marks": ["MEASURED"],
+   "why": "RIMMANDRAKE_STOP_STEVEDESKTOP_INVALID_RUNS_REPEATING_UNFIXED, owner 2026-11-14: 'Who made all these bad tests for stevedesktop to run? Please fix that process. So much waste. And it just keeps happening.' 85 of 261 jobs 2026-11-06..14 died INVALID (11.8 of 43.1 lane h); 10-31 read 6 %, every later day 20-63 %, and steve.invalid_streak never saw it because DONE jobs fell between the deaths. 15 % of at least 8 jobs in 24 h. The reading's x splits it by fault (testq/invalid_class.py: test, delivery, game, unknown). The work: `python3 src/RimMandrake/Utils/testq/invalid_class.py --since <24 h ago>`, then the HARNESS_REPAIR_CAUSE_ item of the biggest TEST/DELIVERY cause; a GAME share is the host (the periodic reboot, fault_monitor). Never lower this line or hide an INVALID to clear it"},
+  {"key": "steve.invalid_streak", "op": ">=", "value": 3, "alarm": true, "worse": {"factor": 2}, "tag": "STEVE_INVALID", "name": "OPS_STEVE_DIAGNOSE_INVALID", "marks": ["MEASURED"],
+   "why": "owner brief: 3 or more INVALID results in a row on the Steve lane"},
+  {"key": "tps.health_breaches", "op": ">", "value": 0, "alarm": true, "worse": {"factor": 2}, "tag": "GAME_HEALTH", "name": "OPS_GAME_HEALTH_DEBUG", "marks": ["MEASURED"], "title_field": "said",
+   "why": "owner C24 (design/RimMandrake/mod_audit/OWNER_RULINGS.md): memory and TPS over time are a standing health check beside load-health and log errors; 'When it goes worse, we should take it seriously and have hard conversations or debug why.' The newest full-list session crossed a limit in src/RimMandrake/Utils/game_health_thresholds.json. Debug: python3 src/RimMandrake/Utils/game_health_check.py report --curve"},
+  {"key": "disk.root_free_gb", "op": "<", "value": 210, "alarm": true, "worse": {"add": 50}, "tag": "DISK_LOW", "name": "OPS_DISK_DRAIN", "marks": ["MEASURED"],
+   "why": "the WSL ext4 volume holds every clone and agent scratch; scratch grew 207 GB on 2026-10-26 (181 -> 389 GB, rm-scratch-reap runs.jsonl), the worst day seen. Under 210 GB free, one more such day fills it and git, builds and the ledger fail together"},
+  {"key": "disk.scratch_ok_age_h", "op": ">", "value": 3, "alarm": true, "worse": {"factor": 2}, "tag": "SCRATCH_EXPIRY_DOWN", "name": "OPS_SCRATCH_EXPIRY_RESTORE", "marks": ["MEASURED"],
+   "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "the hourly expiry (rm-scratch-reap) has not finished a clean run in 3 h, or its record is missing: nothing is expiring clones, and two days of agent scratch can fill the root disk. Read ~/.local/state/rm-scratch-reap/last_run.json and journalctl --user -u rm-scratch-reap"},
+  {"key": "disk.scratch_dirty_start", "op": ">", "value": 0, "alarm": true, "tag": "SCRATCH_DIRTY_START", "name": "OPS_SCRATCH_DIRT_MEASURE_AT_START", "marks": ["MEASURED"],
+   "why": "the cleaner started its last run far out of equilibrium: see problems here and ~/.local/state/rm-scratch-reap/sanity.json. The lines live in scratch_reap_sanity.json. A repeat reopens this one item; the Dispatcher has told the Conductor log"},
+  {"key": "disk.scratch_dirty_end", "op": ">", "value": 0, "alarm": true, "tag": "SCRATCH_DIRTY_END", "name": "OPS_SCRATCH_DIRT_MEASURE_AT_END", "marks": ["MEASURED"],
+   "why": "the cleaner's last run ended with residual dirt, reasons in problems here and ~/.local/state/rm-scratch-reap/sanity.json. Lines in scratch_reap_sanity.json. A repeat reopens this one item; the Dispatcher has told the Conductor log"},
+  {"key": "disk.seat_dirt", "op": ">", "value": 0, "alarm": true, "tag": "SEAT_CLONE_DIRT", "name": "OPS_SEAT_CLONE_DIRT_RESTORE", "marks": ["MEASURED"], "title_field": "paths", "note_field": "paths",
+   "why": "RIMMANDRAKE_ALARM_SEAT_CLONE_DIRT_OLDER_THAN_AN_HOUR. The seat clone /home/mandrake/rm/bench holds paths dirty for over an hour that seat_dirt.py cannot land safely (it lands conversation records, filed item prose and settled concept folders itself): a writer is working in the seat clone instead of its own clone. paths names them; python3 src/RimMandrake/Utils/seat_dirt.py report. Find the writer, move it to its own clone, land or back up the files (2026-11-16: 150 paths had piled up unnoticed)"},
+  {"key": "flow.ghost_runs", "op": ">", "value": 0, "alarm": true, "tag": "CONTROL_GHOST_RUNS", "name": "RIMMANDRAKE_END_GHOST_RUN_RECEIPT_NEVER_RAN", "marks": ["MEASURED"],
+   "why": "The control store holds a run started that systemd reads gone: its end receipt (ExecStopPost) never ran, so pipe show lists it in flight and its stop orders stay pending for good. 4 were found 2026-11-19, each receipt naming a control.py in a clone already returned. Run ./pipe doctor (reconcile ends them, their stop orders done); the units are in this reading's x.gone. A recurrence means a new way for the receipt to die: find it (the fix and its test: RIMMANDRAKE_END_GHOST_RUNS_STORE_SAYS_STARTED_SYSTEMD_GONE)."},
+  {"key": "disk.pool_breach", "op": ">", "value": 0, "alarm": true, "worse": {"factor": 2}, "tag": "CLONE_POOL_BREACH", "name": "OPS_WORKER_CLONE_POOL_RESTORE", "marks": ["MEASURED"],
+   "why": "WORKER_CLONES_MONITOR_POOL_NOT_RABBITS. Owner 2026-10-31 approved a bounded pool of reused clones (widened 2026-11-02 by the owner's card (How hard should Relentless run this machine? -> 8 workers, 16 clones / 70 GB), from 10 / 40): 'I trust you, but please monitor them carefully. They seem to propagate prolifically.' This alarms when the pool holds more than 16 clones, when the free space on / less the largest clone is under the disk floor (ops.disk_brake_free_gb in slot_rules.json, the DISK_LOW line; the revert line, a disk floor since 2026-11-22, design/specs/2026-11-22-clone-pool-disk-floor/boundary.md; of the GB line the owner said 2026-11-18: \"You set the GB limit, so yes do as you think.\"), when any helper clone, in the pool, under rm/scratch or in a session dir, holds work the mirror lacks that nobody has touched for an hour (stranded: land it or bundle it; the reaper's PROTECTED list does not excuse it), or when a clone or the pool cannot be read. Run python3 src/RimMandrake/Utils/scratch_clone.py pool; the rows are in ~/.local/state/rm-objstore/scratch_stranded.json"},
+  {"key": "disk.root_free_gb", "op": "<", "value": 420, "alarm": false, "tag": "DISK_TWO_DAYS",
+   "why": "two worst days of scratch growth left: a warning flag, not an alarm"},
+  {"key": "disk.tmp_free_gb", "op": "<", "value": 4, "alarm": true, "worse": {"factor": 2}, "tag": "TMP_FULL", "name": "OPS_TMP_DRAIN_RESTORE", "marks": ["MEASURED"],
+   "why": "TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP: /tmp is an 18 GB tmpfs; on 2026-11-03 agents' mutation scratch filled it and the nightly selftests went red with ENOSPC. Under 4 GB free one mutation run fills it. rm-scratch-pressure starts the reaper at this line; if it still alarms, the /tmp backstop is holding or failing: read tmp in ~/.local/state/rm-scratch-reap/last_run.json and tmp_runs.jsonl, then du -xsh /tmp/* | sort -h | tail"},
+  {"key": "disk.tmp_used_pct", "op": ">", "value": 80, "alarm": true, "worse": {"add": 10}, "tag": "TMP_FULL", "name": "OPS_TMP_DRAIN_RESTORE", "marks": ["MEASURED"],
+   "why": "the same /tmp tmpfs, read as a share: over 80% used the next big agent scratch fills it. Same item and same reading as the GB line"},
+  {"key": "disk.c_free_gb", "op": "<", "value": 200, "alarm": true, "worse": {"add": 50}, "tag": "DISK_LOW", "name": "OPS_DISK_DRAIN", "marks": ["MEASURED"],
+   "why": "C: holds the WSL disk image and the game; the image grows with ext4 (see root), so C: gets the same one-worst-day margin"},
+  {"key": "disk.d_free_gb", "op": "<", "value": 200, "alarm": true, "worse": {"add": 50}, "tag": "DISK_LOW", "name": "OPS_DISK_DRAIN", "marks": ["MEASURED"],
+   "why": "D: holds agent storage (D:\\ClaudeWork: builds, saves, testq, series); one worst day of scratch growth (207 GB) as margin"},
+  {"key": "timers.failed_units", "op": ">", "value": 0, "alarm": true, "worse": {"factor": 2}, "tag": "TIMER_FAILED", "name": "OPS_TIMER_REPAIR", "marks": ["MEASURED"],
+   "why": "owner brief: a failed timer or service (systemctl --user --failed)"},
+  {"key": "evidence.tamper", "op": ">", "value": 0, "alarm": true, "tag": "EVIDENCE_TAMPER", "name": "OPS_EVIDENCE_REPAIR", "marks": ["MEASURED"],
+   "title_field": "first",
+   "why": "EVIDENCE_CUTOVER_CLONES_SYNC_CHECK: a close_evidence chain finding (an old-code append, a hand edit, a deleted line) makes the lookups it can cast doubt on UNMEASURED; it must be seen and repaired, not lived with"},
+  {"key": "companion.grant_test", "op": "<", "value": 1, "alarm": true, "tag": "GRANT_NOT_TEST", "name": "OPS_GRANT_ASK", "marks": ["MEASURED"],
+   "title_field": "why",
+   "why": "COMPANION_GRANT_WIRE_LAPSES_AT_BEDTIME: a grant that read campaign bounced 4 FOUNDRY tickets unseen (2026-10-29). The grant file names no test profile (absent, torn, campaign): `rimflow next` withholds bridge/game-up work until it does, so someone is told. expiresUtc is not read (RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED)"},
+  {"key": "companion.grant_visible", "op": "<", "value": 1, "alarm": true, "tag": "GRANT_UNSEEN", "name": "OPS_GRANT_PROBE", "marks": ["MEASURED"],
+   "title_field": "why",
+   "why": "COMPANION_GRANT_WIRE_LAPSES_AT_BEDTIME (blind review 2026-10-29 #1): the grant folder cannot be seen (C: unmounted, JawaBench moved, permissions) or the reader fails. Then grant_test is UNMEASURED and its alarm holds silent, while rimflow next already withholds all bridge/game-up work: fail closed means someone is told"},
+  {"key": "timers.deploy_update_age_min", "op": ">", "value": 90, "alarm": true, "worse": {"factor": 2}, "tag": "DEPLOY_STALE", "name": "OPS_DEPLOY_UPDATE_UNSTICK", "marks": ["MEASURED"],
+   "why": "PULSE_DEPLOY_UNSTICK_DIRTY_CHECKOUT: rm-deploy-update fast-forwards pulse-deploy every 10 min and stamps .git/pulse_update_last_good only on a good pull; stuck 2026-11-01 on a dirty tree, the units it feeds ran old code and nothing alarmed. 90 min is nine missed passes (a drvfs timeout skip may lean on a stamp up to 60 min old)"},
+  {"key": "timers.overdue_timers", "op": ">", "value": 0, "alarm": false, "tag": "TIMER_OVERDUE",
+   "why": "a timer whose next elapse is in the past (missed), a flag only"},
+  {"key": "testing.nothing_h_7d", "op": ">", "value": 18, "alarm": false, "tag": "TEST_HOURS_WASTED", "marks": ["MEASURED", "ESTIMATE"],
+   "why": "v3 section 6 target: test hours that catch nothing <= 18 h/wk"},
+  {"key": "process.share_7d", "op": ">=", "value": 61, "alarm": false, "tag": "PROCESS_SHARE",
+   "why": "v3 section 6 target: process-commit share 70% -> under 61%"},
+  {"key": "process.bridge_h_7d", "op": "<", "value": 56, "alarm": false, "tag": "BRIDGE_LANE_LOW",
+   "why": "FOUNDRY_THROUGHPUT_MEASURE_V2_GAP: bridge held 14.6 h/day in the best v2 week, 2.5 in early v3; flag under 8 h/day while live checks are owed"},
+  {"key": "tokentalk.*.share", "op": ">=", "value": 10, "alarm": false, "tag": "TOKEN_TALK_DRIFT",
+   "why": "owner 2026-10-27: token-blind roles must not talk tokens; cold 7-day baseline BENCH/FOUNDRY ledger (BENCH left the measure 2026-10-31) and commits was 2-6%, so 10% is about double"},
+  {"key": "testing.nightly_news", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_NEWS", "name": "OPS_NIGHTLY_RED_DIAGNOSE", "marks": ["MEASURED"], "title_field": "said", "note_field": "news",
+   "why": "TE1: a known-red list entry past its age, or a bad entry. A red no entry parks is a build-cop group (NIGHTLY_RED), not this alarm. Drop a cured entry, renew a live one on the record, or let its red fall back to the build cop: python3 src/RimMandrake/Utils/known_reds.py report"},
+  {"key": "testing.nightly_gave_up", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_GAVE_UP", "name": "OPS_NIGHTLY_SWEEP_DIAGNOSE", "marks": ["MEASURED"], "title_field": "said",
+   "why": "NIGHTLY_SWEEP_HARDEN_DIED_AT_SIXTY: a sweep that did not finish re-runs on its own; this is the night it stopped trying, or a start that did not take, and everything the nightly feeds reads an old night"},
+  {"key": "testing.vv_matrix_red", "op": ">", "value": 0, "alarm": true, "tag": "VV_MATRIX_RED", "name": "OPS_VV_MATRIX_REPAIR", "marks": ["MEASURED"], "title_field": "said",
+   "why": "OPS_TIMER_REPAIR_PRXC_XKGA: the shipped-settings fuzz matrix (rm-vv-matrix.timer) read FAIL, or its Sunday law proof fell short. A red verdict ends the unit 0 (a test red is no failed timer), so this rule is its one route to a fixer: read <agent storage>/rimmandrake/vv_matrix/last.json (matrix_why, results), then the red suite or law at the dispatch clone's HEAD; a red already fixed at HEAD clears on the next nightly run"},
+  {"key": "testing.ingest_gave_up_7d", "op": ">", "value": 0, "alarm": true, "tag": "INGEST_GAVE_UP", "name": "OPS_TESTQ_INGEST_REFILE", "marks": ["MEASURED", "ESTIMATE"], "title_field": "said",
+   "why": "RIMMANDRAKE_RENAME_INGEST_REPAIR_ITEMS_MINT_REFUSES_THEM: a testq done record ingest stopped retrying holds a verdict, finding or harness repair that never reached the ledger; 10 repairs were lost this way 2026-11-05..15 with no sign. Fix the refusal named in the error, then clear the record's ingested stamp so ingest files it."},
+  {"key": "testing.red_*", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_RED", "name": "NIGHTLY_COP_FIX", "subject_field": "subject", "subject_prefix": "SELFTEST_FIX", "marks": ["MEASURED"], "title_field": "said", "note_field": "news",
+   "why": "BUILD COP (RED_COP_BUILD_NO_ORPHAN_REDS), HELD with the nightly until a mod's Design Version passes (owner by card 2026-11-15; while held every group reads 0 and nothing files): nightly reds no known-red entry parks, one group per first error line. Each group is one raised item with its deadline in the title, handed to one capped detached fixer by rimflow/red_dispatch.py (rm-red-dispatch.timer; one attempt, then a Needs Conductor line); item SELFTEST_FIX_<FIRST TEST>_* (older ones NIGHTLY_COP_FIX_RED_<KEY>_*) is one group testing.red_<key> (alarms.json pairs them), whose every test `python3 src/RimMandrake/Utils/known_reds.py report` lists. Fix it (a rollback first when one commit broke it), or after known_red_after_nights nights park it: python3 src/RimMandrake/Utils/known_reds.py add <test> --item <this item> --why ..."},
+  {"key": "testing.nightly_reds_overdue", "op": ">", "value": 0, "alarm": true, "tag": "NIGHTLY_RED_OVERDUE", "name": "OPS_RED_OVERDUE_CHASE", "marks": ["MEASURED"], "title_field": "said", "note_field": "news", "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md",
+   "why": "BUILD COP: a nightly red still red past selftest.red_fix_deadline_h from the first night of its streak, owned or not (an item makes a red owned, never fixed). Only a fix or a known-red entry ends it."},
+  {"key": "flow.untriaged_findings", "op": ">", "value": 0, "alarm": true, "worse": {"factor": 2}, "tag": "UNTRIAGED", "name": "OPS_FINDINGS_DIAGNOSE",
+   "why": "findings filed UNTRIAGED with no outcome past one judge cycle (ops_watch.UNTRIAGED_GRACE_S; a younger one waits for the daily findings judge by design): no same-named item, spawn --from, ledger retype or findings_fold decide (findings design section 3)"}
+ ],
+ "alarm": {
+  "_doc": "Filing: spawn as RUNNER from the dispatch clone (its testq/ingest.py: rimflow + publish) under QHOME/ingest.lock, the lock the ingest and the Dispatcher take. RM_OPS_ALARM_CLONE / RM_OPS_ALARM_PARENT override.",
+  "clone": "/home/mandrake/rm/dispatch",
+  "parent": "RIMMANDRAKE_KEEP_ROLE_NOTES_ON_ONE_LIVE_ITEM",
+  "for": "BENCH",
+  "needs": "offline",
+  "_for_doc": "BENCH was Relentless's home pool until its retirement (2026-11-13). ops_watch and the dead-man file here only while rimflow incident.receiver_problem(for, needs) says somebody picks it up, else the alarm stays PENDING with 'no receiver' on it; every item filed or reopened is raised (first in the BENCH queue); Relentless, which drained this pool, was retired 2026-11-13, so build-cop red items go to rimflow/red_dispatch.py (RIMMANDRAKE_ROUTE_NIGHTLY_REDS_RAISED_INTO_A_RETIRED_POOL) and every other alarm item is the Conductor seat's (alarm_routes.json drainers; RIMMANDRAKE_NAME_RECEIVER_FOR_SEAT_ALARMS_PENDING_WITH_NONE)",
+  "lock_wait_s": 90,
+  "clear_passes": 4,
+  "_clear_passes_doc": "an open alarm clears (and re-arms) only after 4 clear readings in a row (1 h at 15 min): a reading that wobbles across its line files one item, not one per wobble. UNMEASURED readings neither clear nor reset the count (a flaky instrument must not pin an alarm open forever)"
+ },
+ "token_talk": {
+  "_doc": "No-AI drift measure (owner 2026-10-27: only Operations analyses burn; every role but it and the Conductor is token-blind). Per seat and role: the % of its reports in window_days (ledger notes/closes by that seat, commit messages by path owner, finished role-run result text) holding at least one term. Terms are regex fragments, whole-word, case-insensitive; a bare cap is not a term (log caps, size caps), a token/daily/week/session/usage cap is. Operations is excluded (its OPS_* ledger items and its role runs). Under min_reports reports the point is UNMEASURED, never 0.",
+  "window_days": 7,
+  "min_reports": 5,
+  "seats": [],
+  "roles": [],
+  "_seats_why": "owner 2026-10-31: \"Conductor accesses everything.\" Seat BENCH (the Conductor and its helpers) and the conductor role are not measured. FOUNDRY, the one seat it measured, retired (owner by card 2026-11-02); Relentless writes as RELENTLESS but every ledger reader folds that to BENCH, so no seat is measured here until a reader keeps the written name.",
+  "terms": ["tokens?", "burn(?:s|ed|ing)?", "budget(?:s|ed|ing)?", "quota", "runway", "throttl\\w*", "(?:token|daily|week(?:ly)?|session|usage) caps?", "spend(?:s|ing)?", "spent", "cheap(?:er|ly)?", "economi[sz]\\w*", "thrift\\w*"]
+ },
+ "accounts_fit": {"window_h": 6, "slope_min_points": 4, "slope_min_span_h": 2.0},
+ "fleet_fit": {"short_window_h": 3, "slope_min_points": 4, "slope_min_span_h": 1.5, "horizon_h": 24, "step_min": 5, "_doc": "ops_watch.fleet_readings (RIMMANDRAKE_READ_FLEET_MOVED_RUNWAY_IDLE_ACCOUNT_READS_TEN): the fleet's burn is every account's meter slope summed, the faster of this short window and accounts_fit's; account_plan.week_ahead runs the plan forward at it for horizon_h in step_min steps to read accounts.fleet_stop_h (its idle_from), and each account's moved_runway is its room above its plan line at that burn"},
+ "codex": {"lookback_days": 8, "slope_window_h": 24, "slope_min_span_h": 3.0, "stale_h": 6, "_stale_h_doc": "a last reading older than this is an ESTIMATE floor: Codex may be spent from another machine"},
+ "testing": {"close_after_h": 24},
+ "process_regex": "^(infrastructure/|design/|conversations/|src/RimMandrake/Utils/|src/RimMandrake/rimflow/|\\.claude/|skills/|CLAUDE\\.md|Transient/)",
+ "v3_owed": {
+  "keep_going_per_day": "his keep-going messages per day (31 -> <=26): only an AI tagging pass measures it today (csuite friction census); owed a deterministic classifier (OPS_KPI_MEASURE_OWED_VTHREE)",
+  "failure_signal_share": "share of his messages that signal a failure (27.5% -> <=25%): only an AI tagging pass measures it today; owed a deterministic classifier (OPS_KPI_MEASURE_OWED_VTHREE)",
+  "accepted_per_day": "accepted items per day (pass on named scenarios, specific build, non-maker check): no ledger event records the non-maker check yet (OPS_KPI_MEASURE_OWED_VTHREE)"
+ }
+}

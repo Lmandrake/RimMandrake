@@ -11,6 +11,7 @@ import io
 import os
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_detached_load_hold_")
@@ -22,7 +23,8 @@ import machine_line as ML  # noqa: E402
 import run_host  # noqa: E402
 
 FAILS = []
-PER = float(ML.lane_cfg()["machine_load_per_core"])
+FIXTURE = Path(__file__).resolve().parent / "fixtures/settings/rimflow/list_dispatch.json"
+PER = float(ML.lane_cfg(FIXTURE)["machine_load_per_core"])
 LINE = PER * 14
 
 

@@ -12,6 +12,9 @@ import os
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_raise_ladder_")
@@ -240,7 +243,7 @@ def test_dispatcher_cycle():
     a = D.decide(sch, st2, obs([], model_ok=lambda m: (True, "")), T0 + 1001, True)
     check([x["life"] for x in a if x["do"] == "recover"] == [2], "check passes after the backoff: raised")
     check("recovers_per_seat_day" not in sch["caps"], "the flat recovers_per_seat_day cap is gone")
-    with open(os.path.join(HERE, "dispatcher_schedule.json")) as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")) as f:
         check("recovers_per_seat_day" not in json.load(f)["caps"], "the live schedule carries no recovers_per_seat_day")
 
 

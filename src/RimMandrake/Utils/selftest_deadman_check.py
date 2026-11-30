@@ -10,6 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_deadman_"))
@@ -470,7 +472,7 @@ def receivers():
             {"item": "LIVE_RESTORE_Y", "result": "kept", "detail": "back"}]
     # nothing drains BENCH offline in the real table now (RIMMANDRAKE_FIX_ALARM_RECEIVER_TRUSTS_RETIRED_RELENTLESS_POOL):
     # the filing path runs against a fixture table with a drainer row
-    routes = json.loads((HERE.parent / "rimflow" / "alarm_routes.json").read_text(encoding="utf-8"))
+    routes = json.loads((FIXTURE_ROOT / "rimflow/alarm_routes.json").read_text(encoding="utf-8"))
     routes["drainers"] = [{"by": "fixture", "seat": "BENCH", "needs": ["offline"]}]
     (TMP / "routes.json").write_text(json.dumps(routes), encoding="utf-8")
     rt = os.environ.get("RIMFLOW_ROUTES")

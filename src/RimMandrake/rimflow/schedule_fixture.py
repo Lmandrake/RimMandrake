@@ -1,6 +1,6 @@
 """Test helper: a fixture schedule for dispatcher.load_schedule, which refuses a missing required key
 (SCHEDULE_HARDEN_FAIL_CLOSED_NO_DEFAULTS). A test states only the keys it is about; the rest of the required keys
-are taken from the shipped dispatcher_schedule.json, so the production loader still has no default of its own."""
+come from the pinned fixture values below."""
 import os
 import sys
 

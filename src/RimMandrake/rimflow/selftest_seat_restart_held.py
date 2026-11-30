@@ -226,14 +226,17 @@ def test_refused_or_held_reaches_the_next_turn():
     check("HELD" in txt and "bridge" in txt, "a held restart is printed for its window (%s)" % txt[:120])
     hook = os.path.join(REPO, ".claude", "hooks", "conductor_goodbye.py")
     r = subprocess.run([sys.executable, hook], input=json.dumps({"prompt": "how is it going", "session_id": "sid-c"}),
-                       capture_output=True, text=True, env=dict(os.environ, AGENT_SEAT="BENCH"))
+                       capture_output=True, text=True, env=dict(os.environ, AGENT_SEAT="BENCH", CONDUCTOR_GOODBYE_SCHEDULE=FIXTURE_SCHEDULE))
     check("HELD" in r.stdout and "bridge" in r.stdout, "the UserPromptSubmit hook prints it on his next prompt (%r)"
           % r.stdout[:160])
     r = subprocess.run([sys.executable, hook], input=json.dumps({"prompt": "how is it going", "session_id": "sid-x"}),
-                       capture_output=True, text=True, env=dict(os.environ, AGENT_SEAT="BENCH"))
+                       capture_output=True, text=True, env=dict(os.environ, AGENT_SEAT="BENCH", CONDUCTOR_GOODBYE_SCHEDULE=FIXTURE_SCHEDULE))
     check("HELD" not in r.stdout and all(l.startswith("OWED ") for l in r.stdout.splitlines() if l),
           "and prints no restart notice for another window, only the OWED line (%r)" % r.stdout[:120])
     os.remove(sp)
+
+
+FIXTURE_SCHEDULE = os.path.join(HERE, "fixtures/settings/rimflow/dispatcher_schedule.json")    # the hook reads this, never the live one
 
 
 def main():

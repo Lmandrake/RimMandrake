@@ -110,6 +110,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.append(os.path.join(HERE, "..", "..", "rimflow"))
+from settings_source import settings_path  # noqa: E402
 import failure_class as FC  # noqa: E402
 import schema as S  # noqa: E402
 import testq as T  # noqa: E402
@@ -592,7 +593,7 @@ def conductor_raise(why, first, now):
     p = os.environ.get("TESTQ_CONDUCTOR_LOG")
     try:
         if not p:
-            with open(os.path.join(RIMFLOW_DIR, "dispatcher_schedule.json"), encoding="utf-8") as f:
+            with open(settings_path(os.path.join(RIMFLOW_DIR, "dispatcher_schedule.json")), encoding="utf-8") as f:
                 p = json.load(f)["no_handoff"]["conductor_log"]
         if RIMFLOW_DIR not in sys.path:
             sys.path.insert(0, RIMFLOW_DIR)

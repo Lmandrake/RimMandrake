@@ -19,6 +19,12 @@ import os
 import re
 import sys
 from zoneinfo import ZoneInfo
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -53,7 +59,7 @@ PROGRAM_SEATS = ("RUNNER", "DISPATCHER")
 
 def held_mods():
     """The mods on the owner's hold list (mod_owner_hold.py's mirror). Raises when it cannot be read."""
-    with open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "mod_owner_hold.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(REPO, "src", "RimMandrake", "rimflow", "mod_owner_hold.json")), encoding="utf-8") as f:
         return {str(h["mod"]) for h in json.load(f)["holds"]}
 
 

@@ -39,6 +39,10 @@ import datetime
 import json
 import os
 import sys
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -87,7 +91,7 @@ def load(path=None):
     no file (RM_HOST_SWITCH_FILE) reads no switch: the machine's live order is not its input."""
     if path is None and not os.environ.get("RM_HOST_SWITCH_FILE") and _under_selftest():
         return {}
-    p = _path(path)
+    p = settings_path(_path(path))
     try:
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)

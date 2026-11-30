@@ -30,6 +30,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -375,7 +378,7 @@ def main():
             os.environ.pop(k, None)
         # RIMMANDRAKE_FIX_ALARM_RECEIVER_TRUSTS_RETIRED_RELENTLESS_POOL: the real routes table has no drainer for BENCH
         # offline now the Relentless pool is retired; the ladder's filing runs against a fixture table that has one
-        real_routes = os.path.join(os.path.dirname(os.path.dirname(HERE)), "rimflow", "alarm_routes.json")
+        real_routes = str(FIXTURE_ROOT / "rimflow/alarm_routes.json")
         with open(real_routes, encoding="utf-8") as f:
             routes = json.load(f)
         routes["drainers"] = [{"by": "fixture", "seat": "BENCH", "needs": ["offline"]}]

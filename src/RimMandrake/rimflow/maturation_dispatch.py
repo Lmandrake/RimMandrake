@@ -144,6 +144,10 @@ import os
 import re
 import subprocess
 import sys
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 _HERE_GN = os.path.dirname(os.path.abspath(__file__))
 if _HERE_GN not in sys.path:
@@ -203,7 +207,7 @@ TENS = "_ _ TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
 
 
 def load_cfg(path=CFG_PATH):
-    with open(path, encoding="utf-8") as f:
+    with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -689,7 +693,7 @@ def account_gate(sched_path=None, dstate=None):
     """-> (go, why): the Dispatcher's own account pick (its state.json `account_pick`), held only when its rule's `hold`
     list names role_launch and the pick is SWITCH or HOLD, the way the Dispatcher holds a role launch."""
     try:
-        sch = _read(sched_path or os.path.join(HERE, "dispatcher_schedule.json"), {})
+        sch = _read(settings_path(sched_path or os.path.join(HERE, "dispatcher_schedule.json")), {})
         rule = sch.get("account_pick") or {}
         if dstate is None:
             import doorbell
@@ -5393,7 +5397,7 @@ def forecast_roles(now, within_s, sched=None):
     out = []
     try:
         if sched is None:
-            with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+            with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
                 sched = json.load(f)
         import role_launch as RL
     except Exception as e:      # noqa: BLE001

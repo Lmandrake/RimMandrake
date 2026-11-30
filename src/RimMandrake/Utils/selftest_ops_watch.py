@@ -23,6 +23,8 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_watch_"))
@@ -764,7 +766,7 @@ check("T2: a reopened alarm is raised after its `live`", _seen[1:] and _seen[1][
 (TMP / "stub.log").write_text("")
 # RIMMANDRAKE_FIX_ALARM_RECEIVER_TRUSTS_RETIRED_RELENTLESS_POOL: nothing drains BENCH offline in the real table now the
 # Relentless pool is retired; the filing path is tested against a fixture table with a drainer row (tag "a")
-_routes = json.loads((HERE.parent / "rimflow" / "alarm_routes.json").read_text(encoding="utf-8"))
+_routes = json.loads((FIXTURE_ROOT / "rimflow/alarm_routes.json").read_text(encoding="utf-8"))
 _routes["drainers"] = [{"by": "fixture", "seat": "BENCH", "needs": ["offline"], "tags": ["a"]}]
 (TMP / "routes.json").write_text(json.dumps(_routes), encoding="utf-8")
 _rt = os.environ.get("RIMFLOW_ROUTES")
@@ -1259,7 +1261,7 @@ finally:
         _sj0.write_text(_sj0b)
 
 import ops_ledger as _pc  # noqa: E402
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ops_watch_rules.json"), encoding="utf-8") as _f:
+with open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8") as _f:
     _real = json.load(_f)
 _bad = [t["name"] for t in _real["targets"] if t.get("name") and _pc._model().mint_problems(t["name"] + "_A1B2", set())]
 check("every shipped rule's name mints: a refused prefix kills the whole pass", not _bad, _bad)

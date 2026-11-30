@@ -15,6 +15,9 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 ROOT = os.environ.get("FOUNDRY_LITERALS_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))   # the override lets a reviewer point it at an older tree
@@ -97,7 +100,7 @@ def main():
     check("foundry" not in scratch_clone.SEATS, "Foundry is no longer an identity source")
     check(not any(p.endswith("/foundry") for p in mirror.SEAT_CLONES), "Foundry is no longer a mirror seat clone")
     check(not any(p.name == "foundry" for p in scratch_reap.PROTECTED), "Foundry is no longer a protected seat clone")
-    sr = json.load(open(os.path.join(ROOT, "src/RimMandrake/Utils/slot_rules.json"), encoding="utf-8"))
+    sr = json.load(open(str(FIXTURE_ROOT / "Utils/slot_rules.json"), encoding="utf-8"))
     check(SA.BUILDER in sr["seats"], "the allocator's builder key %r is a placed seat" % (SA.BUILDER,))
     per = SA.split_seats(7, sr["seats"], sr, "ELSEWHERE", "CRUISE")
     check(per.get(SA.BUILDER) == 7, "v3 split gives the builder key the whole machine total (%r)" % per)

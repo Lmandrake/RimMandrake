@@ -48,6 +48,10 @@ import argparse
 import json
 import os
 import sys
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -98,7 +102,7 @@ def key(name):
 def load_file(path=None):
     """-> {mod: {"mod", "date", "said"}} from the JSON file alone (the published mirror). Raises Unreadable on a missing,
     unparsable or wrong-shaped file."""
-    p = path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH
+    p = settings_path(path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH)
     try:
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)
@@ -341,7 +345,7 @@ def _mirror_or_alarm(p, what):
 
 def drift(path=None):
     """-> (in_step, lines): does the hold file read exactly as the store would write it? Reads only."""
-    p = path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH
+    p = settings_path(path or os.environ.get("RM_OWNER_HOLD_FILE") or PATH)
     try:
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)

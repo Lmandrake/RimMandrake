@@ -19,6 +19,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ingest_gave_up_"))
@@ -46,7 +48,7 @@ def rec(jid, fin, **extra):
                       **extra))
 
 
-RULES = json.load(open(HERE / "ops_watch_rules.json", encoding="utf-8"))
+RULES = json.load(open(FIXTURE_ROOT / "Utils/ops_watch_rules.json", encoding="utf-8"))
 now = 1795200000.0
 lost = rec("J1", now - 3600, ingested={"error": "repair HARNESS_REPAIR_CAUSE_13905C1C not filed: ...", "at": "x"})
 fine = rec("J2", now - 3600, ingested={"verified": ["X"], "at": "x"})

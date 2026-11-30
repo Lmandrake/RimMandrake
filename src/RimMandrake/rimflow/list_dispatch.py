@@ -102,6 +102,10 @@ import shlex
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -133,7 +137,7 @@ EFFECT_TIMEOUT_S = 6000  # budget: danger=a hung outcome check holds the list ti
 
 
 def load_cfg(path=CFG_PATH):
-    with open(path, encoding="utf-8") as f:
+    with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -1292,7 +1296,7 @@ def _pause_setting(path=None):
     {"on": bool, "reason": str, "id_patterns": [str]} as written. Raises when the file cannot be read or the setting is
     malformed: a pause that cannot be read is never "off" (CLAUDE.md: could not look, failed, zero and empty are four
     answers)."""
-    with open(path or CFG_PATH, encoding="utf-8") as f:
+    with open(settings_path(path or CFG_PATH), encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))
@@ -1410,7 +1414,7 @@ def _game_pause_setting(path=None):
     """-> the game work pause of list_dispatch.json (or of `path`): None when the file is readable and has no such key,
     else {"on": bool, "reason": str, "advancing_mods": [str]} as written. Raises when the file cannot be read or the
     setting is malformed: a pause that cannot be read is never "off"."""
-    with open(path or CFG_PATH, encoding="utf-8") as f:
+    with open(settings_path(path or CFG_PATH), encoding="utf-8") as f:
         raw = json.load(f)
     if not isinstance(raw, dict):
         raise ValueError("%s holds %s, not an object" % (os.path.basename(CFG_PATH), type(raw).__name__))

@@ -46,6 +46,10 @@ import re
 import socket
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -374,7 +378,7 @@ class Ctx:
     def cfg(self):
         if self._cfg is None:
             try:
-                with open(os.path.join(self.root, "src", "RimMandrake", "rimflow", "maturation_dispatch.json"),
+                with open(settings_path(os.path.join(self.root, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")),
                           encoding="utf-8") as f:
                     self._cfg = json.load(f)
             except (OSError, ValueError):

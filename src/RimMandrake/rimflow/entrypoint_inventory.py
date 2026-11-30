@@ -32,6 +32,11 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 RIMFLOW = "src/RimMandrake/rimflow"
 
@@ -196,6 +201,7 @@ def scan_py(text, names, word):
 
 
 def _read(path):
+    path = settings_path(path)
     try:
         if os.path.getsize(path) > MAX_TEXT:
             return None

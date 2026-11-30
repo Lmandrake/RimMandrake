@@ -24,6 +24,9 @@ import sys
 import shutil
 import tempfile
 from unittest.mock import patch
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_seat_restart_")
@@ -179,7 +182,7 @@ def to_claim(sch, st, o, apply=True):
 # ---------------------------------------------------------------------------------------------------------------------
 
 def test_off_by_default():
-    with open(D.DEFAULT_SCHEDULE) as f:
+    with open(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json") as f:
         real = json.load(f)
     sr = real.get("seat_restart") or {}
     # Owner 2026-10-28 ("Less cautioun, more progress?") took it live after the dry request was taken, held and
@@ -1215,7 +1218,7 @@ def test_e6_the_deadline_is_the_one_written_at_the_kill():
 # ---- v3 does MORE (owner 2026-10-28 ~21:50 PDT: "All three. We don't want to waste time waiting.")
 
 def test_v1_foundry_grace_is_30_s():
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         live = json.load(f)
     g = SR.config(live).get("BENCH", {}).get("grace_s")
     check(isinstance(g, (int, float)) and 0 < g < 600,
@@ -1626,7 +1629,7 @@ def test_g4_bench_backstop_only_after_long_human_idle():
 
 
 def test_g5_live_schedule_has_the_conductor_entry():
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         live = json.load(f)
     raw = ((live.get("seat_restart") or {}).get("seats") or {}).get("BENCH") or {}
     # judged as it would run with enabled forced true, so a later off switch does not blind this test
@@ -2364,7 +2367,7 @@ def _conductor_like_foundry():
 
 def test_conductor_backstop_foundry_limits():
     # owner by card 2026-11-01: "Should the Conductor restart itself like Foundry? -> Same limits as Foundry"
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         seats = json.load(f)["seat_restart"]["seats"]
     b = seats["BENCH"]
     # he matched FOUNDRY's limits (CONDUCTOR_LIMITS, the seat retired 2026-11-02) and tunes them since: the live file
@@ -2603,7 +2606,7 @@ def test_backstop_cursor_from_eligibility_snapshot():
 def test_k1_goodbye_kill_on_backstop_off():
     # owner 2026-10-29 after blind review 3: "Leave the goodbye kill on. If I'm typing at the same time it's an
     # acceptable risk." The context backstop came on by his card of 2026-11-01 (test_conductor_backstop_foundry_limits)
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         live = json.load(f)
     raw = live["seat_restart"]["seats"]["BENCH"]
     check(raw.get("enabled") is True and raw.get("backstop") is True and "_why_off" not in raw

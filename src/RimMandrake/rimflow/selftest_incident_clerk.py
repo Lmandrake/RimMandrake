@@ -13,6 +13,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_incident_clerk_")
@@ -253,7 +256,7 @@ def t_a_reading_made_before_the_ack_crosses_nothing():
 
 
 def rig():
-    real = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    real = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     return dict(real, seats={}, ledger_notes=False, publish=False,
                 roles=[dict(r, runs_local=[], quick_checks_local=[], economy_local=None) for r in real["roles"]
                        if r["name"] in ("Operations", "Conductor")])

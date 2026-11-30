@@ -21,6 +21,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -47,7 +49,7 @@ def _alarm_module(argv):
     spec = importlib.util.spec_from_file_location("restart_reconcile", str(p))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.RULES, mod.SCHEDULE = HERE / "ops_watch_rules.json", HERE.parent / "rimflow" / "dispatcher_schedule.json"
+    mod.RULES, mod.SCHEDULE = FIXTURE_ROOT / "Utils/ops_watch_rules.json", FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"
     print("  the alarm under test: restart_reconcile.py at %s" % sha)
     return mod
 
@@ -55,7 +57,7 @@ def _alarm_module(argv):
 RR = _alarm_module(sys.argv[1:])
 
 FAILS = []
-SHIPPED = json.loads((HERE.parent / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+SHIPPED = json.loads((FIXTURE_ROOT / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
 # the numbers shipped when the instance happened, pinned: the owner may tune the shipped ones
 PINNED = dict(SHIPPED, restart_reconcile_s=600, restart_reconcile_held_s=3900, restart_reconcile_hold_fresh_s=480,
               restart_reconcile_pass_s=120, restart_reconcile_slack_s=60, restart_reconcile_lookback_s=86400)

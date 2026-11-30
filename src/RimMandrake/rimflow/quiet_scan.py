@@ -29,6 +29,10 @@ import re
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -60,7 +64,7 @@ class Blind(Exception):
 
 
 def load_cfg(path=CFG_PATH):
-    with open(path, encoding="utf-8") as f:
+    with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -163,7 +167,11 @@ def last_commit(root, path):
 
 def landed_cfg(root):
     """The settings on origin/main: the run's own clone was taken before it started and misses a later `enabled: false`."""
+    path = os.path.join(root, CFG_REL)
+    fixture = settings_path(path)
     try:
+        if fixture != path:
+            return load_cfg(fixture)
         return json.loads(git(root, "show", "origin/main:" + CFG_REL))
     except ValueError as e:
         raise Blind("quiet_scan.json on origin/main: %s" % e)

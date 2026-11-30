@@ -10,6 +10,9 @@ import os
 import sys
 import tempfile
 from unittest.mock import patch
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -355,16 +358,16 @@ def t_the_gates_launch_nothing():
     chk(lambda: dec({"A": it()}, cfg=dict(ml, hosts={"SteveDesktop": {"max_live": 2, "min_left_pct": 5}}), load=40.0,
                     cores=14, hosts={"SteveDesktop": {"live": 0, "left": 50.0}}) == ("launch", ["A"]),
         "over the line a host with room still takes the run: its load lands there")
-    chk(lambda: LD().load_cfg().get("machine_load_per_core") == 1, "the shipped lane carries the machine line")
+    chk(lambda: LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json").get("machine_load_per_core") == 1, "the lane fixture carries the machine line")
     # the owner's order of 6:25 AM PST 2026-11-29 ('Load limit.'): 1 per core; at load 37 to 50 on 14 cores rm and a copy
     # to D: ran out of memory (item RIMMANDRAKE_LOWER_MACHINE_LOAD_LINE_TO_ONE_PER_CORE_TESTS_PIN_TWO)
-    chk(lambda: LD().machine_load(LD().load_cfg(), 14.0, 14)[0] is True,
-        "the shipped line: load 14 on 14 cores reads machine_load")
-    chk(lambda: LD().machine_load(LD().load_cfg(), 13.9, 14)[0] is False, "the shipped line: load 13.9 on 14 cores launches")
-    chk(lambda: dec({"A": it()}, cfg=dict(CFG, machine_load_per_core=LD().load_cfg()["machine_load_per_core"]),
+    chk(lambda: LD().machine_load(LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json"), 14.0, 14)[0] is True,
+        "the fixture line: load 14 on 14 cores reads machine_load")
+    chk(lambda: LD().machine_load(LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json"), 13.9, 14)[0] is False, "the fixture line: load 13.9 on 14 cores launches")
+    chk(lambda: dec({"A": it()}, cfg=dict(CFG, machine_load_per_core=LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["machine_load_per_core"]),
                     load=14.0, cores=14) == ("machine_load", []),
-        "the shipped line through decide: at load 14 on 14 cores a ready item reads machine_load")
-    chk(lambda: LD().load_cfg()["load_line"] <= LD().load_cfg()["machine_load_per_core"] * 14,
+        "the fixture line through decide: at load 14 on 14 cores a ready item reads machine_load")
+    chk(lambda: LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["load_line"] <= LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["machine_load_per_core"] * 14,
         "the spare-room line on Archmagi's 14 cores is not above its machine line")
     import control
     chk(lambda: "list_dispatch" in control.FAMILIES, "list_dispatch is a control family (pipe off family:list_dispatch)")
@@ -459,7 +462,7 @@ def t_a_ready_ticket_goes_to_a_host_with_room_first():
     runs = {"A": {"live": ["u1"], "ended": [], "host_live": ["u1"]}}
     chk(lambda: dec({"A": it(), "B": it(), "C": it()}, iid="C", runs=runs, cfg=hcfg) == ("launch", ["B", "C"]),
         "a live host run holds its item but no own slot")
-    chk(lambda: LD().load_cfg().get("hosts", {}).get("SteveDesktop"), "the shipped lane names SteveDesktop")
+    chk(lambda: LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json").get("hosts", {}).get("SteveDesktop"), "the shipped lane names SteveDesktop")
 
 
 def t_the_reading_says_each_machines_room():
@@ -879,7 +882,7 @@ def t_idle_room_beside_startable_work_is_told():
     chk(lambda: ir.get("n") == 2 and ir.get("free") == ["Archmagi"] and ir.get("minutes") >= 30,
         "the reading's idle_room block counts the two held tickets beside Archmagi's free room (%s)" % ir)
     pt = OW.list_idle_room(NOW + 600 * 5 + 60)
-    tg = [t for t in json.load(open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))["targets"]
+    tg = [t for t in json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))["targets"]
           if t.get("key") == OW.LIST_IDLE_KEY]
     chk(lambda: pt.get("m") == "MEASURED" and pt["v"] == 2 and "A1" in pt["x"]["said"],
         "ops_watch reads the count with the tickets in the alarm's title field (%s)" % pt)
@@ -930,7 +933,7 @@ def t_a_gate_held_on_could_not_look_is_told():
         and bh.get("gate") == "list_dispatch slots_full" and "rm-detached-y.json" in str(bh.get("cause")),
         "four ticks held on an unreadable record: the reading counts 4 passes, 1 held item, the gate and the file (%s)" % bh)
     pt = OW.list_gate_blind(NOW + 1800)
-    tg = [t for t in json.load(open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))["targets"]
+    tg = [t for t in json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))["targets"]
           if t.get("key") == OW.LIST_BLIND_KEY]
     chk(lambda: pt.get("m") == "MEASURED" and pt["v"] == 4 and "rm-detached-y.json" in pt["x"]["said"]
         and "1 item" in pt["x"]["said"] and "list_dispatch slots_full" in pt["x"]["said"],
@@ -1414,7 +1417,7 @@ def t_a_lane_run_holds_its_mod_only_on_its_files():
 
 
 def t_each_limit_names_its_danger():
-    c = LD().load_cfg()
+    c = LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")
     nums = [k for k, v in c.items() if isinstance(v, (int, float)) and not isinstance(v, bool) and not k.startswith("_")]
     chk(lambda: nums and all(str(c.get("_%s_doc" % k) or "").strip() for k in nums),
         "every numeric setting has its _doc (%s)" % ", ".join(k for k in nums if not c.get("_%s_doc" % k)))
@@ -1929,9 +1932,8 @@ def t_a_check_that_stays_blind_gets_a_repair_run():
                                                                                          max_live=0))
     chk(lambda: rows["A"]["decision"] == "slots_full" and not rows["A"].get("could_not_look") and rows["A"].get("check_blind"),
         "a repair run held by a gate keeps its streak and is no could-not-look hold (%s)" % rows["A"])
-    chk(lambda: isinstance(LD().load_cfg().get("blind_repair_passes"), int)
-        and LD().load_cfg()["blind_repair_passes"] <= [t for t in json.load(open(os.path.join(
-            REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))["targets"]
+    chk(lambda: isinstance(LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json").get("blind_repair_passes"), int)
+        and LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["blind_repair_passes"] <= [t for t in json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))["targets"]
             if t.get("key") == "maturation.list_gate_blind_passes"][0]["value"],
         "the shipped repair line comes before the alarm's line, so one item's check never rings it")
     os.environ["RM_LIST_DISPATCH_DIR"] = tempfile.mkdtemp(prefix="ld_selftest_")
@@ -2104,7 +2106,7 @@ def t_the_code_review_pause_holds_a_review_by_what_it_is():
 
 def t_the_shipped_pause_names_the_three_kinds_and_only_them():
     ld = LD()
-    s = ld.load_cfg().get("code_review_pause") or {}
+    s = ld.load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json").get("code_review_pause") or {}
     # The owner or the Conductor lifts and sets the pause, so the shipped value may be on or off. The test must not
     # refuse that act: it checks the switch, never its position.
     chk(lambda: isinstance(s.get("on"), bool) and s.get("reason"),
@@ -2123,7 +2125,7 @@ def t_the_shipped_pause_names_the_three_kinds_and_only_them():
 
 def t_the_pause_command_edits_one_line_and_nothing_else():
     ld = LD()
-    with open(ld.CFG_PATH, encoding="utf-8") as f:
+    with open(FIXTURE_ROOT / "rimflow/list_dispatch.json", encoding="utf-8") as f:
         text = f.read()
     text = ld.set_pause(text, True, None)          # start from on, whatever position the shipped file has
     off = ld.set_pause(text, False, None)
@@ -2385,7 +2387,7 @@ def t_the_game_pause_command_sets_one_line_and_counts_the_held():
     import io
     import contextlib
     ld = LD()
-    with open(ld.CFG_PATH, encoding="utf-8") as f:
+    with open(FIXTURE_ROOT / "rimflow/list_dispatch.json", encoding="utf-8") as f:
         text = f.read()
     s = json.loads(text).get("game_work_pause") or {}
     chk(lambda: isinstance(s.get("on"), bool) and s.get("reason") and isinstance(s.get("advancing_mods"), list),

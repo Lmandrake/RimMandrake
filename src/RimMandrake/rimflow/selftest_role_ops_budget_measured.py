@@ -24,6 +24,9 @@ Pure: fake observers."""
 import json
 import os
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -65,7 +68,7 @@ def over_rate(run_cap, incident_cap, run=None, alarm=None, incident=None):
     return over, over / float(len(run) + len(alarm) + len(incident))
 
 
-sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
 o = {r["name"]: r for r in sch["roles"]}["Operations"]
 check(len(RUN) + len(ALARM) + len(INCIDENT) == 57 and [len(RUN), len(ALARM), len(INCIDENT)] == [
     len(RUN_V1), len(ALARM_V1), len(INCIDENT_V1)], "sample: 57 measured runs, in v1 and v2")

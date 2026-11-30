@@ -26,6 +26,8 @@ import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+from settings_source import settings_path  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 DECISIONS = os.path.join(REPO, "design", "RimMandrake", "alpha_biomes_census_2026-11-01.json")
@@ -59,7 +61,7 @@ def tracked(repo, sub="src"):
 
 
 def read(repo, rel):
-    with open(os.path.join(repo, rel), encoding="utf-8", errors="replace") as fh:
+    with open(settings_path(os.path.join(repo, rel)), encoding="utf-8", errors="replace") as fh:
         return fh.read()
 
 

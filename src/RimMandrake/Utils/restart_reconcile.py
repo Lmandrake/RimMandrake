@@ -51,6 +51,11 @@ import sys
 import time
 from pathlib import Path
 
+_SETTINGS_MODULE = str(Path(__file__).resolve().parent.parent / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -364,7 +369,7 @@ def run_pass(now, root, sch, state, filer, out_dir, progress=None):
             todo.append({"aid": "restart_reconcile:" + seat, "name": cur["name"], "title": cur["title"], "seat": seat,
                          "reopen": cur["name"] in filed})
     if todo and filer:
-        conf = OW.alarm_conf(json.loads(Path(RULES).read_text(encoding="utf-8")))
+        conf = OW.alarm_conf(json.loads(Path(settings_path(RULES)).read_text(encoding="utf-8")))
         conf["for"] = "BENCH"
         try:
             res = filer(todo, conf)
@@ -427,7 +432,7 @@ def main(argv=None, filer=None):
         saved = OW.read_json(sp) if sp.exists() else {}
         if not isinstance(saved, dict):
             raise SystemExit("restart_reconcile: %s is unreadable: refusing to forget open incidents" % sp)
-        sch = json.loads(Path(os.environ.get("RM_RESTART_RECONCILE_SCHEDULE") or SCHEDULE).read_text(encoding="utf-8"))
+        sch = json.loads(Path(settings_path(os.environ.get("RM_RESTART_RECONCILE_SCHEDULE") or SCHEDULE)).read_text(encoding="utf-8"))
         if a.no_file:
             lim = limits(sch)
             rows = read_requests(doorbell.state_dir())

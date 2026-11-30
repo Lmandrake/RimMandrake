@@ -15,6 +15,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import disk_grower as DG  # noqa: E402
@@ -24,7 +26,7 @@ TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_root_grower_"))
 FAILS = []
 KEY, HOT, BLIND = "disk.root_fall_gb", "disk.root_fall_distressed", "disk.root_fall_blind"
 NAME, BLIND_NAME = "OPS_ROOT_GROWER_MEASURE_CAUGHT_WRITING", "OPS_ROOT_GROWTH_RESTORE_GONE_QUIET"
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 RANGE = RULES["ranges"][KEY]
 MAX_MIN = RANGE["max_age_min"]
 ENV = {"RM_POOL_ROOT": str(TMP / "pool"), "RM_SCRATCH_ROOT": str(TMP / "scratch"), "RM_OBJSTORE_STATE": str(TMP / "objstore"),

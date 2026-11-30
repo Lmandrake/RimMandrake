@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
+from settings_source import settings_path  # noqa: E402
 NAME = "RUT_FuelSnows"
 SELF = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
@@ -71,7 +73,7 @@ def live_mentions():
             if rel.startswith(HISTORIC_TREES) or rel in HISTORIC:
                 continue
             try:
-                if NAME in p.read_text(encoding="utf-8", errors="replace"):
+                if NAME in settings_path(p).read_text(encoding="utf-8", errors="replace"):
                     hits.append(rel)
             except OSError:
                 continue

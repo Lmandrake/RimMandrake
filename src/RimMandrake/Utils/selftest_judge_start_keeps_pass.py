@@ -63,7 +63,8 @@ JUDGED, REWORK, NEVER = "JUDGESTART_TEST_ITEM_JUDGED", "JUDGESTART_TEST_ITEM_REW
 for i in (JUDGED, REWORK, NEVER):
     rf("file", i, "--for", "BENCH", "--title", "title of " + i)
 for i in (JUDGED, REWORK):
-    rc, out = rf("implemented", i, "--sha", SHA, "--criteria-file", crit)
+    # --live: the newest commit of origin/main may touch a hook or a unit, and then `implemented` asks for a live line
+    rc, out = rf("implemented", i, "--sha", SHA, "--criteria-file", crit, "--live", "once: a selftest item, nothing of it runs")
     check(rc == 0, "%s implemented at the base sha (rc %d: %s)" % (i, rc, out.strip()[-160:]))
 for i in (JUDGED, REWORK, NEVER):
     rf("claim", i)

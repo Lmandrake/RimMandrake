@@ -11,6 +11,8 @@ import json
 import sys
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ops_watch as OW  # noqa: E402
@@ -25,7 +27,7 @@ def check(ok, what):
 
 
 def main(argv):
-    rules = json.loads((HERE / "ops_watch_rules.json").read_text())
+    rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
     rows = rules if isinstance(rules, list) else next(v for v in rules.values()
                                                       if isinstance(v, list) and any(isinstance(r, dict) and r.get("key") == "maturation.clone_behind_min" for r in v))
     rule = next(r for r in rows if isinstance(r, dict) and r.get("key") == "maturation.clone_behind_min")

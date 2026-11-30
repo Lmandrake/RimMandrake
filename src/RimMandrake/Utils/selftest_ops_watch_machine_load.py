@@ -4,8 +4,8 @@
 Page: design/specs/2026-11-29-machine-load-watch/boundary.md (item
 RIMMANDRAKE_WATCH_MACHINE_LOAD_OPS_MEASURES_NONE_HAND_LAUNCHES_SKIP). Each case stands in every machine's reading
 (RM_OPS_LOADAVG: what `cat /proc/loadavg; nproc` prints), runs the real `ops_watch.py run --family disk` CLI into a temp
-store on the shipped rules, and reads what the pass wrote. Nothing is filed: alarms.json holds a crossing as PENDING.
-The loads are set from the shipped line (list_dispatch.json machine_load_per_core), so a new line moves no case. No ssh
+store on the rules fixture, and reads what the pass wrote. Nothing is filed: alarms.json holds a crossing as PENDING.
+The loads are set from the fixture line (list_dispatch.json machine_load_per_core). No ssh
 runs."""
 import json
 import os
@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -23,9 +25,9 @@ import machine_line as ML  # noqa: E402
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_load_"))
 FAILS = []
 KEY = OW.LOAD_KEY
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 TG = [t for t in RULES["targets"] if isinstance(t, dict) and t.get("key") == KEY]
-PER = float(ML.lane_cfg()["machine_load_per_core"])
+PER = float(ML.lane_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json")["machine_load_per_core"])
 # the hosts as Archmagi reads them: on a host itself (this test on SteveDesktop) its own name is "here", not a host
 import socket  # noqa: E402
 _real_hostname = socket.gethostname

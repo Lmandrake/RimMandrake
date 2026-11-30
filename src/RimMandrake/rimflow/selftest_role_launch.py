@@ -5,6 +5,9 @@ the ops reading). Pure: fake runners, no systemd, no clock."""
 import os
 import subprocess
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -392,7 +395,7 @@ def test_new_concept_not_orphan_swept():
     import tempfile
     import time
     import designer_stage as DS
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         role = [r for r in json.load(f)["roles"] if r.get("name") == "Designer"][0]
     cfg = dict(RL.ROLE_DEFAULTS, **role)
     tmp = tempfile.mkdtemp(prefix="selftest-role-launch-")

@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _harness as H  # noqa: E402
 
 TOOL = os.path.join(H.UTILS, "waitalive.py")
-ENV = dict(os.environ, WAITALIVE_STATE=tempfile.mkdtemp())
+ENV = dict(os.environ, WAITALIVE_STATE=tempfile.mkdtemp(), RM_CONTROL_DB=os.path.join(tempfile.mkdtemp(), "control.db"))  # its own store
 EXP = os.path.join(H.REPO, "design/specs/2026-11-23-long-waits/experiment.json")
 
 

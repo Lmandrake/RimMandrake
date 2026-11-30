@@ -12,6 +12,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -225,7 +227,7 @@ def test_rule_rows():
 
 
 def shipped_sch():
-    return json.loads((HERE.parent / "rimflow" / "dispatcher_schedule.json").read_text())
+    return json.loads((FIXTURE_ROOT / "rimflow/dispatcher_schedule.json").read_text())
 
 
 def pinned_repeat(sch):

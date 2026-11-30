@@ -969,7 +969,8 @@ def _mod_domain():
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         try:
             import json
-            with open(os.path.join(root, "rimflow", "maturation_dispatch.json"), encoding="utf-8") as fh:
+            path = os.path.join(root, "rimflow", "maturation_dispatch.json")
+            with open(C.settings_path(path), encoding="utf-8") as fh:
                 mods = json.load(fh).get("advancing") or []
         except (OSError, ValueError):
             mods = []

@@ -41,7 +41,7 @@ FAILS = []
 CONDUCTOR = os.path.join(ROOT, "infrastructure", "agents", "CONDUCTOR.md")
 BENCH = os.path.join(ROOT, "infrastructure", "agents", "BENCH.md")
 ROLE = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "roles", "conductor.md")
-SCHED = os.path.join(ROOT, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json")
+SCHED = os.path.join(HERE, "fixtures/settings/rimflow/dispatcher_schedule.json")
 SAFE = re.compile(r"[A-Za-z0-9 .,:/_\-]+")
 LOG = r"D:\ClaudeWork\rimmandrake\conductor\log.md"
 

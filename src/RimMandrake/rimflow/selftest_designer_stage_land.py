@@ -16,6 +16,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -70,7 +73,7 @@ def run_once(d, unit, result, pushed=False):
         git(clone, "commit", "-q", "-m", "the run's own result")
         git(clone, "push", "-q", "origin", "HEAD:main")
         check("fixture: result.json is on origin/main before the close", on_origin(clone, REL + "/result.json"), "")
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8"))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
     row = next(r for r in sch["roles"] if isinstance(r, dict) and r.get("stage_machine") == "designer_stage")
     now = time.time()
     rs = {"runs": [{"state": "running", "unit": unit, "at": now - 60, "day": RL.day_of(now), "budget": 90000,

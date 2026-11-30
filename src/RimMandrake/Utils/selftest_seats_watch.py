@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -25,7 +27,7 @@ import schedule_fixture as SF  # noqa: E402
 
 FAILS = []
 ROOT = TMP / "disp"
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 for tg in RULES["targets"]:     # never the real Conductor log
     if tg.get("conductor_log"):
         tg["conductor_log"] = str(TMP / "conductor.md")

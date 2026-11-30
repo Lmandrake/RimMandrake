@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -17,6 +18,7 @@ os.environ["RM_RED_DISPATCH_DIR"] = TMP
 sys.path.insert(0, HERE)
 import red_dispatch as RD  # noqa: E402
 
+FIXTURE_ROOT = Path(HERE) / "fixtures/settings"
 FAILS = []
 
 
@@ -28,7 +30,7 @@ def check(name, ok, got=None):
             print("    got: %r" % (got,))
 
 
-SHIPPED = RD.load_cfg()
+SHIPPED = RD.load_cfg(FIXTURE_ROOT / "rimflow/red_dispatch.json")
 # The shipped file is the owner's to tune: one sanity check reads it (ranges), and every case below runs on pinned
 # fixture numbers, so a changed knob never turns a case red (RIMMANDRAKE_PIN_TUNABLES_OUT_OF_SELFTESTS).
 check("shipped red_dispatch.json is sane: caps and limits positive, opus cap >= sonnet cap, min_tests >= 2",
@@ -257,8 +259,9 @@ rc, lines = RD.started_check(24, events=evs, st={"items": {}})
 check("started_check with no launches is UNMEASURED (rc 2), never a pass", rc == 2, lines)
 
 # ---- the dead Relentless pool route is gone (acceptance test A) ------------------------------------------------------
-s = "".join(open(os.path.join(REPO, p), encoding="utf-8").read() for p in (
-    "src/RimMandrake/Utils/ops_watch_rules.json", "src/RimMandrake/Utils/ops_watch.py", "src/RimMandrake/Utils/known_reds.py"))
+s = "".join(p.read_text(encoding="utf-8") for p in (
+    FIXTURE_ROOT / "Utils/ops_watch_rules.json", Path(REPO) / "src/RimMandrake/Utils/ops_watch.py",
+    Path(REPO) / "src/RimMandrake/Utils/known_reds.py"))
 n = len(re.findall(r"relentless pool_order|first in relentless|relentless. pool", s))
 check("no relentless pool route left in ops_watch, its rules or known_reds (acceptance A)", n == 0, n)
 

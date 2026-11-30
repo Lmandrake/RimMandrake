@@ -11,6 +11,8 @@ import os
 import sys
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 FAILS = []
@@ -36,7 +38,7 @@ def alarm_lines():
         elif isinstance(o, list):
             for v in o:
                 walk(v)
-    walk(json.loads((HERE / "ops_watch_rules.json").read_text()))
+    walk(json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text()))
     if len(found) != 2:
         raise SystemExit("FAIL TMP_FULL rules not found in ops_watch_rules.json: %s" % found)
     return found["disk.tmp_used_pct"], found["disk.tmp_free_gb"]

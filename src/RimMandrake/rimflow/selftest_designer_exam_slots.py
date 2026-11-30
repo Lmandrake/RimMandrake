@@ -95,7 +95,7 @@ def hook(unit, session):
 
 
 def hook_checks():
-    rules = SA.load_rules(ROOT / "src" / "RimMandrake" / "Utils" / "slot_rules.json")
+    rules = SA.load_rules(ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json")
     rr = rules.get("role_runs") or {}
     n = rr.get("rm-role-designer-")
     ok(isinstance(n, int) and n >= 5, "rules: slot_rules.json role_runs gives the Designer run its own allowance of at "

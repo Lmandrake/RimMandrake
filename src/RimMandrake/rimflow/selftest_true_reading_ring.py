@@ -25,6 +25,7 @@ sys.path[:0] = [HERE, UTILS]
 TMP = tempfile.mkdtemp(prefix="selftest_true_reading_ring_")
 os.environ["RM_OPS_WATCH_DIR"] = os.path.join(TMP, "ops")      # nothing here reads or writes the real alarm log
 import model  # noqa: E402
+from settings_source import SETTINGS_NAMES  # noqa: E402
 
 FAILS = []
 AFTER = "2027-01-01T00:00:%02dZ"
@@ -134,7 +135,10 @@ def t_the_cli_close_takes_the_class_and_carries_its_evidence():
     os.makedirs(os.path.dirname(led))
     open(led, "w").close()
     tree = os.path.join(repo, "src", "RimMandrake")
-    shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=shutil.ignore_patterns("__pycache__", "selftest*", "queue"))
+    def _no_live_settings(d, names):    # the copy holds the frozen fixtures, never the fleet's live settings files
+        skip = shutil.ignore_patterns("__pycache__", "selftest*", "queue")(d, names)
+        return skip | ({n for n in names if n in SETTINGS_NAMES} if os.path.samefile(d, HERE) else set())
+    shutil.copytree(HERE, os.path.join(tree, "rimflow"), ignore=_no_live_settings)
     os.makedirs(os.path.join(tree, "Utils"))
     for f in ("rmpaths.py", "bridge_holder.py"):
         shutil.copy(os.path.join(UTILS, f), os.path.join(tree, "Utils"))

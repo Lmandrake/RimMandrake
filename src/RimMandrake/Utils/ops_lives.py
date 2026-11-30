@@ -35,6 +35,11 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+if RIMFLOW not in sys.path:
+    sys.path.insert(0, RIMFLOW)
+from settings_source import settings_path  # noqa: E402
+
 SCHEDULE = os.path.join(REPO, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json")
 DEFAULT_OUT = "/mnt/d/ClaudeWork/rimmandrake/ops_lives"
 DEFAULT_DISPATCHER = "/mnt/d/ClaudeWork/rimmandrake/dispatcher"
@@ -562,7 +567,7 @@ def build(now, days, dispatcher_root, memwatch_events, relentless_root, schedule
     blind = []
     reg = Register()
     try:
-        with open(schedule_path, encoding="utf-8") as f:
+        with open(settings_path(schedule_path), encoding="utf-8") as f:
             schedule = json.load(f)
     except (OSError, ValueError) as e:
         schedule = None

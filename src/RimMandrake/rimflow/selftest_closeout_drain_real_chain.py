@@ -30,6 +30,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_closeout_chain_")
@@ -103,7 +106,7 @@ def setup_repo():
 
 def schedule():
     """The LIVE BENCH entries of dispatcher_schedule.json, pointed at the sandbox clone and log."""
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         live = json.load(f)
     seat = dict(live["seats"][SEAT], clone=CLONE)
     sr = dict(live["seat_restart"]["seats"][SEAT], seat_log=os.path.join(TMP, "conductor_log.md"))

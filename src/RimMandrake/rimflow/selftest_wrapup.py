@@ -33,6 +33,9 @@ import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -246,7 +249,7 @@ try:
           "W9 standing debris MEASURED 1 (%r)" % o["wrapup.debris_standing"])
     check(o["wrapup.records_24h"]["m"] == "MEASURED" and o["wrapup.records_24h"]["v"] >= 3,
           "W9 the wrap-up records are counted (%r)" % o["wrapup.records_24h"].get("v"))
-    rules = json.load(open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))
+    rules = json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))
     check(any(t.get("key") == "wrapup.debris_standing" and t.get("alarm") and t.get("name") == "OPS_WRAPUP_DRAIN_DEBRIS_PILES_UP"
               for t in rules["targets"]), "W9 the standing count files one fixed alarm")
     check("wrapup" in ops_watch.FAMILIES and "wrapup" in ops_watch.ORDER, "W9 the family is gathered")

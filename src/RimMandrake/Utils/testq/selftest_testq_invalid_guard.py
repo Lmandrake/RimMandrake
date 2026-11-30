@@ -13,6 +13,9 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -200,7 +203,7 @@ def ops_checks():
           and (p.get("x") or {}).get("delivery") == 1, "the share reads 4 of 10, split by fault: %s" % p)
     check(OW.invalid_share(d[:4]).get("m") == "ESTIMATE", "4 jobs are too few for a MEASURED share")
     check(OW.invalid_share([]).get("m") == "UNMEASURED", "no job is UNMEASURED, never 0")
-    rules = json.load(open(os.path.join(os.path.dirname(HERE), "ops_watch_rules.json"), encoding="utf-8"))
+    rules = json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8"))
     tg = [t for t in rules["targets"] if t["key"] == "steve.invalid_share_24h"]
     check(len(tg) == 1 and tg[0].get("alarm") is True and tg[0]["op"] == ">=" and tg[0]["value"] <= 0.15,
           "the share has an alarm line at 15 %% or tighter: %s" % (tg[0] if tg else None))

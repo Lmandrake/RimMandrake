@@ -16,6 +16,10 @@ The line is list_dispatch.json `machine_load_per_core` times the machine's cores
 """
 import json
 import os
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(HERE, "list_dispatch.json")
@@ -26,7 +30,7 @@ FLAG = "--despite-load"
 
 def lane_cfg(path=CFG):
     """-> list_dispatch.json as a dict. Raises OSError or ValueError when it cannot be read."""
-    with open(path, encoding="utf-8") as fh:
+    with open(settings_path(path), encoding="utf-8") as fh:
         d = json.load(fh)
     if not isinstance(d, dict):
         raise ValueError("%s holds %s, not an object" % (path, type(d).__name__))

@@ -10,6 +10,9 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -32,7 +35,7 @@ def main():
     import seat_dirt
 
     seat = "/home/mandrake/rm/bench"
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     roles = [r for r in sch["roles"] if isinstance(r, dict) and r.get("clone")]
     check(len(roles) >= 1, "the schedule has its role rows (%d)" % len(roles))
     in_seat = [r["name"] for r in roles if os.path.normpath(r["clone"]) == seat]

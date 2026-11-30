@@ -147,7 +147,10 @@ def t_blind():
 
 
 def t_the_tree():
-    budgets, unread = L.scan()
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
+    from settings_source import settings_path
+
+    budgets, unread = L.scan(path_for=settings_path)
     check(budgets is not None and len(budgets) > 400 and not unread, "the-tree: the scan can see (%d budgets)" % len(budgets or ()))
     reds = L.judge(budgets or [], L.load_known())
     n = L.classes(budgets or [], L.load_known())

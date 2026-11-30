@@ -28,6 +28,11 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[2] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(HERE))
@@ -51,7 +56,7 @@ def kinds() -> list[tuple[str, Path, ET.Element]]:
 
 def held_mods() -> dict[str, str]:
     """{mod folder name: hold date} from the owner's hold list (mod_owner_hold.json)."""
-    data = json.loads((REPO / "src/RimMandrake/rimflow/mod_owner_hold.json").read_text())
+    data = json.loads((settings_path(REPO / "src/RimMandrake/rimflow/mod_owner_hold.json")).read_text())
     return {h["mod"]: h.get("date", "?") for h in data["holds"]}
 
 

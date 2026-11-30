@@ -56,7 +56,8 @@ def live_faults(path):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "rimflow"))
     import json
     import proof_lint as RL
-    rules = RL.live_rules(json.load(open(RL.RULES, encoding="utf-8")) if os.path.exists(RL.RULES) else None)
+    rules_fixture = os.path.join(os.path.dirname(RL.RULES), "fixtures/settings/rimflow/run_rules.json")
+    rules = RL.live_rules(json.load(open(rules_fixture, encoding="utf-8")))
     lines = {}
     for ln in open(path, encoding="utf-8").read().splitlines():
         m = re.match(r"^live-proof (\w+): (.+)$", ln)

@@ -428,7 +428,7 @@ def t_clones():
         d = os.path.join(TMP, "clone-" + n, "src", "RimMandrake", "rimflow")
         os.makedirs(d)
         shutil.copy(TOOL, d)
-        for sib in ("probe_result.py", "mod_next.py"):     # a clone holds control.py's siblings
+        for sib in ("probe_result.py", "mod_next.py", "settings_source.py", "test_process.py"):     # a clone holds control.py's siblings
             shutil.copy(os.path.join(os.path.dirname(TOOL), sib), d)
         r = subprocess.run([PY, os.path.join(d, "control.py"), "show"], capture_output=True, text=True, timeout=30)
         outs.append((r.returncode, r.stdout))
@@ -2653,7 +2653,7 @@ def t_held_stays_held_across_the_mirror():
     """Promise held-stays-held-across-the-mirror: the shipped hold file, learned into an empty store and mirrored back,
     holds the same mods with the same words, dates and allowances, row for row, so the cutover changes no hold."""
     import mod_owner_hold as OH
-    shipped = json.load(open(OH.PATH, encoding="utf-8"))
+    shipped = json.load(open(os.path.join(HERE, "fixtures/settings/rimflow/mod_owner_hold.json"), encoding="utf-8"))
     with hold_fixture(shipped["holds"], "shipped") as hf:
         before = OH.load_file(hf)
         OH.mirror()

@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Check that tests name fixtures for fleet settings and that the door refuses live reads.
+
+See design/specs/2026-11-29-one-control-store/boundary.md.
+"""
+import ast
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+import door_reads
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src/RimMandrake/rimflow"))
+from settings_source import PIPELINE_FIXTURE, SETTINGS, SETTINGS_NAMES, settings_path  # noqa: E402
+
+REPO_ANCHORS = {"HERE", "REPO", "REPO_ROOT", "RIMFLOW", "RIMFLOW_DIR", "UTILS", "__file__"}
+PATH_CALLS = {"join", "with_name", "Path"}
+READ_CALLS = {"open", "connect", "copy", "copyfile", "copy2"}
+LIVE_CONSTANTS = {"DEFAULT_DB", "DEFAULT_SCHEDULE", "CFG_PATH", "SLOT_RULES"}
+STATE_SUFFIXES = ("/control/control.db", "/account_plan/plan.json")
+
+
+def name(node):
+    if isinstance(node, ast.Attribute):
+        return node.attr
+    if isinstance(node, ast.Name):
+        return node.id
+    return ""
+
+
+def live_paths(source):
+    """Report literal paths in test code. Reads via helpers are also checked when the test runs at the door."""
+    found = set()
+    for node in ast.walk(ast.parse(source)):
+        call = name(node.func) if isinstance(node, ast.Call) else ""
+        if call == "join" and (not isinstance(node.func, ast.Attribute) or name(node.func.value) != "path"):
+            continue
+        if call not in PATH_CALLS | READ_CALLS and not (isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div)):
+            continue
+        if call in READ_CALLS and node.args and isinstance(node.args[0], ast.Attribute):
+            if node.args[0].attr in LIVE_CONSTANTS:
+                found.add((node.lineno, node.args[0].attr))
+        # An open's path is its first argument. Text in other arguments is incidental.
+        path = node.args[0] if call in READ_CALLS and node.args else node
+        parts = list(ast.walk(path))
+        strings = {n.value.replace("\\", "/") for n in parts
+                   if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+        if any("fixtures" in s.split("/") for s in strings):
+            continue
+        for setting in strings:
+            basename = setting.rsplit("/", 1)[-1]
+            anchored = any(isinstance(n, ast.Name) and n.id in REPO_ANCHORS for n in parts)
+            tree_path = anchored or isinstance(path, ast.Constant) and setting.startswith("src/RimMandrake/")
+            if basename in SETTINGS_NAMES and (tree_path or isinstance(path, ast.Constant) and call in READ_CALLS):
+                found.add((node.lineno, basename))
+            if (setting.endswith(STATE_SUFFIXES) and ".local/state/rimmandrake/" in setting or
+                    basename == "control.db" and {"control", "rimmandrake"} <= strings):
+                found.add((node.lineno, setting))
+    return sorted(found)
+
+
+def guard_problems(tmp):
+    """Run the door hook on planted reads in a fake checkout and fake home."""
+    root = tmp / "checkout"
+    home = tmp / "home"
+    live = root / "src/RimMandrake/rimflow" / "list_dispatch.json"
+    fixture = root / "src/RimMandrake/rimflow/fixtures/settings/rimflow" / "list_dispatch.json"
+    database = home / ".local/state/rimmandrake" / "control" / "control.db"
+    for path in (live, fixture, database):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}", encoding="utf-8")
+    alias = root / "settings-alias"
+    alias.symlink_to(live)
+    for target, program, red in (
+        (live, "open(sys.argv[1]).read()", True),
+        (alias, "Path(sys.argv[1]).read_text()", True),
+        (database, "sqlite3.connect(Path(sys.argv[1]).as_uri() + '?mode=ro', uri=True)", True),
+        (fixture, "Path(sys.argv[1]).read_text()", False),
+        (live, "try:\\n    open(sys.argv[1])\\nexcept RuntimeError:\\n    pass", True),
+    ):
+        report = tmp / "reads"
+        env = door_reads.hook_env(dict(os.environ, HOME=str(home)), root, settings_report=str(report))
+        program = "import sys, sqlite3\nfrom pathlib import Path\n" + program.replace("\\n", "\n")
+        result = subprocess.run([sys.executable, "-c", program, str(target)], env=env, cwd=root,
+                                capture_output=True, text=True, timeout=30)  # hang guard: the planted Python probe only opens one path
+        if red:
+            if not report.is_file() or str(target.resolve()) not in report.read_text(encoding="utf-8"):
+                yield f"the door missed {target.name} in {program}: {result.stderr}"
+        elif result.returncode or report.exists():
+            yield f"the door refused a fixture: {result.stderr}"
+        report.unlink(missing_ok=True)
+    # The hook may come from another revision than the tree under test: it must leave no module of its own behind, or
+    # the test's settings_path would name the runner's tree and read the live files there.
+    report = tmp / "reads"
+    env = door_reads.hook_env(dict(os.environ, HOME=str(home)), root, settings_report=str(report))
+    probe = "import sys; print([m for m in ('settings_source', 'test_process') if m in sys.modules], [p for p in sys.path if p.endswith('rimflow')])"
+    result = subprocess.run([sys.executable, "-c", probe], env=env, cwd=root, capture_output=True, text=True,
+                            timeout=30)  # hang guard: the probe only prints
+    if result.stdout.strip() != "[] []":
+        yield f"the door hook left its own settings module or path in the test process: {result.stdout.strip()} {result.stderr}"
+
+
+def main():
+    probes = (
+        ('open(HERE / "list_dispatch.json")', [(1, "list_dispatch.json")]),
+        ('(HERE.parent / "rimflow" / "mod_owner_hold.json").read_text()', [(1, "mod_owner_hold.json")]),
+        ('open(tmp / "mod_owner_hold.json")', []),
+        ('open(HERE / "fixtures" / "list_dispatch.json")', []),
+        ('open(D.DEFAULT_SCHEDULE)', [(1, "DEFAULT_SCHEDULE")]),
+        ('sqlite3.connect(C.DEFAULT_DB)', [(1, "DEFAULT_DB")]),
+        ('sqlite3.connect(Path.home() / ".local/state/rimmandrake/control/control.db")',
+         [(1, ".local/state/rimmandrake/control/control.db")]),
+    )
+    problems = [f"lint regression for {source}" for source, expected in probes if live_paths(source) != expected]
+    for relative in sorted(SETTINGS):
+        fixture = PIPELINE_FIXTURE / relative
+        if settings_path(ROOT / "src/RimMandrake" / relative) != fixture:
+            problems.append(f"test settings path does not select {relative}")
+        try:
+            json.loads(fixture.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            problems.append(f"could not read settings fixture {relative}: {exc}")
+    with tempfile.TemporaryDirectory(prefix="selftest_settings_reads_") as td:
+        problems.extend(guard_problems(Path(td)))
+    for directory in ("src", "infrastructure", "design"):
+        if not (ROOT / directory).is_dir():
+            continue
+        tests = (ROOT / directory).rglob("*.py")
+        for path in sorted(p for p in tests if p.name.startswith("selftest") or p.name.endswith("_accept.py")):
+            try:
+                for line, setting in live_paths(path.read_text(encoding="utf-8")):
+                    problems.append(f"{path.relative_to(ROOT)}:{line}: {setting}: name a test fixture")
+            except (OSError, SyntaxError, UnicodeError) as exc:
+                problems.append(f"{path.relative_to(ROOT)}: {exc}")
+    for problem in problems:
+        print(f"FAIL {problem}")
+    print(f"selftest_tests_read_no_live_settings: {'FAIL' if problems else 'PASS'}")
+    return bool(problems)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -24,6 +24,11 @@ import sys
 import time
 import warnings
 
+_RIMFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow")
+if _RIMFLOW not in sys.path:
+    sys.path.append(_RIMFLOW)
+from settings_source import settings_path  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 FLAG = "--dangerously-skip-permissions"
 MODE = "bypassPermissions"
@@ -419,7 +424,7 @@ def read_one4(root, p, kind, loader=None):
     if not os.path.lexists(os.path.join(root, p)):
         return []       # deleted in this tree: no file, so no launch in it
     try:
-        with open(os.path.join(root, p), encoding="utf-8", errors="strict") as f:
+        with open(settings_path(os.path.join(root, p)), encoding="utf-8", errors="strict") as f:
             src = f.read()
     except (OSError, UnicodeDecodeError) as e:
         return [(0, BLIND, type(e).__name__, None)] if kind != "?" else []

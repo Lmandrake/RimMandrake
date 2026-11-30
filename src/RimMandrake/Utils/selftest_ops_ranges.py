@@ -15,6 +15,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_ranges_"))
@@ -22,7 +24,7 @@ os.environ["RM_OPS_WATCH_DIR"] = str(TMP / "ops")
 os.environ["RM_DISPATCHER_STATE"] = str(TMP / "disp")
 import ops_watch as OW  # noqa: E402
 
-RULES_FILE = HERE / "ops_watch_rules.json"
+RULES_FILE = FIXTURE_ROOT / "Utils/ops_watch_rules.json"
 RULES = json.loads(RULES_FILE.read_text(encoding="utf-8"))
 for tg in RULES["targets"]:     # never the real Conductor log
     if tg.get("conductor_log"):

@@ -14,6 +14,9 @@ import json
 import os
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -108,7 +111,7 @@ def t_the_red_reaches_its_own_alarm():
         f.write('{"matrix_verdict": "FA')
     p6 = point(torn)
     check("the-red-reaches-its-own-alarm: a torn reading is UNMEASURED", isinstance(p6, dict) and p6.get("m") == "UNMEASURED", p6)
-    with open(os.path.join(HERE, "ops_watch_rules.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json"), encoding="utf-8") as f:
         rules = json.load(f)
     rows = [r for r in rules.get("targets") or [] if isinstance(r, dict) and r.get("key") == "testing.vv_matrix_red"]
     check("the-red-reaches-its-own-alarm: an alarm rule files testing.vv_matrix_red under its own item, not OPS_TIMER_REPAIR",

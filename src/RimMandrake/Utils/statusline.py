@@ -40,6 +40,12 @@ interactive. If a machine-readable one ever appears, add it here.
 import json
 import os
 import sys
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 # The 1M-context variants advertise it in the model id; everything else is 200k.
 BIG, SMALL = 1_000_000, 200_000
@@ -165,7 +171,7 @@ def reset_badge(seat, session_id, used, env=os.environ):
     mode = RM.read(seat, session_id, doorbell.state_dir())["mode"]
     past = False
     if mode == RM.HOLD and used is not None:
-        with open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json"), encoding="utf-8") as f:
+        with open(settings_path(os.path.join(REPO, "src", "RimMandrake", "rimflow", "dispatcher_schedule.json")), encoding="utf-8") as f:
             c = json.load(f)["seat_restart"]["seats"]["BENCH"]
         past = used >= c.get("hold_ceiling_tokens", float("inf"))
     return RM.badge(mode, past)

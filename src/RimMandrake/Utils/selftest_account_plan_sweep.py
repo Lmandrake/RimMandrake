@@ -18,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parent
 sys.path.insert(0, str(HERE))
 import account_plan_sweep as S  # noqa: E402
+sys.path.append(str(SRC / "rimflow"))
+from settings_source import SETTINGS_NAMES  # noqa: E402
 
 FAILS = []
 P = "Utils/account_plan.py"
@@ -49,7 +51,9 @@ def quick_in_copy(plants, only=None):
     try:
         root = tmp / "src" / "RimMandrake"
         for d in ("Utils", "rimflow", "contracts"):
-            shutil.copytree(SRC / d, root / d, ignore=shutil.ignore_patterns("__pycache__", "*.png", "*.dll"))
+            shutil.copytree(SRC / d, root / d, ignore=lambda here, names, d=d: (          # the copy holds the frozen fixtures
+                shutil.ignore_patterns("__pycache__", "*.png", "*.dll")(here, names)
+                | ({n for n in names if n in SETTINGS_NAMES} if Path(here).samefile(SRC / d) else set())))
         hooks = tmp / ".claude" / "hooks"
         hooks.mkdir(parents=True)
         shutil.copy(S.HOOK, hooks / S.HOOK.name)

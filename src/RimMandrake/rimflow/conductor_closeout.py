@@ -30,6 +30,10 @@ import os
 import re
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -144,7 +148,7 @@ def dismissed_path(seat_log=None):
         return seam
     if not seat_log:
         try:
-            with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+            with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
                 seat_log = json.load(f)["seat_restart"]["seats"]["BENCH"]["seat_log"]
         except (OSError, ValueError, KeyError, TypeError) as e:
             raise Unmeasured("no Conductor log path in dispatcher_schedule.json: %s" % e) from e
@@ -290,7 +294,7 @@ def window_transcript(pid=None):
 
 def _goodbye_rule():
     import goodbye_phrase as GP
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
         cfg = json.load(f)["seat_restart"]["seats"]["BENCH"]
     phr = GP.phrases(cfg)
     return lambda t: GP.is_goodbye(t, phr)

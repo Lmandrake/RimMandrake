@@ -7,6 +7,10 @@ A seat may answer to more than one name (CONDUCTOR_RCNAME_RENAME_DISPATCHER_ALIA
 "AGENT BENCH" until its next relaunch (seats.BENCH.session_aliases). Every matcher takes the whole list: names_of(cfg)."""
 import json
 import os
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 TITLE_SEP = " ▶ "
 SCHEDULE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dispatcher_schedule.json")
@@ -33,7 +37,7 @@ def seat_names(seat, sch=None):
     is unreadable or has no entry, which is the pre-rename convention every other seat still uses."""
     if sch is None:
         try:
-            with open(SCHEDULE, encoding="utf-8") as f:
+            with open(settings_path(SCHEDULE), encoding="utf-8") as f:
                 sch = json.load(f)
         except (OSError, ValueError):
             sch = {}

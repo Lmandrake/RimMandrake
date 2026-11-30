@@ -33,9 +33,14 @@ refused page raises PageRefused: nothing is shown (fails closed).
 import json
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
+RIMFLOW = os.path.join(SRC, "rimflow")
+if RIMFLOW not in sys.path:
+    sys.path.insert(0, RIMFLOW)
+from settings_source import settings_path  # noqa: E402
 
 MASK = "[…]"
 
@@ -51,7 +56,8 @@ class RegistryUnavailable(RuntimeError):
 
 def _stamp():
     out = []
-    for fn in RULE_FILES:
+    for rule in RULE_FILES:
+        fn = settings_path(rule)
         try:
             st = os.stat(fn)
         except OSError as e:
@@ -67,7 +73,7 @@ def _registry():
     stamp = _stamp()
     if stamp not in _names_cache:
         names, keys = set(ACCOUNT_NAMES), set()
-        for fn in RULE_FILES:
+        for fn, _mtime, _size in stamp:
             try:
                 with open(fn, encoding="utf-8") as f:
                     d = json.load(f)

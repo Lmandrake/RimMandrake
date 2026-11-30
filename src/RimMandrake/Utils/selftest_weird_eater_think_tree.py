@@ -84,7 +84,7 @@ def tree_of(mod, name, vef):
 
 
 def main():
-    held = {h["mod"] for h in json.loads((RM / "rimflow" / "mod_owner_hold.json").read_text())["holds"]}
+    held = {h["mod"] for h in json.loads((RM / "rimflow/fixtures/settings/rimflow/mod_owner_hold.json").read_text())["holds"]}
     fails, n_held, files = 0, 0, 0
 
     def row(ok, text, mod):

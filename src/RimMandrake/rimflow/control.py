@@ -81,6 +81,18 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+
+
+def settings_path(path):
+    """-> path, or its frozen fixture in a test process. Imported on the first call: game_lock's query imports this
+    module and must load nothing more (selftest_game_lock query work)."""
+    if __package__:
+        from .settings_source import settings_path as _settings_path
+    else:
+        from settings_source import settings_path as _settings_path
+    return _settings_path(path)
+
+
 sys.path.insert(0, HERE) if HERE not in sys.path else None
 import probe_result as P  # noqa: E402  a read of systemd or a cgroup answers value, empty or could-not-look
 SCHEMA_VERSION = 1
@@ -389,7 +401,7 @@ def known_mods(advancing_only=False):
         return [m for m in env.split(",") if m]
     out = []
     try:
-        with open(os.path.join(HERE, "maturation_dispatch.json"), encoding="utf-8") as f:
+        with open(settings_path(os.path.join(HERE, "maturation_dispatch.json")), encoding="utf-8") as f:
             out = [key(m) for m in json.load(f).get("advancing") or []]
     except (OSError, ValueError):
         pass
@@ -1490,8 +1502,14 @@ def shipped_advancing():
     """-> maturation_dispatch.json's advancing list (the queue's base) from the live tick's tree (DISPATCH_ROOT), else
     this tree: a queue edit renumbers against the list the tick reads (slice review 5). The tick may widen that list
     with seeded Designer concepts before it applies the queue; those keep their place after the positioned mods."""
-    own = os.path.join(DISPATCH_ROOT, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")
-    with open(own if os.path.isfile(own) else os.path.join(HERE, "maturation_dispatch.json"), encoding="utf-8") as f:
+    local = os.path.join(HERE, "maturation_dispatch.json")
+    fixture = settings_path(local)
+    if fixture != local and DISPATCH_ROOT == DEFAULT_DISPATCH_ROOT:
+        path = fixture
+    else:
+        own = os.path.join(DISPATCH_ROOT, "src", "RimMandrake", "rimflow", "maturation_dispatch.json")
+        path = settings_path(own) if os.path.isfile(own) else fixture
+    with open(path, encoding="utf-8") as f:
         return list(json.load(f).get("advancing") or [])
 
 
@@ -1529,7 +1547,8 @@ def cmd_queue(o):
 # ---------------------------------------------------------------- slice 4: forecast, export, containment permit
 # Item RIMMANDRAKE_FORECAST_ON_SHARED_PLANNER_DROPIN_MIRROR_DEADMAN.
 
-DISPATCH_ROOT = "/home/mandrake/rm/dispatch"     # rm-maturation-dispatch.service's tree: `pipe next` runs ITS code
+DEFAULT_DISPATCH_ROOT = "/home/mandrake/rm/dispatch"
+DISPATCH_ROOT = DEFAULT_DISPATCH_ROOT           # rm-maturation-dispatch.service's tree: `pipe next` runs ITS code
 PERMIT_NAME = "permit"
 DROPIN_NAME = "50-rm-control-permit.conf"
 

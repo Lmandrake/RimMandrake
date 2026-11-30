@@ -8,6 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp())
@@ -138,7 +140,7 @@ K.save([dict(entry(), item="")])
 check("a malformed entry is refused: it covers nothing and is news", any("bad list entry" in n for n in K.measure(OPEN, NOW)["news"]))
 
 # ---- TE1 end to end, through the real rules and the real alarm step: NIGHTLY_NEWS is the list's own faults now
-RULES = OW.load_rules(HERE / "ops_watch_rules.json")
+RULES = OW.load_rules(FIXTURE_ROOT / "Utils/ops_watch_rules.json")
 CLOG = TMP / "conductor_log.md"     # the real rules name the real Conductor log: a test's fake alarm never reaches it
 for _t in RULES["targets"]:
     if _t.get("conductor_log"):
@@ -329,7 +331,7 @@ _ing.mkdir(parents=True)
                                 "    return 0, ''\ndef publish(n, message=''):\n    return 'ok'\n", encoding="utf-8")
 STUB = WIRE / "rimflow.log"
 WCLOG = WIRE / "conductor_log.md"
-_wr = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+_wr = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 for _t in _wr["targets"]:
     if _t.get("conductor_log"):
         _t["conductor_log"] = str(WCLOG)

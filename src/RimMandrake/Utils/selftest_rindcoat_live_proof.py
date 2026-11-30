@@ -74,7 +74,7 @@ def main():
     code, line = P.decide(run_log(0.4, up, down), up, down, 0.4)
     ok(code == 1, "planted clock floor moved to 0.4 (replay moves with it) -> FAIL (got %d: %s)" % (code, line))
 
-    lr = RL.live_rules(json.load(open(RL.RULES)))
+    lr = RL.live_rules(json.load(open(os.path.join(os.path.dirname(RL.RULES), "fixtures/settings/rimflow/run_rules.json"))))
     proofs = [m.group(1).strip() for m in re.finditer(r"^live-proof A1:(.*)$", open(LINES).read(), re.M)]
     ok(len(proofs) == 1, "exactly one live-proof A1 line (found %d)" % len(proofs))
     if proofs:

@@ -105,6 +105,8 @@ Deterministic Python (his requirement):
 - **a-test-never-reads-a-live-value.** (PLANNED: RIMMANDRAKE_FEED_TESTS_FIXTURES_NOT_LIVE_SETTINGS_FILES) A test process gets a store of its own (`control.db_path()`, as today), filled
   from a fixture that the test names. A test that opens the live store by its path, or reads a settings file that steers
   the fleet, is red at the door. The census test lists every such read in the tests.
+  While the typed store is planned, `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py` checks the legacy
+  file boundary and exercises the door's refusal of live reads.
 - **the-census-names-each-unmoved-setting.** `control_settings.py census [--step S]` reads only the repo. It names each
   declared setting whose key is still in a file in git, each reader that reads such a key from a file, and each step
   that declares no setting. Exit 0 when there is none; 1 when there is one, each named; 2 when it cannot look.

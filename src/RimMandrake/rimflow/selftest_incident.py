@@ -14,6 +14,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_incident_")
@@ -85,7 +88,7 @@ class Rig:
         open(self.log, "w").close()
         self.dead = False
         self.fx = {}
-        real = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+        real = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
         self.sch = dict(real, seats={}, ledger_notes=False, publish=False,
                         signal_watch={"enabled": False}, no_handoff={"conductor_log": self.log}, seat_restart={"enabled": False},
                         roles=[dict(r, runs_local=[], quick_checks_local=[], economy_local=None) for r in real["roles"]
@@ -657,7 +660,7 @@ def test_routes():
     check("no route match appears twice (the second row is dead)", not twice, twice)
     bad = [x for x in TABLE["routes"] if x["route"] == "role" and x["reader"] not in TABLE["readers"]]
     check("every role route names a reader the table wakes", not bad, bad)
-    live_sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    live_sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     bells = [k for k, v in TABLE["readers"].items() if v.get("seat")]
     check("every doorbell reader is really woken by the schedule",
           all(IN.reader_problem(k, live_sch) is None for k in bells), bells)

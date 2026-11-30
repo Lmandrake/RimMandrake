@@ -5,6 +5,9 @@ by that name is running (the dispatcher's own seat detector: `claude agents --js
 marked: the slot stays due until slot_late_s. Unreadable = held too. Uses selftest_dispatcher.py's fixtures."""
 import os
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -62,7 +65,7 @@ def test_wiring():
     finally:
         D.observe_agents = D_agents
     import json
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     cond = [r for r in sch["roles"] if r.get("name") == "Conductor"][0]
     check(cond.get("window_name") == NAME, "the shipped Conductor role names its window")
     # (a row "seat_restart stays off" lived here; seat_restart was turned on later on purpose: 38c4fe7052 dry,

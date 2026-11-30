@@ -11,6 +11,8 @@ import tempfile as _tf
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 _TMP = Path(_tf.mkdtemp(prefix="selftest_designer_stall_"))
@@ -206,7 +208,7 @@ concept("FlowWorks", "ready", 59)
 _ok = read()
 check("the alarm is clear at 59 min", OW.target_state(_ok, RULES).get(AID) is False, _ok[KEY])
 # routing: Operations reads it (alarm_routes.json, first match wins)
-_routes = json.loads((HERE.parent / "rimflow" / "alarm_routes.json").read_text(encoding="utf-8"))["routes"]
+_routes = json.loads((FIXTURE_ROOT / "rimflow/alarm_routes.json").read_text(encoding="utf-8"))["routes"]
 import fnmatch  # noqa: E402
 _hit = next((r for r in _routes if fnmatch.fnmatch(KEY, r["match"])), None)
 check("the alarm routes to Operations", bool(_hit) and _hit.get("reader") == "Operations", _hit)

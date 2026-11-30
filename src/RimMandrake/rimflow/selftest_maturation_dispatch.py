@@ -41,6 +41,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -663,7 +666,7 @@ def main():
         ok(got.get("v") == 120 and got.get("m") == "MEASURED", "ops_watch's maturation family reads it (%s)" % got)
         got = OW.c_maturation(CLOCK + 3 * 3600, {}, {})["maturation.idle_owed_max_min"]
         ok(got.get("m") == "UNMEASURED", "a stale reading is UNMEASURED, never 0")
-        rules = json.load(open(os.path.join(REPO, "src", "RimMandrake", "Utils", "ops_watch_rules.json")))
+        rules = json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))
         t = [x for x in rules["targets"] if x.get("name") == MD.ALARM_NAME]
         ok(len(t) == 1 and t[0]["key"] == "maturation.idle_owed_max_min" and t[0]["alarm"] is True
            and t[0]["op"] == ">" and t[0]["value"] == 60, "one fixed-id alarm over 60 min in ops_watch_rules.json")
@@ -2576,7 +2579,7 @@ def test_pilot_main():
 
         # 2. the decision
         n = A.pilot_after() if hasattr(A, "pilot_after") else None
-        rules = json.load(open(os.path.join(HERE, "run_rules.json")))
+        rules = json.load(open(str(FIXTURE_ROOT / "rimflow/run_rules.json")))
         ok(n == int(rules["pilot_after_live_fails"]) and n >= 1,
            "the count is Relentless's own pilot_after_live_fails (%s), no new key" % n)
         n = n or 2

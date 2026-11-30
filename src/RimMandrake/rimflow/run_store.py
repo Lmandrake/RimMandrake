@@ -15,6 +15,10 @@ import stat
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 try:                                    # whole text, never a silent cut (RIMMANDRAKE_STORE_TEXT_WHOLE_NO_CUTS)
     from . import fulltext
 except ImportError:
@@ -161,7 +165,7 @@ def root():
 
 
 def rules(path=None):
-    with open(path or os.environ.get("RM_RUNS_RULES") or RULES, encoding="utf-8") as f:
+    with open(settings_path(path or os.environ.get("RM_RUNS_RULES") or RULES), encoding="utf-8") as f:
         r = json.load(f)
     if r.get("runner", "claude") not in ("claude", "codex"):
         raise ValueError("runner must be claude or codex")
@@ -589,7 +593,7 @@ def owner_pause_rule(path=None):
     (fx.owner_pause_rule; a test's Fx has none, so it reads off). No file: off. A file that cannot be read: on, said in
     its why, since his pause is the side that cannot start work against his word."""
     try:
-        with open(path or OWNER_PAUSE, encoding="utf-8") as f:
+        with open(settings_path(path or OWNER_PAUSE), encoding="utf-8") as f:
             rule = json.load(f)
         if not isinstance(rule, dict):      # a hand-written `true` raised in every tick; `null` read as off
             raise ValueError("not a JSON object: %r" % (rule,))

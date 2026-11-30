@@ -14,10 +14,13 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-RULES = os.path.join(HERE, "run_rules.json")
+RULES = str(FIXTURE_ROOT / "rimflow/run_rules.json")
 BLOCKS = ("live", "walls")
 
 

@@ -13,6 +13,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ops_watch as OW  # noqa: E402
@@ -35,7 +37,7 @@ OW.load_rules = lambda *a, **k: pin_rules(_load_rules(*a, **k))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_ops_whea_"))
 FAILS = []
 COR, SEV, BLIND = "disk.whea_corrected_24h", "disk.whea_severe_24h", "disk.whea_blind"
-RULES = pin_rules(json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8")))
+RULES = pin_rules(json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8")))
 PINNED_RULES = TMP / "pinned_rules.json"      # the CLI pass reads the shipped rules with the alarm lines pinned
 PINNED_RULES.write_text(json.dumps(RULES), encoding="utf-8")
 TG = {t["key"]: t for t in RULES["targets"] if isinstance(t, dict) and str(t.get("key", "")).startswith("disk.whea")}

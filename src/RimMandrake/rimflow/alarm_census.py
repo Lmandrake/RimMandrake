@@ -21,6 +21,10 @@ import fnmatch
 import json
 import os
 import re
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 WILD = "x"
 SIGNAL_MODULE = "incident"
@@ -431,7 +435,7 @@ def main(argv):
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path[:0] = [here, os.path.join(os.path.dirname(here), "Utils")]
     import model
-    with open(os.path.join(os.path.dirname(here), "Utils", "ops_watch_rules.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(os.path.dirname(here), "Utils", "ops_watch_rules.json")), encoding="utf-8") as f:
         exempt = json.load(f)["guard_exempt_kinds"]
     log = os.path.join(os.environ.get("RM_OPS_WATCH_DIR", "/mnt/d/ClaudeWork/rimmandrake/ops_watch"), "alarms_log.jsonl")
     rows = recurring(read_log(log), model.replay(model.read()).items, exempt)

@@ -11,6 +11,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 RIMFLOW = HERE.parent / "rimflow"
 sys.path[:0] = [str(HERE), str(RIMFLOW), str(HERE / "testq")]
@@ -34,10 +36,10 @@ def check(name, cond, detail=""):
 
 
 # ---- the guard cannot go blind: every rules file names the path it protects
-ops_rules = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+ops_rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
 paths = {t["conductor_log"] for t in ops_rules["targets"] if t.get("conductor_log")}
 check("ops_watch_rules: at least one target owes the Conductor a line", paths)
-paths.add(json.loads((RIMFLOW / "dispatcher_schedule.json").read_text(encoding="utf-8"))["no_handoff"]["conductor_log"])
+paths.add(json.loads((FIXTURE_ROOT / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))["no_handoff"]["conductor_log"])
 check("every rules file's Conductor log is the path the guard protects", paths == {REAL_LIVE}, paths)
 
 
@@ -112,7 +114,7 @@ def writes_elsewhere(name, write):
 
 def ops_watch_writer(path):
     """TE1's shape: the real rules, the real alarm step, an overdue alarm, the Conductor line left unredirected."""
-    rules = json.loads((HERE / "ops_watch_rules.json").read_text(encoding="utf-8"))
+    rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text(encoding="utf-8"))
     for t in rules["targets"]:
         if t.get("conductor_log"):
             t["conductor_log"] = path

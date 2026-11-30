@@ -65,6 +65,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
@@ -92,7 +97,7 @@ def owner_ledger() -> Path:
 
 
 def load_rules(path=None) -> dict:
-    return json.loads(Path(path or RULES).read_text(encoding="utf-8"))
+    return json.loads(Path(settings_path(path or RULES)).read_text(encoding="utf-8"))
 
 
 def iso_z(t: float) -> str:
@@ -485,7 +490,7 @@ RESET_TOL_S = 600
 
 def session_cap_pct():
     """The Conductor's session_week_pct_cap from dispatcher_schedule.json (RM_DISPATCHER_SCHEDULE overrides the path)."""
-    p = Path(os.environ.get("RM_DISPATCHER_SCHEDULE") or HERE.parent / "rimflow" / "dispatcher_schedule.json")
+    p = settings_path(Path(os.environ.get("RM_DISPATCHER_SCHEDULE") or HERE.parent / "rimflow" / "dispatcher_schedule.json"))
     try:
         for r in json.loads(p.read_text(encoding="utf-8")).get("roles") or []:
             if r.get("name") == "Conductor" and isinstance(r.get("session_week_pct_cap"), (int, float)):

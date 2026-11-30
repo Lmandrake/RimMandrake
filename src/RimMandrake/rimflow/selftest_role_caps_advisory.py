@@ -29,6 +29,9 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -147,7 +150,7 @@ def main():
         bad = False
     except ValueError as e:
         bad = "caps_advisory" in str(e)
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     ops = [r for r in sch["roles"] if isinstance(r, dict) and r.get("name") == "Operations"]
     check(bad, "A6 caps_advisory must be true or false")
     check(ops and ops[0].get("caps_advisory") is True and "e7069d65ba" in ops[0].get("_caps_advisory_why", ""),

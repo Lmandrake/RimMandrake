@@ -9,6 +9,9 @@ Pure: the real role_launch._supervise_one with fake obs and seams, no systemd, n
 import json
 import os
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -26,7 +29,7 @@ def check(ok, msg):
 
 
 def designer_cfg():
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8"))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
     row = next(r for r in sch["roles"] if isinstance(r, dict) and r.get("stage_machine") == "designer_stage")
     return dict(RL.ROLE_DEFAULTS, **row)
 

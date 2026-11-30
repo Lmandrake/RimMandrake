@@ -3632,6 +3632,11 @@ def packet(d, st, hashes, budget, why=None, retries=0, manifest=MANIFEST, repo=N
 # DESIGNER_TURNS_FIX_LEFT_ON_THE_DOORSTEP: FlowWorks turn 2 closed waiting_owner at 02:02Z on 2026-11-05 and sat five
 # hours in turn_02.md until he asked "Did it ever happen?". A waiting turn is read from here by every surface he looks
 # at (owner_queue.needs_you -> NEEDS YOU and RUNNING NOW, the Conductor's wake); role_launch escalates it on close.
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
+
 SCHEDULE = os.path.join(HERE, "dispatcher_schedule.json")
 LIFECYCLE = ("lease", "claim", "start", "release", "seat", "unclaim", "renew")   # a seat moving the item is not his answer
 
@@ -3641,7 +3646,7 @@ def designer_clone(schedule=SCHEDULE):
     that is not on disk (role_clones.py ensure makes it) is None too: concepts_root then reads this clone's own
     design/concepts, never an absent folder that would read as "no concepts"."""
     try:
-        with open(schedule, encoding="utf-8") as f:
+        with open(settings_path(schedule), encoding="utf-8") as f:
             sch = json.load(f)
     except (OSError, ValueError):
         return None

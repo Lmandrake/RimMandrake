@@ -14,6 +14,8 @@ import tempfile
 import time
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "rimflow"))
@@ -28,7 +30,7 @@ import restart_reconcile as RR  # noqa: E402
 import seat_restart as SR  # noqa: E402
 
 FAILS = []
-SHIPPED = json.loads((HERE.parent / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
+SHIPPED = json.loads((FIXTURE_ROOT / "rimflow/dispatcher_schedule.json").read_text(encoding="utf-8"))
 REAL_LIM = RR.limits(SHIPPED)          # the owner tunes these: range-checked below, and the timer must follow pass_s
 # the cases run on the numbers shipped 2026-11-01, pinned
 PINNED = dict(SHIPPED, restart_reconcile_s=600, restart_reconcile_held_s=3900, restart_reconcile_hold_fresh_s=480,

@@ -76,6 +76,10 @@ import signal
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -240,7 +244,7 @@ class ScheduleInvalid(Exception):
 
 
 def load_schedule(path=None):
-    p = path or DEFAULT_SCHEDULE
+    p = settings_path(path or DEFAULT_SCHEDULE)
     with open(p, encoding="utf-8") as f:
         sch = json.load(f)
     if not isinstance(sch, dict):
@@ -1554,7 +1558,7 @@ def token_rx(path=None):
     Unreadable or empty -> a regex that matches EVERYTHING: a blind word list fails closed, every note on a shared
     item goes to the token-notes item (review U N2)."""
     import re
-    path = path or OPS_RULES
+    path = settings_path(path or OPS_RULES)
     if path not in _TOKEN_RX:
         try:
             with open(path, encoding="utf-8") as f:

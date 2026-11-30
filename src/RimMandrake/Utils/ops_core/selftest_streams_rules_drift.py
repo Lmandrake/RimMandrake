@@ -3,7 +3,7 @@
 
 Its pacing() row twice went nightly-red when the owner retuned the live rules (1b78a2ad, the v3 split; 0751363d,
 advisory n_total 6 -> 10), because it asserted the allocator's output against whatever slot_rules.json said that
-night. This reruns selftest_streams.py with RM_SLOT_RULES pointing at drifted copies of the live rules (an owner
+night. This reruns selftest_streams.py with RM_SLOT_RULES pointing at drifted copies of the rules fixture (an owner
 retune of total_max, of advisory.n_total, and advisory switched off): a hermetic test passes under every one.
 """
 import copy
@@ -14,15 +14,17 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[2] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
-LIVE = HERE.parent / "slot_rules.json"
+RULES_FIXTURE = FIXTURE_ROOT / "Utils/slot_rules.json"
 TEST = HERE / "selftest_streams.py"
 
 fails = []
 
 
 def drift(name, edit):
-    rules = copy.deepcopy(json.loads(LIVE.read_text(encoding="utf-8")))
+    rules = copy.deepcopy(json.loads(RULES_FIXTURE.read_text(encoding="utf-8")))
     edit(rules)
     with tempfile.TemporaryDirectory(prefix="ss_drift_") as d:
         p = Path(d) / "slot_rules.json"

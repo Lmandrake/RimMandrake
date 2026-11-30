@@ -12,6 +12,10 @@ value, unit, why, provenance (O owner words / C owner card / D code default / A 
 import json
 import os
 import sys
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_POLICY = os.path.join(HERE, "testing_policy.json")
@@ -49,7 +53,7 @@ def validate(pol):
 
 
 def load_policy(path=None):
-    with open(path or DEFAULT_POLICY, encoding="utf-8") as f:
+    with open(settings_path(path or DEFAULT_POLICY), encoding="utf-8") as f:
         return validate(json.load(f))
 
 

@@ -23,6 +23,12 @@ import subprocess
 import sys
 import time
 from zoneinfo import ZoneInfo
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parent.parent / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIMFLOW = os.path.abspath(os.path.join(HERE, "..", "rimflow"))
@@ -272,7 +278,7 @@ def read_games(ctx):
 def read_lane_pauses(ctx):
     """The ticket lane's code review pause and game work pause (list_dispatch.json, through list_dispatch)."""
     import list_dispatch as LD
-    path = ctx.get("lane_json") or LANE_JSON
+    path = settings_path(ctx.get("lane_json") or LANE_JSON)
     try:
         cr = LD._pause_setting(path)
         gw = LD._game_pause_setting(path)
@@ -295,7 +301,7 @@ def read_lane_pauses(ctx):
 
 def read_lane_settings(ctx):
     """list_dispatch.json: the lane or the Codex lane switched off, and each setting that a dated act narrowed."""
-    path = ctx.get("lane_json") or LANE_JSON
+    path = settings_path(ctx.get("lane_json") or LANE_JSON)
     raw = _json(path)
     if not isinstance(raw, dict):
         raise CouldNotLook("%s holds no object" % os.path.basename(path))
@@ -318,7 +324,7 @@ def read_lane_settings(ctx):
 
 def read_load(ctx):
     """The machine load line of the lane (list_dispatch.json machine_load_per_core, load_line) against the load now."""
-    raw = _json(ctx.get("lane_json") or LANE_JSON)
+    raw = _json(settings_path(ctx.get("lane_json") or LANE_JSON))
     try:
         if ctx.get("load"):
             l1, l5, ncpu = ctx["load"]()
@@ -393,7 +399,7 @@ def read_accounts(ctx):
 def read_raid(ctx):
     """The raid test pause (raid_pause.py)."""
     import raid_pause as RP
-    path = ctx.get("raid_json") or RAID_JSON
+    path = settings_path(ctx.get("raid_json") or RAID_JSON)
     s = RP.switch(path)
     if s["unreadable"]:
         raise CouldNotLook("%s (it reads as paused)" % s["unreadable"])
@@ -443,7 +449,7 @@ def read_timers(ctx):
 def read_roles(ctx):
     """The Dispatcher's scheduled roles: an enabled role whose off file exists (CONDUCTOR_OFF is the Conductor's)."""
     import role_launch as RL
-    raw = _json(ctx.get("schedule_json") or SCHEDULE_JSON)
+    raw = _json(settings_path(ctx.get("schedule_json") or SCHEDULE_JSON))
     out = []
     for role in raw.get("roles") or []:
         if not role.get("enabled") or not role.get("off_file"):
@@ -480,13 +486,13 @@ STAGE_SWITCHES = (("enabled", PIPELINE, "The Maturation Pipeline's tick launches
 def read_stage_switches(ctx):
     """maturation_dispatch.json's enabled flags, and red_dispatch.json's."""
     out = []
-    mj = ctx.get("maturation_json") or MATURATION_JSON
+    mj = settings_path(ctx.get("maturation_json") or MATURATION_JSON)
     raw = _json(mj)
     for key, reach, what in STAGE_SWITCHES:
         if raw.get(key) is False:
             out.append({"reach": reach, "what": what, "until": UNTIL_LIFT, "why": raw.get("_%s_why" % key),
                         "lift": "set `%s` true in src/RimMandrake/rimflow/%s, then ./publish it" % (key, os.path.basename(mj))})
-    rj = ctx.get("red_json") or RED_JSON
+    rj = settings_path(ctx.get("red_json") or RED_JSON)
     if _json(rj).get("enabled") is False:
         out.append({"reach": STAGE, "what": "The red dispatcher (nightly red tests) launches nothing", "until": UNTIL_LIFT,
                     "why": None, "lift": "set `enabled` true in src/RimMandrake/rimflow/%s, then ./publish it" % os.path.basename(rj)})

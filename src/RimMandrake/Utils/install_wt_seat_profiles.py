@@ -75,6 +75,7 @@ import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
 _rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "Utils"))
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
 _rm_sys.path.append(str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "rimflow"))
+from settings_source import settings_path  # noqa: E402
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import argparse
 import datetime
@@ -307,7 +308,7 @@ def label_for(seat):
 def restart_seats(path=None):
     """Seats whose tile relaunches itself after a seat restart: dispatcher_schedule.json seat_restart, only when
     enabled. Unreadable -> none (the plain launch line, as before)."""
-    path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow", "dispatcher_schedule.json")
+    path = settings_path(path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow", "dispatcher_schedule.json"))
     try:
         with open(path, encoding="utf-8") as f:
             sr = json.load(f).get("seat_restart") or {}

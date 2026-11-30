@@ -14,6 +14,9 @@ import shutil
 import sys
 import tempfile
 from unittest.mock import patch
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1712,7 +1715,7 @@ def t_a_refused_start_leaves_no_stage_entry(tmp):
     import role_launch as RL
     import time as _t
     tmp = os.path.join(tmp, "refused-start")
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8"))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
     row = dict(next(r for r in sch["roles"] if isinstance(r, dict) and r.get("ledger_item") ==
                     "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING"), clone=tmp)
     s2 = {"roles": [row]}
@@ -1825,7 +1828,7 @@ def wiring(tmp, repo):
                        capture_output=True, text=True, timeout=60)
     check("cli: a hand close names its tokens (no silent reservation charge)",
           p.returncode == 2 and "--tokens" in p.stderr, (p.returncode, p.stderr[-200:]))
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8"))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
     row = next(r for r in sch["roles"] if isinstance(r, dict) and r.get("ledger_item") ==
                "CONCEPT_AGENT_DESIGN_ARGUES_BEFORE_BUILDING")
     check("schedule: the Designer row names the stage machine", row.get("stage_machine") == "designer_stage", row)

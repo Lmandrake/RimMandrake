@@ -10,6 +10,9 @@ import sys
 import tempfile
 import time
 from unittest.mock import patch
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -107,7 +110,7 @@ counting = FakeSA({"MATURATION": 1}, streams)
 HB.tick_step({"alarm_every_s": 3600}, {}, none_root, NOW, sa=counting, journal=jr.append)
 check("tick_step: a schedule with no helper_budget block publishes nothing and computes nothing (fixture schedules "
       "never read the real transcripts)", counting.calls == 0 and not os.listdir(none_root), counting.calls)
-live = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+live = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
 check("schedule names CONDUCTOR/MATURATION as the published budget seats",
       "seats CONDUCTOR/MATURATION)" in live["helper_budget"]["_doc"])
 check("the live dispatcher_schedule.json opts in: helper_budget.enabled true",

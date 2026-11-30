@@ -82,6 +82,7 @@ for _p in (HERE, os.path.dirname(HERE), UTILS):
         sys.path.insert(0, _p)
 from account_stop_notice import hard_stop_reason
 import session_match as SM  # noqa: E402
+from settings_source import settings_path  # noqa: E402
 import doorbell  # noqa: E402
 import reset_mode as RM  # noqa: E402
 from rmpaths import rm_str  # noqa: E402
@@ -3093,7 +3094,7 @@ def append_seat_log(seat, ticket, note, now=None, cfg=None):
 
 def _schedule():
     try:
-        with open(os.environ.get("RM_SEAT_RESTART_SCHEDULE") or os.path.join(HERE, "dispatcher_schedule.json"),
+        with open(settings_path(os.environ.get("RM_SEAT_RESTART_SCHEDULE") or os.path.join(HERE, "dispatcher_schedule.json")),
                   encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):

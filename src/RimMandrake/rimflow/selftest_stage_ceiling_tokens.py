@@ -15,6 +15,9 @@ import json
 import os
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -120,7 +123,7 @@ def t_one_rate():
 
 
 def t_settings_in_tokens():
-    with open(os.path.join(HERE, "maturation_dispatch.json"), encoding="utf-8") as fh:
+    with open(str(FIXTURE_ROOT / "rimflow/maturation_dispatch.json"), encoding="utf-8") as fh:
         c = json.load(fh)
     usd = [k for k in c if "usd" in k.lower() and not k.startswith("_")]
     check(not usd, "maturation_dispatch.json has no non-underscore usd key", usd, [])

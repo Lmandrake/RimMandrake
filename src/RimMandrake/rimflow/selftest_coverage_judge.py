@@ -8,6 +8,9 @@ import json
 import os
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -294,7 +297,7 @@ def main():
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
-    sched =json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+    sched =json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
     des = [r for r in sched["roles"] if r.get("name") == "Designer"]
     check("the Designer's schedule bounds the pre-launch step above the judge's own timeout",
           des and des[0].get("pre_launch_max_s", 0) > CJ.TIMEOUT_S, des and des[0].get("pre_launch_max_s"))

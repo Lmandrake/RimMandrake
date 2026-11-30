@@ -13,6 +13,10 @@ import subprocess
 import sys
 import time
 import uuid
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -25,7 +29,7 @@ RUN_ENV = {"PYTHONDONTWRITEBYTECODE": "1"}
 
 def config(path=None):
     try:
-        with open(path or os.environ.get("RELENTLESS_EXAM_CONFIG") or CONFIG, encoding="utf-8") as f:
+        with open(settings_path(path or os.environ.get("RELENTLESS_EXAM_CONFIG") or CONFIG), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return {"mode": "off"}

@@ -15,6 +15,9 @@ import signal
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -77,7 +80,7 @@ def test_gate_lent_rule_steven():
           "Steven outside the window with an owned account fit -> SWITCH to it")
     # the real rules file reads; its numbers are the owner's to tune (card 2026-10-28 10:20 set 48% / 48 h / 10%),
     # so the shipped file is range-checked and the cases below run on its structure with those numbers pinned
-    shipped = json.load(open(os.path.join(os.path.dirname(HERE), "Utils", "slot_rules.json")))
+    shipped = json.load(open(str(FIXTURE_ROOT / "Utils/slot_rules.json")))
     pols = list(shipped["lent_accounts"].values())
     check(len(pols) == 1 and 0 < pols[0]["max_used_by_us_pct"] <= 100 and 0 < pols[0]["prefer_start_of_week_h"] <= 168
           and 0 <= pols[0]["floor_pct_left"] < 100,

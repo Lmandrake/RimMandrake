@@ -69,6 +69,7 @@ import contextlib
 import json
 import math
 import os
+
 os.environ.setdefault("RIMFLOW_MACHINE_MINT", "1")  # machine minter: fixed alarm prefixes, see rimflow/model.py mint_problems
 import re
 import shlex
@@ -80,6 +81,11 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 for _p in (HERE, HERE / "ops_core", HERE / "sim"):
@@ -123,7 +129,7 @@ class PartialPass(RuntimeError):
 
 
 def rules_path() -> Path:
-    return Path(os.environ.get("RM_OPS_WATCH_RULES", HERE / "ops_watch_rules.json"))
+    return Path(settings_path(os.environ.get("RM_OPS_WATCH_RULES", HERE / "ops_watch_rules.json")))
 
 
 def qhome() -> Path:
@@ -277,7 +283,7 @@ def load_rules(path=None) -> dict:
     stop every reading and alarm. With no good copy yet it raises, and the unit fails aloud."""
     last_good = ops_dir() / "rules_last_good.json"
     try:
-        rules = json.loads(Path(path or rules_path()).read_text(encoding="utf-8"))
+        rules = json.loads(Path(settings_path(path or rules_path())).read_text(encoding="utf-8"))
         if not isinstance(rules, dict):
             raise ValueError("the rules file's root is not an object")
         sd = rules.get("series_days", 8)
@@ -3218,7 +3224,7 @@ def c_seats(now, rules, ctx):
             rows = tail_json_lines(root / "journal.jsonl")
         except OSError as e:
             why = "journal.jsonl unreadable: %s" % e
-    sch = read_json(Path(cfg.get("schedule") or HERE.parent / "rimflow" / "dispatcher_schedule.json"))
+    sch = read_json(settings_path(Path(cfg.get("schedule") or HERE.parent / "rimflow" / "dispatcher_schedule.json")))
     if why is None and not (isinstance(sch, dict) and isinstance(sch.get("seats"), dict)):
         why = "dispatcher_schedule.json missing or torn"
     worst, per, cause = 0, {}, "none"

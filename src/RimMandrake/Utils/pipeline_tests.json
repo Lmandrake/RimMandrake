@@ -5,6 +5,7 @@
   "pipeline_files": [
     "src/RimMandrake/rimflow/early_look.py", "src/RimMandrake/rimflow/selftest_early_look.py",
     "src/RimMandrake/rimflow/selftest_blind_one_round.py",
+    "src/RimMandrake/rimflow/settings_source.py", "src/RimMandrake/rimflow/fixtures/settings/*/*.json",
     "src/RimMandrake/Utils/scene.py", "src/RimMandrake/Utils/scene_co*.py", "src/RimMandrake/Utils/scene_hands.py",
     "src/RimMandrake/Utils/scene_world.py", "src/RimMandrake/Utils/scene_fake.py", "src/RimMandrake/Utils/scene_recorded.json",
     "src/RimMandrake/Utils/scene_library_mutants.py", "src/RimMandrake/Utils/selftest_scene_library.py",

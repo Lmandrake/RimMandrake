@@ -49,6 +49,10 @@ import re
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -585,7 +589,7 @@ def log_line(p, pid, now):
 def conductor_log_path(fx=None):
     if fx and fx.get("conductor_log"):
         return fx["conductor_log"]
-    with open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(HERE, "dispatcher_schedule.json")), encoding="utf-8") as f:
         return json.load(f)["no_handoff"]["conductor_log"]
 
 

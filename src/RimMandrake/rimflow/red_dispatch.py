@@ -45,6 +45,10 @@ import re
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -67,7 +71,7 @@ NIGHT_START_H = 3
 
 
 def load_cfg(path=CFG_PATH):
-    with open(path, encoding="utf-8") as f:
+    with open(settings_path(path), encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -31,6 +31,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 import yaml
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -287,7 +290,7 @@ def main():
     sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "rimflow"))
     import json
     import proof_lint as rl
-    lr = rl.live_rules(json.load(open(os.path.join(REPO, "src", "RimMandrake", "rimflow", "run_rules.json"))))
+    lr = rl.live_rules(json.load(open(str(FIXTURE_ROOT / "rimflow/run_rules.json"))))
     a1 = [ln.split(":", 1)[1].strip() for ln in open(LIVE_TXT).read().splitlines() if ln.startswith("live-proof A1:")]
     crit = open(LIVE_CRIT).read() if os.path.exists(LIVE_CRIT) else ""
     line = a1[0] if len(a1) == 1 else ""

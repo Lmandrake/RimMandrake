@@ -16,6 +16,8 @@ import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 os.environ["TZ"] = "America/Los_Angeles"
 import time  # noqa: E402
 time.tzset()
@@ -195,7 +197,7 @@ check("no bus reads as no answer", NC.systemctl("is-active", NC.SERVICE) is None
 os.environ["PATH"] = PATH0
 
 # ---- the alarm: a real rule through the real reader, set off by the real reading
-rules = json.loads((HERE / "ops_watch_rules.json").read_text())
+rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
 flat = json.dumps(rules)
 check("the give-up alarm is a rule", '"testing.nightly_gave_up"' in flat and '"OPS_NIGHTLY_SWEEP_DIAGNOSE"' in flat)
 for st, want in (("gave_up", 1), ("start_failed", 1), ("done", 0), ("running", 0), ("start", 0), ("blind", 0)):

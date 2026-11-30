@@ -13,6 +13,10 @@ import re
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -36,7 +40,7 @@ NAMES = re.compile(r"jawa/(fire_raid|raid_shape_fire|lord_assault_spawn|spawn_me
 
 def switch(path=None):
     """-> {paused, why, allow, chains, unreadable}. A switch that cannot be read is a pause (unreadable says why)."""
-    p = path or SWITCH
+    p = settings_path(path or SWITCH)
     try:
         with open(p, encoding="utf-8") as f:
             d = json.load(f)

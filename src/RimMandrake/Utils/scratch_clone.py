@@ -67,6 +67,11 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
+
 RM = Path("/home/mandrake/rm")
 ORIGIN_URL = "git@github.com:Lmandrake/RimMandrake.git"
 SEED_REF = "refs/remotes/origin/main"   # mirror.git's layout (mirror.py)
@@ -473,7 +478,7 @@ def pool_floor_bytes() -> int:
     if os.environ.get("RM_POOL_FLOOR_GB"):
         return int(float(os.environ["RM_POOL_FLOOR_GB"]) * 10**9)
     try:
-        v = json.loads(SLOT_RULES.read_text())["ops"][FLOOR_KEY]
+        v = json.loads(settings_path(SLOT_RULES).read_text())["ops"][FLOOR_KEY]
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             raise ValueError(f"{FLOOR_KEY} is {v!r}, not a number")
         return int(v * 10**9)

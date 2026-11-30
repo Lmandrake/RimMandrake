@@ -13,6 +13,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -682,7 +685,7 @@ def t_a_helper_shape_of_a_homeless_item_needs_its_home_while_game_work_is_paused
 
 
 def t_each_limit_names_its_danger():
-    with open(os.path.join(HERE, "list_dispatch.json"), encoding="utf-8") as f:
+    with open(str(FIXTURE_ROOT / "rimflow/list_dispatch.json"), encoding="utf-8") as f:
         cfg = json.load(f)
     chk(lambda: "shape_from" in cfg and str(cfg.get("_shape_from_doc") or "").strip(), "shape_from has its danger doc")
     chk(lambda: not [k for k in cfg if "grace" in k], "no wait by time before Shape is set (%s)"

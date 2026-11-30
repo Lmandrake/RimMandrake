@@ -24,6 +24,7 @@ TOOL = os.environ.get("WAITALIVE_TOOL") or os.path.join(HERE, "waitalive.py")
 TMP = tempfile.mkdtemp(prefix="selftest_waitalive_")
 os.environ["RM_UNDER_SELFTEST"] = "1"
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "dispatcher")
+os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "env_control.db")     # the test's own store, never the live one
 PIDS = set()
 PY = sys.executable
 
@@ -41,7 +42,8 @@ W = module("waitalive_under_test", TOOL)
 
 
 def env(state=None, unit="rm-detached-selftest"):
-    e = dict(os.environ, WAITALIVE_STATE=state or os.path.join(TMP, "state"), RM_DETACHED_UNIT=unit)
+    e = dict(os.environ, WAITALIVE_STATE=state or os.path.join(TMP, "state"), RM_DETACHED_UNIT=unit,
+             RM_CONTROL_DB=os.path.join(TMP, "env_control.db"))     # the test's own store, never the live one
     e.pop("RM_ROLE_UNIT", None)
     return e
 

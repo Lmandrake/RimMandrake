@@ -1144,6 +1144,9 @@ def door_inputs(top, test):
         j = f.with_suffix(".json")
         if j.is_file():
             out.add(j.relative_to(root).as_posix())
+    if root / "src/RimMandrake/rimflow/settings_source.py" in seen:
+        fixtures = root / "src/RimMandrake/rimflow/fixtures/settings"
+        out.update(p.relative_to(root).as_posix() for p in fixtures.glob("*/*.json"))
     return out
 
 
@@ -1962,8 +1965,15 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
                 argv = [sys.executable, os.path.join(tree, c["test"])] + [str(x) for x in c.get("args") or []]
                 rec = os.path.join(tdir, "door_reads.rec") if base is not None else None
                 e = dict(env, TMPDIR=tdir, **{treecheck_slots.CHECK_HELD_ENV: str(os.getpid())})
+                settings_report = None
+                if tree == top and (base is not None or os.path.basename(c["test"]).startswith("selftest")):
+                    settings_report = os.path.join(tdir, "live_settings_reads")
+                    e["RM_UNDER_SELFTEST"] = "1"
                 r = progress_guard.run(argv, cwd=tree, cap_s=limit,
-                                       env=_door_reads().hook_env(e, tree, rec) if rec else e)
+                                       env=_door_reads().hook_env(e, tree, rec, settings_report))
+                if settings_report and os.path.isfile(settings_report):
+                    with open(settings_report, encoding="utf-8") as report:
+                        return c, 1, report.read(), time.monotonic() - t0
                 if rec and r.returncode == 0:
                     keep_reads(c, tree, rec)
                 return c, r.returncode, (r.stdout or "") + (r.stderr or ""), time.monotonic() - t0
@@ -1986,7 +1996,10 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False):
         print("WARNING: %s %s was ended (%s): UNMEASURED, not refused" % (what, t, why))
     notes, pre, flaky = {}, [], []
     if red and base is not None:
-        red, pre = split_pre_existing(top, base, red, one, committed=committed, flaky=flaky)
+        settings_red = [row for row in red if row[1].startswith("FAIL live settings read:")]
+        other_red = [row for row in red if not row[1].startswith("FAIL live settings read:")]
+        red, pre = split_pre_existing(top, base, other_red, one, committed=committed, flaky=flaky)
+        red.extend((c, o, "the test must name a fixture") for c, o, _rc in settings_red)
         for c, o, note in flaky:
             fails = red_reading(o)
             print("WARNING: FLAKY, not refused: %s %s is %s (%s). A defect of its own to fix and file. rerun: python3 %s"

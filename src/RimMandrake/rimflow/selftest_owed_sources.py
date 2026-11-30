@@ -10,6 +10,12 @@ import os
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from settings_source import settings_path  # noqa: E402
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -36,7 +42,7 @@ class It:
 
 
 def t_no_step_in_the_dispatcher():
-    sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json"), encoding="utf-8"))
+    sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json"), encoding="utf-8"))
     check("owed_sources_every_s" not in sch, "dispatcher_schedule.json does not hold owed_sources_every_s")
     for key in (300, None):
         started, journalled = [], []
@@ -105,7 +111,7 @@ def t_a_size_kill_writes_no_queue():
             for n in files:
                 if n.endswith((".py", ".sh", ".json", ".md")):
                     looked += 1
-                    with open(os.path.join(d, n), encoding="utf-8", errors="replace") as f:
+                    with open(settings_path(os.path.join(d, n)), encoding="utf-8", errors="replace") as f:
                         if OLD_QUEUE in f.read():
                             named.append(os.path.join(top, n))
     check(looked > 100 and not named, "no code file names the old queue (%d read): %s" % (looked, named))

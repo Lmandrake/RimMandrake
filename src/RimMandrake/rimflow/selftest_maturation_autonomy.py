@@ -18,6 +18,9 @@ import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1098,12 +1101,12 @@ def main():
         ok(all(m.get("klass") in ("launch", "wait", "paused", "owner", "rested", "held") for m in rd["mods"].values()),
            "every row has one of the six classes")
         # the ops_watch side: the alarm targets and the route exist
-        rules = json.load(open(os.path.join(HERE, "..", "Utils", "ops_watch_rules.json")))
+        rules = json.load(open(str(FIXTURE_ROOT / "Utils/ops_watch_rules.json")))
         names = {t.get("name"): t.get("key") for t in rules.get("targets") or []}
         ok(names.get("OPS_MATURATION_MOD_PAUSED") == "maturation.paused"
            and names.get("OPS_MATURATION_MOD_STALLED") == "maturation.stalled",
            "ops_watch_rules.json carries the two fixed alarms (paused, stalled)")
-        routes = json.load(open(os.path.join(HERE, "alarm_routes.json")))
+        routes = json.load(open(str(FIXTURE_ROOT / "rimflow/alarm_routes.json")))
         rs = routes.get("routes", routes) if isinstance(routes, dict) else routes
         ok("maturation.stalled" in json.dumps(rs), "alarm_routes.json routes maturation.stalled")
         road_back_checks(root)

@@ -20,6 +20,9 @@ MODEL_PRICES, unit weighted_v2 since RIMMANDRAKE_WEIGH_TOKENS_BY_MODEL_OPUS_INPU
 import json
 import os
 import sys
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -72,7 +75,7 @@ check(abs(per[0] / per[1] - 1) < 0.01, "W4 one per-token price fits both priced 
 ref = float(RL.MODEL_PRICES[RL.REF_MODEL]["input_tokens"]) / 1e6
 check(all(abs(x / ref - 1) < 0.01 for x in per), "W4 that price is the reference input's, %g $/token (%r)" % (ref, per))
 # W5: the schedule
-sch = json.load(open(os.path.join(HERE, "dispatcher_schedule.json")))
+sch = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))
 for r in sch["roles"]:
     caps = [r[k] for k in ("run_token_cap", "quick_token_cap", "economy_token_cap") if r.get(k) is not None]
     why = r.get("_caps_why", "")

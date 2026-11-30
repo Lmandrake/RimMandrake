@@ -102,6 +102,11 @@ import time
 from contextvars import ContextVar
 from pathlib import Path
 
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import progress_guard  # noqa: E402
 import leftovers  # noqa: E402  (archive root, canonical marks: one definition, leftovers.py's)
@@ -2519,7 +2524,7 @@ def tmp_alarm_lines() -> tuple[float, float]:
             for v in o:
                 walk(v)
     try:
-        walk(json.loads(Path(os.environ.get("RM_OPS_WATCH_RULES", Path(__file__).resolve().parent / "ops_watch_rules.json")).read_text()))
+        walk(json.loads(settings_path(Path(os.environ.get("RM_OPS_WATCH_RULES", Path(__file__).resolve().parent / "ops_watch_rules.json"))).read_text()))
     except (OSError, ValueError, TypeError, KeyError):
         pass
     return found.get("disk.tmp_used_pct", TMP_PRESSURE_PCT), found.get("disk.tmp_free_gb", TMP_PRESSURE_GB)

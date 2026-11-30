@@ -266,11 +266,12 @@ def scope_files(repo=REPO, files=None):
         files = [f for f in r.stdout.split("\0") if f]
     globs = tuple(json.load(open(os.path.join(repo, PIPELINE), encoding="utf-8"))["pipeline_files"]) + ALSO
     return [f for f in files if any(fnmatch.fnmatch(f, g) for g in globs)
-            and not f.startswith(("src/RimMandrake/Utils/scene_contracts/", "infrastructure/state/"))
+            and not f.startswith(("src/RimMandrake/Utils/scene_contracts/", "infrastructure/state/",
+                                  "src/RimMandrake/rimflow/fixtures/settings/"))
             and f != "src/RimMandrake/Utils/time_budgets.json"]
 
 
-def scan(repo=REPO, files=None):
+def scan(repo=REPO, files=None, path_for=None):
     """-> (budgets, unread [(rel, why)]), or (None, why) when the scope could not be read."""
     files = scope_files(repo, files)
     if files is None:
@@ -283,7 +284,11 @@ def scan(repo=REPO, files=None):
         if read is None:
             continue
         try:
-            out += read(rel, open(os.path.join(repo, rel), encoding="utf-8").read())
+            path = os.path.join(repo, rel)
+            if path_for is not None:
+                path = path_for(path)
+            with open(path, encoding="utf-8") as stream:
+                out += read(rel, stream.read())
         except (OSError, SyntaxError, ValueError) as e:
             unread.append((rel, "%s: %s" % (type(e).__name__, e)))
     return out, unread

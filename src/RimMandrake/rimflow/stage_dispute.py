@@ -13,6 +13,10 @@ import shutil
 import subprocess
 import sys
 import time
+if __package__:
+    from .settings_source import settings_path
+else:
+    from settings_source import settings_path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -25,7 +29,7 @@ WINNERS = ("setter", "builder", "environment", "bar")
 
 def config(path=None):
     try:
-        with open(path or os.environ.get("RELENTLESS_DISPUTE_CONFIG") or CONFIG, encoding="utf-8") as f:
+        with open(settings_path(path or os.environ.get("RELENTLESS_DISPUTE_CONFIG") or CONFIG), encoding="utf-8") as f:
             got = json.load(f)
         return got if isinstance(got, dict) else {"mode": "off"}
     except (OSError, ValueError):

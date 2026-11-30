@@ -98,10 +98,17 @@ def _ls_listing(rest, under):
     return out, None
 
 
-def hook_env(env, tree, rec):
+def hook_env(env, tree, rec=None, settings_report=None):
     """-> a copy of env with the hook on for a test run in `tree`, its record written to the file `rec`."""
     pp = [p for p in (env.get("PYTHONPATH") or "").split(os.pathsep) if p]
-    return dict(env, RM_DOOR_READS=rec, RM_DOOR_READS_ROOT=tree, PYTHONPATH=os.pathsep.join([HOOK_DIR] + pp))
+    use = dict(env, RM_DOOR_READS_ROOT=tree, PYTHONPATH=os.pathsep.join([HOOK_DIR] + pp))
+    if rec is not None:
+        use["RM_DOOR_READS"] = rec
+    else:
+        use.pop("RM_DOOR_READS", None)
+    if settings_report is not None:
+        use["RM_TEST_LIVE_SETTINGS_REPORT"] = settings_report
+    return use
 
 
 def _git_reads(argv, cwd=None, lists=None):

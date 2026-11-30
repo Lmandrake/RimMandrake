@@ -35,6 +35,12 @@ import re
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[2] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -220,7 +226,7 @@ def last_filled_mod():
 def advancing():
     """-> the mods the Maturation Pipeline advances (maturation_dispatch.json `advancing`); [] when unreadable."""
     try:
-        with open(os.path.join(HERE, "..", "..", "rimflow", "maturation_dispatch.json"), encoding="utf-8") as f:
+        with open(settings_path(os.path.join(HERE, "..", "..", "rimflow", "maturation_dispatch.json")), encoding="utf-8") as f:
             return [m for m in json.load(f).get("advancing") or [] if isinstance(m, str)]
     except (OSError, ValueError, AttributeError):
         return []

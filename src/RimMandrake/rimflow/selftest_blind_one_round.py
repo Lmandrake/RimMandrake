@@ -208,7 +208,7 @@ def t_no_second_round_opens_on_its_own(root):
     shutil.rmtree(os.path.join(root, "design", "concepts", MOD, M.BLIND_DIR))
     ok_, _ = evaluate_one_round(root, "blind_challenge")
     check(ok_, "a self-move before any judge recorded the round opens none and passes")
-    cfg = json.load(open(os.path.join(HERE, "maturation_dispatch.json")))
+    cfg = json.load(open(os.path.join(HERE, "fixtures", "settings", "rimflow", "maturation_dispatch.json")))
     check(cfg.get("blind_auto_cycles_per_visit") == 1 and M.CYCLE_LIMIT == 1,
           "the Dispatch step launches one automatic round per visit and the limit is one round (%s, %s)" % (
               cfg.get("blind_auto_cycles_per_visit"), M.CYCLE_LIMIT))

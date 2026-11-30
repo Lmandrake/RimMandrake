@@ -5,6 +5,9 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -55,7 +58,7 @@ def main():
     p = AP.pick(r0, status({"borrowed": (2.0, 50), "mine": (0.2, 5)}), "mine", LENT, off, NOW)
     check(p["state"] == "KEEP" and p["to"] is None, "min draw 0: an off-limits lent account is never a SWITCH target")
     # owner by card 2026-11-01 "Burn system down first": the REAL schedule rule keeps system at runway 0.23 / 29% left
-    real = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dispatcher_schedule.json")))["account_pick"]
+    real = json.load(open(str(FIXTURE_ROOT / "rimflow/dispatcher_schedule.json")))["account_pick"]
     p = AP.pick(real, status({"system": (0.23, 29), "lukas": (10.0, 100)}), "system", LENT, ok, NOW)
     check(p["state"] == "KEEP", "real rule: system runway 0.23, 29%% left -> KEEP (burn system down), got %s" % p["state"])
     p = AP.pick(real, status({"system": (0.23, 9), "lukas": (10.0, 100)}), "system", LENT, ok, NOW)

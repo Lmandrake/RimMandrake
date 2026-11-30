@@ -20,6 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 TMP = Path(tempfile.mkdtemp(prefix="selftest_alarm_names_"))
@@ -41,7 +43,7 @@ def ok(cond, what, detail=None):
 
 
 MODEL = pc._model()
-RULES = json.loads((HERE / "ops_watch_rules.json").read_text())
+RULES = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
 ALARMS = [t for t in OW.good_targets(RULES) if t.get("alarm")]
 ok(len(ALARMS) >= 5, "the real rules hold alarm targets (the instrument sees them)", len(ALARMS))
 

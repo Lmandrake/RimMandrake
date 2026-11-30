@@ -30,6 +30,12 @@ import re
 import subprocess
 import sys
 import time
+from pathlib import Path
+
+_SETTINGS_MODULE = str(Path(__file__).resolve().parents[1] / "rimflow")
+if _SETTINGS_MODULE not in sys.path:
+    sys.path.insert(0, _SETTINGS_MODULE)
+from settings_source import settings_path  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -151,7 +157,7 @@ def brief(week, conductor, prev):
 
 
 def opus_cap():
-    with open(os.path.join(RIMFLOW, "list_dispatch.json"), encoding="utf-8") as f:
+    with open(settings_path(os.path.join(RIMFLOW, "list_dispatch.json")), encoding="utf-8") as f:
         return json.load(f)["opus_cap_usd"]     # the one runaway-spend cap of an opus helper; its danger is doc'd there
 
 

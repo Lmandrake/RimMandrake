@@ -21,6 +21,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from pathlib import Path
+
+FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -117,7 +120,7 @@ def names():
             os.environ[k] = os.path.join(td, k)
             os.makedirs(os.environ[k])
         import ops_watch as OW
-        rules = json.loads((pathlib.Path(HERE) / "ops_watch_rules.json").read_text())
+        rules = json.loads((FIXTURE_ROOT / "Utils/ops_watch_rules.json").read_text())
         rules["targets"] = [t for t in rules["targets"] if t["key"] == "disk.seat_dirt"]
         pt = lambda *p: {"disk.seat_dirt": OW.M(len(p), "paths dirty", paths=list(p))}  # noqa: E731
         seen = []

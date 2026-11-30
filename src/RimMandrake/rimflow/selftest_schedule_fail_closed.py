@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SCHEDULE_HARDEN_FAIL_CLOSED_NO_DEFAULTS: dispatcher.load_schedule refuses a schedule with a required key missing.
-Planted fault on the real path: the shipped dispatcher_schedule.json with one key removed at a time."""
+Remove one key at a time from the dispatcher schedule fixture."""
 import json
 import os
 import sys
@@ -21,7 +21,7 @@ def check(cond, msg):
 
 
 def load_with(mutate):
-    with open(D.DEFAULT_SCHEDULE, encoding="utf-8") as f:
+    with open(os.path.join(HERE, "fixtures/settings/rimflow/dispatcher_schedule.json"), encoding="utf-8") as f:
         sch = json.load(f)
     mutate(sch)
     with tempfile.TemporaryDirectory() as d:
@@ -35,7 +35,7 @@ def load_with(mutate):
 
 
 def main():
-    check(load_with(lambda s: None)[1] is None, "the shipped schedule loads")
+    check(load_with(lambda s: None)[1] is None, "the schedule fixture loads")
     keys = getattr(D, "REQUIRED_KEYS", None)
     check(bool(keys), "REQUIRED_KEYS is the one list of required keys")
     for k in keys or ():

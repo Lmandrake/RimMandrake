@@ -41,6 +41,8 @@ import subprocess
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from settings_source import settings_path  # noqa: E402
 INDEX = os.path.join("design", "RimMandrake", "retired_eras_index_2026-11-18.md")
 ALLOW_HEADINGS = ("## Phase 2: renames", "## Kept on purpose")
 
@@ -329,11 +331,11 @@ def role_problems(paths):
     files, live = {}, []
     try:
         for p in ROLE_FILES:
-            with open(os.path.join(REPO, p), encoding="utf-8") as f:
+            with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
                 files[p] = f.read()
         for p in paths:
             if (text_scope(p) == "live" or p in ROLE_LIVE_TOO) and os.path.exists(os.path.join(REPO, p)):
-                with open(os.path.join(REPO, p), encoding="utf-8") as f:
+                with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
                     live.append((p, f.read()))
         return check_roles(paths, files, live), ""
     except (OSError, ValueError) as e:              # ValueError: not UTF-8, or the schedule is not JSON
@@ -347,7 +349,7 @@ def text_problems(paths):
         if text_scope(p) is None:
             continue
         try:
-            with open(os.path.join(REPO, p), encoding="utf-8") as f:
+            with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
                 text = f.read()
         except FileNotFoundError:
             continue                      # tracked but deleted in this working tree: nothing to read
@@ -426,7 +428,7 @@ def things_problems(paths, units):
     for p in paths:
         if text_scope(p) == "live" and os.path.exists(os.path.join(REPO, p)):
             try:
-                with open(os.path.join(REPO, p), encoding="utf-8") as f:
+                with open(settings_path(os.path.join(REPO, p)), encoding="utf-8") as f:
                     live.append((p, f.read()))
             except (OSError, UnicodeError) as e:
                 bad.append(f"{p}: UNREADABLE ({e})")
