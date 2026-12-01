@@ -606,13 +606,25 @@ def t_a_codex_review_of_new_machinery_ends_in_a_landed_result():
     assert set(REVIEW_PATHS) <= set(files), files
     with open(sent[0][sent[0].index("--prompt-file") + 1], encoding="utf-8") as f:
         assert "A Problem: a significant finding" in f.read()
+    # a page under review brings the code its Code: line names and its tests; a code file brings its page and tests.
+    # 2026-12-01 10:34 AM PST: a ticket that named only design/specs/2026-11-29-true-reading-ring/boundary.md sent the
+    # page alone, and Codex answered "Only boundary.md was supplied. Please inline model.py, cli.py, and
+    # selftest_true_reading_ring.py"
+    page = "design/specs/2026-11-27-codex-lane/boundary.md"
+    files = CL.review_files([page])
+    for want in (page, "src/RimMandrake/rimflow/codex_lane.py", "src/RimMandrake/rimflow/selftest_codex_lane.py"):
+        assert want in files, ("a page review lacks %s" % want, files)
+    files = CL.review_files(["src/RimMandrake/rimflow/codex_lane.py"])
+    for want in (page, "src/RimMandrake/rimflow/selftest_codex_lane.py"):
+        assert want in files, ("a code review lacks %s" % want, files)
     # the next tick: one Sonnet judge whose brief marks clean by that job, publishes the records and closes
     fxo2 = Fx()
     LD.tick(cfg(), True, fx=fxo2.tick_fx({"R": review_item()}), now=NOW + 600)
     assert len(fxo2.landers) == 1, fxo2.landers
     brief = fxo2.landers[0][1]
     for want in ("mark-clean", "--gpt-job codex-job-9", res["findings"], "roles/code_review.md",
-                 "infrastructure/state/code_review/", "list_effect.py check", " close R ", "fresh_reader.py file --fix"):
+                 "infrastructure/state/code_review/", "list_effect.py check", " close R ", "fresh_reader.py file --fix",
+                 "could not judge"):
         assert want in brief, ("the judge brief lacks %r" % want, brief)
     assert "git apply" not in brief, "a review has no patch to apply"
     # a Codex answer with no receipt id cannot be marked: the try is void, not a result

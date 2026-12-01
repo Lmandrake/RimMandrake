@@ -119,7 +119,9 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   `gpt_consult`'s receipt names (`[consult] receipt job <id>`); an answer with no receipt id launches no judge.
 - **a codex review of new machinery ends in a landed result**: a blind review ticket of new machinery (its title and
   its `new_machinery_review.py holds` check) is sent to Codex as a review, though its check runs no selftest. Its
-  work unit makes no clone: one `gpt_consult` reads the files and their pages by `roles/code_review.md`. An answer
+  work unit makes no clone: one `gpt_consult` reads the files by `roles/code_review.md`, with what each needs to be
+  judged (`review_files`): a page brings the code its Code: line names and its tests file; a code file brings its
+  pages and their tests. The judge marks no file that Codex says it could not judge. An answer
   with its receipt id is `built`; its Sonnet judge's brief marks each clean file by that id, publishes the review
   record shard, files the fresh reader of each fix, and closes the ticket when its check holds. An answer with no
   receipt id is void. A review ticket whose one try went by the build route (`failed`) gets one review try; a failed

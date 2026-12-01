@@ -467,7 +467,8 @@ Steps:
    rare inputs Problems. Judge each finding by that rule, against the page and the code of now.
 2. Each file of the check with no Problem: record the read by Codex's job:
    python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path> --gpt-job {gpt_job}
-   A refusal because the bytes changed since Codex read them: leave that file and name it in step 5.
+   A refusal because the bytes changed since Codex read them: leave that file and name it in step 5. Where Codex says
+   it could not judge a file (code or tests it was not shown), that is no clean read: do not mark it; name it in step 5.
 3. Each Problem: a test first (red), then the fix (green); polish each file you change. Publish the fix with
    ./publish -m "{item}: <what> (reviewed by Codex, judged by Sonnet)" <explicit paths>, then file its fresh reader:
    python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <paths>
@@ -817,13 +818,37 @@ def last_line(text):
     return (str(text or "").strip().splitlines() or [""])[-1]
 
 
+def review_files(rels):
+    """-> the files one review inlines, in order: each file under review; for a boundary page, the code its Code: line
+    names; for a code file, its pages; and each such page's tests file. A page alone cannot be judged against code
+    that is not shown: on 2026-12-01 a review of one page answered "Please inline model.py, cli.py, and
+    selftest_true_reading_ring.py"."""
+    import code_review_status as CRS
+    files = []
+
+    def add(p):
+        if p and p not in files and os.path.isfile(os.path.join(REPO, p)):
+            files.append(p)
+    for rel in rels:
+        add(rel)
+        is_page = rel.startswith("design/specs/") and rel.endswith("/boundary.md")
+        for pg in [rel] if is_page else page_of(rel):
+            add(pg)
+            if pg == rel:
+                try:
+                    for c in sorted(CRS.code_files(os.path.join(REPO, pg))):
+                        add(c)
+                except Exception:  # noqa: BLE001 - a page whose Code: line cannot be read is sent as it is
+                    pass
+            add(CRS.PAGES.get(pg))
+    return files
+
+
 def consult_review(rels, job, do_consult):
     """One review of `rels` and their boundary pages by roles/code_review.md through gpt_consult (Codex, Dispatch's
     door), in the folder `job`. -> (rc, text, findings path, files sent, the receipt's job id or None). The receipt
     id is what `code_review_status.py mark-clean --gpt-job` reads; the folder's own name is no receipt."""
-    files = []
-    for rel in rels:
-        files += [p for p in [rel] + page_of(rel) if p not in files]
+    files = review_files(rels)
     os.makedirs(job, exist_ok=True)
     ask = os.path.join(job, "ask.md")
     with open(CODE_REVIEW, encoding="utf-8") as f:
