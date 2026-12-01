@@ -170,6 +170,11 @@ def t_clone_and_landing_children_use_it():
         ok("clone-and-landing-children-use-it: land_spend's land.sh",
            len(seen) == 1 and seen[0][0].endswith("land.sh") and seen[0][-1] == "a.md", seen)
         del seen[:]
+        said = MD.seat_sync(root)       # each applying tick's clone sync: 240-314 MB private (Archmagi, 2026-11-29)
+        ok("clone-and-landing-children-use-it: the tick's seat_sync.py",
+           len(seen) == 1 and any(a.endswith("seat_sync.py") for a in seen[0]) and seen[0][-2:] == ["--repo", root],
+           (seen, said))
+        del seen[:]
         mine = []
         DH.take_clone("IT", runner=lambda argv, **kw: mine.append(list(argv)) or subprocess.CompletedProcess(argv, 0, "", ""))
         ok("clone-and-landing-children-use-it: a test's own runner is used as given", mine[:1] == [["./sync"]] and not seen,
@@ -298,6 +303,28 @@ def t_outcome_check():
 
 
 
+def t_outcome_check_reads_a_week_of_launches():
+    """A quiet pipeline launches rarely (Archmagi, 2026-11-30: no launch in 29 h, 81 in 7 days), and the check read a
+    day: it could not look on three lane runs in a row. It reads a week of the journal, filtered to the lines it parses."""
+    import re
+    seen = []
+    keep = TPA.subprocess.run
+    TPA.subprocess.run = lambda argv, **kw: seen.append(list(argv)) or subprocess.CompletedProcess(argv, 0, "", "")
+    try:
+        TPA.journal()
+    finally:
+        TPA.subprocess.run = keep
+    argv = seen[0] if seen else []
+    since = argv[argv.index("--since") + 1] if "--since" in argv else ""
+    ok("outcome check: the journal read reaches back a week", TPA.secs(since) >= 7 * 86400, argv)
+    pat = argv[argv.index("-g") + 1] if "-g" in argv else None
+    lines = tick_lines("600M", "50s", "rm-detached-bench-x-1")
+    msgs = [ln.split(": ", 1)[1] for ln in lines]
+    ok("outcome check: the journal filter keeps every line the check parses, and drops a quiet tick's word line",
+       pat is not None and all(re.search(pat, m) for m in msgs)
+       and not re.search(pat, "idle owed max 0 min; launched 0; page built by rm-maturation-page.timer"), (pat, msgs))
+
+
 def t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds():
     """ops_watch's maturation.tick_peak_mb reads the newest ticks' peaks through this check, and rewrites its holds file
     only on a HOLDS verdict: a live promise on that file's age reopens the item when the peak comes back."""
@@ -354,6 +381,7 @@ def main():
     t_history_reads_and_the_filing_use_it()
     t_check_children_use_it()
     t_outcome_check()
+    t_outcome_check_reads_a_week_of_launches()
     t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds()
     shutil.rmtree(TMP, ignore_errors=True)
     print("%d of %d checks failed" % (len(FAILS), len(SEEN)))

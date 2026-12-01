@@ -1,7 +1,7 @@
 # BOUNDARY: a timed unit's heavy git children run in their own cgroup, Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/own_cgroup.py`; its callers `detached_helper.take_clone`,
-`maturation_dispatch.land_spend`, `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
+`maturation_dispatch.land_spend`, `maturation_dispatch.seat_sync`, `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
 `testq/ingest.rimflow`, `list_effect.run` and `list_dispatch.time_script`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
 Items `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN` and
 `RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG`.
@@ -41,8 +41,9 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   command as given.
 - **scope-refused-runs-plain.** When systemd-run cannot start the scope, the command still runs once, in place; a
   command that ran and failed is never run twice.
-- **clone-and-landing-children-use-it.** `take_clone` (a sync and a new clone) and `land_spend` go through `run`; a
-  test's own runner is used as given.
+- **clone-and-landing-children-use-it.** `take_clone` (a sync and a new clone), `land_spend` and the tick's clone sync
+  (`maturation_dispatch.seat_sync`: 240-314 MB private and up to 133 MB of file pages in the tick's cgroup, Archmagi
+  2026-11-29) go through `run`; a test's own runner is used as given.
 - **history-reads-and-the-filing-use-it.** `_git_log`, `read_nudges`, `source_sha` and the ledger write of `ingest.rimflow`
   go through `run`; `_git_log` names `--since` to git, so git does not walk older history, and its answer stays that of a
   whole walk when a commit's clock is up to a day back. A test's own runner is used as given.
@@ -55,8 +56,10 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   adoption script peaked at 275 MB with the adoption script in the service, 768 MB with all five, and 27 MB through
   `run`.)
 - **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
-  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The verdict
-  judges the launching ticks the journal holds, up to the check's three: a day with few launches is no relapse. On a
+  highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The check reads a
+  week of the journal, filtered to the lines it parses (2026-11-30: no launch in 29 h, 81 in 7 days; a day's look could
+  not see three launching ticks). The verdict
+  judges the launching ticks the journal holds, up to the check's three: a week with few launches is no relapse. On a
   HOLDS verdict it rewrites `tick_peak_holds.json` in the ops_watch store; on a failing verdict it leaves the file as it was;
   a journal it cannot read, or one with too few ticks, is UNMEASURED and writes nothing. So a live promise on the file's
   age (`rimflow close --live`) reopens the item when the peak comes back. (2026-11-25 to 2026-11-28: the earlier item's

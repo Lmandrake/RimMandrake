@@ -3355,10 +3355,12 @@ SEAT_SYNC_S = 600
 def seat_sync(root):
     """Bring the root level with origin/main by seat_sync.py (a fetch, then `git reset --keep` that carries a dirty
     append-only shard on top of upstream's lines). `git pull --ff-only` refuses any dirty file that an incoming commit
-    also changes, so it never moved the tick's clone past an unlanded DISPATCH line. -> seat_sync's last line."""
+    also changes, so it never moved the tick's clone past an unlanded DISPATCH line. It runs in a cgroup of its own
+    (own_cgroup): its child held 240-314 MB private and up to 133 MB of file pages inside the tick's 1G limit (Archmagi,
+    2026-11-29). -> seat_sync's last line."""
     try:
-        p = subprocess.run([sys.executable, SEAT_SYNC, "--repo", root], capture_output=True, text=True,
-                           timeout=SEAT_SYNC_S)
+        p = own_cgroup.run([sys.executable, SEAT_SYNC, "--repo", root], capture_output=True, text=True,
+                           timeout=SEAT_SYNC_S, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError) as e:
         return "seat_sync failed: %s: %s" % (type(e).__name__, e)
     lines = (p.stdout.strip() or p.stderr.strip()).splitlines()
