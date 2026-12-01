@@ -1073,3 +1073,10 @@ Outcome: CLEAN
 - what: Read `build_match.py` whole (1,465 lines). `_resolve_tier` checks `os.path.isdir(MB.DATA)` before scanning installs and falls through cleanly to `other_tier_match`; verified `selftest_build_match.py` (28/28 mutants caught, 0/95 checks failed on our branch, 0/93 on main). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND   Tue Dec  1 11:07:19 PST 2026
+- files: src/RimMandrake/rimflow/fixtures/settings/Utils/{ops_watch_rules,slot_rules}.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/{alarm_routes,dispatcher_schedule,host_work_switch,list_dispatch,maturation_dispatch,mod_owner_hold,owner_pause,quiet_scan,raid_pause,red_dispatch,run_rules,testing_policy}.json (read; `live_settings_guard.py` and `settings_source.py` already held clean marks; `fixtures/settings/rimflow/item_exam.json` and `fixtures/settings/rimflow/stage_dispute.json` absent on `origin/main`)
+- result: COULD NOT LOOK
+- what: Verified all 14 existing settings fixture JSON files against `settings_source.SETTINGS` and live settings files (all valid JSON dicts matching the 14-file `SETTINGS` set; `selftest_tests_read_no_live_settings.py`: PASS; `selftest_live_read_guard.py`: 0 failure(s)) and marked all 14 clean. Two listed paths (`item_exam.json`, `stage_dispute.json`) no longer exist on `origin/main` (`UNREVIEWABLE: no such file under the repo root`), so `new_machinery_review.py holds` exited 1 for those two deleted paths only; left them unrecorded.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND
+- machine: Work Desktop; the 2 missing files were deleted on `origin/main` (not a machine fault); `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
