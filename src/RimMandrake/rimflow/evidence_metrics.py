@@ -197,7 +197,7 @@ def cost(stayed, snap):
                      "worker_hours": ({"measured": len(wh), "total": round(sum(wh), 2), "median": med(wh)}
                                       if attempts is not None else um("no item attempts in %s" % snap.get("store"))),
                      "elapsed_hours": {"measured": len(eh), "median": med(eh)}}
-    out["note"] = ("tokens and worker hours exist only for items the Relentless belt ran (belt_ran: unpriced closes "
+    out["note"] = ("tokens and worker hours exist only for items the run store priced (belt_ran: unpriced closes "
                    "are the rest) and are the item's whole spend to date, so a reclosed item carries all its generations; elapsed "
                    "hours run from the ledger's first start/claim to the close")
     return out
@@ -271,7 +271,7 @@ def compute(events, snap, reg, journal, tags, now):
 
 
 def render(m):
-    out = ["Relentless evidence record, %s - %s" % (m["at"], m["note"])]
+    out = ["Evidence record, %s - %s" % (m["at"], m["note"])]
     for k in ("stays_done", "cost_per_stayed_done", "jams_by_class", "escapes_by_tag"):
         out.append("%s: %s" % (k, json.dumps(m[k], sort_keys=True)))
     return "\n".join(out)

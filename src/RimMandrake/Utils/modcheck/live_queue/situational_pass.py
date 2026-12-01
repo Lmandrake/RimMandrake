@@ -133,7 +133,7 @@ def main(argv=None):
     ap.add_argument("verb", choices=("submit", "status", "rollup"))
     ap.add_argument("--sha", required=True)
     ap.add_argument("--mods")
-    ap.add_argument("--priority", type=int, default=21, help="above the filler and guards (20), below Relentless (50)")
+    ap.add_argument("--priority", type=int, default=21, help="above the filler and guards (20), below proof reruns (50)")
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)

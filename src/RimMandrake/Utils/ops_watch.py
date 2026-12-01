@@ -4316,7 +4316,7 @@ def alarm_receiver_problem(conf, tag=None):
         # `tag`: a drainer may take only some alarms (red_dispatch: the build cop's NIGHTLY_RED items). A filing clone
         # whose incident.py predates the drainer table fails CLOSED: its answer trusts the retired Relentless pool
         if "tag" not in inspect.signature(inc.receiver_problem).parameters:
-            return ("receiver check failed: %s predates the drainer table (it would trust the retired Relentless pool); "
+            return ("receiver check failed: %s predates the drainer table (it would trust a drainer that no longer runs); "
                     "sync that clone" % path)
         return inc.receiver_problem(conf.get("for"), conf.get("needs"), tag=tag)
     except Exception as e:     # noqa: BLE001 -- any failure to answer is reported, never swallowed

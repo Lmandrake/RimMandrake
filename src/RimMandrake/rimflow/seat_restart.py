@@ -3213,7 +3213,7 @@ def cmd_request(args):
     cfgs = config(_schedule())
     if args.now and seat not in cfgs:
         print("seat_restart --now: %s is not a restartable window (dispatcher_schedule.json seat_restart). A role or "
-              "one-shot run (Designer, Operations, Relentless) ends itself: finish and end your turn; nothing to "
+              "one-shot run (Designer, Operations, a detached helper) ends itself: finish and end your turn; nothing to "
               "restart." % seat)
         return 0
     unpub = unpublished_shard(seat, REPO)

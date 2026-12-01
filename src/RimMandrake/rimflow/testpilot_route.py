@@ -327,7 +327,7 @@ def brief(verdict, host, detached=False, agent=False):
               "Your job is to EXPLAIN the failure, not just to run the test: what the proof expected, what the game did, "
               "the mechanism linking them, the evidence for each step, and the theories you ruled out and why.",
               "Each cause you explain gets ONE open follow-up item: this item when the fault is its own, else reuse the "
-              "open item for that cause (`python3 src/RimMandrake/rimflow/relentless.py causes`) or `rimflow namecheck` "
+              "open item for that cause (`rimflow next` and the item's `--caused-by` links) or `rimflow namecheck` "
               "then `rimflow file <NAME> --for BENCH` (a closed one is never reopened: file a new one --caused-by it)."]
     # TEST_PILOT_WIDEN_PAST_THE_CHECKLIST (owner 2026-11-04): "capable of filing tickets about strange things beyond
     # its specified checklist items ... and tries to "make something productive" come from a live test".

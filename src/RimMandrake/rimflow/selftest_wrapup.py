@@ -2,7 +2,7 @@
 """selftest_wrapup.py — AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED: the wrap-up that runs after every agent.
 
   W1  every launch path carries it: role_launch.launch_argv (Relentless + roles) and detached_helper.launch_argv put
-      ExecStopPost=wrapup.py unit on the unit; a Relentless run is --carried, a role run is not
+      ExecStopPost=wrapup.py unit on the unit; no launcher run is --carried (the retired tick's carry went 2026-11-30)
   W2  every window path carries it: .claude/settings.json runs wrapup_hook.py on SessionEnd and SubagentStop
   W3  clone census on a real git clone: clean+pushed ok; untracked, modified and unpushed are filed; carried when told
   W4  bridge: this agent's hold from its clone is released (cleaned); a failed release, a helper's or a /clear hold is
@@ -113,14 +113,14 @@ def kinds(rows, kind):
 
 try:
     # W1 ---------------------------------------------------------------------------------------------------------
-    role = {"name": "relentless", "seat": "BENCH", "clone": "/x/clone", "model": "opus", "run_max_s": 600}
-    argv = role_launch.launch_argv(role, "rm-relentless-work-abc-g1", "m", "/o", "/e", "/usr/bin/claude")
+    role = {"name": "designer", "seat": "BENCH", "clone": "/x/clone", "model": "opus", "run_max_s": 600}
+    argv = role_launch.launch_argv(role, "rm-role-designer-abc-g1", "m", "/o", "/e", "/usr/bin/claude")
     post = [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "-p" and argv[i + 1].startswith("ExecStopPost=")]
-    check(len(post) == 1 and "wrapup.py unit --unit rm-relentless-work-abc-g1 --seat BENCH --clone /x/clone --carried"
-          in post[0] and argv.index("-p") < argv.index("--"), "W1 role_launch: ExecStopPost=wrapup unit, carried for relentless")
+    check(len(post) == 1 and "wrapup.py unit --unit rm-role-designer-abc-g1 --seat BENCH --clone /x/clone" in post[0]
+          and "--carried" not in post[0] and argv.index("-p") < argv.index("--"), "W1 role_launch: ExecStopPost=wrapup unit, not carried")
     pw = shlex.split(post[0][len("ExecStopPost=-"):]) if post else []
     check(post and post[0].startswith("ExecStopPost=-/usr/bin/systemd-run --user ") and "--no-block" in pw
-          and "rm-relentless-work-abc-g1-wrapup" in pw and pw[pw.index("--") + 1] == "/usr/bin/python3"
+          and "rm-role-designer-abc-g1-wrapup" in pw and pw[pw.index("--") + 1] == "/usr/bin/python3"
           and os.path.isfile(pw[pw.index("--") + 2]),
           "W1 the ExecStopPost hands the wrap-up to its own unit (outside the wall), never fails the unit, its tool exists")
     role2 = dict(role, name="Operations", seat="OPERATIONS")

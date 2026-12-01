@@ -468,7 +468,7 @@ def _run(argv, hold):
     ap.add_argument("out", nargs="?", default=os.path.join(OUT, "raid_trench_%s.json" % time.strftime("%Y%m%dT%H%M%S")))
     ap.add_argument("--fresh-map", action="store_true")
     ap.add_argument("--max-seconds", type=int, default=0, help="wall-clock cap on the raid's tick loop (0 = none); a run "
-                    "stopped by it says so in RAID_outcome (stoppedEarlyAtTick). relentless_live reads the same flag as "
+                    "stopped by it says so in RAID_outcome (stoppedEarlyAtTick). proof_lint reads the same flag as "
                     "its proof budget (+120 s)")
     ap.add_argument("--points", type=float, default=500)
     ap.add_argument("--ticks", type=int, default=15000)

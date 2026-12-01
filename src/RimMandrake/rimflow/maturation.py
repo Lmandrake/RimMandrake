@@ -2814,7 +2814,7 @@ def brief_text(root, mod, cap_usd=None, bars=None):
     L += ["", "## Steward's decisions", "", steward or STANDING_DEFAULT]
     L += ["", "## Standing rules for this build", "",
           "- Offline first. The bridge, a game, a deploy and a ModsConfig change are only for the in-game checks that "
-          "your change touches, by the next rules. Whittle and Relentless stay off.",
+          "your change touches, by the next rules.",
           LIVE_IN_RUN_RULE % {"mod": mod},
           FREE_GAME_RULE,
           "- The test is built with the item (owner, 2026-11-13): each missing check is watched failing where the "

@@ -86,15 +86,15 @@ def main():
         rc, out = run_unit(u3, wall + ["ExecStopPost=" + role_launch.stoppost_handoff(u3 + "-wrapup", ["/nonexistent/x"])])
         check(rc == 0, "S3 a handoff whose command is missing never fails the unit (rc=%d %s)" % (rc, out))
 
-        w = role_launch.wrapup_argv({"name": "relentless", "seat": "BENCH", "clone": "/x/c"}, "rm-relentless-check-z-g1-c1")
+        w = role_launch.wrapup_argv({"name": "designer", "seat": "BENCH", "clone": "/x/c"}, "rm-role-designer-z-g1-c1")
         words = shlex.split(w[1:])
-        check(w.startswith("-/usr/bin/systemd-run --user ") and "rm-relentless-check-z-g1-c1-wrapup" in words
+        check(w.startswith("-/usr/bin/systemd-run --user ") and "rm-role-designer-z-g1-c1-wrapup" in words
               and "RIMFLOW_BRIDGE_SEAT" in words and words[words.index("--") + 1:][:2] ==
-              ["/usr/bin/python3", os.path.join(HERE, "wrapup.py")] and "--carried" in words,
+              ["/usr/bin/python3", os.path.join(HERE, "wrapup.py")] and "--carried" not in words,
               "S4 role_launch.wrapup_argv is that handoff, carrying the holder's env and the launcher's wrapup.py")
 
         u5, wd = "rm-selftest-stoppost-%s-s5" % tag, os.path.join(base, "wrapupdir")
-        post = role_launch.wrapup_argv({"name": "relentless", "seat": "BENCH", "clone": bind_src}, u5)
+        post = role_launch.wrapup_argv({"name": "designer", "seat": "BENCH", "clone": bind_src}, u5)
         rc, out = run_unit(u5, wall + ["Environment=RM_WRAPUP_DIR=" + wd, "Environment=RM_UNDER_SELFTEST=1",
                                        "ExecStopPost=" + post])
         runs, end = os.path.join(wd, "runs.jsonl"), time.time() + 30

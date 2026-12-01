@@ -1224,7 +1224,7 @@ def _pilot_step(s, row, items, endings):
         if len(ends) >= n:
             row.update(aut="fixer", pilot=True, fix_item=x["id"], fix_key="%s|pilot|%d" % (x["id"], ends[n - 1]["tsn"]),
                        decision="pilot", why="road-back item %s ended LEFT OPEN %d time(s) live since its last sitting "
-                       "(Relentless's count is %d): its next run is a Test Pilot sitting" % (x["id"], len(ends), n))
+                       "(the run store's count is %d): its next run is a Test Pilot sitting" % (x["id"], len(ends), n))
             return True
     return False
 

@@ -565,7 +565,7 @@ def main(argv=None):
                          "src/RimMandrake/<MOD>/stage_proof_site.py, then load it" % RESTAGE_PREFIX)
     ap.add_argument("--stage-with", metavar="MOD",
                     help="then src/RimMandrake/<MOD>/stage_proof_site.py builds its scene in the running game; nothing is saved")
-    ap.add_argument("--max-seconds", type=int, default=900, help="--stage-with: the stager's limit (relentless_live adds 120 s)")
+    ap.add_argument("--max-seconds", type=int, default=900, help="--stage-with: the stager's limit (the proof budget adds 120 s)")
     a = ap.parse_args(argv)
     if a.stage_with and not stager_path(a.stage_with):
         ap.error("--stage-with %s: no src/RimMandrake/%s/stage_proof_site.py" % (a.stage_with, a.stage_with))

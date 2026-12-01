@@ -926,8 +926,8 @@ def receiver_problem(seat, needs, sch=None, table=None, tag=None):
             return None
     r = table["readers"].get(seat)
     if r is None or r.get("seat") != seat:
-        return ("no program wakes %s for needs=%s%s: no drainer in %s takes it (the Relentless pool that drained BENCH "
-                "offline is retired), and %s is no doorbell reader there"
+        return ("no program wakes %s for needs=%s%s: no drainer in %s takes it, "
+                "and %s is no doorbell reader there"
                 % (seat, needs, " (tag %s)" % tag if tag else "", ROUTES, seat))
     return reader_problem(seat, sch, table)
 

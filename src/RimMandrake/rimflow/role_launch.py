@@ -3894,13 +3894,10 @@ def land_argv(role, unit):
 
 def wrapup_argv(role, unit):
     """The run's deterministic wrap-up (wrapup.py; AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED): systemd runs it however the
-    unit ends. The launcher's own copy, not the run's clone (that one may be gone by then). A Relentless worker's clone is
-    carried to the item's next worker, so its work in progress is not debris. Handed off to its own unit (stoppost_handoff):
+    unit ends. The launcher's own copy, not the run's clone (that one may be gone by then). Handed off to its own unit (stoppost_handoff):
     a walled run's InaccessiblePaths hide the launcher's checkout and the state dir from anything run inside the unit."""
     tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrapup.py")
     words = ["/usr/bin/python3", tool, "unit", "--unit", unit, "--seat", role["seat"], "--clone", role["clone"]]
-    if role.get("name") == "relentless":
-        words.append("--carried")
     return stoppost_handoff(unit + "-wrapup", words)
 
 

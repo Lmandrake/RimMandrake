@@ -486,7 +486,7 @@ def answer(out, cases):
     ended = collections.Counter(c.get("ended") for c in cases if c["corpus"] == "closed_60d" and c.get("worked") and would_refuse(c))
     tm = out["timing"]
     doors = [d for d in ("file", "claim", "start", "helper_launch") if d in tm]
-    return ("Over %d past tickets (%d closed or dropped in %d days, %d from the measured Relentless week, %d from the "
+    return ("Over %d past tickets (%d closed or dropped in %d days, %d from the measured week of 2026-11-01, %d from the "
             "labelled lists), each read as it stood at pickup, the preflight as built would have stopped %d worked tickets "
             "before any token (%s), worth at most %.1fM tokens; all were then worked to an end (%s). E12's fact (no "
             "declared line) is read off the ticket and cannot be false, so a person's audit (audit_sample) will find them "
