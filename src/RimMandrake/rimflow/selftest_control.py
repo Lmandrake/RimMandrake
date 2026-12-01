@@ -477,7 +477,8 @@ def t_owner_import():
     check(holds["Cauldron"].get("design_allowed", {}).get("said") == "design only", "his design-only words travel")
     check(all("already" in x or "OFF" in x or "voids" in x or "nothing to import" in x for x in lines2),
           "a second import changes nothing", lines2)
-    check(C.blocked({"family": "relentless", "unit": "x"}) is not None, "the retired Relentless family is OFF")
+    check("relentless" not in C.FAMILIES and not any("relentless" in x for x in lines + lines2),
+          "no launch family of the retired tick is left, and the import writes none")
     import mod_owner_hold as OH
     os.environ.pop("RM_OWNER_HOLD_FILE", None)
     real_path = OH.PATH

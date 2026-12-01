@@ -102,10 +102,9 @@ OK, REFUSED, UNREADABLE, FAILED = 0, 2, 3, 4
 LAUNCH_REFUSED_RC = 75              # the rc launch_unit returns for a refused launch (systemd-run was never called)
 FAULT_LIMIT = 3                     # fail_system settlements per mod in 24 h before the system-fault alarm
 LAYERS = ("control", "owner")
-FAMILIES = {                        # the 7 launch families of the re-measure (02m-remeasure.md), plus the test probe
+FAMILIES = {                        # the launch families of the re-measure (02m-remeasure.md) and later, plus the test probe
     "detached": "detached_helper.launch (rm-detached-*): builders, stewards, fixers, holders, judges",
     "role": "role_launch.launch (rm-role-*): the Dispatcher's scheduled roles and the Designer chain",
-    "relentless": "relentless*.py (retired by the owner 2026-11-13): OFF from the import on",
     "designer_cleanse": "designer_cleanse.py fleet unit",
     "cert_rerun": "maturation_dispatch.cert_rerun_unit",
     "game_deploy": "maturation_dispatch.game_deploy_unit (rm-game-deploy-*): a mod's game copy deployed, zero tokens",
@@ -2792,7 +2791,7 @@ def import_owner(holds, p=None, now=None):
 
 def import_live(p=None, now=None, hold_file=None, concepts=None, voids_file=None):
     """Seed the store from today's records, idempotently (each import act carries an idempotency key): his owner holds
-    (mod_owner_hold.json, his words and date), the pipeline pause (pause.json), the retired Relentless family OFF, the
+    (mod_owner_hold.json, his words and date), the pipeline pause (pause.json), the
     granted coverage look of every concept with a standing release as an opening balance (charges = the refusing looks
     since that release), and run_void's standing voids (voids.jsonl). -> lines."""
     now = time.time() if now is None else now
@@ -2800,10 +2799,6 @@ def import_live(p=None, now=None, hold_file=None, concepts=None, voids_file=None
     sys.path.insert(0, HERE) if HERE not in sys.path else None
     import mod_owner_hold as OH
     out += import_owner(OH.load_file(hold_file or OH.PATH), p=p, now=now)
-    r = switch("family:relentless", True, "Relentless is retired (owner 2026-11-13, design/RimMandrake/"
-               "retired_loops_2026-11-13.md): its launch sites stay closed", idem="import:family:relentless", p=p,
-               now=now, per_ruling="retired_loops_2026-11-13")
-    out.append("family relentless OFF %s" % ("already imported" if r["replayed"] else r["act"]["id"]))
     try:
         import pipeline_pause as PP
         pz = PP.load_file() if hasattr(PP, "load_file") else PP.load()
