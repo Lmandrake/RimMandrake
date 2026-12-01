@@ -3,12 +3,13 @@
 
     previews.py gifs [NAME...]     one animated GIF per case: true scale (64 px a cell) and 4x, each beside a vanilla
                                    human, on the ground colour; plus a still strip per case for the judge
+    previews.py stills [NAME...]   rebuild just the still strips
     previews.py sheet              one MP4 of every case at 4x, from the tiles the gifs step kept
     previews.py bench              quads per frame and time per frame, per algorithm and design (JSON + table)
 
-Output: the showings folder (D:\\ClaudeWork\\rimmandrake\\showings\\flowworks_fountain_20261130\\, from the agent storage
-root); tiles in its scratch folder. Nothing here is committed but this script.
+All files, including sheet tiles and timing data, are written under --out DIR.
 """
+import argparse
 import json
 import os
 import subprocess
@@ -26,17 +27,7 @@ import jet  # noqa: E402
 REPO = HERE.parents[4]
 
 
-def storage_root():
-    r = subprocess.run([sys.executable, os.path.expanduser("~/dev/Lodestar/bin/lib/agent_storage.py")],
-                       capture_output=True, text=True, check=True).stdout.strip()
-    if not r:
-        raise SystemExit("agent_storage.py printed no root")
-    return Path(r)
-
-
-ROOT = storage_root()
-OUT = ROOT / "rimmandrake" / "showings" / "flowworks_fountain_20261130"
-TILES = ROOT / "scratch" / "fountain_jet_20261130_tiles"
+OUT = REPO / "Transient" / "fountain_painterly_20261130"
 W_ = jet.Case
 
 CASES = {
@@ -118,9 +109,9 @@ def frames_of(case):
 
 
 def still_ticks(case, ticks):
-    """The moments the judge sees: for the gauge, the middle of each of its five phases; else four evenly spaced."""
+    """Show five phases of the gauge, giving the off phase time to drain, or four evenly spaced moments."""
     if case.schedule == "gauge":
-        want = [round(sec * case.period_ticks / 12.0) for sec in (0.5, 2.5, 4.8, 7.5, 10.5)]
+        want = [round(sec * case.period_ticks / 12.0) for sec in (0.95, 2.5, 4.8, 7.5, 10.5)]
         return {min(ticks, key=lambda x: abs(x - w)) for w in want}
     return {ticks[0], ticks[len(ticks) // 4], ticks[len(ticks) // 2], ticks[3 * len(ticks) // 4]}
 
@@ -140,14 +131,66 @@ def sub_line(name, case, tick):
     return ", ".join(parts) + "  |  4x close look on the right"
 
 
-def gifs(names):
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "judge").mkdir(exist_ok=True)
-    TILES.mkdir(parents=True, exist_ok=True)
-    stats = {}
+def write_stills(out, name, stills):
+    """Four moments (five for the gauge) at 1x, enlarged by nearest neighbor, and at 4x."""
+    judge = out / "judge"
+    judge.mkdir(parents=True, exist_ok=True)
+    small, large = zip(*(stills[tick] for tick in sorted(stills)))
+    tile_w = large[0].width
+    small_h = small[0].height
+    width = (tile_w + 8) * len(large) - 8
+    mid_y = small_h + 50
+    large_y = mid_y + small_h * 2 + 23
+    strip = Image.new("RGB", (width, large_y + large[0].height), (30, 24, 20))
+    draw = ImageDraw.Draw(strip)
+    for i, (tick, a, b) in enumerate(zip(sorted(stills), small, large)):
+        x = i * (tile_w + 8)
+        t = tick / jet.TPS
+        case = CASES[name]
+        phase = f"   {jet.gauge_phase(t, case.P)}" if case.schedule == "gauge" else ""
+        draw.text((x + 8, 4), f"{t:.2f} s{phase}", font=_font(14), fill=(240, 232, 215))
+        draw.text((x + 8, 24), "64 px/cell", font=_font(11), fill=(204, 190, 173))
+        strip.paste(a, (x, 41))
+        strip.paste(a.resize((a.width * 2, small_h * 2), Image.NEAREST), (x, mid_y))
+        draw.text((x + 8, large_y - 17), "256 px/cell", font=_font(11), fill=(204, 190, 173))
+        strip.paste(b, (x, large_y))
+    strip.save(judge / f"{name}_stills.png")
+
+
+def stills(names, out=OUT):
+    for name in names:
+        case = CASES[name]
+        ticks, _ = frames_of(case)
+        images = {tick: (panel(im, 64), panel(im, 256))
+                  for tick in sorted(still_ticks(case, ticks))
+                  for im in [jet.frame(tick, case)]}
+        write_stills(out, name, images)
+
+
+def _save_gif(path, frames, step):
+    # A shared palette keeps shading and stone colors stable across frames.
+    picks = frames[::max(1, len(frames) // 12)]
+    sw, sh = frames[0].width // 2, frames[0].height // 2
+    sample = Image.new("RGB", (sw, sh * len(picks)))
+    for i, frame in enumerate(picks):
+        sample.paste(frame.resize((sw, sh), Image.Resampling.BOX), (0, sh * i))
+    palette = sample.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    pal = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
+    # GIF stores centiseconds. Round each frame boundary to keep the full loop on time.
+    boundaries = [round(i * step * 100 / jet.TPS) for i in range(len(frames) + 1)]
+    dur = [10 * (b - a) for a, b in zip(boundaries, boundaries[1:])]
+    pal[0].save(path, save_all=True, append_images=pal[1:], duration=dur, loop=0, optimize=False, disposal=1)
+
+
+def gifs(names, out=OUT):
+    tiles_dir = out / "work" / "tiles"
+    tiles_dir.mkdir(parents=True, exist_ok=True)
+    stats_path = out / "work" / "preview_stats.json"
+    stats = json.loads(stats_path.read_text()) if stats_path.exists() else {}
     for name in names:
         case = CASES[name]
         ticks, step = frames_of(case)
+        picks = still_ticks(case, ticks)
         frames, tiles, gms, rms, quads = [], [], [], [], []
         stills = {}
         for tk in ticks:
@@ -156,54 +199,31 @@ def gifs(names):
             t1 = time.perf_counter()
             im = jet.render(g, case)
             t2 = time.perf_counter()
-            gms.append((t1 - t0) * 1e3); rms.append((t2 - t1) * 1e3); quads.append(g.quads())
-            label = name.replace("_", "  ")
-            fr, a, b = compose(im, f"Fountain {label}", sub_line(name, case, tk))
+            gms.append((t1 - t0) * 1e3)
+            rms.append((t2 - t1) * 1e3)
+            quads.append(g.quads())
+            title = name.replace("_", " ")
+            fr, a, b = compose(im, f"Fountain {title}", sub_line(name, case, tk))
             frames.append(fr)
             tiles.append(np.asarray(b.resize((b.width // 2, b.height // 2), Image.LANCZOS)))
-            if tk in still_ticks(case, ticks):
+            if tk in picks:
                 stills[tk] = (a, b)
-        dur = round(1000 * step / jet.TPS)
-        pal = [f.quantize(colors=255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for f in frames]
-        gp = OUT / f"{name}.gif"
-        pal[0].save(gp, save_all=True, append_images=pal[1:], duration=dur, loop=0, optimize=False, disposal=1)
-        np.save(TILES / f"{name}.npy", np.stack(tiles))
-        # the judge's still strip: four moments at true scale (top), the same at 4x (bottom)
-        A = [v[0] for k, v in sorted(stills.items())]
-        B = [v[1] for k, v in sorted(stills.items())]
-        sw = sum(x.width for x in B) + 8 * (len(B) - 1)
-        sh = A[0].height * 3 + 8 + B[0].height
-        strip = Image.new("RGB", (sw, sh), (30, 24, 20))
-        x = 0
-        for a in A:                                       # true scale; below it the same pixels at 2x, nearest (a pixel view for the judge)
-            strip.paste(a, (x, 0))
-            x += a.width + 8
-        x = 0
-        for a in A:
-            big = a.resize((a.width * 2, a.height * 2), Image.NEAREST)
-            strip.paste(big, (x, A[0].height + 4)) if x + big.width <= sw else None
-            x += big.width + 8
-        x = 0
-        for b in B:
-            strip.paste(b, (x, A[0].height * 3 + 8))
-            x += b.width + 8
-        strip.save(OUT / "judge" / f"{name}_stills.png")
+        gp = out / f"{name}.gif"
+        _save_gif(gp, frames, step)
+        np.save(tiles_dir / f"{name}.npy", np.stack(tiles))
+        write_stills(out, name, stills)
         stats[name] = dict(frames=len(ticks), fps=round(jet.TPS / step, 1), geom_ms_mean=round(float(np.mean(gms)), 2),
                            geom_ms_max=round(float(np.max(gms)), 2), raster_ms_mean=round(float(np.mean(rms)), 1),
                            quads_mean=round(float(np.mean(quads)), 1), quads_max=int(np.max(quads)),
                            gif_mb=round(gp.stat().st_size / 1e6, 2))
+        stats_path.write_text(json.dumps(stats, indent=1) + "\n")
         print(name, stats[name], flush=True)
-    sp = OUT / "work" / "preview_stats.json"
-    sp.parent.mkdir(exist_ok=True)
-    old = json.loads(sp.read_text()) if sp.exists() else {}
-    old.update(stats)
-    sp.write_text(json.dumps(old, indent=1) + "\n")
 
 
-def sheet():
+def sheet(out_dir=OUT):
     """One MP4: every case's 4x tile in a grid, 12 s; a shorter loop repeats."""
     names = list(CASES)
-    tiles = {n: np.load(TILES / f"{n}.npy") for n in names}
+    tiles = {n: np.load(out_dir / "work" / "tiles" / f"{n}.npy", mmap_mode="r") for n in names}
     th, tw = tiles[names[0]].shape[1:3]
     cols = 6
     rows = (len(names) + cols - 1) // cols
@@ -212,7 +232,7 @@ def sheet():
     Wd += Wd % 2; H += H % 2
     fps = 30
     n_out = 12 * fps
-    out = OUT / "flowworks_fountain_all_cases_sheet.mp4"
+    out = out_dir / "flowworks_fountain_all_cases_sheet.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{Wd}x{H}", "-r", str(fps),
            "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -234,32 +254,50 @@ def sheet():
     print(out, "rc", rc, round(out.stat().st_size / 1e6, 2), "MB")
 
 
-def bench():
-    """Quads and time per frame of the pure function, per algorithm and design, water at full flow (geometry only: the
-    part a C# port would run each frame; the raster here is PIL and says nothing about the GPU)."""
+def bench(out=OUT):
+    """Geometry cost over 240 frames and sampled Pillow raster time, with water at full flow."""
     rows = {}
     for alg in ("ribbon", "pieces"):
         for dk in "ABC":
             c = jet.Case(dk, alg=alg)
-            q, ms = [], []
+            q, ms, raster = [], [], []
             for tk in range(0, 240):
                 t0 = time.perf_counter()
                 g = jet.geometry(tk, c)
                 ms.append((time.perf_counter() - t0) * 1e3)
                 q.append(g.quads())
+                if tk % 10 == 0:
+                    t0 = time.perf_counter()
+                    jet.render(g, c)
+                    raster.append((time.perf_counter() - t0) * 1e3)
             rows[f"{alg}_{dk}"] = dict(quads_mean=round(float(np.mean(q)), 1), quads_max=int(np.max(q)),
-                                       geom_ms_median=round(float(np.median(ms)), 2), geom_ms_max=round(float(np.max(ms)), 2))
+                                       geom_ms_median=round(float(np.median(ms)), 2), geom_ms_max=round(float(np.max(ms)), 2),
+                                       raster_ms_median=round(float(np.median(raster)), 2),
+                                       raster_ms_max=round(float(np.max(raster)), 2))
             print(alg, dk, rows[f"{alg}_{dk}"], flush=True)
-    (OUT / "work").mkdir(parents=True, exist_ok=True)
-    (OUT / "work" / "bench.json").write_text(json.dumps(rows, indent=1) + "\n")
+    (out / "work").mkdir(parents=True, exist_ok=True)
+    (out / "work" / "bench.json").write_text(json.dumps(rows, indent=1) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("gifs", "stills", "sheet", "bench"))
+    parser.add_argument("names", nargs="*", metavar="CASE")
+    parser.add_argument("--out", type=Path, default=OUT, metavar="DIR", help="directory for all generated files")
+    args = parser.parse_intermixed_args()
+    if args.names and args.command not in ("gifs", "stills"):
+        parser.error("case names are accepted only by gifs and stills")
+    if unknown := sorted(set(args.names) - CASES.keys()):
+        parser.error("unknown cases: " + ", ".join(unknown))
+    if args.command == "gifs":
+        gifs(args.names or list(CASES), args.out)
+    elif args.command == "stills":
+        stills(args.names or list(CASES), args.out)
+    elif args.command == "sheet":
+        sheet(args.out)
+    else:
+        bench(args.out)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["gifs"]:
-        gifs(sys.argv[2:] or list(CASES))
-    elif sys.argv[1:2] == ["sheet"]:
-        sheet()
-    elif sys.argv[1:2] == ["bench"]:
-        bench()
-    else:
-        print(__doc__)
+    main()

@@ -2,7 +2,7 @@
 
     geometry(tick, case) -> Geom    the quads of one frame: a function of the tick, the flow schedule, the wind, the
                                     temperature, the liquid, the design and the lit flag; nothing is carried between frames
-    render(geom, case) -> RGB image at 2x the ship canvas (512 x 768); previews.py scales it to 4x and to true scale
+    render(geom, case) -> RGB image at 2x the ship canvas, with padding for spray; previews.py scales it to 4x and true scale
 
 Units: pixels of the 256 x 384 ship canvas (256 px a cell, drawSize 1 x 1.5); time in seconds = tick / 60.
 Each stream has a screen origin and a local 3D frame: screen = origin + (X, Y*K - Z), K the basin's ellipse ratio.
@@ -22,7 +22,9 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
+
+import paint
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "NextArt_2026-11-29" / "fountain_three_aligned"
@@ -917,63 +919,6 @@ def _base(design_key):
     return _BASE_CACHE[design_key]
 
 
-def _surface(img, d, lq, geom, mask, lum):
-    """Paint the basin pools in the liquid's colour from the wet picture's painted luminance, with a moving shimmer;
-    ice when frozen; a fire glow when burning. Periodic in P."""
-    s = geom.surface
-    H, W = mask.shape
-    yy, xx = np.mgrid[0:H, 0:W]
-    L = lum.copy()
-    if lq.theta > 0.4:
-        L = 0.45 + (L - L[mask].mean()) * (0.35 if lq.theta < 0.8 else 0.2)   # thick: fewer, softer highlights
-    if s["frozen"]:
-        dark, light = np.array((150, 178, 200)), np.array((235, 244, 250))
-        L = 0.55 + 0.45 * (L - 0.5)
-    else:
-        dark, light = np.array(lq.surf_dark), np.array(lq.surf_light)
-        k = 2 * np.pi / s["P"]
-        L = L + 0.07 * np.sin(xx * 0.21 + yy * 0.37 - s["t"] * k * 6) * np.sin(xx * 0.13 - yy * 0.29 + s["t"] * k * 4)
-    L = np.clip(L, 0, 1)
-    rgb = dark[None, None, :] * (1 - L[..., None]) + light[None, None, :] * L[..., None]
-    if s["burning"]:
-        if lq.burns == "fast":
-            rgb = rgb * 0.5 + np.array((255, 170, 60)) * 0.5
-        else:
-            k = 2 * np.pi / s["P"]
-            emb = np.clip((np.sin(xx * 0.09 + s["t"] * k * 2) * np.sin(yy * 0.17 - xx * 0.05 - s["t"] * k) - 0.2) * 1.6, 0, 1)
-            rgb = rgb * (1 - 0.7 * emb[..., None]) + np.array((200, 70, 15)) * 0.7 * emb[..., None]
-    a = mask.astype(float)
-    alpha = 1.0 if (lq.theta > 0.4 or s["frozen"]) else 0.92
-    layer = np.zeros((H, W, 4), np.uint8)
-    layer[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
-    layer[..., 3] = (a * 255 * alpha).astype(np.uint8)
-    lay = Image.fromarray(layer, "RGBA").resize((W * SS, H * SS), Image.BILINEAR)
-    img.paste(lay, (PAD[0] * SS, PAD[1] * SS), lay)
-    if s["frozen"]:
-        dr = ImageDraw.Draw(img, "RGBA")
-        cx, cy, aa, bb = d.water
-        for q in range(9):                                     # cracks in the ice, a fixed pattern from the seed
-            h = hash01(q, 501, np.arange(8))
-            x0 = cx + (float(h[0]) - 0.5) * aa * 1.3; y0 = cy + (float(h[1]) - 0.5) * bb * 1.2
-            ptsc = [(x0, y0)]
-            for j in range(4):
-                hj = hash01(q, j, 502)
-                ptsc.append((ptsc[-1][0] + (float(hj) - 0.5) * 30, ptsc[-1][1] + (float(hash01(q, j, 503)) - 0.5) * 12))
-            ptsc = [((px + PAD[0]) * SS, (py + PAD[1]) * SS) for px, py in ptsc if mask[int(min(max(py, 0), H - 1)), int(min(max(px, 0), W - 1))]]
-            if len(ptsc) >= 2:
-                dr.line(ptsc, fill=(120, 150, 175, 150), width=SS)
-
-
-def _poly_ribbon(pts, w):
-    p = np.asarray(pts, float)
-    t = np.gradient(p, axis=0)
-    t /= (np.hypot(t[:, 0], t[:, 1])[:, None] + 1e-9)
-    n = np.stack([-t[:, 1], t[:, 0]], 1)
-    left = p + n * (w[:, None] / 2)
-    right = p - n * (w[:, None] / 2)
-    return np.vstack([left, right[::-1]]), t, n
-
-
 PAD = (64, 40)                # the preview canvas pads the 256 x 384 sprite: spray in the wind leaves the footprint
 
 
@@ -1005,122 +950,44 @@ def _canvas(design_key):
     return c
 
 
-def _flame_poly(x, y, h, w, lean, wob):
-    """A tongue of flame: a teardrop with a wavy tip, as a polygon."""
-    pts = []
-    n = 7
-    for i in range(n + 1):                                    # left side up
-        u = i / n
-        pts.append((x - w / 2 * math.sin(math.pi * (0.15 + 0.85 * (1 - u)) ) ** 0.6 * (1 - u) ** 0.35 * (1 + 0.2 * math.sin(u * 5 + wob)) + lean * h * u * u, y - h * u))
-    for i in range(n, -1, -1):                                # right side down
-        u = i / n
-        pts.append((x + w / 2 * math.sin(math.pi * (0.15 + 0.85 * (1 - u)) ) ** 0.6 * (1 - u) ** 0.35 * (1 + 0.2 * math.sin(u * 4 - wob)) + lean * h * u * u, y - h * u))
-    pts.append((x, y + w * 0.2))
-    return pts
-
-
 def render(geom: Geom, case: Case) -> Image.Image:
     d = DESIGNS[case.design]
     lq = LIQUIDS[case.liquid]
-    base, mask, lum = _base(case.design)
+    _, mask, lum = _base(case.design)
     img = _canvas(case.design)
     S = SS
-    has_liquid = geom.liquid_quads() > 0 or geom.surface.get("frozen")
-    if has_liquid:
-        _surface(img, d, lq, geom, mask, lum)
+    frozen = geom.surface.get("frozen")
+    pigment = paint.PIGMENTS["ice" if frozen else case.liquid]
+    if geom.liquid_quads() > 0 or frozen:
+        paint.surface(img, d, pigment, geom.surface, mask, lum, PAD, S)
+    if frozen:
+        paint.ice_cracks(img, d, mask, PAD, S, hash01)
     geom = _shift(geom, PAD[0], PAD[1])
-    dr = ImageDraw.Draw(img, "RGBA")
-    # rings on the surface
-    for rg in geom.rings:
-        for i in range(len(rg["x"])):
-            x, y, rx, ry = rg["x"][i] * S, rg["y"][i] * S, rg["rx"][i] * S, rg["ry"][i] * S
-            c = tuple(int(v) for v in rg["rgb"][i]) + (int(max(0, min(255, rg["alpha"][i]))),)
-            dr.ellipse([x - rx, y - ry, x + rx, y + ry], outline=c, width=max(1, S))
-    # ice
+    paint.landings(img, geom.rings, pigment, mask, PAD, S)
     for r in geom.ice:
-        poly, t_, n_ = _poly_ribbon(r["pts"] * S, r["w"] * S)
-        dr.polygon([tuple(p) for p in poly], fill=(214, 232, 244, 235), outline=(140, 168, 190, 255))
-        core, _, _ = _poly_ribbon(r["pts"] * S, r["w"] * S * 0.35)
-        dr.polygon([tuple(p) for p in core], fill=(250, 253, 255, 200))
-        if r["sheet"]:                                        # icicles along the lower edge of a sheet
-            p = r["pts"][-1]
+        paint.ribbon(img, r["pts"], r["w"], pigment, r["sheet"], 0., S)
+        if r["sheet"]:
+            x, y = r["pts"][-1]
             for q in range(5):
                 hx = (q - 2) * r["w"][-1] * 0.22
-                L = 4 + 5 * float(hash01(q, int(p[0]), 7))
-                dr.polygon([((p[0] + hx - 1.5) * S, p[1] * S), ((p[0] + hx + 1.5) * S, p[1] * S),
-                            ((p[0] + hx) * S, (p[1] + L) * S)], fill=(225, 240, 250, 240))
-    # ribbons: body, core, highlights that ride the flow
+                length = 4 + 5 * float(hash01(q, int(x), 7))
+                paint.ribbon(img, [(x + hx, y - 0.5), (x + hx, y + length)], [3., 0.25],
+                             pigment, False, 0., S)
     for r in geom.ribbons:
-        pts = r["pts"] * S
-        w = r["w"] * S
-        poly, t_, n_ = _poly_ribbon(pts, w)
-        dr.polygon([tuple(p) for p in poly], fill=tuple(r["body"]))
-        inner = 0.55 if not r["tar"] else 0.4
-        core, _, _ = _poly_ribbon(pts, w * inner)
-        dr.polygon([tuple(p) for p in core], fill=tuple(r["core"]))
-        hi = r["hi"]
-        ph = r["phase"]
-        for i in range(len(pts) - 1):
-            if (ph[i] < 0.45) == (ph[i + 1] < 0.45) and ph[i] < 0.45:
-                off = n_[i] * w[i] * (0.18 if not r["sheet"] else 0.0)
-                if r["sheet"]:
-                    for lane in (-0.3, 0.0, 0.3):
-                        o = n_[i] * w[i] * lane
-                        dr.line([tuple(pts[i] + o), tuple(pts[i + 1] + o)], fill=tuple(hi), width=max(1, int(S * 0.8)))
-                else:
-                    dr.line([tuple(pts[i] - off), tuple(pts[i + 1] - off)], fill=tuple(hi), width=max(1, int(S * 0.9)))
-    for s_ in geom.strands:
-        for i in range(len(s_["x0"])):
-            c = tuple(int(v) for v in s_["rgba"][i])
-            dr.line([(s_["x0"][i] * S, s_["y0"][i] * S), (s_["x1"][i] * S, s_["y1"][i] * S)], fill=c,
-                    width=max(1, int(s_["w"][i] * S)))
+        paint.ribbon(img, r["pts"], r["w"], pigment, r["sheet"], geom.surface["t"], S)
+    for strand in geom.strands:
+        for x0, y0, x1, y1, w in zip(strand["x0"], strand["y0"], strand["x1"], strand["y1"], strand["w"]):
+            paint.ribbon(img, [(x0, y0), (x1, y1)], [w, w], pigment, False, geom.surface["t"], S)
     for b in geom.blobs:
-        x, y, ux, uy, rr = b["x"] * S, b["y"] * S, b["ux"] * S, b["uy"] * S, b["r"] * S
-        for i in range(len(x)):
-            L = math.hypot(ux[i], uy[i]) + 1e-6
-            ex, ey = ux[i] / L, uy[i] / L
-            a_, b_ = max(L, rr[i] * 0.6), max(rr[i], 0.6)
-            ang = np.linspace(0, 2 * np.pi, 10, endpoint=False)
-            px = x[i] + ex * a_ * np.cos(ang) - ey * b_ * np.sin(ang)
-            py = y[i] + ey * a_ * np.cos(ang) + ex * b_ * np.sin(ang)
-            c = tuple(int(max(0, min(255, v))) for v in b["rgba"][i])
-            dr.polygon(list(zip(px.tolist(), py.tolist())), fill=c)
-            if b.get("hi") is not None and rr[i] > 1.2 * S:
-                hx, hy = x[i] - ex * a_ * 0.25 - 0.35 * rr[i], y[i] - ey * a_ * 0.25 - 0.35 * rr[i]
-                hr = max(0.5, rr[i] * 0.28)
-                dr.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=tuple(b["hi"]))
-    # smoke: soft puffs on their own layer, blurred
-    if any(len(s_["x"]) for s_ in geom.smoke):
-        from PIL import ImageFilter
-        sm = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ds = ImageDraw.Draw(sm, "RGBA")
-        for s_ in geom.smoke:
-            for i in range(len(s_["x"])):
-                x, y, r = s_["x"][i] * S, s_["y"][i] * S, s_["r"][i] * S
-                c = tuple(int(max(0, min(255, v))) for v in s_["rgba"][i])
-                ds.ellipse([x - r, y - r * 0.85, x + r, y + r * 0.85], fill=c)
-        sm = sm.filter(ImageFilter.GaussianBlur(3 * S))
-        img.paste(sm, (0, 0), sm)
-    # flames: a glow layer (blurred) under three layers of tongues
-    if any(len(f["x"]) for f in geom.flames):
-        from PIL import ImageFilter
-        fl = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        df = ImageDraw.Draw(fl, "RGBA")
-        slow = lq.burns == "slow"
-        cols = (((150, 25, 5), (220, 80, 10), (250, 170, 60)) if slow else
-                ((215, 60, 10), (250, 145, 25), (255, 238, 150)))
-        for f in geom.flames:
-            for i in range(len(f["x"])):
-                x, y, h, w, ln, heat = f["x"][i] * S, f["y"][i] * S, f["h"][i] * S, f["w"][i] * S, f["lean"][i], f["heat"][i]
-                if h < 1:
-                    continue
-                wob = float(f["wob"][i]) if "wob" in f else 0.0
-                for k_, (col, sc) in enumerate(zip(cols, (1.0, 0.7, 0.4))):
-                    al = int((120 + 55 * k_) * min(1.0, heat + 0.2))
-                    df.polygon(_flame_poly(x, y, h * sc, w * sc, ln, wob + k_), fill=col + (al,))
-        glow = fl.filter(ImageFilter.GaussianBlur(5 * S))
-        img.paste(glow, (0, 0), glow)
-        img.paste(fl, (0, 0), fl)
+        for x, y, ux, uy, r, rgba in zip(b["x"], b["y"], b["ux"], b["uy"], b["r"], b["rgba"]):
+            paint.droplet(img, x*S, y*S, ux*S, uy*S, r*S, pigment, rgba[3] / 255)
+    for cloud in geom.smoke:
+        for x, y, r, rgba in zip(cloud["x"], cloud["y"], cloud["r"], cloud["rgba"]):
+            paint.smoke(img, x*S, y*S, r*S, rgba)
+    for flames in geom.flames:
+        vals = (flames[key] for key in ("x", "y", "h", "w", "lean", "heat", "wob"))
+        for x, y, h, w, lean, heat, wobble in zip(*vals):
+            paint.flame(img, x*S, y*S, h*S, w*S, lean, heat, wobble, lq.burns == "slow")
     return img
 
 

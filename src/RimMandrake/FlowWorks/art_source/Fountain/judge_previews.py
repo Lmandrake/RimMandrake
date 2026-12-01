@@ -42,7 +42,7 @@ WHAT = {
     "full": "full flow, calm, warm",
     "piecesonly": "ALGORITHM 'pieces only': every parcel of liquid is a droplet quad from the spout to the landing",
     "gauge": "the flow as a gauge over a 12 s loop: off, climbing, full height, sagging and sputtering, backed up (a "
-             "burble); the five stills are the middle of each phase, in that order (0.5, 2.5, 4.8, 7.5, 10.5 s)",
+             "burble); the five stills are in that order (0.95, 2.5, 4.8, 7.5, 10.5 s)",
     "wind_light": "light wind blowing east (to the right)", "wind_moderate": "moderate wind blowing east",
     "wind_strong": "strong wind blowing east",
     "frozen": "below freezing: the jet is an ice picture, still (nothing flows)",
