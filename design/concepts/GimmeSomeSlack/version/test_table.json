@@ -9321,6 +9321,61 @@
     "ran": false,
     "why": "live: this run is offline only; entry exists in the code"
    }
+  },
+  "T_REJOIN_CLEARS_CUT_OFFLINE": {
+   "id": "T_REJOIN_CLEARS_CUT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest RejoinClearsCut",
+   "observes": "the shipped rule AerialMath.CutSpansRejoined, run as CompAerialAnchor.TryLink runs it (add the link, take down each span the rule returns): three anchors A, B, C in a row, A-C cut; after A-B only A-C stays cut; after B-C no A-C link is left (so no fallen half and no shock); the order of the links and the side they are made from do not matter; a cut span whose far end no up span reaches stays, a path through another cut span joins nothing, a cut span of another line stays; the switch off clears nothing; a range sweep of 5832 cases against union-find; the Verse bindings (TryLink -> ClearRejoinedCuts -> Unlink, which takes both fallen halves; every span is made in TryLink alone; the Mod Settings switch). Red on a stub of today's behaviour (no span cleared): 11 checks FAIL, 244/255",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
+   ],
+   "new": true,
+   "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "built_in_stage": "3",
+   "for_bar": "rejoined_cut_wire_leaves_ground"
+  },
+  "sc_rejoin_clears_cut_wire": {
+   "id": "sc_rejoin_clears_cut_wire",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py",
+   "entry": "main",
+   "entry_exists": true,
+   "new": true,
+   "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+   "observes": "walk station 48 staged as the player meets it: a battery and west mast A, east mast C 16 cells away, A-C linked and cut at its middle (both halves fall, the west half live); middle mast B built on the cut, linked to A then to C through CompAerialAnchor.TryLink (the Link wire gizmo's own call). Reads the aerial census: after A-B the cut stays; after B-C no A-C link, no fallen half, no shock cell in the station, no shock orphan; A-B and B-C up. Planted: the rejoinClearsCut switch off makes 48_rejoined_cut_cleared FAIL",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs"
+   ],
+   "why_game": "the fallen halves, their shock contacts and the spans are game objects (CompAerialAnchor, RM_MapComponent_Aerial), read only in the running game",
+   "cheaper_why": "the offline row T_REJOIN_CLEARS_CUT_OFFLINE decides the rule and reads the bindings as text; only the game shows that the real TryLink, Unlink and the contact rebuild take the fallen halves and their shock cells off the map. The scene is the cheapest live form: one staged station, state reads only, no picture judged, about a minute of game time",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py <out dir> (game up on the gimmesomeslack tier, bridge held); planted: add --planted",
+   "built_in_stage": "3",
+   "for_bar": "rejoined_cut_wire_leaves_ground",
+   "contract": {
+    "kind": "A",
+    "claim": "after the player links poles so that wire joins the two ends of a cut overhead wire again, none of that cut wire is left on the ground",
+    "entry_point": "CompAerialAnchor.TryLink through AerialProbe link: (the Link wire gizmo's own call), on walk station 48",
+    "valid_opportunity": "A-C is Cut at both ends, each end holds its fallen half, and the live west half gives shock cells in the station (row 48_cut_staged; else COULD NOT LOOK)",
+    "success": "after A-B only, A-C is still cut with both halves; after B-C, no A-C link at either end, no fallen half, no shock cell in the station and no shock orphan",
+    "forbidden_effects": "A-B or B-C not up after its link; a fallen wire on the middle mast",
+    "end": "the reads after the second link and 30 ticks"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "live: recorded in version/in_game/early_rows.jsonl"
+   }
   }
  },
  "bars": [
@@ -11315,6 +11370,28 @@
    "every_decider_runnable_today": false,
    "any_test_runnable_today": true,
    "any_decider_runnable_today": true
+  },
+  {
+   "id": "rejoined_cut_wire_leaves_ground",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_REJOIN_CLEARS_CUT_OFFLINE",
+    "sc_rejoin_clears_cut_wire"
+   ],
+   "supports": [
+    "T_SETTINGS_SWEEP_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796142581660397856"
+   ],
+   "offline_decides": [
+    "T_REJOIN_CLEARS_CUT_OFFLINE"
+   ],
+   "new_in": "0.3.0",
+   "fast_add": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+   "covered_by_leaves": []
   }
  ]
 }

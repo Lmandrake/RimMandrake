@@ -20,5 +20,9 @@ Lock commit: `285afbd29e3e26147916146f558cc48a38b9fb76`. Written by `maturation.
 
 ## Counts at the lock
 
-- Bars: **66**, the ids in `locked_bars.json`.
+- Bars: **67**, the ids in `locked_bars.json` (66 at the lock; `rejoined_cut_wire_leaves_ground` added 2026-12-01 by his word).
 - A locked file changed after the lock ONLY in test text, check wording or bookkeeping fields is re-pinned here with a journal line; a changed bar is his card (re-pin rule, 2026-11-14).
+
+## Bars added after the lock
+
+- `rejoined_cut_wire_leaves_ground` (added 2026-12-01, his word: OWNER:1796142581660397856, fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS; an inventory row of `design/concepts/GimmeSomeSlack/record.json`): After the player links poles so that wire joins the two ends of a cut overhead wire again, none of that cut wire is left on the ground.

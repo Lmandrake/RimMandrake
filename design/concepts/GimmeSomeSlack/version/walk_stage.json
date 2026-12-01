@@ -1,6 +1,6 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (walk_list_030.json).",
+ "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (walk_list_030.json). Station 48: fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (review/station_048_rejoin.py).",
  "save": "GSS_030_WALK_REBUILT_20261201_074844",
  "rebuild": {
   "why": "the steps that made the 0.2.0 walk map: the review map (stations 1-31), visit 2's stand (32, 33), lamp ticks (vanilla's PowerNetTick lights a lamp only after ticks: lesson 20261124T173325Z-BENCH-stage-lamps-need-ticks), the close-out stations (34-38)",
@@ -27,6 +27,13 @@
    },
    {
     "run": "src/RimMandrake/GimmeSomeSlack/review/stations_030.py",
+    "args": [
+     "{out}",
+     "--stage-only"
+    ]
+   },
+   {
+    "run": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py",
     "args": [
      "{out}",
      "--stage-only"
@@ -457,6 +464,15 @@
     93,
     22,
     9
+   ]
+  },
+  {
+   "name": "48_rejoined_cut_wire_leaves_ground",
+   "rect": [
+    16,
+    41,
+    24,
+    11
    ]
   }
  ]

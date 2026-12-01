@@ -1102,6 +1102,26 @@
     "selftest_gimmesomeslack.py corner checks red on the parent, green 5930/5930",
     "live_probes/cord_entry_pump_live.py SUCCESS on b1c4092b41, Steve1 2026-11-29 (design/concepts/GimmeSomeSlack/version/evidence/cord_entry_live_20261129/run3_build2_success.json)"
    ]
+  },
+  {
+   "id": "rejoined_cut_wire_leaves_ground",
+   "what": "After the player links poles so that wire joins the two ends of a cut overhead wire again, none of that cut wire is left on the ground.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs"
+   ],
+   "proof": "live",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796142581660397856",
+   "source": [
+    "OWNER:1796142581660397856"
+   ],
+   "speaker": "owner 2026-12-01",
+   "quote": "FIX: Power poles: [Image #1] I inserted another pole between the first two (within range of linking now) and linking them added the new lines but left the old broken ones on the ground. That's wrong behavior. Linking should have repaired the old lines.",
+   "note": "fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS, his walk of 0.3.0, station 43; walk station 48"
   }
  ],
  "contradictions": [
