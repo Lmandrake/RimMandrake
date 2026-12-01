@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_outside_review_lander.py",
+  "seconds": 20,
+  "inputs": [
+    "src/RimMandrake/rimflow/outside_review_lander.py",
+    "src/RimMandrake/rimflow/selftest_outside_review_lander.py"
+  ],
+  "_why": "the outside reviewer's branch lander (RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT)"
+}

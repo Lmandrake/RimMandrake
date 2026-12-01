@@ -1,0 +1,11 @@
+# Every 15 min - see rm-outside-review-land.service.
+[Unit]
+Description=RimMandrake Workshop Pipeline: outside reviewer branch lander, every 15 min
+
+[Timer]
+OnBootSec=9min
+OnUnitActiveSec=15min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

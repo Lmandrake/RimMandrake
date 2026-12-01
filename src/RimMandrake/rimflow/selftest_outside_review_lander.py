@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""selftest_outside_review_lander.py: the outside reviewer's records-only branches land; a branch that changes code waits.
+
+Each case is real git: a local bare origin, a reviewer clone that pushes branches outside-review/<ID>, and the
+lander's clone. The publish is a stand-in (commit the named paths, push to main): ./publish itself is not under test.
+Item: RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT. Page:
+design/specs/2026-11-30-outside-review-lander/boundary.md
+
+    python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import outside_review_lander as L  # noqa: E402
+
+FAILS = []
+REC, FLG, LOG = L.RECORDS, L.FLAGS, L.LOG
+POL = "design/specs/x/polish.md"
+
+
+def check(ok, what, got=None):
+    print("  %s %s%s" % ("PASS" if ok else "FAIL", what, "" if ok or got is None else "  (got %r)" % (got,)))
+    if not ok:
+        FAILS.append(what)
+
+
+def git(cwd, *a):
+    # budget: danger=a hung local git call in a fixture stops the selftest; longest=under 1 s (local repo)
+    r = subprocess.run(["git", "-C", cwd] + list(a), capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (" ".join(a), r.stderr))
+    return r.stdout
+
+
+def rec(n):
+    return json.dumps({"file": "src/f%s.py" % n, "verdict": "clean", "n": n})
+
+
+def put(cwd, path, text):
+    full = os.path.join(cwd, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w") as f:
+        f.write(text)
+
+
+def get(cwd, rev, path):
+    """-> the file at rev; None when rev's tree has no such path (a failing git raises)."""
+    if not git(cwd, "ls-tree", "--name-only", rev, "--", path).strip():
+        return None
+    return git(cwd, "show", "%s:%s" % (rev, path))
+
+
+class World:
+    def __init__(self):
+        self.d = tempfile.mkdtemp(prefix="orl_")
+        self.origin = os.path.join(self.d, "origin.git")
+        self.rev = os.path.join(self.d, "reviewer")
+        self.land = os.path.join(self.d, "lander")
+        self.state = os.path.join(self.d, "state")
+        git(self.d, "init", "-q", "--bare", "-b", "main", self.origin)
+        git(self.d, "clone", "-q", self.origin, self.rev)
+        for k, v in (("user.email", "t@t"), ("user.name", "t")):
+            git(self.rev, "config", k, v)
+        put(self.rev, REC, rec(0) + "\n")
+        put(self.rev, LOG, "# log\n\n## PREFLIGHT\n- result: ran\n")
+        put(self.rev, POL, "# polish\n- line one\n- line two\n- line three\n")
+        put(self.rev, "src/x.py", "x = 1\n")
+        git(self.rev, "add", "-A")
+        git(self.rev, "commit", "-q", "-m", "base")
+        git(self.rev, "push", "-q", "origin", "HEAD:main")
+        git(self.d, "clone", "-q", self.origin, self.land)
+        for k, v in (("user.email", "t@t"), ("user.name", "t")):
+            git(self.land, "config", k, v)
+        self.needs, self.pubs = [], []
+        os.environ["RM_OUTSIDE_REVIEW_LAND_DIR"] = self.state
+
+    def main_commit(self, edits, msg="main moves"):
+        """A commit straight on origin/main (another landing)."""
+        git(self.rev, "checkout", "-q", "main")
+        git(self.rev, "pull", "-q", "--rebase", "origin", "main")
+        for p, t in edits.items():
+            put(self.rev, p, t)
+        git(self.rev, "commit", "-q", "-am", msg)
+        git(self.rev, "push", "-q", "origin", "HEAD:main")
+
+    def branch(self, name, edits, append=None, start="origin/main"):
+        """A reviewer branch outside-review/<name> from start: edits replace files, append adds to them."""
+        git(self.rev, "fetch", "-q", "origin")
+        git(self.rev, "checkout", "-q", "-B", "w-" + name, start)
+        for p, t in (edits or {}).items():
+            put(self.rev, p, t)
+        for p, t in (append or {}).items():
+            cur = open(os.path.join(self.rev, p)).read() if os.path.exists(os.path.join(self.rev, p)) else ""
+            put(self.rev, p, cur + t)
+        git(self.rev, "add", "-A")
+        git(self.rev, "commit", "-q", "-m", "outside review: " + name)
+        git(self.rev, "push", "-q", "origin", "HEAD:refs/heads/outside-review/" + name)
+        git(self.rev, "checkout", "-q", "main")
+
+    def publish(self, root, msg, paths):
+        self.pubs.append(paths)
+        git(root, "add", "--", *paths)
+        git(root, "commit", "-q", "-m", msg, "--", *paths)
+        git(root, "push", "-q", "origin", "HEAD:main")
+        return git(root, "rev-parse", "HEAD").strip(), "PUBLISHED"
+
+    def tick(self, **fx):
+        f = {"pause": lambda now: None, "off": lambda: None, "need": lambda t, now: self.needs.append(t),
+             "publish": self.publish}
+        f.update(fx)
+        return L.tick(root=self.land, apply=True, fx=f)
+
+    def origin_text(self, path):
+        return get(self.origin, "main", path)
+
+    def done(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+
+def by(r, name):
+    return [b for b in r.get("branches") or [] if b["branch"] == "outside-review/" + name][0]
+
+
+def t_records_only_branch_lands():
+    w = World()
+    try:
+        w.branch("A", {FLG: json.dumps({"file": "src/f1.py", "flag": "x"}) + "\n"},
+                 append={REC: rec(1) + "\n", LOG: "\n## A\n- result: PROBLEM\n"})
+        w.main_commit({REC: rec(0) + "\n" + rec(9) + "\n"}, "a hand landing on main")
+        w.branch("B", {"src/x.py": "x = 2\n"}, append={REC: rec(2) + "\n", LOG: "\n## B\n- result: PROBLEM\n"})
+        code, r = w.tick()
+        check(code == L.OK and r["status"] == "landed", "the beat lands", (code, r.get("status"), r.get("why")))
+        check(by(r, "A")["class"] == "lands", "the records-only branch is classed lands", by(r, "A"))
+        check(w.origin_text(REC) == rec(0) + "\n" + rec(9) + "\n" + rec(1) + "\n",
+              "main's record lines stay in order and the branch's new line follows, once", w.origin_text(REC))
+        check(w.origin_text(FLG) == json.dumps({"file": "src/f1.py", "flag": "x"}) + "\n",
+              "the branch's flag line lands", w.origin_text(FLG))
+        check(len(w.pubs) == 1, "one publish lands the paths", w.pubs)
+        b = by(r, "B")
+        check(b["class"] == "waits" and "src/x.py" in b["why"], "the branch that changes src/ waits, named with its path",
+              b)
+        check(w.origin_text("src/x.py") == "x = 1\n", "its change stays off main")
+        check(rec(2) not in w.origin_text(REC), "its record stays off main")
+        check(r.get("waiting") == ["outside-review/B"], "the reading names it", r.get("waiting"))
+        check(len(w.needs) == 1 and "outside-review/B" in w.needs[0] and "planted fault" in w.needs[0],
+              "one line names it for a reader", w.needs)
+    finally:
+        w.done()
+
+
+def t_a_landed_branch_is_skipped():
+    w = World()
+    try:
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        w.branch("B", {"src/x.py": "x = 2\n", FLG: json.dumps({"file": "src/x.py", "flag": "y"}) + "\n"},
+                 append={REC: rec(2) + "\n"})
+        w.tick()
+        n = len(w.pubs)
+        code, r = w.tick()
+        check(code == L.OK and len(w.pubs) == n, "a second beat publishes nothing", (code, r.get("status"), w.pubs))
+        check(by(r, "A")["class"] == "landed", "the landed branch reads landed", by(r, "A"))
+        w.main_commit({REC: w.origin_text(REC) + rec(2) + "\n"}, "the Conductor lands B's record and refuses its change")
+        code, r = w.tick()
+        check(by(r, "B")["class"] == "landed", "a waiting branch whose record lines are on main reads landed, its "
+              "refused flag off main", by(r, "B"))
+        check(len(w.pubs) == n, "and nothing is published for it", w.pubs)
+    finally:
+        w.done()
+
+
+def t_the_log_never_loses_a_line():
+    w = World()
+    try:
+        w.branch("A", None, append={LOG: "\n## A\n- result: CLEAN\n"})
+        w.branch("B", None, append={LOG: "\n## A\n- result: CLEAN\n\n## B\n- result: CLEAN"})  # no last newline
+        w.tick()
+        got = w.origin_text(LOG)
+        check(got is not None and got.rstrip("\n").endswith("## B\n- result: CLEAN") and got.count("## A") == 1,
+              "the newest branch's log is taken when it keeps main's lines", got)
+        w.main_commit({LOG: got.rstrip("\n") + "\n\n## CONDUCTOR NOTE\n- by hand\n"}, "a hand line in the log")
+        w.branch("C", None, append={REC: rec(3) + "\n", LOG: "\n## C\n- result: CLEAN\n"},
+                 start="origin/outside-review/B")
+        w.tick()
+        got2 = w.origin_text(LOG)
+        check(all(x in got2.split("\n") for x in got.rstrip("\n").split("\n")) and "## CONDUCTOR NOTE" in got2,
+              "no line of main's log is removed", got2)
+        check("## C" in got2 and got2.count("## B") == 1, "the landing branch's new block is appended once", got2)
+    finally:
+        w.done()
+
+
+def t_polish_merges_or_waits():
+    w = World()
+    try:
+        base = ["- l%d" % i for i in range(1, 10)]
+        w.main_commit({POL: "\n".join(base) + "\n"}, "a longer polish list")
+        w.branch("A", {POL: "\n".join(x for x in base if x != "- l5") + "\n"})           # takes line five
+        w.branch("B", {POL: "\n".join(["- l1 by B"] + base[1:]) + "\n"})
+        w.main_commit({POL: "\n".join(["- l1 by main"] + base[1:] + ["- l10"]) + "\n"})
+        code, r = w.tick()
+        got = w.origin_text(POL)
+        check(by(r, "A")["class"] == "lands", "a polish change classes lands", by(r, "A"))
+        want = "\n".join(["- l1 by main"] + [x for x in base[1:] if x != "- l5"] + ["- l10"]) + "\n"
+        check(got == want, "it merges three-way: its line goes and main's own changes stay", got)
+        b = by(r, "B")
+        check(b["class"] == "waits" and POL in b["why"], "a polish change that conflicts waits, named with its file", b)
+    finally:
+        w.done()
+
+
+def t_a_bad_record_waits():
+    w = World()
+    try:
+        w.branch("A", None, append={REC: "not json\n"})
+        w.branch("B", {REC: ""})
+        before = w.origin_text(REC)
+        code, r = w.tick()
+        check(by(r, "A")["class"] == "waits" and "JSON" in by(r, "A")["why"], "a line that is not JSON waits", by(r, "A"))
+        check(by(r, "B")["class"] == "waits" and "removes" in by(r, "B")["why"], "a branch that removes a line waits",
+              by(r, "B"))
+        check(w.origin_text(REC) == before and not w.pubs, "no line of either lands", w.origin_text(REC))
+    finally:
+        w.done()
+
+
+def t_a_waiting_branch_is_named_once():
+    w = World()
+    try:
+        w.branch("B", {"src/x.py": "x = 2\n"}, append={REC: rec(2) + "\n"})
+        w.tick()
+        w.tick()
+        check(len(w.needs) == 1, "two beats on one tip write one line", w.needs)
+        w.branch("B", {"src/x.py": "x = 3\n"}, start="origin/outside-review/B")
+        w.tick()
+        check(len(w.needs) == 2, "a new tip is named again", w.needs)
+    finally:
+        w.done()
+
+
+def t_pause_and_off_stop_it():
+    w = World()
+    try:
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        w.branch("B", {"src/x.py": "x = 2\n"}, append={REC: rec(2) + "\n"})
+        code, r = w.tick(pause=lambda now: "the owner's pause")
+        check(code == L.PAUSED and r["status"] == "paused" and "pause" in r["why"], "the pause stops the beat",
+              (code, r))
+        code, r = w.tick(off=lambda: "pipe off family:outside_review_land")
+        check(code == L.PAUSED and "pipe off" in r["why"], "pipe off stops the beat", (code, r))
+
+        def boom(now):
+            raise OSError("db locked")
+        code, r = w.tick(pause=boom)
+        check(code == L.PAUSED and "could not be read" in r["why"], "an unreadable pause store is a pause", (code, r))
+        check(not w.pubs and not w.needs, "nothing published and nobody named", (w.pubs, w.needs))
+    finally:
+        w.done()
+
+
+def t_could_not_look_is_not_zero():
+    w = World()
+    try:
+        code, r = w.tick()
+        check(code == L.OK and r["status"] == "no_branches", "an origin with no branch reads no_branches", (code, r))
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        code, r = w.tick(publish=lambda root, msg, paths: (False, "push refused: hook said no"))
+        check(code == L.NOT_LANDED and r["status"] == "not_landed" and "hook said no" in r["why"],
+              "a failed publish reads not_landed with its words", (code, r))
+        git(w.land, "checkout", "-q", "--", ".")
+        git(w.land, "remote", "set-url", "origin", os.path.join(w.d, "gone.git"))
+        code, r = w.tick()
+        check(code == L.COULD_NOT_LOOK and r["status"] == "could_not_look" and "fetch" in r["why"],
+              "a failed fetch reads could_not_look with its cause", (code, r))
+        check(json.load(open(os.path.join(w.state, "reading.json")))["status"] == "could_not_look",
+              "the reading file says so")
+    finally:
+        w.done()
+
+
+def t_a_behind_clone_levels_first():
+    w = World()
+    try:
+        w.main_commit({REC: rec(0) + "\n" + rec(9) + "\n"})          # the lander's clone has not pulled this
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        code, r = w.tick()
+        check(code == L.OK and r["status"] == "landed", "a behind clone pulls first and lands", (code, r))
+        check(w.origin_text(REC) == rec(0) + "\n" + rec(9) + "\n" + rec(1) + "\n", "with every line", w.origin_text(REC))
+        w.main_commit({REC: w.origin_text(REC) + rec(8) + "\n"})
+        w.branch("C", None, append={REC: rec(3) + "\n"})
+        put(w.land, REC, "a dirty edit\n")
+        code, r = w.tick()
+        check(code == L.COULD_NOT_LOOK and REC in r["why"] and "refused" in r["why"],
+              "a refused pull writes nothing and names the path", (code, r))
+        check(open(os.path.join(w.land, REC)).read() == "a dirty edit\n", "the dirty file is untouched")
+    finally:
+        w.done()
+
+
+def main():
+    for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
+              t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
+              t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_behind_clone_levels_first):
+        print(t.__name__)
+        t()
+    print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

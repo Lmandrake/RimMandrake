@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""outside_review_lander.py: land the outside reviewer's records-only branches; name each branch that changes code.
+
+The outside reviewer (roles/outside_reviewer.md) works on macOS, where ./publish cannot run, so each result comes on a
+branch origin/outside-review/<TICKET ID>. One beat:
+  - a branch that changes only the reviewer's records, its flags, a polish.md and its log lands: its new record and
+    flag lines are joined to main's files, its polish.md merges three-way, the log comes from the newest branch when it
+    removes no line of main's log, and one ./publish lands the paths;
+  - a branch that changes any other path (a file under src/) waits: one NEEDS CONDUCTOR line names it, once per tip,
+    for a reader who runs the changed test on Archmagi on the real code and on a planted fault;
+  - a branch already landed (its join changes nothing, or its record lines are on main) is skipped.
+
+Page: design/specs/2026-11-30-outside-review-lander/boundary.md. Item: RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT.
+
+    outside_review_lander.py plan            what one beat would do; writes nothing
+    outside_review_lander.py tick --apply    one beat (the unit rm-outside-review-land.service)
+
+Exit 0 done (landed, nothing to land, or no branches); 2 could not look; 3 paused or off; 4 written but not landed.
+Reading: <dispatcher state>/outside_review_land/reading.json.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+
+FAMILY = "outside_review_land"
+PREFIX = "outside-review/"
+RECORDS = "infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl"
+FLAGS = "infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl"
+LOG = "infrastructure/agents/outside_reviewer_log.md"
+JOINED = (RECORDS, FLAGS)
+OK, COULD_NOT_LOOK, PAUSED, NOT_LANDED = 0, 2, 3, 4
+
+GIT_TIMEOUT_S = 1800  # budget: class=call
+PUBLISH_TIMEOUT_S = 21600  # budget: class=publish
+
+
+class CouldNotLook(Exception):
+    pass
+
+
+def git(root, *args, ok_codes=(0,)):
+    """-> stdout. Raises CouldNotLook with git's words when git cannot answer."""
+    try:
+        r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, errors="replace",
+                           stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise CouldNotLook("git %s: %s" % (args[0], e))
+    if r.returncode not in ok_codes:
+        raise CouldNotLook("git %s exit %d: %s" % (" ".join(args[:2]), r.returncode, (r.stderr or r.stdout).strip()))
+    return r.stdout
+
+
+def blob(root, rev, path):
+    """-> the file's text at rev, or None when rev has no such file."""
+    if not git(root, "ls-tree", "--name-only", rev, "--", path).strip():
+        return None
+    return git(root, "show", "%s:%s" % (rev, path))
+
+
+def lines(text):
+    """The lines of a file, each without its newline; blank lines dropped (a jsonl holds none that count)."""
+    return [x.rstrip("\r") for x in (text or "").split("\n") if x.strip()]
+
+
+def log_lines(text):
+    """A log's lines, each without its newline; one missing last newline is no difference."""
+    out = (text or "").split("\n")
+    if out and out[-1] == "":
+        out.pop()
+    return out
+
+
+def is_subsequence(small, big):
+    it = iter(big)
+    return all(any(x == y for y in it) for x in small)
+
+
+def allowed(path):
+    return path in JOINED or path == LOG or path == "polish.md" or path.endswith("/polish.md")
+
+
+def branches(root):
+    """-> [(name, tip, commit time)] of origin/outside-review/*, oldest commit first."""
+    out = git(root, "for-each-ref", "--format=%(refname:strip=4)%00%(objectname)%00%(committerdate:unix)",
+              "refs/remotes/origin/" + PREFIX)
+    rows = []
+    for ln in out.splitlines():
+        name, tip, ct = ln.split("\0")
+        rows.append((name, tip, int(ct or 0)))
+    return sorted(rows, key=lambda r: (r[2], r[0]))
+
+
+def read_branch(root, main, name, tip):
+    """-> dict: name, tip, base, paths (status, path), files {path: (base text, tip text)}."""
+    base = git(root, "merge-base", tip, main).strip()
+    st = git(root, "diff", "--name-status", "--no-renames", base, tip)
+    paths = []
+    for ln in st.splitlines():
+        if ln.strip():
+            s, p = ln.split("\t", 1)
+            paths.append((s, p))
+    files = {}
+    for s, p in paths:
+        if allowed(p) and s != "D":
+            files[p] = (blob(root, base, p), blob(root, tip, p))
+    return {"name": name, "tip": tip, "base": base, "paths": paths, "files": files}
+
+
+def new_lines(base_text, tip_text):
+    """-> (the tip's lines that its base lacks, the base's lines that the tip removed)."""
+    b, t = lines(base_text), lines(tip_text)
+    bs, ts = set(b), set(t)
+    return [x for x in t if x not in bs], [x for x in b if x not in ts]
+
+
+def bad_record(line):
+    try:
+        return not isinstance(json.loads(line), dict)
+    except ValueError:
+        return True
+
+
+def merge3(cur, base, theirs):
+    """-> (merged text, conflict) by git merge-file on three temp files."""
+    with tempfile.TemporaryDirectory() as d:
+        fs = []
+        for n, t in (("cur", cur), ("base", base), ("theirs", theirs)):
+            p = os.path.join(d, n)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(t or "")
+            fs.append(p)
+        try:
+            r = subprocess.run(["git", "merge-file", "-p"] + fs, capture_output=True, text=True, errors="replace",
+                               stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise CouldNotLook("git merge-file: %s" % e)
+        if r.returncode < 0 or r.returncode > 127:
+            raise CouldNotLook("git merge-file exit %d: %s" % (r.returncode, r.stderr.strip()))
+        return r.stdout, r.returncode != 0
+
+
+def join_branch(b, cur):
+    """Join one records-only branch into cur ({path: text}, changed in place). -> None, or why it waits."""
+    staged = {}
+    for p in JOINED:
+        if p not in b["files"]:
+            continue
+        base_t, tip_t = b["files"][p]
+        add, gone = new_lines(base_t, tip_t)
+        if gone:
+            return "%s: the branch removes %d line(s) of its base" % (p, len(gone))
+        bad = [x for x in add if bad_record(x)]
+        if bad:
+            return "%s: a new line is not a JSON object: %s" % (p, bad[0])
+        have = cur.get(p) or ""
+        main_set = set(lines(have))
+        fresh = []
+        for x in add:
+            if x not in main_set:
+                fresh.append(x)
+                main_set.add(x)
+        if fresh:
+            if have and not have.endswith("\n"):
+                have += "\n"
+            staged[p] = have + "".join(x + "\n" for x in fresh)
+    for p, (base_t, tip_t) in b["files"].items():
+        if p in JOINED or p == LOG:
+            continue
+        merged, conflict = merge3(cur.get(p) or "", base_t or "", tip_t or "")
+        if conflict:
+            return "%s: the polish change does not merge with main's" % p
+        if merged != (cur.get(p) or ""):
+            staged[p] = merged
+    cur.update(staged)
+    return None
+
+
+def log_block(b):
+    """-> the lines that the branch appended to its base's log, or None when the branch did more than append."""
+    if LOG not in b["files"]:
+        return None
+    base, tip = log_lines(b["files"][LOG][0]), log_lines(b["files"][LOG][1])
+    if tip[:len(base)] != base:
+        return None
+    return tip[len(base):]
+
+
+def log_entries(block):
+    """-> the entries of a log block: each run of lines from one '## ' heading to the next, blank edges dropped."""
+    out, cur = [], []
+    for x in block:
+        if x.startswith("## ") and cur:
+            out.append(cur)
+            cur = []
+        cur.append(x)
+    if cur:
+        out.append(cur)
+    out = ["\n".join(e).strip("\n") for e in out]
+    return [e for e in out if e.strip()]
+
+
+def plan(root, fetch=True, main="origin/main"):
+    """-> the plan dict: status, branches (each with its class and why), writes {path: text}, log (how it was taken)."""
+    if fetch:
+        git(root, "fetch", "-q", "origin", "main")
+        git(root, "fetch", "-q", "--prune", "origin",
+            "+refs/heads/%s*:refs/remotes/origin/%s*" % (PREFIX, PREFIX))
+    rows = branches(root)
+    out = {"status": "no_branches" if not rows else "planned", "main": git(root, "rev-parse", main).strip(),
+           "branches": [], "writes": {}, "log": None}
+    if not rows:
+        return out
+    paths = set(JOINED) | {LOG}
+    read = [read_branch(root, main, n, t) for n, t, _ in rows]
+    for b in read:
+        paths |= set(b["files"])
+    main_text = {p: blob(root, main, p) for p in sorted(paths)}
+    cur = {p: t for p, t in main_text.items() if t is not None}
+    landing = []
+    for b in read:
+        row = {"branch": PREFIX + b["name"], "tip": b["tip"][:12], "paths": [p for _, p in b["paths"]]}
+        out["branches"].append(row)
+        foreign = [p for s, p in b["paths"] if not allowed(p) or s == "D"]
+        if foreign:
+            # its record lines decide; its flag goes with its change, which a reader may refuse (069A4DE447)
+            src = RECORDS if RECORDS in b["files"] and new_lines(*b["files"][RECORDS])[0] else FLAGS
+            recs = new_lines(*b["files"][src])[0] if src in b["files"] else []
+            main_recs = set(lines(cur.get(src)))
+            if recs and all(x in main_recs for x in recs):
+                row["class"], row["why"] = "landed", "its record lines are on main; its change is a reader's call"
+            else:
+                row["class"], row["why"] = "waits", "changes %s" % ", ".join(foreign)
+            continue
+        before = dict(cur)
+        why = join_branch(b, cur)
+        if why:
+            row["class"], row["why"] = "waits", why
+        elif cur == before:
+            row["class"], row["why"] = "landed", "its join changes no file"
+        else:
+            row["class"], row["why"] = "lands", "records-only"
+            landing.append(b)
+    # The log: the newest branch's, when it keeps every line of main's; else each landing branch's new entries.
+    have = cur.get(LOG) or ""
+    newest = [b for b in read if LOG in b["files"]]
+    newest = newest[-1] if newest else None
+    if newest and is_subsequence(log_lines(have), log_lines(newest["files"][LOG][1])):
+        if log_lines(newest["files"][LOG][1]) != log_lines(have):
+            cur[LOG] = newest["files"][LOG][1]
+            out["log"] = "taken from %s%s" % (PREFIX, newest["name"])
+    else:
+        text, took, rewrote = have, [], []
+        for b in landing:
+            blk = log_block(b)
+            if blk is None:     # no log change, or a log it rewrote: no entry of it is taken by this rule
+                if LOG in b["files"]:
+                    rewrote.append(b["name"])
+                continue
+            for entry in log_entries(blk):
+                if entry not in text:
+                    text = text.rstrip("\n") + ("\n\n" if text.strip() else "") + entry + "\n"
+                    if b["name"] not in took:
+                        took.append(b["name"])
+        if took:
+            cur[LOG] = text
+        out["log"] = ("appended the new entries of %s" % ", ".join(took) if took
+                      else "kept main's: the newest branch would remove a line of it")
+        if rewrote:
+            out["log"] += "; not taken, the branch rewrote its log: %s" % ", ".join(rewrote)
+    out["writes"] = {p: t for p, t in cur.items() if t != main_text.get(p)}
+    return out
+
+
+def _pause(now):
+    import pipeline_pause as PP     # an unreadable pause store reads paused (its own rule)
+    return PP.blocks(None, now)
+
+
+def _off():
+    import control as C
+    return C.blocked({"family": FAMILY})
+
+
+def _need(text, now):
+    import list_effect as LE
+    return LE.conductor_need(text, now)
+
+
+def _publish(root, msg, paths):
+    try:
+        r = subprocess.run([os.path.join(root, "publish"), "-m", msg] + paths, cwd=root, capture_output=True,
+                           text=True, errors="replace", stdin=subprocess.DEVNULL, timeout=PUBLISH_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, str(e)
+    said = (r.stdout + r.stderr).strip()
+    sha = [ln.split()[1] for ln in said.splitlines() if ln.startswith("PUBLISHED ")]
+    return (sha[0] if sha else False), said
+
+
+def state_dir(create):
+    d = os.environ.get("RM_OUTSIDE_REVIEW_LAND_DIR")
+    if not d:
+        import doorbell
+        d = os.path.join(doorbell.state_dir(), "outside_review_land")
+    if create:
+        os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _read_json(p, default):
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def _write_json(p, obj):
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, sort_keys=True)
+    os.replace(tmp, p)
+
+
+def level(root, paths):
+    """Before a write: HEAD must hold origin/main's version of each path. -> None, or why nothing may be written."""
+    def behind():
+        return [p for p in paths if git(root, "rev-parse", "-q", "--verify", "HEAD:" + p, ok_codes=(0, 1)).strip()
+                != git(root, "rev-parse", "-q", "--verify", "origin/main:" + p, ok_codes=(0, 1)).strip()]
+    late = behind()
+    if not late:
+        return None
+    try:
+        git(root, "pull", "--rebase", "-q", "origin", "main")
+    except CouldNotLook as e:
+        return "the clone is behind origin/main on %s and a plain pull --rebase refused: %s" % (", ".join(late), e)
+    late = behind()
+    return "the clone is still behind origin/main on %s" % ", ".join(late) if late else None
+
+
+def tick(root=None, apply=False, fx=None, now=None):
+    """One beat. -> (exit code, reading). fx (tests): pause(now), off(), need(text, now), publish(root, msg, paths),
+    fetch (bool)."""
+    fx = fx or {}
+    root = root or os.environ.get("RM_OUTSIDE_REVIEW_LAND_ROOT") or REPO
+    now = time.time() if now is None else now
+    d = state_dir(apply)
+    reading = {"at": now, "root": root, "status": None}
+
+    def done(code, **kw):
+        reading.update(kw)
+        if apply:
+            _write_json(os.path.join(d, "reading.json"), reading)
+        return code, reading
+    try:
+        why = fx.get("pause", _pause)(now)
+    except Exception as e:  # noqa: BLE001 - a pause that cannot be read is a pause
+        why = "the pause store could not be read (%s: %s)" % (type(e).__name__, e)
+    if not why:
+        try:
+            why = fx.get("off", _off)()
+        except Exception as e:  # noqa: BLE001 - an unreadable control store is a stop
+            why = "the control store could not be read (%s: %s)" % (type(e).__name__, e)
+    if why:
+        return done(PAUSED, status="paused", why=why)
+    try:
+        p = plan(root, fetch=fx.get("fetch", True))
+    except CouldNotLook as e:
+        return done(COULD_NOT_LOOK, status="could_not_look", why=str(e))
+    reading.update(branches=p["branches"], log=p["log"], main=p.get("main"))
+    if p["status"] == "no_branches":
+        return done(OK, status="no_branches")
+    landing = [b for b in p["branches"] if b["class"] == "lands"]
+    waiting = [b for b in p["branches"] if b["class"] == "waits"]
+    if apply:
+        named = _read_json(os.path.join(d, "named.json"), {})
+        for b in waiting:
+            key = "%s@%s" % (b["branch"], b["tip"])
+            if key in named:
+                continue
+            fx.get("need", _need)(
+                "outside-review branch %s (tip %s) is not landed: %s. A reader runs the changed test on Archmagi on "
+                "the real code and on a planted fault, then lands the branch by hand or refuses its change "
+                "(outside_review_lander.py)" % (b["branch"], b["tip"], b["why"]), now)
+            named[key] = now
+        _write_json(os.path.join(d, "named.json"), named)
+    if not p["writes"]:
+        return done(OK, status="nothing_to_land", landed=[], waiting=[b["branch"] for b in waiting])
+    if not apply:
+        return done(OK, status="would_land", writes=sorted(p["writes"]), landing=[b["branch"] for b in landing],
+                    waiting=[b["branch"] for b in waiting])
+    paths = sorted(p["writes"])
+    try:
+        why = level(root, paths)
+    except CouldNotLook as e:
+        why = str(e)
+    if why:
+        return done(COULD_NOT_LOOK, status="could_not_look", why=why)
+    for path, text in p["writes"].items():
+        full = os.path.join(root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as f:
+            f.write(text)
+    names = [b["branch"][len(PREFIX):] for b in landing]
+    msg = ("outside review lander: land %d records-only branch(es)%s\n\nBranches: %s\nLog: %s\n"
+           % (len(landing), "" if landing else " (the log only)", ", ".join(PREFIX + n for n in names) or "none",
+              p["log"] or "unchanged"))
+    sha, said = fx.get("publish", _publish)(root, msg, paths)
+    if not sha:
+        return done(NOT_LANDED, status="not_landed", why=said, writes=paths)
+    return done(OK, status="landed", sha=sha, writes=paths, landed=[b["branch"] for b in landing],
+                waiting=[b["branch"] for b in waiting])
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("plan", help="what one beat would do; writes nothing")
+    t = sub.add_parser("tick", help="one beat")
+    t.add_argument("--apply", action="store_true", help="write, publish and name (else the same as plan)")
+    for s in sub.choices.values():
+        s.add_argument("--root", help="the clone (default: this repo, or RM_OUTSIDE_REVIEW_LAND_ROOT)")
+    a = ap.parse_args(argv)
+    code, r = tick(root=a.root, apply=(a.cmd == "tick" and a.apply))
+    print("outside_review_lander: %s%s" % (r["status"], (": " + r["why"]) if r.get("why") else ""))
+    for b in r.get("branches") or []:
+        print("  %-7s %s (%s): %s" % (b["class"], b["branch"], b["tip"], b["why"]))
+    if r.get("log"):
+        print("  log: %s" % r["log"])
+    if r.get("sha"):
+        print("  PUBLISHED %s" % r["sha"])
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

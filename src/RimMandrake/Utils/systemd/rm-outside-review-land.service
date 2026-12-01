@@ -1,0 +1,26 @@
+# The Workshop Pipeline's lander of the outside reviewer's branches (rimflow/outside_review_lander.py; item
+# RIMMANDRAKE_LAND_OUTSIDE_REVIEW_BRANCHES_HAND_LANDED_EIGHT): lands each origin/outside-review/<ID> branch that changes
+# only the reviewer's records, flags, a polish.md and its log, with one ./publish; names each branch that changes code
+# once, as a NEEDS CONDUCTOR line, for a reader. It launches nothing and files nothing. It obeys the pipeline's pause
+# and `./pipe off family:outside_review_land`. No model of its own. Runs from the dispatch clone.
+# Page: design/specs/2026-11-30-outside-review-lander/boundary.md
+# Reading: D:\ClaudeWork\rimmandrake\dispatcher\outside_review_land\reading.json (WSL /mnt/d/ClaudeWork/rimmandrake/dispatcher/outside_review_land/reading.json)
+# Install:  cp src/RimMandrake/Utils/systemd/rm-outside-review-land.{service,timer} ~/.config/systemd/user/
+#           systemctl --user daemon-reload && systemctl --user enable --now rm-outside-review-land.timer
+# Off:      ./pipe off family:outside_review_land --why "..."   (or systemctl --user disable --now rm-outside-review-land.timer)
+[Unit]
+Description=RimMandrake Workshop Pipeline: land the outside reviewer's records-only branches, every 15 min
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PATH=/home/mandrake/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+Environment=RM_ROLE_UNIT=rm-outside-review-land.service
+ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/rimflow/outside_review_lander.py tick --apply
+Nice=10
+MemoryMax=2G
+# Hang guard: a beat is two fetches, a few git reads per branch and at most one ./publish (PUBLISH_TIMEOUT_S).
+# A beat holds at most one publish, so the publish class bounds it.
+# budget: class=publish
+TimeoutStartSec=21600
