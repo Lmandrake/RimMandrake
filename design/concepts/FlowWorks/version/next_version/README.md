@@ -589,6 +589,14 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   over a pawn on the bridge"): the pawn stands on the deck and the south railing covers its lower body.
 
 ## The four works get new footprints (FlowWorks next version, his word 2026-11-29)
+- **The names of the four grades (his words, about 9:22 PM PST 2026-11-30, at his look at Wrecked Machines):** *"I
+  recalled that Repaired isn't what one of the levels is supposed to be called: it's Refurbished. Wrecked, Kludged,
+  Refurbished, Pristine."* Each page, def, folder and label that says Repaired means the grade Refurbished. The rename
+  of the files and defs is work for the builder of the next version.
+- **The tar refinery's Refurbished pictures are passed by him (about 9:36 PM PST 2026-11-30):** *"Tar refinery clamps
+  look good now, pass"*. The approved set is the four redrawn facings of
+  `art_tar_refinery_clamps_hold_2026-11-30.md` (each clamp presses two things together; landed `0a5d7cde2240`), the
+  south view included. Nothing is installed: the builder installs this set with the 2 x 4 footprint.
 
 - **He said (about 11:30 PM PST 2026-11-29):** *"We should do some design work to decide how many cells each of these
   machines are, based on how useful they are. The pump should be VERY powerful compared to a little 1-cell pump. The Tar

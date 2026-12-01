@@ -7,7 +7,12 @@ Item `RIMMANDRAKE_FIX_TAR_REFINERY_REPAIRED_CLAMP_GRIPS_THREE_FACINGS`. Run from
 > shut, clamp two objects together. That's what they're for. They are not adhered on the side of a box like an ornament.
 > Do that clamp item with this understanding.
 
-Nothing is installed: no def, no texture in `Textures/`, no C#. His look decides.
+Nothing is installed: no def, no texture in `Textures/`, no C#. His look decided at about 9:36 PM PST 2026-11-30:
+
+> Tar refinery clamps look good now, pass
+
+The four redrawn pictures are the approved set of this grade. He names the grade Refurbished, not Repaired (his words of
+about 9:22 PM PST 2026-11-30). The builder of the next FlowWorks version installs the set with the 2 x 4 footprint.
 
 Pick image: `D:\ClaudeWork\rimmandrake\showings\flowworks_art_sheets_20261130\pick\flowworks_tar_refinery_clamps_hold_two_things.png`
 
