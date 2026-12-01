@@ -882,6 +882,42 @@ def t_a_stale_patch_returns_to_codex_before_landing():
             assert retry["send"] == ["A"], retry
 
 
+def t_codex_send_goes_to_stevedesktop_over_load():
+    fresh_state()
+    off_host = {"live": 0, "gate": True, "left": 39, "pool_more": 2,
+                "codex": {"tools": True, "load": 1, "cores": 18, "pool": True}}
+    fxo = Fx()
+    c = cfg()
+    c["hosts"] = {"SteveDesktop": {"max_live": 6}}
+    c["codex_lane"]["whole_first"] = True
+    hot = dict(facts({"A": item()}), load=90, hosts={"SteveDesktop": off_host})
+    fx = fxo.tick_fx({"A": item()})
+    fx["facts"] = lambda st: hot
+    fx["codex_policy"] = lambda: ({"rev": 1}, None)
+    remote = []
+    fx["codex_remote_launch"] = lambda name, packet: remote.append((name, packet)) or (0, "ok", "remote-unit")
+    fx["codex_remote_read"] = lambda *a: None
+    reading = LD.tick(c, True, fx=fx, now=NOW)
+    assert "SteveDesktop" in reading["items"]["A"]["why"], reading["items"]["A"]
+    assert len(remote) == 1 and remote[0][1]["whole"] and not fxo.codex and not fxo.claude, remote
+    another = LD.tick(c, True, fx=fx, now=NOW + 1)
+    assert another["items"]["A"]["decision"] == "codex_live" and len(remote) == 1, another["items"]["A"]
+
+
+def t_codex_first_spills_only_compatible_work():
+    fresh_state()
+    c = cfg()
+    c["codex_lane"].update(max_live=1, whole_first=True)
+    fxo = Fx()
+    inputs = {"FIRST": item(), "NEXT": item(), "PICTURE": item(title="Generate a picture"),
+              "PINNED": item(provider="codex")}
+    fx = fxo.tick_fx(inputs)
+    result = LD.tick(c, True, fx=fx, now=NOW)
+    assert fxo.codex == ["FIRST"] and fxo.claude == ["NEXT"], result["items"]
+    for iid in ("PICTURE", "PINNED"):
+        assert result["items"][iid]["decision"] == "codex_waits", result["items"][iid]
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -897,7 +933,8 @@ def main():
              t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed,
              t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
-             t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing)
+             t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
+             t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

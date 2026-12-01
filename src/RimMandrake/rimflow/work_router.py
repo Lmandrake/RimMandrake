@@ -304,7 +304,11 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
             verdict, gate_why = decision if decision is not None else (None, notice_gap)
             gate = None if verdict in (None, AP.COULD_NOT_LOOK) else verdict == AP.OK
         else:
-            load_open, why = None, None
+            cx = row.get("codex") or {}
+            if number(cx.get("load")):
+                load = cx["load"]
+            over, why, blind = LD.machine_load(cfg or {}, load, cx.get("cores"))
+            load_open = None if blind or load is None else not over
             refusal = AP.notice_refusal(notice, now)
             gate_why = notice_gap or refusal or row.get("gate_why")
             gate = (False if refusal else row.get("gate")) if AP.fresh_record(notice, now) else None
@@ -314,9 +318,19 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
                               load_line=row.get("machine_line"), load_open=load_open, load_why=why,
                               live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
-                              gate=gate, gate_why=gate_why,
+                              gate=gate, gate_why=gate_why, codex=row.get("codex"),
                               gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None)
     return machines
+
+
+def workshop_host(provider, cfg, facts, offer, placed=None):
+    """The applied tick's machine decision for a ready, unclaimed Workshop offer."""
+    if provider == "claude":
+        return LD.host_first(cfg, facts.get("hosts"), placed or {}, offer)
+    from codex_host import place
+
+    over, _, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+    return place(cfg, facts.get("hosts"), offer, over)
 
 
 def codex_lane(state, cfg):
@@ -355,7 +369,8 @@ def codex_ordered(text):
 def ticket_order(it):
     prose = order_signals.prose_text(it.id, model)
     read_only = re.search(r"^(?:[-#*]+\s*)?(?:Work|Mode|Work kind)\s*:\s*read[- ]only\b", prose, re.I | re.M)
-    return codex_ordered(it.title) or codex_ordered(prose), bool(read_only)
+    provider = getattr(it, "provider", None)
+    return provider == "codex" if provider else codex_ordered(it.title) or codex_ordered(prose), bool(read_only)
 
 
 def outside_tickets(items):
@@ -383,7 +398,9 @@ def offer_rows(items, status, state, cfg, now, errors):
                      needs=it.needs, home=(it.home or {}).get("home"))
         kind = CL.kind_of(facts)
         test_proven, _ = CL.eligible(facts, rx, now)
-        rows.append(dict(item=iid, codex_only=order, test_proven=test_proven, codex_kind=kind, needs=it.needs,
+        rows.append(dict(item=iid, codex_only=order, provider_order=getattr(it, "provider", None),
+                         picture=CL.picture_product(dict(title=it.title)), test_proven=test_proven,
+                         codex_kind=kind, needs=it.needs,
                          read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {}))
     if unread_orders:
         errors["Ticket orders"] = f"{CNL}: {len(unread_orders)} unread, including {next(iter(unread_orders.values()))}"
@@ -408,20 +425,32 @@ def plan(snapshot):
         else:
             offline = (offer.get("needs") or "offline") == "offline"
             slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
-            block = codex_block(codex, arch, slots, offline)
-            if (offer.get("codex_only") or offer.get("test_proven")) and block is None:
-                route.update(machine=ARCH, provider="Codex", account="codex")
+            codex_host, worker = ARCH, arch
+            remote = machines.get(STEVE) or {}
+            if (arch.get("load_open") is False and offline and offer.get("codex_kind") != "review"
+                    and remote.get("load_open") is True and (remote.get("codex") or {}).get("pool")
+                    and not offer.get("host_no", {}).get(STEVE)):
+                codex_host, worker = STEVE, remote
+            block = codex_block(codex, worker, slots, offline)
+            ordered = offer.get("provider_order")
+            if (offer.get("codex_only") or (offer.get("test_proven") and ordered in (None, "codex"))) and block is None:
+                route.update(machine=codex_host, provider="Codex", account="codex")
                 why = "ordered to Codex" if offer.get("codex_only") else "its check fails and runs a test; Codex has room"
             elif offer.get("codex_only"):
                 why = f"ordered to Codex; wait for {block}"
             else:
                 for name, host in machines.items():
-                    if offline and offer.get("read_only") and host.get("gemini_account") and host.get("load_open") is True:
+                    if (offline and offer.get("read_only") and ordered in (None, "gemini")
+                            and host.get("gemini_account") and host.get("load_open") is True):
                         route.update(machine=name, provider="Gemini", account=host["gemini_account"])
                         why = "read-only work and this machine has Gemini sign-in evidence"
                         break
                 else:
-                    for name in (STEVE, ARCH) if offline else (ARCH,):
+                    destinations = (STEVE, ARCH) if offline else (ARCH,)
+                    if ordered == "gemini" or offer.get("picture"):
+                        destinations = ()
+                        why = "wait for the assigned or capable provider"
+                    for name in destinations:
                         host = machines.get(name) or {}
                         account = host.get("live_account")
                         quota = accounts.get(account) or {}
@@ -521,26 +550,28 @@ def codex_runs(state, reasons, now, errors):
         except OSError as exc:
             errors["Codex run records"] = f"{CNL}: {exc}"
             continue
+        if rec.get("remote_finished_at"):
+            end = rec["remote_finished_at"]
         if not sent and not finished_today(end, now):
             continue
         launch = read_value(errors, f"Codex run {job.name}", object_file, job / "job.json")
         if launch is None:
             continue
-        result = CL.result_of(job) if end is not None else None
+        result = rec.get("remote_result") if rec.get("host") else (CL.result_of(job) if end is not None else None)
         if end is not None and result is None:
             errors[f"Codex run {job.name}"] = f"{CNL}: {result_path} could not be read"
         if not result and not sent:
             continue
         status = (result or {}).get("state")
         if not status:
-            alive = CL.unit_alive(rec["unit"]) if rec.get("unit") else None
+            alive = rec.get("remote_alive") if rec.get("host") else (CL.unit_alive(rec["unit"]) if rec.get("unit") else None)
             if alive is False:
                 continue
             status = "running" if alive else "recorded live"
             if alive is None:
                 errors["Codex unit status"] = f"{CNL}: systemd did not confirm all sent units"
         rows.append(dict(item=launch["item"], unit=rec.get("unit"), at=LP.epoch(launch.get("at")),
-                         ended=end if result else None, status=status, provider="Codex", machine=ARCH, account="codex",
+                         ended=end if result else None, status=status, provider="Codex", machine=rec.get("host") or ARCH, account="codex",
                          why=reasons.get(rec.get("unit")) or launch.get("route_reason"),
                          weighted_tokens=None, spend_basis=UNMEASURED))
     return rows

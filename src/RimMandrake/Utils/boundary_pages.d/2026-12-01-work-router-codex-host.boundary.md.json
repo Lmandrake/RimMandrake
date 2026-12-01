@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-work-router-codex-host/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_codex_host.py"
+}

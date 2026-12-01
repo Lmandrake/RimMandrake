@@ -512,6 +512,18 @@ def t_a_ready_ticket_goes_to_a_host_with_room_first():
     chk(lambda: LD().load_cfg(FIXTURE_ROOT / "rimflow/list_dispatch.json").get("hosts", {}).get("SteveDesktop"), "the shipped lane names SteveDesktop")
 
 
+def t_router_places_offline_work_on_open_stevedesktop_when_archmagi_is_at_line():
+    cfg = dict(CFG, hosts={"SteveDesktop": {"max_live": 2}})
+    facts = {"SteveDesktop": {"live": 0, "left": 39.0, "gate": True, "pool_more": 2}}
+    r, launches, _ = run({"A": it(), "B": it(needs="bridge")}, cfg=cfg, hosts=facts,
+                         account=(False, "system at its line"))
+    chk(lambda: launches == ["A"] and r["A"]["host"] == "SteveDesktop"
+        and r["B"]["decision"] == "account_hold", str((r, launches)))
+    facts["SteveDesktop"]["gate"] = False
+    chk(lambda: dec({"A": it()}, cfg=cfg, hosts=facts, account=(False, "system at its line"))
+        == ("account_hold", []), "both account gates refuse")
+
+
 def t_the_reading_says_each_machines_room():
     """reading.json carries `machines`: Archmagi's own live lane runs, slots and load, and each host's facts with its
     max_live and leave line, so the page draws each machine's room as the tick measured it; a host that could not be
@@ -2813,7 +2825,8 @@ def main():
               t_a_block_whose_predecessor_is_done_is_not_a_block,
               t_the_gates_launch_nothing,
               t_the_lane_has_its_own_slots_and_chain_rule,
-              t_a_ready_ticket_goes_to_a_host_with_room_first, t_a_ticket_of_an_archmagi_only_home_runs_on_archmagi,
+              t_a_ready_ticket_goes_to_a_host_with_room_first, t_router_places_offline_work_on_open_stevedesktop_when_archmagi_is_at_line,
+              t_a_ticket_of_an_archmagi_only_home_runs_on_archmagi,
               t_a_ready_row_says_which_host_would_take_it,
               t_a_chain_counts_only_links_that_a_lane_run_filed,
               t_a_clear_grants_one_run_past_the_chain_stop, t_a_clear_keeps_the_runs_in_the_chain,

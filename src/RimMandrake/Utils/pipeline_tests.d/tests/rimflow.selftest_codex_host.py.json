@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_codex_host.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/codex_host.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/list_dispatch.py"
+  ]
+}

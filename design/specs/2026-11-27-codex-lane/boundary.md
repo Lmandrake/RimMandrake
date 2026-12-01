@@ -201,3 +201,8 @@ names the file on that host.
 
 - **a built patch goes to an open claude host**: with Archmagi at its account or load line, a ready patch goes to SteveDesktop when its host gate, capacity and work switch allow it. The brief points at the received patch.
 - **a stale patch returns to codex before landing**: check the patch against the current origin/main tree before spending a lander. A conflict returns the item to Codex. An unread source or unavailable transfer leaves it built.
+
+## Work placement
+
+- **codex send goes to stevedesktop over load.** An offline build with a permitted SteveDesktop route goes there at Archmagi's load line. It gets one whole-work packet. The next tick retains the claim while it awaits a host receipt.
+- **codex first spills only compatible work.** When the Codex lane is full, an unbound compatible ticket can use a Claude host with room. A binding order or a picture product keeps the ticket waiting for its capable provider.

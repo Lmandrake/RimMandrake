@@ -170,13 +170,16 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   2026-11-26: the game:art-canon tickets went to SteveDesktop, where the art queue, art_eval and its observed inventory
   are absent. Test: `t_a_ticket_of_an_archmagi_only_home_runs_on_archmagi`.
 - **a-ready-ticket-goes-to-a-host-with-room-first.** A ready ticket goes to a host of `hosts` (SteveDesktop) first,
-  before Archmagi's own slots, while the host has fewer live Claude runs than its `max_live`, its live account has more
-  than `min_left_pct` of the week left, its disk holds another helper clone (`pool_more`, the count that
+  before Archmagi's own slots, while the host has fewer live Claude runs than its `max_live`, its live account plan
+  gate permits a run, its disk holds another helper clone (`pool_more`, the count that
   rm-pool-room.timer writes; no count leaves it to the host's own pool admission at launch), its work switch allows the
   ticket (`switch_refuses`), and the ticket's `needs` is `offline` (any other `needs` names a thing only Archmagi has).
   Archmagi takes the run otherwise, and the row says why the host did not (`on Archmagi: ...`). A host that cannot be
   read takes no run. Archmagi's clone pool does not stop a run placed on a host. Measured 2026-11-25 10:53 PM PST:
   SteveDesktop at load 0.04 with no run while every lane run started on Archmagi.
+- **router-places-offline-work-on-open-stevedesktop-when-archmagi-is-at-line.** The host's own plan gate decides its
+  room. Archmagi's account gate applies to local placements. A game or other Archmagi-only need still waits there.
+  The code review pause holds Claude work, and explicit pipe or game stops take precedence over the review exception.
 - **a-ready-row-says-which-host-would-take-it.** Each row that reaches the bundle hold or the host gate carries
   `host_no`: for each host of
   `hosts`, None when the host would take the ticket once it has room, or the words of why it never takes it (the

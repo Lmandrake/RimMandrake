@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -282,7 +283,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     the Claude lane does not see this tick; send: new Codex jobs; land: built results whose lander starts now."""
     c = lane_cfg(cfg)
     out = {"take": [], "send": [], "land": [], "free": [], "rows": []}
-    if not c.get("enabled"):
+    if not c.get("enabled") and not cst.get("items"):
         return out
     recs = cst.setdefault("items", {})
     items = facts.get("items") or {}
@@ -302,16 +303,17 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     live = {"build": 0, "review": 0}
     landers_placed = {}
     out["landing_hosts"] = {}
+    out["send_hosts"] = {}
     for iid in sorted(recs):
         r = recs[iid]
         if r.get("state") == "sent":
-            res = result_of(r.get("job") or "")
+            res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
-            elif alive(r.get("unit")) is False:
+            elif (r.get("remote_alive") if r.get("host") else alive(r.get("unit"))) is False:
                 r.update(state="void", why="its unit %s is gone with no result" % r.get("unit"), at=now,
                          voids=int(r.get("voids") or 0) + 1)
                 if not r.get("whole"):
@@ -320,7 +322,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 k = r.get("kind") or "build"
                 live[k] = live.get(k, 0) + 1
                 out["take"].append(iid)
-                row(iid, "codex_live", "Codex works it in its unit %s" % r.get("unit"))
+                row(iid, "codex_live", "Codex works it in its unit %s" % (r.get("unit") or "awaiting host receipt"))
                 continue
         if r.get("whole") and r.get("state") == "void":
             r["state"] = "whole_returned"
@@ -376,6 +378,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                     % _one(account[1], 200))
     # Codex's own room decides a send; the Claude room is said and decides nothing (his order by card, 2026-12-01
     # about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder.")
+    if not c.get("enabled") or facts.get("paused"):
+        return out
     if not share_r[0]:
         cst["last"] = {"at": now, "sends": False, "why": share_r[1]}
         return out
@@ -404,22 +408,61 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 out["take"].append(iid)
                 row(iid, "codex_order_waits", "it is ordered to Codex, and the Codex lane cannot send it: %s" % why)
             continue
-        out["take"].append(iid)
-        if over:
-            row(iid, "codex_waits", "Codex has room; it waits: %s; nothing starts on this machine" % owhy)
+        from work_router import workshop_host
+
+        host, placement = workshop_host("codex", cfg, facts, it) if kind == "build" else (None, "")
+        # Older configurations keep waiting. The shipped router allows compatible
+        # Codex-first work to use Claude when its preferred provider cannot take it.
+        may_fallback = c.get("whole_first") and not ordered_here(it) and not picture_product(it)
+        if over and not host:
+            if not may_fallback:
+                out["take"].append(iid)
+                row(iid, "codex_waits", "Codex has room; it waits: %s; %s" % (owhy, placement))
             continue
         if live[kind] >= max_live[kind]:
-            row(iid, "codex_waits", "Codex has room; it waits for a Codex %s slot (%d of %d live)"
-                % (kind, live[kind], max_live[kind]))
+            if not may_fallback:
+                out["take"].append(iid)
+                row(iid, "codex_waits", "Codex has room; it waits for a Codex %s slot (%d of %d live)"
+                    % (kind, live[kind], max_live[kind]))
             continue
+        out["take"].append(iid)
+        if host:
+            out["send_hosts"][iid] = host
         live[kind] += 1
         out["send"].append(iid)
         out["kinds"][iid] = kind
         row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex %s; %s"
             % (_one(share_r[1], 100), _one(room_r[1], 100),
                "builds it" if kind == "build" else "reviews its files by roles/code_review.md",
-               "its check decides" if kind == "build" else "one Sonnet judge records the read"))
+               ("on %s: %s" % (host, placement) if host else "its check decides")
+               if kind == "build" else "one Sonnet judge records the read"))
     return out
+
+
+def picture_product(item):
+    """A positive product marker or an image-generation title blocks Claude fallback."""
+    product = str(item.get("product") or "").strip().lower()
+    if product in ("image", "picture", "sprite", "sprite sheet"):
+        return True
+    text = str(item.get("title") or "")
+    return bool(re.search(r"\b(?:imagegen|(?:draw|redraw|paint|render|generate|create|produce)"
+                          r" (?:an? |the )?(?:sprites?|pictures?|images?))\b", text, re.I))
+
+
+def sync_host_results(cst, reader=None):
+    """Read each remote attempt by its key. A failed lookup never frees it."""
+    from codex_host import read
+
+    for rec in (cst.get("items") or {}).values():
+        if rec.get("state") != "sent" or not rec.get("host"):
+            continue
+        reply = (reader or read)(rec["host"], rec["attempt"])
+        rec["remote_alive"] = None if reply is None else reply.get("alive")
+        if reply and reply.get("unit"):
+            rec["unit"] = reply["unit"]
+        if reply and reply.get("result"):
+            rec["remote_result"] = reply["result"]
+            rec["remote_finished_at"] = reply.get("finished_at")
 
 
 def take_out(facts, ids):
@@ -445,10 +488,10 @@ def lane_dir():
     return d
 
 
-def launch_work(iid, job):
+def launch_work(iid, job, unit=None):
     """One Codex work unit through control's one door. -> (rc, text, unit)."""
     import control as C
-    unit = "rm-codex-lane-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:40].strip("-"), int(time.time()))
+    unit = unit or "rm-codex-lane-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:40].strip("-"), int(time.time()))
     args = ["--user", "--quiet", "--collect", "--working-directory", REPO, "--",
             sys.executable, os.path.abspath(__file__), "work", "--job", job]
     r = C.launch_unit(args, {"family": FAMILY, "unit": unit, "item": iid, "model": "codex"},
@@ -579,21 +622,44 @@ def execute(cfg, cst, out, facts, now, fx=None):
     rows = {r["item"]: r for r in out["rows"]}
     for iid in out["send"]:
         it = items.get(iid) or {}
-        job = os.path.join(lane_dir(), "jobs", "%s-%d" % (iid, int(now * 1e6)))
+        attempt = "%s-%s" % (iid, uuid.uuid4().hex)
+        job = os.path.join(lane_dir(), "jobs", attempt)
         os.makedirs(job, exist_ok=True)
         kind = (out.get("kinds") or {}).get(iid) or "build"
+        host = (out.get("send_hosts") or {}).get(iid)
         hand = out.get("hand") or {}
+        whole = bool(hand.get("whole") or (kind == "build" and (host or lane_cfg(cfg).get("whole_first"))))
+        packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
+                      kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
+        packet.update(whole=whole, brief=hand.get("brief", ""))
         with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
-            json.dump({"item": iid, "effect": it.get("effect"), "title": it.get("title"), "out": _one(it.get("out"), 2000),
-                       "kind": kind, "at": now, **hand}, f, indent=1)
+            json.dump(packet, f, indent=1)
+        if host:
+            from codex_host import start
+            import account_plan
+
+            policy, why = (fx.get("codex_policy") or account_plan.plan_in_force)()
+            if policy is None:
+                rows[iid].update(decision="codex_waits", why=why)
+                continue
+            packet["policy"] = policy
+            recs[iid] = dict(recs.get(iid) or {}, state="sent", job=job, unit=None, at=now, kind=kind,
+                             whole=whole, host=host, attempt=attempt)
+            if fx.get("persist_lane"):
+                fx["persist_lane"]()
         try:
-            rc, text, unit = do_work(iid, job)
+            if host:
+                rc, text, unit = (fx.get("codex_remote_launch") or start)(host, packet)
+            else:
+                rc, text, unit = do_work(iid, job)
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
         r = recs.get(iid) or {}
         if rc == 0 and unit:
-            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=bool(hand))
-            rows[iid].update(decision="codex_sent", unit=unit)
+            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, attempt=attempt)
+            rows[iid].update(decision="codex_sent", unit=unit, host=host)
+        elif host:
+            rows[iid].update(decision="codex_live", host=host, why="awaiting launch receipt: " + _one(text, 300))
         else:
             recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now, kind=kind,
                              voids=int(r.get("voids") or 0) + 1)
@@ -647,16 +713,19 @@ def step(cfg, st, facts, now, fx, apply, account):
     fx = fx or {}
     try:
         cst = st.setdefault("codex_lane", {})
-        if not lane_cfg(cfg).get("enabled"):
+        if not lane_cfg(cfg).get("enabled") and not cst.get("items"):
             return facts, []
+        sync_host_results(cst, fx.get("codex_remote_read"))
         room_r = room((fx["codex_notice"] if "codex_notice" in fx else read_notice)(), now)
         share_r = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
         alive = fx.get("codex_alive", unit_alive)
-        if apply:       # a dry tick spends no Codex call
+        if apply and lane_cfg(cfg).get("enabled") and not facts.get("paused"):
             share_r = refresh(cst, now, share_r, fx)
         out = plan(cfg, cst, facts, now, room_r, share_r, account, alive)
         if apply:
-            execute(cfg, cst, out, facts, now, fx)
+            import list_dispatch as LD
+            persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
+            execute(cfg, cst, out, facts, now, dict(fx, persist_lane=persist))
         else:
             for r in out["rows"]:
                 r["decision"] = DRY.get(r["decision"], r["decision"])
@@ -921,6 +990,12 @@ def work(job_dir, fx=None):
                 res["note_failed"] = "%s: %s" % (type(e).__name__, e)
         return res
 
+    if job.get("policy"):
+        from pathlib import Path
+        import account_plan
+
+        os.environ["RM_ACCOUNT_PLAN_DIR"] = os.path.join(job_dir, "account-plan")
+        account_plan.write_atomic(Path(os.environ["RM_ACCOUNT_PLAN_DIR"], "plan.json"), job["policy"])
     if (fx.get("gate") or gate)():
         return done("void", "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
@@ -1100,11 +1175,80 @@ def review(paths, fx=None):
 
 # ---- the commands ---------------------------------------------------------------------------------------------------
 
+def host_job(attempt):
+    from codex_host import valid_attempt
+
+    if not valid_attempt(attempt):
+        raise ValueError("invalid Codex attempt")
+    return os.path.join(lane_dir(), "host-jobs", attempt)
+
+
+def host_read(attempt):
+    import list_dispatch as LD
+
+    job = host_job(attempt)
+    receipt = LD._read(os.path.join(job, "receipt.json"), None)
+    if receipt is None:
+        return {"alive": None, "why": "host has no receipt yet"}
+    unit = receipt.get("unit")
+    result = result_of(job)
+    reply = dict(receipt, alive=unit_alive(unit) if unit else False, result=result)
+    if result:
+        reply["finished_at"] = os.path.getmtime(os.path.join(job, "result.json"))
+        patch = os.path.join(job, "patch.diff")
+        if os.path.isfile(patch):
+            with open(patch, encoding="utf-8") as f:
+                reply["patch"] = f.read()
+    return reply
+
+
+def host_start(attempt, packet):
+    import list_dispatch as LD
+
+    iid = packet.get("item") or ""
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", iid) or packet.get("attempt") != attempt:
+        raise ValueError("item and attempt must match the sent job")
+    job = host_job(attempt)
+    os.makedirs(job, exist_ok=True)
+    path = os.path.join(job, "receipt.json")
+    with open(os.path.join(job, "start.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        receipt = LD._read(path, None)
+        if receipt is not None:
+            return receipt
+        f = hand_facts(iid, time.time())
+        it = f["items"].get(iid)
+        why = ("no open item on this host" if it is None else
+               it.get("off") or it.get("off_unreadable") or it.get("held") or parked(it, time.time()))
+        if not why and (it.get("claimed") or (f["runs"].get(iid) or {}).get("live")):
+            why = "another run holds this item"
+        if not why:
+            cfg = LD.load_cfg()
+            over, load_why, unread = LD.machine_load(cfg, f["load"], f["cores"])
+            why = load_why if over else unread
+            why = why or LD._pool()
+        if why:
+            receipt = {"unit": None, "why": why}
+            LD._write(path, receipt)
+            return receipt
+        # Same key always maps to the same systemd name, even if the sending SSH call loses its reply.
+        unit = "rm-codex-host-" + attempt.rsplit("-", 1)[-1]
+        LD._write(os.path.join(job, "job.json"), packet)
+        LD._write(path, {"unit": unit, "why": "prepared"})
+        rc, why, ack = launch_work(iid, job, unit)
+        receipt = {"unit": ack, "why": why}
+        LD._write(path, receipt)
+        return receipt
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("room")
     sub.add_parser("status")
+    for command in ("host-start", "host-read"):
+        host_cmd = sub.add_parser(command)
+        host_cmd.add_argument("attempt")
     h = sub.add_parser("send")
     h.add_argument("item")
     h.add_argument("--brief", type=argparse.FileType("r"))
@@ -1138,6 +1282,10 @@ def main(argv=None):
             x = recs[iid]
             print("    %-64s %-10s %-6s %s" % (iid, x.get("state"), x.get("kind") or "build",
                                              _one(x.get("why") or x.get("unit"), 120)))
+        return 0
+    if a.cmd in ("host-start", "host-read"):
+        result = host_start(a.attempt, json.load(sys.stdin)) if a.cmd == "host-start" else host_read(a.attempt)
+        print(json.dumps(result))
         return 0
     if a.cmd == "send":
         try:

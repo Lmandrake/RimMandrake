@@ -385,7 +385,7 @@ def switch_refuses(host, it):
 
 def host_room(cfg, hosts, new=0):
     """-> (host, why not). A host of cfg["hosts"] that has fewer live lane runs (its own, plus `new` placed there this
-    tick) than its max_live, whose live account has more than its min_left_pct of the week left, whose own account gate
+    tick) than its max_live, whose own account gate
     lets a new run start (`gate`, run_host.host_gate: the gate the host's launcher asks; a drain there refused 27 launches
     on 2026-11-26 while the account read 50% left), and whose disk holds another helper clone (pool_more,
     rm-pool-room.timer's count, when it is a number; else the host's own pool_admit decides at launch). A reading that is
@@ -394,7 +394,8 @@ def host_room(cfg, hosts, new=0):
     whys = []
     for name, hc in sorted((cfg.get("hosts") or {}).items()):
         f = (hosts or {}).get(name) or {}
-        most, floor = int(hc.get("max_live", 0)), float(hc.get("min_left_pct", 5))
+        most = int(hc.get("max_live", 0))
+        floor = hc.get("min_left_pct")  # old caller fixtures and explicit earlier configurations
         placed = new.get(name, 0) if isinstance(new, dict) else int(new or 0)
         if f.get("live") is None:
             whys.append("%s: its live lane runs could not be read" % name)
@@ -402,7 +403,7 @@ def host_room(cfg, hosts, new=0):
             whys.append("%s: %d live and %d placed this tick, its max_live is %d" % (name, f["live"], placed, most))
         elif f.get("left") is None:
             whys.append("%s: what is left on its account could not be read (%s)" % (name, f.get("left_why") or "no reading"))
-        elif float(f["left"]) <= floor:
+        elif floor is not None and float(f["left"]) <= float(floor):
             whys.append("%s: its account has %g%% of the week left, the line is %g%%" % (name, f["left"], floor))
         elif "gate" in f and f["gate"] is not True:
             whys.append("%s: its own account gate %s (%s)" % (
@@ -487,6 +488,7 @@ def host_facts(cfg, live, runner=None):
             d["pool_more"], d["pool_why"] = (pr.value, None) if pr.ok else (None, pr.cause)
             import account_usage as AU
             acct = run_host.read_facts(name, "-", **({"runner": runner} if runner else {})).get("account")
+            d["account"] = acct
             row = (AU.read_now().get("accounts") or {}).get(acct) if acct else None
             if not acct:
                 d["left_why"] = "the host's live account could not be read"
@@ -714,6 +716,11 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             continue
         if it.get("off"):
             put("off", it["off"])
+            continue
+        from codex_lane import picture_product
+
+        if picture_product(it):
+            put("provider_waits", "the product requires a picture-producing provider")
             continue
         own = _filer_owns(it)
         if own:     # its filer's own act: state, not a wait by time, keeps the lane off it (boundary an-owed-ticket-is-not-the-lanes)
@@ -979,9 +986,6 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                                     else str(g.get("line") or g.get("game")) for g in games) or "no game on this machine"))
                 continue
             game = free[0]["game"]
-        if not account[0]:
-            put("account_hold", account[1] or "the account gate holds launches")
-            continue
         grant = None
         ctake = False   # a chain take run: one Opus run judges a ticket at the chain limit (chain_take_brief_text)
         if int(it.get("depth") or 0) >= int(cfg.get("max_chain_depth", 2)):
@@ -1007,6 +1011,12 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
+        from work_router import workshop_host
+
+        host, hwhy = workshop_host("claude", cfg, facts, gated, placed)
+        if not host and not account[0]:
+            put("account_hold", account[1] or "the account gate holds launches")
+            continue
         hs = (facts.get("systems") or {}).get(iid)
         if hold and hs in hold and not (judge or shape or offer or game or repair or close_fix or take or ctake):
             put("bundle_hold", hold[hs])        # work_bundle.hold_systems: before the room gates, so it takes no slot
@@ -1022,7 +1032,6 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         if ocnl:
             row["load_could_not_look"] = ocnl
         # a host with room first (boundary a-ready-ticket-goes-to-a-host-with-room-first); Archmagi takes the rest
-        host, hwhy = host_first(cfg, facts.get("hosts"), placed, gated)
         if host:
             free, full = True, None
         elif over:
@@ -1155,8 +1164,6 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 return None, "list_dispatch.json has enabled: false"
             if paused:
                 return None, paused
-            if not account[0]:
-                return None, account[1] or "the account gate holds launches"
             only = (cfg.get("archmagi_only_homes") or {}).get(home)
             needs = (((facts.get("onboard") or {}).get("homes") or {}).get(home) or {}).get("needs") or {}
             if not only and needs:
@@ -1166,6 +1173,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             if host:
                 placed[host] = placed.get(host, 0) + 1
                 return host, None
+            if not account[0]:
+                return None, account[1] or "the account gate holds launches"
             over, owhy, _cnl = machine_load(cfg, facts.get("load"), facts.get("cores"))
             no_host = ("; no host has room: " + hwhy) if hwhy else ""
             if over:
@@ -1564,12 +1573,6 @@ def _off(iid, mod, work=None):
     """-> (why it is off or None, could-not-look text or None). work: work_of's facts of the ticket, which the game work
     pause reads (every route of the lane passes them)."""
     import control as C
-    why, cnl = _paused_class(iid, work)
-    if why or cnl:
-        return why, cnl
-    why, cnl = _game_paused(iid, work)
-    if why or cnl:
-        return why, cnl
     try:
         for fam in (FAMILY, "detached"):
             why = C.blocked({"family": fam, "item": iid, "mod": mod})
@@ -1577,7 +1580,8 @@ def _off(iid, mod, work=None):
                 return why, None
     except Exception as e:  # noqa: BLE001 - could not look is never "nothing is off"
         return None, "the control store could not be read (%s: %s)" % (type(e).__name__, e)
-    return None, None
+    why, cnl = _game_paused(iid, work)
+    return (why, cnl) if why or cnl else _paused_class(iid, work)
 
 
 def _pool():
@@ -2413,12 +2417,19 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     live = None if runs is None else sum(len(r["live"]) for r in runs.values())
     load = load_now()
     old = onboard_facts_safe(lambda: old_facts(w, open_, now, cfg, mw_mods, mw_cause, mods))
+    hosts = host_facts(cfg, on_hosts)
+    if (cfg.get("codex_lane") or {}).get("whole_first") and machine_load(
+            cfg, load.value if load.ok else None, os.cpu_count())[0]:
+        from codex_host import room as codex_room
+
+        for name, host in hosts.items():
+            host["codex"] = codex_room(name, host.get("pool_more"))
     return {"items": ordered, "runs": runs, "other_live": 0, "paused": paused, "systems": systems,
             "pause": pause_reading(ordered), "game_pause": game_pause_reading(ordered),
             "bundles_live": bundles_live, "join": join, "onboard": onboard, "old": old,
             "pool": _pool(), "live_lane": live, "load": load.value if load.ok else None, "recent": recent,
             "cores": os.cpu_count(), "checks": cstats,
-            "hosts": host_facts(cfg, on_hosts), "unread_old": unread_old,
+            "hosts": hosts, "unread_old": unread_old,
             # which game is free, read only when a row may take one (games_wanted)
             "games": _games() if games_wanted(ordered) else []}
 
