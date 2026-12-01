@@ -1073,3 +1073,10 @@ Outcome: CLEAN
 - what: Read `build_match.py` whole (1,465 lines). `_resolve_tier` checks `os.path.isdir(MB.DATA)` before scanning installs and falls through cleanly to `other_tier_match`; verified `selftest_build_match.py` (28/28 mutants caught, 0/95 checks failed on our branch, 0/93 on main). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_6F078B8583_WITH_FRESH_EYES   Tue Dec  1 11:05:21 PST 2026
+- files: src/RimMandrake/FlowWorks/selftest_swim_shore_reach.py, src/RimMandrake/FlowWorks/selftest_thermostat_subnotch.py, src/RimMandrake/FlowWorks/selftest_stock_wrapper_deadline.py
+- result: CLEAN
+- what: Read all three selftests whole. Verified `selftest_swim_shore_reach.py --pins-only` (PASS, 12/12 mutants red), `selftest_thermostat_subnotch.py` (PASS, 13/13 pins and 16/16 mutants killed), and `selftest_stock_wrapper_deadline.py` (PASS, 21 files plus planted red caught). Marked all three clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
