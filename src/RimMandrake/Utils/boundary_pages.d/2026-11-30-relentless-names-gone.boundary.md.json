@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-11-30-relentless-names-gone/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_retired_word_gone.py"
+}
