@@ -1059,3 +1059,10 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_00AE2B3FD7_BLIND   Tue Dec  1 11:00:56 PST 2026
+- files: design/specs/2026-11-30-wrapup-seat-window-claims/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-wrapup-seat-window-claims/boundary.md` and `src/RimMandrake/rimflow/selftest_wrapup_seat_window_carries_claims.py` whole. All 3 promises match their named tests (`boundary_check.py`: 3 of 3; all 10 non-`/proc` assertions in `selftest_wrapup_seat_window_carries_claims.py` PASS), and ACCEPTS and DOES NOT SURVIVE accurately describe `wrapup.py`; judged the `/proc`-dependent promise by the read alone on macOS. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_00AE2B3FD7_BLIND
+- machine: Work Desktop; macOS lacks `/proc/<pid>/stat` so `t_only_a_live_window_in_the_seat_clone_counts` raised `FileNotFoundError` after the missing-sessions check passed; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
