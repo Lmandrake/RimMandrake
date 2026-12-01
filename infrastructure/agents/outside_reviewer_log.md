@@ -661,3 +661,32 @@ Outcome: CLEAN
   - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/Utils/selftest_publish_red_case_names.py` -> PASS: 0 failure(s) (13/13)
 - Verdict: CLEAN
 - Clean marks recorded: `src/RimMandrake/Utils/selftest_publish_red_case_names.py`; `fresh_reader.py holds c443a7e2e03f ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_924630A91E_WITH_FRESH_EYES
+- Date: 2026-11-30 23:42 PST
+- Fix commit: 924630a91e
+- Files read:
+  - `src/RimMandrake/rimflow/build_match.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_deploy_small_list.py` — PASS (9/9)
+  - `python3 src/RimMandrake/rimflow/selftest_his_word_build_match.py` — PASS (0 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_walk_small_list.py` — PASS (0/44 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_rerun_relation.py` — PASS (0/145 failed, including `tick-uses-deploy-build-without-walking`)
+  - `python3 src/RimMandrake/Utils/selftest_modset_about_enomem.py` — PASS (0 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_build_match.py` — 28/28 mutants caught; `compare_checks`, `cli_checks`, and `tick_walk_checks` PASS (0/38 failed); `io_checks` passed through FIFO check before macOS APFS rejected non-UTF-8 filename `n\xff.xml` (`OSError: [Errno 92] Illegal byte sequence`)
+- Notes: Read `build_match.py` whole (1458 lines), including `stamp_composed_deploy` (`fcntl.flock` + unlink-before-yield + `[st_dev, st_ino]` folder-id guard + atomic temp-file replace), `_stamped_hash`, `walk_build`/`check_visit` `deploy_stamp=False` default, `list_repo_mods`, `mod_list_relation`, and `planned_list_owed`. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/build_match.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds 924630a91e` exits 0.
+
+## RIMMANDRAKE_READ_FIX_AB7ADAF57A_WITH_FRESH_EYES
+- Date: 2026-11-30 23:44 PST
+- Fix commit: ab7adaf57a
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_outside_review_lander.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` — ALL PASS
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` — ALL PASS
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-30-outside-review-lander/boundary.md --tests src/RimMandrake/rimflow/selftest_outside_review_lander.py` — promises covered 11 of 11
+- Notes: Read `selftest_outside_review_lander.py` whole (428 lines), including `subject()` for `--subject <rev>` replay and `t_a_lost_race_is_run_again` covering single-retry ref/publish races, bounded retries, and non-retried fatal errors. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_outside_review_lander.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ab7adaf57a` exits 0.
