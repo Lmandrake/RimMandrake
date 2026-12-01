@@ -13,10 +13,10 @@ The [CSV](rulings.csv) gives the source and current status of each recorded ruli
 
 | Status | Rulings |
 |---|---:|
-| CARRIED | 108 |
+| CARRIED | 114 |
 | BARE | 341 |
-| CONTRADICTED | 7 |
-| REPLACED | 16 |
+| CONTRADICTED | 0 |
+| REPLACED | 17 |
 | SLEEPS | 49 |
 
 | Subject | Rulings |
@@ -34,13 +34,21 @@ The [CSV](rulings.csv) gives the source and current status of each recorded ruli
 
 ## Contradicted
 
-- [_freeze_rulings_2026-09-07.md:12](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md#L12) (date 2026-09-07, subject water, amends world hydrology and Scald sheets, home none, home place none, CONTRADICTED). “the lore is the perched ocean.” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:249 says eight rivers end in the Scald and none leaves. The older 2026-08-21 ruling there predates R1.
-- [_freeze_rulings_2026-09-07.md:46](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md#L46) (date 2026-09-07, subject water, amends world definition and Wasteland, home none, home place none, CONTRADICTED). “**Ruled:** strike the absolute "EVERY river dies in a sealed salt plain."” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:283 still says every branch ends in a dead salt plain or a hypersaline pool.
-- [_freeze_rulings_2026-09-07.md:190](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md#L190) (date 2026-09-07, subject world physics, amends terminator sea, one sentence, home none, home place none, CONTRADICTED). “**Ruled:** the minimal amendment. terminator_sea.md's sentence becomes *"never condenses **as rain**"* — dew and fog are unaffected, and the Weeping Stones / arid shrubland condensate economies stand.” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:230-233 places rain on dayside mountain flanks. The missing as-rain distinction matters to evaporated water.
-- [_freeze_rulings_2026-09-07.md:682](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md#L682) (date 2026-09-07, subject water, amends Scald elevation as a reason to reverse five rivers, home none, home place none, CONTRADICTED). “Remember: the fact the scald is low is an artifact of the limitation of Rimworld, NOT the world itself.” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:249 says none leaves the Scald. This later ruling repeats the outflow direction.
-- [_freeze_rulings_2026-09-07.md:778](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md#L778) (date 2026-09-07, subject water, amends drawing river links across the Scald, home none, home place none, CONTRADICTED). “the first LAND tile adjacent to the Scald is each river's SOURCE** — it carries the highest riverDist, and riverDist **decreases outward** to the far mouth.” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:249 says no river leaves the Scald, whereas R37 places the source at its shore. The allowRivers flag itself can coexist with either account.
-- [assailant_weapon_remnants.md:50](../../Jawa/worldbuilding/biomes/assailant_weapon_remnants.md#L50) (date 2026-09-06, subject biome, amends Horror Wastes BiomeDef, home none, home place none, CONTRADICTED). “1. **HorrorWastes leaves.** No sheet, no BiomeDef on the frozen world: its 1,711 tiles (MEASURED; Deadstone 1,457 + spills) **morph into their neighbors as usual** — the receiving def is ruled at the PropaneLakes sitting (Deadstone's other occupants:” design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md:478 still describes HorrorWastes as a biome band. The later dissolve ruling orders the tiles reassigned.
-- [vapor_emitter_review_2026-09-12.md:202](../../Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md#L202) (date 2026-09-12, subject world physics, amends volcanic or deep-desert helixien placement, home none, home place none, CONTRADICTED). “verbatim: "Nope. They are junker related and happen in the poison forest and rot." ("Junker related" confirmed spelling.) Helixien vents belong to” design/Jawa/reconciled_lore/01_campaign.md:95-96 still locates helixien gas on volcanic or deep-desert tiles. This owner's card puts it in Junker and wreck contexts in the Poison Forest and the Rot.
+None. On 2026-12-01 (`RIMMANDRAKE_CARRY_SEVEN_CONTRADICTED_RULINGS_INTO_WORLD_DOCS`) the seven rows that were
+CONTRADICTED became CARRIED. The wrong words were deleted from their homes and the rulings were written there:
+
+- R1, R31 and R37 of [_freeze_rulings_2026-09-07.md](../../Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md)
+  (the Scald is a perched ocean, its five rivers flow out, each river sources at the shore):
+  [the world definition §4 item 2](../../Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md), its sea table, and
+  [the Scald sheet](../../Jawa/worldbuilding/biomes/the_scald.md) §0 and §2.
+- R2 (rivers end where they end): the world definition §4 item 5.
+- R8 (terminator vapour never condenses as rain): the world definition §4 item 1.
+- The dissolve of `HorrorWastes` ([assailant_weapon_remnants.md:50](../../Jawa/worldbuilding/biomes/assailant_weapon_remnants.md#L50)):
+  the world definition §6c. The 2026-08-23 band ruling it replaced is now a REPLACED row, read at revision
+  `2ada7a7234`.
+- The helixien placement ([vapor_emitter_review_2026-09-12.md:202](../../Jawa/worldbuilding/vapor_emitter_review_2026-09-12.md#L202)):
+  [01_campaign.md §Fuel is life](../../Jawa/reconciled_lore/01_campaign.md) and the fuel list of
+  [SCENARIO_SPEC.md](../../Jawa/worldbuilding/SCENARIO_SPEC.md).
 
 ## Bare rulings to read first
 
@@ -52,4 +60,4 @@ The [CSV](rulings.csv) gives the source and current status of each recorded ruli
 
 ## Check findings
 
-The checker is `old_rulings_census_accept.py` (named `check_rows.py` until 2026-11-30). The checker originally required two rows from the droid list but resolved both quote locations against the five-line redirect. Its selfcheck now covers the revision declared by that redirect and rejection of a false archived quote. No source ruling or current home was edited.
+The checker is `old_rulings_census_accept.py` (named `check_rows.py` until 2026-11-30). The checker originally required two rows from the droid list but resolved both quote locations against the five-line redirect. Its selfcheck now covers the revision declared by that redirect and rejection of a false archived quote. A row whose note starts `Source <revision>. ` is read at that git revision: the droid rows, and a REPLACED ruling whose words were later deleted from its file (the selfcheck covers both).

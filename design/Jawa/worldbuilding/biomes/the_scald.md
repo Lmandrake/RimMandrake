@@ -35,8 +35,10 @@ median +54 °C** (`world_physics_audit.t_intent`). The tiles still carry
 repaint stamps the curve value from
 `world/repaint_2026-10-21/scald_temperature.csv`. **Direct Sun** on an exposed
 pawn: 55 °C × sin(sun height) = +34..+51 °C, median +45 °C, the same geometry
-as everywhere. *(Measured 2026-10-22, `Transient/scald_arc_investigation_2026-10-22.md`.)* **A terminal pan: eight rivers end in it;
-none leave.** The Greentide's twin groves flank it; the Cracked Lands' storms
+as everywhere. *(Measured 2026-10-22, `Transient/scald_arc_investigation_2026-10-22.md`.)* **A perched ocean
+that spills the world's rivers** (freeze rulings R1 and R31, 2026-09-07): the five Scald rivers
+flow out of it, and its low drawing on the map is an engine artifact
+(`../ASHKARR_WORLD_DEFINITION.md` §4 item 2). The Greentide's twin groves flank it; the Cracked Lands' storms
 are its grandchildren.
 
 Already built (FOUNDRY, the reconciliation pass): six `RUT_ScaldWater*`
@@ -60,7 +62,7 @@ drinks at all.
 
 ## 2. Planetary position
 
-The Dune Sea band (arc ~35, rim 23–51) × **volcanic crater + terminal pan**: the one
+The Dune Sea band (arc ~35, rim 23–51) × **volcanic crater + perched ocean**: the one
 standing water the deep dayside permits, because fire keeps it and the
 mountains fence it. The heart of the dayside's hydrology (§3).
 

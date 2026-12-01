@@ -93,7 +93,8 @@ shape; authored endings (the god-map roads) are v2.
 ## Fuel is life
 
 **Many paths to fuel, or the ship starves** [owner 2026-08-15]: helixien gas
-(volcanic/deep-desert tiles), propane lakes (the deep night), tar pits (the
+(junker and wreck sites in the Poison Forest and the Rot [owner 2026-09-12]: "They are junker
+related and happen in the poison forest and rot."), propane lakes (the deep night), tar pits (the
 Pyrelands margin). They differ in ACCESS COST, never in viability; no quest or
 faction may ever gate the last remaining path. Redundancy is the requirement.
 

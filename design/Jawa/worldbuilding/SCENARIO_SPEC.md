@@ -340,8 +340,9 @@ stops with it.
 insurance rather than untidy design. The planet currently offers three, ruled
 separately and now confirmed as a set (`hydrology_and_fire_ecology.md`):
 
-- **helixien gas pockets** — volcanic and deep-desert tiles; the price is holding
-  a hazardous tile.
+- **helixien gas pockets** — junker and wreck sites in the Poison Forest and the Rot
+  (owner, 2026-09-12, `vapor_emitter_review_2026-09-12.md`: *"They are junker related and
+  happen in the poison forest and rot."*); the price is holding a hazardous tile.
 - **propane lakes** — deep night past the terminator; the price is surviving a
   cold expedition.
 - **tar pits** — the Pyrelands margin; the price is working beside the fire.

@@ -166,7 +166,7 @@ water biome, which this paragraph used to deny.
 elevation ≤ 0 = 1,412 — three routes, one number.
 | name | centre | radius | water level | character |
 |---|---|---|---|---|
-| **Scald** | (35, 185) | 10.5 | ⛔ ~~**perched, ~1410 m**~~ → **−30 m, at sea level** | ⭐ a crater lake, **the one shape ruled round**. 🔴 **It no longer spills: it is a terminal pan.** See the note below |
+| **Scald** | (35, 185) | 10.5 | **drawn** below sea level (ruled −30 m; the live world reads −350 m). In the world it is **perched at altitude**: the low drawing is an engine artifact (§4 item 2) | ⭐ a crater lake, **the one shape ruled round**. ⭐ **A perched ocean that spills the world's rivers** (§4 item 2) |
 | **Twilight Sea** | (91, 170) | 22.0 | 0 m, sink | moldy |
 | **Grey Sea** | (92, 8) | 16.5 | 0 m, sink | salt-encrusted, shrinking |
 | Umbra Trap | (158, 62) | 19.5 | — | holds **ammonia**, not water → Ammonia Flats |
@@ -227,33 +227,36 @@ the ages.**
 
 ## 4. Hydrology — ruled, and it is the heart of the map
 
-1. **Rain condenses at ALTITUDE and on the terminator seam**, never on the nightside;
-   moist air is dragged sunward off the terminator and wrung out climbing the ranges,
-   so a range rains on its **terminator-facing flank** and the substellar plateau is
-   the rain shadow.
-2. ⭐ **Scald is the planet's water source and its river is the driving system.**
-   It is a hot lake in the hottest place, so it evaporates hard, the vapour rains out
-   on its own Spine, and the whole catchment leaves through **one notch**. The outflow
-   carries **~32,000** units of flow — an order of magnitude more than anything else.
-   ⛔ ~~🔴 A lake below sea level cannot emit anything; that is why the Scald is perched.~~
-
-   🔴 **SUPERSEDED 2026-08-21 BY AN OWNER RULING — the Scald is at −30 m and the doctrine
-   above is what changed, not the map.** `SCALD_WATER_RULING_1` took option 2 of three and
-   `bd5dad0` applied it: all 312 tiles dropped from +1411 m to −30 m. The reason was
-   mechanical, not aesthetic — `SurfaceTile.WaterCovered => elevation <= 0f`, so a lake
-   perched above sea level **was not counted as water by the engine at all**, and it also
-   manufactured 32 false cliffs where a wall of water stood a kilometre above its own
-   shoreline. Verified after: water measures 1,780 tiles = **8.14%**, matching
-   `canon.yml > planet.water_pct`, and `Cliffs` fell 121 → 104.
-   ⇒ **The consequence is real and is accepted:** eight rivers now END in the Scald and
-   none leaves it. It is a terminal evaporation pan, not the planet's water source.
-   ⚠️ Two independent reviews on 2026-08-22 flagged the map for contradicting this
-   paragraph. They were reading a stale paragraph — which is exactly why it is corrected
-   here rather than in a commit message nobody will find.
-   🔴 **CORRECTED 2026-08-25 BY LIVE MEASUREMENT:** this paragraph and the table above
-   both say **−30 m**; `jawa/world_tile_get` reads **−350 m on all 312 Scald tiles** on
-   the live planet. The map's elevation was NOT changed to match — this is a doc fix
-   only, recording what is actually loaded.
+1. **Rain condenses only at ALTITUDE on the dayside** — on the high ranges, above all the
+   Cratercrown ring round the Scald — and never on the nightside (§6b). 🔴 **The vapour that
+   the surface wind carries dayward off the terminator seas never condenses as rain** (freeze
+   ruling R8, owner 2026-09-07, `biomes/_freeze_rulings_2026-09-07.md`): it warms and is lost,
+   which is why the terminator seas dry (`biomes/terminator_sea.md`). **Dew and fog are not
+   rain**: they still form, and the Weeping Stones and the arid shrubland live on that
+   condensate. Where dayside dew forms (sand, stone or shade) is not ruled yet.
+2. ⭐ **THE SCALD IS A PERCHED OCEAN THAT SPILLS THE WORLD'S RIVERS** (freeze rulings R1, R31,
+   R35 and R37, owner 2026-09-07, `biomes/_freeze_rulings_2026-09-07.md`). Owner, verbatim:
+   *"the lore is the perched ocean."* The ring of mountains round the Scald (the Cratercrown,
+   the Spine) is the water source; the Scald is that water captured in a vast crater at
+   altitude; **its outflow makes the rivers that nourish the world.**
+   - **The five Scald rivers R02, R03, R05, R06 and R12 flow OUT of the Scald** (R31). The
+     ring-mountain inflow into the crater is not drawn as rivers, and it does not need to be.
+   - **R01 (The Long Green, the largest river) drains the OUTER flank of the Cratercrown** (R35):
+     the same ring and the same rain, on the slope that faces away from the crater. It is the
+     Scald's water without being the Scald's outflow. The Cratercrown is the planet's water
+     engine: the crater and the outer flank are two faces of one mountain ring.
+   - 🔑 **The Scald's low elevation on the map is an ENGINE ARTIFACT, not a fact of the world.**
+     Owner, verbatim: *"Rimworld maps cannot handle the concept of an ocean that is at altitude.
+     They MUST be at 0 as defined."* The engine counts a tile as water only at elevation ≤ 0
+     (`SurfaceTile.WaterCovered`), so the Scald is drawn below sea level. ⛔ **Never argue from
+     `elev_m` against the direction of a river** (R31): *"the fact the scald is low is an artifact
+     of the limitation of Rimworld, NOT the world itself."* Author the lore, then adapt the map
+     to what RimWorld can hold.
+   - **On the map, each Scald river's SOURCE is the first land tile beside the Scald** (R37): it
+     carries the highest `riverDist`, and `riverDist` decreases outward to the far mouth.
+     `RUT_TheScald` keeps `allowRivers: false`, so no river ribbon is drawn across the water.
+     A river's direction lives only in `riverDist` (R18a); the live world, not this file, says
+     what the painted rivers hold today.
 3. **Rivers evaporate as they go.** Loss per tile is brutal in the deep waste and mild
    in the crater basin. Without this every stream that starts anywhere arrives
    somewhere and the map fills with rivers no climate could feed.
@@ -279,12 +282,14 @@ the ages.**
 4. **Genuine basins are left endorheic** — only pits shallower than 70 m are filled.
    🔴 Filling every depression guarantees every tile a path to the sea and makes dying
    rivers impossible; that bug produced **zero** salt pans.
-5. ⭐ **Every branch ends in a dead salt plain, or a tiny hypersaline pool** if it was
-   big when it died.
+5. **Rivers end where they end** (freeze ruling R2, owner 2026-09-07). Many branches die in a
+   dead salt plain, or in a tiny hypersaline pool if the branch was big when it died. **The salt
+   end is the planet's direction of travel, not a law that every river has already obeyed:**
+   even the Grey Sea has begun the journey towards salt flat itself.
 6. 🔴 **RIVERS DO NOT CONNECT THE BASINS** — owner, 2026-08-19: *"The rivers shouldn't
    connect the basins, they should peter out into salt flats."* Two things enforce it:
    evaporation is set high enough (base **900**/tile in the waste, **×0.16** inside the
-   Scald basin) to kill even the 32,000-unit trunk before it reaches a sea, and **no
+   Scald basin) to kill even the largest trunk before it reaches a sea, and **no
    river link is ever written into a basin** — a reach that would arrive at one is a
    terminus instead. Twilight Sea, the Grey Sea and the Scald are therefore
    hydrologically **separate**; nothing flows between them.
@@ -393,8 +398,8 @@ a def can survive the cut and appear on zero tiles. ⚠️ **Was 24 until 2026-0
 - One volcanic province only: the **Scald rim** (Volcano · LavaField ·
   `AB_PyroclasticConflagration` · Scarlands · `AB_TarPits`). The rest of the planet is quiet.
 - Nightside: `AB_RockyCrags` is the ground (26%), with `PoisonForest`,
-  `AB_MycoticJungle`, `BMT_FungalForest`, `HorrorWastes` as lobes and patches;
-  `Glowforest` and `BMT_CrystalCaverns` as isolated points past arc 150.
+  `AB_MycoticJungle`, `BMT_FungalForest` as lobes and patches; `Glowforest` as isolated
+  points past arc 150. `HorrorWastes` and `BMT_CrystalCaverns` are not worldmap biomes (§6c).
 - ⛔ Blacklisted and not used: ~~`SeaIce`, `IceSheet`,~~ `Tundra`, `TropicalRainforest`,
   `Savanna` (the Advanced Biomes one), and the rest of the 29-entry list.
 
@@ -469,35 +474,26 @@ curve shape and `Desert`/`AridShrubland` listed them at commonality 4.
 
 ## 6c. 🔴 TWO THREAT CLASSES, AND THEY ARE NOT THE SAME — owner, 2026-08-22
 
-> ⭐ **CLARIFIED AND PLACED, owner 2026-08-23 — read this before the 08-22 quote below.**
-> *"as we go from hot to cold over the terminator, we pass through the mycoid layer, then pass
-> into the horror wastes … and only when it becomes truly cold do the horror wastes peter out
-> and go into the truly alien methane, ethane, ice as a mineral type regimes. I hadn't intended
-> horror wastes to be in the deepest cold."*
->
-> 🔑 **`HorrorWastes` is a BAND in the transition, not a polar cap.** The 08-22 phrase *"adapted
-> to the extreme cold"* was once read as *the deepest cold* and the warm half of the biome was
-> deleted for it (commit `0ccf44fe`). **That reading was wrong and is reversed.**
+> 🔴 **`HorrorWastes` LEFT THE PLANET — owner, 2026-09-06** (`biomes/assailant_weapon_remnants.md`
+> §Rulings, item 1): *"No sheet, no BiomeDef on the frozen world"*; its tiles **morph into their
+> neighbours as usual.** It is not a band, a pocket or a polar cap. The dissolve was painted on
+> 2026-09-07 (`HORRORWASTES_BIOME_DISSOLVE_1`; record `horrorwastes_dissolve_execution.md`): the
+> former wastes tiles, the former `BMT_CrystalCaverns` tiles and the vanilla `IceSheet` tiles
+> became the anti-bullseye lobe mosaic of the Blue Desert, the Sleeping Ice and the Propane Lakes
+> (the record names the defs of that day). The Horrors themselves stay as content: nightside
+> dungeons (item 3 of the same rulings) and a raiding faction (item 2; faction work waits for
+> his word).
 
-**THE NIGHTSIDE STACK, hot to cold — this is the authored order and biomes must not interleave:**
+**THE NIGHTSIDE ORDER, hot to cold:** the mycoid layer (`AB_MycoticJungle`), then the crags
+(`AB_RockyCrags`, **−30 … 0 °C**), then the cold lobe mosaic of the Blue Desert, the Sleeping
+Ice and the Propane Lakes. ⚠️ **Do not "restore" crags to the deep cold.** `AB_RockyCrags` once
+ran from −82 °C to the terminator, which put a lizard and a snow-thing on one creature list;
+its −30 … 0 °C range is the repair (`src/RimMandrake/Utils/ashkarr_layer_nightside.py`).
 
-| layer | biome | tiles | range |
-|---|---|---|---|
-| mycoid | `AB_MycoticJungle` · `BMT_FungalForest` | 1,939 · 425 | fades out around −31…−39 °C |
-| crags | `AB_RockyCrags` | **1,118** | **−30 … −0.0 °C** |
-| **the wastes** | **`HorrorWastes`** | **1,686** | **−55 … −30 °C** |
-| alien chemistry | `AB_PropaneLakes` (basins) · `BMT_CrystalCaverns` (highlands) | 1,584 · 577 | below −55 °C |
-
-⭐ **This fixed a second defect for free.** `AB_RockyCrags` was **3,816 tiles spanning −82.0 to
-−0.0 °C** — the biggest biome on the planet and not a habitat at all, but a band running from
-deep nightside to the terminator, so casting it put a lizard and a snow-thing on one creature
-list. It is now a coherent −30 … 0 °C place.
-
-⚠️ **Do not "restore" crags to the deep cold, and do not re-scatter the wastes as pockets.**
-The layering is the ruling. The surgical script that made it, and may be re-run safely, is
-`src/RimMandrake/Utils/ashkarr_layer_nightside.py`; the tiles CSV is FROZEN and must not be
-repainted.
-
+🔑 **The deepest cold carries only the most alien life, nothing recognisable** — owner,
+2026-08-22: *"The coldest area should have only the MOST alien forms of life, nothing
+recognizable really."* That is a casting constraint, not a biome boundary: whatever biome holds
+the coldest tiles, no familiar animal is cast there.
 
 **Verbatim:** *"HorrorWastes should be on the night-side where the ancient bioweapons have
 adapted to the extreme cold and produced utterly hostile lifeforms. Wasteland (and others)
@@ -510,85 +506,14 @@ them.** They look alike from orbit and mean opposite things on the ground.
 | | **BIOWEAPON — engineered life, still alive** | **CONTAMINATION — poisoned ground** |
 |---|---|---|
 | what it is | ancient bioweapons that *adapted*, and are now utterly hostile lifeforms | radiation and conventional poisoning; the weapon was used and left |
-| biomes | `HorrorWastes` *(nightside — see below)* · `AB_GelatinousSuperorganism` · `AB_OcularForest` · `Scarlands` | `Wasteland` · `AB_MechanoidIntrusion` |
+| biomes | `AB_GelatinousSuperorganism` · `AB_OcularForest` · `Scarlands` · the Horrors' nightside dungeons (the `HorrorWastes` biome left, see above) | `Wasteland` · `AB_MechanoidIntrusion` |
 | the danger | **the wildlife** | **the ground, the air, the water** |
 | anomaly entities | ✅ **may be cast here** | ⛔ **may not** |
 
 ⛔ **Do not extend the bioweapon class by analogy.** `AB_MycoticJungle` (1,939 tiles),
 `AB_FeraliskInfestedJungle` (534) and `PoisonForest` (604) all *read* as infested and are
-**not** on the bioweapon list. The owner named four; four is the list.
-
-### 🔴 `HorrorWastes` is not on the map yet, and it goes just PAST the terminator
-
-> 🔴 **SUPERSEDED 2026-08-23 by DECIDE — it IS on the map, and this heading is the last thing
-> here that is still true in spirit.** `HorrorWastes` holds **468 tiles**, −74.9 … −33.9 °C,
-> median −49.3, arc 125–171, elevation median 753 m — scattered nightside pockets in
-> `Deadstone` (346), `Umbra` (65) and `Ammonia Flats` (57), not the contiguous band this
-> section proposed. **Do not resize it.**
->
-> ⚠️ **And it briefly held 807.** On 2026-08-23 00:16 the owner ruled *"we will use
-> HorrorWastes instead of RockyCrags for any tile above 0C"* (`eb7da875`) — a cleanup of
-> `AB_RockyCrags`, whose warm end read wrong at +19.8 °C. Correctly applied, it also gave
-> `HorrorWastes` 339 tiles at 0.1 … 19.8 °C, so the biome became **two places 20 °C apart
-> with no tile in the gap** — `AB_RockyCrags`' own hundred-degree-span defect inherited whole.
->
-> 🔑 **DECIDE's ruling: the warm 339 went to `Desert`, and the cold 468 keep the name.** Both
-> owner rulings survive — the warm tiles left `AB_RockyCrags` (his 00:16 instruction) *and*
-> `HorrorWastes` is cold (his 2026-08-22 instruction). `HorrorWastes` is **bioweapon class**
-> per the table above; a Junker scavenging outpost cannot sit on an active bioweapon site, and
-> two did — `Cryohaul` and `Ammonia Landing`, both sited as `AB_RockyCrags` and both now
-> `Desert` again. `Desert` was not chosen by taste: it already spans −15.0 … +62.4 °C across
-> arc 14–115 and **already held 1,324 land tiles in the same 0–20 °C band**, so nothing new is
-> asserted about the planet and no def changes. Pass:
-> `src/RimMandrake/Utils/ashkarr_horror_is_one_place.py`.
->
-> ⛔ **What is still owed is the SHELL, not tiles.** The shipped `HorrorWastes` def was
-> authored for the warm band it no longer holds — `terrainsByFertility` `Sand`/`Soil`/
-> `SoilRich`, one `wildPlants` entry (`Plant_Agave`), `plantDensity` 0.5, `animalDensity` 3.6.
-> All of it reads wrong at −49 °C. Carried by `HORROR_WASTES_ON_NIGHTSIDE_1`.
-
-> 🔴 **OWNER, 2026-08-22, and this NARROWS the placement below — read it first.** Verbatim:
-> *"Actually I think HorrorWastes should live closer to the frozen side of the terminator,
-> agreed taken from RockyCrags, as that is where the bioweapon comes from. The coldest area
-> should have only the MOST alien forms of life, nothing recognizable really."*
->
-> ⇒ **Not the deep nightside.** `HorrorWastes` belongs in the **frozen band just past the
-> terminator** — the warm end of the cold — because that is where the bioweapon came from and
-> where an adapted, still-recognisable horror would live.
-> ⛔ The earlier proposal of **arc ≥ 140** is SUPERSEDED and must not be built.
->
-> ⚠️ **The figure `arc 100–130` is superseded by a TEMPERATURE band, 2026-08-23 — the intent is
-> unchanged.** The owner re-ruled it as a sequence: *"we pass through the mycoid layer, then pass
-> into the horror wastes… and only when it becomes truly cold do the horror wastes peter out."*
-> Built as **−55 … −30 °C** (1,686 tiles, arc 124–144). ⇒ Arc could not express it: `arc 100–130`
-> overlaps the mycoid layer, whose own p25 is **−31.4 °C**, and would put the wastes *inside* the
-> layer they are supposed to come after. **Temperature orders the stack; arc only approximated it.**
-> ✅ **This doc was RIGHT and the build was wrong for a day.** Commit `0ccf44fe` deleted the warm
-> half of `HorrorWastes` as *"never his ruling"* while this paragraph already said the opposite.
-> Anyone reconciling the two: **this paragraph wins.**
->
-> 🔑 **And the deep nightside is now SPOKEN FOR, as a separate rule.** Beyond that band —
-> the coldest ground, arc ≥ 150, −82…−67 °C — carries **only the most alien life, nothing
-> recognisable**. That is a casting constraint on `BIOME_CREATURE_CAST_1`, not merely a
-> biome boundary: whatever biome holds the coldest tiles, no familiar animal is cast there.
-> ⚠️ It is still `AB_RockyCrags` after this carve, so RockyCrags' own cast is now two
-> different jobs at its two ends.
-
-**Measured 2026-08-22:** `HorrorWastes` (label *"horror wastes"*, mod *Horrors (Continued)*)
-is installed and loaded and holds **ZERO tiles**. The deep nightside it belongs on is
-currently almost all `AB_RockyCrags`:
-
-| band | tiles | median temp | dominant biome |
-|---|---|---|---|
-| arc ≥ 120 | 5,481 | −48 °C | `AB_RockyCrags` 3,387 |
-| arc ≥ 130 | 3,916 | −56 °C | `AB_RockyCrags` 2,828 |
-| coldest 800 (arc 150–179) | 800 | −82…−67 °C | `AB_RockyCrags` 687 |
-
-⭐ **Carving `HorrorWastes` off `AB_RockyCrags` fixes a second
-problem at the same time.** `AB_RockyCrags` currently spans **−82 °C to +19.8 °C** across
-4,703 tiles — it is a *band*, not a habitat, and casting it as one creature list would put a
-lizard and a snow-thing on the same ground. Splitting its coldest extent off gives both
-biomes a coherent thermal range. Carried by `HORROR_WASTES_ON_NIGHTSIDE_1`.
+**not** on the bioweapon list. The owner named four biomes, and one of them (`HorrorWastes`) has
+since left the planet; the list grows only on his word.
 
 ## 7. Factions — the LIVE roster is canon (owner ruling 2026-09-18, worldmap docs pass)
 

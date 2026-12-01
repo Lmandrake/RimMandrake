@@ -8,8 +8,9 @@ whose check is a selftest or an acceptance script (codex_lane.py DEFAULT_RX).
 It reads rulings.csv and one_page.md beside this file and exits 0 only when the census is whole:
   - rulings.csv has the header below and at least one row;
   - each row names a file that exists, a line in it, and words that the file holds at that line (the words may run on
-    over the next lines; markdown marks and line breaks are ignored). A droid row marked "Source 335f385a73. " uses
-    the revision named in the droid file's redirect;
+    over the next lines; markdown marks and line breaks are ignored). A row whose note starts "Source <revision>. "
+    reads its file at that git revision: the droid rows use the revision named in the droid file's redirect, and a
+    REPLACED ruling whose words were later deleted from its file uses the last revision that held them;
   - each row has one status and one subject of the lists below; a CARRIED row names a home file that exists; a
     CONTRADICTED or REPLACED row says in its note what contradicts or replaces it;
   - each file that is a list of rulings (RULING_LISTS) has at least two rows;
@@ -48,6 +49,7 @@ R4_WORDS = "inward radial at surface level"
 DROID_ARCHIVE = ("design/Jawa/droid_ruling.md", "335f385a73")
 SPAN = 12       # lines after the named line in which the words may end
 MIN_WORDS = 20  # characters; a shorter quote matches too much
+SOURCE_RX = re.compile(r"Source ([0-9a-f]{7,40})\. ")  # a note that names the revision its words are read at
 
 
 def root():
@@ -105,9 +107,8 @@ def check(top, d):
         if not os.path.isfile(path):
             faults.append("row %d: no such file: %s" % (n, r["file"]))
             continue
-        revision = None
-        if r["file"] == DROID_ARCHIVE[0] and r["note"].startswith("Source %s. " % DROID_ARCHIVE[1]):
-            revision = DROID_ARCHIVE[1]
+        m = SOURCE_RX.match(r["note"])
+        revision = m.group(1) if m else None
         source = (r["file"], revision)
         if source not in cache:
             try:
@@ -193,6 +194,15 @@ def selfcheck(top):
     bad_archive = [list(r) for r in archived]
     bad_archive[-1][3] = "words that even the archived file does not hold"
     cases.append(("a false quote in the archived droid list is caught", bad_archive, page, True))
+    old_world = source_lines(top, WORLD_DEF, revision)
+    old_line = next(i for i, l in enumerate(old_world, start=1) if len(norm(l)) >= 30)
+    deleted = [WORLD_DEF, str(old_line), "", old_world[old_line - 1], "process", "", "", "", "REPLACED",
+               "Source %s. Replaced later; the words left the file." % revision]
+    cases.append(("words read at the revision a note names pass", good + [deleted], page, False))
+    bad = [list(r) for r in deleted]; bad[9] = "Source 0000000000. Replaced later."
+    cases.append(("a note naming a revision that git lacks is caught", good + [bad], page, True))
+    bad = [list(r) for r in deleted]; bad[3] = "words that this revision of the file never held at all"
+    cases.append(("a false quote at a named revision is caught", good + [bad], page, True))
     bad = [list(r) for r in good]; bad[1][3] = "words that this file does not hold at this line at all"
     cases.append(("words that the file does not hold are caught", bad, page, True))
     bad = [list(r) for r in good]; bad[1][8] = "FINE"
