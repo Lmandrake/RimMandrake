@@ -30,15 +30,15 @@ Each check must FAIL on the art he rejected (the shipped code, emulated as BEFOR
     no saturated red          FAIL on the red originals (ModernStyle/red), PASS installed (and on the top-down Modern head)
     alpha unchanged           installed alpha == the red original's byte for byte: every fit (atlas, joins, seat, ports) holds
     pinned                    installed == waterworks_blue.recolour(red original) pixel for pixel (the reels: see below)
-  Modern hose reel, the drum's hose a red canvas firehose (HOSE_REEL_REDRAW_FIREHOSE_ON_THE_DRUM), the six reel textures:
-    no saturated red          as above, but outside firehose_reel.region only (the drum hose is red on purpose)
-    frame unchanged           outside the region installed == waterworks_blue.recolour(red original) pixel for pixel
-    drum_hose_reads_as_firehose   FAIL on the all-blue recolour and on the glossy red original, PASS installed
-    pinned                    installed == firehose_reel.build(name) pixel for pixel
+  Modern hose reel, the six reel textures: his pick of 2026-11-30, reel C (warmer tan hose, red flanges, bright metal;
+  RIMMANDRAKE_REDRAW_FLOWWORKS_RAILINGS_REELS_ENACT_MORNING_PICKS) replaced the firehose_reel design, so its colour and
+  frame rows no longer apply (a red flange is now his choice):
+    pinned                    installed == the art ledger's latest live install; can-fail: firehose_reel.build is not that install
   Modern blue masked parts:
     flange rings / valve handles  (MODERN_FLANGES_POLISH_DARKER_THAN_THE_BODY) inside waterworks_blue.PART_MASKS: flange luma
                               <= 0.70 x the atlas pipe body's (unmasked: ~0.82) and still blue; valve mean sat < 0.12; both FAIL on the
-                              unmasked recolour; the masked non-reel pieces == recolour(red original) exactly
+                              unmasked recolour; the masked non-reel pieces == recolour(red original) exactly; the six
+                              reels are left out (his reel C pick has its own bright-metal valves)
   portable ladder, north + south from the ground sprite (LADDER_PORTABLE_REDRAW_NORTH_FROM_GROUND):
     ladder_north_not_compressed   FAIL on the shipped north (art_source/Ladder/v6/before), PASS installed; can-fail: the
                                   installed north moved 60 px down or 20 px sideways (shape alone would pass), or squeezed 0.8x across
@@ -180,7 +180,8 @@ def latest_live_art_sha():
     best = {}
     for p in sorted((HERE.parents[3] / "infrastructure/state/art/events").glob("*.jsonl")):
         for line in p.read_text().splitlines():
-            if '"type":"live"' not in line or ("FlowWorks/Sprinkler" not in line and "RM_LiquidPump" not in line):
+            if '"type":"live"' not in line or ("FlowWorks/Sprinkler" not in line and "RM_LiquidPump" not in line
+                                                and "Hose/Styles/Modern/Reel_" not in line):
                 continue
             e = json.loads(line)
             if e.get("mod") != "src/RimMandrake/FlowWorks":
@@ -298,6 +299,7 @@ def modern_blue():
     want(led == got, "pinned: installed %s == the art ledger's latest live install (%s vs %s)" % (PUMP, got[:12], (led or "none")[:12]))
     want(hashlib.sha256((wb.RED / PUMP).read_bytes()).hexdigest() != led, "pinned can-fail: the red original is not that install")
     reels = {fr.REL % n: n for n in fr.MASKS}
+    live_art = live   # the ledger's latest live sha per file (the loop below reuses `live` for a picture)
 
     def redrawn(rel, shape):
         # The Modern pipe atlas' end-cap cells (masks 1, 4) were redrawn on the pipe (55d9dbf74b, owner: "Fix the caps") and its
@@ -319,17 +321,14 @@ def modern_blue():
         a, b = np.asarray(red), np.asarray(live)
         made, _ = wb.recolour(red, rel)
         name = reels.get(rel)
-        if name:   # the reel: blue frame, red firehose on the drum
-            keep = ~fr.region(name, b.shape[:2])
-            sub = Image.fromarray(np.where(keep[..., None], b, 0).astype(np.uint8), "RGBA")
-            before, after = wb.saturated_red_share(red), wb.saturated_red_share(sub)
-            want(np.array_equal(np.asarray(made)[keep], b[keep]),
-                 "modern reel: %s outside the drum hose == recolour(red original) (frame unchanged)" % rel)
-            for lab, im, exp in (("all-blue recolour", made, False), ("glossy red original", red, False), ("installed", live, True)):
-                ok, canvas, weave, gloss = fr.drum_hose_reads_as_firehose(im, name)
-                want(ok == exp, "modern reel: %s drum_hose_reads_as_firehose %s on the %s (canvas %.2f weave %.3f gloss %.3f)"
-                     % (rel, "PASS" if exp else "FAIL", lab, canvas, weave, gloss))
-            want(np.array_equal(np.asarray(fr.build(name)), b), "modern reel: %s installed == firehose_reel.build" % rel)
+        if name:   # the reel: his pick of 2026-11-30 (reel C), held to the art ledger, not to a recolour or firehose_reel
+            got = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+            led = live_art.get("RimMandrake/FlowWorks/" + rel)
+            want(led == got, "modern reel: %s installed == the art ledger's latest live install (%s vs %s)"
+                 % (rel, got[:12], (led or "none")[:12]))
+            want(not np.array_equal(np.asarray(fr.build(name).convert("RGBA")), b),
+                 "modern reel: %s pin can-fail: the superseded firehose_reel.build differs from the install" % rel)
+            continue
         else:
             before, after = wb.saturated_red_share(red), wb.saturated_red_share(live)
             ex = ~redrawn(rel, b.shape)
@@ -375,13 +374,12 @@ def modern_blue_parts(pairs):
     want(sum("flange" in v for v in saved.values()) >= 2 and sum("valve" in v for v in saved.values()) >= 7,
          "modern parts: flange masks on Flange, Coupler; valve masks on the faucet and all six reels")
     for rel, red, path in pairs:
-        if rel not in saved:
+        if rel not in saved or rel in reels:   # the reels are his pick (reel C, bright metal valves), pinned in modern_blue
             continue
         r = np.asarray(red).astype(float) / 255.0
         live = Image.open(path).convert("RGBA")
-        if rel not in reels:   # the reels' pin is firehose_reel.build (it calls this recolour); the rest pin here
-            want(np.array_equal(np.asarray(wb.recolour(red, rel)[0]), np.asarray(live)),
-                 "modern parts: %s installed == masked recolour(red original)" % rel)
+        want(np.array_equal(np.asarray(wb.recolour(red, rel)[0]), np.asarray(live)),
+             "modern parts: %s installed == masked recolour(red original)" % rel)
         if "flange" in saved[rel]:
             for lab, im, exp in (("installed", live, True), ("unmasked recolour", plain[rel], False)):
                 n, lum, sat, bmr = stats(im, rel, "flange", r)
