@@ -7,8 +7,8 @@ src/RimMandrake/Utils/systemd/ops_clocks.json; `RM_OPS_DEPLOY` overrides the dep
 
     ops_clocks.py check      exit 0 when every clock, as systemd has it loaded, runs only from the deploy, its trigger
                              exists, the deploy holds no local edits under src/, and every loaded rm-*/testq-*/
-                             timer-guard/account-plan unit is a clock, an old timer a metronome phase `owns`, or named
-                             in "outside", every such owned timer (cut over, OPS_METRONOME_MIGRATE_CLOCKS_FENCED) is
+                             timer-guard/account-plan unit is a clock, an old timer a metronome phase `owns`, a
+                             one-time run (a transient systemd-run service with no timer), or named in "outside", every such owned timer (cut over, OPS_METRONOME_MIGRATE_CLOCKS_FENCED) is
                              neither enabled nor active (two owners), and `units` below holds; else exit 1, one line each
     ops_clocks.py units      exit 0 when every unit text of ours has its one home, src/RimMandrake/Utils/systemd/: each
                              installed rm-*/testq-*/timer-guard/account-plan/claude-seats unit and
@@ -267,27 +267,59 @@ def judge(unit_text, dep):
     return probs
 
 
-def classify(units, conf, owned=()):
-    """Loaded unit names (no suffix) that are neither a clock, nor an old timer a metronome phase owns, nor matched by
-    an "outside" pattern."""
+def classify(units, conf, owned=(), runs=()):
+    """Loaded unit names (no suffix) that are neither a clock, nor an old timer a metronome phase owns, nor a one-time
+    run (one_time_runs), nor matched by an "outside" pattern."""
     owned = {t.rsplit(".", 1)[0] for t in owned}
-    return sorted(u for u in units if u not in conf["clocks"] and u not in owned
+    return sorted(u for u in units if u not in conf["clocks"] and u not in owned and u not in runs
                   and not any(fnmatch.fnmatchcase(u, pat) for pat in conf["outside"]))
+
+
+def parse_transient(text):
+    """`systemctl show -p Id -p Transient` output -> {unit id} of the transient ones (made by systemd-run, no file)."""
+    out = set()
+    for block in re.split(r"\n\s*\n", text or ""):
+        kv = dict(ln.split("=", 1) for ln in block.splitlines() if "=" in ln)
+        if kv.get("Transient") == "yes" and kv.get("Id"):
+            out.add(kv["Id"])
+    return out
+
+
+def one_time_runs(kinds, transient):
+    """Pure. kinds {base: {"service", "timer", "path"}}, transient {unit id} or None (unread) -> the bases that are one
+    run each: a transient service with no timer or path of its name. Such a run starts once and is never a clock; a
+    transient timer (systemd-run --on-calendar) is a clock outside the one home and stays named."""
+    if transient is None:
+        return set()
+    return {b for b, k in kinds.items() if k == {"service"} and b + ".service" in transient}
 
 
 def _sc(*a):
     return subprocess.run(["systemctl", "--user", *a], capture_output=True, text=True, timeout=30)
 
 
-def loaded_units():
+def loaded_kinds():
+    """-> {base: {"service", "timer", "path"}} of every loaded unit in scope."""
     r = _sc("list-units", "--all", "--plain", "--no-legend", *UNIT_GLOBS)
-    names = set()
+    kinds = {}
     for line in r.stdout.splitlines():
         name = line.split()[0] if line.split() else ""
         base, dot, kind = name.rpartition(".")
         if dot and kind in ("service", "timer", "path"):
-            names.add(base)
-    return names
+            kinds.setdefault(base, set()).add(kind)
+    return kinds
+
+
+def loaded_units():
+    return set(loaded_kinds())
+
+
+def transient_services(bases):
+    """-> {unit id} of the transient ones among `<base>.service`; None when systemctl could not say."""
+    if not bases:
+        return set()
+    r = _sc("show", "-p", "Id", "-p", "Transient", "--", *sorted(b + ".service" for b in bases))
+    return parse_transient(r.stdout) if r.returncode == 0 else None
 
 
 def deploy_dirty(dep):
@@ -412,8 +444,10 @@ def check(conf, notes=None):
             probs.append("%s: trigger %s is not installed" % (name, trigger))
     probs += judge_owned(owned_timers(), lambda tm: (_sc("is-enabled", tm).stdout.strip(),
                                                      _sc("is-active", tm).stdout.strip()))
+    kinds, owned = loaded_kinds(), set(owned_timers())
+    lone = [b for b in classify(set(kinds), conf, owned) if kinds[b] == {"service"}]   # only these can be one-time runs
     probs += ["%s: loaded but not classified in %s (a clock, or outside with a reason)" % (u, CONF.name)
-              for u in classify(loaded_units(), conf, set(owned_timers()))]
+              for u in classify(set(kinds), conf, owned, one_time_runs(kinds, transient_services(lone)))]
     probs += units_problems()
     return probs
 

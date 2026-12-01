@@ -80,6 +80,23 @@ units = {"rm-ops-watch", "rm-relentless-work-abc-g1", "testq-tick", "rm-new-thin
 check(OC.classify(units, conf, set(OC.owned_timers())) == ["rm-new-thing"],
       "an unclassified rm-* unit is named; globs in outside match; an owned old timer is classified")
 
+# --- a one-time run (RIMMANDRAKE_REGISTER_THREE_UNITS_AS_CLOCKS_ONE_FAILS_UNREAD): a transient service that systemd-run
+# started, with no timer or path of its name, runs once and is never a clock. 2026-12-01 on Archmagi the check failed on
+# each live Codex job (rm-codex-job-<name>) and the Gemini reviewer run; a Codex lane run (rm-codex-lane-*) is the same.
+kinds = {"rm-codex-job-red_publish_checks": {"service"}, "rm-gemini-outside-reviewer": {"service"},
+         "rm-made-by-hand": {"service"}, "rm-on-calendar": {"service", "timer"}, "rm-codex-lane-x-1": {"service"}}
+show = ("Id=rm-codex-job-red_publish_checks.service\nTransient=yes\n\nId=rm-gemini-outside-reviewer.service\n"
+        "Transient=yes\n\nId=rm-made-by-hand.service\nTransient=no\n\nId=rm-codex-lane-x-1.service\nTransient=yes\n")
+check(OC.parse_transient(show) == {"rm-codex-job-red_publish_checks.service", "rm-gemini-outside-reviewer.service",
+                                   "rm-codex-lane-x-1.service"}, "parse_transient reads systemctl show blocks")
+runs = OC.one_time_runs(kinds, OC.parse_transient(show + "\nId=rm-on-calendar.service\nTransient=yes\n"))
+check(runs == {"rm-codex-job-red_publish_checks", "rm-gemini-outside-reviewer", "rm-codex-lane-x-1"},
+      "a transient service with no timer is a one-time run; a unit file service, or one with a timer, is not (%s)" % runs)
+check(OC.classify(set(kinds), conf, (), runs) == ["rm-made-by-hand", "rm-on-calendar"],
+      "a one-time run is not named; a service from a unit file and a transient timer still are")
+check(OC.one_time_runs(kinds, None) == set(), "an unread Transient property exempts nothing")
+check("rm-outside-review-land" in conf["clocks"], "the outside reviewer lander (a 15-min timer from the deploy) is a clock")
+
 # --- cut-over clocks (OPS_METRONOME_MIGRATE_CLOCKS_FENCED): the old timer a phase owns has no second life
 owned = OC.owned_timers()
 check(owned.get("rm-restart-reconcile.timer") == "raise", "the shipped table: raise owns rm-restart-reconcile.timer")
