@@ -41,7 +41,8 @@ Per mod on the advancing list, in order, one decision:
                 refusals); `clear` or a change to the refused set by someone else lifts it
   held | blocked a Conductor hold or another non-build refusal (a version mismatch): nothing
   hand_step     only hand steps are left (a steward confirmation): a "Needs Conductor" line
-  ready         every exit test passes: "ready to advance" for the Conductor; the program never advances
+  ready         every exit test passes: the program completes the Offline build card (autocard) and moves the record on;
+                a live builder run is not ended and goes on to the next open card
   blind         the run records or the test table cannot be read: nothing (never launch on a blind reading)
   no_cap        the settings have no positive cap_tokens: nothing launches anywhere
   slots_unknown an advancing mod's live runs cannot be read: no launch anywhere (an unknown occupancy is never 0)
@@ -174,6 +175,7 @@ import run_void as RV            # noqa: E402  a VOID run spends no trial (RIMMA
 import mod_model as MM           # noqa: E402  one mod's builders on a pinned model, caps scaled (`pipe model`)
 import form_fault as FF          # noqa: E402  a fault of form is repaired where it is found, never counted
 import role_launch as RL         # noqa: E402  the one dollar<->weighted-token rate (list_usd_to_weighted)
+import report_cards as RC        # noqa: E402  a stage is a report card; the stops reach a live run
 
 UNM = "UNMEASURED"
 RELEASE_STAGES = ("offline_build", "blind_challenge", "in_game")
@@ -815,12 +817,68 @@ def own_live(st, facts, record, status=None):
     return out
 
 
+def cards_fx(cfg, st, facts, releases, root, fx=None):
+    """-> the readers and acts report_cards.observe and read_kill_splits use: the real ones, or a caller's (fx["cards"],
+    a selftest's fakes, which stand in whole)."""
+    if (fx or {}).get("cards"):
+        return fx["cards"]
+    return {"order": RC.order_run, "kill": RC.cut_run, "acts": lambda u: RC.run_acts(u, root),
+            "session": RC.run_session, "usage": RC.run_usage, "progressed": progressed,
+            "pipe_off": lambda mod, stage: _pipe_off(mod, stage),
+            "ceiling": lambda mod: live_ceiling(cfg, st, facts, mod, releases),
+            "killed": lambda mod, f, s: sorted(system_killed(f, s))}
+
+
+def _pipe_off(mod, stage):
+    """-> why a `pipe off` names the mod (all, the mod, its stage), None when on, or probe_result.could_not_look when
+    the store cannot be read (writes no stop order)."""
+    try:
+        return PC.off(mod=mod, stage=stage)
+    except PC.Unreadable as e:
+        import probe_result as PR
+        return PR.could_not_look("control store unreadable: %s" % e)
+
+
+def live_ceiling(cfg, st, facts, mod, releases=None):
+    """-> why the spend at the mod's stage has passed the stage ceiling while a run is live there (past the releases
+    that its launches used), None when under/no ceiling, or probe_result.could_not_look when unread (no stop order on a
+    blind read). The ceiling and its number are his; a passed line reaches the live run as a stop order."""
+    f, s = facts.get(mod) or {}, (st.get("mods") or {}).get(mod) or {}
+    stage = f.get("stage")
+    if stage not in RELEASE_STAGES:
+        return None
+    try:
+        c = MM.for_mod(cfg, mod)
+        spent = offline_tokens(f, s) if stage == "offline_build" else stage_spent(f, stage, [], s)
+        used, ceiling = stage_spend(c, mod, stage, spent)
+    except Exception as e:       # noqa: BLE001  could not look
+        import probe_result as PR
+        return PR.could_not_look("stage spend unreadable: %s" % e)
+    if not (_amount_ok(ceiling, True) and _amount_ok(used)):
+        return None
+    recs = (releases or ([], 0))[0]
+    took = s.get("releases_used") or {}
+    allow = sum(r["release_tokens"] for r in recs if r.get("id") in took and r.get("mod") == mod
+                and r.get("stage") == stage and _amount_ok(r.get("release_tokens"), True))
+    if used <= ceiling + allow:
+        return None
+    return "%s spent at %s, past the %s ceiling%s" % (wt(used), M.label(stage), wt(ceiling),
+                                                       " and its releases of %s" % wt(allow) if allow else "")
+
+
+def builder_units(s):
+    """-> the units of the mod's builder runs that the tick launched (report_cards.builder_units)."""
+    return RC.builder_units(s)
+
+
 def one_run_fence(facts, rows, launches):
     """The last word on one live ledger run per mod, whatever layer asked for the launch: a run taking a slot on a mod
     whose own ledger run is live (own_live) waits for its end. Before it, a live run that advanced its own mod's stage
     met the next stage's steward there, whose lease fenced it (the steward stages read no live run). -> launches."""
     for row in rows:
         own = (facts.get(row["mod"]) or {}).get("own_live")
+        if row.get("beside") and set(own or ()) <= set(row["beside"]):
+            continue    # a judge beside the builder run holds no lease of its own, so it fences nothing
         if own and takes_slot(row) and (row["mod"] in launches or row.get("decision") == "slots_full"):
             row.update(decision="live", aut=None, waits_on=", ".join(own), why="%s is live on it: one ledger run per "
                        "mod; it was: %s" % (", ".join(own), row.get("why")))
@@ -1208,6 +1266,14 @@ def void_units(f, s):
     return out
 
 
+def system_killed(f, s):
+    """-> the units that a system kill or the report cards' cut ended: killed before a result (f["killed"]), voided as a
+    system fault (run_void's void_system class), or cut (s["cut"]). A hand void is not one: it stays off whole."""
+    out = set((f or {}).get("killed") or {}) | set(((s or {}).get("cut") or {}))
+    out |= {m.get("unit") for m in (s or {}).get("voided") or [] if m.get("unit") and m.get("class") == "void_system"}
+    return out
+
+
 def arrivals(rec):
     """-> {stage: epoch} the mod's latest arrival at each stage: its newest move into it from another stage (a cycle or
     visit opened inside the stage, a road back from == to, is not an arrival), else the record's since for its stage."""
@@ -1229,11 +1295,18 @@ def _off_ceiling(f, s, spent, stage=None, units=False):
     came, at = (f.get("arrived") or {}).get(stage), {r.get("unit"): r.get("at") for r in f.get("runs_seen") or []}
     if came is not None:
         spent = {u: v for u, v in spent.items() if not (isinstance(at.get(u), (int, float)) and at[u] < came)}
-    void = void_units(f, s)
+    void = void_units(f, s) | set(((s or {}).get("cut") or {}))
+    # a system kill (or the cut of a run that took no stop order) gives back only the act in flight: the tokens of its
+    # completed acts stay on the stage (report_cards.kill_split, read before decide; his answer of 2026-12-01). A split
+    # read UNMEASURED gives back nothing; a kill whose split is not read yet is off whole, as before. A hand void stays
+    # off whole.
+    sk, split = system_killed(f, s), (s or {}).get("kill_split") or {}
+    kept = {u: (n if u not in void else RC.counted_after_kill(n, split[u]) if u in sk and u in split else 0)
+            for u, n in spent.items()}
     if units:
-        return {u: n for u, n in spent.items() if u not in void}
-    v = int(round(sum(n for u, n in spent.items() if u in void)))
-    return int(round(sum(n for u, n in spent.items() if u not in void))), v
+        return {u: kept[u] for u in spent if u not in void or kept[u]}
+    v = int(round(sum(n - kept[u] for u, n in spent.items() if u in void)))
+    return int(round(sum(kept.values()))), v
 
 
 def entry_tokens(x):
@@ -1467,6 +1540,14 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
                 s["watch"] = {"unit": live[0], "refused": n, "ids": ids, "at": now, "fp": f.get("bar_fp"),
                               "ours": any(x.get("unit") == live[0] for x in s.get("launches") or [])}
             s.pop("owed_since", None)
+            if f.get("owed") == "ready to advance" and set(live) <= builder_units(s):
+                # a stage is a report card: the Offline build card's exit is met while its builder run lives; the
+                # program completes the card (autocard), and the run goes on to the next card: nothing launches on the
+                # mod and nothing stops (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+                row["beside"] = list(live)
+                put("ready", "every exit test passes, read beside the live builder run %s, which goes on" % ", ".join(
+                    live))
+                continue
             put("live", "%s is live on it (refused bars %s when first seen)" % (", ".join(live), s["watch"]["refused"]))
             continue
         le = f.get("last_end")
@@ -1495,7 +1576,7 @@ def decide(cfg, st, facts, now, account=(True, ""), bridge=None, releases=None):
                 s["last_run"]["not_judged"] = "not a builder the tick launched (no launches or pilot_launches entry)"
             # a VOID run (hand, or killed / timed out / no result of its own: run_void.py) is never judged: it spends
             # no try at these refusals (RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT)
-            vwhy = void_why(w.get("unit"))
+            vwhy = void_why(w.get("unit")) or stop_ended_why(s, w.get("unit"))
             if vwhy:
                 s["last_run"]["not_judged"] = "VOID: %s" % vwhy
             elif not prog and not book and not idle and not hand:
@@ -2560,9 +2641,16 @@ def decide_blind(cfg, s, f, row, put, now, account, live_total, releases=None):
         put("blind", "the detached-run records could not be read; nothing launches on a blind reading",
             "the run records are unreadable, so the Dispatch step launches nothing on it")
         return False
-    if live:
+    builders = [u for u in live if u in builder_units(s)]
+    cv = f.get("certificate")
+    if [u for u in live if u not in builders] or (builders and isinstance(cv, dict) and not cv.get("ok", True)):
+        # a red certificate with the builder live: the builder repairs it, so no judge and no second builder start
         put("live", "%s is live on it (blind cycle %s)" % (", ".join(live), n))
         return False
+    if builders:
+        # a stage is a report card: the builder run goes on across the cards, and the card that owes a look gets its
+        # judge beside it from today's launcher (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+        row["beside"] = builders
     le, settle = f.get("last_end"), float(cfg.get("settle_s", 180))
     if isinstance(le, (int, float)) and 0 <= now - le < settle:
         put("settling", "a run ended %d s ago; blind cycle %s is read %d s after the end, not before" % (now - le, n, settle))
@@ -2829,6 +2917,10 @@ def decide_ingame(cfg, s, f, row, put, now, account, live_total, drivers, bridge
     ro = set(f.get("read_only_units") or ())
     writers = [u for u in f.get("visit_writers") or [] if u not in live]
     live = [u for u in live if u not in ro] + writers
+    if live and set(live) <= builder_units(s) and f.get("owed") == "exit met":
+        # a stage is a report card: the builder run goes on across the cards, and a met exit is read beside it, so
+        # the program completes the card while the run lives (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+        row["beside"], live = list(live), []
     if live:
         wy = f.get("visit_writer_why") or {}
         put("live", "%s is live on it (in-game visit %s)" % (", ".join(
@@ -4702,6 +4794,17 @@ def void_why(unit, record=None):
     return RV.system_cause((record or DH.read_record)(unit))
 
 
+def stop_ended_why(s, unit):
+    """-> why a run's end is no try at its refusals: it ended on a stop order of the report cards (his hold, a `pipe
+    off`, a passed spend line) or was cut for not taking one (report_cards.observe); "" otherwise. A run stopped from
+    outside spent no trial (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)."""
+    if unit and unit in ((s or {}).get("cut") or {}):
+        return "cut by its stop order: only the act in flight is void"
+    if unit and unit in ((s or {}).get("stop_ordered") or {}):
+        return "ended on its stop order (a real stop reached the live run)"
+    return ""
+
+
 def still_retried(cfg, book, x, mod=None):
     """-> True for a never-started launch the tick still tries again (its tries are the retry's own, not a trial):
     a blind or in-game one by retriable, a steward or fixer one by the gate's own rule (maturation_autonomy._gate)."""
@@ -5103,6 +5206,12 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     pz = fx["pause"](now) if "pause" in fx else PP.state(now)
     paused_alone = [] if PP.reason(pz) else [m for m in cfg.get("advancing") or [] if PP.reason(pz, m)]
     cfg = dict(cfg, advancing=[m for m in cfg.get("advancing") or [] if m not in paused_alone])
+    cfx = cards_fx(cfg, st, facts, releases, root, fx) if apply else None
+    if cfx:     # a system kill gives back only its act in flight: split before decide reads the stage ceilings
+        try:
+            RC.read_kill_splits(st, facts, cfx)
+        except Exception as e:      # noqa: BLE001  a split not read leaves the kill off whole, as before
+            print("report_cards: kill splits not read: %s: %s" % (type(e).__name__, e), flush=True)
     rows, launches = decide(cfg, st, facts, now, account, bridge=fx.get("bridge"), releases=releases)
     if aut:
         rows, launches = AUT.resolve(root, cfg, st, facts, rows, launches, now, fx)
@@ -5224,6 +5333,12 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             MR.observe(root, cfg, st, facts, rows, now, rd, fx.get("rescue"))
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["rescue_error"] = "%s: %s" % (e.__class__.__name__, e)
+        try:        # the stops reach a live run; the cut; each hour and each segment read (report_cards.py)
+            real_holds = {m: holds[OH.key(m)] for m in facts if OH.key(m) in holds
+                          and not (isinstance(holds[OH.key(m)], dict) and holds[OH.key(m)].get("unreadable"))}
+            RC.observe(cfg, st, facts, rows, real_holds, now, rd, cfx)
+        except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
+            rd["cards_error"] = "%s: %s" % (e.__class__.__name__, e)
         try:        # a spent ceiling with a free game: the Conductor is asked, once per ceiling (ceiling_free_game)
             raise_ceilings(st, rows, now, rd, fx)
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick

@@ -1,8 +1,9 @@
 # One run, report cards, and judges beside it: the improved Maturation Pipeline as one design
 
-**Design Version 0.1.0 of this change to the pipeline. A design for Mandrake to read and argue with. Nothing in
-"The build" is built. Merged once with the blind review (`blind_review.md`) on 2026-12-01; `reviews.md` says what
-changed for each finding.** Item `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. Written
+> **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
+
+**Design Version 0.1.0 of this change to the pipeline.** Merged once with the blind review (`blind_review.md`) on
+2026-12-01; `reviews.md` says what changed for each finding. Item `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. Written
 2026-12-01 by a detached BENCH run (Fable 5.2).
 
 Beside this page: `one_page.md` (the summary), `boundary.md` (what the machinery accepts and promises, with the name

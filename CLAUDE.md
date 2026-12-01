@@ -567,8 +567,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - When the mod is wrong and the judge or driver can fix it, fix it in the sitting: a before/after test (red on the
     parent, green on the fix), the fix, and the check shown passing. Then one fresh reader, a run that did not make the
     fix, reads only that fix, once.
-  - Only a mod fault that could not be fixed in the sitting, or a bar left undecided, moves the mod back a stage. The
-    run files that line itself, with the evidence why, before it ends.
+  - A line item that fails after its card completed opens each card whose exit reads it; no stage record moves back and
+    no run ends for it (`report_cards.py`). Only a mod fault that could not be fixed in the sitting, or a bar left
+    undecided, is filed with the evidence why before the run ends.
   - A fix that needs the live game takes it when it is free (see "The bridge is passed through one file").
   - A run that edits a deciding test records its red run with `maturation.py red-seen` before it closes.
   - A resume never crosses a blind boundary. A blind judge, the fresh reader of a fix, an examiner, a challenger and

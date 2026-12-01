@@ -340,6 +340,13 @@ def stand_ins(w):
     def game_deploy(mod, game, kind, purpose, seat="BENCH"):
         return 0, "STARTED", w.deploy(mod, game, kind)
 
+    def autocard(root, mod, card, to, why, now=None, stage=None):
+        m = w.mods.get(mod)
+        if m and to:
+            w.move(mod, "program completed %s card: %s -> %s" % (card, m.stage, to))
+            m.stage = to
+        return "PUBLISHED sweep-card"
+
     filed = w.filed = []
     return {
         "facts": w.facts,
@@ -367,6 +374,12 @@ def stand_ins(w):
         # the walk's owed checks read git (rerun_relation): the world owes none past the visit's own exit
         "walk_owed": lambda root, mod: {"owed": {}, "why": []}, "walk_game": lambda: None,
         "pilot": lambda root, mod: True, "item_live": lambda item: None,
+        "autocard": autocard,
+        "cards_states": lambda m: {c: ("complete", "") for c in ("offline_build", "blind_challenge", "in_game", "pre_human")},
+        "cards": {"order": lambda units, why: "sweep-order", "kill": lambda u: "sweep-cut",
+                  "acts": lambda u: [], "session": lambda u: None, "usage": lambda u: None,
+                  "pipe_off": lambda mod, stage: None, "ceiling": lambda mod: None,
+                  "progressed": MD.progressed, "killed": lambda mod, f, s: []},
     }
 
 

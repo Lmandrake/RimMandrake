@@ -3227,7 +3227,9 @@ mod right now. They are poorly defined builds right now and the system choked at
     Designer run and a pending run-now (a run that someone asked for by hand).
   - A held mod is on no idle, paused, stalled or Designer-stall reading. So a held mod raises no alarm and no incident.
   - `maturation_dispatch.py status` and the maturation page print **HELD BY OWNER** with his words and the date.
-  - A run that is already live on a held mod finishes.
+  - On a held mod with a live run, the tick writes one stop order for that run (`report_cards.observe`): the run
+    finishes the act in hand, writes its state, releases any game and ends. A run that records two more acts after its
+    order is cut from outside, voiding only the act in flight.
 - **He or the Conductor lifts it** (owner, by question card, Thu 2026-11-19 ~6:50 AM PST, item
   `RIMMANDRAKE_ENACT_CONDUCTOR_MAY_LIFT_HOLD_NOT_HIM_ALONE`; picked "Yes, let it finish" on the hold-mirror run, his
   words: *"yes... but Conductor should also be able to lift a Hold. We work together, don't use me as a bottleneck
@@ -3622,6 +3624,8 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
 - Code and promises: `design/specs/2026-11-30-early-look/boundary.md`.
 
 ## A stage is a report card; one run completes the cards; judges are started beside it — owner, 2026-12-01
+
+> **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
 His words, typed to the Conductor on the night of 2026-11-30 to 2026-12-01. Each one is an OWNER note on the ledger.
 

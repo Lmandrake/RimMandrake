@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_report_cards.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/pipeline_control.py",
+    "design/specs/2026-12-01-stages-are-report-cards/boundary.md"
+  ],
+  "_why": "a stage is a report card: one builder run across the cards, the stops that reach it, the kill split and the progress readings (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT); measured 0.8 s"
+}

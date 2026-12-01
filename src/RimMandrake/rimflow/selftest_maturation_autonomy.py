@@ -71,12 +71,18 @@ class World:
         self.dunits = {}
         self.dchain = {}
         self.autolocked, self.evidence = [], {}
+        self.card_states = {}   # {mod: report_cards states} planted for the walk brief's card check
+        self.carded = []        # the program's card completions (the act autocard: report_cards.py)
 
     def fx(self):
         def autolock(root, mod, now=None):
             self.autolocked.append(mod)
             self.locked = True
             return "PUBLISHED fake-lock"
+
+        def autocard(root, mod, card, to, why, now=None, stage=None):
+            self.carded.append((mod, card, to))
+            return "PUBLISHED fake-card"
 
         def launch(mod, cap, item):
             self.launched.append(("stage", mod, item))
@@ -107,7 +113,10 @@ class World:
                 "open_items": lambda ids: self.items.get(ids[0], []) if self.items is not None else None,
                 "designer_state": lambda m: self.dstate.get(m), "designer_unit": lambda m: self.dunits.get(m),
                 "designer_chain": lambda m: self.dchain.get(m), "version_locked": lambda m: self.locked,
-                "version_evidence": lambda m: self.evidence.get(m, []), "autolock": autolock,
+                "version_evidence": lambda m: self.evidence.get(m, []), "autolock": autolock, "autocard": autocard,
+                # every card before the walk brief reads complete unless a check plants otherwise (report_cards.py)
+                "cards_states": lambda m: self.card_states.get(m) or {c: ("complete", "") for c in (
+                    "offline_build", "blind_challenge", "in_game", "pre_human")},
                 "discovered": lambda: self.found, "seed": seed, "card": self.cards.append,
                 "page": lambda: type("R", (), {"returncode": 0})(),
                 # the tick's repair launcher: it repairs a form refusal in place (form_fault route 1)
@@ -804,43 +813,29 @@ def exam_gate_checks(root):
 
 
 def worked_after_checks(root):
-    """Pyrelands 2026-11-16: its 'ready' steward refused a false pass (owed scene parts), builders then closed the owed
-    tickets and the reading came back 'every exit test passes', the same key: paused steward_spent for good. A run
-    that works the mod after its steward ended makes the next reading a new state; nothing else does
-    (RIMMANDRAKE_UNSTICK_FIVE_STILL_MODS_TWO_OF_TWELVE_MOVING)."""
+    """Pyrelands 2026-11-16: its 'ready' steward refused a false pass, builders closed the owed tickets, and the same
+    reading came back: the worked-after rule gave one more steward (RIMMANDRAKE_UNSTICK_FIVE_STILL_MODS_TWO_OF_TWELVE_
+    MOVING). Since a stage is a report card, a met reading is the program's act `autocard`, not a steward run
+    (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT), and the act keeps the rule of every act: one try per state,
+    and a state that did not move after it is repaired, never tried again blind."""
     fresh_state()
     w = World({"P": offline("P", "ready to advance")})
     rd, g = run(w, ["P"], root)
+    acts = lambda: [x for x in w.carded if x[0] == "P"]     # noqa: E731
     briefs = lambda: [x for x in w.launched if x[0] == "brief"]  # noqa: E731
-    ok(g("P").get("klass") == "launch" and len(briefs()) == 1, "worked-after: a ready mod gets one steward run")
-    own = briefs() and "rm-fake-%d" % len(w.launched)
-    w.facts = {"P": dict(offline("P", "ready to advance"), live_units=[own])}
-    rd, g = run(w, ["P"], root, now=CLOCK + 300)
-    w.facts = {"P": offline("P", "ready to advance")}
+    ok(g("P").get("klass") == "launch" and len(acts()) == 1 and not briefs(),
+       "worked-after: a ready mod gets one card act and no steward run (%s)" % (acts(),))
     rd, g = run(w, ["P"], root, now=CLOCK + 900)
-    ok(g("P").get("klass") == "paused" and len(briefs()) == 1,
-       "worked-after: the steward's own run live then ended, state unmoved: paused, no second steward")
+    ok(g("P").get("klass") in ("wait", "paused") and len(acts()) == 1 and not briefs(),
+       "worked-after: the act landed and the state did not move: no second act, no steward (%s)" % g("P").get(
+           "decision"))
     w.facts = {"P": dict(offline("P", "ready to advance"), live_units=["rm-detached-bench-autobuild-p-1"])}
-    rd, g = run(w, ["P"], root, now=CLOCK + 1200)
+    run(w, ["P"], root, now=CLOCK + 1200)
     w.facts = {"P": offline("P", "ready to advance")}
     rd, g = run(w, ["P"], root, now=CLOCK + 1800)
-    ok(g("P").get("klass") == "launch" and len(briefs()) == 2,
-       "worked-after: a builder worked it after the steward ended: the same reading is a new state, one more steward")
-    own2 = "rm-fake-%d" % len(w.launched)
-    done = [{"unit": own2, "end": CLOCK + 2000}, {"unit": "rm-detached-bench-autobuild-p-1", "end": CLOCK + 1500}]
-    w.facts = {"P": dict(offline("P", "ready to advance"), ended_runs=done)}
-    rd, g = run(w, ["P"], root, now=CLOCK + 2400)
-    ok(g("P").get("klass") == "paused" and len(briefs()) == 2,
-       "worked-after: that second steward is spent too (a run that ended before it is no new work): paused")
-    # RIMMANDRAKE_SEE_RESCUE_RUN_ON_ITS_MOD: a run seen only as ended, after the steward ended, is new work
-    w.facts = {"P": dict(offline("P", "ready to advance"),
-                         ended_runs=done + [{"unit": "rm-detached-bench-lay-p-1", "end": CLOCK + 2900}])}
-    rd, g = run(w, ["P"], root, now=CLOCK + 3000)
-    ok(g("P").get("klass") == "launch" and len(briefs()) == 3,
-       "worked-after: a run never seen live that ended after the steward ended: one more steward")
-    rd, g = run(w, ["P"], root, now=CLOCK + 3600)
-    ok(g("P").get("klass") == "paused" and len(briefs()) == 3,
-       "worked-after: that third steward is spent too: paused, never a fourth without new work")
+    ok(len(acts()) == 1 and not briefs(),
+       "worked-after: a builder that worked it after the act starts no steward and no blind second act (%s, %d)" % (
+           g("P").get("decision"), len(acts())))
 
 
 def rearrival_checks(root):
@@ -931,17 +926,20 @@ def main():
         ok(g("A").get("klass") == "launch" and w.launched[n0:] == [("brief", "RIMMANDRAKE_FIX_A_RUINS_SCENE_SPAWNS",
                                                                      "opus")],
            "wait 5: an open road-back item gets one fixer run (the existing item, not a new one)")
-        # every road-back item closed: the mod moves on (ready to advance -> a steward advance)
+        # every road-back item closed: the mod moves on (ready to advance -> the program completes the Offline build
+        # card and moves the record: a stage is a report card, RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
         w.items = {"RIMMANDRAKE_ROUTE_A_VISIT_ONE_FAILURES_BACK": []}
         n0 = len(w.launched)
         rd, g = run(w, ["A"], root, now=CLOCK + 1500)
-        ok(g("A").get("klass") == "launch" and any("ADVANCE_A_PAST_OFFLINE_BUILD" in x[1] for x in w.launched[n0:]),
-           "wait 5: when the road-back items close, ready-to-advance is a steward advance, not a Conductor line")
+        ok(g("A").get("klass") == "launch" and w.carded == [("A", "offline_build", "blind_challenge")]
+           and not any("ADVANCE_A_PAST_OFFLINE_BUILD" in x[1] for x in w.launched[n0:]),
+           "wait 5: when the road-back items close, ready-to-advance is the program's card act, not a steward run and "
+           "not a Conductor line (%s)" % w.carded)
         ok(not rd.get("needs_conductor"), "no Needs Conductor line for a ready mod")
-        adv = [i for i in w.specs if "ADVANCE_A_PAST_OFFLINE_BUILD" in i]
-        ok(adv and w.specs[adv[0]] == "## launch-checks\nmust-pass: python3 src/RimMandrake/rimflow/maturation.py gate A "
-           "--to blind_challenge\n" and not any(v for k, v in w.specs.items() if "ROUTE_A" in k),
-           "the advance steward's item is filed with its gate as a launch check (GATE_FIRST); a routing steward's is not")
+        ok(not [i for i in w.specs if "ADVANCE_A_PAST_OFFLINE_BUILD" in i]
+           and not any(v for k, v in w.specs.items() if "ROUTE_A" in k),
+           "no advance steward item is filed for a reading the program made (maturation.advance checks the gate); a "
+           "routing steward's item carries no launch check")
         # (1) a locked change newer than every look: the chain
         fresh_state()
         ds = {"status": "blocked", "stage": 5, "history": [
@@ -1015,7 +1013,9 @@ def main():
         fresh_state()
         w = World({"A": ingame("A", "exit met", why=["all rows PASS"])})
         rd, g = run(w, ["A"], root)
-        ok(any("CONFIRM_A_VISIT_ONE_EXIT_MET" in x[1] for x in w.launched), "an exit met: a steward reads and confirms")
+        ok(not any("CONFIRM_A_VISIT_ONE_EXIT_MET" in x[1] for x in w.launched)
+           and w.carded == [("A", "in_game", "pre_human")],
+           "an exit met: the program completes the In-game card and moves the record; no steward run (%s)" % w.carded)
         # a failed steward launch is void_system (RIMMANDRAKE_VOID_SYSTEM_KILLED_RUNS_NO_TRIAL_SPENT; this read "PAUSED,
         # never retried", which spent the steward's one run on a system fault): relaunched, the faults counted apart,
         # and at the third a system_fault stop with no fourth try
@@ -1040,8 +1040,10 @@ def main():
         w = World({"A": f, "L1": dict(offline("L1", "build", ["x"]), live_units=["rm-u1"]),
                    "L2": dict(offline("L2", "build", ["y"]), live_units=["rm-u2"])})
         rd, g = run(w, ["L1", "L2", "A"], root)
-        ok(g("A").get("klass") == "wait" and g("L1").get("waits_on") == "rm-u1",
-           "two live runs fill the slots: the steward waits; a live mod waits on its named unit")
+        ok(g("A").get("klass") == "launch" and w.carded == [("A", "offline_build", "blind_challenge")]
+           and g("L1").get("waits_on") == "rm-u1",
+           "two live runs fill the slots: the program's card act takes no slot and goes; a live mod waits on its "
+           "named unit")
         # (6) a stall: a wait with nothing running for 10 minutes
         fresh_state()
         w = World({"D": {"mod": "D", "stage": "designer", "version": "0.1.0", "live_units": []}},

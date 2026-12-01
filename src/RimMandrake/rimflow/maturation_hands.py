@@ -341,6 +341,8 @@ def collect(root, cfg, st, facts, now, fx=None):
             at = ts(m.get("at")) if isinstance(m, dict) else None
             if at is None or at <= since or m.get("unit"):
                 continue
+            if isinstance(m.get("confirmed"), dict) and m["confirmed"].get("card_by") == "program":
+                continue        # a report card the program completed (report_cards.py): the tick's own act, no hand
             if any(a - 120 <= at <= (e if isinstance(e, (int, float)) else now) + 120 for a, e in spans):
                 continue        # a run the tick launched was live then (a run from before moves carried their unit)
             said = (m.get("confirmed") or {}).get("owner_said") if isinstance(m.get("confirmed"), dict) else None

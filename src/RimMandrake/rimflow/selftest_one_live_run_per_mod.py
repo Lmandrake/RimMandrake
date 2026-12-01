@@ -131,7 +131,9 @@ class World:
               "repair_launch": lambda *a, **k: (True, "fixture", None), "land_ledger": lambda paths: "landed",
               "adopt_walk": lambda *a: None, "endings": lambda *a, **k: [], "clone": lambda: (0, 0),
               "convergence": lambda root, rd: None, "hands": {}, "rescue": {}, "pause": lambda n: {},
-              "pins": lambda: {}}
+              "pins": lambda: {},
+              "cards_states": lambda m: {c: ("complete", "") for c in (
+                  "offline_build", "blind_challenge", "in_game", "pre_human")}}
         with Patch((MD, "pilot_ledger", lambda root, mod: True), (MD, "land_ledger", lambda *a, **k: "landed"),
                    (MD.DH, "live_status", self.live_status), (MD, "record_spend", lambda *a, **k: None),
                    (MD, "slow_chores", lambda *a, **k: None), (MD, "record_holder_session", lambda *a, **k: "-"),

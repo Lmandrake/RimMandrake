@@ -357,6 +357,7 @@ A `hold` blocks every advance until a later `release`.
 | Designer inner steps, exam, coverage judge, owner certificate, repin | `designer_stage.py`, `concept_tree.py`, `coverage_judge.py` | `selftest_designer_*.py`, `selftest_concept_*.py`, `selftest_coverage_*.py` |
 | Refusal records, judge calibration registry, neutral fixer | `refusal_contract.py` | `selftest_refusal_contract.py`, `selftest_judge_calibration.py` |
 | Program-checked exits of the blind challenge and in-game acceptance: `advance` refuses a forward move whose exit reading is not met; a steward's word alone moves nothing; his newer OWNER event is the only override (clause `exit_met`) | `maturation.py` (`exit_met_clause`) | `selftest_maturation.py` |
+| Report cards, one builder run across cards, program card completion (`autocard`), stops reaching a live run (hold, `pipe off`, stage ceiling, cut after 2 acts), system-kill split (credits only act in flight), hourly and segment progress readings | `report_cards.py`, `maturation_dispatch.py`, `maturation_autonomy.py`, `control.py` | `selftest_report_cards.py` |
 
 ### Designed but not built
 
@@ -371,11 +372,10 @@ A `hold` blocks every advance until a later `release`.
 - **Routing a stage-6 check to SteveDesktop** when it is the free game: the admission rule exists, no check carries a
   `testq` block, nothing routes.
 
-- **A stage is a report card that one builder run completes, with judges started beside it** (his ruling of
-  2026-12-01, `design/RimMandrake/standing_rulings.md` §A stage is a report card). Today the tick starts a run for
-  each stage and a steward run at each boundary, and a judge starts cold. The design and its six build tickets:
-  `design/specs/2026-12-01-stages-are-report-cards/design.md` §14. Built so far: the fork measurement only
-  (`fork_measure.py` in that folder).
+- **Judges beside the run, judge loop, reload inside the unit, spend on the card, over-measure for looks/reloads**
+  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 2 to 6). Ticket 1 (one builder run across
+  the cards, program card completion, stops reaching a live run, kill split, hourly and segment progress readings) is
+  built (`report_cards.py`).
 
 ### Where the spec and the code disagree
 

@@ -1,12 +1,24 @@
 # BOUNDARY: a stage is a report card, one builder run completes the cards, judges are started beside it, Design Version 0.1.0
 
-**A page of promises for machinery that is not built yet.** The design is `design.md` in this folder. Item
+> **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
+
+**A page of promises for machinery that is partly built.** Ticket 1 of `design.md` §14 is built; the promises
+of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page will name when the tickets of `design.md` §14 land:
+Code that this page names (built by ticket 1, `RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT`):
+
+- `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
+  causes, the cut, the kill split, the hour and segment readings (`observe`), the builder brief's `CARDS_RULE`.
+- `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
+  card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it.
+- `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
+- `src/RimMandrake/rimflow/control.py`: `order_runs(kind="stop")`.
+
+Code that this page will name when the other tickets of `design.md` §14 land:
 
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, the judge loop, the blindness check.
 - `src/RimMandrake/rimflow/maturation.py`: a card completes by a program.
@@ -16,10 +28,8 @@ Code that this page will name when the tickets of `design.md` §14 land:
 - `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/overmeasure.py`: looks and reloads.
 
-PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT is the first of six build items of this page.
-
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
-That file is not written yet. Each promise names the item that builds it as `(PLANNED: <ITEM>)`.
+Each promise that is not built yet names the item that builds it as `(PLANNED: <ITEM>)`.
 `src/RimMandrake/Utils/boundary_check.py` counts such a promise as planned until its test runs. The run that builds
 an item writes the tests of its promises, sees each one red on a planted fault, and removes its marks. `./publish`
 refuses a page whose promise has no mark and no test. So the red state of each build ticket is its mark on this page.
@@ -79,52 +89,52 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The cards and the tick
 
-- **report-cards-use-the-delta-across-versions.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **report-cards-use-the-delta-across-versions.**
   A first version starts with its applicable checks. Later versions carry applicable earlier evidence and run the
   checks that the change touches.
 
-- **a-complete-card-ends-no-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-complete-card-ends-no-run.**
   With a builder run live on a mod and the exit reading of its Offline build card met, `decide` launches nothing on
   that mod and stops nothing on it.
-- **a-program-completes-a-card.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-program-completes-a-card.**
   When a card's exit reading is met, the stage record gets the completion with `by: program` and the commit that the
   reading was made on, and no steward run is launched for it.
-- **an-unmet-reading-completes-nothing.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **an-unmet-reading-completes-nothing.**
   A card whose exit reading is not met, or could not be read, is not completed, whatever a run or a steward says. A
   reading that could not be made reads COULD NOT LOOK, never complete.
-- **a-completion-on-an-older-commit-counts-by-the-delta-only.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-completion-on-an-older-commit-counts-by-the-delta-only.**
   A completion on commit A, read when the mod is at commit B, reads complete only when nothing between A and B
   touches what the card's exit reads. (The case: the tick reads green rows for A, the builder publishes B, the tick
   writes the completion; on B the card reads open.)
-- **one-builder-run-for-a-version.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **one-builder-run-for-a-version.**
   `decide` starts a builder run only for an advancing mod that has open cards before his walk, no live run, and no
   real stop; it never starts a second one.
-- **a-judge-owed-and-not-asked-is-started.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-judge-owed-and-not-asked-is-started.**
   A card that owes a look, with no live run that asked for it, gets the look from the tick on its next pass.
-- **a-failed-line-item-opens-its-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-failed-line-item-opens-its-cards.**
   A line item that goes red after its card completed makes each card whose exit reads it read open again; no stage
   record moves back and no run ends for it.
-- **the-walk-brief-waits-for-the-other-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **the-walk-brief-waits-for-the-other-cards.**
   The walk-brief reader is started only when every other card before his walk is complete.
-- **a-hold-reaches-a-live-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-hold-reaches-a-live-run.**
   With his hold or a `pipe off` on a mod that has a live builder run, the tick writes one stop order for that run
   and starts nothing on the mod. (The case: a hold placed two hours into a run for a whole version.)
-- **a-passed-spend-line-reaches-a-live-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-passed-spend-line-reaches-a-live-run.**
   When the spend at a stage passes the stage ceiling while a run is live there, the tick writes one stop order for
   that run and one NEEDS CONDUCTOR line.
-- **a-run-that-does-not-take-the-order-is-cut.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-run-that-does-not-take-the-order-is-cut.**
   A run that recorded two more acts after its stop order, and is still live, is cut from outside; the cut voids only
   the act in flight.
-- **a-kill-gives-back-only-the-attempt-in-flight.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-kill-gives-back-only-the-attempt-in-flight.**
   After a system kill, only the interrupted act's tokens are credited to its stage. The tokens of completed
   acts stay counted on their stages.
-- **the-rows-of-a-killed-run-stand.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **the-rows-of-a-killed-run-stand.**
   The rows that a killed run recorded with their build identity still count for their cards; the look, the scene run
   or the fix that was in flight is void and counts as no trial.
-- **a-live-run-is-read-each-hour-and-not-ended.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-live-run-is-read-each-hour-and-not-ended.**
   A live run whose open set of line items is the same as one hour before, with no act recorded in that hour, gets
   one NEEDS CONDUCTOR line and no stop order; a run that recorded an act in the hour gets no line.
-- **a-segment-is-judged-as-a-run-is-today.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+- **a-segment-is-judged-as-a-run-is-today.**
   A segment of a live run that ends (a reload, or the end and restart of the run) with the same open set of line
   items as it started gets the stop order and one NEEDS CONDUCTOR line, by the test that judges an ended run today
   (`progressed`); a segment that closed a line item gets neither.

@@ -436,7 +436,7 @@ Nothing changes in what Operations watches.
   - **[HIS, 2026-11-14 ~9 PM PST]** Graffiti joined the list by his word that night. (Graffiti stands at the Designer, which Dispatch never launches.)
   - **[HIS, 2026-11-15 ~05:40 PST]** Contagion joined the list by his order (§8, decision 8).
   - The shipped list is `advancing` in `src/RimMandrake/rimflow/maturation_dispatch.json`. The tick adds each concept that the Designer works. `./pipe queue` can change the list.
-  - A mod can be on his hold (`src/RimMandrake/rimflow/mod_owner_hold.json`). The tick launches nothing on a held mod. A design-only pass (`designer_cleanse.py`) may run on the mod when its hold row allows that. A run that is already live finishes.
+  - A mod can be on his hold (`src/RimMandrake/rimflow/mod_owner_hold.json`). The tick launches nothing on a held mod. A design-only pass (`designer_cleanse.py`) may run on the mod when its hold row allows that. On his hold or a `pipe off`, the tick writes one stop order for a live run (`report_cards.observe`): the run finishes the act in hand, writes its state, releases any game and ends; a run that records two more acts after its order is cut from outside, voiding only the act in flight.
 - For each advancing mod, Dispatch asks one question: what does this mod's current stage need right now? The answer is a game, an offline builder, a blind judge, or him.
 - The games are the narrow point. A mod at Stage 6 waits for a game. A mod at Stage 8 waits for him and for the game on his machine. Offline stages never wait for a game.
 - **[HIS, by card 2026-11-14]** (§8, decision 18) Dispatch sends a Stage 6 mod's scripted bar verdicts to whichever game is free.
@@ -516,7 +516,7 @@ The measured example, 2026-11-13: the Designer loop on Explosive Knockback charg
 
 **[HIS, 2026-11-15]** "I want conductor to keep playing a strong role observing fixing and improving the process. But we're not going to just manually frog walk things along anymore. It's taking days because you let things sit. Get the automation going so things can keep moving even if that means we have to pause them to fix something." 
 
-Built on these words (item `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING`): one capped steward run (Opus) for each Conductor hand step. The Dispatch tick launches the run (§5, Dispatch). Such a run is tried once for each state. The steward is still the Conductor. A steward run does the Conductor's old hand step. After the version's one blind round the Conductor decides (§8, decision 3).
+Built on these words (item `RIMMANDRAKE_AUTOMATE_MATURATION_HAND_STEPS_MODS_SAT_WAITING`): one capped steward run (Opus) for each Conductor hand step that no program can resolve. Since 2026-12-01 (`RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT`, `report_cards.py`), a stage is a report card: one builder run holds a mod version across the cards, and the program completes each card whose exit reading is met (`autocard`), with no steward run confirming a program's reading. A steward run stays for a state that no program can resolve. After the version's one blind round the Conductor decides (§8, decision 3).
 
 **[PROPOSAL]** for the rest of this list (the Conductor's proposal):
 

@@ -55,6 +55,7 @@ sys.path.insert(0, HERE)
 import maturation as M          # noqa: E402
 import pipeline_control as PC   # noqa: E402  the one control store (`pipe`)
 import role_launch as RL         # noqa: E402  a cap's one dollar edge: --budget-usd
+import report_cards as RC        # noqa: E402  a stage is a report card: a program completes it (autocard)
 
 UNM = "UNMEASURED"
 EXCLUDE_MARKER = ".maturation-exclude"      # a concept folder holding it is never discovered (test fixtures)
@@ -434,7 +435,7 @@ def stop_tickets(dst, s, items):
 
 
 # the pipeline's acts on a concept: one landing each (autodeploy: one deploy), no run, no slot
-ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy")
+ACTS = ("autolock", "autorepin", "autounblock", "autogameonly", "autovisit", "autodeploy", "autocard")
 ITEM_NAME = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){3,}\b")
 
 
@@ -1005,7 +1006,8 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                    fx_exam=fx.get("exam_gate", lambda m: exam_gate(root, m)), endings=endings, fx_version_bugs=vbugs,
                    fx_walk_owed=fx.get("walk_owed"), fx_walk_game=fx.get("walk_game"),
                    fx_signed=fx.get("coverage_signed"), fx_ticket_runs=fx.get("ticket_runs", ticket_runs),
-                   fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"))
+                   fx_cannot_start=fx.get("cannot_start") or cannot_start_reader(now), fx_walk_prep=fx.get("walk_prep"),
+                   fx_cards=fx.get("cards_states"))
             if row.get("decision") == "designer_blocked":
                 # a Designer blocked on a filed fix item (a pipeline defect) gets that item's one fixer run; the mod
                 # stays paused meanwhile (RIMMANDRAKE_BUDGET_DESIGNER_EXAM_HELPERS_FIVE_READERS_ZERO_SLOTS)
@@ -1027,7 +1029,9 @@ def resolve(root, cfg, st, facts, rows, launches, now, fx=None):
                                  "autovisit": "the pipeline's move of %s back to Stage 6 for its owed checks was tried "
                                               "(%s) and the record still reads its walk stage; ",
                                  "autodeploy": "the pipeline's deploy of %s's walk build was tried (%s) and the walk "
-                                               "folder still reads stale; "}[row["aut"]])
+                                               "folder still reads stale; ",
+                                 "autocard": "the program's completion of a card of %s was tried (%s) and the record "
+                                             "still reads it open; "}[row["aut"]])
                            % (mod, str(x.get("failed") or x.get("landed") or "ended")) +
                            "`maturation_dispatch.py clear %s --why ...` un-pauses it" % mod)
                 if row.get("repin_sources") is not None:
@@ -1688,7 +1692,7 @@ def _fix_chain_ended(f):
 
 def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=designer_unit, fx_dchain=None, now=None,
            fx_evidence=None, fx_exam=None, endings=None, fx_version_bugs=None, fx_walk_owed=None, fx_walk_game=None,
-           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None):
+           fx_signed=None, fx_ticket_runs=None, fx_cannot_start=None, fx_walk_prep=None, fx_cards=None):
     mod, dec, stage = row["mod"], row.get("decision"), row.get("stage")
     dst = dstate(mod)
     lc = chain_owed(dst)
@@ -1753,9 +1757,14 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         skey = _arrival_key(s, "%s|%s" % (ver, stage), (f.get("arrived") or {}).get(stage))
         if stage == "pre_human" and _walk_prep(s, row, cfg, fx_walk_prep or walk_prep_tickets):
             return
+        if stage == "pre_human" and _cards_wait(root, row, ver, fx_cards):
+            return
         if stage == "pre_human":
             # Stage 7 judges nothing (owner, 2026-11-17, RIMMANDRAKE_FOLD_STAGE_SEVEN_INTO_WALK_BRIEF_NO_VETO): one
             # fresh reader, who made none of the evidence writes, writes his walk brief; it has no veto
+            live = [u for u in (f.get("live_units") or []) if u]
+            if live and set(live) <= RC.builder_units(s):
+                row["beside"] = list(live)      # a live builder run does not fence the read-only walk-brief reader
             _steward(row, "stage", skey, "%s: one fresh reader writes it, then advance" % (
                          M.label(stage)),
                      "a fresh reader that made none of %s's evidence writes writes design/concepts/%s/%s/arrival_<N>.md "
@@ -1802,6 +1811,11 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         row.update(decision="fix_chain_ended", need=None, why="%s; nothing more launches on it until the Conductor's row "
                    "lands" % _fix_chain_ended(f))
         return
+    if dec == RC.MET_DECISION.get(stage):
+        # a stage is a report card (RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT): the tick's own reading of the
+        # exit is met, so the program completes the card and moves the record on; no steward run confirms it
+        _autocard(row, ver, stage, stage, RC.NEXT[stage], row.get("why"))
+        return
     if dec in STEWARD_ON or (dec == "cycle_unfinished" and stage == "blind_challenge"):
         n = row.get("visit") if stage == "in_game" else row.get("cycle") if stage == "blind_challenge" else None
         if dec == "exit_not_met" and stage == "blind_challenge" and (PC.used(mod, "blind_cycles_total", f.get("total") or 0)
@@ -1815,6 +1829,62 @@ def _route(root, cfg, s, f, row, ver, dstate, locked, open_items, fx_dunit=desig
         _steward(row, dec, key, row.get("why"), row.get("need") or row.get("why"))
         if after:
             row["road_back_after"] = after
+
+
+def _autocard(row, ver, stage, card, to, why):
+    """The row becomes the act `autocard`: the program completes `card` (and moves the record from `stage` to `to`, or
+    nothing when `to` is None: a card read again after its stage). One try per state, as every act."""
+    row.update(aut="autocard", decision="autocard", card=card, card_to=to, card_why=str(why or "-"), need=None,
+               steward_key="%s|%s|autocard|%s|%s" % (ver, stage, card, _h([why, row.get("refused_ids")])),
+               why="%s: its exit reading is met (%s); the program completes the card%s" % (
+                   RC.CARD_NAME.get(card, card), str(why or "-"), " and moves the record to %s" % M.label(to) if to
+                   else ""))
+
+
+def _cards_wait(root, row, ver, fx_cards=None):
+    """At the walk brief: -> True when the row waits (an earlier card reads open, or COULD NOT LOOK) or becomes the act
+    that completes an earlier card again whose exit reads met on the mod now. The walk-brief reader is started only
+    when every other card before his walk is complete; no stage record moves back for an open card."""
+    mod = row["mod"]
+    try:
+        states = (fx_cards or (lambda m: RC.states_with_rereads(root, m)))(mod)
+    except Exception as e:      # noqa: BLE001  could not look: the walk brief waits, said
+        states = {c: (RC.CNL, "%s: %s" % (type(e).__name__, e)) for c in RC.CARDS}
+    ok, why = RC.walk_brief_may_start(states)
+    if ok:
+        return False
+    redo = [c for c in RC.CARDS if (states.get(c) or (None,))[0] == RC.OPEN and (states.get("_met") or {}).get(c)]
+    if redo:
+        _autocard(row, ver, "pre_human", redo[0], None, "its exit reads met on the mod now")
+        return True
+    row.update(decision="cards_open", why=why, need="%s: %s; the builder run repairs it (no stage record moves back)"
+               % (mod, why))
+    return True
+
+
+def card_and_land(root, mod, card, to, why, now=None, land=None, advance=None, stage=None, head=None, write=None):
+    """The program completes a card: the stage record gets the completion (by program, the commit the reading was made
+    on) and, when `to` is named, the move to it (by RUNNER, with the program's reading in place of a steward's word),
+    landed as one landing (_move_and_land). A commit that cannot be read completes nothing (COULD NOT LOOK)."""
+    commit = (head or RC.git_head)(root)
+    if not isinstance(commit, str) or not commit:
+        raise RuntimeError("the commit of %s could not be read: COULD NOT LOOK, no card completed (%s)" % (root, commit))
+    now = now or time.time()
+    reading = {"met": True, "why": why}
+
+    def move():
+        if to:
+            res = (advance or M.advance)(root, mod, to, "RUNNER", "%s complete: %s" % (RC.CARD_NAME.get(card, card), why),
+                                         steward="the program's reading of the exit on %s: %s" % (commit[:12], why),
+                                         confirmed_extra={"card": card, "card_by": RC.PROGRAM, "card_commit": commit})
+            if not res.get("ok"):
+                return res
+        state, c = (write or RC.write_card)(root, mod, card, reading, commit, now)
+        return {"ok": bool(c), "why": "the completion was not written: %s" % state}
+    subject = "maturation: the program completes %s's %s card on %s%s" % (
+        mod, RC.CARD_NAME.get(card, card), commit[:12], " and moves it to %s" % M.label(to) if to else "")
+    return _move_and_land(root, mod, "the completion of the %s card" % RC.CARD_NAME.get(card, card), move, subject,
+                          land, stage=stage)
 
 
 def _designer_lane(row, mod, ver, dst, locked, dunit=designer_unit, dchain=None, evidence=None, exam=None,
@@ -2001,6 +2071,7 @@ PAUSE_WHY = {
     "cycle_unfinished": "a cycle record has no exit block",
     "visit_unfinished": "a visit record has no exit block", "cycle_limit": "the version's one blind round ended not met: the Conductor decides",
     "seed_refused": "its record cannot be seeded", "designer_blocked": "the Designer is blocked",
+    "cards_open": "an earlier report card reads open, so the walk brief waits (no stage record moves back)",
     "designer_unreadable": "its stage.json cannot be read", "disabled": "the step is disabled",
     "steward_off": "steward runs are off", "designer_chain_cap": "the Designer's daily chain cap is reached",
     "coverage_stop": "coverage judging stopped on it (REFUSAL_NOTHING_COULD_EVER_PASS)",
@@ -2491,6 +2562,16 @@ def execute(root, cfg, st, rows, launches, now, fx=None):
                     "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1, "landed": text}
                 row.update(decision="launched" if state == "ok" else "launch_failed",
                            why="the pipeline's deploy of %s's walk build: %s" % (row["mod"], text))
+                continue
+            if row["aut"] == "autocard":     # RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT: no steward run
+                text = fx.get("autocard", card_and_land)(root, row["mod"], row["card"], row.get("card_to"),
+                                                         row.get("card_why"), now=now, stage=row.get("stage"))
+                st["mods"][row["mod"]].setdefault("steward", {})[row["steward_key"]] = {
+                    "item": None, "unit": None, "at": now, "failed": None, "card": row["card"],
+                    "tries": int((row.get("retry_of") or {}).get("tries") or 0) + 1, "landed": text}
+                row.update(decision="launched", why="the program completed %s's %s card%s: %s" % (
+                    row["mod"], RC.CARD_NAME.get(row["card"], row["card"]),
+                    " and moved it to %s" % M.label(row["card_to"]) if row.get("card_to") else "", text))
                 continue
             if row["aut"] == "autorepin":    # RIMMANDRAKE_REPIN_WHEN_GRANT_ITEMS_CLOSE: an act like the autolock
                 text = fx.get("autorepin", repin_and_land)(root, row["mod"], row["repin_sources"], now=now)

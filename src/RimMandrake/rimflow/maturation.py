@@ -2856,6 +2856,8 @@ def brief_text(root, mod, cap_usd=None, bars=None):
           "`code_review_status.py check` says CLEAN.",
           "- Never guess a defName, field or namespace (RimSage, the def, or `measure`).",
           SELF_FIX_RULE, "", HOW_A_BAR_HOLDS, "", RED_SEEN_RULE, "", OFFLINE_MODEL, "", FRESH_JUDGE]
+    import report_cards     # one source: a stage is a report card, and the run goes on across the cards
+    L += ["", report_cards.CARDS_RULE.replace("<Mod>", mod)]
     return "\n".join(L) + "\n", f
 
 
