@@ -203,6 +203,8 @@ NOT_STARTERS = {
     "rimflow/quiet_scan.py": "one fixed ticket; its wait is its own state",
     "Utils/crystallize_weekly.py": "launches only the week's ticket it files",
     "Utils/follow_through.py": "launches only the reader ticket it names by date",
+    "rimflow/work_starters.py": "the census of the starters of work: it names the launch form as a pattern and launches "
+                                "nothing",
 }
 KEYS = ("blocked", "waits_on", "wait_until")
 RULE_FUNCS = ("block_holds", "release_reason", "block_facts")

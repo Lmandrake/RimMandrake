@@ -1,7 +1,8 @@
 # BOUNDARY: one control store for the settings of both pipelines, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/control_settings.py` (the declarations, `setting()`, the write, the check,
-the stop, the census, the migration steps and the restore). A later ticket adds `src/RimMandrake/rimflow/control_snapshot.py`
+the stop, the census, the migration steps and the restore), `src/RimMandrake/rimflow/work_starters.py` (the list of the
+starters of work and their census). A later ticket adds `src/RimMandrake/rimflow/control_snapshot.py`
 (the one copy that Archmagi sends to SteveDesktop, and its reader there). The store that these extend is
 `src/RimMandrake/rimflow/control.py` (page `design/specs/2026-11-18-pipeline-control-surface/boundary.md`). The page of
 the account plan that group 3 rewires is `design/specs/2026-11-24-account-plan-one-file/boundary.md`.
@@ -65,6 +66,15 @@ Anything else is outside.
   running there goes on to its end.
 - **the-digest-is-once-a-day.** An act reaches his digest at the next daily digest, not at once.
 - **a-rule-that-no-program-can-hold.** The rules in §RULES THAT ARE NOT PROGRAMS.
+- **a-reading-that-the-census-cannot-see.** The census reads calls that the source names: a function of the same file,
+  an import, a module alias, a module loaded by its path through a local loader, and a door program run by its file and
+  verb (`PROGRAM_VERBS`). A reader called through a value that the graph cannot name (a dict of functions built at run
+  time, `getattr`) is not seen, and the census reads that starter blind until the list names a reader that it can see.
+- **a-reading-on-the-path-that-does-not-refuse.** The census proves that a reader is reachable from the starter's path,
+  not that its answer stops the start. A reader reached on a side path (a page, a log) passes. Each fix's own test is
+  what proves the refusal.
+- **a-start-of-a-new-form.** A start is found by its call (`START_DOORS`, `START_ARGV`). A program that starts work by a
+  form that neither names (an art queue job, a write into another queue's folder) is not seen.
 
 ## PROMISES (each one is owed a test of the same name)
 
@@ -132,17 +142,24 @@ Deterministic Python (his requirement):
 Each starter of work obeys the store (his question of 2026-11-30: "Will SteveDesktop filler be connected into the 'one
 authority' system we're building so that our decisions will be honored by such automated systems?"):
 
-- **each-starter-of-work-reads-what-binds-it.** (PLANNED: RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT) A
-  starter of work is a program that starts a run, a job or a game visit with no person at the command. One list in code
-  names each starter. The starters known on 2026-11-30: the ticket lane, the Maturation tick, the idle filler of the test
-  queue, the fault-window rerun of the test queue, the nightly red dispatcher, the quiet scan and the role schedule. For
-  each starter, and for each kind of decision that stops work (his hold on a mod, a pause of work, `pipe off`, the
-  SteveDesktop work switch, the load line, the account line), the list says one of two things: the starter reads that
-  decision through the store's reader, or the decision does not apply to that starter, with the reason. The census test
-  is red for a starter with neither. The census test is also red for a program that starts work and is not on the list.
-  The store gives a decision one home. The store does not make a program read the decision. This promise does. The case
-  behind it: the idle filler never read the game work pause, and queued one Scarlands test 37 times in two days
-  (`RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`).
+- **each-starter-of-work-reads-what-binds-it.** A starter of work is a program that starts a run, a job or a game visit
+  with no person at the command. One list in code, `STARTERS` in `src/RimMandrake/rimflow/work_starters.py`, names each
+  starter, its file and its path (the functions where its decision to start begins). The kinds of decision that stop work
+  are eight (`KINDS`): his hold on a mod, the game work pause, the code review pause, the raid pause, `pipe off`, the
+  SteveDesktop work switch, the load line and the account line. Each kind has its readers at its home (`READERS`). For
+  each starter and each kind, the list says one of two things: the reader that the starter reads the decision through,
+  or why the decision does not apply. The census (`work_starters.py census`) reads the call graph from the source, and
+  is red for a starter with neither entry or both, for a named function that is not a reader of the kind, for a reader
+  that the starter's path never calls, and for a function that makes a start call (a detached launch, a systemd unit
+  start, a test queue job, a game launch, a call of a launch door) that no starter's path reaches, in a file that
+  `NOT_STARTERS` does not name with its reason. A stale `NOT_STARTERS` entry is red too. The store gives a decision one
+  home. The store does not make a program read the decision. This promise does. The case behind it: the idle filler never
+  read the game work pause, and queued one Scarlands test 37 times in two days
+  (`RIMMANDRAKE_BIND_FILLER_TO_GAME_PAUSE_SCARLANDS_RAN_ANYWAY`); on the commit before its repair (cfcc983735) the census
+  reads the filler and the fault-window rerun blind to the game work pause. Its first run found three more starters blind
+  to a decision that applies to them, each fixed with the decision's own reader: the quiet scan (the code review pause
+  and the game work pause), the nightly red dispatcher (the game work pause) and the test lane steward's repair wake (the
+  account line). Tests: `src/RimMandrake/rimflow/selftest_work_starters_census.py`, which the test of this name runs.
 
 The copy to SteveDesktop (his answer to decision 3):
 

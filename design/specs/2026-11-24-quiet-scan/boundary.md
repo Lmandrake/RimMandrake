@@ -43,7 +43,7 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
   answers YIELD. A reading that is absent or older than `reading_max_age_s` is `blind`: nothing launches.
 - **the-gates-launch-nothing.** Disabled, `pipe off` (all, `family:quiet_scan`, `family:detached`), the pipeline's pause,
   an account hold, a full clone pool and a live scan run each read their own decision and launch nothing. `next` answers YIELD
-  under the first three. `--hand` skips only the mod-step gate.
+  under the first three. `--hand` skips only the mod-step gate and the code review pause (below).
 - **a-run-that-ends-no-file-stops-the-scan.** A run that ended on its merits with no outcome for any file that it
   picked, or that never asked `next`, stops the scan and says it once to the Conductor. `clear` starts it again. A run that
   `next` told to yield before its first file is no fault: the next launch waits `system_wait_s`.
@@ -52,6 +52,13 @@ name in `src/RimMandrake/rimflow/selftest_quiet_scan.py`. `acceptance/quiet_scan
 - **a-scan-run-does-not-wake-the-conductor.** The end of a scan run writes its record and log line, and posts no wake. Every other
   run of the Conductor's seat still wakes the window.
 - **a-dry-tick-writes-nothing.** A tick without `--apply` writes no state and launches nothing.
+- **the-code-review-and-game-work-pauses-hold-the-scan.** The owner's code review pause (`list_dispatch.json`
+  `code_review_pause`) holds the timed pass: `tick` reads `review_paused` and launches nothing, and `next` answers YIELD to
+  a live run. A `--hand` read is the Conductor's and passes. His game work pause (`game_work_pause`) keeps each file of a
+  mod outside its advancing list out of the queue. Both are read through the ticket lane's own readers
+  (`list_dispatch._pause_setting`, `_game_pause_setting`, `game_work`). A pause that cannot be read is blind, never off.
+  The case: on 2026-11-29 the scan read and fixed GimmeSomeSlack C# during both pauses until the Conductor stopped its timer
+  by hand (`RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT`).
 - **each-limit-names-its-danger.** Each number in `quiet_scan.json` has a `_<name>_doc`.
 
 Later lists beside this page: `polish.md` (none yet).

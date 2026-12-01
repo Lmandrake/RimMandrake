@@ -246,7 +246,7 @@ def candidates(f):
     out = []
     for p in f["tracked"]:
         mod = mod_of(p, f["mods"])
-        if p in skip or (mod and mod in f["held"]):
+        if p in skip or (mod and (mod in f["held"] or mod in (f.get("game_paused") or {}))):
             continue
         tier = 2 if not mod or p.endswith(".py") or MOD_TEST.search(p) else 0 if p.endswith(".cs") else 1
         out.append((f.get("picked", {}).get(p, 0), tier, p in f["recorded"], p))
@@ -297,9 +297,39 @@ def _run(unit):
     return {unit: {"live": False, "counts": fc.counts, "result": "%s (%s)" % (rec.get("result") or rec.get("status"), fc.word)}}
 
 
+def pause_facts(files):
+    """-> {"review", "game_paused", "blind"}: his two pauses of work, read through the ticket lane's own readers
+    (list_dispatch._pause_setting, list_dispatch._game_pause_setting and its rule game_work). review: why the code
+    review pause holds the scan, or None. game_paused: {mod: why} for each mod of `files` that the game work pause holds.
+    blind: a pause that could not be read (never "off"). The scan is a clean/dirty code review, and it fixes what it
+    finds in a mod's files; on 2026-11-29 it read and fixed GimmeSomeSlack C# during both pauses until the Conductor
+    stopped its timer by hand (RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT)."""
+    import list_dispatch as LD
+    out, blind = {"review": None, "game_paused": {}, "blind": None}, []
+    try:
+        s = LD._pause_setting()
+        if s and s.get("on"):
+            out["review"] = LD.PAUSE_PREFIX + (s.get("reason") or "no reason written")
+    except Exception as e:  # noqa: BLE001 - could not look is never "not paused"
+        blind.append("the code review pause: %s: %s" % (type(e).__name__, e))
+    try:
+        g = LD._game_pause_setting()
+        if g and g.get("on"):
+            for mod in sorted(set((files or {}).get("mods", {}).values())):
+                game, why = LD.game_work(mod, {"home": None, "live": False, "mod_work": {"mod": mod, "names": []}},
+                                         g["advancing_mods"])
+                if game:
+                    out["game_paused"][mod] = LD.GAME_PAUSE_PREFIX + why
+    except Exception as e:  # noqa: BLE001
+        blind.append("the game work pause: %s: %s" % (type(e).__name__, e))
+    out["blind"] = "; ".join(blind) or None
+    return out
+
+
 def gather(cfg, st, now, root=REPO):
     """-> the facts of one decision. What could not be looked at is `blind`, named."""
-    f = {"files": None, "busy": None, "off": None, "paused": None, "pool": None, "runs": {}, "blind": None}
+    f = {"files": None, "busy": None, "off": None, "paused": None, "review": None, "pool": None, "runs": {},
+         "blind": None}
     blind = []
     try:
         import control as C
@@ -331,6 +361,12 @@ def gather(cfg, st, now, root=REPO):
         f["files"] = gather_files(root, cfg["quiet_days"], now)
     except Blind as e:
         blind.append(str(e))
+    pz = pause_facts(f["files"])
+    f["review"] = pz["review"]
+    if f["files"] is not None:
+        f["files"]["game_paused"] = pz["game_paused"]
+    if pz["blind"]:
+        blind.append(pz["blind"])
     f["blind"] = "; ".join(blind) or None
     return f
 
@@ -353,6 +389,8 @@ def decide(cfg, st, facts, now, account=(True, ""), hand=None):
         return row("off", facts["off"])
     if facts["paused"]:
         return row("pipeline_paused", facts["paused"])
+    if facts.get("review") and not hand:     # his code review pause: the timed pass reads no file; a hand read is a person's
+        return row("review_paused", facts["review"])
     if st.get("stopped"):
         return row("stopped", st["stopped"], need=None if st.get("told") else (
             "the standing scan reads no more quiet files | not recovered: %s | smallest act: read that run's note on %s, fix "
@@ -386,8 +424,8 @@ def next_word(cfg, st, facts, unit, mine, now):
         return "YIELD", "%s is not the scan's live run (%s)" % (unit, run.get("unit") or "none")
     if not cfg.get("enabled"):
         return "YIELD", "quiet_scan.json has enabled: false"
-    for k in ("off", "paused", "blind"):
-        if facts[k]:
+    for k in ("off", "paused", "blind") + (() if run.get("hand") else ("review",)):
+        if facts.get(k):
             return "YIELD", facts[k]
     if len(mine) >= (1 if run.get("hand") else cfg["files_per_run"]):
         return "DONE", "this run has read its %d" % len(mine)

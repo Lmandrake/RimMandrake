@@ -294,6 +294,35 @@ def mod_runs(mods, records=None, status=None):
     return out
 
 
+def game_pause_fact():
+    """-> the owner's game work pause through the ticket lane's own reader (list_dispatch._game_pause_setting): its
+    setting, None when it has none, or {"could_not_look": why}. A pause that cannot be read is never "off"."""
+    import list_dispatch as LD
+    try:
+        return LD._game_pause_setting()
+    except Exception as e:  # noqa: BLE001
+        return {"could_not_look": "could not look whether game work is paused: %s: %s" % (type(e).__name__, e)}
+
+
+def game_paused(iid, tests, mods, gp):
+    """-> why the game work pause holds the fixer of red `iid`, or None. Pure. A red whose tests are in a mod outside the
+    pause's advancing list is that mod's game work (list_dispatch.game_work, the lane's own rule); a red of pipeline
+    machinery is no mod's. A pause that could not be read holds a mod's red, and says so."""
+    in_mods = sorted({m for m in (test_mod(t, mods or []) for t in tests) if m})
+    if not in_mods or not gp:
+        return None
+    if gp.get("could_not_look"):
+        return "%s; the red is in %s, so no fixer starts" % (gp["could_not_look"], ", ".join(in_mods))
+    if not gp.get("on"):
+        return None
+    import list_dispatch as LD
+    game, why = LD.game_work(iid, {"home": None, "live": False,
+                                   "mod_work": {"mod": in_mods[0] if len(in_mods) == 1 else None, "names": in_mods}},
+                             gp.get("advancing_mods") or [])
+    return "%s%s; %s; lift: %s" % (LD.GAME_PAUSE_PREFIX, gp.get("reason") or "no reason written", why,
+                                    LD.GAME_LIFT) if game else None
+
+
 def gather():
     import ops_watch as OW
     alarms = _read(os.path.join(str(OW.ops_dir()), "alarms.json"), None)
@@ -309,6 +338,7 @@ def gather():
         except Exception as e:  # noqa: BLE001  could not look: no fixer launches on a mod's red (decide: blind)
             facts["mods"], facts["mod_runs"] = None, None
             facts["mod_runs_why"] = "%s: %s" % (type(e).__name__, e)
+        facts["game_pause"] = game_pause_fact()
         try:    # the Dispatcher's role runs (an Operations alarm run fixes reds too); could not look reads blind
             facts["role_runs"] = role_works(read_role_registry(), ids, time.time())
         except Exception as e:  # noqa: BLE001
@@ -461,6 +491,12 @@ def decide(cfg, st, facts, now, account=(True, ""), rerun_fn=None):
             continue
         if paused:      # the pipeline's pause (pipeline_pause.py; RIMMANDRAKE_ADD_PAUSE_ALL_AND_UP_NEXT_HOLD_LEAKED)
             put("pipeline_paused", paused)
+            continue
+        # his game work pause: the red of a mod that does not advance is that mod's game work, and waits
+        # (RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT)
+        gpw = game_paused(iid, red["tests"], mods, facts.get("game_pause"))
+        if gpw:
+            put("game_paused", gpw)
             continue
         # a red in a mod whose own run is live is that run's work in progress: no second writer in the mod, one note on
         # the run's item (RIMMANDRAKE_SKIP_NIGHTLY_ON_MOD_IN_BUILD_TWO_FOUND_NOTHING: 3 fixers on Pyrelands 2026-11-27)

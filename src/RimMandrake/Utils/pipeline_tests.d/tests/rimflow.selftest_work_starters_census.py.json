@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_work_starters_census.py",
+  "seconds": 35,
+  "inputs": [
+    "src/RimMandrake/rimflow/**/*.py",
+    "src/RimMandrake/Utils/**/*.py",
+    "design/specs/2026-11-29-one-control-store/boundary.md"
+  ],
+  "_why": "the census reads every module of rimflow/ and Utils/: a new start call anywhere there must name its starter"
+}

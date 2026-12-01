@@ -358,6 +358,49 @@ def t_an_unreadable_role_registry_launches_nothing():
           and absent == {"roles": {}} and bad.startswith("OSError"), (r, absent, bad))
 
 
+def t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer():
+    """His game work pause holds the fixer of a red whose tests are in a mod outside its advancing list (that is the mod's
+    game work); a pipeline red and a red of an advancing mod still launch; a pause that cannot be read launches no fixer
+    for a mod's red. Read through the ticket lane's reader and rule (list_dispatch._game_pause_setting, game_work). The
+    nightly set holds ExplosiveKnockback and GimmeSomeSlack, which do not advance (2026-11-30,
+    RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT)."""
+    gss = "src/RimMandrake/GimmeSomeSlack/selftest_gss_cord.py"
+    on = {"on": True, "reason": "one mod at a time", "advancing_mods": ["Pyrelands"]}
+    reds = {"SELFTEST_FIX_GSS_CORD_ROWS_ABCD": [gss], "SELFTEST_FIX_ALPHA_PIPE_EFGH": [PIPE],
+            "SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH": [PYR]}
+    reset()
+    fx, calls, facts = world(reds)
+    facts["mods"] = MODS + ["GimmeSomeSlack"]
+    facts["game_pause"] = on
+    rd = RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    r = rd["items"]["SELFTEST_FIX_GSS_CORD_ROWS_ABCD"]
+    pyr = rd["items"]["SELFTEST_FIX_PYRELANDS_WIND_BURN_ROWS_GKLH"]["decision"]    # one rerun a tick: it may wait
+    ok = (r["decision"] == "game_paused" and "GimmeSomeSlack" in r["why"]
+          and "SELFTEST_FIX_ALPHA_PIPE_EFGH" in calls["launch"] and pyr in ("launched", "rerun_next")
+          and [gss] not in calls["rerun"])
+    reset()
+    fx, calls2, facts = world({"SELFTEST_FIX_GSS_CORD_ROWS_ABCD": [gss]})
+    facts["mods"] = MODS + ["GimmeSomeSlack"]
+    facts["game_pause"] = {"could_not_look": "could not look whether game work is paused: bad json"}
+    r2 = RD.tick(CFG, apply=True, fx=fx, now=NOW)["items"]["SELFTEST_FIX_GSS_CORD_ROWS_ABCD"]
+    ok = ok and r2["decision"] == "game_paused" and "could not look" in r2["why"] and not calls2["launch"]
+    reset()
+    fx, calls3, facts = world({"SELFTEST_FIX_GSS_CORD_ROWS_ABCD": [gss]})
+    facts["mods"] = MODS + ["GimmeSomeSlack"]
+    facts["game_pause"] = dict(on, on=False)
+    RD.tick(CFG, apply=True, fx=fx, now=NOW)
+    ok = ok and calls3["launch"] == ["SELFTEST_FIX_GSS_CORD_ROWS_ABCD"]
+    # gather reads the pause through the lane's reader; a raise is could-not-look, never off
+    import list_dispatch as LD
+    from unittest import mock
+    with mock.patch.object(LD, "_game_pause_setting", lambda path=None: on):
+        g1 = RD.game_pause_fact()
+    with mock.patch.object(LD, "_game_pause_setting", lambda path=None: (_ for _ in ()).throw(ValueError("bad"))):
+        g2 = RD.game_pause_fact()
+    ok = ok and g1 == on and "could_not_look" in g2
+    check("a-red-in-a-mod-the-game-work-pause-holds-starts-no-fixer", ok, (r, calls, r2, g1, g2))
+
+
 def main():
     tests = (t_a_red_green_on_rerun_starts_no_fixer_and_closes_its_item,
              t_a_red_in_a_mod_with_a_live_build_run_starts_no_fixer_and_notes_the_run,
@@ -376,7 +419,8 @@ def main():
              t_a_red_that_a_live_role_run_works_starts_no_fixer,
              t_the_role_run_ended_the_fixer_starts,
              t_a_role_run_past_its_longest_run_holds_nothing,
-             t_an_unreadable_role_registry_launches_nothing)
+             t_an_unreadable_role_registry_launches_nothing,
+             t_a_red_in_a_mod_the_game_work_pause_holds_starts_no_fixer)
     for t in tests:
         try:
             t()

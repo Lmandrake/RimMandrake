@@ -68,6 +68,13 @@ names. A **mod run** is a live detached run of a mod's own work (a build, a blin
 - **a-rerun-green-needs-every-test-pass-on-origin-main.** A rerun is green only when HEAD is origin/main, it exits 0, its
   RESULT line reads GREEN, and its tally reads PASS n/n for the n tests. An UNMEASURED test, a lagging clone, another
   exit code or a hang reads unmeasured. RESULT: RED with exit 1 reads red.
+- **a-red-in-a-mod-the-game-work-pause-holds-starts-no-fixer.** While the owner's game work pause is on
+  (`list_dispatch.json` `game_work_pause`), a red whose tests are in a mod outside its advancing list reads `game_paused`
+  and gets no rerun and no fixer: the fix is that mod's game work. A red of pipeline machinery and a red of an advancing
+  mod go on. A pause that cannot be read holds a mod's red and says so. Read through the ticket lane's reader and rule
+  (`list_dispatch._game_pause_setting`, `game_work`). Found by the work starters census
+  (`RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT`): the nightly set holds ExplosiveKnockback and
+  GimmeSomeSlack, which do not advance.
 - **the-older-decisions-hold.** `selftest_red_dispatch.py` passes.
 - **a-red-that-a-live-role-run-works-starts-no-fixer.** When the role registry shows a running role run whose `seen` or
   item names the red's item, no fixer starts and no rerun runs; the row reads `role_live` and names the run. The test

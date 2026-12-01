@@ -573,6 +573,15 @@ def t_a_test_never_reads_a_live_value(tmp):
     assert not problems, problems
 
 
+def t_each_starter_of_work_reads_what_binds_it(tmp):
+    """The census of the starters of work (rimflow/work_starters.py) is green on this tree and red on each planted fault:
+    its own tests, run whole (selftest_work_starters_census.py)."""
+    path = Path(__file__).resolve().parent / "selftest_work_starters_census.py"
+    # budget: danger=a census that hangs holds the settings test; evidence=a hang guard, no hang seen; longest=56s (one measured run, 2026-11-30)
+    run = subprocess.run([sys.executable, str(path)], capture_output=True, text=True, timeout=900)
+    assert run.returncode == 0, run.stdout[-3000:] + run.stderr[-2000:]
+
+
 def main():
     tests = (
         t_every_act_is_a_program,
@@ -593,6 +602,7 @@ def main():
         t_the_store_is_restored_from_the_acts_file,
         t_every_act_reaches_the_digest_with_its_undo,
         t_a_test_never_reads_a_live_value,
+        t_each_starter_of_work_reads_what_binds_it,
     )
     rule = S.Rule("steve-fits-total", (STEVE, TOTAL), steve_fits_total)
     for test in tests:

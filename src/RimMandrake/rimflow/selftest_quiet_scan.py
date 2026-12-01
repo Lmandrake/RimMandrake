@@ -574,6 +574,46 @@ def t_each_limit_names_its_danger():
     eq(c["quiet_days"], 7, "his card: 7 days or more")
 
 
+def t_the_code_review_and_game_work_pauses_hold_the_scan():
+    """His code review pause (2026-11-27, 'Pause until the reset' 2026-11-29) holds the timed pass, and his game work pause
+    keeps a file of a mod that does not advance out of the queue. Both read through list_dispatch's own readers; a pause
+    that cannot be read is never "off". Case: the scan read and fixed GimmeSomeSlack C# on 2026-11-29 during both pauses,
+    until the Conductor stopped rm-quiet-scan.timer by hand (RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT)."""
+    import list_dispatch as LD
+    D = lambda st=None, hand=None, **kw: QS.decide(CFG, st or {}, facts(**kw), NOW, (True, ""), hand)
+    d = D(review="code review is paused: until the reset")
+    eq(d["decision"], "review_paused", "the timed pass under the code review pause")
+    eq(D(review="code review is paused", hand="the Conductor's read")["decision"], "launch", "a hand read is a person's")
+    w = QS.next_word(CFG, {"run": {"unit": "u"}}, facts(review="code review is paused"), "u", [], NOW)
+    eq(w[0], "YIELD", "a live scan run yields at its next file")
+    # the game work pause: a file of a mod outside the advancing list is not owed a read while the pause is on
+    got = QS.candidates(files_facts(game_paused={"ModA": "game work is paused"}))
+    assert not [p for p in got if "/ModA/" in p], "a file of a paused mod was picked: %r" % got
+    assert "src/RimUtinni/ModB/Src/b.cs" in got and "src/RimMandrake/Utils/a.py" in got, got
+    # gather reads both pauses through list_dispatch's readers
+    on = {"on": True, "reason": "one mod at a time", "advancing_mods": ["ModB"]}
+    rv = {"on": True, "reason": "until the reset"}
+
+    def gathered(game=on, review=rv):
+        def rd(v):
+            def f(path=None):
+                if isinstance(v, Exception):
+                    raise v
+                return v
+            return f
+        with mock.patch.object(LD, "_game_pause_setting", rd(game)), mock.patch.object(LD, "_pause_setting", rd(review)):
+            return QS.pause_facts(files_facts())
+    f = gathered()
+    assert f["review"] and "until the reset" in f["review"], f
+    eq(sorted(f["game_paused"]), ["ModA"], "only the mod outside the advancing list")
+    f = gathered(game={"on": False, "advancing_mods": []}, review={"on": False})
+    eq((f["review"], f["game_paused"]), (None, {}), "both pauses off")
+    f = gathered(game=ValueError("bad json"))
+    assert f["blind"] and "game work pause" in f["blind"], "an unreadable game pause is blind: %r" % f
+    f = gathered(review=ValueError("bad json"))
+    assert f["blind"] and "code review pause" in f["blind"], "an unreadable review pause is blind: %r" % f
+
+
 def main():
     tests = [t_a_file_changed_in_the_last_seven_days_is_never_picked,
              t_mod_content_first,
@@ -586,7 +626,8 @@ def main():
              t_the_run_is_sonnet_and_knows_the_method,
              t_a_scan_run_does_not_wake_the_conductor,
              t_a_dry_tick_writes_nothing,
-             t_each_limit_names_its_danger]
+             t_each_limit_names_its_danger,
+             t_the_code_review_and_game_work_pauses_hold_the_scan]
     for fn in tests:
         name = fn.__name__[2:]
         try:

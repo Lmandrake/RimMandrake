@@ -664,6 +664,21 @@ def settle_wake(inc, now, src="steward"):
     return verdict
 
 
+def wake_account(now):
+    """-> why the account plan refuses a new run now, or None. A wake is a new Claude run on the live account, so it asks
+    the launchers' own gate (detached_helper.drain_refusal: `./acct can-use`, account_plan.launch_gate), as every
+    detached launch does. A gate that cannot be loaded refuses nothing, by that gate's own rule (a broken tool must not
+    hold a repair). Found blind by the work starters census (RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT)."""
+    if RIMFLOW_DIR not in sys.path:
+        sys.path.insert(0, RIMFLOW_DIR)
+    try:
+        import detached_helper as DH
+    except Exception as e:  # noqa: BLE001
+        print("wake account gate: COULD NOT LOOK (%s: %s); nothing is refused" % (type(e).__name__, e), file=sys.stderr)
+        return None
+    return DH.drain_refusal(now)
+
+
 def launch_wake(clone, brief_path, log_path, budget, max_s):
     """Start the capped session in its own transient unit (it outlives this oneshot pass; systemd kills it at
     RuntimeMaxSec). -> (ok, text)."""
@@ -809,6 +824,12 @@ def maybe_wake(inc, ls, now, src="steward"):
         if "wake_login_held" not in inc:
             inc["wake_login_held"] = now
             jlog({"ts": iso(now), "event": "wake_login_held", "by": src, "item": inc["item"], "why": why})
+        return None
+    refused = wake_account(now)
+    if refused:                             # the account drains, is stopped, or its plan refuses new runs: wait, spend nothing
+        if "wake_account_held" not in inc:
+            inc["wake_account_held"] = now
+            jlog({"ts": iso(now), "event": "wake_account_held", "by": src, "item": inc["item"], "why": refused})
         return None
     unseen = reach_wake_clone(clone, inc["item"])
     if unseen:

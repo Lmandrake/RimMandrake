@@ -478,6 +478,8 @@ def main():
         W.wake_active = lambda: False
         login = [(True, "")]
         W.wake_login = lambda: login[0]
+        acct = [None]                       # the account plan's answer to a new run (None: nothing refused)
+        W.wake_account = lambda now: acct[0]
         clog = os.path.join(tmp, "conductor_log.md")
         os.environ["TESTQ_CONDUCTOR_LOG"] = clog
         # the wake clone is a separate clone, as in production: its shards hold only what a pull brought it
@@ -694,6 +696,15 @@ def main():
             return [json.loads(x) for x in open(T.q("steward.jsonl")) if '"%s"' % event in x]
         n_wakes, t1 = len(wakes), t0 + 800
         os.remove(T.q("wake.json"))
+        # the account line: a wake is a new Claude run, so the account plan's gate holds it as it holds every launch
+        # (RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT: the census found the wake blind to it)
+        acct[0] = "refused: the account plan: the account x is draining"
+        ainc = {"state": "BRAKED", "level": 2, "item": item, "unowned_s": 1800}
+        check(W.maybe_wake(ainc, {"reason": "r"}, t1) is None and len(wakes) == n_wakes
+              and not os.path.exists(T.q("wake.json")), "the account plan refuses a new run: no wake, no cooldown spent")
+        check(W.maybe_wake(ainc, {"reason": "r"}, t1 + 60) is None and len(journal("wake_account_held")) == 1,
+              "the account hold is said once")
+        acct[0] = None
         winc = {"state": "BRAKED", "level": 2, "item": item, "unowned_s": 1800}
         wake_ends[:] = ["1", DEATH]
         check(W.maybe_wake(winc, {"reason": "r"}, t1).startswith("started"), "the wake starts")
