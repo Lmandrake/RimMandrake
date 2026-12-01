@@ -3646,8 +3646,8 @@ offline and online tests, reloading context when needed. Then, instant judges as
 fixers and then transform into fresh blind judges and so on until you're ready for a human walk. Document up that
 whole wave of improvements we've dreamed up and have it deeply reviewed. Also, have gpt look it over as well"*
 
-The evidence was measured on 2026-12-01, on the last three versions that went through the pipeline. The scripts are
-in `D:\ClaudeWork\scratch\reportcards`.
+The evidence was measured on 2026-12-01, on the last three versions that went through the pipeline. The scripts
+and their outputs are in `design/specs/2026-12-01-stages-are-report-cards/measure/`.
 
 - No run of Gimme Some Slack 0.2.0 (16 runs) or Pyrelands 0.2.0 (10 runs) crossed a stage.
 - A steward run is a run that confirms the exit of one stage and moves the mod to the next stage. Steward runs were

@@ -494,7 +494,7 @@ Each 60 s the tick, for each advancing mod:
 2. starts a builder run when the mod has none, cards are open, and no real stop holds it;
 3. starts a judge that a card owes when no run asked for it;
 4. never ends a run because a card is complete, and never starts a second builder run on a mod;
-5. writes a NEEDS CONDUCTOR line for what no program can resolve: a loop stopped on a twice-failed promise, a passed
+5. writes a NEEDS CONDUCTOR line for what no program can resolve: a loop that stopped on a circle, a passed
    spend line, a refusal that names no path.
 
 ### The stage ceiling, the trial counts and the void rule
@@ -526,7 +526,8 @@ Each 60 s the tick, for each advancing mod:
 The before column is measured on the last three versions that went through the pipeline. Sources: each mod's
 `version/stage_record*.json` and `version/run_spend.jsonl`, the tick's log
 (`D:\ClaudeWork\rimmandrake\dispatcher\maturation\ticks.jsonl`), the deploy logs, and the transcripts of the runs.
-The scripts are in `D:\ClaudeWork\scratch\reportcards` (`measure.py`, `measure2.py`, `ticks.py`, `coldread.py`).
+The scripts and their outputs are in `measure/` in this folder (`measure.py`, `measure2.py`, `ticks.py`,
+`coldread.py`, `out_*.txt`, `README.md`).
 
 ### Before (measured)
 
@@ -645,9 +646,9 @@ Each one is the obvious reading of his words or of a standing rule. Each one is 
 - **The tick's launch decision** already runs offline: `decide` in `maturation_dispatch.py` is pure over facts, and
   `selftest_maturation_dispatch.py` drives it with planted facts and a fake clock. The cards and the "one run, no
   second run" rule are new cases of that same simulation.
-- **The judge loop** (look, verdict, fixer, fork, the two stops, the third-refusal sign) is a small state machine in
+- **The judge loop** (look, verdict, fixer, fork, the stops, the third-refusal sign) is a small state machine in
   the new program. Its simulation is the real code with a fake judge: a function that returns planted verdicts. It
-  covers the paths that are rare and costly live: a promise that fails twice, a fork that dies, a prepared session
+  covers the paths that are rare and costly live: a fix that breaks an earlier fix, the same fault again, a fork that dies, a prepared session
   whose hash changed, a look voided for a fenced read.
 - **Not simulated:** the fork itself and the prompt cache (measured live, `fork_measure.py`), and the reload inside
   the unit (one live run of a planted case).

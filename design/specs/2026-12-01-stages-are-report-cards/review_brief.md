@@ -22,8 +22,8 @@ You may read any code or page that the design names, to check a claim: `src/RimM
 `modledger.py`, `rerun_relation.py`, `overmeasure.py`, `left_open_continue.py`, `game_lock.py`,
 `src/RimMandrake/rimflow/roles/builder.md`, `design/specs/2026-11-13-maturation-pipeline.md`,
 `design/specs/2026-11-25-sleep-and-resume/findings.md`, and the root `CLAUDE.md` sections that §10 of the design
-names. The measure scripts and their outputs are in `D:\ClaudeWork\scratch\reportcards`
-(`/mnt/d/ClaudeWork/scratch/reportcards`): `measure.py`, `measure2.py`, `ticks.py`, `coldread.py`, `out_*.txt`.
+names. The measure scripts and their outputs are in
+`design/specs/2026-12-01-stages-are-report-cards/measure/` (`README.md` says what each one reads).
 
 ## What to attack
 

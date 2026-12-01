@@ -1,0 +1,31 @@
+== GimmeSomeSlack runs 16 with record 16 with transcript 16 resumed 1
+   work      n=  5 first request median    121k  to first act median    309k (n=5)  sum to first act    3.4M  sum first request   0.5M  run total    8.0M
+   driver    n=  3 first request median    213k  to first act median    673k (n=3)  sum to first act    2.3M  sum first request   0.6M  run total    9.5M
+   judge     n=  1 first request median    134k  to first act median    687k (n=1)  sum to first act    0.7M  sum first request   0.1M  run total    1.8M
+   boundary  n=  7 first request median    131k  to first act median    324k (n=7)  sum to first act    3.1M  sum first request   0.9M  run total    4.0M
+== Pyrelands runs 10 with record 10 with transcript 9 resumed 1
+   work      n=  1 first request median     29k  to first act median    574k (n=1)  sum to first act    0.6M  sum first request   0.0M  run total    2.0M
+   driver    n=  2 first request median     29k  to first act median    255k (n=2)  sum to first act    0.5M  sum first request   0.1M  run total   15.9M
+   judge     n=  2 first request median    285k  to first act median    710k (n=2)  sum to first act    1.4M  sum first request   0.6M  run total    7.1M
+   boundary  n=  4 first request median     29k  to first act median    348k (n=4)  sum to first act    2.0M  sum first request   0.2M  run total    3.0M
+== FlowWorks runs 104 with record 104 with transcript 91 resumed 10
+   work      n= 53 first request median    136k  to first act median    604k (n=53)  sum to first act   38.6M  sum first request   8.6M  run total  132.6M
+   driver    n= 17 first request median    170k  to first act median    482k (n=17)  sum to first act   11.1M  sum first request   3.0M  run total   57.3M
+   judge     n=  2 first request median     75k  to first act median    469k (n=2)  sum to first act    0.9M  sum first request   0.1M  run total    7.0M
+   boundary  n= 19 first request median    162k  to first act median    518k (n=19)  sum to first act   10.2M  sum first request   2.7M  run total   35.8M
+---- context growth and carry
+== GimmeSomeSlack
+   boundary  runs   7 requests   131 mean context   150k  context growth sum  0.78M  largest end context  305k  cache-read share   23%
+   work      runs   5 requests   316 mean context   260k  context growth sum  0.91M  largest end context  494k  cache-read share   51%
+   judge     runs   1 requests    53 mean context   269k  context growth sum  0.29M  largest end context  370k  cache-read share   38%
+   driver    runs   3 requests   276 mean context   368k  context growth sum  1.16M  largest end context  604k  cache-read share   53%
+== Pyrelands
+   boundary  runs   4 requests   210 mean context   142k  context growth sum  0.38M  largest end context  244k  cache-read share   49%
+   work      runs   1 requests   120 mean context   197k  context growth sum  0.22M  largest end context  289k  cache-read share   57%
+   judge     runs   2 requests   206 mean context   361k  context growth sum  0.61M  largest end context  478k  cache-read share   51%
+   driver    runs   2 requests   573 mean context   407k  context growth sum  1.03M  largest end context  805k  cache-read share   73%
+== FlowWorks
+   judge     runs   2 requests   304 mean context   271k  context growth sum  0.66M  largest end context  438k  cache-read share   59%
+   driver    runs  17 requests  2393 mean context   314k  context growth sum  4.29M  largest end context  643k  cache-read share   65%
+   boundary  runs  19 requests  1524 mean context   247k  context growth sum  3.75M  largest end context  463k  cache-read share   52%
+   work      runs  53 requests  5869 mean context   240k  context growth sum 11.21M  largest end context  528k  cache-read share   53%

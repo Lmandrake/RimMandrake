@@ -2,7 +2,7 @@
 
 `<step> | complete or incomplete | model | tokens | note`
 
-- measure of today (the last three versions) | complete | this run (Fable 5.2) | not split from the run | scripts and outputs in `D:\ClaudeWork\scratch\reportcards`; started by the Opus run before this one
+- measure of today (the last three versions) | complete | this run (Fable 5.2) | not split from the run | scripts and outputs in `measure/` in this folder; started by the Opus run before this one
 - fork measurement | complete | Opus 5.5 (the judge sessions) | prepared 174,433; fork A 70,377; fork B 65,142; cold 208,003 (weighted_v2) | `fork_measure.py`, `fork_readings.json`
 - pass 1, three ways with the claims table | complete | this run (Fable 5.2), not a separate Opus agent | not split | `01-three-ways.md`. The brief allowed no helper, so the design pass and the merge are one context. That is a known weakness of this run: the pick was made by the mind that merged it
 - pass 2a, the reviewer's blind answer | complete | GPT through `gpt_consult.py --lockdown` | unknown (the door reports none here) | `02a-prompt.md`, `02a-gpt-blind.md`
