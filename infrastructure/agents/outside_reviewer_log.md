@@ -143,3 +143,50 @@
 - what: Read `filing_gate.py` whole, `selftest_filing_gate.py`, and `design/specs/2026-11-24-filing-gate/boundary.md` whole. Verified `_GAMES`/`_HELD_GAME` (`game(?!\s+work\b)`) does not falsely flag "game work" under the owner's game-work pause while still refusing held games (including beside the words "game work"), verified 1:1 promise-to-test bijection (`t_each_promise_of_the_page_has_its_test` PASS), and ran `selftest_filing_gate.py` with writable `RM_DISPATCHER_STATE`/`RM_DETACHED_ROOT`: every test passed except the 2 `/proc/<pid>/environ` CLI-inheritance assertions explicitly documented in `boundary.md` LIMITS lines 210-212 as Linux-only. Marked both clean; `fresh_reader.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_READ_FIX_3BA116710A_WITH_FRESH_EYES
 - machine: macOS lacks `/proc/<pid>/environ` (documented limit in `boundary.md` lines 210-212: 2 FAIL in `t_a_unit_a_test_inherited_from_its_run_is_no_run`), and `/mnt` is read-only so `RM_DISPATCHER_STATE`/`RM_DETACHED_ROOT` was set to a temp dir; `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_3EC47F815D_WITH_FRESH_EYES   Mon Nov 30 20:28:21 PST 2026
+- files: src/RimMandrake/Utils/selftest_nightly_scope.py
+- result: CLEAN
+- what: Read `selftest_nightly_scope.py` whole against its 7-case contract (`RIMMANDRAKE_PAUSE_NIGHTLY_SWEEP_WRONG_PHASE_UNTIL_MOD_FINISHED`) and the split `pipeline_tests.d` schema (`shared_lists.write_pipeline_tests`, `read_pipeline_tests`, `need_pipeline_tests`). Verified all 7 sections use isolated temp trees, fake `systemctl`, and `RM_OPS_WATCH_DIR` in temp dir, and check finished-mod scoping, `run_selftests --nightly`, `timers_guard`/`deadman_check` holds, `ops_watch`/`red_dispatch`/`nightly_catchup` gates, `publish.pipeline_checks`/`pipeline_selection`/`TREE_13`, and clean-clone refresh. Ran `selftest_nightly_scope.py`: `RESULT: GREEN (0 fail)` (`SNS_RC=0`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_3EC47F815D_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_422FDFE7A0_95FD6A_WITH_FRESH_EYES   Mon Nov 30 20:29:30 PST 2026
+- files: src/RimMandrake/Utils/pipeline_tests.json
+- result: COULD NOT LOOK
+- what: `fresh_reader.py holds` exited 1 with `DIRTY  src/RimMandrake/Utils/pipeline_tests.json  (file no longer exists on disk)`. The single file was retired/split into `src/RimMandrake/Utils/pipeline_tests.d/` on `origin/main`, so there are no bytes on disk to read or mark clean. Left unrecorded; moved to the next ticket.
+- landed: none (no file on disk)
+- machine: none (deleted file on `origin/main`, not a machine fault).
+
+## RIMMANDRAKE_READ_FIX_43E0B65779_WITH_FRESH_EYES   Mon Nov 30 20:30:21 PST 2026
+- files: src/RimMandrake/FlowWorks/northstar/drawbridge_look_stage.py, src/RimMandrake/FlowWorks/northstar/selftest_bridge_args.py
+- result: CLEAN
+- what: Read both files whole. Verified `selftest_bridge_args.py` reads C# `[Tool]` signatures and `jawa/flowworks_engine_state` returned fields, checks both keyword and positional-dict `call("jawa/...", ...)` forms across all drivers (single- and double-quoted) with can-fail controls, and ran `selftest_bridge_args.py`: `ok` (`SBA_RC=0`, including `drawbridge_look_stage.py`). Verified `drawbridge_look_stage.py --dry-run`: 112 cells (56 lowered/raised pairs, 143x128), 0 layout problems (`DLS_RC=0`), and verified `faults()` checks all three live drawbridge faults (`LOWER_KEEPS_BENEATH`, `TIMBER_WINCH_NO_STEEL` + `STEEL_WINCH_LINKS`, `ORDER_SHOWS` via `jawa/inspect_string` + `ProofOrderLine`, `ORDER_NAMES_WORKER`). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_43E0B65779_WITH_FRESH_EYES
+- machine: live RimWorld bridge not available on macOS (verified offline `--dry-run` and `selftest_bridge_args.py`); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_44CF07978A_WITH_FRESH_EYES   Mon Nov 30 20:32:06 PST 2026
+- files: design/specs/2026-11-29-one-control-store/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-one-control-store/boundary.md` whole. Verified structure, code/test links, ACCEPTS, DOES NOT SURVIVE, LIMITS with danger/evidence, LIFE CYCLES, MIGRATION order, OFFLINE SIMULATION, PROMISE -> TICKET table, and all 29 promises. Ran `boundary_check.py design/specs/2026-11-29-one-control-store/boundary.md --tests src/RimMandrake/rimflow/selftest_control_settings.py`: `promises covered 18 of 29, 11 planned` (`BC_RC=0`), and ran `selftest_control_settings.py`: `18 settings promises passed` (`SCS_RC=0`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_44CF07978A_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_454F5F55F5_7372AF_WITH_FRESH_EYES   Mon Nov 30 20:33:10 PST 2026
+- files: infrastructure/stevedesktop/rm_ssd/rm-pool-room.service, infrastructure/stevedesktop/testcentre_env.sh
+- result: CLEAN
+- what: Read both files whole and `design/specs/2026-11-26-borrowers-dedupe/boundary.md`. Verified `rm-pool-room.service` runs `ExecStartPre=-` refresh + dedupe, then sources `testcentre_env.sh` before exec'ing `rm_pool_room.py` with `TimeoutStartSec=2h`. Verified `testcentre_env.sh` passes `bash -n` and exports `RM_POOL_FLOOR_GB=12`, `RM_TREECHECK_SLOTS=1`, and `PUBLISH_TEXT_IN_SLOT=1` matching `rm_pool_room.py`, `treecheck_slots.py`, and `publish.py`. `code_review_status.py check` verified `selftest_scratch_dedupe.py` passes (1/1 promise); `selftest_rm_pool_room.py` passed all non-Linux checks (its 7 failures on macOS were BSD `du --block-size=1` and missing `/dev/shm`). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_454F5F55F5_7372AF_WITH_FRESH_EYES
+- machine: macOS BSD `du` lacks `--block-size=1` and `/dev/shm` is absent (causing 7 failures in `selftest_rm_pool_room.py`); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_454F5F55F5_WITH_FRESH_EYES   Mon Nov 30 20:34:19 PST 2026
+- files: infrastructure/stevedesktop/rm_ssd/pool_on_root.sh, infrastructure/stevedesktop/rm_ssd/rm-ssd-mount.sh
+- result: COULD NOT LOOK
+- what: `infrastructure/stevedesktop/rm_ssd/pool_on_root.sh` no longer exists on `origin/main` (`UNREVIEWABLE: no such file under the repo root`), so `fresh_reader.py holds` exited 1 for that path. Read `infrastructure/stevedesktop/rm_ssd/rm-ssd-mount.sh` whole: passes `bash -n`, matches UUID `3bfbfd35-f6eb-41fe-a94d-10faf48fa360` in `rm_ssd_check.py`, cleanly loops until `/home/mandrake/rm` mounts with `noatime` and nudges `\RM SSD Attach` every 60 s via `schtasks.exe`. Marked `rm-ssd-mount.sh` clean; left `pool_on_root.sh` unrecorded.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_454F5F55F5_WITH_FRESH_EYES
+- machine: WSL/Windows mount script cannot run live on macOS (syntax and UUID verified); `pool_on_root.sh` deleted on `origin/main` (not a machine fault); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
