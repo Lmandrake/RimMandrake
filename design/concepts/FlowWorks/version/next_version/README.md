@@ -728,3 +728,17 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
     chemfuel tank.
   - Offline: on a network that holds more chemfuel than water, a sprinkler set to water sprays water, and a sprinkler
     with nothing to spray of its set liquid sprays nothing.
+
+## The name the player reads: "FlowWorks: Earth & Water" (FlowWorks next version, his ruling 2026-11-30)
+- **He asked (2026-11-30, about 8:52 PM PST):** *"do you think Flowworks + Ignition is better called (Earth & Water) +
+  (Fire and Air)? That's one kind of poetry. Or we keep FlowWorks + Ignition with a more active name. Your opinion
+  interests me."* The Conductor proposed to keep both names and to carry the elements as subtitles.
+- **He ruled (about 9:08 PM PST):** *"I accept Ignition and FlowWorks stay with the subtitles as specified."*
+- **The player sees:** the mod list and the mod's page name the mod "FlowWorks: Earth & Water". The fire and air mod
+  reads "Ignition: Fire & Air" (`design/pre_design_concepts/ignition.md`, "Settled by him on 2026-11-30").
+- **What a builder must do:** change the name in `src/RimMandrake/FlowWorks/About/About.xml` (today
+  `RimMandrake: FlowWorks`) so that it carries the subtitle, and say the two elements in the first line of the
+  description. The packageId, the defNames, the namespaces and the mod folder do not change.
+- **Why not now:** FlowWorks 0.1.0 passed on 2026-11-29. A change to the mod's files is scope for the next version.
+- **Check:** offline, the name in About.xml holds "FlowWorks: Earth & Water" and the packageId is unchanged; in the
+  game, the mod list shows the name with its subtitle.

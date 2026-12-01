@@ -1,6 +1,8 @@
 # Ignition
 
 - **Name:** Ignition
+- **Subtitle:** Fire & Air. The name that the player reads is "Ignition: Fire & Air" (his ruling of 2026-11-30, in
+  "Settled by him on 2026-11-30").
 - **Kind:** new mod
 - **Gets:** the player gets fire that runs with the wind, smoke and gas that move through one air, ash that buries like snow, and the tools to fight, use and read all of it.
 - **Added:** 2026-11-29
@@ -123,6 +125,39 @@ His words a little later, on gas in pipes:
 So gas in pipes and tanks is an experiment, not a commitment: one gas as one more fluid kind in the pipes and tanks that
 FlowWorks has (a vent, a pipe, a tank, a flare), stopped if it needs a new transport model. The GPT critique of the
 narrowed plan is `design/specs/2026-11-29-ignition-exploration/ignition_gpt_narrow_2026-11-30.md`.
+
+His words, about 8:33 PM PST, on the wind (said about the FlowWorks fountain; his whole words are the owner-said text
+on `RIMMANDRAKE_REFINE_FOUNTAIN_ICICLES_V_OUTLET_HARD_WIND`):
+
+> The wind should be able to flow VERY hard: we are going to make wind a real presence in the fire/air mod, much
+> stronger and more powerful than we normally encounter in Rimworld, and the fountain is a showpiece to help people read
+> that without looking at a MPH meter somewhere.
+
+What these words settle:
+
+- **The wind is far stronger than the wind of vanilla RimWorld.** Ignition's wind has a top strength well above the
+  vanilla range, and the player meets that strength in play.
+- **The player reads the wind from the world, not from a meter.** The FlowWorks fountain is the showpiece: its jets
+  bend and its spray carries with the wind. FlowWorks reads the wind from Ignition. The numbers of the wind levels in
+  the fountain preview are placeholders; Ignition's design sets the real ones
+  (`design/concepts/FlowWorks/version/next_version/README.md`, "The fountain's liquid").
+
+His words on the names of the two mods. About 8:52 PM PST he asked:
+
+> do you think Flowworks + Ignition is better called (Earth & Water) + (Fire and Air)? That's one kind of poetry. Or we
+> keep FlowWorks + Ignition with a more active name. Your opinion interests me.
+
+The Conductor proposed to keep both names and to carry the elements as subtitles: "FlowWorks: Earth & Water" and
+"Ignition: Fire & Air". About 9:08 PM PST he ruled:
+
+> I accept Ignition and FlowWorks stay with the subtitles as specified.
+
+What these words settle:
+
+- **The names stay:** Ignition and FlowWorks.
+- **Each carries the subtitle of its elements:** "Ignition: Fire & Air" and "FlowWorks: Earth & Water". The subtitle
+  is part of the name that the player reads in the mod list (the name in About.xml). The packageId
+  (`mandrake.rm.ignition`), the defNames and the namespaces do not change.
 
 Not yet answered by him: the engine (ours to prove), what ash lies on, and the choices that wait (crafts and chores,
 smoke on the world map, gases of other makers, hooks for faction work).
