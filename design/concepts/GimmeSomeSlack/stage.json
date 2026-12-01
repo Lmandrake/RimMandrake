@@ -1070,6 +1070,12 @@
    "stage": 5,
    "what": "locked_change",
    "why": "fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS: the locked version changed (bar rejoined_cut_wire_leaves_ground); the stale stage-3 pin also carried earlier scenes.json changes, each cited by its card; re-pinned stage 3 (scenes); stage 4 (scenes); sources OWNER:1795537666371266123@b7ec75bf4fa59a305a951a96b59e753f56d80b5f, OWNER:1795511661283841514@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb, OWNER:1795536302363953358@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb, OWNER:1796104415515303327@285afbd29e3e26147916146f558cc48a38b9fb76, OWNER:1796104415515303327@ef638f6e73b6371334373550f6639ce219b47c52, OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52, OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
+  },
+  {
+   "at": "2026-12-01T19:27:48Z",
+   "stage": 5,
+   "what": "locked_change",
+   "why": "sc_shock_reach's requirement names tree leaves only (shock_switch_plain kept in coverage_rest); found by T_CORDS_UNDER_ITEMS_OFFLINE in fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS; re-pinned stage 3 (scenes); stage 4 (scenes); sources OWNER:1796104415515303327@9d64e4849df43841de411be02cf45b18f2069e2d"
   }
  ],
  "item": "GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS",
@@ -1482,7 +1488,7 @@
     "floor": "34728591a021769d45f3e49a33497d4bdc2c27d2b6644948be328512d8335229",
     "owner": "b1b64cc7460cefdd50f74b0d01c96046c251c03c713524261da932462d91b724",
     "root": "5c921cf30165ed793e5b840aa662ce66ddc70d2c09639a665313c476d33b14ef",
-    "scenes": "54452ef40a9e3d68833625d041265d92de5c269e9fcae3cffcc1b433624687da",
+    "scenes": "3716291564a0ed4e41065a500cc85a37f7ddf8f51995bfbcf05511a726176f69",
     "sheet": "33b1cddc183d184ca4e68fdf603440e64fc2422a4cf79c8dc6590c770b6de57a",
     "tree": "e80c7f93fa487266c314df629cadc0944afc5c0200727f4756b50755fdc7c388"
    },
@@ -1496,7 +1502,7 @@
     "1793766796952956687"
    ],
    "pinned_at": {
-    "scenes": "a5a48dd7a25c99d44a5c792b76d6582bead88aff"
+    "scenes": "9d64e4849df43841de411be02cf45b18f2069e2d"
    },
    "quick_look": {
     "offer": false,
@@ -1517,6 +1523,15 @@
       "OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52",
       "OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
      ]
+    },
+    {
+     "at": "2026-12-01T19:27:48Z",
+     "inputs": [
+      "scenes"
+     ],
+     "sources": [
+      "OWNER:1796104415515303327@9d64e4849df43841de411be02cf45b18f2069e2d"
+     ]
     }
    ],
    "run": "bench-gss-owed-exam-st3-20261114",
@@ -1530,7 +1545,7 @@
     "floor": "34728591a021769d45f3e49a33497d4bdc2c27d2b6644948be328512d8335229",
     "owner": "b1b64cc7460cefdd50f74b0d01c96046c251c03c713524261da932462d91b724",
     "root": "5c921cf30165ed793e5b840aa662ce66ddc70d2c09639a665313c476d33b14ef",
-    "scenes": "54452ef40a9e3d68833625d041265d92de5c269e9fcae3cffcc1b433624687da",
+    "scenes": "3716291564a0ed4e41065a500cc85a37f7ddf8f51995bfbcf05511a726176f69",
     "sheet": "33b1cddc183d184ca4e68fdf603440e64fc2422a4cf79c8dc6590c770b6de57a",
     "tree": "e80c7f93fa487266c314df629cadc0944afc5c0200727f4756b50755fdc7c388"
    },
@@ -1543,7 +1558,7 @@
     "1793766796952956687"
    ],
    "pinned_at": {
-    "scenes": "a5a48dd7a25c99d44a5c792b76d6582bead88aff"
+    "scenes": "9d64e4849df43841de411be02cf45b18f2069e2d"
    },
    "quick_look": {
     "offer": false,
@@ -1563,6 +1578,15 @@
       "OWNER:1796104415515303327@ef638f6e73b6371334373550f6639ce219b47c52",
       "OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52",
       "OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
+     ]
+    },
+    {
+     "at": "2026-12-01T19:27:48Z",
+     "inputs": [
+      "scenes"
+     ],
+     "sources": [
+      "OWNER:1796104415515303327@9d64e4849df43841de411be02cf45b18f2069e2d"
      ]
     }
    ],
