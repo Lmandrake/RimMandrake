@@ -926,3 +926,61 @@ Outcome: CLEAN
   - Verified `validation.floor_fish_carryover_checks()` -> `[]` and `validation.layer_hatch_drift()` -> `[]`
 - Notes: Read both files whole (`validation.py` 589 lines, `selftest_seabed_twins.py` 77 lines). `layer_hatch_drift` enforces exact step parity with hatch twins modulo the two layer-only steps (`RM_SeabedLifeReassert`, `RM_SeabedAnimalsGated`), and `selftest_seabed_twins.py` proves 4 planted mutations fail with proper temp cleanup. No bugs found.
 - Clean marks recorded: `src/RimMandrake/DivingInteraction/validation.py`, `src/RimMandrake/DivingInteraction/selftest_seabed_twins.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f10c0ed5a3` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F184ADA209_WITH_FRESH_EYES
+- Date: 2026-12-01 01:10 PST
+- Fix commit: f184ada2099
+- Files read:
+  - `src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py`
+  - `src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py` — PASS (`8 of 8 breaks rejected`, plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py` — PASS (`7 of 7 breaks rejected`, plain & `RM_DOOR_NO_LIVE_READS=1`)
+- Notes: Read both files whole (142 and 119 lines). Both isolate copies in temp dirs, filter `LIVE_SETTINGS`, verify unbroken baselines before mutating, check exact-once match counts, and clean up temp dirs in `finally`. No bugs found.
+- Clean marks recorded: both files (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f184ada2099` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F52E4FC402_WITH_FRESH_EYES
+- Date: 2026-12-01 01:13 PST
+- Fix commit: f52e4fc4021
+- Files read:
+  - `src/RimMandrake/Utils/time_budget_lint.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/Utils/time_budget_lint.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/time_budget_lint.py` — PASS (`802 budgets`, `RESULT: GREEN`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_time_budget_lint.py` — PASS (plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-24-time-budgets/boundary.md --tests src/RimMandrake/Utils/selftest_time_budget_lint.py` — PASS (`promises covered 13 of 13`)
+- Notes: Read `time_budget_lint.py` whole (401 lines). Clean AST/JSON/unit/sh scanning, `path_for` injection hook, fail-closed `unread` / empty-scan `UNMEASURED` handling, and test-fixture / multiset matching in `judge`. No bugs found.
+- Clean marks recorded: `src/RimMandrake/Utils/time_budget_lint.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f52e4fc4021` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F5735EB259_WITH_FRESH_EYES
+- Date: 2026-12-01 01:14 PST
+- Fix commit: f5735eb259
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_exit_reasons_shown.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/rimflow/selftest_exit_reasons_shown.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_exit_reasons_shown.py` — PASS (`0 failure(s)`, plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md --tests src/RimMandrake/rimflow/selftest_exit_reasons_shown.py` — PASS (`promises covered 2 of 2`)
+- Notes: Read `selftest_exit_reasons_shown.py` whole (69 lines). Clean unit + static check covering both boundary promises. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_exit_reasons_shown.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f5735eb259` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F736B58AB2_WITH_FRESH_EYES
+- Date: 2026-12-01 01:19 PST
+- Fix commit: f736b58ab22bcb143b0f719d15aa4f606868f08a
+- Files read:
+  - `src/RimMandrake/CreatureBehaviors/Patches/RM_TreeCrowns_Giants.xml`
+  - `src/RimMandrake/CreatureBehaviors/Source/RM_CreatureBehaviorsMod.cs`
+  - `src/RimMandrake/CreatureBehaviors/Source/RM_MapComponent_ShadeGrid.cs`
+  - `src/RimMandrake/CreatureBehaviors/Source/RM_TreeCrownExtension.cs`
+- Verdict: CLEAN
+- Checks run:
+  - XML parse check on `RM_TreeCrowns_Giants.xml` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_tree_crowns.py` — ALL PASS (all 6 checks + all 7 planted faults caught)
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-26-tree-crowns/boundary.md --tests src/RimMandrake/Utils/selftest_tree_crowns.py` — PASS (`promises covered 6 of 6`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_shade_lessons.py` — PASS (`selftest_tree_crowns_measured.py` requires `numpy` and `SunHeat.SelfTest` references Verse DLLs unavailable on macOS)
+- Notes: Read all 4 files whole (92, 1410, 1262, and 51 lines). Verified `renderedShadow` is set only on `RM_Greatbole`, `renderedCrownShadows` sits before `shippedDefaults` and is scribed/grouped/drawn properly, `RM_MapComponent_ShadeGrid` clears/populates `renderedCrowns` cleanly with bounds-checked `RenderedCrownOwnsIndex` and null-safe `CrownShadowReport`. No bugs found.
+- Clean marks recorded: all 4 files (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f736b58ab22bcb143b0f719d15aa4f606868f08a` exits 0.
