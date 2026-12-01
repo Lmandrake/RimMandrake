@@ -206,3 +206,13 @@
 - what: Read all three files whole. Verified `RM_SuspensionDeck_Rope` in `RM_SuspensionBridges.xml` sets `uiIconPath` (`RM_SuspensionDeck_Rope`) distinct from `graphicData/texPath` (`RM_SuspensionDeck_Rope_Atlas`), verified `Textures/.../RM_SuspensionDeck_Rope.png` matches `ropeicon_A_span.png` byte-for-byte (`528353f4ee24d60d`), verified `art_source/SuspensionLooks/sources/RM_SuspensionDeck_Rope.png` holds the kept plank source (`ccefd127b84a83ad`), verified `build_deck_atlas.source_png()` reads `sources/` before `Textures/` and records `source_file` provenance, verified `selftest_flowworks_rope_icon.py` checks all three requirements plus `--canfail` planted faults, and verified `py_compile` passes on all three files. Marked all three clean; `fresh_reader.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_READ_FIX_48C1133AA2_WITH_FRESH_EYES
 - machine: macOS Python lacks `numpy`, so `selftest_flowworks_rope_icon.py` could not run its pixel comparison here (XML, byte-identity, source SHA-256, and syntax verified directly); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+## RIMMANDRAKE_READ_FIX_4E14AFB86C_WITH_FRESH_EYES   Mon Nov 30 20:39:49 PST 2026
+
+Files: `src/RimMandrake/rimflow/selftest_blind_one_round.py`, `src/RimMandrake/rimflow/selftest_early_look.py`, `src/RimMandrake/rimflow/selftest_maturation.py`, `src/RimMandrake/rimflow/selftest_maturation_dispatch.py` (commit `4e14afb86cae3086add898341498a441dbbb55c6`)
+
+Outcome: CLEAN
+- Checked `boundary_check.py` against `design/specs/2026-11-30-one-blind-round-new-tests/boundary.md` (8/8 promises covered) and `design/specs/2026-11-30-early-look/boundary.md` (7/7 promises covered).
+- Ran all four selftests: `selftest_blind_one_round.py` (`PASS: 0 failed`), `selftest_early_look.py` (`PASS: 0 failed`), `selftest_maturation.py` (`ALL PASS` across `--ingame`, `--blind`, `--launch`, `--submit`), and `selftest_maturation_dispatch.py` (`ALL PASS`).
+- Marked all four files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_4E14AFB86C_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
