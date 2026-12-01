@@ -1248,3 +1248,38 @@ Outcome: CLEAN
 - what: Sixteen of the ticket's eighteen files already hold clean records (`holds` exits 0). The remaining two files do not exist on disk; `new_machinery_review.py holds` exited 1 with `UNREVIEWABLE  src/RimMandrake/rimflow/fixtures/settings/rimflow/item_exam.json  (no such file under the repo root)` and `UNREVIEWABLE  src/RimMandrake/rimflow/fixtures/settings/rimflow/stage_dispute.json  (no such file under the repo root)`.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_7538900C76_WITH_FRESH_EYES   Tue Dec  1 12:52:52 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/Source/Aerial/LaunchWireWarning.cs, src/RimMandrake/GimmeSomeSlack/Source/RimMandrake_GimmeSomeSlack.csproj (3 of 8 paths missing: src/RimMandrake/GimmeSomeSlack/GimmeSomeSlack/Source/Aerial/AerialMath.cs, src/RimMandrake/GimmeSomeSlack/GimmeSomeSlack/Source/Aerial/AerialSettings.cs, src/RimMandrake/GimmeSomeSlack/GimmeSomeSlack/northstar/gravship_scene.py)
+- result: COULD NOT LOOK
+- what: Three of the eight paths named in the ticket carry a doubled GimmeSomeSlack/GimmeSomeSlack/ segment and do not exist under the repo root, so fresh_reader.py holds reports UNREVIEWABLE. Read and marked clean the two existing dirty files (LaunchWireWarning.cs, RimMandrake_GimmeSomeSlack.csproj); the other three existing files were already clean.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_87FA2FF1A0_WITH_FRESH_EYES   Tue Dec  1 12:52:52 PST 2026
+- files: src/RimMandrake/Utils/ops_watch_rules.json, src/RimMandrake/Utils/selftest_ops_watch.py
+- result: CLEAN
+- what: Read both files whole; ops_watch_rules.json steve_seats ready pattern matches the scrolled-off /rc and /rc active footer pills without matching error/reconnecting states, and selftest_ops_watch.py exited 0 (GREEN) including the six grep -qE footer-pill checks. Marked both clean; fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_9AB4F6F9FC_WITH_FRESH_EYES   Tue Dec  1 12:52:52 PST 2026
+- files: src/RimMandrake/rimflow/pipe_off_end.py
+- result: CLEAN
+- what: Read pipe_off_end.py whole; closed/ready/cmd condition parsing, optimistic-lock sweep, owner-hold guard, and timeout budget hold. boundary_check.py covered 7 of 7 promises and selftest_pipe_off_end.py exited 0 (ALL PASS (7)); marked clean and fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_52E2119DE9_BLIND   Tue Dec  1 12:52:52 PST 2026
+- files: design/specs/2026-12-01-work-router-codex-host/boundary.md, src/RimMandrake/rimflow/codex_host.py
+- result: CLEAN
+- what: Blind read of boundary page and codex_host.py whole; placement respects local load line, archmagi_only_homes, remote tools/pool/load, attempt-ID validation, JSON stdin transport over synced bench, and unknown-state preservation on SSH faults. boundary_check.py covered 3 of 3 promises and selftest_codex_host.py passed 3/3; marked clean and new_machinery_review.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_BEFCF6DC2E_BLIND   Tue Dec  1 12:52:52 PST 2026
+- files: design/specs/2026-12-01-work-router-gemini/boundary.md, src/RimMandrake/rimflow/gemini_lane.py
+- result: CLEAN
+- what: Blind read of boundary page and gemini_lane.py whole; enforces gemini- non-orchestrator model gate, invokes agy with generous timeout and records answer.md, verifies clean published main ancestor before running outcome check, and classifies quota refusals. boundary_check.py covered 3 of 3 promises and selftest_gemini_lane.py passed 3/3; marked clean and new_machinery_review.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
