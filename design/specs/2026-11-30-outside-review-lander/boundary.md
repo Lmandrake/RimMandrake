@@ -86,4 +86,6 @@ tests run the real program on real git, a local bare origin with real branches.
   that refuses with its own words "nothing was lost; re-run" runs once more. A second loss keeps its reading:
   `could_not_look` for the fetch, `not_landed` for the publish. The instances: Archmagi, 2026-11-30, 9:11 PM PST (the
   fetch) and 10:12 PM PST (the publish); each failed the unit and raised a timer incident.
+  Any other fetch or publish error runs once and fails the beat at once, naming its cause. Test of the same name:
+  `t_a_lost_race_is_run_again`; it replays on the parent of the fix with `--subject <rev>` (the class guard).
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).

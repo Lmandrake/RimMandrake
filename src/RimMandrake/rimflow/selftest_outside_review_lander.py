@@ -19,6 +19,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import outside_review_lander as L  # noqa: E402
 
+
+def subject(argv, module):
+    """`--subject <rev>`: test outside_review_lander.py as it stood at that git revision (the repeat guard replays the
+    instance: `rimflow guard ... --instance "--subject <the fix>^"`). -> the module."""
+    if "--subject" not in argv:
+        return module
+    import importlib.util
+    rev = argv[argv.index("--subject") + 1]
+    repo = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+    # budget: danger=a hung local git show stops the selftest; longest=under 1 s
+    src = subprocess.run(["git", "-C", repo, "show", "%s:src/RimMandrake/rimflow/outside_review_lander.py" % rev],
+                         capture_output=True, text=True, timeout=120, check=True).stdout
+    path = os.path.join(tempfile.mkdtemp(prefix="selftest-lander-at-"), "outside_review_lander.py")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(src)
+    spec = importlib.util.spec_from_file_location("outside_review_lander", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+L = subject(sys.argv, L)
+
 FAILS = []
 REC, FLG, LOG = L.RECORDS, L.FLAGS, L.LOG
 POL = "design/specs/x/polish.md"
@@ -326,7 +349,7 @@ def t_a_lost_race_is_run_again():
     """Another writer in the shared dispatch clone wins a race; the beat runs the lost step once more (Archmagi,
     2026-11-30: a fetch ref race at 21:11 PST, publish's 'HEAD moved ... Nothing was lost; re-run' at 22:12 PST)."""
     w = World()
-    real = L._run
+    real = getattr(L, "_run", subprocess.run)   # the parent of the fix has no _run door: the test then fails, not crashes
     try:
         w.branch("A", None, append={REC: rec(1) + "\n"})
         seen = []
@@ -368,6 +391,23 @@ def t_a_lost_race_is_run_again():
         code, r = w.tick(publish=lambda root, msg, paths: (n.append(1), (False, "REFUSED: nothing was lost; re-run"))[1])
         check(len(n) == 2 and code == L.NOT_LANDED, "a publish refused twice runs twice, then reads not_landed",
               (len(n), code, r.get("why")))
+        # any other error fails at once and names its cause: no second run
+        runs = []
+
+        def fetch_dies(cmd, **kw):
+            if "fetch" in cmd:
+                runs.append(cmd)
+                return subprocess.CompletedProcess(cmd, 128, "", "fatal: unable to access origin: network is down")
+            return real(cmd, **kw)
+        L._run = fetch_dies
+        code, r = w.tick()
+        check(len(runs) == 1 and code == L.COULD_NOT_LOOK and "network is down" in (r.get("why") or ""),
+              "a fetch that fails for another cause runs once and names the cause", (len(runs), code, r.get("why")))
+        L._run = real
+        n = []
+        code, r = w.tick(publish=lambda root, msg, paths: (n.append(1), (False, "REFUSED: pre-push lint failed"))[1])
+        check(len(n) == 1 and code == L.NOT_LANDED and "pre-push lint failed" in (r.get("why") or ""),
+              "a publish refused for another cause runs once and names the cause", (len(n), code, r.get("why")))
     finally:
         L._run = real
         w.done()
