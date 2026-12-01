@@ -465,3 +465,8 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
   measured 2026-11-23), one launch ran past 100 s, and `timeout 100` killed it before the run started. The launch
   printed nothing, and `detached_helper.py status` showed no run. Launch with no `timeout`, as a background command,
   and read `status` to confirm that the run started.
+
+- **`agy -p "<prompt>"` before its login.** The Antigravity CLI (`~/.local/bin/agy`) does not print "not signed in" in
+  print mode. It waits with no output until a wrapping `timeout` kills it (rc 124, measured 2026-12-01). To read the
+  login state, run `agy models`: it exits 1 with "Please sign in". Start no bare `agy` in a script: it opens the
+  sign-in flow.
