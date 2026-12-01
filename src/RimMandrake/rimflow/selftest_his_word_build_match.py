@@ -306,6 +306,33 @@ def run_writer_case(root, what, writer):
         with open(reading_path(root), encoding="utf-8") as f:
             got = json.load(f)["readings"]
         writer.append((len(got) == 2, "%s: a second reading is added, never written over (%d)" % (what, len(got))))
+        # a deploy owed by walk_source is recorded in why
+        with open(sp, "w") as f:
+            json.dump(dict({k: v for k, v in BUILD.items() if k != "mod_sha"}, deploy="deploy Pyrelands first"), f)
+        out_dep = WRITER(root, P, "selftest.rws", mod_sha=BUILD["mod_sha"], rec=dict(rec, stage="his_walk"))
+        writer.append((any("deploy Pyrelands first" in w for w in out_dep.get("why") or []),
+                       "%s: a deploy owed is recorded in why (%s)" % (what, out_dep.get("why"))))
+        # on ArchBig (non-standin walk_game == "a"), a ModsConfig list that differs from the save's is a why
+        os.environ.pop(BM.STANDIN_ENV, None)
+        mc_path = os.path.join(root, "_modsconfig.xml")
+        real_wb, real_ws, real_paths = BM.walk_build, BM.walk_source, BM._paths
+        BM.walk_build = lambda *a, **k: dict(BUILD, game="archmagi", walk_game="a", why=[])
+        BM.walk_source = lambda *a, **k: (None, BUILD["mod_sha"])
+        BM._paths = lambda: (root, mc_path, os.path.join(root, "Version.txt"))
+        try:
+            with open(mc_path, "w", encoding="utf-8") as f:
+                f.write("<ModsConfigData><activeMods><li>ludeon.rimworld</li></activeMods></ModsConfigData>")
+            out_mc = WRITER(root, P, "selftest.rws", rec=dict(rec, stage="his_walk"))
+            writer.append((any("different mods" in w for w in out_mc.get("why") or []),
+                           "%s: on ArchBig a ModsConfig mismatch is recorded in why (%s)" % (what, out_mc.get("why"))))
+            with open(mc_path, "w", encoding="utf-8") as f:
+                f.write("<ModsConfigData><activeMods>" + "".join("<li>%s</li>" % m for m in BUILD["active_mods"])
+                        + "</activeMods></ModsConfigData>")
+            out_ok = WRITER(root, P, "selftest.rws", rec=dict(rec, stage="his_walk"))
+            writer.append((not out_ok.get("why"),
+                           "%s: on ArchBig a matching ModsConfig records no why (%s)" % (what, out_ok.get("why"))))
+        finally:
+            BM.walk_build, BM.walk_source, BM._paths = real_wb, real_ws, real_paths
     finally:
         put_reading(root, None)
         if was is None:
