@@ -216,3 +216,25 @@ Outcome: CLEAN
 - Ran all four selftests: `selftest_blind_one_round.py` (`PASS: 0 failed`), `selftest_early_look.py` (`PASS: 0 failed`), `selftest_maturation.py` (`ALL PASS` across `--ingame`, `--blind`, `--launch`, `--submit`), and `selftest_maturation_dispatch.py` (`ALL PASS`).
 - Marked all four files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
 - Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_4E14AFB86C_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_4F5ABC8ACE_WITH_FRESH_EYES   Mon Nov 30 20:44:24 PST 2026
+
+Files: `src/RimMandrake/Utils/publish_job.py` (commit `4f5abc8ace8e`)
+
+Outcome: PROBLEM (Reason 1: broken promise)
+- Found a race in `Follow.to_end()` (`src/RimMandrake/Utils/publish_job.py`): it checked `job.alive()` once before `drain()` (to re-read `result()`) and then checked `job.alive()` a second time *after* `drain()` without re-reading `result()`. Whenever the worker wrote `result.json` and exited during `drain()`, `Follow.to_end()` printed "ended with no exit code (killed, or the machine stopped it)", marked the job reported, and returned `DIED_EXIT` (6) instead of the worker's exit code.
+- Found the matching race in `entry()`: if the worker wrote `result.json` and exited between `j.result()` and `j.alive()`, `entry()` skipped reporting the landed run and started a duplicate publish.
+- Added failing regression test `t_follow_result_during_drain` in `src/RimMandrake/Utils/selftest_publish_job.py` (verified FAIL returning `rc=6` before the fix), fixed both races in `src/RimMandrake/Utils/publish_job.py` (commit `cef296e168`), and verified PASS (`rc=0`), `DIED_EXIT` still returned for a truly dead worker, `boundary_check.py` 7/7 promises covered, and `py_compile` clean. (Full Linux `/proc` end-to-end tests in `selftest_publish_job.py` cannot run on macOS.)
+- Flagged `src/RimMandrake/Utils/publish_job.py` via `code_review_status.py flag`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_4F5ABC8ACE_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_52F50A4A87_WITH_FRESH_EYES   Mon Nov 30 20:45:47 PST 2026
+
+Files: `infrastructure/stevedesktop/rm_ssd/pool_margin_check.py` (commit `52f50a4a87`)
+
+Outcome: CLEAN
+- Read `infrastructure/stevedesktop/rm_ssd/pool_margin_check.py`, `design/specs/2026-11-30-stevedesktop-pool-checks/boundary.md`, and `src/RimMandrake/Utils/selftest_pool_margin_check.py`.
+- Ran `selftest_pool_margin_check.py` (`RESULT: GREEN`, all 12 checks PASS) and `boundary_check.py` (`promises covered 6 of 6`).
+- Verified `ssh`, `room`, `trees`, `margin`, and `run_after` match the boundary promises and distinguish `0` holds, `1` fails, and `5` could not look cleanly.
+- Marked clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_52F50A4A87_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
