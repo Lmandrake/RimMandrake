@@ -1192,3 +1192,10 @@ Outcome: CLEAN
 - what: Read `close_remainder.py` (197 lines) whole, along with `design/specs/2026-11-24-close-files-its-remainder/boundary.md` and `selftest_close_remainder.py`. Verified `boundary_check.py` (10 of 10 promises covered) and ran `selftest_close_remainder.py` (PASS). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_FB997CA8B6_WITH_FRESH_EYES   Tue Dec  1 11:30:12 PST 2026
+- files: src/RimMandrake/rimflow/filing_gate.py
+- result: CLEAN
+- what: Read `filing_gate.py` (669 lines) whole, along with `design/specs/2026-11-24-filing-gate/boundary.md` and `selftest_filing_gate.py`. Ran `selftest_filing_gate.py` (ALL PASS). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
