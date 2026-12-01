@@ -51,6 +51,15 @@ def t_stale_readings_are_labeled():
     check.assertTrue(stale)
     check.assertEqual((reading["age_min"], reading["last_left"], reading["left"]), (64, 56, None))
 
+    # The reader was within its six-hour window when this frame was written.
+    # Three minutes later the meter itself is stale even though the frame is still fresh.
+    old = dict(meter(56), age_min=359)
+    with patch.object(R, "object_file", return_value={"at": NOW - 180, "codex": old}):
+        reading, stale = R.codex_reading(NOW)
+    check.assertTrue(stale)
+    check.assertEqual((reading["age_min"], reading["last_left"], reading["left"]), (362, 56, None))
+
+
 def t_unread_sources_keep_their_reasons():
     def bad():
         raise PermissionError("fixture lane denied")
@@ -179,6 +188,28 @@ def t_codex_orders_never_fall_back_to_claude():
     row, = R.plan(snapshot(offers=[ordered]))
     check.assertEqual(row["provider"], "Codex")
 
+def t_structured_provider_orders_bind_shadow():
+    items = {}
+    for provider in ("codex", "claude", "gemini"):
+        item = R.model.Item(provider, 0)
+        item.title = "Codex only" if provider == "claude" else "Test-proven work"
+        item.provider = provider
+        item.effect = "cmd:python3 selftest_case.py"
+        item.home = {"home": "pipeline:test"}
+        items[provider] = item
+    lane = {"items": {iid: {"decision": "launch"} for iid in items}}
+    with patch.object(R.MW, "mods", return_value=set()), patch.object(
+        R.order_signals, "prose_text", side_effect=lambda iid, model: "Work: read-only" if iid == "gemini" else ""
+    ):
+        offers = R.offer_rows(items, lane, {}, R.LD.load_cfg(), NOW, {})
+    check.assertEqual({o["item"] for o in offers}, set(items))
+    check.assertEqual({r["item"]: r["provider"] for r in R.plan(snapshot(offers=offers))},
+                      {"codex": "Codex", "claude": "Claude", "gemini": "Gemini"})
+    no_read = dict(snapshot(offers=offers))
+    no_read["machines"]["Archmagi"]["gemini_account"] = None
+    check.assertIsNone(next(r for r in R.plan(no_read) if r["item"] == "gemini")["provider"])
+
+
 # Red first with the empty shadow planner, which dropped all four ready offers.
 def t_shadow_routes_use_ready_work_and_reported_room():
     offers = [{"item": "TEST", "test_proven": True}, {"item": "READ", "read_only": True},
@@ -243,7 +274,7 @@ def t_dec1_replay_shows_four_wrong_provider_starts():
     result = R.replay(fixture)
     check.assertEqual(len(result["wrong_starts"]), 4)
     check.assertEqual({r["machine"] for r in result["wrong_starts"]}, {"SteveDesktop"})
-    check.assertEqual(sorted(r["ordered"] for r in result["wrong_starts"]), ["codex", "codex", "codex", "gemini"])
+    check.assertEqual(sorted(r["ordered"] for r in result["wrong_starts"]), ["codex"] * 4)
     check.assertEqual({r["new_verdict"] for r in result["wrong_starts"]}, {"ordered"})
 
 
@@ -269,6 +300,7 @@ def main():
         t_allowance_names_unread_inputs,
         t_daily_allowance_keeps_the_weekly_pool,
         t_codex_orders_never_fall_back_to_claude,
+        t_structured_provider_orders_bind_shadow,
         t_shadow_routes_use_ready_work_and_reported_room,
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,

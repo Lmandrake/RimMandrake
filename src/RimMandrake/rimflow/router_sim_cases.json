@@ -1,0 +1,856 @@
+[
+  {
+    "id": "probe-empty",
+    "source": "conversations/2026-12-01-1728-6ddff1a6.md:343",
+    "observed": {"case": "before 1430fbbdfd", "no_probe_seconds": 27600, "ticket_ready": false, "last_week_left": 56},
+    "events": [
+      [0, "meter", {"pool": "codex", "weekly": 56}],
+      [0, "sample", {"pool": "codex", "age": 27600}],
+      [0, "page", {"fragment": "no ready ticket"}],
+      [0, "probe", {}]
+    ],
+    "expect": [
+      [0, "page", true, "no ready ticket"],
+      [0, "probe", "asked", "codex"]
+    ]
+  },
+  {
+    "id": "order-router",
+    "source": "Conductor log:15949",
+    "observed": {"pre_fix_host": "SteveDesktop", "pre_fix_provider": "Claude", "run_seconds": 498},
+    "events": [
+      [0, "file", {"item": "a", "provider": "codex"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "order-rulings",
+    "source": "Conductor log:15951",
+    "observed": {"pre_fix_host": "SteveDesktop", "pre_fix_provider": "Claude", "run_seconds": 1139},
+    "events": [
+      [0, "file", {"item": "a", "provider": "codex"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "order-droid",
+    "source": "Conductor log:15957",
+    "observed": {"pre_fix_host": "SteveDesktop", "pre_fix_provider": "Claude", "run_seconds": 690},
+    "events": [
+      [0, "file", {"item": "a", "provider": "codex"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "order-reviewer",
+    "source": "Conductor log:15959",
+    "observed": {"pre_fix_host": "SteveDesktop", "pre_fix_provider": "Claude", "run_seconds": 738},
+    "events": [
+      [0, "file", {"item": "a", "provider": "codex"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "stop-remote",
+    "source": "conversations/2026-12-01-1810-e3e3e189.md:123 and Conductor log:15951",
+    "observed": {"pre_fix_local": "no run live", "pre_fix_remote": "SteveDesktop", "remote_run_seconds": 1139},
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "host", {"host": "SteveDesktop", "up": false}],
+      [2, "stop", {"item": "a"}],
+      [3, "host", {"host": "SteveDesktop", "up": true}],
+      [4, "stop", {"item": "a"}]
+    ],
+    "expect": [
+      [2, "stop", "COULD NOT LOOK", "a"],
+      [4, "stop", "stopped", "a"]
+    ]
+  },
+  {
+    "id": "stop-before-line",
+    "source": "Conductor log:15997 and ops_watch/series/accounts.jsonl 2026-12-01T19:30:44Z",
+    "observed": {"easy_spot_pacific": "11:32", "line_change_pacific": "11:34", "new_line": 3, "weekly_left": 5},
+    "events": [
+      [0, "file", {"item": "a"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [120, "stop", {"mode": "at_easy_spot", "item": "a"}],
+      [240, "meter", {"pool": "system", "weekly": 5}],
+      [240, "sample", {"pool": "system"}],
+      [240, "line", {"pool": "system", "leave": 3}],
+      [241, "plan", {"item": "a"}],
+      [242, "finish", {"item": "a", "outcome": "left_open"}],
+      [242, "hold", {"scope": "item:a", "on": false}],
+      [243, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [241, "plan", "claimed", "a"],
+      [243, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "continuation-close",
+    "source": "Owner 12:10 brief and Conductor log:16005",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "finish", {"item": "a", "outcome": "left_open"}],
+      [2, "check_passed", {"item": "a"}],
+      [3, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [3, "pickup", "closed", "a"]
+    ]
+  },
+  {
+    "id": "load-reset",
+    "source": "dispatcher/list_dispatch/ticks.jsonl 2026-12-01T10:42:48 PST and conversations/2026-12-01-1728-6ddff1a6.md:327",
+    "observed": {"arch_load": 22, "cores": 14, "codex_built": 6, "codex_waits": 17, "reset_result": null},
+    "events": [
+      [0, "host", {"host": "Archmagi", "load": 22}],
+      [0, "file", {"item": "built-0", "kind": "test"}],
+      [0, "file", {"item": "built-1", "kind": "test"}],
+      [0, "file", {"item": "built-2", "kind": "test"}],
+      [0, "file", {"item": "built-3", "kind": "test"}],
+      [0, "file", {"item": "built-4", "kind": "test"}],
+      [0, "file", {"item": "built-5", "kind": "test"}],
+      [0, "file", {"item": "wait-0", "kind": "test"}],
+      [0, "file", {"item": "wait-1", "kind": "test"}],
+      [0, "file", {"item": "wait-2", "kind": "test"}],
+      [0, "file", {"item": "wait-3", "kind": "test"}],
+      [0, "file", {"item": "wait-4", "kind": "test"}],
+      [0, "file", {"item": "wait-5", "kind": "test"}],
+      [0, "file", {"item": "wait-6", "kind": "test"}],
+      [0, "file", {"item": "wait-7", "kind": "test"}],
+      [0, "file", {"item": "wait-8", "kind": "test"}],
+      [0, "file", {"item": "wait-9", "kind": "test"}],
+      [0, "file", {"item": "wait-10", "kind": "test"}],
+      [0, "file", {"item": "wait-11", "kind": "test"}],
+      [0, "file", {"item": "wait-12", "kind": "test"}],
+      [0, "file", {"item": "wait-13", "kind": "test"}],
+      [0, "file", {"item": "wait-14", "kind": "test"}],
+      [0, "file", {"item": "wait-15", "kind": "test"}],
+      [0, "file", {"item": "wait-16", "kind": "test"}],
+      [1, "lane", {"built": ["built-0", "built-1", "built-2", "built-3", "built-4", "built-5"], "see_remote": false}]
+    ],
+    "expect": [
+      [1, "lane", "codex_built", "built-0"],
+      [1, "lane", "codex_built", "built-1"],
+      [1, "lane", "codex_built", "built-2"],
+      [1, "lane", "codex_built", "built-3"],
+      [1, "lane", "codex_built", "built-4"],
+      [1, "lane", "codex_built", "built-5"],
+      [1, "lane", "codex_waits", "wait-0"],
+      [1, "lane", "codex_waits", "wait-1"],
+      [1, "lane", "codex_waits", "wait-2"],
+      [1, "lane", "codex_waits", "wait-3"],
+      [1, "lane", "codex_waits", "wait-4"],
+      [1, "lane", "codex_waits", "wait-5"],
+      [1, "lane", "codex_waits", "wait-6"],
+      [1, "lane", "codex_waits", "wait-7"],
+      [1, "lane", "codex_waits", "wait-8"],
+      [1, "lane", "codex_waits", "wait-9"],
+      [1, "lane", "codex_waits", "wait-10"],
+      [1, "lane", "codex_waits", "wait-11"],
+      [1, "lane", "codex_waits", "wait-12"],
+      [1, "lane", "codex_waits", "wait-13"],
+      [1, "lane", "codex_waits", "wait-14"],
+      [1, "lane", "codex_waits", "wait-15"],
+      [1, "lane", "codex_waits", "wait-16"]
+    ]
+  },
+  {
+    "id": "priority-hold",
+    "source": "Conductor log:15682,15993",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "hold", {"scope": "item:a", "on": true}],
+      [1, "priority", {"item": "a", "priority": -20}],
+      [1, "order", {"item": "a", "provider": "codex"}],
+      [2, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [2, "plan", "held", "a"]
+    ]
+  },
+  {
+    "id": "switch-reserve",
+    "source": "conversations/2026-12-01-1531-d30db942.md",
+    "events": [
+      [0, "line", {"pool": "steven", "unconditional": true, "schedule": "Tue 06:00=30 hold; Wed 06:00=20 hold; Wed 12:00=10 hold"}],
+      [0, "host", {"host": "Archmagi", "account": "steven"}],
+      [0, "host", {"host": "SteveDesktop", "up": false}],
+      [0, "meter", {"pool": "steven", "weekly": 15, "reset": 95400}],
+      [0, "sample", {"pool": "steven"}],
+      [0, "file", {"item": "a"}],
+      [0, "plan", {"item": "a"}],
+      [73801, "sample", {"pool": "steven"}],
+      [73801, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "a"],
+      [73801, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "burn-over-load",
+    "source": "conversations/2026-12-01-1728-6ddff1a6.md:365",
+    "events": [
+      [0, "file", {"item": "a", "kind": "test", "provider": "codex", "title": "Codex only"}],
+      [0, "host", {"host": "Archmagi", "load": 22}],
+      [0, "burn", {"pool": "codex", "rate": 1.5}],
+      [1, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [1, "plan", "wait", "a"]
+    ]
+  },
+  {
+    "id": "duplicate-smelter",
+    "source": "Conductor log:15653",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Claude", "lose_ack": true}],
+      [1, "host", {"host": "Archmagi", "up": false}],
+      [63, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [63, "pickup", "claimed", "a"]
+    ]
+  },
+  {
+    "id": "duplicate-skill",
+    "source": "Conductor log:15677",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Claude", "lose_ack": true}],
+      [1, "host", {"host": "Archmagi", "up": false}],
+      [41, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [41, "pickup", "claimed", "a"]
+    ]
+  },
+  {
+    "id": "stale-lease",
+    "source": "8f53feb9401",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Claude", "lose_ack": true}],
+      [1, "host", {"host": "Archmagi", "up": false}],
+      [2701, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [2701, "pickup", "claimed", "a"]
+    ]
+  },
+  {
+    "id": "stale-stop-view",
+    "source": "c6b0c6eaaf1",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "plan", {"item": "a"}],
+      [1, "hold", {"scope": "item:a", "on": true}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [2, "pickup", "held", "a"]
+    ]
+  },
+  {
+    "id": "pause-leak",
+    "source": "cfcc983735e",
+    "events": [
+      [0, "file", {"item": "a", "needs": "game"}],
+      [1, "pause", {"kind": "plain", "on": true}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve1"}]
+    ],
+    "expect": [
+      [2, "pickup", "held", "a"]
+    ]
+  },
+  {
+    "id": "premature-dependent",
+    "source": "RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY",
+    "events": [
+      [0, "file", {"item": "parent"}],
+      [0, "file", {"item": "a", "depends": "parent"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [0, "pickup", "dependency", "a"]
+    ]
+  },
+  {
+    "id": "clone-room",
+    "source": "7d6e1aef0b1",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "host", {"host": "SteveDesktop", "clones": 0}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "host room", "a"]
+    ]
+  },
+  {
+    "id": "steve-pause",
+    "source": "simulation-census/one_page.md rank 1",
+    "events": [
+      [0, "file", {"item": "a", "needs": "game"}],
+      [1, "hold", {"scope": "game:Steve1", "on": true}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve1"}],
+      [3, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve2"}]
+    ],
+    "expect": [
+      [2, "pickup", "game held", "a"],
+      [3, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "repeat-refusal",
+    "source": "simulation-census/one_page.md rank 1",
+    "events": [
+      [0, "file", {"item": "a", "needs": "game"}],
+      [1, "hold", {"scope": "game:Steve2", "on": true}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve2"}],
+      [3, "hold", {"scope": "game:Steve2", "on": false}],
+      [4, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve2"}]
+    ],
+    "expect": [
+      [2, "pickup", "game held", "a"],
+      [4, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "account-refusal",
+    "source": "simulation-census/one_page.md rank 1",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "meter", {"pool": "system", "weekly": 1}],
+      [0, "sample", {"pool": "system"}],
+      [1, "plan", {"item": "a"}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "plan", "wait", "a"],
+      [2, "pickup", "account gate", "a"]
+    ]
+  },
+  {
+    "id": "closed-dependency",
+    "source": "simulation-census/one_page.md rank 2",
+    "events": [
+      [0, "file", {"item": "parent"}],
+      [0, "file", {"item": "a", "depends": "parent"}],
+      [0, "plan", {"item": "a"}],
+      [1, "check_passed", {"item": "parent"}],
+      [2, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "dependency", "a"],
+      [2, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "lost-next-step",
+    "source": "simulation-census/one_page.md rank 2",
+    "events": [
+      [0, "file", {"item": "a", "until": 3600}],
+      [3599, "plan", {"item": "a"}],
+      [3600, "sample", {"pool": "system"}],
+      [3600, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [3599, "plan", "dated wait", "a"],
+      [3600, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "dead-game-holder",
+    "source": "simulation-census/one_page.md below rank 5",
+    "events": [
+      [0, "file", {"item": "a", "needs": "game"}],
+      [0, "file", {"item": "b", "needs": "game"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "game": "Steve1"}],
+      [1, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Claude", "game": "Steve1"}],
+      [2, "finish", {"item": "a", "outcome": "void"}],
+      [3, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Claude", "game": "Steve1"}]
+    ],
+    "expect": [
+      [1, "pickup", "game held", "b"],
+      [3, "pickup", "running", "b"]
+    ]
+  },
+  {
+    "id": "switch-void",
+    "source": "design/RimMandrake/pipeline_interventions_census_2026-11-15.md:54",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Claude"}],
+      [1, "spend", {"item": "a", "points": 2}],
+      [2, "stop", {"item": "a"}],
+      [3, "host", {"host": "Archmagi", "account": "lukas"}],
+      [3, "hold", {"scope": "item:a", "on": false}],
+      [4, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [2, "finish", "void", "a"],
+      [4, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "wrong-plan-view",
+    "source": "account plan replay, PLAN_DATA",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "plan", {"item": "a"}],
+      [1, "line", {"pool": "system", "leave": 80}],
+      [2, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "a"],
+      [2, "plan", "wait", "a"]
+    ]
+  },
+  {
+    "id": "above-line-refusal",
+    "source": "account plan replay, NO_REFUSAL_ABOVE_THE_WARNING",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "meter", {"pool": "system", "weekly": 10}],
+      [0, "sample", {"pool": "system"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "blind-live-count",
+    "source": "account plan replay, WARNING_LINE",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "lose_ack": true}],
+      [1, "host", {"host": "SteveDesktop", "up": false}],
+      [2, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [2, "plan", "claimed", "a"]
+    ]
+  },
+  {
+    "id": "account-pick-blind",
+    "source": "dispatcher/journal.jsonl first account_pick row",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "sample", {"pool": "system", "missing": true}],
+      [1, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [1, "plan", "wait", "a"]
+    ]
+  },
+  {
+    "id": "future-time",
+    "source": "infrastructure/state/facts/instrument_traps.md:326",
+    "events": [
+      [0, "file", {"item": "a", "until": 1}],
+      [0, "host", {"host": "SteveDesktop", "skew": 60}],
+      [0, "sample", {"pool": "system", "host": "SteveDesktop"}],
+      [0, "plan", {"item": "a"}],
+      [1, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "dated wait", "a"],
+      [1, "plan", "Claude", "a"]
+    ]
+  },
+  {
+    "id": "unread-zero",
+    "source": "infrastructure/state/facts/instrument_traps.md:422",
+    "events": [
+      [0, "host", {"host": "SteveDesktop", "up": false}],
+      [1, "page", {"fragment": "COULD NOT LOOK"}]
+    ],
+    "expect": [
+      [1, "page", true, "COULD NOT LOOK"]
+    ]
+  },
+  {
+    "id": "provider-pickup",
+    "source": "0513dd6254, provider order changed between offer and pickup",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "plan", {"item": "a"}],
+      [1, "order", {"item": "a", "provider": "codex"}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [2, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "codex-line",
+    "source": "design.md, allowance by account and day",
+    "events": [
+      [0, "meter", {"pool": "codex", "weekly": 25, "reset": 172800}],
+      [0, "sample", {"pool": "codex"}],
+      [0, "file", {"item": "a", "kind": "test", "title": "Codex only"}],
+      [0, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "a"]
+    ]
+  },
+  {
+    "id": "codex-stale",
+    "source": "1430fbbdfd, a stale sample still carries its last reading",
+    "events": [
+      [0, "sample", {"pool": "codex", "age": 21660}],
+      [0, "file", {"item": "a", "kind": "test", "title": "Codex only"}],
+      [0, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "wait", "a"]
+    ]
+  },
+  {
+    "id": "claude-short-window",
+    "source": "design.md, work each provider can take",
+    "events": [
+      [0, "meter", {"pool": "system", "weekly": 70, "short": 0, "short_reset": 20}],
+      [0, "sample", {"pool": "system"}],
+      [0, "file", {"item": "a"}],
+      [1, "plan", {"item": "a"}],
+      [1, "page", {"fragment": "5-hour window exhausted"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [20, "sample", {"pool": "system"}],
+      [20, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "plan", "wait", "a"],
+      [1, "page", true, "5-hour window exhausted"],
+      [1, "pickup", "account gate", "a"],
+      [20, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "control-stop-fence",
+    "source": "Codex blind finding 1 and control.stop",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "stop", {"item": "a", "mode": "at_easy_spot"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [2, "hold", {"scope": "item:a", "on": false}],
+      [3, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "held", "a"],
+      [3, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "control-stop-lost-reply",
+    "source": "Codex blind finding 1 and control.host_stops",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "stop", {"item": "a", "lost_reply": true}],
+      [2, "plan", {"item": "a"}],
+      [3, "reconciliation", {"item": "a", "started": true}]
+    ],
+    "expect": [
+      [1, "stop", "COULD NOT LOOK", "a"],
+      [2, "plan", "claimed", "a"],
+      [3, "reconciliation", "void", "a"]
+    ]
+  },
+  {
+    "id": "remote-origin-stop",
+    "source": "Archmagi WSL door lesson 2026-11-29 and control.host_stops",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Claude"}],
+      [1, "stop", {"item": "a", "origin": "SteveDesktop"}]
+    ],
+    "expect": [
+      [1, "stop", "stopped", "a"],
+      [1, "finish", "void", "a"]
+    ]
+  },
+  {
+    "id": "explicit-shadow-orders",
+    "source": "Codex blind finding 3 and 0513dd6254",
+    "events": [
+      [0, "file", {"item": "a", "provider": "claude", "kind": "test", "title": "Codex only"}],
+      [0, "file", {"item": "b", "provider": "codex", "kind": "test"}],
+      [0, "plan", {}],
+      [1, "pickup", {"item": "a"}],
+      [1, "pickup", {"item": "b"}]
+    ],
+    "expect": [
+      [0, "plan", "Claude", "a"],
+      [0, "plan", "Codex", "b"],
+      [1, "pickup", "running", "a"],
+      [1, "pickup", "running", "b"]
+    ]
+  },
+  {
+    "id": "old-receipt",
+    "source": "Codex blind finding 4 and duplicate-smelter 2026-11-30",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "finish", {"item": "a", "outcome": "left_open", "attempt": 1}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [3, "finish", {"item": "a", "outcome": "left_open", "attempt": 1}],
+      [4, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [3, "finish", "old receipt", "a"],
+      [4, "pickup", "claimed", "a"]
+    ]
+  },
+  {
+    "id": "follower-notice",
+    "source": "Codex blind finding 5 and account_plan.launch_gate",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "notice", {"host": "SteveDesktop"}],
+      [1201, "sample", {"pool": "system"}],
+      [1201, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1202, "notice", {"host": "SteveDesktop"}],
+      [1202, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1201, "pickup", "COULD NOT LOOK", "a"],
+      [1202, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "future-notice",
+    "source": "account-plan-one-file polish and launch_gate",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "host", {"host": "SteveDesktop", "skew": 302}],
+      [0, "notice", {"host": "SteveDesktop"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [2, "host", {"host": "SteveDesktop", "skew": 60}],
+      [2, "notice", {"host": "SteveDesktop"}],
+      [3, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "COULD NOT LOOK", "a"],
+      [3, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "clone-reservations",
+    "source": "Codex blind finding 6 and 7d6e1aef0b1",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "file", {"item": "b"}],
+      [0, "host", {"host": "SteveDesktop", "clones": 1}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Claude"}],
+      [2, "finish", {"item": "a", "outcome": "void"}],
+      [3, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "host room", "b"],
+      [3, "pickup", "running", "b"]
+    ]
+  },
+  {
+    "id": "gemini-shared-pilot",
+    "source": "Owner Dec 1 11:30 decision, shared signin",
+    "events": [
+      [0, "file", {"item": "a", "provider": "gemini", "kind": "read", "pilot": true}],
+      [0, "file", {"item": "b", "provider": "gemini", "kind": "read", "pilot": true}],
+      [0, "host", {"host": "SteveDesktop", "gemini": true}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Gemini"}],
+      [1, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Gemini"}],
+      [2, "finish", {"item": "a", "outcome": "closed"}],
+      [3, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Gemini"}]
+    ],
+    "expect": [
+      [0, "pickup", "running", "a"],
+      [1, "pickup", "Gemini pilot occupied", "b"],
+      [3, "pickup", "running", "b"]
+    ]
+  },
+  {
+    "id": "late-ledger",
+    "source": "Fable reading \u00a71 claims and Codex blind finding 2",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [1, "order", {"item": "a", "provider": "codex"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [2, "sync", {"host": "SteveDesktop", "item": "a"}],
+      [2, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "synced": false}]
+    ],
+    "expect": [
+      [1, "pickup", "ordered", "a"],
+      [2, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "fresh-frame-stale-meter",
+    "source": "Work Router cached frame and ops_watch codex.stale_h",
+    "events": [
+      [0, "sample", {"pool": "codex", "age": 21540}],
+      [0, "file", {"item": "a", "title": "Codex only", "kind": "test"}],
+      [0, "plan", {"item": "a"}],
+      [180, "plan", {"item": "a"}],
+      [181, "sample", {"pool": "codex"}],
+      [181, "plan", {"item": "a"}]
+    ],
+    "expect": [
+      [0, "plan", "Codex", "a"],
+      [180, "plan", "wait", "a"],
+      [181, "plan", "Codex", "a"]
+    ]
+  },
+  {
+    "id": "wrong-meter",
+    "source": "account usage source and Work Router \u00a7Allowance",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "meter", {"pool": "system", "weekly": 1}],
+      [0, "sample", {"pool": "system", "wrong": 10}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [2, "spend", {"item": "a", "points": 1}],
+      [3, "sample", {"pool": "system"}],
+      [3, "file", {"item": "b"}],
+      [4, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [1, "pickup", "running", "a"],
+      [4, "pickup", "account gate", "b"]
+    ]
+  },
+  {
+    "id": "dec1-dated-line",
+    "source": "account_plan/history.jsonl revision 10, 2026-12-01 11:34:58 PST and live shadow page at 12:29 PST",
+    "epoch": 1796153400,
+    "observed": {"account": "system", "before_fix_line": 1, "ordered_line": 3, "at_1229_left": 4},
+    "events": [
+      [0, "meter", {"pool": "system", "weekly": 4, "reset": 88140}],
+      [0, "sample", {"pool": "system"}],
+      [298, "line", {"pool": "system", "leave": 3, "until": 44940}],
+      [3540, "sample", {"pool": "system"}],
+      [3540, "account_line", {"pool": "system"}],
+      [44941, "sample", {"pool": "system"}],
+      [44941, "account_line", {"pool": "system"}]
+    ],
+    "expect": [
+      [3540, "account_line", 3, "system"],
+      [44941, "account_line", 1, "system"]
+    ]
+  },
+  {
+    "id": "session-hang-switch",
+    "source": "Work Router design §Claims, apply and failure",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}],
+      [1, "finish", {"item": "a", "outcome": "hung"}],
+      [2, "host", {"host": "SteveDesktop", "up": false}],
+      [3, "plan", {"item": "a"}],
+      [4, "host", {"host": "SteveDesktop", "up": true, "account": "lukas"}],
+      [4, "finish", {"item": "a", "outcome": "left_open"}],
+      [5, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "resume": true}],
+      [6, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [3, "plan", "claimed", "a"],
+      [5, "pickup", "session pinned", "a"],
+      [6, "pickup", "running", "a"]
+    ]
+  },
+  {
+    "id": "reviewer-timer-provider",
+    "source": "Conductor log:15959, ct_000019 and Work Router design §Decision order",
+    "events": [
+      [0, "file", {"item": "a", "kind": "test", "provider": "codex", "title": "Make a timer launch the Gemini reviewer"}],
+      [0, "plan", {"item": "a"}],
+      [1, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude"}]
+    ],
+    "expect": [
+      [0, "plan", "Codex", "a"],
+      [1, "pickup", "ordered", "a"]
+    ]
+  },
+  {
+    "id": "live-bundle-claim",
+    "source": "Conductor log:15951 and codex_lane.plan on live bundle members",
+    "events": [
+      [0, "file", {"item": "a"}],
+      [0, "file", {"item": "b", "kind": "test"}],
+      [0, "pickup", {"item": "a", "host": "SteveDesktop", "provider": "Claude", "bundle": ["b"]}],
+      [1, "plan", {"item": "b"}],
+      [1, "lane", {}],
+      [2, "stop", {"item": "b"}]
+    ],
+    "expect": [
+      [1, "plan", "claimed", "b"],
+      [2, "finish", "void", "a"],
+      [2, "stop", "stopped", "b"]
+    ]
+  },
+  {
+    "id": "account-aware-lander",
+    "source": "c09365c55fc, restore lander progress while Archmagi has no room",
+    "events": [
+      [0, "file", {"item": "a", "kind": "test", "provider": "codex"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Codex"}],
+      [1, "finish", {"item": "a", "outcome": "built"}],
+      [1, "host", {"host": "Archmagi", "load": 22}],
+      [1, "hold", {"scope": "item:a", "on": true}],
+      [2, "land", {"item": "a"}],
+      [3, "hold", {"scope": "item:a", "on": false}],
+      [4, "land", {"item": "a"}]
+    ],
+    "expect": [
+      [2, "land", "wait", "a"],
+      [4, "land", "SteveDesktop", "a"],
+      [4, "finish", "closed", "a"]
+    ]
+  },
+  {
+    "id": "shared-codex-slots",
+    "source": "52e2119de90, same Codex pool with Archmagi and SteveDesktop placement",
+    "events": [
+      [0, "codex_slots", {"build": 1}],
+      [0, "host", {"host": "SteveDesktop", "codex": true}],
+      [0, "file", {"item": "a", "kind": "test", "provider": "codex"}],
+      [0, "file", {"item": "b", "kind": "test", "provider": "codex"}],
+      [0, "pickup", {"item": "a", "host": "Archmagi", "provider": "Codex"}],
+      [1, "host", {"host": "Archmagi", "load": 22}],
+      [1, "plan", {"item": "b"}],
+      [1, "pickup", {"item": "b", "host": "SteveDesktop", "provider": "Codex"}],
+      [2, "finish", {"item": "a", "outcome": "closed"}],
+      [3, "plan", {"item": "b"}],
+      [3, "pickup", {"item": "b"}]
+    ],
+    "expect": [
+     [1, "plan", "wait", "b"],
+     [1, "pickup", "Codex slot", "b"],
+     [3, "plan", "Codex", "b"],
+     [3, "pickup", "running", "b"]
+    ]
+  }
+]

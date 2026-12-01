@@ -9,9 +9,8 @@ renders the same snapshot to Markdown on stdout. These commands accept the exist
 account plan, the timed Claude and Codex meters, published lane readings, the checkout
 ledger, and run records. Run the commands on Archmagi. The Workshop status supplies
 readiness, and the offer filter checks which of those tickets still belong in the
-queue. Shadow evaluates each offer independently against the same room. An explicit
-Codex order is taken from a ticket's labeled order or an unambiguous Codex-only
-instruction. Gemini uses local Antigravity sign-in evidence and an Antigravity meter
+queue. Shadow evaluates each offer independently against the same room. An explicit provider order comes from the ticket ledger. An unordered ticket can
+also carry a legacy Codex-only instruction in its title or prose. Gemini uses local Antigravity sign-in evidence and an Antigravity meter
 row when one exists. The fleet page uses Pacific time.
 
 ## Failures outside the slice
@@ -26,14 +25,15 @@ remaining rows into a details section. JSON holds the full available detail.
 
 ## PROMISES
 
-- **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room.
+- **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room. A fresh Codex frame does not extend the life of its meter sample.
 - **unread_sources_keep_their_reasons.** Failed reads have COULD NOT LOOK with a cause and no invented count.
 - **unread_inputs_do_not_look_empty_on_the_page.** Unread meter, plan facts and host notices keep their source causes. Routes and spend show when the view is incomplete and keep the readable rows. An unread Workshop lane leaves the wait reading unavailable in JSON and on the page.
 - **missing_gemini_marker_is_an_empty_read.** A missing local sign-in marker means no route has sign-in evidence. A refused read names its cause.
 - **allowance_names_unread_inputs.** The page names missing inputs when they prevent the plan from choosing a step. It also shows when no active plan step applies.
 - **daily_allowance_keeps_the_weekly_pool.** Today and tomorrow use the plan's leave lines across Pacific midnight, schedule changes and resets. A reset needs a new sample.
 - **codex_orders_never_fall_back_to_claude.** An explicit Codex order is a Codex route or a wait.
-- **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room.
+- **structured_provider_orders_bind_shadow.** The assigned provider binds offer projection and shadow placement. A closed gate keeps the ticket on its assigned provider.
+- **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room. A measured exhausted 5-hour window also closes that route until its reset.
 - **dec1_morning_shows_why_codex_is_idle.** With last-known room, a stale Codex meter and no ready ticket, the page says both why the lane is idle and what measurement is owed.
 - **routes_use_recorded_evidence_and_weighted_spend.** Live runs and today's ends use recorded destinations and reasons. Unattributed spend remains unattributed and spend uses weighted tokens.
 - **commands_only_read_and_render.** Snapshot, plan and page have no claim, refresh, launch, switch or control write. Only the caller's redirection writes the Markdown file.

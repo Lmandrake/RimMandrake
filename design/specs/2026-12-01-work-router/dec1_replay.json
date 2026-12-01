@@ -4,7 +4,8 @@
   "sources": [
     "conversations/2026-12-01-1810-e3e3e189.md",
     "design/specs/2026-12-01-work-router/fable_reading.md",
-    "RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES"
+    "RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES",
+    "Conductor log:15959, stop ct_000019, and owner Dec 1 12:10 instruction"
   ],
   "starts": [
     {
@@ -27,7 +28,7 @@
     },
     {
       "item": "RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND",
-      "ordered": "gemini",
+      "ordered": "codex",
       "started": "claude",
       "machine": "SteveDesktop",
       "at": "2026-12-01T10:43:00-08:00",

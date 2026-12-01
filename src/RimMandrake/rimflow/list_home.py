@@ -314,19 +314,20 @@ def read():
     return open_homes(stores["items"], list(sec["stage_of"])), stores["items"]
 
 
-def parked(items, it, now):
+def parked(items, it, now, starter=None):
     """-> why `it` is parked (a block that holds, or a dated wait ahead or unreadable), else None: start_check.check,
     the one answer of every launcher (design/specs/2026-11-30-one-start-check/boundary.md). A parked ticket goes to no
     lane and to no Codex run."""
     import start_check as SC
-    p = SC.check(items, it, now)
+    p = SC.check(items, it, now, starter)
     return None if p is None else p.why
 
 
-def offer(items, ids, modset, reading=None, now=None):
+def offer(items, ids, modset, reading=None, now=None, any_provider=False):
     """-> {"offer": [ids], "mods": {mod: [ids]}, "parked": {id: why}, "blind": {id: cause}} over the open list tickets
     `ids`. A parked ticket (a block that holds, a dated wait ahead) is not offered; a ticket that is one mod's work waits
-    for that mod's Maturation Pipeline run; a ticket whose home cannot be read is not offered."""
+    for that mod's Maturation Pipeline run; a ticket whose home cannot be read is not offered. A multi-provider view
+    can ask whether an ordered ticket is otherwise ready for its assigned provider."""
     import mod_work as MW
     reading = reading or (lambda it: MW.reading(it, modset))
     now = time.time() if now is None else now
@@ -335,7 +336,8 @@ def offer(items, ids, modset, reading=None, now=None):
         it = items[i]
         if it.state in CLOSED:
             continue
-        why = parked(items, it, now)
+        starter = getattr(it, "provider", None) if any_provider else None
+        why = parked(items, it, now, starter)
         if why:
             out["parked"][i] = why
             continue

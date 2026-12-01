@@ -208,11 +208,24 @@ def codex_reading(now):
     if not isinstance(reading, dict) or not number(at):
         raise ValueError(f"{path} has no timed Codex reading")
     reading = dict(reading)
-    if number(reading.get("age_min")):
-        reading["age_min"] = round(reading["age_min"] + (now - at) / 60, 1)
+    age = reading.get("age_min")
+    if number(age):
+        age = reading["age_min"] = round(age + (now - at) / 60, 1)
     reset = reading.get("reset")
-    stale = reading.get("state") == "ESTIMATE" or now - at > AP.NOTICE_FRESH_S
-    if stale or (number(reset) and reset <= now):
+    stale = reading.get("state") == "ESTIMATE" or not 0 <= now - at <= AP.NOTICE_FRESH_S
+    if not stale and reading.get("state") == "MEASURED":
+        # A fresh publication may carry a sample close to the meter's own expiry.
+        # Read the same setting as the meter without its last-good cache write.
+        import ops_watch
+
+        rules = json.loads(ops_watch.rules_path().read_text(encoding="utf-8"))
+        limit = rules.get("codex", {}).get("stale_h", 6)
+        if not number(limit) or limit <= 0:
+            raise ValueError("Codex meter stale_h must be a positive number")
+        stale = not number(age) or not 0 <= age <= limit * 60
+        if stale:
+            reading["why"] = "the Codex meter sample has expired or its age could not be read"
+    if stale or not reading.get("ok") or (number(reset) and reset <= now):
         reading.update(left=None, ok=False)
     if number(reset) and reset <= now:
         while reset <= now:
@@ -244,6 +257,7 @@ def account_rows(policy, frame, raw, codex, stale, now, errors):
                 row["why"] = errors["Claude meter"]
             row["session"] = {key: source.get(f"session_{key}") if source is not None else None
                               for key in ("pct_left", "resets_at")}
+            row["session"]["closed_until"] = AP.closed_short_window(source, now)
             row["model_weeks"] = source.get("model_weeks") if source is not None else None
         if policy and name in policy["accounts"]:
             rule = allowance_rule(policy, name, plan_env(meters, entry, now))
@@ -385,8 +399,9 @@ def offer_rows(items, status, state, cfg, now, errors):
     lane = status["items"]
     # Use the Workshop's ready rows as the evidence of readiness, then its existing offer filter for blocks and mods.
     candidates = {i: r for i, r in lane.items() if i in items and
-                  (r.get("decision") in LD.READY_ROWS or r.get("stage") == "ready")}
-    offered = LH.offer(items, candidates, MW.mods(), now=now)
+                  (r.get("decision") in LD.READY_ROWS or r.get("stage") == "ready"
+                   or r.get("decision") in ("ordered", "codex_order_waits"))}
+    offered = LH.offer(items, candidates, MW.mods(), now=now, any_provider=True)
     codex_records = (state or {}).get("items") or {}
     rx = CL.check_rx(cfg or {})
     rows = []
@@ -398,7 +413,8 @@ def offer_rows(items, status, state, cfg, now, errors):
         it = items[iid]
         decision = read_value(unread_orders, iid, ticket_order, it)
         order, read_only = decision if decision is not None else (None, False)
-        facts = dict(title=it.title, effect=it.effect, verdict=LP.lane_verdict(view.get("decision"), bool(it.effect)),
+        facts = dict(title=it.title, effect=it.effect, provider=getattr(it, "provider", None),
+                     verdict=LP.lane_verdict(view.get("decision"), bool(it.effect)),
                      needs=it.needs, home=(it.home or {}).get("home"))
         kind = CL.kind_of(facts)
         test_proven, _ = CL.eligible(facts, rx, now)
@@ -437,10 +453,11 @@ def plan(snapshot):
                 codex_host, worker = STEVE, remote
             block = codex_block(codex, worker, slots, offline)
             ordered = offer.get("provider_order")
-            if (offer.get("codex_only") or (offer.get("test_proven") and ordered in (None, "codex"))) and block is None:
+            codex_only = ordered == "codex" or (ordered is None and offer.get("codex_only"))
+            if (codex_only or (ordered is None and offer.get("test_proven"))) and block is None:
                 route.update(machine=codex_host, provider="Codex", account="codex")
-                why = "ordered to Codex" if offer.get("codex_only") else "its check fails and runs a test; Codex has room"
-            elif offer.get("codex_only"):
+                why = "ordered to Codex" if codex_only else "its check fails and runs a test; Codex has room"
+            elif codex_only:
                 why = f"ordered to Codex; wait for {block}"
             else:
                 for name, host in machines.items():
@@ -460,6 +477,7 @@ def plan(snapshot):
                         quota = accounts.get(account) or {}
                         if (host.get("gate") is True and host.get("load_open") is not False and not host.get("slots_stale")
                                 and (host.get("free_slots") or 0) > 0 and not offer.get("host_no", {}).get(name)
+                                and not (quota.get("session") or {}).get("closed_until")
                                 and number(quota.get("left")) and number(quota.get("line")) and quota["left"] > quota["line"]):
                             route.update(machine=name, provider="Claude", account=account)
                             why = "the host has a free Claude slot and its live plan account has room"
@@ -716,6 +734,8 @@ def meter_cell(row):
     mark = row["state"] + (" STALE" if row.get("stale") else "")
     if number(age):
         mark += f" {age:g}m"
+    if (reset := (row.get("session") or {}).get("closed_until")) is not None:
+        mark += f", 5-hour window exhausted until {pac(reset)}"
     if number(row.get("left")):
         return f"{row['left']:g}% LEFT ({mark})"
     if number(row.get("last_left")):

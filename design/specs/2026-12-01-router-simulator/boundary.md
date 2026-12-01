@@ -1,7 +1,5 @@
 # Work Router simulation
 
-PLANNED: RIMMANDRAKE_HARDEN_ROUTER_BY_REALISTIC_SIMULATOR_CODEX_DRIVES_IT_ALL
-
 Code: `src/RimMandrake/rimflow/router_sim.py`.
 
 Offline simulation **yes**. An event clock, independent machine views and fake effect

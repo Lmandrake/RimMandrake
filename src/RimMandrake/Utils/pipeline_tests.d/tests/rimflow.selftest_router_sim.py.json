@@ -1,0 +1,21 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_router_sim.py",
+  "seconds": 15,
+  "inputs": [
+    "src/RimMandrake/rimflow/*router*.py",
+    "src/RimMandrake/rimflow/router_sim_cases.json",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/run_host.py",
+    "src/RimMandrake/rimflow/start_check.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/Utils/account_*.py",
+    "design/specs/2026-12-01-router-simulator/boundary.md",
+    "src/RimMandrake/rimflow/list_home.py",
+    "src/RimMandrake/rimflow/codex_host.py",
+    "src/RimMandrake/Utils/account_plan.seed.json",
+    "src/RimMandrake/Utils/ops_watch_rules.json",
+    "design/specs/2026-12-01-work-router/tripped_us.md",
+    "src/RimMandrake/rimflow/router_sim_dec1.json"
+  ]
+}
