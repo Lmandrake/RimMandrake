@@ -46,7 +46,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 
 - **a-mod-with-two-files.** `<Mod>` with `design/concepts/<Mod>/version/small_list.json` (a modset_builder tier) and
   `design/concepts/<Mod>/version/walk_stage.json`: `save` (the walk save's name, no `.rws`), `stations` (`name`, `rect` =
-  x, z, w, h), and optional `rebuild` (`steps`: `{run: <repo path of a python.exe script>, args}` or `{ticks: N}`;
+  x, z, w, h, and optional `number` for a subset of the walk), and optional `rebuild` (`steps`:
+  `{run: <repo path of a python.exe script>, args}` or `{ticks: N}`;
   `save_as`). `{out}` in an arg is the capture folder.
 - **a-game-name.** `--game` ArchBig or ArchSmall, in any letter case.
 - **a-planted-file.** `--spec` and `--config` read another file instead (a test plants a fault there). `--rebuild`
@@ -72,6 +73,8 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   else it is stopped by pid, ModsConfig is written and read back, and it is launched.
 - **a-bad-config-is-refused-by-name.** A walk_stage.json with no save, a bad rect, a repeated station or a bad rebuild
   step is refused with the fault named; an unreadable one is COULD NOT LOOK.
+- **an-explicit-station-number-stays-in-the-grid-key.** A subset can keep its original station numbers in the grid key.
+  The stager refuses a number that is not a positive integer or repeats another station's number.
 - **a-logged-exception-is-found.** The first exception line of the cold load's Player.log is found; a clean log has none.
 - **no-step-names-a-model-door.** The stager names no model door (claude, codex, an API, a helper launcher).
 - **the-model-watch-can-see.** The live acceptance's watch sees a claude child in the command's process tree, and sees

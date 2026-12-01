@@ -120,12 +120,30 @@ def t_a_bad_config_is_refused_by_name():
             e = raises_stop(W.load_config, "M", p)
             check("config_refuses_" + name, e is not None and e.code == W.EX_FAULT, str(e))
         real = W.load_config("GimmeSomeSlack")
-        check("gss_config_has_38_stations", len(real["stations"]) == 38, str(len(real["stations"])))
+        numbers = [s["name"].split("_", 1)[0] for s in real["stations"]]
+        check("gss_config_keeps_numbered_stations_in_order",
+              len(numbers) >= 48 and numbers == ["%02d" % n for n in range(1, len(numbers) + 1)], str(numbers))
         for s in real["rebuild"]["steps"]:
             if "run" in s:
                 check("gss_rebuild_script_exists_" + os.path.basename(s["run"]), os.path.isfile(os.path.join(W.REPO, s["run"])))
     finally:
         shutil.rmtree(d)
+
+
+def t_an_explicit_station_number_stays_in_the_grid_key():
+    first = {"name": "first", "rect": [1, 2, 3, 4], "number": 47}
+    second = {"name": "second", "rect": [4, 5, 6, 7], "number": 48}
+    with tempfile.TemporaryDirectory() as directory:
+        path = os.path.join(directory, "walk.json")
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump({"save": "S", "stations": [first, second]}, file)
+        rows = W.grid_key([("M", W.load_config("M", path))])
+        check("explicit_numbers_stay_in_the_grid_key", [row["n"] for row in rows] == [47, 48])
+        for number in ([], 0, 47):
+            with open(path, "w", encoding="utf-8") as file:
+                json.dump({"save": "S", "stations": [first, dict(second, number=number)]}, file)
+            error = raises_stop(W.load_config, "M", path)
+            check("invalid_station_number_is_refused", error is not None and "station numbers" in error.why, str(number))
 
 
 def t_a_logged_exception_is_found():
@@ -230,7 +248,8 @@ def t_a_composed_mod_deploys_through_its_compose():
 
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
-              t_a_bad_config_is_refused_by_name, t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
+              t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
+              t_a_logged_exception_is_found, t_a_save_comes_with_its_labels,
               t_the_model_watch_can_see, t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_station_past_the_map_edge_is_clamped,
               t_a_composed_mod_deploys_through_its_compose):

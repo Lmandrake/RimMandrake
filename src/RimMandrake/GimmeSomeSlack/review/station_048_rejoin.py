@@ -9,6 +9,9 @@ python.exe, the game's bridge held, a list with Gimme Some Slack:
 
     python.exe src\\RimMandrake\\GimmeSomeSlack\\review\\station_048_rejoin.py <out dir> [--stage-only] [--planted]
 
+--paused-walk <base save> loads the first walk, sweeps hostiles and stages station 48 while the clock holds. The walk
+builder saves the result and captures stations 47 and 48. The live proof steps time to measure shock between sweeps.
+
 Station 48 sits on free west ground of the walk map (x 16-39, z 41-51), clear of stations 1-47 and of stand_020.py's site.
 Staging, in the order a player meets it: a battery and the west mast A, the east mast C 16 cells away, A linked to C; the
 wire A-C is cut at its middle (both halves fall, the west half live from the battery); the middle mast B is built on the cut;
@@ -34,6 +37,7 @@ import json
 import os
 import shutil
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GSS = os.path.dirname(HERE)
@@ -74,12 +78,13 @@ def shock_in_station(c):
     return [p for p in c.get("shockCellList") or [] if x <= p[0] < x + w and z <= p[1] < z + h]
 
 
-def settle(Br, n=30):
+def settle(Br, advance):
     Br.ap("poll")                                # the fallen halves' liveness, then the contact rebuild between sweeps
-    Br.ticks(n)
+    if advance:
+        Br.ticks(30)
 
 
-def stage(Br, planted=False):
+def stage(Br, planted=False, *, advance=True):
     """-> (ids {A,B,C}, readings) or (None, why). Leaves the game as the station shows it: three masts, wires up."""
     s = "%d,%d,%d,%d" % RECT
     Br.call("rimworld/set_god_mode", enabled=True)
@@ -95,7 +100,8 @@ def stage(Br, planted=False):
         Br.call("jawa/map_commit")
         for t in Br.call("jawa/list_things", defName="Battery", rect=s, limit=10).get("things") or []:
             Br.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-        Br.ticks(4)
+        if advance:
+            Br.ticks(4)
         ab = anchors(Br)
         if A not in ab or C not in ab:
             return None, {"why": "masts A and C not built", "at": sorted(ab)}
@@ -103,27 +109,29 @@ def stage(Br, planted=False):
         if spans(ab[A]) or spans(ab[C]):
             return None, {"why": "a fresh mast already holds a span (auto-link off)", "A": spans(ab[A]), "C": spans(ab[C])}
         Br.ap("link:%d,%d" % (ia, ic))
-        Br.ticks(3)
+        if advance:
+            Br.ticks(3)
         Br.ap("cut:%d,%d" % (ia, ic))            # an explosion's cut at the middle: both halves fall toward the cut point
-        settle(Br)
+        settle(Br, advance)
         cen = Br.ap("census")
         ab = {(a["x"], a["z"]): a for a in cen.get("anchors") or []}
         cut = {"A": spans(ab[A]), "C": spans(ab[C]), "halfA": len(halves(ab[A], ic)), "halfC": len(halves(ab[C], ia)),
                "shockInStation": len(shock_in_station(cen)), "fallenLiveA": ab[A].get("fallenLive")}
         Br.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [B]), faction="player", wipeExisting=False)
         Br.call("jawa/map_commit")
-        Br.ticks(4)
+        if advance:
+            Br.ticks(4)
         ab = anchors(Br)
         if B not in ab:
             return None, {"why": "middle mast B not built on the cut", "cut": cut}
         ib = ab[B]["id"]
         Br.ap("link:%d,%d" % (ib, ia))           # the player's first link: B to A
-        settle(Br)
+        settle(Br, advance)
         cen1 = Br.ap("census")
         ab = {(a["x"], a["z"]): a for a in cen1.get("anchors") or []}
         one = {"A": spans(ab[A]), "C": spans(ab[C]), "halfA": len(halves(ab[A], ic)), "halfC": len(halves(ab[C], ia))}
         Br.ap("link:%d,%d" % (ib, ic))           # the second link: B to C rejoins A and C by up spans
-        settle(Br)
+        settle(Br, advance)
         return {"A": ia, "B": ib, "C": ic}, {"cut": cut, "one": one}
     finally:
         Br.ap("set:autoLink=True")
@@ -166,9 +174,51 @@ def signs(Br):
                          "wire, it is cut and its halves fall. Then link the middle mast to the west mast (the halves stay) and to the "
                          "east mast: the fallen halves go away. Mod Settings, Overhead lines: 'Linking around a cut wire clears its "
                          "fallen halves' turns it off.")
-    lab = RM.label_line(X0 - 3, Z0 + 5, "48 LINKING AROUND A CUT WIRE CLEARS IT")
+    lab = RM.label_line(X0 + 1, Z0 + 5, "48 LINKING AROUND A CUT WIRE CLEARS IT")
     print("signs", str(Br.call("jawa/review_sign", action="place", ops=op))[:200])
     print("labels", str(Br.call("jawa/review_label", action="add", ops=lab))[:200])
+
+
+def stage_paused_walk(Br, save):
+    """Reuse station 47 on the first walk and add station 48 while the clock holds."""
+    load = Br.call("rimworld/load_game_ready", saveName=save, pauseIfNeeded=True)
+    game = Br.call("jawa/companion_handshake").get("game") or {}
+    if load.get("success") is False or game.get("programState") != "Playing" or game.get("save") != save:
+        raise RuntimeError(f"could not load the first walk {save}: {load}")
+    Br.call("rimworld/pause_game", pause=True)
+    tick = Br.call("rimworld/get_game_info").get("ticksGame")
+    time.sleep(2)
+    if tick is None or Br.call("rimworld/get_game_info").get("ticksGame") != tick:
+        raise RuntimeError(f"the first walk did not hold at tick {tick}")
+    cleared = Br.call("jawa/kill_hostiles", destroyCorpses=True)
+    pawns = Br.call("jawa/list_pawns", limit=2000).get("pawns")
+    if cleared.get("success") is False or not isinstance(pawns, list) or any(p.get("hostile") and not p.get("dead") for p in pawns):
+        raise RuntimeError(f"could not clear hostiles from the first walk: {cleared}")
+
+    # A plant in the first walk covers the western pump's cord entry.
+    Br.call("jawa/destroy_batch", rects="36,96,1,1", categories="Plant")
+    ids, staged = stage(Br, advance=False)
+    if ids is None:
+        raise RuntimeError(f"station 48 could not be built: {staged}")
+    ia, ib, ic = ids["A"], ids["B"], ids["C"]
+    for phase in ("cut", "one"):
+        reading = staged[phase]
+        if not ((ic, "Cut") in reading["A"] and (ia, "Cut") in reading["C"]
+                and reading["halfA"] and reading["halfC"]):
+            raise RuntimeError(f"station 48 lacked the two fallen halves at {phase}: {reading}")
+
+    masts = anchors(Br)
+    expected = {A: [(ib, "Up")], B: sorted([(ia, "Up"), (ic, "Up")]), C: [(ib, "Up")]}
+    for cell, links in expected.items():
+        mast = masts.get(cell) or {}
+        if spans(mast) != links or mast.get("fallen"):
+            raise RuntimeError(f"station 48 at {cell} has links {spans(mast)} and fallen wire {mast.get('fallen')}")
+    signs(Br)
+    Br.call("rimworld/jump_camera_to_cell", x=39, z=97)
+    Br.call("rimworld/set_camera_zoom", rootSize=10)
+    if Br.call("rimworld/get_game_info").get("ticksGame") != tick:
+        raise RuntimeError(f"the clock moved from tick {tick} while staging the second look")
+    print(f"Second look staged at tick {tick}: {staged}, then west–middle and middle–east up with no fallen wire")
 
 
 def main(a):
@@ -176,6 +226,9 @@ def main(a):
     os.makedirs(out, exist_ok=True)
     planted = "--planted" in a
     Br = VA.A()
+    if "--paused-walk" in a:
+        stage_paused_walk(Br, a[a.index("--paused-walk") + 1])
+        return 0
     ids, staged = stage(Br, planted)
     if ids is None:
         row("48_staged", "COULD NOT LOOK", staged)

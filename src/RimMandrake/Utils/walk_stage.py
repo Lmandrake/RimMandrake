@@ -125,6 +125,9 @@ def load_config(mod, path=None, root=REPO):
         dup = sorted({n for n in names if names.count(n) > 1})
         if dup:
             bad.append("station names repeat: %s" % ", ".join(map(str, dup)))
+        numbers = [s.get("number", i) for i, s in enumerate(st, 1) if isinstance(s, dict)]
+        if any(type(n) is not int or n < 1 for n in numbers) or len(set(numbers)) != len(numbers):
+            bad.append("station numbers must be positive and unique")
     rb = c.get("rebuild")
     if rb is not None:
         steps = rb.get("steps") if isinstance(rb, dict) else None
@@ -278,9 +281,9 @@ def joint_spec(specs):
 
 def grid_key(cfgs):
     """[(mod, walk_stage.json), ...] -> one row per station, {mod, n, name, rect}: the mods in the order named, the
-    stations of one mod together, and n the station's number in its mod's own walk_stage.json (1 first)."""
-    return [{"mod": m, "n": i + 1, "name": s["name"], "rect": list(s["rect"])}
-            for m, c in cfgs for i, s in enumerate(c["stations"])]
+    stations of one mod together. A subset can give each station's original number. By default the first is 1."""
+    return [{"mod": m, "n": s.get("number", i), "name": s["name"], "rect": list(s["rect"])}
+            for m, c in cfgs for i, s in enumerate(c["stations"], 1)]
 
 
 def grid_key_md(rows, save):
