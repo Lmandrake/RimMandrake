@@ -661,3 +661,77 @@ Outcome: CLEAN
   - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/Utils/selftest_publish_red_case_names.py` -> PASS: 0 failure(s) (13/13)
 - Verdict: CLEAN
 - Clean marks recorded: `src/RimMandrake/Utils/selftest_publish_red_case_names.py`; `fresh_reader.py holds c443a7e2e03f ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_924630A91E_WITH_FRESH_EYES
+- Date: 2026-11-30 23:42 PST
+- Fix commit: 924630a91e
+- Files read:
+  - `src/RimMandrake/rimflow/build_match.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_deploy_small_list.py` — PASS (9/9)
+  - `python3 src/RimMandrake/rimflow/selftest_his_word_build_match.py` — PASS (0 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_walk_small_list.py` — PASS (0/44 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_rerun_relation.py` — PASS (0/145 failed, including `tick-uses-deploy-build-without-walking`)
+  - `python3 src/RimMandrake/Utils/selftest_modset_about_enomem.py` — PASS (0 failed)
+  - `python3 src/RimMandrake/rimflow/selftest_build_match.py` — 28/28 mutants caught; `compare_checks`, `cli_checks`, and `tick_walk_checks` PASS (0/38 failed); `io_checks` passed through FIFO check before macOS APFS rejected non-UTF-8 filename `n\xff.xml` (`OSError: [Errno 92] Illegal byte sequence`)
+- Notes: Read `build_match.py` whole (1458 lines), including `stamp_composed_deploy` (`fcntl.flock` + unlink-before-yield + `[st_dev, st_ino]` folder-id guard + atomic temp-file replace), `_stamped_hash`, `walk_build`/`check_visit` `deploy_stamp=False` default, `list_repo_mods`, `mod_list_relation`, and `planned_list_owed`. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/build_match.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds 924630a91e` exits 0.
+
+## RIMMANDRAKE_READ_FIX_AB7ADAF57A_WITH_FRESH_EYES
+- Date: 2026-11-30 23:44 PST
+- Fix commit: ab7adaf57a
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_outside_review_lander.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` — ALL PASS
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` — ALL PASS
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-30-outside-review-lander/boundary.md --tests src/RimMandrake/rimflow/selftest_outside_review_lander.py` — promises covered 11 of 11
+- Notes: Read `selftest_outside_review_lander.py` whole (428 lines), including `subject()` for `--subject <rev>` replay and `t_a_lost_race_is_run_again` covering single-retry ref/publish races, bounded retries, and non-retried fatal errors. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_outside_review_lander.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ab7adaf57a` exits 0.
+
+## RIMMANDRAKE_READ_FIX_C5F228DD30_8B875E_WITH_FRESH_EYES
+- Date: 2026-11-30 23:49 PST
+- Fix commit: c5f228dd3062376a0f3156f0c3f2328e520bafc3
+- Files read:
+  - `src/RimMandrake/Utils/failure_counter_list.json` (`src/RimMandrake/rimflow/selftest_true_reading_ring.py` already CLEAN at b6c5775795)
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/Utils/failure_counter_lint.py` — OK (67 listed counters)
+  - `python3 src/RimMandrake/Utils/selftest_failure_counter_lint.py` — OK
+  - `python3 src/RimMandrake/rimflow/selftest_true_reading_ring.py` — PASS
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_true_reading_ring.py` — PASS
+- Notes: Read `failure_counter_list.json` whole (257 lines). Every listed counter carries a concrete justification matching the real codebase, verified by `failure_counter_lint.py` and `selftest_failure_counter_lint.py`. No bugs found.
+- Clean marks recorded: `src/RimMandrake/Utils/failure_counter_list.json` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds c5f228dd3062376a0f3156f0c3f2328e520bafc3` exits 0.
+
+## RIMMANDRAKE_READ_FIX_C8FA00C5DF_WITH_FRESH_EYES
+- Date: 2026-11-30 23:52 PST
+- Fix commit: c8fa00c5dfb4c5202507aa2670e35583afbe79a7
+- Files read:
+  - `src/RimMandrake/Utils/boundary_check.py`
+  - `src/RimMandrake/Utils/selftest_boundary_check.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 src/RimMandrake/Utils/selftest_boundary_check.py` — PASS
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/Utils/selftest_boundary_check.py` — PASS
+  - `python3 src/RimMandrake/Utils/boundary_check.py` — PASS (exit 0 across all registered boundary pages)
+- Notes: Read `boundary_check.py` (244 lines) and `selftest_boundary_check.py` (272 lines) whole, including `_offline_names` CLI-option guard detection, `PLANNED:` / `(PLANNED: <ITEM>)` staged-promise support, and `boundary_pages.d/` loading. No bugs found.
+- Clean marks recorded: `src/RimMandrake/Utils/boundary_check.py`, `src/RimMandrake/Utils/selftest_boundary_check.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds c8fa00c5dfb4c5202507aa2670e35583afbe79a7` exits 0.
+
+## RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES
+- Date: 2026-12-01 00:04 PST
+- Fix commit: ca4ee835b917
+- Files read:
+  - `src/RimMandrake/rimflow/role_launch.py`
+- Verdict: PROBLEM (fixed + regression test + flagged on branch `outside-review/RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES`)
+- What: In `role_launch.py::decide_roles`, line 1608 explicitly clears `cfg.update(daily_token_cap=None, token_aware=False)` when `cfg.get("runner") == "codex"`, so Codex runs are not governed by Claude's `daily_token_cap`. However, line 1829 read `daily = role.get("daily_token_cap")` instead of `cfg.get("daily_token_cap")`, bypassing line 1608. On a role with `daily_token_cap` (both `Designer` and `DesignerCodex` have `8000000` in `dispatcher_schedule.json`) and a Codex `run_now` after Claude spend earlier that day, `decide_roles` refused the Codex run with `role:<name>:cap` when `caps_advisory=False` and raised a false `role:<name>:overspend_day` alarm when `caps_advisory=True`. Added `test_codex_run_ignores_claude_daily_token_cap` in `src/RimMandrake/rimflow/selftest_role_launch.py` (observed 2/2 failures before the fix), changed line 1829 to `daily = cfg.get("daily_token_cap")`, and observed 0 failures after.
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch.py` — FAIL (2/2 on new test before fix), PASS (0 failures after fix; plain and `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch_decide_mut.py` — ALL OK
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_caps_advisory.py` — PASS (0 failures)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch_reject_routes.py` (with temp `RM_CONTROL_DB`/`RM_MATURATION_DISPATCH_DIR`) — PASS (0 failures)
+  - `selftest_role_launch_floor_names.py`, `selftest_role_launch_cause_book_harden.py`, `selftest_role_launch_long_prompt.py`, `selftest_role_unitstate_notfound.py`, `selftest_role_resume_account.py`, `selftest_role_run_now.py`, `selftest_role_start_package.py`, `selftest_role_tokens.py`, `selftest_role_transcript_tokens.py`, `selftest_role_degraded_reading.py`, `selftest_role_run_cost.py`, `selftest_role_clone_level.py`, `selftest_role_ops_budget_measured.py`, `selftest_run_now_levels_role_clone.py`, `selftest_stage5_program.py`, `selftest_run_void.py`, `selftest_void_counters.py` — PASS
+- Machine notes: `selftest_role_launch_props.py` skipped (`hypothesis` not installed); `selftest_role_unit_stamp.py` and `selftest_codex_runner.py` hit macOS read-only `/mnt` and `/private/var` symlink differences.
+- Flag recorded: `src/RimMandrake/rimflow/role_launch.py` (`infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ca4ee835b917` exits 0.
+- Landed: branch `outside-review/RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES` (changes code + test; awaits Conductor review).
