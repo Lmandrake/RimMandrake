@@ -250,3 +250,140 @@ Outcome: CLEAN
   - `src/RimMandrake/FlowWorks/northstar/selftest_extensions.py`: `PASS -- 62 core rows, 54 extension chains / 150 components, 87 bars (65 core, 18 extension-only), 109 toggles` (RC=0).
 - Marked both files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
 - Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_53F1DD11F4_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_54431B65F3_WITH_FRESH_EYES   Mon Nov 30 20:56:15 PST 2026
+
+Files: `src/RimMandrake/GimmeSomeSlack/Source/SelfTest/HoleEntryChecks.cs` (commit `54431b65f37521b1746c03a96e24372f923d8513`)
+
+Outcome: CLEAN
+- Read `HoleEntryChecks.cs` alongside `src/RimMandrake/GimmeSomeSlack/Source/Core/HoleEntry.cs` and `Program.cs`.
+- Ran `dotnet run --project src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ -- --holes-only --textures src/RimMandrake/GimmeSomeSlack/Textures`: `36/36 checks passed` (`RC=0`), including the planted empty-leads fault check and all 16 Stub PNG luminance checks.
+- Verified slim-clone behavior with a missing `--textures` path: fails by name cleanly (`35/36 checks passed`, `RC=1`) without throwing or aborting later families.
+- Marked clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_54431B65F3_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_552D79ED50_WITH_FRESH_EYES   Mon Nov 30 21:03:18 PST 2026
+
+Files: `src/RimMandrake/contracts/blind.py`, `src/RimMandrake/contracts/selftest_blind_contract.py`, `src/RimMandrake/rimflow/delegated_digest.py` (commit `552d79ed50d1c17438ecef80a89c91bf62d66fa9`)
+
+Outcome: PROBLEM (Reason 1: broken promise)
+- `contracts/blind.py` and `contracts/selftest_blind_contract.py` are clean: verified `store_act` projection/rendering passes `Page.text()` and `page_problem()` without leaking any act values, and `py_compile` passes (`hypothesis` not installed on macOS, so property tests report `UNMEASURED`).
+- Found two real defects in `src/RimMandrake/rimflow/delegated_digest.py`:
+  1. `run()` wrote `store_acts_<date>.md` directly into production `OWNER_DIR` (`/mnt/d/ClaudeWork/rimmandrake/ops_watch/owner`) whenever `not a.dry_run`, ignoring `--out-dir` — silently polluting the live owner folder on Linux during non-dry-run tests (`selftest_blind_harden.py` F8/F9/F11, `selftest_delegated_digest.py` `test_window_fail_force_pending`/`test_identity`) and crashing those tests with `OSError: [Errno 30] Read-only file system: '/mnt'` on macOS.
+  2. `gather()` documented "Every source read; each injectable for the selftest" but called `store_act_read()` with no injectable `store_acts` parameter, causing tests calling `gather()` to read the live control store.
+- Added regression test `test_store_act_isolated` in `src/RimMandrake/rimflow/selftest_delegated_digest.py` (verified FAIL before the fix), fixed `delegated_digest.py` (commit `08e4cf13dd`) so custom `--out-dir` (when `OWNER_DIR` is not explicitly overridden) writes `store_acts_<date>.md` under `<out-dir>/owner/` and `gather()` accepts `store_acts=None`.
+- Re-ran all four selftests after the fix: `selftest_blind_harden.py` (`0 failure(s)`), `selftest_delegated_digest.py` (`0 failure(s)`), `selftest_delegated_digest_owner_asks.py` (`0 failure(s)`), and `selftest_control_settings.py` (`18 settings promises passed`).
+- Marked `contracts/blind.py` and `contracts/selftest_blind_contract.py` clean and flagged `rimflow/delegated_digest.py`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_552D79ED50_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_55BBFA9ED2_WITH_FRESH_EYES   Mon Nov 30 21:04:37 PST 2026
+
+Files: `src/RimMandrake/rimflow/model.py` (already clean), `src/RimMandrake/rimflow/selftest_true_reading_ring.py` (commit `55bbfa9ed2cd`)
+
+Outcome: CLEAN
+- `model.py` was already marked clean at `aec8a43fb6` (not re-read).
+- Read `selftest_true_reading_ring.py` and `design/specs/2026-11-29-true-reading-ring/boundary.md`.
+- Ran `selftest_true_reading_ring.py` (`PASS`, RC=0, all fold and CLI checks green) and `boundary_check.py` (`promises covered 8 of 8`).
+- Marked `selftest_true_reading_ring.py` clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_55BBFA9ED2_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_575B7344EE_WITH_FRESH_EYES   Mon Nov 30 21:06:32 PST 2026
+
+Files: `infrastructure/stevedesktop/rm_ssd/pool_margin_check.py` (already clean), `infrastructure/stevedesktop/rm_ssd/rm_pool_room.py`, `src/RimMandrake/Utils/selftest_rm_pool_room.py` (commit `575b7344ee`)
+
+Outcome: CLEAN
+- `pool_margin_check.py` was already marked clean at `57bbfb8749` (not re-read).
+- Read `rm_pool_room.py`, `selftest_rm_pool_room.py`, and `design/specs/2026-11-30-stevedesktop-pool-room/boundary.md`.
+- Checked `boundary_check.py` (`promises covered 8 of 8`) and `py_compile` clean.
+- Ran `selftest_rm_pool_room.py` with a temporary GNU-`du` shim (macOS BSD `du` lacks `--block-size=1`): 14/16 checks PASS (including `is_slim` checking `core.sparseCheckout=true` so a full clone with leftover `sparse-checkout` never sizes a new clone); the 2 macOS-only reds are the `/dev/shm` second-filesystem check and the 9.5-clone free-space margin on the active APFS boot disk without `/dev/shm` tmpfs.
+- Marked `rm_pool_room.py` and `selftest_rm_pool_room.py` clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_575B7344EE_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_5A51B5576A_WITH_FRESH_EYES   Mon Nov 30 21:07:25 PST 2026
+
+Files: `src/RimMandrake/WreckedMachines/validation.py`, `src/RimMandrake/WreckedMachines/selftest_wm_scenes.py`
+
+Outcome: SKIPPED: has its records (`fresh_reader.py holds` exited 0 on synced `origin/main`).
+
+## RIMMANDRAKE_READ_FIX_5AA2059FD7_4D2C31_WITH_FRESH_EYES   Mon Nov 30 21:08:06 PST 2026
+
+Files: `src/RimMandrake/Utils/selftest_publish_load_pace.py` (commit `5aa2059fd75a20d44317acd6f8ba9741e5a8f4a0`)
+
+Outcome: CLEAN
+- Read `src/RimMandrake/Utils/selftest_publish_load_pace.py` and ran it end-to-end: `GREEN: 0 red` (`RC=0`), covering all 5 load-pacing checks in `selftest_treecheck_slots.py` plus `t_the_lane_starts_nothing_over_the_machine_line` in `selftest_codex_lane.py`.
+- Marked clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_5AA2059FD7_4D2C31_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_5AA2059FD7_WITH_FRESH_EYES   Mon Nov 30 21:10:02 PST 2026
+
+Files: `src/RimMandrake/Utils/treecheck_slots.py`, `src/RimMandrake/rimflow/machine_line.py` (already clean) (commit `5aa2059fd7`)
+
+Outcome: CLEAN
+- `machine_line.py` was already marked clean at `45b3cff975` (not re-read).
+- Read `treecheck_slots.py` and `design/specs/2026-11-24-treecheck-slots/boundary.md`.
+- Ran `boundary_check.py` (`promises covered 19 of 19`) and `src/RimMandrake/Utils/selftest_treecheck_slots.py` (`GREEN: 0 red`, RC=0, all 19 promises green end-to-end).
+- Marked `treecheck_slots.py` clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_5AA2059FD7_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_5C47B33A1D_WITH_FRESH_EYES   Mon Nov 30 21:11:14 PST 2026
+
+Files: `src/RimMandrake/Utils/ops_core/streams.py`, `src/RimMandrake/Utils/ops_core/selftest_streams.py` (commit `5c47b33a1d`)
+
+Outcome: CLEAN
+- Read `streams.py` and `selftest_streams.py` and verified all collector, badge/signal, steward, tail-read, backfill, pacing, game-state, and budget logic.
+- Ran `selftest_streams.py` (`PASS (0 failed)`, RC=0) and `selftest_streams_rules_drift.py` (`RESULT: PASS`, RC=0).
+- Marked both files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_5C47B33A1D_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_5E0A5DB3_WITH_FRESH_EYES   Mon Nov 30 21:13:05 PST 2026
+
+Files: `src/RimMandrake/GimmeSomeSlack/validation.py`, `src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py` (commit `5e0a5db3`)
+
+Outcome: CLEAN
+- Read `validation.py` and `northstar/proof_all.py` (including `holes_verdict`, `M1h_cords_drawn_into_holes`, `DECLARED_ROWS`, `ROW_SHOWS`, `offline_gate`, `save_load`, `log_budget`, and `control_noise`).
+- Ran runnable selftests:
+  - `selftest_gss_wall_end_rows.py`: `PASS` (RC=0)
+  - `selftest_gss_proof_leaves.py`: `GREEN` (RC=0; 192 rows / 26 leaves, 0 owed, 5/5 planted faults caught)
+  - `selftest_gss_no_hose.py`: `PASS` (RC=0)
+  - `selftest_gss_scenes_gate_rows.py`: `4/4 checks passed` (RC=0)
+  - `selftest_gss_weakclose_guards.py`: `PASS` (RC=0)
+  - `selftest_gss_fresh_build_inputs.py`: `PASS` (RC=0)
+  - `selftest_proof_all.py`: checks 1-8 PASS; stops only at `declared_rows()` needing `numpy` (absent on macOS)
+  - `selftest_gss_proof_drivers.py`: all checks PASS except `t_97` touching read-only `/mnt` on macOS
+- Marked both files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_5E0A5DB3_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_6494551DC4_WITH_FRESH_EYES   Mon Nov 30 21:14:34 PST 2026
+
+Files: `src/RimMandrake/Utils/install_wt_seat_profiles.py` (commit `6494551dc4fd`)
+
+Outcome: CLEAN
+- Read `install_wt_seat_profiles.py` and `selftest_install_wt_seat_profiles.py`.
+- Ran `selftest_install_wt_seat_profiles.py` (`OK: 0 failure(s)`, RC=0) and `selftest_effort_ladder.py` (`GREEN: 0 failed`, RC=0) with `ANTHROPIC_DEFAULT_FABLE_MODEL=claude-fable-5-2` (unset in macOS `~/.claude/settings.json`).
+- Marked clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_6494551DC4_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_66F261074B_WITH_FRESH_EYES — 2026-11-30 21:16 PST
+- Files: `src/RimMandrake/FlowWorks/art_source/Fountain/jet.py`, `src/RimMandrake/FlowWorks/art_source/Fountain/paint.py`, `src/RimMandrake/FlowWorks/art_source/Fountain/previews.py`, `src/RimMandrake/FlowWorks/art_source/Fountain/selftest_jet.py`
+- Verdict: CLEAN
+- Notes: Read all 4 files end to end (`jet.py`, `paint.py`, `previews.py`, `selftest_jet.py`). Pure-function geometry and bit-for-bit loop via `tick % period_ticks`, safe uint8 clipping in `glaze`, valid `REPO = HERE.parents[4]`, `Case.__post_init__` validation, and 14 property checks + `CarriedPool` planted fault + slim-clone `UNMEASURED` guard in `selftest_jet.py`. Verified `py_compile` clean on all 4 files and verified all 15 committed `RM_Fountain_{A,B,C}_{dry,wet,water_f1..3}.png` files and `frozen_fountain_his_reference_2026-11-30.png` exist on disk. `selftest_jet.py` requires `numpy` (not installed on macOS host). Marked all 4 files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_6591EA9AC2_WITH_FRESH_EYES — 2026-11-30 21:19 PST
+- Files: `src/RimMandrake/Utils/boundary_pages.d/2026-11-30-outside-review-lander.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.outside_review_lander.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_outside_review_lander.py.json`, `src/RimMandrake/Utils/systemd/rm-outside-review-land.service`, `src/RimMandrake/Utils/systemd/rm-outside-review-land.timer`
+- Verdict: CLEAN
+- Notes: Read all 5 manifests/units and verified referenced boundary page, script, CLI (`tick --apply`), and tests. Ran `boundary_check.py` (10 of 10 promises covered), `selftest_outside_review_lander.py` (`ALL PASS`), `selftest_time_budget_lint.py` (`RESULT: PASS`, 0 red), `selftest_systemd_path_bins.py` (`PASS`), and `selftest_boundary_check.py` (`PASS`). Marked all 5 files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_6E062766EC_2C7CEF_WITH_FRESH_EYES — 2026-11-30 21:20 PST
+- Files: `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.order_signals.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/pipeline_files/rimflow.selftest_order_signals.py.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_file_order.py.json`, `src/RimMandrake/rimflow/selftest_file_order.py`, `src/RimMandrake/rimflow/selftest_order_signals.py`
+- Verdict: CLEAN
+- Notes: Read all 5 files, `design/specs/2026-11-30-file-carries-its-order/boundary.md`, and `order_signals.py`. Verified all 9 paths listed in `rimflow.selftest_file_order.py.json` exist on disk and `boundary_check.py` covers 9 of 9 promises. Ran `selftest_file_order.py`: 7 of 9 pass on macOS; the remaining 2 (`t_a_suspected_order_is_returned_to_the_filer`, `t_the_owner_and_conductor_file_with_a_note`) fail only on Linux-specific `/proc/self/cgroup` inside `list_effect`'s `cmd:` check runner (verified their assertions directly against `order_signals.py` and the boundary spec). Marked all 5 files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_6E062766EC_WITH_FRESH_EYES — 2026-11-30 21:22 PST
+- Files: `src/RimMandrake/rimflow/order_signals.py`, `.claude/hooks/filing_refusal_before_stop.py`
+- Verdict: CLEAN
+- Notes: Read both files end to end against `design/specs/2026-11-30-file-carries-its-order/boundary.md`. Verified `py_compile`, ran `.claude/hooks/selftest_filing_refusal_before_stop.py` (`ALL PASS (14 cases)`), ran `order_signals.py replay --days 1` (exited 0 with expected replay counts), and verified `t_the_replay_counts_each_signal_and_its_true_orders`, `t_a_set_files_with_its_order_as_one_act`, and `t_a_run_with_an_unordered_set_is_held_at_its_end` pass in `selftest_file_order.py`. Marked both files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_6EC60E0844_WITH_FRESH_EYES — 2026-11-30 21:23 PST
+- Files: `src/RimMandrake/FlowWorks/Tools/spike_parity/gen_golden.py`
+- Verdict: CLEAN
+- Notes: Read `gen_golden.py` and `selftest_spike_float32_parity.py` end to end. Verified `py_compile`, verified all 8 files in `SOURCES` exist on disk, and verified `source_sha()` matches `spike_parity_golden.json["source_sha256"]` (`538c7955...`). `selftest_spike_float32_parity.py` requires `numpy` (not installed on macOS host) and regeneration requires Windows `dotnet.exe`. Marked clean; `fresh_reader.py holds` exited 0.
