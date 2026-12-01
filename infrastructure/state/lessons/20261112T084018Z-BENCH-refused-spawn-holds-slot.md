@@ -8,3 +8,5 @@ item: NONE
 home: .claude/hooks/block_agent_over_slots.py
 
 Fixed 2026-11-25 at aec65b3540: `block_agent_over_slots.py` writes no reservation for a spawn that `block_unbounded_agent.py` refuses (selftest case (c)).
+
+Follow-up (2026-11-30): the fix idea above landed in aec65b3540, and it has a test-side cost. A test that drives block_agent_over_slots.py must send a spawn with a bounded subagent_type (rm-fixer, rm-judge, ...): with an omitted type the slot hook answers nothing, so every refusal case reads None and every allowed case passes for the wrong reason (selftest_designer_exam_slots.py, 5 red cases).
