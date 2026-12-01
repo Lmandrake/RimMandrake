@@ -269,8 +269,7 @@ biome allows has almost no plant matter to work on; what it has is carcass, and 
 *"hide, plate, tallow and bone at a scale nothing else on Ash'karr provides."* Killing a giant for its tallow is a
 fuel plan only for the desperate. The local find is salvage: a sand-sealed cylinder in the wreck field can hold
 chemfuel (the tank salvage table in `src/RimMandrake/Wreckage/Defs/ThingSetMakerDefs/RM_SalvageLoot.xml` lists it).
-The campaign's fuel ruling of 2026-08-15 names *"helixien gas (volcanic/deep-desert tiles)"* as one of the paths to
-fuel; no Stillsand source places a gas deposit on this biome, so this design does not claim one: `UNSETTLED`.
+Helixien vents occur at Junker and wreck sites in the Poison Forest and the Rot.
 **Where fuel is bought:** from the Jawa Trade Moot's crawlers if the campaign layer puts one on the map, and from
 ordinary trader caravans (the free tier has its own pack giant, the vaalok, built so that caravans come here at
 all). Buying fuel from cousins who know exactly how badly the crew needs it is the intended kind of trade.

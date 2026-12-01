@@ -17,6 +17,7 @@
 
 ## 1. The rulings (owner, 2026-09-03, verbatim)
 
+> **REPLACED 2026-12-01** for the basic chassis (OR-09, “Yes, body only, brain imported”).
 > "Actually the droid building tech should be droid faction owned. The Jawa should only
 > have low tier repair and reconstruction and maintenance. Construction is definitely a
 > faction reward. And the future Jedi will be among the moisture farmers but they won't be
@@ -26,8 +27,8 @@
 
 | # | ruling | what v4 does |
 |---|---|---|
-| 1 | droid CONSTRUCTION is the droid faction's | a new locked tree, **The Unbolting**, held by `Jawa_FreeDroidEnclaves` — 34 rows (§4) |
-| 2 | the Jawa keep LOW-TIER repair, reconstruction, maintenance | **Droidsmith** survives as a 9-row common tree that tops out at T2, asserted (§3) |
+| 1 | droid construction above the basic G2 repair chassis is the droid faction's | a new locked tree, **The Unbolting**, held by `Jawa_FreeDroidEnclaves` — 34 rows (§4) |
+| 2 | the Jawa keep low-tier repair, reconstruction and maintenance. They can build the basic G2 body with an imported brain | **Droidsmith** survives as a 9-row common tree that tops out at T2, asserted (§3) |
 | 3 | lightsaber construction is not tech; nobody teaches it | the three saber rows are **CUT**, not faction-locked (§6) |
 | 4 | Force-user gear is not shared either | Jedi apparel **CUT**; four Force-*named* rows judged ordinary equipment and kept (§6.2) |
 
@@ -69,7 +70,7 @@ The owner gave three words — *repair, reconstruction, maintenance* — and one
 > **GENERAL** if everything the row unlocks operates on a droid that already exists and
 > leaves it the same droid it was: a part that replaces a lost part, a power cell, a
 > charger, a repair tool, a stim, plating or a shield it wears.
-> **LOCKED (construction)** if the row unlocks a new chassis, a new brain or subcore, a
+> **LOCKED (construction)** if the row unlocks a new chassis above the basic G2 body, a new subcore, a
 > factory / cradle / gestator that produces droids, or a part that makes a droid *better
 > than its spec* — overclocked, advanced, ultra, "upgrade", "assistant chip".
 > **NEITHER** if the row is not droid tech at all: a gun a droid holds is a gun (weapon

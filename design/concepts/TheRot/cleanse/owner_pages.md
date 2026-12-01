@@ -1,6 +1,6 @@
 # Page one — The Rot proposed first version
 
-A pale forest of enormous fungi rises out of glowing ground and milky ponds on Ash'karr's night shoulder. Its living floor helps heat your shelter, while exposed supplies spoil faster where the surrounding fungal mat is actively digesting. Food harvested from that ecology keeps giving off heat in storage, so settling here means arranging shelter, harvest and refrigeration around the same metabolism.
+A pale forest of enormous fungi rises out of glowing ground and milky ponds on Ash'karr's night shoulder. Its living floor helps heat your shelter, while supplies spoil fast throughout the Rot and on living mat in any biome. Meat left on bare ground in the Rot makes living mat beneath it. Food harvested from that ecology keeps giving off heat in storage, so settling here means arranging shelter, harvest and refrigeration around the same metabolism.
 
 Land is dense pale caps, usable ground contacts, biological light, fungal milk shallows, the actual tile sky and Sheen weather, plus ordinary digested wreckage.
 

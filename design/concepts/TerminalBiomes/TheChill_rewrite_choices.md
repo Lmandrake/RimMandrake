@@ -417,7 +417,7 @@ under `infrastructure/state/items/` or `items/closed/`; *ledger* = an event in
 | The rime-nodule joy; crystal wood | sheet §7 | kept as things to take away (the first through the oddu and the tarspool crown) | | |
 | The frostmite, the behemoth and the terramorph of the Flats; the slurrypede as lab fauna | sheet §4; roster file | lost from this design | Land and lab. | |
 | The scrapers of the shore | flora pass; catch rosters | kept, quoted; who they are is `UNSETTLED`; flagged above | | |
-| Helixien as a deep resource whose home is this lake | minerals design | kept as a build fact | | |
+| Helixien vent placement | Owner, 2026-12-01 | Junker and wreck sites in the Poison Forest and the Rot. | | |
 | Wrecks dense on every sea floor; "sealed ancient cartridges, an unfinished pipeline junction" proposed for this one | salvage design | kept (the density); the cartridges lost with the idea not chosen | | |
 | Taking sealed cartridges apart in the sea's own solvent | floor agenda §4 | kept in "dropped" | Not chosen 2026-10-02. | |
 | A rite of washing a grudge away | floor agenda §4 | kept in "dropped" | Not chosen; rites are a second version by his ruling of 2026-10-23. | |

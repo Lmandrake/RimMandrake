@@ -465,7 +465,7 @@ biomes.** The trough's gift is fog and cool air, not wet ground; the water is pi
 | biome | where, and only there |
 |---|---|
 | **`AB_OcularForest`** | ⭐ **ONLY at the tops of mountains**, in tiny patches. It answers *"what if I COULD land my ship on solid mountain terrain — it would be like THIS."* |
-| `PoisonForest` · `HorrorWastes` · `AB_MycoticJungle` · `BMT_FungalForest` · `AB_GelatinousSuperorganism` | **the terminator region** — none of them do well with sunlight. *(PoisonForest may be dropped after we see it in play; look first.)* |
+| `PoisonForest` · `AB_MycoticJungle` · `BMT_FungalForest` · `AB_GelatinousSuperorganism` | **the terminator region** — none of them do well with sunlight. *(PoisonForest may be dropped after we see it in play; look first.)* |
 | `AB_TarPits` | **adjacent to densely vegetated regions near rivers** |
 | `AB_GallatrossGraveyard` | part of the **Pyreland set** |
 | `AB_FeraliskInfestedJungle` | **only** in the dense vegetation along rivers |
@@ -606,7 +606,7 @@ The pristine world's own `tilePollution` max is **exactly 65535** with **5% of t
 non-zero**, matching its `pollution 0.05` generator setting. ⇒ `raw / 65535 → 0..1`
 is confirmed. Painted: Rust Cathedral 0.55–0.95 · scorch ring 0.30–0.70 · Fall Line
 0.08–0.35 · volcanic range 0.05–0.22 · The Salt 0.04–0.14, plus the dirty biomes
-(PoisonForest, TarPits, HorrorWastes, Scarlands). **Ancient machinery leaks; nothing
+(PoisonForest, TarPits, Scarlands). **Ancient machinery leaks; nothing
 else on this planet does.**
 
 ### Settlements — ~~66~~, all ours

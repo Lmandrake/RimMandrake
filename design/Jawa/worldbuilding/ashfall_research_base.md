@@ -150,32 +150,33 @@ place on the peak that pretends none of that is happening.
   turbulence. 🔑 **The Spire IS the Scald's dark tower** (`SCALD_DARK_TOWER_1`),
   owner 2026-10-10 (story sitting card 6, typed): *"They are the same building.
   It's in the mountains, visible from the huge sea/lake of the Scald"*.
-- **Campaign function — RULED at the plot sitting, 2026-09-12. The Base is
-  THE KEY.** Owner verbatim: "This is the Key that opens the frozen War Base
-  beneath the Propane Lake on the antipodal node. The Dark Spire was the
-  command center for the Rakatan surface level machine, so the command codes
-  are the only way into the base after it's revealed by the melting event."
+- **Campaign function — RULED at the plot sitting, 2026-09-12. the Spire holds the codes.**
+  > **REPLACED 2026-12-01** for exclusive entry (OR-02, “Empire breach lets them in”). Owner verbatim:
+  > "This is the Key that opens the frozen War Base
+  > beneath the Propane Lake on the antipodal node. The Dark Spire was the
+  > command center for the Rakatan surface level machine, so the command codes
+  > are the only way into the base after it's revealed by the melting event."
+
   ⇒ The Spire was the **command center of the Rakatan surface-level
   machine** (the terramanufacture works, `the_rust_cathedral.md` §GM). The
   **Rakatan command codes** (no special name — plain command codes) sit on an
-  **isolated system inside the Spire**, and they are the **only way into the
-  ancient war lab** beneath the propane lake at the antipode
+  **isolated system inside the Spire**, and they open the **intact War Lab door** beneath the propane lake at the antipode
   (`the_propane_lakes.md` §8, `ANCIENT_WAR_LAB_1`) once the lake's ruled
   ending — ignition, crater, the lab ripped open with its shielding intact,
-  the owner's "melting event" — reveals it. Owner, same sitting: "The command
+  the owner's "melting event" — reveals it. The crew can also enter through the Empire's breach
+  if the Empire breaks in first. Owner, same sitting: "The command
   codes CANNOT be granted by the cathedral. They are on an isolated system
   within the command center (dark spire) and were never ceeded to the
   cathedral." ⇒ No Cathedral relationship, however warm, substitutes for the
   Spire; the codes are seized here or not at all. The Helix's own Mechanoid
   pass (above) is a DIFFERENT instrument — biology the Cathedral tolerates —
-  and opens nothing at the lake. This makes the Base a **main-line beat**: the
-  campaign's antipodal endgame passes through the Spire's core. The dungeon
+  and opens nothing at the lake. This makes the Base a **main-line beat** for crews opening the lab themselves. The dungeon
   shell, the landmark AND the codes-as-prize build may all proceed.
 - **2026-10-10 story sitting — order, entry and the moment of the codes.**
   - **The Cathedral's trust grants ENTRY to the Spire, never the codes**
     (card 7, typed): *"Earning the Cathedral's trust allows you to enter the
-    Spire to obtain the codes needed to get into the War Lab"*. Hard order:
-    Cathedral trust → Spire entry → codes → war lab. The codes stay on the
+    Spire to obtain the codes needed to get into the War Lab"*. On the crew's entry route: Cathedral trust → Spire entry → codes → War Lab.
+    The Imperial breach can admit the crew without codes. The codes stay on the
     Spire's isolated system, as above.
   - **Taking the codes is "cold access"**: a machine that does not care who
     holds it (card 10, decision taken by question card).

@@ -20,9 +20,9 @@ in order to be considered ocean, thus we draw it that way."* The world-def sea
 table records how the Scald had to be **drawn**; it is not evidence of what the
 Scald **is**.
 
-⛔ **This reverses `the_scald.md`'s "terminal pan: eight rivers end in it, none
-leave."** The eight rivers are inflow from the ringing mountains; the Scald
-spills outward, and the dayside's great rivers are its outflow.
+**Five rivers flow outward from the Scald.** The ring mountains feed the
+crater. The owner reaffirmed the outflow on 2026-12-01.
+
 
 ⚠️ **General principle this establishes, wider than the Scald:** a value read
 off the painted map may be a *representation forced by the engine* rather than a

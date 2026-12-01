@@ -114,7 +114,7 @@ Designer decision. Host implantation and death spawning add a secondary disease/
 
 Next version, switched off. pale_tree is the census entry.
 
-Designer decision. Meditation, psylink progression and sacred-grove destruction thoughts are a separate psychic system. Existing cap and declined whitelist remain binding if enabled later. Work is T19.
+Designer decision. Meditation, psylink progression and sacred-grove destruction thoughts are a separate psychic system. The tree grants no Force ability in campaign version one. Work is T19.
 
 ### Cultivated thurrom hearth and finite-life grown furnace
 

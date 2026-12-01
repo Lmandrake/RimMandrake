@@ -4,7 +4,7 @@ _Prose spec per `skills/rimworld-quests/SKILL.md` §2, authored 2026-09-12.
 Downstream of the RULED design in
 `design/Jawa/worldbuilding/flood_witness_event_design.md` (owner rulings
 2026-09-10: declinable Moisture Farmer invitation with a re-offer scheduler,
-never a forced interception; lethality capped at injury+knockdown, no deaths;
+never a forced interception; impact and drowning can kill;
 one canonical fixed authored Cracked Lands tile; trigger = the player's first
 gravship landing within range). This file adds no ruling and reverses none._
 
@@ -165,20 +165,12 @@ swept. The too-low ruin is torn open. The colony watches from the ledge —
 the biome's whole artistic theme compressed into one screen: the roar, the
 red-brown, the stillness above it.
 
-**Lethality (RULED): injury + knockdown ceiling. Nobody drowns outright.**
-A pawn caught by the wall is hurt and downed, never killed by it. (The live
-campaign list carries `troopersmith1.deathrattle`; any edge-case mortal
-outcome resolves through its dying-state rescue window — that mod is the
-protection layer; this quest builds no second one.)
+**Lethality (owner, 2026-12-01).** Impact and drowning can kill in the
+witnessed flood and ordinary later floods.
 
-**Player can DO — the rescue moment:** a downed pawn on the floor is
-reachable. The injury-ceiling law is precisely what makes rescue *playable*
-instead of body-recovery: someone can rope down or dash the shallows to drag
-a knocked-down pawn (or the mule) to a ledge ramp, taking their own capped
-hit for it. Fail, and the pawn surfaces battered in the mud in Phase 4 —
-worse for wear, alive, a story. Also playable: nothing — standing on the
-ledge and just watching is the intended default, and it is allowed to be
-enough.
+**Player can DO — the rescue moment.** A pawn caught on the floor may survive
+long enough for another pawn to drag them onto a ledge. The rescuer also risks
+impact and drowning. The crew can watch from a safe ledge instead.
 
 ### Phase 4 — The Growth
 

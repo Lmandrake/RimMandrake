@@ -25,15 +25,9 @@ canon sitting decides where the amended rules live.
 
 ## TIER 1 — founding-doc contradictions (owner ruling required; nothing rewritten)
 
-1. ⭐ **THE SCALD OUTFLOW** — `the_one_map.md` (owner, 2026-08-18): the Scald
-   is a perched lake that SPILLS **the planet's largest river**. `the_scald.md`
-   (owner, 2026-09-07, via the world-def sea table): terminal pan, eight rivers
-   in, none leave. Two owner rulings, thirteen months of sheets built on the
-   second. **The single most consequential card in this review** — the answer
-   re-plumbs the dayside.
-2. **RIVER-END ABSOLUTES** [x3]: world-def/wasteland "EVERY river dies in a
-   sealed salt plain" vs the Miasma's rivers-reach-the-Grey-Sea, the Scald's
-   eight, the Greentide's graves. One hierarchy ruling amends three docs.
+1. ⭐ **THE SCALD OUTFLOW.** Five rivers leave the perched Scald.
+2. **RIVER ENDS.** Rivers may reach seas. The Miasma's reach the Grey Sea, and other branches
+   still peter out in salt flats. The owner reaffirmed both answers on 2026-12-01.
 3. **SHOKKWEAVE SOLE-SOURCE VIOLATED**: `the_propane_lakes.md` §4/§7 — the
    Blizzarisk spins "hyperweave webs… hyperweave silk." Predates the Webwork
    ruling. Card: rename its silk or cut it.
@@ -156,7 +150,7 @@ canon sitting decides where the amended rules live.
     stated in five); Scarlands lacks an MTB; growth-rate unstated in six
     sheets; the oils/tar product boundary unwritten; nobody names who fuels
     the desert campaign's daily stoves.
-36. Flow gaps: which eight rivers enter the Scald (blocked on Tier-1 #1);
+36. Flow: the five Scald outflows are R02, R03, R05, R06 and R12.
     Pyrelands ash→desert, Forge fireweed→consumers, Blue dead→frostmites
     all one-sided (compatible, just unreciprocated).
 37. **The Pyrelands vs the scarcity premise** — richest grazing economy, no

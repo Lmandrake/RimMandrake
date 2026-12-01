@@ -215,7 +215,8 @@ hidden; no settlements, no diplomacy, no ideo.
   (generated `VanillaFaction_Xenotypes.xml`) — the matrix is the source and
   wins; canon `empire.xenotype_mix` records the Empire's.
 - **Force powers are v2 in their entirety** (VPE out of the list); Jedi/Sith
-  pawn kinds still ship and field no powers; lightsabers are v1 (weapons, not
+  pawn kinds still ship and field no powers. The pale tree grants no Force ability
+  in campaign v1 [owner 2026-12-01]. Lightsabers are v1 (weapons, not
   powers) [owner 2026-08-20]. **Miraluka are gone completely, every version**
   [owner 2026-08-20].
 - Turret ownership at normalization [owner 2026-08-29]: ion emplacements =

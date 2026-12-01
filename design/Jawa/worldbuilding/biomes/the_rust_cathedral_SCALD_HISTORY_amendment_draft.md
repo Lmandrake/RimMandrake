@@ -196,4 +196,4 @@ modify and repair itself."* Same item, same freeze rule.
 | "it slumbers … to draw no attention" (03_deep_history) | holds; the covert heat dump is its mechanism |
 | "refuses even the woken Rakata" vs guards sleeping war children | **reconcilable, reading offered above** — owner may prefer to rule it |
 | river_ledger ruling 3 "the Scald occurred" | **wording tension** — Part C |
-| `the_scald.md` "Eight rivers in, none out" | already overridden by river_ledger ruling 1; not this amendment's to fix, noted only |
+| Scald outflow | Five rivers leave the Scald. See the river ledger, ruling 1. |

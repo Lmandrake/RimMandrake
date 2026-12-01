@@ -80,8 +80,9 @@ Service-Record slot; reset only by wipe).
   factions; murder to the Free Droid Enclaves and the Homestead.
 - **Brains are import-only** [owner 2026-09-06, ruling 6, the standing
   anti-exponential rule]: personality matrices, processors and databanks come
-  from off-world makers and nobody on this world can make one. Only the
-  Primitive tier (the G2 repair droid) is fabricated here, never its brain.
+  from off-world makers and can be salvaged from wrecked droids. The Jawa can
+  fabricate the basic G2 repair droid body using their own know-how. Building
+  other chassis requires the Free Droid Enclaves' construction reward.
 - **Capture is manual and up close**: the **data spike**, a consumable keyed
   per faction, made by destructively consuming a damaged droid head of that
   faction. No precision electronic warfare in Star Wars: droids are hardened

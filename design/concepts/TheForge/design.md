@@ -219,9 +219,8 @@ Each can happen inside the visit. Each says what is on screen.
 
 ## Fuel, and the hull
 
-**Fuel: the emergency route, and buying.** The campaign's fuel ruling of 2026-08-15 names
-*"helixien gas (volcanic/deep-desert tiles)"* among the paths to fuel, and this is the planet's one volcanic place.
-The sheet's own list of what the Forge uniquely gives says *"free heat"* and *"the vents — the vapor law's richest
+**Fuel: the emergency route, and buying.** Helixien vents occur at Junker and wreck sites in the Poison
+Forest and the Rot. The sheet's own list of what the Forge uniquely gives says *"free heat"* and *"the vents — the vapor law's richest
 taps"*, and does not say fuel. Nothing in this mod taps gas for the ship. So in play today the Forge gives only the
 slow rendering of plant and carcass that every biome allows, and less of it than most, because the gas wash burns
 the plants every turn. The one idea in the sources that made this *"the best refuel stop on Ash'karr and the most
@@ -445,3 +444,7 @@ can undo any one by name.
    exchanger stays struck. The gas tap stays the campaign's helixien path, with no home here.
 3. **The scour and the keel brace.** *His card of 2026-11-19 (declined ship ideas):* both stay out. The Forge's wear
    is the lava landing, heat and fire, and its armour is floatstone. He can bring either back by name.
+
+## Historical ruling
+
+> **REPLACED 2026-12-01** (OR-08, “Junker sites only”). His 2026-08-15 fuel list said *"helixien gas (volcanic/deep-desert tiles)"*.

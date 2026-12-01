@@ -14,7 +14,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-CENSUS = HERE.parent / "2026-11-30-old-rulings-census" / "rulings.csv"
+# The hunt records where the contradictions were found before they were resolved.
+HUNT_REVISION = "2f249f81a13"
+CENSUS = "design/specs/2026-11-30-old-rulings-census/rulings.csv"
 WORLD = "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md"
 FREEZE = "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md"
 CURRENT_FILES = {
@@ -70,7 +72,7 @@ def check_anchor(row, side):
     try:
         if date.fromisoformat(anchor["date"]).isoformat() != anchor["date"]:
             raise ValueError(f"expected YYYY-MM-DD, got {anchor['date']!r}")
-        lines = source_lines(anchor["file"], anchor["revision"])
+        lines = source_lines(anchor["file"], anchor["revision"] or HUNT_REVISION)
         line = int(anchor["line"])
         if not 1 <= line <= len(lines):
             raise ValueError(f"line {line} is outside {anchor['file']}")
@@ -235,8 +237,7 @@ def main():
     parser.add_argument("--selfcheck", action="store_true", help="also exercise the planted faults")
     args = parser.parse_args()
     try:
-        with CENSUS.open(encoding="utf-8", newline="") as handle:
-            census = list(csv.DictReader(handle))
+        census = list(csv.DictReader(source_lines(CENSUS, HUNT_REVISION)))
         with (HERE / "contradictions.csv").open(encoding="utf-8", newline="") as handle:
             reader = csv.DictReader(handle, strict=True)
             if reader.fieldnames != HEADER:
@@ -245,7 +246,7 @@ def main():
         if any(None in row or None in row.values() for row in rows):
             raise ValueError("a contradictions.csv row has the wrong number of fields")
         page = (HERE / "one_page.md").read_text(encoding="utf-8")
-    except (OSError, ValueError, csv.Error) as error:
+    except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as error:
         print(f"COULD NOT CHECK: {error}")
         return 2
     faults = check(rows, page, census)

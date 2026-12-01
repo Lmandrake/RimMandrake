@@ -81,7 +81,6 @@ one creature. Assume anything named after a species is welded to it.
    idea in the list, and camouflage is what desert fauna *does*.
 2. **`LurePrey` + `LightSustenance` on the cave and jungle casts.** Both already co-occur on
    `mantrap`, which is the proof they compose.
-3. **`CanBeDormant` on the HorrorWastes cast.** Bioweapon ground that is quiet until it is
-   not is better than bioweapon ground that charges you.
+3. **`CanBeDormant` on dormant Horrors.** The Blue Desert quarry can release one onto the surface. Nightside dungeons hold the lairs.
 ⛔ **Do not spread `Untameable`, `HighlyFlammable` or `ThoughtEffecter` casually** — those
 change the player's relationship with an animal rather than its behaviour.

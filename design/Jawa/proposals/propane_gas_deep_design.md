@@ -102,10 +102,7 @@ reusing whatever cargo framework the Utinni's own ship systems already use.
 
 ## 3. Gas vents on normal maps — the small, frequent cousin
 
-R-H0 already places helixien pockets on volcanic/deep-desert tiles as a held
-resource; gas vents are propane's small, local sibling — seeded near the
-poison-forest/terminator seam or volcanic terrain where R-H6/R-H6b's chemistry
-plausibly seeps close to the surface.
+Helixien vents occur at Junker and wreck sites in the Poison Forest and the Rot.
 
 - **Timed/random ignition** — a periodic gas puff (`Gas Traps And Shells`
   proves this ships fine standalone) with a chance-per-tick of self-igniting
@@ -286,7 +283,7 @@ name. No new Thing categories.
 
 ## 8. Interplay — fire ecology and tar, tied off explicitly
 
-Three hydrocarbon systems (R-H9's table: helixien/volcanic, propane/nightside,
+Three hydrocarbon systems (R-H9's table: helixien/Junker and wreck sites in the Poison Forest and the Rot, propane/nightside,
 tar/Pyrelands-margin) occasionally touch, and that's where the best
 set-pieces live:
 
@@ -296,8 +293,7 @@ set-pieces live:
   poles of the same design, at opposite ends of the same world."
 - **Propane vs. tar, mechanically real** — an industrial map can plausibly
   pipe both past each other, since R-H9 places tar at the Pyrelands margin, a
-  dayside/volcanic-adjacent location a helixien-and-tar operation might
-  already occupy. A dual rupture (tar's smoke cutting visibility while a
+  dayside location. A dual rupture (tar's smoke cutting visibility while a
   propane jet burns hot nearby) is a genuinely great single-map set-piece,
   costing nothing beyond placing both infrastructure types on one authored
   map.

@@ -128,9 +128,9 @@ Today's rulings (`story_sitting_cards_2026-10-10.md:244-279`):
 **What touches the sekkulaath, measured:** **no ruled spine line names it.** Three existing lore
 facts sit right beside it:
 
-1. **Everything scavengeable on this planet is Rakatan** (`design/Jawa/reconciled_lore/03_deep_history.md:32`, OWNER
-   2026-08-20). The deep's gifts *"from the very bottom"* (ruled 2026-10-02: an ancient ship component,
-   a sealed crate) are therefore **Rakatan leavings** by existing canon. No claim about the creature is needed.
+1. **Ancient technological remains are Rakatan.** Modern imports can also be salvaged (owner, 2026-12-01).
+   The deep's gifts *"from the very bottom"* (ruled 2026-10-02: an ancient ship component,
+   a sealed crate) include **Rakatan leavings** when they are ancient technology. No claim about the creature is needed.
 2. **The ship's substrate relaxes near Rakatan vaults or salvage, and it draws the ship toward them**
    (`06_the_ship.md:51-53`, OWNER 2026-08-15). The ladder now gives the ship a reaction at each stage.
 3. **Card 4's "every region notices"** needs a per-region beat. The Fever Wood holds the one built-but-unspent
@@ -170,7 +170,7 @@ sea-floor vaults ladder sources. For most of the game the mystery is *why the sh
 Late in the game the ladder tells it. CARTOGRAPHY reveals vault sites (`antiquities_design.md:167`), and CULTURE
 unhides Xenobiology (`:123, :166`), so the player learns the deep has been hoarding the old world's leavings
 and trades them back for its children. The full emergence stays reserved.
-- **Uses:** `03_deep_history.md:32` (all salvage is Rakatan), `06_the_ship.md:51-53` (substrate kinship), card 15
+- **Uses:** `03_deep_history.md:32` (ancient technological salvage is Rakatan), `06_the_ship.md:51-53` (substrate kinship), card 15
   (the ship reacts per ladder stage), card 20's precedent (a new ladder *source*, not a new mechanism), and the
   built `RM_DeepGiftLoot` table.
 - **Buys:** a **causal** spine tie that runs through the whole mid-game. It makes the Brood Ransom

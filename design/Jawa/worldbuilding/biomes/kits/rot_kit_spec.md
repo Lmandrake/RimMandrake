@@ -55,8 +55,7 @@ better-prepared visitors, brew in your vessel at the shrine some earlier party
 left, and drink it while it lives. Stay long enough and you stop resisting the
 biome and join it: a symbiont under the skin instead of a filter over the
 mouth, a herd whose wounds redistribute across bodies until nothing quite
-dies, and a pale tree that grants a whisper of the Force and the strong
-feeling you should find a teacher. The Rot is the planet's gut. It is
+dies. The Rot is the planet's gut. It is
 generous, warm, and always, patiently, digesting you.
 
 ## what already exists (do not re-ticket)
@@ -149,10 +148,8 @@ continuous exposure; full gear ≈ 4×  slower; symbiont = immune.
 
 ## M2 — The rot clock: the gut digests (§3, §5, §7 "instant composting")
 
-**Player experience.** Raw meat dropped outdoors is gone within a day, for
-certain. Corpses melt into the mat. Filth barely accumulates. Your enemies'
-dead clean themselves up; so does your unroofed larder. Walls and a roof (and
-M5's overbuilt freezer) are the only argument the gut listens to.
+**Player experience.** Perishables spoil faster throughout the Rot and on living fungal mat in any biome.
+In the Rot, meat left on the ground makes living mat underneath it.
 
 **Engine route.** Vanilla rot is `CompRottable.TickInterval` →
 `GenTemperature.RotRateAtTemperature(parent.AmbientTemperature)` *(verified,
@@ -163,11 +160,9 @@ settable property** *(verified — `RotImmediately`/`PostSplitOff` write it)*:
 
 - **`RM_MapComponent_AcceleratedRot`** (new, generic, extension-driven — any
   future digester biome reuses it): on a 250-tick interval, for every spawned
-  Thing with `CompRottable` that is **exposed** (unroofed, OR outside a fully
-  walled room — exact predicate below is an owner card), add
-  `bonusRotProgress = delta × (multiplier − 1)`. The biome opts in via a
-  `RM_AcceleratedRotExtension` on its BiomeDef (multiplier, exposure
-  predicate, corpse multiplier). Cheap: `map.listerThings` by def-has-comp
+  Thing with `CompRottable` in the Rot or on living mat, add
+  `bonusRotProgress = delta × (multiplier − 1)`. On the Rot's bare ground, meat left there produces mat underneath it. See the
+  next-version entry for the shared decay component. Cheap: `map.listerThings` by def-has-comp
   group, no per-cell scan. ❓ UNMEASURED: the right lister group key for
   "has CompRottable" — resolve at build (`ThingRequestGroup.Refrigerator`? no
   — read `ListerThings` groups; worst case iterate haulables + corpses).
@@ -179,7 +174,7 @@ settable property** *(verified — `RotImmediately`/`PostSplitOff` write it)*:
   thins filth, this is that on a timer). Skip filth inside player home area
   rooms — cleaning stays a chore indoors, INVENTED scope choice, carded.
 
-**INVENTED**: exposed-rottable multiplier ×12 (a 1-day meat clock against
+**INVENTED**: rottable-on-mat multiplier ×12 (a 1-day meat clock against
 vanilla's ~2 days unrefrigerated at warm temps — source for the target:
 sheet §3 "gone within a day, for certain"); corpse multiplier ×20; filth
 half-life ~2 days outdoors.
@@ -409,36 +404,10 @@ aura: +50% healing at 2+ kin.
 connected") made mechanical, and the admission-test fauna are already tagged
 for it in the sheet.
 
-## M8 — The pale tree: a door ajar (§7, ban 6)
+## M8 — Pale tree
 
-**Player experience.** A reskinned pale giant, sacred to Wildsteam, aligned
-with the Light side. Meditate at it long enough and it grants a psylink — a
-faint one, a few gentle powers — and the unshakable feeling that you should
-find someone who actually knows what this is. No economy, no ladder. A door
-ajar.
-
-**Engine route.** A Royalty anima reskin, almost entirely XML:
-
-- `RUT_PaleTree` ThingDef cloning `Plant_TreeAnima`'s comp stack:
-  `CompPsylinkable` — and the restriction mechanism is a verified def field:
-  **`requiredSubplantCountPerPsylinkLevel` is a `List<int>`** *(verified,
-  `Source/RimWorld/CompProperties_Psylinkable.cs`)*, and **the owner ruled cap
-  2 (card 4, 2026-09-17)**: a TWO-entry list caps the tree at psylink level 2
-  forever — a real minor kit of level-1/2 psycasts, nothing higher. Ban 6 (no
-  psycast economy, no VPE) is enforced by the cap, not a whitelist; a
-  per-power whitelist would need C# and is explicitly NOT built (owner card).
-- `CompSpawnSubplant` with a `RUT_PaleMoss` subplant (glow-moss — biological
-  light, the biome's law); meditation focus stays `Natural` ❓ or a cloned
-  focus def if Wildsteam flavor wants its own — cosmetic call at build.
-- Wildsteam sacred-grove wiring (worship, pilgrim paths) is the sheet's Owed
-  `FACTION_SPEC.md` line — not this kit.
-
-**Reuse**: vanilla anima machinery wholesale. New C#: none. **Effort: S.**
-**v1: ships** (it is cheap and the campaign's only Force door on the
-nightside); DLC note: Royalty-gated content, `MayRequire` on the injected
-defs where cross-mod, and per the standing law any patch gating uses
-`PatchOperationFindMod` or MayRequire on the injected `<li>` itself — never
-on a patch `<Operation>` (INERT, measured 2026-09-17).
+Campaign v1 grants no Force ability, including from the pale tree.
+Any Force ability from the tree waits until campaign v2 or later (owner, 2026-12-01).
 
 ## M9 — Spore cloud C# port: retire the last donor class (§7b)
 
@@ -502,7 +471,7 @@ BiomeDef edits → `UtinniPatches`.
 **v1 (the tickets below)**: M1 Sheen ladder · M2 rot clock · M3 mat + grown
 furnace + gene-at-fallback · M4 teas (bioregen + pleasure; age-reversal if the
 doer is cheap) + all 3 symbiont pairs · M5 living produce · M6 guardian
-patterns 1–2 · M7 both comps · M8 pale tree · M9 spore-cloud port.
+patterns 1–2 · M7 both comps · M9 spore-cloud port. Pale-tree Force ability waits for campaign v2 or later.
 
 **v2 / explicitly deferred, never silently**: guardian pattern 3's mimic-lure
 polish · §8 map-gen dressing (grove shrines/brewing stations as found
@@ -532,21 +501,14 @@ number elsewhere in this file or in a ticket spec.
    `RUT_AgeReversalSated` hediff lasting 1 in-game year; a sated pawn gets
    nothing from another cup. Supersedes the "1 year, diminishing within a
    season" draft in M4 and in the ROT_LIVE_PREPARATIONS_1 filing spec.
-2. **Rot scope — RULED as drafted.** Only walled+roofed rooms are exempt from
-   accelerated rot; a lean-to won't save your meat. Reason: the biome's law
-   bites colonists, not just corpses (his Greentide precedent: "the biome makes
-   you engineer"). ROT_DECAY_HARVEST_1's built predicate already does this — no
-   code change.
+2. **Rot scope (owner, 2026-12-01).** Spoilage accelerates throughout the Rot and on
+   living mat in any biome. In the Rot, meat left on the ground makes mat under it.
 3. **Warm mat — RULED as drafted, free forever, and that's final for v1 AND the
    design.** His words: it doesn't make enough heat to trivialize the deep dark;
    it's likely the only way to tolerate the night side at all without spending
    all your power on heating. "Very Star Wars." The starving-mat variant stays a
    v2 card only if he raises it — do not build toward it.
-4. **Pale tree — RULED cap 2, reversing the draft.** Two entries in
-   `requiredSubplantCountPerPsylinkLevel`: a real minor kit, not just a door
-   ajar. Power whitelisting stays declined. Supersedes "one-entry list / cap 1"
-   in M8 and the ROT_PALE_TREE_1 filing spec. This was the only ticket gate —
-   ROT_PALE_TREE_1 is now UNGATED.
+4. **Pale tree (owner, 2026-12-01).** Campaign version one grants no Force ability.
 5. **Sheen gear — RULED as drafted.** Gear only slows the exposure clock (4×),
    never full immunity. His reason: incidental exposure every time you go in and
    out — you just can't totally sterilize everything. The symbiont remains the
@@ -578,8 +540,8 @@ build + `validate_patch.py`, then a quicktest/minimal-list live check per
    --title "The Sheen: RUT_ weather reskin defs + permanent exposure condition + SporeFlesh ladder (fixes the live ban-3 'Rain' violation)"
    --spec: New `RUT_SheenFall`/`RUT_SheenStorm`/`RUT_SheenMist` WeatherDefs in RotSporeKit cloning Rain/RainyThunderstorm/FoggyRain with sheened labels/descriptions (keep rainRate so fire-dousing survives); repoint `RM_TheRot.xml` `baseWeatherCommonalities` (UtinniPatches, same commonality numbers). New `RUT_SheenExposureLock` GameConditionDef (RC4 class, `canBePermanent`, listed in the BiomeDef's `biomeMapConditions` — copy `RUT_MiasmaWeatherLock.xml`'s shape) applying `RUT_SheenCoating` HediffDef severity to unroofed pawns during Sheen weathers, gain ×(1−`RUT_SheenProtection` StatDef, carried by the ported chitin helmet), zeroed by `RUT_SheenSymbiosis` hediff (def ships here, granted by ticket 5), top stage seeds the existing `RUT_SporeFlesh`. Proof: quicktest — unprotected pawn outdoors in Sheen-fall reaches SporeFlesh in ~1.5 days; helmeted pawn ~4× slower; roofed pawn clean. Settings: exposure toggle (reskin stays).
 3. **`ROT_DECAY_HARVEST_1`** — M — needs: deploy
-   --title "The gut digests: RM_MapComponent_AcceleratedRot (exposed rottables/corpses/filth) + RM_MapComponent_LivingProduce freezer-heat"
-   --spec: Two extension-driven map components in `src/RimMandrake/EnvironmentalHazards/Source/`: (1) `RM_MapComponent_AcceleratedRot` — 250-tick interval, adds RotProgress (public property, verified) to spawned CompRottable things outside walled+roofed rooms, ×12 items / ×20 corpses (sliders), slow outdoor filth thinning; biome opts in via `RM_AcceleratedRotExtension` on RM_TheRot (UtinniPatches patch). (2) `RM_MapComponent_LivingProduce` — rare-interval per-room PushHeat summed from stacks of defs carrying `RM_LivingProduceExtension` (patch onto RotSporeKit food/crop defs; heatPerUnit so ~200 units ≈ one campfire). Proof: quicktest — raw meat dropped outdoors gone within 1 in-game day, meat in a walled+roofed room rots at vanilla rate, a stocked 5×5 freezer with one cooler climbs above 0 °C. Settings: separate toggles for rot and produce-heat. Card 2 RULED 2026-09-17: walled+roofed exemption confirmed — the built predicate stands.
+   --title "Fast spoilage on living mat and on ground in the Rot"
+   --spec: Apply accelerated spoilage throughout the Rot and on living mat in any biome. Meat left on the ground in the Rot creates mat beneath it. Stored living produce still warms its store.
 4. **`ROT_WARM_MAT_1`** — M — needs: deploy
    --title "Metabolic warmth: RM_MapComponent_WarmGround mat-floored room heating + RUT_GrownFurnace plant/building loop + RUT_Gene_Furnaceblood (fallback strength)"
    --spec: (1) `RM_MapComponent_WarmGround` (EnvironmentalHazards): enclosed+roofed rooms with ≥60% floor of terrains listed in `RM_WarmGroundExtension` (AB_MycoticGrass, AB_MycoticSoilRich, RotSporeKit mycelial terrains) get PushHeat toward +18 °C over outdoor, cap 21 °C. (2) RotSporeKit content: `RUT_FurnaceCap` sowable plant → `RUT_LivingFurnaceCap` item → `RUT_GrownFurnace` building with vanilla CompHeatPusher (campfire-class heat) + CompLifespan ~15 days, no fuel/power. (3) `RUT_Gene_Furnaceblood` GeneDef, v1 = ComfyTemperatureMin −20 °C statOffset (calibrate flavor text against IgniFurnace/IgniWarm hediffs per genepack_mods_plunder.md); ship in Rot genepack loot only (ban 5: locally-beneficial). Proof: quicktest — mat-floored room reads warm with no heater, stone-floored twin reads cold; furnace heats then expires ~day 15. Settings: warm-mat toggle + warmth slider.
@@ -592,9 +554,9 @@ build + `validate_patch.py`, then a quicktest/minimal-list live check per
 7. **`ROT_HEALTH_SHARING_1`** — L — needs: deploy
    --title "Health-sharing comps: RM_CompWoundLink wound-splitting + RM_HediffComp_KinMending tend-aura, content-blind, tamed included"
    --spec: In `mandrake.rm.creaturebehaviors` (`src/RimMandrake/CreatureBehaviors/Source/`): (1) `RM_CompWoundLink` + `RM_WoundLinkExtension` (tag, radius 12, share 60%, gate ≥8 severity) — on post-damage notification (pick the seam from a source read; post-application only, armor math untouched), move injury fraction to same-tag pawns in radius as fresh injuries on equivalent parts (brain/destroyed parts excluded), reduce victim accordingly; wild and tamed alike. (2) `RM_HediffComp_KinMending` — passive hediff comp, +50% natural-healing severity adjustment while ≥2 same-tag kin in radius. No Rot defs edited: attach nothing — the fauna sitting (`BIOME_FAUNA_ASSIGNMENT_SITTING_1`) assigns variants by XML later. Proof: dev quicktest with two spawned tagged pawns (spawn several — one pawn's result is RNG, `spawn-many-for-bridge-tests`): shoot one, verify injury appears on the other and victim's total drops; aura variant heals measurably faster beside kin. Settings toggle in the creaturebehaviors settings screen.
-8. **`ROT_PALE_TREE_1`** — S — needs: deploy — UNGATED (card 4 ruled: cap 2)
-   --title "The pale tree: Plant_TreeAnima reskin, psylink capped by a one-entry requiredSubplantCountPerPsylinkLevel list, RUT_PaleMoss subplants"
-   --spec: RotSporeKit: `RUT_PaleTree` ThingDef cloning Plant_TreeAnima's comp stack with CompPsylinkable's `requiredSubplantCountPerPsylinkLevel` a TWO-entry list (cap = level 2 — card 4 RULED 2026-09-17) and `CompSpawnSubplant` spawning `RUT_PaleMoss` (glowing, biological light); Wildsteam-flavored label/description (lore text only — no Jawa/faction identifiers in defNames); rare wildPlants entry on RM_TheRot (UtinniPatches). Royalty-dependent: gate injected `<li>` entries with MayRequire on the li or PatchOperationFindMod — never on a patch Operation. Proof: quicktest with Royalty active — pawn meditates, link progresses, psylink caps at the ruled level and no level-2+ psycast is learnable from it. Settings: spawn toggle.
+8. **`ROT_PALE_TREE_1`** — Campaign v1 scope, 2026-12-01
+   --title "Defer pale-tree Force ability until after campaign version one"
+   --spec: The pale tree grants no Force ability in campaign version one.
 
 **Not tickets, on purpose**: fauna attachment (the sitting's), BMT_ wildAnimals
 deletions (`BMT_FAUNA_ABSORPTION_1`'s), soil trade (`FUNGAL_SOIL_TRADE_1`),

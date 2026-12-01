@@ -29,17 +29,18 @@ Unnamed, unknowable **in-world**: *"their technology literally rots and leaves
 little trace to study."* The rumour — never more than a rumour, never confirmed
 in any def or dialogue — says **Sith**: ancient sorcerer-alchemists, precursor
 to the Sithspawn tradition. The rot explains everything at once: why the author
-is unknown, why **everything scavengeable on this planet is Rakatan** (the
-campaign's entire material economy is one side's leavings), why the Ascendant
+is unknown, why **the ancient technological remains available as salvage are Rakatan**, why the Ascendant
 Helix must come here in person (the only surviving specimen of that technology
 is the living residue in the strange biomes), and why the Arsenal is the
 *victims'* machines. The Assailant must **never become sympathetic** — the
 point is that something could do this TO the Rakata [owner 2026-08-29].
+Modern salvage includes imported droid brains and their components recovered from wrecks.
 
 The **self-replicating flesh** was the Assailant's weapon. It is still running:
 contained in breached vaults, escaped and naturalised in the poison forest, the
 mycotic jungle, the gelatinous superorganism (R-H8: the strange biomes'
-genetics are bioweapon residue). The night-side creatures are the war's
+genetics are bioweapon residue). The Rot grew out of the ancient weapon. Players
+can infer that connection from what they find. Player-facing text never states it. The night-side creatures are the war's
 cold-adapted escapees — things the weapon made, or made from, that walked into
 the dark where nothing hunts them [owner 2026-09-04, the full Anomaly weld:
 this content is load-bearing canon, not garnish]. Do not weld this to the

@@ -279,7 +279,7 @@ Acceptance test: With defaults on a fresh map, state reads at the ordinary produ
 
 ## T19: Contain Quellan tree uses vanilla natural meditation, lumma moss and a two-level psylink list; scream/thought on destruction and selection. Franchise wording belongs in campaign patch.
 
-Disposition is next_version. Designer decision. Meditation, psylink progression and sacred-grove destruction thoughts are a separate psychic system. Existing cap and declined whitelist remain binding if enabled later.
+Disposition is next_version. Designer decision. Meditation, psylink progression and sacred-grove destruction thoughts are a separate psychic system. The tree grants no Force ability in campaign version one.
 
 Source and callers
 

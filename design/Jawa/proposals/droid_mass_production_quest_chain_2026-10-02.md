@@ -67,7 +67,7 @@ player. **The head-gate stays intact**: the line makes bodies, never minds.
   not"*. Whole droids are **not** manufacturable. The creed is *"we do not breed new hands"*. Its
   closing line, *"'the neutral droids taught us to tend our own' is a quest reward that hands over
   technique, not a factory"*, is the closest prior ruling to this chain.
-- **Droid construction is an Enclave-held faction reward** (owner 2026-09-03,
+- **Construction above the basic G2 repair chassis is an Enclave-held faction reward** (owner 2026-09-03,
   `faction_tech_alignment.md` §2.5; the manifest holds 27 rows as `Enclaves`). The v4 shape
   (`research_review/droid_and_saber_rulings.md:300-330`) is that *"every print is paid in a freed
   droid"*, and that *"what you build with their teaching is born free"*.

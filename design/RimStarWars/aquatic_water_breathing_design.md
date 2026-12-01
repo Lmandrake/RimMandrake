@@ -139,7 +139,7 @@ Not touched, deliberately: the species' cosmetic genes (owner's cosmetic gate, r
 
 Grants, all of it in play today:
 
-1. **Never drowns** in a FlowWorks pit (the only drowning that exists).
+1. **Never drowns** in a FlowWorks pit.
 2. **Moves through water as if it were ground** — wading is no longer avoided or slowed.
    Tactically real on Ash'karr's canals and the three seas' shallows.
 3. **No "soaking wet" mood hit** from wading or rain.

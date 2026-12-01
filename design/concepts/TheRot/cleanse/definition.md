@@ -4,9 +4,9 @@ Design Version 0.1.0. Author of scope, defaults and interpretations is the Desig
 
 ## The mod in player language
 
-A pale forest of enormous fungi rises out of glowing ground and milky ponds on Ash'karr's night shoulder. Its living floor helps heat your shelter, while exposed supplies spoil faster where the surrounding fungal mat is actively digesting. Food harvested from that ecology keeps giving off heat in storage, so settling here means arranging shelter, harvest and refrigeration around the same metabolism.
+A pale forest of enormous fungi rises out of glowing ground and milky ponds on Ash'karr's night shoulder. Its living floor helps heat your shelter, while supplies spoil faster across the Rot and wherever living mat is present. Meat left on bare ground in the Rot makes mat under it. Food harvested from that ecology keeps giving off heat in storage, so settling here means arranging shelter, harvest and refrigeration around the same metabolism.
 
-Land comprises pale cap architecture, readable ground contacts, biological light, milk shallows, dark sky, wet fungal emission and ordinary wreckage. Life comprises fungal forage and timber, existing hybrid residents, their ordinary diets, predation, poison defenses, products and reproduction, and dangerous resident Prime/Skulltop patches. The signature is the metabolic bargain in which the living floor warms shelter, exposed organic stores feed decomposition, and living harvest brings heat into storage.
+Land comprises pale cap architecture, readable ground contacts, biological light, milk shallows, dark sky, wet fungal emission and ordinary wreckage. Life comprises fungal forage and timber, existing hybrid residents, their ordinary diets, predation, poison defenses, products and reproduction, and dangerous resident Prime/Skulltop patches. The signature is the metabolic bargain in which the living floor warms shelter, living mat speeds decomposition, and living harvest brings heat into storage.
 
 The runner-up is the kin network that redistributes wounds and accelerates recovery. It lost because it introduces a separate combat/healing state machine, can run independently of the colony's food and shelter, and largely affects hunting or husbandry. Guarded medicine expeditions and the giant's ship story are further independent chains. Connecting their prose through the word “living” does not merge their causes.
 
@@ -20,11 +20,11 @@ The owner-selected experience is recorded in design/RimMandrake/biome_experience
 
 ### First hour
 
-Inspect the pale standing fungi, select a usable forage plant and find dry ground for a shelter. Ground-level contact and usable routes remain readable beneath large caps. Put walls and a roof over living mat, then haul perishables into the resulting enclosed store. A lean-to leaves the digestive exposure condition active. Temperature, floor identification and ordinary item rot information explain the change. No research, ritual, core or brew is a prerequisite to native warmth.
+Inspect the pale standing fungi, select a usable forage plant and find dry ground for a shelter. Ground-level contact and usable routes remain readable beneath large caps. Put walls and a roof over living mat, and look for living mat before setting down perishables. Meat left on bare ground grows mat underneath it. Temperature, floor identification and ordinary item rot information explain the change. No research, ritual, core or brew is a prerequisite to native warmth.
 
 ### Routine
 
-Harvest ordinary fungal food and timber through normal jobs. Cut, haul, cook, feed animals, construct bridges and keep goo lamps fueled through ordinary vanilla workflows. The colony's usual native forage and crops add a visible thermal load in storage. Divide stores, add cooling, reduce held stock or cook and consume the harvest. Exposed meat spoils quickly on warm ground, and the bonus tapers with cold until frozen stacks keep ordinary vanilla preservation. Walled and roofed storage escapes the acceleration, and indoor refrigeration has its ordinary preservation effect once its heat budget works.
+Harvest ordinary fungal food and timber through normal jobs. Cut, haul, cook, feed animals, construct bridges and keep goo lamps fueled through ordinary vanilla workflows. The colony's usual native forage and crops add a visible thermal load in storage. Divide stores, add cooling, reduce held stock or cook and consume the harvest. Perishables spoil fast throughout the Rot and on living mat in any biome. Meat left on bare ground in the Rot makes its own mat. The interaction with freezing remains open.
 
 The mat uses ordinary room heat. It helps at the cold end and stops adding heat at its ceiling. Ambient cold, clothing, insulation and backup heating still matter. Covering qualifying living floor with inert flooring changes the warmth qualification. Opening a doorway changes heat leakage. Breaching the roof or enclosing a formerly open stockpile changes digestive exposure. A reload re-derives room and thing membership from actual map state.
 
@@ -34,7 +34,7 @@ A working base uses designated indoor storage and sensible walking routes, with 
 
 ## What changes in the colony's story
 
-The same ground that supports a bedroom hastens spoilage of meat left beyond its walls where the gut is active. A harvest expands food security and raises the freezer load. Outdoors, exposed corpses spoil and desiccate faster, so hauling and butchery compete with rescue. Native poison and fungal predators require care when approaching food patches. An ordinary giant may still wander past. Its special swallowed-person, metal-recovery and ship-reward behavior belongs to the next version.
+Living mat hastens spoilage wherever it is present. Meat left on bare ground in the Rot makes living mat beneath it. A harvest expands food security and raises the freezer load. Outdoors, exposed corpses spoil and desiccate faster, so hauling and butchery compete with rescue. Native poison and fungal predators require care when approaching food patches. An ordinary giant may still wander past. Its special swallowed-person, metal-recovery and ship-reward behavior belongs to the next version.
 
 ## Costs
 
@@ -42,7 +42,7 @@ Cold exposure, hauling before digestion, power or fuel for remaining heating/coo
 
 ## When it goes wrong and the readable sign
 
-An exposed stack where digestion is active shows its rot state and loses freshness before it disappears. Exposed frozen food shows ordinary frozen preservation until it warms again. A roofed but unenclosed store has a visible exposure explanation. A qualifying mat room names its living-floor warmth in an inspectable readout. A rising freezer temperature corresponds to a visible quantity of metabolizing produce. These signs use existing inspect/temperature surfaces where possible. T68 specifies missing presentation.
+An exposed stack where digestion is active shows its rot state and loses freshness before it disappears. How the fast clock interacts with freezing is open. Living mat under a stack shows why the stack is spoiling fast. A qualifying mat room names its living-floor warmth in an inspectable readout. A rising freezer temperature corresponds to a visible quantity of metabolizing produce. These signs use existing inspect/temperature surfaces where possible. T68 specifies missing presentation.
 
 Plant gas shows a local cloud and a health consequence during an ordinary approach. Current plant emitters use CompTick while Plant ticking normally follows TickLong. A forced Burst proves the helper alone. T69 requires normal-tick evidence and the existing engine's contract to be fulfilled. Pawn deaths use ordinary health/corpse and message paths. Population limiting admits or delays new wildlife through the shared spawner. It must retain a readable sign for any departure and preserve existing animals. Current hwelgrue OverCap destroys a wild extra with Vanish before its feature gate, so T23 contains the decoupling required by the life bar.
 
@@ -80,7 +80,7 @@ The cook keeps up with harvest. A brogg is milked and the dustveil's silk gives 
 
 ### The worst day
 
-A fight leaves a downed worker and several corpses outdoors. Rescue uses the ordinary rescue job. The first version's hwelgrue continues its ordinary animal life. A damaged roof exposes stores and cold air reaches bedrooms. The player can trace losses to roof, enclosure and stock, repair the roof, haul salvageable food and choose which corpses to butcher before the gut spoils them. Every casualty has a readable health/death trail.
+A fight leaves a downed worker and several corpses outdoors. Rescue uses the ordinary rescue job. The first version's hwelgrue continues its ordinary animal life. A damaged roof lets cold air reach bedrooms. The player can repair the roof, haul salvageable meat off the ground and choose which corpses to butcher before the gut spoils them. Every casualty has a readable health/death trail.
 
 ### The season's turn
 

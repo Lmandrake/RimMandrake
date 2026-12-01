@@ -181,7 +181,7 @@ Mid-chain abort is deliberately *cheap for the player and free of punishment*
    being a one-off.
 3. Natural floods are honest: floor structures and pawns that ignore the
    ladder take the consequences (§6 ban 8 exists because the floor is where
-   things die). Lethality ceiling is Q1's second half.
+   things die). Impact and drowning can kill in an ordinary flood.
 
 ---
 
@@ -302,14 +302,11 @@ any deploy; the known-expected warning is the firing route.
 
 ---
 
-## 5. Owner rulings (2026-09-10 morning batch — all four answered)
+## 5. Owner rulings (2026-09-10, lethality updated 2026-12-01)
 
-1. **Lethality: injury+knockdown ceiling**, first flood AND the post-witness
-   natural floods — nobody drowns outright; lethality lives only in flagship
-   set-pieces (ruled at one stroke with the growth design's Q1).
-   `troopersmith1.deathrattle` is live in the mod list, so any edge-case
-   mortal outcome resolves through its dying-state rescue window — that mod is
-   the protection layer; build no second one.
+1. **Lethality (owner, 2026-12-01).** Impact and drowning can kill in the
+   first witnessed flood and in ordinary later floods.
+
 2. **Site: one canonical, fixed authored tile** in the Cracked Lands — full
    control of ledges/ruin/chimes, a nameable place in the campaign. No
    floating site, no custom tile-picker C#.

@@ -91,8 +91,9 @@
   The Helix call it the Overdrive; the locals call the landmark The Spire.
   Campaign function RULED 2026-09-12: the Spire was the command center of the
   Rakatan surface-level machine, and its isolated command codes — never ceded
-  to the Cathedral, ungrantable by it — are the only way into the antipode war
-  lab once the propane lake's crater event reveals it. The Spire IS the
+  to the Cathedral, ungrantable by it — open the intact door of the antipode War Lab after the propane lake's
+  crater event reveals it. If the Empire breaks in first, the crew can enter
+  through the breach without the codes. The Spire IS the
   Scald's dark tower, in the mountains, visible from the Scald's lake; the
   Cathedral's trust grants ENTRY to the Spire, never the codes [owner
   2026-10-10, cards 6–7; canon.yml `rust_cathedral.spire_entry_src`]. Design:

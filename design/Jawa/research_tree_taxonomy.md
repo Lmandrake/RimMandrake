@@ -57,7 +57,7 @@ the current trees — delete it and the next reader rebuilds it from the evidenc
 | 2026-09-03 · Anomaly | all 42 Anomaly **research rows** cut; the **content stays** (rule 5 below). The `(Anomaly)` row's "untouched" is dead |
 | 2026-09-03 · more trees | *"we need more than six total trees… space it out into around 12"* — the seven-tab set is replaced by a wider roster, grouped by **what a thing is**, with tier orthogonal |
 | 2026-09-03 · faction locks | *"all things warcasket is uniquely Junker… its own tree that can only be approached by earning those tech prints from the Junkers themselves"* — some trees leave the general economy entirely and are earned, not bought. Sonic weaponry likewise Geonosian |
-| 2026-09-03 · droids | droid **construction** is owned by the droid faction and is a faction reward; the Jawa keep only low-tier repair, reconstruction and maintenance |
+| 2026-09-03 · droids | the Free Droid Enclaves hold droid construction above the basic repair chassis. The Jawa can repair, reconstruct and maintain droids, and can build the basic G2 body around an imported brain (exception ruled 2026-12-01) |
 | 2026-09-03 · sabers | lightsaber construction *"is not tech in this scenario"* — nobody teaches it. Force-user gear likewise. Research rows cut; the items remain |
 | 2026-09-03 · access | the containment/bioferrite buildings are reached by the **Memory-Core revelation event** (`ANOMALY_EXCEPTION_ACCESS_1`), never by research. BUILT and live-verified 2026-09-04 (`mandrake.rut.shipmemory`): a `discoveryPrerequisites` reveal gate on the hidden item `RUT_ShipMemory_Containment` — not a research row, not a hidden research row |
 

@@ -232,9 +232,7 @@ You can also buy it (the intended motivation to have to trade constantly, very J
 - *No source makes the Scald rich.* One plant burns: the seepcandle's wax, of which the flora pass says *"the wax
   burns"*, with its yield left an open question to him since 2026-09-27. It is a scrap, written here as a scrap.
   Gas seeps were offered for this floor and declined by card on 2026-09-25.
-- *The richer source is next door, not here.* His older ruling (2026-08-15, "Fuel is life") lists *"helixien gas
-  (volcanic/deep-desert tiles)"* among the paths to fuel, and the Scald's rim is the planet's one volcanic
-  province. That belongs to the rim's own tiles and their designs.
+- *Helixien gas* comes from Junker and wreck sites in the Poison Forest and the Rot.
 - *Buying it.* The world definition seats the Deepwater Compact *"two on the Scald despite the Empire"* and the
   Wildsteam on *"the Scald's jungles"*. What either stocks is `UNSETTLED`; both are campaign layer. What the crew
   has to sell is in "What the crew takes away".
@@ -517,8 +515,8 @@ can undo any one by name.
    all four seas (the design's default). *Delegated call.*
 3. **The herd's name.** Vu'uul, his typed word (the design's default). The label in source is still *iridesce*; the
    rename is owed. *Delegated call.*
-4. **Does every river start here, or end here?** Both: the rivers start here as steam and come home as water (the
-   design's default). *Delegated call.*
+4. **Which way do the Scald rivers run?** Five rivers flow out of the Scald. The ring mountains feed the
+   crater (owner, 2026-12-01).
 
 **Answered by his five cards of 2026-11-19** (item
 `RIMMANDRAKE_ENACT_FIVE_BIOME_ANSWERS_INTO_26_DESIGNS`; each card and his pick, word for word:

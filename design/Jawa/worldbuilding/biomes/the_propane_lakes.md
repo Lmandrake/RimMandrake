@@ -236,14 +236,16 @@ hydrocarbon- or ammonia-metabolic, cold-loving (R-H10), not an icy dayside analo
   owed at build; nothing else on the lake breaks the mirror.
 - ⭐ **AMENDMENT 2026-09-12 (plot sitting, owner verbatim — adds detail, changes no
   ruling): the lab's gate, and who fires the ending.**
-  - **The gate.** After the crater event the lab's intact shielding stays LOCKED.
-    The only way in is the **Rakatan command codes** held on an isolated system
-    inside the Spire — the Ashfall Research Base, which "was the command center
-    for the Rakatan surface level machine, so the command codes are the only way
-    into the base after it's revealed by the melting event." The codes "CANNOT be
-    granted by the cathedral... were never ceeded to the cathedral"
-    (`ashfall_research_base.md` §6). ⇒ The war lab is a two-key dungeon: the
-    lake's ending opens the ground; the Spire's codes open the door.
+  - **The gate.** After the crater event, the intact door stays locked. The
+    crew can open it with the Rakatan command codes on the Spire's isolated
+    system. The Cathedral can grant access to the Spire. If the Empire breaks
+    in first, the crew can enter through its breach without the codes.
+
+    > **REPLACED 2026-12-01** (OR-02, “Empire breach lets them in”). Owner, 2026-09-12:
+    > "was the command center
+    > for the Rakatan surface level machine, so the command codes are the only way
+    > into the base after it's revealed by the melting event."
+
   - **The trigger.** "There will be multiple ways for the player to cause it. And
     if they fail to do so, there may be automated ways for it to occur too.
     Either way, no one will miss it. We will effectively have a 'cut scene.'

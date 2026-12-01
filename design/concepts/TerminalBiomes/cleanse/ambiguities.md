@@ -6,7 +6,7 @@ All selections below are delegated calls for Design Version 0.1.0. Page two asks
 
 2. **A sea / surface / floor / ice.** A: a playable place on top of the water or fuel. B: only a neighbouring beach or the sea floor. Consequence: A builds an extra map and puts weather and animals on a location the owner removed. Take B: November 1 floor/beach ruling and October 28 “sea IS its floor.” Chill ice is floor terrain or beach, never a new lake-top settlement. Ship travel uses the sea-floor planet layer; no pawn dive menu or hatch.
 
-3. **“Perched” / “spills” in Scald descriptions.** A: outgoing planetary rivers. B: terminal volcanic basin with no outflow. Consequence: A changes the world’s hydrology or promises an outlet. Take B from the amended world definition and the_scald.md: eight rivers arrive; nothing leaves but sky. The older surviving prose is not authority. No world authoring occurs on this pass.
+3. **Scald rivers.** Five rivers leave the perched Scald (owner, 2026-12-01). This pass records the lore.
 
 4. **“Clean steam” / Scald exposure.** A: clean means totally harmless temperature; B: free from the lake’s fouling while ordinary hot air can hurt. Consequence: A confuses purity with thermal safety, while the current custom hediff creates another currency. The owner's card of 2026-11-20 replaced this call: the steam exposure clock stays on the beach, and the Scald water itself harms faster than the steam (*"hot water is not the same as hot air"*), a written exception to Direct Sun. Do not infer a new biome-specific sun. Steam purity and the no-private-heat implementation constraint live in R5/K6, not in B4’s experience sentence or rejection pictures.
 

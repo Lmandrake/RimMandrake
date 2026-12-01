@@ -127,7 +127,7 @@ of a gallery; and a chassis that was lying down when the party walked past, stan
 - **Light is a bill.** Work needs light, and sustained ordinary light on a crew member builds the cave's attention
   until a native hunter (the drinker, a pale moth that drains what it lands on) comes along a real route for the
   brightest one. The risk reads on inspect as quiet, building, drawn or cooling, and dim work is left alone.
-- **One light is free.** A standing **Lantern**, a living colony crystal, is *"the only safe light that does not
+- **One light is free.** A standing **Lantern**, a living, sentient colony of nonbiological mineral crystals, is *"the only safe light that does not
   draw the others."* Work lit only by a Lantern draws nothing. Harvest it and it is ordinary lanternstone, a trade
   good, and ordinary light. *"Light now"* against *"light later, sold"* is a decision made for a Jawa: the one safe
   lamp in the cave is also worth money.

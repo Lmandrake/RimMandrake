@@ -56,8 +56,8 @@ temperature medians** in `biome_flora_rosters.md` — a measurement, not a guess
 | **B · THE NEAR-DESERT** | 30–60 | +58→+38 | high sun, long fixed shadows | `Desert` (24) · `ZBiome_DesertOasis` (35) · `AridShrubland` (26) · `ZBiome_Badlands` (27) · `AB_OcularForest` (23) | **Hutt Cartel** (8 oasis palaces + 11 dry service posts, the Kiln) · **Deep Desert Tribes** (canyons, caves) · **Jawa Trade Moot** (canyon fortresses, crawler circuits) · **the Junkers** (wreck fields) · **Blackstar Company** (road junctions) · **Deepwater** (every oasis) |
 | **C · THE MARGIN** | 60–80 | +38→+22 | low sun | the cooler `Desert`/`AridShrubland` tail · `Wasteland` (1, wide range) · `AB_TarPits` (3) · `AB_GelatinousSuperorganism` (13) · rivers end at arc ~71.5 | **Homestead Defense League** (13 farmsteads, the arable margin) · **Junkers** (tailings) · **Blackstar** · **Free Droid** cracking works on poisoned water |
 | **D · THE TERMINATOR** | 80–100 | +22→+6 | perpetual twilight | the **Twilight Sea**, the **Gray Sea**, their shores · `Wasteland` · `AB_TarPits` · first `PoisonForest` (−18) at the seam | **Deepwater Compact** (the seas) · **Homestead** (shade-side condensation farms) · **Ascendant Helix** (seam outposts) · contested god-country — every landing here is a Council argument (`sacred_sites_pass_1.md`) |
-| **E · THE DARK MARGIN** | 100–130 | +6→−30 | light failing | `AB_MycoticJungle` (−19) · `PoisonForest` (−18) · `BMT_FungalForest` (−24) · `HorrorWastes` (−49, upper edge) | **Ascendant Helix** (HorrorWastes first) · **Free Droid** hidden seats · nobody else can live here |
-| **F · THE DEEP NIGHT** | 130–180 | −30→−80 | total dark; crags glow 0.34 | `AB_RockyCrags` (−45) · `HorrorWastes` (−49) · `AB_PropaneLakes` (−60) · `BMT_CrystalCaverns` (−62) | **the Forgotten Arsenal's leavings** · Helix · Free Droid · the player, hiding |
+| **E · THE DARK MARGIN** | 100–130 | +6→−30 | light failing | `AB_MycoticJungle` (−19) · `PoisonForest` (−18) · `BMT_FungalForest` (−24) | **Ascendant Helix** · **Free Droid** hidden seats · nobody else can live here |
+| **F · THE DEEP NIGHT** | 130–180 | −30→−80 | total dark; crags glow 0.34 | `AB_RockyCrags` (−45) · `AB_PropaneLakes` (−60) · `BMT_CrystalCaverns` (−62) | **the Forgotten Arsenal's leavings** · Helix · Free Droid · the player, hiding |
 
 🔑 **Two barriers the matrix must respect** (`fauna_placement.md` R-H10): nightside biology
 dies on the dayside and vice versa. **A GIANT BEAST row is band-locked**, and a
@@ -80,7 +80,7 @@ Grouping from `biome_flora_rosters.md`: **dayside desert** (Desert · ExtremeDes
 AridShrubland · Badlands · Grasslands/Pyrelands · DesertOasis) · **contamination** (Wasteland
 · TarPits) · **mycoid belt** (MycoticJungle · PoisonForest · FungalForest) · **river jungle**
 (FeraliskInfestedJungle · MiasmicMangrove) · **frozen nightside** (RockyCrags · PropaneLakes ·
-HorrorWastes · CrystalCaverns) · **volcanic** (Pyroclastic · Volcano · LavaField) · **machine
+Blue Desert · Sleeping Ice · Propane Lakes) · **volcanic** (Pyroclastic · Volcano · LavaField) · **machine
 and scar** (MechanoidIntrusion · Scarlands) · **alien** (GelatinousSuperorganism ·
 OcularForest) — plus **the three seas** (`Lake`/Ocean: the Scald, Twilight, Gray) which carry
 no flora but do carry shores, shallows and wrecks.
@@ -97,8 +97,8 @@ plausibly carries…"* — IDs point into §3. Cells marked `—` are **delibera
 
 | territory | band A (Anvil) | band B (near-desert) | band C (margin) |
 |---|---|---|---|
-| **Galactic Empire** | GA1 GA2 GA3 IN14 IN15 SV12 TR14 SH13 XX9 | GA4 TR14 SV13 IN16 | GA5 (a checkpoint on the Homestead road) |
-| **Hutt Cartel** | — | RS6 RS7 TR1 TR2 TR3 TR9 TR10 IN5 IN6 BR1 BR2 BR3 SH6 SH7 XX3 XX4 GA8 | TR9 TR10 |
+| **Galactic Empire** | GA1 GA2 GA3 IN14 SV12 TR14 SH13 XX9 | GA4 TR14 SV13 IN16 | GA5 (a checkpoint on the Homestead road) |
+| **Hutt Cartel** | — | RS6 RS7 TR1 TR2 TR3 TR9 TR10 IN5 BR1 BR2 BR3 SH6 SH7 XX3 XX4 GA8 | TR9 TR10 |
 | **Deep Desert Tribes** | RS10 RS11 GB1 GB2 SK1 SH8 SH9 BR6 XX10 | RS10 RS11 RS12 GB1 SK1 SK2 SH8 SH9 BR6 GA9 IN20 | — |
 | **Jawa Trade Moot** | RS13 (crawler laager) | RS13 RS14 RS15 TR4 TR5 TR6 IN7 IN8 SV1 SV2 SV14 SH10 BR7 GA10 | RS14 |
 | **the Junkers** | SV3 | RS16 RS17 SV1 SV3 SV4 SV5 SV15 TR7 IN9 BR8 GA11 XX11 | RS16 SV4 SV5 |
@@ -129,7 +129,7 @@ plausibly carries…"* — IDs point into §3. Cells marked `—` are **delibera
 | **Galactic Empire** | IN15 (sterile scar wall-out — visible from orbit) · GA2 · SV12 |
 | **Free Droid Enclaves** | RS21 (dormancy hall in cooled flow) · IN17 (geothermal battery bunker) · SH12 (a Rust Cathedral chapel) · SV7 |
 | **Geonosian Foundry Hive** | IN12 IN13 (deep drills, condensate works) · GB3 (karrak war-caste kennel) · SV6 |
-| **Hutt Cartel** | IN6 (helixien pocket tap ↩A4) · BR2 |
+| **Hutt Cartel** | BR2 |
 | **UNCLAIMED** | NA13 NA14 NA15 NA16 (lava layers, fumarole fields, obsidian flats, the Kiln crater) · GB10 GB11 (vaskarr — one exists; kessik packs) · SK8 (a cooked herd in a pyroclastic flow) · SV24 (`CoreDrill` as a found Volcanic-tile treasure) · SV25 SV26 (mechanoid intrusion wreckage, Purge-catalog carcasses) · XX14 (the migrating burn front — the Pyrelands) |
 
 ### 2.4 River-jungle family + the Scald (`AB_FeraliskInfestedJungle` · `AB_MiasmicMangrove` · dayside `Lake`) — band A/B, Oomo vs Sh'kaar
@@ -158,7 +158,7 @@ plausibly carries…"* — IDs point into §3. Cells marked `—` are **delibera
 | **Free Droid Enclaves** | RS29 (hidden nightside seat) · IN22 (battery bunker on a geothermal seam) |
 | **UNCLAIMED** | NA24 NA25 NA26 (glowing agarilux groves, the spore bubble ↩AB_AgariluxPrime, tinkle-grass fields) · GB18 GB19 (blizzarisk clutch, frostweaver galleries) · SK12 (spore-hollowed carcass) · SV31 (a Helix retrieval party that did not come back) · XX18 (the Listening Dark ↩W2) |
 
-### 2.7 Frozen nightside (`AB_RockyCrags` · `AB_PropaneLakes` · `HorrorWastes` · `BMT_CrystalCaverns`) — band F, Ishko
+### 2.7 Frozen nightside (`AB_RockyCrags` · Blue Desert · Sleeping Ice · `AB_PropaneLakes`) — band F, Ishko
 
 | territory | what appears |
 |---|---|
@@ -216,7 +216,7 @@ two different tiles._
 | RS25 | **Sacred grove hold** — a freehold whose centre is a ring of `AB_KeeningCordax`, tended | FeraliskInfestedJungle | Wildsteam | A | flora roster defs · SH14 | 🔶 |
 | RS26 | **Harbour village** — five stilt houses, a pump-house, a fish market, a battery; the Compact's real face | Twilight / Gray Sea shore | Deepwater | D | RS22 ×5 + RS23 + TR16 + GA17 | 🔶 — the largest single Deepwater manifest |
 | RS27 | **Helix seam outpost** — sterile prefab, airlock door, a growth vat humming, three pawns who do not want you there | PoisonForest · OcularForest | Ascendant Helix | D–E | `CastRoster_HELIX` · biosculpter/vat props (Biotech) · Security Doors | 🔶 |
-| RS28 | **Containment hall** — Helix, but the thing inside the walls is the resident | HorrorWastes · MycoticJungle | Ascendant Helix | E–F | Anomaly containment furniture · one `GR_` hybrid | 🔶 |
+| RS28 | **Containment hall** — Helix, but the thing inside the walls is the resident | Nightside · MycoticJungle | Ascendant Helix | E–F | Anomaly containment furniture · one `GR_` hybrid | 🔶 |
 | RS29 | **Hidden nightside seat** — Free Droids where no organic follows; the lights are on for nobody | Crags · PropaneLakes | Free Droid Enclaves | E–F | RS21 + IN22 | 🔶 |
 | RS30 | **The abandoned home** — every RS row above with the cast removed and the larder left: beds made, a meal on the table, no one | any | any | any | same template, `castSize 0` | ✅ trivially — the cheapest variant in the file, and the eeriest |
 | RS31 | **The wrong resident** — a Homestead-style farmhouse whose cast is Junkers: the family is gone and the squatters are eating their stores | AridShrubland | Homestead country | B–C | RS2 template + `CastRoster_JUNKERS` | 🔶 — a cast swap; zero new content |
@@ -233,7 +233,7 @@ buildable** — `designationCategory` strip, not Cherry Picker (catalogue §5)._
 | IN3 | **Sandbag perimeter with a bell** — Homestead's whole defence doctrine: no walls, a bell for the kraddak | Desert · AridShrubland | Homestead | B–C | `Sandbags` · MiningCo `Alert speaker` (the bell) | ✅ |
 | IN4 | **Shade-wall condenser array** — the terminator's condensation harvested: a long wall on the dark side dripping into a trough | Wasteland shore | Homestead | D | VFEPD `AncientFuelTank`/tank props as condensers · `AncientPipelineSection` | 🔶 — props exist; a real condensing building is 🆕 |
 | IN5 | **Tar-seep pumping rig** ↩F3 — working, with a tapper's shack | AB_TarPits | Hutt | C–D | `AncientDrillPlatform` · `AncientExcavator` · `AB_Tar` | ✅ |
-| IN6 | **Helixien pocket tap, working** ↩A4 — gas geyser + generator + pipe + tank, unwalled, **wires running off the map edge** to a settlement one tile over | `PoisonForest` · the Rot (owner 2026-09-12: helixien vents are *"junker related and happen in the poison forest and rot"*) | Hutt / Free Droid | A–C | `VHGE_GasGeyser` · `VHGE_HelixienGenerator` · `VHGE_HelixienPipe` · `VHGE_GasTank` · conduit to map edge | ✅ ⚠️ Helixien pump strip prerequisite (`required_mods.md:489`) |
+| IN6 | **Helixien pocket tap, working** ↩A4 — gas geyser + generator + pipe + tank, unwalled, **wires running off the map edge** to a settlement one tile over | `PoisonForest` · the Rot (owner 2026-09-12: helixien vents are *"junker related and happen in the poison forest and rot"*) | Junker / wreck site | terminator | `VHGE_GasGeyser` · `VHGE_HelixienGenerator` · `VHGE_HelixienPipe` · `VHGE_GasTank` · conduit to map edge | ✅ ⚠️ Helixien pump strip prerequisite (`required_mods.md:489`) |
 | IN7 | **Crawler-still condenser** — the Jawa water tech: a salvaged still on a ridge, drip line down to a jug | Desert · Badlands | Jawa Trade Moot | B | KotOR tank family · `Filth_MachineBits` | 🔶 (a "still" ThingDef is 🆕; a dressed tank is ✅) |
 | IN8 | **Scrap smelter, banked** — a smelter still warm, slag heaps, a droid arm in the feed hopper | Desert · Badlands | Jawa Trade Moot / Junkers | B | `ElectricSmelter` · `ChunkSlagSteel` · `Filth_MachineBits` | ✅ |
 | IN9 | **Casket-foundry** — the Junkers' one industry: an open forge, warcasket shells on racks | Badlands | Junkers | B | `FueledSmithy` · warcasket apparel as items on racks | ✅ |
@@ -242,7 +242,7 @@ buildable** — `designationCategory` strip, not Cherry Picker (catalogue §5)._
 | IN12 | **Deep drill field** — Foundry ore extraction: 3–4 drills, conveyor of ore, chitin windbreaks | Badlands · Volcano | Geonosian | A–B | `DeepDrill` · ore chunks · `ChunkSlagSteel` | ✅ |
 | IN13 | **Deep-rock condensate works** — Geonosian water from stone: a pump in a fissure | Volcano · ExtremeDesert | Geonosian | A | `MoisturePump` in a `Caves` mouth | ✅ |
 | IN14 | **Imperial atmospheric condenser** — the Empire trucks its water, and where it cannot, it makes it: a tower and a reservoir bunker | ExtremeDesert | Empire | A | VFEPD industrial tower props · `KotOR_watertank` · `CastRoster_EMPIRE` | 🔶 |
-| IN15 | **The sterile scar** — the Empire's wall-it-out fire strategy: a firebreak trench a whole map wide, burned dead, a sensor post | ZBiome_Grasslands · Pyroclastic | Empire | A | `BurnedTree` · `Ash` terrain paint · `AncientUplink` | 🔶 terrain paint proven |
+
 | IN16 | **Drop-pod battery** — a landing grid, fuel, a beacon | Desert | Empire | B | `ShipLandingBeacon` · `Chemfuel` · MiningCo landing pad | ✅ |
 | IN17 | **Geothermal battery bunker** — Free Droid power on a hot seam: one `GeothermalGenerator`, twenty batteries, a door | LavaField · Volcano | Free Droid | A | `SteamGeyser` · `GeothermalGenerator` · `Battery` ×20 · Security Door | ✅ |
 | IN18 | **Hydrogen-cracking works** — the Enclaves' poisoned pool: a rig on a pond, the water toxic, the tile a standing hazard | Wasteland | Free Droid | C | `PoisonMud`/`NuclearWaste` terrain ↩B2 · `AncientDrillPlatform` | ✅ terrain + props |
@@ -250,7 +250,7 @@ buildable** — `designationCategory` strip, not Cherry Picker (catalogue §5)._
 | IN20 | **The hidden cistern** — Tusken water: nothing on the surface but a stone lid; digging it out is the reveal ↩W1's shape | Desert · Badlands | Deep Desert Tribes | A–B | `KotOR_watertank` buried under `Sand` paint | 🔶 |
 | IN21 | **Tidal condensation array** — the Compact's terminator engineering: a shore-long rack condensing sea fog | Twilight / Gray shore | Deepwater | D | IN4 props on a shore | 🔶 |
 | IN22 | **Nightside battery bunker** — Free Droid, but the batteries are also the heater | Crags · PropaneLakes | Free Droid | E–F | IN17 + `Heater` ×n | ✅ |
-| IN23 | **Dead heater station** — a waystation for crossing the dark: heaters, fuel racks, all cold ↩P19 | Crags · HorrorWastes | UNCLAIMED | F | `Heater` · `Chemfuel` · `PassiveCooler` inverted (dressing) | ✅ props; the station as a working lifeline is 🔶 |
+| IN23 | **Dead heater station** — a waystation for crossing the dark: heaters, fuel racks, all cold ↩P19 | Crags · cold nightside | UNCLAIMED | F | `Heater` · `Chemfuel` · `PassiveCooler` inverted (dressing) | ✅ props; the station as a working lifeline is 🔶 |
 | IN24 | **Comms mast** — a working uplink on a hill with a shed ↩P7; **using it raises Visibility** | any elevated | Empire / Blackstar / Ohm country | any | `AncientUplink` mutator · `CommsConsole` | ✅ |
 | IN25 | **Relay chain** — three masts on three tiles in a line; the middle one is the one you can reach | Desert · Badlands | Empire | A–B | IN24 ×3 across tiles | ✅ (a map authoring pattern, not new content) |
 | IN26 | **Drilling laser, still running** — the MiningCo drill turret chewing a rock face, ore piling up unclaimed | Badlands · Volcano · Crags | UNCLAIMED / Junkers | any dry | MiningCo `DrillTurret` (immobile; "found-already-running = ideal salvage flavour") | ✅ ⚠️ strip buildability |
@@ -332,7 +332,7 @@ _Rekko's country. **The verb is strip; the reward is parts** (catalogue §7.4). 
 | SV27 | **Sunken wreck in the shallows** — a hull half out of the water, reachable at low silt; Rekko's tithe (`the_seas.md` Lane 2) | shores · shallows | UNCLAIMED | A, D | VFEPD destroyed family on `WaterShallow` · fishing zone round it | ✅ props; underwater reach is the Depths' v2 |
 | SV28 | **Beached gravship** — a whole hull on a shore, keel split, a Compact salvage claim painted on it | Twilight / Gray shore | Deepwater | D | SV2 ×3 + a Compact guard | 🔶 |
 | SV29 | **Orbital ring segment in the sea** ↩P20 — the Broken Ring's other half, a reef now | Gray Sea | UNCLAIMED | D | P20 art | 🆕 |
-| SV30 | **Escaped-experiment spoor** — not a wreck: a Helix transport crate split open from inside, tracks leading into the fungus | MycoticJungle · HorrorWastes | Helix | E–F | `AncientMetalCrate` broken · `Filth_Blood` trail · one `GR_` hybrid alive on the map | ✅ |
+| SV30 | **Escaped-experiment spoor** — not a wreck: a Helix transport crate split open from inside, tracks leading into the fungus | MycoticJungle · nightside | Helix | E–F | `AncientMetalCrate` broken · `Filth_Blood` trail · one `GR_` hybrid alive on the map | ✅ |
 | SV31 | **The retrieval party** — six Helix agents in Excellent gear, frozen mid-stride: the cold got them first | Crags · FungalForest | Helix | E–F | `Jawa_Helix_Grunt` corpses (min Excellent gear — **the richest corpse loot on the planet**) | ✅ |
 | SV32 | **Vault forecourt** ↩P9 — a sealed door, a plaza, nothing opens | Crags · Badlands | Arsenal | B, F | authored | 🆕 (dungeons arc) |
 | SV33 | **The heater convoy that stopped** — six heaters on sledges, fuel gone, a Wookiee crew that almost made it | Crags | UNCLAIMED | F | `Heater` ×6 · `Jawa_Wildsteam_*` corpses (furred — they lasted longest) | ✅ |
@@ -378,7 +378,7 @@ these are the **specific set-pieces** a tile can be *about*._
 | NA24 | **Glowing agarilux grove** — `AB_GlowingAgarilux` / `AB_LuminescentTree` at 5×: light in the failing dark | AB_MycoticJungle | E | flora roster | ✅ |
 | NA25 | **The spore bubble** — one `AB_AgariluxPrime`, radius-8 gas, ringed by dead things | AB_MycoticJungle | E | flora roster + corpses | ✅ |
 | NA26 | **Tinkle-grass field** — `AB_TinkleGrass` in a hollow; the Choir Wind ↩W18 has somewhere to live | AB_MycoticJungle | E | flora roster | ✅ |
-| NA27 | **Crystal field** — `CrystalBig` / `CrystalShard` / `BMT_CrystaltipBrambles` at 4×, glow mineral not alive (owner 2026-08-30) | BMT_CrystalCaverns · PropaneLakes | F | flora roster · `TreeCrystal` | ✅ |
+| NA27 | **Crystal field** — `CrystalBig` / `CrystalShard` / `BMT_CrystaltipBrambles` at 4×, mineral light, including living sentient crystals in the Lantern Deeps (owner 2026-12-01) | BMT_CrystalCaverns · PropaneLakes | F | flora roster · `TreeCrystal` | ✅ |
 | NA28 | **The propane lakes** — liquid fuel that kills by cold alone | AB_PropaneLakes | F | `AB_PropaneLake` terrain | ✅ |
 | NA29 | **Flash-frozen forest** — `AB_FlashFrozenTree` at 10×: a wood that died in a second | AB_RockyCrags | F | flora roster | ✅ |
 | NA30 | **Crag defiles** — vertical relief, ambush geometry | AB_RockyCrags | F | Geological Landforms | ✅ |
@@ -417,7 +417,7 @@ _Band-locked. One colossal per region (`Alien_Bestiary.md` 3.11). **A lair is a 
 | GB17 | **Lanternwhale lane** — the largest living thing, trailing blue lanterns; navigate by it | Gray Sea | UNCLAIMED | D | Lanternwhale (40) | 🆕 |
 | GB18 | **Blizzarisk clutch** — `AA_BlizzariskClutchMother` and her eggs in a fungal hollow; the Egg Sands ↩W13 inverted for the cold | FungalForest · Crags | UNCLAIMED | E–F | Alpha Animals cold list | ✅ |
 | GB19 | **Frostweaver galleries** — `BMT_FrostweaverSpider` webs across a defile; passable at a cost | FungalForest · Crags | UNCLAIMED | E–F | Biomes! Caverns | ✅ |
-| GB20 | **Hoarfrost mastodon herd** — `BMT_HoarfrostMastodon`, the nightside's bantha | Crags · HorrorWastes | UNCLAIMED | F | Biomes! Caverns | ✅ |
+| GB20 | **Hoarfrost mastodon herd** — `BMT_HoarfrostMastodon`, the nightside's bantha | Crags · nightside | UNCLAIMED | F | Biomes! Caverns | ✅ |
 | GB21 | **Frostbound behemoth** — `AA_FrostboundBehemoth`, one, asleep in a crystal cavern | BMT_CrystalCaverns | UNCLAIMED | F | Alpha Animals | ✅ |
 | GB22 | **The crags' manhunters** — most creatures manhunt on arrival (`02_world.md`); the augmentation is the *arrival*: a pack already circling the landing zone | AB_RockyCrags | Ishko | F | biome fauna + arrival script | ✅ / 🆕 |
 | GB23 | **Sookal calm** — balm-cats at the oasis; the oasis feels safe because they make you feel that way | ZBiome_DesertOasis | UNCLAIMED | B | VGE Catrabbit (A-grade reclassify) | ✅ |
@@ -482,7 +482,7 @@ manifest names the faction; no `map.ParentFaction` read is involved._
 | GA15 | **Foundry surface watch** — a soldier-drone pair and a sonic emplacement at RS20 | Badlands · Volcano | Geonosian | A–B | `Jawa_Geonosian_Heavy` ×2 | 🔶 |
 | GA16 | **Bowcaster watch** — a Wildsteam hunter in a tree platform; the freehold's only fortification | jungle | Wildsteam | A | platform prop + `Jawa_Wildsteam_Grunt` | 🔶 |
 | GA17 | **Harbour battery** — the Compact's one heavy gun facing the sea (the sando, not you) | shore | Deepwater | D | `Turret_AutocannonTurret` facing water | ✅ |
-| GA18 | **Helix prototype guardian** — one engineered thing on a chain at the lab door | HorrorWastes · MycoticJungle | Helix | E–F | one `GR_` hybrid + Anomaly restraint furniture | ✅ |
+| GA18 | **Helix prototype guardian** — one engineered thing on a chain at the lab door | Nightside · MycoticJungle | Helix | E–F | one `GR_` hybrid + Anomaly restraint furniture | ✅ |
 | GA19 | **Dormant guardian line** — Arsenal mechs in a row across a vault approach, asleep until you are close ↩C4 | Crags | Forgotten Arsenal | F | `GenStep_ScatterAncientMechs` dormant | ✅ |
 | GA20 | **Tiny garrison** — the owner's phrase, literal: a 4×4 bunker, two pawns, a flag, a kettle. Any faction. The smallest possible "this is ours" | any | any | any | `AM_Entrance_Bunker` + 2 cast + a faction banner (Ideology `Ideogram`) | 🔶 — **one template, twelve casts** |
 | GA21 | **Watchtower** — a tower and one pawn who sees you before you see them; a flare goes up | any | any owned | any | tower prop (VFEPD industrial) + 1 cast + `Flare` | 🔶 |
@@ -509,7 +509,7 @@ Pens hold what the faction's culture rides, eats, fights or sells._
 | BR11 | **Scalefish hatchery** — the Compact farms the sea: pens in the shallows, mee/faa fry | shore | Deepwater | A, D | Odyssey fishing zones · scalefish defs (🆕) | 🔶 / 🆕 |
 | BR12 | **Wildpod herding camp** — the Wildsteam's whole claim: a camp on the pod's route, a beast-handler with a bond, no fence (you cannot fence a wildpod) | jungle | Wildsteam | A | `Jawa_Wildsteam_Specialist` + `AA_Wildpod` | ✅ |
 | BR13 | **Yobshrimp beds** — bottom-feeders farmed for carcass-cleaning; the Compact's sanitation | shore | Deepwater | D | swarm defs (🆕) | 🆕 |
-| BR14 | **Growth-vat hall** — Helix breeds the labour-line; the vats are the pens | HorrorWastes | Helix | E–F | Biotech growth vats · `Jawa_Helix_Heavy` brute-stock | ✅ |
+| BR14 | **Growth-vat hall** — Helix breeds the labour-line; the vats are the pens | Nightside | Helix | E–F | Biotech growth vats · `Jawa_Helix_Heavy` brute-stock | ✅ |
 | BR15 | **Hunting lodge** ↩P12 — trophy hall, kennels, cold room; something still uses the kennels | AridShrubland · Grasslands | Ishko / Blackstar | B | rimplace template | 🔶 |
 | BR16 | **Pikka colony** — camp-cats that are just *around*; every settled tile's ambient life-signal | any settled | any | any | VGE Chickencat ×6 free-roaming | ✅ — **add to every RS row's cast by default** |
 | BR17 | **Veska breeder** — the best domestic animal on the planet, and one Homesteader breeds them; a queue of buyers | AridShrubland | Homestead | B–C | VGE Catwolf + kennels + `trades: true` | ✅ |
@@ -622,7 +622,7 @@ distinct augmentations, of which roughly three-quarters need **no new def**.
 
 | axis | thin where | why it matters here |
 |---|---|---|
-| **Band D–F territory** | Only Helix, Free Droid and the Arsenal are placed nightside; Helix's dossier says HorrorWastes/mycoid but names no *architecture* beyond "sterile labs" | RS27–29, GA18, BR14 are inferred from `pawnkind_roster.md` gear tiers, not from a dwelling description. The nightside RESIDENTS column is the weakest in the matrix |
+| **Band D–F territory** | Only Helix, Free Droid and the Arsenal are placed nightside; Helix works on the nightside and in the mycotic jungle but names no *architecture* beyond "sterile labs" | RS27–29, GA18, BR14 are inferred from `pawnkind_roster.md` gear tiers, not from a dwelling description. The nightside RESIDENTS column is the weakest in the matrix |
 | **Wildsteam, Deepwater dwellings** | `faction_roster_v2.md` gives economy and species; "tree-integrated freeholds" and "stilt houses" are my reading of "open tree-integrated" / "amphibian coalition" | RS22–26 need the owner's LOOK — these are exactly the "options he must LOOK at" that should ship as a savegame grid |
 | **Vehicles as wrecks** | `required_mods.md` adopts Vehicle Framework/VVE for *player mobility* and VehicleRaid for the Empire; nothing says whether a vehicle can spawn disabled as a prop. Zero "wagon" hits anywhere | SV38 (the owner's "broken/mashed wagons") is 🔶/🆕 until someone measures VF's wreck state |
 | **Sea beasts** | ruled art, no defs (`sea_beasts_roster.md` "Next") | every GB15–17, SK10–11, TR16, BR11/13 row is 🆕 pending that def pass |

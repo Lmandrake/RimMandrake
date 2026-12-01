@@ -237,8 +237,8 @@ answers* = `design/RimMandrake/designer_codex_2026-11-09/TheRot/ANSWERS_OWNER.md
 | The Sheen: emitted, not received; "the biome's border is enforced by its own breath" | sheet §3 | kept as weather in 0.1.0; the border by breath moved (→ 0.2.0), quoted | | |
 | The milk: ponds and streams of not-water | sheet §3 | kept | | |
 | The rot clock: raw meat gone within a day | sheet §3, §5 | kept, quoted | | |
-| Only walled and roofed rooms are exempt; a lean-to will not save your meat | kit, owner card 2 | kept | | |
-| Digestion pauses for frozen stock | cleanse owner_pages | kept as the default; the cleanse's question to him stands | | Frozen meat digested too: the sheet's "for certain", and a harsher larder. |
+| Fast spoilage | Owner, 2026-12-01 | Throughout the Rot and wherever living mat is present. Meat left on ground makes mat in the Rot. | | |
+| Freezing and fast spoilage | cleanse owner_pages | The 2026-12-01 answer sets where fast spoilage acts. How it interacts with freezing is open. | | |
 | All-fungus flora; no conventional plants | sheet §4, §6 | kept | | |
 | The Agarilux Prime, "celebrated"; it feeds on what it kills | sheet §4 | kept, quoted | | |
 | A generic defender-plant pattern for the planet | sheet §4 | folded into shared machinery | | |
@@ -347,7 +347,7 @@ answers* = `design/RimMandrake/designer_codex_2026-11-09/TheRot/ANSWERS_OWNER.md
 | "The Sheen marks you" as a bar | bars draft | moved (→ 0.2.0) | | |
 | Exports for the Slime | sheet §7 | kept in "later" | | |
 | The gourmet line | sheet §7 | kept in "later" | | |
-| The pale tree: "a door ajar"; cap two | sheet §7; kit M8, owner card 4 | kept in "later" | | |
+| The pale tree | sheet §7; kit M8 | No Force ability in campaign v1 (owner, 2026-12-01). | | |
 | The spore-warfare kit: thrown thrumbungus, mantis scythe, chitin helmet | sheet §7b | weapon and helmet moved (→ 0.2.0); the scythe not found built | | |
 | Blastpod to chemfuel, wild only | sheet §7b | moved (cleanse next version → 0.2.0), quoted; asked | Corrected by the second reader: the first read had 0.1.0. The built plant cannot grow at the Rot's temperatures. | |
 | The fungal power generator | sheet §7b | lost (cut: "that's stupid") | | |
@@ -407,7 +407,7 @@ answers* = `design/RimMandrake/designer_codex_2026-11-09/TheRot/ANSWERS_OWNER.md
 | His reason for the tea's limits: *"a pilgrimage industry, rate-limited so it never becomes routine"* | kit, owner card 1 | kept with the ageless cup (0.2.0) | | |
 | The rot scope's precedent: *"the biome makes you engineer"* | kit, owner card 2 | kept, line carried here | | |
 | The conscience as he framed it: *"selling a part of yourself"* | kit, owner card 6 | kept in "later" (the first read's row), line carried here | | |
-| The pale tree at cap two: *"a real minor kit, not just a door ajar"*; and its feeling *"that you really should find someone to train you"* | kit, owner card 4; sheet §7 | kept in "later" | | |
+| **REPLACED 2026-12-01** (OR-11, “No Force in version one”). *"a real minor kit, not just a door ajar"*; *"that you really should find someone to train you"* | kit, owner card 4; sheet §7 | Historical words. | | |
 | The Force named in the free pale tree's text; taken out, and patched back in the campaign | review §1 | kept as a build fact (done) | | |
 | The yssomar, the wound-bearer: *"a hill of grey-lilac caps over a long body like coral grown over a beached whale... its hide a patchwork of healed scars that are not its own"*; *"the one giant whose danger is your own violence"* | review §3 | lost (not chosen 2026-10-02; *"no yssomar is built"*) | He chose the gut that walks. | |
 | Its hook: old blaster burns *"the ship's Narrator recognises as the pattern of its own guns"* | review §3 | lost with it | A ship idea, and not his pick. Listed, not revived. | |

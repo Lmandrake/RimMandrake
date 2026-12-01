@@ -4,10 +4,10 @@ feature: tellurox-race
 absorbed: HelixTellurox (dying id rsw.helixtellurox) folded into SWBestiary at Defs/HelixTellurox/ThingDefs_Races/Races_Tellurox.xml in Sprint wave A (commit 247cd6d40) — no longer ships alone.
 deps: none
 list: minimal
-status-hint: Tellurox — Ascendant Helix labour-line draft/pack animal with a PERMANENT non-molting shell; first-rate plate only from slaughtering a mature working animal, never a shear cycle. Not yet wired into HorrorWastes' curated wild-spawn cast (owner-documented follow-up, out of scope here).
+status-hint: Tellurox — Ascendant Helix labour-line draft/pack animal with a PERMANENT non-molting shell; first-rate plate only from slaughtering a mature working animal, never a shear cycle. The Horror Wastes biome has dissolved (owner, 2026-12-01).
 
 ## must be true
-- RSW_TelluroxRace (ThingDef, ParentName AnimalThingBase) exists as a tameable, pack/herd animal with ComfyTemperatureMin -60 (cold-hardy for HorrorWastes) and butcherProducts including RSW_TelluroxShell x6 via the `<li><thingDef>` cross-ref form, not the `<RSW_TelluroxShell6>` collapsed form the file's own comment warns breaks corpse-gen.
+- RSW_TelluroxRace (ThingDef, ParentName AnimalThingBase) exists as a tameable, pack/herd animal with ComfyTemperatureMin -60 (cold-hardy) and butcherProducts including RSW_TelluroxShell x6 via the `<li><thingDef>` cross-ref form, not the `<RSW_TelluroxShell6>` collapsed form the file's own comment warns breaks corpse-gen.
 - RSW_TelluroxShell (ThingDef, ParentName LeatherBase) is a stuff-capable material with StuffPower_Armor_Sharp 1.65 and commonality 0.04.
 - RSW_Tellurox (PawnKindDef, ParentName AnimalKindBase) resolves race=RSW_TelluroxRace and has 3 lifeStages, each pointing texPath Things/Pawn/Animal/Tellurox/Tellurox (the one real texture on disk) with drawSize 1.3/2.0/2.6.
 - The mod has no third-party dependency and no C# — it is pure content, so this walk is entirely [L]/[D]/[B].

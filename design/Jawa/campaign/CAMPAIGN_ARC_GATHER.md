@@ -39,7 +39,9 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 > "**The player's Rakatan gravship flying around agitating the Empire is exactly the danger it fears — so it dislikes the player at first and hides from them for a long while.**" — `design/Jawa/worldbuilding/biomes/the_rust_cathedral.md` §7b amendment 2026-09-10
 > Stage table (0 WARY / 1 TOLERATED / 2 VOUCHED / 3 REVEALED) — `design/Jawa/cathedral_concealment_arc_spec.md` §1.
 
-**G8 — the Spire is the Key (main-line beat).** `RULED (2026-09-12 plot sitting, owner verbatim; commit 919d5c155)`
+**G8 — the War Lab door.** The Spire codes open the intact door. The crew can enter without them through an Imperial breach.
+
+> **REPLACED 2026-12-01** for exclusive entry (OR-02, “Empire breach lets them in”). Owner, 2026-09-12:
 > "This is the Key that opens the frozen War Base beneath the Propane Lake on the antipodal node. The Dark Spire was the command center for the Rakatan surface level machine, so the command codes are the only way into the base after it's revealed by the melting event." … "The command codes CANNOT be granted by the cathedral. They are on an isolated system within the command center (dark spire) and were never ceeded to the cathedral." — `design/Jawa/worldbuilding/ashfall_research_base.md` §6
 
 **G9 — the crater event (the lake's ending).** `RULED (ANCIENT_WAR_LAB_1 rulings + amendment 2026-09-12)`
@@ -69,7 +71,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 
 **G16 — spine ORDER.** `RULED in part (2026-10-10) / INFERRED`
 - The item's own beat order ("the yard → the theft → getting it off the ground → the pressures → the Antiquities ladder → the Cathedral thaw → the Spire/the Key → the crater event → the war lab → the Reclamation → the open end") is the sitting brief's phrasing, not a ruled sequence — `infrastructure/state/items/CAMPAIGN_STORY_SITTING_1.md`.
-- Cathedral-arc vs Spire order: RULED 2026-10-10, hard order — Cathedral trust → Spire entry → codes → war lab (card 7; G10).
+- Cathedral-arc vs Spire order: RULED 2026-10-10, crew-led entry follows Cathedral trust → Spire entry → codes → War Lab (card 7; G10). If the Empire breaks in first, the crew can enter without the codes.
 - Crater-event timing vs the Spire: RULED 2026-10-10 — the lake may end first; the lab is revealed but stays shut, and an Imperial garrison must be beaten before the codes are used (card 8; G9).
 - Crater-event timing vs the Reclamation: RULED 2026-10-10 — either order, fully independent (card 12).
 - Reclamation trigger: RULED 2026-10-10 — a count of woken ancients (card 13; G12).
@@ -218,7 +220,7 @@ Status tags: `RULED (date, where)` · `DRAFTED (by whom, agreed?)` ·
 ## 5. Transitions — the tone/experience each is supposed to have
 
 **G70 — the flood witness (Cracked Lands).** `RULED (design 2026-09-10; restructured 2026-09-12)`
-> "the flood mostly won't happen while the player is in the canyons, so the plot organizes an event where they witness it at least once." · Ruled: "lethality has an injury+knockdown ceiling (no outright deaths), and the witness route is the declinable Moisture Farmer INVITATION with a re-offering scheduler." — `infrastructure/state/items/FLOOD_WITNESS_EVENT_1.md`. Tone: "disaster and fertilizer; death, then soil, then the bloom."
+> "the flood mostly won't happen while the player is in the canyons, so the plot organizes an event where they witness it at least once." The declinable Moisture Farmer invitation can be offered again. The witnessed and ordinary later floods can kill (owner, 2026-12-01). Tone: "disaster and fertilizer; death, then soil, then the bloom."
 
 **G71 — the crater event.** `RULED` — "no one will miss it. We will effectively have a 'cut scene.' It's big enough that everyone on the planet will notice in some way." (G9). Experience: the planet reacting, every region noticing, then the cut to the crater (card 4, 2026-10-10, by question card).
 

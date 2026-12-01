@@ -202,8 +202,8 @@ Steel deep deposit (F11). That is the whole of "things like iron".
 | **Contagion** | gallium | F7 off Red Spore shells | none | PROMISED `design/concepts/Contagion/rewrite_choices.md (old Contagion sheet; deleted 2026-11-28):210` |
 | **Sump** | mixed (bones, sunken machines) | F9 dig strata | `RUT_DigShaft`, `RUT_DigStratumTable` | BUILT |
 | | deepchem | F11 deep, this biome only | `VCHE_Deepchem` | PROPOSED (tar country) |
+| **Poison Forest and the Rot** | helixien gas | Junker and wreck sites | `VHGE_Helixien` | Owner, 2026-12-01 |
 | **Propane Lake (the Chill)** | rime nodules (propane) | F7 plant | none | PROMISED `the_propane_lakes.md:47,140` |
-| | helixien gas | F11 deep, this biome only | `VHGE_Helixien` | PROPOSED |
 | | ⛔ kyber | — | — | RULED out `the_propane_lakes.md:141` |
 | **Webwork** | hyperweave | F7 knotted silk vein, this biome only | `RUT_Webwork_SilkKnot` | BUILT; leaks planet-wide (§4) |
 | **Greentide / Fever Wood** | hardwood, wood | mineable heartwood (not a mineral) | `RUT_GreatboleHeartwood`, `RUT_FeverTrunkHeartwood` | BUILT |
@@ -235,7 +235,7 @@ All of these are weight changes (zeroing a field), never def deletions, so saves
 | global scatter → 0 | all six `KOTOR_Mineable*` (ours, Armoury), `LKBeskar_Ore`, `LKPureBeskar_Ore`, `LKDurasteel_Ore` | canon metals are salvage-only |
 | global scatter → 0, biome GenStep instead | `RUT_Webwork_SilkKnot` | our own leak: a Webwork material on every map |
 | `DA_MineableSteelBeetle` | — | yields Steel; harmless, leave (and its mod is UNMEASURED in the current list) |
-| deep weight → home biome only (C#) | Gold, Silver, Uranium, Jade, Plasteel → 0 or home; `RUT_Lanternstone`/`RM_Lanternstone` → Lantern Deeps; `RUT_LivePatternMetal` → Rust Cathedral; `VCHE_Deepchem` → Sump; `VHGE_Helixien` → Propane Lake; jewelry gems → Lantern Deeps; amber/fossil → Flooded Canyon | deep resources are chosen at scan time with no biome gate |
+| deep weight → home biome only (C#) | Gold, Silver, Uranium, Jade, Plasteel → 0 or home; `RUT_Lanternstone`/`RM_Lanternstone` → Lantern Deeps; `RUT_LivePatternMetal` → Rust Cathedral; `VCHE_Deepchem` → Sump; `VHGE_Helixien` → Junker and wreck sites in the Poison Forest and the Rot; jewelry gems → Lantern Deeps; amber/fossil → Flooded Canyon | deep resources are chosen at scan time with no biome gate |
 | deep weight → 0 | `OuterRim_Beskar`, `OuterRim_PureBeskar`, `OuterRim_Durasteel`, `KOTOR_IngotCortosis`, `KOTOR_RawRhydonium`, `KOTOR_Tibanna`, `OuterRim_Tibanna` | salvage-only metals; tibanna is beldon-only |
 | meteorite pool | every confined or salvage-only mineable leaves `ThingSetMaker_Meteorite`'s pool | otherwise a meteor drops Beskar anywhere |
 | Odyssey "mineral rich" mutator | add the same defs to `TileMutatorDef.resourceBlacklist` | the mutator picks any `isResourceRock` mineable per tile |

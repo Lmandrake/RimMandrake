@@ -5,14 +5,12 @@ _Names ruled by the owner at the naming sitting, 2026-09-10. Source/course/fate 
 ## OWNER RULINGS — 2026-09-10 sitting (resolves the 4 conflicts; naming still open)
 
 1. **FULL R1 OUTFLOW.** Every Scald river is an OUTFLOW — the Scald is the perched
-   source, not a sink. This overrides the draft's "seven in, one out" compromise AND
-   the frozen `the_scald.md` "eight rivers in, none out" line (owner override of a
-   frozen sheet, recorded here). Owner believes the current game map already encodes
+   source of five rivers, reaffirmed 2026-12-01. Owner believes the current game map already encodes
    this (riverDist re-graded) — **UNVERIFIED: `tiles.csv` carries no riverDist; the
    check is the canonical save's `tileRiverDistances` or the live game, and is now
    the first step of `SCALD_RIVER_REPAINT_1`.**
 2. **The Notch / largest river = R02 Duskflow** — longest (91 tiles), the one
-   river reaching open sea (the Twilight Sea).
+   Scald river named here as reaching the Twilight Sea.
 3. **R03 IS a river** (not a coolant loop). The old "coolant leak flowing into the
    Scald" briefing is **RETIRED**. New canon (refined at the 2026-09-10 question-card
    sitting): the Scald was **always the terramanufacture design's intended coolant
@@ -85,45 +83,37 @@ droids at the crust. The Greentide's "every river ends in a grave" made literal 
 **Character.** The dayside's great dying river — glass-clear at the top, milk and brine at the
 end. Data and lore agree (no Scald contact).
 
-### R02 — Duskflow · HugeRiver · 91 tiles · reaches Twilight Sea AND the Scald
+### R02 — Duskflow · HugeRiver · 91 tiles · Scald outflow to the Twilight Sea
 **Source (lore).** The Scald's notch — the perched lake spilling ~5,000 units through the Spine —
 joined by Dew Horn tributaries (1,473 m). **Course.** Greentide gorge, a dry Shrubland crossing
 (Dew Belt), the Fever Wood mangals, Greentide again, then the Miasma proper: 22 mangrove
-tiles of stilt-roots and breath-tide. **Fate.** The **Twilight Sea** (tile 3450) — the one
-river on Ash'karr that runs source-to-sea whole. **Character.** The planet's artery; the
+tiles of stilt-roots and breath-tide. **Fate.** The **Twilight Sea** (tile 3450). **Character.** The planet's artery; the
 Wildsteam pilgrim road; the flotsam yard's supplier.
-⚠️ **Conflict.** The data has four separate arms of R02 *entering* the Scald (tiles 17342,
-15175, 2931, 1310, all −350 m) and one arm reaching the Twilight Sea; the ruling wants ONE
-outflow through ONE notch. Reconcile: one of the four Scald contacts is the Notch (recommend
-17342, the LargeRiver-class edge); the other three are Spine runoff *into* the pan and stay
-inflows. Which is a repaint call.
+The elevation snapshot shows four contacts at the Scald's painted height.
+The lore gives R02 an outward course. See the river-direction ruling above.
 
-### R03 — Rustwave · HugeRiver · 32 tiles · reaches the Scald
+### R03 — Rustwave · HugeRiver · 32 tiles · Scald outflow
 **Source (lore).** The Scald's Anvil rim. **Course.** Greentide, then eight tiles of
 **coolant canal** through the Rust Cathedral (ruled: not water — coolant, eels, the hum), three
 tiles of the Scarlands' leaking plumbing (its sheet flags them: nothing should flow there), a
 Greentide reach, and a mangal stand. **Fate.** Dies at 71 m in a Dune Sea mangrove sump — a
 Miasma in miniature with no sea behind it. **Character.** The river that runs *through the
 machine*: highest measured flow on the planet (28,936), and the Jawa will not drink below the
-Cathedral. ⚠️ **Conflict.** Data: source at 71 m, mouth in the Scald. R1 reading: Scald →
-sump. If R02 is the Notch, R03 must be an INFLOW (a perched lake has one spill), and its
-"source" reverts to the 71 m mangal end — a swamp feeding a canal feeding a crater, which reads
-badly. Recommend: R03 is the **coolant loop**, not a river at all — the Cathedral draws Scald
-water, and the Scald end is an intake. Owner rules.
+Cathedral.
 
 ### R04 — the Braid · Creek · 11 tiles · terminal basin
 Three gorge heads (991/733/461 m) braid into one Greentide creek in the Dune Sea and die at
 84 m without leaving the gorge. A nursery reach for Gnawers; no faction water. Sibling of
 R14 (same gorge country, lat −16..−22).
 
-### R05 — the Feverwash · River · 11 tiles · reaches the Scald
+### R05 — the Feverwash · River · 11 tiles · Scald outflow
 **Lore.** Off the Scald's Fever Wood rim, a Greentide run into a Fever Wood mangal where it
 dies at 26 m — a brackish sump the Wildsteam count among their pilgrim channels. Twin of R06.
 ⚠️ Data has it entering the Scald at 8493; see Conflicts.
 
-### R06 — the Stiltwater · River · 10 tiles · reaches the Scald
+### R06 — the Stiltwater · River · 10 tiles · Scald outflow
 **Lore.** Same rim, same fate (13 m, three mangrove tiles of stilt-roots). The pair are the
-Scald's two "short spills" — or two inflows, depending on the notch ruling. Data: enters the
+Scald's two short spills. Data: enters the
 Scald at 19369.
 
 ### R07 — the Redthread · Creek · 7 tiles · terminal basin
@@ -148,12 +138,10 @@ never reaches it — the Jawa joke is the name. Agrees with lore.
 Ashfall Range peak (1,627 m) through Shrubland and one Cracked Lands tile — water chimes ring
 in the crack before the flood — to the Grey Sea at 16897. Agrees with lore.
 
-### R12 — the Catch · Creek · 5 tiles · reaches the Scald
-Two heads on the Cratercrown (1,587/1,407 m) through the Contagion and Greentide into the
-pan at 11943 — the **steam-catch runnel**: the Scald's breath falling straight back into the
-Scald. ⚠️ Data: inflow. R1: outflow. Recommend it stays an INFLOW in the lore (a 5-tile creek
-climbing 1,900 m out of a lake cannot be told), the cleanest case for "the Scald's outflow is
-its steam."
+### R12 — the Catch · Creek · 5 tiles · Scald outflow
+
+The Catch flows outward in the lore. The elevation snapshot showed two Cratercrown
+contacts and the Scald contact at tile 11943.
 
 ### R13 — the Hushwater · Creek · 5 tiles · terminal basin
 A Shrubland creek in the Dune Sea's sunward tail near the Anvil (612 m → 1 m): fog-fed,
@@ -170,17 +158,12 @@ Two tiles, 287 m to 145 m, Greentide. Two steps and it is gone.
 
 ## Conflicts — data vs the perched-Scald ruling
 
-1. **Every Scald contact reads as INFLOW** (9 edges, 8 distinct shore tiles, 5 rivers; the
-   Scald is −350 m, the planet's floor). The ruling says the Scald spills through ONE notch. The
-   frozen `the_scald.md` says "eight rivers in, none out." Reconciliation offered: the eight
-   shore contacts ARE the sheet's "eight rivers" (R02×4, R03, R05, R06, R12); ONE of them is
-   the Notch (R02's 17342 edge) and the ruling's "largest river" is **Duskflow** to the
-   Twilight Sea; the other seven stay inflows. This amends `the_scald.md` §3/§5 by one word
-   ("seven in, one out") and leaves R1 intact.
-2. **R03 (Ironwater)**: max flow 28,936 — numerically the largest — but 32 tiles ending in an
-   inland sump. If "largest" means flow, R03 is the Notch and R02 is not. Recommend length +
-   sea-reach decides (R02).
-3. **R12 (Catchrun)**: outflow reading is physically untellable; keep inflow.
+1. **Scald river direction.** R02, R03, R05, R06 and R12 flow out in the lore.
+   The elevation snapshot put the Scald at the planet's floor. River direction in
+   the map is measured from `riverDist`.
+2. **Duskflow (R02)** is the longest river and reaches the Twilight Sea.
+3. **The Catch (R12)** is one of the five Scald outflows.
+
 4. **Foliage**: the ruling says Scald rivers carry Feralisk jungle / Greater Swamp; the paint
    carries the Greentide (`BiomeCypreJungle`). The Greentide sheet's lush-rule amendment already
    owns dayside river lines — no action, noted for the sitting.

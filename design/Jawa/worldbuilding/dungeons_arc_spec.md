@@ -162,7 +162,7 @@ what you came in to.** The socket is inside the door, so the order is forced.
 |---|---|---|---|---|
 | 1 | **Reveal** (the ground key) | a route opens the ground: the lake's ending, an early blast, or Routes 2 to 5 | `groundOpen`; the door can be seen | 2026-09-12 and 2026-09-27 rulings; `the_chill_warlab_routes_spec_2026-09-27.md` |
 | 2 | **Garrison, if early** | beating it. Only a blast with no codes in hand posts one | nothing, until the last guard is down | card 8; `warlab_garrison_early_blast_2026-11-01.md` §4 |
-| 3 | **The codes** (the door key) | `RUT_RakatanCommandCodes` used at the lab | the door opens. The crew stands in the approach band, and the complex is still dormant | 2026-09-12: *"the command codes are the only way into the base"*; card 7 |
+| 3 | **The codes** (the door key) | `RUT_RakatanCommandCodes` used at the lab | the door opens. The crew stands in the approach band, and the complex is still dormant | 2026-12-01: codes open the intact door. An Imperial breach (Route 6) gives access without them. |
 | 4 | **The core socket** (the wake) | an `AIPersonaCore` seated. One-way | inner passages open, guardians wake, and the 15-day stasis clock of §2.10 starts. Everything past here is §2.10 | 2026-08-30 and 2026-09-01 rulings |
 
 - **Why the wake starts the clock.** Nothing here is a third key to the lab. Gate 4 is the
@@ -262,8 +262,8 @@ children," the droids.**
 
 - **Cathedral trust opens the Spire, not the war lab** (card 7, typed):
   *"Earning the Cathedral's trust allows you to enter the Spire to obtain the
-  codes needed to get into the War Lab"*. Order: Cathedral trust → Spire entry
-  → codes → war lab. The Cathedral still never grants the codes themselves
+  codes needed to get into the War Lab"*. Crew-led route: Cathedral trust → Spire entry
+  → codes → War Lab. Route 6 admits the crew through the Empire's breach without codes. The Cathedral still never grants the codes themselves
   (`ashfall_research_base.md` §6).
 - **The strike target is the war lab: the frozen original Assailants** (card
   11, decision taken by question card). Why the Cathedral wants it (card 1,
@@ -585,7 +585,7 @@ PROPOSAL — that flag is now stale; the table below is the accepted siting.
 | V1 | ~~678~~ **11353** | Rust Cathedral (core) | ① garrison | `AncientGarrison` (stays recorded at 678 — see note) | inside the 236-tile Cathedral biome, Arsenal's densest ground; 9.4° from **No Owner** (FDE) — desecration risk. **Re-sited 2026-09-18, `VAULT_THAW_FIXED_TILES_UNFIREABLE_1`** (defect, not a design change): tile 678 measured `biome=Ocean, waterCovered=true` live — a land dungeon site cannot generate there. 11353 is the nearest tile in the same 236-tile `RUT_RustCathedral` cluster (1.45° away, elev/temp essentially identical), settlement-free. Live-reconfirmation that 11353 itself is still land is owed — the CSV this table was built from has now been shown able to drift from the live/frozen world. The pre-authored `AncientGarrison` landmark is unmoved at 678 and is now decoupled from the site tile; see `gen_vault_quests.py`'s header comment. |
 | V2 | 4000 | Scorch (Cathedral halo) | ① outer works | `AncientLaunchSite` | pollution-halo ring; 3.1° from **No Owner** — the vault the Enclaves actively contest; pairs with V1 as an outer-works/core demo if wanted |
 | V3 | 9167 | Fall Line | ① garrison, route-spread | `AncientGarrison` | 49° of arc from V1, independent of the Cathedral trip; sits on the Empire's Ashgarrison chokepoint — Imperial patrol territory |
-| V4 | 17461 | Deadstone | ② flesh loose | `AncientWarehouse` | `HorrorWastes` bioweapon-class ground, warm edge of the band (−35.5 °C) — reachable without a deep-nightside trip; 15.0° from the Ascendant Helix's Site Aurek |
+| V4 | 17461 | Deadstone | ② flesh loose | `AncientWarehouse` | Nightside ground reachable without a deep-nightside trip; 15.0° from Site Aurek. |
 | V5 | 37 | Slough | ② flesh loose, second instance | none pre-placed | `AB_GelatinousSuperorganism`, exactly on the terminator (arc 90.0°) — a second ② from the opposite play route; 10.4° from Dripstone (Homestead Defense League); needs a landmark authored |
 | V6 | 20853 | **Umbra** | ③ frozen Rakata (the one) | `AncientWarehouse` | deepest nightside of all six (−70.2 °C, arc 159.7°); farthest from any road/settlement (20.3°) — the rare scene is not a stop on the way to anywhere. Adjacent to the Assailant complex (§2.2) |
 

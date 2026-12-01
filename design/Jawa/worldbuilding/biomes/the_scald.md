@@ -82,8 +82,7 @@ mountains fence it. The heart of the dayside's hydrology (§3).
   works anyway.
 - **Volcanic heat keeps it boiling** (owner) — Sh'kaar's fire cooks the
   lake; the sun merely helps.
-- **Eight rivers in, none out** — the pan keeps the salts and returns the
-  water as sky.
+- **Five rivers leave the Scald.** The ring mountains feed the crater.
 
 ## 4. How the biology adapted — the roiling wonder
 
@@ -119,7 +118,7 @@ the dung-and-mat economy.**
 - The mats coat, the walkers mow, the dung feeds, the silver darts, the
   sails ride: one economy, wholly submerged.
 - Two faiths hold the shore and read the same scald as opposite proofs.
-- Eight rivers arrive; nothing leaves but sky.
+- Five rivers flow outward from the Scald. Rivers can reach seas.
 
 ## 6. Never true — 🔴 HARD BANS (linter-checkable)
 

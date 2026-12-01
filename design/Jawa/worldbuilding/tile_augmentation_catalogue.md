@@ -92,7 +92,7 @@ free is defenders from the owning faction** — §6.1.
 |---|---|---|---|---|---|---|---|
 | A1 | **Lone worked geyser** — one `SteamGeyser` with a running `GeothermalGenerator`, no walls | `Desert`, `ExtremeDesert`, `AridShrubland` | common 0.15 | `SteamGeyser`, `GeothermalGenerator`, `Filth_MachineBits` | none | FP | **v1** — 2 defs, `GenStep_ScatterThings` only |
 | A2 | **Derelict geothermal tap** — dead generator, `AncientPipelineSection` run, slag | as A1 | common 0.12 | + `AncientPipelineSection`, `ChunkSlagSteel` | none | FP | **v1** — same shape as A1 |
-| A3 | ⭐ **Green-gas geyser field** — the owner's example, half of it | `Desert`, `ExtremeDesert`, `Wasteland`, `Scarlands` | biome-common 0.25 | `VHGE_GasGeyser` (Vanilla Helixien Gas Expanded) | none | FP | **v1** — one `geyserCountFactor`-style mutator |
+| A3 | ⭐ **Green-gas geyser field** — the owner's example, half of it | Junker and wreck sites in the Poison Forest and the Rot | site-authored | `VHGE_GasGeyser` (Vanilla Helixien Gas Expanded) | none | LM | **v1** — one `geyserCountFactor`-style mutator |
 | A4 | ⭐ **Working helixien tap** — gas geyser + `VHGE_HelixienGenerator` + pipe, unwalled | as A3 | 0.08 | + `VHGE_HelixienGenerator`, `VHGE_HelixienPipe`, `VHGE_GasTank` | none | LM | **v1** — defs exist; power just works |
 | A5 | ⭐⭐ **Functional refinery on gas, in a structure** — the owner's example, full | as A3 | 0.04 | + `VHGE_GasPoweredRefinery` **or** `VGE_CompactRefinery` / `BiofuelRefinery`; walls | none | LM | **v2** — needs a `StructureLayoutDef` authored |
 | A6 | ⭐⭐⭐ **…with a garrison** — A5 plus faction defenders | as A3 | 0.02 | A5 + `PawnKindDef`s of the owning faction | ✅ **local faction** | LM | **v2** — blocked on §5 |

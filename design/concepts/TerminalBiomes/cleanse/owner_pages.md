@@ -41,7 +41,7 @@ Species remain rostered when attached extras stop. Existing code/defs stay behin
 My consequential defaults:
 
 - “Sea surface”: floor or neighbouring beach only; ship-only travel, no hatch.
-- Scald “perched/outflow”: stale prose; retain the terminal basin, change no world.
+- Five rivers leave the Scald (owner, 2026-12-01).
 - “Scald comfort and cost” means the beach boil both burns and comforts. The cool margin offers bathing without burns. Both stay undrinkable. The floor has hot mineral ground and ambient heat.
 - “Clean steam” means freedom from the lake’s fouling. Shared rules handle hot air.
 - “Solitary” applies to Grey animals and shore wildlife. Niim and noolim form actual shoals under the Twilight lid. Test both arrival groups and sustained movement.

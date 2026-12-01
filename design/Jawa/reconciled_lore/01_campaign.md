@@ -84,6 +84,8 @@ permanent colony lives aboard; planetary camps are disposable. Small crew
   SITUATION the clan's doctrine answers (enslave; love-gate if Jawa)
   [owner 2026-08-22].
 
+Campaign version one grants no Force ability, including from the pale tree (owner, 2026-12-01).
+
 ## Victory [owner 2026-08-30]
 
 v1 is OPEN-ENDED: the arcs provide climaxes, nothing rolls credits. The

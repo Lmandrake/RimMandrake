@@ -1797,7 +1797,7 @@ Closed-loop recyclers make the Helix siting-indifferent, but growth vats and bio
 | ~~Starting goodwill~~ | ~~0~~ **CUT FROM V1** — `FactionDef` has no goodwill field. |
 | Permanent enemy | No |
 | Target settlements | **7** (2026-08-24) |
-| Settlement distribution | 🔴 **Owner, 2026-08-24: the Helix sits where the BIOWEAPON is.** `HorrorWastes` first; then the terminator's mycoid tiles and poison forests; plus **one outpost on the ocular forest of the Scald's mountainous shore**. Still isolated, still cold, still secure — but sited on the strange life, not merely away from people |
+| Settlement distribution | 🔴 **Owner, 2026-08-24: the Helix sits where the BIOWEAPON is.** Cold Stores and Farside Station on the nightside, plus the terminator's mycoid tiles and poison forests; plus **one outpost on the ocular forest of the Scald's mountainous shore**. Still isolated, still cold, still secure — but sited on the strange life, not merely away from people |
 | Raid frequency | Low — **retrieval operations only** |
 | Caravan frequency | Low |
 | Trader types | Exotic goods, genes, medicine, implants, components |

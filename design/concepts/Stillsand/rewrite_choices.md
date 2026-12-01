@@ -401,7 +401,7 @@ three* = `biomes/stillsand_turn3_development_2026-09-30.md`; *cast bible* =
 | Eggs as water with real volume | bedazzle §4.4; cleanse | kept | | |
 | Ship contribution: biosilica lens array, egg cistern, solar catch-yard | bedazzle §6 | kept in "later" | | |
 | "Makes the emptiest biome the refuelling stop" | bedazzle §6 | lost | It meant power, not fuel; the fuel ruling of 2026-11-18 is applied instead. | |
-| "Many paths to fuel": helixien gas on deep-desert tiles | campaign lore | lost from this biome as unsupported; `UNSETTLED` in the design | No Stillsand source places a deposit. | A gas seep in the cave table: small, and it makes this a richer fuel stop. |
+| Helixien vent placement | Owner, 2026-12-01 | Junker and wreck sites in the Poison Forest and the Rot. | | |
 | Scanner readings | cleanse | moved (→ 0.2.0) | | |
 | Mod Settings | cleanse; walk | kept | | |
 

@@ -16,7 +16,7 @@ The Assailant bioweapon, left alone too long with nature, met three ends:
 
 | panel | sheet | what happened |
 |---|---|---|
-| **The Rot** | `design/concepts/TheRot/rewrite_choices.md` (old Rot sheet; deleted 2026-11-28; §7b kept verbatim in design/concepts/TheRot/old_text_carried_2026-11-28.md) | nature won — the weapon was digested; only useful genes kept |
+| **The Rot** | `design/concepts/TheRot/design.md` | The Rot grew out of the ancient weapon. Players can infer this origin. Player-facing text never states it. |
 | **The Slime** | `design/concepts/GelatinousSlime/rewrite_choices.md` (old Slime sheet; deleted 2026-11-28) | the weapon won, and victory unmade it — a living, flowing genetic database |
 | **The remnants** | *this doc* | **neither side won — the weapon is still fighting**, in two failure modes by energy regime |
 
@@ -57,10 +57,11 @@ interrupted. The machine history itself lives in the propane sheet; this doc onl
    weapon on patrol comes out of the cold. Reach: a threat you walk toward, not one that
    finds you on the dayside (BENCH reading of the encounter framing; owner may widen).
    Rides `HORRORS_RAIDING_FACTION_1`.
-3. **The Horror content goes into dungeons** — hives, dens, burrows, the sinkhole into
+3. **Horror lairs belong in nightside dungeons** — hives, dens, burrows, the sinkhole into
    the cave network, the molting crysalises, the mite-nest larders: injected onto
    nightside map tiles as Inhabited objects and dungeon templates (`fall_line.md`
-   precedent: injection layer, no new BiomeDef). Same item.
+   precedent: injection layer, no new BiomeDef). Digging in a Blue Desert quarry can also
+   release a dormant Horror onto the surface (owner, 2026-12-01).
 4. ~~The Ocular Forest stays as a named site~~ — **SUPERSEDED the same day: it is a BIOME
    again, `design/concepts/Contagion/rewrite_choices.md` (old Contagion sheet; deleted 2026-11-28) ("the Contagion")**, placed on the peaks above the green per
    the rain instrument; the custom dungeon becomes the **Ashfall Research Base**

@@ -146,7 +146,7 @@ These rules are applied in draft_matrix.csv.
      - pyrinth: Deeps plus Scald floor (minor);
      - salts: the Grey Sea and its own floor;
      - sand: Stillsand plus ExtremeDesert, as ruled;
-     - helixien: Chill crater plus Umbra.
+     - helixien: Junker and wreck sites in the Poison Forest and the Rot (owner, 2026-12-01).
 2. **Steel is the only broadly present metal.** 13 rows have no iron: the seas and sea floors, the Stillsand dunes, the Greentide and Miasma silts, the Slime, the Sump tar, and the Lantern Deeps.
 3. **The home holds across every channel.** Q3.1 ("ONLY in their home biomes") binds the surface, vein, canal, deep and river channels alike. The only channel free of homes is meteorites, and it carries metals and space ores only (card, 10-25).
 4. **Off-planet materials are 0 in every biome cell:**

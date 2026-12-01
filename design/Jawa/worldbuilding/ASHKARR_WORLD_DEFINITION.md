@@ -279,24 +279,27 @@ the ages.**
    this pass moves it. Re-measure and update canon in the same change, or the next audit
    reports a defect that is actually this ruling.
 
-4. **Genuine basins are left endorheic** — only pits shallower than 70 m are filled.
+4. **Keep closed basins.** Only pits shallower than 70 m are filled.
    🔴 Filling every depression guarantees every tile a path to the sea and makes dying
    rivers impossible; that bug produced **zero** salt pans.
 5. **Rivers end where they end** (freeze ruling R2, owner 2026-09-07). Many branches die in a
    dead salt plain, or in a tiny hypersaline pool if the branch was big when it died. **The salt
    end is the planet's direction of travel, not a law that every river has already obeyed:**
    even the Grey Sea has begun the journey towards salt flat itself.
-6. 🔴 **RIVERS DO NOT CONNECT THE BASINS** — owner, 2026-08-19: *"The rivers shouldn't
-   connect the basins, they should peter out into salt flats."* Two things enforce it:
-   evaporation is set high enough (base **900**/tile in the waste, **×0.16** inside the
-   Scald basin) to kill even the largest trunk before it reaches a sea, and **no
-   river link is ever written into a basin** — a reach that would arrive at one is a
-   terminus instead. Twilight Sea, the Grey Sea and the Scald are therefore
-   hydrologically **separate**; nothing flows between them.
-   Currently **235 termini, ~1,120 tiles of dead salt plain, 3 hypersaline pools**.
+6. **Rivers can reach seas.** Five rivers flow out of the Scald and the Miasma's rivers feed the Grey
+   Sea. Other branches still peter out in salt flats or hypersaline pools.
+
+> **REPLACED 2026-12-01** (OR-01, “Rivers may reach seas”). Owner, 2026-08-19:
+> *"The rivers shouldn't connect the basins, they should peter out into salt flats."*
+
 7. **Dayside only.** Nothing feeds the nightside; there, water is locked as ice.
 
 ## 5. Vegetation zonation — owner, 2026-08-19
+
+**Growth law (2026-12-01).** Unusually fast plant growth needs water and sufficient light wherever
+it occurs. Dayside desert plants can grow freakishly fast after a spill or irrigation. At the
+terminator, weak light can hold growth back even with water. Nightside biochemistry is different
+and nothing grows fast there.
 
 > *"the rivers should be through vicious jungles, then those are bracketed by lesser
 > jungles/marshes, then Pyrelands, then desert in the general case (variation by
@@ -481,8 +484,8 @@ curve shape and `Desert`/`AridShrubland` listed them at commonality 4.
 > former wastes tiles, the former `BMT_CrystalCaverns` tiles and the vanilla `IceSheet` tiles
 > became the anti-bullseye lobe mosaic of the Blue Desert, the Sleeping Ice and the Propane Lakes
 > (the record names the defs of that day). The Horrors themselves stay as content: nightside
-> dungeons (item 3 of the same rulings) and a raiding faction (item 2; faction work waits for
-> his word).
+> dungeons and raids. Digging in a Blue Desert quarry can release a dormant Horror onto the
+> surface (OR-14, 2026-12-01).
 
 **THE NIGHTSIDE ORDER, hot to cold:** the mycoid layer (`AB_MycoticJungle`), then the crags
 (`AB_RockyCrags`, **−30 … 0 °C**), then the cold lobe mosaic of the Blue Desert, the Sleeping
@@ -495,10 +498,11 @@ its −30 … 0 °C range is the repair (`src/RimMandrake/Utils/ashkarr_layer_ni
 recognizable really."* That is a casting constraint, not a biome boundary: whatever biome holds
 the coldest tiles, no familiar animal is cast there.
 
-**Verbatim:** *"HorrorWastes should be on the night-side where the ancient bioweapons have
-adapted to the extreme cold and produced utterly hostile lifeforms. Wasteland (and others)
-are instead contaminated by radiation and more conventional poisoning, as is the
-mechanoidintrusion layer. Different threats."*
+> **REPLACED 2026-12-01** for biome placement (OR-04, “Belt is gone”). The Horrors remain as encounters.
+> *"HorrorWastes should be on the night-side where the ancient bioweapons have
+> adapted to the extreme cold and produced utterly hostile lifeforms. Wasteland (and others)
+> are instead contaminated by radiation and more conventional poisoning, as is the
+> mechanoidintrusion layer. Different threats."*
 
 🔑 **The planet carries two separate legacies of the old war, and a reader must not merge
 them.** They look alike from orbit and mean opposite things on the ground.
@@ -506,14 +510,13 @@ them.** They look alike from orbit and mean opposite things on the ground.
 | | **BIOWEAPON — engineered life, still alive** | **CONTAMINATION — poisoned ground** |
 |---|---|---|
 | what it is | ancient bioweapons that *adapted*, and are now utterly hostile lifeforms | radiation and conventional poisoning; the weapon was used and left |
-| biomes | `AB_GelatinousSuperorganism` · `AB_OcularForest` · `Scarlands` · the Horrors' nightside dungeons (the `HorrorWastes` biome left, see above) | `Wasteland` · `AB_MechanoidIntrusion` |
+| biomes | `AB_GelatinousSuperorganism` · `AB_OcularForest` · `Scarlands` · the Rot (`AB_MycoticJungle`) · the Horrors' nightside encounters | `Wasteland` · `AB_MechanoidIntrusion` |
 | the danger | **the wildlife** | **the ground, the air, the water** |
 | anomaly entities | ✅ **may be cast here** | ⛔ **may not** |
 
-⛔ **Do not extend the bioweapon class by analogy.** `AB_MycoticJungle` (1,939 tiles),
-`AB_FeraliskInfestedJungle` (534) and `PoisonForest` (604) all *read* as infested and are
-**not** on the bioweapon list. The owner named four biomes, and one of them (`HorrorWastes`) has
-since left the planet; the list grows only on his word.
+**Design knowledge (OR-05, 2026-12-01).** The Rot grew out of the ancient Assailant weapon.
+Players can infer its origin from what they find. Player-facing text never states the connection.
+Keep the list bounded to the owner's rulings.
 
 ## 7. Factions — the LIVE roster is canon (owner ruling 2026-09-18, worldmap docs pass)
 
@@ -549,7 +552,7 @@ terminator. 🔑 **Small story-critical zones fill first**, or they starve.
 | Wildsteam Clan | `Jawa_WildsteamClan` | **9** ⚠️ *(this column said 4; the live planet measured 6 before today's additions)* | 2 on the Scald's jungles, 1 in the meridian's poison marsh, and ***Sporefall* in the Fever Wood on the road** (owner, 2026-08-24) — tropical swamp at 47 °C. 🔴 **Three added 2026-08-26 on the owner's coordinates**, each vetted with `jawa/tile_settleable` before placement and read back after: ***Bitterleaf*** (4.53S 73.71E → tile 6645, `AB_MiasmicMangrove`, 29 m, 27 °C) — ⚠️ **the clan's first COASTAL and by far its coolest seat** — 🔴 **and it sits on a 6-tile Miasma ISLAND in the Grey Sea (MEASURED 2026-09-18: no land route exists at any distance), which is the point: owner ruling 2026-09-18, verbatim** *"Island exception, AND it's kind of a prison colony where they try to reform violent offenders"* — **deliberately roadless forever; do not "fix" its road gap** (Oilpalm and Warthorn got DirtPath links the same day; Bitterleaf never does); the other eight are 38–58 °C jungle. ***Oilpalm*** (23.38N 0.00E → tile 4271, `BiomeCypreJungle`, 204 m, **58.6 °C**, on a river) — now the clan's hottest. ***Warthorn*** (19.96S 5.54W → tile 16641, `BiomeCypreJungle`, **1,128 m**, Mountainous, on a river with `CaveLakes`) — a jungle massif hold, 17.1° out from Distant Scream and the remotest seat the clan holds |
 | Blackstar Company | `Pirate` | 4 | road junctions and ruins; they follow the money |
 | Free Droid Enclaves | `Jawa_FreeDroidEnclaves` | 8 — halved around the Cathedral 2026-08-24, see §7d | 🔴 **RULED 2026-08-24, owner.** ⛔ **The one hard rule is DISTANCE FROM ORGANICS — above all from the Empire.** Within that: the **Rust Cathedral is holy to them and they are immune to its pollution and heat**, so the plateau cluster is right and *Second Speaker* now stands on Cathedral ground itself; **volcanic terrain is excellent** and at least one seat belongs on it (*The Free Charge*, moved off the Scald's jungle onto the pyroclastic conflagration above it); and **a few quiet, hidden seats on the dark side are welcome** — *The Trade Socket*, *Vent Nine*, *Coldfire*, *The Cracking Station* stay, and the barren-region ban does not bind them. ✅ Their Geonosian neighbours are the allies they share the Cathedral with, not the organics they avoid |
-| Ascendant Helix | `Jawa_AscendantHelix` | 7 | 🔴 **RULED 2026-08-24, owner: the Helix sits where the BIOWEAPON is.** `HorrorWastes`, the mycoid tiles and the poison forests of the terminator host them — *Cold Stores* and *Farside Station* in the Horror Wastes, *Site Cresh* in poison forest, *Site Aurek* on mycoid, and *The Coil* and *Quiet Lab* moved out of the Homestead belt onto terminator mycoid. ⭐ **One outpost holds the new ocular forest on the Scald's mountainous shore** (*Helix Landing*) — see §7c |
+| Ascendant Helix | `Jawa_AscendantHelix` | 7 | 🔴 **RULED 2026-08-24, owner: the Helix sits where the BIOWEAPON is.** *Cold Stores* and *Farside Station* remain on the nightside (Sleeping Ice and the Rot, respectively, in the [2026-10-20 export](../../../world/paint_inputs_2026-10-20/ASHKARR_WORLDMAP_settlements.csv)), *Site Cresh* is in poison forest, *Site Aurek* on mycoid, and *The Coil* and *Quiet Lab* moved out of the Homestead belt onto terminator mycoid. ⭐ **One outpost holds the new ocular forest on the Scald's mountainous shore** (*Helix Landing*) — see §7c |
 | the Forgotten Arsenal | `Mechanoid` | 0 | hidden; no world-map site, which is the intent |
 
 Every holding's tile and its one-line reason are in `ASHKARR_WORLDMAP_settlements.csv`.
@@ -593,7 +596,7 @@ deliberate stretch of the biome, not an oversight.
   total.** ⚠️ **Corrected the same day: this is NOT the only toxic ground on Ash'karr.** A
   measure of the live world found **1,081 tiles already polluted at a median of 0.90**
   before any of today's writes — Desert, ExtremeDesert, `AB_RockyCrags`, Wasteland, mycoid
-  and horror wastes, in 300-odd small patches. What the Cathedral now is, is the **largest
+  and the area then called Horror Wastes, in 300-odd small patches. What the Cathedral now is, is the **largest
   single block by a factor of fifteen**: 1,362 tiles planet-wide sit above 0.5, and the
   biggest connected one is **305 tiles centred on the Cathedral** — 236 the intrusion
   itself, the rest its halo spilling into the Anvil and Scorch. The next largest anywhere

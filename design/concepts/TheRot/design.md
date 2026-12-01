@@ -103,13 +103,16 @@ the ship's.
 
 Somebody puts down a crate of meat.
 
+Design knowledge: the Rot grew out of the ancient Assailant weapon. Players may infer this from what they
+find. Player-facing text never states the connection.
+
 ## The first day
 
 - **The floor is the heater.** Living mat warms a room built over it. Walls and a roof on the mat are a warm
   bedroom with nothing burning. Lay a hard floor over the mat and the warmth is gone. It helps a great deal and it
   does not make the cold trivial (owner, 2026-09-17: *"It just helps a lot."*).
-- **The rot clock.** Anything organic left in the open where the mat is alive spoils fast and then is gone. A
-  lean-to does not help; walls and a roof do. Frozen food keeps as it would anywhere. Metal is not touched.
+- **The rot clock.** Spoilage accelerates everywhere in the Rot and on living mat in any biome. In the Rot,
+  meat left on the ground makes living mat underneath it. Metal is untouched.
 - **The harvest is alive.** Caps for food, giant stems *"as strong as wood"*, fibre, fungal medicine: all there for
   ordinary cutting. Stored, the food stays warm. A freezer full of it has to work harder, and the game shows why.
 - **The milk.** Shallows of fungal not-water. Native things drink it. Nobody else should. Mushroom bridges cross it.
@@ -191,7 +194,7 @@ Each can happen inside the visit. Each says what is on screen.
 - **The gut clears up.** Troopers who go down in the open are on the hwelgrue's path like anyone else. What comes
   out the other end, in a day or two, is their armour and their blasters, cleaned. This is the one battlefield on
   the planet where the salvage is delivered.
-- **The rot clock takes the rest.** Dead left outdoors are gone fast. So are a siege camp's unwalled stores.
+- **The rot clock takes the rest.** The dead on living mat are gone fast. Meat left on the ground in the Rot feeds new mat.
 - **A camp on the mat is warm.** The Empire's shelter gets the floor's warmth exactly as the crew's does. The Rot
   is generous to everybody.
 - **They may already be following the giant.** Pitched with the hwelgrue on 2026-10-02 as a hook and never ruled
@@ -265,8 +268,8 @@ source, named beside it.
   lost *"the cargo netting, the tarps, the galley"*, and then the drive coil, set down for one hour. The built
   rule is the same: any loose thing on open ground is food, and only the metal comes back. A ship part taken off
   to be cleaned is a loose thing. *"Cover what you keep."*
-- *The stores (0.1.0).* Anything organic outside walls and a roof is on the rot clock. Loading and unloading
-  across open mat is a race.
+- *The stores (0.1.0).* Stores across the Rot are on the rot clock, and so are perishables set on living mat in
+  other biomes. Meat left on ground in the Rot brings up mat beneath it.
 - *The cold room (0.1.0).* Living harvest heats whatever it is stored in. The ship's refrigeration is the part of
   the ship this biome attacks. The answers are more cooling, smaller stores, or cooking and eating it.
 - *Cold (built; mostly out of reach here).* The frame wears a ship in extreme cold, with the cryo envelope as his
@@ -311,7 +314,7 @@ source, named beside it.
 |---|---|---|
 | A pale forest lit from below, with ground a crew can read and walk under very large caps. | A fresh landing; a walk from the ramp to a pond and back. | A showcase pad proves nothing: a generated map with every kept feature on. |
 | A walled, roofed room on living mat is warmer than the same room on bare ground, with nothing burning; flooring over the mat ends it. | Two matching rooms; then floor one. | The room is still cold-side: clothing and insulation matter. |
-| Organic things in the open on live mat spoil fast and vanish; inside walls and roof they do not; a lean-to does not count; frozen stock keeps; metal is untouched. | Meat, a corpse and steel: open, lean-to, enclosed; a frozen stack outside in deep cold. | The same meat on dead cold ground at the forest's starving edge spoils at the ordinary rate. |
+| Perishables spoil fast throughout the Rot and on living mat in any biome. In the Rot, meat left on bare ground makes mat beneath it. | Compare meat on live mat and bare ground in the Rot. | The fast spoilage follows living mat outside the Rot as well. |
 | Stored native food warms its store, visibly in proportion to how much is stored. | A cold room filled in steps. | The same weight of imported food does nothing. |
 | A Prime gasses what comes near in the ordinary course of play, and feeds on what dies there; a Skulltop does the lesser version. | An animal wandering near each, with nobody forcing anything. | A burst fired by a debug helper proves nothing: it has to happen on the plant's own tick. |
 | Under Sheen-fall an unscreened ship's outside fouls, slowly and with a letter; a ship under the light screen does not. | Two ships through a fall, one screened. | Under a clear sky neither fouls. (The frame does not see Sheen today; this is the row that says it must.) |
@@ -354,7 +357,7 @@ one sun from geometry, which on the night shoulder is low or absent; the Empire'
 Every feature is in one bucket. "Built" is the 2026-11-17 census, not a pass.
 
 **The one signature (his first-version answer of 2026-11-19): the metabolism.** The living mat warms a walled,
-roofed room with nothing burning; organic things left in the open on live mat spoil fast and vanish; stored native
+roofed room with nothing burning; perishables spoil fast throughout the Rot and wherever living mat is present; stored native
 food warms its store. *Why a normal stop is sure to see it:* a landed crew sets things down and sleeps somewhere on
 the first day, and what it leaves outside is gone by the next. His experience line: *"generous and hungry. The Rot
 shares everything, including you."* *Runner-up:* the hwelgrue, the giant that swallows the downed; this design had
@@ -363,7 +366,7 @@ brought it into 0.1.0, and it goes back to 0.2.0 whole, as he let the cleanse ma
 **0.1.0, the stop**
 - The land: cap architecture with readable ground, living mat, milk shallows and bridges, biological light, the
   Sheen as weather, digested wreckage. (built; milk placement unproven)
-- The metabolism: mat warmth in enclosed rooms; fast decay of exposed organics; living harvest heating storage.
+- The metabolism: mat warmth in enclosed rooms; fast decay on living mat and across the Rot; living harvest heating storage.
   (built; no produce carries the heat yet)
 - **The draw:** native food that warms its own store, carried aboard as a hold that keeps itself warm (his card of
   2026-11-22). (owed: produce that carries the warming. A mechanic works by its physical conditions, so the
@@ -401,7 +404,7 @@ see); each line goes back by one move:*
 - The thrown spore weapon. The ambrosyx. (built)
 
 **Later (a crew that stays, or a colony)**
-- The pale tree and its two levels of psylink. The grown furnace; the furnace-blood gene and a body that pushes
+- Any Force ability from the pale tree waits until campaign v2 or later. The grown furnace; the furnace-blood gene and a body that pushes
   heat.
 - The gourmet line. Exports for the Slime. The conscience about selling marked treasures. Industrial medicine.
 - The regional spore cloud, which by its own rule never falls on the Rot itself. Outdoor filth thinning.
@@ -431,7 +434,7 @@ see); each line goes back by one move:*
 None open. Every entry is answered (next section).
 
 The cleanse proposal's own question to him still stands and is not re-asked here: whether exposed frozen meat
-should also be digested. This design keeps the cleanse's default, that frozen stock keeps.
+should also be digested. The 2026-12-01 answer sets where the rot clock acts. Its interaction with freezing is open.
 
 ## Answered on 2026-11-19
 

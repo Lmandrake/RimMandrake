@@ -37,7 +37,7 @@ rescale worklist and art queue unchanged; this doc maps HOMES only.
 | "any mountain, make it grey" (BMT_Basilisk) | 1 | Placement by **mutator/terrain**, not biome — needs a placement rule, not a fishTypes-style roster entry. Staged as a build note. |
 | "Anywhere on the dayside" (BMT_Stoneback) | 1 | Multi-biome: propose desert + arid_shrubland + wasteland + the_scarlands. |
 | "Electrostatic flyer over Propane Lakes" (AA_Skyeel) | 1 | the_propane_lakes, with the flier caveat (flies data unreliable). |
-| "Helix territory only" (GR_Manbear) | 1 | **OPEN** — Helix = the helixien-gas country; propose the_propane_lakes unless the Forge is meant. |
+| "Helix territory only" (GR_Manbear) | 1 | **OPEN** — this label refers to the Ascendant Helix. The target biome needs confirmation. Helixien vents belong at Junker and wreck sites in the Poison Forest and the Rot. |
 
 ## ⚠️ HELD — the owner's review is still in progress (2026-09-10)
 

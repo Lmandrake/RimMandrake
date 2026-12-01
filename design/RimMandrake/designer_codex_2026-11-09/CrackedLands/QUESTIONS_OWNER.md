@@ -8,7 +8,7 @@ Everything below is my proposal, including the guesses; it is not an account of 
 
 **Proposed root:** CrackedLands is a quiet, dry canyon whose rare flood changes how you live and work there. Learn the land during ordinary visits, heed the chimes, leave the floor for high ground, then return for what the water brings. The aftermath offers mud to farm, a brief burst of life, newly exposed fossils and salvage that other crews also want. Cliff refuges shelter travelers and trained animals. A short visit can also reward careful investigation with a hidden-water survey to sell or use for a cistern. The central choice is when to stop useful work and escape, then what to make of the flood's gifts. How deadly that escape must be remains unresolved below.
 
-**Unresolved conflict:** The experience sentence describes a river that kills. An earlier decision limits both the first witnessed flood and later natural floods to injury and knockdown. These point in different directions; I cannot tell from the available record which should govern.
+**REPLACED 2026-12-01** (OR-06, “Floods can kill”). The first witnessed flood and ordinary later floods can kill.
 
 **My concern:** A brief splash followed by permanent rich soil could leave both the escape and the return to farming feeling trivial.
 
@@ -22,7 +22,7 @@ All pictures below are written situations to react to, not demonstrations of wor
 
 **Why this matters:** This determines the consequences of missing the warning and the danger the root can honestly promise.
 
-**Agent's guess:** Injury and knockdown may still create a costly evacuation, but they leave the killing-river promise unresolved. I need your interpretation before choosing either outcome.
+
 
 **2. What must the warning let you save?**
 

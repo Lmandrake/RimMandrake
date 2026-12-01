@@ -167,8 +167,8 @@ the streams outward. Everything else is desert, and the deep desert kills by abs
 Fields + Tar Pits packed together). The rest of the planet is comparatively quiet.
 ⛔ Not one mountain spine — **many ranges, dotted with volcanoes**.
 
-**Night** — terminator → poison forest → dark margin (`HorrorWastes`, `AB_PropaneLakes`)
-→ deep night (`AB_RockyCrags`, common) → `Glowforest` as isolated points. ⛔ The
+**Night** — terminator → poison forest and mycoid → crags → deep cold (Blue Desert, Sleeping Ice and the Propane Lakes).
+`Glowforest` appears as isolated points. ⛔ The
 nightside must never become farmable. ⛔ No gelatinous-superorganism band — patches only.
 
 **One-of-a-kind** — a single hand-seeded `AB_MechanoidIntrusion` cluster, the Shipyards.

@@ -170,7 +170,7 @@ read only for what exists and for the comments that quote his cards.
 | The terminator seas' law (one giant, no schools) does not bind the Scald; herds are legal | roster; cast proposal | kept | | |
 | Fouled heart, clean breath; the water chain through the Contagion, "Nobody planned it. It works anyway." | sheet §3 | lost; flagged above | World lore. | A world document. |
 | Volcanic heat keeps it boiling; "the sun merely helps" | sheet §3 | kept as one clause | | |
-| Eight rivers in, none out; a terminal pan | sheet §0, §3; world definition; cleanse ambiguity 3 | kept, reshaped: stated as an open disagreement | His typed words of 2026-09-12 say the opposite. | `NEEDS HIM` 4. |
+| Scald river direction | sheet §0, §3; world definition; cleanse ambiguity 3 | Five rivers flow out of the Scald (owner, 2026-12-01). | | |
 | "The rivers flow OUT of the Scald... and you know this!"; freshwater bucket | liquid types (card 1, 2026-09-12); roster; kit | kept as the other side of the same question | | |
 | Renumbering river distance so the Scald end is the source | small items (`SCALD_RIVER_REPAINT_1`) | lost | World painting; nothing a stop shows. | |
 | Tile count, crater centre, arc, measured depth and temperatures | sheet §0; world definition | lost | The planet is painted at the end. | |
@@ -389,7 +389,7 @@ read only for what exists and for the comments that quote his cards.
 | The Cathedral dumps its heat in the Scald so nobody sees it | history draft; sheet §8 | kept, quoted, beside cover from orbit | | |
 | The Scald as the intended coolant reservoir; two coolant systems; Rustwave a captured river | history draft | lost | Cathedral lore. | |
 | The Cathedral fears the player's ship drawing the Empire | history draft (his resolution 3) | kept, quoted, as a campaign hook | | |
-| "Many paths to fuel"; helixien gas on volcanic tiles | campaign | kept, quoted, as the rim's fuel, not this sea's | | |
+| Helixien vent placement | Owner, 2026-12-01 | Junker and wreck sites in the Poison Forest and the Rot. | | |
 
 ### Who is here
 

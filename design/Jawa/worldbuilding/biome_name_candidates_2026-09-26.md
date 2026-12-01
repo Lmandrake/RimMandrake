@@ -134,14 +134,13 @@ block). *Slough* and *Scour* are existing world-map region names, noted in their
   1. **the Midden** — *"for all the ages since the war it has also been **the place you throw what nobody
      wants**, because it was already ruined"* (§1); *"**the tipping fee** — the one biome with an income
      stream attached to its awfulness"* (§7); *"the planet's chimney soot"* (§2).
-  2. **the Dead Ends** — *"**the salt plains are dead river ends** … every river branch ends in a dead salt
-     plain — 235 termini"* (§0); *"the first truly **dead** ground"*; *"anywhere the planet drains to and
+  2. **the Dead Ends** — *"**the salt plains are dead river ends**"* (§0); *"the first truly **dead** ground"*; *"anywhere the planet drains to and
      nothing drains from"* (§2) — a dead end is exactly a place with no outlet.
   3. **the Scour** — *"**the dark scour** — Sunreach, Cinderdark, Sootreach, Gray Crags"* (§0 family table);
      *"the Wasteland's dark scour"* is how the Blue Desert sheet refers to it too. Already a region name here,
      which cuts both ways.
 - **Recommended: the Dead Ends.** It is the sheet's handle ("no outlet") said plainly, and it is literally
-  what the place is — the termini of every river on the planet, and the first dead ground on the ladder.
+  what the place is — salt flats at the ends of rivers that evaporate before reaching a sea.
   *The Midden* was the first choice for covering all three drains at once, but "midden" is already a working
   term in 14 repo files — the beast-lair generator's *bone midden*, and a `midden` field in the narrative
   dictionary (`narrative_dictionary_design.md`) — so a biome by that name would muddle a lair-structure word

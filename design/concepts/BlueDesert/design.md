@@ -396,7 +396,7 @@ see); each line goes back by one move:*
 - The murrek buried in fresh drift, flushed by digging, re-armed by every storm. (built)
 - The ablation line giving something up while the crew watches: a crack, a shape under the ice, the payload.
   (built)
-- The quarry that hands up a siege form. (unbuilt; needs the Night Horrors)
+- Digging in a Blue Desert quarry can release a dormant siege Horror onto the surface (owner, 2026-12-01; unbuilt).
 - A passing giant whose track exposes buried ground worth the risk of following (his answer of 2026-11-10).
   (unbuilt)
 - The tame dovvik as a living minesweeper (approved by him 2026-09-28). (unbuilt)

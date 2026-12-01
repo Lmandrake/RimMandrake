@@ -66,7 +66,7 @@ Figures are the doc's last recorded pass, not re-measured for this spec:
 | **Ta'Baa** | `ExtremeDesert`/`Desert` in the open Dune Sea band (arc 20–40, "the vast unbroken tract... emptiness is a texture") — open sky with nothing to hide behind | F16: "Ta'Baa's the open sand between" |
 | **Zizzik** | `Wasteland` (7.87%, 1,721 tiles) and the `AB_MechanoidIntrusion` pollution HALO (four-ring falloff, 303 tiles outside the 236-tile core) — the **contamination** class per §6c, "the weapon was used and left," not the living bioweapon class | F16: "Zizzik's the broken places"; the doc's own two-legacy split does the sorting for us |
 | **Sh'kaar** | the dayside proper generally, and specifically the volcanic province (`Volcano`·`LavaField`·`AB_PyroclasticConflagration`·`Scarlands`·`AB_TarPits`, all one cluster on the Scald rim) and the substellar Anvil/Scorch regions (arc <20) | canon V.3: "one unsetting sun... half the planet permanently his"; §2.0b ⑧: "a war-sun" |
-| **Ishko** | the nightside stack past the terminator: `HorrorWastes` (~468 tiles, −55…−30 °C), `AB_RockyCrags`'s −30…0 °C band (1,118 tiles), `AB_PropaneLakes`/`BMT_CrystalCaverns` (alien-chemistry, <−55 °C), and any `Cavern`-class mutator underground | canon §2.0b ①: "the dark terrains he loves are, by design, seeded with fleshbeast horrors" — his domain is already the nightside's danger, this pass names the tile classes |
+| **Ishko** | the nightside stack past the terminator: `AB_RockyCrags`'s −30…0 °C band (1,118 tiles), `AB_PropaneLakes`/`BMT_CrystalCaverns` (alien-chemistry, <−55 °C), and any `Cavern`-class mutator underground | canon §2.0b ①: "the dark terrains he loves are, by design, seeded with fleshbeast horrors" — his domain is already the nightside's danger, this pass names the tile classes |
 | **Ohm** | `AB_MechanoidIntrusion` core (236 tiles, the Rust Cathedral), and any Free Droid Enclave settlement tile | the machine-god's own temple; 8 of 12 Enclave seats already stand on this ground (§7d) |
 | **Ozzik** | the `AncientAsphaltHighway` (the Ashfall Road, 37 of 62 surviving edges) and its three named anchor ruins — "laid by people who did not care about shade, which is why it is dead" (§8) | reads his epithet almost verbatim: grandeur that outran its own survival |
 
@@ -160,8 +160,7 @@ actual map:
   band, on the frontier. **This band is where every landing judgment should stage a
   Council argument (§5c of the engine doc) rather than name one god** — the mechanism
   already exists, it has simply never been triggered by geography instead of a rite.
-- **Ishko's undisputed country — arc past ~110–120 to 180.** `HorrorWastes` (−55…−30 °C,
-  arc 124–144) is his frontier proper; deep nightside (`Umbra`, arc>152; `AB_RockyCrags`'
+- **Ishko's undisputed country — arc past ~110–120 to 180.** The cold nightside is his frontier; deep nightside (`Umbra`, arc>152; `AB_RockyCrags`'
   cold end; `AB_PropaneLakes`/`BMT_CrystalCaverns` below −55 °C) is his heartland, ending
   at the antistellar Long Dark.
 
@@ -214,7 +213,7 @@ covering the extremes and two contested cases from §2:
 > single crate — one voice claims the long light, the other the long dark, and neither will
 > yield the seam between them. You have landed in the argument itself."
 
-> **Deep nightside (Ishko country, HorrorWastes/Umbra):**
+> **Deep nightside (Ishko country, Umbra):**
 > "No sun has ever touched this ground and none ever will. A pair of eyes that were already
 > here before you arrived seem, for a moment, almost approving — you have found the one
 > place on this world that agrees with hiding."

@@ -282,7 +282,7 @@ description  A small, obscenely wealthy gene-cult that believes the body is a
 pawnSingular curator          pawnsPlural curators
 leaderTitle  Director         techLevel Spacer      categoryTag Outlander
                               -- "Director" belongs HERE, not to the Empire (R11)
-settlementGenerationWeight 0.45        -- 7, where the BIOWEAPON is: horror wastes,
+settlementGenerationWeight 0.45        -- 7, where the BIOWEAPON is: nightside sites,
                                        -- terminator mycoid, poison forest, and the
                                        -- Scald's ocular forest (2026-08-24)
 permanentEnemy false                   -- neutral; retrieval ops, not raids

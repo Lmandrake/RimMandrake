@@ -332,7 +332,7 @@ and its `.json`; *cleanse* = `design/concepts/TheForge/cleanse/`; *walk* =
 | Garden study; floatstone door | cleanse | moved (cleanse next version → 0.1.0) | Corrected by the second reader: the first read had 0.2.0. His card of 2026-10-03 makes these the Forge's gift to the ship. | |
 | Floatstone airtight ship hull | cleanse | moved (cleanse next version → 0.1.0); it is the armour | Corrected by the second reader: the first read had 0.2.0 and named 0.1.0 as the other choice. | 0.2.0: the first stop has wear and no local answer. |
 | Scanner readings | cleanse | moved (→ 0.2.0) | | |
-| "Many paths to fuel": helixien gas on volcanic tiles | campaign lore | kept as a noted source line; nothing built; `NEEDS HIM` | | |
+| Helixien vent placement | Owner, 2026-12-01 | Junker and wreck sites in the Poison Forest and the Rot. | | |
 | The embargo: goods, enforcement, heat and interest, quest beats | embargo spec | kept in "later" (campaign) | Read by heading only. | |
 | Inert settings knobs; world scoring of hot tiles | cleanse | lost (recommended for dropping; worldgen is forbidden regardless) | | |
 | Mod Settings | cleanse; review | kept | | |

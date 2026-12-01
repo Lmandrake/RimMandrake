@@ -36,7 +36,7 @@ broken by the Forsakens' failed terramanufacture; the people sundered by the war
 
 ## Fire ecology — the Pyrelands
 
-Freakish plant growth (a planetary fact: vegetation reads aggressive, *wrong*)
+Freakish plant growth where there is water and enough light
 + no rain + dry thunderstorms = **a standing burn that migrates across the
 savanna forever**. The fire lights the storm and the storm lights the fire —
 built from shipped weather mechanics, not simulated. The Pyrelands are the
@@ -45,19 +45,16 @@ not control. The **tar pits** are the receipt — eons of ash-and-flood churned
 into biologically rich tar at the margin, preserving what they catch
 (including things that are not bones). They lie
 interspersed with the Pyrelands' margin, never in a band, and tar kills by
-holding on — a third way to die, after absence and fire [owner 2026-08-15]. Four survival strategies characterize
-factions: burrow (Geonosians) · move (Tuskens — camps in the scar behind the
-front) · burn-it-first (the Deep Desert Tribes reap the flames,
-`04_factions.md`) · wall-it-out (the Empire's sterile scars visible from orbit). The Jawa
-burrow-and-move: a sandcrawler is a wall that moves.
+holding on — a third way to die, after absence and fire [owner 2026-08-15]. Pyrelands fires destroy fixed structures, walls and stored harvests. Everyone
+who works here must move with the burns, including the Empire. Tuskens camp in
+the scar behind the front. The Deep Desert Tribes reap the flames
+(`04_factions.md`). A Jawa sandcrawler is a wall that moves.
 
 ## The nightside — a decay gradient, not a biome [owner 2026-08-15]
 
 Sequence, fading spatially: poison forest (the seam) → mycotic jungle →
 gelatinous superorganism (**patches only, never a band**) → propane lakes,
-crystalline caverns (their glow is MINERAL — geological, not alive; the
-crags keep the glowing strange life and the decay belt its glow forest and
-mushrooms [owner 2026-08-30]), self-glowing landscapes (the last light) → **the forsaken
+the Lantern Deeps (lit by minerals, including living, intelligent colonies of nonbiological crystals), self-glowing landscapes (the last light) → **the forsaken
 crags** — total darkness, an alien chemistry that is oddly FULL of life and
 deeply hostile: most creatures manhunt on arrival, **nothing is edible**. The
 crags are the exact conjugate of the deep desert: absence kills you there,
@@ -80,10 +77,10 @@ framework load** and the save names the planet type (with Worldbuilder loaded,
 that loads the world, or Ash'karr's sun rises and sets again. The mod's own
 temperature curve is worldgen-only and never reaches the painted save.
 
-Unifying idea: dayside assembles matter obscenely fast; the darkside takes it
-apart just as fast. Same metabolism, opposite sign. **Growth stalls in exactly
-one place** — the terminator seam — and that exception is what makes the poison
-forest legible.
+Unusually fast plant growth needs water and enough light. Even desert plants
+grow freakishly fast when a crew spills water on them or irrigates them in
+sufficient light. At the terminator, weak light can hold growth back even with
+water. Nightside biochemistry is different and nothing grows fast there.
 
 ## Water doctrine [owner 2026-08-13]
 
@@ -145,3 +142,8 @@ rivers.
 - **There is no canon start colony** — The Setdown was struck
   [owner 2026-08-24]; nothing on the map is the player's home until the owner
   sites it.
+
+## Historical ruling
+
+> **REPLACED 2026-12-01** (OR-12). The living crystals give mineral light and are sentient.
+> Owner, 2026-08-30: “their glow is MINERAL — geological, not alive”

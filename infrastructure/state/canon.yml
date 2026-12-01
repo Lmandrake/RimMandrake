@@ -294,7 +294,8 @@ planet:
     arithmetic was wrong because 3 legacy biomes are genuinely off the map
     (BMT_CrystalCaverns, BMT_FungalForest, HorrorWastes) while 2 donor defNames
     remain painted pending their owned-successor repaint (see the table's
-    pending-repaint rows).
+    pending-repaint rows). The owner reaffirmed the Horror Wastes dissolve
+    on 2026-12-01. Cold Stores and Farside Station remain nightside outposts.
 
   # 🔑 CENSUS SOURCE RULING — owner card sitting 2026-09-12 ("As long as that csv
   # was taken from the current worldmap in the save, yes." — provenance verified
@@ -955,6 +956,7 @@ ruled:
     ruling: >
       🔴 DEFERRED TO v2, ENTIRELY. Owner: "Vanilla Psycasts Expanded should entirely be
       about v2 at this point, completely deferred. No force powers in v1."
+      The owner reaffirmed on 2026-12-01 that this includes the pale tree.
       ⇒ VPE stays OUT of the mod list. ⛔ Do not add it to ModsConfig.xml for v1 and do
       not write a patch that depends on it.
       ✅ THIS RESOLVES 61 OF THE 287 DANGLING CITATIONS at a stroke: every `VPE_` name
@@ -1489,9 +1491,11 @@ research_tree:
     rust_cathedral: below for why it no longer considers itself Rakatan).
     Full holder map (canon_reintegration_plan.md sec E, ratified via this
     ruling + the TECHPRINT_FACTION_GATING_1 unblock): Junkers->warcasket ·
-    Helix->gene/flesh · Hive->sonic/hivetech · Enclaves->droid construction
+    Helix->gene/flesh · Hive->sonic/hivetech · Enclaves->droid construction above the basic G2 repair chassis
     · Rust Cathedral/Droids->personal gravtech · the Rakata (via urns)->
     the canon · the Utinni->her own body (ship-only class).
+    Owner, 2026-12-01: the Jawa can build the basic G2 repair droid body on
+    their own. Its brain is imported.
   mechanism_ruled: true
   mechanism_src: >
     Owner, 2026-09-04, card (G1): ALL-C# - the ruled option-B runtime
@@ -1590,7 +1594,9 @@ assailant_reveal_arc:
     pilgrimage, two revelations. Register notes: the Rust Cathedral SPEAKS
     (the whispered voices have a speaker) and holds the droids as its
     children; the arc chains droid trust → Cathedral trust → Spire entry →
-    codes → war lab, with the Cathedral's strike aimed at the war lab. The
+    codes → War Lab when the crew opens the door. If the Empire breaks in first,
+    the crew can enter through the breach without codes (owner, 2026-12-01).
+    The Cathedral's strike is aimed at the War Lab. The
     dungeon is the Assailant's ONE impact site, which IS the ancient war lab
     beneath the Chill (site_src below).
   site_ruled: true

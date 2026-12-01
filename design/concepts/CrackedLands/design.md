@@ -317,7 +317,7 @@ hates it... patrols through the best ambush terrain on the planet, where the loc
 | Refuge ledges above the stain line that people on the bed can reach. | A party on the floor sent up at the first chime. | A ledge with no route to it is scenery. |
 | The warning comes in order: wind, ticking flats, the tarruq falling silent, chimes far to near, the roar. | A natural flood from before the first sign. | Water before chimes fails. With no tarruq on the map the chimes still warn. |
 | The river fills the open bed from wall to wall. | A canyon with a wide and a narrow reach. | A patch of water in the middle of a dry bed fails. |
-| Being caught means real harm, from impact and from drowning, that can kill and does not always. | Pawns left on the floor, several runs. | Never hurt fails; always dead fails. |
+| Being caught in the first witnessed flood or an ordinary later flood can kill by impact or drowning. | Pawns left on the floor, several runs. | Never hurt fails; always dead fails. |
 | Prompt climbing gets people clear; slow freight is a gamble. | Two parties at the first chime: one drops everything, one finishes a haul. | A roofed room on the floor does not save anyone. |
 | A ship on the floor is in the river, crew aboard included, and can launch on the chimes. | The same landing ridden out with the ramp shut, and launched from. | A ship on a bench is untouched. A dry corridor inside a hull on the floor fails. |
 | After the water, the wetted bed is briefly fertile in the shade and then is not. | The bed followed from recede to dry. | A second flood does not stack it richer; unwetted cells gain nothing. |

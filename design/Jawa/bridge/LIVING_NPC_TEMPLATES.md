@@ -187,7 +187,7 @@ flagged as needing a custom class.
 
 **32. Helix Field Station** — scholars where they should not be. · **MEDIUM** · researchers DWELL the lab; guards RING; a daily sampling BEAT outward
 4–6 researchers (high Intellect, weak combat) + 3 hired guards. Lab, generator, sample store, comms mast.
-*Hook: Ascendant Helix anchor — they study the horror wastes. Knowledge as loot.*
+*Hook: Ascendant Helix anchor — they study the Horrors on the nightside. Knowledge as loot.*
 
 ## GENUINELY WEIRD
 

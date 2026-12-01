@@ -33,4 +33,4 @@ can be 20°+ apart.
 - **name says ROCK** — crag/spine/ridge/stone/scarp/cliff, but under 25% hilliness ≥4 AND under 25% a rocky biome.
 - **INCOHERENT** — 8 or more different biomes in one named region. Dew Horn had ten before it was rebuilt as badlands.
 
-⚠️ **Judgement, not a defect list.** `Cinderdark` at −29 °C may be deliberate — cold ash, not hot cinders. `Deadstone` is 1432 tiles of HorrorWastes, which is a fine thing for a place called Deadstone to be even if it is not literally stony. Read each one before changing it.
+⚠️ **Judgement, not a defect list.** `Cinderdark` at −29 °C may be deliberate — cold ash, not hot cinders. The 2026-08-23 snapshot counted 1,432 Horror Wastes tiles in `Deadstone`. The Horror Wastes biome has since dissolved into neighboring terrain. Read each one before changing it.
