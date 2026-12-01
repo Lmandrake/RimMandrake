@@ -689,6 +689,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // the sideways bend is held softly: more bend still moves the wire out, never onto a flat line along the limit
             C(AerialMath.Geo2Clamp(2.0, 2.6) < AerialMath.Geo2Clamp(3.0, 2.6) && AerialMath.Geo2Clamp(3.0, 2.6) < AerialMath.Geo2Clamp(5.0, 2.6) && AerialMath.Geo2Clamp(50, 2.6) <= 2.6 && AerialMath.Geo2Clamp(-50, 2.6) >= -2.6,
                 "fallen wire: the sideways limit is soft (no flat stretch along the limit between two corners; walk brief 2026-11-24)");
+            C(AerialMath.FallenPolishHooked, "fallen wire: AerialMath found FallenUnkink.Polish in its assembly (the unkink step is on)");
             C(kinked == 0, "fallen wire, open ground: no kink anywhere on the wire (CordShapeAudit.Kinks, " + CordShapeAudit.KinkDeg + " deg in " + CordShapeAudit.KinkArc
                 + " cell): " + kinked + " of " + (lays - walled) + " lays kinked; worst turn in " + CordShapeAudit.KinkArc + " cell " + worst.ToString("0.0") + " deg (limit "
                 + CordShapeAudit.KinkDeg + ") at " + where + whereK);

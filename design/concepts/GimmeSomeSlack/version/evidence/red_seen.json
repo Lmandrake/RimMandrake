@@ -26,15 +26,15 @@
   "test_blob": "66996cc51098614aa14db5c62bca60e7a0bcc423"
  },
  "T_FALLEN_CURVE_OFFLINE": {
-  "at": "2026-12-01T07:25:22Z",
+  "at": "2026-12-01T10:03:19Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "5947/5949 checks passed",
-  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -765,7 +765,7 @@\n                 if (sPos >= reach - 1e-9) break;\n             }\n             RoundTouchdown(lay);\n-            UnkinkFallen(lay, walkable);\n+            // planted: the 0.2.0 touchdown put back (no unkink)\n             lay.Tip = lay.Pts[lay.Pts.Count - 1];\n             lay.TipNow = lay.Tip;\n             return lay;\n",
+  "last": "5978/5980 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -811,7 +811,7 @@\n                 if (sPos >= reach - 1e-9) break;\n             }\n             RoundTouchdown(lay);\n-            FallenPolish?.Invoke(lay, walkable);\n+            // planted: the 0.2.0 touchdown put back (no unkink)\n             lay.Tip = lay.Pts[lay.Pts.Count - 1];\n             lay.TipNow = lay.Tip;\n             return lay;\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
   ],
-  "patch_sha": "700572a60cbad990",
+  "patch_sha": "1e1b37349c306c43",
   "rc": 1,
   "test_blob": "6e775c4fa68782228a1b973db59446e053304467"
  },
@@ -65,10 +65,10 @@
   "test_blob": "5d0069fb7fe6cbd69522ce9439dc99b416b0f48b"
  },
  "T_LAUNCH_WARNING_OFFLINE": {
-  "at": "2026-12-01T08:37:06Z",
+  "at": "2026-12-01T10:11:55Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "5963/5979 checks passed",
+  "last": "5964/5980 checks passed",
   "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\t2026-12-01 00:27:43.337357100 -0800\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\t2026-12-01 00:27:43.361065200 -0800\n@@ -517,8 +517,7 @@\n             foreach (LaunchAnchor a in anchors) if (!byId.ContainsKey(a.Id)) byId[a.Id] = a;\n             foreach (LaunchAnchor ship in anchors.Where(a => a.Aboard).OrderBy(a => a.Id))\n             {\n-                RemovalPlan plan = PlanRemoval(ship.Id, false, ship.Spans, aboard, keepAboard);\n-                foreach (int g in SnappedAtLaunch(plan, aboard, false))\n+                foreach (int g in ship.Spans.Where(s => !aboard.Contains(s.Item1)).Select(s => s.Item1))\n                 {\n                     if (named.Any(n => n.Ground == g)) continue;\n                     bool known = byId.TryGetValue(g, out LaunchAnchor ga);\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"

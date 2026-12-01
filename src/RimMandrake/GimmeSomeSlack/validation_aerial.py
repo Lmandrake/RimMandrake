@@ -540,8 +540,9 @@ def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
         for arc, deg, at in kink_turns(w["pts"]):
             open_worst = max(open_worst, deg)
             open_kinks += deg >= KINK_DEG
-    V.row(rows, "FW_open_ground_no_kink", "PASS" if open_kinks == 0 else "FAIL", "MOD",
-          {"wires": len(w3), "worstTurnDeg": round(open_worst, 1), "limitDeg": KINK_DEG, "kinkWindows": open_kinks})
+    hooked = fp.get("unkinkHooked")
+    V.row(rows, "FW_open_ground_no_kink", "PASS" if open_kinks == 0 and hooked is True else "FAIL", "MOD",
+          {"wires": len(w3), "worstTurnDeg": round(open_worst, 1), "limitDeg": KINK_DEG, "kinkWindows": open_kinks, "unkinkHooked": hooked})
     unforced, forced_n, wall_worst = [], 0, 0.0
     for w in w1:
         for arc, deg, at in kink_turns(w["pts"]):

@@ -339,7 +339,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                               B(comp.FallenLiveCached(a) ?? false) + ",\"blocked\":" + B(lay.Blocked) + ",\"groundFrom\":" + lay.GroundFrom + ",\"pts\":[" +
                               string.Join(",", lay.Pts.Select(p => "[" + F((float)p.X) + "," + F((float)p.Z) + "]")) + "],\"groundCells\":[" +
                               string.Join(",", AerialMath.GroundCells(lay).Select(c => "[" + c.x + "," + c.z + "]")) + "]}");
-            return Ok("fallenpts", "\"wires\":[" + string.Join(",", o) + "]");
+            return Ok("fallenpts", "\"unkinkHooked\":" + B(AerialMath.FallenPolishHooked) + ",\"wires\":[" + string.Join(",", o) + "]");
         }
 
         internal static string S(string s)

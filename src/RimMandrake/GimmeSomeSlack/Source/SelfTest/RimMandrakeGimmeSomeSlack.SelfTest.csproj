@@ -82,6 +82,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="LaneAChecks.cs" />
     <Compile Include="..\Aerial\AerialMath.cs" />
+    <Compile Include="..\Aerial\FallenUnkink.cs" />
     <Compile Include="..\Aerial\ShockRule.cs" />
     <Compile Include="ShockRuleChecks.cs" />
     <Compile Include="CordGeometryChecks.cs" />
