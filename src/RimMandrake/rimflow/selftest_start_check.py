@@ -501,6 +501,11 @@ def t_the_ledger_door_refuses_a_parked_claim_or_start():
     assert led.world().items[T].state == "doing", out
     ev = [e for e in led.events(T) if e.get("event") == "claim"][-1]
     assert "the Conductor works it anyway" in str(ev.get("despite_park")), ev
+    # a claim of a ticket that is already doing is a lease renewal, not a start, and is not refused even while parked
+    tok = (led.world().items[T].lease or {}).get("token")
+    assert tok, "claim wrote no lease token: %r" % (led.world().items[T].lease,)
+    rc, out = led.cli("claim", T, "--token", tok)
+    assert rc == 0 and led.world().items[T].state == "doing", "lease renewal of doing parked ticket was refused: %s" % out[-400:]
     # a run launched with the Conductor's --despite-park passes for that one ticket
     led2 = _parked_led()
     led2.ok("claim", T, extra={"RM_START_DESPITE_PARK": "%s: the Conductor launched it anyway" % T})
