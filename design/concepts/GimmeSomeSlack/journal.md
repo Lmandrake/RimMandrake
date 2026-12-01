@@ -13,12 +13,12 @@ mods read alike.
 - **Design Version 0.1.0, locked** on his word 2026-11-13 ~3:40 PM PST (`version/VERSION.json`); the lock record pins the text
   at that word, `bf33322d77` (re-pinned 2026-11-14, steward's decision). Code: `src/RimMandrake/GimmeSomeSlack/` (C#, 62
   sources; C# SelfTest 4515 checks; `validation.py`; `northstar/proof_all.py`, the one dense live proof).
-- **Stage now:** Stage 2, preflight, since 2026-11-30 10:06 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 3, offline build, since 2026-11-30 10:25 PM PST (`version/stage_record.json`).
 - **Bars:** 48 (23 inventory rows of `record.json` + 26 leaves of `tree.json`; `shock_reach_setting` is both, so 49 rows
   name 48 ids; `cords_draw_under_things` added by his card 2026-11-14). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`), made by the throwaway `version/make_test_table.py`. Of 48
   bars: 48 have a deciding test runnable today (counts as of now: "Waiting on").
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-24 3:01 PM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-30 10:25 PM PST).
 - **Open questions for him:** "Questions for him", the last part of this top section.
 
 ### The vision (his root paragraph, `record.json` root, OWNER:1793895896496551063)
@@ -676,4 +676,13 @@ row 2; Stage 3 about $10.3 and 50 minutes (12:15 to 13:05 PST). No helpers, no g
 - The 0.2.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.2.0.json`.
 - Its numbered evidence (7 cycle, visit and arrival paths) is set aside in `version/previous/0.2.0`: `version/blind_challenge/cycle_1`, `version/in_game/visit_1`, `version/in_game/visit_2`, `version/in_game/visit_3`, `version/in_game/visit_4`, `version/walk_brief/arrival_1.md`, `version/walk_brief/arrival_2.md`.
 - Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-11-24 3:01 PM PST (`version/stage_record.json`).
+- Record: `version/stage_record.json`.
+
+### 2026-11-30 10:25 PM PST, stage change: Preflight (Stage 2) to Offline build (Stage 3) (by BENCH)
+
+- Why: steward run RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE: Stage 2 preflight for 0.3.0 ran (verdict refuse, 2 refusals, both unbuilt 0.3.0 deciders = Stage 3 work)
+- Checks passed: order, by, version, hold, preflight_record, steward_confirms.
+- Steward confirms: read version/preflight.json for 0.3.0 (2026-11-30, 7.1 s, published 324f548c9f): 15 checks pass, 2 notes; refusal built_mod_decider_entries_exist = sc_every_switch_off, sc_fallen_wire_curve_look, sc_launch_warns_snapping_wires: new rows (built_in_stage 3) whose scene entry points are specified at this lock, unbuilt check (Stage 3 builds them red first); refusal built_mod_offline_deciders_run = T_FALLEN_CURVE_OFFLINE, T_LAUNCH_WARNING_OFFLINE, T_SHOCK_SWITCH_OFFLINE (specified, not built) and T_CORD_ENTERS_HOLE_OFFLINE (built, no run recorded), all new rows, unbuilt or unrun check (Stage 3 runs each red first). No spec fault: every named file, def, mod and held statement is real and placed; lock pins current (9). Two harness faults of the preflight program repaired in the sitting (KeyError on a row with no runs_today; inventory_evidence_exists read commit shas and 'path (symbol)' as missing paths: red on GSS_PREFLIGHT_PLANT=1, green on the real record). First run also refused built_offline_tests_green on T_GATE: a stale FAIL of 2026-11-24 (O3_core_selftest) while T_CORE passed that day; class RECORD GAP, rerun for real today (proof_all.py --offline-gate exit 0, red [], 9 O-rows PASS, O3 5944/5944) and recorded in test_table.json; verdict: advance.
+- Was, "Stage now": - **Stage now:** Stage 2, preflight, since 2026-11-30 10:06 PM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-11-24 3:01 PM PST).
 - Record: `version/stage_record.json`.
