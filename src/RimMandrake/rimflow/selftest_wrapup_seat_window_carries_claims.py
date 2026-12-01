@@ -19,12 +19,18 @@ Cases:
   world      World.seat_window_live on a temp CLAUDE_CONFIG_DIR: this process as a live window in the clone -> True;
              the ended session's own file -> False; a pid whose start time does not match (a reused pid) -> False;
              a window in another clone -> False; no sessions folder -> raises
+
+Run with `--at REV` to replay the incident's standing-row check against wrapup.py at REV.
+The parent of 00ae2b3fd7 fails this check by counting the carried claim as debris.
 """
+import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
+from types import ModuleType
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -67,12 +73,17 @@ def rec_for(clone):
                       "why": "claimed/started 2026-11-30T08:19:04Z by BENCH in this session, still doing"}]}
 
 
+def t_carried_claim_is_not_standing(seat, other):
+    rec = rec_for(seat)
+    row = rec["rows"][0]
+    check(not wrapup.row_standing(Fake(True), row, rec),
+          "instance: the seat's live next window carries the ended window's claim (not standing)")
+
+
 def t_seat_window_carries_its_seats_claims(seat, other):
     rec = rec_for(seat)
     row = rec["rows"][0]
     w = Fake(True)
-    check(not wrapup.row_standing(w, row, rec),
-          "instance: the seat's live next window carries the ended window's claim (not standing)")
     check(wrapup.row_in_flight(w, row, rec),
           "instance: the carried claim is in flight, so sweep keeps the file until the item leaves doing")
     check(any(c == os.path.realpath(seat) and s == ENDED for c, s in w.asked),
@@ -134,7 +145,28 @@ def t_only_a_live_window_in_the_seat_clone_counts(seat, other):
         shutil.rmtree(home, ignore_errors=True)
 
 
+def historical_wrapup(rev):
+    path = "src/RimMandrake/rimflow/wrapup.py"
+    source = subprocess.run(["git", "-C", HERE, "show", "%s:%s" % (rev, path)], capture_output=True,
+                            check=True, timeout=60, stdin=subprocess.DEVNULL).stdout
+    module = ModuleType("wrapup")
+    module.__file__ = os.path.join(HERE, "wrapup.py")
+    exec(compile(source, "%s@%s" % (path, rev), "exec"), module.__dict__)
+    return module
+
+
 def main():
+    global wrapup
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--at", help="replay the standing-row check with wrapup.py from this revision")
+    args = parser.parse_args()
+    cases = [t_carried_claim_is_not_standing]
+    if args.at:
+        wrapup = historical_wrapup(args.at)
+    else:
+        cases.extend((t_seat_window_carries_its_seats_claims, t_a_claim_stands_without_a_live_seat_window,
+                      t_only_a_live_window_in_the_seat_clone_counts))
+
     root = tempfile.mkdtemp(prefix="rm_wrapup_seatwin_")
     seat, other = os.path.join(root, "bench"), os.path.join(root, "helper")
     os.makedirs(seat)
@@ -142,14 +174,11 @@ def main():
     saved = os.environ.get("RM_WRAPUP_SEAT_CLONES")
     os.environ["RM_WRAPUP_SEAT_CLONES"] = seat
     try:
-        for case, name in ((t_seat_window_carries_its_seats_claims, "t_seat_window_carries_its_seats_claims"),
-                           (t_a_claim_stands_without_a_live_seat_window, "t_a_claim_stands_without_a_live_seat_window"),
-                           (t_only_a_live_window_in_the_seat_clone_counts,
-                            "t_only_a_live_window_in_the_seat_clone_counts")):
+        for case in cases:
             try:
                 case(seat, other)
             except Exception as e:  # noqa: BLE001  a missing seam is a FAIL, not a crash
-                check(False, "%s raised %s: %s" % (name, type(e).__name__, e))
+                check(False, "%s raised %s: %s" % (case.__name__, type(e).__name__, e))
     finally:
         if saved is None:
             os.environ.pop("RM_WRAPUP_SEAT_CLONES", None)
