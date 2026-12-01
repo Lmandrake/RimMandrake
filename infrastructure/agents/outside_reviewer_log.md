@@ -551,3 +551,45 @@ Outcome: CLEAN
   - Direct in-process verification of `self_healing`, `repair_history` (including unreadable JSON tracking), and `repair_prose` (OWNED vs non-OWNED) -> ALL PASS
 - Verdict: CLEAN
 - Clean marks recorded: `src/RimMandrake/Utils/testq/ingest.py`; `fresh_reader.py holds b0eff1a6cc ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_1DE74EBD9E_WITH_FRESH_EYES
+- Time: 2026-11-30 23:16 PST
+- Fix SHA: 1de74ebd9ed3
+- Files checked:
+  - src/RimMandrake/rimflow/outside_review_lander.py (read whole, 483 lines)
+  - src/RimMandrake/rimflow/selftest_outside_review_lander.py (read whole, 388 lines)
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` -> ALL PASS (rc=0)
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` -> ALL PASS (rc=0)
+- Verdict: CLEAN
+- Clean marks recorded: both files; `fresh_reader.py holds 1de74ebd9ed3 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_B11AFA4BE1_WITH_FRESH_EYES
+- Time: 2026-11-30 23:20 PST
+- Fix SHA: b11afa4be1
+- Files checked:
+  - src/RimMandrake/Utils/testq/steward.py (read whole, 1350 lines)
+- Checks run:
+  - `selftest_testq_steward_watch_long_tick.py`, `selftest_steward_unseen_pick_guard.py`, `selftest_fill_game_work_pause.py` -> ALL PASS (`RM_DOOR_NO_LIVE_READS=1`)
+  - `selftest_testq_steward.py` (with in-process macOS `own_cgroup.run = subprocess.run` shim because `/proc/self/cgroup` does not exist on macOS) -> ALL PASS (rc=0)
+- Verdict: CLEAN
+- Clean marks recorded: `src/RimMandrake/Utils/testq/steward.py`; `fresh_reader.py holds b11afa4be1 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_4C21710CE6_WITH_FRESH_EYES
+- Time: 2026-11-30 23:21 PST
+- Fix SHA: 4c21710ce6
+- Files checked:
+  - src/RimMandrake/Utils/testq/steward.py (identical blob `4dc2fa9e81d35a57839eb2ac0c2e68dd6fcbdc6a` already read whole and verified in `RIMMANDRAKE_READ_FIX_B11AFA4BE1_WITH_FRESH_EYES` one minute earlier; prior branch not yet landed on main)
+- Verdict: CLEAN
+- Clean marks recorded: `src/RimMandrake/Utils/testq/steward.py`; `fresh_reader.py holds 4c21710ce6 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_B14FA8D65B_WITH_FRESH_EYES
+- Time: 2026-11-30 23:23 PST
+- Fix SHA: b14fa8d65b
+- Files checked:
+  - src/RimMandrake/rimflow/selftest_repair_at_refusal.py (read whole, 513 lines)
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_repair_at_refusal.py` -> 0 failed (rc=0)
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_repair_at_refusal.py` -> 0 failed (rc=0)
+- Verdict: CLEAN
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_repair_at_refusal.py`; `fresh_reader.py holds b14fa8d65b ...` rc=0.
