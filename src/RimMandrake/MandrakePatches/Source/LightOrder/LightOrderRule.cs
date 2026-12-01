@@ -5,9 +5,10 @@ namespace RimMandrake.Patches
     // order, kept free of Verse so Scenario/LightOrder can run it offline. LightOrder.cs reads each fact from the game and
     // hands it over; the thresholds stay vanilla's own (Thing.FlammableNow, FireUtility.ChanceToStartFireIn).
     //
-    // Who may light: every player-controlled colonist (slaves included, drafted or not) who is standing and can use hands.
+    // Who may light: every player-controlled colonist (slaves included) who is drafted, standing and can use hands. An
+    // undrafted right-click is the work menu: the order, or its greyed twin, never shows there.
     // Being incapable of violence or of firefighting does not stop it: the target is never a living pawn, and the owner asked
-    // for a capability ALL colonists have (a pyromaniac, the likeliest to want it, is incapable of firefighting).
+    // for a capability every drafted colonist has (a pyromaniac, the likeliest to want it, is incapable of firefighting).
     public enum LightVerdict
     {
         None,       // no menu line at all
@@ -20,6 +21,7 @@ namespace RimMandrake.Patches
         public bool OrderOn;            // Mod Settings: the order is on (default on)
         public bool PlantsOn;           // Mod Settings: plants are offered too (default off)
         public bool PawnControllable;   // Pawn.IsColonistPlayerControlled
+        public bool PawnDrafted;        // Pawn.Drafted
         public bool PawnDowned;
         public bool PawnHasHands;       // capable of Manipulation
         public bool TargetIsPawn;       // a living pawn (a corpse is a Thing, not this)
@@ -55,6 +57,7 @@ namespace RimMandrake.Patches
         {
             if (!f.OrderOn) return "switched off in Mod Settings";
             if (!f.PawnControllable) return "not a player-controlled colonist";
+            if (!f.PawnDrafted) return "not drafted (an undrafted right-click is the work menu)";
             if (f.PawnDowned) return "downed";
             if (f.TargetIsPawn) return "a living pawn";
             if (f.TargetIsFire) return "a fire";

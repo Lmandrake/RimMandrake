@@ -19,8 +19,9 @@ namespace RimMandrake.Patches
         public static bool metalStoneNonFlammable = true;
         // RIMMASTER_FIX_SOUTH_DRAWS_FRONT_SAID_MANY_TIMES (owner 2026-10-16, 2026-11-08): more south draws in front.
         public static bool southDrawsFront = true;
-        // RIMMANDRAKE_ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS (owner 2026-11-25): every colonist can set fire to
-        // anything flammable; plants wait behind their own switch (one misclick would be a wildfire).
+        // RIMMANDRAKE_ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS (owner 2026-11-25): a drafted colonist can set fire to
+        // anything flammable (an undrafted right-click is the work menu: no line there); plants wait behind their own switch
+        // (one misclick would be a wildfire).
         public static bool lightOrderEnabled = true;
         public static bool lightOrderPlants = false;
 
@@ -102,8 +103,9 @@ namespace RimMandrake.Patches
                 + "Takes effect at once.");
             l.Label(SouthDrawsFrontPatches.Status);
             l.GapLine();
-            l.CheckboxLabeled("Colonists can set fire to anything flammable", ref RM_PatchesSettings.lightOrderEnabled,
-                "Right-click a flammable thing with one colonist selected: \"Set fire to ...\". The colonist walks up to it, "
+            l.CheckboxLabeled("Drafted colonists can set fire to anything flammable", ref RM_PatchesSettings.lightOrderEnabled,
+                "Right-click a flammable thing with one drafted colonist selected: \"Set fire to ...\". An undrafted colonist gets "
+                + "no such line. The colonist walks up to it, "
                 + "works a moment and starts a fire there. Offered on walls, furniture, items, corpses and chemfuel puddles "
                 + "that can burn now; never on a living pawn, a thing already burning, or one that cannot burn (a steel wall "
                 + "while metal is non-flammable). Where FlowWorks offers its own \"Toss a flame here\", only that line shows. "

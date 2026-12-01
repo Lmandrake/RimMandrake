@@ -6,7 +6,7 @@ using Verse;
 namespace RimMandrake.Patches
 {
     // jawa/static_call surface for prove_light_order_live.py (one string param each). WRITES: it spawns the row's target near
-    // a colonist, builds the game's own right-click menu for that square (FloatMenuMakerMap.GetOptions: every provider,
+    // a colonist (drafted, except the row "undrafted#<kind>", which drafts nobody and must show no line of ours), builds the game's own right-click menu for that square (FloatMenuMakerMap.GetOptions: every provider,
     // FlowWorks' too) and, for a lightable row, runs the chosen line's action exactly as a click does. Read then reports
     // whether a Fire this colonist started stands on the target; Clean puts the fires out and removes the target (harness
     // housekeeping, not the mod).
@@ -16,7 +16,8 @@ namespace RimMandrake.Patches
         private static Thing target;
         private static IntVec3 cell = IntVec3.Invalid;
 
-        // "wall" | "hay" | "puddle" | "steel" | "hay@x,z" (a haystack on that square, e.g. a FlowWorks spill).
+        // "wall" | "hay" | "puddle" | "steel" | "hay@x,z" (a haystack on that square, e.g. a FlowWorks spill); a "undrafted#"
+        // prefix ("undrafted#wall") reads the menu of the same row with the colonist undrafted.
         public static string Stage(string arg)
         {
             Map map = Find.CurrentMap;
@@ -25,8 +26,10 @@ namespace RimMandrake.Patches
             pawn = map.mapPawns.FreeColonistsSpawned.FirstOrDefault(p => !p.Downed && !p.InMentalState
                 && p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation));
             if (pawn == null) return "UNMEASURED: no standing colonist with hands";
-            if (pawn.drafter != null) pawn.drafter.Drafted = true;   // stays put between rows
             string row = (arg ?? "").Trim();
+            bool undrafted = row.StartsWith("undrafted#");
+            if (undrafted) row = row.Substring("undrafted#".Length);
+            if (pawn.drafter != null) pawn.drafter.Drafted = !undrafted;   // a drafted colonist stays put between rows
             string kind = row.Split('@')[0];
             cell = row.Contains("@") ? ParseCell(row.Split('@')[1], map) : FreeCellNear(pawn, map);
             if (!cell.IsValid) return "UNMEASURED: no usable square for row " + row;
@@ -38,7 +41,7 @@ namespace RimMandrake.Patches
             List<FloatMenuOption> ours = opts.Where(o => o.Label != null && (o.Label.StartsWith("Set fire to ") || o.Label.StartsWith("Cannot set fire to "))
                 && o.Label.Contains(target.LabelShort)).ToList();
             List<FloatMenuOption> flow = opts.Where(o => o.Label != null && o.Label.StartsWith("Toss a flame here")).ToList();
-            string head = "row=" + kind + " cell=" + cell.x + "," + cell.z + " target=" + target.def.defName + (target.Stuff != null ? "/" + target.Stuff.defName : "")
+            string head = "row=" + kind + " drafted=" + pawn.Drafted + " cell=" + cell.x + "," + cell.z + " target=" + target.def.defName + (target.Stuff != null ? "/" + target.Stuff.defName : "")
                 + " flammableNow=" + target.FlammableNow + " ours=[" + string.Join("|", ours.Select(o => o.Label + (o.Disabled ? " (disabled)" : "")))
                 + "] flow=[" + string.Join("|", flow.Select(o => o.Label)) + "] options=" + opts.Count;
             FloatMenuOption click = ours.FirstOrDefault(o => !o.Disabled && o.action != null);

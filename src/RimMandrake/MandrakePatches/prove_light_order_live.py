@@ -12,6 +12,8 @@ Rows:
   hay     a hay stack    -> the same
   puddle  Filth_Fuel     -> the same
   steel   a steel wall   -> no line of ours at all (the wall row's line is the control that the instrument sees our lines)
+  undrafted  a wood wall, the colonist UNDRAFTED -> no line of ours at all, offered or greyed (the drafted wall row is the
+          control; the row's stage must read drafted=False and the control's drafted=True)
   flow    hay on a FlowWorks chemfuel spill -> FlowWorks' "Toss a flame here" shows and ours does not (no duplicate);
           UNMEASURED when FlowWorks is not loaded
 Exit 0 every row holds, 1 a row fails, 2 UNMEASURED (no bridge, no colonist, a row the game could not stage).
@@ -56,6 +58,8 @@ def judge_row(name, stage, read):
         offered = [o for o in ours if o.startswith("Set fire to ") and "(disabled)" not in o]
         if not offered:
             return FAIL, "FAIL %s: no offered line of ours (ours=%r)" % (name, ours)
+        if field(stage, "drafted") != "True":
+            return UNMEASURED, "UNMEASURED %s: the colonist reads drafted=%s, not True" % (name, field(stage, "drafted"))
         if field(stage, "job") != "RM_LightFire":
             return FAIL, "FAIL %s: the click gave job %r, not RM_LightFire" % (name, field(stage, "job"))
         if flow:
@@ -71,6 +75,14 @@ def judge_row(name, stage, read):
         if field(stage, "flammableNow") != "False":
             return UNMEASURED, "UNMEASURED steel: the wall reads flammableNow=%s (MetalNonFlammable not in this load?)" % field(stage, "flammableNow")
         return PASS, "ok steel: no line of ours (flammableNow=False, %s options)" % field(stage, "options")
+    if name == "undrafted":
+        if field(stage, "drafted") != "False":
+            return UNMEASURED, "UNMEASURED undrafted: the colonist reads drafted=%s, not False" % field(stage, "drafted")
+        if field(stage, "flammableNow") != "True":
+            return UNMEASURED, "UNMEASURED undrafted: the wall reads flammableNow=%s, so 'no line' proves nothing" % field(stage, "flammableNow")
+        if ours:
+            return FAIL, "FAIL undrafted: a line of ours for an undrafted colonist: %r" % (ours,)
+        return PASS, "ok undrafted: no line of ours, offered or greyed (drafted=False, %s options)" % field(stage, "options")
     if name == "flow":
         if not flow:
             return UNMEASURED, "UNMEASURED flow: FlowWorks' toss line did not show on the spill (%s)" % stage[:160]
@@ -85,15 +97,15 @@ def judge(rows):
     if not rows:
         return UNMEASURED, ["UNMEASURED no rows ran"]
     lines, codes = [], []
-    for name in ("wall", "hay", "puddle", "steel", "flow"):
+    for name in ("wall", "hay", "puddle", "steel", "undrafted", "flow"):
         if name not in rows:
             codes.append(UNMEASURED)
             lines.append("UNMEASURED %s: not run" % name)
             continue
         c, line = judge_row(name, *rows[name])
         wall_holds = "wall" in rows and judge_row("wall", *rows["wall"])[0] == PASS
-        if name == "steel" and c == PASS and not wall_holds:
-            c, line = UNMEASURED, "UNMEASURED steel: the wall control did not hold, so 'no line' proves nothing"
+        if name in ("steel", "undrafted") and c == PASS and not wall_holds:
+            c, line = UNMEASURED, "UNMEASURED %s: the wall control did not hold, so 'no line' proves nothing" % name
         codes.append(c)
         lines.append(line)
     code = FAIL if FAIL in codes else UNMEASURED if UNMEASURED in codes else PASS
@@ -104,13 +116,14 @@ def judge(rows):
 
 def selftest():
     def st(row, ours, job="RM_LightFire", flow="", fl="True"):
-        return "STAGED row=%s cell=1,1 target=X flammableNow=%s ours=[%s] flow=[%s] options=5 job=%s" % (row, fl, ours, flow, job)
+        return "STAGED row=%s drafted=True cell=1,1 target=X flammableNow=%s ours=[%s] flow=[%s] options=5 job=%s" % (row, fl, ours, flow, job)
     lit = "READ lit=True fires=1 targetSpawned=True job=none"
     good = {
         "wall": (st("wall", "Set fire to wood wall"), lit),
         "hay": (st("hay", "Set fire to hay"), lit),
         "puddle": (st("puddle", "Set fire to chemfuel puddle"), lit),
         "steel": ("MENU row=steel cell=1,1 target=Wall/Steel flammableNow=False ours=[] flow=[] options=4", ""),
+        "undrafted": ("MENU row=wall drafted=False cell=1,1 target=Wall/WoodLog flammableNow=True ours=[] flow=[] options=4", ""),
         "flow": ("MENU row=hay cell=1,1 target=Hay flammableNow=True ours=[] flow=[Toss a flame here] options=6", ""),
     }
 
@@ -124,6 +137,12 @@ def selftest():
         ("hay line greyed fails", mut(hay=(st("hay", "Cannot set fire to hay: no path (disabled)"), lit)) == FAIL),
         ("puddle wrong job fails", mut(puddle=(st("puddle", "Set fire to chemfuel puddle", job="Goto"), lit)) == FAIL),
         ("steel with a line fails", mut(steel=("MENU row=steel flammableNow=False ours=[Cannot set fire to steel wall: x (disabled)] flow=[] options=4", "")) == FAIL),
+        ("undrafted with a line fails", mut(undrafted=("MENU row=wall drafted=False flammableNow=True ours=[Set fire to wood wall] flow=[] options=5", "")) == FAIL),
+        ("undrafted with a greyed twin fails", mut(undrafted=("MENU row=wall drafted=False flammableNow=True ours=[Cannot set fire to wood wall: no path (disabled)] flow=[] options=5", "")) == FAIL),
+        ("undrafted row on a drafted colonist is unmeasured", mut(undrafted=("MENU row=wall drafted=True flammableNow=True ours=[] flow=[] options=4", "")) == UNMEASURED),
+        ("undrafted without the wall control is unmeasured", mut(wall=("UNMEASURED: no usable square", "")) == UNMEASURED
+         and judge_row("undrafted", *good["undrafted"])[0] == PASS),
+        ("a lit row on an undrafted colonist is unmeasured", mut(wall=(st("wall", "Set fire to wood wall").replace("drafted=True", "drafted=False"), lit)) == UNMEASURED),
         ("duplicate on the spill fails", mut(flow=("MENU row=hay flammableNow=True ours=[Set fire to hay] flow=[Toss a flame here] options=6", "")) == FAIL),
         ("toss line on dry hay fails", mut(hay=(st("hay", "Set fire to hay", flow="Toss a flame here"), lit)) == FAIL),
         ("steel without the wall control is unmeasured", mut(wall=("UNMEASURED: no usable square", "")) == UNMEASURED
@@ -168,6 +187,9 @@ def main():
         stage = call(PROBE, "Stage", "steel")
         rows["steel"] = (stage, "")
         print("steel: %s | %s" % (stage, call(PROBE, "Clean")))
+        stage = call(PROBE, "Stage", "undrafted#wall")
+        rows["undrafted"] = (stage, "")
+        print("undrafted: %s | %s" % (stage, call(PROBE, "Clean")))
         pick = call(PROBE, "Pick")
         if pick.startswith("CELL "):
             xz = pick.split()[1]

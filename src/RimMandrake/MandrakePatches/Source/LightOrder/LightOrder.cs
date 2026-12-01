@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace RimMandrake.Patches
 {
-    // RIMMANDRAKE_ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS: right-click a flammable thing with a colonist selected ->
+    // RIMMANDRAKE_ADD_LIGHT_ANYTHING_FLAMMABLE_ORDER_TO_ALL_COLONISTS: right-click a flammable thing with a drafted colonist selected ->
     // "Set fire to <thing>". The colonist walks to touch range, works a moment, and starts a fire on the thing's square
     // nearest them. Who and what: LightOrderRule (tested offline by Scenario/LightOrder); this file reads its facts from the
     // game and does the work. FlowWorks keeps its own "Toss a flame here" for canal liquid and spills (owner: "FlowWorks can
@@ -33,17 +33,19 @@ namespace RimMandrake.Patches
 
         public static string Status => !RM_PatchesSettings.lightOrderEnabled
             ? "Off: no colonist has the order."
-            : "On: right-click a flammable thing with one colonist selected. Plants " + (RM_PatchesSettings.lightOrderPlants ? "included." : "left out.")
+            : "On: right-click a flammable thing with one drafted colonist selected. Plants " + (RM_PatchesSettings.lightOrderPlants ? "included." : "left out.")
               + (FlowWorksBound ? " FlowWorks found: its toss line keeps its own squares." : "");
 
         public static LightFacts Facts(Pawn pawn, Thing thing, IntVec3 clickedCell)
         {
             bool isPawn = thing is Pawn;
+            bool drafted = pawn.Drafted;   // an undrafted click is hidden by the rule: skip the costly facts then
             return new LightFacts
             {
                 OrderOn = RM_PatchesSettings.lightOrderEnabled,
                 PlantsOn = RM_PatchesSettings.lightOrderPlants,
                 PawnControllable = pawn.IsColonistPlayerControlled,
+                PawnDrafted = drafted,
                 PawnDowned = pawn.Downed,
                 PawnHasHands = pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation),
                 TargetIsPawn = thing is Pawn,
@@ -52,8 +54,8 @@ namespace RimMandrake.Patches
                 // the cheap facts first: the menu is built on every right-click
                 FlammableNow = thing.FlammableNow,
                 Burning = thing.IsBurning(),
-                CellTakesFire = !isPawn && FireCell(thing, pawn.Position).IsValid,
-                Reachable = !isPawn && pawn.CanReach(thing, PathEndMode.Touch, Danger.Deadly),
+                CellTakesFire = drafted && !isPawn && FireCell(thing, pawn.Position).IsValid,
+                Reachable = drafted && !isPawn && pawn.CanReach(thing, PathEndMode.Touch, Danger.Deadly),
                 OtherModCellLine = FlowWorksOffersLine(thing.Map, clickedCell),
             };
         }
