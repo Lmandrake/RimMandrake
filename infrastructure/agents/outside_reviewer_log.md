@@ -1052,3 +1052,10 @@ Outcome: CLEAN
 - what: Read all four files and `Scenario/LightOrder/Scenarios.cs` whole. Verified `python3 src/RimMandrake/MandrakePatches/selftest_light_order.py` (PASS, 16,408 cases read) and `python3 src/RimMandrake/MandrakePatches/prove_light_order_live.py --selftest` (PASS, 17 cases read, 0 wrong). Marked all four files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B0EFF1A6CC_BLIND   Tue Dec  1 10:54:26 PST 2026
+- files: design/specs/2026-11-29-dispatch-game-item-prose/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-dispatch-game-item-prose/boundary.md` and `src/RimMandrake/rimflow/selftest_dispatch_game_item_prose.py` whole. All 3 promises (`prose-passes-e12`, `written-for-game-up-only`, `published-with-the-shard`) match their named tests (`boundary_check.py`: 3 of 3; `selftest_dispatch_game_item_prose.py`: all pass), and ACCEPTS and DOES NOT SURVIVE accurately describe `maturation_dispatch.py` and `testq/ingest.py`. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B0EFF1A6CC_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
