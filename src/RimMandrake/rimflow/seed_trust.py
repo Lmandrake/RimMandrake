@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 CLASSES = ("all_red", "hunk_red", "hunk_green", "escaped")
-PRIVATE = Path(os.environ.get("RM_SEEDS_PRIVATE", "/mnt/d/ClaudeWork/rimmandrake/relentless_agent/seeds"))
+PRIVATE = Path(os.environ.get("RM_SEEDS_PRIVATE", "/mnt/d/ClaudeWork/rimmandrake/seed_trust/seeds"))
 
 
 def wilson(k, n, z=1.96):
