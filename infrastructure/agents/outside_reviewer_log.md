@@ -1010,3 +1010,10 @@ Outcome: CLEAN
   - `python3 src/RimMandrake/Utils/lessons.py stats` — PASS (`total: 1294`)
 - Notes: Read `lessons.py` whole (366 lines). Verified whole-text TF-IDF cosine twin detection (`whole_text_scores` with `SHARED_MIN = 3`), `CouldNotLook` exit-3 fail-closed reads, `O_EXCL` atomic creation, atomic `merge_into`/`render` via `os.replace`, and footer parsing. No bugs found.
 - Clean marks recorded: `src/RimMandrake/Utils/lessons.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds fbe18e29f6` exits 0.
+
+## PREFLIGHT   Tue Dec  1 10:31:41 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`). `./sync --dry-run` (RC=0, IN SYNC 618960492), open ticket list (RC=0, 22 open fresh-read tickets, 19 new; 25 open blind new-machinery tickets; 341 BARE rulings), brief print for `RIMMANDRAKE_READ_FIX_1C63F8658F_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds` (RC=1, DIRTY), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN, 6 of 6 promises), and `./publish --help` (RC=0) all ran cleanly.
+- landed: main
+- machine: Archmagi (WSL Linux; slim sparse checkout excluding image/audio binaries; all preflight commands ran cleanly)
