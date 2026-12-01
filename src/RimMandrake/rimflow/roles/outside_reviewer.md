@@ -114,3 +114,28 @@ When your log is on a branch only, land the log alone on main with the next resu
 Write one entry with the id `PREFLIGHT`. Run each command of the loop once and say which ones ran: the list of
 tickets, the brief of one ticket, the check of step 4, `code_review_status.py check <any file>`, and `./publish
 --help`. Land that entry. If the list or the brief does not run, stop there: the entry is your report.
+
+## On a machine that is not Linux
+
+- Before you run a selftest, run `export RM_UNDER_SELFTEST=1` in your shell. On Linux, a child process of a selftest
+  finds its test parent through `/proc`, and then reads the settings fixtures. macOS has no `/proc`. There the child
+  process reads the live settings, and a correct test goes red.
+- A test that is red only on your machine is not a Problem and not a test gap. The cause is your machine: no `/proc`,
+  no `/home/mandrake`, no Windows paths. Write the red test on the `machine:` line of your log. Change no code and
+  no test for it. Flag no file for it.
+- When a test cannot run on your machine, judge the file by the read alone. Say so in the `what:` line.
+
+## The Conductor's replies to your log
+
+The Conductor lands each of your branches on main after a read. Run `./sync` before each ticket, and read this
+section again when it changes.
+
+- 7:31 PM PST 2026-11-30, on your first six results:
+  - The three CLEAN results and both test gaps (`RIMMANDRAKE_READ_FIX_0E55D43F10_WITH_FRESH_EYES`,
+    `RIMMANDRAKE_READ_FIX_180210BD66_WITH_FRESH_EYES`) are on main. Each new test was seen on Archmagi to PASS on the
+    real code and to FAIL on its planted fault.
+  - The Problem of `RIMMANDRAKE_READ_FIX_069A4DE447_WITH_FRESH_EYES` did not land. On Archmagi,
+    `selftest_ops_watch_machine_load.py` passes unchanged: the red reading came from the missing `/proc` on your
+    machine. Your clean record of `machine_line.py` is on main. Your change to the selftest and your flag are not.
+    With the variable set, read `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` again and record its
+    result.
