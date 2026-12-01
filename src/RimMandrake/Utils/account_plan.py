@@ -918,8 +918,8 @@ def step_alive(step, env) -> bool:
 
 def rule_of(plan, a, env):
     """The first alive step that uses `a`, with its leave line in force (line_of_step): {step, line, warn, until,
-    reset_day, note, schedule}; None. A step with a line schedule keeps the schedule's line on the reset day: the
-    schedule says the line at every moment up to the reset."""
+    reset_day, note, schedule}; None. A line schedule or a temporary line with a calendar end gives the effective
+    line for its interval. A reset-bounded step still honors the reset-day rule."""
     N = plan["numbers"]
     kind = plan["accounts"][a]["kind"]
     for s in plan["steps"]:
@@ -930,7 +930,9 @@ def rule_of(plan, a, env):
             continue        # the level at switch-in is unknown: this step gives no permission
         line = ln["line"] + (N["evening_share_pct"] if kind == "claude" else 0)
         rd, h = N["reset_day"], env.to_reset_h(a)
-        day = s.get("schedule") is None and a in rd["accounts"] and h is not None and 0 < h <= rd["hours"]
+        calendar_line = s.get("ends") is not None and s.get("ends_at_reset_of") is None
+        specific_line = s.get("schedule") is not None or calendar_line
+        day = not specific_line and a in rd["accounts"] and h is not None and 0 < h <= rd["hours"]
         if day:
             dl = rd["line"][kind]
             line = min(line, N["floor_pct"] if dl == "floor" else dl)
@@ -1610,6 +1612,7 @@ def meter_answer(a, now=None, slow=False):
 # budget: plan decides at once. On a following machine an older notice is could not look, and no NEW run starts there
 # budget: (the owner's order of 2026-11-24 for two machines on one account); its live runs go on.
 NOTICE_FRESH_S = 20 * 60
+NOTICE_FUTURE_S = 5 * 60  # same clock-step allowance as the allocator applies to plan notices
 REFUSES = ("soft", "stop", "stopped", "switch", "hold")       # the decisions under which no new run starts
 
 
@@ -1620,9 +1623,21 @@ def notice_dir() -> Path:
 
 
 def fresh_record(n, now) -> bool:
-    """n is a record written under NOTICE_FRESH_S ago (its `at`)."""
+    """A notice has a current timestamp, allowing for a small clock step."""
     at = stamp(n.get("at")) if isinstance(n, dict) else None
-    return at is not None and now - at <= NOTICE_FRESH_S
+    return at is not None and -NOTICE_FUTURE_S <= now - at <= NOTICE_FRESH_S
+
+
+def closed_short_window(row, now):
+    """The measured reset of an exhausted provider window, or None."""
+    if not row or row.get("source") != "MEASURED" or row.get("stale"):
+        return None
+    left, reset = row.get("session_pct_left"), stamp(row.get("session_resets_at"))
+    return reset if is_num(left) and left <= 0 and reset is not None and reset > now else None
+
+
+def short_window_reason(account, reset):
+    return "%s has an exhausted 5-hour provider window until %s" % (account, pacific(reset))
 
 
 def notice_refusal(n, now, carried=False):
@@ -1635,6 +1650,9 @@ def notice_refusal(n, now, carried=False):
     acc, since = n.get("account") or "?", n.get("since") or "?"
     if n.get("could_not_look"):
         return str(n.get("message") or "COULD NOT LOOK: the account of this machine could not be read; no new start")
+    short_reset = stamp(n.get("short_window_closed_until"))
+    if short_reset is not None and short_reset > now:
+        return short_window_reason(acc, short_reset)
     if n.get("state") == "stop":
         return ("the account %s is out (notice since %s): the fleet is stopped and nothing starts until an account "
                 "resets (./acct status shows it)" % (acc, since))
@@ -1661,6 +1679,9 @@ def new_run_gate(plan, f, a, carried=False):
     why = notice_refusal(f.get("notice"), now, carried)
     if why:
         return NO, "NO: " + why
+    short_reset = closed_short_window((f.get("rows") or {}).get(a), now)
+    if short_reset is not None:
+        return NO, "NO: " + short_window_reason(a, short_reset)
     pd = f.get("published")
     if fresh_record(pd, now) and not pd.get("shadow") and pd.get("account") == a and pd.get("rev") == plan.get("rev"):
         d, how = pd, "the pass of %s" % pacific(stamp(pd["at"]))
@@ -1706,10 +1727,15 @@ def launch_gate(now=None, carried=False):
         of = fol.get("of") or "the deciding machine"
         if not fresh_record(n, now):
             at = stamp(n.get("at")) if isinstance(n, dict) else None
+            if at is None:
+                cause = "it has no notice"
+            elif at > now:
+                cause = "its last notice is %.1f min ahead of this machine's clock" % ((at - now) / 60)
+            else:
+                cause = "its last notice is %d min old" % ((now - at) / 60)
             return COULD_NOT_LOOK, ("COULD NOT LOOK: this machine takes its account plan from %s, and %s; no new run "
-                                    "starts here until a notice arrives (on %s: ./acct status)" % (
-                                        of, "it has no notice" if at is None else "its last notice is %d min old" % (
-                                            (now - at) / 60), of)), "follower"
+                                    "starts here until a notice arrives (on %s: ./acct status)" %
+                                    (of, cause, of)), "follower"
         r = notice_refusal(n, now, carried)
         return (NO, "NO: " + r, "follower") if r else (
             OK, "yes: the notice of %s from %s refuses nothing" % (pacific(stamp(n["at"])), of), "follower")
@@ -1744,6 +1770,9 @@ def machine_notice(plan, f, account, now, name, prev=None, why_unread=None) -> d
             dm["warning_text"] = AE.warn_text(account, d.get("pct_left"), fm["burn_live"], d.get("line"),
                                               plan["numbers"]["account_end"], bool(d.get("last_account")))
     n = ACT.notice_of(dm, now, prev)
+    short_reset = closed_short_window((fm.get("rows") or {}).get(account), now)
+    if short_reset is not None:
+        n["short_window_closed_until"] = iso(short_reset)
     # its runs are not read here (machine_facts): the deciding pass counts them over ssh (machine_switch), and a reader
     # there must not take this for a systemd read that failed on its own machine
     blind, said = ACT.runs_why(None), "the runs there are counted by the pass of %s, not read in this decision" % tag["follows"]

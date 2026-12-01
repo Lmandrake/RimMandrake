@@ -116,7 +116,8 @@ each such case as a wanted difference.
   Mode, and `./acct can-use codex` answers whether our work may send it a job.
 - **The reset-day rule** is data: `numbers.reset_day = {"hours": 24, "accounts": ["codex", "system", "lukas"],
   "line": {"meter": 0, "claude": "floor"}}`. Inside that many hours before an account's reset, its leave line is the
-  reset-day line, unless its step has a line schedule (the schedule says the line up to the reset). Steve's account is not in the list (the ruling's reading).
+  reset-day line for a flat step without a calendar-only deadline. A schedule or a calendar deadline supplies its own line while it applies.
+  Steven's account is outside the reset-day list.
 - **A hold** has an id, a why, who, and an end (`--for 2h` or `--until`). A hold with no end is refused; the refusal
   names `--for`. While a hold stands, a timed pass acts on nothing.
 - **A pin** keeps rescue switches off the live account until its line or its end.

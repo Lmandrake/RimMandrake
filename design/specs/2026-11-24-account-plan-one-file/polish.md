@@ -14,7 +14,6 @@
 - The actuator's brake before a poll: at the warning line with no run live and every target's reading over 6 min old,
   the pass stops the fleet before it polls, and switches from the stop 5 min later.
 - `./acct can-use <account>` with no plan file answers the launch gate for this machine's live Claude account, not the account named (no program calls the CLI with an account; Codex's door uses `meter_answer`).
-- `fresh_record` has no lower bound: a notice or decision stamped in the future counts as fresh until 20 min after that stamp (the allocator's `_plan_notice_live` refuses more than 5 min ahead).
 - The hold branch of `tick` gives `machine_notice` a frame of only `now` and `rows`; it holds because `decide` returns `passive` on an active hold before it reads any other key.
 - `legacy_view` (read by `pool_pace` and `rules_now`) and the fleet runway's moved runway have no place for a step's `when`: they count an account whose window ends inside their horizon as usable to its reset.
 - `slot_allocator.lent_allowance` keeps its own copy of the lent rule (`slot_rules.json` `lent_accounts`: 48% used, 48 h, floor 10); only a temporary line comes from the plan file. Nothing acts on it while `advisory` is on.

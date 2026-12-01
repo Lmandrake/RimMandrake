@@ -963,6 +963,39 @@ def t_the_reset_day_rule_is_plan_data():
           and "reset day" in text2, (text, text2))
 
 
+def t_measured_short_window_exhaustion_refuses_a_new_run():
+    n = "measured_short_window_exhaustion_refuses_a_new_run"
+    after = NOW + 300
+    current = {**R(70, 50), "session_pct_left": 0, "session_resets_at": AP.iso(after)}
+    frame = F("system", {**FAR, "system": current})
+    code, reason = AP.can_use(BASE, frame, "system")
+    check(n + ": the real start gate refuses a measured exhausted short window", code == AP.NO and "5-hour" in reason,
+          (code, reason))
+    notice = AP.machine_notice(BASE, frame, "system", NOW, "SteveDesktop")
+    check(n + ": the follower gets the refusal without a save order", "5-hour" in (AP.notice_refusal(notice, NOW) or "")
+          and not notice.get("account_end"), notice)
+    check(n + ": that short-window refusal cannot outlive its reset", AP.notice_refusal(notice, after) is None, notice)
+    for row in (dict(current, stale=True), dict(current, session_pct_left=None),
+                dict(current, session_resets_at=AP.iso(NOW - 1))):
+        code, reason = AP.can_use(BASE, dict(frame, rows={**FAR, "system": row}), "system")
+        check(n + ": unread or past-window evidence cannot claim measured exhaustion", "5-hour" not in reason, reason)
+
+
+def t_a_dated_line_overrides_the_default_reset_day_line():
+    n = "a_dated_line_overrides_the_default_reset_day_line"
+    current = AP.stamp("2026-12-01T12:29:00-08:00")
+    reset = AP.stamp("2026-12-02T11:59:00-08:00")
+    end = AP.stamp("2026-12-01T23:59:00-08:00")
+    p = plan()
+    p["steps"].insert(0, {"name": "system.T10", "use": "system", "leave": 3,
+                          "from": "2026-12-01T11:34:58-08:00", "ends": AP.iso(end)})
+    env = AP.Env(current, lambda _: 4, lambda _: reset)
+    rl = AP.rule_of(p, "system", env)
+    check(n + ": the Dec 1 3% order is in force inside reset day", rl["line"] == 3 and not rl["reset_day"], rl)
+    env = AP.Env(end + 1, lambda _: 4, lambda _: reset)
+    check(n + ": the default reset-day floor returns after expiry", AP.rule_of(p, "system", env)["line"] == 1)
+
+
 def t_measures_count_erased_points_and_switches():
     n = "measures_count_erased_points_and_switches"
     r1, r2, r3 = NOW, NOW + AP.WEEK, NOW + 2 * AP.WEEK
@@ -2053,6 +2086,12 @@ def t_a_following_machine_that_cannot_look_refuses():
         rc, text, role = AP.launch_gate(NOW)
         check(n + ": a notice older than 20 min is could not look again", rc == AP.COULD_NOT_LOOK and "21 min old" in text
               and "COULD NOT LOOK" in (DH.drain_refusal(NOW, {}, None) or ""), text)
+        (out / "notice.json").write_text(json.dumps(NT("none", age_s=-301)))
+        rc, text, role = AP.launch_gate(NOW)
+        check(n + ": an open notice over 5 min in the future cannot permit a launch",
+              rc == AP.COULD_NOT_LOOK and "ahead" in text and "archmagi" in text, (rc, text, role))
+        (out / "notice.json").write_text(json.dumps(NT("none", age_s=-60)))
+        check(n + ": a one-minute clock step keeps the open notice usable", AP.launch_gate(NOW)[0] == AP.OK)
         (out / "notice.json").write_text(json.dumps(NT("soft", drain=True, account_end=True, account="steven")))
         rc, text, role = AP.launch_gate(NOW)
         r = DH.drain_refusal(NOW, {}, None)
@@ -2608,7 +2647,9 @@ def main():
               t_the_four_answers_stay_apart, t_every_account_is_listed_as_left, t_status_reads_no_slow_source,
               t_the_tool_never_touches_a_credential, t_burn_mode_enters_on_measured_allowance_at_risk,
               t_burn_mode_never_counts_under_a_leave_line, t_burn_mode_does_not_raise_on_a_loaded_machine,
-              t_burn_mode_ends_at_the_reset, t_the_reset_day_rule_is_plan_data, t_measures_count_erased_points_and_switches,
+              t_burn_mode_ends_at_the_reset, t_the_reset_day_rule_is_plan_data,
+              t_a_dated_line_overrides_the_default_reset_day_line, t_measured_short_window_exhaustion_refuses_a_new_run,
+              t_measures_count_erased_points_and_switches,
               t_tick_drives_the_actuator, t_a_level_near_the_line_is_read_before_it_goes_old,
               t_a_soft_unread_level_is_polled_at_each_pass, t_the_account_burns_to_its_line, t_a_dry_pass_acts_on_nothing, t_a_hold_makes_the_pass_passive,
               t_the_pass_always_has_rules, t_the_act_is_the_actuators,

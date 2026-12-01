@@ -219,7 +219,7 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
 - **a_push_that_fails_leaves_the_pass_whole.** A machine that cannot be reached is said by name in the pass's log; the
   pass and the other machines go on; a notice that did not arrive is not kept as that machine's last.
 - **a_following_machine_that_cannot_look_refuses.** A machine that got a notice from the deciding machine starts no
-  new run when that notice is missing, unreadable or older than 20 min, and says COULD NOT LOOK with the name of the
+  new run when that notice is missing, unreadable, older than 20 min or stamped more than 5 min ahead, and says COULD NOT LOOK with the name of the
   deciding machine. A machine that follows nothing and holds no plan refuses nothing.
 - **readers_take_the_rules_through_one_door.** The allocator's pool (`pool_pace`), the fleet runway (`ops_watch`, on
   `week_ahead`) and the Dispatcher's priority (`rules_now`) read the rules of the timed pass (`plan_in_force`): the plan
@@ -248,7 +248,12 @@ Each promise has a check of its name in `src/RimMandrake/Utils/selftest_account_
   load.
 - **burn_mode_ends_at_the_reset.** After the reset passes, the state is `off` with no command.
 - **the_reset_day_rule_is_plan_data.** Inside the reset-day hours, Codex's line is 0 and a Claude account's line is
-  its floor, for the accounts that the plan lists and whose step has no line schedule; Steve's account keeps its line.
+  its floor, for the listed pools on a flat step with no calendar-only deadline. Steven's account keeps its line.
+- **measured_short_window_exhaustion_refuses_a_new_run.** Claude at a measured 0% in an active 5-hour window
+  cannot start another run before that window resets, even when the week has room. The follower notice carries
+  that expiry. This admission check issues no save order, drains no account and leaves existing runs alone.
+- **a_dated_line_overrides_the_default_reset_day_line.** An active line with a calendar deadline keeps its
+  explicit value until it expires. Steps bounded by reset keep the reset-day rule. On Dec 1 revision 10, that means 3% through 23:59 even after system enters reset day.
 - **measures_count_erased_points_and_switches.** `measures` gives, per account and week, the points above the line at
   the reset from the reader's series, and the switches of the week from the switcher's log, and the live runs at each
   switch that this plan decided, from its own log (a pass whose runs could not be read is counted apart). A week with
