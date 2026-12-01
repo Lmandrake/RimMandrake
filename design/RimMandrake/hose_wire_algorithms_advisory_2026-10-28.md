@@ -207,7 +207,11 @@ The offline harness, based on GPT's q6 design and fitted to our core:
 - **What causes the full-GC fallbacks?** Incremental GC is on (MEASURED), yet full pauses of 120-140 ms still happen.
   The cause could be total allocation across all 321 mods, reference churn, heap size, or an explicit
   `GC.Collect`. Our share of it is UNMEASURED.
-- **Does `GC.GetAllocatedBytesForCurrentThread()` return real numbers on RimWorld 1.6's Mono?** UNMEASURED. The Unity
+- **Does `GC.GetAllocatedBytesForCurrentThread()` return real numbers on RimWorld 1.6's Mono?** No (MEASURED
+  2026-11-26, `jawa/alloc_probe` calibrate on Steve2): it reads 0 B on all three known allocations (BLIND).
+  `GC.GetTotalMemory(false)` agreed with the known allocations within 10% (ratios 1.016, 1.003, 1.004), but it also
+  counts other threads' allocation (an idle 5 ms spin read 8.6 MB, `design/validation_walks/RimMandrake/FlowWorks.md`).
+  Per-system allocation is measured offline on CoreCLR by the replay harness, where the thread counter is exact. The Unity
   version of 1.6 (GPT: 2022.3.35f1) is also UNSOURCED; read `Application.unityVersion` live.
 - **What per-tick budget may one mod take on a 300-mod list?** No published figure was found. GPT's arithmetic for
   ultra speed is not verified: 360 TPS would leave 2.78 ms per tick. Our bars (< 10 ms per component max, ~0.2 ms
