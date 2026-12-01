@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
+os.environ.setdefault("RM_UNDER_SELFTEST", "1")   # read the settings fixtures in-process and in child ops_watch runs
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
