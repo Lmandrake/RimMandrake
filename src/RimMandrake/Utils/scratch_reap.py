@@ -1882,12 +1882,41 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
+class RootUnknown(Refused):
+    """The archive root could not be read this pass: each row that needs it stays, refused with the cause; the unit
+    does not fail on it (RIMMANDRAKE_SLIM_SCRATCH_REAP_MEMORY_EIGHT_GIG_EVERY_HOUR)."""
+
+
+# budget: danger=agent_storage.py lives on drvfs, which answered ENOMEM to its import for a moment (2026-12-01 1:17 AM
+# budget: PST, the unit failed); ends no work: after the waits the pass goes on and the archive rows wait a pass
+ROOT_READ_WAITS_S = (5, 30)
+_ARCHIVE_ROOT: tuple[str | None, str | None] | None = None     # (root, why unknown): read once a pass, at its start
+
+
+def read_archive_root() -> tuple[str | None, str | None]:
+    """-> (root, None) or (None, the cause). leftovers.py is a CLI: it exits when agent storage cannot be read. Tried
+    again after each of ROOT_READ_WAITS_S, whatever the cause: only a failed read waits."""
+    why = None
+    for wait in ROOT_READ_WAITS_S + (None,):
+        try:
+            return str(leftovers.default_archive_root()), None
+        except SystemExit as e:
+            why = str(e)
+        if wait is not None:
+            time.sleep(wait)
+    return None, why
+
+
 def archive_root() -> Path:
-    """Never created here: a missing root means the D: drive is not mounted, and writing there would fill /."""
-    try:
-        a = Path(leftovers.default_archive_root())
-    except SystemExit as e:                 # leftovers.py is a CLI: it exits when agent storage cannot be read
-        raise PreserveFailed(f"archive root unknown: {e}")
+    """The pass's archive root, read once (run() reads it at the start of an apply pass). Never created here: a missing
+    root means the D: drive is not mounted, and writing there would fill /."""
+    global _ARCHIVE_ROOT
+    if _ARCHIVE_ROOT is None:
+        _ARCHIVE_ROOT = read_archive_root()
+    a, why = _ARCHIVE_ROOT
+    if a is None:
+        raise RootUnknown(f"archive root unknown: {why}")
+    a = Path(a)
     if not a.is_dir():
         raise PreserveFailed(f"archive root {a} is missing")
     return a
@@ -3076,7 +3105,7 @@ def prune_orphan_bundles() -> dict:
 
 
 def run(a, sd: Path) -> int:
-    global _BEAT_DIR
+    global _BEAT_DIR, _ARCHIVE_ROOT
     start = time.time()
     stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(start))
     before = free_gb()
@@ -3093,6 +3122,7 @@ def run(a, sd: Path) -> int:
     _BEAT_DIR = sd if a.apply else None
     if a.apply:
         sanity_start(sd, start)
+        _ARCHIVE_ROOT = read_archive_root()     # once a pass: one failed read refuses the rows that need it, not the unit
     lap("sanity")
     ctx = Ctx(start)
     lap("live")
@@ -3129,16 +3159,20 @@ def run(a, sd: Path) -> int:
     new_alarms(rows, sd, stamp, a.apply)
     done = [r for r in rows if r["verdict"] == "DELETED"] + [r for r in tmp_rows if r["verdict"] == "DELETED"]
     if done:
-        root = archive_root()
-        dest = root / time.strftime("%Y-%m-%d") / "scratch_expiry"
+        try:
+            root = archive_root()
+        except PreserveFailed:
+            root = None                         # the manifest still lands, in the state dir; the record names the cause
+        dest = root / time.strftime("%Y-%m-%d") / "scratch_expiry" if root else sd / "manifests"
         dest.mkdir(parents=True, exist_ok=True)
         m = dest / f"run-{stamp.replace(':', '')}.manifest.json"
         m.write_text(json.dumps([{k: r.get(k) for k in ("kind", "path", "bytes", "age_h", "archive", "why")}
                                  for r in done], indent=1))
-        acts_append(root, {"ts": local_ts(), "kind": "scratch-expiry-run", "path": f"{len(done)} scratch path(s)",
-                           "size": freed + (tmp["bytes"] if a.apply else 0), "archive": str(dest), "manifest": str(m),
-                           "verify": "every path re-judged immediately before rmtree",
-                           "evidence": str(sd / "runs.jsonl")})
+        if root:
+            acts_append(root, {"ts": local_ts(), "kind": "scratch-expiry-run", "path": f"{len(done)} scratch path(s)",
+                               "size": freed + (tmp["bytes"] if a.apply else 0), "archive": str(dest), "manifest": str(m),
+                               "verify": "every path re-judged immediately before rmtree",
+                               "evidence": str(sd / "runs.jsonl")})
     counts = {}
     for r in rows:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
@@ -3151,6 +3185,7 @@ def run(a, sd: Path) -> int:
            "refused_bytes": sum(r["bytes"] or 0 for r in rows if r["verdict"] == "REFUSE"),
            "tmp": dict(tmp, errors=tmp["errors"][:5], before=tmp_before, after=tmp_reading()), "run_tmp": runs_tmp,
            "orphan_bundles": orphans, "phase_s": phase_s,
+           "archive_root_error": (_ARCHIVE_ROOT or (None, None))[1],
            "borrow_walks": {"n": len(ctx.borrow_walks), "s": round(sum(ctx.borrow_walks), 1),
                             "max_s": max(ctx.borrow_walks, default=0)},
            "apply_slowest": [[r["path"], r["act_s"]] for r in sorted((r for r in rows if "act_s" in r),
@@ -3217,8 +3252,8 @@ def release_lock(lock) -> None:
 
 
 def main(argv=None) -> int:
-    global _CORPUS, _VOCAB, _MIRROR_TIPS, _CANON
-    _CORPUS = _VOCAB = _MIRROR_TIPS = _CANON = None
+    global _CORPUS, _VOCAB, _MIRROR_TIPS, _CANON, _ARCHIVE_ROOT
+    _CORPUS = _VOCAB = _MIRROR_TIPS = _CANON = _ARCHIVE_ROOT = None
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apply", action="store_true", help="act on the DELETE and ARCHIVE rows (default: report only)")
     ap.add_argument("--json", action="store_true")

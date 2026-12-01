@@ -40,6 +40,16 @@ def test_sanity():
     assert [a["kind"] for a in run(sanity=dirty, st=st, now=T0 + 800)[0]] == ["scratch:sanity:end"]
     assert run(sanity={"start": {"at": 7.0, "problems": []}, "end": {"at": 8.0, "problems": []}})[0] == [], "clean is silent"
     assert run(sanity={})[0] == [], "no run yet"
+    # RIMMANDRAKE_SLIM_SCRATCH_REAP_MEMORY_EIGHT_GIG_EVERY_HOUR: the alarm named the rule's base
+    # OPS_SCRATCH_DIRT_MEASURE_AT_END, an item never filed; the item ops_watch holds for the rule is the one to name
+    held = {"SCRATCH_DIRTY_END:disk.scratch_dirty_end": {"name": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ",
+                                                         "item": "OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ", "state": "OPEN"}}
+    acts = run(sanity={"end": {"at": 9.0, "problems": ["1 failure(s)"]}}, alarms=held)[0]
+    assert [a["kind"] for a in acts] == ["scratch:sanity:end"]
+    assert "item OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ" in acts[0]["why"], acts[0]["why"]
+    acts = run(sanity={"end": {"at": 9.0, "problems": ["1 failure(s)"]}})[0]
+    assert "item OPS_SCRATCH_DIRT_MEASURE_AT_END;" not in acts[0]["why"] + ";" and \
+        "SCRATCH_DIRTY_END" in acts[0]["why"], "no item held yet: the alarm names the rule, never a bare base as an item"
     assert [a["kind"] for a in run(sanity="unreadable")[0]] == ["signal:sanity"], "a torn record is blindness, said aloud"
 
 

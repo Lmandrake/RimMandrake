@@ -13,7 +13,7 @@ Each every_s, not under PAUSE (schedule key `signal_watch`; off when absent or e
          mean the filer is broken, and its error sat in alarms_log.jsonl: alarm ops:file_failed:<aid>.
   sanity (CLEANER_SANITY_BUILD_SPEAKS_UP_WHEN_FILTHY) scratch_reap writes sanity.json before any work and again at the
          end, so a run that dies has already spoken: a record with problems is one alarm scratch:sanity:<end> to the
-         Conductor log. ops_watch files or reopens its fixed item (OPS_SCRATCH_DIRT_MEASURE_AT_START / _END).
+         Conductor log. ops_watch files or reopens its fixed item; the alarm names the item alarms.json holds for the rule.
   flags  (OPS_FLAGS_FIX_NO_ACTION) a flag standing flag_after_s means the digest's readers did not move it: a note to
          Operations; still standing flag_every_s later, the Conductor too. A flag with a known answer is a rule with
          alarm true instead, which files an item for Operations (flow.untriaged_findings, ops_watch_rules.json).
@@ -95,7 +95,18 @@ def read_sanity(cfg):
     return d if isinstance(d, dict) else None
 
 
-def _sanity_step(S, rec, act):
+def sanity_item(alarms, end):
+    """The item ops_watch holds for the rule SCRATCH_DIRTY_<END> (alarms.json), or a line saying none is held yet. The
+    rule's bare base name was never an item: ops_watch files it with a twist (OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ)."""
+    key = "disk.scratch_dirty_" + end
+    for aid, a in (alarms or {}).items():
+        if isinstance(a, dict) and str(aid).split(":", 1)[-1] == key and (a.get("item") or a.get("name")):
+            return "item " + str(a.get("item") or a.get("name"))
+    return "item: none held yet for ops_watch rule SCRATCH_DIRTY_%s (base OPS_SCRATCH_DIRT_MEASURE_AT_%s)" % (
+        end.upper(), end.upper())
+
+
+def _sanity_step(S, rec, act, alarms=None):
     seen = S.setdefault("sanity", {})
     for end, first in (("start", "The cleaner started far out of equilibrium, before doing any work."),
                        ("end", "The cleaner finished and left dirt behind.")):
@@ -105,8 +116,9 @@ def _sanity_step(S, rec, act):
         seen[end] = row["at"]
         if row.get("problems"):
             act(do="alarm", kind="scratch:sanity:" + end, note=True, conductor_log=True, raise_first=first,
-                why="scratch cleaner, %s of run: %s; item OPS_SCRATCH_DIRT_MEASURE_AT_%s" % (
-                    end, "; ".join(str(p) for p in row["problems"] + (row.get("residual") or [])), end.upper()))
+                why="scratch cleaner, %s of run: %s; %s" % (
+                    end, "; ".join(str(p) for p in row["problems"] + (row.get("residual") or [])),
+                    sanity_item(alarms, end)))
 
 
 def plan(cfg, unit, timers):
@@ -214,7 +226,7 @@ def step(sch, st, obs, now, act, iso, ts):
         if sanity is None:
             blind("sanity", "the cleaner's sanity.json is unreadable, its alarms unseen this pass")
         else:
-            guarded("sanity", lambda: _sanity_step(S, sanity, act))
+            guarded("sanity", lambda: _sanity_step(S, sanity, act, alarms if isinstance(alarms, dict) else None))
     flags = read("flags")
     try:
         at = ts(flags.get("at")) if isinstance(flags, dict) else None

@@ -11,4 +11,10 @@ IOSchedulingClass=idle
 CPUSchedulingPolicy=batch
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=3707.4s (user journal, 14 days to 2026-11-24)
 TimeoutStartSec=39600
+# budget: danger=with no line the run charged 5.4 to 10.7 GB of file cache and slab to its cgroup each hour on a 27 GB
+# budget: machine, and 70 of 103 drvfs ENOMEM minutes of other processes fell inside its runs (38 % of the time), 2026-11-26
+# budget: to 2026-12-01; ends no work: over the line the kernel reclaims the run's own clean pages. Its own need: 70 MB of
+# budget: heap, 0.54 GB anon with its git children. A/B dry pass on the live tree 2026-12-01: 2G peak in 201 s, none 8.7G
+# budget: in 213 s, same 327 rows (RIMMANDRAKE_SLIM_SCRATCH_REAP_MEMORY_EIGHT_GIG_EVERY_HOUR)
+MemoryHigh=2G
 ExecStart=/usr/bin/python3 src/RimMandrake/Utils/scratch_reap.py --apply

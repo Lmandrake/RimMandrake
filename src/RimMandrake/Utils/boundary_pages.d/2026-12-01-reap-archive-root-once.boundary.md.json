@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-reap-archive-root-once/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_scratch_reap_archive_root_once.py"
+}
