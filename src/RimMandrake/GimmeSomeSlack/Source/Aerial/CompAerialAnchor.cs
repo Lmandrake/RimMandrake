@@ -379,7 +379,38 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             a.links.Add(new SpanLink { other = b, changedTick = now });
             b.links.Add(new SpanLink { other = a, changedTick = now });
             Changed(a, b);
+            ClearRejoinedCuts(a);
             return v;
+        }
+
+        /// <summary>RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (owner, walk of 0.3.0, 2026-12-01: "Linking should
+        /// have repaired the old lines."). After a link: each cut span whose two ends up spans now join is taken down the way an
+        /// unlink takes it down, so its fallen halves, their sparks and their shock contacts go. The decision is
+        /// AerialMath.CutSpansRejoined; this walks the anchors <paramref name="a"/> reaches by up spans and acts on the answer.</summary>
+        private static void ClearRejoinedCuts(CompAerialAnchor a)
+        {
+            if (!AerialSettings.rejoinClearsCut || a?.Map == null) return;
+            var reached = new Dictionary<int, CompAerialAnchor> { [a.thingIDNumber] = a };
+            var queue = new Queue<CompAerialAnchor>();
+            queue.Enqueue(a);
+            var spans = new List<(int, int, SpanState)>();
+            while (queue.Count > 0)
+            {
+                CompAerialAnchor x = queue.Dequeue();
+                foreach (SpanLink l in x.links)
+                {
+                    CompAerialAnchor o = l.other;
+                    if (o == null || !o.Spawned || o.Map != x.Map) continue;
+                    spans.Add((x.thingIDNumber, o.thingIDNumber, l.state));
+                    if (l.state == SpanState.Up && !reached.ContainsKey(o.thingIDNumber))
+                    {
+                        reached[o.thingIDNumber] = o;
+                        queue.Enqueue(o);
+                    }
+                }
+            }
+            foreach ((int p, int q) in AerialMath.CutSpansRejoined(spans, a.thingIDNumber, AerialSettings.rejoinClearsCut))
+                if (reached.TryGetValue(p, out CompAerialAnchor pa) && reached.TryGetValue(q, out CompAerialAnchor qa)) Unlink(pa, qa);
         }
 
         public static bool Unlink(CompAerialAnchor a, CompAerialAnchor b)

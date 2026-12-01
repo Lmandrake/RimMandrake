@@ -455,6 +455,42 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return pts;
         }
 
+        // ------------------------------------------------------------------ a link that rejoins a cut span (GSS 0.3.0 fast add)
+        /// <summary>RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS (owner, walk of 0.3.0, 2026-12-01: "Linking should
+        /// have repaired the old lines."). After a link, the Cut spans to take down: each Cut span whose two ends a path of Up
+        /// spans now joins, inside the group of anchors the linked anchor reaches by Up spans. A Cut span with an end outside
+        /// that group stays. <paramref name="spans"/>: each span as one or both of its ends store it (anchor, partner, state).
+        /// -> the pairs (lower id first), each once, in id order. Switch off: none.</summary>
+        public static List<(int A, int B)> CutSpansRejoined(IEnumerable<(int A, int B, SpanState State)> spans, int linked, bool on)
+        {
+            var gone = new List<(int A, int B)>();
+            if (!on || spans == null) return gone;
+            var all = spans.ToList();
+            var upNext = new Dictionary<int, List<int>>();
+            foreach ((int a, int b, SpanState st) in all)
+            {
+                if (st != SpanState.Up) continue;
+                if (!upNext.TryGetValue(a, out List<int> la)) upNext[a] = la = new List<int>();
+                if (!upNext.TryGetValue(b, out List<int> lb)) upNext[b] = lb = new List<int>();
+                la.Add(b);
+                lb.Add(a);
+            }
+            var reached = new HashSet<int> { linked };
+            var queue = new Queue<int>();
+            queue.Enqueue(linked);
+            while (queue.Count > 0)
+                if (upNext.TryGetValue(queue.Dequeue(), out List<int> next))
+                    foreach (int n in next)
+                        if (reached.Add(n)) queue.Enqueue(n);
+            foreach ((int a, int b, SpanState st) in all)
+            {
+                if (st != SpanState.Cut || a == b || !reached.Contains(a) || !reached.Contains(b)) continue;
+                var pair = (Math.Min(a, b), Math.Max(a, b));
+                if (!gone.Contains(pair)) gone.Add(pair);
+            }
+            return gone.OrderBy(p => p.Item1).ThenBy(p => p.Item2).ToList();
+        }
+
         // ------------------------------------------------------------------ the despawn gap (design 2.2)
         /// <summary>
         /// An anchor leaves the map. Vanilla rebuilds nets only around the leaving anchor's natural ring, so every

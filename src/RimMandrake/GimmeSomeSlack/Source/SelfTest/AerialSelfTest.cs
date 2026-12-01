@@ -52,6 +52,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             PipeKind();
             Drops();
             LaunchWarning();
+            RejoinClearsCut();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -538,6 +539,111 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
               "Mod Settings: 'Warn before wires snap at launch' under Overhead lines, on by default, saved, reset to on, independent of the master switch");
         }
 
+        // ------------------------------------------------------------------ a link rejoins a cut span (T_REJOIN_CLEARS_CUT_OFFLINE)
+        /// <summary>RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS, bar rejoined_cut_wire_leaves_ground. After the player
+        /// links poles so that wire joins the two ends of a cut overhead wire again, none of that cut wire is left on the ground.
+        /// The rule (AerialMath.CutSpansRejoined) is run here the way CompAerialAnchor.TryLink runs it: add the link, then take
+        /// down each span the rule returns. Where the Verse half acts (TryLink, Unlink, the setting) is read from the source.</summary>
+        private static void RejoinClearsCut()
+        {
+            void R(bool ok, string msg) { Console.WriteLine("  T_REJOIN_CLEARS_CUT_OFFLINE " + (ok ? "ok   " : "FAIL ") + msg); C(ok, msg); }
+            // spans as both ends store them (the game's links lists): every edge twice
+            List<(int, int, SpanState)> Stored(List<(int a, int b, SpanState st)> edges) =>
+                edges.SelectMany(e => new[] { (e.a, e.b, e.st), (e.b, e.a, e.st) }).ToList();
+            // TryLink: the new span goes up, then each rejoined cut span is taken down (Unlink: its link, halves and shock go)
+            List<(int a, int b, SpanState st)> Link(List<(int a, int b, SpanState st)> edges, int a, int b, bool on)
+            {
+                var next = edges.ToList();
+                next.Add((a, b, SpanState.Up));
+                List<(int A, int B)> gone = AerialMath.CutSpansRejoined(Stored(next), a, on);
+                next.RemoveAll(e => gone.Contains((Math.Min(e.a, e.b), Math.Max(e.a, e.b))));
+                return next;
+            }
+            bool Has(List<(int a, int b, SpanState st)> edges, int a, int b, SpanState st) =>
+                edges.Any(e => Math.Min(e.a, e.b) == Math.Min(a, b) && Math.Max(e.a, e.b) == Math.Max(a, b) && e.st == st);
+            string Show(List<(int a, int b, SpanState st)> edges) => "[" + string.Join(" ", edges.Select(e => $"{e.a}-{e.b}:{e.st}")) + "]";
+
+            // the bar: anchors A=1, B=2, C=3 in a row; A to C is cut; the player links A to B, then B to C
+            var start = new List<(int a, int b, SpanState st)> { (1, 3, SpanState.Cut) };
+            var half = Link(start, 1, 2, true);
+            R(Has(half, 1, 3, SpanState.Cut), $"after A-B only, C is not reached: the cut span A-C stays (read {Show(half)})");
+            var done = Link(half, 2, 3, true);
+            R(!done.Any(e => Math.Min(e.a, e.b) == 1 && Math.Max(e.a, e.b) == 3), $"after A-B and B-C the span A-C is gone: no cut link, so no fallen half and no shock (read {Show(done)})");
+            R(Has(done, 1, 2, SpanState.Up) && Has(done, 2, 3, SpanState.Up) && done.Count == 2, $"the two new spans stay up and nothing else changes (read {Show(done)})");
+            var other = Link(Link(start, 2, 3, true), 1, 2, true);
+            R(!Has(other, 1, 3, SpanState.Cut), $"linking B-C first, then A-B, clears A-C the same (read {Show(other)})");
+            // the link made from the far side (TryLink(B, A)): the rule starts from B
+            var fromB = Link(Link(start, 2, 1, true), 3, 2, true);
+            R(!Has(fromB, 1, 3, SpanState.Cut), $"links made from the middle pole's side clear A-C the same (read {Show(fromB)})");
+
+            // the second case: a cut span whose ends are NOT joined by Up spans stays as it is
+            var apart = Link(Link(new List<(int a, int b, SpanState st)> { (1, 3, SpanState.Cut), (4, 5, SpanState.Up) }, 1, 2, true), 2, 4, true);
+            R(Has(apart, 1, 3, SpanState.Cut), $"a cut span whose far end no up span reaches stays cut (read {Show(apart)})");
+            var viaCut = Link(new List<(int a, int b, SpanState st)> { (1, 3, SpanState.Cut), (2, 3, SpanState.Cut) }, 1, 2, true);
+            R(Has(viaCut, 1, 3, SpanState.Cut) && Has(viaCut, 2, 3, SpanState.Cut), $"a path through another cut span joins nothing: both cut spans stay (read {Show(viaCut)})");
+            // an unrelated cut span elsewhere on the map stays
+            var far = Link(new List<(int a, int b, SpanState st)> { (1, 3, SpanState.Cut), (7, 8, SpanState.Cut), (2, 3, SpanState.Up) }, 1, 2, true);
+            R(!Has(far, 1, 3, SpanState.Cut) && Has(far, 7, 8, SpanState.Cut), $"only the rejoined cut span goes; a cut span of another line stays (read {Show(far)})");
+            // a long way round: A-B-C-D up, A-D cut, the last link closes the ring
+            var ring = Link(new List<(int a, int b, SpanState st)> { (1, 4, SpanState.Cut), (1, 2, SpanState.Up), (3, 4, SpanState.Up) }, 2, 3, true);
+            R(!Has(ring, 1, 4, SpanState.Cut), $"a rejoin through several poles clears the cut span (read {Show(ring)})");
+            // the switch off: nothing is cleared
+            var off = Link(Link(start, 1, 2, false), 2, 3, false);
+            R(Has(off, 1, 3, SpanState.Cut), $"switch off: the cut span stays on the ground as before (read {Show(off)})");
+            R(AerialMath.CutSpansRejoined(Stored(done.Concat(new[] { (1, 3, SpanState.Cut) }).ToList()), 2, true).SequenceEqual(new[] { (1, 3) }),
+              "the rule names the rejoined pair once, lower id first, though both ends store it");
+
+            // the whole range: every span set on 4 anchors (each pair none / up / cut), every linked anchor, against union-find
+            int cases = 0, bad = 0; string firstBad = null;
+            int[] ids4 = { 1, 2, 3, 4 };
+            var pairs = new List<(int, int)>();
+            for (int i = 0; i < 4; i++) for (int j = i + 1; j < 4; j++) pairs.Add((ids4[i], ids4[j]));
+            for (int code = 0; code < 729; code++)
+                foreach (int linked in ids4)
+                    foreach (bool on in new[] { true, false })
+                    {
+                        cases++;
+                        var edges = new List<(int a, int b, SpanState st)>();
+                        int c = code;
+                        foreach ((int a, int b) in pairs) { int v = c % 3; c /= 3; if (v > 0) edges.Add((a, b, v == 1 ? SpanState.Up : SpanState.Cut)); }
+                        var root = ids4.ToDictionary(k => k, k => k);
+                        int Find(int x) { while (root[x] != x) x = root[x]; return x; }
+                        foreach (var e in edges.Where(e => e.st == SpanState.Up)) root[Find(e.a)] = Find(e.b);
+                        var want = on ? edges.Where(e => e.st == SpanState.Cut && Find(e.a) == Find(linked) && Find(e.b) == Find(linked))
+                                             .Select(e => (e.a, e.b)).OrderBy(p => p.a).ThenBy(p => p.b).ToList() : new List<(int, int)>();
+                        List<(int A, int B)> got = AerialMath.CutSpansRejoined(Stored(edges), linked, on);
+                        if (!got.Select(p => (p.A, p.B)).SequenceEqual(want))
+                        {
+                            bad++;
+                            if (firstBad == null) firstBad = $"spans {Show(edges)} linked {linked} on {on}: got [{string.Join(",", got)}] want [{string.Join(",", want)}]";
+                        }
+                    }
+            R(bad == 0 && cases == 729 * 4 * 2, $"range sweep: {cases} cases (729 span sets x 4 linked anchors x switch), {bad} wrong, limit 0{(firstBad == null ? "" : "; first " + firstBad)}");
+
+            // where the Verse-bound half acts: every link passes TryLink; TryLink takes each rejoined span down through Unlink
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            R(dir != null, "found Source/Aerial for the rejoin bindings");
+            if (dir == null) return;
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string settings = File.ReadAllText(Path.Combine(dir, "AerialSettings.cs"));
+            string tryLink = Regex.Match(anchor, @"public static LinkVerdict TryLink\([\s\S]*?\n        \}").Value;
+            R(Regex.IsMatch(tryLink, @"Changed\(a, b\);\s*ClearRejoinedCuts\(a\);\s*return v;"), "TryLink, after the new span goes up, clears the cut spans it rejoins");
+            string clear = Regex.Match(anchor, @"private static void ClearRejoinedCuts\([\s\S]*?\n        \}").Value;
+            R(clear.Contains("AerialMath.CutSpansRejoined(") && clear.Contains("AerialSettings.rejoinClearsCut") && Regex.IsMatch(clear, @"Unlink\(\w+, \w+\)") &&
+              clear.Contains("SpanState.Up"),
+              "ClearRejoinedCuts walks the up spans, asks AerialMath.CutSpansRejoined under the rejoinClearsCut switch and takes each span down with Unlink");
+            string unlink = Regex.Match(anchor, @"public static bool Unlink\([\s\S]*?\n        \}").Value;
+            R(unlink.Contains("a.fallen.RemoveAll(f => f.cutPartner == b.thingIDNumber);") && unlink.Contains("b.fallen.RemoveAll(f => f.cutPartner == a.thingIDNumber);") &&
+              unlink.Contains("Changed(a, b);"),
+              "Unlink takes both fallen halves (their sparks and shock contacts are drawn from them) and re-dirties the ground and the contacts");
+            int linkCalls = Regex.Matches(File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs")) + anchor, @"\.links\.Add\(new SpanLink").Count;
+            R(linkCalls == 2 && Regex.Matches(tryLink, @"\.links\.Add\(new SpanLink").Count == 2, $"every new span is made in TryLink alone ({linkCalls} span adds in the aerial sources, 2 in TryLink)");
+            R(settings.Contains("public static bool rejoinClearsCut = true;") && settings.Contains(@"Scribe_Values.Look(ref rejoinClearsCut, ""rejoinClearsCut"", true);") &&
+              Regex.IsMatch(settings, @"shockOn = true;\s*rejoinClearsCut = true;\s*SyncDerived\(\);") && Regex.IsMatch(settings, @"""autoLink"",\s*""rejoinClearsCut"",\s*""maxStrands""") &&
+              settings.Contains(@"""Linking around a cut wire clears its fallen halves""") && Regex.IsMatch(settings, @"Independent\([^)]*""rejoinClearsCut"""),
+              "Mod Settings: 'Linking around a cut wire clears its fallen halves' under Overhead lines, on by default, saved, reset to on, independent of the master switch");
+        }
+
         // The offline suite also checks where the Verse-bound paths make these decisions.
         private static void RuntimeBinding()
         {
@@ -566,8 +672,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             C(map.Contains("TryAutoLink(a, nearest, false);") && map.Contains("TryAutoLink(a, o, true);") &&
               Regex.IsMatch(auto, @"ClosestOrphan\(other\.fallen,\s*f => f\.cutPartner == -1 \? f\.toward\.DistanceToSquared\(a\.Position\) : int\.MaxValue\)") &&
               auto.Contains("if (requireOrphan && orphan == null) return;") &&
-              Regex.IsMatch(auto, @"int fallenBefore = a\.fallen\.Count \+ other\.fallen\.Count;\s*if \(CompAerialAnchor\.TryLink\(a, other\.parent\) != LinkVerdict\.Ok\) return;") &&
-              Regex.IsMatch(auto, @"if \(a\.fallen\.Count \+ other\.fallen\.Count < fallenBefore\) orphanRelinks\+\+;\s*else if \(orphan != null && other\.fallen\.Remove\(orphan\)\)") &&
+              Regex.IsMatch(auto, @"int Orphans\(\) => a\.fallen\.Count\(f => f\.cutPartner == -1\) \+ other\.fallen\.Count\(f => f\.cutPartner == -1\);\s*int fallenBefore = Orphans\(\);\s*if \(CompAerialAnchor\.TryLink\(a, other\.parent\) != LinkVerdict\.Ok\) return;") &&
+              Regex.IsMatch(auto, @"if \(Orphans\(\) < fallenBefore\) orphanRelinks\+\+;\s*else if \(orphan != null && other\.fallen\.Remove\(orphan\)\)") &&
               anchor.Contains("b.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == a.Position);"),
               "both auto-link paths pick up a nearby orphan only after linking without an exact pickup");
             C(File.ReadAllText(Path.Combine(dir, "Alert_WireDown.cs")).Contains("a.fallen.Count > 0"),

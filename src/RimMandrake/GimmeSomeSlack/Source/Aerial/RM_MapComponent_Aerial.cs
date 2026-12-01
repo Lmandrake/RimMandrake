@@ -355,11 +355,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 f => f.cutPartner == -1 ? f.toward.DistanceToSquared(a.Position) : int.MaxValue);
             if (requireOrphan && orphan == null) return;
 
-            int fallenBefore = a.fallen.Count + other.fallen.Count;
+            // orphans only (cutPartner -1): TryLink may also clear a cut span it rejoins (ClearRejoinedCuts), and those halves
+            // are no orphan picked up
+            int Orphans() => a.fallen.Count(f => f.cutPartner == -1) + other.fallen.Count(f => f.cutPartner == -1);
+            int fallenBefore = Orphans();
             if (CompAerialAnchor.TryLink(a, other.parent) != LinkVerdict.Ok) return;
             autoLinks++;
             // TryLink picks up exact-cell wires. Only use proximity when that link picked up none.
-            if (a.fallen.Count + other.fallen.Count < fallenBefore) orphanRelinks++;
+            if (Orphans() < fallenBefore) orphanRelinks++;
             else if (orphan != null && other.fallen.Remove(orphan))
             {
                 orphanRelinks++;
