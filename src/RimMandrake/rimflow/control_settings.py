@@ -353,9 +353,11 @@ def set_values(values, why, *, expected_rev=None, owner_said=None, by_card=None,
 def undo_in_transaction(conn, act, why, *, owner_said=None, by_card=None, per_ruling=None, now=None):
     """Invert a set or undo through the same validation and serialization as a set."""
     for name, after in json.loads(act["after"]).items():
-        if _json(setting(name, conn=conn)) != _json(_validate({name: after})[name]):
-            later = conn.execute("SELECT act FROM settings WHERE name=?", (name,)).fetchone()["act"]
-            raise C.Refused(f"{name} changed after {act['id']} (current act {later}). Undo the later change first.")
+        current = setting(name, conn=conn)
+        latest = conn.execute("SELECT act FROM settings WHERE name=?", (name,)).fetchone()["act"]
+        if latest != act["id"] or _json(current) != _json(_validate({name: after})[name]):
+            raise C.Refused(f"{name} is no longer at {act['id']} (current act {latest}). "
+                            "Read pipe log and use pipe set to restore an older value.")
     return _write(conn, json.loads(act["before"]), why, owner_said=owner_said, by_card=by_card,
                   per_ruling=per_ruling, undoes=act["id"], now=now)
 
@@ -623,13 +625,11 @@ def restore(source, destination):
 
 def handles_set(args):
     """Dispatch two-or-more name/value pairs and the original MOD RESOURCE N form."""
-    flags_with_values = {"--why", "--owner-said"}
+    flags_with_values = {"--why", "--owner-said", "--rev", "--by-card", "--per-ruling"}
     positions = []
     args = iter(args)
     for arg in args:
         flag = arg.split("=", 1)[0]
-        if flag in ("--rev", "--by-card", "--per-ruling"):
-            return True
         if flag in flags_with_values:
             if "=" not in arg:
                 next(args, None)
@@ -638,7 +638,7 @@ def handles_set(args):
             break
         else:
             positions.append(arg)
-    return len(positions) != 3 or positions[0] in DECLARATIONS
+    return len(positions) != 3 or "." in positions[0] or positions[0] in DECLARATIONS
 
 
 def write_lines(act):
@@ -653,7 +653,8 @@ def pipe(argv):
     commands = parser.add_subparsers(dest="command", required=True)
     get = commands.add_parser("settings", help="show declared settings, their values and why they were set")
     get.add_argument("name", nargs="?")
-    put = commands.add_parser("set", help="set one or more NAME VALUE pairs")
+    put = commands.add_parser("set", help="set one or more NAME VALUE pairs",
+                              epilog='For resource counts, use pipe set MOD RESOURCE N --why "reason".')
     put.add_argument("pairs", metavar="NAME VALUE", nargs="+")
     put.add_argument("--why", required=True)
     put.add_argument("--owner-said")

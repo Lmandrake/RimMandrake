@@ -127,8 +127,8 @@ def load_file(path=None):
 
 def load(path=None):
     """-> {mod: {"mod", "date", "said"}}: the file's holds (minus any the control store records as lifted, so a lift
-    binds at once, before its mirror is published), then every mod switch in the control store (control.py: his holds
-    imported with his words, and `pipe off <Mod>` rows, control=True), the moment it is written. Raises Unreadable on a
+    binds at once, before its mirror is published), with store owner rows taking precedence over their mirrors and
+    `pipe off <Mod>` rows filling in where there is no owner hold. Raises Unreadable on a
     bad file or an unreadable store: a reader launches nothing it cannot prove unheld (never a calm "no holds").
     path: read that file alone (no store)."""
     out = load_file(path)
@@ -138,7 +138,10 @@ def load(path=None):
             lifted = C.lifted_owner()
             out = {m: h for m, h in out.items() if (m, h.get("date") or "", h.get("said") or "") not in lifted}
             for m, row in C.mod_holds().items():
-                out.setdefault(key(m), row)
+                if row.get("store"):
+                    out[key(m)] = row
+                else:
+                    out.setdefault(key(m), row)
         except C.Unreadable as e:
             raise Unreadable("the control store: %s" % e)
     return out

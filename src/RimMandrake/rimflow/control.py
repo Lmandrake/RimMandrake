@@ -159,10 +159,10 @@ CREATE TABLE IF NOT EXISTS switches (scope TEXT NOT NULL, layer TEXT NOT NULL, w
   until REAL, act TEXT, at_pacific TEXT, who TEXT, extra TEXT, PRIMARY KEY (scope, layer));
 CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, unit TEXT NOT NULL UNIQUE, family TEXT NOT NULL, mod TEXT,
   item TEXT, stage TEXT, role TEXT, model TEXT, state TEXT NOT NULL, rev INTEGER, admitted_at REAL, started_at REAL,
-  ended_at REAL, result TEXT, why TEXT, pid INTEGER, host TEXT, spec TEXT);
+  ended_at REAL, result TEXT, why TEXT, pid INTEGER, host TEXT, spec TEXT, pid_identity TEXT);
 CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY AUTOINCREMENT, run TEXT NOT NULL, mod TEXT NOT NULL,
   resource TEXT NOT NULL, win TEXT NOT NULL DEFAULT '', qty INTEGER NOT NULL, state TEXT NOT NULL, at REAL,
-  settled_at REAL, why TEXT, pid INTEGER, host TEXT, UNIQUE (run, mod, resource, win));
+  settled_at REAL, why TEXT, pid INTEGER, host TEXT, pid_identity TEXT, UNIQUE (run, mod, resource, win));
 CREATE TABLE IF NOT EXISTS grants (id INTEGER PRIMARY KEY AUTOINCREMENT, mod TEXT NOT NULL, resource TEXT NOT NULL,
   win TEXT NOT NULL DEFAULT '', qty INTEGER NOT NULL, act TEXT, why TEXT, owner_said TEXT, at REAL);
 CREATE TABLE IF NOT EXISTS voids (run TEXT PRIMARY KEY, mod TEXT, act TEXT, why TEXT, owner_said TEXT, at REAL);
@@ -886,6 +886,12 @@ def account(mod, resource, win="", base=0, p=None, used=None):
         c.close()
 
 
+def _ensure_pid_identity(c, table):
+    # Upgrade older stores on the first write to this table. Old rows retain their PID-only reading.
+    if not any(col["name"] == "pid_identity" for col in c.execute("PRAGMA table_info(%s)" % table)):
+        c.execute("ALTER TABLE %s ADD COLUMN pid_identity TEXT" % table)
+
+
 def _reap(c, now):
     """Release held reservations whose holder process is gone (same host; fenced by /proc): a crashed judge never
     keeps its look. -> [run] released (metered as faults: the caller sounds _fault_alarm after its commit)."""
@@ -893,7 +899,7 @@ def _reap(c, now):
     host = socket.gethostname()
     for r in c.execute("SELECT * FROM reservations WHERE state='held' AND pid IS NOT NULL AND host=?",
                        (host,)).fetchall():
-        if not os.path.exists("/proc/%d" % r["pid"]):
+        if not _holder_alive(dict(r)):
             if _release(c, "id=?", (r["id"],), "fail_system: its holder (pid %d) died before settling" % r["pid"],
                         now, True):
                 out.append(r["run"])
@@ -924,9 +930,11 @@ def _reserve(mod, resource, run, win, base, qty, p, now, pid, used, reaped):
         acc = _account(c, mod, resource, win, base, used=used)
         if acc["available"] < qty:
             return False, "%s %s: none available (%s)" % (mod, resource, fmt_acct(acc))
-        c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at, pid, host) VALUES "
-                  "(?,?,?,?,?, 'held', ?,?,?)", (run, mod, resource, win, qty, now, pid or os.getpid(),
-                                                  socket.gethostname()))
+        _ensure_pid_identity(c, "reservations")
+        holder = pid or os.getpid()
+        c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at, pid, host, pid_identity) VALUES "
+                  "(?,?,?,?,?, 'held', ?,?,?,?)", (run, mod, resource, win, qty, now, holder, socket.gethostname(),
+                                                    _pid_identity(holder)))
         return True, _account(c, mod, resource, win, base, used=used)
 
 
@@ -1378,13 +1386,16 @@ def _undo(act_id, why, owner_said, per_ruling, p, now, base, *, by_card=None):
                 else:
                     c.execute("DELETE FROM switches WHERE scope=? AND layer='control'", (a["scope"],))
             told = [r["unit"] for r in wd if r["state"] == "seen"]
+            voided = [r["unit"] for r in wd if c.execute("SELECT 1 FROM voids WHERE run=?", (r["run"],)).fetchone()]
             return {"ok": True, "why": None, "act": u, "after": "withdrawn",
                     "timers": [(r["unit"], r["id"]) for r in wd if r["deadline"] is not None],
-                    "line": "%s: stop %s withdrawn: %s%s%s" % (
+                    "line": "%s: stop %s withdrawn: %s%s%s%s" % (
                 a["scope"], act_id, ", ".join(r["unit"] for r in wd) or "no order was live",
                 "; new starts allowed again" if sw else "",
                 "; %s already read it and is told on its next tool call that it is withdrawn" % ", ".join(told)
-                if told else "")}
+                if told else "",
+                "; each run for %s remains VOID and needs a fresh run for a counted result" % ", ".join(voided)
+                if voided else "")}
         return no("a %s act is not inverted by undo: use its own command (pipe on/off, pipe model, maturation_dispatch.py "
                   "unvoid, mod_owner_hold.py lift)" % a["kind"])
 
@@ -1796,9 +1807,9 @@ def _admit(spec, now, p, reaped):
         rid = "run_%s" % spec["unit"]
         replaced = None
         if not why:
-            old = c.execute("SELECT id, state, pid, host FROM runs WHERE unit=?", (spec["unit"],)).fetchone()
+            old = c.execute("SELECT * FROM runs WHERE unit=?", (spec["unit"],)).fetchone()
             mine = old is not None and old["state"] == "admitted" and old["host"] == socket.gethostname() and (
-                old["pid"] == os.getpid() or not os.path.exists("/proc/%d" % (old["pid"] or 0)))
+                old["pid"] == os.getpid() or not _holder_alive(dict(old)))
             again = spec.get("reuse_name") and old is not None and old["state"] not in LIVE_STATES
             if old and (old["state"] in NEVER_RAN or mine or again):
                 # that name never ran a payload, or its admission is this process's own earlier try (or a dead
@@ -1829,11 +1840,12 @@ def _admit(spec, now, p, reaped):
             c.execute("DELETE FROM runs WHERE id=?", (replaced,))
             _release(c, "run=?", (replaced,), "replaced by its re-admission %s" % rid, now)
         r = rev(c)
+        _ensure_pid_identity(c, "runs")
         c.execute("INSERT INTO runs (id, unit, family, mod, item, stage, role, model, state, rev, admitted_at, pid, host, "
-                  "spec) VALUES (?,?,?,?,?,?,?,?, 'admitted', ?,?,?,?,?)",
+                  "spec, pid_identity) VALUES (?,?,?,?,?,?,?,?, 'admitted', ?,?,?,?,?,?)",
                   (rid, spec["unit"], spec["family"], spec.get("mod"), spec.get("item"), spec.get("stage"),
                    spec.get("role"), spec.get("model"), r, now, os.getpid(), socket.gethostname(),
-                   json.dumps(spec, sort_keys=True, default=str)))
+                   json.dumps(spec, sort_keys=True, default=str), _pid_identity(os.getpid())))
         for res in spec.get("resources") or []:
             c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at) VALUES (?,?,?,?,?, 'held', ?)",
                       (rid, key(res.get("mod") or spec.get("mod")), res["resource"], res.get("win", ""),
@@ -2052,7 +2064,7 @@ def reconcile(p=None, now=None, min_age_s=300, unit_loaded=None):
     rows = _q("SELECT * FROM runs WHERE state='admitted' AND admitted_at < ?", (now - min_age_s,), p)
     out = []
     for r in rows:
-        alive = r["host"] == socket.gethostname() and r["pid"] and os.path.exists("/proc/%d" % r["pid"])
+        alive = r["host"] == socket.gethostname() and _holder_alive(r)
         if not alive and unit_loaded(r["unit"]) is False:
             if _mark(r["id"], "abandoned", "never started; its launcher (pid %s) is gone" % r["pid"], p, now, True):
                 out.append(r["unit"])
@@ -2182,10 +2194,33 @@ def _procs(cg):
     return P.value(out) if out else P.empty()
 
 
-def _alive(pid):
+def _proc_fields(pid):
+    with open("/proc/%d/stat" % pid, encoding="ascii", errors="replace") as f:
+        return f.read().rsplit(")", 1)[-1].split()
+
+
+def _pid_identity(pid, fields=None):
+    from driver_lock import current_boot_id
+
     try:
-        with open("/proc/%d/stat" % pid, encoding="ascii", errors="replace") as f:
-            return f.read().rsplit(")", 1)[-1].split()[0] not in ("Z", "X")
+        start = (fields if fields is not None else _proc_fields(pid))[19]
+    except (OSError, IndexError):
+        return None
+    boot = current_boot_id()
+    return f"{boot}:{start}" if boot else None
+
+
+def _holder_alive(row):
+    return bool(row["pid"]) and _alive(row["pid"], row.get("pid_identity"))
+
+
+def _alive(pid, identity=None):
+    try:
+        fields = _proc_fields(pid)
+        if fields[0] in ("Z", "X"):
+            return False
+        current = _pid_identity(pid, fields) if identity else None
+        return current is None or current == identity
     except (FileNotFoundError, ProcessLookupError, IndexError):
         return False
     except OSError:
@@ -2658,12 +2693,15 @@ def hook(p=None, unit=None, now=None, stdin=None):
             s = c.execute("SELECT * FROM stops WHERE unit=? AND state IN ('pending','seen') ORDER BY id DESC LIMIT 1",
                           (unit,)).fetchone()
             if not s:
-                w = c.execute("SELECT * FROM stops WHERE unit=? AND state='withdrawn_owed' ORDER BY id DESC LIMIT 1",
+                w = c.execute("SELECT *, EXISTS (SELECT 1 FROM voids WHERE voids.run=stops.run) AS voided "
+                              "FROM stops WHERE unit=? AND state='withdrawn_owed' ORDER BY id DESC LIMIT 1",
                               (unit,)).fetchone()
                 if w and c.execute("UPDATE stops SET state='withdrawn' WHERE id=? AND state='withdrawn_owed'",
                                    (w["id"],)).rowcount:
-                    return 2, ("STOP ORDER WITHDRAWN (act %s): the stop order you read earlier is taken back. Carry on "
-                               "with your work as before." % w["act"])
+                    next_step = ("This run remains VOID. Record where you are and resume in a fresh run for a counted result."
+                                 if w["voided"] else "Carry on with your work as before.")
+                    return 2, ("STOP ORDER WITHDRAWN (act %s): the stop order you read earlier is taken back. %s"
+                               % (w["act"], next_step))
                 return 0, ""
             # a warning (mode warn) is said once and is then done; a stop order is said after each tool call
             if not c.execute("UPDATE stops SET state=CASE WHEN mode='warn' THEN 'delivered' ELSE 'seen' END, "

@@ -155,6 +155,12 @@ def t_a_write_is_checked_against_its_declaration(tmp):
     assert acts(db) == snapshot and S.setting(ENABLED) is True
     code, output = command(C.main, "set", ENABLED, "false")
     assert code == C.REFUSED and "--why" in output and acts(db) == snapshot
+    code, output = command(C.main, "set", TOTAL, "-1", "--why", WHY)
+    assert code == C.REFUSED and TOTAL in output and "int in [0, 8]" in output, output
+    assert acts(db) == snapshot
+    code, output = command(C.main, "set", "--help")
+    assert code == C.OK and "NAME VALUE" in output and "MOD RESOURCE N" in output, output
+    assert not S.handles_set(["Graffiti", "coverage_runs", "1", "--by-card", "CARD", "--why", WHY])
     for name, text, value in (("lane.ratio", "2", 2.0), ("lane.note", "false", "false"),
                               ("lane.mode", "hold", "hold"), ("lane.tags", '["a"]', ["a"]),
                               ("lane.weights", '{"probe": 3}', {"probe": 3})):
@@ -260,6 +266,14 @@ def t_undo_is_a_new_act(tmp):
     S.set_values({STEVE: 5}, WHY)
     code, output = command(C.main, "undo", another["id"], "--why", "would break the rule")
     assert code == C.REFUSED and "steve-fits-total" in output and S.setting(TOTAL) == 6, output
+
+    old = S.set_values({TOTAL: 7, STEVE: 6}, WHY)
+    S.set_values({TOTAL: 8}, WHY)
+    current = S.set_values({TOTAL: 7}, WHY)
+    snapshot = acts(db)
+    code, output = command(C.main, "undo", old["id"], "--why", "an old command from the digest")
+    assert code == C.REFUSED and current["id"] in output, output
+    assert acts(db) == snapshot and (S.setting(TOTAL), S.setting(STEVE)) == (7, 6)
 
 
 def t_an_unreadable_store_starts_nothing(tmp):
@@ -514,16 +528,17 @@ def t_every_act_reaches_the_digest_with_its_undo(tmp):
     with patch.object(C.time, "time", return_value=time.time() + 6):
         C.switch("mod:Graffiti", True, "a switch act", p=db)
         first = S.set_values({TOTAL: 6, STEVE: 5}, WHY)
+        lifted = C.switch("mod:Graffiti", False, "switch on again", p=db)["act"]
     cut = C.utc(time.time() + 8)
     page, owner = digest(tmp, "2026-11-30", cut, db)
-    for act in (imported, first):
+    for act in (imported, first, lifted):
         line = next(ln for ln in owner.splitlines() if act["id"] in ln)
-        undo = "no undo" if act is imported else f"./pipe undo {act['id']} --why"
+        undo = f"./pipe undo {act['id']} --why" if act is first else "no undo"
         for part in (act["scope"], act["before"], act["after"], act["who"], undo):
             assert part in line, (part, line)
-    assert len([ln for ln in owner.splitlines() if ln.startswith("- ct_")]) == 3, owner
+    assert len([ln for ln in owner.splitlines() if ln.startswith("- ct_")]) == 4, owner
     assert "ct_0" not in page and '"lane.total"' not in page and "store acts" in page, page
-    assert "3 store act" in page and "ops_watch" in page, page
+    assert "4 store act" in page and "ops_watch" in page, page
     assert f"settings:{STEP}" not in owner, owner
     with patch.object(C.time, "time", return_value=time.time() + 10):
         later = S.set_values({"lane.ratio": 2.0}, WHY)

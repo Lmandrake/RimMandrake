@@ -101,7 +101,8 @@ Deterministic Python (his requirement):
 - **one-act-one-record.** Each write is one row of `acts`: who, when (UTC and Pacific), why, his words or the card or the
   ruling, the value before, the value after, the revision. A write that changes several settings is one act.
 - **undo-is-a-new-act.** `./pipe undo <act>` writes a new act that puts back each value before. It passes the same
-  check as a write. Nothing deletes or edits an act.
+  check as a write. The target must still be the latest act on every setting it touched. An older value can be
+  restored with a new `pipe set`. Nothing deletes or edits an act.
 - **an-unreadable-store-starts-nothing.** When the store cannot be read (missing, locked over its limit, corrupt),
   `setting()` raises `SettingUnreadable` with the name of the setting and the cause. Each reader that decides a launch
   then starts nothing and names the setting.
@@ -123,8 +124,8 @@ Deterministic Python (his requirement):
 - **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
 - **every-act-reaches-the-digest-with-its-undo.** The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
-  one line for each act of the store since the last digest: the setting, before, after, who, and the `./pipe undo
-  <act>` command (an import, a first row, has none). The lines go to the owner's file
+  one line for each act of the store since the last digest: the scope, before, after, who, and the
+  `./pipe undo <act>` command for kinds that support it. The lines go to the owner's file
   `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`; the token-blind page shows only their count and
   where they are, because a value can be an account figure (the Conductor, 2026-11-30). The acts before the first
   digest that reads the store are not listed.

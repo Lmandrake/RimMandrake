@@ -630,7 +630,7 @@ def _store_floor(st):
 
 def _store_page(date, read, seen):
     """The owner's file: one line per act on this digest, newest first: the act, its time, the setting (its scope),
-    before, after, who and the `./pipe undo` command (an import, a first row, has none)."""
+    before, after, who and the `./pipe undo` command for act kinds that support it."""
     def quoted(v):
         # JSON escapes line breaks. Escape backticks so stored values stay inside the inline code span.
         return "`" + json.dumps(v, sort_keys=True).replace("`", r"\u0060") + "`"
@@ -644,8 +644,11 @@ def _store_page(date, read, seen):
     ids = set(seen)
     acts = sorted((act for ident, _, act in read["items"] if ident in ids), key=lambda act: act["t"], reverse=True)
     for act in acts:
-        undo = ("no undo: a first row of a migration step" if act["kind"] == "import"
-                else f'`./pipe undo {act["act_id"]} --why "..."`')
+        kind = act["kind"]
+        if kind in ("set", "add", "reset", "limit", "grant", "off", "stop") or (kind == "undo" and act["scope"] == "settings"):
+            undo = f'`./pipe undo {act["act_id"]} --why "..."`'
+        else:
+            undo = f"no undo for {kind}"
         lines.append(f'- {act["act_id"]} {act["t"].strftime("%Y-%m-%d %H:%M")} UTC | {quoted(act["scope"])} | '
                      f'before {quoted(act["before"])} | after {quoted(act["after"])} | by {quoted(act["who"])} | {undo}')
     return "\n".join(lines) + "\n"

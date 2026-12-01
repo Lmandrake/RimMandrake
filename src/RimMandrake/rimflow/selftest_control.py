@@ -417,6 +417,59 @@ def t_crash():
           res.stderr)
 
 
+def t_dead_holders_do_not_keep_a_reservation_or_an_admission():
+    fresh()
+    with C.txn(DB) as conn:
+        conn.execute("ALTER TABLE runs DROP COLUMN pid_identity")
+        conn.execute("ALTER TABLE reservations DROP COLUMN pid_identity")
+    fixture = """
+import sys
+import control as C
+assert C.reserve('Graffiti', C.LOOK, 'dead-holder', base=1)[0]
+for name in ('rm-probe-dead-reconcile', 'rm-probe-dead-retry'):
+    assert C.admit({'family': 'probe', 'unit': name})['ok']
+print('ready', flush=True)
+sys.stdin.read()
+"""
+    child = subprocess.Popen([PY, "-c", fixture], cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        check(child.stdout.readline().strip() == "ready", "the launcher wrote to an older store")
+        check(not C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a live holder keeps its look")
+        check(not C.admit(spec("rm-probe-dead-retry"))["ok"], "a live launcher keeps its admission")
+        child.stdin.close()
+        exited = os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+        check(exited.si_status == 0 and os.path.exists("/proc/%d" % child.pid),
+              "the fixture process exited and still has a proc entry")
+        check(C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a zombie holder does not keep its look")
+        retry = C.admit(spec("rm-probe-dead-retry"))
+        check(retry["ok"], "a zombie launcher does not block readmission", retry)
+        gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
+        check(gone == ["rm-probe-dead-reconcile"], "reconcile abandons the zombie launcher's unstarted run", gone)
+    finally:
+        child.stdin.close()
+        child.stdout.close()
+        child.wait()
+
+    fresh()
+    child = subprocess.Popen([PY, "-c", fixture], cwd=HERE, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+    try:
+        check(child.stdout.readline().strip() == "ready", "a second launcher and reservation holder are live")
+        with C.txn(DB) as conn:
+            identity = conn.execute("SELECT pid_identity FROM reservations WHERE run='dead-holder'").fetchone()[0]
+            boot, start = identity.split(":")
+            conn.execute("UPDATE reservations SET pid_identity=? WHERE run='dead-holder'", (f"{boot}:{int(start) - 1}",))
+            conn.execute("UPDATE runs SET pid_identity=? WHERE pid=?", (f"previous-boot:{start}", child.pid))
+        check(C.reserve("Graffiti", C.LOOK, "next-holder", base=1)[0], "a reused PID does not keep the old owner's look")
+        retry = C.admit(spec("rm-probe-dead-retry"))
+        check(retry["ok"], "the same PID from another boot does not block readmission", retry)
+        gone = C.reconcile(min_age_s=0, unit_loaded=lambda u: False)
+        check(gone == ["rm-probe-dead-reconcile"], "reconcile abandons the previous boot's unstarted run", gone)
+    finally:
+        child.stdin.close()
+        child.stdout.close()
+        child.wait()
+
+
 # ---------------------------------------------------------------- two clones read one status
 
 def t_clones():
@@ -1999,10 +2052,18 @@ def t_stop_reaches_the_agent():
     u2 = "rm-probe-reach2"
     b = C.admit(spec(u2, mod="Graffiti"))
     C.condition(b["run"])
-    C.stop(u2, "at_easy_spot", "reach test easy", escalator=lambda *x: "-")
+    stopped = C.stop(u2, "at_easy_spot", "reach test easy", escalator=lambda *x: "-")
     code, text = C.hook(DB, unit=u2)
     check(code == 2 and "STOP ORDER, at the next easy spot" in text, "an at-easy-spot order reaches it too: exit 2",
           (code, text[:120]))
+    undone = C.undo(stopped["act"]["id"], "withdraw the order")
+    code, text = C.hook(DB, unit=u2)
+    check(undone["ok"] and "remains VOID" in undone["line"],
+          "undo names the run whose trials were voided at the stop", undone["line"])
+    check(code == 2 and "STOP ORDER WITHDRAWN" in text and "remains VOID" in text and "fresh run" in text,
+          "the withdrawn-order message says a counted result needs a new run", (code, text))
+    check(C._q("SELECT act FROM voids WHERE run=?", (b["run"],), one=True)["act"] == stopped["act"]["id"],
+          "undo of the order preserves the recorded void")
 
 
 def t_kill_verified_dead():
@@ -2630,6 +2691,10 @@ def t_mirror_failure_is_an_alarm():
               "the alarm control:owner_hold_mirror is raised", alarms)
         check("HELD BY OWNER" in (C.blocked(spec("mf1", mod="Stillsand")) or "") and "Stillsand" in OH.load(),
               "the new hold holds from the store though its mirror failed")
+        rc, out = ohcli("allow-design", "Cauldron", "--said", "let Cauldron design", "--date", "2026-11-19")
+        check(rc == 5 and OH.design_allowed(OH.load()["Cauldron"]) == {
+            "said": "let Cauldron design", "date": "2026-11-19"},
+            "the store's design allowance binds though the mirror still has the old hold", (rc, out))
         check(open(hf, "rb").read() == before, "the failed mirror leaves the file whole")
         rc, out = ohcli("lift", "Graffiti", "--said", "go on Graffiti")
         check(rc == 5 and set(OH.load()) == {"Cauldron", "Stillsand"},
@@ -3004,6 +3069,7 @@ def main():
     lock = open("/tmp/rm-selftest-control-%d.lock" % os.getuid(), "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
     for t in (t_void_books_by_run_id, t_verbs, t_scope, t_a_design_only_switch_admits_the_designer_alone, t_race, t_look, t_unreadable, t_crash, t_clones, t_void_stage, t_owner_import, t_stop,
+              t_dead_holders_do_not_keep_a_reservation_or_an_admission,
               t_stop_review_fixes, t_kill_bookkeeping, t_coverage_look, t_sites,
               t_hooks_in_run_clone, t_review_claims_eight, t_review_claims_round_two, t_review_claims_round_three,
               t_accounts, t_queue, t_review_round_four_p1,

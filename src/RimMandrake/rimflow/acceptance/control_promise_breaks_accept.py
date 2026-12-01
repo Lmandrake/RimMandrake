@@ -82,9 +82,9 @@ def brk(promise, what, *edits):
 
 
 brk("off-blocks-starts", "switch() off cancels no unstarted run and condition() re-checks no switch",
-    ("            cancelled = _cancel_in_scope(c, scope, why, now)\n        else:", "            cancelled = []\n        else:"),
-    ('            rows = blocking(c, run_scopes(json.loads(r["spec"] or "{}")), now)\n            if rows:',
-     '            rows = blocking(c, run_scopes(json.loads(r["spec"] or "{}")), now)\n            if False:'))
+    ("            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))",
+     "            cancelled = []"),
+    ('            rows = blocking_run(c, json.loads(r["spec"] or "{}"), now)', '            rows = []'))
 brk("one-admission-point", "call_sites() marks every systemd-run site routed",
     ('"routed": not why.startswith("UNROUTED"), "why": why})', '"routed": True, "why": why})'))
 brk("his-hold-refuses-launch", "blocking() drops owner-layer rows",
@@ -152,7 +152,8 @@ brk("a-test-process-starts-no-real-unit", "launch_unit() lets a test process rea
     ('    if runner is None and subprocess.run is _REAL_RUN and spec.get("family") != "probe" and test_process():', '    if False:'))
 brk("a-test-process-never-writes-the-real-ledger", "model.append() takes a test process's write to this checkout's ledger "
     "(the test's writer is a recorder, so the break writes nothing)",
-    ("model.py", '.startswith(REAL_LEDGER + os.sep):', '.startswith(REAL_LEDGER + os.sep) and False:'))
+    ("model.py", '    if os.path.realpath(path or os.path.join(shard_dir(), "x")).startswith(REAL_LEDGER + os.sep):',
+     '    if False:'))
 brk("ended-run-is-recorded-ended", "hook_cmd() does not fall through to the seat clones' control.py",
     ('(mine + own if verb == "condition" else own + mine) + [os.path.join(c, rel) for c in wrapup.seat_clones()]',
      '(mine + own if verb == "condition" else own + mine)'))
@@ -175,10 +176,10 @@ brk("hold-file-mirrors-the-store", "mod_owner_hold.mirror() learns no file row t
 brk("his-hold-lifts-by-him-or-the-conductor", "`pipe on` removes the switch rows of every layer, his included",
     ('old = c.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()',
      'old = c.execute("SELECT * FROM switches WHERE scope=? AND (layer=? OR 1)", (scope, layer)).fetchone()'),
-    ('c.execute("DELETE FROM switches WHERE scope=? AND layer=?", (scope, layer))',
-     'c.execute("DELETE FROM switches WHERE scope=? AND (layer=? OR 1)", (scope, layer))'))
+    ('            c.execute("DELETE FROM switches WHERE scope=? AND layer=?", (scope, layer))\n        still =',
+     '            c.execute("DELETE FROM switches WHERE scope=? AND (layer=? OR 1)", (scope, layer))\n        still ='))
 brk("conductor-lift-only-from-its-window", "conductor_window() takes every process for the Conductor window",
-    ("mod_owner_hold.py", "    env = os.environ if env is None else env\n", "    return True, \"broken\"\n"))
+    ("mod_owner_hold.py", "    return principal.conductor_window(env)", '    return True, "broken"'))
 brk("conductors-lift-is-its-own-act", "the store records the Conductor's reason as his words (owner_said)",
     ('{"per_ruling": CONDUCTOR_LIFT}', '{"owner_said": why.strip()}'))
 brk("mirror-failure-is-an-alarm", "a mirror that cannot be written is swallowed: no alarm, exit 0",

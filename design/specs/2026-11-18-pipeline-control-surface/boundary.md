@@ -132,7 +132,8 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **three-named-stops.** `pipe stop` is `--write-now`, `--at-easy-spot` or `--kill`. With none named it uses
   at-easy-spot and says so. A live write-now order becomes a kill at its deadline. Tested by `t_stop`.
 - **stop-reaches-the-agent.** A writing stop order is shown to the running agent after its next tool call, from the
-  run's own clone. Tested by `t_stop_reaches_the_agent`, `t_stop`, `t_hooks_in_run_clone`. Drilled on a real
+  run's own clone. If the order is withdrawn, the hook tells the agent when the stop's void still applies and a
+  counted result needs a fresh run. Tested by `t_stop_reaches_the_agent`, `t_stop`, `t_hooks_in_run_clone`. Drilled on a real
   `claude -p` (sonnet) in a throwaway unit by `control_agent_drill.py`: it heard `--at-easy-spot` 3.1 s and
   `--write-now` 3.8 s after the order, wrote its note and ended by itself 10-11 s after it [measured 2026-11-19].
 - **kill-verified-dead.** `--kill` sends SIGKILL to the run's whole process group and its claude scope at once. It
@@ -145,8 +146,10 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
 - **stopped-run-spends-no-trial.** A stopped or voided run charges nothing, in the store and in the dispatch books.
   Tested by `t_stopped_run_spends_no_trial`, `t_stop_review_fixes`, `t_void_books_by_run_id`.
 - **look-charged-only-on-a-verdict.** A granted look is held before its judge runs and charged only on a valid
-  verdict. Of two judges racing for the last look, one gets it. A judge that dies gives it back. Tested by `t_look`,
-  `t_coverage_look`.
+  verdict. Of two judges racing for the last look, one gets it. A judge that dies gives it back, even if its PID
+  remains as a zombie or is reused. An unstarted admission also recognizes a dead launcher. Rows written before
+  process identity was recorded can only check PID liveness. Tested by `t_look`, `t_coverage_look`,
+  `t_dead_holders_do_not_keep_a_reservation_or_an_admission`.
 - **void-gives-back-once.** A voided run's charges come back exactly once. Tested by `t_look`.
 - **void-never-moves-a-stage.** A void moves no stage. `pipe show` flags a stage that advanced on a voided run, and
   flags no other run. Tested by `t_void_stage`.
