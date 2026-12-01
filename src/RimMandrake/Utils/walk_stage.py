@@ -1005,6 +1005,17 @@ def main(argv=None):
             return 0
         bridge_phase(argv[1])
         return 0
+    if argv[:1] == ["tweaks"]:
+        ap = argparse.ArgumentParser(prog="walk_stage.py tweaks", description="show optional Tweak looks")
+        ap.add_argument("mod")
+        a = ap.parse_args(argv[1:])
+        import tweak
+        try:
+            print("\n".join(tweak.walk_lines(REPO, a.mod)) or "No gathered visual Tweaks")
+        except (OSError, ValueError, tweak.Refused, Stop) as e:
+            print(f"UNMEASURED: {e}", file=sys.stderr)
+            return 2
+        return 0
     if argv[:1] == ["joint-offer"]:
         return joint_offer_main()
     if argv[:1] == ["joint"]:

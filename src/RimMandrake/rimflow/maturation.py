@@ -6764,7 +6764,9 @@ def landed_at_walk(root, mod, rec, n):
     if not log:
         return []
     ships = BM.RR.Relation(root, mod, {}).shipped_cs("HEAD")[0]
-    return [sha for sha, files in log if any(f in ships or f.endswith(".xml") for f in files)]
+    from tweak import reviewed_commit
+    return [sha for sha, files in log if any(f in ships or f.endswith(".xml") for f in files)
+            and not reviewed_commit(root, mod, sha)]
 
 
 def walk_stage_why(root, mod):

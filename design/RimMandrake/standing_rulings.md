@@ -3737,10 +3737,13 @@ Recorded on `RIMMANDRAKE_READ_REPORT_CARDS_PAGE_THEN_BRING_HIM_ITS_SUMMARY`.
 
 ## A small change can land after an offline check — owner, 2026-12-01
 
-- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
-  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
-  evidence to the consequence of failure.
-- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
-  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
-- Substantial functionality, new bars and repairs to failed bars or their related content use the full
-  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.
+- A Tweak is a standalone art edit, parameter tune, small local fix or offline check that adds zero bars. Run
+  `./tweak <Mod> -m "<change>" <edited paths…>`. The program checks the edit, runs its relevant offline checks and
+  sends the changed patch to one blind reader. The reader fixes significant findings test first. One fresh reader
+  reads the repair. The completed inline read is the review record for a mod Tweak.
+- The Design Version, pass tag, stage, exam and walk stations stand. The program publishes a receipt alongside the
+  edit with the ordinary publish checks. The status page and optional gathered walk read that receipt. Deeper check
+  notes in the receipt have no priority or run of their own.
+- An eligible idea of his with one new bar and station uses fast add. Live evidence, failed bars, changed promises,
+  larger functionality and mixed Work Bundles use the full pipeline.
+- His words, the design and the boundary are in `design/specs/2026-12-01-tweak-process/`.

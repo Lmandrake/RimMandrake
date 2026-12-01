@@ -783,7 +783,7 @@ def warn_stranded(stranded):
         print("LANDED, CLONE NOT MOVED: %s" % stranded)
 
 
-def land(top):
+def land(top, *, push_fence=None):
     """Replay onto origin and push, retried while origin moves under it. Each try's fetch, replay and push hold the
     machine-wide push lock (push_lock); the classification and the pause between tries do not. A retry repeats only
     what the moved origin can change (the replay, a DLL rebuild when DLL pairs conflict, the pre-push hook): the tree
@@ -807,7 +807,10 @@ def land(top):
             else:
                 if before_push:
                     before_push(attempt)
-                r = run(top, "push", "-q", REMOTE, "%s:%s" % (head, dest), check=False)
+                # A specialised publisher can bind its evidence to the replay each try.
+                # Run the same push and hooks under that publisher's final admission.
+                with push_fence(head, up) if push_fence else contextlib.nullcontext():
+                    r = run(top, "push", "-q", REMOTE, "%s:%s" % (head, dest), check=False)
                 # On success the fetch levels the tracking ref; on failure it is the ambiguity check before any retry:
                 # the remote may have taken it before we gave up.
                 run(top, "fetch", "-q", REMOTE, check=False)
@@ -982,7 +985,7 @@ def _level_if_free(top):
         os.close(fd)
 
 
-def publish(top, paths, msg, cwd=None, ledger=False):
+def publish(top, paths, msg, cwd=None, ledger=False, *, push_fence=None):
     """Paths are relative to `cwd` (the caller's directory; defaults to the repo top). `ledger`: when every path is a
     ledger shard, land only their new lines, past the clone lock (land_ledger); anything else goes the ordinary way."""
     guard_mnt(top)
@@ -995,7 +998,7 @@ def publish(top, paths, msg, cwd=None, ledger=False):
                 print("PUBLISHED %s" % sha)
                 return sha
     with clone_lock(top):
-        return _publish(top, paths, msg, cwd)
+        return _publish(top, paths, msg, cwd, push_fence=push_fence)
 
 
 def warn_owner_shard(top, named):
@@ -2253,7 +2256,7 @@ def _door_with_form_repair(top, changed, landing):
     door_checks(top, _changed_since_origin(top), landing=landing_rev(top, require_fetch=True))   # the repair is in it
 
 
-def _publish(top, paths, msg, cwd=None):
+def _publish(top, paths, msg, cwd=None, *, push_fence=None):
     plant_door(top)
     skips = door_skips()
     if paths:
@@ -2310,7 +2313,7 @@ def _publish(top, paths, msg, cwd=None):
     if label == BRANCH and is_ancestor(top, head, track):
         raise Refuse("nothing to publish: HEAD is already on origin/main")
     base = run(top, "merge-base", head, track, check=False).stdout.strip() if ref_exists(top, track) else ""
-    sha = land(top)
+    sha = land(top, push_fence=push_fence) if push_fence else land(top)
     PROSE_RANGE[:] = [base, head, sha] if base else []
     print("PUBLISHED %s%s" % (sha, "" if label == BRANCH else "  (on %s)" % label))
     return sha

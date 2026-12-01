@@ -145,6 +145,17 @@ def _last_line(*texts):
     return ""
 
 
+def effective_stamp(root, mod, tid, test, build):
+    """Keep the table's evidence, with a renewal for this content by a landed Tweak."""
+    old = test.get("runs_today") if isinstance(test.get("runs_today"), dict) else {}
+    if old.get("ran") and (old.get("rc") != 0 or old.get("build") == build):
+        return old
+    if os.path.isdir(os.path.join(root, "design", "concepts", mod, "version", "tweaks")):
+        import tweak
+        return tweak.certificate_stamp(root, mod, tid, test, build) or old
+    return old
+
+
 def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
     """Run every offline test of the mod's table (its `command`, cwd root), and any other test a bar names among its
     offline deciders (a `record` read), and write back its runs_today with the build it ran on.
@@ -165,7 +176,7 @@ def run_offline(root, mod, runner=subprocess.run, now=None, resume=False):
         if not isinstance(t, dict) or not t.get("command") or not (t.get("kind") == "offline" or tid in dec):
             continue
         build = test_build(root, t)      # the content the run reads, taken before it runs
-        old = t.get("runs_today") if isinstance(t.get("runs_today"), dict) else {}
+        old = effective_stamp(root, mod, tid, t, build) if resume else {}
         if resume and old.get("ran") and old.get("rc") == 0 and old.get("result", "PASS") == "PASS" \
                 and old.get("build") == build \
                 and old.get("command") == t["command"]:     # green as certify reads it: a stamp it refuses reruns
@@ -601,10 +612,10 @@ def certify(root, mod, to="blind_challenge"):
                                             else "missing"),
                 "tests.%s with a file that exists and a command" % d,
                 "point tests.%s.file at the test's real path and write its command (or build the check)" % d)
-            r = t.get("runs_today") if isinstance(t.get("runs_today"), dict) else {}
             if d not in builds:
                 builds[d] = test_build(root, t)
             now = builds[d]
+            r = effective_stamp(root, mod, d, t, now)
             if not r.get("ran"):
                 obs = "no recorded run (runs_today %s)" % json.dumps(t.get("runs_today"))[:80]
             elif not r.get("build"):

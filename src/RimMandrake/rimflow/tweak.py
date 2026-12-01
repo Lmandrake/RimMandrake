@@ -1,0 +1,741 @@
+#!/usr/bin/env python3
+"""Land one low-risk mod delta with its offline evidence and blind read."""
+import argparse
+import ast
+from contextlib import contextmanager, closing
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import fcntl
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+from decimal import Decimal, InvalidOperation
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+UTILS = HERE.parent / "Utils"
+sys.path.insert(0, str(UTILS))
+
+import control as C
+import judge_certificate as JC
+import mod_owner_hold as H
+import publish as P
+import rerun_relation as RR
+import time_budget
+
+
+class Refused(Exception):
+    """The candidate has no passing Tweak receipt."""
+
+
+def full(why):
+    raise Refused(f"{why}. Use the full pipeline.")
+
+
+def git(root, *args, data=None, env=None, missing=False):
+    result = subprocess.run(["git", "-C", str(root), *args], input=data, env=env, capture_output=True,
+                            timeout=time_budget.CALL_S)
+    if result.returncode:
+        if missing:
+            return None
+        raise Refused(f"git {args[0]}: {result.stderr.decode(errors='replace').strip()}")
+    return result.stdout
+
+
+def rev(root, name):
+    return git(root, "rev-parse", "--verify", name).decode().strip()
+
+
+def changes(root, before, after, *paths):
+    raw = git(root, "diff", "--name-only", "-z", "--no-renames", before, after, "--", *paths)
+    return [os.fsdecode(p) for p in raw.split(b"\0") if p]
+
+
+def blob(root, commit, path):
+    return git(root, "show", f"{commit}:{path}", missing=True)
+
+
+def read_json(root, commit, path):
+    raw = blob(root, commit, path)
+    if raw is None:
+        raise Refused(f"{path} could not be read at {commit[:12]}")
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise Refused(f"{path} needs a JSON object")
+    return value
+
+
+def concept(mod):
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", mod):
+        raise Refused("Name the mod by its exact folder name")
+    return f"design/concepts/{mod}"
+
+
+def receipt_path(mod, ident):
+    return f"{concept(mod)}/version/tweaks/{ident}.json"
+
+
+def standalone(mod, path):
+    return bool(re.fullmatch(re.escape(concept(mod)) + r"/checks/selftest_[a-z0-9_]+\.py", path))
+
+
+def png_size(data):
+    if len(data) < 33 or data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+        raise Refused("Art must have a readable PNG header")
+    return struct.unpack(">II", data[16:24])
+
+
+def scalar_shape(data):
+    def node(e):
+        text = (e.text or "").strip()
+        if not len(e):
+            try:
+                if Decimal(text).is_finite():
+                    text = "<finite scalar>"
+            except InvalidOperation:
+                pass
+        return (e.tag, e.attrib, text, (e.tail or "").strip(), tuple(node(c) for c in e))
+
+    return node(ET.fromstring(data))
+
+
+def small_python(before, after):
+    old = ast.parse(before)
+    new = ast.parse(after)
+    if len(old.body) != len(new.body):
+        return False
+    changed = [(a, b) for a, b in zip(old.body, new.body) if ast.dump(a) != ast.dump(b)]
+    if len(changed) != 1 or not all(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) for n in changed[0]):
+        return False
+    a, b = changed[0]
+    a.body = []
+    b.body = []
+    return ast.dump(a) == ast.dump(b)
+
+
+def small_csharp(before, after):
+    old, new = (RR.cs_units(data.decode("utf-8-sig")) for data in (before, after))
+    if old is None or new is None or old.keys() != new.keys():
+        return False
+    delta = RR.cs_changed(old, new)
+    if len(delta) != 1:
+        return False
+    return old[delta.pop()].kind in ("member", "method")
+
+
+def added_check(path, source):
+    """Read the literal input declaration without importing the candidate check."""
+    tree = ast.parse(source)
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "READS" for t in node.targets):
+            reads = ast.literal_eval(node.value)
+            if isinstance(reads, (list, tuple)) and reads and all(
+                    isinstance(p, str) and RR.in_repo(p) and p.startswith(("src/", "design/")) for p in reads):
+                return {"kind": "offline", "reads": list(reads), "file": path,
+                        "command": "python3 " + shlex.quote(path)}
+    full(f"{path} needs a literal READS list naming the files its offline check reads")
+
+
+def path_kind(root, mod, base, candidate, path):
+    old, new = (blob(root, commit, path) for commit in (base, candidate))
+    mode = git(root, "ls-tree", candidate, "--", path).split(b" ", 1)[0]
+    if new is None or mode not in (b"100644", b"100755"):
+        full(f"{path} is deleted or is outside the supported file types")
+    if old is not None and git(root, "ls-tree", base, "--", path).split(b" ", 1)[0] != mode:
+        full(f"{path} changes file mode")
+    if standalone(mod, path) and old is None:
+        added_check(path, new)
+        return "test"
+    if path.startswith(concept(mod) + "/"):
+        if path.endswith("/locked_bars.json") and old:
+            # Identify the neighbouring route from the actual locked bar IDs.
+            a, b = (json.loads(x).get("ids", []) for x in (old, new))
+            if isinstance(a, list) and isinstance(b, list) and len(b) == len(a) + 1 and all(x in b for x in a):
+                raise Refused(f"{path} adds a locked bar. Use fast_add.py open for an eligible owner idea on a locked version")
+        full(f"{path} changes the concept, evidence or an existing check")
+    src = RR.mod_root(mod) + "/"
+    if not path.startswith(src) or old is None:
+        full(f"{path} is outside this mod's existing files")
+    relative = path.removeprefix(src)
+    if relative.startswith("Textures/") and path.endswith(".png") and png_size(old) == png_size(new):
+        return "art"
+    if relative.startswith(("Defs/", "Patches/")) and path.endswith(".xml") and scalar_shape(old) == scalar_shape(new):
+        return "tune"
+    if relative.startswith(("Source/", "Tools/", "tools/")) and relative.endswith(".py") and small_python(old, new):
+        return "fix"
+    if relative.startswith("Source/") and relative.endswith(".cs") and small_csharp(old, new):
+        return "csharp"
+    if relative.startswith(("Assemblies/", "1.6/Assemblies/")) and RR.derived(path):
+        return "derived"
+    full(f"{path} changes file shape, test logic or a shared interface")
+
+
+@dataclass
+class Plan:
+    mod: str
+    version: str
+    stage: str
+    base: str
+    candidate: str
+    paths: list
+    kinds: dict
+    checks: dict
+    watch: set
+    promises: list
+
+
+def check_paths(mod, test):
+    names, whole = RR.declared(test, mod)
+    roots = {p.split("::", 1)[0] for p in names if RR.in_repo(p)}
+    if whole:
+        roots.add(RR.mod_root(mod))
+    return roots
+
+
+def matching_other_checks(root, mod, candidate, paths):
+    tables = git(root, "ls-tree", "-r", "--name-only", "-z", candidate, "--", "design/concepts")
+    for name in os.fsdecode(tables).split("\0"):
+        fields = name.split("/")
+        if len(fields) != 5 or fields[2] == mod or fields[3:] != ["version", "test_table.json"]:
+            continue
+        data = read_json(root, candidate, name)
+        tests = data.get("tests") or {}
+        if not isinstance(tests, dict):
+            continue
+        for check, spec in tests.items():
+            if isinstance(spec, dict) and any(RR.covers(dep, path) for dep in check_paths(fields[2], spec) for path in paths):
+                full(f"{name} check {check} also reads the changed input")
+
+
+def certificate_changed(spec, paths):
+    # The certificate fingerprints whole files and directories. Its stamp can move
+    # even when the symbol-level relation proves that a particular part did not.
+    reads = spec.get("reads") or []
+    reads = [reads] if isinstance(reads, str) else reads
+    inputs = [p for p in [*reads, spec.get("file")] if p and RR.in_repo(p)]
+    return any(RR.covers(p, path) for p in inputs if not p.startswith(JC.APPEND_ONLY) for path in paths)
+
+
+def plan(root, mod, base, candidate):
+    loc = concept(mod)
+    paths = changes(root, base, candidate)
+    if not paths:
+        raise Refused("No changed bytes. Edit the mod and name the edited paths")
+    kinds = {p: path_kind(root, mod, base, candidate, p) for p in paths}
+    if list(kinds.values()).count("test") > 1:
+        full("The patch adds several independent checks")
+    if ("derived" in kinds.values()) != ("csharp" in kinds.values()):
+        full("A C# fix must carry its rebuilt assembly and matching source stamp")
+    if "csharp" in kinds.values() and not all(any(p.endswith(ext) for p in paths) for ext in (".dll", ".srchash")):
+        full("The C# fix needs the rebuilt DLL and its source stamp")
+    if sum(k in ("tune", "fix", "csharp") for k in kinds.values()) > 1:
+        full("This patch contains multiple implementation changes")
+    ver = read_json(root, base, loc + "/version/VERSION.json")
+    rec = read_json(root, base, loc + "/version/stage_record.json")
+    stage = rec.get("stage")
+    if not ver.get("version") or not (str(ver.get("state")).startswith(("locked", "passed")) and
+                                       stage in ("offline_build", "blind_challenge", "in_game", "pre_human", "his_walk", "passed")):
+        full(f"{mod} has no locked or passed build at its current stage ({stage})")
+    table = read_json(root, base, loc + "/version/test_table.json")
+    tests, bars = table.get("tests"), table.get("bars")
+    if not isinstance(tests, dict) or not isinstance(bars, list) or not all(isinstance(x, dict) for x in tests.values()):
+        full("The test table is unreadable")
+    matching_other_checks(root, mod, candidate, paths)
+    relation = RR.relate(str(root), mod, tests, {tid: {"mod_sha": base} for tid in tests}, new=candidate)
+    deciders = {tid for bar in bars if isinstance(bar, dict) for tid in (bar.get("offline_decides") or [])}
+    selected = {}
+    watch = {loc, RR.mod_root(mod), *(f"src/RimMandrake/rimflow/{name}.py" for name in
+                                    ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate"))}
+    for tid, spec in tests.items():
+        row = relation["rows"][tid]
+        touched = row["state"] != "untouched"
+        offline = spec.get("kind") == "offline" or tid in deciders
+        if not offline:
+            if str(spec.get("kind", "")).startswith(("live", "look")) and touched:
+                full(f"{tid} needs live or visual evidence: {row['why']}")
+            continue
+        if not touched and not certificate_changed(spec, paths):
+            continue
+        if not spec.get("command"):
+            full(f"{tid} has no runnable offline command")
+        deps = check_paths(mod, spec)
+        if any(p in deps and kinds[p] == "fix" and p == spec.get("file") for p in paths):
+            full(f"{tid} changes its existing check")
+        stamp = spec.get("runs_today") or {}
+        if spec.get("known_red") or (stamp.get("ran") and stamp.get("rc") != 0):
+            full(f"{tid} already has failed evidence")
+        selected[tid] = spec
+        watch.update(deps)
+    checks_dir = loc + "/checks"
+    existing = git(root, "ls-tree", "-r", "--name-only", "-z", candidate, "--", checks_dir)
+    for p in os.fsdecode(existing).split("\0"):
+        if not standalone(mod, p):
+            continue
+        spec = added_check(p, blob(root, candidate, p))
+        if p in kinds or certificate_changed(spec, paths):
+            selected[p] = spec
+            watch.update(spec["reads"])
+    for path, kind in kinds.items():
+        if kind not in ("tune", "fix", "csharp"):
+            continue
+        if not any(path in relation["rows"][tid]["files"] if tid in relation["rows"] else certificate_changed(spec, [path])
+                   for tid, spec in selected.items()):
+            full(f"{path} has no offline check that reads the change")
+    relevant = [b for b in bars if isinstance(b, dict) and set(b.get("offline_decides") or []).intersection(selected)]
+    promises = [{k: b[k] for k in ("id", "bar", "claim", "promise", "text") if k in b} for b in relevant]
+    return Plan(mod, ver["version"], stage, base, candidate, paths, kinds, selected, watch, promises)
+
+
+def check_drift(root, draft, upstream):
+    moved = changes(root, draft.base, upstream)
+    for path in moved:
+        table = path.startswith("design/concepts/") and path.endswith(("/test_table.json", "/exercises.json"))
+        if table or any(RR.covers(p, path) for p in draft.watch):
+            raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
+
+
+def control_read(root, mod, stage, conn):
+    scope = f"mod:{C.key(mod)}"
+    rows = C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"])
+    if rows:
+        raise Refused(C.describe(rows[0]) + ". Run the Tweak when that stop clears")
+    holds = H.load_file(root / "src/RimMandrake/rimflow/mod_owner_hold.json")
+    hold = H.held(mod, holds)
+    if hold:
+        stamp = [C.key(mod), hold.get("date", ""), hold["said"]]
+        for row in conn.execute("SELECT after FROM acts WHERE kind='lift'"):
+            if (json.loads(row["after"] or "{}").get("lifted")) == stamp:
+                break
+        else:
+            raise Refused(f"Owner hold: {hold['said']}. Run the Tweak when the hold clears")
+    for row in conn.execute("SELECT unit, mod, spec FROM runs WHERE state IN ('admitted', 'started')"):
+        spec = json.loads(row["spec"])
+        if row["mod"] == C.key(mod) or C.key(mod) in [C.key(m) for m in spec.get("mods") or []]:
+            raise Refused(f"{row['unit']} already holds {mod}. Run the Tweak after that run ends")
+
+
+def require_idle(root, mod, stage, db=None):
+    with closing(C.read(db)) as conn:
+        control_read(root, mod, stage, conn)
+
+
+@contextmanager
+def mod_lock(mod, directory=None):
+    namespace = Path(directory) if directory is not None else Path(C.db_path()).parent
+    with (namespace / f"tweak-{C.key(mod)}.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Refused(f"another Tweak holds {mod}. Run this one when it ends") from None
+        yield
+
+
+def receipt_at(root, mod, ident, ref):
+    raw = blob(root, ref, receipt_path(mod, ident))
+    if raw is None:
+        return None
+    row = json.loads(raw)
+    if not valid_receipt(row, mod, ident):
+        raise Refused(f"{receipt_path(mod, ident)} is malformed")
+    return row
+
+
+def valid_receipt(row, mod, ident):
+    return (isinstance(row, dict) and row.get("schema") == 1 and row.get("mod") == mod and row.get("id") == ident
+            and isinstance(row.get("subject"), str) and isinstance(row.get("paths"), list)
+            and row.get("reads") in (["gemini"], ["gemini", "codex"], ["codex"], ["codex", "gemini"])
+            and isinstance(row.get("offline"), dict))
+
+
+def receipts(root, mod):
+    directory = Path(root, concept(mod), "version", "tweaks")
+    if not directory.exists():
+        return []
+    result = []
+    for path in sorted(directory.glob("*.json")):
+        row = json.loads(path.read_bytes())
+        if not valid_receipt(row, mod, path.stem):
+            raise Refused(f"{path} is malformed")
+        result.append(row)
+    return sorted(result, key=lambda r: (r.get("at", ""), r["id"]))
+
+
+def certificate_stamp(root, mod, tid, spec, build):
+    # Certificate callers are already reading the checked-out version. The stamp
+    # renews only its measured input fingerprint and its exact command.
+    for rec in reversed(receipts(root, mod)):
+        stamp = rec["offline"].get(tid)
+        if (isinstance(stamp, dict) and stamp.get("ran") and stamp.get("rc") == 0
+                and stamp.get("result") == "PASS" and stamp.get("build") == build
+                and stamp.get("command") == spec.get("command")):
+            return stamp
+    return None
+
+
+def visual_offers(root, mod, rows):
+    path = Path(root, concept(mod), "version", "VERSION.json")
+    if not path.is_file():
+        return []
+    version = json.loads(path.read_bytes()).get("version")
+    visual = [r for r in rows if r.get("visual") and r["version"] == version]
+    return visual if len(visual) >= 2 else []
+
+
+def walk_lines(root, mod):
+    rows = visual_offers(root, mod, receipts(root, mod))
+    if not rows:
+        return []
+    import walk_stage
+    cfg = walk_stage.load_config(mod, root=root)
+    stations = ", ".join(str(row["n"]) for row in walk_stage.grid_key([(mod, cfg)]))
+    return [f"{mod} · existing stations {stations} · optional look",
+            *[f"{r['subject']} ({', '.join(r['paths'])})" for r in rows]]
+
+
+def page_lines(root, mod):
+    rows = receipts(root, mod)
+    lines = [f"Tweak {r['version']} {r['id'][:10]} · {r['subject']}" for r in rows]
+    visual = visual_offers(root, mod, rows)
+    if visual and Path(root, concept(mod), "version", "walk_stage.json").is_file():
+        lines.append(f"{len(visual)} visual Tweaks · optional look at existing walk stations")
+    return lines
+
+
+def reviewed_commit(root, mod, sha):
+    """The old Stage 7/8 scan can count the inline review of this exact commit."""
+    paths = changes(root, sha + "^", sha)
+    prefix = f"{concept(mod)}/version/tweaks/"
+    records = [p for p in paths if p.startswith(prefix) and p.endswith(".json")]
+    if len(records) != 1:
+        return False
+    row = receipt_at(root, mod, Path(records[0]).stem, sha)
+    return bool(row and set(row["paths"]) == set(paths) - set(records))
+
+
+def review(maker, packet, read, repair, flag=None):
+    readers = ["gemini", "codex"] if maker == "codex" else ["codex", "gemini"]
+    for index, provider in enumerate(readers):
+        verdict = read(provider, packet)
+        if verdict.get("decision") == "pass":
+            return readers[:index + 1]
+        if verdict.get("decision") != "fix" or not all(
+                isinstance(verdict.get(k), str) and verdict[k].strip() for k in ("repair", "plant", "check", "case")):
+            raise Refused("Reader returned no usable verdict. Run again when the reader can finish")
+        packet = repair(verdict)
+        if index:
+            if flag is not None:
+                flag(verdict["case"])
+            full("The second reader found and repaired another significant case. Flagged for examination, with no third read")
+
+
+REVIEW_RULE = """Review only the changed patch below against the named promises.
+A significant finding has a concrete input and a wrong result that breaks a promise or causes failure.
+Stop when the patch meets those promises. Fix a significant finding yourself, test first. Do the polish in changed
+files in this edit when it is part of a significant repair. Any other nit is a note for the existing polish list.
+No ticket or extra review. You may include deferred later-check notes in the array "deferred". You have no repo to read. Return a single plain JSON object. If there is no significant
+finding return {"decision":"pass"}. If you find one return decision "fix", concrete "case", unified "plant" patch that
+makes an approved offline check fail, unified "repair" patch restoring correctness and keeping a regression check
+where appropriate, and the name of that "check". Use only the patch's files and a new mod-local standalone test if
+needed. If the patch needs a different lane return {"decision":"refuse","case":"the concrete reason"}.
+"""
+
+
+def provider_read(provider, packet):
+    with tempfile.TemporaryDirectory(prefix="rm-tweak-review-") as room:
+        if provider == "gemini":
+            from gemini_lane import DEFAULT_MODEL
+            argv = ["agy", "--print", REVIEW_RULE + packet, "--model", DEFAULT_MODEL, "--mode", "plan", "--sandbox"]
+            prompt = None
+        else:
+            argv = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "-"]
+            prompt = REVIEW_RULE + packet
+        result = subprocess.run(argv, cwd=room, input=prompt, capture_output=True, text=True,
+                                timeout=time_budget.JUDGE_S)
+    if result.returncode:
+        detail = JC._last_line(result.stderr or result.stdout)
+        raise Refused(f"{provider} reader exited {result.returncode}: {detail}")
+    answer = result.stdout.strip()
+    if answer.startswith("```") and answer.endswith("```"):
+        answer = answer.partition("\n")[2][:-3].strip()
+    value = json.loads(answer)
+    if not isinstance(value, dict):
+        raise Refused(f"{provider} returned no review object")
+    if value.get("decision") == "refuse":
+        full(f"{provider}: {value.get('case', 'the edit needs a wider review')}")
+    return value
+
+
+def packet(root, draft, base, candidate):
+    textual = [p for p in changes(root, base, candidate) if draft.kinds[p] not in ("art", "derived")]
+    patch = git(root, "diff", "--no-ext-diff", "--no-textconv", "--no-color", "-U0", base, candidate, "--", *textual) \
+        if textual else b""
+    assets = [p for p in draft.paths if draft.kinds[p] == "art"]
+    return (f"Mod {draft.mod}. Checks: {list(draft.checks)}. Promises: {json.dumps(draft.promises)}.\n"
+            f"Same-size art already installed through its art ruling: {assets}\n" + patch.decode("utf-8"))
+
+
+def run_one(root, name, spec, *, red=False):
+    command = spec["command"]
+    # Offline commands can write temporary fixtures. The bound checkout and the
+    # absence of any host game, service socket or network keep them offline.
+    argv = ["bwrap", "--unshare-all", "--die-with-parent", "--clearenv",
+            "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
+            "--symlink", "usr/lib64", "/lib64", "--ro-bind", "/etc", "/etc",
+            "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--dir", "/tmp/home",
+            "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "HOME", "/tmp/home",
+            "--setenv", "PYTHONDONTWRITEBYTECODE", "1", "--ro-bind", str(root), "/repo", "--chdir", "/repo",
+            "/bin/sh", "-c", command]
+    start = time.monotonic()
+    result = subprocess.run(argv, capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    last = JC._last_line(result.stdout, result.stderr)
+    if red:
+        if result.returncode != 1 or not re.search(r"AssertionError|^FAIL\b", result.stdout + result.stderr, re.M):
+            raise Refused(f"{name}: the planted fault did not produce a test failure ({last})")
+    elif result.returncode:
+        full(f"{name} did not pass offline (exit {result.returncode}: {last})")
+    print(f"{'RED' if red else 'PASS'} {name}: {last}", flush=True)
+    return {"ran": True, "result": "FAIL" if red else "PASS", "rc": result.returncode,
+            "last": last, "command": command, "build": JC.test_build(str(root), spec),
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "margins": JC.CM.parse(result.stdout),
+            "seconds": round(time.monotonic() - start, 3)}
+
+
+def candidate_commit(root, parent, paths, scratch):
+    with tempfile.TemporaryDirectory(prefix="rm-tweak-index-", dir=scratch) as temp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp, "index")))
+        git(root, "read-tree", parent, env=env)
+        git(root, "add", "--sparse", "--", *paths, env=env)
+        tree = git(root, "write-tree", env=env).decode().strip()
+        return git(root, "commit-tree", tree, "-p", parent, "-m", "Tweak candidate").decode().strip()
+
+
+def proof_runs(root, draft):
+    if not draft.checks:
+        return {}
+    with P.full_head_tree(str(root), draft.candidate, "Tweak offline proof", lands=False) as checkout:
+        return {name: run_one(Path(checkout), name, spec) for name, spec in draft.checks.items()}
+
+
+def apply_patch(root, patch, allowed):
+    paths = git(root, "apply", "--numstat", "-z", data=patch.encode()).split(b"\0")
+    for part in filter(None, paths):
+        fields = part.split(b"\t", 2)
+        if len(fields) != 3 or not allowed(os.fsdecode(fields[2])):
+            full("The reader's repair or plant leaves the permitted paths")
+    if not any(paths):
+        raise Refused("The reader supplied an empty repair or plant")
+    git(root, "apply", "--unidiff-zero", "-", data=patch.encode())
+
+
+def verify_art(root, draft):
+    arts = [p for p, kind in draft.kinds.items() if kind == "art"]
+    if not arts:
+        return
+    sys.path.insert(0, str(UTILS / "art"))
+    import artledger
+
+    index = artledger.cached_index()
+    for path in arts:
+        relative = path.split("/Textures/", 1)[1]
+        live = index.live.get((artledger.canonical_mod(draft.mod), artledger.canonical_rel(relative)), {})
+        digest = sha256(blob(root, draft.candidate, path)).hexdigest()
+        old = sha256(blob(root, draft.base, path)).hexdigest()
+        authority = live.get("ruling_id") and index.protected(digest)
+        if live.get("sha") != digest or live.get("prev") not in (old, None) or not (
+                str(live.get("why", "")).startswith("delegated:") or authority):
+            full(f"{path} needs the independently judged art install for these pixels")
+        if index.protected(old) and not authority:
+            raise Refused(f"{path} replaces owner-kept art. His recorded action is required")
+
+
+def tweak_id(root, before, after, paths):
+    h = sha256()
+    for p in sorted(paths):
+        h.update(json.dumps(p).encode() + b"\0")
+        for commit in (before, after):
+            data = blob(root, commit, p)
+            h.update(sha256(data).digest() if data is not None else b"\0")
+    return h.hexdigest()
+
+
+def write_candidate(root, target, draft):
+    for path in draft.paths:
+        dest = target / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(blob(root, draft.candidate, path))
+        mode = git(root, "ls-tree", draft.candidate, "--", path).split(b" ", 1)[0]
+        dest.chmod(0o755 if mode == b"100755" else 0o644)
+
+
+def scratch_checkout(mod):
+    result = subprocess.run([sys.executable, str(UTILS / "scratch_clone.py"), "clone", f"Tweak {mod}",
+                             "--name", f"tweak-{mod}-{os.getpid()}-{time.time_ns()}",
+                             "--sparse", RR.mod_root(mod), concept(mod), "--fetch"],
+                            capture_output=True, text=True, timeout=JC.RUN_TIMEOUT_S)
+    if result.returncode:
+        raise Refused(result.stderr.strip() or "Could not make the Tweak checkout")
+    return Path(result.stdout.strip().splitlines()[-1])
+
+
+def draft_repair(work, draft, verdict):
+    allowed = lambda p: p in draft.paths or standalone(draft.mod, p)
+    apply_patch(work, verdict["repair"], allowed)
+    tracked = git(work, "status", "--porcelain=v1", "-z", "--untracked-files=all")
+    paths = [os.fsdecode(row[3:]) for row in tracked.split(b"\0") if row]
+    repaired = candidate_commit(work, draft.base, paths, work / ".git")
+    git(work, "apply", "-R", "--unidiff-zero", "-", data=verdict["repair"].encode())
+    new = plan(work, draft.mod, draft.base, repaired)
+    check = verdict["check"]
+    if check not in new.checks:
+        full(f"The reader asks for an unapproved check {check}")
+    with P.full_head_tree(str(work), repaired, "Tweak planted regression", lands=False) as checkout:
+        tree = Path(checkout)
+        apply_patch(tree, verdict["plant"], allowed)
+        try:
+            run_one(tree, check, new.checks[check], red=True)
+        finally:
+            git(tree, "apply", "-R", "--unidiff-zero", "-", data=verdict["plant"].encode())
+    measured = proof_runs(work, new)
+    apply_patch(work, verdict["repair"], allowed)
+    return new, measured, packet(work, new, draft.candidate, repaired)
+
+
+@contextmanager
+def fence(root, work, draft, recpath, receipt, head, upstream):
+    check_drift(work, draft, upstream)
+    expected = sorted([*draft.paths, recpath])
+    if rev(work, head + "^") != upstream or sorted(changes(work, upstream, head)) != expected:
+        raise Refused("The landing gained unrelated commits or paths. Sync and rerun the same Tweak")
+    if any(blob(work, head, p) != blob(work, draft.candidate, p) for p in draft.paths):
+        raise Refused("The landing bytes differ from the reviewed change. Sync and rerun the same Tweak")
+    if blob(work, head, recpath) != receipt:
+        raise Refused("The landing receipt differs from the completed proof")
+    with C.txn() as conn:
+        control_read(root, draft.mod, draft.stage, conn)
+        yield
+
+
+def land(root, work, draft, row, message):
+    recpath = receipt_path(draft.mod, row["id"])
+    receipt = (json.dumps(row, indent=2, ensure_ascii=False) + "\n").encode()
+    dest = work / recpath
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(receipt)
+    return P.publish(str(work), [*draft.paths, recpath], f"tweak: {message}",
+                     push_fence=lambda head, up: fence(root, work, draft, recpath, receipt, head, up))
+
+
+def run(root, args):
+    start = time.monotonic()
+    mod = args.mod
+    concept(mod)
+    if P.door_skips():
+        raise Refused("Unset the publish door skip variables and run the same Tweak")
+    if "\n" in args.message or not args.message.strip():
+        raise Refused("Give the Tweak a one-line subject")
+    paths = P.rel_paths(str(root), args.paths, os.getcwd())
+    with mod_lock(mod):
+        base = rev(root, "HEAD")
+        if git(root, "diff", "--cached", "--name-only", "-z"):
+            raise Refused("Supply unstaged paths from a clone with a clean index")
+        for path in paths:
+            target = root / path
+            if not target.is_file() or target.is_symlink() or target.resolve() != target:
+                full(f"{path} is absent or traverses a symlink")
+        cand = candidate_commit(root, base, paths, root / ".git")
+        ident = tweak_id(root, base, cand, paths)
+        git(root, "fetch", "-q", "origin", "main")
+        upstream = rev(root, "refs/remotes/origin/main")
+        prior = receipt_at(root, mod, ident, upstream)
+        if prior:
+            print(f"Tweak {ident[:10]} already published for {mod}")
+            return
+        if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:
+            raise Refused("This clone has unpublished commits. Publish those separately, then rerun the Tweak")
+        stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
+        require_idle(root, mod, stage)
+        draft = plan(root, mod, base, cand)
+        check_drift(root, draft, upstream)
+        verify_art(root, draft)
+        import code_review_status
+        flagged = set(code_review_status.flags()).intersection(draft.paths)
+        if flagged:
+            full("Weekly examination holds these flagged paths: " + ", ".join(sorted(flagged)))
+        work = scratch_checkout(mod)
+        landed = False
+        try:
+            check_drift(work, draft, rev(work, "HEAD"))
+            # The checkout can include new unrelated commits. Recreate the same
+            # candidate on that exact parent and measure what will actually land.
+            write_candidate(root, work, draft)
+            base = rev(work, "HEAD")
+            cand = candidate_commit(work, base, paths, work / ".git")
+            draft = plan(work, mod, base, cand)
+            require_idle(work, mod, draft.stage)
+            measured = proof_runs(work, draft)
+            runs = len(measured)
+            deferred = []
+
+            def read(provider, material):
+                verdict = provider_read(provider, material)
+                notes = verdict.get("deferred", [])
+                if isinstance(notes, list):
+                    deferred.extend(note for note in notes if isinstance(note, str) and note.strip())
+                return verdict
+
+            def repair(verdict):
+                nonlocal draft, measured, runs
+                draft, measured, repair_packet = draft_repair(work, draft, verdict)
+                runs += 1 + len(measured)
+                return repair_packet
+
+            def flag(case):
+                for path in draft.paths:
+                    if (root / path).is_file() and code_review_status.cmd_flag(str(root / path), case):
+                        raise Refused(f"Could not write the review flag for {path}")
+
+            readers = review(args.maker, packet(work, draft, base, cand), read, repair, flag)
+            row = {"schema": 1, "id": ident, "mod": mod, "version": draft.version, "subject": args.message,
+                   "paths": draft.paths, "reads": readers, "offline": measured,
+                   "visual": "art" in draft.kinds.values(), "deferred": list(dict.fromkeys(deferred)),
+                   "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            sha = land(root, work, draft, row, args.message)
+            landed = True
+            print(f"TWEAK {ident[:10]} · {runs} offline check run(s) · {len(readers)} blind read(s) · "
+                  f"1 publish · {(time.monotonic() - start) / 60:.2f} min · {sha}", flush=True)
+        finally:
+            if landed and not git(work, "status", "--porcelain") and not git(work, "log", "origin/main..HEAD", "--oneline"):
+                shutil.rmtree(work)
+            else:
+                print(f"Tweak proof checkout: {work}", file=sys.stderr)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mod")
+    parser.add_argument("-m", "--message", required=True)
+    parser.add_argument("--maker", choices=("codex", "gemini"), default="codex")
+    parser.add_argument("paths", nargs="+")
+    args = parser.parse_intermixed_args(argv)
+    P.install_term_handlers()
+    try:
+        run(Path(P.toplevel()), args)
+    except (Refused, P.Refuse, C.Unreadable, H.Unreadable, OSError, ValueError, ET.ParseError,
+            SyntaxError, subprocess.SubprocessError) as exc:
+        print(f"TWEAK REFUSED: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

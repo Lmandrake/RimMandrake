@@ -20,6 +20,9 @@ Run `./tweak <Mod> -m "<change>" <edited paths…>`.
 | The nightly picks up extra work | Keep its existing scope and schedule. |
 | Two writers work on the same mod or a stop arrives | Recheck the inputs and controls at the push. |
 
-One command, one ordinary publish and normally one reader. The offline count comes from the changed paths. Zero live runs, extra tickets, version actions or full review cycles. Minutes and actual counts will come from the first end-to-end Tweak.
+The ExplosiveKnockback proof took **one command, one offline check, one Gemini read and one publish in 8.97 minutes**.
+The ordinary publish door ran 32 checks. Its shared queue accounted for 355 seconds of the wall time. The proof caught a
+planted hardcoded rebound percentage and then passed against the shipped source. The mod stayed at its passed 0.2.0
+stage. The commit was `9d89575a1c989fb5fd4b92d1cfc6cb05c362140f`.
 
 I chose the current Design Version plus a receipt over a new patch number because a pass tag must keep pointing at the snapshot that passed. I chose Gemini for a Codex maker over waiting for Claude capacity. I chose existing checks and the ordinary publish door over a new direct-to-main path. I chose an optional offer on the status page over scheduling a walk. I chose a single reread of a reader's repair over repeating the full review.

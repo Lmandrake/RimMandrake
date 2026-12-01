@@ -769,15 +769,14 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 ## A small change can land after an offline check
 
-- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
-  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
-  evidence to the consequence of failure.
-- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
-  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
-- Substantial functionality, new bars and repairs to failed bars or their related content use the full
-  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.
-- The design records the build of this route in `design/specs/2026-12-01-stages-are-report-cards/design.md` §14.
-- Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check.
+- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. It runs the related offline checks and one blind
+  review of the change. A review repair gets one fresh read.
+- A Tweak adds zero bars and keeps the version, stage and walk state. Its receipt is in the mod's folder. A gathered
+  walk is optional. Deeper checks stay in the receipt for a later large change.
+- Take an eligible new bar and station through fast add. Take failed bars, higher-risk changes and live evidence
+  through the full pipeline.
+- Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check. Command and
+  boundary: `design/specs/2026-12-01-tweak-process/`.
 
 ## A version heavy in visuals or UI offers him an early look
 

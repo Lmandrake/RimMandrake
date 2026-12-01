@@ -385,10 +385,22 @@ def read_mod(root, folder, names, live=True):
     m["dcycles"] = designer_cycles(s) if s is not None else UNM
     m["_journal"] = j
     m["fast_adds"] = fast_add_lines(root, folder)
+    m["tweaks"] = tweak_lines(root, folder)
     m["files"] = [os.path.join("design", "concepts", folder, p) for p in
                   ("journal.md", "version/VERSION.json", "stage.json", "version/test_table.md")
                   if os.path.exists(os.path.join(c, p))]
     return m
+
+
+def tweak_lines(root, folder):
+    """Read the mod's published Tweak receipts for this status view."""
+    if not os.path.isdir(os.path.join(root, "design", "concepts", folder, "version", "tweaks")):
+        return []
+    import tweak
+    try:
+        return tweak.page_lines(root, folder)
+    except (OSError, ValueError, tweak.Refused) as e:
+        return ["Tweak receipts UNMEASURED (%s)" % e]
 
 
 def fast_add_lines(root, folder):
@@ -2153,7 +2165,7 @@ def one_line_md(d):
         label, _ver, where, _w, needs, last = r
         ver = ("no Design Version named yet" if m.get("versionless") else
                m["version"] + (", locked" if m["state"].startswith("locked") else ", " + m["state"].split(":")[0].strip()))
-        adds = ["  - " + x for x in m.get("fast_adds") or []]
+        adds = ["  - " + x for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
         if folded(m):
             kind = re.match(r"[A-Za-z ]+?(?=:|$)", str(m["waits_on"]))
             off.append("- %s: %s, %s (%s)" % (label, where, ver, (kind.group(0) if kind else "held").lower()))
@@ -2283,7 +2295,8 @@ def build(d, now):
         "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % (val(c) if c == UNM else esc(c)) for c in r) for r in rows))]
     if off:
         body += ["<p class='m' style='font-size:12.5px'>Held or off (%d): %s.</p>" % (len(off), esc(", ".join(off)))]
-    adds = ["%s: %s" % (m["label"], x) for m in d["mods"] for x in m.get("fast_adds") or []]
+    adds = ["%s: %s" % (m["label"], x) for m in d["mods"]
+            for x in (m.get("fast_adds") or []) + (m.get("tweaks") or [])]
     if adds:    # each open fast add in one line (fast_add.py)
         body += ["<p class='m'>%s</p>" % "<br>".join(esc(x) for x in adds)]
     if note:

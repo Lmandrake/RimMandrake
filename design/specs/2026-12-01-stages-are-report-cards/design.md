@@ -594,26 +594,11 @@ leaves the card open.
 
 ### 7.1 A small change can land after an offline check
 
-- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
-  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
-  evidence to the consequence of failure.
-- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
-  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
-- Substantial functionality, new bars and repairs to failed bars or their related content use the full
-  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.
-
-The size of the risk decides the route. The number of lines or files is not a measure of that risk. A low-risk
-tweak that needs a live check does not qualify for this offline review.
-
-The polish rule in `CLAUDE.md` and `fixer_rule.py` cover doing nearby work and fixing faults, respectively. A
-deferred review note covers deeper checking of work already landed. Fast add is the existing route for the
-owner's eligible idea with a new bar and a walk station. The separate Slack sitting trial
-(`RIMMANDRAKE_WRITE_SITTING_LANE_IF_SLACK_WALK_TRIAL_HOLDS`) supplied a proposal for a general lane.
-This design uses the short offline review for eligible changes. The trial has its own record and hold.
-
-**Build choices still open.** The mod's next-version list is one candidate location for deferred notes.
-The build must decide who records them, what they contain, and how a later large change finds and uses them.
-The build must also resolve how the short review fits the existing fresh-reader ticket and art workflows.
+Use the [Tweak process](../2026-12-01-tweak-process/design.md) to land a low-risk standalone edit with zero bars.
+`./tweak <Mod> -m "<change>" <edited paths…>` runs the relevant offline checks and one blind review of the change.
+A review repair gets one fresh read. The receipt stays with the mod and can feed an optional gathered look.
+The Design Version and the report cards stay in place. A new bar and station of an eligible owner idea go through
+fast add. Bundles and work needing live evidence go through the full pipeline.
 
 ---
 
@@ -967,9 +952,10 @@ keeps a run alive carries those three parts itself.
    over.
    - Texts: `design/specs/2026-11-30-overmeasure/boundary.md`.
 
-7. **Build the short offline review** (proposed `RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW`).
-   Route eligible standalone changes and mixed Work Bundles as described in §7.1. Give the deferred notes a
-   durable home and a reader in a later large change.
+7. **Build the Tweak process** (`RIMMANDRAKE_BUILD_TWEAK_PROCESS_ONE_COMMAND_NO_FULL_REVIEW`).
+   The [Tweak design and boundary](../2026-12-01-tweak-process/design.md) own the command, receipt, deferred checks
+   and proof. The report cards read the existing state while the Tweak route handles its own offline evidence.
+
 
 Ticket 1 alone makes his ruling of 12:16 AM true for Gimme Some Slack 0.3.0, and safe: the run goes on past a
 complete card, and a hold, a kill and a stall are each read on that run. Ticket 2 brings the fork to the fresh read of

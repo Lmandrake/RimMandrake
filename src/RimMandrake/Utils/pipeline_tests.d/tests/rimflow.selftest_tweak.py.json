@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_tweak.py",
+  "seconds": 3.3,
+  "inputs": [
+    "tweak",
+    "src/RimMandrake/rimflow/tweak.py",
+    "src/RimMandrake/rimflow/judge_certificate.py",
+    "src/RimMandrake/Utils/publish.py",
+    "src/RimMandrake/Utils/walk_stage.py"
+  ]
+}
