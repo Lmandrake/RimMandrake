@@ -1206,16 +1206,22 @@ def door_inputs(top, test):
 
 
 def pipeline_selection(top, changed, cfg):
-    """-> the pipeline tests (not live_excluded) whose door_inputs, or `inputs` globs (a page a test reads that no import
-    names), the change touches; [] when it touches no pipeline file; every one when the change set is unknown (None: no
-    origin/main to diff against)."""
+    """-> the pipeline tests (not live_excluded) whose inferred or explicit inputs the change touches.
+
+    Fleet settings are never inferred from imports. Tests use fixtures (settings_source.py), and the door
+    refuses live settings reads. Explicit `inputs` still apply to every changed path.
+    """
     live = set(cfg.get("live_excluded", {}))
     if changed is None:
         return [c for c in cfg.get("tests", ()) if c["test"] not in live]
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from rimflow.settings_source import SETTINGS
+
     ch = set(changed)
+    import_changes = ch.difference("src/RimMandrake/" + path for path in SETTINGS)
     touched = any(fnmatch.fnmatch(p, g) for p in changed for g in cfg.get("pipeline_files", ()))
     return [c for c in cfg.get("tests", ()) if c["test"] not in live and (
-        (touched and door_inputs(top, c["test"]) & ch) or (
+        (touched and import_changes and door_inputs(top, c["test"]) & import_changes) or (
             (touched or c.get("any_change")) and any(fnmatch.fnmatch(p, g) for p in ch for g in c.get("inputs", ()))))]
 
 

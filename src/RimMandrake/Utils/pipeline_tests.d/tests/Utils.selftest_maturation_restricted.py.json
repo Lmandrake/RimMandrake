@@ -10,7 +10,6 @@
     "src/RimMandrake/rimflow/mod_owner_hold.py",
     "src/RimMandrake/rimflow/game_lock.py",
     "src/RimMandrake/rimflow/list_dispatch.py",
-    "src/RimMandrake/rimflow/list_dispatch.json",
     "src/RimMandrake/rimflow/host_work_switch.py",
     "src/RimMandrake/Utils/account_plan.py",
     "src/RimMandrake/rimflow/codex_lane.py",

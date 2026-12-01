@@ -1,0 +1,4 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py",
+  "seconds": 1
+}

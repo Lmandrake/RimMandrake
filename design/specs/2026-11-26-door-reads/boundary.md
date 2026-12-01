@@ -83,6 +83,10 @@ most pipeline files, so the time falls less than the count.
   shows the change untouched and no `inputs` glob of the test names a changed path. With no base to read, every
   test that the closure names runs, and the door says why.
 
+  `pipeline_selection` infers settings dependencies from fixtures and excludes the fleet JSON paths in
+  `settings_source.SETTINGS` from its import matches. The settings guard refuses a test that opens a fleet file.
+  An explicit `inputs` glob still applies. See `one-setting-cover.md` for the slot change and its regression.
+
 ## LIMITS
 
 - `TREES = 16` records per test (`door_reads.py`). Danger: a store that grows without end (a full set of records is
