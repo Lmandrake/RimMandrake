@@ -750,3 +750,38 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **Why not now:** FlowWorks 0.1.0 passed on 2026-11-29. A change to the mod's files is scope for the next version.
 - **Check:** offline, the name in About.xml holds "FlowWorks: Earth & Water" and the packageId is unchanged; in the
   game, the mod list shows the name with its subtitle.
+
+## Placed at the 0.2.0 opening (2026-11-30, his scope answer OWNER:1796105717630665211)
+
+His answer, about 10:14 PM PST: *"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done."* 0.2.0 is open and locked (`../VERSION.json`), and it does not start: the mod stays switched off (act ct_000395). Nothing of 0.2.0 needs Ignition. Where each entry above went (the bar ids are in `../VERSION.json` `bars_new`; the line-level marks are on `scope_proposal_0.2.0.md`, with the opening's changes in the block at its top). Nothing above is removed; an entry marked LATER stays here for a later version.
+
+| Entry above | Where it went |
+|---|---|
+| RIMMANDRAKE_DESIGN_FLOWWORKS_DIG_INTERFACE_CONSOLIDATION | **IN**, bar `dig_fill_repair_in_one_place` |
+| RIMMANDRAKE_DESIGN_MELEE_SHOVE_INTO_PIT_CONTEST_FLOWWORKS | **LATER**, a defence scope (the page) |
+| Wetting, four bars moved out of 0.1.0 | **IN**, rewritten to the thin film: bars `canal_film_crops_drink` and `pour_spreads_inspect_tells` carry the intent of `inv_irrigation`, `canal_wets_two_squares` and `wetness_probe`; `wetting_is_not_flood` is reconciled as "standing water only where it is deep enough to flood" (his ruling "ALL game wetness should now migrate to a thin film") |
+| RIMMANDRAKE_REBUILD_SWALE_AS_SOAKING_FLOOR_NOT_FURNITURE | **IN**, bar `swale_soaks_and_enriches` |
+| The raid proof, moved out of 0.1.0 | **IN as the last bar**, `raiders_find_their_own_way` (his words "that's the last bar in case we need to push it farther"); no other bar reads it; its scene waits for the raid pause to lift. The trace of the raider who left a drained moat is work under that bar |
+| The test hooks go into FlowWorks | **IN**, work that adds no bar |
+| RIMMANDRAKE_FIND_STAR_WARS_JUMP_PACK_ELSE_MAKE_ONE_BLACKSTAR_WEARS | **IN** with the raid bar (dressing by capability); the old jump-pack cut stays **DROPPED** (his words: not a FlowWorks decision) |
+| RIMMANDRAKE_DEEPEN_FLOWWORKS_PIT_LOOK_HE_SUSPECTS_READS_SHALLOW | **IN**, bar `pit_depth_reads_beside_pawn` |
+| Caller scenario tests from the mined live bugs | **IN**, work that adds no bar (`fw_raid_stall_reach` runs with the raid bar) |
+| Build where the water already stands | the intake's own build **IN** (bar `pool_intake_feeds_pump`); building in standing water in general **LATER**; the older island, spoil and loose-ground work **DROPPED** (already shipped) |
+| Ledger tickets held for 0.2.0 (2026-11-26) | the live remnants **IN** as work that adds no bar (drowning under a deck, industrial ruins' hidden dependency, the refused spill remainder, loose-ground refusal in the dig controls); `RAIDERS_TRENCH_BUILD_BREACH_AND_JUMP` **IN** with the raid bar; drowned electronics **LATER**; the old held list **DROPPED** as a bundle |
+| Three v2 ideas moved from tickets | the dig rig and droid digging **LATER**; the sculpture range **LATER**; the simple fountain **IN** (bars `fountain_runs_and_returns`, `fountain_liquid_reads_by_motion`); siege raids **LATER** (his word "Eventually") |
+| RIMMANDRAKE_DESIGN_FLUID_THIN_SHEETS_TAR_SHOWED_MISTY_GREY | **IN**, bar `pour_spreads_inspect_tells` |
+| RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND | **LATER**, waits for Ignition (the page read it DROPPED; by his answer the draft that moves to Ignition is later, not dropped) |
+| RIMMANDRAKE_BUILD_BLACK_RAIN_FILLS_MOATS_TANKS_STAY_DRY | **IN**, bar `rain_fills_open_moat_and_tank` |
+| Eight ledger tickets aimed at 0.2.0 (2026-11-28) | fountain loop and art **IN**; thin-film wetting **IN**; tank fill gauge **IN** (bar `tank_side_shows_fill_and_liquid`); placeholder art **IN** (no bar); `RIMMANDRAKE_PIN_FLOWWORKS_FOUR_UNWATCHED_LAWS_FOR_ZERO_TWO` **IN** as work that adds no bar, and its toss-range and relight tests stay FlowWorks' (the tossed flame stays); tide marks, waves and pit-floor soils **LATER** |
+| Two more ledger tickets aimed at 0.2.0 | `GRAVSHIP_LOCKED_FIX_ENGINE_TURNS_THEM_ANYWAY`, the FlowWorks part **IN** (bar `works_on_approved_footprints`); still lakes as dug basins **LATER** |
+| A body fully under tar shows a sign | **IN**, bar `hidden_body_shows_still_sign` |
+| World river colours by tile and the source ramp | **LATER** (a version with world river art) |
+| Raiders at a deep pit: the short-ladder try and the chop | **IN** with the raid bar, last (the page read LATER before his answer) |
+| Work bundle of his walk 5 | **IN**: pit frame lines and nested walls (`pit_depth_reads_beside_pawn`), the sluice's wet face (`water_reaches_shut_sluice_face`), the drawbridge shores, pegs and looks (`drawbridge_clean_shores_and_looks`), the steel railings (`steel_bridge_pawn_planted`), timber with no chooser, the grate's description (no bar). **LATER**: fire drawn under a bridge deck (waits for Ignition, by his answer), the concealed pit lid, the toss-a-flame animation (the tossed flame stays as it ships until Ignition has it) |
+| His art picks of 2026-11-29 that need code or a def | **IN**: timber and steel drawbridge looks, swale floor, emblems, the south railing, the corpse sign for animals, the tank gauges, the three fountain designs, the fountain's painted and frozen looks and its supply, the deployed reel. **LATER**: the fountain's burning look and its wind (Ignition), the tossed-flame rag bundle and smoke ribbon (with the toss's move to Ignition), the concealed pit lid's edge, joined gravel heaps |
+| Stations owed to FlowWorks' next walk | **IN**, work that adds no bar (the reel and steel-span stations) |
+| The four works get new footprints | **IN**, bar `works_on_approved_footprints`, the grade renamed Refurbished (his words of about 9:22 PM PST 2026-11-30); the deep-pool intake in it **IN** (bar `pool_intake_feeds_pump`) |
+| A chemfuel or tar spill from a hose or an outlet can be lit | **LATER**, waits for Ignition (his answer; the page read it IN) |
+| Pipes at pits | **IN**, bars `pipe_follows_pit_floor_and_wall`, `buried_pipe_shows_and_exposes`, `pool_intake_feeds_pump`, `bigger_pump_serves_more` |
+| Several liquids on one network | **IN**, bars `set_liquid_per_tank_and_outlet`, `monitor_opens_network_panel`, `tank_side_shows_fill_and_liquid`; gas in pipes and ship loading orders **LATER** |
+| The name the player reads: "FlowWorks: Earth & Water" | **IN**, bar `mod_named_earth_and_water` |

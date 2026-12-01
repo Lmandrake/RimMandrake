@@ -1316,24 +1316,23 @@
    "kind": "offline",
    "stage": "4-5",
    "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-   "observes": "depth legible by wall faces: cliff masks, ramps, wall faces per depth (21 C# cases)",
+   "observes": "depth legible by wall faces: cliff masks, ramps, wall faces per depth (30 C# cases: the wall faces, the south lining, the scorch looks and the lip occlusion included)",
    "reads": [
     "src/RimMandrake/FlowWorks/Source/SelfTest/CliffMaskChecks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/PitDrawHoldChecks.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/Program.cs",
     "src/RimMandrake/FlowWorks/Source/SelfTest/WaterLookChecks.cs"
    ],
-   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*",
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*,WallFace_*,SouthLining_*,Scorch_*,LipOcclusion_*",
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 318.36,
-    "last": "--only Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*: 21 case(s) and 0 hose suite(s) ran, 1510 filtered out",
-    "at": "2026-11-28T23:29:31Z",
+    "last": "--only ...: 30 case(s) and 0 hose suite(s) ran, 1503 filtered out; 30/30 passed",
+    "at": "2026-12-01T06:35:51Z",
     "result": "PASS",
-    "build": "0318e4f615b6aa6ef40d",
-    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*",
-    "margins": []
+    "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Cliff*,CliffMask*,PitSide*,PitSun*,Ramp*,WallFaces*,WallFace_*,SouthLining_*,Scorch_*,LipOcclusion_*",
+    "log": "/mnt/d/ClaudeWork/scratch/flowworks_020/wallfaces_full.log (not committed)",
+    "note": "polish of 2026-11-28 done at the 0.2.0 opening: the earlier --only missed WallFace_mitre_and_measured_bevels, SouthLining_*, Scorch_* and LipOcclusion_*"
    }
   },
   "PY_FLOWWORKS_FLAT_SHADOW": {
@@ -5262,6 +5261,1116 @@
    "tag_evidence": "every catch of tar and grass is a vanilla-chance roll (RM_SheetFluidMath.CreepingCatchChance, about 4% a 60-tick check; vanilla Fire.TrySpread); tried: a fixed fire on each square (steps past the catch the scene tests), a thicker spill (2.5 cm, so a square outlives its rolls: kept); still random: row (b) misses when the first square burns out before its roll lands (about 2%), row (c) when tar's rolls land fast and grass's slow (tar to square 10 in 6,000 ticks needs 9 rolls in about 100 checks)",
    "budget": 3,
    "selftest": "src/RimMandrake/FlowWorks/northstar/selftest_tar_sheet_fire_live.py"
+  },
+  "T_PIPE_PIT_ROUTE_OFFLINE": {
+   "id": "T_PIPE_PIT_ROUTE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "PipeAtPit",
+   "observes": "the shipped pipe placement and network geometry against a fake map: flat ground, shallow cuts, deep pits, buried and exposed pipe, opaque liquid, deck and cover, dig and fill under a laid pipe; the pipe's cells follow the floor and walls, the network stays one after each later cut, a deck or cover refuses rigid pipe, a pole still spans. Red first on 0.1.0 (no floor-following rule). Planted: a pipe that keeps its old height after a deeper cut goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery",
+    "design/concepts/FlowWorks/version/next_version/pipes_at_pits_offline_study_2026-11-30.md"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PipeAtPit*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "pipe_follows_pit_floor_and_wall"
+  },
+  "T_PUMP_LIFT_OFFLINE": {
+   "id": "T_PUMP_LIFT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "PumpLift",
+   "observes": "the shipped pump rate, lift depth and intake against a fake map and clock: dry, immersed and exposed intake, weak and strong lift, small and large demand, lost power, full tanks, a due sprinkler pulse; the pool's stock falls by what the tank gains, the draw stops past the lift or when exposed, a station feeds a set of ends that a small pump cannot. Red first on 0.1.0 (a pressure flag, no rate). Planted: an intake that draws with no pump goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PumpLift*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "pool_intake_feeds_pump"
+  },
+  "T_LIQUID_PICKER_OFFLINE": {
+   "id": "T_LIQUID_PICKER_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "LiquidPicker",
+   "observes": "the shipped routing against a fake network: empty and set tanks, competing outlets, the drinking reserve, network split and join, saves from before kinds; each end gets only its chosen liquid or waits; the panel's model lists stock, in and out flows and each end's choice, and exists only with a monitor on the network. Red first on 0.1.0 (largest stock wins). Planted: an outlet that falls back to the largest stock goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "set_liquid_per_tank_and_outlet"
+  },
+  "T_TANK_GAUGE_OFFLINE": {
+   "id": "T_TANK_GAUGE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "TankGauge",
+   "observes": "the shipped gauge layer for each tank look at empty, partial and full, and for each liquid colour: the drawn fill follows the stock and the colour follows the liquid. Red first on 0.1.0 (no gauge). Planted: a gauge frozen at full goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankGauge*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "tank_side_shows_fill_and_liquid"
+  },
+  "T_FOUNTAIN_LOOP_OFFLINE": {
+   "id": "T_FOUNTAIN_LOOP_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "FountainLoop",
+   "observes": "the shipped fountain against a fake clock and network: trickle to strong supply, maximum head changes, basin catch and V-notch spill, a ditch and intake return, freeze and thaw; the jet height rises with supply and never passes the head; the litres at the source, in the basin, in the ditch and back in the tank sum to the start less the spill. Red first (no fountain). Planted: a head that does not cap the jet, and a basin that makes liquid, each go red",
+   "reads": [
+    "design/concepts/FlowWorks/version/next_version/fountain_design_2026-11-30.md",
+    "design/concepts/FlowWorks/version/next_version/fountain_offline_proof_2026-11-30.md"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLoop*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "fountain_runs_and_returns"
+  },
+  "T_FOUNTAIN_LOOK_OFFLINE": {
+   "id": "T_FOUNTAIN_LOOK_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "FountainLook",
+   "observes": "the shipped fountain look state for each liquid and for frozen: each liquid selects its own motion (water, chemfuel, mucus, tar), the frozen state follows the liquid's own freezing point, and motion off selects the painted fallback. Red first (no fountain). Planted: chemfuel drawn with water's motion goes red",
+   "reads": [
+    "design/concepts/FlowWorks/version/next_version/fountain_round2_2026-11-30.md"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FountainLook*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "fountain_liquid_reads_by_motion"
+  },
+  "T_FILM_OFFLINE": {
+   "id": "T_FILM_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "Film",
+   "observes": "the shipped film against a fake map and clock: dry, damp and flooded ground; soak by ground properties, crop draw, runoff, drought, rain, roofs, partial fill, freeze and thaw, a pour per liquid; one stock read gives the look and the plant draw; the canal is debited what the ground takes; standing water only past the flood depth; the inspect text names wetness, source and plant draw. Red first on 0.1.0 (no film wetting). Planted: a film that wets without debiting its canal goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet",
+    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Film*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "canal_film_crops_drink"
+  },
+  "T_SWALE_FLOOR_OFFLINE": {
+   "id": "T_SWALE_FLOOR_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "SwaleFloor",
+   "observes": "RM_Swale is a TerrainDef with a designation category and no Building ThingDef of that name; nothing references the old ThingDef; a swale cell soaks faster than plain soil and turns its neighbours fertile over time. Red first on 0.1.0 (a ThingDef). Planted: the ThingDef put back goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml",
+    "src/RimMandrake/FlowWorks/selftest_flowworks_swale.py"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only SwaleFloor*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "swale_soaks_and_enriches"
+  },
+  "T_RAIN_COLLECT_OFFLINE": {
+   "id": "T_RAIN_COLLECT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "RainCollect",
+   "observes": "the shipped collection against a fake map and weather: heavy rain and black rain over an open moat, cut and tank, a roofed control, a tank set to fuel, rain into the last space before spill; elapsed time, rounding only at the drawing boundary. Red first on 0.1.0 (no collection). Planted: a roof that does not block goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RainCollect*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "rain_fills_open_moat_and_tank"
+  },
+  "T_DIG_CONTROLS_OFFLINE": {
+   "id": "T_DIG_CONTROLS_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "DigControls",
+   "observes": "the shipped dig control model: dig, fill and repair in one place, every supported depth offered, the preview's cells and work equal the job's, loose ground refused with its reason, cancel then fill stops spending spoil. Red first on 0.1.0 (separate designators). Planted: a preview that differs from the job goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Designator_DigCanal.cs",
+    "src/RimMandrake/FlowWorks/Source/Designator_FillInCanal.cs",
+    "src/RimMandrake/FlowWorks/Source/Designator_RestoreGround.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DigControls*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "dig_fill_repair_in_one_place"
+  },
+  "T_PIT_LOOK_OFFLINE": {
+   "id": "T_PIT_LOOK_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "PitLook",
+   "observes": "the shipped pit draw math and the Python pit picture: wall height, shade and visible floor by depth; equal drops give equal walls in nested cuts; the edge line has one width. Red first on 0.1.0 (walk 5's unequal walls and fringes). Planted: a nested cut drawn with half the wall goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_PitDrawMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_CliffMaskMath.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitLook*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "pit_depth_reads_beside_pawn"
+  },
+  "T_SLUICE_FACE_OFFLINE": {
+   "id": "T_SLUICE_FACE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "SluiceFace",
+   "observes": "the shipped water drawing beside a shut sluice: the wet side's cells draw water up to the panel for each gate turn. Red first on 0.1.0 (walk 5). Planted: the old one-cell gap goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only SluiceFace*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "water_reaches_shut_sluice_face"
+  },
+  "T_UNDER_LIQUID_SIGN_OFFLINE": {
+   "id": "T_UNDER_LIQUID_SIGN_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "UnderLiquidSign",
+   "observes": "the shipped under-liquid sign choice: a corpse of a person and of an animal under an opaque liquid gets the still sign, a living pawn its own sign, a clear liquid none. Red first on 0.1.0 (no corpse call). Planted: a corpse given the living sign goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_UnderLiquid.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only UnderLiquidSign*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "hidden_body_shows_still_sign"
+  },
+  "T_DRAWBRIDGE_LOOK_OFFLINE": {
+   "id": "T_DRAWBRIDGE_LOOK_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "DrawbridgeLook",
+   "observes": "the shipped style resolver and shore layers: a chosen steel style beats the material picture, timber offers no chooser, no footing, pad or leaf layer is drawn on a shore floor, each gate reads its own leaf. Red first on 0.1.0 (material wins). Planted: the material winning again goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeArt.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DrawbridgeLook*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "drawbridge_clean_shores_and_looks"
+  },
+  "T_RAILING_LAYER_OFFLINE": {
+   "id": "T_RAILING_LAYER_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "RailingLayer",
+   "observes": "the shipped near and far railing layers and the pawn offset on a steel deck: the near layer draws over a crossing pawn, the railing foot sits on the deck edge, the pawn's feet on the deck at each cell of the span. Red first on 0.1.0. Planted: one railing layer again goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_SuspensionPatches.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "steel_bridge_pawn_planted"
+  },
+  "T_REEL_PORT_OFFLINE": {
+   "id": "T_REEL_PORT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "ReelPort",
+   "observes": "the shipped reel layers when deployed: the hose end stays outside the footprint at the outlet, and the feed pipe draws under the base, for each reel look. Red first on 0.1.0 (Modern). Planted: the feed layer over the base goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Hose"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ReelPort*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "deployed_reel_hides_feed"
+  },
+  "T_WORKS_FOOTPRINT_OFFLINE": {
+   "id": "T_WORKS_FOOTPRINT_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "WorksFootprint",
+   "observes": "the shipped defs and ports of the four works: each grade of a work has the approved footprint, the same for wrecked, kludged and Refurbished; ports per rotation equal the drawn ports; rebuilding fits the old cells; no player-facing text says Repaired. Red first on 0.1.0 (old sizes, Repaired). Planted: one grade on the old size goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Defs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only WorksFootprint*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "works_on_approved_footprints"
+  },
+  "T_CONVERSION_OFFLINE": {
+   "id": "T_CONVERSION_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "Conversion",
+   "observes": "the shipped settings and condition gates: every major feature of 0.2.0 has a plain on/off, default on, no biome in a label or a gate (the VFE Farming adapter reads the head and its water rule, never the biome), a new-map switch says so, all off loads an old save without a water grid. Red first on 0.1.0 (the adapter reads the biome). Planted: a biome name back in a gate goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_SettingsReset.cs",
+    "design/specs/2026-11-21-guiding-principles/conversion_list.md"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Conversion*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "feature_switches_plain_by_conditions"
+  },
+  "T_MOD_NAME_OFFLINE": {
+   "id": "T_MOD_NAME_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "ModName",
+   "observes": "About.xml's name and the settings window's title read \"FlowWorks: Earth & Water\". Red first on 0.1.0 (\"RimMandrake: FlowWorks\"). Planted: the old name goes red",
+   "reads": [
+    "src/RimMandrake/FlowWorks/About/About.xml"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ModName*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "mod_named_earth_and_water"
+  },
+  "T_RAID_CHOICES_OFFLINE": {
+   "id": "T_RAID_CHOICES_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+   "section": "RaidChoices",
+   "observes": "the shipped raider choices against a fake map: a moat assault picks swim, cover only where a way out exists, a ladder for a fallen comrade (a short one fails without harm), a chop that leaves a stump, jump by gear or gene, a winch broken to leave an island. Red first where unbuilt (the short ladder, dressing by capability). Planted: cover chosen in a pit with no way out goes red. Raid bar, last",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_RaiderTrench.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_RaiderFetchFallen.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RaidChoices*",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "raiders_find_their_own_way"
+  },
+  "sc_pipe_down_pit_wall": {
+   "id": "sc_pipe_down_pit_wall",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_pipe_down_pit_wall",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a pit dug across a pipe run between a pumped tank and a second tank; one buried pipe beside it; deepen a cell under the laid pipe, then dig a cut past the buried pipe: the far tank gains liquid after each cut, and a capture at play zoom shows the pipe on the wall and floor and the exposed buried pipe",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery",
+    "design/concepts/FlowWorks/version/next_version/pipes_at_pits_offline_study_2026-11-30.md"
+   ],
+   "why_game": "the pipe's look on a pit wall and its connection after a cut are drawn and solved only in the running game",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pipe_down_pit_wall --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "pipe_follows_pit_floor_and_wall",
+   "cheaper_why": "the pipe's look on a pit wall and its connection after a cut are drawn and solved only in the running game; the offline row T_PIPE_PIT_ROUTE_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a pipe across a pit stays connected after later cuts and shows on the wall and floor",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_pipe_down_pit_wall on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_pool_intake_lift": {
+   "id": "sc_pool_intake_lift",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_pool_intake_lift",
+   "entry_exists": false,
+   "new": true,
+   "observes": "an intake in a deep pool with a pump and a tank; the pool's stock and the tank's are read each chunk until the draw stops; a second intake with no pump as the control: the pool falls as the tank fills, the draw stops past the lift or when exposed with its reason on inspect, the control draws nothing",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
+   ],
+   "why_game": "the pool's real stock and the job of building in deep liquid exist only in the running game",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pool_intake_lift --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "pool_intake_feeds_pump",
+   "cheaper_why": "the pool's real stock and the job of building in deep liquid exist only in the running game; the offline row T_PUMP_LIFT_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "an intake with a pump draws a pool down into a tank and stops with a reason",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_pool_intake_lift on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_pump_station_gain": {
+   "id": "sc_pump_station_gain",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_pump_station_gain",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a small pump and a Refurbished pumping station each feeding the same set of outlets from a deep pool: the station keeps every outlet fed and draws from the deep pool; the small pump does not; a due sprinkler sprays under load",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_PumpMath.cs"
+   ],
+   "why_game": "the shared rate among live ends and the station's footprint are a running network's answer",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pump_station_gain --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "bigger_pump_serves_more",
+   "cheaper_why": "the shared rate among live ends and the station's footprint are a running network's answer; the offline row T_PUMP_LIFT_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "the station serves more ends and lifts deeper than a small pump",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_pump_station_gain on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_two_liquids_one_network": {
+   "id": "sc_two_liquids_one_network",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_two_liquids_one_network",
+   "entry_exists": false,
+   "new": true,
+   "observes": "one network with a water tank and a chemfuel tank; a fountain set to water, a hose set to chemfuel, a sprinkler set to water with the water tank empty: each end gives its own liquid, the sprinkler waits, no fuel reaches the fountain",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+   ],
+   "why_game": "routing on a live network with real jobs and saved choices",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_two_liquids_one_network --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "set_liquid_per_tank_and_outlet",
+   "cheaper_why": "routing on a live network with real jobs and saved choices; the offline row T_LIQUID_PICKER_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "each end gives only the liquid the player chose",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_two_liquids_one_network on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_network_panel": {
+   "id": "sc_network_panel",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_network_panel",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a network with no monitor, then with a monitor: no panel before; after, the panel opens at the monitor and at a tank, and its read of stock, flows and choices equals the network's state; one choice changed in the panel",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+   ],
+   "why_game": "the panel is UI on a live network",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_network_panel --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "monitor_opens_network_panel",
+   "cheaper_why": "the panel is UI on a live network; the offline row T_LIQUID_PICKER_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "the monitor unlocks one panel that reads and sets the network",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_network_panel on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_tank_gauges": {
+   "id": "sc_tank_gauges",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_tank_gauges",
+   "entry_exists": false,
+   "new": true,
+   "observes": "one tank of each look at empty, partial and full, water and tar: a capture of each beside the state read",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs"
+   ],
+   "why_game": "the drawn gauge is judged at play zoom",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_tank_gauges --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "tank_side_shows_fill_and_liquid",
+   "cheaper_why": "the drawn gauge is judged at play zoom; the offline row T_TANK_GAUGE_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "each tank shows its fill and liquid on its side",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_tank_gauges on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_fountain_loop": {
+   "id": "sc_fountain_loop",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_fountain_loop",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a fountain of each design fed water from a pumped tank, supply stepped up and the maximum head set low then high, a ditch beside the basin with an intake and pump back to the tank: the jet rises with supply and stops at the head, the basin spills by its notch, the ditch's liquid returns, the network's total falls only by the spill; start and stop measured on the small list",
+   "reads": [
+    "design/concepts/FlowWorks/version/next_version/fountain_design_2026-11-30.md",
+    "design/concepts/FlowWorks/version/next_version/fountain_offline_proof_2026-11-30.md"
+   ],
+   "why_game": "the running fountain, its motion and its loop on a live network",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_fountain_loop --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "fountain_runs_and_returns",
+   "cheaper_why": "the running fountain, its motion and its loop on a live network; the offline row T_FOUNTAIN_LOOP_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "the fountain runs, caps and returns",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_fountain_loop on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_fountain_liquids": {
+   "id": "sc_fountain_liquids",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_fountain_liquids",
+   "entry_exists": false,
+   "new": true,
+   "observes": "one fountain run on water, chemfuel, mucus and tar, then frozen, then motion off: a capture of each at play zoom for the art judge, beside the state read",
+   "reads": [
+    "design/concepts/FlowWorks/version/next_version/fountain_round2_2026-11-30.md"
+   ],
+   "why_game": "motion is judged on screen",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_fountain_liquids --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "fountain_liquid_reads_by_motion",
+   "cheaper_why": "motion is judged on screen; the offline row T_FOUNTAIN_LOOK_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "each liquid reads by its motion and a frozen fountain shows ice",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_fountain_liquids on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_canal_film_crops": {
+   "id": "sc_canal_film_crops",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_canal_film_crops",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a crop field beside a filled canal and a twin beside a dry canal, then a shallow flood over part: the film's wetness by cell, the canal's debit, the crops' water, damp look before standing water, a flood-intolerant plant drowned",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet",
+    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+   ],
+   "why_game": "the film, the crops and the look are a running map's state",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_canal_film_crops --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "canal_film_crops_drink",
+   "cheaper_why": "the film, the crops and the look are a running map's state; the offline row T_FILM_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a canal's film waters crops and reads damp before flood",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_canal_film_crops on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_pour_spreads": {
+   "id": "sc_pour_spreads",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_pour_spreads",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a water pour and a tar pour side by side: captures over time show each spreading at its own pace and look; the inspect pane on a wet cell names wetness, source and plant draw",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet",
+    "src/RimMandrake/FlowWorks/Source/RM_LiquidSpill.cs"
+   ],
+   "why_game": "the spread is judged on screen",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pour_spreads --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "pour_spreads_inspect_tells",
+   "cheaper_why": "the spread is judged on screen; the offline row T_FILM_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a pour spreads visibly and inspection tells its source",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_pour_spreads on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_swale_soaks": {
+   "id": "sc_swale_soaks",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_swale_soaks",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a swale floor beside plain soil, both watered alike: the swale soaks faster and its neighbours turn fertile; a capture shows the floor texture",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml",
+    "src/RimMandrake/FlowWorks/selftest_flowworks_swale.py"
+   ],
+   "why_game": "soak and soil change on a running map",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_swale_soaks --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "swale_soaks_and_enriches",
+   "cheaper_why": "soak and soil change on a running map; the offline row T_SWALE_FLOOR_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a swale is a soaking floor that enriches its neighbours",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_swale_soaks on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_rain_fills_moat": {
+   "id": "sc_rain_fills_moat",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_rain_fills_moat",
+   "entry_exists": false,
+   "new": true,
+   "observes": "an open moat, an open tank, a roofed tank and a tank set to fuel under forced heavy rain, then black rain: the open two rise, the roofed and the fuel tank do not",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Sheet"
+   ],
+   "why_game": "weather on a running map",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_rain_fills_moat --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "rain_fills_open_moat_and_tank",
+   "cheaper_why": "weather on a running map; the offline row T_RAIN_COLLECT_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "heavy rain fills open moats and tanks and a roof blocks it",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_rain_fills_moat on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_dig_controls": {
+   "id": "sc_dig_controls",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_dig_controls",
+   "entry_exists": false,
+   "new": true,
+   "observes": "the player's dig control opened through normal UI: dig, fill and repair in one place, a depth picked, the preview captured and compared with the job's cells; a dig on sand refused with its reason; a real dig timed",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Designator_DigCanal.cs",
+    "src/RimMandrake/FlowWorks/Source/Designator_FillInCanal.cs",
+    "src/RimMandrake/FlowWorks/Source/Designator_RestoreGround.cs"
+   ],
+   "why_game": "the controls and preview are UI",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_dig_controls --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "dig_fill_repair_in_one_place",
+   "cheaper_why": "the controls and preview are UI; the offline row T_DIG_CONTROLS_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "dig, fill and repair are found together with a true preview",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_dig_controls on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_pit_depth_look": {
+   "id": "sc_pit_depth_look",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_pit_depth_look",
+   "entry_exists": false,
+   "new": true,
+   "observes": "pits of three depths and a pit within a pit, a pawn beside each and one trapped, liquid in one: captures at play zoom for the art judge",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_PitDrawMath.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_CliffMaskMath.cs"
+   ],
+   "why_game": "depth is read by eye",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_pit_depth_look --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "pit_depth_reads_beside_pawn",
+   "cheaper_why": "depth is read by eye; the offline row T_PIT_LOOK_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "pit depth reads beside a pawn and equal drops show equal walls",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_pit_depth_look on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_wet_sluice_face": {
+   "id": "sc_wet_sluice_face",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_wet_sluice_face",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a shut sluice with water on one side, each gate turn: a capture and the drawn water cells",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source"
+   ],
+   "why_game": "drawing at the gate",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_wet_sluice_face --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "water_reaches_shut_sluice_face",
+   "cheaper_why": "drawing at the gate; the offline row T_SLUICE_FACE_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "water reaches the shut gate's wet face",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_wet_sluice_face on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_hidden_body_sign": {
+   "id": "sc_hidden_body_sign",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_hidden_body_sign",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a human corpse and an animal corpse under tar, a living pawn under tar, a corpse under clear water: captures show the still sign on the corpses, the living sign, and none under clear water",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_UnderLiquid.cs"
+   ],
+   "why_game": "drawing under liquid",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_hidden_body_sign --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "hidden_body_shows_still_sign",
+   "cheaper_why": "drawing under liquid; the offline row T_UNDER_LIQUID_SIGN_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a hidden body shows a still sign",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_hidden_body_sign on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_drawbridge_shores": {
+   "id": "sc_drawbridge_shores",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_drawbridge_shores",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a timber and a steel drawbridge on a player floor, each steel look chosen in turn, lowered and raised: captures show the shore floor clean and the chosen look; a pawn refused while raised",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeArt.cs"
+   ],
+   "why_game": "drawing and the lowering motion",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_drawbridge_shores --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "drawbridge_clean_shores_and_looks",
+   "cheaper_why": "drawing and the lowering motion; the offline row T_DRAWBRIDGE_LOOK_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a drawbridge keeps the shore floor clean and shows its look",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_drawbridge_shores on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_steel_span_pawn": {
+   "id": "sc_steel_span_pawn",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_steel_span_pawn",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a pawn walking each steel look's east-west span: captures at each cell show feet on the deck and the near railing over the legs",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_SuspensionPatches.cs"
+   ],
+   "why_game": "pawn and railing layering",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_steel_span_pawn --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "steel_bridge_pawn_planted",
+   "cheaper_why": "pawn and railing layering; the offline row T_RAILING_LAYER_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a pawn crossing a steel span stands on its deck behind its near railing",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_steel_span_pawn on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_reel_deployed": {
+   "id": "sc_reel_deployed",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_reel_deployed",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a reel of each look deployed to an outlet: captures show the reel at the outlet and no feed pipe beside the base",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/Hose"
+   ],
+   "why_game": "drawing",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_reel_deployed --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "deployed_reel_hides_feed",
+   "cheaper_why": "drawing; the offline row T_REEL_PORT_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "a deployed reel hides its feed pipe",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_reel_deployed on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_works_rebuild_turn": {
+   "id": "sc_works_rebuild_turn",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_works_rebuild_turn",
+   "entry_exists": false,
+   "new": true,
+   "observes": "each work wrecked, rebuilt on its own cells, its rotatable ones turned through each facing with a hose at each port, and one turned on a gravship: the rebuild fits, the ports take the hose where they are drawn; the inspect name reads Refurbished",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Defs"
+   ],
+   "why_game": "footprints, rebuilds and ship turns are live",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_works_rebuild_turn --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "works_on_approved_footprints",
+   "cheaper_why": "footprints, rebuilds and ship turns are live; the offline row T_WORKS_FOOTPRINT_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "the works keep their footprint and their ports as they turn",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_works_rebuild_turn on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_every_switch_off": {
+   "id": "sc_every_switch_off",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_every_switch_off",
+   "entry_exists": false,
+   "new": true,
+   "observes": "an old save loaded with every FlowWorks switch off and played a short while, then the defaults back on: no error line, no FlowWorks work runs while off, defaults restore the shipped behaviour",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_SettingsReset.cs",
+    "design/specs/2026-11-21-guiding-principles/conversion_list.md"
+   ],
+   "why_game": "the whole game with every switch off is the claim",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_every_switch_off --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "feature_switches_plain_by_conditions",
+   "cheaper_why": "the whole game with every switch off is the claim; the offline row T_CONVERSION_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "with every switch off the game runs clean",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_every_switch_off on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "sc_raid_finds_its_way": {
+   "id": "sc_raid_finds_its_way",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "flowworks",
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "entry": "scene_raid_finds_its_way",
+   "entry_exists": false,
+   "new": true,
+   "observes": "raids of the game's own storyteller kind against a moat, a pit with a fallen raider, a covered trench and an island with a winch, on the walk map: the raiders' own jobs are traced (swim, ladder, chop, jump, winch break, cover choice); no scripted order",
+   "reads": [
+    "src/RimMandrake/FlowWorks/Source/RM_RaiderTrench.cs",
+    "src/RimMandrake/FlowWorks/Source/RM_RaiderFetchFallen.cs"
+   ],
+   "why_game": "raider AI choices exist only in a played raid",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_raid_finds_its_way --out <json>  (bridge held; the small list design/concepts/FlowWorks/version/small_list.json)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "raiders_find_their_own_way",
+   "cheaper_why": "raider AI choices exist only in a played raid; the offline row T_RAID_CHOICES_OFFLINE decides the rule, not this",
+   "contract": {
+    "claim": "raiders choose their own way through the earthworks",
+    "entry_point": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py::scene_raid_finds_its_way on the walk map or a quicktest map",
+    "valid_opportunity": "the staged things stand as the scene's start asserts",
+    "success": "every read named in observes holds",
+    "forbidden_effects": "liquid made or lost outside the claim; a new error line in Player.log",
+    "end": "the last read taken and the scene's snapshot restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.2.0 opening (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "stages_raid": "storyteller raids against the moat, pit, trench and island of the walk map",
+   "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
+   "kind_tag": "B",
+   "kind_b": "the raiders' choices are the game's AI by design; what spoils a run: a raid that never reaches the works, or the raid pause. Control tried: the walk map's single approach. Budget and x_of_y are written by Stage 3 before the first run"
   }
  },
  "bars": [
@@ -6820,6 +7929,565 @@
    "offline_green_today": true,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true
+  },
+  {
+   "id": "pipe_follows_pit_floor_and_wall",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_PIPE_PIT_ROUTE_OFFLINE",
+    "sc_pipe_down_pit_wall"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_PIPE_PIT_ROUTE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "buried_pipe_shows_and_exposes",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_PIPE_PIT_ROUTE_OFFLINE",
+    "sc_pipe_down_pit_wall"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_PIPE_PIT_ROUTE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "pool_intake_feeds_pump",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_PUMP_LIFT_OFFLINE",
+    "sc_pool_intake_lift"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_PUMP_LIFT_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "bigger_pump_serves_more",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_PUMP_LIFT_OFFLINE",
+    "sc_pump_station_gain"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_PUMP_LIFT_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "set_liquid_per_tank_and_outlet",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LIQUID_PICKER_OFFLINE",
+    "sc_two_liquids_one_network"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_LIQUID_PICKER_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "monitor_opens_network_panel",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LIQUID_PICKER_OFFLINE",
+    "sc_network_panel"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_LIQUID_PICKER_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "tank_side_shows_fill_and_liquid",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_TANK_GAUGE_OFFLINE",
+    "sc_tank_gauges"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_TANK_GAUGE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "fountain_runs_and_returns",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_FOUNTAIN_LOOP_OFFLINE",
+    "sc_fountain_loop"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_FOUNTAIN_LOOP_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "fountain_liquid_reads_by_motion",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_FOUNTAIN_LOOK_OFFLINE",
+    "sc_fountain_liquids"
+   ],
+   "supports": [
+    "T_FOUNTAIN_LOOP_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_FOUNTAIN_LOOK_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "canal_film_crops_drink",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_FILM_OFFLINE",
+    "sc_canal_film_crops"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_FILM_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "pour_spreads_inspect_tells",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_FILM_OFFLINE",
+    "sc_pour_spreads"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_FILM_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "swale_soaks_and_enriches",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SWALE_FLOOR_OFFLINE",
+    "sc_swale_soaks"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_SWALE_FLOOR_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "rain_fills_open_moat_and_tank",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_RAIN_COLLECT_OFFLINE",
+    "sc_rain_fills_moat"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_RAIN_COLLECT_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "dig_fill_repair_in_one_place",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_DIG_CONTROLS_OFFLINE",
+    "sc_dig_controls"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_DIG_CONTROLS_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "pit_depth_reads_beside_pawn",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_PIT_LOOK_OFFLINE",
+    "sc_pit_depth_look"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_PIT_LOOK_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "water_reaches_shut_sluice_face",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SLUICE_FACE_OFFLINE",
+    "sc_wet_sluice_face"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_SLUICE_FACE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "hidden_body_shows_still_sign",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_UNDER_LIQUID_SIGN_OFFLINE",
+    "sc_hidden_body_sign"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_UNDER_LIQUID_SIGN_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "drawbridge_clean_shores_and_looks",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_DRAWBRIDGE_LOOK_OFFLINE",
+    "sc_drawbridge_shores"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_DRAWBRIDGE_LOOK_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "steel_bridge_pawn_planted",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_RAILING_LAYER_OFFLINE",
+    "sc_steel_span_pawn"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_RAILING_LAYER_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "deployed_reel_hides_feed",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_REEL_PORT_OFFLINE",
+    "sc_reel_deployed"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_REEL_PORT_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "works_on_approved_footprints",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_WORKS_FOOTPRINT_OFFLINE",
+    "sc_works_rebuild_turn"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_WORKS_FOOTPRINT_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "feature_switches_plain_by_conditions",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_CONVERSION_OFFLINE",
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_every_switch_off"
+   ],
+   "supports": [
+    "sc_walk_switch"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_CONVERSION_OFFLINE",
+    "T_SETTINGS_SWEEP_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "mod_named_earth_and_water",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "4-5",
+   "decides": [
+    "T_MOD_NAME_OFFLINE"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_MOD_NAME_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "raiders_find_their_own_way",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_RAID_CHOICES_OFFLINE",
+    "sc_raid_finds_its_way"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796105717630665211"
+   ],
+   "offline_decides": [
+    "T_RAID_CHOICES_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.2.0",
+   "covered_by_leaves": [],
+   "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
+   "order": "last"
   }
  ],
  "unlisted_suites": {

@@ -874,6 +874,270 @@
     "trench_gives_cover"
    ],
    "why": "the pit_trap showcase left 0.1.0 for 0.2.0 (a raid, by his word 2026-11-23); two placed shooters check the cover"
+  },
+  {
+   "capability": "pipe_follows_pit_floor_and_wall",
+   "by": [
+    "sc_pipe_down_pit_wall"
+   ],
+   "checks": [
+    "T_PIPE_PIT_ROUTE_OFFLINE",
+    "sc_pipe_down_pit_wall"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "buried_pipe_shows_and_exposes",
+   "by": [
+    "sc_pipe_down_pit_wall"
+   ],
+   "checks": [
+    "T_PIPE_PIT_ROUTE_OFFLINE",
+    "sc_pipe_down_pit_wall"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "pool_intake_feeds_pump",
+   "by": [
+    "sc_pool_intake_lift"
+   ],
+   "checks": [
+    "T_PUMP_LIFT_OFFLINE",
+    "sc_pool_intake_lift"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "bigger_pump_serves_more",
+   "by": [
+    "sc_pump_station_gain"
+   ],
+   "checks": [
+    "T_PUMP_LIFT_OFFLINE",
+    "sc_pump_station_gain"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "set_liquid_per_tank_and_outlet",
+   "by": [
+    "sc_two_liquids_one_network"
+   ],
+   "checks": [
+    "T_LIQUID_PICKER_OFFLINE",
+    "sc_two_liquids_one_network"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "monitor_opens_network_panel",
+   "by": [
+    "sc_network_panel"
+   ],
+   "checks": [
+    "T_LIQUID_PICKER_OFFLINE",
+    "sc_network_panel"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "tank_side_shows_fill_and_liquid",
+   "by": [
+    "sc_tank_gauges"
+   ],
+   "checks": [
+    "T_TANK_GAUGE_OFFLINE",
+    "sc_tank_gauges"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "fountain_runs_and_returns",
+   "by": [
+    "sc_fountain_loop"
+   ],
+   "checks": [
+    "T_FOUNTAIN_LOOP_OFFLINE",
+    "sc_fountain_loop"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "fountain_liquid_reads_by_motion",
+   "by": [
+    "sc_fountain_liquids"
+   ],
+   "checks": [
+    "T_FOUNTAIN_LOOK_OFFLINE",
+    "sc_fountain_liquids"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "canal_film_crops_drink",
+   "by": [
+    "sc_canal_film_crops"
+   ],
+   "checks": [
+    "T_FILM_OFFLINE",
+    "sc_canal_film_crops"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "pour_spreads_inspect_tells",
+   "by": [
+    "sc_pour_spreads"
+   ],
+   "checks": [
+    "T_FILM_OFFLINE",
+    "sc_pour_spreads"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "swale_soaks_and_enriches",
+   "by": [
+    "sc_swale_soaks"
+   ],
+   "checks": [
+    "T_SWALE_FLOOR_OFFLINE",
+    "sc_swale_soaks"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "rain_fills_open_moat_and_tank",
+   "by": [
+    "sc_rain_fills_moat"
+   ],
+   "checks": [
+    "T_RAIN_COLLECT_OFFLINE",
+    "sc_rain_fills_moat"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "dig_fill_repair_in_one_place",
+   "by": [
+    "sc_dig_controls"
+   ],
+   "checks": [
+    "T_DIG_CONTROLS_OFFLINE",
+    "sc_dig_controls"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "pit_depth_reads_beside_pawn",
+   "by": [
+    "sc_pit_depth_look"
+   ],
+   "checks": [
+    "T_PIT_LOOK_OFFLINE",
+    "sc_pit_depth_look"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "water_reaches_shut_sluice_face",
+   "by": [
+    "sc_wet_sluice_face"
+   ],
+   "checks": [
+    "T_SLUICE_FACE_OFFLINE",
+    "sc_wet_sluice_face"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "hidden_body_shows_still_sign",
+   "by": [
+    "sc_hidden_body_sign"
+   ],
+   "checks": [
+    "T_UNDER_LIQUID_SIGN_OFFLINE",
+    "sc_hidden_body_sign"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "drawbridge_clean_shores_and_looks",
+   "by": [
+    "sc_drawbridge_shores"
+   ],
+   "checks": [
+    "T_DRAWBRIDGE_LOOK_OFFLINE",
+    "sc_drawbridge_shores"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "steel_bridge_pawn_planted",
+   "by": [
+    "sc_steel_span_pawn"
+   ],
+   "checks": [
+    "T_RAILING_LAYER_OFFLINE",
+    "sc_steel_span_pawn"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "deployed_reel_hides_feed",
+   "by": [
+    "sc_reel_deployed"
+   ],
+   "checks": [
+    "T_REEL_PORT_OFFLINE",
+    "sc_reel_deployed"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "works_on_approved_footprints",
+   "by": [
+    "sc_works_rebuild_turn"
+   ],
+   "checks": [
+    "T_WORKS_FOOTPRINT_OFFLINE",
+    "sc_works_rebuild_turn"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "feature_switches_plain_by_conditions",
+   "by": [
+    "sc_every_switch_off"
+   ],
+   "checks": [
+    "T_CONVERSION_OFFLINE",
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_every_switch_off"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "mod_named_earth_and_water",
+   "by": [
+    "T_MOD_NAME_OFFLINE"
+   ],
+   "checks": [
+    "T_MOD_NAME_OFFLINE"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "raiders_find_their_own_way",
+   "by": [
+    "sc_raid_finds_its_way"
+   ],
+   "checks": [
+    "T_RAID_CHOICES_OFFLINE",
+    "sc_raid_finds_its_way"
+   ],
+   "why": "New at 0.2.0 (2026-11-30, RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first. Raid bar, last; its scene waits for the raid pause to lift."
   }
  ]
 }

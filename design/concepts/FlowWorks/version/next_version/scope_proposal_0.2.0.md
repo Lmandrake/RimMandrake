@@ -1,5 +1,17 @@
 # FlowWorks 0.2.0 scope proposal
 
+## His answer, and what opened (2026-11-30)
+
+- **Opened and locked:** FlowWorks 0.2.0, MINOR, on his scope answer `OWNER:1796105717630665211` (about 10:14 PM PST 2026-11-30). His words: *"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done."* And about 10:16 PM PST: *"Flowworks doesn't go until after all the current pipeline work is complete as well..."*
+- **It does not start.** The mod stays switched off (act ct_000395) until the next increment of Gimme Some Slack is done and the current pipeline work is complete. Nothing builds, visits or runs.
+- **The page was cut in two** (the Conductor's proposal of 9:59 PM PST, which he answered). Nothing of 0.2.0 needs Ignition, and 0.2.0 moves nothing to Ignition.
+- **In:** pipes at pits, the deep-pool intake and pumps with a lift depth; a set liquid per tank, a picker on each end, the central monitor's panel and tank gauges; the fountain in calm air (its return loop, every liquid unlit, the frozen look, the supply and the maximum head); the four works on their approved footprints, the grade named Refurbished; the thin film, the swale floor and rain that fills open tanks and moats; dig, fill and repair in one place; the repairs of his fifth walk (pit frames and depth, the wet sluice face, the hidden-body sign, drawbridge shores, steel railings, the hose reel); plain on/off settings and the name "FlowWorks: Earth & Water"; **and, last, the raid proof** (one bar, `raiders_find_their_own_way`, which no other bar reads; its scene waits for the raid pause to lift).
+- **The tossed flame stays** in FlowWorks as it ships, with its 0.1.0 bars. The entries below that move the toss, the smoke draft or the fire contract to Ignition are now LATER, not IN and not DROPPED.
+- **Waits for Ignition:** the fountain's wind and burning liquids; fuel spills that can be lit; the tossed flame moving out; fire drawn under a bridge deck.
+- **Later, as the page proposed:** the ground-matching pit cover, gas in pipes, ship loading orders.
+- **The marks below** are the page's, with each change that his answer made marked *(0.2.0 opening: ...)* where it stands. The bars: `../VERSION.json` `bars_new` (24, in the order of work) and `../../record.json`. The next-version list's placement: `README.md` §Placed at the 0.2.0 opening. The polish placement: `../polish.md`, each line tagged.
+- **The decisions table below is answered:** the fountain and the network lead (yes); the canal waters the garden (yes); the raid proof is **in**, as the last bar (his answer; the page recommended carrying it forward); the concealed cover waits (yes); gas and ship orders wait (yes).
+
 ## Decisions for you
 
 | Question | Recommended answer | Gain and cost |
@@ -39,7 +51,7 @@ The owner said, “Pass with polish list. The polish should be a new work bundle
 
   He said, “bare dirt is present north of the sluice gate despite water presence”.
 
-- **IN** — Fire below a solid deck shows beneath it. A deck fire shows on the deck. Small layer fix. Needs the draw contract with Ignition. [Queue L284](README.md#L284)
+- **LATER** — Fire below a solid deck shows beneath it. A deck fire shows on the deck. Small layer fix. Needs the draw contract with Ignition. [Queue L284](README.md#L284) *(0.2.0 opening: LATER, waits for Ignition, by his answer OWNER:1796105717630665211)*
 
   He said, “Fire under the bridge should not be shown on top of the bridge”.
 
@@ -121,14 +133,14 @@ Read the current paths in the source audit below.
 
 A powered fountain takes the chosen liquid. Its basin catches the fall and spills through a tapering V-shaped notch.
 A ditch can catch what falls outside the basin. An intake and pump return that liquid to the network.
-Large because it adds a building, flow budgeting and layered motion. Needs Ignition for wind, ignition and smoke.
+Large because it adds a building, flow budgeting and layered motion. Its wind, ignition and smoke wait for Ignition; 0.2.0 ships it in calm air, every liquid unlit (his answer).
 
 - **IN** — Build the running fountain and its return loop. Use the approved aligned basin pictures. [Queue L153](README.md#L153 "RIMMANDRAKE_BUILD_FLOWWORKS_FOUNTAIN_LOOP_ART_FOR_ZERO_TWO") [Queue L515](README.md#L515)
 - **IN** — Show water, light chemfuel, clumping mucus and oozing tar through their motion. Draw snow, icicles and glazed water when frozen. [Queue L530](README.md#L530)
-- For the same fountain, supply raises the jet. The maximum head control limits its height.
-- Ignition's wind bends the stream and carries spray. The player can read a hard wind from the fountain.
-- Lit chemfuel and tar show tongues of flame. Preserve the combined flicker at the top.
-- Count spray landing beyond the basin as real spill. Keep the pillar's arc clear of its body in strong wind.
+- **IN** — For the same fountain, supply raises the jet. The maximum head control limits its height.
+- **LATER** — Ignition's wind bends the stream and carries spray. The player can read a hard wind from the fountain. *(0.2.0 opening: LATER, waits for Ignition, by his answer OWNER:1796105717630665211)*
+- **LATER** — Lit chemfuel and tar show tongues of flame. Preserve the combined flicker at the top. *(0.2.0 opening: LATER, waits for Ignition, by his answer OWNER:1796105717630665211)*
+- **LATER** — Count spray landing beyond the basin as real spill. Keep the pillar's arc clear of its body in strong wind. *(0.2.0 opening: LATER, waits for Ignition, by his answer OWNER:1796105717630665211)*
 - **LATER** — Leave a broader sculpture range for another review. Large because it adds a range of buildings beyond this working fountain. [Queue L115](README.md#L115 "FOUNTAIN_SCULPTURES_DESIGN_WATER_MEETS_ART") [Queue L118](README.md#L118 "FOUNTAIN_SCULPTURES_DESIGN_WATER_MEETS_ART")
 - **IN** — Use the simple fountain proof from the old sculpture note. The preview proves a picture. The building still needs its flow loop. [Queue L119](README.md#L119 "FOUNTAIN_LOOP_BUILD_PUMPS_ITS_OWN_RAIN")
 
@@ -236,7 +248,7 @@ Check soil porosity, temperature and evaporation. Debit the canal when it wets t
 
 ### Burning liquid and Ignition
 
-FlowWorks requires Ignition. The toss order, targeting, reach, flight, landing, art and the toss's own proof move there.
+**Not in 0.2.0 (his answer OWNER:1796105717630665211): this block waits for Ignition, and the tossed flame stays in FlowWorks as it ships until Ignition has it.** The page proposed: FlowWorks requires Ignition. The toss order, targeting, reach, flight, landing, art and the toss's own proof move there.
 Ignition runs on its own. FlowWorks registers its liquids when it loads.
 The old smoke and gas draft moves there too. Ignition owns wind, smoke, air in rooms, lung effects and ordinary fire.
 FlowWorks reads current wind direction and strength for jets and spray. It reads the shared ignition and fire response rules.
@@ -246,9 +258,9 @@ FlowWorks owns liquid volume, the liquid fire's travel and fuel use. It reports 
 Ignition supplies the smoke and draw effects from that report. It can read pit depth and shelter through FlowWorks.
 Medium for FlowWorks because its work is the contract and the spill path. The air model is an Ignition system.
 
-- **IN** — Let fuel sheets from a hose or outlet catch. Let them burn while fed and die when the fuel runs out. Tar smokes more. [Queue L637](README.md#L637)
-- **DROPPED** — The FlowWorks air system and the duplicate smoke cue move to Ignition. Keep the liquid burn report in this scope. [Queue L136](README.md#L136 "RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND") [Queue L248](README.md#L248 "RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND")
-- **DROPPED** — Move the toss animation and approved art to Ignition with its inherited tests. Keep a FlowWorks integration check at the moat. [Queue L351](README.md#L351) [Queue L424](README.md#L424)
+- **LATER** — Let fuel sheets from a hose or outlet catch. Let them burn while fed and die when the fuel runs out. Tar smokes more. [Queue L637](README.md#L637) *(0.2.0 opening: LATER, waits for Ignition, by his answer OWNER:1796105717630665211)*
+- **LATER** — The FlowWorks air system and the duplicate smoke cue move to Ignition. Keep the liquid burn report in this scope. [Queue L136](README.md#L136 "RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND") [Queue L248](README.md#L248 "RIMMANDRAKE_DESIGN_TAR_SMOKE_AND_GAS_ON_THE_WIND") *(0.2.0 opening: LATER, not dropped: the draft that moves to Ignition is later, by the Conductor's reading of his answer)*
+- **LATER** — Move the toss animation and approved art to Ignition with its inherited tests. Keep a FlowWorks integration check at the moat. [Queue L351](README.md#L351) [Queue L424](README.md#L424) *(0.2.0 opening: LATER: "Leave the tossed flame in Flowworks for now until Ignotion has it")*
 
 He said, “Yes, FlowWorks will require Ignition.” He added, “Yes, tossed flame moves to Ignition.”.
 He asked, “I assume thick smoke is deferred to next version perhaps?”
@@ -287,13 +299,13 @@ He said, “Concealed pit lid: option D.”.
 
 Raiders assault the moat, seek climbable cover, rescue fallen comrades and escape an island by breaking its winch.
 Large because several AI choices require a raid, and the scene library and pause still gate that proof.
-Needs Ignition for lighting the moat. Optional jump gear and genes reach the same jump capability.
+The moat is lit by FlowWorks' own tossed flame, which stays (0.2.0 opening, his answer); the page read: needs Ignition for lighting the moat. Optional jump gear and genes reach the same jump capability.
 
-- **LATER** — Carry the raid scenes forward together. The ordered pawn scenes prove movement, capture and cover. Only a raid proves the choices. [Queue L38](README.md#L38)
-- **LATER** — Trace the raider who left a drained moat. Check reach and recovery with an ordered pawn first. Keep the unknown raid cause open. [Queue L48](README.md#L48 "RIMMANDRAKE_TRACE_FLOWWORKS_HELD_RAIDER_LEFT_DRAINED_MOAT")
-- **LATER** — Show raiders breaching a filled approach. The old raid proof is red and the raid is paused. [Queue L99](README.md#L99 "RAIDERS_TRENCH_BUILD_BREACH_AND_JUMP")
-- **LATER** — Dress raiders from loaded jump gear they can wear. The literal jump pack still gates dressing. The crossing already accepts verbs and genes. [Queue L59](README.md#L59 "RIMMANDRAKE_FIND_STAR_WARS_JUMP_PACK_ELSE_MAKE_ONE_BLACKSTAR_WEARS")
-- **LATER** — Keep the short ladder and chop work together. A short ladder fails safely. A real chop leaves a stump. [Queue L200](README.md#L200) [Queue L207](README.md#L207 "RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT") [Queue L220](README.md#L220 "RAIDER_CHOP_FIX_AXE_NEVER_LANDS")
+- **IN** — Carry the raid scenes forward together. The ordered pawn scenes prove movement, capture and cover. Only a raid proves the choices. [Queue L38](README.md#L38) *(0.2.0 opening: IN with the raid bar `raiders_find_their_own_way`, LAST in the order of work, by his answer)*
+- **IN** — Trace the raider who left a drained moat. Check reach and recovery with an ordered pawn first. Keep the unknown raid cause open. [Queue L48](README.md#L48 "RIMMANDRAKE_TRACE_FLOWWORKS_HELD_RAIDER_LEFT_DRAINED_MOAT") *(0.2.0 opening: IN with the raid bar `raiders_find_their_own_way`, LAST in the order of work, by his answer)*
+- **IN** — Show raiders breaching a filled approach. The old raid proof is red and the raid is paused. [Queue L99](README.md#L99 "RAIDERS_TRENCH_BUILD_BREACH_AND_JUMP") *(0.2.0 opening: IN with the raid bar `raiders_find_their_own_way`, LAST in the order of work, by his answer)*
+- **IN** — Dress raiders from loaded jump gear they can wear. The literal jump pack still gates dressing. The crossing already accepts verbs and genes. [Queue L59](README.md#L59 "RIMMANDRAKE_FIND_STAR_WARS_JUMP_PACK_ELSE_MAKE_ONE_BLACKSTAR_WEARS") *(0.2.0 opening: IN with the raid bar `raiders_find_their_own_way`, LAST in the order of work, by his answer)*
+- **IN** — Keep the short ladder and chop work together. A short ladder fails safely. A real chop leaves a stump. [Queue L200](README.md#L200) [Queue L207](README.md#L207 "RIMMANDRAKE_BUILD_RAIDERS_TRY_SHORT_LADDER_AT_FOUR_METRE_PIT") [Queue L220](README.md#L220 "RAIDER_CHOP_FIX_AXE_NEVER_LANDS") *(0.2.0 opening: IN with the raid bar `raiders_find_their_own_way`, LAST in the order of work, by his answer)*
 - **LATER** — Leave siege raids parked. Large because a new raid type goes beyond proof of the current defence. [Queue L124](README.md#L124 "SIEGE_RAID_BUILD_SHELLS_OVER_THE_PIT")
 - **DROPPED** — The old jump-pack cut is a setting decision. Keep FlowWorks setting-free. [Queue L61](README.md#L61 "RIMMANDRAKE_RULE_RAIDER_JUMP_PACKS_THE_SHIP_LIST_CUTS")
 - **DROPPED** — Retire the fixed ladder parity and old climber names from the parent repair. The short try and chop proof still have their own entries. [Queue L201](README.md#L201 "RIMMANDRAKE_FIX_FLOWWORKS_RAIDER_LADDERS_FOUR_FAULTS_ONE_PATH, LADDER_PARITY_FIX_RAIDERS_SKIP_LEANING, FLOWWORKS_CLIMBERS_REWIRE_NAMES_THAT_LEFT")
@@ -324,7 +336,7 @@ He said, “FlowWorks is supposed to allow world rivers to be in any color as we
 
 - **IN** — Make RELEASE trace, reset and digest hooks for scenes. Small test work. Needs the shared Bridge scene library. [Queue L52](README.md#L52 "RIMMANDRAKE_BUILD_MOD_TRACE_AND_RESET_HOOKS_BY_REFLECTION")
 - **IN** — Test the real caller for reach across a pit and target selection. Small offline work. Needs real game types. [Queue L74](README.md#L74) [Queue L76](README.md#L76 "RIMMANDRAKE_ENACT_PIT_MELEE_REACH_EQUALS_CLIMB_SIZE_DECIDES") [Queue L80](README.md#L80 "RIMMASTER_WEIGH_POCOCK_SKILLS_TRIAL_BEFORE_INSTALL")
-- **IN** — Check drill power when off and check liquid coating. Move toss and relight proof with Ignition. Check the fetch-fire window and key. [Queue L158](README.md#L158 "RIMMANDRAKE_PIN_FLOWWORKS_FOUR_UNWATCHED_LAWS_FOR_ZERO_TWO")
+- **IN** — Check drill power when off and check liquid coating. Keep the toss and relight proof in FlowWorks (the tossed flame stays, his answer). Check the fetch-fire window and key. [Queue L158](README.md#L158 "RIMMANDRAKE_PIN_FLOWWORKS_FOUR_UNWATCHED_LAWS_FOR_ZERO_TWO")
 - **IN** — Put the owed reel and steel span stations in the next walk. Small staging work. Needs the two draw fixes above. [Queue L583](README.md#L583)
 - **IN** — Use the prepared art picks that still need a draw or a def. Medium because the look choice must reach the actual art. [Queue L359](README.md#L359) [Queue L361](README.md#L361 "RIMMANDRAKE_ENACT_FLOWWORKS_ART_PICKS_HIS_ELSE_THE_JUDGES")
 - **IN** — Show his shared emblems in the look menus. Small wiring change. Share the icon mapping with Gimme Some Slack. [Queue L434](README.md#L434)
@@ -439,7 +451,7 @@ Measure starting and stopping the fountain on a loaded colony map as well as on 
 Use the existing art sheets for source pictures. Send the pit lid and joined gravel art with their later blocks.
 [Art sheets](art_sheets_2026-11-29.md) · [Pick images](art_pick_images_2026-11-29.md) · [Aligned fountains](art_fountain_three_aligned_2026-11-29.md) · [Refinery state method](art_one_machine_three_states_2026-11-29.md) · [Refinery levels](art_tar_refinery_four_levels_2026-11-30.md) · [Refinery refinements](art_tar_refinery_refine_2026-11-30.md)
 
-## Bars proposed
+## Bars proposed (a draft; the opened bars are in `../../record.json` and `../VERSION.json` `bars_new`)
 
 - A player routes a pipe down a pit wall and along its floor. The pipe stays connected after another cut.
 - The pipe view shows a buried pipe. A deeper cut exposes it without breaking it.
@@ -485,7 +497,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **LATER** — Deep frozen crust loses its yield on ice ground. The issue needs a natural lake and ice pass. [Polish L25](../polish.md#L25)
 - **IN** — Recheck residual water at shallow and deep sinks under the film change. Keep the reference model aligned. [Polish L27](../polish.md#L27)
 - **DROPPED** — The Forge removed the pale geyser stain. The remaining steam is expected. [Polish L29](../polish.md#L29)
-- **IN** — Exercise one solid-deck burn exposure through the live fire handoff. The source check cannot prove the exposure write. [Polish L31](../polish.md#L31)
+- **LATER** — Exercise one solid-deck burn exposure through the live fire handoff. The source check cannot prove the exposure write. [Polish L31](../polish.md#L31) *(0.2.0 opening: waits for Ignition, by his answer)*
 - **DROPPED** — The crush row already needs the mod's crushed counter. No false pass stands on blood loss alone. [Polish L33](../polish.md#L33)
 
 ### The old ticket sweep and walk notes
@@ -515,7 +527,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **DROPPED** — The old outflow script uses obsolete volume units and decides no bar. [Polish L61](../polish.md#L61)
 - **IN** — Keep edge drains out of the current levelling timing fixture. [Polish L62](../polish.md#L62)
 - **IN** — Let rainfall fill the last space before spill. The rain work already touches that calculation. [Polish L63](../polish.md#L63)
-- **LATER** — Revisit ladder chains through sealed pockets with raid rescue. [Polish L64](../polish.md#L64)
+- **IN** — Revisit ladder chains through sealed pockets with raid rescue. [Polish L64](../polish.md#L64) *(0.2.0 opening: with the raid bar, last)*
 - **IN** — Use the smallest lists for the changed checks as they move to the scene library. [Polish L65](../polish.md#L65)
 - **LATER** — The proof can read the overlay rule. Use a live picture for the actual icon and alpha in the pit work. [Polish L66](../polish.md#L66)
 - **LATER** — Batch read calls if pit exposure timing again delays a deciding scene. [Polish L67](../polish.md#L67)
@@ -549,7 +561,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **IN** — Draw a matching Raise icon during the drawbridge control pass. [Polish L95](../polish.md#L95)
 - **IN** — Route the east steel winch line toward the leaf in the new look. [Polish L96](../polish.md#L96)
 - **DROPPED** — Idle coil code and unused pictures add no visible work to the raised span. [Polish L97](../polish.md#L97)
-- **LATER** — Tighten the raid scene's escape read when that scene resumes. [Polish L98](../polish.md#L98)
+- **IN** — Tighten the raid scene's escape read when that scene resumes. [Polish L98](../polish.md#L98) *(0.2.0 opening: with the raid bar, last)*
 - **LATER** — The wall landing test gap is hypothetical. Add it when built-wall crossing changes. [Polish L99](../polish.md#L99)
 - **IN** — Align exposure with the actual pit and its setting. The settings pass checks disabling capture on a loaded map. [Polish L100](../polish.md#L100)
 - **LATER** — Probe the cached prison room after a fill. The rare sequence needs a live reproduction. [Polish L101](../polish.md#L101)
@@ -563,7 +575,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **IN** — Account for returned liquid even when an edge body has unlimited stock. [Polish L109](../polish.md#L109)
 - **LATER** — The old under-deck switch also lifts a pawn through a lid. Fix with the region cover and its pathing. [Polish L110](../polish.md#L110)
 - **IN** — Prove that each gate reads its own leaf during the drawbridge changes. [Polish L111](../polish.md#L111)
-- **LATER** — Test an in-progress raider plank when the raid work resumes. [Polish L112](../polish.md#L112)
+- **IN** — Test an in-progress raider plank when the raid work resumes. [Polish L112](../polish.md#L112) *(0.2.0 opening: with the raid bar, last)*
 - **IN** — Prove that a coastal channel inherits salt water. This guards the new liquid choice and thirst rules. [Polish L113](../polish.md#L113)
 - **IN** — Check natural pond refill as well as rain in a dug cut. [Polish L114](../polish.md#L114)
 - **IN** — Check an actual flooded plant dies when the film reaches the drowning condition. [Polish L115](../polish.md#L115)
@@ -571,13 +583,13 @@ Each row gives the reason to keep, defer or retire that work.
 - **LATER** — Keep the drafted swim pose check for the broader swimmer look. [Polish L118](../polish.md#L118)
 - **IN** — Check bridge deck footing in the same ordered-pawn drowning repro. [Polish L119](../polish.md#L119)
 - **IN** — Read a real survey on a fresh site while checking drill power and settings. [Polish L120](../polish.md#L120)
-- **IN** — Check fire crossing from the channel to a natural tar body through the Ignition integration. [Polish L121](../polish.md#L121)
-- **DROPPED** — The old toss menu belongs to Ignition after the move. It owns the click proof. [Polish L122](../polish.md#L122)
+- **LATER** — Check fire crossing from the channel to a natural tar body through the Ignition integration. [Polish L121](../polish.md#L121) *(0.2.0 opening: waits for Ignition, by his answer)*
+- **LATER** — The old toss menu belongs to Ignition after the move. It owns the click proof. [Polish L122](../polish.md#L122) *(0.2.0 opening: the tossed flame stays in FlowWorks until Ignition has it)*
 - **IN** — Stop the saved sprinkler spray state when the feature switches off. [Polish L123](../polish.md#L123)
 - **IN** — Check the declared river switch against existing levees. Keep the label specific if passive structures retain their effect. [Polish L124](../polish.md#L124)
-- **LATER** — Read the old absolute climb mode when the escaped raider is traced. [Polish L125](../polish.md#L125)
-- **LATER** — The crowded ladder needs a combat reproduction before the recovery rule changes. [Polish L126](../polish.md#L126)
-- **LATER** — Check recovery near a closed door with a staged pawn before widening the reach rule. [Polish L127](../polish.md#L127)
+- **IN** — Read the old absolute climb mode when the escaped raider is traced. [Polish L125](../polish.md#L125) *(0.2.0 opening: with the raid bar, last)*
+- **IN** — The crowded ladder needs a combat reproduction before the recovery rule changes. [Polish L126](../polish.md#L126) *(0.2.0 opening: with the raid bar, last)*
+- **IN** — Check recovery near a closed door with a staged pawn before widening the reach rule. [Polish L127](../polish.md#L127) *(0.2.0 opening: with the raid bar, last)*
 - **LATER** — Separate stored items from caught items during the river works pass. The proposed fix adds save state. [Polish L128](../polish.md#L128)
 - **DROPPED** — Frame timing in the paused wall probe decides no visible bar. [Polish L129](../polish.md#L129)
 - **IN** — Hold the second pawn for the under-bridge drawing check. [Polish L130](../polish.md#L130)
@@ -610,7 +622,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **LATER** — The Scrapper pipe repeat is faint. Preserve its existing texture while proving pit joints. [Polish L157](../polish.md#L157)
 - **LATER** — A full weir can place catch outside its own radius. Keep that change with river works. [Polish L158](../polish.md#L158)
 - **IN** — Class an empty build fixture as unmeasured in the steel look proof. [Polish L159](../polish.md#L159)
-- **IN** — Check fuel ignition at a mixed spill edge. One burning liquid must not suppress the other's ignition result. [Polish L160](../polish.md#L160)
+- **LATER** — Check fuel ignition at a mixed spill edge. One burning liquid must not suppress the other's ignition result. [Polish L160](../polish.md#L160) *(0.2.0 opening: waits for Ignition, by his answer)*
 - **IN** — Check a pawn on a deck when someone swims below. The layer change touches this draw path. [Polish L161](../polish.md#L161)
 - **IN** — Read the same pawn node for the printed bounds and bridge layer verdict. [Polish L162](../polish.md#L162)
 - **IN** — Check near post occlusion while checking the new near railing. [Polish L163](../polish.md#L163)
@@ -626,7 +638,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **LATER** — Improve the pond arms in the model if the natural lake work makes that proof decisive. [Polish L178](../polish.md#L178)
 - **DROPPED** — The unused pit shot proof can pass when the wrong pawn is selected. Use the current reach proof. [Polish L179](../polish.md#L179)
 - **DROPPED** — The unused extension plot proof assigns the wrong failure cause. It has no deciding row. [Polish L180](../polish.md#L180)
-- **IN** — Retire the inert fuel-sap switch. Keep the working liquid fire switch and test it through Ignition. [Polish L181](../polish.md#L181)
+- **IN** — Retire the inert fuel-sap switch. Keep the working liquid fire switch and test it through Ignition. [Polish L181](../polish.md#L181) *(0.2.0 opening: test the working liquid-fire switch through FlowWorks' own fire, not Ignition)*
 - **LATER** — Reproduce cleaning and count filth on a real spill. The old run stopped before anyone cleaned it. [Polish L182](../polish.md#L182)
 - **IN** — Review shallow north and west shadows beside the new pit depth art. [Polish L183](../polish.md#L183)
 
@@ -641,13 +653,13 @@ Each row gives the reason to keep, defer or retire that work.
 - **IN** — Apply dig refusal from physical ground. Deep sand keeps its fishing tag and may otherwise read as water. [Polish L195](../polish.md#L195)
 - **LATER** — The deep shore check accepts different depths. Tighten it with the lake profiles if that distinction matters there. [Polish L196](../polish.md#L196)
 - **DROPPED** — The bridge drag refusal follows the current start rule. No change is owed by clean shores. [Polish L197](../polish.md#L197)
-- **LATER** — The rescue search can miss remote walls in a huge pit. Keep it with rescue pathing. [Polish L198](../polish.md#L198)
-- **LATER** — Clear abandoned rescue records with the next rescue lifecycle change. [Polish L199](../polish.md#L199)
+- **IN** — The rescue search can miss remote walls in a huge pit. Keep it with rescue pathing. [Polish L198](../polish.md#L198) *(0.2.0 opening: with the raid bar, last)*
+- **IN** — Clear abandoned rescue records with the next rescue lifecycle change. [Polish L199](../polish.md#L199) *(0.2.0 opening: with the raid bar, last)*
 - **DROPPED** — The wall material comment now names the neighbour's own ground. The new pit look keeps that rule. [Polish L200](../polish.md#L200)
 - **IN** — Keep the Python pit picture in step with the live corner-foot shape during the new look. [Polish L201](../polish.md#L201)
 - **IN** — Check that the deck has its walking cost over a flooded cut. The postfix can override pit path cost. [Polish L202](../polish.md#L202)
 - **IN** — Limit restyle redraw to the selected span when changing drawbridge styles. [Polish L203](../polish.md#L203)
-- **LATER** — Prove ladder duration in the working rescue check. The current comparison repeats the same call. [Polish L204](../polish.md#L204)
+- **IN** — Prove ladder duration in the working rescue check. The current comparison repeats the same call. [Polish L204](../polish.md#L204) *(0.2.0 opening: with the raid bar, last)*
 - **IN** — The old exhaustive-depth comment is corrected. Report the worst measured result during the new water look pass. [Polish L205](../polish.md#L205)
 - **LATER** — Sluice post caps only show the rotated tilt close up. The waterline repair does not need new gate art. [Polish L206](../polish.md#L206)
 - **IN** — Set a valid roofed control in the rain scene. Its roof term must change the result. [Polish L207](../polish.md#L207)
@@ -662,7 +674,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **LATER** — Read actual shove steps in the same river proof. Rounded distance can count diagonals as extra steps. [Polish L216](../polish.md#L216)
 - **LATER** — Refresh cached entry cells if player changes prove that currents can leave stale sites. [Polish L217](../polish.md#L217)
 - **DROPPED** — The misplaced river summary has no effect on the code. [Polish L218](../polish.md#L218)
-- **LATER** — Report missing raid ring data as unmeasured when the raid proof resumes. [Polish L219](../polish.md#L219)
+- **IN** — Report missing raid ring data as unmeasured when the raid proof resumes. [Polish L219](../polish.md#L219) *(0.2.0 opening: with the raid bar, last)*
 - **DROPPED** — The old raid trace interval comment decides no result. [Polish L220](../polish.md#L220)
 - **DROPPED** — The test file header omits cases. Its tests still run. [Polish L221](../polish.md#L221)
 - **LATER** — Fall death lacks a current bar. Add that filter when fall death becomes a proposed experience. [Polish L222](../polish.md#L222)
@@ -680,7 +692,7 @@ Each row gives the reason to keep, defer or retire that work.
 - **DROPPED** — The hose help wording omits an optional dev mode. It affects no proof. [Polish L234](../polish.md#L234)
 - **IN** — Recheck water against the visible panel. The draw fix and the seal fix concern different edges of the same picture. [Polish L235](../polish.md#L235)
 - **DROPPED** — The seal already reads the current door turn. Git history records the fix in `0d9afb29230`. [Polish L236](../polish.md#L236)
-- **LATER** — Place rim wardens separately when the raid capture scene returns. [Polish L237](../polish.md#L237)
+- **IN** — Place rim wardens separately when the raid capture scene returns. [Polish L237](../polish.md#L237) *(0.2.0 opening: with the raid bar, last)*
 - **IN** — Make the rain check vary its declared inputs. Keep the ledger check on for every supported run. [Polish L238](../polish.md#L238)
 - **IN** — Require the expected rain catch. Move machine-speed limits into measurement. [Polish L239](../polish.md#L239)
 - **IN** — Call the actual pond return path in the pump proof. Source matches alone do not prove return. [Polish L240](../polish.md#L240)
@@ -712,4 +724,4 @@ Each row gives the reason to keep, defer or retire that work.
 - **IN** — Compare shut gate state with the drawn half in the wet-panel capture. [Polish L267](../polish.md#L267)
 - **IN** — Use a live wall-water picture to check the real renderer. The offline helper alone cannot see its duplicate code. [Polish L268](../polish.md#L268)
 - **IN** — Correct the liquid tint comments when revising the wall draw. [Polish L269](../polish.md#L269)
-- **DROPPED** — The button already ships. Fold walk instructions into the Ignition handoff. [Polish L270](../polish.md#L270)
+- **IN** — The button already ships. Fold walk instructions into the Ignition handoff. [Polish L270](../polish.md#L270) *(0.2.0 opening: the tossed flame stays in FlowWorks, so its walk station stays FlowWorks')*

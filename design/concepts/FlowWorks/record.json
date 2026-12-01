@@ -943,6 +943,416 @@
     "OWNER:1795885368822394245"
    ],
    "speaker": "owner 2026-11-28"
+  },
+  {
+   "id": "pipe_follows_pit_floor_and_wall",
+   "what": "A player lays a pipe across a dug pit and the pipe follows the ground: down the near wall, along the floor and up the far wall, and it carries liquid the whole way. When the player later digs deeper or fills in under the pipe, the pipe takes the new route and stays connected. A deck or a cover refuses a rigid pipe; a pipe pole still carries a pipe over a gap.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery (pipe placement and drawing): read at the opening through the page's source audit and version/next_version/pipes_at_pits_offline_study_2026-11-30.md; no shipped rule routes or draws a pipe by the dug floor's height",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Agreed, no hydraulics pressure",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Pipes at pits and deep intakes'. Order of work: 1 of 24.",
+   "proof_note": "offline: T_PIPE_PIT_ROUTE_OFFLINE (Stage 3 builds it, red first); live: sc_pipe_down_pit_wall (Stage 6)"
+  },
+  {
+   "id": "buried_pipe_shows_and_exposes",
+   "what": "A player can bury a pipe for extra work, and the pipe view still shows the buried pipe. When the player digs a cut deeper than a buried pipe, the pipe shows in the cut and keeps carrying liquid; it does not break.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery: no buried pipe state; the study's single height rule for surface and buried pipe is unbuilt",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Agreed, no hydraulics pressure",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Pipes at pits and deep intakes'. Order of work: 2 of 24.",
+   "proof_note": "offline: T_PIPE_PIT_ROUTE_OFFLINE (Stage 3 builds it, red first); live: sc_pipe_down_pit_wall (Stage 6)"
+  },
+  {
+   "id": "pool_intake_feeds_pump",
+   "what": "A player builds an intake in a deep pool and connects it to a pump on its network. The pump fills a tank from the pool, and the pool visibly drops as the tank fills. The draw stops when the pool falls below what the pump can lift or the intake stands exposed, and the intake says why it stopped. Without a pump on its network the intake draws nothing.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs: the pump draws stock through an intake hose; no intake building and no lift depth exist (page source audit)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "buildable in deep liquid and provide a source for the network that pipes can connect to.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Pipes at pits and deep intakes'. Order of work: 3 of 24.",
+   "proof_note": "offline: T_PUMP_LIFT_OFFLINE (Stage 3 builds it, red first); live: sc_pool_intake_lift (Stage 6)"
+  },
+  {
+   "id": "bigger_pump_serves_more",
+   "what": "A larger pump keeps more outlets running at once and lifts from a deeper pool than a small pump, so the player has a reason to build one. The Refurbished pumping station shows that gain in play: it keeps fed a set of outlets that a small pump cannot, and it draws from a pool too deep for a small pump. A sprinkler that is due to spray is served before other ends take the rest.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidPump.cs and RM_PumpMath.cs: a pump gives a pressure flag, not a rate shared among ends with a lift depth (page source audit)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "we do need a reason for players to need larger vs. smaller vs. many pumps",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Pipes at pits and deep intakes'. Order of work: 4 of 24.",
+   "proof_note": "offline: T_PUMP_LIFT_OFFLINE (Stage 3 builds it, red first); live: sc_pump_station_gain (Stage 6)"
+  },
+  {
+   "id": "set_liquid_per_tank_and_outlet",
+   "what": "A player sets each tank to a liquid and picks the liquid at each fountain, sprinkler and outflow hose. Water and fuel in set tanks on one network stay apart: each outlet gives the liquid the player chose, and an outlet whose liquid is not on hand waits rather than give another. An unset tank takes the kind of its first fill, and an empty tank can be set or cleared. A fountain is never fed a fuel that the player did not choose.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs: a tank takes the first kind it receives; outlets draw the largest stock; no picker on any end (page source audit)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Tedius interfaces are to be minimized entirely.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Liquid choice, the central monitor and tank gauges'. Order of work: 5 of 24.",
+   "proof_note": "offline: T_LIQUID_PICKER_OFFLINE (Stage 3 builds it, red first); live: sc_two_liquids_one_network (Stage 6)"
+  },
+  {
+   "id": "monitor_opens_network_panel",
+   "what": "The network panel opens only once the player has built a central monitor on the network. Then the player opens it at the monitor or at any connected part, reads in one panel each liquid's stock, what flows in and out, and every end's chosen liquid, and can change an end's choice there.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery: no monitor building and no network panel",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Both, but you DO need to build the central monitor to have access to it.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Liquid choice, the central monitor and tank gauges'. Order of work: 6 of 24.",
+   "proof_note": "offline: T_LIQUID_PICKER_OFFLINE (Stage 3 builds it, red first); live: sc_network_panel (Stage 6)"
+  },
+  {
+   "id": "tank_side_shows_fill_and_liquid",
+   "what": "A player reads a tank's liquid and how full it is from the tank itself: the tank shows its fill and the liquid's colour on its side (a sight glass on Scrapper and Industrial, an inset window on Modern and Futuristic), and the picture changes as the tank fills and empties.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Machinery/Building_LiquidTank.cs tracks stock; its drawing shows no fill or colour",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Option b sight glass on scrapper and industrial, option a inset window on modern and futuristic.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Liquid choice, the central monitor and tank gauges'. Order of work: 7 of 24.",
+   "proof_note": "offline: T_TANK_GAUGE_OFFLINE (Stage 3 builds it, red first); live: sc_tank_gauges (Stage 6)"
+  },
+  {
+   "id": "fountain_runs_and_returns",
+   "what": "A player builds a powered fountain (the tiered bowl, the spout pillar or the cairn spring) and feeds it the chosen liquid. Its jet rises higher with more supply and never above the maximum head that the player sets. The basin catches the fall and spills through its tapering V notch; what falls outside can run into a ditch, and an intake and a pump bring it back into the network. The fountain makes no liquid, and it loses only what it spills.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source and Defs: no fountain building (the aligned pictures and the motion studies exist only as next_version studies)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "It's something of a showpiece.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'A fountain with a real return loop'. Order of work: 8 of 24.",
+   "proof_note": "offline: T_FOUNTAIN_LOOP_OFFLINE (Stage 3 builds it, red first); live: sc_fountain_loop (Stage 6)"
+  },
+  {
+   "id": "fountain_liquid_reads_by_motion",
+   "what": "A player tells a fountain's liquid by how it moves: water runs clear, chemfuel runs thinner and lighter than water, mucus falls in clumps and tar oozes in ropes and drops. When its liquid freezes, the fountain shows snow, icicles on its lip and glazed water. With motion switched off it shows its painted picture.",
+   "impl": "absent",
+   "search_scope": "no fountain building; the motion and freeze studies are fountain_round2_2026-11-30.md and fountain_offline_proof_2026-11-30.md",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Chemfuel should be less viscous than water and lighter too.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'A fountain with a real return loop'. Order of work: 9 of 24.",
+   "proof_note": "offline: T_FOUNTAIN_LOOK_OFFLINE (Stage 3 builds it, red first); live: sc_fountain_liquids (Stage 6)"
+  },
+  {
+   "id": "canal_film_crops_drink",
+   "what": "A filled canal wets the ground that it can reach with one thin film. The player sees that ground look damp, then wetter, and as standing water only where the water is deep enough to flood; its look and its effect follow its depth. Crops on the film drink from it, and the canal pays for the water that the ground takes. Plants under standing water drink it down, and a plant that cannot survive a flood drowns.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Sheet (RM_MapComponent_Sheet.cs, RM_SheetSettings.cs): the sheet exists, overflow ships off; the 0.1.0 wetting bars left for this version (version/next_version/wetting_from_0.1.0.json)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "ALL game wetness should now migrate to a thin film",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Ground that wets, soaks and grows'. Order of work: 10 of 24.",
+   "proof_note": "offline: T_FILM_OFFLINE (Stage 3 builds it, red first); live: sc_canal_film_crops (Stage 6)"
+  },
+  {
+   "id": "pour_spreads_inspect_tells",
+   "what": "A player pours a liquid and watches it bulge and spread over time, each liquid with its own look and pace (tar slow and dark beside water quick and clear). Inspecting a wet cell tells how wet it is, where the liquid came from and what the plants there drew.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Sheet and RM_LiquidSpill.cs: a test pour lands in one call; no per-liquid pace; no wetness read in the inspect pane",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "I wanted to watch the water bulge and move",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Ground that wets, soaks and grows'. Order of work: 11 of 24.",
+   "proof_note": "offline: T_FILM_OFFLINE (Stage 3 builds it, red first); live: sc_pour_spreads (Stage 6)"
+  },
+  {
+   "id": "swale_soaks_and_enriches",
+   "what": "A player lays a swale as a floor (mulch over dark loam), not a building. Water soaks into it faster than into the ground beside it, and the soil around it turns fertile over time.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml: RM_Swale is a ThingDef building (RM_CompSwale)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "a floor-tile type that encourages rapid water absorption and transforms nearby terrain to fertile soil",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Ground that wets, soaks and grows'. Order of work: 12 of 24.",
+   "proof_note": "offline: T_SWALE_FLOOR_OFFLINE (Stage 3 builds it, red first); live: sc_swale_soaks (Stage 6)"
+  },
+  {
+   "id": "rain_fills_open_moat_and_tank",
+   "what": "Heavy rain, black rain included, raises the liquid in an open moat, an open cut and an open tank, up to the last space before it spills; a roof over them keeps the rain out. A tank set to a liquid other than water takes no rain.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source: no rain collection into cuts or tanks (item RIMMANDRAKE_BUILD_BLACK_RAIN_FILLS_MOATS_TANKS_STAY_DRY)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "It should fill precisely the same as any heavy rain",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Ground that wets, soaks and grows'. Order of work: 13 of 24.",
+   "proof_note": "offline: T_RAIN_COLLECT_OFFLINE (Stage 3 builds it, red first); live: sc_rain_fills_moat (Stage 6)"
+  },
+  {
+   "id": "dig_fill_repair_in_one_place",
+   "what": "A player finds the dig, fill and repair orders together in one place, picks any supported depth there, and sees the cut and its work before ordering it. Loose ground such as sand or loose snow refuses a dig and says why.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Designator_DigCanal.cs, Designator_FillInCanal.cs, Designator_RestoreGround.cs: separate designators and a flat depth menu (design/specs/2026-11-13-flowworks-dig-interface-census.md)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "All in the next version",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Dig and fill controls'. Order of work: 14 of 24.",
+   "proof_note": "offline: T_DIG_CONTROLS_OFFLINE (Stage 3 builds it, red first); live: sc_dig_controls (Stage 6)"
+  },
+  {
+   "id": "pit_depth_reads_beside_pawn",
+   "what": "A player reads how deep a pit is from its look beside a pawn: a deeper pit shows taller walls, more shade and less of its floor, while its liquid and a trapped pawn stay readable. Equal drops show equal walls, inside a pit or outside it. A pit's edge is one thin black line of even width.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_PitDrawMath.cs, RM_CliffMaskMath.cs and the pit draw: walk 5 found pale fringes, doubled joins and unequal walls in nested cuts (version/walk_brief/walk_5_result.md)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "they read way too shallow compared to their actual look (I suspect).",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Problems; Pit depth and bodies in liquid'. Order of work: 15 of 24.",
+   "proof_note": "offline: T_PIT_LOOK_OFFLINE (Stage 3 builds it, red first); live: sc_pit_depth_look (Stage 6)"
+  },
+  {
+   "id": "water_reaches_shut_sluice_face",
+   "what": "Against a shut sluice the water reaches the gate's panel on the wet side; no bare dirt shows between the water and the gate.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source: flow already seals at the panel; the water's drawing stops a cell short (walk 5)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "bare dirt is present north of the sluice gate despite water presence",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Problems'. Order of work: 16 of 24.",
+   "proof_note": "offline: T_SLUICE_FACE_OFFLINE (Stage 3 builds it, red first); live: sc_wet_sluice_face (Stage 6)"
+  },
+  {
+   "id": "hidden_body_shows_still_sign",
+   "what": "A body hidden under tar or another opaque liquid shows a still sign over it, a person's and an animal's alike, and a living pawn under the liquid shows its own different sign.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_UnderLiquid.cs: the living sign draws; the corpse draw path has no call for the installed sign",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "it should likely be more generic so we can use it for animals too.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Pit depth and bodies in liquid'. Order of work: 17 of 24.",
+   "proof_note": "offline: T_UNDER_LIQUID_SIGN_OFFLINE (Stage 3 builds it, red first); live: sc_hidden_body_sign (Stage 6)"
+  },
+  {
+   "id": "drawbridge_clean_shores_and_looks",
+   "what": "A drawbridge stands on the player's own shore floor: no bare footing, pad, gate leaves or loose planks show, and its shore pegs and winch read as fixed to that floor. A steel drawbridge shows the look the player chose, and a timber one has its own look with no chooser. Lowering keeps its motion, and a raised span still blocks passage.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_DrawbridgeArt.cs: the material picture wins over the chosen steel style (page source audit)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Drawbridge clean shores.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Drawbridge shores and looks'. Order of work: 18 of 24.",
+   "proof_note": "offline: T_DRAWBRIDGE_LOOK_OFFLINE (Stage 3 builds it, red first); live: sc_drawbridge_shores (Stage 6)"
+  },
+  {
+   "id": "steel_bridge_pawn_planted",
+   "what": "A pawn crossing a steel bridge stands on its deck: the feet stay on the deck, and the near railing, its foot on the deck edge, covers the legs. Each steel look has its own cable: thinner on Scrapper and Industrial, finest and web-like on Futuristic, Modern as before.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_SuspensionPatches.cs: one railing layer; the pawn draw offset does not follow the deck",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "the base of the railing should rest ON the bridge",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Steel and heavy bridge pictures'. Order of work: 19 of 24.",
+   "proof_note": "offline: T_RAILING_LAYER_OFFLINE (Stage 3 builds it, red first); live: sc_steel_span_pawn (Stage 6)"
+  },
+  {
+   "id": "deployed_reel_hides_feed",
+   "what": "A deployed hose leaves its reel at the outlet, and the reel's feed pipe is hidden under its base, in every reel look.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/Hose: the Modern reel shows its feed pipe when deployed (walk 5)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "we likely should re-examine the art of what the Reel looks like in full deployment",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Deployed hose reels'. Order of work: 20 of 24.",
+   "proof_note": "offline: T_REEL_PORT_OFFLINE (Stage 3 builds it, red first); live: sc_reel_deployed (Stage 6)"
+  },
+  {
+   "id": "works_on_approved_footprints",
+   "what": "The pumping station, the tar refinery, the desalination plant and the detox works each stand on their approved footprint, which reads as an industrial machine and stays the same through wrecked, kludged and Refurbished. A player rebuilds a wrecked work on its own cells, and a rotatable work shows its ports in the right places as it turns, on the ground and on a gravship that turns. The restored grade reads Refurbished wherever the player sees its name.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Defs (RM_IndustrialLiquidWorks.xml, RM_LiquidWorksScatter.xml): the works use the old shared size and art, and the grade is labelled Repaired",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "I approve your suggested new sizes for those machines.",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Industrial works that fit their jobs'. Order of work: 21 of 24.",
+   "proof_note": "offline: T_WORKS_FOOTPRINT_OFFLINE (Stage 3 builds it, red first); live: sc_works_rebuild_turn (Stage 6)"
+  },
+  {
+   "id": "feature_switches_plain_by_conditions",
+   "what": "In Mod Settings the player finds a plain on/off for each major FlowWorks feature, this version's new ones included, each on by default; no switch names a biome, and a switch that acts only on a new map says so. Each mechanic acts wherever its conditions are, on any map: a sprinkler sprays when it has its chosen liquid, a working pump and a plant that can use the liquid. With every switch off, an old save loads and the game runs clean.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_SettingsReset.cs and the settings window: the switches of 0.1.0; the VFE Farming adapter reads the map's biome; the inert fuel-sap switch (polish L181)",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Every mod has Mod Settings (standing ruling); GUIDING_PRINCIPLES entries 1 and 2",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'The conversion'. Order of work: 22 of 24.",
+   "proof_note": "offline: T_CONVERSION_OFFLINE, T_SETTINGS_SWEEP_OFFLINE (Stage 3 builds it, red first); live: sc_every_switch_off (Stage 6)"
+  },
+  {
+   "id": "mod_named_earth_and_water",
+   "what": "The player finds the mod named \"FlowWorks: Earth & Water\" in the mod list and at the head of its Mod Settings.",
+   "impl": "absent",
+   "search_scope": "src/RimMandrake/FlowWorks/About/About.xml: <name>RimMandrake: FlowWorks</name>",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "FlowWorks: Earth & Water",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'next_version/README.md, The name the player reads'. Order of work: 23 of 24.",
+   "proof_note": "offline: T_MOD_NAME_OFFLINE (Stage 3 builds it, red first); live: none: the offline read decides (Stage 6)"
+  },
+  {
+   "id": "raiders_find_their_own_way",
+   "what": "Raiders who meet the player's earthworks choose their own way through them, with no order from a script: they assault a moat and swim it, take cover only where they can climb out, make a ladder to fetch comrades who fell into a pit (a ladder too short for the pit fails without harm, and a raider who needs wood chops a tree down and leaves a stump), cross with jump gear or a jump gene when they have one, and break a bridge's winch to escape an island.",
+   "impl": "partial",
+   "search_scope": "src/RimMandrake/FlowWorks/Source/RM_RaiderTrench.cs, RM_RaiderFetchFallen.cs and northstar/raid_trench_proof.py: rescue and jump by verbs exist; dressing names one pack; the short-ladder patch is unlanded (version/next_version/short_ladder_try_for_0.2.0.patch); the 0.1.0 raid bars are in version/next_version/raid_from_0.1.0.json",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796105717630665211",
+   "source": [
+    "OWNER:1796105717630665211",
+    "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "move the raid item in Flowworks into the next version and handle it then",
+   "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'Raiders that find their own way'. Order of work: 24 of 24 (last: the raid bar).",
+   "proof_note": "offline: T_RAID_CHOICES_OFFLINE (Stage 3 builds it, red first); live: sc_raid_finds_its_way (Stage 6)",
+   "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
+   "order": "last"
   }
  ],
  "contradictions": [

@@ -69,3 +69,22 @@ The pit-trap showcase left for 0.2.0; ladders (`sc_ways_out`) and trench cover (
 2. A river works (weir, ferry, levee, quarry by the river): three or four new, and contrived together.
 3. Folding wetting into the moat map: no new showcase, but it hides irrigation behind the raid, where he would not
    judge it.
+
+## 0.2.0 (opened and locked 2026-11-30, his scope answer OWNER:1796105717630665211)
+
+Early look: 0.2.0 (the fountain of each design running water, chemfuel, mucus and tar, and frozen; the central monitor and its network panel; the four works on their new footprints in each grade, with the tank gauges and the deployed reels beside them)
+
+## offline simulation
+
+**Yes**, for the 0.2.0 scope. The form: the shipped C# against a fake map, a fake network and a fake clock (the selftest_flowworks_stock.py C# cases), with the pit and pump Python studies (`version/next_version/pipes_at_pits_offline_study_2026-11-30.md`) and the fountain preview (`version/next_version/fountain_offline_proof_2026-11-30.md`) as reference models.
+
+| Simulate | States and inputs varied |
+|---|---|
+| Pipe placement and network geometry (`T_PIPE_PIT_ROUTE_OFFLINE`) | flat ground, shallow cuts, deep pits, buried and exposed pipe, opaque liquid, deck and cover, dig and fill under a laid pipe |
+| Pump, lift and intake (`T_PUMP_LIFT_OFFLINE`) | dry, immersed and exposed intake; weak and strong lift; small and large demand; lost power; full tanks; a due sprinkler |
+| Liquid choice and the panel's model (`T_LIQUID_PICKER_OFFLINE`) | empty and set tanks, competing outlets, the drinking reserve, network split and join, saves from before kinds |
+| Film and collection (`T_FILM_OFFLINE`, `T_RAIN_COLLECT_OFFLINE`) | dry, damp and flooded ground; soak by ground properties, crop draw, runoff, drought, rain, black rain, roofs, partial fill, freeze and thaw |
+| Fountain (`T_FOUNTAIN_LOOP_OFFLINE`, `T_FOUNTAIN_LOOK_OFFLINE`) | trickle to strong supply, maximum head changes, basin catch and notch spill, ditch return, each liquid, freeze and thaw. Calm air only: no wind and no ignition in 0.2.0 |
+| Settings and works (`T_CONVERSION_OFFLINE`, `T_WORKS_FOOTPRINT_OFFLINE`) | defaults, all off, an old save without a water grid, rebuild on the same cells, every facing, ports after a turn |
+
+Every simulation counts the same liquid at the source, in storage and where it lands. Left out, and read live: the drawn look of pipes on walls, gauges, the fountain's motion, the film and the pit depth (captures judged at play zoom); UI in the panel and the dig controls (normal player controls through the bridge); building an intake in deep liquid; raider choices (a played raid only, when the raid pause lifts). A live pipe on a pit rim checks the Python picture; a running fountain on the small list checks the preview.
