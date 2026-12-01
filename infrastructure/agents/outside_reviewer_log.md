@@ -1052,3 +1052,10 @@ Outcome: CLEAN
 - what: Read all four files and `Scenario/LightOrder/Scenarios.cs` whole. Verified `python3 src/RimMandrake/MandrakePatches/selftest_light_order.py` (PASS, 16,408 cases read) and `python3 src/RimMandrake/MandrakePatches/prove_light_order_live.py --selftest` (PASS, 17 cases read, 0 wrong). Marked all four files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A682F1F922_BLIND   Tue Dec  1 10:55:39 PST 2026
+- files: design/specs/2026-11-29-his-word-passes-build-match/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-his-word-passes-build-match/boundary.md` and `src/RimMandrake/rimflow/selftest_his_word_build_match.py` whole. All 13 promises match their named tests (`boundary_check.py`: 13 of 13; `selftest_his_word_build_match.py`: PASS, 0 failed), and ACCEPTS and DOES NOT SURVIVE accurately describe `maturation.py` and `build_match.py`. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A682F1F922_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
