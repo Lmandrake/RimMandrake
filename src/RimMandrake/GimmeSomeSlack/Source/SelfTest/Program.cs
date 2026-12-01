@@ -65,6 +65,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (sd >= 0) return SceneDump.Run(args[sd + 1], args[sd + 2]);
             int slc = Array.IndexOf(args, "--slope-census");
             if (slc >= 0) return SceneDump.Census(args[slc + 1], slc + 2 < args.Length && int.TryParse(args[slc + 2], out int scn) ? scn : 120);
+            if (args.Contains("--slideunder-only")) { CordSlideUnderChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slideunder only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--shock-only")) { ShockRuleChecks.Run(); ShockSwitchChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (shock only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--live-sweep-only")) { LiveEndSweepChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (live end sweep only)"); return fails == 0 ? 0 : 1; }
             int sld = Array.IndexOf(args, "--switchlamp-dump");   // the lamp's pixels for tools/switch_lamp_mock.py: <dir>/lens_<state>.rgba, halo_<state>.rgba

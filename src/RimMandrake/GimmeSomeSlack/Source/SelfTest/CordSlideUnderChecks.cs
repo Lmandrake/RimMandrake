@@ -116,6 +116,22 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return best;
         }
 
+        /// <summary>A battery's run along z 4 from x 2 to x 20 (it goes on past the junction), a branch of `len` cells north from
+        /// x 11, a 1x1 pump on the branch's end (the live scene of cord_entry_pump_live.py).</summary>
+        private static CordWorld TBranchScene(int len, out MachineInfo pump)
+        {
+            var wd = new CordWorld(24, 24);
+            for (int x = 2; x <= 20; x++) wd.SetConduit(new Cell(x, 4));
+            for (int k = 1; k <= len; k++) wd.SetConduit(new Cell(11, 4 + k));
+            wd.SetBlocked(new Cell(1, 4), BlockKind.Device);
+            wd.Machines.Add(new MachineInfo { Id = "bat", Kind = MachineKind.Battery, X0 = 1, Z0 = 4, Hookups = new List<Cell> { new Cell(2, 4) } });
+            pump = new MachineInfo { Id = "pump", Kind = MachineKind.Consumer, X0 = 11, Z0 = 5 + len, W = 1, H = 1 };
+            wd.SetBlocked(new Cell(11, 5 + len), BlockKind.Device);
+            pump.Hookups.Add(new Cell(11, 4 + len));
+            wd.Machines.Add(pump);
+            return wd;
+        }
+
         /// <summary>The walk's case: a battery's conduit runs up to the pump from side d and on under it (the pump's own cell is
         /// conduit too, hidden under the device, and is the pump's hookup, as vanilla connects a machine over a conduit).</summary>
         private static CordWorld UnderScene(int side, int w, int h, out MachineInfo pump)
@@ -172,6 +188,26 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     Check(ends >= 12 && square == 0, $"{tag}: {square}/{ends} cords come in square, not diagonal");
                     Check(stubs == 0, $"{tag}: {stubs} device stubs on a face of a corner-entry device");
                     Console.WriteLine($"  slideunder {tag}: {ends} ends, {offCorner} off a corner, {onPort} near a port, {square} square, {stubs} stubs");
+                }
+                // the walk of 0.3.0 (station 47, cord_entry_pump_live.py on ArchBig, 2026-12-01): a pump fed by a ONE-cell branch off a
+                // conduit run that goes on past the junction (a T) met the pump at its south port midpoint, 0.04 from the port
+                {
+                    int tEnds = 0, tBad = 0;
+                    var tMsg = new List<string>();
+                    foreach (int len in new[] { 1, 2, 3 })
+                    {
+                        CordWorld w = TBranchScene(len, out MachineInfo pump);
+                        pump.DefName = Def;
+                        var ports = PortMidpoints(pump);
+                        Ends(new CordBuilder().Build(w, new BuildOptions(), c => true), pump, (last, run, end, lay) =>
+                        {
+                            tEnds++;
+                            double cg = CornerGap(pump, last), pg = ports.Min(p => V2.Dist(p, last));
+                            if (cg > 0.2 || pg < 0.35) { tBad++; tMsg.Add($"branch {len}: crosses at {last}, {cg:0.00} from a corner, {pg:0.00} from a port (lay {lay})"); }
+                        });
+                    }
+                    Check(tEnds >= 3 && tBad == 0, $"corners, T branch: {tBad}/{tEnds} cords from a branch off a through run cross off a corner or near a port" + (tMsg.Count > 0 ? ": " + string.Join("; ", tMsg.Take(6)) : ""));
+                    Console.WriteLine($"  slideunder corners, T branch: {tEnds} ends, {tBad} off a corner or near a port");
                 }
                 // default: the same pump with no declaration keeps the slide point (0.18 into the cell), as before the contract
                 int kept = 0, all = 0;

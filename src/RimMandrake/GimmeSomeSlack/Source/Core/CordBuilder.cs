@@ -2894,7 +2894,8 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 VId v = atA ? e.A : e.B;
                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];
                 if (nd.Type != NodeType.Junction || !far.IsMachine || far.Machine == null || far.Machine.Foot
-                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips) continue;
+                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips
+                    || CordEntry.AtCorners(far.Machine.DefName)) continue;   // a corner-entry device: its lead comes in at a corner (NubSkipsCorners)
                 V2 ad = ArmDir(g, e, atA);
                 var arm = new Cell((int)ad.X, (int)ad.Z);
                 if (!g.MachineArmsOf(v).Contains(arm)) continue;
@@ -2932,8 +2933,11 @@ namespace RimMandrake.GimmeSomeSlack.Core
             {
                 VId v = atA ? e.A : e.B;
                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];
+                // NubSkipsCorners (GSS 0.3.0 walk, station 47, 2026-12-01): the arm's straight plug lands on the middle of the
+                // device's side, the pipe port of a device that declares CordEntryMode.Corners; its lead takes the routed lay to the corner
                 if (nd.Type != NodeType.Junction || nd.IsBlob || !v.IsCellish || !far.IsMachine || far.Machine == null
-                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips) continue;
+                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips
+                    || CordEntry.AtCorners(far.Machine.DefName)) continue;
                 V2 a = ArmDir(g, e, atA);
                 if (!g.MachineArmsOf(v).Contains(new Cell((int)a.X, (int)a.Z))) continue;
                 MachineInfo m = far.Machine;
