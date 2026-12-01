@@ -1,0 +1,13 @@
+# The Work Router's private page (rimflow/work_router.py page; design/specs/2026-12-01-work-router/design.md §The small page):
+# renders the router snapshot to D:\ClaudeWork\rimmandrake\router\ROUTER_NOW.md (WSL /mnt/d/ClaudeWork/rimmandrake/router/ROUTER_NOW.md).
+# A failed or empty render keeps the prior page. No model, no launch. Runs from the dispatch clone.
+# Install:  python3 src/RimMandrake/Utils/ops_clocks.py install rm-work-router-page --apply --enable
+[Unit]
+Description=Render the private RimMandrake work router page
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/mandrake/rm/dispatch
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/bin/sh -ec 'page=/mnt/d/ClaudeWork/rimmandrake/router/ROUTER_NOW.md; tmp=$$(mktemp "$$page.XXXXXX"); trap "rm -f -- \"$$tmp\"" EXIT; /usr/bin/python3 src/RimMandrake/rimflow/work_router.py page > "$$tmp"; test -s "$$tmp"; mv -f -- "$$tmp" "$$page"'
+Nice=10
