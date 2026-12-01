@@ -303,6 +303,38 @@ def t_outcome_check():
 
 
 
+def t_launch_preflight_runs_apart():
+    """The launch door's ticket preflight folds the whole ledger: on a 480 MB heap +243 MB peak and +121 MB kept, in the
+    tick's own process and cgroup (Archmagi, 2026-11-30; launching ticks peaked 918 and 952 MB). At the helper_launch
+    door it runs as a process of its own through run, and its report is the one an in-process run gives."""
+    import ticket_preflight as TP
+    root = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    item = "RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG"
+    seen, folds = [], []
+    keep_run, keep_model = OC.run, TP._model
+
+    def recorder(argv, **kw):
+        seen.append(list(argv))
+        return subprocess.run(argv, **kw)
+
+    def model():
+        folds.append(1)
+        return keep_model()
+    inline = TP.run_item(item, root=root, record=False)
+    del folds[:]
+    OC.run, TP._model = recorder, model
+    try:
+        pf = TP.Shadow("helper_launch", item, "BENCH", runs_path=os.devnull).run(root=root)
+    finally:
+        OC.run, TP._model = keep_run, keep_model
+    ok("launch-preflight-runs-apart: the helper_launch door runs the preflight through run, and folds no ledger in "
+       "the caller", len(seen) == 1 and any(a.endswith("ticket_preflight.py") for a in seen[0]) and not folds,
+       (seen, len(folds), pf.crash))
+    key = lambda cs: sorted((c["id"], str(c.get("ref")), c["status"]) for c in cs)   # noqa: E731
+    ok("launch-preflight-runs-apart: its report is the in-process report", not pf.crash and key(pf.checks) == key(
+        inline["checks"]) and pf.cut == inline["cut_off"], (pf.crash, key(pf.checks), key(inline["checks"])))
+
+
 def t_outcome_check_reads_a_week_of_launches():
     """A quiet pipeline launches rarely (Archmagi, 2026-11-30: no launch in 29 h, 81 in 7 days), and the check read a
     day: it could not look on three lane runs in a row. It reads a week of the journal, filtered to the lines it parses."""
@@ -380,6 +412,7 @@ def main():
     t_clone_and_landing_children_use_it()
     t_history_reads_and_the_filing_use_it()
     t_check_children_use_it()
+    t_launch_preflight_runs_apart()
     t_outcome_check()
     t_outcome_check_reads_a_week_of_launches()
     t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds()

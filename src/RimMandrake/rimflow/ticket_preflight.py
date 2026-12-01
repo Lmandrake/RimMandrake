@@ -691,6 +691,51 @@ def run_text(text, proof_text="", *, item_id="ACCEPT", trigger="pickup", paths=N
     return rep
 
 
+# budget: danger=a stuck ledger read or git call in the preflight's own process holds the launch door; evidence=Windows
+# budget: mounts stall (instrument_traps.md); longest=3.9s (a SteveDesktop service run, 2026-11-30; the ledger fold alone 1.6 s on Archmagi)
+APART_S = 120
+
+
+def run_item_apart(iid, trigger="pickup", root=None, run_id=None, deadline_s=DEADLINE_S):
+    """run_item in a process of its own, outside the caller's cgroup when the caller is a user service (own_cgroup.run):
+    the whole-ledger fold that reads kind, needs and the item ids took +243 MB peak and kept +121 MB in the Dispatch
+    tick, whose launching ticks then peaked at 918 and 952 MB of its 1G limit (Archmagi, 2026-11-29). -> the
+    report run_item gives (recorded nowhere: the door's Shadow writes its line); raises RuntimeError when the process
+    gives no report, which the door reads as "preflight did not run"."""
+    import own_cgroup
+    argv = [sys.executable, os.path.abspath(__file__), "--report-json", iid, "--trigger", trigger,
+            "--run-id", run_id or uuid.uuid4().hex[:12], "--deadline-s", str(deadline_s)] + (["--root", root] if root else [])
+    try:
+        r = own_cgroup.run(argv, capture_output=True, text=True, timeout=APART_S, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError) as e:
+        raise RuntimeError("the preflight process: %s: %s" % (type(e).__name__, e)) from e
+    last = (r.stdout or "").strip().splitlines()[-1:] or [""]
+    try:
+        rep = json.loads(last[0])
+    except ValueError:
+        rep = None
+    if r.returncode or not isinstance(rep, dict):
+        raise RuntimeError("the preflight process exited %d with no report: %s" % (
+            r.returncode, ((r.stderr or "") + (r.stdout or "")).strip()))
+    return rep
+
+
+def _report_json(argv):
+    """`ticket_preflight.py --report-json ITEM [--trigger T] [--run-id R] [--deadline-s S] [--root DIR]`: run_item's report
+    as one JSON line, recorded nowhere (run_item_apart's process)."""
+    import argparse
+    ap = argparse.ArgumentParser(prog="ticket_preflight.py --report-json")
+    ap.add_argument("item")
+    ap.add_argument("--trigger", default="pickup")
+    ap.add_argument("--run-id")
+    ap.add_argument("--deadline-s", type=float, default=DEADLINE_S)
+    ap.add_argument("--root")
+    o = ap.parse_args(argv)
+    rep = run_item(o.item, trigger=o.trigger, root=o.root, run_id=o.run_id, deadline_s=o.deadline_s, record=False)
+    sys.stdout.write(json.dumps(rep) + "\n")
+    return 0
+
+
 def _read(path):
     """-> the file's text; "" when it does not exist (no prose, no proof file: nothing declared). Any other failure to
     read raises: a ticket that could not be read is not a ticket with no refs, and at claim or start the raise becomes
@@ -838,7 +883,10 @@ class Shadow(object):
         t = time.perf_counter()
         try:
             kw.setdefault("deadline_s", DEADLINE_S)
-            rep = run_item(self.item, trigger=self.trigger, run_id=self.run_id, record=False, **kw)
+            if self.door == "helper_launch" and set(kw) <= {"root", "deadline_s"}:
+                rep = run_item_apart(self.item, trigger=self.trigger, run_id=self.run_id, **kw)
+            else:
+                rep = run_item(self.item, trigger=self.trigger, run_id=self.run_id, record=False, **kw)
             self.checks, self.cut = rep["checks"], rep["cut_off"]
         except Exception as e:                          # noqa: BLE001  the door carries on
             self.crash = "%s: %s" % (type(e).__name__, str(e))
@@ -1022,5 +1070,7 @@ def items_of(world):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--report-json"]:
+        sys.exit(_report_json(sys.argv[2:]))
     rep = run_item(sys.argv[1] if len(sys.argv) > 1 else "")
     print(render(rep))

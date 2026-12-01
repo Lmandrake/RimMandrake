@@ -1,7 +1,7 @@
 # BOUNDARY: a timed unit's heavy git children run in their own cgroup, Design Version 0.2.0
 
 Code: `src/RimMandrake/rimflow/own_cgroup.py`; its callers `detached_helper.take_clone`,
-`maturation_dispatch.land_spend`, `maturation_dispatch.seat_sync`, `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
+`maturation_dispatch.land_spend`, `maturation_dispatch.seat_sync`, `ticket_preflight.run_item_apart` (the launch door's preflight), `maturation._git_log`, `maturation_rescue.read_nudges`, `build_match.source_sha` and
 `testq/ingest.rimflow`, `list_effect.run` and `list_dispatch.time_script`; the reading of the outcome check, `ops_watch.tick_peak_reading` (`src/RimMandrake/Utils/ops_watch.py`).
 Items `RIMMANDRAKE_SLIM_TICK_MEMORY_PAGE_BUILD_HITS_ONE_GIG_TICK_TOOK_FIVE_MIN` and
 `RIMMANDRAKE_SLIM_TICK_MEMORY_AGAIN_EVERY_TICK_AT_ONE_GIG`.
@@ -55,6 +55,12 @@ and the reclaim swapped the tick's own pages (up to 165 MB). A launch's `cli.py 
   `acceptance/list_tick_slim_accept.py children`: in a 768M service with no swap, four 250 MB checks and one 250 MB
   adoption script peaked at 275 MB with the adoption script in the service, 768 MB with all five, and 27 MB through
   `run`.)
+- **launch-preflight-runs-apart.** At the `helper_launch` door (`detached_helper.launch`, which the tick calls) the
+  ticket preflight runs as a process of its own through `run` (`ticket_preflight.run_item_apart`), so its whole-ledger
+  fold never sits in the caller's heap or cgroup, and its report is the one an in-process run gives. A process that
+  gives no report reads "preflight did not run", as a crash did; the launch carries on. (Measured 2026-11-30: in a
+  4G user service with a 483 MB heap, the in-process preflight added 261 MB to the peak and kept 126 MB; through
+  `run`, 1 MB and 0. The two launching ticks after the fork fix peaked at 918 and 952 MB.)
 - **tick-peak-reading-rewrites-its-holds-file-only-while-it-holds.** `ops_watch`'s point `maturation.tick_peak_mb` is the
   highest memory peak of the newest ticks, with the outcome check's verdict and the launching ticks' peaks. The check reads a
   week of the journal, filtered to the lines it parses (2026-11-30: no launch in 29 h, 81 in 7 days; a day's look could
