@@ -1,0 +1,3 @@
+A static call-graph census that follows each 'python3 x.py <verb>' argv into x's main() reaches nearly every function of the pipeline (about 4,500 from each tick, measured 2026-11-30) and so tells no starter apart. Follow a program run by its file only through an explicit map from (file, verb) to the functions that the verb runs (work_starters.PROGRAM_VERBS). Also: a pattern table written as a literal list that begins with 'systemd-run' reads as a launch to control.call_sites; write such patterns as words and split them.
+item: RIMMANDRAKE_CENSUS_WORK_STARTERS_EACH_READS_WHAT_BINDS_IT
+home: src/RimMandrake/rimflow/work_starters.py docstring
