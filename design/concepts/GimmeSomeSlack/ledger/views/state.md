@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":21955,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=edb02eedf25fe0bee7f61e87fe507ddc9dc1f9e506b4dabeeab4b43b0b8e2247 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":21955,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=05ab04ef08b83d2702498e5f6a6e4e0b9a8ce4439d9cea81e88858e0452b6614 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 664 events in 5 shards · reducer 1
-holder lease run-1796106785, token 8, last active 2026-12-01T06:34:01Z
+version 0.3.0 · stage offline_build · 681 events in 6 shards · reducer 1
+holder lease run-1796106785, token 8, last active 2026-12-01T11:39:24Z
 holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1794828190, 2026-11-16T11:25:18Z)
-- done: steward confirmed blind cycle 6 exit (judge-1794822790): 0 Problem, 6 Polish; advanced GimmeSomeSlack to in_game
-- next: Run Stage 6 in-game acceptance: the 46 game-side bars and the 37 live claimed fixes
-- ruled out: no test weakened in cycle 6 (tests_edited none); K_DLL_NO_HOSE_TYPES is not a Problem: the hose names come from _Shared/SlackGeometry and only SelfTest (not shipped) calls LayParams.Hose
+## Last checkpoint (HOLDER.run-1796106785, 2026-12-01T11:39:24Z)
+- done: Stage 3 batch: every_switch_off, cord_enters_pipe_device_at_corner, fallen_wire_curves_onto_ground and the three launch-warning bars built, red seen and run live; test table maker keeps hand-set fields; bars not runnable 7 -> 2 (journal 2026-11-30/12-01 entries); last publish 1ee76fdbb0
+- next: Build T_SHOCK_SWITCH_OFFLINE and the plain shock switch (shock_switch_plain, shock_reach_setting), then remake the test table
+- ruled out: the FW live look cannot tell the planted no-unkink build on one scene; the offline sweep decides. T_FW_PIT_DRAW_CENSUS red is FlowWorks art he picked (filed)
 
 ## Open findings (83)
 (claimed fixes, awaiting a judge, on one line each with the oldest 40 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -352,6 +352,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 664 events (views/history.md; never read whole)
+- the full history: 681 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T06:34:10Z.1796106850690347442 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T06:34:10Z.1796106850690347442 prints what changed after this packet)
+cursor: t=2026-12-01T11:39:24Z.1796125164508613779 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T11:39:24Z.1796125164508613779 prints what changed after this packet)
