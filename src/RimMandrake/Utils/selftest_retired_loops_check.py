@@ -52,51 +52,63 @@ def fake(f=None, u=None, p=None, rc=0):
     return run
 
 
+def M(run, exists=lambda p: False):
+    """The real measure on a fake systemd and ps; the host's GONE_PATHS read as absent unless a case says otherwise."""
+    return RL.measure(run, exists=exists)
+
+
 def main():
-    r = RL.measure(fake())
+    r = M(fake(), exists=lambda p: False)
     if BROKEN:                                  # one bad input per run: the green case must turn red
-        r = RL.measure(fake(f=files({"rm-relentless.timer": "enabled"})))
+        r = M(fake(f=files({"rm-relentless.timer": "enabled"})))
     check(r["status"] == "ok", "1 all retired units masked, nothing loaded -> pass (%s)" % r["line"])
 
-    r = RL.measure(fake(f=files({"rm-artisan-now.timer": "enabled"})))
+    r = M(fake(f=files({"rm-artisan-now.timer": "enabled"})))
     check(r["status"] == "alarm" and "rm-artisan-now.timer" in r["line"], "2 a retired unit enabled -> alarm naming it")
-    r = RL.measure(fake(f=files({"whittle-claude@.service": "disabled"})))
+    r = M(fake(f=files({"whittle-claude@.service": "disabled"})))
     check(r["status"] == "alarm" and "whittle-claude@.service" in r["line"], "2b a retired unit merely unmasked -> alarm")
 
     live = "rm-relentless-foo.timer loaded active waiting new\n"
-    r = RL.measure(fake(u=UNITS + live))
+    r = M(fake(u=UNITS + live))
     check(r["status"] == "alarm" and "rm-relentless-foo.timer" in r["line"], "3 loaded rm-relentless-foo.timer -> alarm")
-    r = RL.measure(fake(f=files(extra=["rm-whittle-bar.timer enabled enabled"])))
+    r = M(fake(f=files(extra=["rm-whittle-bar.timer enabled enabled"])))
     check(r["status"] == "alarm" and "rm-whittle-bar.timer" in r["line"], "3b enabled rm-whittle-bar.timer file -> alarm")
 
     det = "rm-detached-bench-x.service loaded active running detached helper\n"
-    r = RL.measure(fake(u=UNITS + det, p=PS + BRIEF))
+    r = M(fake(u=UNITS + det, p=PS + BRIEF))
     check(r["status"] == "ok", "4 rm-detached-bench-x.service active (and a brief that only mentions relentless.py) -> no alarm")
 
-    r = RL.measure(fake(p=PS + "   4001 python3 /x/rimflow/relentless.py tick\n"))
+    r = M(fake(p=PS + "   4001 python3 /x/rimflow/relentless.py tick\n"))
     check(r["status"] == "alarm" and "relentless.py" in r["line"], "5a a relentless.py worker alive -> alarm")
 
-    r = RL.measure(fake(rc=1))
+    r = M(fake(f=files(extra=["rm-relentless.timer masked enabled"])), exists=lambda p: False)
+    check(r["status"] == "alarm" and "rm-relentless.timer exists" in r["line"], "5e a mask of the deleted tick's unit -> alarm")
+    r = M(fake(), exists=lambda p: p == RL.GONE_PATHS[0])
+    check(r["status"] == "alarm" and RL.GONE_PATHS[0] in r["line"], "5f the deleted compatibility link back -> alarm")
+    r = M(fake(f=files(extra=["rm-detached-bench-x-relentless-names-1.service transient -"])), exists=lambda p: False)
+    check(r["status"] == "ok", "5g a live run's transient unit whose item name says the word -> no alarm")
+
+    r = M(fake(rc=1))
     check(r["status"] == "unmeasured" and RL.UNMEASURED in r["line"] and RL.arm_reason(r), "5 systemctl fails -> UNMEASURED alarm")
-    r = RL.measure(fake(f="garbage\n"))
+    r = M(fake(f="garbage\n"))
     check(r["status"] == "unmeasured", "5b unparseable unit-file list -> UNMEASURED")
-    r = RL.measure(fake(f="", u=""))
+    r = M(fake(f="", u=""))
     check(r["status"] == "unmeasured", "5c empty output -> UNMEASURED, never a pass")
 
     def boom(argv):
         raise FileNotFoundError("systemctl")
-    check(RL.measure(boom)["status"] == "unmeasured", "5d a missing binary -> UNMEASURED")
+    check(M(boom)["status"] == "unmeasured", "5d a missing binary -> UNMEASURED")
 
     doc = (HERE.parent.parent.parent / "design/RimMandrake/retired_loops_2026-11-13.md").read_text(encoding="utf-8")
     names = {u.rsplit(".", 1)[0].split("@")[0] for u in RL.RETIRED_UNITS}
     check(all(n in doc for n in names), "6 every checked unit family is named in the retirement doc")
 
     # deadman arm: fixed item id, files nothing when off, reading written
-    DM_arm = DM.retired_loops_arm(lambda: RL.measure(fake()), 1_800_000_000.0)
+    DM_arm = DM.retired_loops_arm(lambda: M(fake()), 1_800_000_000.0)
     check(DM_arm == {"retired_loops": None}, "7 deadman arm quiet when off")
     rd = json.loads((TMP / "ops/retired_loops.json").read_text())
     check(rd["status"] == "ok" and rd["t"] == 1_800_000_000.0 and rd["steve_covered"] is False, "7b reading file written")
-    bad = DM.retired_loops_arm(lambda: RL.measure(fake(rc=1)))
+    bad = DM.retired_loops_arm(lambda: M(fake(rc=1)))
     check(bad["retired_loops"] and "UNMEASURED" in bad["retired_loops"], "7c deadman arm carries UNMEASURED reason")
     check(DM.phone_worthy({"line": None}), "7d an arm row rings the phone")
 
