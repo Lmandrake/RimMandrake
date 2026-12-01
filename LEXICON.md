@@ -12,7 +12,8 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | Term | Means |
 |---|---|
 | **Conductor** | The one window he talks to: it decides, routes the work and starts helpers. Also provides collaborative live-game development and testing for smaller items or generates excellent tickets for large work orders. |
-| **Maturation Pipeline** | The one pipeline that carries each mod, stage by stage, from design to his walk. |
+| **Maturation Pipeline** | The pipeline that carries each mod, stage by stage, from design to his walk. |
+| **Workshop Pipeline** | The second pipeline: it works the rimflow list, one helper for each list item whose outcome check fails (`src/RimMandrake/rimflow/list_dispatch.py`). The plan calls it the List Pipeline. |
 | **Judge** | An agent that did not build the work and decides whether it passes or is refused against what the work promised. |
 | **Designer** | The Maturation Pipeline role that argues a mod idea into a well-defined design before any code, and again when an inconsistency needs refining. |
 | **Operations** | The role that watches the production system's health and raises the alarm. |
@@ -21,7 +22,7 @@ This file is the project tier. It narrows or extends the fleet's `~/dev/Lodestar
 | **Fable Rescue** | A Fable run sent to a stuck mod when ordinary building could not finish it: the Rescue setting of the builder role `src/RimMandrake/rimflow/roles/builder.md`. "Rescuer" and "Rescue agent" mean it. |
 | **Foundry** | The old builder window; retired, folded into the Conductor now. |
 | **Bench** | The old name for the window he talks to; retired, it is the Conductor now. |
-| **Relentless** | The retired pipeline era before the Maturation Pipeline; some live paths and names still say it. |
+| **Relentless** | The retired pipeline era before the Maturation Pipeline. No live name, key, unit or printed line says it (`src/RimMandrake/rimflow/selftest_retired_word_gone.py`). |
 
 ## The game and the proof
 
