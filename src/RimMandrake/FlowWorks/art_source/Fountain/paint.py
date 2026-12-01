@@ -19,7 +19,7 @@ class Pigment:
 PIGMENTS = {
     "water": Pigment((54, 85, 97), (145, 190, 204), (245, 252, 250),
                      (36, 65, 78), (139, 181, 189), 0.65, 0.25),
-    "chemfuel": Pigment((87, 46, 19), (184, 112, 48), (255, 221, 156),
+    "chemfuel": Pigment((87, 46, 19), (184, 112, 48), (255, 231, 179),
                         (66, 40, 21), (176, 113, 51), 0.57, 0.27),
     "mucus": Pigment((57, 60, 31), (133, 139, 74), (217, 220, 164),
                      (51, 57, 31), (141, 151, 83), 0.88, 0.58),
@@ -28,6 +28,8 @@ PIGMENTS = {
     "ice": Pigment((62, 94, 112), (158, 193, 205), (244, 251, 249),
                    (111, 151, 170), (212, 227, 223), 0.98, 0.48),
 }
+MIST = Pigment((124, 151, 161), (194, 213, 219), (251, 254, 250),
+               (124, 151, 161), (194, 213, 219), 0.66, 0.61)
 
 
 def ease(x):
@@ -77,7 +79,14 @@ def surface(img, design, pigment, state, mask, lum, pad, scale):
         rgb = mix(rgb, glow, 0.25 * ember)
     alpha = mask * (0.92 + 0.08 * ease((pigment.opacity - 0.59) / 0.4) - 0.09 * ease((band - 0.7) / 0.32))
     if still:
-        alpha = mask * 0.96
+        # A level, clouded sheet with a frost band and broad, quiet internal facets.
+        cloud = np.sin(x * 0.034 + y * 0.061) * np.cos(x * 0.087 - y * 0.018)
+        frost = 0.33 + 0.49 * ease((band - 0.70) / 0.30)
+        facet = 0.075 * np.sin(x * 0.071 + y * 0.138 + 0.7 * np.sin(y * 0.17))
+        rgb = mix((102, 140, 158), (226, 236, 231), frost + cloud * 0.14 + facet)
+        glaze_grain = 0.016 * grain + 0.028 * ease(np.cos(y * 1.64 + 0.9 * np.sin(x * 0.054)))
+        rgb = mix(rgb, (240, 247, 246), glaze_grain)
+        alpha = mask * 0.98
     layer = np.dstack((np.clip(rgb, 0, 255), alpha * 255)).astype(np.uint8)
     layer = Image.fromarray(layer).resize((W * scale, H * scale), Image.Resampling.BILINEAR)
     img.paste(layer, (pad[0] * scale, pad[1] * scale), layer)
@@ -89,11 +98,11 @@ def bounds(img, x0, y0, x1, y1):
             min(img.width, int(np.ceil(x1))), min(img.height, int(np.ceil(y1))))
 
 
-def ribbon(img, pts, widths, pigment, sheet, seconds, scale):
+def ribbon(img, pts, widths, pigment, sheet, seconds, scale, opacity=None, outlet=False):
     """Shade in ribbon space, choosing the closest segment once at each pixel."""
     if len(pts) < 2:
         return
-    pts = np.asarray(pts, dtype=np.float32) * scale
+    pts = np.asarray(pts, dtype=np.float64) * scale
     widths = np.asarray(widths, dtype=np.float32) * (scale / 2)
     left, top, right, bottom = bounds(img, *(pts.min(axis=0) - widths.max() - 1),
                                       *(pts.max(axis=0) + widths.max() + 1))
@@ -104,6 +113,7 @@ def ribbon(img, pts, widths, pigment, sheet, seconds, scale):
     cross = np.zeros(shape, dtype=np.float32)
     along = np.zeros(shape, dtype=np.float32)
     reach = np.zeros(shape, dtype=np.float32)
+    fade = np.ones(shape, dtype=np.float32) if opacity is not None else 1.0
     distance = 0.
     for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts[:-1], pts[1:])):
         dx, dy = x1 - x0, y1 - y0
@@ -128,6 +138,8 @@ def ribbon(img, pts, widths, pigment, sheet, seconds, scale):
         cross[sl][near] = (v / radius)[near]
         along[sl][near] = (distance + seg * length)[near]
         reach[sl][near] = (gap / radius)[near]
+        if opacity is not None:
+            fade[sl][near] = (opacity[i] + (opacity[i+1] - opacity[i]) * seg)[near]
         distance += length
 
     # Paint turbulence and reflections in the same pass as the volume. Only the glaze changes width.
@@ -156,7 +168,11 @@ def ribbon(img, pts, widths, pigment, sheet, seconds, scale):
                                + 0.14 * np.sin(brush * 0.51 - cross * 7.0))
     body = mix(pigment.shadow, pigment.body, 0.28 + 0.32 * ease(1 - np.abs(cross + 0.37)) + cloud)
     rgb = mix(body, pigment.glint, gleam * (0.91 - pigment.diffuse * 0.40))
-    alpha = pigment.opacity * edge * caps * film * np.isfinite(best)
+    if outlet:
+        gloss = (0.30 + 0.26 * drift) * np.exp(-((abs(cross) - 0.57) / 0.21) ** 2)
+        rgb = mix(rgb, pigment.glint, gloss)
+        film = np.maximum(film, 0.88 + 0.16 * drift)
+    alpha = pigment.opacity * edge * caps * film * np.isfinite(best) * fade
     if pigment.opacity < 0.7:
         alpha = np.minimum(alpha, 0.74)
     glaze(img, (left, top), rgb, alpha)
@@ -204,14 +220,15 @@ def landings(img, rings, pigment, mask, pad, scale):
             u = (gx[None, :] + 0.5 - x) / rx
             v = (gy[:, None] + 0.5 - y) / ry
             angle = np.arctan2(v, u)
-            a = angle * 3 + x * 0.13 + y * 0.42
-            wobble = 1 + 0.095 * np.sin(a) + 0.04 * np.cos(2 * a + x)
+            sample_x, sample_y = x - pad[0] * scale, y - pad[1] * scale
+            a = angle * 3 + sample_x * 0.13 + sample_y * 0.42
+            wobble = 1 + 0.095 * np.sin(a) + 0.04 * np.cos(2 * a + sample_x)
             r = np.hypot(u, v) / wobble
             crest = np.exp(-((r - 0.93) * rx / (scale * 0.74)) ** 2)
             trough = np.exp(-((r - 0.82) * rx / (scale * 0.62)) ** 2)
-            patch = ease(0.55 + 0.36 * np.sin(a + 1) + 0.22 * np.cos(angle * 5 + y))
+            patch = ease(0.55 + 0.36 * np.sin(a + 1) + 0.22 * np.cos(angle * 5 + sample_y))
             foam = np.exp(-((u + 0.08) / 0.46) ** 2 - ((v + 0.12) / 0.72) ** 2)
-            foam *= ease(0.57 + 0.34 * np.cos(u * 10 + v * 5 + x) + 0.25 * np.sin(v * 8 - y))
+            foam *= ease(0.57 + 0.34 * np.cos(u * 10 + v * 5 + sample_x) + 0.25 * np.sin(v * 8 - sample_y))
             fresh = ease((strength - 45) / 65)
             foam *= fresh * (1.10 if pigment.opacity < 0.7 else 0.27)
             white = np.maximum(crest * patch * (0.49 + 0.22 * (v < 0)), foam)
@@ -242,13 +259,20 @@ def ice_cracks(img, design, mask, pad, scale, hash01):
     layer = Image.new("RGBA", (W * scale, H * scale))
     dr = ImageDraw.Draw(layer)
     cx, cy, a, b = design.water
-    for q in range(9):
+    for q in range(12):
         h = hash01(q, 501, np.arange(8))
-        pts = [(cx + (h[0] - 0.5) * a * 1.3, cy + (h[1] - 0.5) * b * 1.2)]
-        for j in range(4):
+        pts = [(cx + (h[0] - 0.5) * a * 1.82, cy + (h[1] - 0.5) * b * 1.60)]
+        angle = h[2] * 2 * np.pi
+        for j in range(5):
             x, y = pts[-1]
-            pts.append((x + (hash01(q, j, 502) - 0.5) * 30, y + (hash01(q, j, 503) - 0.5) * 12))
-        dr.line([(x * scale, y * scale) for x, y in pts], fill=(91, 130, 153, 104), width=scale)
+            direction = angle + (h[j + 3] - 0.5) * 2.5
+            pts.append((x + 11 * np.cos(direction), y + 7 * np.sin(direction)))
+        pixels = [(x * scale, y * scale) for x, y in pts]
+        dr.line([(x, y + scale) for x, y in pixels], fill=(203, 234, 238, 121), width=scale)
+        dr.line(pixels, fill=(71, 114, 140, 119), width=1)
+        x, y = pixels[2]
+        dr.line([(x, y), (x + scale * 12 * np.cos(angle + 1), y + scale * 8 * np.sin(angle + 1))],
+                fill=(98, 143, 159, 105), width=1)
     cut = np.asarray(layer).copy()
     cut[..., 3] *= mask.repeat(scale, axis=0).repeat(scale, axis=1)
     layer = Image.fromarray(cut)
@@ -256,32 +280,56 @@ def ice_cracks(img, design, mask, pad, scale, hash01):
 
 
 def flame(img, x, y, height, width, lean, heat, wobble, slow):
-    """Feathered tongues with a hot foot and a cooler, wavering tip."""
+    """A curled, tapered flame with overlapping hot and cool portions."""
     if height < 1:
         return
-    span = width * 0.9 + abs(lean * height)
-    left, top, right, bottom = bounds(img, x - span, y - 1.10 * height, x + span, y + width * 0.32)
+    span = width * 0.96 + abs(lean * height)
+    left, top, right, bottom = bounds(img, x - span, y - height * 1.10, x + span, y + width * 0.32)
     if left >= right or top >= bottom:
         return
     u = (y - np.arange(top, bottom, dtype=np.float32)[:, None] - 0.5) / height
-    lift = np.clip(u, 0, 1)
-    bend = lean * height * lift ** 2 + width * 0.17 * lift * np.sin(lift * 6 + wobble)
+    rise = np.clip(u, 0, 1)
+    bend = lean * height * rise ** 1.36 + width * 0.37 * rise * np.sin(rise * 5.9 + wobble)
     v = (np.arange(left, right, dtype=np.float32)[None, :] + 0.5 - x - bend) / width
-    belly = (0.28 + 0.17 * np.sin(np.pi * lift)) * (1 - 0.88 * lift)
-    envelope = ease((u + 0.16) / 0.21) * ease((1.04 - u) / 0.30)
-    tongue = np.exp(-(v / belly) ** 2)
-    ember = np.exp(-((v + 0.035 * np.sin(wobble)) / (belly * 0.60)) ** 2)
-    hot = ember * ease((0.69 - lift) / 0.62) * (0.90 + 0.10 * np.sin(wobble))
-    ember_rgb = (164, 54, 21) if slow else (201, 78, 26)
-    middle = (240, 125, 47) if slow else (253, 159, 54)
-    foot = (255, 212, 134) if slow else (255, 242, 182)
-    rgb = mix(mix(ember_rgb, middle, tongue * (0.92 - 0.27 * lift)), foot, hot)
-    halo = 0.16 * np.exp(-(v / (belly + 0.17)) ** 2) * ease((0.8 - lift) / 0.8)
-    alpha = envelope * (0.75 * tongue + halo) * (0.50 + heat * 0.49)
+    shape = (0.32 + 0.22 * np.sin(np.pi * rise)) * (1 - 0.91 * rise ** 1.14)
+    shape *= 0.94 + 0.11 * np.sin(rise * 15 - wobble)
+    silhouette = ease((1 - abs(v) / shape) / 0.46)
+    foot = ease((u + 0.12) / 0.19)
+    tip = ease((1.02 - u) / 0.15)
+    inner = ease((0.62 - abs(v + 0.047 * np.sin(wobble)) / shape) / 0.37)
+    hot = inner * ease((0.64 - rise) / 0.48)
+    orange = ease((0.94 - rise) / 0.46) * (0.53 + 0.43 * silhouette)
+    ember_rgb = (179, 46, 21) if slow else (222, 57, 23)
+    middle = (249, 130, 43) if slow else (255, 155, 48)
+    core = (255, 232, 174) if slow else (255, 246, 207)
+    rgb = mix(mix(ember_rgb, middle, orange), core, hot)
+    alpha = foot * tip * silhouette * np.minimum(0.99, 0.47 + 0.50 * heat + 0.10 * hot)
     glaze(img, (left, top), rgb, alpha)
 
 
-def smoke(img, x, y, radius, rgba):
+def firelight(img, groups, scale):
+    """Sum nearby tongues into one warm light pass over the painted liquid and stone."""
+    for b in groups:
+        if not len(b["x"]):
+            continue
+        x, y, w, h = (b[k] * scale for k in ("x", "y", "w", "h"))
+        rx = 1.36 * w + 0.10 * h
+        ry = 0.75 * w + 0.23 * h
+        left, top, right, bottom = bounds(img, (x - rx).min(), (y - ry).min(), (x + rx).max(), (y + ry).max())
+        if left >= right or top >= bottom:
+            continue
+        light = np.zeros((bottom - top, right - left), dtype=np.float32)
+        for cx, cy, a, d, height, heat in zip(x, y, rx, ry, h, b["heat"]):
+            x0, y0, x1, y1 = bounds(img, cx - a, cy - d, cx + a, cy + d)
+            u = (np.arange(x0, x1)[None, :] + 0.5 - cx) / a
+            v = (np.arange(y0, y1)[:, None] + 0.5 - cy) / d
+            falloff = ease(1 - np.hypot(u, v))
+            light[y0-top:y1-top, x0-left:x1-left] += falloff * (0.19 + 0.1 * heat) * ease(height / (22 * scale))
+        alpha = 0.54 * (1 - np.exp(-light))
+        glaze(img, (left, top), (255, 147, 67), alpha)
+
+
+def smoke(img, x, y, radius, rgba, sample_x, sample_y):
     """A smoke puff fades into the backdrop without a visible boundary."""
     left, top, right, bottom = bounds(img, x - radius, y - radius, x + radius, y + radius)
     if left >= right or top >= bottom:
@@ -289,7 +337,62 @@ def smoke(img, x, y, radius, rgba):
     u = (np.arange(left, right, dtype=np.float32)[None, :] + 0.5 - x) / radius
     v = (np.arange(top, bottom, dtype=np.float32)[:, None] + 0.5 - y) / (radius * 0.85)
     r = np.hypot(u, v)
-    turbulence = 0.88 + 0.12 * np.sin(7 * u + x) * np.cos(6 * v - y)
+    turbulence = 0.88 + 0.12 * np.sin(7 * u + sample_x) * np.cos(6 * v - sample_y)
     alpha = 0.58 * rgba[3] / 255 * ease(1 - r) * turbulence
     rgb = np.asarray(rgba[:3]) * 0.76 + np.array([57, 49, 40]) * 0.24
     glaze(img, (left, top), rgb, alpha)
+
+
+def snow_cap(img, pts, width, scale, pad):
+    """A snowy ledge with a soft, uneven shoulder and a cool shaded underside."""
+    pts = np.asarray(pts) * scale
+    radius = width * scale * 0.67
+    left, top, right, bottom = bounds(img, *(pts.min(axis=0) - 2 * radius), *(pts.max(axis=0) + 2 * radius))
+    if left >= right or top >= bottom:
+        return
+    x = np.arange(left, right, dtype=np.float32)[None, :] + 0.5
+    y = np.arange(top, bottom, dtype=np.float32)[:, None] + 0.5
+    best = np.full((bottom - top, right - left), np.inf, dtype=np.float32)
+    slope = np.zeros_like(best)
+    for p, q in zip(pts[:-1], pts[1:]):
+        dx, dy = q - p
+        u = np.clip(((x - p[0]) * dx + (y - p[1]) * dy) / (dx*dx + dy*dy), 0, 1)
+        sx, sy = x - (p[0] + u*dx), y - (p[1] + u*dy)
+        rr = np.hypot(sx, sy * 1.15)
+        select = rr < best
+        best[select] = rr[select]
+        slope[select] = sy[select]
+    x, y = x - pad[0] * scale, y - pad[1] * scale
+    grain = np.sin(x * 0.61 + y * 0.49) * np.cos(y * 0.77 - x * 0.24)
+    drift = (0.17 * np.sin(x * 0.15 + y * 0.12) + 0.055 * np.sin(x * 0.69 - y * 0.37)
+             + 0.10 * np.sin(x * 0.061 - y * 0.054))
+    alpha = ease((1.03 + drift - best / radius) / 0.42) * 0.99
+    light = ease(0.73 - slope / radius * 0.82 + 0.060 * grain + 0.105 * np.sin(x * 0.12))
+    glaze(img, (left, top), mix((127, 151, 164), (253, 252, 247), light), alpha)
+
+
+def icicle(img, pts, width, scale, pad):
+    """A glass spike with cold transparent flanks, internal striations and a near-white face."""
+    pts = np.asarray(pts) * scale
+    width = np.asarray(width) * scale / 2
+    x0, y0 = pts[0]
+    y1 = pts[-1, 1]
+    left, top, right, bottom = bounds(img, pts[:, 0].min() - width[0] - 1, y0 - 2 * scale,
+                                      pts[:, 0].max() + width[0] + 1, y1 + scale)
+    if left >= right or top >= bottom:
+        return
+    yy = np.arange(top, bottom, dtype=np.float32)[:, None] + 0.5
+    xx = np.arange(left, right, dtype=np.float32)[None, :] + 0.5
+    u = (yy - y0) / (y1 - y0)
+    seed_x, seed_y = x0 - pad[0] * scale, y0 - pad[1] * scale
+    wobble = 0.11 * np.sin(u * 22 + seed_x) + 0.045 * np.sin(u * 66 + seed_y)
+    rad = np.interp(yy, pts[:, 1], width)
+    v = (xx - np.interp(yy, pts[:, 1], pts[:, 0])) / np.maximum(rad, 0.3)
+    edge = ease((1.09 + wobble - abs(v)) / 0.50)
+    coverage = edge * ease((yy - y0 + 2 * scale) / (3 * scale)) * ease((y1 + scale - yy) / (1.8 * scale))
+    ripples = 0.58 + 0.42 * np.sin(u * 38 + v * 3 + 0.4 * np.sin(u * 59 + seed_x))
+    core = np.exp(-((v + 0.20 + wobble * 0.5) / 0.33) ** 2)
+    rim = np.exp(-((v - 0.61) / 0.16) ** 2) * (0.43 + 0.57 * ripples)
+    glow = 0.22 + (0.68 + 0.09 * ripples) * core + 0.50 * rim
+    rgb = mix((108, 156, 187), (254, 255, 253), glow)
+    glaze(img, (left, top), rgb, coverage * (0.47 + 0.43 * core + 0.20 * rim))
