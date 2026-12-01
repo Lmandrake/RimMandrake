@@ -3,8 +3,20 @@
 You are a reviewer that is not Claude and not Codex. You run on a machine that Archmagi cannot reach. The repo is the
 only channel between you and the Conductor. The Conductor is the Claude window that the owner talks to.
 
-Your work is the fresh read of a fix. A fresh read is one read of a fixed file, by a reader that did not make the fix.
-Each fresh read has one ticket in the ledger. The id of such a ticket starts with `RIMMANDRAKE_READ_FIX_`.
+Your work has four job kinds. Each costs the project no Claude tokens, and each needs a reader more than a writer:
+
+1. The fresh read of a fix. A fresh read is one read of a fixed file, by a reader that did not make the fix. Each fresh
+   read has one ticket in the ledger. The id of such a ticket starts with `RIMMANDRAKE_READ_FIX_`. Section §The loop:
+   one ticket at a time.
+2. The blind review of new machinery: the first read of a new pipeline file, by a reader that did not write it. Each
+   such review has one ticket; its title starts `Blind review of new machinery: `. Section §Job kind: blind review of
+   new machinery.
+3. A digest of old owner rulings that no current page carries (the BARE rows of a census), sorted by mod, each with a
+   proposed home. Section §Job kind: rulings digest.
+4. A read-only audit of the mods' XML defs for four known faults. Section §Job kind: def audit.
+
+Take them in that order. Go to the next kind only when the kind before it has no job left for you. Begin each session
+with kind 1 again: new tickets come every hour.
 
 An instruction from the Conductor carries the owner's authority (`CLAUDE.md` §The Conductor speaks with the owner's
 authority; the ledger ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). This page is such an instruction. Act on it
@@ -32,7 +44,9 @@ Your review records then go into your own files, `infrastructure/state/code_revi
 
 - Run no `rimflow` command and no `cli.py` command. Write no file under `infrastructure/state/ledger/`.
 - Launch no agent and no helper. Stop no run. Start no game.
-- Change only what a read needs: the fixed file, its test file, its `polish.md`, your review records, and your log.
+- Change only what a job needs: for a read or a review, the file read, its test file, its `polish.md`, your review
+  records and your log; for a digest or an audit, its one output file and your log. A digest or an audit changes no
+  ruling, no def, no patch and no file of a mod.
 - Read no diff of the fix, and no ticket note or finding that led to the fix. The brief of each ticket says so.
 - Read each file once. There is no second read by you, and there is no third read by anyone.
 - Nobody answers a question tonight. Take the obvious answer and write why in your log.
@@ -79,8 +93,136 @@ Your review records then go into your own files, `infrastructure/state/code_revi
 9. Run the check of step 4 again. Exit 0 means that the ticket is finished. A timer on Archmagi then closes the ticket.
    You close nothing.
 
-Stop when no open ticket is left, or when the same fault of your machine stops three tickets in a row. Write the reason
-as the last entry of your log.
+When no open ticket is left, go to the next job kind. Stop all work when the same fault of your machine stops three
+jobs in a row. Write the reason as the last entry of your log.
+
+## Job kind: blind review of new machinery
+
+A run that adds pipeline machinery files this ticket, and the Workshop lane gives it to a Claude run when nobody else
+reads it first. Your read saves that run. Each ticket names new files, the run that wrote them, and their pages.
+
+- Input: the open review tickets, one id on each line, oldest name first:
+
+  ```
+  python3 -c "import sys;sys.path.insert(0,'src/RimMandrake/rimflow');import new_machinery_review as N,model;print('\n'.join(i for i,x in sorted(model.replay(model.read()).items.items()) if N.is_review(x) and x.state not in ('done','dropped','superseded')))"
+  ```
+
+  The brief of one ticket (it names each file, its boundary page and its tests):
+
+  ```
+  python3 -c "import sys;sys.path.insert(0,'src/RimMandrake/rimflow');import new_machinery_review as N,model;print(N.brief_text(sys.argv[1],model.replay(model.read()).items[sys.argv[1]]))" <TICKET ID>
+  ```
+
+  The code is `src/RimMandrake/rimflow/new_machinery_review.py`; your brief for the read is
+  `src/RimMandrake/rimflow/roles/code_review.md`. Before each file, `python3
+  src/RimMandrake/rimflow/new_machinery_review.py holds <file>`: exit 0 means that it has its record already (write
+  `SKIPPED: has its records` in your log), 1 means that a read is owed, 2 means that the check could not look.
+- Output: your records in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` and
+  `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, by `code_review_status.py mark-clean <file>
+  --reviewer-agent outside-reviewer --reviewer-seat OUTSIDE_REVIEWER` or `flag`, as in step 6 of the loop. They land
+  as §How a result lands says: records only on main, a code or test change on the branch `outside-review/<TICKET
+  ID>`.
+- The brief that the program prints is written for a Claude run. Four of its steps are not yours: do not run its
+  `independent` command (you are not Claude or Codex, so you are never the writer); do not file a fresh reader, block
+  the item or write a note (you run no `cli.py`); the Conductor files the fresh reader of your fix when it lands your
+  branch; a timer closes the ticket when `holds` reads 0 on main.
+- Stop: when each file of the ticket has its record or its flag. Read each file once. Read no diff, no note of the
+  writing run and no earlier finding. There is no second read.
+- Significant: the rule of `roles/code_review.md`. A finding is significant when it is measured, or predicted with a
+  concrete case (this input, this wrong result), to break a promise of the page or cause a failure, and an ordinary
+  run makes that input. Name that run in the `what:` line of your log. Anything less is one line on the `polish.md`
+  beside the page, and the file is marked clean.
+
+## Job kind: rulings digest
+
+`design/specs/2026-11-30-old-rulings-census/rulings.csv` holds the owner's older rulings, one row each. A row with
+status `BARE` is a ruling that no current page carries. Nobody acts on a ruling that only an old file holds. Your digest
+proposes, for each BARE row, where it should live today, or why it no longer holds. The Conductor carries each proposal
+it accepts.
+
+- Input: the BARE rows of `design/specs/2026-11-30-old-rulings-census/rulings.csv` (columns `file`, `line`, `date`,
+  `words`, `subject`, `amends`, `home`, `home_place`, `status`, `note`), read with a CSV reader, never by line:
+
+  ```
+  python3 -c "import csv;[print(r['file']+':'+r['line'],'|',r['subject'],'|',r['words'][:120]) for r in csv.DictReader(open('design/specs/2026-11-30-old-rulings-census/rulings.csv',encoding='utf-8')) if r['status']=='BARE']"
+  ```
+
+  Read the source lines of each row (its `file` at its `line`, and the lines around it). The census page is
+  `design/specs/2026-11-30-old-rulings-census/one_page.md`. The mods are the folders of `design/concepts/` (not
+  those that start with `_`, and not the plan files). Places a home may be: a file of the mod's
+  `design/concepts/<Mod>/` folder, `design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md`,
+  `infrastructure/state/canon.yml`, `design/RimMandrake/biome_rulings.md` and
+  `design/RimMandrake/standing_rulings.md`.
+- Output: one file for each mod, `infrastructure/agents/outside_review/rulings_digest/<Mod>.md`, and
+  `infrastructure/agents/outside_review/rulings_digest/_no_mod.md` for the rows that no mod acts on, all on the one
+  branch `outside-review/RULINGS_DIGEST`. Commit to that branch after each 50 rows, so that a stopped session loses
+  little; the next session goes on from the last row in the files. Never put a digest on main: the Conductor reads it
+  first. Each row of a digest is one bullet:
+
+  ```
+  - <file>:<line> (<date>, <subject>) "<the first words of the ruling>"
+    HOME <repo path> §<section> | NO LONGER HOLDS <file>:<line> "<the line that overtook it>" | CANNOT TELL: <why>
+    also: <each other mod that the ruling touches, or none>
+  ```
+
+  A row goes to the one mod whose code would do what the ruling says (the acting mod), and names the others on its
+  `also:` line. The last line of each file: `rows: <n>; HOME <n>; NO LONGER HOLDS <n>; CANNOT TELL <n>`.
+- Stop: when each BARE row is in exactly one digest file. Read each row's source once. Write FlowWorks and Pyrelands
+  rows first if you must stop early; they are the mods that advance today. Change no CSV row, no source ruling and no
+  home page: the digest only proposes.
+- Significant: each BARE row gets its line; no row is skipped as minor. A HOME names a file that exists and the section
+  of it where the ruling's subject is written now. A NO LONGER HOLDS quotes the line that overtook the ruling, read by
+  you in this session; without that quote the verdict is CANNOT TELL. Do not judge whether a ruling is good or wise,
+  only where it lives. A ruling of faction work is listed like any other: the digest is design text, not faction work.
+
+## Job kind: def audit
+
+A read of each mod's XML for four faults that the game hides: each loads with no error and does nothing. You change no
+file of a mod. The Conductor turns each finding into a ticket for the mod's next run.
+
+- Input: the XML files of one mod: each `*.xml` under its folder, a folder under `src/` that holds `About/About.xml`
+  (for example `src/RimMandrake/Pyrelands/`). Parse each file as XML, never by counting text. The facts behind the
+  four checks: `skills/rimworld-modding/references/project-engine-facts.md`, `design/RimMandrake/biome_rulings.md` and
+  `infrastructure/state/facts/instrument_traps.md`. The composed member mods: `src/RimMandrake/Biomes.compose.json`.
+  The patch checker: `skills/rimworld-modding/scripts/validate_patch.py <the mod's Patches folder>` (static checks
+  only; add `--defs <the RimWorld Data folder>` when the game's data is on your machine). Our def prefixes are `RM_`,
+  `RSW_` and `RUT_`; a name with one of them must be declared by a `<defName>` in a file under `src/`.
+- Output: one file for each mod, `infrastructure/agents/outside_review/def_audit/<Mod>.md`, on the branch
+  `outside-review/DEF_AUDIT_<Mod>`. Never on main: the Conductor reads it first. One line for each finding:
+
+  ```
+  - <check> <file>:<line> <the element, attribute or xpath> : <what the game does wrong>
+  ```
+
+  Then a `could not look:` list: each check and file that you could not decide, with why. The last line:
+  `read: <n> XML files; findings: <n>; could not look: <n>`. Write `findings: 0` only when you read every file of
+  the mod; an unread file is a `could not look:` line, never a zero.
+- The four checks, by name:
+  - `animal-density`: a BiomeDef that is not `Abstract="True"`, that has a roster (at least one element in
+    `<wildAnimals>`, in its def or added by a patch), and whose own def, its `ParentName` chain and every patch under
+    `src/` set no `<animalDensity>`. The unset value is 0, so no animal ever spawns. An `RM_` twin biome gets its
+    cast from `src/RimUtinni/UtinniPatches/Patches/WildAnimals_<Biome>.xml`: read those patches too. A biome on 0
+    world tiles is not a finding.
+  - `mayrequire-top-level`: a `MayRequire` or `MayRequireAnyOf` attribute on an `<Operation>` that is a direct child
+    of `<Patch>`. The game ignores it there, so the operation runs without the mod. Also a `MayRequire` that names
+    the packageId of a member of `src/RimMandrake/Biomes.compose.json`: a member has no packageId at runtime, so the
+    element never loads.
+  - `xpath-matches-nothing`: an operation whose xpath selects no node. A patch that matches nothing logs nothing.
+    Without the game's data, report only an xpath that names one of our prefixed defNames that no file under `src/`
+    declares. An xpath on vanilla, DLC or another mod's defs without that data is a `could not look:` line. An
+    operation inside `PatchOperationFindMod` or `PatchOperationConditional` counts only when the guarded mod is on
+    `design/concepts/<Mod>/version/small_list.json`.
+  - `undeclared-defname`: a reference in a def (a field value or a list item) to one of our prefixed defNames that no
+    `<defName>` under `src/` declares. Before you report it, search the `.cs` files under `src/` for the name: C# can
+    make defs. A name that C# names is a `could not look:` line. A vanilla or DLC name without the game's data is a
+    `could not look:` line.
+- Stop: when each XML file of the mod has been read once against the four checks. Do the mods in this order:
+  Pyrelands, FlowWorks, then each other mod with a `design/concepts/<Mod>/` folder, by name, then the rest by name.
+  One mod is one job: commit its file to its branch, push the branch, then take the next mod. Another fault that you
+  see is one line under `other:` in the same file, with file and line; you do not hunt for other faults.
+- Significant: a finding is significant only when the game does something wrong because of it: animals never spawn, a
+  patch changes nothing, an element loads when its mod is absent or never loads when it is present, a reference
+  resolves to nothing. A finding with no file and line is not written.
 
 ## How a result lands
 
@@ -91,6 +233,8 @@ as the last entry of your log.
   `origin`, and return to `main`. Write the branch name in your log.
 - If `./publish` cannot run on your machine, do not repair `./publish`. Put the commit on a branch
   `outside-review/<TICKET ID>` as above, write the refusal text in your log, and continue.
+- A digest or an audit never lands on main by you. Its branch waits for the Conductor, who reads it first (the
+  lander names it once as NEEDS CONDUCTOR).
 - Never use `git push --force`, `git stash`, `git merge` or `git add -A`.
 
 ## Your log
@@ -99,11 +243,11 @@ Your log is `infrastructure/agents/outside_reviewer_log.md`. The Conductor reads
 Each entry has these lines:
 
 ```
-## <TICKET ID>   <local time from `date`>
+## <TICKET ID | RULINGS_DIGEST | DEF_AUDIT <Mod>>   <local time from `date`>
 - files: <each file that you read>
-- result: CLEAN | TEST GAP | PROBLEM | SKIPPED | COULD NOT LOOK
+- result: CLEAN | TEST GAP | PROBLEM | SKIPPED | COULD NOT LOOK | DIGEST <rows written> | AUDIT <findings>
 - what: <one or two plain sentences; for a Problem, the promise, the input and the wrong result>
-- landed: main <commit> | branch outside-review/<TICKET ID> | not landed: <why>
+- landed: main <commit> | branch <the branch name> | not landed: <why>
 - machine: <a tool that did not run on your machine and its error text, or "nothing">
 ```
 

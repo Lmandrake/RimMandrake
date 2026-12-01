@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_outside_reviewer_role.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+    "src/RimMandrake/rimflow/new_machinery_review.py",
+    "src/RimMandrake/rimflow/outside_review_lander.py"
+  ],
+  "any_change": true,
+  "_why": "the outside reviewer's role page keeps its three extra job kinds runnable (RIMMANDRAKE_WIDEN_OUTSIDE_REVIEWER_ROLE_THREE_MORE_JOB_KINDS)"
+}
