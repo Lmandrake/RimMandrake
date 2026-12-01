@@ -16,8 +16,12 @@ test-proven tickets of
 the Codex work unit runs the ticket's own check in that clone. Only a result whose check holds goes on: one Sonnet
 run (a test proves the code) applies the diff in its own clone, runs the check again, judges each Problem in the diff
 by the significance rule of `src/RimMandrake/rimflow/roles/code_review.md`, and lands with `./publish`. A result whose
-check fails is not landed; the ticket goes back to the Claude lane. The same door sends a code review by
-`roles/code_review.md` (`codex_lane.py review <path>...`): Codex returns the findings, one Sonnet run judges and fixes.
+check fails is not landed; the ticket goes back to the Claude lane. A blind review ticket of new machinery (check
+`new_machinery_review.py holds`) goes by the review route instead: Codex reads its files and their pages by
+`roles/code_review.md` (one `gpt_consult`, no clone), and one Sonnet judge records each clean read by the consult's
+receipt (`code_review_status.py mark-clean --gpt-job`), fixes each Problem test first, publishes the records and
+closes the ticket when its check holds. The same door sends a code review by hand (`codex_lane.py review
+<path>...`): Codex returns the findings, one Sonnet run judges and fixes.
 
 The Codex door is Dispatch's (`src/RimMandrake/Utils/agent_runner.py` for a build in a clone, which edits files;
 `src/RimMandrake/Utils/gpt_consult.py` for a review, which reads inlined files). Both pass the account plan's gate
@@ -111,7 +115,19 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   (`OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL`). Acceptance:
   `design/specs/2026-11-27-codex-lane/acceptance/killed_unit_clone_freed_accept.py`.
 - **review goes by code review brief**: a review job inlines `roles/code_review.md`, each named file and its boundary
-  page, and launches one Sonnet judge on the answer.
+  page, and launches one Sonnet judge on the answer. The judge marks each clean file by the job id that
+  `gpt_consult`'s receipt names (`[consult] receipt job <id>`); an answer with no receipt id launches no judge.
+- **a codex review of new machinery ends in a landed result**: a blind review ticket of new machinery (its title and
+  its `new_machinery_review.py holds` check) is sent to Codex as a review, though its check runs no selftest. Its
+  work unit makes no clone: one `gpt_consult` reads the files and their pages by `roles/code_review.md`. An answer
+  with its receipt id is `built`; its Sonnet judge's brief marks each clean file by that id, publishes the review
+  record shard, files the fresh reader of each fix, and closes the ticket when its check holds. An answer with no
+  receipt id is void. A review ticket whose one try went by the build route (`failed`) gets one review try; a failed
+  review try is final. Failure that happened, 2026-11-30 and 2026-12-01: six such tickets went to Codex as builds and
+  ended `failed` (DIRTY ... never marked clean), since no build writes a review record (item
+  `RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS`).
+- **the lane sends at the burn rate**: the shipped settings send `max_live` builds and `max_live_reviews` reviews in
+  one tick (6 and 6); a ticket past its kind's slots waits for a slot (`codex_waits`) and does not go to Claude.
 
 ## LIFE CYCLES
 
@@ -120,7 +136,8 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 - (none) -> `sent`: the tick launched its Codex work unit.
 - `sent` -> `built`: Codex ended and the check holds in the clone.
 - `sent` -> `failed`: Codex ended with no answer, an empty diff, or a check that does not hold. Final: the ticket
-  goes back to the Claude lane.
+  goes back to the Claude lane. One exception: a review ticket whose failed try went by the build route (its record
+  has no `kind: review`) gets one review try.
 - `sent` -> `void`: the unit is gone with no result (its clone is freed by that tick), or Codex gave no answer, or the
   gate refused. The next tick may
   send it again (`void_seen`); after `max_voids_per_item` system failures in a row it is `stopped`, and the Claude lane
@@ -133,10 +150,14 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 
 ## LIMITS
 
-- `max_live` (2): Codex work units live at once. Danger: each unit holds a scratch clone of the shared pool of 16
+- `max_live` (6): Codex build units live at once. Danger: each unit holds a scratch clone of the shared pool of 16
   (root `CLAUDE.md` §Git) and a check run on the machine; evidence: the pool and the load gate refused launches on
-  2026-11-23 and 2026-11-24 (`list_dispatch.json` `_machine_load_per_core_doc`). Ends no work: the rest wait for a
-  later tick.
+  2026-11-23 and 2026-11-24 (`list_dispatch.json` `_machine_load_per_core_doc`). 6 leaves 10 clones to other writers,
+  and the machine load line still holds every unit and lander. Ends no work: the rest wait for a later tick.
+- `max_live_reviews` (6): Codex review units live at once (one `gpt_consult` each, no clone). Danger: Codex calls and
+  their Python at once on the machine, held by the same load line. Why 6 and 6: Burn Mode read 13.8 points an hour to
+  use the Codex week before its reset (9:35 AM PST 2026-12-01); measured build jobs ran 2 to 15 min and moved the week
+  reading by about 1 point each, so the lane needs about a dozen jobs live; at 2 it could not.
 - One Codex try per ticket, by the life cycle (`failed` is final). Danger: a chain that feeds itself, the retired loop
   of 2026-11-05 (`list_dispatch.json` `_max_runs_per_item_doc`). Ends no work: the Claude lane takes the ticket.
 - `max_voids_per_item` (2): system failures in a row before the lane stops trying a ticket (`stopped`). Danger: a launch

@@ -46,6 +46,10 @@ LANDER_MODEL = "sonnet"     # Agent_Policy ladder: a test proves the code, so So
 SANDBOX_KEYS = ("RM_MATURATION_DISPATCH_DIR", "RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR")
 CODE_REVIEW = os.path.join(HERE, "roles", "code_review.md")
 DEFAULT_RX = r"^cmd:.*(selftest_|_accept\.py)"
+# a blind review ticket of new machinery (new_machinery_review.file_review writes this check): Codex reads the files by
+# roles/code_review.md and a Sonnet judge records the read; a build cannot pass it, since no build writes review records
+REVIEW_CHECK = "cmd:python3 src/RimMandrake/rimflow/new_machinery_review.py holds "
+RECEIPT_RX = re.compile(r"\[consult\] receipt job (\S+)")
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
 SYSTEMCTL_TIMEOUT_S = 60  # budget: class=hang
 # budget: danger=a probe that cures nothing (Codex down, or its rollout shape changed) would be sent again on every
@@ -202,7 +206,7 @@ def eligible(it, rx, now):
         return False, "one mod's work, or its mod reading could not be made: it waits for that mod's pipeline"
     if FR.is_reader(it):
         return False, "its check reads review records; the Claude lane supplies the fresh-reader brief"
-    if not rx.search(str(it.get("effect") or "")):
+    if kind_of(it) != "review" and not rx.search(str(it.get("effect") or "")):
         return False, "its check runs no selftest or acceptance script"
     if it.get("verdict") != "fails":
         return False, "its check does not fail now"
@@ -218,6 +222,23 @@ def eligible(it, rx, now):
     if (it.get("needs") or "offline") != "offline":
         return False, "it needs %s, not only offline work" % it["needs"]
     return True, "its check fails and runs a test"
+
+
+def kind_of(it):
+    """-> "review" for a blind review ticket of new machinery (its title and its `new_machinery_review.py holds`
+    check), else "build"."""
+    import new_machinery_review as NMR
+    eff = str((it or {}).get("effect") or "")
+    return "review" if NMR.is_review(it or {}) and eff.startswith(REVIEW_CHECK) else "build"
+
+
+def review_paths(effect):
+    """-> the paths that a `new_machinery_review.py holds` check names."""
+    try:
+        words = shlex.split(str(effect or "")[4:])
+    except ValueError:
+        return []
+    return words[words.index("holds") + 1:] if "holds" in words else []
 
 
 def result_of(job):
@@ -238,7 +259,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         return out
     recs = cst.setdefault("items", {})
     items = facts.get("items") or {}
-    max_live = int(c.get("max_live", 2))
+    max_live = {"build": int(c.get("max_live", 2)), "review": int(c.get("max_live_reviews", 2))}
+    out["kinds"] = {}
     max_voids = int(c.get("max_voids_per_item", 2))
     # the ticket lane's own machine gate (list_dispatch.machine_load): over the line the lane starts no unit and no
     # lander. RIMMANDRAKE_PACE_PUBLISH_CHECKS_BY_MACHINE_LOAD_READ_37: Archmagi at load 37 on 14 cores, 2026-11-30, with
@@ -250,7 +272,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         out["rows"].append(dict({"item": iid, "decision": decision, "why": why},
                                 **({"load_could_not_look": ocnl} if ocnl else {})))
 
-    live = 0
+    live = {"build": 0, "review": 0}
     for iid in sorted(recs):
         r = recs[iid]
         if r.get("state") == "sent":
@@ -265,7 +287,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                          voids=int(r.get("voids") or 0) + 1)
                 out["free"].append(r.get("job"))    # a killed unit never reached its own free_clone
             else:
-                live += 1
+                k = r.get("kind") or "build"
+                live[k] = live.get(k, 0) + 1
                 out["take"].append(iid)
                 row(iid, "codex_live", "Codex works it in its unit %s" % r.get("unit"))
                 continue
@@ -313,8 +336,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         if runs is None or run.get("bundle") or run.get("live"):
             continue
         r = recs.get(iid) or {}
-        if r.get("state") not in (None, "void_seen"):
-            continue        # one try: failed, stopped and landing are final here; the Claude lane or the lander carries it
+        kind = kind_of(it)
+        # one try: failed, stopped and landing are final here; the Claude lane or the lander carries it. A review
+        # ticket whose one try went by the build route (failed: no build writes review records) gets its review try.
+        if r.get("state") not in (None, "void_seen") and not (
+                kind == "review" and r.get("state") == "failed" and r.get("kind") != "review"):
+            continue
         ok, _why = eligible(it, rx, now)
         if not ok:
             continue
@@ -322,13 +349,17 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         if over:
             row(iid, "codex_waits", "Codex has room; it waits: %s; nothing starts on this machine" % owhy)
             continue
-        if live >= max_live:
-            row(iid, "codex_waits", "Codex has room; it waits for a Codex slot (%d of %d live)" % (live, max_live))
+        if live[kind] >= max_live[kind]:
+            row(iid, "codex_waits", "Codex has room; it waits for a Codex %s slot (%d of %d live)"
+                % (kind, live[kind], max_live[kind]))
             continue
-        live += 1
+        live[kind] += 1
         out["send"].append(iid)
-        row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex builds it; its check decides"
-            % (_one(share_r[1], 100), _one(room_r[1], 100)))
+        out["kinds"][iid] = kind
+        row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex %s; %s"
+            % (_one(share_r[1], 100), _one(room_r[1], 100),
+               "builds it" if kind == "build" else "reviews its files by roles/code_review.md",
+               "its check decides" if kind == "build" else "one Sonnet judge records the read"))
     return out
 
 
@@ -405,9 +436,46 @@ Steps:
 """
 
 
+REVIEW_LANDER = """Judge a Codex review of new machinery for list item {item} and land its result (the Codex lane,
+codex_lane.py; page design/specs/2026-11-27-codex-lane/boundary.md). Codex, which did not write the files, read them
+by src/RimMandrake/rimflow/roles/code_review.md. You are Sonnet: each fix you make is proven by a test. Do not read the
+writing run's diff, notes or findings.
+
+Title: {title}
+Its outcome check (each file has a review record): {check}
+Files Codex read, with their boundary pages: {files}
+Codex's findings, one JSON object per line:     {findings}
+The gpt_consult job that read them:             {gpt_job} (its receipt hashes the bytes Codex read)
+
+Steps:
+0. Start the item: python3 src/RimMandrake/rimflow/cli.py start {item} --seat BENCH --why "Codex lane review judge" --publish
+1. Read src/RimMandrake/rimflow/roles/code_review.md. Codex does not apply its significance rule by itself: it calls
+   rare inputs Problems. Judge each finding by that rule, against the page and the code of now.
+2. Each file of the check with no Problem: record the read by Codex's job:
+   python3 src/RimMandrake/Utils/code_review_status.py mark-clean <path> --gpt-job {gpt_job}
+   A refusal because the bytes changed since Codex read them: leave that file and name it in step 5.
+3. Each Problem: a test first (red), then the fix (green); polish each file you change. Publish the fix with
+   ./publish -m "{item}: <what> (reviewed by Codex, judged by Sonnet)" <explicit paths>, then file its fresh reader:
+   python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <paths>
+   The fresh reader records that file. Block this item on each reader ticket that is still open. Each other finding
+   is one line on the polish.md beside the page, or dropped with its reason.
+4. Publish the review record shard: ./publish -m "{item}: review records (read by Codex, judged by Sonnet)"
+   infrastructure/state/code_review/<the shard mark-clean wrote>
+5. Run the check: python3 src/RimMandrake/rimflow/list_effect.py check {check_q}
+   When it holds, close: python3 src/RimMandrake/rimflow/cli.py close {item} --sha <published sha> --seat BENCH --why "Codex lane review: the check holds at <sha>" --publish
+   Else end with a note on the item that starts `LEFT OPEN: Codex lane review:` and names each file that lacks its
+   record and why (a reader ticket, a refused mark).
+"""
+
+
 def lander_brief(iid, rec, it):
     job = rec.get("job") or ""
     res = result_of(job) or {}
+    if rec.get("kind") == "review" or res.get("kind") == "review":
+        eff = res.get("effect") or (it or {}).get("effect") or ""
+        return REVIEW_LANDER.format(item=iid, title=(it or {}).get("title") or res.get("title") or "-", check=eff,
+                                    check_q=shlex.quote(eff), files=", ".join(res.get("files") or ()) or "-",
+                                    findings=res.get("findings") or "-", gpt_job=res.get("gpt_job") or "-")
     patch = os.path.join(job, "patch.diff")
     return LANDER.format(item=iid, title=(it or {}).get("title") or res.get("title") or "-",
                          check=res.get("effect") or (it or {}).get("effect"),
@@ -428,19 +496,20 @@ def execute(cfg, cst, out, facts, now, fx=None):
         it = items.get(iid) or {}
         job = os.path.join(lane_dir(), "jobs", "%s-%d" % (iid, int(now)))
         os.makedirs(job, exist_ok=True)
+        kind = (out.get("kinds") or {}).get(iid) or "build"
         with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
             json.dump({"item": iid, "effect": it.get("effect"), "title": it.get("title"), "out": _one(it.get("out"), 2000),
-                       "at": now}, f, indent=1)
+                       "kind": kind, "at": now}, f, indent=1)
         try:
             rc, text, unit = do_work(iid, job)
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
         r = recs.get(iid) or {}
         if rc == 0 and unit:
-            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now)
+            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind)
             rows[iid].update(decision="codex_sent", unit=unit)
         else:
-            recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now,
+            recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now, kind=kind,
                              voids=int(r.get("voids") or 0) + 1)
             rows[iid].update(decision="codex_launch_failed", why=_one(text, 300) or "rc %s" % rc)
     for job in out.get("free") or ():
@@ -634,6 +703,18 @@ def work(job_dir, fx=None):
     if (fx.get("gate") or gate)():
         return done("void", "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
+    if job.get("kind") == "review":
+        res["kind"] = "review"
+        rels = review_paths(job.get("effect"))
+        if not rels:
+            return done("failed", "its check names no file to review: %s" % _one(job.get("effect"), 200))
+        rc, text, out, files, gpt_job = consult_review(rels, job_dir, fx.get("consult") or consult)
+        res.update(files=files, findings=out)
+        if rc != 0 or not os.path.isfile(out):
+            return done("void", "gpt_consult exit %s: %s" % (rc, _one(last_line(text), 300)))
+        if not gpt_job:
+            return done("void", "gpt_consult answered but printed no receipt job: no file can be marked by it")
+        return done("built", "Codex read the files; one Sonnet judge records the read", gpt_job=gpt_job)
     try:
         clone = (fx.get("clone") or make_clone)(iid, job_dir)
     except Exception as e:  # noqa: BLE001 - no clone is a system failure, not the ticket's
@@ -712,9 +793,38 @@ def page_of(rel):
 
 
 def consult(argv):
+    """-> (rc, gpt_consult's stderr): its last line says the outcome, and a line names the receipt's job id."""
     r = subprocess.run(argv, capture_output=True, text=True, cwd=REPO, stdin=subprocess.DEVNULL,
                        timeout=GIT_TIMEOUT_S)
-    return r.returncode, ((r.stderr or "").strip().splitlines() or [""])[-1]
+    return r.returncode, (r.stderr or "").strip()
+
+
+def last_line(text):
+    return (str(text or "").strip().splitlines() or [""])[-1]
+
+
+def consult_review(rels, job, do_consult):
+    """One review of `rels` and their boundary pages by roles/code_review.md through gpt_consult (Codex, Dispatch's
+    door), in the folder `job`. -> (rc, text, findings path, files sent, the receipt's job id or None). The receipt
+    id is what `code_review_status.py mark-clean --gpt-job` reads; the folder's own name is no receipt."""
+    files = []
+    for rel in rels:
+        files += [p for p in [rel] + page_of(rel) if p not in files]
+    os.makedirs(job, exist_ok=True)
+    ask = os.path.join(job, "ask.md")
+    with open(CODE_REVIEW, encoding="utf-8") as f:
+        brief = f.read()
+    with open(ask, "w", encoding="utf-8") as f:
+        f.write(REVIEW_ASK + brief)
+    out = os.path.join(job, "findings.jsonl")
+    argv = [sys.executable, os.path.join(UTILS, "gpt_consult.py"), "--prompt-file", ask, "--out", out,
+            "--round", "codex-lane-review-%s" % _one(os.path.basename(job.rstrip("/")), 50).replace("…", ""),
+            "--lockdown"]
+    for p in files:
+        argv += ["-f", p]
+    rc, text = do_consult(argv)
+    m = RECEIPT_RX.findall(str(text or ""))
+    return rc, text, out, files, (m[-1] if m else None)
 
 
 def review(paths, fx=None):
@@ -724,27 +834,15 @@ def review(paths, fx=None):
     if (fx.get("gate") or gate)():
         return {"state": "refused", "why": "Codex is at its leave line (his share of the week): no review is sent"}
     rels = [os.path.relpath(os.path.abspath(p), REPO).replace(os.sep, "/") if os.path.isabs(p) else p for p in paths]
-    files = []
-    for rel in rels:
-        files.append(rel)
-        files += [p for p in page_of(rel) if p not in files]
     jobs = fx.get("jobs") or os.path.join(lane_dir(), "reviews")
     job = os.path.join(jobs, "review-%d" % int(time.time() * 1000))
-    os.makedirs(job, exist_ok=True)
-    ask = os.path.join(job, "ask.md")
-    with open(CODE_REVIEW, encoding="utf-8") as f:
-        brief = f.read()
-    with open(ask, "w", encoding="utf-8") as f:
-        f.write(REVIEW_ASK + brief)
-    out = os.path.join(job, "findings.jsonl")
-    argv = [sys.executable, os.path.join(UTILS, "gpt_consult.py"), "--prompt-file", ask, "--out", out,
-            "--round", "codex-lane-review-%s" % os.path.basename(job), "--lockdown"]
-    for p in files:
-        argv += ["-f", p]
-    rc, last = (fx.get("consult") or consult)(argv)
+    rc, text, out, _files, gpt_job = consult_review(rels, job, fx.get("consult") or consult)
     if rc != 0 or not os.path.isfile(out):
-        return {"state": "failed", "why": "gpt_consult exit %s: %s" % (rc, last), "job": job}
-    brief = JUDGE.format(files=", ".join(rels), out=out, job=os.path.basename(job))
+        return {"state": "failed", "why": "gpt_consult exit %s: %s" % (rc, last_line(text)), "job": job}
+    if not gpt_job:
+        return {"state": "failed", "why": "gpt_consult answered but printed no receipt job: no file can be marked "
+                "by it", "job": job, "out": out}
+    brief = JUDGE.format(files=", ".join(rels), out=out, job=gpt_job)
     rc, text, unit = (fx.get("lander") or (lambda iid, b: launch_lander(iid, b)))(fx.get("item") or ITEM, brief)
     if rc != 0 or not unit:
         return {"state": "failed", "why": "the Sonnet judge did not start: %s" % _one(text, 300), "out": out}
@@ -785,7 +883,8 @@ def main(argv=None):
         print("the Codex lane holds %d tickets; last tick: %s" % (len(recs), json.dumps(cst.get("last"))))
         for iid in sorted(recs):
             x = recs[iid]
-            print("    %-64s %-10s %s" % (iid, x.get("state"), _one(x.get("why") or x.get("unit"), 120)))
+            print("    %-64s %-10s %-6s %s" % (iid, x.get("state"), x.get("kind") or "build",
+                                             _one(x.get("why") or x.get("unit"), 120)))
         return 0
     if a.cmd == "work":
         res = work(a.job)

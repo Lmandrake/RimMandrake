@@ -516,7 +516,7 @@ def t_review_goes_by_code_review_brief():
         out = argv[argv.index("--out") + 1]
         with open(out, "w", encoding="utf-8") as f:
             f.write('{"id": "x", "class": "polish"}\n')
-        return 0, "ANSWERED"
+        return 0, "[consult] receipt job 20261201-codex-77\n[consult] answered in 12s"
     r = CL.review(["src/RimMandrake/rimflow/codex_lane.py"],
                   {"gate": lambda: 0, "consult": consult, "lander": lambda iid, brief: judged.append(brief) or (0, "", "u"),
                    "jobs": os.path.join(_TMP, "reviews")})
@@ -529,6 +529,112 @@ def t_review_goes_by_code_review_brief():
         prompt = f.read()
     assert "A Problem: a significant finding" in prompt, "the prompt carries roles/code_review.md"
     assert len(judged) == 1 and "code_review.md" in judged[0] and r["out"] in judged[0], judged
+    # the judge marks each clean file by the job id gpt_consult's receipt names (code_review_status mark-clean
+    # --gpt-job): the review folder's own name is no receipt, and every mark by it was refused
+    assert "--gpt-job 20261201-codex-77" in judged[0], ("the judge is told a job id with no receipt", judged[0])
+
+
+REVIEW_PATHS = ["src/RimMandrake/rimflow/codex_lane.py", "design/specs/2026-11-27-codex-lane/boundary.md"]
+
+
+def review_item(**kw):
+    import shlex
+    return item(title="Blind review of new machinery: %s (written by rm-detached-x)" % " ".join(REVIEW_PATHS),
+                effect="cmd:" + shlex.join(["python3", "src/RimMandrake/rimflow/new_machinery_review.py", "holds"]
+                                           + REVIEW_PATHS),
+                out="DIRTY  src/RimMandrake/rimflow/codex_lane.py  (never marked clean)", **kw)
+
+
+def t_the_lane_sends_at_the_burn_rate():
+    """Item RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: Burn Mode read 13.8 Codex points an hour to
+    use the week before its reset (2026-12-01 9:35 AM PST), and the lane held 2 Codex units at once. The shipped
+    settings send 6 builds and 6 reviews in one tick; one past them waits for a slot; each count names its danger."""
+    import shlex
+    shipped = LD.load_cfg()     # a test process reads the named settings fixture (fixtures/settings), kept as shipped
+    nb = int(shipped["codex_lane"].get("max_live", 2))
+    nr = int(shipped["codex_lane"].get("max_live_reviews", 2))
+    assert nb >= 6 and nr >= 6, ("the lane's counts are under the burn rate", nb, nr)
+    items = {"B%02d" % i: item() for i in range(nb + 1)}
+    for i in range(nr + 1):
+        p = "src/RimMandrake/rimflow/tool_%02d.py" % i
+        items["R%02d" % i] = item(title="Blind review of new machinery: %s (written by rm-x)" % p,
+                                  effect="cmd:" + shlex.join(["python3", "src/RimMandrake/rimflow/new_machinery_review.py",
+                                                              "holds", p]))
+    fxo = Fx()
+    rd = tick(items, fxo, max_live=nb, max_live_reviews=nr)
+    sent_b = [i for i in fxo.codex if i.startswith("B")]
+    sent_r = [i for i in fxo.codex if i.startswith("R")]
+    assert len(sent_b) == nb and len(sent_r) == nr, (len(sent_b), len(sent_r), nb, nr)
+    waits = [r for r in rd["items"].values() if r.get("decision") == "codex_waits"]
+    assert len(waits) == 2 and all("slot" in r["why"] for r in waits), waits
+    assert fxo.claude == [], ("a ticket past the slots went to Claude", fxo.claude)
+    doc = shipped.get("_codex_lane_doc") or ""
+    for want in ("max_live_reviews", "danger", "13.8 points an hour"):
+        assert want in doc, ("the settings' doc lacks %r" % want)
+
+
+def t_a_codex_review_of_new_machinery_ends_in_a_landed_result():
+    """Item RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: a blind review ticket of new machinery
+    (check `new_machinery_review.py holds`) went to Codex as a build, whose check reads review records that no build
+    writes; 6 such tries ended `failed` (DIRTY ... never marked clean), and tickets whose paths hold no `selftest_`
+    were never sent at all. Such a ticket goes by the review route: Codex reads the files, a Sonnet judge marks each
+    clean file by the job's receipt, publishes the records and closes the ticket when its check holds."""
+    # the tick sends it, as a review, though its check runs no selftest
+    fxo = Fx()
+    rd = tick({"R": review_item()}, fxo)
+    assert fxo.codex == ["R"], ("a review ticket of new machinery was not sent", fxo.codex, rd["items"].get("R"))
+    st = LD._read(os.path.join(LD.sdir(), "state.json"), {})
+    rec = st["codex_lane"]["items"]["R"]
+    assert rec.get("kind") == "review", rec
+    with open(os.path.join(rec["job"], "job.json"), encoding="utf-8") as f:
+        assert json.load(f).get("kind") == "review"
+    # the work unit: no scratch clone, no build; one review by roles/code_review.md, with the receipt's job id
+    sent = []
+
+    def consult(argv):
+        sent.append(argv)
+        with open(argv[argv.index("--out") + 1], "w", encoding="utf-8") as f:
+            f.write('{"id": "f1", "class": "polish", "file": "src/RimMandrake/rimflow/codex_lane.py"}\n')
+        return 0, "[consult] receipt job codex-job-9\n[consult] answered in 30s"
+
+    def no_clone(*a):
+        raise AssertionError("a review made a scratch clone")
+    res = CL.work(rec["job"], {"gate": lambda: 0, "consult": consult, "clone": no_clone,
+                               "codex": no_clone, "note": lambda *a: 0})
+    assert res["state"] == "built" and res.get("gpt_job") == "codex-job-9", res
+    files = [sent[0][i + 1] for i, a in enumerate(sent[0]) if a == "-f"]
+    assert set(REVIEW_PATHS) <= set(files), files
+    with open(sent[0][sent[0].index("--prompt-file") + 1], encoding="utf-8") as f:
+        assert "A Problem: a significant finding" in f.read()
+    # the next tick: one Sonnet judge whose brief marks clean by that job, publishes the records and closes
+    fxo2 = Fx()
+    LD.tick(cfg(), True, fx=fxo2.tick_fx({"R": review_item()}), now=NOW + 600)
+    assert len(fxo2.landers) == 1, fxo2.landers
+    brief = fxo2.landers[0][1]
+    for want in ("mark-clean", "--gpt-job codex-job-9", res["findings"], "roles/code_review.md",
+                 "infrastructure/state/code_review/", "list_effect.py check", " close R ", "fresh_reader.py file --fix"):
+        assert want in brief, ("the judge brief lacks %r" % want, brief)
+    assert "git apply" not in brief, "a review has no patch to apply"
+    # a Codex answer with no receipt id cannot be marked: the try is void, not a result
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job = _job(tmp)
+    with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
+        json.dump({"item": "R", "effect": review_item()["effect"], "title": review_item()["title"], "kind": "review"},
+                  f)
+    res = CL.work(job, {"gate": lambda: 0, "note": lambda *a: 0,
+                        "consult": lambda argv: (open(argv[argv.index("--out") + 1], "w").close() or (0, "answered"))})
+    assert res["state"] == "void", res
+    # a review ticket whose old build try failed gets one review try; a failed review try is final
+    for prior, want in (({"state": "failed", "job": "/nope", "at": NOW - 900}, ["R"]),
+                        ({"state": "failed", "kind": "review", "job": "/nope", "at": NOW - 900}, [])):
+        fresh_state()
+        LD._write(os.path.join(LD.sdir(), "state.json"), {"codex_lane": {"items": {"R": prior}}})
+        fxo3 = Fx()
+        LD.tick(cfg(), True, fx=fxo3.tick_fx({"R": review_item()}), now=NOW)
+        assert fxo3.codex == want, (prior, fxo3.codex)
+    # a fresh reader ticket stays with the Claude lane (t_a_fresh_reader_ticket_stays_with_the_claude_lane); a review
+    # ticket of one mod's work waits for that mod's pipeline
+    assert not CL.eligible(review_item(home="mod:FlowWorks"), CL.check_rx(cfg()), NOW)[0]
 
 
 def t_the_scratch_clone_is_freed_when_the_patch_is_saved():
@@ -633,7 +739,9 @@ def main():
              t_a_stale_codex_reading_is_probed_at_the_next_tick,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
-             t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved,
+             t_review_goes_by_code_review_brief, t_a_codex_review_of_new_machinery_ends_in_a_landed_result,
+             t_the_lane_sends_at_the_burn_rate,
+             t_the_scratch_clone_is_freed_when_the_patch_is_saved,
              t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
