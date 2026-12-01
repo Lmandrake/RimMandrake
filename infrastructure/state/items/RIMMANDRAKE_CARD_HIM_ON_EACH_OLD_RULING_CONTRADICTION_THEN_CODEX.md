@@ -41,3 +41,36 @@
 **Other options:** Dungeons only
 
 **Owed by this card** (the close names where each was done or filed): needs your word
+
+## What the card said
+
+<!-- answered 2026-12-01T19:57:36Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** Tue Dec 1, 11:55 AM PST. Four of the six lore contradictions left; each has two written rulings that disagree, so each choice is one or the other. First, the War Lab door (the antipode war lab under the propane lake). On Sep 27 you said: "Nothing the player does bypasses the door, but the Empire fallback does." The current lore page says the Spire's command codes are the only way in. (Hard to read? Type STE, Binding or Both for a rewrite.) Can the crew enter the War Lab without the codes when the Empire breaks in first?
+**Picked:** Empire breach lets them in (Recommended)
+**Its description:** Why: it keeps your Sep 27 words and your Nov 2 answer about scouting after the door opens. Buys a second route for a crew that never won the codes. Costs: the codes stop being the only key, so one lore entry is rewritten.
+**Other options:** Codes are the only way in
+
+**Question:** The pale tree in the Rot. A Sep 17 kit ruling gave the pale tree up to two levels of Force ability in the first campaign version. Your Aug 20 ruling says Force powers are entirely for the second version. The later Rot design already puts the tree in its later scope. Does the pale tree give Force ability in the first campaign version?
+**Picked:** No Force in version one (Recommended)
+**Its description:** Why: one clear rule, no Force powers at all in the first version. Buys no exception to explain or test. Costs: the pale tree is only scenery or a lesser reward until version two.
+**Other options:** Pale tree gives two levels · Tree ships, power locked
+
+**Question:** The basic repair droid. On Sep 3 you said the Jawa have only low-tier repair, and "Construction is definitely a faction reward." On Sep 6 you said droids "CAN be fabricated, but at a grossly inferior level. The G2 repair droid is an example of what they can make entirely by themselves (except for the brain...)". Can the crew build the basic repair droid body with no faction reward?
+**Picked:** Yes, body only, brain imported (Recommended)
+**Its description:** Why: it is your later and more specific ruling. Buys an early, primitive droid the crew makes itself, with the brain as a hard limit. Costs: 'construction is a faction reward' now means every chassis above the basic one, and canon must say so.
+**Other options:** No, every chassis needs a faction
+
+**Question:** Salvage origin. On Sep 6 you said droid brains, processors and databanks are imported from off-world makers (Industrial Automaton, Cybot Galactica, Arakyd), and the droid design lets the crew salvage them from wrecked droids. The deep-history page says everything scavengeable on the planet is Rakatan (the ancient builders). Is all salvage Rakatan?
+**Picked:** Ancient is Rakatan, imports also salvage (Recommended)
+**Its description:** Why: both rulings can stand if 'Rakatan' means the ancient ruins only. Buys the droid salvage loop as designed. Costs: the 'one side's leavings' line in deep history is narrowed.
+**Other options:** All salvage is Rakatan
+
+## What the card said
+
+<!-- answered 2026-12-01T19:58:53Z; recorded by `note` (OWNER); written by rimflow, never by hand -->
+
+**Question:** The last two lore contradictions. The Rot is the fungal jungle biome; the ancient weapon is the engineered bioweapon of the old war. Your Sep 7 freeze ruling says the Rot's engineered origin is something the player may infer and is never told. The current world definition leaves the fungal jungle off the list of engineered biomes, which reads as a native fungus. (Hard to read? Type STE, Binding or Both for a rewrite.) Did the Rot grow out of the ancient weapon?
+**Picked:** Yes, inferred, never told (Recommended)
+**Its description:** Why: it is your freeze ruling and matches the deep-history account. Buys a discovery for the attentive player. Costs: the world definition adds the Rot to the engineered group, and clues must exist for the inference.
+**Other options:** No, the Rot is native
