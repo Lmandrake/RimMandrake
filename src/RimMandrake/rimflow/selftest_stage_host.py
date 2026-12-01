@@ -9,12 +9,14 @@ import os
 import shutil
 import sys
 import tempfile
+from functools import partial
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
 TMP = tempfile.mkdtemp(prefix="stage_host_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "_dispatcher")
+os.environ["RM_DETACHED_POOL"] = os.path.join(TMP, "runs")
 os.environ["RM_MATURATION_DISPATCH_DIR"] = os.path.join(TMP, "state")
 os.environ["RM_RUN_VOIDS_FILE"] = os.path.join(TMP, "state", "voids.jsonl")
 os.environ["MATURATION_BRIEF_DIR"] = os.path.join(TMP, "briefs")
@@ -34,6 +36,7 @@ import maturation_autonomy as AUT   # noqa: E402
 import maturation_dispatch as MD    # noqa: E402
 import maturation_now as MN         # noqa: E402
 import modledger as ML              # noqa: E402
+import run_host                     # noqa: E402
 import stage_host as SH             # noqa: E402
 
 control.init()
@@ -239,15 +242,18 @@ def t_a_remote_run_keeps_its_mod_and_stage():
     def runner(argv, **kw):
         seen.append(argv)
         return argparse.Namespace(returncode=0, stdout="DETACHED rm-detached-bench-remote-1\n", stderr="")
-    rc = DH.launch_on_host(args, "# brief", env, runner=runner, reader=lambda *a: facts)
+    with Patch((run_host, "record", partial(run_host.record, now=NOW))):
+        rc = DH.launch_on_host(args, "# brief", env, runner=runner, reader=lambda *a: facts)
     rec = DH.read_record("rm-detached-bench-remote-1") or {}
-    runs = MN.runs_for_mods([MOD], [dict(rec, live_state="running")], [], {}, NOW, spend=lambda r: (1.0, None, False))[MOD]
+    runs = MN.runs_for_mods([MOD], [dict(rec, live_state="running")], [], {}, NOW + 60,
+                            spend=lambda r: (1.0, None, False))[MOD]
     remote_cmd = seen[0][-1] if seen else ""
     # The router adds attempt and account metadata. This promise guards the steering keys from the caller.
     recorded_env = rec.get("env") or {}
     return (rc == 0 and rec.get("host") == "SteveDesktop"
             and all(recorded_env.get(k) == v for k, v in env.items()) and len(runs) == 1
-            and runs[0].get("live") and "--by-program" in remote_cmd and "RM_CONTROL_STAGE=offline_build" in remote_cmd
+            and runs[0].get("live") and runs[0].get("stages") == ["3"] and runs[0].get("wall_s") == 60
+            and "--by-program" in remote_cmd and "RM_CONTROL_STAGE=offline_build" in remote_cmd
             ), (rc, rec, runs, remote_cmd[-400:])
 
 
