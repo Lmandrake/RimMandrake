@@ -918,6 +918,16 @@ def t_codex_first_spills_only_compatible_work():
         assert result["items"][iid]["decision"] == "codex_waits", result["items"][iid]
 
 
+def t_a_codex_claim_holds_run_now():
+    fresh_state()
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item()})
+    assert CL.send("A", cfg=cfg(), fx=fx, now=NOW)["decision"] == "codex_sent"
+    result = LD.tick(cfg(), True, fx=fx, now=NOW + 1, only=["A"])
+    assert result["items"]["A"]["decision"] == "codex_claim" and not fxo.claude, result["items"]
+    assert CL.claim_refusal("A") and CL.claim_refusal("OTHER") is None
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -934,7 +944,8 @@ def main():
              t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
-             t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work)
+             t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work,
+             t_a_codex_claim_holds_run_now)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

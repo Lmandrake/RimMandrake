@@ -307,20 +307,20 @@ def t_a_failed_sync_is_could_not_launch():
     import detached_helper as DH
     args = argparse.Namespace(host="stevedesktop", item="X", model="sonnet", budget_usd=5, seat="bench",
                               next_act_owner=None, effort=None)
-    wrote = []
-    keep = DH.write_record
-    DH.write_record = lambda rec: wrote.append(rec)
+    import tempfile
+    from unittest.mock import patch
+
+    work = tempfile.TemporaryDirectory()
 
     def runner(argv, **kw):
         return subprocess.CompletedProcess(argv, R.SYNC_RC, "REFUSED: the clone is dirty\n" + R.SYNC_FAILED + "\n", "")
     buf = io.StringIO()
-    try:
+    with work as root, patch.dict(os.environ, {"RM_DISPATCHER_STATE": root}):
         with contextlib.redirect_stdout(buf):
             rc = DH.launch_on_host(args, "brief", {}, runner=runner, reader=lambda *a: GOOD)
-    finally:
-        DH.write_record = keep
+        remaining = DH.record_units()
     out = buf.getvalue().lower()
-    assert rc == 5 and not wrote, (rc, wrote)
+    assert rc == 5 and not remaining, (rc, remaining)
     assert "could not launch" in out and "seat clone could not sync" in out and "the clone is dirty" in out, out
 
 
@@ -564,9 +564,66 @@ def t_a_scope_stop_reaches_each_host_run():
         control.HOST_RUNNER = real
 
 
+def t_launchers_bind_the_picked_account_and_stamp_the_run():
+    assert R.bind_account("system", lambda: "steven")[0] is None
+    assert "steven" in R.bind_account("system", lambda: "steven")[1]
+    assert R.bind_account("steven", lambda: "steven") == ("steven", None)
+    remote = R.record("SteveDesktop", "TEST", "unit", "sonnet", 0, account="steven", attempt="k01")
+    assert (remote["account"], remote["attempt"]) == ("steven", "k01")
+
+
+def t_a_lost_ssh_reply_is_reconciled_by_attempt():
+    import json
+    import subprocess
+
+    answer = {"unit": "once", "attempt": "k01", "account": "steven", "status": "running"}
+
+    def runner(argv, **kwargs):
+        assert "k01" in argv[-1]
+        return subprocess.CompletedProcess(argv, 0, json.dumps(answer), "")
+
+    assert R.lookup_attempt("SteveDesktop", "k01", runner=runner).value == answer
+
+    def failed(argv, **kwargs):
+        return subprocess.CompletedProcess(argv, 255, "", "connection lost")
+
+    assert R.lookup_attempt("SteveDesktop", "k01", runner=failed).kind == "could_not_look"
+
+    import argparse
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+
+    import detached_helper as DH
+
+    args = argparse.Namespace(host="SteveDesktop", item="RECEIPT_TEST", model="sonnet", seat="BENCH",
+                              budget_usd=0, next_act_owner=None, effort=None)
+    calls = []
+
+    def launched_but_lost_reply(argv, **kwargs):
+        calls.append(argv)
+        if "detached_helper.py launch" in argv[-1]:
+            assert "RM_ATTEMPT_ID=k01" in argv[-1]
+            assert DH.read_record("rm-attempt-k01")["pending_receipt"]
+            return subprocess.CompletedProcess(argv, 255, "", "connection lost after start")
+        return runner(argv, **kwargs)
+
+    with tempfile.TemporaryDirectory() as state, patch.dict(os.environ, {"RM_DISPATCHER_STATE": state}):
+        facts = dict(GOOD, account="steven", picked_account="steven")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert DH._launch_on_host(args, "fixture brief", {"RM_ATTEMPT_ID": "k01"},
+                                      launched_but_lost_reply, lambda *a: facts) == 0
+        assert "DETACHED once" in out.getvalue() and len(calls) == 2, out.getvalue()
+        assert DH.record_units() == ["once"]
+        assert DH.read_record("once")["account"] == "steven"
+
+
+
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
-             t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
+             t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
              t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_host_room_for_the_lane, t_host_room_reads_the_hosts_own_account_gate,
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,

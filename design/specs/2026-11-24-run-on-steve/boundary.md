@@ -95,3 +95,8 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 Tests: `src/RimMandrake/rimflow/selftest_run_host.py` (one test per promise, by name);
 `src/RimMandrake/rimflow/selftest_list_dispatch.py` `t_a_ready_ticket_goes_to_a_host_with_room_first`;
 `src/RimMandrake/rimflow/acceptance/list_run_on_steve_accept.py` (12 checks).
+
+## Router launch receipts
+
+- **launchers bind the picked account and stamp the run.** A local worker is refused if its actual login differs from the router's pick. Both sides record the account and attempt key for later attribution.
+- **a lost ssh reply is reconciled by attempt.** After a lost reply, read the host's persisted attempt. The same key recovers the started unit. A blind lookup keeps the claim pending.

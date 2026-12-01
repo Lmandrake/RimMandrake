@@ -278,6 +278,21 @@ def saved_status():
     return lane
 
 
+def claim_refusal(iid, state=None):
+    """A live send or a held result owns this item through the next lane step."""
+    if state is None:
+        try:
+            state = saved_status()
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError) as exc:
+            return "COULD NOT LOOK: the Codex claim for %s: %s" % (iid, exc)
+    rec = (state.get("items") or {}).get(iid) or {}
+    if rec.get("state") in ("sent", "built"):
+        return "%s holds %s (%s)" % (rec.get("unit") or "the Codex lane", iid, rec["state"])
+    return None
+
+
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     """-> {"take", "send", "land", "rows"}. Pure over its arguments; edits cst (the lane's own state). take: the ids
     the Claude lane does not see this tick; send: new Codex jobs; land: built results whose lander starts now."""

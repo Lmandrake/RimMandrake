@@ -134,17 +134,56 @@ def parse_unit(text):
     return m.group(1) if m else None
 
 
-def record(host, item, unit, model, budget, now=None, seat="BENCH", next_act_owner=None, env=None):
+def record(host, item, unit, model, budget, now=None, seat="BENCH", next_act_owner=None, env=None, account=None, attempt=None):
     """The run record on this machine for a run that lives on `host`: the host's own record holds its end state. env:
     the launch's RM_ variables, kept as a local run's record keeps them, so a reader here places the run on its mod and
     stage (maturation_now reads RM_CONTROL_MOD and RM_CONTROL_STAGE; design/specs/2026-11-29-stage-host)."""
     rec = {"unit": unit, "item": item, "host": host, "status": "running", "at": time.time() if now is None else now,
-           "model": model, "budget_usd": budget, "seat": seat, "remote": True}
+           "model": model, "budget_usd": budget, "seat": seat, "remote": True,
+           "account": account, "attempt": attempt}
     if next_act_owner:
         rec["next_act_owner"] = next_act_owner
     if env:
         rec["env"] = dict(env)
     return rec
+
+
+def bind_account(picked, reader=None):
+    """The host's login at pickup. Unknown is never a match to a requested account."""
+    if reader is None:
+        import account_live
+
+        reader = lambda: account_live.name_of(account_live.read())
+    account = reader() or None
+    if picked and picked != account:
+        return None, "live account %s is not the picked account %s" % (account or "UNMEASURED", picked)
+    return account, None
+
+
+def lookup_attempt(host, attempt, runner=subprocess.run):
+    """A lost SSH reply can recover a run by its stable attempt key."""
+    import probe_result as PR
+
+    target = door(host)
+    if not target or not re.fullmatch(r"[A-Za-z0-9_-]+", attempt or ""):
+        return PR.could_not_look("missing host door or invalid attempt key")
+    py = ("import json,sys; sys.path.insert(0,'src/RimMandrake/rimflow'); import detached_helper as D; "
+          "keys=('unit','attempt','account','status','ended'); "
+          "print(json.dumps(next(({k:r.get(k) for k in keys} for r in D.all_records() "
+          "if r.get('attempt')==%r), None)))" % attempt)
+    cmd = "cd %s && python3 -c %s" % (BENCH, shlex.quote(py))
+    try:
+        answer = runner(_ssh(target, cmd), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+        if answer.returncode:
+            return PR.could_not_look((answer.stderr or "the host lookup failed").strip())
+        record = json.loads(answer.stdout.splitlines()[-1])
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError) as exc:
+        return PR.could_not_look(str(exc))
+    if record is None:
+        return PR.empty()
+    if not isinstance(record, dict) or record.get("attempt") != attempt or not record.get("unit"):
+        return PR.could_not_look("the host returned an invalid attempt record")
+    return PR.value(record)
 
 
 def _state_cmd(unit):
@@ -160,8 +199,14 @@ def remote_status(rec, runner=subprocess.run):
     target = door(rec.get("host"))
     if not target:
         return rec.get("status"), None
+    unit = rec["unit"]
+    if rec.get("pending_receipt"):
+        known = lookup_attempt(rec["host"], rec.get("attempt"), runner=runner)
+        if known.kind != "value":
+            return "running", None
+        unit = known.value["unit"]
     try:
-        r = runner(_ssh(target, _state_cmd(rec["unit"])), capture_output=True, text=True, timeout=60,
+        r = runner(_ssh(target, _state_cmd(unit)), capture_output=True, text=True, timeout=60,
                    stdin=subprocess.DEVNULL)
         d = json.loads((r.stdout or "").strip().splitlines()[-1]) if r.returncode == 0 else None
     except Exception:  # noqa: BLE001

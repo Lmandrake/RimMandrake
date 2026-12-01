@@ -3082,6 +3082,10 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         # the Claude lane does not see them; a run-now (--only) is the Conductor's and goes to Claude
         import codex_lane as CL
         lane_facts, cx_rows = (facts, []) if only else CL.step(cfg, st, facts, now, fx, apply, account)
+        if only and lane_facts.get("items") is not None:
+            claims = {iid: CL.claim_refusal(iid, st.get("codex_lane") or {}) for iid in lane_facts["items"]}
+            lane_facts = CL.take_out(lane_facts, [iid for iid, why in claims.items() if why])
+            cx_rows = [{"item": iid, "decision": "codex_claim", "why": why} for iid, why in claims.items() if why]
         rows, launches = decide(cfg, st, lane_facts, now, account)
         rows = cx_rows + rows
         try:

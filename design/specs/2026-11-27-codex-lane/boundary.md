@@ -206,3 +206,7 @@ names the file on that host.
 
 - **codex send goes to stevedesktop over load.** An offline build with a permitted SteveDesktop route goes there at Archmagi's load line. It gets one whole-work packet. The next tick retains the claim while it awaits a host receipt.
 - **codex first spills only compatible work.** When the Codex lane is full, an unbound compatible ticket can use a Claude host with room. A binding order or a picture product keeps the ticket waiting for its capable provider.
+
+## Claims at run-now
+
+- **a codex claim holds run now.** A Workshop run-now tick reads the active Codex claim and starts nothing on that item. The detached hand door reads the same claim before launch.

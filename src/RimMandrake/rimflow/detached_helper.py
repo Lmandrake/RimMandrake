@@ -74,6 +74,7 @@ import signal
 import subprocess
 import sys
 import time
+import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -2042,6 +2043,16 @@ def clone_can_start(clone):
     return os.path.isfile(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"))
 
 
+def router_claim_refusal(item, env):
+    import codex_lane
+    import start_check as SC
+
+    route = (env or {}).get(SC.ROUTE_ENV) or os.environ.get(SC.ROUTE_ENV)
+    if route == "%s: codex" % item:
+        return None
+    return codex_lane.claim_refusal(item)
+
+
 def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks=None, pf=None,
                    env=None, resume=(None, None), extra=None, admit=None):
     resume_session, projects = resume
@@ -2052,6 +2063,9 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     twin = item_held(item, remote_only=True, runner=runner, now=now)    # a run on a host holds no clone here
     if twin:
         return 2, twin
+    claim = router_claim_refusal(item, env) if runner is subprocess.run else None
+    if claim:
+        return 2, "REFUSED: " + claim
     if clone:
         how = "given " + clone
     else:
@@ -2070,8 +2084,16 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
                                  judge=lambda r: _refusal(r[0]))
         if refused:
             return 2, refused + "\n(the Conductor's bypass: --skip-launch-checks \"<why>\")"
+    import run_host
+
+    env = env or {}
+    picked = env.get("RM_PICKED_ACCOUNT") or os.environ.get("RM_PICKED_ACCOUNT")
+    account, why = run_host.bind_account(picked) if runner is subprocess.run or picked else (None, None)
+    if why:
+        return 2, "REFUSED: " + why
     root = state_dir()
-    rec = {"seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
+    rec = {"account": account, "attempt": env.get("RM_ATTEMPT_ID") or uuid.uuid4().hex,
+           "seat": seat, "item": item, "clone": clone, "model": model, "max_s": max_s,
            "budget_usd": float(budget), "at": now, "state": root, "status": "launching", "clone_how": how}
     rec.update({k: v for k, v in (extra or {}).items() if k not in rec})
     if parent_of(os.environ):        # launched from inside another detached run: it reports to that run (run_wakes)
@@ -3033,6 +3055,10 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
             if twin:
                 print(twin)
                 return 2
+            claim = router_claim_refusal(args.item, env) if runner is subprocess.run else None
+            if claim:
+                print("REFUSED: " + claim)
+                return 2
             return _launch_on_host(args, brief, env, runner, reader)
     finally:
         if not os.path.isdir(dest):     # no clone of the item stands here: its lock file goes too
@@ -3042,7 +3068,17 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
 def _launch_on_host(args, brief, env, runner, reader):
     import tempfile
     import run_host
-    facts = (reader or run_host.read_facts)(args.host, args.item, os.environ.get("RM_PICKED_ACCOUNT"))
+    from pathlib import Path
+
+    env = dict(env or {})
+    picked = env.get("RM_PICKED_ACCOUNT") or os.environ.get("RM_PICKED_ACCOUNT")
+    facts = (reader or run_host.read_facts)(args.host, args.item, picked)
+    attempt = env.setdefault("RM_ATTEMPT_ID", uuid.uuid4().hex)
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", attempt):
+        print("REFUSED: invalid launch attempt ID")
+        return 2
+    if account := facts.get("account"):
+        env.setdefault("RM_PICKED_ACCOUNT", account)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
         fh.write(brief)
     try:
@@ -3055,22 +3091,34 @@ def _launch_on_host(args, brief, env, runner, reader):
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5
+        pending = "rm-attempt-" + attempt
+        marker = run_host.record(args.host, args.item, pending, args.model, args.budget_usd, seat=args.seat.upper(),
+                                 next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
+        write_record(dict(marker, pending_receipt=True))
         with open(fh.name, encoding="utf-8") as stdin:
             r = runner(pl["argv"], stdin=stdin, capture_output=True, text=True, timeout=10800)  # budget: class=launch (hang guard; its remote command now runs ./sync: 6.6 s measured 2026-11-25, ssh to SteveDesktop with a real update)
     finally:
         os.unlink(fh.name)
     out = ((r.stdout or "") + (r.stderr or "")).strip()
     if r.returncode == run_host.SYNC_RC and run_host.SYNC_FAILED in out:    # the host's launcher never ran: no record
+        Path(record_path(pending)).unlink(missing_ok=True)
         print(out)      # its own cause line, after the sync's own words
         return 5
     unit = run_host.parse_unit(r.stdout) if r.returncode == 0 else None
+    if not unit:
+        recovered = run_host.lookup_attempt(args.host, attempt, runner=runner)
+        if recovered.kind == "value":
+            unit, account = recovered.value["unit"], recovered.value.get("account")
+            out += "\nRecovered host receipt for " + attempt
     if unit:
         rec = run_host.record(args.host, args.item, unit, args.model, args.budget_usd, seat=args.seat.upper(),
-                              next_act_owner=args.next_act_owner, env=env)
+                              next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
         write_record(rec)
-        out = "DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out)
-    print(out)
-    return r.returncode if r.returncode else (0 if unit else 5)
+        Path(record_path(pending)).unlink(missing_ok=True)
+        print("DETACHED %s\nREMOTE on %s, record %s\n%s" % (unit, args.host, record_path(unit), out))
+        return 0
+    print("COULD NOT LOOK: awaiting host launch receipt for %s\n%s" % (attempt, out))
+    return 5
 
 
 READ_ONLY_ENV = "RM_READ_ONLY"   # a run declared read-only at launch holds no in-game visit (visit_first.py, line 5)
