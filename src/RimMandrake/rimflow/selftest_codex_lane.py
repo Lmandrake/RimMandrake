@@ -632,6 +632,26 @@ def t_a_codex_review_of_new_machinery_ends_in_a_landed_result():
         fxo3 = Fx()
         LD.tick(cfg(), True, fx=fxo3.tick_fx({"R": review_item()}), now=NOW)
         assert fxo3.codex == want, (prior, fxo3.codex)
+    # his code review pause (list_dispatch.json code_review_pause, his card of 2026-11-29 'Pause until the reset', so
+    # that the Claude account lasts): Codex reads the files, which spends no Claude; the Sonnet judge, which does,
+    # waits until the pause lifts. Another switch (a game pause, a family off) sends nothing.
+    paused = LD.PAUSE_PREFIX + "his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset'"
+    fxo4 = Fx()
+    tick({"R": review_item(off=paused)}, fxo4)
+    assert fxo4.codex == ["R"], ("the code review pause held the Codex read, which spends no Claude", fxo4.codex)
+    assert not CL.eligible(review_item(off="game work is paused: x"), CL.check_rx(cfg()), NOW)[0]
+    assert not CL.eligible(item(off=paused), CL.check_rx(cfg()), NOW)[0], "a build is no review"
+    fresh_state()
+    st = {"codex_lane": {"items": {"R": {"state": "built", "kind": "review", "job": rec["job"], "unit": "u",
+                                         "at": NOW - 60}}}}
+    LD._write(os.path.join(LD.sdir(), "state.json"), st)
+    fxo5 = Fx()
+    rd = LD.tick(cfg(), True, fx=fxo5.tick_fx({"R": review_item(off=paused)}), now=NOW)
+    assert fxo5.landers == [] and fxo5.claude == [], ("a judge started under his code review pause", fxo5.landers)
+    assert rd["items"]["R"]["decision"] == "codex_built" and "pause" in rd["items"]["R"]["why"], rd["items"]["R"]
+    fxo6 = Fx()
+    LD.tick(cfg(), True, fx=fxo6.tick_fx({"R": review_item()}), now=NOW + 600)
+    assert len(fxo6.landers) == 1, ("no judge once the pause lifted", fxo6.landers)
     # a fresh reader ticket stays with the Claude lane (t_a_fresh_reader_ticket_stays_with_the_claude_lane); a review
     # ticket of one mod's work waits for that mod's pipeline
     assert not CL.eligible(review_item(home="mod:FlowWorks"), CL.check_rx(cfg()), NOW)[0]

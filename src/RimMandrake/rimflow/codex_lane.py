@@ -210,7 +210,7 @@ def eligible(it, rx, now):
         return False, "its check runs no selftest or acceptance script"
     if it.get("verdict") != "fails":
         return False, "its check does not fail now"
-    if it.get("off") or it.get("off_unreadable"):
+    if it.get("off_unreadable") or (it.get("off") and not review_pause(it)):
         return False, "switched off"
     why = parked(it, now)
     if why:
@@ -230,6 +230,16 @@ def kind_of(it):
     import new_machinery_review as NMR
     eff = str((it or {}).get("effect") or "")
     return "review" if NMR.is_review(it or {}) and eff.startswith(REVIEW_CHECK) else "build"
+
+
+def review_pause(it):
+    """-> the code review pause's text when it alone switches off this review ticket, else None. His card of 2026-11-29
+    ('Pause until the reset') holds reviews so that the Claude account lasts: the Codex read spends no Claude and goes;
+    the Sonnet judge, which does, waits until the pause lifts (plan(): codex_built). Item
+    RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS."""
+    import list_dispatch as LD
+    off = str((it or {}).get("off") or "")
+    return off if off.startswith(LD.PAUSE_PREFIX) and kind_of(it) == "review" else None
 
 
 def review_paths(effect):
@@ -308,8 +318,12 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         if r.get("state") == "built":
             out["take"].append(iid)
             pw = parked(items[iid], now)
+            rp = review_pause(items[iid])
             if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
                 row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
+            elif rp:        # his code review pause holds the Claude judge; Codex's read waits, built
+                row(iid, "codex_built", "Codex read the files; the Sonnet judge waits for the code review pause "
+                    "to lift: %s" % _one(rp, 200))
             elif over:
                 row(iid, "codex_built", "Codex's result passes its check; the lander waits: %s" % owhy)
             elif account[0]:

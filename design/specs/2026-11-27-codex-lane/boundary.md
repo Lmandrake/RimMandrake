@@ -123,7 +123,10 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   with its receipt id is `built`; its Sonnet judge's brief marks each clean file by that id, publishes the review
   record shard, files the fresh reader of each fix, and closes the ticket when its check holds. An answer with no
   receipt id is void. A review ticket whose one try went by the build route (`failed`) gets one review try; a failed
-  review try is final. Failure that happened, 2026-11-30 and 2026-12-01: six such tickets went to Codex as builds and
+  review try is final. His code review pause (`list_dispatch.json` `code_review_pause`, his card of 2026-11-29
+  'Pause until the reset', so that the Claude account lasts) holds the Sonnet judge, which spends Claude: the result
+  stays `built` (`codex_built`, the pause on the row) until the pause lifts. The Codex read spends no Claude and goes
+  under the pause. Any other switch (a game pause, a family off) sends nothing. Failure that happened, 2026-11-30 and 2026-12-01: six such tickets went to Codex as builds and
   ended `failed` (DIRTY ... never marked clean), since no build writes a review record (item
   `RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS`).
 - **the lane sends at the burn rate**: the shipped settings send `max_live` builds and `max_live_reviews` reviews in
