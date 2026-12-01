@@ -24,8 +24,10 @@ def check(ok, what):
         FAILS.append(what)
 
 
-def run(base, floor, clones=None, slot_rules=None):
-    env = dict(os.environ, RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
+def run(base, floor, clones=None, slot_rules=None, slots=2):
+    # the machine's own settings never reach the fake pool: SteveDesktop's testcentre_env.sh sets RM_TREECHECK_SLOTS=1
+    # (one check tree since 2026-11-30), and with it inherited 4 checks written for 2 slots read red there
+    env = dict(os.environ, RM_TREECHECK_SLOTS=str(slots), RM_POOL_ROOM_DISK=base, RM_POOL_ROOM_CLONES=clones or os.path.join(base, "clones"),
                RM_POOL_ROOM_KEPT=os.path.join(base, "kept"), RM_POOL_ROOM_STATE=os.path.join(base, "state"),
                RM_POOL_ROOM_STORE=os.path.join(base, "store.git"),
                RM_POOL_ROOM_SLOT_RULES=slot_rules or os.path.join(base, "no-slot-rules.json"))
@@ -182,6 +184,11 @@ def t_a_new_clone_counts_at_a_slim_clones_size():
           and abs(rec.get("kept_trees_owed_gb", 0) - 0.03) < 0.005 and os.path.exists(okf),
           "1 GB over the floor: ROOM, each new clone counted at a slim clone's size, the second machine tree reserved, "
           "the lock not counted, the ok reading written (%s)" % rec.get("why"))
+    os.remove(okf)
+    rc, rec, okf = run(base, round(free - 1.0, 3), slots=1)
+    # one tree-check slot (SteveDesktop since 2026-11-30): the one kept tree is there, so no tree is owed
+    check(rc == 0 and rec.get("kept_trees_owed_gb") == 0 and rec.get("verdict") == "ROOM" and os.path.exists(okf),
+          "one tree-check slot and its kept tree there: no check tree owed, ROOM (%s)" % rec.get("why"))
     os.remove(okf)
     rc, rec, okf = run(base, round(free - 0.1, 3))     # 100 MB above the floor: 3 or so more, short of 10
     check(rc == 1 and rec.get("verdict") == "SHORT" and rec.get("runs_it_holds", 99) < 10 and not os.path.exists(okf),
