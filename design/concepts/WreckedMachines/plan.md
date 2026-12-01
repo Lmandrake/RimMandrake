@@ -149,6 +149,8 @@ later versions is in `version/next_version/README.md`.
   the build. Every line that exists ships on. 0.1.0 passes only with all 20 machines in the set (check
   `C_onboarded_set`). That is a build rule of this plan, and it keeps bar `levels_told_apart` true for every
   ancient machine.
+- **The art method for one machine in its grades and facings** (Pristine in every facing first, then each grade on
+  south, then each grade's other facings in one sheet edit): `art_method_pristine_grades_facings.md` beside this page.
 - **The base game's hand-outs** (call B of turn 5). Odyssey, Ideology and Anomaly name the two base-game machines in
   loot and reward lists by defName. A patch that matches nothing logs nothing, so `sc_no_handouts` reads the
   generators' output and not the absence of an error.

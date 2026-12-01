@@ -390,6 +390,10 @@ Numbers and method: `references/building_camera_perspective.md`.
 
 For facings, mirroring, Spastic appendages and flight frames, read the `rimworld-sprite-facings` skill.
 
+To draw one machine in several grades of wear (Wrecked, Kludged, Refurbished, Pristine) and in four facings, read
+`references/one_machine_grades_and_facings.md`: Pristine in every facing first, then each grade on south, then each
+grade's other facings in one edit of one sheet.
+
 ## Before filing a job through the artpipe queue
 
 - 🔴 **`reference=` on an artpipe job triggers reskin-validate.** That check tests pixel-fidelity against the OLD sprite.

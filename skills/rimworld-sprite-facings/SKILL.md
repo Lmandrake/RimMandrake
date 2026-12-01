@@ -245,10 +245,17 @@ picture, each facing gets a quarter of the budget:
 generated well above target and then area-averaged down. At 1.2× there is nothing to average.
 
 The sheet also did some things well, so this is a trade and not a failure. The sheet held the 2×2 layout, and kept the
-viewing direction of each cell. Its four panels were more alike in style than four independent runs. The sheet still did
-not deliver verifiable damage correspondence between views.
+viewing direction of each cell. Its four panels were more alike in style than four independent runs. That sheet (the smelter,
+four facings drawn in one pass) did not deliver verifiable damage correspondence between views.
 
-**Recommendation: generate each facing individually, anchored to a chosen sibling.** Ask for a match on palette,
+**A sheet that DEGRADES four accepted Pristine facings in one edit does deliver it.** On the FlowWorks tar refinery, one
+edit of a 2×2 sheet of the four Pristine facings, with the accepted south of the grade as image 2 and a list of the
+wounds that are the same in every picture, passed a blind turning check with no flaw for each worn grade. One facing at
+a time had kept a turning flaw. Each facing got a cell of about 496 px, enough for that machine at the game's size. The
+method: `../generating-rimworld-sprites/references/one_machine_grades_and_facings.md`.
+
+**Recommendation: generate each NEW facing individually, anchored to a chosen sibling.** To wear one machine down
+across its facings, use the degrade sheet above. Ask for a match on palette,
 material and damage language. That buys most of the consistency at full resolution. The ways to anchor:
 
 - **Through the art daemon: `derive_from`.** The job attaches the accepted master as its image. A job attaches one
@@ -266,7 +273,8 @@ material and damage language. That buys most of the consistency at full resoluti
 
 **Codex `edit` hangs on roughly one call in four, with no error of its own.**
 
-- Cap `--timeout` near **105 s**. A good call returns in 79–93 s.
+- Leave `--timeout` at its default (a hang guard). Good calls of 59 to 136 s were measured on the tar refinery (its
+  call logs), so a 105 s cap kills good calls.
 - Run one call at a time in the foreground. When a call fails, run the same call again. Do not put the retry loop inside
   a batch script.
 - **The full measurement, the budgeting table and the harness bug that made the hang look worse than it is live in

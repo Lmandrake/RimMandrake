@@ -61,15 +61,13 @@ the game draws west as the mirrored east, east as the mirrored west, south as
 the north and north as the south. Those facings get no picture and no brief;
 `HOLES.txt` in each tier folder lists them.
 
-| Machine | Wrecked | Kludged |
-|---|---|---|
-| AutomatedSmelter | 4/4 approved | 4/4 approved |
-| Autoloom | pilot, see below | pilot, see below |
-| every other row | not started | not started |
+Every row of the register except the component has its Wrecked and Kludged
+pictures in `Textures/WreckedMachines/`, each kept by an art judge that did not
+make it. The judge's record of each machine is
+`design/concepts/WreckedMachines/version/evidence/art/<Short>.json`.
 
-Owed but not started: a Wrecked and a Kludged picture of the vanometric power
-cell and of the psychic emanator, and the component icon. Their briefs are
-written by the same grabber.
+Owed: the component icon. The item still draws the base game's
+`ComponentSpacer` picture, tinted.
 
 Open questions for the owner:
 - The Autofarmer's texture folder also holds `AutofarmerBase_*` files. They
@@ -88,6 +86,10 @@ smelter and rejected on measurement: each facing got about 393,000 px, 1.2x
 oversampling against a 512x640 sprite, where one facing per call gets about
 1,574,000 px, 4.8x. Crisp sprites come from generating well above the target
 and area-averaging down.
+
+A different job, one machine worn down through its grades in all four facings
+from a Pristine picture, uses one edit of a 2x2 sheet of the four Pristine
+facings: `design/concepts/WreckedMachines/art_method_pristine_grades_facings.md`.
 
 Run every command from `src/RimMandrake/WreckedMachines/`. `--root DIR` (or the
 environment variable `WM_ART_ROOT`) points every tool at a work folder outside
