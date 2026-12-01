@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src" / "RimMandrake" / "Utils"))
 from run_selftests import PER_TEST_TIMEOUT_S  # noqa: E402
 
+SUITE = "selftest_flowworks_stock.py"   # the script's file name: a git grep for the bare word is not a call of it
 CALLS = {"run", "check_output", "check_call", "call", "Popen"}
 
 
@@ -32,7 +33,7 @@ def tight_calls(src: str, name: str) -> list[str]:
     """Calls of the stock suite in src whose own deadline is below the hang guard (empty = none)."""
     tree = ast.parse(src)
     # names bound to an expression that names the stock suite (STOCK = HERE / ... / "selftest_flowworks_stock.py")
-    aliases = {t.id for n in ast.walk(tree) if isinstance(n, ast.Assign) and "selftest_flowworks_stock" in ast.unparse(n.value)
+    aliases = {t.id for n in ast.walk(tree) if isinstance(n, ast.Assign) and SUITE in ast.unparse(n.value)
                for t in n.targets if isinstance(t, ast.Name)}
     out = []
     for n in ast.walk(tree):
@@ -40,7 +41,7 @@ def tight_calls(src: str, name: str) -> list[str]:
                 and (n.func.attr if isinstance(n.func, ast.Attribute) else n.func.id) in CALLS):
             continue
         argv = ast.unparse(n.args[0])
-        if "selftest_flowworks_stock" not in argv and not any(
+        if SUITE not in argv and not any(
                 isinstance(x, ast.Name) and x.id in aliases for x in ast.walk(n.args[0])):
             continue
         for k in n.keywords:
@@ -68,6 +69,8 @@ def main() -> int:
         fails.append("can-fail: a planted timeout=580 call of the stock suite reads green")
     if tight_calls(PLANTED.replace("timeout=580", "timeout=None"), "planted-none"):
         fails.append("a timeout=None call reads red")
+    if tight_calls('subprocess.run(["git", "grep", "-l", "selftest_flowworks_stock"], timeout=60)', "planted-grep"):
+        fails.append("a git grep for the suite's name reads as a call of the suite")
     r = subprocess.run(["git", "-C", str(ROOT), "grep", "-l", "selftest_flowworks_stock", "--", "src/**/selftest*.py"],
                        capture_output=True, text=True, timeout=600)
     files = r.stdout.split()
