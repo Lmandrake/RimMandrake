@@ -10,6 +10,13 @@ SteveDesktop (snapshot `snapshot-bash-1796029413251-ruu63r.sh`): the snapshot ex
 `./publish` read none of those settings. Its door checks took two slots and made a text tree, where the machine keeps
 one check tree by the owner's card of 2026-11-29.
 
+The same file sets the machine's game paths (`RM_STEAMAPPS`, `RM_GAME_USERDATA`, `RM_GAME_LOGDIR`, `RM_DATA_ROOT`,
+`RM_INSTANCES_ROOT`, and `WSLENV`, which carries their `/p` forms into a `python.exe` child). Measured 2026-12-01 on
+SteveDesktop (item `RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN`): a unit without them read
+Archmagi's `C:\Program Files (x86)\Steam` folder, an unrelated install there with no `Data` or workshop folder, so every
+tier read "missing" and `overmeasure.py` could not judge Gimme Some Slack's checks. `build_match._resolve_tier` now names
+an install with no `Data` folder as unset game paths (test in `src/RimMandrake/rimflow/selftest_build_match.py`).
+
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-launcher-that-has-the-settings.** The process that runs `detached_helper.py launch` has the machine's settings in
@@ -26,6 +33,9 @@ one check tree by the owner's card of 2026-11-29.
 
 - **a-run-carries-its-machines-settings.** Each `MACHINE_ENV` variable that the launcher's environment sets goes into
   the run's unit (`--setenv`), and into its return unit. A variable that the launcher does not set is not added.
+- **a-run-carries-its-machines-game-paths.** The game-path variables of `MACHINE_ENV` that the launcher sets go into the
+  run's unit. A named game's own value (`game_instance.env`: its `RM_GAME_USERDATA`, `RM_GAME_LOGDIR`, `WSLENV`) stands,
+  and each name is set once.
 
 ## LIMITS
 

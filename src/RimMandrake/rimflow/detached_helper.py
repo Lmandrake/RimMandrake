@@ -908,12 +908,18 @@ def stop_candidates(rec, name, run_clone_last=False):
 # .bashrc sources): the pool's disk floor and the machine's tree-check slots (one check tree there, his card of 2026-11-29).
 # A run's Bash tool runs a non-interactive bash from Claude Code's shell snapshot, which exports PATH only, so a launch
 # carries each one its own environment sets into the unit (RIMMANDRAKE_WIDEN_STEVEDESKTOP_WORK_DISK_EIGHTY_GIG_CAPS_RUNS).
-MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS")
+# The same file sets the machine's game paths (game_paths.py): without them a unit there read Archmagi's C:\ Steam
+# folder, an unrelated install on SteveDesktop with no Data or workshop folder, so every tier read "missing" and a Stage 6
+# brief built there owed 21 Gimme Some Slack checks a rerun (RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN,
+# measured 2026-12-01). WSLENV carries the /p forms of those paths into a python.exe child.
+MACHINE_ENV = ("RM_POOL_FLOOR_GB", "RM_TREECHECK_SLOTS", "PUBLISH_TEXT_IN_SLOT", "RM_PUBLISH_CHECK_SLOTS",
+               "RM_STEAMAPPS", "RM_GAME_USERDATA", "RM_GAME_LOGDIR", "RM_DATA_ROOT", "RM_INSTANCES_ROOT", "WSLENV")
 
 
-def machine_setenv():
-    """-> systemd-run --setenv arguments for each MACHINE_ENV variable this process's environment sets."""
-    return sum((["--setenv", "%s=%s" % (k, os.environ[k])] for k in MACHINE_ENV if os.environ.get(k)), [])
+def machine_setenv(skip=()):
+    """-> systemd-run --setenv arguments for each MACHINE_ENV variable this process's environment sets. skip: the names the
+    run's own game environment sets (a named game's RM_GAME_USERDATA, its WSLENV): the game's own value stands."""
+    return sum((["--setenv", "%s=%s" % (k, os.environ[k])] for k in MACHINE_ENV if os.environ.get(k) and k not in skip), [])
 
 
 def return_argv(rec):
@@ -1569,6 +1575,7 @@ def launch_argv(rec, msg, claude):
         cmd = spend_watchdog.wrap(cmd, rec["budget_usd"], python="python3")
         mine = os.path.join(clone, "src", "RimMandrake", "rimflow", "spend_watchdog.py")
         cmd[1] = mine if os.path.exists(mine) else cmd[1]     # the clone's own copy, as with claude_bounded.sh
+    genv = game_env(rec.get("env"))     # a named game's own paths beat the machine's (machine_setenv skips them)
     return ["--user", "--quiet", "--collect",      # systemd-run's arguments; control.launch_unit names the unit
             # append:, never file: — file: hands every ExecStopPost the file at offset 0 and finish's line overwrote the
             # head of claude's JSON (RIMMANDRAKE_KEEP_RUN_RESULT_WHOLE_FINISH_WRITES_OVER); finish also moves its own
@@ -1584,8 +1591,8 @@ def launch_argv(rec, msg, claude):
             "--setenv", "CLAUDE_SCOPE_UNIT=" + scope_name(seat, unit)[:-len(".scope")],
             "--setenv", "RM_ROLE_UNIT=" + unit, "--setenv", "RM_DETACHED_UNIT=" + unit,
             "--setenv", "RM_DISPATCHER_STATE=" + rec["state"],
-            *sum((["--setenv", "%s=%s" % kv] for kv in sorted(game_env(rec.get("env")).items())), []),
-            *machine_setenv(),
+            *sum((["--setenv", "%s=%s" % kv] for kv in sorted(genv.items())), []),
+            *machine_setenv(skip=genv),
             *(["--setenv", "BASH_MAX_TIMEOUT_MS=%d" % BASH_MAX_MS] if BASH_MAX_MS else []),
             *(["--setenv", "CLAUDE_SCOPE_RUNTIME_MAX=%d" % bound, "-p", "RuntimeMaxSec=%d" % bound] if bound else []),
             # the ExecStopPost steps run inside this bound: finish's note (120 s) and publish (300 s), wrapup and the

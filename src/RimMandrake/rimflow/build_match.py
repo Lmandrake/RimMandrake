@@ -797,6 +797,9 @@ def _resolve_tier(t, installed, mods_dir=None):
     try:
         if MB.tier_def(t) is None:
             return None, "modset_builder has no tier %s" % t
+        if not os.path.isdir(MB.DATA):      # not a list of missing mods: the paths name the wrong install (2026-12-01)
+            return None, ("the game install this process reads has no Data folder (%s): this machine's game paths are "
+                          "unset (RM_STEAMAPPS; on SteveDesktop, infrastructure/stevedesktop/testcentre_env.sh)" % MB.DATA)
         if not installed:
             installed.append(MB.scan(mods_dir, keep=True) if mods_dir else MB.scan(keep=True))
         ordered, missing, refusals = MB.resolve_tier(t, installed[0])

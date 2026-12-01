@@ -350,6 +350,7 @@ def io_checks(tmp):
 
     class FakeMB:
         refuse = False
+        DATA = tmp          # the game install's Data folder (_resolve_tier reads it first)
 
         @staticmethod
         def tier_def(t):
@@ -371,14 +372,20 @@ def io_checks(tmp):
         first = (f1("bridge"), f1("other"), f1("bridge"))
         FakeMB.refuse = True
         again = B.tier_lister(live)("bridge")
+        FakeMB.DATA, scans0 = os.path.join(tmp, "no-such-install", "Data"), calls["scan"]
+        unset = B.tier_lister(live)("bridge")
     finally:
         if real is None:
             sys.modules.pop("modset_builder", None)
         else:
             sys.modules["modset_builder"] = real
-    check(first[0] == (["ludeon.rimworld"], None) and calls["scan"] == 2 and again[0] is None and "gone.mod" in again[1],
+    check(first[0] == (["ludeon.rimworld"], None) and scans0 == 2 and again[0] is None and "gone.mod" in again[1],
           "one reading scans the installed mods once; the next reading sees a mod gone and refuses the tier "
-          "(scans %d, then %s)" % (calls["scan"], again))
+          "(scans %d, then %s)" % (scans0, again))
+    # RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN (2026-12-01): a unit on SteveDesktop without the
+    # machine's game paths read an install with no Data folder, and the tier read as a list of missing mods
+    check(unset[0] is None and "no Data folder" in unset[1] and "RM_STEAMAPPS" in unset[1] and calls["scan"] == scans0,
+          "an install with no Data folder names the unset game paths, not missing mods, and scans nothing: %s" % (unset,))
 
     # ---- RIMMANDRAKE_READ_TIER_LIST_FROM_EVERY_GAME_INSTALL_HERE: the tier's list on this machine's other install -----
     other = os.path.join(tmp, "b", "Mods")
@@ -387,6 +394,7 @@ def io_checks(tmp):
 
     class TwoMB:
         gone = False
+        DATA = tmp
 
         @staticmethod
         def tier_def(t):

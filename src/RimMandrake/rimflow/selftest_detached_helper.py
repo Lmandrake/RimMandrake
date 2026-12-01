@@ -1642,6 +1642,50 @@ def t_a_run_carries_its_machines_settings():
                                                                        "RM_POOL_FLOOR_GB", "RM_PUBLISH_CHECK_SLOTS")]))
 
 
+def t_a_run_carries_its_machines_game_paths():
+    """RIMMANDRAKE_RESOLVE_MOD_LISTS_ON_STEVEDESKTOP_TWENTY_ONE_CHECKS_RERUN (measured 2026-12-01): a unit on SteveDesktop
+    got no RM_STEAMAPPS, so game_paths read Archmagi's C:\\ Steam folder (an unrelated install there), every tier read
+    "missing", and a Stage 6 brief built there owed 21 checks a rerun. The launch carries the machine's game paths that
+    its environment sets; a named game's own path (game_instance.env) stands, and is set once."""
+    calls, run = recorder()
+    saved = {k: os.environ.get(k) for k in DH.MACHINE_ENV}
+    real_env = DH.game_env
+    b_env = {"RM_GAME_INSTANCE": "b", "RM_GAME_USERDATA": "/inst/b/data", "WSLENV": "RM_GAME_INSTANCE:RM_GAME_USERDATA/p"}
+    try:
+        for k in DH.MACHINE_ENV:
+            os.environ.pop(k, None)
+        os.environ.update(RM_STEAMAPPS="/mnt/d/SteamLibrary/steamapps", RM_GAME_USERDATA="/mnt/c/low/a",
+                          RM_DATA_ROOT="/mnt/d/RimTest/data", WSLENV="RM_STEAMAPPS/p:RM_GAME_USERDATA/p")
+        rc_a, _ = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Short brief.", "sonnet", 600, 5, now=T0 + 954,
+                            runner=run, known=KNOWN, clone=CLONE)
+        n_a = len(calls)
+        DH.game_env = lambda env: dict(b_env)
+        rc_b, _ = DH.launch("BENCH", "SOME_ITEM_TO_BUILD", "Short brief.", "sonnet", 600, 5, now=T0 + 955,
+                            runner=run, known=KNOWN, clone=CLONE)
+    finally:
+        DH.game_env = real_env
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def setenv(cs):
+        argv = next((c[0] for c in cs if c[0][0].endswith("systemd-run")), [])
+        return [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--setenv"]
+    ea, eb = setenv(calls[:n_a]), setenv(calls[n_a:])
+    users_b = [e for e in eb if e.startswith("RM_GAME_USERDATA=")]
+    wsl_b = [e for e in eb if e.startswith("WSLENV=")]
+    check(rc_a == 0 and rc_b == 0 and "RM_STEAMAPPS=/mnt/d/SteamLibrary/steamapps" in ea
+          and "RM_GAME_USERDATA=/mnt/c/low/a" in ea and "RM_DATA_ROOT=/mnt/d/RimTest/data" in ea
+          and "WSLENV=RM_STEAMAPPS/p:RM_GAME_USERDATA/p" in ea
+          and users_b == ["RM_GAME_USERDATA=/inst/b/data"] and wsl_b == ["WSLENV=" + b_env["WSLENV"]]
+          and "RM_STEAMAPPS=/mnt/d/SteamLibrary/steamapps" in eb,
+          "a-run-carries-its-machines-game-paths: the unit gets the machine's game paths, and a named game's own path "
+          "stands, once (rc %s/%s, a %s, b %s)" % (rc_a, rc_b, [e for e in ea if e.startswith(("RM_STEAM", "RM_GAME_U",
+                                                                                             "WSLENV"))], users_b + wsl_b))
+
+
 def test_resumed_part():
     """RIMMANDRAKE_COUNT_RESUMED_RUN_TOKENS_ONCE_SESSION_TOTAL_LOGGED (measured 2026-11-19: 26 of 26 resumed runs
     recorded their whole session): a resumed run's result reports the session so far; finish records its own part."""
@@ -2093,6 +2137,7 @@ def main():
     test_long_brief()
     t_a_brief_never_rides_in_a_wrappers_argv()
     t_a_run_carries_its_machines_settings()
+    t_a_run_carries_its_machines_game_paths()
     test_owed_close()
     t_a_run_that_gives_its_item_to_a_mod_leaves_it_parked_on_the_mod()
     test_hook_points_here()
