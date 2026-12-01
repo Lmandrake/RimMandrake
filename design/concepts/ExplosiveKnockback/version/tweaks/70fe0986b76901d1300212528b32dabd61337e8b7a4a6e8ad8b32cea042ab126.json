@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "70fe0986b76901d1300212528b32dabd61337e8b7a4a6e8ad8b32cea042ab126",
+  "mod": "ExplosiveKnockback",
+  "version": "0.2.0",
+  "subject": "Check that live rules forward the rebound setting",
+  "paths": [
+    "design/concepts/ExplosiveKnockback/checks/selftest_rebound_setting_passthrough.py"
+  ],
+  "reads": [
+    "gemini"
+  ],
+  "offline": {
+    "design/concepts/ExplosiveKnockback/checks/selftest_rebound_setting_passthrough.py": {
+      "ran": true,
+      "result": "PASS",
+      "rc": 0,
+      "last": "PASS: Rules() forwards the configured rebound percentage",
+      "command": "python3 design/concepts/ExplosiveKnockback/checks/selftest_rebound_setting_passthrough.py",
+      "build": "a8b280e26b411d9f963f",
+      "at": "2026-12-01T23:15:44+00:00",
+      "margins": [],
+      "seconds": 0.023
+    }
+  },
+  "visual": false,
+  "deferred": [],
+  "at": "2026-12-01T23:16:56+00:00"
+}
