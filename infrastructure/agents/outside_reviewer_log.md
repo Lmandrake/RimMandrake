@@ -1108,3 +1108,10 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_CC73C88D57_WITH_FRESH_EYES   Tue Dec  1 11:15:14 PST 2026
+- files: src/RimMandrake/Utils/selftest_scratch_reap_preserve_enomem.py
+- result: CLEAN
+- what: Read `selftest_scratch_reap_preserve_enomem.py` (166 lines) whole. Verified `boundary_check.py` against `design/specs/2026-11-28-reap-preserve-transient/boundary.md` (4 of 4 promises covered) and ran the selftest (PASS). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
