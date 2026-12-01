@@ -1,0 +1,65 @@
+# Central Control Store Deep Code Review
+
+> Conducted 2026-12-01 01:46 AM PST on Work Desktop (read-only audit, session `347e25ee-32c3-4c4c-bf8c-10491d828bf8`).
+
+**Test & Verification Summary:**
+- `selftest_control_settings.py`: **19/19 PASS** both plain and under `RM_DOOR_NO_LIVE_READS=1`.
+- `selftest_control_acts_export.py`, `selftest_pipeline_control.py`, `selftest_work_starters_census.py` (6/6), `selftest_mod_owner_hold.py`, `selftest_pipeline_pause.py`, `selftest_dispatcher_control_off_not_failure.py`, `selftest_bridge_take_pipe_hold.py`, `selftest_pipe_off_end.py` (7/7), `selftest_tests_read_no_live_settings.py`, `control_acts_export_breaks_accept.py` (8/8): **ALL PASS**.
+- `boundary_check.py`: `2026-11-29-one-control-store/boundary.md` **19/29 covered, 10 planned** (`RC=0`); `2026-11-18-pipeline-control-surface/boundary.md` **40/40 covered** (`RC=0`).
+- **Live export restore check:** `control_settings.py restore --from infrastructure/state/control/acts.jsonl --to /tmp/rm_test_restore_check.db` replayed all **410 live acts** cleanly (`restored revision 410`, `RC=0`).
+- `selftest_control.py` & `control_promise_breaks_accept.py`: `/proc` & `systemd` checks are Linux-only (fail on macOS), **except** 5 planted-fault patches in `control_promise_breaks_accept.py` have drifted out of sync with `control.py`/`model.py`/`mod_owner_hold.py` (noted below).
+
+### Significant Bugs (Real Impact — Especially Before Step 1 Migration Lands)
+
+1. **`control.condition()` (`ExecCondition`) never re-checks `spec["settings"]` — admitted runs bypass a freshly committed `pipe set` steering act**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control.py:1787-1789` (`_admit`) vs `1841-1862` (`condition`)
+   - `_admit` verifies `S.admission_refusal(c, spec["settings"])`, and `control.py`'s pause-ordering contract promises that a switch/steering act binds even for runs already admitted in systemd before `ExecCondition` executes. However, `condition()` ONLY checks `blocking_run()` (`switches` table) and never calls `S.admission_refusal(c, spec["settings"])`, and `control_settings.set_values()` never cancels admitted runs whose `spec["settings"]` changed. Once `ticket_lane.enabled` / `game_work_pause.on` / `code_review_pause.on` move into `settings`, a run admitted milliseconds before `pipe set ticket_lane.enabled false` will launch right past the steering act.
+   - **Fix:** Re-check `S.admission_refusal(c, spec["settings"])` inside `condition()`'s transaction (refusing and releasing reservations if any setting changed, and returning `2` on `SettingUnreadable`).
+2. **`control_settings.py census` (`_legacy_readers`) has guaranteed false-positives AND false-negatives that will block Step 1 (`ticket-lane-steering`) from landing**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control_settings.py:475-523`
+   - **Verified live** by running `control_settings.py census`: it already falsely flags unrelated files (e.g., `/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/install_wt_seat_profiles.py` reading `sr.get("enabled")` and `/Users/mandrake/dev/RimMandrake/src/RimMandrake/Utils/slot_allocator.py` reading `rules["advisory"]["enabled"]`) as "legacy settings readers for `ticket_lane.enabled`" purely because they transitively import a module mentioning `"list_dispatch.json"` and access `"enabled"` on an unrelated dict.
+   - Because `list_dispatch.json` remains in git for ~20 non-step-1 keys (`codex_lane`, `bundle_hold_h`, `code_review_pause.id_patterns`, `hosts.SteveDesktop.min_left_pct`), `list_dispatch.py` will still mention `"list_dispatch.json"`, and `_legacy_readers` only checks the top-level `d.key[0]` (`"enabled"`, `"code_review_pause"`, `"hosts"`). Therefore `census --step ticket-lane-steering` will fail with RC=1 even after every real reader is migrated!
+   - Conversely, lines 487–491 (`elif isinstance(node, ast.ImportFrom): if node.module: imports.add(node.module.rsplit(".", 1)[-1])`) miss `from rimflow import list_dispatch` (recording `"rimflow"` instead of `"list_dispatch"`), creating a blind spot, and `by_module` keys by bare stem (`Path(path).stem`), colliding modules with the same basename across directories.
+   - **Fix:** Track full module paths, record imported names from `from pkg import mod`, check nested key paths (not just `d.key[0]`), and only flag modules that actually read the specific migrated key path from the settings file (not arbitrary `.get("enabled")` dicts via transitive imports).
+3. **`control.undo()` of a `pipe stop` act tells the agent `"Carry on with your work as before"` while leaving the run permanently VOIDED in `voids`, `voids.jsonl`, and `faults`**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control.py:1351-1384` (`_undo` of `kind == "stop"`) vs `2373-2385` (`stop`) and `935-938` (`settle`)
+   - `pipe stop --write-now` / `--at-easy-spot` immediately inserts a row in `voids`, releases held reservations as `fail_system` (inserting a `faults` row), voids charged reservations, and appends a `void` line to `voids.jsonl`. When the Conductor later runs `./pipe undo <stop_act_id>`, `_undo` withdraws the `stops` order and lifts the switch, instructing the agent to continue working — **but never removes the `voids` row, never restores the reservation, never unvoids `voids.jsonl`, and leaves the `faults` row counting toward `FAULT_LIMIT`**. When the agent finishes, `settle(run, valid=True)` silently returns `0` because of `voids`, and dispatch books still discard the run as void.
+   - **Fix:** Either defer voiding/releasing reservations until the run actually ends on the stop (matching `order_runs`), OR revert the stop's `voids`/`faults`/reservation release and record an unvoid in `voids.jsonl` when `undo` withdraws an unobeyed stop.
+4. **`pipe_off_end.sweep()` has a TOCTOU race that can lift a brand-new `pipe off --owner-said "..."` switch**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/pipe_off_end.py:147-162`
+   - `sweep()` reads `C.switches()`, runs `check(end)` (which for `cmd:` can run up to `CMD_DEADLINE_S` seconds), and then calls `C.switch(s["scope"], False, ...)` unconditionally without verifying `switches.act == s["act"]`. If the owner or Conductor replaces the switch on `s["scope"]` (e.g., with a new `pipe off --owner-said "..."` or different reason) while `check()` runs, `sweep()` immediately deletes the new switch.
+   - **Fix:** Pass `expect_act=s["act"]` into `control.switch()` and verify `old["act"] == expect_act` inside `txn()`.
+5. **`control_settings._check_rules()` deadlocks `migrate(step)` if a cross-setting rule ever spans two migration steps**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control_settings.py:302-309, 329, 410`
+   - During `migrate(step)`, `_write()` calls `_check_rules(conn, values)`, which executes `setting(name, conn=conn)` for every other setting in `rule.settings`. If any rule relates a setting in step A to a setting in step B (not yet migrated), `setting()` raises `SettingMissing`, making it impossible to migrate either step first.
+   - **Fix:** In `_check_rules`, during `imported` only enforce rules whose other `rule.settings` already have rows in `settings` (or require all settings of a rule to migrate in one step and validate that in `registry()`).
+6. **`control_settings.undo_in_transaction()` checks only current *value*, not `settings.act`, allowing undo to skip over later acts that cycled back to the same value**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control_settings.py:353-360`
+   - If act 1 changed `A: 1 -> 2`, act 2 changed `A: 2 -> 3`, and act 3 changed `A: 3 -> 2`, `./pipe undo ct_000001` sees current value `2 == 2` and succeeds, overwriting act 3 instead of refusing `"Undo the later change first"` (even though line 357 already queries `SELECT act FROM settings`).
+   - **Fix:** Check `row["act"] == act["id"]` (in addition to value equality).
+7. **`mod_owner_hold.load()` uses `out.setdefault()`, letting a stale `mod_owner_hold.json` mirror override newer store `owner` rows (including `allow-design`)**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/mod_owner_hold.py:134-144`
+   - Because `out` is seeded from `mod_owner_hold.json` and store rows are merged with `out.setdefault(key(m), row)`, if a mod is already in the JSON file and then `mod_owner_hold.py allow-design` or a new `hold` writes to the store (and the mirror write fails or another clone hasn't pulled yet), `load()` discards the authoritative store row (including `design_allowed` and `"store": True`).
+   - **Fix:** Let store `owner` rows (`row.get("store")`) overwrite file rows (`out[key(m)] = row`), while keeping `setdefault` for `control` (`pipe off`) rows so owner holds retain precedence over control offs.
+8. **`delegated_digest.py` prints `./pipe undo <act_id>` for non-undoable store act kinds (`void`, `hold`, `lift`, `on`, `queue`, `model`, `allow_design`, `escalate`)**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/delegated_digest.py:646-650` (vs `control.py:1286-1386`)
+   - `_store_page()` omits the undo command only when `act["kind"] == "import"`, printing broken `./pipe undo ct_...` commands that `control.undo()` explicitly refuses for all non-undoable kinds.
+   - **Fix:** Emit `./pipe undo` only for kinds `control.undo()` actually supports (`set`, `undo`, `add`, `reset`, `limit`, `grant`, `off`, `stop`), and print the actual reversal command (or `"no undo"`) for the rest.
+9. **`control_settings.handles_set()` misroutes `./pipe set` edge cases (negative values / `--by-card` on legacy `MOD RESOURCE N` / `--help`)**
+   - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control_settings.py:624-642, 651-683`
+   - Passing a negative value without `--` (e.g. `./pipe set <name> -1 --why "..."`) makes `argparse` fail with `unrecognized arguments: -1`; passing `--by-card` with legacy 3-positional `MOD RESOURCE N` routes it into `control_settings.pipe()` where it fails on odd pair count; `./pipe set --help` hides the legacy form.
+   - **Fix:** Dispatch on `positions[0] in DECLARATIONS` / explicit dotted-name shape (and support negative numbers without requiring `--`, e.g., custom pair parsing or `parse_intermixed_args` handling).
+10. **`control.py`: `/proc/<pid>` existence checks in `_reap()`, `_admit()`, and `reconcile()` treat zombie processes (`Z`) as alive and have no PID-reuse (`pid_start`/`boot_id`) guard**
+    - `/Users/mandrake/dev/RimMandrake/src/RimMandrake/rimflow/control.py:893, 1798, 2052` (contrast `_alive()` at line 2182 which *does* parse `/proc/<pid>/stat` for `Z`/`X`)
+    - On Linux, a dead zombie still has `/proc/<pid>`, and after a crash/reboot a reused PID keeps a stale reservation or admitted run permanently locked out of reaping.
+    - **Fix:** Use `_alive(pid)` (checking `Z`/`X`) and store `pid_start` + `boot_id` on `runs` and `reservations`.
+
+### Low / No-Impact Findings — Central Control Store *(likely not significant due to low impact or frequency)*
+- `control.py:151, 248-266`: `settings.act REFERENCES acts(id)` is declared, but neither `init()` nor `connect()` sets `PRAGMA foreign_keys = ON`, so the FK constraint is unenforced; also `connect()` checks `os.access(p, os.R_OK | os.W_OK)` even for `read()`, blocking read-only views.
+- `control.py:777-778`: `lift_owner()` writes an `idem` key (`lift:owner:<mod>:<date>:<ms>`) without calling `_idem_hit()`, so two calls within 1 ms hit `sqlite3.IntegrityError` -> `Unreadable` instead of idempotency replay.
+- `control_settings.py:612-620`: `restore()` checks `C.DEFAULT_DB` and `os.environ.get("RM_CONTROL_DB")` but not `C.db_path()` under selftest when `RM_CONTROL_DB` is unset; `os.link()` fails on filesystems without hardlinks; `PRAGMA wal_checkpoint(TRUNCATE)` return tuple isn't verified; `_replay_settings` doesn't verify `before == {}` on `kind == "import"`.
+- `control_settings.py:674-675`: missing `--why` on `./pipe set` prints `argparse`'s generic error instead of `set_values()`'s custom repair message.
+- `control_acts_export.py:147, 158-165`: if origin's `acts.jsonl` has a truncated line starting with `{`, `json.loads(lost)` raises unhandled `JSONDecodeError` instead of returning `REFUSED`; `_write_reading()` `OSError` after a successful push crashes instead of returning `FAILED`.
+- `pipeline_control.py:310-315, 328-336`: `pipeline_control.off()` checks `control` before `owner` (inverting `control.blocking()`'s precedence, still blocks); unused legacy `queue_order()` still reads old `control.jsonl` instead of SQLite `queue` (verified zero live callers).
+- `delegated_digest.py:649`: `store_acts_<date>.md` prints UTC timestamps instead of Pacific time (`at_pacific` is already stored in `acts`).
+- `acceptance/control_promise_breaks_accept.py`: 5 planted-fault snippets (`off-blocks-starts` x2, `a-test-process-never-writes-the-real-ledger`, `his-hold-lifts-by-him-or-the-conductor`, `conductor-lift-only-from-its-window`) no longer match `control.py`/`model.py`/`mod_owner_hold.py` verbatim and need refreshing to stay active as mutation guards.
