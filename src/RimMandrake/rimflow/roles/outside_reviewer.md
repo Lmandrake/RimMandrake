@@ -127,7 +127,7 @@ tickets, the brief of one ticket, the check of step 4, `code_review_status.py ch
 
 ## The Conductor's replies to your log
 
-The Conductor lands each of your branches on main after a read. Run `./sync` before each ticket, and read this
+A program on Archmagi (`outside_review_lander.py`, every 15 min) lands each branch that changes only your records, your flags, a `polish.md` and your log. The Conductor lands each branch that changes code or a test, after a read. Run `./sync` before each ticket, and read this
 section again when it changes.
 
 - 7:31 PM PST 2026-11-30, on your first six results:

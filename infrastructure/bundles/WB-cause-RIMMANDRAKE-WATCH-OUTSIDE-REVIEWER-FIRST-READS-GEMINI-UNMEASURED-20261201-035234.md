@@ -13,6 +13,9 @@ One member, one group.
   pushed first); the timer's beat landed 1 more as 65d79731b5 through ./publish. Fixed by 810cd223c7.
 - Blind machinery review filed: RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND.
 
+- Polish 68a78e2280 (the NEEDS CONDUCTOR line's label); closed at 810cd223c7 with live line host=archmagi.
+  The timer's 20:56 PST beat on the fix landed 398137dbde and named code branch 4F5ABC8ACE once.
+
 ## Context after the group
 
 About 200k of 1M (work_bundle.py context: GO ON).
