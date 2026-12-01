@@ -28,7 +28,7 @@
   }
  ],
  "series_days": 8,
- "steve_seats": {"_doc": "c_steve_seats: a seat is up when its tmux screen shows `ready`", "ssh": "mandrake@stevedesktop-wsl", "seats": ["seat-server", "seat-runner"], "ready": "Capacity:|Connected|Reconnected after|remote-control is active"},
+ "steve_seats": {"_doc": "c_steve_seats: a seat is up when its visible tmux screen shows `ready` (the server's Connected line, or an interactive seat's footer pill /rc active, shortened to /rc; its banner scrolls off)", "ssh": "mandrake@stevedesktop-wsl", "seats": ["seat-server", "seat-runner"], "ready": "Capacity:|Connected|Reconnected after|remote-control is active|/rc( active)? *$"},
  "seats": {
   "_doc": "c_seats (OP2 in operating_requirements_2026-11-01.md), read from the Dispatcher's journal.jsonl and state.json under RM_DISPATCHER_STATE or state_dir. Every limit is in the ranges block. Bringing the seat back is DI1's, not this metric's",
   "state_dir": "/mnt/d/ClaudeWork/rimmandrake/dispatcher",

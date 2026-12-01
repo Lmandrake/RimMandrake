@@ -1897,6 +1897,21 @@ check("seats: a beat with no room left probes nothing and reads no reading, not 
 check("seats: both seats are named and the ready text covers both screens",
       set(_cfg["seats"]) == {"seat-server", "seat-runner"} and re.search(_cfg["ready"], "✔ Connected · Capacity: 1/32")
       and re.search(_cfg["ready"], "/remote-control is active"))
+# OPS_STEVE_SEATS_RESTORE_QTWK_NZXC (2026-12-01): an interactive seat's "/remote-control is active" banner scrolls off
+# the visible pane once it talks; the footer pill stays ("/rc active", shortened to "/rc" after 5 shows; else
+# "/rc reconnecting", "/rc failed", "/rc connecting…"). The probe's own grep -E decides, so the test runs grep -E.
+_FOOT = "  ⏵⏵ bypass permissions on (shift+tab to cycle)                                   %s   "
+
+
+def _grep_ready(screen):
+    return subprocess.run(["grep", "-qE", _cfg["ready"]], input=screen, text=True).returncode == 0
+
+
+_talk = "● Mandrake, your message came through as just \"+\".\n  Then run /rc to continue this session\n"
+for _pill, _up in (("/rc", True), ("/rc active", True), ("/rc failed", False), ("/rc reconnecting", False),
+                   ("/rc connecting…", False), ("", False)):
+    check("seats: an interactive seat whose banner scrolled off reads %s from its footer pill %r"
+          % ("up" if _up else "absent", _pill), _grep_ready(_talk + _FOOT % _pill) is _up, _pill)
 
 
 def _seats(reach, up, seen, now=NOW):
