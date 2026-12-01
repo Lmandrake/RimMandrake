@@ -1108,3 +1108,10 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND   Tue Dec  1 11:16:12 PST 2026
+- files: design/specs/2026-11-30-judge-calibration-folder/boundary.md, infrastructure/state/judge_calibration/{art_eval_first_pass,art_judge_brief,code_review,coverage_judge,evidence_gate,findings_judge_stop,guiding_prose_reader,maturation_advance,operations_alarm_stop,rm_judge_stop,scene_look_judge_brief,set_down_judge}.json
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-judge-calibration-folder/boundary.md` whole and verified all 12 family JSON files (2 free_check rows with zero generated fields; 10 model_check rows with brief, hash, status, cases). Ran `boundary_check.py`: 4 of 4 promises covered; `selftest_judge_calibration.py`: PASS; `selftest_calibration_rows_current.py`: ALL PASS. Marked all 13 files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
