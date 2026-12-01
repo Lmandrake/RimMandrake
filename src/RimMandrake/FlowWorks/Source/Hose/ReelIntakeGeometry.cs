@@ -41,8 +41,8 @@ namespace RimMandrake.FlowWorks.Hose
             { 0.008, -0.211, -0.072, -0.286, 0.080, -0.286, -0.198, -0.588, 0.424, -0.580, -0.181, -0.588, 0.424, -0.580 },   // Scrapper Reel_Deployed_south
             { 0.000, -0.211, -0.080, -0.269, 0.080, -0.269, -0.500, -0.605, 0.433, -0.588, -0.500, -0.597, 0.433, -0.580 },   // Industrial Reel_PumpHookup_south
             { 0.000, -0.211, -0.088, -0.261, 0.088, -0.261, -0.500, -0.605, 0.458, -0.588, -0.500, -0.597, 0.458, -0.580 },   // Industrial Reel_Deployed_south
-            { 0.000, -0.043, -0.063, -0.051, 0.072, -0.051, -0.063, -0.622, 0.500, -0.588, -0.055, -0.614, 0.500, -0.588 },   // Modern Reel_PumpHookup_south
-            { 0.000, -0.026, -0.055, -0.034, 0.063, -0.034, -0.063, -0.597, 0.500, -0.588, -0.055, -0.605, 0.500, -0.597 },   // Modern Reel_Deployed_south
+            { 0.004, -0.143, -0.063, -0.051, 0.072, -0.051, -0.063, -0.622, 0.500, -0.588, -0.055, -0.614, 0.500, -0.588 },   // Modern Reel_PumpHookup_south
+            { 0.004, -0.118, -0.055, -0.034, 0.063, -0.034, -0.063, -0.597, 0.500, -0.588, -0.055, -0.605, 0.500, -0.597 },   // Modern Reel_Deployed_south
             { 0.004, -0.211, -0.055, -0.278, 0.055, -0.278, -0.500, -0.597, 0.424, -0.580, -0.500, -0.605, 0.433, -0.580 },   // Futuristic Reel_PumpHookup_south
             { 0.008, -0.194, -0.072, -0.269, 0.088, -0.269, -0.500, -0.597, 0.450, -0.588, -0.500, -0.605, 0.450, -0.597 },   // Futuristic Reel_Deployed_south
         };
@@ -104,8 +104,8 @@ namespace RimMandrake.FlowWorks.Hose
             { -0.798, 0.008 },   // Scrapper Reel_Deployed_south
             { -0.798, 0.000 },   // Industrial Reel_PumpHookup_south
             { -0.798, 0.000 },   // Industrial Reel_Deployed_south
-            { -0.966, 0.000 },   // Modern Reel_PumpHookup_south
-            { -0.983, 0.000 },   // Modern Reel_Deployed_south
+            { -0.865, 0.004 },   // Modern Reel_PumpHookup_south
+            { -0.882, 0.004 },   // Modern Reel_Deployed_south
             { -0.798, 0.004 },   // Futuristic Reel_PumpHookup_south
             { -0.815, 0.008 },   // Futuristic Reel_Deployed_south
         };
