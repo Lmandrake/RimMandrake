@@ -128,7 +128,7 @@ Old names inside live files (not paths, so the guard does not see them), for the
 
 | path | why it stays |
 |---|---|
-| *(none)* | The last row, the Ralph FlowWorks pit-features ticket, left on 2026-11-22: the FlowWorks ticket sweep dropped it as DEAD (main built its own fetch-fallen, bedless pit prison and pit drawing). Its prose is in `infrastructure/state/items/closed/`; the 36 commits stay on `origin/ralph/flowworks` as the archive. |
+| `design/specs/2026-11-30-relentless-names-gone/one_page.md` | the dated result page of the retirement of the name (item `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES`, whose outcome check names this path); a record, not machinery |
 
 ## Outside this repo
 

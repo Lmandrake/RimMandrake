@@ -84,7 +84,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   refuses a remnant at `./publish`.
 - The name relentless is retired: no live name, setting key, unit, printed line or page may say it.
   `selftest_retired_word_gone.py` refuses one at `./publish`, and `retired_loops_check.py` refuses a retired unit or
-  folder on the host. Name a thing for the pipeline that uses it: maturation, workshop, or the plain name of what it does.
+  folder on the host. Name a thing for the pipeline that uses it (the Maturation Pipeline or the Workshop Pipeline), or
+  by the plain name of what it does.
 - Some live paths and names still say FOUNDRY or pulse, which are retired names. Each rename is a ticket. The list is
   in `design/RimMandrake/retired_eras_index_2026-11-18.md`.
 - `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
