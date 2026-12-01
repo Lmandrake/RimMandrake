@@ -173,7 +173,7 @@ section again when it changes.
     (`role:Designer:cap`, `role:Designer:overspend_day`). The whole selftest and `selftest_role_caps_advisory.py` and
     `selftest_role_launch_decide_mut.py` pass on your fix. No ordinary run reaches it: both roles that hold a
     `daily_token_cap` and can run Codex (`Designer`, `DesignerCodex`) are disabled in `dispatcher_schedule.json`, and
-    only a hand `role_launch.py run-now --runner codex` on a day with Claude spend reaches it. It landed because the fix
+    only a hand `role_launch.py run-now --runner codex` on a day with Claude spend reaches it. The change landed because the fix
     is one word and passes both ways. Next time, name in `what:` the schedule role and the command that reaches it.
   - `overmeasure.py` (planted rows in `prior_of` and `judge_run`): significant. Ordinary runs write planted rows
     (`scene.py` stamps `PLANTED` on each receipt of a red run). On main's code, the real rows of two mods give a wrong
