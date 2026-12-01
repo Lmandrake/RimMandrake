@@ -829,3 +829,28 @@ Outcome: CLEAN
   - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_family_clean.py` — dry-run `shots_cases` passed; `fixture_cases`, `shots --apply`, and `retry_cases` hit macOS missing `/proc` (`FileNotFoundError: '/proc'` in `family_clean.py::live_processes`)
 - Notes: Read `selftest_family_clean.py` whole (328 lines), including `retry_cases` fake-`rm` ENOMEM retry-once and fail-twice assertions, isolated temp fixtures, and all 18 boundary promise bindings. Judged clean by whole-file read + boundary check (macOS has no `/proc`).
 - Clean marks recorded: `src/RimMandrake/Utils/selftest_family_clean.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ded1b7179e` exits 0.
+
+## RIMMANDRAKE_READ_FIX_E1D7F30232_WITH_FRESH_EYES
+- Date: 2026-12-01 00:28 PST
+- Fix commit: e1d7f30232fb
+- Files read:
+  - `src/RimMandrake/Pyrelands/selftest_pyrelands_round6_parts.py`
+- Verdict: CLEAN
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_parts.py` — PASS (`0 of 84 checks failed`)
+  - `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/Pyrelands/selftest_pyrelands_round6_parts.py` — PASS (`0 of 84 checks failed`)
+- Notes: Read `selftest_pyrelands_round6_parts.py` whole (505 lines). Verifies Pyrelands round-6 XML defs, C# source checks, textures, and art metadata with 84 assertions; no bugs found.
+- Clean marks recorded: `src/RimMandrake/Pyrelands/selftest_pyrelands_round6_parts.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e1d7f30232fb` exits 0.
+
+## RIMMANDRAKE_READ_FIX_B7028D5191_WITH_FRESH_EYES
+- Date: 2026-12-01 00:31 PST
+- Fix commit: b7028d5191
+- Files read:
+  - `src/RimMandrake/Utils/selftest_rm_pool_room.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/Utils/selftest_rm_pool_room.py` — PASS
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-30-stevedesktop-pool-room/boundary.md --tests src/RimMandrake/Utils/selftest_rm_pool_room.py` — PASS (`promises covered 8 of 8`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_rm_pool_room.py` — non-`du`/non-`/dev/shm` checks passed (SLIM_MEDIA/SLIM_PATTERNS, missing/non-numeric floor, full-checkout owed trees, empty-pool-no-store, no-pool-folder); 7 macOS-only failures from BSD `du` rejecting GNU `--block-size=1` and absence of `/dev/shm`
+- Notes: Read `selftest_rm_pool_room.py` whole (296 lines). Isolates `RM_TREECHECK_SLOTS` via `slots` parameter (testing both 2 slots and 1 slot), tests leftover sparse-checkout pattern files with `sparseCheckout = false`, and binds all 8 boundary promises cleanly. No bugs found.
+- Clean marks recorded: `src/RimMandrake/Utils/selftest_rm_pool_room.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds b7028d5191` exits 0.
