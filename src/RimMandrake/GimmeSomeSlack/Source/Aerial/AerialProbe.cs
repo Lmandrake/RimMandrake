@@ -86,6 +86,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                ",\"buildRoof\":" + B(map.areaManager.BuildRoof[c]) + ",\"roofed\":" + B(map.roofGrid.Roofed(c)));
             }
             if (cmd == "census") return Census(map, comp);
+            if (cmd == "fallenpts") return FallenPts(map, comp);   // 0.3.0 sc_fallen_wire_curve_look: the drawn points of every fallen wire
             if (cmd.StartsWith("c") && ConduitStyleProbe.Run(map, cmd) is string cres) return cres;   // stage 2: conduit runs
             if (cmd == "styles") return StyleProbeAerial.Styles(map, comp);
             if (cmd == "clearpicks") { StylePicker.ClearPicks(); return Ok(cmd, ""); }
@@ -324,6 +325,22 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         internal static string Fail(string cmd, string why) => "{\"success\":false,\"cmd\":" + S(cmd) + ",\"error\":" + S(why) + "}";
         internal static string B(bool b) => b ? "true" : "false";
         internal static string F(float f) => float.IsNaN(f) || float.IsInfinity(f) ? "null" : f.ToString("0.####", CultureInfo.InvariantCulture);
+
+        /// <summary>fallenpts: every fallen wire as it is drawn (bar fallen_wire_curves_onto_ground, 0.3.0): its anchor, whether it is live, the index of
+        /// its touchdown and its points; and the ground cells AerialMath.GroundCells gives the shock contacts. The scene measures kinks and the cells
+        /// under the drawn wire from these points in Python.</summary>
+        private static string FallenPts(Map map, RM_MapComponent_Aerial comp)
+        {
+            var o = new List<string>();
+            foreach (CompAerialAnchor a in comp.Anchors.OrderBy(x => x.thingIDNumber))
+                foreach (FallenCord f in a.fallen)
+                    foreach (FallenLay lay in comp.Lays(a, f))
+                        o.Add("{\"anchor\":" + a.parent.thingIDNumber + ",\"at\":[" + a.parent.Position.x + "," + a.parent.Position.z + "],\"live\":" +
+                              B(comp.FallenLiveCached(a) ?? false) + ",\"blocked\":" + B(lay.Blocked) + ",\"groundFrom\":" + lay.GroundFrom + ",\"pts\":[" +
+                              string.Join(",", lay.Pts.Select(p => "[" + F((float)p.X) + "," + F((float)p.Z) + "]")) + "],\"groundCells\":[" +
+                              string.Join(",", AerialMath.GroundCells(lay).Select(c => "[" + c.x + "," + c.z + "]")) + "]}");
+            return Ok("fallenpts", "\"wires\":[" + string.Join(",", o) + "]");
+        }
 
         internal static string S(string s)
         {

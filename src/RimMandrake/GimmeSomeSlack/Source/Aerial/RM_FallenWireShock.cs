@@ -77,9 +77,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         if (!l.TipGrounded) continue;           // the whole cable still hangs: nothing touches the ground
                         IntVec3 tip = CellOf(l.Tip);
                         if (tip.InBounds(map)) tips.Add(tip);
-                        foreach (P2 p in AerialMath.GroundPts(l))  // GPT pre-release C3: never the hanging part (thin air)
+                        // GPT pre-release C3: never the hanging part (thin air); every cell the drawn ground wire crosses (bar fallen_wire_curves_onto_ground)
+                        foreach ((int x, int z) gc in AerialMath.GroundCells(l))
                         {
-                            IntVec3 c = CellOf(p);
+                            var c = new IntVec3(gc.x, 0, gc.z);
                             if (c == home || !c.InBounds(map)) continue;
                             contacts[map.cellIndices.CellToIndex(c)] = tip;
                         }

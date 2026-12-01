@@ -25,6 +25,19 @@
   "rc": 1,
   "test_blob": "66996cc51098614aa14db5c62bca60e7a0bcc423"
  },
+ "T_FALLEN_CURVE_OFFLINE": {
+  "at": "2026-12-01T07:25:22Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "last": "5947/5949 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -765,7 +765,7 @@\n                 if (sPos >= reach - 1e-9) break;\n             }\n             RoundTouchdown(lay);\n-            UnkinkFallen(lay, walkable);\n+            // planted: the 0.2.0 touchdown put back (no unkink)\n             lay.Tip = lay.Pts[lay.Pts.Count - 1];\n             lay.TipNow = lay.Tip;\n             return lay;\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "700572a60cbad990",
+  "rc": 1,
+  "test_blob": "6e775c4fa68782228a1b973db59446e053304467"
+ },
  "T_H_PLAYTEST_RUNNER": {
   "at": "2026-11-20T15:51:20Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py",

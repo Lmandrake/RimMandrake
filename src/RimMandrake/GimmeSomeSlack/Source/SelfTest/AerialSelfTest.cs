@@ -8,6 +8,8 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using RimMandrake.GimmeSomeSlack.Aerial;
+using RimMandrake.GimmeSomeSlack.Core;
+using RimMandrake.Shared.Slack;
 
 namespace RimMandrake.GimmeSomeSlack.SelfTest
 {
@@ -468,50 +470,137 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         }
 
         // ------------------------------------------------------------------ a fallen / cut wire is ONE cable (B11/B21)
-        /// <summary>The sharpest turn of a fallen wire's DRAWN line where it lands: the most its heading turns over any 0.15 cell of
-        /// line of its hanging part and its first 0.6 cell on the ground, in degrees (walk brief of 2026-11-24: "falls straight, turns by about
-        /// 90 degrees on the ground, and runs straight again, so it reads as a bent rod").</summary>
-        private static double TouchdownTurn(FallenLay f)
-        {
-            if (f.GroundFrom < 2 || f.GroundFrom >= f.Pts.Count - 2) return 0;
-            var arc = new double[f.Pts.Count];
-            for (int i = 1; i < f.Pts.Count; i++) arc[i] = arc[i - 1] + P2.Dist(f.Pts[i - 1], f.Pts[i]);
-            double at = arc[f.GroundFrom], worst = 0;
-            for (int i = 1; i < f.Pts.Count - 1; i++)
-            {
-                if (arc[i] > at + 0.6) continue;     // the hanging part and the first 0.6 cell on the ground
-                int j = i;
-                while (j < f.Pts.Count - 2 && arc[j] - arc[i] < 0.15) j++;
-                double h0 = Math.Atan2(f.Pts[i].Z - f.Pts[i - 1].Z, f.Pts[i].X - f.Pts[i - 1].X), h1 = Math.Atan2(f.Pts[j + 1].Z - f.Pts[j].Z, f.Pts[j + 1].X - f.Pts[j].X);
-                double d = Math.Abs(h1 - h0); if (d > Math.PI) d = 2 * Math.PI - d;
-                worst = Math.Max(worst, d * 180 / Math.PI);
-            }
-            return worst;
-        }
-
+        /// <summary>T_FALLEN_CURVE_OFFLINE (bar fallen_wire_curves_onto_ground, 0.3.0): the shipped fallen wire, as LayFallenStrands lays it, swept over
+        /// what the game varies for it: wire length (the half-span to the break, 2 to 14 cells), the way it falls (16 directions), the insulator height
+        /// (a lamp mast's 1.9, a pole's 3.22), strand count (1 to 3) and shape seed, on open ground and beside a wall. The instrument is the one the ground
+        /// cords answer to: CordShapeAudit.Kinks, a turn of KinkDeg (50) or more within KinkArc (0.12 cell), a radius under 0.14 (the owner's walk of
+        /// 2026-11-22, "radical kinks"). On open ground no wire has a kink anywhere, its touchdown included; beside a wall a kink is allowed only where a
+        /// blocked cell lies within ForceNear (0.3 cell) of it. The shock cells (GroundCells, which LayTouches and RM_FallenWireShock read) are the cells under the drawn ground wire.
+        /// Left out: walkable maps with no wall (open ground is the sweep's own case), roofs (a fallen wire is laid on the ground, roofs do not enter).</summary>
         private static void FallenTouchdown()
         {
-            // a 2-cell mast, its wire down toward a break 7 cells off in each of 8 directions, 40 seeds, both sides
-            double worst = 0; int over = 0, over75 = 0, over100 = 0, n = 0; string where = "";
-            for (int dir = 0; dir < 8; dir++)
-                for (int seed = 1; seed <= 40; seed++)
-                    foreach (int side in new[] { -1, 1 })
-                    {
-                        double a = dir * Math.PI / 4;
-                        var basePt = new P2(30.5, 30.5); var top = new P2(30.5 + 0.3 * side, 32.4);
-                        FallenLay f = AerialMath.LayFallen(top, basePt, new P2(30.5 + 7 * Math.Cos(a), 30.5 + 7 * Math.Sin(a)), 7.35, seed, (x, z) => true, side);
-                        double t = TouchdownTurn(f); n++;
-                        if (t > 50) over++;
-                        if (t > 75) over75++; if (t > 100) over100++;
-                        if (t > worst) { worst = t; where = "dir " + dir + " seed " + seed + " side " + side; }
-                    }
+            Func<int, int, bool> openAll = (x, z) => true;
+            int lays = 0, kinked = 0, walled = 0, unforced = 0, forcedSeen = 0, cellBad = 0;
+            double worst = 0; string where = "", whereW = "", whereC = "", whereK = "";
+            double[] lengths = { 2.0, 3.5, 5.0, 7.0, 10.0, 14.0 };
+            double[] heights = { 1.9, 3.22 };
+            for (int dir = 0; dir < 16; dir++)
+                foreach (double len in lengths)
+                    foreach (double ht in heights)
+                        for (int count = 1; count <= 3; count++)
+                            for (int seed = 1; seed <= 6; seed++)
+                                foreach (bool wall in new[] { false, true })
+                                {
+                                    double a = dir * Math.PI / 8, cx = Math.Cos(a), cz = Math.Sin(a);
+                                    var basePt = new P2(40.5, 40.5);
+                                    var tips = new List<P2> { new P2(40.5 - 0.3, 40.5 + ht), new P2(40.5, 40.5 + ht), new P2(40.5 + 0.3, 40.5 + ht) };
+                                    var brk = new P2(40.5 + len * cx, 40.5 + len * cz);
+                                    // the wall: a line of blocked cells across the fall, half way out, with a one-cell gap off its line by seed
+                                    int wx = (int)Math.Floor(40.5 + 0.5 * len * cx), wz = (int)Math.Floor(40.5 + 0.5 * len * cz);
+                                    Func<int, int, bool> walk = !wall || len < 3 ? openAll : (x, z) =>
+                                    {
+                                        int d = Math.Abs(cx) >= Math.Abs(cz) ? (x == wx ? Math.Abs(z - wz) : 99) : (z == wz ? Math.Abs(x - wx) : 99);
+                                        return d > 2 || d == 1 + seed % 2;
+                                    };
+                                    if (wall && len < 3) continue;
+                                    foreach (FallenLay f in AerialMath.LayFallenStrands(tips, basePt, brk, len * 1.05, seed * 131 + dir, count, walk))
+                                    {
+                                        lays++;
+                                        var pts = f.Pts.Select(p => new V2(p.X, p.Z)).ToList();
+                                        List<double> ks = CordShapeAudit.Kinks(pts, null);
+                                        double t = MaxTurn(pts, CordShapeAudit.KinkArc);
+                                        if (!wall)
+                                        {
+                                            if (ks.Count > 0) { kinked++; whereK += " [dir " + dir + " len " + len + " ht " + ht + " n " + count + " seed " + seed + " kinks at " + string.Join(",", ks.Select(v => v.ToString("0.00"))) + " of " + Geo.Length(pts).ToString("0.00") + ", ground from " + Geo.CumLen(pts)[Math.Max(0, f.GroundFrom)].ToString("0.00") + (f.Blocked ? ", blocked" : "") + "]"; }
+                                            if (t > worst) { worst = t; where = "dir " + dir + " len " + len + " ht " + ht + " n " + count + " seed " + seed; }
+                                        }
+                                        else
+                                        {
+                                            walled++;
+                                            double[] cum = new double[pts.Count];
+                                            for (int i = 1; i < pts.Count; i++) cum[i] = cum[i - 1] + V2.Dist(pts[i - 1], pts[i]);
+                                            foreach (double s in ks)
+                                            {
+                                                int i = Array.FindIndex(cum, c => c >= s); V2 k = pts[Math.Max(0, i)];
+                                                bool forced = false;
+                                                for (int x = (int)Math.Floor(k.X) - 1; x <= (int)Math.Floor(k.X) + 1 && !forced; x++)
+                                                    for (int z = (int)Math.Floor(k.Z) - 1; z <= (int)Math.Floor(k.Z) + 1 && !forced; z++)
+                                                        if (!walk(x, z) && Math.Max(Math.Max(x - k.X, k.X - (x + 1)), 0) + Math.Max(Math.Max(z - k.Z, k.Z - (z + 1)), 0) <= CordShapeAudit.ForceNear) forced = true;
+                                                if (forced) forcedSeen++;
+                                                else { unforced++; whereW = "dir " + dir + " len " + len + " ht " + ht + " n " + count + " seed " + seed + " at " + k; }
+                                            }
+                                        }
+                                        // the shock cells are the cells under the drawn ground wire, nothing more or less
+                                        var shock = new HashSet<(int, int)>(AerialMath.GroundCells(f).Select(c => (c.x, c.z)));
+                                        shock.Add(((int)Math.Floor(f.Tip.X), (int)Math.Floor(f.Tip.Z)));
+                                        // the drawn ground wire, walked cell by cell (a grid walk, not the production clip): each segment's cells in order
+                                        var drawn = new HashSet<(int, int)>();
+                                        List<P2> g = AerialMath.GroundPts(f).ToList();
+                                        if (g.Count > 0) drawn.Add(((int)Math.Floor(g[0].X), (int)Math.Floor(g[0].Z)));
+                                        for (int i = 0; i + 1 < g.Count; i++) foreach (var c in GridWalk(g[i], g[i + 1])) drawn.Add(c);
+                                        var missing = shock.Where(c => !drawn.Contains(c)).ToList();
+                                        var extra = drawn.Where(c => !shock.Contains(c)).ToList();
+                                        if (missing.Count > 0 || extra.Count > 0) { cellBad++; whereC = "dir " + dir + " len " + len + " n " + count + " seed " + seed + " missing " + missing.Count + " extra " + extra.Count; }
+                                    }
+                                }
+            // the reading, pass or fail: worst value, limit, cases read
+            Console.WriteLine("T_FALLEN_CURVE_OFFLINE: " + lays + " lays (" + (lays - walled) + " open, " + walled + " beside a wall); open ground worst turn in "
+                + CordShapeAudit.KinkArc + " cell " + worst.ToString("0.0") + " deg (limit " + CordShapeAudit.KinkDeg + ") at " + where + "; kinked " + kinked
+                + "; wall kinks forced " + forcedSeen + ", unforced " + unforced + "; shock cells differ " + cellBad);
             // the sideways bend is held softly: more bend still moves the wire out, never onto a flat line along the limit
             C(AerialMath.Geo2Clamp(2.0, 2.6) < AerialMath.Geo2Clamp(3.0, 2.6) && AerialMath.Geo2Clamp(3.0, 2.6) < AerialMath.Geo2Clamp(5.0, 2.6) && AerialMath.Geo2Clamp(50, 2.6) <= 2.6 && AerialMath.Geo2Clamp(-50, 2.6) >= -2.6,
                 "fallen wire: the sideways limit is soft (no flat stretch along the limit between two corners; walk brief 2026-11-24)");
-            // measured 2026-11-24: before the soft limit and the one-curve drop 426 / 254 / 160 of 640 lays turned over 50 / 75 / 100 deg in
-            // 0.15 cell there; after, 227 / 40 / 13. Not zero: a ground path that doubles back at the foot of its drop still turns tightly.
-            C(over100 <= 20 && over75 <= 60, "fallen wire: few hard corners where it lands (heading turn in 0.15 cell of line, from the insulator to 0.6 cell past the touchdown): "
-                + over + " / " + over75 + " / " + over100 + " of " + n + " over 50 / 75 / 100 deg (bar: at most 60 over 75 and 20 over 100), worst " + worst.ToString("0") + " deg at " + where);
+            C(kinked == 0, "fallen wire, open ground: no kink anywhere on the wire (CordShapeAudit.Kinks, " + CordShapeAudit.KinkDeg + " deg in " + CordShapeAudit.KinkArc
+                + " cell): " + kinked + " of " + (lays - walled) + " lays kinked; worst turn in " + CordShapeAudit.KinkArc + " cell " + worst.ToString("0.0") + " deg (limit "
+                + CordShapeAudit.KinkDeg + ") at " + where + whereK);
+            C(walled > 0 && unforced == 0, "fallen wire, beside a wall: a kink only where a blocked cell is within " + CordShapeAudit.ForceNear + " cell of it: "
+                + unforced + " unforced, " + forcedSeen + " forced, over " + walled + " lays" + (unforced > 0 ? "; one at " + whereW : ""));
+            C(cellBad == 0, "fallen wire: the shock cells (AerialMath.GroundCells) are the cells under the drawn ground wire: " + cellBad + " of " + lays + " lays differ"
+                + (cellBad > 0 ? "; one: " + whereC : ""));
+            C(!ShockRule.Takes(ShockReach.All, LineKind.DownedSpan, true, true, false, false, true) && ShockRule.Takes(ShockReach.All, LineKind.DownedSpan, true, true, false, false, false),
+                "fallen wire: the colonist re-stringing that wire is exempt, a bystander on the same cell is shocked");
+        }
+
+        /// <summary>The cells segment a-b passes through, by an Amanatides-Woo grid walk (the test's own instrument, independent of
+        /// AerialMath.GroundCells' clip).</summary>
+        private static IEnumerable<(int, int)> GridWalk(P2 a, P2 b)
+        {
+            int x = (int)Math.Floor(a.X), z = (int)Math.Floor(a.Z), xe = (int)Math.Floor(b.X), ze = (int)Math.Floor(b.Z);
+            double dx = b.X - a.X, dz = b.Z - a.Z;
+            int sx = Math.Sign(dx), sz = Math.Sign(dz);
+            double tdx = sx != 0 ? Math.Abs(1 / dx) : double.MaxValue, tdz = sz != 0 ? Math.Abs(1 / dz) : double.MaxValue;
+            double tx = sx > 0 ? (x + 1 - a.X) * tdx : sx < 0 ? (a.X - x) * tdx : double.MaxValue;
+            double tz = sz > 0 ? (z + 1 - a.Z) * tdz : sz < 0 ? (a.Z - z) * tdz : double.MaxValue;
+            yield return (x, z);
+            for (int guard = 0; guard < 10000 && (x != xe || z != ze); guard++)
+            {
+                if (tx < tz) { x += sx; tx += tdx; } else { z += sz; tz += tdz; }
+                if (Math.Min(tx, tz) > 1 + 1e-9 && (x != xe || z != ze)) yield break;
+                yield return (x, z);
+            }
+        }
+
+        /// <summary>The kink instrument's own reading of a line: the largest turn, in degrees, summed with its sign over <paramref name="arc"/>
+        /// of line resampled at CordShapeAudit.KinkStep (CordShapeAudit.Kinks flags it at KinkDeg).</summary>
+        private static double MaxTurn(List<V2> pts, double arc)
+        {
+            List<V2> q = Geo.Resample(pts, CordShapeAudit.KinkStep);
+            int n = q.Count, k = Math.Max(2, (int)Math.Round(arc / CordShapeAudit.KinkStep));
+            if (n < k + 2) return 0;
+            var t = new double[n];
+            for (int i = 1; i < n - 1; i++)
+            {
+                V2 u = q[i] - q[i - 1], v = q[i + 1] - q[i];
+                t[i] = Math.Atan2(u.X * v.Z - u.Z * v.X, u.X * v.X + u.Z * v.Z);
+            }
+            double worst = 0;
+            for (int i = 1; i + k - 1 < n - 1; i++)
+            {
+                double s = 0;
+                for (int j = i; j < i + k - 1; j++) s += t[j];
+                worst = Math.Max(worst, Math.Abs(s) * 180 / Math.PI);
+            }
+            return worst;
         }
 
         private static void Fallen()

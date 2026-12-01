@@ -6,6 +6,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RimMandrake.GimmeSomeSlack.Core;
+using RimMandrake.Shared.Slack;
 
 namespace RimMandrake.GimmeSomeSlack.Aerial
 {
@@ -763,6 +765,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (sPos >= reach - 1e-9) break;
             }
             RoundTouchdown(lay);
+            UnkinkFallen(lay, walkable);
             lay.Tip = lay.Pts[lay.Pts.Count - 1];
             lay.TipNow = lay.Tip;
             return lay;
@@ -804,7 +807,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             double tx = next.X - d.X, tz = next.Z - d.Z, tl = Math.Sqrt(tx * tx + tz * tz), span = P2.Dist(a, d);
             if (tl < 1e-9 || span < 1e-6) return;
             // a touchdown right beside the insulator (the ground path came up the screen to it): no drop to draw, the wire runs on
-            if (span < 0.35) { p.RemoveRange(1, g - 1); lay.GroundFrom = 1; return; }
+            if (span < 0.35)
+            {
+                p.RemoveRange(1, g - 1);
+                // the ground points still within 0.15 cell of the insulator go too: one 0.02 cell behind it made the wire leave its insulator
+                // and turn back at once (a 172-degree kink at the insulator, T_FALLEN_CURVE_OFFLINE 2026-11-30)
+                while (p.Count > 3 && P2.Dist(p[0], p[1]) < 0.15) p.RemoveAt(1);
+                lay.GroundFrom = 1;
+                return;
+            }
             tx /= tl; tz /= tl;
             double drop = Math.Sign(a.Z - d.Z) == 0 ? 1 : Math.Sign(a.Z - d.Z);     // the insulator is drawn above its touchdown
             var b = new P2(a.X, a.Z - drop * 0.45 * span);
@@ -820,6 +831,72 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             p.RemoveRange(1, g - 1);
             p.InsertRange(1, hang);
             lay.GroundFrom = 1 + hang.Count;
+        }
+
+        /// <summary>Bar fallen_wire_curves_onto_ground (0.3.0): the finished wire, hanging part and ground alike, has no kink a ground cord could not
+        /// have (CordShapeAudit.Kinks: 50 degrees within 0.12 cell). The one rounding the ground cords use, CordShape.Unkink, lays each kink again
+        /// as a blend no tighter than its radius, its ends fixed (the insulator and the tip). A blend point on the ground may not stand on a blocked
+        /// cell; the hanging part is in the air, so its points may stand over any cell the drop already crossed. A kink no blend clears stays:
+        /// only a wall leaves no room. The touchdown index follows the arc it had.</summary>
+        private static void UnkinkFallen(FallenLay lay, Func<int, int, bool> walkable)
+        {
+            if (lay.Pts.Count < 6 || lay.GroundFrom < 1) return;
+            var pts = lay.Pts.Select(p => new V2(p.X, p.Z)).ToList();
+            if (CordShapeAudit.Kinks(pts, null).Count == 0) return;
+            var air = new HashSet<long>();
+            double[] cum0 = Geo.CumLen(pts);
+            double tdArc = cum0[lay.GroundFrom], L0 = cum0[cum0.Length - 1];
+            for (int i = 0; i <= lay.GroundFrom; i++) air.Add(Key((int)Math.Floor(pts[i].X), (int)Math.Floor(pts[i].Z)));
+            Func<V2, bool> ok = v =>
+            {
+                int x = (int)Math.Floor(v.X), z = (int)Math.Floor(v.Z);
+                return walkable(x, z) || air.Contains(Key(x, z));
+            };
+            List<V2> q = CordShape.Unkink(pts, ok, null, 0.05, 0.05);
+            if (ReferenceEquals(q, pts) || q.Count < 2) return;
+            double[] cum = Geo.CumLen(q);
+            double at = tdArc * cum[cum.Length - 1] / Math.Max(1e-9, L0);
+            int g = 1;
+            while (g < q.Count - 1 && cum[g] < at) g++;
+            lay.Pts = q.Select(v => new P2(v.X, v.Z)).ToList();
+            lay.GroundFrom = g;
+        }
+
+        private static long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
+
+        /// <summary>The cells under the drawn ground wire, from its touchdown to its tip: every cell a segment between two ground points crosses, not
+        /// only the cells its points stand on (a 0.1-cell segment can cut a cell's corner; bar fallen_wire_curves_onto_ground: the shock cells are the
+        /// cells under the drawn shape).</summary>
+        public static IEnumerable<(int x, int z)> GroundCells(FallenLay l)
+        {
+            if (l.GroundFrom < 0) yield break;
+            var seen = new HashSet<long>();
+            for (int i = l.GroundFrom; i < l.Pts.Count; i++)
+            {
+                P2 a = l.Pts[i], b = i + 1 < l.Pts.Count ? l.Pts[i + 1] : l.Pts[i];
+                int x0 = (int)Math.Floor(Math.Min(a.X, b.X)), x1 = (int)Math.Floor(Math.Max(a.X, b.X));
+                int z0 = (int)Math.Floor(Math.Min(a.Z, b.Z)), z1 = (int)Math.Floor(Math.Max(a.Z, b.Z));
+                for (int x = x0; x <= x1; x++)
+                    for (int z = z0; z <= z1; z++)
+                        if ((x == (int)Math.Floor(a.X) && z == (int)Math.Floor(a.Z)) || ClipsCell(a, b, x, z))
+                            if (seen.Add(Key(x, z))) yield return (x, z);
+            }
+        }
+
+        /// <summary>Does segment a-b run through the inside of cell (x, z) (Liang-Barsky clip, a length over 1e-9: a segment that only touches
+        /// a corner or an edge does not lie on the cell)?</summary>
+        private static bool ClipsCell(P2 a, P2 b, int x, int z)
+        {
+            double t0 = 0, t1 = 1, dx = b.X - a.X, dz = b.Z - a.Z;
+            double[] p = { -dx, dx, -dz, dz }, q = { a.X - x, x + 1 - a.X, a.Z - z, z + 1 - a.Z };
+            for (int k = 0; k < 4; k++)
+            {
+                if (Math.Abs(p[k]) < 1e-12) { if (q[k] < 0) return false; continue; }
+                double r = q[k] / p[k];
+                if (p[k] < 0) { if (r > t1) return false; if (r > t0) t0 = r; }
+                else { if (r < t0) return false; if (r < t1) t1 = r; }
+            }
+            return (t1 - t0) * Math.Sqrt(dx * dx + dz * dz) > 1e-9;
         }
 
         /// <summary>The slack a fallen wire tries, widest first; each level the bends one way and then mirrored.</summary>
@@ -1248,11 +1325,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static bool ShockTakes(bool flesh, bool dead, bool alreadyOut, bool restringing) => flesh && !dead && !alreadyOut && !restringing;
 
         /// <summary>Does cell (<paramref name="x"/>, <paramref name="z"/>) lie under the GROUNDED part of fallen cable
-        /// <paramref name="l"/> (the same points <see cref="GroundPts"/> gives the shock contacts, the tip included)?</summary>
+        /// <paramref name="l"/> (the same cells <see cref="GroundCells"/> gives the shock contacts)?</summary>
         public static bool LayTouches(FallenLay l, int x, int z)
         {
-            foreach (P2 p in GroundPts(l))
-                if ((int)Math.Floor(p.X) == x && (int)Math.Floor(p.Z) == z) return true;
+            foreach ((int x, int z) c in GroundCells(l))
+                if (c.x == x && c.z == z) return true;
             return false;
         }
 

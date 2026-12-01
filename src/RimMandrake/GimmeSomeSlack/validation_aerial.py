@@ -425,6 +425,171 @@ def build_mast(B, cell, faction="player", d="RM_AerialMast"):
     return B.call("jawa/build_batch", ops="%s:%d,%d" % (d, cell[0], cell[1]), faction=faction, wipeExisting=False)
 
 
+FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_forced_only", "FW_live_end_sparks_dead_does_not",
+                     "FW_shock_cells_under_drawn_wire", "FW_no_new_errors", "FW_look_judged"]
+KINK_ARC, KINK_DEG, KINK_STEP, FORCE_NEAR = 0.12, 50.0, 0.02, 0.3   # CordShapeAudit.KinkArc/KinkDeg/KinkStep/ForceNear
+
+
+def kink_turns(pts):
+    """The kink instrument (CordShapeAudit.Kinks) in Python: the line resampled at KINK_STEP, its signed turns summed over KINK_ARC; ->
+    [(arc of the window's middle, |turn| deg)] for every window, so a caller reads the worst and the kinks (>= KINK_DEG)."""
+    q = [tuple(pts[0])] if pts else []
+    for a, b in zip(pts, pts[1:]):
+        d = math.hypot(b[0] - a[0], b[1] - a[1])
+        if d < 1e-9:
+            continue
+        acc = math.hypot(q[-1][0] - a[0], q[-1][1] - a[1])
+        t = KINK_STEP - acc if acc < KINK_STEP else 0.0
+        while t <= d + 1e-12:
+            q.append((a[0] + (b[0] - a[0]) * t / d, a[1] + (b[1] - a[1]) * t / d))
+            t += KINK_STEP
+    n, k = len(q), max(2, int(round(KINK_ARC / KINK_STEP)))
+    if n < k + 2:
+        return []
+    tr = [0.0] * n
+    for i in range(1, n - 1):
+        ux, uz, vx, vz = q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i + 1][0] - q[i][0], q[i + 1][1] - q[i][1]
+        tr[i] = math.atan2(ux * vz - uz * vx, ux * vx + uz * vz)
+    return [((i - 1 + (k - 1) / 2.0) * KINK_STEP, abs(sum(tr[i:i + k - 1])) * 180 / math.pi, q[i + (k - 1) // 2]) for i in range(1, n - k)]
+
+
+def grid_walk(a, b):
+    """Cells segment a-b passes through (Amanatides-Woo), the scene's own instrument for the cells under the drawn wire."""
+    x, z, xe, ze = math.floor(a[0]), math.floor(a[1]), math.floor(b[0]), math.floor(b[1])
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    sx, sz = (dx > 0) - (dx < 0), (dz > 0) - (dz < 0)
+    tdx = abs(1 / dx) if sx else float("inf")
+    tdz = abs(1 / dz) if sz else float("inf")
+    tx = ((x + 1 - a[0]) * tdx if sx > 0 else (a[0] - x) * tdx) if sx else float("inf")
+    tz = ((z + 1 - a[1]) * tdz if sz > 0 else (a[1] - z) * tdz) if sz else float("inf")
+    out = [(x, z)]
+    for _ in range(10000):
+        if (x, z) == (xe, ze):
+            break
+        if tx < tz:
+            x += sx
+            tx += tdx
+        else:
+            z += sz
+            tz += tdz
+        if min(tx, tz) > 1 + 1e-9 and (x, z) != (xe, ze):
+            break
+        out.append((x, z))
+    return out
+
+
+def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
+    """0.3.0 sc_fallen_wire_curve_look (bar fallen_wire_curves_onto_ground). Kind A. Three masts in a row 12 cells apart on a cleared soil site; the
+    first fed by a full battery (live), a steel wall across its line 4 cells out (it forces a turn), the third unpowered on open ground. The middle
+    mast is killed: the first and third each hold a fallen wire. Rows: FALLEN_CURVE_ROWS. The kink reading is CordShapeAudit's (kink_turns): on open
+    ground none; beside the wall only within FORCE_NEAR of a wall cell. Live end glows, dead end does not. The live shock cells (census
+    shockCellList) are the cells a grid walk finds under the drawn ground wire, the anchor's own cell left out (RebuildContacts skips it).
+    FW_look_judged stays UNMEASURED until a judge who did not make the change reads the two captures (open: a loose cable with no bent-rod corner;
+    walled: turning only at the wall). Run: python.exe validation_aerial.py --fallen-curve (game up, gimmesomeslack small list, bridge held)."""
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    B.ap("defaults")
+    site = (AX0 - 2, AZ0 - 10, 46, 32)
+    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+    m1, m2, m3 = (AX0 + 2, AZ0 + 5), (AX0 + 14, AZ0 + 5), (AX0 + 26, AZ0 + 5)
+    wall = [(AX0 + 6, z) for z in range(AZ0 + 2, AZ0 + 9)]
+    B.call("jawa/build_batch", ops=V.ops("Wall", wall), stuff="Steel", faction="player")
+    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2, m3]), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
+        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+    B.ticks(4)
+    c0 = B.ap("census")
+    ab = anchors_by_pos(c0)
+    if not all(m in ab for m in (m1, m2, m3)):
+        V.row(rows, "FW_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [m1, m2, m3]})
+        return
+    for a, b in ((m1, m2), (m2, m3)):
+        if not any(l.get("other") == ab[b]["id"] and l.get("state") == "Up" for l in ab[a].get("links") or []):
+            B.ap("link:%d,%d" % (ab[a]["id"], ab[b]["id"]))
+    B.ticks(3)
+    B.ap("kill:%d" % ab[m2]["id"])
+    B.ticks(4)
+    B.ap("poll")
+    B.ticks(8)
+    fp = B.ap("fallenpts")
+    wires = fp.get("wires") or []
+    w1 = [w for w in wires if tuple(w.get("at") or ()) == m1]
+    w3 = [w for w in wires if tuple(w.get("at") or ()) == m3]
+    staged = fp.get("success") is True and len(w1) >= 1 and len(w3) >= 1
+    V.row(rows, "FW_staged", "PASS" if staged else "UNMEASURED", "SITE" if not staged else "HARNESS",
+          {"wiresAtM1": len(w1), "wiresAtM3": len(w3), "read": None if staged else fp})
+    if not staged:
+        return
+    wallset = set(wall)
+
+    def forced(p):
+        for (x, z) in wallset:
+            dx = max(x - p[0], p[0] - (x + 1), 0)
+            dz = max(z - p[1], p[1] - (z + 1), 0)
+            if dx + dz <= FORCE_NEAR:
+                return True
+        return False
+
+    open_worst, open_kinks = 0.0, 0
+    for w in w3:
+        for arc, deg, at in kink_turns(w["pts"]):
+            open_worst = max(open_worst, deg)
+            open_kinks += deg >= KINK_DEG
+    V.row(rows, "FW_open_ground_no_kink", "PASS" if open_kinks == 0 else "FAIL", "MOD",
+          {"wires": len(w3), "worstTurnDeg": round(open_worst, 1), "limitDeg": KINK_DEG, "kinkWindows": open_kinks})
+    unforced, forced_n, wall_worst = [], 0, 0.0
+    for w in w1:
+        for arc, deg, at in kink_turns(w["pts"]):
+            wall_worst = max(wall_worst, deg)
+            if deg >= KINK_DEG:
+                if forced(at):
+                    forced_n += 1
+                else:
+                    unforced.append([round(at[0], 2), round(at[1], 2), round(deg, 1)])
+    V.row(rows, "FW_wall_kinks_forced_only", "PASS" if not unforced else "FAIL", "MOD",
+          {"wires": len(w1), "blocked": [w.get("blocked") for w in w1], "worstTurnDeg": round(wall_worst, 1), "forcedWindows": forced_n,
+           "unforced": unforced[:5]})
+    c1 = B.ap("census")
+    a1 = anchors_by_pos(c1)
+    live1, live3 = a1.get(m1, {}).get("fallenLive"), a1.get(m3, {}).get("fallenLive")
+    V.row(rows, "FW_live_end_sparks_dead_does_not", "PASS" if live1 is True and live3 is False and (c1.get("glowDraws") or 0) >= 1 else "FAIL", "MOD",
+          {"m1Live": live1, "m3Live": live3, "glowDraws": c1.get("glowDraws")})
+    want = set()
+    for w in wires:
+        if not w.get("live") or w.get("groundFrom", -1) < 0:
+            continue
+        g = w["pts"][w["groundFrom"]:]
+        if g:
+            want.add((math.floor(g[0][0]), math.floor(g[0][1])))
+        for a, b in zip(g, g[1:]):
+            want.update(grid_walk(a, b))
+        want.discard(tuple(w["at"]))
+    got = {tuple(c) for c in c1.get("shockCellList") or []}
+    clipped = len(c1.get("shockCellList") or []) >= 200
+    V.row(rows, "FW_shock_cells_under_drawn_wire", ("PASS" if got == want and c1.get("shockOrphans") == 0 else "FAIL") if not clipped else "UNMEASURED",
+          "MOD", {"shockCells": len(got), "drawnCells": len(want), "offWire": sorted(got - want)[:8], "uncovered": sorted(want - got)[:8],
+                  "orphans": c1.get("shockOrphans")})
+    lg = B.call("rimbridge/list_logs", limit=500, minimumLevel="warning")
+    errs = [str(e.get("Message"))[:300] for e in lg.get("logs") or [] if (e.get("Sequence") or 0) > base and str(e.get("Level", "")).lower() in ("error", "exception")]
+    V.row(rows, "FW_no_new_errors", "PASS" if not errs else "FAIL", "MOD", {"errors": errs[:5]})
+    caps = {}
+    if shots:
+        # at play zoom: frame_cell_rect does not zoom in past the camera's zoom, so the cell-rect capture with its own root size
+        shotlog = []
+        caps["open"] = V.shot(B, "fw_open_ground_wire", (m2[0] + 1, m3[1] - 4, 13, 9), shotlog, root=9)
+        caps["wall"] = V.shot(B, "fw_wall_wire", (m1[0] - 2, m1[1] - 8, 14, 17), shotlog, root=12)
+        if shotlog:
+            caps["log"] = shotlog[-3:]
+    V.row(rows, "FW_look_judged", "UNMEASURED", "LOOK",
+          {"shots": caps, "judge": "a judge who did not make the change: the open-ground wire reads as a loose cable with no bent-rod corner; the "
+                                   "walled wire turns only at the wall"})
+
+
 def matrix_support():
     from northstar_matrix import run_live
     return run_live
@@ -1931,6 +2096,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--flips", action="store_true", help="only the M20 settings-flip rows (short)")
+    ap.add_argument("--fallen-curve", action="store_true", help="0.3.0 sc_fallen_wire_curve_look: FW_fallen_wire_curves_on_open_ground only")
     ap.add_argument("--kinetic-damage", default="kinetic", metavar="DEF",
                     help="M22 blast selector: synthetic kinetic by default; pass a registered defName for cross-mod proof")
     ap.add_argument("--save-load", default=None, metavar="NAME")
@@ -1951,6 +2117,11 @@ def main(argv=None):
         res = run_removal_check(a)
     elif a.flips:
         res = run_flips(a)
+    elif a.fallen_curve:
+        rows = []
+        res = {"mod": V.MOD, "mode": "fallen_curve", "script": "validation_aerial.py --fallen-curve", "rows": rows,
+               "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        FW_fallen_wire_curves_on_open_ground(A(), rows)
     elif a.live:
         res = run_live(a)
     else:

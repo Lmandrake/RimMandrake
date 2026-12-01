@@ -573,6 +573,14 @@ for k in CARRIED:
             _t["entry_exists"] = _ex
             _t["runs_today"] = dict(ran=False, why="live: this run is offline only; entry %s in the code" % ("exists" if _ex else "ABSENT"))
             _t.pop("command_note", None) if _ex else None
+    # a carried offline row that names a section of the C# selftest ("AerialSelfTest FallenTouchdown") ran when that section is in the code
+    # and T_CORE, the same command, ran on this build: it is part of that run (a red T_CORE fails it too)
+    if _t.get("kind") == "offline" and _t.get("section") and "T_CORE" in tests and \
+            _t.get("command") == tests["T_CORE"].get("command") and tests["T_CORE"]["runs_today"].get("ran"):
+        _cls, _, _meth = _t["section"].partition(" ")
+        _src = " ".join(open(f).read() for f in glob.glob(G + "Source/SelfTest/*.cs"))
+        if _meth and re.search(r"\bclass %s\b" % re.escape(_cls), _src) and re.search(r"\bvoid %s\(" % re.escape(_meth), _src):
+            _t["runs_today"] = dict(tests["T_CORE"]["runs_today"], via="T_CORE", section=_t["section"])
 for _b in _committed["bars"]:
     for _s in _b["supports"]:
         if _s in CARRIED:
