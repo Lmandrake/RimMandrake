@@ -124,7 +124,9 @@ def _repair_views(top, output):
         r = subprocess.run([sys.executable, os.path.join(top, "src", "RimMandrake", "rimflow", "modledger.py"), "views",
                             "--mod", mod], cwd=top, capture_output=True, text=True, timeout=GIT_TIMEOUT_S)
         if r.returncode == 0:
-            changed += [p for p in out(top, "status", "--porcelain", "--untracked-files=all").splitlines()
+            # run(), not out(): out() strips the whole output, and the first line's status column (" M") lost its space, so p[3:]
+            # cut a letter off its path (selftest_publish_view_paths.py)
+            changed += [p for p in run(top, "status", "--porcelain", "--untracked-files=all").stdout.splitlines()
                         if "/views/" in p]
     return sorted({p[3:] for p in changed})
 

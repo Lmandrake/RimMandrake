@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_publish_view_paths.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/Utils/publish.py"
+  ],
+  "_why": "publish's view repair names every view file whole (the first porcelain line lost a letter, 2026-12-01)"
+}
