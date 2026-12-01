@@ -248,9 +248,10 @@ The sheet also did some things well, so this is a trade and not a failure. The s
 viewing direction of each cell. Its four panels were more alike in style than four independent runs. That sheet (the smelter,
 four facings drawn in one pass) did not deliver verifiable damage correspondence between views.
 
-**A sheet that DEGRADES four accepted Pristine facings in one edit does deliver it.** On the FlowWorks tar refinery, one
-edit of a 2×2 sheet of the four Pristine facings, with the accepted south of the grade as image 2 and a list of the
-wounds that are the same in every picture, passed a blind turning check with no flaw for each worn grade. One facing at
+**A sheet that DEGRADES four accepted Pristine facings in one edit does deliver it.** This was measured on the FlowWorks
+tar refinery. Image 1 was a 2×2 sheet of the four Pristine facings. Image 2 was the accepted south of the grade. The
+prompt listed the wounds that are the same in every picture. For each worn grade, one such edit passed a blind turning
+check with no flaw. One facing at
 a time had kept a turning flaw. Each facing got a cell of about 496 px, enough for that machine at the game's size. The
 method: `../generating-rimworld-sprites/references/one_machine_grades_and_facings.md`.
 
