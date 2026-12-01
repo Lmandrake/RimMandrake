@@ -8,7 +8,12 @@
  "mod": "GimmeSomeSlack",
  "notes": [],
  "opened_at": "20261201T162841Z",
- "parts": {},
+ "parts": {
+  "bar_id": "rejoined_cut_wire_leaves_ground",
+  "fix_sha": "83cde6f568dc6d510163d11c0e224e45a03b6d1b",
+  "station": "48",
+  "station_file": "src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py"
+ },
  "said": "FIX: Power poles: [Image #1] I inserted another pole between the first two (within range of linking now) and linking them added the new lines but left the old broken ones on the ground. That's wrong behavior. Linking should have repaired the old lines.",
  "said_at": "about 8:25 AM PST 2026-12-01, during his walk of Gimme Some Slack 0.3.0 on ArchBig",
  "test": "offline, in AerialSelfTest: three anchors A, B and C in a row; the span A to C is Cut; link A to B and B to C; then A to C holds no Cut link, no fallen wire and no shock area. The case is red on the code of today. A second case: a Cut span whose ends are NOT joined by Up spans stays as it is. Live: one scene on the walk map that stages the same three poles, links them through the gizmo's own call, and reads the spans.",
