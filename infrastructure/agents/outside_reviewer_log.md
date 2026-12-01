@@ -1115,3 +1115,10 @@ Outcome: CLEAN
 - what: Read `selftest_scratch_reap_preserve_enomem.py` (166 lines) whole. Verified `boundary_check.py` against `design/specs/2026-11-28-reap-preserve-transient/boundary.md` (4 of 4 promises covered) and ran the selftest (PASS). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_CCB4747BCE_WITH_FRESH_EYES   Tue Dec  1 11:17:41 PST 2026
+- files: src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py
+- result: CLEAN
+- what: Read `selftest_flowworks_pit_draw_census.py` (342 lines) whole and ran it (PASS). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
