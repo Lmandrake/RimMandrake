@@ -1,7 +1,7 @@
 {
  "mod": "GimmeSomeSlack",
- "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table.",
- "save": "GSS_020_CLOSE_WALK_20261124",
+ "why": "walk_stage.py reads this: the walk save he walked and passed (0.2.0, 2026-11-24 about 12:19 PM PST), how to rebuild it, and the stations to capture. Stations 1-31: human_review.station_list() with rect_of(pad 1); 32-38: walk_brief/arrival_2.md's table. Stations 39-47: GSS 0.3.0's 7 new and 2 changed bars (review/stations_030.py), on a list with FlowWorks (walk_list_030.json).",
+ "save": "GSS_030_WALK_REBUILT_20261201_074844",
  "rebuild": {
   "why": "the steps that made the 0.2.0 walk map: the review map (stations 1-31), visit 2's stand (32, 33), lamp ticks (vanilla's PowerNetTick lights a lamp only after ticks: lesson 20261124T173325Z-BENCH-stage-lamps-need-ticks), the close-out stations (34-38)",
   "steps": [
@@ -13,7 +13,7 @@
     ]
    },
    {
-    "run": "design/concepts/GimmeSomeSlack/version/in_game/visit_2/stand_020.py",
+    "run": "src/RimMandrake/GimmeSomeSlack/review/stand_020.py",
     "args": []
    },
    {
@@ -24,9 +24,16 @@
     "args": [
      "{out}"
     ]
+   },
+   {
+    "run": "src/RimMandrake/GimmeSomeSlack/review/stations_030.py",
+    "args": [
+     "{out}",
+     "--stage-only"
+    ]
    }
   ],
-  "save_as": "GSS_WALK_REBUILT"
+  "save_as": "GSS_030_WALK_REBUILT"
  },
  "stations": [
   {
@@ -369,6 +376,87 @@
     26,
     13,
     7
+   ]
+  },
+  {
+   "name": "39_launch_names_wires_that_snap",
+   "rect": [
+    63,
+    37,
+    26,
+    37
+   ]
+  },
+  {
+   "name": "40_launch_forgets_unlinked_wire",
+   "rect": [
+    63,
+    37,
+    26,
+    37
+   ]
+  },
+  {
+   "name": "41_launch_warning_switch_off",
+   "rect": [
+    63,
+    37,
+    26,
+    37
+   ]
+  },
+  {
+   "name": "42_gravship_keeps_connections",
+   "rect": [
+    63,
+    37,
+    26,
+    37
+   ]
+  },
+  {
+   "name": "43_fallen_wire_curves_onto_ground",
+   "rect": [
+    57,
+    92,
+    33,
+    18
+   ]
+  },
+  {
+   "name": "44_shock_switch_plain",
+   "rect": [
+    57,
+    92,
+    16,
+    18
+   ]
+  },
+  {
+   "name": "45_shock_reach_setting",
+   "rect": [
+    57,
+    92,
+    16,
+    18
+   ]
+  },
+  {
+   "name": "46_every_switch_off_vanilla_power",
+   "rect": [
+    8,
+    95,
+    16,
+    7
+   ]
+  },
+  {
+   "name": "47_cord_enters_pump_at_corner",
+   "rect": [
+    28,
+    93,
+    22,
+    9
    ]
   }
  ]
