@@ -1,0 +1,761 @@
+{
+  "schema": 1,
+  "mod": "FlowWorks",
+  "version": "0.1.0",
+  "stage": "passed",
+  "stage_label": "Version passed (Passed)",
+  "since": "2026-11-29T15:15:51-08:00",
+  "since_from": "advance by CONDUCTOR",
+  "at_door": false,
+  "seeded": {
+    "at": "2026-11-14T16:02:19-08:00",
+    "by": "maturation.py seed",
+    "stage_read_from": "journal",
+    "stage_line": "Stage 3 \"reconcile\" done as far as offline work can take it, 2026-11-14 2:45 PM PST: every bar has a",
+    "run_records": "read"
+  },
+  "cycles": {
+    "visit": 1,
+    "total": 5
+  },
+  "pre_human_arrivals": 5,
+  "moves": [
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-11-14T23:49:31-08:00",
+      "by": "CONDUCTOR",
+      "why": "Every Stage 3 exit test passes after his three cards were enacted (39753a53ff)",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "table_version",
+        "fourth_cycle"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-11-15T03:42:04-08:00",
+      "by": "CONDUCTOR",
+      "why": "Blind challenge cycle 1 exit met by the program's reading after a neutral reconcile (18b41519f3) and the sprinkler exact-fit fix (4b37a37db9); night order of 2026-11-15",
+      "confirmed": {
+        "steward_confirms": "Read the judge's report, the neutral fixer's and the sprinkler fixer's: 5 offline bars green (8 deciders rerun PASS), all 6 Problems fixed and shown red on the parent and green on the fix by the fixer's own runs, the one remaining lane-1 FAIL (sprinkler one cell short on an exact fit) was fixed instead of moved to Polish (lane 1 now 43 PASS, 0 FAIL), the judge's two loosened blind tests were both right, the pit-cover check now reads the compiled signature. Owed to Stage 6: 7 UNSETTLED game-side rows, the three planted faults no offline test caught, the overflow sheet shipped off until live acceptance."
+      },
+      "checks_passed": [
+        "order",
+        "version",
+        "hold",
+        "steward_confirms"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "offline_build",
+      "at": "2026-11-15T14:51:13-08:00",
+      "by": "BENCH",
+      "why": "delegated: steward road back: visit 1 exit not met (16 PASS, 3 FAIL, 12 UNMEASURED of 31, two earlier FAIL rows); two failures are unbuilt mod behaviour (toss-flame order, coating condition), so the road is offline_build, not blind_challenge; 16 items filed caused by RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-one-fa-1794782424",
+      "confirmed": {
+        "steward_confirms": "read design/concepts/FlowWorks/version/in_game/visit_1/SUMMARY.md and rows.jsonl (72 rows): exit_met false, verdict NOT met; FAIL sc_toss_flame, sc_coating_wash (MOD, real miss), sc_moat_raid (MOD dep + harness); UNMEASURED 10 scenes (harness/site real misses), OL_OWNER_LOOK_READS (criterion-flaw candidate), PIT_LOOK_1114_LIVE (bridge Int64 instrument gap); sc_fill_front/sc_fill_tiers earlier FAIL are record gaps (harness fixes at mod sha 8caccd561c, no red-before test); the driver's three test edits are stricter, none weakened",
+        "owner_said": "per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM: delegated: steward road back: visit 1 exit not met (16 PASS, 3 FAIL, 12 UNMEASURED of 31, two earlier FAIL rows); two failures are unbuilt mod behaviour (toss-flame order, coating condition), so the road is offline_build, not blind_challenge; 16 items filed caused by RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-11-16T04:14:04-08:00",
+      "by": "BENCH",
+      "why": "delegated: steward advance: every Stage 3 exit test passes (order, version, hold, every_bar_has_a_check_that_runs, table_version, fourth_cycle, judge_certificate); certificate OK (55 bars, red_seen unproven warn only); gate open; opens blind cycle 2 (visit total 1 so far)",
+      "unit": "rm-detached-bench-rimmandrake-advance-flowworks-past-offli-1794831151",
+      "confirmed": {
+        "steward_confirms": "Read maturation next/show/certificate/gate (all pass, no not-met reasons to sort) and cycle_1 tests_edited.json: the only judge-loosened test, lane1 BlindLane1.cs d8f6162->17d2a9d, widens conv budget tolerance to the kernel's own floor(accrued/inU+1e-4) slack (RM_ConversionMath.cs:34) and counts a held part-batch as not lost; both rows still FAIL on the old kernel and PASS on the fix per SUMMARY: CRITERION FLAW repaired, meaning kept, not a REAL MISS. Verdict: advance.",
+        "owner_said": "per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM: delegated: steward advance: every Stage 3 exit test passes (order, version, hold, every_bar_has_a_check_that_runs, table_version, fourth_cycle, judge_certificate); certificate OK (55 bars, red_seen unproven warn only); gate open; opens blind cycle 2 (visit total 1 so far)"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "every_bar_has_a_check_that_runs",
+        "table_version",
+        "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "blind_challenge",
+      "at": "2026-11-16T09:07:49-08:00",
+      "by": "BENCH",
+      "why": "delegated: steward road back: blind cycle 2 FIXED all 5 Problems at 4b33b22f00 (problems_open 0, 5 offline bars green), so a new blind judge is owed to judge the fixes; judge-the-judge: the 11 certificate refusals were all RECORD GAP (ran_on_this_build stale after the fixes changed the tests), redone for real by certificate --run, now OK on 55 bars; tests_edited.json diffs only add or tighten (3 replaced lines are stricter supersets); no CRITERION FLAW, no REAL MISS",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-cycle-two-fa-1794848175",
+      "confirmed": {
+        "steward_confirms": "read cycle_2/SUMMARY.md, faults.json, tests_edited.json and the 5 test diffs a395d97a12..4b33b22f00; 5 Problems FIXED and closed, 4 Polish filed (Polish list); certificate --run OK; verdict: new blind judge owed, cycle 3",
+        "owner_said": "per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM: delegated: steward road back: blind cycle 2 FIXED all 5 Problems at 4b33b22f00 (problems_open 0, 5 offline bars green), so a new blind judge is owed to judge the fixes; judge-the-judge: the 11 certificate refusals were all RECORD GAP (ran_on_this_build stale after the fixes changed the tests), redone for real by certificate --run, now OK on 55 bars; tests_edited.json diffs only add or tighten (3 replaced lines are stricter supersets); no CRITERION FLAW, no REAL MISS"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "blind_challenge",
+      "at": "2026-11-16T13:17:49-08:00",
+      "by": "BENCH",
+      "why": "delegated: steward road back after blind cycle 3: its 4 Problems were FIXED by the judge (96941bfa43) and the 5th (pit census pin) by the steward (d0d33973116a), so a judge who did not make the fixes must judge them; certificate rerun OK on 55 bars",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-cycle-three-1794861680",
+      "confirmed": {
+        "steward_confirms": "read cycle_3/SUMMARY.md, faults.json, tests_edited.json and the 96941bfa43 diff (135 lines added, 0 removed: no weakened assertion). Sort: 4 FIXED Problems -> new judge owed; census Problem REAL MISS (stale pin after GSS b560ff91e8 removed ripple) re-pinned as a stronger ABSENT law, closed at d0d33973116a; certificate refusals RECORD GAP (stale ran_on_this_build), redone by certificate --run (7 reruns, OK on 55 bars); no CRITERION FLAW. Verdict: exit not met, open cycle 4 (visit 2's third)."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-11-19T20:41:29-08:00",
+      "by": "CONDUCTOR",
+      "why": "FlowWorks 0.1.0 to in-game visit 2 by the game-only road; the judgement is built into the pipeline by RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT (d9870b13c6)",
+      "unit": null,
+      "confirmed": {
+        "steward_confirms": "cycle 4 read: 4 Problems FIXED red then green, 0 open; SHEET, THIRST, DRILL rows carried by game-only items",
+        "conductor_decision": "route b on RIMMANDRAKE_UNBLOCK_GAME_ONLY_ADVANCE_AT_BLIND_EXIT: no fifth blind cycle",
+        "game_only": "RIMMANDRAKE_PROVE_FLOWWORKS_SHEET_DROWNS_CROPS_LIVE, RIMMANDRAKE_PROVE_FLOWWORKS_BOTTLE_JOBS_MOVE_EXACT_LITRES, RIMMANDRAKE_PROVE_FLOWWORKS_DRILL_SURVEY_ROLLS_PER_BIOME_LIVE, RIMMANDRAKE_RETEST_FLOWWORKS_TOSS_FLAME_SINCE_JOBDEF_BUILT, RIMMANDRAKE_PASS_FLOWWORKS_COATING_WASH_SCENE_NEVER_PASSED"
+      },
+      "checks_passed": [
+        "order",
+        "game_only",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "offline_build",
+      "at": "2026-11-19T23:54:35-08:00",
+      "by": "BENCH",
+      "why": "visit 2 exit not met: 8 FAIL, 5 UNMEASURED of 31, each filed as a named item caused by RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_TWO_FAILURES_BACK; 3 offline (source_pays row re-pin, geyser check command, big-pit reset class + OL absent-goods reader), 10 game-only (Stage 6 work, no run at offline_build)",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-two-fa-1795160457",
+      "confirmed": {
+        "steward_confirms": "read visit_2/SUMMARY.md and rows.jsonl (18 PASS, 8 FAIL, 5 UNMEASURED of 31, build_match 31 of 31): verdict not met stands; sc_source_pays is a CRITERION FLAW (row against his ponds-pump-to-last-dL ruling), geyser a RECORD GAP (table runs the draft scene), OL a harness REAL MISS (reset called on the wrong class), PIT_LOOK a CRITERION FLAW (a look row the script can never decide), the rest REAL MISS or staging gaps needing live experiments; no test assertion weakened in the visit (only f24f71dba4 exit-code split)"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "in_game",
+      "at": "2026-11-20T21:40:39-08:00",
+      "by": "DISPATCH",
+      "why": "every open road-back item (RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER_BY_EYE, RIMMANDRAKE_PROBE_FLOWWORKS_GARDEN_YARD_MOUND_RELIEF_OR_KERNEL, RIMMANDRAKE_READ_FLOWWORKS_PAWN_HEIGHT_CONTROL_SINK_NONE, RIMMANDRAKE_STAGE_FLOWWORKS_ICE_CUT_SHOVEL_KEEP_FROZEN, RIMMANDRAKE_STAGE_FLOWWORKS_PIT_TRAP_RAID_NONE_FELL, RIMMANDRAKE_STAGE_FLOWWORKS_TRENCH_RAID_NEVER_CAME_CLOSE, RIMMANDRAKE_TRACE_FLOWWORKS_FALLEN_RAIDER_WAITS_FOR_NO_LADDER, RIMMANDRAKE_TRACE_FLOWWORKS_HELD_WINCH_FELL_IN_THE_CONTROL, RIMMANDRAKE_TRACE_FLOWWORKS_ISLAND_RESTORE_OUT_OF_BANK_REACH, RIMMANDRAKE_TRACE_FLOWWORKS_MOAT_SWIMMERS_ONLY_IN_THE_CONTROL) is a fault only the game can show, and the version's offline Problems are closed: the Maturation tick takes the game-only exit back to Stage 6 (RIMMANDRAKE_UNPARK_FLOWWORKS_STUCK_AT_OFFLINE_STAGE_EIGHT_HOURS)",
+      "unit": null,
+      "confirmed": {
+        "game_only": "RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER_BY_EYE, RIMMANDRAKE_PROBE_FLOWWORKS_GARDEN_YARD_MOUND_RELIEF_OR_KERNEL, RIMMANDRAKE_READ_FLOWWORKS_PAWN_HEIGHT_CONTROL_SINK_NONE, RIMMANDRAKE_STAGE_FLOWWORKS_ICE_CUT_SHOVEL_KEEP_FROZEN, RIMMANDRAKE_STAGE_FLOWWORKS_PIT_TRAP_RAID_NONE_FELL, RIMMANDRAKE_STAGE_FLOWWORKS_TRENCH_RAID_NEVER_CAME_CLOSE, RIMMANDRAKE_TRACE_FLOWWORKS_FALLEN_RAIDER_WAITS_FOR_NO_LADDER, RIMMANDRAKE_TRACE_FLOWWORKS_HELD_WINCH_FELL_IN_THE_CONTROL, RIMMANDRAKE_TRACE_FLOWWORKS_ISLAND_RESTORE_OUT_OF_BANK_REACH, RIMMANDRAKE_TRACE_FLOWWORKS_MOAT_SWIMMERS_ONLY_IN_THE_CONTROL"
+      },
+      "checks_passed": [
+        "order",
+        "game_only",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "offline_build",
+      "at": "2026-11-21T10:41:26-08:00",
+      "by": "BENCH",
+      "why": "visit 3 not met. MOD lines not fixed in the sitting: sc_ice (RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_POND_CUT_LEAVES_NO_CRUSHED_ICE, offline) and sc_source_pays (RIMMANDRAKE_FIX_FLOWWORKS_SINK_STOPS_ON_LAST_DECILITRE_FILM, offline). Undecided bar island_bridges_trap_and_fail: sc_islands scene presumed wrong, unrepaired (RIMMANDRAKE_STAGE_FLOWWORKS_ISLAND_RAIDERS_NEVER_CROSS_LOWERED_LEAF, game-up). sc_garden one MOD-presumed FAIL then PASS (RIMMANDRAKE_TRACE_FLOWWORKS_FILTER_SLOWS_ONE_RUN_IN_TWO, game-up). OL_OWNER_LOOK_READS needless, kept (held_statements name it). Judge the judge: every reason a REAL MISS; the driver's repairs a07d2f8ea8 and 6fbf4d8c3b weaken no assertion.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-three-1795286075",
+      "confirmed": {
+        "steward_confirms": "read visit_3/SUMMARY.md, rows.jsonl and maturation.py next lines; 2 MOD lines filed offline, 1 undecided bar and 1 flake filed game-up; no mod fix in the sitting, so no fix reader owed"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "in_game",
+      "at": "2026-11-21T12:16:07-08:00",
+      "by": "DISPATCH",
+      "why": "every open road-back item (RIMMANDRAKE_MEASURE_FLOWWORKS_DIG_CALL_QUARTER_SECOND_ON_SITTING_MAP, RIMMANDRAKE_STAGE_FLOWWORKS_ISLAND_RAIDERS_NEVER_CROSS_LOWERED_LEAF, RIMMANDRAKE_TRACE_FLOWWORKS_FILTER_SLOWS_ONE_RUN_IN_TWO, RIMMANDRAKE_WIRE_FLOWWORKS_OL_TO_READERS_LANDED_EIGHT_DAYS_AGO) is a fault only the game can show, and the version's offline Problems are closed: the Maturation tick takes the game-only exit back to Stage 6 (RIMMANDRAKE_UNPARK_FLOWWORKS_STUCK_AT_OFFLINE_STAGE_EIGHT_HOURS)",
+      "unit": null,
+      "confirmed": {
+        "game_only": "RIMMANDRAKE_MEASURE_FLOWWORKS_DIG_CALL_QUARTER_SECOND_ON_SITTING_MAP, RIMMANDRAKE_STAGE_FLOWWORKS_ISLAND_RAIDERS_NEVER_CROSS_LOWERED_LEAF, RIMMANDRAKE_TRACE_FLOWWORKS_FILTER_SLOWS_ONE_RUN_IN_TWO, RIMMANDRAKE_WIRE_FLOWWORKS_OL_TO_READERS_LANDED_EIGHT_DAYS_AGO"
+      },
+      "checks_passed": [
+        "order",
+        "game_only",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-21T17:59:29-08:00",
+      "by": "BENCH",
+      "why": "steward run RIMMANDRAKE_CONFIRM_FLOWWORKS_VISIT_FOUR_EXIT_MET: visit 4 exit met, read and confirmed",
+      "unit": "rm-detached-bench-rimmandrake-confirm-flowworks-visit-four-1795312272",
+      "confirmed": {
+        "steward_confirms": "Read visit_4/SUMMARY.md, rows.jsonl (8 rows, one mod hash sha256:33f817434c71), strange.jsonl (7, all explained or filed) and maturation.py next (fix_readers_owed [], undecided_bars [], only refusal steward_confirms). Verdict: exit met. 30/31 PASS; sc_source_pays HARNESS repair 9da1303401 shown both ways on the row (mutant LIMITLESS_BODY_RUNS_DOWN FAIL 11790->11784.415, real PASS 11790->11790), diff adds a reading and weakens nothing; OL_OWNER_LOOK_READS UNMEASURED (1629 PASS, 1 BLOCKED: shadow-queue reader is mod C#), HARNESS, decides no bar, owned by RIMMANDRAKE_REPORT_SUBMERGE_SHADOW_QUEUE_JUDGE_CANNOT_SEE_ORDER. No mod code changed in the visit, so no fix reader owed. Judge-the-judge: no not-met reason to sort; exit-reader change 1c65a6e664 keeps a held-statement check rather than removing it, a stricter reading, not a loosening. Walk save FLOWWORKS_OWNER_REVIEW_VISIT4_FULL_20261121_1727.rws present (13.6 MB, 5:29 PM)."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-21T18:14:56-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_1 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-flowworks-pre-human-1795312974",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_brief"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "in_game",
+      "at": "2026-11-21T18:32:40-08:00",
+      "by": "BENCH",
+      "why": "RIMMANDRAKE_DECLARE_FLOWWORKS_SCENE_CSHARP_PIT_REDRAW_UNSEEN: with each check's exercises declared (92c459ca74), build_match names 22 of 31 in-game checks to rerun (rows made before C# they exercise changed: the pit redraw e2288f4c84, the water look b80104f7a7, the sink film 2083f92acb and others). No mod fault: a declaration gap in the change relation. Back to Stage 6 for exactly those 22; 9 still count.",
+      "unit": "rm-detached-bench-rimmandrake-declare-flowworks-scene-csha-1795313997",
+      "confirmed": {
+        "conductor_decision": "In-game checks that count from a build older than the C# they exercise must run again BEFORE his walk, so that his walk is not the first reader of those bars. Sending FlowWorks back to the in-game stage for exactly those checks is decided: do it."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-21T20:31:40-08:00",
+      "by": "BENCH",
+      "why": "visit 5 exit not met on two game-only MOD lines: sc_hung_bridge (grate 5 vs solid 13; RIMMANDRAKE_GATE_INFERNO_DECK_CHANCE_SOLID_OUTBURNS_GRATE, supersedes GRATE_FIRE_FIX_SOLID_DECK_BURNS_TOO) and sc_hole_prison's earlier FAIL (RIMMANDRAKE_TRACE_FLOWWORKS_AWAKE_PRISONER_MEAL_SKIPPED_ONE_RUN_IN_TWO); both Verse-bound or cause-unknown, so the next visit, not offline_build",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-five-f-1795321345",
+      "confirmed": {
+        "steward_confirms": "read visit_5 SUMMARY.md, rows.jsonl and maturation.py next: sc_hung_bridge REAL MISS (MOD, inferno in-cell chance 0.9 for solid and grated riders contradicts flowworks_bridges_design §4.1); sc_hole_prison REAL MISS (an earlier FAIL, cause unknown, a later PASS does not hide it); OL_OWNER_LOOK_READS not counted, HARNESS, carries his held look statements, owned by RIMMANDRAKE_REPORT_SUBMERGE_SHADOW_QUEUE_JUDGE_CANNOT_SEE_ORDER; no tests_edited.json, no fix readers owed, no undecided bar"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "offline_build",
+      "at": "2026-11-22T00:29:51-08:00",
+      "by": "BENCH",
+      "why": "visit 6 road back: sc_hung_bridge has two MOD lines, both filed by the driver, neither fixed in the sitting. RIMMANDRAKE_DECIDE_FLOWWORKS_SOLID_DECK_LOW_CHANCE_SATURATES_IN_ONE_BURN is needs offline: the solid-deck chance saturates in one burn, and the steward took the design call (delegated, evidence-for-ask). RIMMANDRAKE_UNSTICK_FLOWWORKS_FILL_JOB_HOLDS_GRAVEL_BESIDE_THE_HOLE is needs game-up: the fill job stalls, cause unknown until a live experiment, so it gets no Stage 3 run. sc_walk is UNMEASURED: it was not run, it is owed on game a, it is not a failure, and it does not send the mod back. OL_OWNER_LOOK_READS is HARNESS, unrepaired, decides no bar, owner RIMMANDRAKE_REPORT_SUBMERGE_SHADOW_QUEUE_JUDGE_CANNOT_SEE_ORDER. No fix readers owed.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-six-fa-1795335815",
+      "confirmed": {
+        "steward_confirms": "read visit_6 SUMMARY.md and maturation.py next lines: sc_hung_bridge count=mod (2 MOD lines filed, verdict not met); all other rows pass or carry; fix_readers_owed []; verdict: back to offline_build for the offline line"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "in_game",
+      "at": "2026-11-22T01:05:14-08:00",
+      "by": "DISPATCH",
+      "why": "every open road-back item (RIMMANDRAKE_UNSTICK_FLOWWORKS_FILL_JOB_HOLDS_GRAVEL_BESIDE_THE_HOLE) is a fault only the game can show, and the version's offline Problems are closed: the Maturation tick takes the game-only exit back to Stage 6 (RIMMANDRAKE_UNPARK_FLOWWORKS_STUCK_AT_OFFLINE_STAGE_EIGHT_HOURS)",
+      "unit": null,
+      "confirmed": {
+        "game_only": "RIMMANDRAKE_UNSTICK_FLOWWORKS_FILL_JOB_HOLDS_GRAVEL_BESIDE_THE_HOLE"
+      },
+      "checks_passed": [
+        "order",
+        "game_only",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-22T03:29:45-08:00",
+      "by": "BENCH",
+      "why": "steward: visit 7 exit met, read and confirmed (RIMMANDRAKE_CONFIRM_FLOWWORKS_VISIT_SEVEN_EXIT_MET)",
+      "unit": "rm-detached-bench-rimmandrake-confirm-flowworks-visit-seve-1795346535",
+      "confirmed": {
+        "steward_confirms": "read design/concepts/FlowWorks/version/in_game/visit_7/SUMMARY.md, rows.jsonl (13 rows, one mod hash), evidence/crush_planted.json, unarmed_planted.json, crush_parent_rule.txt and the diffs of 581e6f4baf and b1cc65afe2: 30 of 31 checks PASS on the walk build (sc_hung_bridge last 3 PASS on b1cc65afe2, sc_walk PASS on his full list); the 3 non-PASS sc_hung_bridge lines are HARNESS/SITE/SITE, repaired and shown both ways, no assertion weakened, selftests green at HEAD; OL_OWNER_LOOK_READS decides no bar, owner RIMMANDRAKE_REPORT_SUBMERGE_SHADOW_QUEUE_JUDGE_CANNOT_SEE_ORDER; undecided bars none; fix readers owed none; strange 2 of 2 explained. Verdict: exit met."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-22T03:42:04-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_2 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-flowworks-pre-human-1795347255",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_brief"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "in_game",
+      "at": "2026-11-22T15:48:09-08:00",
+      "by": "BENCH",
+      "why": "walk 2 not passed: every finding is a fault only the game showed, in Verse-bound draw, pathing or UI code (precedent: visit 5 road back, in_game to in_game); at Stage 6 the tick gives each open item one fixer run before visit 8, and visit 8 reruns only the checks the fixes touch",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-walk-two-fin-1795388428",
+      "confirmed": {
+        "owner_said": "OWNER:1795388411626379281",
+        "walk_result": "design/concepts/FlowWorks/version/walk_brief/walk_2_result.json"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-23T06:00:20-08:00",
+      "by": "BENCH",
+      "why": "visit 8 road back: the only line that sends the mod back is sc_moat_raid (MOD, not fixed in the sitting: 2 capture FAILs and 1 bridge-down swimmer in 9 counted runs on 6b52871479); both causes are known only from a live read, so both items are game-only and the mod goes to the next visit, never to Stage 3. OL_OWNER_LOOK_READS is HARNESS, decides no bar, its blind sub-row already on polish.md: no item. undecided_bars [] and fix_readers_owed [] per maturation.py next.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-eight-1795441875",
+      "confirmed": {
+        "steward_confirms": "read visit_8/SUMMARY.md and rows.jsonl (sc_moat_raid 10 rows: 3 MOD FAIL, 1 HARNESS void, 6 PASS with no mod_fix; OL not counted, HARNESS, no bar); verdict: exit not met stands, a REAL MISS on moat_raid_sequence, game-only",
+        "game_only": "RIMMANDRAKE_HOLD_FLOWWORKS_PIT_PRISONERS_THREE_CAPTURE_FAULTS, RIMMANDRAKE_TRACE_FLOWWORKS_MOAT_SWIMMER_PAST_LOWERED_LEAF_AGAIN"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-23T23:28:19-08:00",
+      "by": "BENCH",
+      "why": "visit 9 road back: no mod-wrong line sends it back. sc_moat_raid (the one MOD FAIL) is PAUSED (raid tests paused, 661658cd6b, after the visit) and makes no line; its fault stays on RIMMANDRAKE_TRACE_FLOWWORKS_HELD_RAIDER_LEFT_DRAINED_MOAT (game-only, raid paused). What is left is a run, not a fault: sc_trench_cover_pawns, sc_moat_walkers and sc_islands_walker were written after the visit and never ran; sc_walk was not run (ArchBig's full list) and leaves inv_settings and walk_moat_season undecided; 15 passing checks and PIT_LOOK_1114_LIVE re-run because the scene files and the drawbridge and hose C# changed since f4971d58fa.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-nine-f-1795503791",
+      "confirmed": {
+        "steward_confirms": "read visit_9/SUMMARY.md, rows.jsonl (64 rows), strange.jsonl, maturation.py next --json: fix_readers_owed [], shortfalls [], undecided_bars inv_settings and walk_moat_season (sc_walk only, COULD NOT LOOK), strange_open 0; verdict: exit not met stands, every line is a check only to run in the next visit",
+        "game_only": "RIMMANDRAKE_TRACE_FLOWWORKS_HELD_RAIDER_LEFT_DRAINED_MOAT"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-24T09:27:17-08:00",
+      "by": "BENCH",
+      "why": "visit 10 road back: no mod-wrong line sends it back. sc_hung_bridge has one UNRESOLVED run (row 55, T064839) that the evidence on disk cannot class; its cause is readable only in a game, so RIMMANDRAKE_TRACE_FLOWWORKS_UNDER_DECK_PATH_MISS_ONE_IN_28_RUNS (filed by the driver, now needs game-up) is worked at Stage 6. sc_walk was not run (his full list, ArchBig) and alone leaves inv_settings and walk_moat_season undecided: it runs in the next visit. The other 27 checks count.",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-ten-fa-1795540634",
+      "confirmed": {
+        "steward_confirms": "read visit_10/SUMMARY.md, rows.jsonl, strange.jsonl, both sc_hung_bridge evidence files, the diff and planted reading of the sc_moat_walkers repair 8eab92b6c2 (sound, not weakened), the visit's one edit of suspension_bridge_proof.py (verdict unchanged), maturation.py next --json: fix_readers_owed [], shortfalls [], paused_raids {}, undecided_bars inv_settings and walk_moat_season; verdict: exit not met stands, no item added, nothing classed without evidence",
+        "game_only": "RIMMANDRAKE_TRACE_FLOWWORKS_UNDER_DECK_PATH_MISS_ONE_IN_28_RUNS"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-24T20:21:36-08:00",
+      "by": "BENCH",
+      "why": "visit 11 steward: 29 of 30 lines count; sc_ways_out spoiled twice on ArchBig (ENVIRONMENT FAULT, Cherry Picker refuses Apparel_PackJump), a check only to re-run on the walk build, game-only; filed by the driver as RIMMANDRAKE_RUN_FLOWWORKS_WAYS_OUT_WHERE_CHERRY_PICKER_KEEPS_JUMP_PACK (run on ArchSmall); mod bug RIMMANDRAKE_FIX_FLOWWORKS_LINE_LOOK_CAST_THROWS_WHEN_TANK_TOUCHES_PIPE is game-up, filed; strange-thing reasons were a reader fault of form, fixed 6e1a770f1e",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-eleven-1795577866",
+      "confirmed": {
+        "steward_confirms": "read visit_11 SUMMARY.md, rows.jsonl, strange.jsonl and maturation.py next: 0 FAIL, 0 undecided bars, 0 fix readers owed, sc_ways_out spoiled (game-only rerun), driver test edit 00a965aa56 a repair not a weakening; verdict: next visit"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-25T00:15:17-08:00",
+      "by": "CONDUCTOR",
+      "why": "in-game visit 12 exit met: 30 of 30 in-game checks PASS on build e32272585f; hand act folds into RIMMANDRAKE_BATCH_ONE_MODS_OPEN_WORK_INTO_ONE_RUN_PIPELINE_SPLITS_PER_TICKET",
+      "unit": null,
+      "confirmed": {
+        "steward_confirms": "I read design/concepts/FlowWorks/version/in_game/visit_12/SUMMARY.md. The stage exit is met. Three owed cases of blind challenge cycle 4 (film never drowns crops, sheet settings units, drill reads its setting) are UNMEASURED in game; their offline cases stand and decide their bars, so no bar is left undecided. Material-word doubling goes to the Polish list.",
+        "owner_said": "per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: in-game visit 12 exit met: 30 of 30 in-game checks PASS on build e32272585f; hand act folds into RIMMANDRAKE_BATCH_ONE_MODS_OPEN_WORK_INTO_ONE_RUN_PIPELINE_SPLITS_PER_TICKET"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-25T01:01:10-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_3 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-flowworks-pre-human-1795595216",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "in_game",
+      "at": "2026-11-25T02:17:23-08:00",
+      "by": "DISPATCH",
+      "why": "in-game checks are owed before he walks (OL_OWNER_LOOK_READS, sc_canal_fire, sc_coating_wash, sc_covered_pit, sc_dig_and_read, sc_dig_finds, sc_fill_front, sc_fill_tiers, sc_geyser_tub, sc_hole_prison, sc_hose_look, sc_hung_bridge, sc_ice, sc_islands_walker, sc_moat_walkers, sc_one_network, sc_one_surface, sc_pawn_height, sc_pit_crowd, sc_pit_reads, sc_slime, sc_sluice, sc_toss_flame, sc_trench_cover_pawns, sc_ways_out): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)",
+      "unit": null,
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-25T12:00:39-08:00",
+      "by": "BENCH",
+      "why": "steward: in-game visit 13 exit met; the driver's exit_met false was only for 033392ed2d's fresh reader, read sound at 6470bcda9d (reader fix 32df3b51c5)",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-thirte-1795632207",
+      "item": "RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_THIRTEEN_FAILURES_BACK",
+      "confirmed": {
+        "steward_confirms": "read visit_13/SUMMARY.md and rows: 22 of 22 run checks PASS (10 Steve2, 12 ArchBig), 13 carried PASS counted by build_match (35/35), strange_open 0, no FAIL or UNMEASURED line, no mod change in the sitting, no check repaired; the only not-met reason was the owed fresh reader of 033392ed2d, a RECORD GAP: rm-detached-bench-rimmandrake-read-flowworks-height-fix-on-1795631843 landed it sound at 6470bcda9d; this run independently saw selftest_flowworks_humanlike_height.py rc=1 (5 FAIL) at 033392ed2d^, PASS at the fix and HEAD, --mutate 4 RED + real GREEN; sc_pawn_height re-passed on 6b07457e86, which holds the fix. Verdict: exit met"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-25T12:23:03-08:00",
+      "by": "BENCH",
+      "why": "walk brief arrival_4 written",
+      "unit": "rm-detached-bench-rimmandrake-steward-flowworks-pre-human-1795637096",
+      "item": "RIMMANDRAKE_STEWARD_FLOWWORKS_PRE_HUMAN_STAGE_RUN_FOUR",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ]
+    },
+    {
+      "from": "his_walk",
+      "to": "offline_build",
+      "at": "2026-11-25T20:16:31-08:00",
+      "by": "BENCH",
+      "why": "walk 4 not passed: Conductor's brief (relayed under CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM): FlowWorks 0.1.0 did not pass his walk of 2026-11-25. The current-version fixes change code (style reaches, tar fire, the light order, the sunk-body draw) and art (jetties, rope and timber bridges): build work, so the road back is Offline build (Stage 3); each fix then passes the blind challenge and in-game acceptance reruns only the checks the fixes touch. The water drill already has its own live run on ArchSmall; the tick books that run and starts no second one (3d2fe15a2654).",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-walk-finding-1795661607",
+      "item": "RIMMANDRAKE_ROUTE_FLOWWORKS_WALK_FINDINGS_OF_NOV_TWENTY_FIVE",
+      "confirmed": {
+        "owner_said": "OWNER:1795661493888672544",
+        "walk_result": "design/concepts/FlowWorks/version/walk_brief/walk_4_result.json"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "offline_build",
+      "to": "blind_challenge",
+      "at": "2026-11-27T04:53:45-08:00",
+      "by": "BENCH",
+      "why": "steward: every Stage 3 exit test passes (order, version, hold, road_back_items, every_bar_has_a_check_that_runs, table_version, fourth_cycle, judge_certificate); certificate OK 53 bars; gate open, no refusals or hand steps",
+      "unit": "rm-detached-bench-rimmandrake-advance-flowworks-past-offli-1795783880",
+      "item": "RIMMANDRAKE_ADVANCE_FLOWWORKS_PAST_OFFLINE_BUILD_RUN_TWO",
+      "confirmed": {
+        "steward_confirms": "read maturation.py next (8/8 exit tests pass, refusals [], hand_steps []), certificate --to blind_challenge OK (53 bars certified, 115 grandfathered red_seen rows unchanged), gate OPEN; last mod-side commit bda4ca8c33 only re-recorded red_seen evidence, so no fix reader owed. Verdict: advance."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "every_bar_has_a_check_that_runs",
+        "table_version",
+        "fourth_cycle",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "blind_challenge",
+      "to": "in_game",
+      "at": "2026-11-27T16:48:23-08:00",
+      "by": "BENCH",
+      "why": "blind cycle 5 exit met: 5 offline bars green, 0 Problems open, certificate to in_game OK after PY_VALIDATION_V2_OFFLINE re-seen red (dd3a6ed454)",
+      "unit": "rm-detached-bench-rimmandrake-confirm-flowworks-cycle-five-1795818224",
+      "item": "RIMMANDRAKE_CONFIRM_FLOWWORKS_CYCLE_FIVE_EXIT_MET",
+      "confirmed": {
+        "steward_confirms": "read design/concepts/FlowWorks/version/blind_challenge/cycle_5/SUMMARY.md of judge run judge-1795794888 and its rows: lane1 78 rows (27 PASS, 1 INFO, 0 FAIL, 50 UNSETTLED, all not_kernel on stage-6 bars, none on an offline bar); lane2 reruns 8 of 8 deciders PASS and match, T_DIG_TIME_ARITHMETIC UNRUN as recorded; after-fix reruns 5 PASS; planted 22 of 29 caught, 7 misses on stage-6 bars or the one Problem; faults 1 Problem RIMMANDRAKE_PIN_SHEET_CALLER_KILLS_THE_DROWNED_CROP fixed at 5d68be6e66 (a check repair, red 62/63 on the plant, green 63/63), 4 Polish for the Conductor; tests_edited: SheetWaterChecks.cs 24 lines added, 0 removed, no assertion weakened. Verdict: exit met, confirmed."
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "judge_certificate"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "in_game",
+      "at": "2026-11-29T07:02:18-08:00",
+      "by": "BENCH",
+      "why": "visit 14 steward (RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_FOURTEEN_FAILURES_BACK): all 41 checks PASS and four mod fixes read (1d19197cd4, cffdcdf2a8, 0d9afb2923 sound; 049e36e37c fixed at fa179cafc1: RM_ExcavationWalls.Window read a stale door Rotation). That fix makes the walk build stale: 35 checks that read the changed source run again on fa179cafc1, the walk save is restaged, and one new fresh reader validates fa179cafc1. Game-only work; no mod-wrong line stays open; no bar undecided",
+      "unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-fourte-1795954627",
+      "item": "RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_FOURTEEN_FAILURES_BACK",
+      "confirmed": {},
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold"
+      ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-11-29T11:57:04-08:00",
+      "by": "CONDUCTOR",
+      "why": "his card of about 11:00 AM PST 2026-11-29: FlowWorks -> My ok: walk the current build",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "steward run rm-detached-bench-rimmandrake-route-flowworks-visit-fourte-1795954627 (ended 7:06 AM PST 2026-11-29): visit 14 ended 41 of 41 passing; of the four fixes made in that sitting, three read sound and 049e36e37c was fixed at fa179cafc1 (red then green, 17/17). Visit 15 was not run: his card answer replaces its 35 reruns",
+        "owner_said": "OWNER:1795978973839072924"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1795978973839072924",
+        "to_run": [],
+        "deploy": null,
+        "reading": "visit 15 has no Exit block to read"
+      }
+    },
+    {
+      "from": "pre_human",
+      "to": "his_walk",
+      "at": "2026-11-29T12:38:08-08:00",
+      "by": "CONDUCTOR",
+      "why": "his card 'My ok: walk the current build'; walk_checks_stand passes on his word (his order of 11:13 AM PST 2026-11-29); walk brief arrival_5.md landed at e6b3080b10",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1795978973839072924"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "walk_checks_stand",
+        "walk_brief",
+        "walk_items_closed"
+      ],
+      "build_match_on_his_word": {
+        "owner_event": "OWNER:1795978973839072924",
+        "clause": "walk_checks_stand",
+        "to_run": [],
+        "unread": [
+          "visit 15 gives no build match (its exit reads absent)"
+        ],
+        "deploy": null,
+        "reading": "could not look: visit 15 gives no build match (its exit reads absent)"
+      }
+    },
+    {
+      "from": "his_walk",
+      "to": "passed",
+      "at": "2026-11-29T15:15:51-08:00",
+      "by": "CONDUCTOR",
+      "why": "his walk verdict of 3:15 PM PST 2026-11-29: 'Pass with polish list. The polish should be a new work bundle in the next version.'",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "owner_said": "OWNER:1795994138661096993"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "owner_said",
+        "walk_build",
+        "raid_bars_decided",
+        "pass_record_new"
+      ]
+    }
+  ],
+  "spend": [
+    {
+      "stage": "designer",
+      "stages": [
+        "designer"
+      ],
+      "tokens": 3729543,
+      "usd": "UNMEASURED",
+      "wall_s": "UNMEASURED",
+      "source": "design/concepts/FlowWorks/version/VERSION.json tokens_spent",
+      "kind": "mixed: measured and estimated charges, see VERSION.json measured_from",
+      "token_unit": "weighted_v1"
+    },
+    {
+      "stage": "designer",
+      "stages": [
+        "designer",
+        "preflight"
+      ],
+      "tokens": 594574,
+      "usd": 6.6,
+      "usd_from": "the run's own words",
+      "wall_s": 1720,
+      "cap_usd": 15.0,
+      "source": "detached run rm-detached-bench-rimmandrake-advance-flowworks-offline-be-1794684278 (item RIMMANDRAKE_ADVANCE_FLOWWORKS_OFFLINE_BESIDE_THE_PILOT)",
+      "kind": "measured",
+      "token_unit": "weighted_v1"
+    },
+    {
+      "stage": "offline_build",
+      "stages": [
+        "offline_build",
+        "his_walk",
+        "in_game"
+      ],
+      "tokens": 3447605,
+      "usd": "UNMEASURED",
+      "usd_from": "UNMEASURED",
+      "wall_s": 1733,
+      "cap_usd": 15.0,
+      "source": "detached run rm-detached-bench-rimmandrake-advance-flowworks-offline-be-1794694425 (item RIMMANDRAKE_ADVANCE_FLOWWORKS_OFFLINE_BESIDE_THE_PILOT)",
+      "kind": "measured",
+      "token_unit": "weighted_v1"
+    }
+  ]
+}

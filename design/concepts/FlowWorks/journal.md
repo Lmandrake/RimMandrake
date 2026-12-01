@@ -12,7 +12,7 @@ now, offline only"). Its table matches the pilot's columns (`design/concepts/Exp
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`: "Yes, lock the other four mods").
   Code exists and is large: `src/RimMandrake/FlowWorks/` (C# mod, a 325+ case C# SelfTest, about 168 Python selftests,
   a northstar proof harness).
-- **Stage now:** Version passed on his word, since 2026-11-29 3:15 PM PST (`version/stage_record.json`).
+- **Stage now:** Stage 2, preflight, since 2026-11-30 10:39 PM PST (`version/stage_record.json`).
 - **Bars:** 55 = 28 inventory rows of `record.json` + 27 leaves of `tree.json` (`coverage_judge.required_ids()`); 59 at the
   lock, his card of 2026-11-14 added `inv_geyser_tub` and `inv_liquid_coating` (61), and his card of 2026-11-14 ~9:43 PM
   PST moved the four wetting bars to 0.2.0 (57), and his word of 2026-11-23 ~11:05 PM PST moved the raid proof to 0.2.0
@@ -658,3 +658,11 @@ None open; question 3 (the dig speed) is answered in the history entry of 2026-1
   of 30, FlowWorks gone from the list) and the tree's own content hash moved. The exam errors, the coverage plan (`skip`,
   locked), the gate, the Designer status, the stage, the tag `mod/FlowWorks/v0.1.0`, the locked bar ids and the nightly
   set read the same.
+
+### 2026-11-30 10:39 PM PST, version change: 0.1.0 to 0.2.0 (by BENCH)
+
+- Why: his scope answer OWNER:1796105717630665211 (about 10:14 PM PST 2026-11-30) opens and locks 0.2.0 (MINOR, 80 bars, the raid bar last); it does not start: the mod stays off (ct_000395) until GSS's next increment and the current pipeline work are done
+- The 0.1.0 record (at Version passed (Passed)) is kept as `version/stage_record_0.1.0.json`.
+- Its numbered evidence (25 cycle, visit and arrival paths) is set aside in `version/previous/0.1.0`: `version/blind_challenge/cycle_1`, `version/blind_challenge/cycle_2`, `version/blind_challenge/cycle_3`, `version/blind_challenge/cycle_4`, `version/blind_challenge/cycle_5`, `version/in_game/visit_1`, `version/in_game/visit_10`, `version/in_game/visit_11`, `version/in_game/visit_12`, `version/in_game/visit_13`, `version/in_game/visit_14`, `version/in_game/visit_15`, `version/in_game/visit_2`, `version/in_game/visit_3`, `version/in_game/visit_4`, `version/in_game/visit_5`, `version/in_game/visit_6`, `version/in_game/visit_7`, `version/in_game/visit_8`, `version/in_game/visit_9`, `version/walk_brief/arrival_1.md`, `version/walk_brief/arrival_2.md`, `version/walk_brief/arrival_3.md`, `version/walk_brief/arrival_4.md`, `version/walk_brief/arrival_5.md`.
+- Was, "Stage now": - **Stage now:** Version passed on his word, since 2026-11-29 3:15 PM PST (`version/stage_record.json`).
+- Record: `version/stage_record.json`.
