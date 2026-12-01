@@ -135,3 +135,13 @@ lives in RimMandrake and Augur reads the snapshot.
 
 Not significant: the sample page uses "allowance" for both a room and a line (name the column `reserve`); design
 build order names no boundary page (Codex writes it in slice 1).
+
+## His answers, 2026-12-01
+
+> You may use Gemini like a Claude Max $200/month account (one of our three) at this time. We don't see any Usage bar on that account yet, so for now that's the assumption for spending. Yes, Codex-first tickets may go to Claude if needed except for anything graphical that Claude can't produce. Yes Work Desktop Gemini is same account as Archmagi.
+
+1. Budget Gemini as one Claude Max account until a meter exists. Show its room and reset as UNMEASURED. A provider quota refusal is the first measured admission signal.
+2. Codex gets first call on eligible work. When Codex cannot take a Codex-first ticket, a capable Claude route with room can take it. A binding provider order still binds. A ticket whose product is a picture Claude cannot make never goes to Claude.
+3. The two Gemini logins draw from one account and get one row and one meter. Step 8 runs on Archmagi. The Work Desktop exchange stays cut.
+
+The 11:33 AM PST order makes a whole Codex run responsible for its own harness, verification and landing whenever the item permits it. A checked patch from the existing split lane can still need a lander.

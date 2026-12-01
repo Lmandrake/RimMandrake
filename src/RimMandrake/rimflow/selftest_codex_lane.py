@@ -798,6 +798,52 @@ def t_a_killed_units_clone_is_freed():
     assert os.path.isdir(clone2), "a dry tick deleted a clone"
 
 
+def t_a_hand_send_is_visible_to_the_next_tick():
+    fresh_state()
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item()})
+    result = CL.send("A", cfg=cfg(), fx=fx, now=NOW)
+    assert result["decision"] == "codex_sent", result
+    rd = LD.tick(cfg(), True, fx=fx, now=NOW + 1)
+    assert rd["items"]["A"]["decision"] == "codex_live", rd["items"]["A"]
+    assert fxo.codex == ["A"] and not fxo.claude and not fxo.landers
+
+
+def t_a_hand_send_obeys_stops_orders_and_claims():
+    for fields in ({"off": "item off"}, {"blocked": True}, {"claimed": "worker"}, {"provider": "claude"}):
+        fresh_state()
+        fxo = Fx()
+        assert CL.send("A", cfg=cfg(), fx=fxo.tick_fx({"A": item(**fields)}), now=NOW)["decision"] == "refused"
+        assert not fxo.codex, fields
+    fresh_state()
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item()})
+    CL.send("A", cfg=cfg(), fx=fx, now=NOW)
+    assert CL.send("A", cfg=cfg(), fx=fx, now=NOW)["decision"] == "refused"
+    assert fxo.codex == ["A"]
+
+
+def t_a_whole_item_owns_its_proof_and_landing():
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    job = _job(tmp)
+    path = os.path.join(job, "job.json")
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(dict(data, whole=True, brief="Read the whole item", sandbox="danger-full-access"), f)
+    prompts = []
+    wfx = {"gate": lambda: 0, "clone": lambda *a: tmp,
+           "codex": lambda clone, prompt, *a, **kw: prompts.append((prompt, kw)) or {"result": "done"},
+           "diff": lambda *a: (_ for _ in ()).throw(AssertionError("whole job made a patch")),
+           "free": lambda *a: (_ for _ in ()).throw(AssertionError("whole job dropped its clone")),
+           "note": lambda *a: None}
+    res = CL.work(job, wfx)
+    assert res["state"] == "whole_returned", res
+    prompt, kw = prompts[0]
+    assert "Read the whole item" in prompt and "./publish" in prompt and "Never run ./publish" not in prompt
+    assert kw["sandbox"] == "danger-full-access"
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -811,7 +857,8 @@ def main():
              t_the_lane_sends_at_the_burn_rate,
              t_the_scratch_clone_is_freed_when_the_patch_is_saved,
              t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed,
-             t_a_job_that_names_its_sandbox_gets_it)
+             t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
+             t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

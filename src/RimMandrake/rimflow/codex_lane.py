@@ -17,6 +17,7 @@ selftest_codex_lane.py; settings: the `codex_lane` block of list_dispatch.json. 
     exit 0 done; 2 could not look; 4 refused (Codex at its leave line)
 """
 import argparse
+import fcntl
 import json
 import os
 import re
@@ -302,7 +303,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         r = recs[iid]
         if r.get("state") == "sent":
             res = result_of(r.get("job") or "")
-            if res and res.get("state") in ("built", "failed", "void"):
+            if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
@@ -310,13 +311,18 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             elif alive(r.get("unit")) is False:
                 r.update(state="void", why="its unit %s is gone with no result" % r.get("unit"), at=now,
                          voids=int(r.get("voids") or 0) + 1)
-                out["free"].append(r.get("job"))    # a killed unit never reached its own free_clone
+                if not r.get("whole"):
+                    out["free"].append(r.get("job"))    # a killed split worker did not free its clone
             else:
                 k = r.get("kind") or "build"
                 live[k] = live.get(k, 0) + 1
                 out["take"].append(iid)
                 row(iid, "codex_live", "Codex works it in its unit %s" % r.get("unit"))
                 continue
+        if r.get("whole") and r.get("state") == "void":
+            r["state"] = "whole_returned"
+            row(iid, "codex_returned", r.get("why"))
+            continue
         if r.get("state") in ("void", "void_seen") and int(r.get("voids") or 0) >= max_voids:
             r["state"] = "stopped"      # two system failures in a row: the Claude lane takes it; the record says why
             if not (iid in items and ordered_here(items[iid])):
@@ -537,19 +543,20 @@ def execute(cfg, cst, out, facts, now, fx=None):
     rows = {r["item"]: r for r in out["rows"]}
     for iid in out["send"]:
         it = items.get(iid) or {}
-        job = os.path.join(lane_dir(), "jobs", "%s-%d" % (iid, int(now)))
+        job = os.path.join(lane_dir(), "jobs", "%s-%d" % (iid, int(now * 1e6)))
         os.makedirs(job, exist_ok=True)
         kind = (out.get("kinds") or {}).get(iid) or "build"
+        hand = out.get("hand") or {}
         with open(os.path.join(job, "job.json"), "w", encoding="utf-8") as f:
             json.dump({"item": iid, "effect": it.get("effect"), "title": it.get("title"), "out": _one(it.get("out"), 2000),
-                       "kind": kind, "at": now}, f, indent=1)
+                       "kind": kind, "at": now, **hand}, f, indent=1)
         try:
             rc, text, unit = do_work(iid, job)
         except Exception as e:  # noqa: BLE001 - one launch that broke is said on its row
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
         r = recs.get(iid) or {}
         if rc == 0 and unit:
-            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind)
+            recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=bool(hand))
             rows[iid].update(decision="codex_sent", unit=unit)
         else:
             recs[iid] = dict(r, state="void_seen", why="never started: " + _one(text, 300), at=now, kind=kind,
@@ -599,6 +606,87 @@ def step(cfg, st, facts, now, fx, apply, account):
                         "why": "the Codex lane could not look; every ticket stays with the Claude lane"}]
 
 
+def hand_facts(iid, now):
+    """The hand door needs one item, even if it has no automatic lane check."""
+    import detached_helper as DH
+    import list_dispatch as LD
+    import model
+    import mod_work as MW
+    import start_check as SC
+    import work_bundle as WB
+
+    items = SC.read_items()
+    it = items.get(iid)
+    if it is None or it.state in LD.CLOSED:
+        return {"items": {}, "runs": {}}
+    mw = MW.reading(it, MW.mods(), model.ITEMS)
+    mod = mw.get("mod") or LD.mod_of(iid, it.title, LD._mods())
+    off, unreadable = LD._off(iid, mod, LD.work_of(it, mw))
+    held = next(filter(None, map(LD._held, {mod, *(mw.get("names") or [])})), None)
+    def unit_live(unit):
+        rec = DH.read_record(unit)
+        return rec is None or DH.live_status(rec) in ("launching", "running")
+
+    bundle = WB.overlay({}, {iid: {}}, WB.all_bundles(), live=unit_live)
+    run = bundle.get(iid) or {}
+    load = LD.load_now()
+    return {"items": {iid: dict(SC.facts(items, it, now), title=it.title, effect=it.effect, mod=mod,
+                                off=off or LD._paused(now), off_unreadable=unreadable, held=held,
+                                provider=getattr(it, "provider", None), claimed=model.lease_status(it, now) == "live")},
+            "runs": {iid: dict(run, live=DH.item_held(iid) or run.get("live"))},
+            "load": load.value if load.ok else None, "cores": os.cpu_count()}
+
+
+def send(iid, brief="", sandbox=None, *, cfg=None, fx=None, now=None):
+    """Share the applied tick's lock and persist the same lane record."""
+    import list_dispatch as LD
+
+    fx = fx or {}
+    cfg = cfg if cfg is not None else LD.load_cfg()
+    now = time.time() if now is None else now
+    path = os.path.join(LD.sdir(), "state.json")
+
+    def refuse(why):
+        return {"item": iid, "decision": "refused", "why": why}
+
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", iid):
+        return refuse("give a ledger item ID")
+    if sandbox and sandbox not in SANDBOXES:
+        return refuse("sandbox must be one of " + ", ".join(SANDBOXES))
+    with open(os.path.join(LD.sdir(), "tick.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        st = LD._read(path, {})
+        cst = st.setdefault("codex_lane", {})
+        recs = cst.setdefault("items", {})
+        rec = recs.get(iid) or {}
+        if rec.get("state") in ("sent", "built", "landing"):
+            return refuse("the lane already holds this item (%s)" % rec["state"])
+        facts = fx["facts"](st) if "facts" in fx else hand_facts(iid, now)
+        item = (facts.get("items") or {}).get(iid)
+        if not item:
+            return refuse("no open ledger item")
+        order = item.get("provider")
+        if order and order != "codex":
+            return refuse("the ticket is ordered to %s" % order)
+        reason = item.get("held") or item.get("off_unreadable") or item.get("off") or parked(item, now)
+        if reason or item.get("claimed"):
+            return refuse(reason or "the ticket has a live lease")
+        runs = facts.get("runs")
+        if runs is None or any((runs.get(iid) or {}).get(k) for k in ("live", "bundle")):
+            return refuse("the item is in a live run or the run records could not be read")
+        over, why, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+        if over:
+            return refuse(why)
+        allowed, why = share((fx.get("codex_advice") or read_advice)())
+        if not allowed:
+            return refuse(why)
+        out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
+               "hand": {"whole": True, "brief": brief, "sandbox": sandbox}}
+        execute(cfg, cst, out, facts, now, fx)
+        LD._write(path, st)
+        return out["rows"][0]
+
+
 # ---- the work unit --------------------------------------------------------------------------------------------------
 
 PROMPT = """You are a Codex builder for RimMandrake, in a scratch clone that is yours alone ({clone}).
@@ -621,7 +709,19 @@ Rules:
 """
 
 
-def codex_prompt(job, clone):
+def codex_prompt(job, clone, job_dir=None):
+    if job.get("whole"):
+        return ("You are Codex and own the whole RimMandrake item {item} in {clone}.\n"
+                "{title}\nOutcome check: {effect}\n\n{brief}\n\n"
+                "Read CLAUDE.md first. Plan the work, see your tests fail before the fix, run the checks, "
+                "and land each finished unit with ./publish -m <subject> <explicit paths>. Use rimflow "
+                "note or close --sha for this item and file any faults and required fresh reviews. "
+                "Never start Claude or use force push, stash, merge or rebase. Honor owner holds, "
+                "./pipe stops and the five owner acts. Keep the game out of fullscreen and focus. "
+                "After each publication append local time, the change and its sha to {job_dir}/progress.md. "
+                "Return a short summary of what landed, what is left, and anything you could not read."
+                ).format(clone=clone, job_dir=job_dir, **job)
+
     eff = job.get("effect") or ""
     return PROMPT.format(clone=clone, item=job.get("item"), title=job.get("title") or "-", check=eff,
                          out=_one(job.get("out"), 1500) or "(nothing)",
@@ -750,7 +850,8 @@ def work(job_dir, fx=None):
         with open(os.path.join(job_dir, "result.json.tmp"), "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1)
         os.replace(os.path.join(job_dir, "result.json.tmp"), os.path.join(job_dir, "result.json"))
-        (fx.get("free") or free_clone)(res.get("clone"))
+        if not job.get("whole"):
+            (fx.get("free") or free_clone)(res.get("clone"))
         if state == "failed":
             try:
                 (fx.get("note") or note)(iid, "CODEX LANE: Codex's try is not landed: %s. The Claude lane takes the "
@@ -787,8 +888,10 @@ def work(job_dir, fx=None):
         os.makedirs(os.path.join(sandbox, k.lower()), exist_ok=True)
         os.environ[k] = os.path.join(sandbox, k.lower())
     try:
-        r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone), os.path.join(job_dir, "answer.md"),
-                                           os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"))
+        options = {"sandbox": job.get("sandbox") or "danger-full-access"} if job.get("whole") else {}
+        r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
+                                           os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
+                                           **options)
     finally:
         for k, v in saved.items():
             if v is None:
@@ -798,6 +901,8 @@ def work(job_dir, fx=None):
     res["answer"] = _one((r or {}).get("result"), 2000)
     if not r or r.get("is_error"):
         return done("void", "Codex gave no answer: %s" % _one((r or {}).get("result"), 300))
+    if job.get("whole"):
+        return done("whole_returned", "whole-item run ended; use its check and publication record to verify closure")
     try:
         diff = (fx.get("diff") or make_diff)(clone, os.path.join(job_dir, "patch.diff"))
     except Exception as e:  # noqa: BLE001
@@ -939,6 +1044,10 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("room")
     sub.add_parser("status")
+    h = sub.add_parser("send")
+    h.add_argument("item")
+    h.add_argument("--brief", type=argparse.FileType("r"))
+    h.add_argument("--sandbox", choices=SANDBOXES)
     w = sub.add_parser("work")
     w.add_argument("--job", required=True)
     r = sub.add_parser("review")
@@ -969,6 +1078,14 @@ def main(argv=None):
             print("    %-64s %-10s %-6s %s" % (iid, x.get("state"), x.get("kind") or "build",
                                              _one(x.get("why") or x.get("unit"), 120)))
         return 0
+    if a.cmd == "send":
+        try:
+            result = send(a.item, a.brief.read() if a.brief else "", a.sandbox)
+        except (OSError, ValueError) as exc:
+            print("COULD NOT LOOK: %s" % exc, file=sys.stderr)
+            return 2
+        print(json.dumps(result))
+        return 0 if result["decision"] == "codex_sent" else 4
     if a.cmd == "work":
         res = work(a.job)
         print(json.dumps({k: res.get(k) for k in ("item", "state", "why")}))

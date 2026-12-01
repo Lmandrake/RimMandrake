@@ -179,3 +179,15 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
   refused input again unchanged; as `max_never_started`). Ends no work: the Claude lane takes the ticket. A refusal at
   his leave line is no strike.
 - The Codex call deadline is the door's own hang guard (`agent_runner.run`, 7200 s); a review uses `gpt_consult.py`'s.
+
+## The hand door
+
+`codex_lane.py send <ID> [--brief FILE] [--sandbox MODE]` sends a whole Codex item from
+its ledger title and optional brief. It shares the Workshop tick lock and state. A whole
+run owns the work through proof and private publication. It records its result and keeps
+its own clone if work remains there. Gemini fresh reads join this door in router step 8.
+The hand door uses the neighboring starter's `provider` field contract.
+
+- **a hand send is visible to the next tick**: a permitted hand send launches one unit and records it in the lane before releasing the tick lock. The next tick reads `codex_live` and sends no second run.
+- **a hand send obeys stops orders and claims**: a stopped, parked or leased item, a different provider order, or a duplicate live lane record starts no unit.
+- **a whole item owns its proof and landing**: the worker gets the item and brief, can publish them through the repo door, preserves in-progress work, and never produces a patch for a Claude lander.
