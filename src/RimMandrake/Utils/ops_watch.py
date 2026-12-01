@@ -3077,12 +3077,21 @@ def c_companion(now, rules, ctx):
 
 
 def tail_json_lines(p, chunk=1 << 21):
-    """-> the parsed objects at the end of a JSONL file, oldest first. A torn line is skipped; a missing file raises."""
-    with open(p, "rb") as f:
+    """-> the parsed objects at the end of a JSONL file, oldest first. A torn line is skipped; a missing file raises.
+    A read refused with ENOMEM is tried again (deploy_index._read_retry): one such 9p read of the Dispatcher's
+    journal.jsonl opened SEATS_BLIND on 2026-12-01T22:10Z (OPS_SEATS_READING_RESTORE_IMJA_SQKP)."""
+    from deploy_index import _read_retry
+    with open(p, "rb", buffering=0) as f:      # unbuffered: a refused read moves nothing, so it can be read again
         f.seek(0, 2)
         size = f.tell()
         f.seek(max(0, size - chunk))
-        lines = f.read().split(b"\n")
+        parts = []
+        while True:
+            part = _read_retry(f)
+            if not part:
+                break
+            parts.append(part)
+        lines = b"".join(parts).split(b"\n")
     out = []
     for ln in lines[1:] if size > chunk else lines:
         try:
