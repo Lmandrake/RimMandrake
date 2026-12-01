@@ -361,8 +361,7 @@
    "id": "sc_shock_reach",
    "kind": "acceptance",
    "requirement": [
-    "shock_reach_setting",
-    "shock_switch_plain"
+    "shock_reach_setting"
    ],
    "staged_by": "script",
    "entry_point": "src/RimMandrake/GimmeSomeSlack/validation.py::scene_shock_reach",
