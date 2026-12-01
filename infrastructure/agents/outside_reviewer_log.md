@@ -1115,3 +1115,10 @@ Outcome: CLEAN
 - what: Read `selftest_scratch_reap_preserve_enomem.py` (166 lines) whole. Verified `boundary_check.py` against `design/specs/2026-11-28-reap-preserve-transient/boundary.md` (4 of 4 promises covered) and ran the selftest (PASS). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND   Tue Dec  1 11:22:04 PST 2026
+- files: design/specs/2026-11-30-outside-review-lander/boundary.md, src/RimMandrake/rimflow/selftest_outside_review_lander.py (read; `outside_review_lander.py` already held clean mark and was read alongside its page)
+- result: TEST GAP
+- what: `outside_review_lander.py` keeps all 11 promises of `design/specs/2026-11-30-outside-review-lander/boundary.md`. Test gap (Reason 2) in `selftest_outside_review_lander.py` for promise `the-log-never-loses-a-line`: two explicit clauses ("A branch that rewrote its log gives no entry, and the reading names it" and "A log that differs only in its last newline counts as the same lines") had no test — removing `tip[:len(base)] != base` in `log_block()` or dropping trailing-newline normalization in `log_lines()` left all 11 tests green. Added both cases in `t_the_log_never_loses_a_line` (commit `5cceed4c60`), confirmed each planted fault FAILS its new check and real code PASSES (`ALL PASS`, `boundary_check.py`: 11 of 11), and marked `boundary.md` and `selftest_outside_review_lander.py` clean (`new_machinery_review.py holds` exited 0).
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), and test change goes on branch for Conductor review per `outside_reviewer.md`.
