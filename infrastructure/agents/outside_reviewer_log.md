@@ -1311,3 +1311,17 @@ Outcome: CLEAN
 - what: Read station_048_rejoin.py whole; stage(..., advance=False) and stage_paused_walk load the base walk save paused, verify the clock stays frozen across a 2s check and throughout staging, sweep live hostiles and verify none remain, clear the western pump plant, stage A-C cut -> B-A -> B-C while checking both intermediate fallen-half phases and final clean Up links with no fallen wire, place signs/camera, and restore settings in stage's finally block. py_compile passed; marked clean and fresh_reader.py holds exits 0.
 - landed: main (pending publish)
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_4116F84884_WITH_FRESH_EYES   Tue Dec  1 13:39:08 PST 2026
+- files: src/RimMandrake/rimflow/acceptance/control_promise_breaks_accept.py, src/RimMandrake/rimflow/selftest_stage_host.py, src/RimMandrake/Utils/rimbridge_client.py
+- result: CLEAN
+- what: Read all three files whole; control_promise_breaks_accept.py isolates runs in selftest_control_promise_one.py and scopes unit cleanup to S.TMP, selftest_stage_host.py guards caller steering env keys while permitting router metadata, and rimbridge_client.py validates large-step params, preserves reserved guards/timeouts/MCP envelopes, closes on socket/framing faults, and enforces fail-closed reconcile/deadline/lock checks. selftest_stage_host.py (ALL PASS), selftest_rimbridge_client_rough_edges.py (42/42 ok), selftest_rimbridge_deadline_clamp.py, selftest_rimbridge_reserved_args.py, and control_promise_breaks_accept.py --only a-test-process-starts-no-real-unit (1 of 1 rejected) all passed. Marked all three clean; fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_F92CF33C70_WITH_FRESH_EYES   Tue Dec  1 13:39:08 PST 2026
+- files: src/RimMandrake/rimflow/control_settings.py, src/RimMandrake/rimflow/mod_owner_hold.py
+- result: CLEAN
+- what: Read both files whole; control_settings.py enforces typed/bounded declarations, atomic idempotent migration, strict act-chain replay and safe non-overwriting restore, and mod_owner_hold.py gives store owner holds precedence over file mirrors, validates non-blank dates, and mirrors atomically under flock with fail-closed Unreadable/alarm semantics. selftest_control_settings.py (19 settings promises passed) and selftest_mod_owner_hold.py (ALL PASS) both passed. Marked both clean; fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
