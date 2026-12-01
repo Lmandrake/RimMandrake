@@ -74,6 +74,10 @@ tests run the real program on real git, a local bare origin with real branches.
 - **could-not-look-is-not-zero.** A failed fetch or an unreadable branch makes the reading `could_not_look` with its
   cause, exit 2, and nothing is written. An origin with no reviewer branch is `no_branches`, exit 0. A publish that
   fails is `not_landed` with publish's words, exit 4.
+- **a-landing-that-publish-missed-counts.** When `./publish` prints no `PUBLISHED` line, the beat fetches origin, and
+  when `origin/main` holds each path that it wrote with the text that it wrote, the beat reads `landed` with origin's
+  commit and keeps publish's words. Else it reads `not_landed`. The instance: Archmagi, 8:45 PM PST 2026-11-30, the
+  dispatch clone's own sync pushed the lander's commit 59d7b2a43d, and publish then said "nothing to publish".
 - **a-behind-clone-levels-first.** When the clone's `HEAD` holds a path that the beat writes in another version than
   `origin/main`, the beat runs a plain `git pull --rebase` first. When the pull refuses, nothing is written, and
   the reading names the path and the refusal.

@@ -256,7 +256,7 @@ def plan(root, fetch=True, main="origin/main"):
         if log_lines(newest["files"][LOG][1]) != log_lines(have):
             cur[LOG] = newest["files"][LOG][1]
             out["log"] = "taken from %s%s" % (PREFIX, newest["name"])
-    else:
+    elif newest:
         text, took, rewrote = have, [], []
         for b in landing:
             blk = log_block(b)
@@ -346,6 +346,15 @@ def level(root, paths):
     return "the clone is still behind origin/main on %s" % ", ".join(late) if late else None
 
 
+def on_origin(root, writes):
+    """-> origin/main's commit when, after a fetch, it holds each written path with the text written; else None."""
+    git(root, "fetch", "-q", "origin", "main")
+    for path, text in writes.items():
+        if blob(root, "origin/main", path) != text:
+            return None
+    return git(root, "rev-parse", "origin/main").strip()
+
+
 def tick(root=None, apply=False, fx=None, now=None):
     """One beat. -> (exit code, reading). fx (tests): pause(now), off(), need(text, now), publish(root, msg, paths),
     fetch (bool)."""
@@ -414,10 +423,19 @@ def tick(root=None, apply=False, fx=None, now=None):
            % (len(landing), "" if landing else " (the log only)", ", ".join(PREFIX + n for n in names) or "none",
               p["log"] or "unchanged"))
     sha, said = fx.get("publish", _publish)(root, msg, paths)
+    extra = {}
     if not sha:
-        return done(NOT_LANDED, status="not_landed", why=said, writes=paths)
+        # publish's own words are not the outcome: in the dispatch clone the tick's clone sync can push the commit
+        # first, and publish then says "nothing to publish" (Archmagi, 2026-11-30 20:45 PST). Origin decides.
+        try:
+            sha = on_origin(root, p["writes"])
+        except CouldNotLook as e:
+            said += "\n(origin could not be read after it: %s)" % e
+        if not sha:
+            return done(NOT_LANDED, status="not_landed", why=said, writes=paths)
+        extra["publish_said"] = said
     return done(OK, status="landed", sha=sha, writes=paths, landed=[b["branch"] for b in landing],
-                waiting=[b["branch"] for b in waiting])
+                waiting=[b["branch"] for b in waiting], **extra)
 
 
 def main(argv=None):

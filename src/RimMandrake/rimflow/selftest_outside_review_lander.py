@@ -283,6 +283,26 @@ def t_could_not_look_is_not_zero():
         w.done()
 
 
+def t_a_landing_that_publish_missed_counts():
+    w = World()
+    try:
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+
+        def raced(root, msg, paths):    # the clone's own sync pushed the commit first (Archmagi, 2026-11-30 20:45 PST)
+            w.publish(root, msg, paths)
+            return False, "REFUSED: nothing to publish: HEAD is already on origin/main"
+        code, r = w.tick(publish=raced)
+        check(code == L.OK and r["status"] == "landed" and r.get("sha"),
+              "origin holds what the beat wrote: the beat reads landed, with origin's commit", (code, r.get("status")))
+        check("nothing to publish" in (r.get("publish_said") or ""), "publish's words stay in the reading", r)
+        w.branch("C", None, append={REC: rec(3) + "\n"})
+        code, r = w.tick(publish=lambda root, msg, paths: (False, "REFUSED: a check went red"))
+        check(code == L.NOT_LANDED and r["status"] == "not_landed", "origin without the text still reads not_landed",
+              (code, r.get("status")))
+    finally:
+        w.done()
+
+
 def t_a_behind_clone_levels_first():
     w = World()
     try:
@@ -305,7 +325,8 @@ def t_a_behind_clone_levels_first():
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
-              t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_behind_clone_levels_first):
+              t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
+              t_a_behind_clone_levels_first):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")
