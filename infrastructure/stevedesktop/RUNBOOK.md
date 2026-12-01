@@ -12,7 +12,7 @@ drives that same route (`run_host.py`): it copies the brief to `~/rm/list_briefs
 on Archmagi that names host, unit and item. `./pipe stop <unit>` on Archmagi runs the host's own `./pipe stop`. `list_dispatch.py`
 places lane runs there when its own slots are full (`hosts` in `list_dispatch.json`: max_live 6, and only while the live account
 there has more than 5% of the week left).
-Its run clones are in `~/rm/relentless/clones`, made from `~/rm/mirror.git`, never in the test lane's clones. The global git
+Its run clones are in `~/rm/runs/clones`, made from `~/rm/mirror.git`, never in the test lane's clones. The global git
 `pushInsteadOf` on that machine sends a RimMandrake push through `github-rimmandrake-write`.
 See the runs: `ssh stevedesktop-wsl 'cd ~/rm/bench; python3 src/RimMandrake/rimflow/detached_helper.py status'`.
 The hourly clock `rm-clone-return` (`clone_return/`, installed by its `install.sh`) gives back the pool clone of a run

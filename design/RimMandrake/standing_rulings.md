@@ -3340,8 +3340,13 @@ entries please. No more oracular oddities. No provenance either, that's for git.
 - `design/RimMandrake/retired_eras_index_2026-11-18.md` lists every retired era, what was removed, and what still
   carries an old name.
   - No `relentless*` module is left.
-  - Some live paths and names still say relentless, FOUNDRY or pulse, which are retired names. Each rename is a ticket
-    that the index lists.
+  - No live name, setting key, unit, printed line or page says relentless (the owner, 2026-11-30: *"No more confusing
+    Relentless verbiage."*). `src/RimMandrake/rimflow/selftest_retired_word_gone.py` refuses one at `./publish`; its
+    allow rows name each reader of old records that must keep the word, with the reason. `retired_loops_check.py`
+    refuses a retired unit, mask or folder on the host. Result page:
+    `design/specs/2026-11-30-relentless-names-gone/one_page.md`.
+  - Some live paths and names still say FOUNDRY or pulse, which are retired names. Each rename is a ticket that the
+    index lists.
 - `selftest_retired_era_gone.py` refuses a remnant at `./publish`.
 - `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
 - FOUNDRY is a retired name, not a seat. `rimflow` maps it to the Conductor's key (`RETIRED_SEATS` in `cli.py`). So

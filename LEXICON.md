@@ -70,7 +70,7 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Card** | A question to the owner with options that he picks from; the pick is in the card store (`src/RimMandrake/rimflow/card_capture.py`). |
 | **His five acts** | A live flight test of a flyer, a replacement of art that he kept, the pass at his walk, a money spend, publication outside the private repos (`CLAUDE.md` §Only five acts stay his). |
 | **Tick** | One timed run of the pipeline: `maturation_dispatch.py tick`. In a game sentence, a tick is the game's own time step. |
-| **Clone pool** | The reused helper clones under `/home/mandrake/rm/relentless/clones` (`src/RimMandrake/Utils/scratch_clone.py`). |
+| **Clone pool** | The reused helper clones under `/home/mandrake/rm/runs/clones` (`src/RimMandrake/Utils/scratch_clone.py`). |
 | **Disk floor** | The free space below which no new clone is made: `ops.disk_brake_free_gb` in `src/RimMandrake/Utils/slot_rules.json`. |
 | **Leave line** | The percent left on an account at which work moves to the next account (the `leave` of that account's step in the account plan; `./acct plan` prints it, `./acct line <account> <percent>` sets it). |
 | **Companion** | The JawaBench DLL that adds tools to the bridge (`skills/rimbridge-companion/SKILL.md`). |

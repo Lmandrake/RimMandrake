@@ -82,8 +82,11 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Design work goes to the Designer (`src/RimMandrake/rimflow/roles/designer.md`). Ops alarms go to Operations.
 - No `relentless*` module is left. Do not bring back any part of a retired era: `selftest_retired_era_gone.py`
   refuses a remnant at `./publish`.
-- Some live paths and names still say relentless, FOUNDRY or pulse, which are retired names. Each rename is a ticket.
-  The list is in `design/RimMandrake/retired_eras_index_2026-11-18.md`.
+- The name relentless is retired: no live name, setting key, unit, printed line or page may say it.
+  `selftest_retired_word_gone.py` refuses one at `./publish`, and `retired_loops_check.py` refuses a retired unit or
+  folder on the host. Name a thing for the pipeline that uses it: maturation, workshop, or the plain name of what it does.
+- Some live paths and names still say FOUNDRY or pulse, which are retired names. Each rename is a ticket. The list is
+  in `design/RimMandrake/retired_eras_index_2026-11-18.md`.
 - `rm-findings-judge.timer` runs the daily findings judgment and the Friday memory sweep.
 - FOUNDRY is a retired name, not a seat. `rimflow` maps it to the Conductor's key (`RETIRED_SEATS` in `cli.py`), and
   so does the FlowWorks lane (`infrastructure/state/flowworks_lane.json`, field `seat`).

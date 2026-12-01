@@ -40,6 +40,14 @@ an instruction file (CLAUDE.md, agent definitions, roles, SKILL.md files, seat f
 (design doc, skill reference, lesson, fact) may instead open with the HISTORY head that
 `src/RimMandrake/Utils/era_history_mark.py --apply` writes (`design/INDEX.md` shows it as "📜 names a retired era").
 
+Since 2026-11-30 a second guard reads the WORD relentless in live things, not only era paths:
+`src/RimMandrake/rimflow/selftest_retired_word_gone.py` (at `./publish`) is red on a live path, identifier, non-docstring
+string, JSON setting key or value, unit or list line, or instruction line that says relentless; its ALLOW rows name each
+reader of old records that must keep the word, with the reason. Its host half is `src/RimMandrake/Utils/retired_loops_check.py`
+(deadman, every 15 min): no `rm-relentless*` unit or mask, no `/home/mandrake/rm/relentless` link, no
+`D:\ClaudeWork\rimmandrake\relentless_agent` folder. Item `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES`;
+result page `design/specs/2026-11-30-relentless-names-gone/one_page.md`.
+
 ## Removed
 
 | what it was | path | era | why it is gone | last sha that held it |
@@ -89,6 +97,10 @@ an instruction file (CLAUDE.md, agent definitions, roles, SKILL.md files, seat f
 | the health verdict that no pipeline read (census Table 2 row 4) | `src/RimMandrake/Utils/ops_health.py`, `selftest_ops_health*.py`, `health` block of `ops_watch_rules.json`, `health.*` points, `ops_watch/health.json` | Relentless | its one reader was the retired tick; the 2026-11-19 ruling replaced it | `4e19c34bf6` |
 | old dashboards and the first codebase-health page | `infrastructure/dashboards/hub/`, `src/RimMandrake/Utils/project_maturity_dashboard.py`, `infrastructure/state/GOAL_SHEET.md`, `src/RimMandrake/Utils/codebase_health_publish.py`, `rm-codebase-health.timer` | FOUNDRY-era seats | CODEBASE_NOW, `CONDUCTOR_GOALS.md` and the Maturation page replaced them | `a3c29f34e3` |
 | timers: SteveDesktop processor retest, nightly FlowWorks sweep, and the switched-off clocks of ops_watch, restart reconcile and the Dispatcher | `steve-cpu-retest.*`, `testq-sweep.*`, `rm-ops-watch.*`, `rm-restart-reconcile.*`, `rm-dispatcher.timer` (unit texts in `D:\\ClaudeWork\\rimmandrake\\backups\\timers_retired_2026-11-23`) | rimflow v3 | the retest ended 2026-11-01; the sweep broke two later rulings; the metronome runs the three clocks. `rm-dispatcher.service` stays: `seat_restart.py` starts it | `a3c29f34e3` |
+| the Setter and arbiter seams' code, the last launchers of family `relentless` (their callers went under `RIMMANDRAKE_RETIRE_SETTER_ARBITER_SEAMS_EVERY_LAUNCH_REFUSED`) | `src/RimMandrake/rimflow/item_exam.py`, `stage_dispute.py`, their `.json` and settings fixtures | Relentless | nothing imported them; every launch they made was refused | `104060295f` |
+| the launch family `relentless` and its import into the control store | `src/RimMandrake/rimflow/control.py` (`FAMILIES`, `import_live`), the store's `family:relentless` switch row | Relentless | no launcher names the family; `./pipe show` no longer prints it | see the result page |
+| the register of lives (read the retired tick's attempts; no unit or program ran it after 2026-11-04) | `src/RimMandrake/Utils/ops_lives.py`, `selftest_ops_lives.py` | Relentless | nothing called it | see the result page |
+| the Pipeline window: one tab per station of the retired tick | `src/RimMandrake/rimflow/pipeline_watch.{py,sh}`, `selftest_pipeline_watch.py`, the PIPELINE seat of `src/RimMandrake/Utils/launch_fleet.ps1` | Relentless | it watched `rm-relentless-*` units, which no longer exist | see the result page |
 | hooks, mode file, old state files, root leftovers, the old rimflow manual, the October build pause | the paths in `RETIRED_PATHS` of `selftest_retired_era_gone.py` | FOUNDRY-era seats | nothing loads them (retire census Table 1) | `a3c29f34e3` |
 
 ## Phase 2: renames
@@ -104,15 +116,13 @@ Old names inside live files (not paths, so the guard does not see them), for the
 
 - `src/RimMandrake/Utils/bridge_holder.py` `CODEX_SEATS`: the `CLAUDE_*` seats were the Claude Whittle workers; their
   ledger shards stay as history, so the names must keep replaying.
-- `set_agent_window.sh` refuses FOUNDRY and `./bridge foundry` is gone (2026-11-19); `model.bridge_identity` still accepts RELENTLESS
-  for old `bridge` events; `cli.py` `RETIRED_SEATS` maps FOUNDRY to the Conductor's key (keep that mapping: old
-  events name it).
-- `ops_watch.py` still reads the Relentless points (`c_relentless`, `rl_game_hold_idle`) and judges them retired;
-  `slot_allocator` and `slot_rules.json` keep a FOUNDRY seat key and a RELENTLESS key that "gets the whole machine total"
-  (`RIMMANDRAKE_RETIRE_FOUNDRY_SLOT_KEY_INDEX_NAMED_A_GHOST`; this index named it `SLOTS_RENAME_FOUNDRY_KEY_RELENTLESS_READS_IT`
-  before 2026-11-19, an item that never existed).
+- `set_agent_window.sh` refuses FOUNDRY and `./bridge foundry` is gone (2026-11-19); `cli.py` `RETIRED_SEATS` maps
+  FOUNDRY to the Conductor's key (keep that mapping: old events name it).
+- Since 2026-11-30 nothing writes the retired tick's seat name: a new BENCH line says CONDUCTOR in `seat`, `for` and
+  `to`. `model.RETIRED_RUN_SEAT` reads the name on old lines only (shard `RELENTLESS.jsonl`, and `for` on BENCH lines).
+- `slot_allocator` and `slot_rules.json` keep a FOUNDRY seat key (`RIMMANDRAKE_RETIRE_FOUNDRY_SLOT_KEY_INDEX_NAMED_A_GHOST`).
 - `src/RimMandrake/rimflow/live_retired.txt` and `src/RimMandrake/Utils/retired_loops_check.py` name the retired units on
-  purpose: they keep them masked. Keep both.
+  purpose: the first skips old promises, the second keeps them gone. Keep both.
 
 ## Kept on purpose
 
@@ -127,14 +137,16 @@ done". What remained, for the Conductor:
 
 - `~/.claude/skills/` links into MandrakeWorkflows: `artisan`, `artisan-head`, `artisan-judge`, `relentless-pipeline`,
   `whittle`. Done 2026-11-18 (below): the links stay, and RimMandrake sessions no longer see the skills.
-- Masked user units on Archmagi (`systemctl --user list-unit-files` shows them `masked`): `rm-relentless*`,
-  `rm-artisan-now.*`, `rm-whittle-now.*`, `whittle-claude@.service`, `rm-pulse.service`. Keep the masks:
+- Masked user units on Archmagi (`systemctl --user list-unit-files` shows them `masked`): `rm-artisan-now.*`, `rm-whittle-now.*`, `whittle-claude@.service`, `rm-pulse.service`. Keep the masks:
   `retired_loops_check.py` (deadman, every 15 min) alarms if one is unmasked. SteveDesktop's `whittle-claude@` mask
   likewise (read 2026-11-19 over ssh: masked, the only era unit there).
-- On disk, not in git: the Relentless store `/home/mandrake/rm/relentless/store` (read by live code: Phase 2), the clone
-  pool `/home/mandrake/rm/relentless/clones` (live), the kept Ralph clone `/home/mandrake/rm/scratch/BENCH/ralph_flowworks`
+- The `rm-relentless*` masks, the link `/home/mandrake/rm/relentless` (to `runs`, on Archmagi and SteveDesktop) and
+  `D:\ClaudeWork\rimmandrake\relentless_agent\` were deleted on 2026-11-30; its seed set moved to
+  `D:\ClaudeWork\rimmandrake\seed_trust\seeds\` (reader `seed_trust.PRIVATE`). The run store is
+  `/home/mandrake/rm/runs/store` and the clone pool `/home/mandrake/rm/runs/clones`.
+- On disk, not in git: the kept Ralph clone `/home/mandrake/rm/scratch/BENCH/ralph_flowworks`
   (ticket `RIMMANDRAKE_LAND_RALPH_FLOWWORKS_PIT_FEATURES`), `D:\ClaudeWork\rimmandrake\whittle_claude\`,
-  `D:\ClaudeWork\rimmandrake\ralph_*`, `D:\ClaudeWork\rimmandrake\relentless_agent\`, and the deploy checkout
+  `D:\ClaudeWork\rimmandrake\ralph_*`, and the deploy checkout
   `/home/mandrake/rm/pulse-deploy` (live: units run from it).
 - The Conductor's memory files: any that describe Relentless, Artisan, Whittle, FOUNDRY or RimPulse as running. Done
   2026-11-18 (below).
