@@ -27,15 +27,13 @@ def check(cond, msg):
         FAILS.append(msg)
 
 
-def load(at):
+def load(at, td: Path):
     if at:
-        out = Path(tempfile.mkdtemp(prefix="selftest_reap_enomem_at_"))
-        rel = "src/RimMandrake/Utils/"
-        for name in ("scratch_reap.py",):
-            body = subprocess.run(["git", "-C", str(HERE), "show", f"{at}:{rel}{name}"], capture_output=True, check=True).stdout
-            (out / name).write_bytes(body)
-        sys.path.insert(0, str(HERE))       # its sibling imports stay at HEAD
-        sys.path.insert(0, str(out))
+        body = subprocess.run(["git", "-C", str(HERE), "show", f"{at}:./scratch_reap.py"],
+                              capture_output=True, check=True).stdout
+        (td / "scratch_reap.py").write_bytes(body)
+        # The reaper comes from the requested revision. Its Utils and rimflow dependencies come from this checkout.
+        sys.path[:0] = [str(td), str(HERE), str(HERE.parent / "rimflow")]
     else:
         sys.path.insert(0, str(HERE))
     import scratch_reap
@@ -152,9 +150,10 @@ def t_a_failed_attempt_leaves_no_incoming(b: Bed):
 
 def main(argv) -> int:
     at = argv[argv.index("--at") + 1] if "--at" in argv else None
-    R = load(at)
     with tempfile.TemporaryDirectory(prefix="selftest_reap_enomem_") as td:
-        b = Bed(R, Path(td))
+        td = Path(td)
+        R = load(at, td)
+        b = Bed(R, td)
         t_a_short_enomem_is_retried(b)
         t_a_lasting_enomem_fails_loud(b)
         t_another_error_is_not_retried(b)
