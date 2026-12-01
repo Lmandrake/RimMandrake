@@ -1,0 +1,17 @@
+{
+ "adopted": false,
+ "bar": "After the player links poles so that wire joins the two ends of a cut overhead wire again, none of that cut wire is left on the ground.",
+ "brief": "/mnt/d/ClaudeWork/rimmandrake/conductor/briefs/fast_add_RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS_20261201T162841Z.md",
+ "design": "What he saw, at station 43 of the walk savegame GSS_030_WALK_REBUILT_20261201_074844: two poles stood too far apart, with their\nwire cut and its halves on the ground. He built a third pole between them, in link range of both, and linked it. The new\nwires went up. The old broken wires stayed on the ground. His picture:\nD:\\ClaudeWork\\rimmandrake\\showings\\walk_stage_GimmeSomeSlack_20261201_074821\\his_look_station43_pole_inserted_old_wires_left.png\n(in WSL: /mnt/d/ClaudeWork/rimmandrake/showings/walk_stage_GimmeSomeSlack_20261201_074821/his_look_station43_pole_inserted_old_wires_left.png).\n\nThe rule to build. After any link is made, by the player's gizmo or by the auto-link, look at each Cut span that has an end\non one of the two linked anchors or on an anchor they now reach. If a path of Up spans now joins both ends of that Cut span,\nremove the Cut span the way an unlink removes a span: its fallen halves, its sparks and its shock area all go. A Cut span\nwhose two ends are not joined by Up spans does not change. Re-string does not change. The launch warning and the fallen\nwire's curve do not change.\n\nThe station: one new station at the end of the walk map, after station 47. It shows three poles in a row with their wires up\nand no wire on the ground, and its sign says what to do to see the rule work (cut a wire, build a pole between, link).\n\nThe game: ArchBig is held for his walk (./pipe off game:ArchBig). Use ArchSmall for the live scene. Do not deploy to ArchBig,\nrestart it or drive it.\n\nAnother run is live on this mod: the walk builder on RIMMANDRAKE_STAGE_SLACK_ZERO_THREE_WALK_NOW_SITTING_TRIAL, which is\nfixing station 47 (the cord at a pump's south pipe port) and has uncommitted stations in review/stations_030.py. Do not wait\nfor it. Land with ./publish and take its changes when they land first.\n\nNot in this fast add, by his word (\"These are next version changes\"): link, unlink and \"safely retract wires\" as colonist\njobs that take time. Those are entries on the next-version list.",
+ "id": "RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+ "idea": "When the player links a new pole between the two ends of a cut overhead wire, the old fallen wire goes away.",
+ "mod": "GimmeSomeSlack",
+ "notes": [],
+ "opened_at": "20261201T162841Z",
+ "parts": {},
+ "said": "FIX: Power poles: [Image #1] I inserted another pole between the first two (within range of linking now) and linking them added the new lines but left the old broken ones on the ground. That's wrong behavior. Linking should have repaired the old lines.",
+ "said_at": "about 8:25 AM PST 2026-12-01, during his walk of Gimme Some Slack 0.3.0 on ArchBig",
+ "test": "offline, in AerialSelfTest: three anchors A, B and C in a row; the span A to C is Cut; link A to B and B to C; then A to C holds no Cut link, no fallen wire and no shock area. The case is red on the code of today. A second case: a Cut span whose ends are NOT joined by Up spans stays as it is. Live: one scene on the walk map that stages the same three poles, links them through the gizmo's own call, and reads the spans.",
+ "version": "0.3.0",
+ "why": null
+}
