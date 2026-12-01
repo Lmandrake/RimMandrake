@@ -631,27 +631,30 @@ def _stop_rows_in(c, scope):
 
 
 def switch(scope, off, why, layer="control", until=None, said=None, owner_said=None, per_ruling=None, idem=None,
-           p=None, now=None, date=None, extra=None):
+           p=None, now=None, date=None, extra=None, *, expect_act=None):
     """Write one switch. off=True: the row is written and every unstarted run in scope is cancelled, in ONE
-    transaction. off=False: the row of that layer is removed (`on all` never lifts a mod's owner row). -> dict."""
+    transaction. off=False: remove the row of that layer, or skip if expect_act names a different act. -> dict."""
     now = time.time() if now is None else now
     if layer not in LAYERS:
         raise Refused("no layer %r" % layer)
     if layer == "owner" and not (said or owner_said):
         raise Refused("his hold carries his words (--owner-said)")
     try:
-        return _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra)
+        return _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra,
+                       expect_act)
     finally:
         if scope == "all":      # the containment permit follows the all-switch from every caller, not only `pipe`
             permit_sync(p=p, now=now)
 
 
-def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra):
+def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p, now, date, extra, expect_act):
     with txn(p) as c:
         hit = _idem_hit(c, idem)
         if hit:
             return {"act": hit, "replayed": True, "cancelled": [], "before": None, "still": [], "had": True}
         old = c.execute("SELECT * FROM switches WHERE scope=? AND layer=?", (scope, layer)).fetchone()
+        if expect_act is not None and (old is None or old["act"] != expect_act):
+            return {"act": None, "changed_since_read": True}
         before = "OFF" if old and _live(old, now) else "ON"
         cancelled = []
         if off:

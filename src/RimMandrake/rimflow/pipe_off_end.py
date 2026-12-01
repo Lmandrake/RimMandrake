@@ -154,8 +154,14 @@ def sweep(apply, now=None, root=CONCEPTS, items=None, runner=None):
         else:
             ok, r["reading"] = check(end, root, items, runner)
             if ok and apply and s["layer"] == "control":
-                C.switch(s["scope"], False, "program lift: its end condition %s read %s (the off's reason was: %s)"
-                         % (text_of(end), r["reading"], s["why"]), per_ruling=RULING, now=now)
+                result = C.switch(s["scope"], False,
+                                  "program lift: its end condition %s read %s (the off's reason was: %s)"
+                                  % (text_of(end), r["reading"], s["why"]), per_ruling=RULING, now=now,
+                                  expect_act=s["act"])
+                if result.get("changed_since_read"):
+                    r["reading"] = "the switch changed during the check"
+                    out.append(r)
+                    continue
                 r["lifted"] = True
                 r["undo"] = "undo: pipe off %s --why %s --end %s" % (s["scope"], json.dumps(s["why"]),
                                                                      json.dumps(text_of(end)))

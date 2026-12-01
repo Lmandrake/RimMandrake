@@ -29,7 +29,8 @@ Code: `src/RimMandrake/rimflow/pipe_off_end.py` (all of it), `src/RimMandrake/ri
 - **an-unread-end-lifts-nothing.** A condition that cannot be read (no file, an exit 2, a hang, an unreadable ledger)
   lifts nothing; the row reads `could not look: <cause>`.
 - **his-holds-are-never-touched.** An owner-layer row (his hold) and a control row that carries his words
-  (`said`, from `--owner-said`) are never lifted, whatever their condition.
+  (`said`, from `--owner-said`) are never lifted, whatever their condition. If a switch changes during a check,
+  the reading cannot lift the replacement.
 - **every-off-shows-its-reason-age-and-end.** `rows` gives each live switch its scope, reason, age, end condition
   (`none set`) and last reading; `page_lines` prints them for his page.
 - **the-tick-and-the-page-read-it.** `maturation_dispatch._tick` sweeps before it reads the holds (an applied tick, or a

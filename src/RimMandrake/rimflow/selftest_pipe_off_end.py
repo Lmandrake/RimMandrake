@@ -124,6 +124,18 @@ def t_his_holds_are_never_touched():
     assert len(C.switches()) == 2 and not any(r.get("lifted") for r in out), out
     assert all("his" in r["reading"] for r in out), out
 
+    C, _ = fresh()
+    scope = "mod:GSS"
+    C.switch(scope, True, "wait for the check", extra={"end": E().parse("cmd:true")})
+
+    def replace_during_check(_cmd):
+        C.switch(scope, True, "owner needs a look", owner_said="keep GSS off")
+        return 0
+
+    out = E().sweep(apply=True, runner=replace_during_check)
+    assert [r["said"] for r in C.switches()] == ["keep GSS off"], out
+    assert not out[0].get("lifted") and not C._q("SELECT id FROM acts WHERE kind='on'"), out
+
 
 def t_every_off_shows_its_reason_age_and_end():
     C, _ = fresh()
