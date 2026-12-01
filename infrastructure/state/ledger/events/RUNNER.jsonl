@@ -13111,3 +13111,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_STEVE_SEATS_RESTORE_QTWK_NZXC","result":"broken","detail":"Ops alarm STEVE_SEATS: seat-runner absent -- steve.seats_absent_min = 79.7 min a Steve seat has been absent (MEASURED), line > 10","ts":"2026-12-01T20:51:53Z","tsn":1796158313991888566}
 {"seat":"RUNNER","event":"raise","id":"OPS_STEVE_SEATS_RESTORE_QTWK_NZXC","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-01T20:52:06Z","tsn":1796158326890249086}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-01T20:54:07Z (disk.pool_breach now 0)","ts":"2026-12-01T20:54:17Z","tsn":1796158457751636678}
+{"seat":"RUNNER","event":"live","id":"OPS_STEVE_SEATS_RESTORE_QTWK_NZXC","result":"kept","detail":"sweep: running again","ts":"2026-12-01T21:03:33Z","tsn":1796159013507868131}
