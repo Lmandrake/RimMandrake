@@ -194,29 +194,48 @@ def check(files, rows=ALLOW):
     return hits, problems
 
 
-def probes():
-    """Planted remnants must be red; history, comments, docstrings, item names and past-tense lines must be green."""
-    fails = []
+FAILS = []
 
-    def want(ok, what):
-        print(("ok   " if ok else "FAIL ") + "probe: " + what)
-        if not ok:
-            fails.append(what)
-    none = ()
-    h, _ = check({"src/RimMandrake/rimflow/relentless_x.py": ""}, none)
+
+def want(ok, what):
+    print(("ok   " if ok else "FAIL ") + "probe: " + what)
+    if not ok:
+        FAILS.append(what)
+
+
+NONE = ()
+
+
+def t_live_path_red():
+    h, _ = check({"src/RimMandrake/rimflow/relentless_x.py": ""}, NONE)
     want(h == ["PATH src/RimMandrake/rimflow/relentless_x.py"], "a live path named relentless is red")
-    h, _ = check({"src/RimMandrake/rimflow/x.py": "def relentless_states():\n    pass\n"}, none)
+
+
+def t_code_name_and_string_red():
+    h, _ = check({"src/RimMandrake/rimflow/x.py": "def relentless_states():\n    pass\n"}, NONE)
     want(len(h) == 1 and h[0].startswith("NAME"), "a function named relentless is red")
-    h, _ = check({"src/RimMandrake/rimflow/x.py": 'print("family relentless OFF")\n'}, none)
+    h, _ = check({"src/RimMandrake/rimflow/x.py": 'print("family relentless OFF")\n'}, NONE)
     want(len(h) == 1 and h[0].startswith("STR"), "a printed line that says relentless is red")
-    h, _ = check({"src/RimMandrake/rimflow/x.json": '{"relentless": {"root": "/x"}}'}, none)
+
+
+def t_json_setting_red():
+    h, _ = check({"src/RimMandrake/rimflow/x.json": '{"relentless": {"root": "/x"}}'}, NONE)
     want(len(h) == 1 and h[0].startswith("KEY"), "a setting key named relentless is red")
-    h, _ = check({"src/RimMandrake/rimflow/x.json": '{"root": "/home/mandrake/rm/relentless/store"}'}, none)
+    h, _ = check({"src/RimMandrake/rimflow/x.json": '{"root": "/home/mandrake/rm/relentless/store"}'}, NONE)
     want(len(h) == 1 and h[0].startswith("VALUE"), "a setting value with a relentless path is red")
-    h, _ = check({"src/RimMandrake/Utils/systemd/rm-x.service": "ExecStart=/usr/bin/python3 relentless.py\n"}, none)
+
+
+def t_unit_and_list_line_red():
+    h, _ = check({"src/RimMandrake/Utils/systemd/rm-x.service": "ExecStart=/usr/bin/python3 relentless.py\n"}, NONE)
     want(len(h) == 1, "a unit line that runs a relentless program is red")
-    h, _ = check({"src/RimMandrake/rimflow/roles/x.md": "Hand the item to Relentless.\n"}, none)
+
+
+def t_instruction_line_red():
+    h, _ = check({"src/RimMandrake/rimflow/roles/x.md": "Hand the item to Relentless.\n"}, NONE)
     want(len(h) == 1, "an instruction line that sends work to Relentless is red")
+
+
+def t_history_and_comments_green():
     h, _ = check({"src/RimMandrake/rimflow/x.py": '"""Moved from relentless_x.py."""\n# was relentless_y\n'
                   'X = "RIMMANDRAKE_SPLIT_LIVE_CODE_OUT_OF_RELENTLESS_NAMED_MODULES"\n',
                   "src/RimMandrake/rimflow/selftest_x.py": 'EV = {"seat": "RELENTLESS"}\n',
@@ -224,17 +243,31 @@ def probes():
                   "infrastructure/state/items/closed/RELENTLESS_X_Y.md": "Relentless runs it.\n",
                   "design/RimMandrake/x_2026-11-01.md": "Relentless runs it.\n",
                   "src/RimMandrake/rimflow/x.json": '{"_doc": "read by relentless.py once", "a": 1}',
-                  "src/RimMandrake/Pyrelands/Defs/X.xml": "<label>relentless sun</label>\n"}, none)
+                  "src/RimMandrake/Pyrelands/Defs/X.xml": "<label>relentless sun</label>\n"}, NONE)
     want(h == [], "a docstring, a comment, an item name, a test's recorded string, a past-tense line, history, a JSON "
                   "comment and mod content are green")
+
+
+def t_allow_row_scoped_and_used():
     h, p = check({"src/RimMandrake/rimflow/x.py": 'S = "relentless"\n'}, (("src/RimMandrake/rimflow/x.py", '"relentless"', "why"),
                                                                        ("src/nothing.py", "*", "why")))
     want(h == [] and len(p) == 1 and "matches nothing" in p[0], "an allow row lets its hit pass, an unused row is red")
-    return fails
+    h, p = check({"src/RimMandrake/rimflow/x.py": 'S = "relentless"\n'}, (("src/RimMandrake/rimflow/x.py", '"relentless"', ""),))
+    want(h == [] and len(p) == 1 and "no reason" in p[0], "an allow row with no reason is red")
 
 
 def main():
-    fails = probes()
+    # The checker proves itself first: each planted remnant red, each kind of history green (one test per promise of
+    # design/specs/2026-11-30-retired-word-gone/boundary.md).
+    del FAILS[:]
+    t_live_path_red()
+    t_code_name_and_string_red()
+    t_json_setting_red()
+    t_unit_and_list_line_red()
+    t_instruction_line_red()
+    t_history_and_comments_green()
+    t_allow_row_scoped_and_used()
+    fails = list(FAILS)
     if fails:
         print("FAIL: %d probe(s) failed: the checker is not trustworthy, so its verdict on the tree does not count" % len(fails))
         return 1
