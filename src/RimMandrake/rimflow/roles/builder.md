@@ -141,6 +141,48 @@ an unchanged run to get a PASS. A run ends in one of seven outcomes; only SUCCES
 silently: write `HUNT OPENED:` on the item and a line in the Conductor log
 (`skills/live-debugging-proof-harness/SKILL.md` §The scene contract).
 
+<!-- fresh-judge: begin. One source: maturation.FRESH_JUDGE reads this block into the Stage 3 builder's, the fixers', the
+in-game driver's and the fast add's briefs (item RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE;
+selftest_fresh_judge_beside_game.py; rule: standing_rulings.md §A fresh judge beside the live game). -->
+**The fresh judge beside the game** (owner, 2026-12-01: *"That's perfectly valid so long as the new judge doesn't
+consort with the builder until after his decision. This seems like a way faster way to go."*).
+- When you hold a game with a scene staged, and your work has a thing in it to judge (a look, a behaviour, the
+  experience of a bar), start a fresh judge now: a run that did not make the work. Do not reload the game. Do not stage
+  the scene again.
+- Give the fresh judge the captures, the state reads and the bar, with the scene's contract. Give it not your
+  reasoning, your theory or your verdict. Send it nothing more, and answer nothing, before it writes its decision.
+- The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A judge refuses flaws, not
+  polish: polish is one line in its record and blocks nothing (`standing_rulings.md` §The judge refuses flaws, not
+  polish).
+- After its decision, a judge that refused may ask you questions, find the fix and make it in the same game, test
+  first. Or you make the fix that it names, test first.
+- A new fresh judge checks each repair, on the same condition: it gets the new captures, the state reads and the bar,
+  and has no exchange with you or with an earlier judge before its decision.
+- The stop level: one inspection, then one check of each repair by a new judge; never a third look at the same
+  picture. What is still refused after the check goes on your item as a short list for the Conductor, not to a third
+  judge.
+- You keep the game for the whole of this. Release it when the last judge has decided.
+- Write each decision on the row that it judged (`observed`, with the path of the judge's record). The decision is
+  evidence for your run. It replaces no stage. These blind boundaries stay as they are, each run started fresh: the
+  one blind round of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
+  coverage judge. A resume never crosses them.
+- How to start the judge without leaving the game:
+  - Use the Agent tool of your own run, in the foreground, with `subagent_type: "rm-judge"` and `model: "opus"`. The
+    subagent starts with only the prompt that you write, so that prompt is the whole boundary: put in it the paths of
+    the captures and the state reads, the bar's words and where to write its record, and nothing of your own view. Its
+    commands run in your process tree, so your game lock covers its read-only bridge calls: it may take its own
+    captures and state reads, and it changes nothing in the game before its decision. After a refusal, continue the
+    same judge with SendMessage for its questions and its fix. A detached run counts its subagents on its own
+    allowance (`slot_rules.json` `role_runs`, `rm-detached-`), not on the Conductor's.
+  - What it costs: one fresh Opus context for each judge (rm-judge loads no `CLAUDE.md`), plus the images that it
+    reads. It costs no game time, no clone and no launch.
+  - A detached run (`detached_helper.py launch`) that reads the captures is the other route. It costs a launch, a clone
+    and a full session start, it cannot read the game, and your run has no foreground wait for its end. Use it only
+    when your run has no Agent tool and the game can be released first.
+  - The subagent definitions rm-bridge and rm-fixer have no Agent tool. When one of them drives the game, the run that
+    started it starts the judge after it returns, while that run still holds the game.
+<!-- fresh-judge: end -->
+
 **The game is the instrument.**
 - Run experiments in the game instead of code-and-retest. Make one change through the bridge and read it back.
 - First make the failure happen on demand, and capture it (state read, save, picture). A failure that you cannot summon

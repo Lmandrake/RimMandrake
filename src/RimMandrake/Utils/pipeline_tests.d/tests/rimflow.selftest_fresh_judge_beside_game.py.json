@@ -1,0 +1,16 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_fresh_judge_beside_game.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/roles/builder.md",
+    "src/RimMandrake/rimflow/roles/fast_add.md",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/maturation_autonomy.py",
+    "src/RimMandrake/rimflow/fast_add.py",
+    "src/RimMandrake/rimflow/brief_new.py",
+    ".claude/agents/rm-testpilot.md",
+    "CLAUDE.md",
+    "design/RimMandrake/standing_rulings.md"
+  ],
+  "_why": "the fresh judge beside the live game reaches every brief that holds a game (RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE)"
+}

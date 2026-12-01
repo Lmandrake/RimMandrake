@@ -2268,7 +2268,7 @@ def live_rules(purpose, mod, seat="BENCH"):
             "src/RimMandrake/rimflow/cli.py show <ITEM>`): run them, diagnose and fix what fails while the game is up, "
             "and re-run until it passes or you know why it cannot.\n"
             "- Before you end: the game is at a clean state or closed, and the bridge is released.\n" % (
-                "\n".join(rules), purpose)) + M.FREE_GAME_RULE + "\n"
+                "\n".join(rules), purpose)) + M.FREE_GAME_RULE + "\n\n" + M.FRESH_JUDGE + "\n"
 
 
 # the offline half of a road-back item (RIMMANDRAKE_CLOSE_OFFLINE_STAGE_ITEMS_OFFLINE_GAME_WAS_DEMANDED; spec Stage 3 exit and
@@ -2282,7 +2282,7 @@ OFFLINE_CLOSE = (
     "\"<its exact live command>\" --offline \"<the offline test>\" --sha <the sha it is green at>`. Land "
     "`design/concepts/%(mod)s/version/in_game/early_rows.jsonl` or `unrun.jsonl` with the fix, then close the item. If "
     "no offline test can show the fault, say why in a note starting LEFT OPEN: and set `rimflow needs %(item)s --to "
-    "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.LIVE_IN_RUN_RULE + "\n" + M.FREE_GAME_RULE.replace("%", "%%")
+    "game-up`: it is Stage 6 work, and the record goes back there.\n") + M.LIVE_IN_RUN_RULE + "\n" + M.FREE_GAME_RULE.replace("%", "%%") + "\n\n" + M.FRESH_JUDGE.replace("%", "%%")
 
 
 def fixer_brief(item, mod, cap, fix_for=None, live=False, walk_result=None, group=None):

@@ -374,7 +374,13 @@ def brief_ctx(root, mod, place, f, said, why, others):
     return {"ID": f["id"], "MOD": mod, "VERSION": place["version"], "STAGE": place["stage"], "IDEA": f["idea"],
             "SAID_AT": f["said_at"], "SAID_BLOCK": block, "DESIGN": f["design"], "BAR": f["bar"], "TEST": f["test"],
             "OTHERS": others, "SMALL_LIST": "design/concepts/%s/version/small_list.json" % mod, "SOURCE": source,
-            "PROVENANCE_LINE": prov}
+            "PROVENANCE_LINE": prov, "FRESH_JUDGE": fresh_judge()}
+
+
+def fresh_judge():
+    """-> the fresh-judge block of roles/builder.md, through its one reader (maturation.read_fresh_judge)."""
+    import maturation as M
+    return M.FRESH_JUDGE
 
 
 # ---- open ----------------------------------------------------------------------------------------------------------

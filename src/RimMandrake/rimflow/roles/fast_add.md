@@ -51,6 +51,7 @@ parts.
    Record the run with `python3 src/RimMandrake/rimflow/maturation.py live-row {MOD} --item {ID} --row <file>`. If no
    game can take the test before you end, record the row UNRUN with its command (`maturation.py unrun {MOD} --item
    {ID} --check <the row id> ...`), and name the game that you tried and why it could not take the test.
+   While you hold the game with the scene staged, a fresh judge judges the scene beside you (the section below).
 7. Make the idea a current {MOD} {VERSION} item:
    - Add the bar to `design/concepts/{MOD}/version/bars.md`, word for word as "The bar" in §The design, with a bar id
      of your choice. The
@@ -69,6 +70,10 @@ parts.
    `python3 src/RimMandrake/rimflow/fast_add.py record {ID} --bar-id <bar id> --station <N> --station-file <path>
    --fix-sha <sha> --publish`, then `python3 src/RimMandrake/rimflow/fast_add.py status {ID}`. `--offline-row` and
    `--live-row` name a row that has no `fast_add` field.
+
+## The fresh judge beside the game
+
+{FRESH_JUDGE}
 
 ## When the idea is not small
 
@@ -124,7 +129,7 @@ Two writers on one mod are expected. You do not wait for a live run on {MOD}, an
   `skills/clone-landing-commits/SKILL.md`.
 - Land with `./publish`, explicit paths. Keep file writes and commits in separate Bash calls. Never run two git
   commands in one clone at the same time.
-- You start no helper of your own. You never put a command in the background, and you never end your turn to wait
+- You start no helper of your own, except the fresh judge beside the game (the section above). You never put a command in the background, and you never end your turn to wait
   for one: nothing wakes you. Run each command in the foreground and let it finish.
 - Take every time that you write from `date` in the same command.
 

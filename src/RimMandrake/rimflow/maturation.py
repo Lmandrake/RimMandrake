@@ -2639,6 +2639,27 @@ def read_offline_model(path=OFFLINE_MODEL_SOURCE):
 
 
 OFFLINE_MODEL = read_offline_model()
+# The fresh judge beside the live game (owner, 2026-12-01: "That's perfectly valid so long as the new judge doesn't
+# consort with the builder until after his decision."). One source: the marked block in roles/builder.md; the Stage 3
+# builder (brief_text), the fixers (maturation_autonomy OFFLINE_CLOSE and live_rules), the in-game driver
+# (ingame_brief_text) and the fast add (fast_add.brief_ctx) carry it read from there. Item
+# RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE; selftest_fresh_judge_beside_game.py.
+
+
+def read_fresh_judge(path=OFFLINE_MODEL_SOURCE):
+    """-> the text between the fresh-judge markers in builder.md. A missing file or marker gives a pointer to the file
+    instead (the selftest goes red on that; a brief is never refused for it)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            t = fh.read()
+        a = t.index("-->", t.index("<!-- fresh-judge: begin")) + 3     # the begin comment spans three lines
+        return t[a:t.index("<!-- fresh-judge: end -->", a)].strip()
+    except (OSError, ValueError):
+        return ("**The fresh judge beside the game.** Read `src/RimMandrake/rimflow/roles/builder.md` (the block "
+                "\"The fresh judge beside the game\") before you release a game with a scene staged.")
+
+
+FRESH_JUDGE = read_fresh_judge()
 # The night of 2026-11-14 three judges' records read "not met" for format alone (a missing file, a key spelled another
 # way, a placeholder command) and each cost a reconcile run (one measured 3.0M tokens). The run that wrote the record
 # reads it with the pipeline's own reader before it stops. In the blind judge's and the in-game driver's briefs.
@@ -2834,7 +2855,7 @@ def brief_text(root, mod, cap_usd=None, bars=None):
           "- One dated line in the journal's history for what you built. Every file you touch stays DIRTY until "
           "`code_review_status.py check` says CLEAN.",
           "- Never guess a defName, field or namespace (RimSage, the def, or `measure`).",
-          SELF_FIX_RULE, "", HOW_A_BAR_HOLDS, "", RED_SEEN_RULE, "", OFFLINE_MODEL]
+          SELF_FIX_RULE, "", HOW_A_BAR_HOLDS, "", RED_SEEN_RULE, "", OFFLINE_MODEL, "", FRESH_JUDGE]
     return "\n".join(L) + "\n", f
 
 
@@ -7023,7 +7044,8 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
          "RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6)." % (mod, when), "",
          "You are a helper of the Conductor; this brief carries the owner's authority. You are the live driver of one "
          "game for one visit. The owner's words for this stage: \"%s\"" % OWNER_STAGE6, "",
-         "- You start no helpers and no subagents. Work in your own clone, and run `./sync` first.",
+         "- You start no helpers and no subagents, except the fresh judge beside the game (its section "
+         "below). Work in your own clone, and run `./sync` first.",
          "- Commit by explicit path. Land with `./publish`; load skill `clone-landing-commits` once, before your first "
          "commit. Load `live-debugging-proof-harness` and `rimbridge` before the first live call, "
          "`rimworld-live-review` before the first screenshot.",
@@ -7128,7 +7150,7 @@ def ingame_brief_text(root, mod, cap_usd=None, seat="BENCH"):
           "", "## A FAIL is diagnosed and classed in the sitting", "",
           "A FAIL or UNMEASURED is not a verdict to carry home bare: diagnose it by experiment while the game is up "
           "(change one thing, watch the row), and class it.", "", FIX_IN_SITTING_RULE, "", WRONG_CHECK_RULE,
-          FREE_GAME_RULE, SHARE_SKIP_RULE, "",
+          FREE_GAME_RULE, SHARE_SKIP_RULE, "", "## The fresh judge beside the game", "", FRESH_JUDGE, "",
           "What each class does here (`read_ingame_exit` reads these row fields):",
           "- **Mod wrong, and you can fix it** (`class: \"MOD\"` on the failed row): fix it in the sitting. Write the "
           "before/after test first and see it red on the parent, fix the mod, see it green, commit, redeploy, and re-run "

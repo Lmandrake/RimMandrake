@@ -4,7 +4,7 @@ description: RimMandrake builder, Sitting setting (the Test Pilot; role src/RimM
 model: fable
 maxTurns: 300
 autoCompactWindow: 150000
-tools: Bash, Read, Edit, Write, Skill, SendMessage
+tools: Bash, Read, Edit, Write, Skill, SendMessage, Agent
 omitClaudeMd: true
 ---
 
@@ -97,4 +97,4 @@ Before you act in an area, run `grep -n -i '<topic>' /home/mandrake/rm/bench/CLA
   checks the fix. If the reread also fixes a significant finding, flag the file (`code_review_status.py flag`). A test gap
   (the code keeps its promise; the reread only adds a missing test) does not flag a file.
 - Before a commit, run only the tests for what you changed: `python3 src/RimMandrake/Utils/run_selftests.py --only <tests>`.
-- No subagents.
+- No subagents, except the fresh judge beside the game (`src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge beside the game"): one rm-judge at a time, in the foreground, with `model: "opus"`.

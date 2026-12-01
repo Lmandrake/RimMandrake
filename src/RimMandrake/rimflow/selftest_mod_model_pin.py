@@ -671,15 +671,22 @@ def t_fable_builders_may_call_codex():
 
 def t_other_runs_keep_their_helper_rules():
     """An unpinned mod's builder briefs carry no fan-out section and keep their own words ("no helpers" in the builder
-    on red deciders); a pinned mod's blind judge and in-game driver still start no helpers and no subagents; a codex
+    on red deciders); a pinned mod's blind judge still starts no helpers and no subagents, and its in-game driver none but the fresh judge
+    beside the game; a codex
     Designer and an unpinned Designer get no fan-out line."""
     got = builder_briefs({})
     for kind, text in sorted(got.items()):
-        check("Agent tool" not in text, "the unpinned mod's %s brief has no fan-out section" % kind)
+        # the fan-out section is told by its heading: since 2026-12-01 every brief that holds a game names the Agent tool
+        # in the fresh-judge block (selftest_fresh_judge_beside_game.py), which is no fan-out
+        check("## Subagents: this run may start them" not in text, "the unpinned mod's %s brief has no fan-out section"
+              % kind)
     check("no helpers" in got.get("cert_red", ""), "the unpinned builder on red deciders keeps its 'no helpers' line")
     src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
-    check(src.count('"- You start no helpers and no subagents.') >= 2,
-          "the blind judge's and the in-game driver's briefs keep 'You start no helpers and no subagents'")
+    check(src.count('"- You start no helpers and no subagents.",') >= 1,
+          "the blind judge's brief keeps 'You start no helpers and no subagents.'")
+    check(src.count('"- You start no helpers and no subagents, except the fresh judge beside the game') == 1,
+          "the in-game driver's brief starts no helpers and no subagents but the fresh judge beside the game "
+          "(owner, 2026-12-01)")
     import designer_stage as DS
     p = fresh_store()
     C.set_model(PIN, "fable", "selftest", p=p)

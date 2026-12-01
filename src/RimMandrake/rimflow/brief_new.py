@@ -41,7 +41,9 @@ LINES = {
     "new_machinery_review": fixer_rule.NEW_MACHINERY_RULE,
     "machinery": "The pipeline fixes its own defects: fix a machinery defect with a known fix in this run, test first.",
     # the rules of the run
-    "no_helper": "Start no helper of your own. Do not background a command. Do not end your turn to wait.",
+    "no_helper": ("Start no helper of your own, except the fresh judge beside a live game that you hold "
+                  "(`src/RimMandrake/rimflow/roles/builder.md`, the block \"The fresh judge beside the game\"). Do not "
+                  "background a command. Do not end your turn to wait."),
     "no_game": "Take no game. Change no mod.",
     "commit": "Commit explicit paths. Keep file writes and commits in separate Bash calls.",
     "publish": ("Land with `./publish`, in the foreground, with no time limit. A slow publish is not a failed publish. "

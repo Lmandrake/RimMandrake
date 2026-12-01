@@ -755,6 +755,21 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - If the live test did not run because no game could take it, record it as UNRUN, with its command.
 - Full text: `design/RimMandrake/standing_rulings.md` §The test is built with the item.
 
+## A fresh judge may judge beside the live game
+
+- A run that holds a game with a scene staged starts a fresh judge then: a run that did not make the work. Do not
+  reload the game. Do not stage the scene again.
+- The fresh judge gets the captures, the state reads and the bar. It gets nothing of the builder's reasoning, theory or
+  verdict, and no exchange with the builder, before its decision.
+- After its decision, a judge that refuses may ask questions and fix in the same game, test first. A new fresh judge
+  checks each repair, on the same condition.
+- The builder keeps the game until the last judge has decided.
+- One inspection, then one check of each repair. Never a third look at the same picture.
+- The blind round of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
+  coverage judge stay as they are.
+- The step, its mechanics and their cost: `src/RimMandrake/rimflow/roles/builder.md`, the block "The fresh judge
+  beside the game". Full text: `design/RimMandrake/standing_rulings.md` §A fresh judge beside the live game.
+
 ## Each design answers "offline simulation: yes or no, and why"
 
 - Each design of a new mod answers this question in writing. The Designer writes the answer in the concept's

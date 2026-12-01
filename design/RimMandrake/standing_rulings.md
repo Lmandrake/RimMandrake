@@ -3544,6 +3544,49 @@ older weak test is not challenged again. I am about 65% sure nothing slips throu
   his limit of 2026-11-13 ("after three cycles the Conductor decides").
 - Code and promises: `design/specs/2026-11-30-one-blind-round-new-tests/boundary.md`.
 
+## A fresh judge beside the live game — owner, 2026-12-01
+
+He asked at about 11:58 PM PST 2026-11-30: *"You know you can start a fresh reader judge instantly beneath an
+otherwise live game right away. In the very same game. No loss of game context. You can even have the builder stay
+with the game while the judge judges and then react live to his guidance. Is this ever done?"* He ruled at about 12:12
+AM PST 2026-12-01 (OWNER note on item `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE`): *"Precisely.
+Not only does the instant judge appear without reload, but if he finds something he does not like, he can then ask
+questions and deduce a fix and fix it right there. Then a new judge could even be summoned again to check that it all
+looks good. That's perfectly valid so long as the new judge doesn't consort with the builder until after his decision.
+This seems like a way faster way to go."* Before the ruling, no role file named the step; one Gimme Some Slack 0.3.0
+build run did it by its own choice (ArchSmall, the fallen-wire scene, 11:51 PM PST 2026-11-30).
+
+- A run that holds a game with a scene staged, and has a thing in it to judge, starts a fresh judge then: a run that
+  did not make the work. The game is not reloaded and the scene is not staged again.
+- The fresh judge gets the captures, the state reads and the bar. It does not get the builder's reasoning, theory or
+  verdict, and it has no exchange with the builder, before it decides. That is his one condition.
+- After its decision, a judge that refuses may ask the builder questions, find the fix and make it in the same game,
+  test first. A new fresh judge checks each repair, under the same condition.
+- The builder keeps the game for the whole of this, and releases it when the last judge has decided.
+- The stop level: one inspection, then one check of each repair by a new judge; never a third look at the same
+  picture. A judge refuses flaws, not polish (§The judge refuses flaws, not polish).
+- The blind boundaries stay as they are: the one blind round of a version (Stages 4 and 5), the fresh reader of a code
+  fix, the examiner, the challenger and the coverage judge. A resume never crosses them. The judge beside the game is
+  evidence for the run that holds the game; it replaces no stage.
+- The roles that carry the step: the builder (`src/RimMandrake/rimflow/roles/builder.md`, every setting; the one source
+  is its block "The fresh judge beside the game"), the Stage 3 builder's brief, the road-back and live fixers' briefs,
+  the in-game driver's brief and the fast add (`roles/fast_add.md`). The block names the mechanics and their cost: the
+  run's own Agent tool with an `rm-judge` subagent (no reload, no clone, no launch; its commands run under the run's
+  game lock), or a detached run that reads the captures (only when the run has no Agent tool). The Sitting's agent
+  file (`.claude/agents/rm-testpilot.md`) got the Agent tool for this. Check: `selftest_fresh_judge_beside_game.py`.
+- **The measure.** The count of mod returns from the blind challenge and from the in-game stage for a fault that a
+  judge beside the game could have seen. Read it from the stage records:
+  - a return is a move in `moves` of `design/concepts/<Mod>/version/stage_record.json` (and of each
+    `stage_record_<version>.json`) whose `from` is `blind_challenge` or `in_game` and whose `to` is `offline_build`,
+    `blind_challenge` or `in_game` (the roads back, `ROADS_BACK` in `maturation.py`);
+  - for a return from `in_game`, take the checks with a `FAIL` row and outcome `MOD FAILURE` in that visit's
+    `version/in_game/visit_<n>/rows.jsonl`; for a return from `blind_challenge`, take the live checks that its
+    Problems (named in the move's `why`) name;
+  - the return counts when one of those checks has a row in `version/in_game/early_rows.jsonl` of the same version,
+    from before the move's `at`, written by a run that held a game with that scene staged (its `unit`);
+  - compare the count for the versions built before 2026-12-01 with the count after. A falling count says the step
+    works. No tool reads it yet; read it by hand from those files, and file a tool only when a decision waits on it.
+
 ## The opportunistic early look — owner, by card 2026-11-29
 
 His card of 11:58 PM PST 2026-11-29 (OWNER:1796025618565326155, on item
