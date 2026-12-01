@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "588e46f676cea168e11daf5c42a8aafac0778cbb4671dea300fcb9363afb3ddf",
+  "body_sha256": "d68449514d9463f16a0b877bd04994284361fe4795727cd52b8b75005828c770",
   "reducer": 1,
   "shards": {
    "BACKFILL": 447574,
@@ -8,6 +8,7 @@
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
    "HOLDER.run-1796126506": 1164,
+   "HOLDER.run-1796128315": 3454,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037
   }
@@ -923,11 +924,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796126506",
-   "done": "Triage: PIPELINE DEFECT, no stall. Builder took not-runnable bars 7 -> 2; its table fix exposed shock_reach_setting, which progressed() misread as a rename. Rule fixed at 320ce19d60; last two bars filed as RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT.",
-   "next": "Build the plain shock switch and T_SHOCK_SWITCH_OFFLINE red first, then remake the test table (RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT)",
-   "ruled_out": "STOPPED EARLY and TOO BIG: the builder closed its 4-bar batch; shock_switch_plain was outside it and shock_reach_setting was falsely runnable before",
-   "ts": "2026-12-01T12:25:37Z"
+   "by": "HOLDER.run-1796128315",
+   "done": "Shock switch built: shockOn + ShockRule.Now/Loaded, T_SHOCK_SWITCH_OFFLINE red seen, table 0 of 66 not runnable (663a4fdbd1), sc_shock_reach live PASS on ArchBig, red on two plants (d2050822aa). Bundle tickets: one done already, one dropped.",
+   "next": "Run maturation.py certificate GimmeSomeSlack --run, then work the deciders it still refuses",
+   "ruled_out": "A WSL socket probe of the bridge port is blind (reads closed while the game answers); the re-mine near-twin fault has not recurred",
+   "ts": "2026-12-01T14:52:56Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1131,7 +1132,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 691,
+  "events": 700,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2397,15 +2398,15 @@
      "settings_switch_cleanly"
     ],
     "by": "BACKFILL",
-    "claim": null,
+    "claim": "The dripLoops summary now says Default OFF (AerialMath.DripLoopsDefault); 8c13ce0390 removed the Default ON line.",
     "class": "polish",
-    "code_sha": null,
+    "code_sha": "8c13ce03905",
     "proposed_fix": "Correct the comment.",
-    "status": "open",
+    "status": "claimed_fixed",
     "tags": [],
     "text": "The AerialSettings.dripLoops summary (AerialSettings.cs:74) says 'Default ON (owner by card 2026-10-15)', but the default is AerialMath.DripLoopsDefault = false since the owner's 2026-11-08 sitting; behaviour is right, the comment is stale.",
-    "ts": "2026-11-16T11:37:54Z",
-    "version": "0.1.0"
+    "ts": "2026-12-01T14:47:37Z",
+    "version": "0.3.0"
    },
    "finding:RIMMANDRAKE_COVER_GSS_CALLERS_FOUR_PLANTS_WALKED_PAST": {
     "accept": "python3 design/concepts/GimmeSomeSlack/version/blind_challenge/cycle_1/lane2/plant_faults.py --ids PF_GAME_FLOOR_DEAD_ENDS_BITE,PF_GAME_ANY_BUILDER_EXEMPT,PF_PATCH_SWITCH_NOT_STYLED,PF_MOTION_LIVE_END_LIMP --out /tmp/pf.jsonl prints CAUGHT",
@@ -3589,7 +3590,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-01T12:32:41Z",
+   "last": "2026-12-01T14:52:56Z",
    "lease": "run-1796128315",
    "released": false,
    "token": 10
@@ -3610,6 +3611,7 @@
    "HOLDER.run-1794828190",
    "HOLDER.run-1796106785",
    "HOLDER.run-1796126506",
+   "HOLDER.run-1796128315",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890"
   ],

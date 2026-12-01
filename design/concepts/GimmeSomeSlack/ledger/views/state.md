@@ -1,16 +1,16 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":24717,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=ba00a7ce5f910e262fedd8cc4d33c42f0ff1cbc68283b1aaa7718d325ba7947c -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":24717,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=41e5fd2342287e03e5196f72cb11e96562ea666dc5c19298ca8a8feb60736736 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 691 events in 7 shards · reducer 1
-holder lease run-1796128315, token 10, last active 2026-12-01T12:32:41Z
+version 0.3.0 · stage offline_build · 700 events in 8 shards · reducer 1
+holder lease run-1796128315, token 10, last active 2026-12-01T14:52:56Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 154669 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1796126506, 2026-12-01T12:25:37Z)
-- done: Triage: PIPELINE DEFECT, no stall. Builder took not-runnable bars 7 -> 2; its table fix exposed shock_reach_setting, which progressed() misread as a rename. Rule fixed at 320ce19d60; last two bars filed as RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT.
-- next: Build the plain shock switch and T_SHOCK_SWITCH_OFFLINE red first, then remake the test table (RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT)
-- ruled out: STOPPED EARLY and TOO BIG: the builder closed its 4-bar batch; shock_switch_plain was outside it and shock_reach_setting was falsely runnable before
+## Last checkpoint (HOLDER.run-1796128315, 2026-12-01T14:52:56Z)
+- done: Shock switch built: shockOn + ShockRule.Now/Loaded, T_SHOCK_SWITCH_OFFLINE red seen, table 0 of 66 not runnable (663a4fdbd1), sc_shock_reach live PASS on ArchBig, red on two plants (d2050822aa). Bundle tickets: one done already, one dropped.
+- next: Run maturation.py certificate GimmeSomeSlack --run, then work the deciders it still refuses
+- ruled out: A WSL socket probe of the bridge port is blind (reads closed while the game answers); the re-mine near-twin fault has not recurred
 
 ## Open findings (83)
-(claimed fixes, awaiting a judge, on one line each with the oldest 40 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
+(claimed fixes, awaiting a judge, on one line each with the oldest 39 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
 - RIMMANDRAKE_GUARD_GSS_RESTRING_TICKS_NAN_SPEED_GOES_NEGATIVE [open, polish · bars restring_cut_span]: Polish: AerialMath.RestringTicks(NaN) returns int.MinValue…
 - RIMMANDRAKE_CLEAR_GSS_FALLEN_WIRE_WALL_CLIP_BETWEEN_SAMPLES [open, polish · bars cords_meet_walls_at_face]: Polish: 23 of 2917 random fallen-wire lays put a ground poi…
 - RIMMANDRAKE_WIDEN_GSS_HOSE_SCAN_ONE_TEST_TWO_BARS on 6d2aeb9c3f
@@ -42,7 +42,6 @@ holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 154669 of ceiling 4
 - RIMMANDRAKE_CARRY_GSS_GOODWILL_REMAINDER_TEST_DIVIDES_DAY on 9126ead2a413784b28f52878a466a5fdbd370101
 - RIMMANDRAKE_WIDEN_GSS_NOHOSE_SCAN_FIVE_LEFTOVERS_SLIPPED on 69e7d7f47e34bcdb498a785f4a6164773d7903aa
 - RIMMANDRAKE_TIGHTEN_GSS_FALLEN_WIRE_WALL_CHECK_HALF_STEP [open, polish · bars fallen_span_on_ground]: AerialMath.LayFallen checks the ground path every 0.2 cell…
-- RIMMANDRAKE_CORRECT_GSS_DRIPLOOPS_COMMENT_SAYS_ON_SHIPS_OFF [open, polish · bars settings_switch_cleanly]: The AerialSettings.dripLoops summary (AerialSettings.cs:74)…
 - RIMMANDRAKE_WIDEN_GSS_NOHOSE_SCAN_LOAD_FOLDERS_SAID_PIPES on 396433f04a960f26f76fc51ce82faa387a17ae9b
 - RIMMANDRAKE_SPLIT_GSS_DLL_HOSE_DRAW_ORDER_SHARED_TABLE [open, polish · bars no_hose, no_hose_in_gss]: The shipped GSS DLL has hose-named members (HoseBaseLift, H…
 - RIMMANDRAKE_KILL_GSS_ORPHAN_SELFTEST_HOLDING_BUILD_LOCK [open, polish · bars no_hose]: An orphaned SelfTest dotnet.exe holds SelfTest.dll in the s…
@@ -94,6 +93,7 @@ holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 154669 of ceiling 4
 - GSS_WALK_HOSES_EXCISE_REELED_IN on df89a17560a5
 - GSS_CORD_SILENCE_PHANTOM_SPARK [open, problem · bars connectivity_truth]: At a pump fed by an adjacent conduit (vanilla adjacency, th…
 - RIMMANDRAKE_REWORD_GSS_NO_PIPE_BAR_POLES_ON_PURPOSE [open, polish · bars no_hose_in_gss, pipe_pole_switch]: Bar no_hose_in_gss says 'No hose, reel or pipe is drawn by…
+- RIMMANDRAKE_CORRECT_GSS_DRIPLOOPS_COMMENT_SAYS_ON_SHIPS_OFF on 8c13ce03905
 
 ## Traps (113) — what a reader would otherwise get wrong (each cut to 60 chars; `modledger.py show --mod GimmeSomeSlack <subject>` for the whole)
 - trap:47-not-48 (VERSION.json): 47, not 48. `VERSION.json` says "47 = 22 + 26"; the sum is…
@@ -348,10 +348,10 @@ spend recorded: USD 147.58, 73397505 tokens
 ## Left out
 - closed findings: 63, oldest first (`modledger.py show --mod GimmeSomeSlack <subject>`)
 - tests: 30, oldest first (`modledger.py show --mod GimmeSomeSlack <subject>`)
-- claimed fixes in brief: 43 on one line (name and sha), their claim, test and fix by `show`
-- open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
+- claimed fixes in brief: 44 on one line (name and sha), their claim, test and fix by `show`
+- open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 691 events (views/history.md; never read whole)
+- the full history: 700 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T12:32:53Z.1796128373515306316 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T12:32:53Z.1796128373515306316 prints what changed after this packet)
+cursor: t=2026-12-01T14:52:56Z.1796136776002296864 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T14:52:56Z.1796136776002296864 prints what changed after this packet)
