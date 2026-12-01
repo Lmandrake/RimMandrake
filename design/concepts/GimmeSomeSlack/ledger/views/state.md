@@ -1,7 +1,7 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":21222,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=9b35255da19574fa8b8d4f3a7be19f32ee493b48e7c35852bc77846df3a45773 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":21955,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=edb02eedf25fe0bee7f61e87fe507ddc9dc1f9e506b4dabeeab4b43b0b8e2247 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 662 events in 5 shards · reducer 1
-holder lease run-1794835732, token 7, last active 2026-11-16T13:29:05Z
+version 0.3.0 · stage offline_build · 664 events in 5 shards · reducer 1
+holder lease run-1796106785, token 8, last active 2026-12-01T06:34:01Z
 holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 400000
 
 ## Last checkpoint (HOLDER.run-1794828190, 2026-11-16T11:25:18Z)
@@ -352,6 +352,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 662 events (views/history.md; never read whole)
+- the full history: 664 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T06:25:36Z.1796106336000699773 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T06:25:36Z.1796106336000699773 prints what changed after this packet)
+cursor: t=2026-12-01T06:34:10Z.1796106850690347442 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T06:34:10Z.1796106850690347442 prints what changed after this packet)
