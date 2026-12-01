@@ -591,7 +591,9 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
 - **What a builder must do:** a building that can be placed on a deep liquid cell, with a pipe port; the net draws from
   the body's volume through the same draw that the pump uses, so the ledger stays exact. It goes with the fountain
   design (`fountain_design_2026-11-30.md`), the buried pipe and the pipe that meets a pit.
-- **Open, for the design with him:** whether the intake lifts by itself or needs a pump on its pipe; how deep is
+- **Settled by him, by card on 2026-11-30 about 5:05 PM PST:** the intake needs a pump on its network. It is a source
+  that the pumps draw through, and the pumps' lift depth limits how deep it reaches (the entry "Pipes at pits", below).
+- **Open, for the design with him:** how deep is
   "deep"; what a natural deep body gives while still natural water is not yet a filled pit
   (`RIMMANDRAKE_DESIGN_NATURAL_WATER_AS_PITS_NOT_FLAT_PONDS`); what the intake does when the level falls below it.
 - **Check:** a pool, an intake, a pipe and a tank: the tank fills and the pool's level falls by the same volume.
@@ -617,6 +619,27 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
     above 0. Or the `Ground` outlet path feeds a burnable sheet instead of filth.
   - Live (UNRUN): a hose pumps chemfuel onto dry ground and the spill is lit. It burns for as long as the hose feeds it,
     and it goes out after the feed stops. The same scene with tar burns slower and shows smoke.
+
+## Pipes at pits: the pipe follows the dig floor, the pump is a rate with a lift depth, the intake needs a pump
+
+- **Decided by:** the owner, by card on 2026-11-30 about 5:05 PM PST, on the three questions of the offline study
+  `pipes_at_pits_offline_study_2026-11-30.md` (§Decisions that are the owner's). He picked the recommended answer of
+  each question. The whole card is on the ledger item `RIMMANDRAKE_LAUNCH_FLOWWORKS_ART_NOW_SCOPE_NEXT_WITH_HIM`.
+- **What he decided:**
+  1. Rigid pipe may stand on an open dug cell: the pipe lies at the dug depth of its cell and climbs the pit wall, and a
+     dig reads the pipe again and does not destroy it. Decks and covers still refuse pipe, and pipe poles stay. This
+     replaces, for rigid pipe, the two rules of his ruling of 2026-10-20
+     (`design/RimMandrake/flowworks_pipes_across_pits_design_2026-10-20.md` P2 and P4), which FlowWorks 0.1.0 has built.
+  2. A pump is a rate with a lift depth: more and larger pumps serve more ends at once and raise a fountain's jet, and
+     the lift depth gives a larger pump its place at a deep pit.
+  3. An intake needs a pump on its network.
+- **What exists today:** a rigid pipe is refused on a dug cell and a dig under one destroys it
+  (`Source/Machinery/RM_LineCrossingMath.cs`, `Source/Machinery/RM_LineDigBreakMath.cs`). Pressure is a yes or no: one
+  working pump anywhere on the network (`Source/Sprinklers/RM_Sprinkle.cs`).
+- **What a builder must do:** the 24 cases that the study lists. One of them needs a look in the game: the pipe's new
+  segment drawing where it meets today's pipe art at the pit's edge.
+- **Why not now:** FlowWorks 0.1.0 passed on 2026-11-29. This changes built behaviour, so it is scope for the next
+  version, which he reviews before it opens.
 
 ## Several liquids on one network: tanks with a set kind, a picker on each end, one network panel
 
@@ -649,14 +672,17 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   3. Each end that could take several liquids has a picker: a sprinkler, a fountain, an Outflow hose end. Dump stays the
      permission to leave the network; the picker says which liquid.
   4. One network panel shows each liquid of a network: what is stored, what comes in and goes out, and what each end is
-     set to. He expects it in the four looks. The Conductor's reading, not yet confirmed by him: the panel is opened at
-     a built thing that has the four looks.
+     set to. He expects it in the four looks. Asked by card on 2026-11-30 about 5:05 PM PST where the panel opens (at a
+     built panel in the four looks; from any network part with no building; both), he typed: *"Both, but you DO need to
+     build the central monitor to have access to it."* So the player builds a central monitor, drawn in the four looks.
+     Once the monitor is built, the panel opens at the monitor and from any network part. With no monitor built, there
+     is no panel.
   5. Whether the plumbing knows "the ship" (unload and load as orders) is not settled. He must play it first. The rule
      that binds the design: the network does the right thing with the fewest acts by the player, and no tedious
      interface.
 - **Open design points:** how a tank gets its kind with no click (the first fill sets it; the player may set or clear
   it); what a picker shows as its default; what the pump does with world liquid when an Outflow end is set to another
-  liquid; the panel's home.
+  liquid.
 - **Why not now:** FlowWorks 0.1.0 passed on 2026-11-29. This is new capability, so it is scope for the next version,
   which he reviews before it opens.
 - **The Conductor's recommendation:** the next version (0.2.0), with the fountain, because the fountain is the first

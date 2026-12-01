@@ -108,7 +108,11 @@ What these words settle:
 - **FlowWorks requires Ignition,** and the tossed flame moves to Ignition.
 - **No oxygen and no back-draught.** The ideas *Fire eats the air*, *The back-draught* and *Flashover* are out.
 - **Chimneys matter:** he welcomes a hearth that needs a way out for its smoke ("valuable beyond aesthetics"). How
-  hard the smoke of a small hearth is on a room is not settled.
+  hard the smoke of a small hearth is on a room: asked by card on 2026-11-30 about 5:05 PM PST (a room clears one
+  campfire by itself, the rule of GPT; every indoor fire needs a way out; no indoor smoke rule yet), he typed: *"Every
+  source needs a way out, but an open door is about enough for a campfire."* So every indoor smoke source needs a way
+  out for its smoke, and an open door is about enough of a way out for one campfire. More fire, or dirtier fire, needs
+  a smoke hole or a chimney.
 - **Gas in pipes and tanks:** not wanted as a large piece of work, and not as a steam-punk feel. He hopes it can be
   very close to how liquid works today. Whether it is in at all is not settled.
 

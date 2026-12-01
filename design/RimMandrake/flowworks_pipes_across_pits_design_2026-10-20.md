@@ -2,6 +2,11 @@
 
 # FlowWorks: pipes, hoses, cords and conduit across pits (RULED DESIGN, 2026-10-20)
 
+> For rigid pipe, the owner replaced two rules of this design by card on 2026-11-30: the refusal of rigid pipe on a dug
+> cell (P2) and the destruction of a pipe by a dig under it (P4). From FlowWorks's next version, rigid pipe may stand on
+> an open dug cell. FlowWorks 0.1.0 has P2 and P4 as written here. The new rule:
+> `design/concepts/FlowWorks/version/next_version/README.md`, entry "Pipes at pits".
+
 Owner, verbatim (2026-10-20): *"Do a background design pass. We need to think about how pipes and conduit work across
 pits."*
 
