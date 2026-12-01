@@ -1,0 +1,9517 @@
+{
+"rows": [
+{
+"id": "P1_fresh_map",
+"status": "PASS",
+"class": "SITE",
+"detail": {
+"fresh": false,
+"mapMode": "save",
+"start": true,
+"programState": "Playing",
+"map": {
+"sizeX": 250,
+"sizeZ": 250,
+"mapBiome": "AridShrubland",
+"longitude": -8.651214
+},
+"wait_s": 0.1,
+"wait": "reached map_ready after 0.0s",
+"siteSave": {
+"save": "RM_TestSite_calm_v3",
+"load_s": 6.6,
+"ready_s": 9.7,
+"verified": true,
+"problems": []
+}
+},
+"block": "preflight"
+},
+{
+"id": "P2_tier_running_startup_log_clean",
+"status": "PASS",
+"class": "SITE",
+"detail": {
+"running": 21,
+"mod_on": true,
+"assembly_matches": 1,
+"modSettingsEntries": [
+"RimMandrake: Gimme Some Slack"
+],
+"modHandles": 2,
+"startupErrorsNamingMod": [],
+"warnPlusEntries": 96,
+"sanity_RimBridge_line_seen": true,
+"startupLogSource": "bridge"
+},
+"block": "preflight"
+},
+{
+"id": "P3_probes_site_pinned_region_empty",
+"status": "PASS",
+"class": "SITE",
+"detail": {
+"channels": {
+"cord": true,
+"aerial": true
+},
+"weatherLocked": true,
+"local_hour_before": 6,
+"pinned_noon": true,
+"nonColonistsDestroyed": 0,
+"hostileBuildingsDestroyed": [],
+"fogTriggersDisarmed": {
+"found": 0,
+"byDef": {},
+"destroyed": 0,
+"left": 0,
+"verified": true,
+"error": null
+},
+"fogTriggersAfterQuiet": {
+"found": 0,
+"byDef": {},
+"destroyed": 0,
+"left": 0,
+"verified": true,
+"error": null
+},
+"hostilePawnsLeft": [],
+"mapFogCleared": {
+"hostilesBefore": [],
+"foggedBefore": 0,
+"foggedNow": 0,
+"releasedByUnfog": [],
+"sweepPasses": 0,
+"hostilesAfter": [],
+"verified": true,
+"error": null
+},
+"colonistsMoved": [],
+"colonistsDrafted": [
+475,
+478,
+483
+],
+"pawnsInRegion": [],
+"boardPitch": "18 boards, every plot pair >= GAP 12 apart"
+},
+"block": "preflight"
+},
+{
+"id": "MX_D00_n1_S0",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 1 strands, 1 nets, hash d489d89b2ab46d72",
+"block": "matrix"
+},
+{
+"id": "MX_F00_T0_S0",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 1 strands, 1 nets, hash de834a2112e0d1bb",
+"block": "matrix"
+},
+{
+"id": "MX_F04_T1_S0",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 3 edges, 3 strands, 1 nets, hash 1dcb200324ad35a0",
+"block": "matrix"
+},
+{
+"id": "MX_F11_T2_S3",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 4 edges, 4 strands, 1 nets, hash 9733578a2360aa9b",
+"block": "matrix"
+},
+{
+"id": "MX_D05_n10_S1",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 1 strands, 2 nets, hash 5d3daef8ca199146",
+"block": "matrix"
+},
+{
+"id": "MX_F13_T3_S1",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 6 edges, 6 strands, 1 nets, hash e2bc0889ace01221",
+"block": "matrix"
+},
+{
+"id": "MX_F18_T4_S2",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 7 strands, 1 nets, hash c7651f778c3c7841",
+"block": "matrix"
+},
+{
+"id": "MX_F21_T5_S1",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 12 edges, 12 strands, 1 nets, hash 086925e08abd2b93",
+"block": "matrix"
+},
+{
+"id": "MX_F25_T6_S1",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 1 strands, 1 nets, hash 7ede6b3ebcb3d5ca",
+"block": "matrix"
+},
+{
+"id": "MX_F30_T7_S2",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 7 edges, 10 strands, 3 nets, hash 9bcab05ddaafe72d",
+"block": "matrix"
+},
+{
+"id": "MX_F33_T8_S1",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 8 edges, 8 strands, 4 nets, hash 04f0e229710c4b03",
+"block": "matrix"
+},
+{
+"id": "MX_D15_n1000_S3",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 24 strands, 1 nets, hash 047b646a44ab097f",
+"block": "matrix"
+},
+{
+"id": "MX_F39_T9_S3",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 3 edges, 3 strands, 3 nets, hash 667ccaf42d6c13e6",
+"block": "matrix"
+},
+{
+"id": "MX_D10_n100_S2",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 28 strands, 1 nets, hash 842308675c1e0717",
+"block": "matrix"
+},
+{
+"id": "MX_F42_T10_S2",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 12 edges, 16 strands, 1 nets, hash 7e9cd1351a1cfece",
+"block": "matrix"
+},
+{
+"id": "MX_F47_T11_S3",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 1 edges, 1 strands, 1 nets, hash dcde6ea5acd3c628",
+"block": "matrix"
+},
+{
+"id": "MX_F51_T12_S3",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 4 edges, 5 strands, 1 nets, hash b8e250957447d80f",
+"block": "matrix"
+},
+{
+"id": "MX_F54_T13_S2",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 4 edges, 6 strands, 1 nets, hash 5655355c3200c337",
+"block": "matrix"
+},
+{
+"id": "MX_F56_T14_S0",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 4 edges, 4 strands, 1 nets, hash 4062531bef983314",
+"block": "matrix"
+},
+{
+"id": "MX_F60_T15_S0",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 1 nets, hash f86e4083a4fc2004",
+"block": "matrix"
+},
+{
+"id": "MX_A04_N3_R12_fallen",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash 5bba71bc73546579",
+"block": "matrix"
+},
+{
+"id": "MX_A05_N3_R19_up",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 1 nets, hash cecb348529e5d223",
+"block": "matrix"
+},
+{
+"id": "MX_A06_N5_R6_fallen",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash 7dc6020b12c227c9",
+"block": "matrix"
+},
+{
+"id": "MX_A07_N5_R12_up",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 1 nets, hash e650ea542cdff720",
+"block": "matrix"
+},
+{
+"id": "MX_A08_N5_R19_cut",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash 26512dd2870d7a8e",
+"block": "matrix"
+},
+{
+"id": "MX_A09_N2_R6_cut",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash 4d1f7c5d3f9b59b4",
+"block": "matrix"
+},
+{
+"id": "MX_A10_N2_R12_fallen",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash b30a9d00c352a0b0",
+"block": "matrix"
+},
+{
+"id": "MX_A11_N2_R19_up",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 1 nets, hash 9a61336c365aec1a",
+"block": "matrix"
+},
+{
+"id": "MX_A12_N3_R6_fallen",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 2 edges, 2 strands, 2 nets, hash 0a95b8db5291a1b7",
+"block": "matrix"
+},
+{
+"id": "MX_C00_empty",
+"status": "PASS",
+"class": "MOD",
+"detail": "graph ok: 0 edges, 0 strands, 0 nets, hash 14650fb0739d0383",
+"block": "matrix"
+},
+{
+"id": "M1_conduit_transparent",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"texPaths": {
+"PowerConduit": "RimMandrake/GimmeSomeSlack/ConduitTransparent",
+"WaterproofConduit": "RimMandrake/GimmeSomeSlack/ConduitTransparent",
+"KCSG_PowerConduit": "RimMandrake/GimmeSomeSlack/ConduitTransparent",
+"RM_PowerCord": "RimMandrake/GimmeSomeSlack/ConduitTransparent"
+},
+"spawned": "ConduitTransparent"
+},
+"block": "core"
+},
+{
+"id": "M1_cords_exist",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"conduitCells": 21,
+"cordEdges": 4,
+"hiddenEdges": 1,
+"strands": 4,
+"layerVerts": 4548,
+"layerSectionsWithCords": 2,
+"nodes": {
+"battery": 1,
+"consumer": 1,
+"hidden_end": 1,
+"junction": 1,
+"stub_wall": 1,
+"terminal": 2
+}
+},
+"block": "core"
+},
+{
+"id": "M1_node_census",
+"status": "PASS",
+"class": "MOD",
+"detail": "need ['battery', 'consumer', 'junction', 'stub_wall'] + >=2 terminals (FAR run ends) and no live end on a wall; got {'battery': 1, 'consumer': 1, 'hidden_end': 1, 'junction': 1, 'stub_wall': 1, 'terminal': 2}, live wall ends 0",
+"block": "core"
+},
+{
+"id": "M1c_end_pieces",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"decals": {
+"FrayDead": 2,
+"JunctionTape": 1,
+"Plug": 2,
+"StubWall": 1
+}
+},
+"block": "core"
+},
+{
+"id": "M1h_cords_drawn_into_holes",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"holes": 1,
+"ends": 1,
+"notIn": 0,
+"noBlack": 0,
+"bare": 0,
+"leadsPrinted": 180,
+"by": {
+"StubWall Side": {
+"cords": 1,
+"drawnTo": [
+0.044,
+0.044
+],
+"black": [
+0.016,
+0.053
+]
+}
+},
+"bad": [],
+"error": null
+},
+"block": "core"
+},
+{
+"id": "M2b_no_vertex_unwalkable",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"verticesInUnwalkable": 0,
+"interiorVertices": 908,
+"fellBack": 0,
+"unroutable": 0
+},
+"block": "core"
+},
+{
+"id": "M2c_no_sharp_bends",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"strands": 4,
+"bends": 8,
+"unforced": 0,
+"why": {
+"hidden": 1,
+"loop": 7
+},
+"where": [],
+"bar": "zero unforced"
+},
+"block": "core"
+},
+{
+"id": "M6_overlay_lines_intact",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"hookupWiresSuppressed": 513,
+"overlayWiresPrinted": 435,
+"overlayConnectorVerts": 4
+},
+"block": "core"
+},
+{
+"id": "M5_local_invalidation",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"changed": [],
+"gone": [
+"terminal:178,159|terminal:179,159"
+],
+"farKeys": [
+"terminal:178,159|terminal:179,159"
+],
+"buildSuccess": true,
+"lastPlanned": 1,
+"lastReused": 3
+},
+"block": "core"
+},
+{
+"id": "M8_break_two_ends_live_dead",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"west(battery side)": {
+"cell": [
+156,
+153
+],
+"tip": [
+156.86,
+153.5
+],
+"wall": false,
+"registryLive": true,
+"netLive": true,
+"net": "-712916364"
+},
+"east": {
+"cell": [
+158,
+153
+],
+"tip": [
+158.26,
+153.2
+],
+"wall": false,
+"registryLive": false,
+"netLive": false,
+"net": "1188547012"
+},
+"cordsAcrossNets": 0,
+"endsListed": 4,
+"frays": 3
+},
+"block": "core"
+},
+{
+"id": "M2_cords_only_within_net",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": {
+"cordsAcrossNets": 0,
+"cordsAcrossNetsList": [],
+"cordEndsWithoutNet": 0
+},
+"afterBreak": {
+"cordsAcrossNets": 0,
+"cordsAcrossNetsList": [],
+"cordEndsWithoutNet": 0
+}
+},
+"block": "core"
+},
+{
+"id": "B1_rope_settle",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"settledStrands": 6,
+"settleMaxStretch": 0,
+"settleMaxLenDev": 0.018,
+"endHeaps": 0,
+"laidPoints": 1976,
+"lastRebuildMs": 2.156
+},
+"block": "core"
+},
+{
+"id": "B6_tangle_lit_strips",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"tangles": 1,
+"tangleMinUsed": 9,
+"tangleLitStrips": 2,
+"tangleDarkStrips": 0,
+"litStrips": 2,
+"darkStrips": 1,
+"stubs": 2,
+"mergedStubs": 0
+},
+"block": "core"
+},
+{
+"id": "B3c_spark_rides_whip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"ends": 1,
+"rode": 1,
+"first": [
+{
+"laid": [
+156.86,
+153.5
+],
+"now": [
+156.86,
+153.502
+]
+}
+],
+"then": [
+{
+"laid": [
+156.86,
+153.5
+],
+"now": [
+156.856,
+153.424
+]
+}
+],
+"meaning": "PASS = every live floor end's spark point moves with its tail"
+},
+"block": "core"
+},
+{
+"id": "B3_whip_live_ends",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"whipDraws_on": 1,
+"whipTails": 1,
+"liveFloorEnds": 1,
+"deadFloorEnds": 3,
+"whipDraws_off": 0,
+"whipDraws_on_again": 1,
+"switch": "whip"
+},
+"block": "core"
+},
+{
+"id": "SW3_break_readout_off_no_glow_no_whip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "breakReadout",
+"control_glow_whip": [
+1,
+1
+],
+"off_glow_whip": [
+0,
+0
+],
+"restored_glow": 1,
+"meaning": "PASS = readout off draws no spark and no whip; on again, sparks return"
+},
+"block": "core"
+},
+{
+"id": "SW4_sparks_only_overlay_shut_no_glow",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "sparksOnlyOverlay",
+"control_glow_whip": [
+1,
+1
+],
+"only_glow_whip": [
+0,
+1
+],
+"restored_glow": 1,
+"untested": "the overlay-OPEN half (no bridge tool opens the power overlay)",
+"meaning": "PASS = with the overlay shut no spark draws, the whip still does; option off, sparks return"
+},
+"block": "core"
+},
+{
+"id": "B4b_sparks_thrown_ticking",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"sparksBefore": 0,
+"sparksAfter160Ticks": 7
+},
+"block": "core"
+},
+{
+"id": "B4c_spark_intensity_scales_downed",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"sparksThrown900": {
+"0.5": 19,
+"2": 75
+},
+"liveWallEnds": 0
+},
+"block": "core"
+},
+{
+"id": "B4d_spark_budget_shared_visible_first",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"stub": {
+"liveEndsAll": 2,
+"liveEndsOnScreen": 1,
+"sparkSet": 1,
+"sparkSetOnScreen": 1,
+"maxSparkingEnds": 1,
+"viewWidth": 41
+},
+"scene": {
+"liveEndsAll": 2,
+"liveEndsOnScreen": 1,
+"sparkSet": 1,
+"sparkSetOnScreen": 1,
+"maxSparkingEnds": 1,
+"viewWidth": 41
+},
+"cap24": {
+"liveEndsAll": 2,
+"sparkSet": 2,
+"maxSparkingEnds": 24
+}
+},
+"block": "core"
+},
+{
+"id": "M1e_machine_on_inwall_run_draws_a_cord",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": true,
+"cordEdges": 1,
+"decals": {
+"Plug": 1,
+"WallOutlet": 1
+},
+"nodeTypes": [
+"consumer",
+"hidden_junction",
+"stub_wall"
+],
+"unwalkable": 0,
+"wantCord": true
+},
+"block": "core"
+},
+{
+"id": "M1f_machine_on_hidden_conduit_draws_none",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": true,
+"cordEdges": 0,
+"decals": {},
+"nodeTypes": [
+"hidden_end"
+],
+"unwalkable": 0,
+"wantCord": false
+},
+"block": "core"
+},
+{
+"id": "B7_ground_cords_never_sway",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"wind": 1.659,
+"strands": 10,
+"badPaths": [
+0,
+0
+],
+"dynamic": 0,
+"geometryHash": [
+"86901c2ddc2366aa",
+"86901c2ddc2366aa"
+],
+"meaning": "PASS = in wind, no ground cord in SITE is drawn per frame and its laid geometry is unchanged 30 ticks on"
+},
+"block": "core"
+},
+{
+"id": "B5_selection_highlight",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"net1": [
+"-712916364",
+1,
+1
+],
+"net2": [
+"172858718",
+5,
+5
+],
+"stubRings": [
+0,
+1
+],
+"deselected": 0
+},
+"block": "core"
+},
+{
+"id": "SW1_highlight_off_draws_no_ring",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "highlight",
+"control": [
+"-712916364",
+1
+],
+"off": [
+"-712916364",
+0
+],
+"meaning": "PASS = the same net is selected and no cord is ringed"
+},
+"block": "core"
+},
+{
+"id": "SW2_lod_off_far_zoom_draws_full",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "lod",
+"control": {
+"zoom": "Furthest",
+"lodFarNow": true,
+"lodEnabled": 3,
+"fullEnabled": 0
+},
+"off": {
+"zoom": "Furthest",
+"lodFarNow": false,
+"lodEnabled": 0,
+"fullEnabled": 18
+},
+"restored": {
+"lodEnabled": 3,
+"fullEnabled": 0
+},
+"meaning": "PASS = far zoom with lod off draws the full cord, none of the LOD cord; on again, LOD only"
+},
+"block": "core"
+},
+{
+"id": "B8_lod_far_zoom",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"far": {
+"zoom": "Furthest",
+"lodFarNow": true,
+"lodSubMeshes": 3,
+"lodEnabled": 3,
+"fullSubMeshes": 18,
+"fullEnabled": 0
+},
+"close": {
+"zoom": "Closest",
+"lodFarNow": false,
+"lodEnabled": 0,
+"fullEnabled": 18
+},
+"camera0": 11.0,
+"farRoot": 100,
+"shot": false
+},
+"block": "core"
+},
+{
+"id": "B9_cutscene_guard_idle",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cutsceneInProgress": false,
+"cutsceneHides": false,
+"cutsceneSkips": 0
+},
+"block": "core"
+},
+{
+"id": "B6b_strips_dark_when_dead",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"tangleLitStrips": 0,
+"tangleDarkStrips": 2,
+"litStrips": 0,
+"darkStrips": 3,
+"liveWallEnds": 0
+},
+"block": "core"
+},
+{
+"id": "M10_tangle_threshold_setting",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"tangleMin20": 0,
+"tangleMin6": 1
+},
+"block": "core"
+},
+{
+"id": "M11_dive_through_setting",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"on": {
+"dives": 1,
+"unroutable": 0,
+"pieces": 12,
+"decals": {
+"FrayDead": 3,
+"FrayLive": 1,
+"JunctionTape": 2,
+"JunctionTin": 3,
+"Plug": 4,
+"StubWall": 4
+}
+},
+"off": {
+"dives": 0,
+"unroutable": 1,
+"pieces": 12,
+"decals": {
+"FrayDead": 3,
+"FrayLive": 1,
+"JunctionTape": 2,
+"JunctionTin": 3,
+"Plug": 4,
+"StubWall": 2
+}
+},
+"ring": 16,
+"heater": 1,
+"consumers": [
+1,
+2
+]
+},
+"block": "core"
+},
+{
+"id": "M12a_slide_under_off_plug_on_cell_centre",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "False",
+"fracs": [
+0.5
+],
+"hashOff": "a011e93cb6f294cb",
+"hashOn": "401db3aeb1557115",
+"tips": [
+[
+156.076,
+159.5,
+"x",
+0.5
+]
+]
+},
+"block": "core"
+},
+{
+"id": "M12b_slide_under_on_plug_off_centre",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "True",
+"fracs": [
+0.18
+],
+"hashOff": "a011e93cb6f294cb",
+"hashOn": "401db3aeb1557115",
+"tips": [
+[
+155.18,
+158.92,
+"z",
+0.18
+]
+]
+},
+"block": "core"
+},
+{
+"id": "B13_hidden_conduit_hookup_not_drawn",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"hidden": 5,
+"lamp": 1,
+"printed": [
+0,
+0
+],
+"suppressed": [
+589,
+591
+],
+"hookupPrints": 2,
+"moved": 0
+},
+"block": "core"
+},
+{
+"id": "SW5_hide_hookup_off_leaves_vanilla_wire",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "hideHookupWires",
+"on_arm": {
+"hookupWiresSuppressed": 3,
+"hookupCablesPrinted": 0
+},
+"off_arm": {
+"hookupWiresSuppressed": 0,
+"hookupCablesPrinted": 0
+},
+"meaning": "PASS = with the option off the mod neither hides nor redraws a conduit hookup"
+},
+"block": "core"
+},
+{
+"id": "SW6_needless_loops_off_reaches_builder",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"switch": "needlessLoops",
+"on": true,
+"off": false,
+"dumps": [
+"D:\\ClaudeWork\\rimmandrake\\instances\\b\\GssWorlds\\gss_sw6_on.json",
+"D:\\ClaudeWork\\rimmandrake\\instances\\b\\GssWorlds\\gss_sw6_off.json"
+],
+"untested": "the spur's absence in the drawing (offline SelfTest)",
+"meaning": "PASS = the builder's options read needless false with the switch off, true with it on"
+},
+"block": "core"
+},
+{
+"id": "P1B_perf_rebuild",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"lastRebuildMs": 2.156,
+"laidPoints": 1976,
+"note": "first C# rebuild timing; no bar set"
+},
+"block": "core"
+},
+{
+"id": "A8_same_frame_dirty_not_dropped",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"success": true,
+"error": null,
+"cell": "161,154",
+"oneFrame": true,
+"onScreen": true,
+"sectionsTried": 1,
+"sectionsRegenerated": 1,
+"wallChangesRoute": true,
+"inFrameStale": true,
+"preHash": "abb066a396e3878c",
+"afterRegenHash": "abb066a396e3878c",
+"freshHash": "012a26015422c59f",
+"fresh": {
+"edges": 7,
+"same": 7,
+"different": 0,
+"missing": 0,
+"extra": 0
+},
+"badPaths": 0,
+"cleared": true
+},
+"block": "core"
+},
+{
+"id": "ST1_styles_textures_load",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"failing": [],
+"perStyle": {
+"StarWarsJawa": {
+"ok": true,
+"strandTex": [
+"Strand_ScrapTaped"
+],
+"fallbacks": [],
+"nulls": [],
+"bad": [],
+"missing": [],
+"layerVerts": 13482
+},
+"StarWars": {
+"ok": true,
+"strandTex": [
+"Strand_BlackRubber",
+"Strand_CorrugatedSteel",
+"Strand_CoiledBlack"
+],
+"fallbacks": [
+"CableTie",
+"PowerStrip",
+"PowerStripDark"
+],
+"nulls": [],
+"bad": [],
+"missing": [],
+"layerVerts": 13928
+},
+"ExtensionCord": {
+"ok": true,
+"strandTex": [
+"Strand_Orange",
+"Strand_Green",
+"Strand_Brown",
+"Strand_Yellow",
+"Strand_Blue"
+],
+"fallbacks": [
+"CableTie",
+"PowerStrip"
+],
+"nulls": [],
+"bad": [],
+"missing": [],
+"layerVerts": 8792
+},
+"Cybertek": {
+"ok": true,
+"strandTex": [
+"Strand"
+],
+"fallbacks": [
+"CableTie",
+"PowerStrip",
+"PowerStripDark"
+],
+"nulls": [],
+"bad": [],
+"missing": [],
+"layerVerts": 13936
+}
+}
+},
+"block": "core"
+},
+{
+"id": "ST2_switch_changes_textures",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"strandTex": {
+"StarWarsJawa": [
+"Strand_ScrapTaped"
+],
+"StarWars": [
+"Strand_BlackRubber",
+"Strand_CorrugatedSteel",
+"Strand_CoiledBlack"
+],
+"ExtensionCord": [
+"Strand_Orange",
+"Strand_Green",
+"Strand_Brown",
+"Strand_Yellow",
+"Strand_Blue"
+],
+"Cybertek": [
+"Strand"
+]
+},
+"printedOnlyOwnStrand": {
+"StarWarsJawa": true,
+"StarWars": true,
+"ExtensionCord": true,
+"Cybertek": true
+},
+"plugTexIds": {
+"StarWarsJawa": -4148,
+"StarWars": -4658,
+"ExtensionCord": -4326,
+"Cybertek": -4282
+},
+"aerialSpanFollows": {
+"StarWarsJawa": true,
+"StarWars": true,
+"ExtensionCord": true,
+"Cybertek": true
+},
+"rebuilds": [
+14,
+15,
+16,
+17
+]
+},
+"block": "core"
+},
+{
+"id": "ST3_extcord_colour_modes",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"mixed": {
+"variantCount": 5,
+"piecesPerVariant": {
+"0": 4,
+"1": 1,
+"2": 3
+},
+"netsPerVariant": {
+"0": 2,
+"1": 1,
+"2": 1
+},
+"cordNets": 4
+},
+"single": {
+"strandTex": [
+"Strand_Brown"
+],
+"printed": {
+"EndFrayed_Dead": 12,
+"Plug": 20,
+"PlugTop": 32,
+"PowerStrip": 8,
+"PowerStrip_Off": 4,
+"Strand_Brown": 3912,
+"Strand_Brown(lod)": 884,
+"StrandShadow": 3912,
+"WallOutlet_Plugged": 8
+}
+}
+},
+"block": "core"
+},
+{
+"id": "ST4_settings_roundtrip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"success": true,
+"cmd": "settingsroundtrip",
+"file": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Config\\Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml",
+"written": "Cybertek/Single/3",
+"afterReset": "StarWarsJawa/Mixed/0",
+"readBack": "Cybertek/Single/3",
+"fileHadStyle": true,
+"fileHadMode": true,
+"restoredTo": "ExtensionCord/Mixed/0",
+"restoredFileHasCybertek": false
+},
+"block": "core"
+},
+{
+"id": "ST5_restore_default_and_master",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"strandTex": [
+"Strand_ScrapTaped"
+],
+"offVisible": false,
+"onVerts": 13482,
+"printed": {
+"EndFrayed_Dead": 12,
+"Junction_Tape": 4,
+"Junction_Tin": 8,
+"Junction_Tin_p13": 4,
+"Plug": 12,
+"Strand_ScrapTaped": 6230,
+"Strand_ScrapTaped(lod)": 994,
+"StrandShadow": 6210,
+"StubWall": 8
+}
+},
+"block": "core"
+},
+{
+"id": "M8c_source_off_reads_dead_250",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"west": {
+"cell": [
+156,
+153
+],
+"tip": [
+156.74,
+153.8
+],
+"wall": false,
+"registryLive": false,
+"netLive": false,
+"net": "-712916364"
+}
+},
+"block": "core"
+},
+{
+"id": "M7_off_restores_vanilla",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"texPaths": {
+"PowerConduit": "Things/Building/Linked/PowerConduit_Atlas",
+"WaterproofConduit": "Things/Building/Linked/WaterproofConduit_Atlas",
+"KCSG_PowerConduit": "UI/CSG/IConduit",
+"RM_PowerCord": "Things/Building/Linked/PowerConduit_Atlas"
+},
+"spawned": "PowerConduit_Atlas",
+"layerVisible": false
+},
+"block": "core"
+},
+{
+"id": "M7b_on_again_invisible",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"spawned": "ConduitTransparent",
+"layerVerts": 13482
+},
+"block": "core"
+},
+{
+"id": "M13a_linked_one_net_across_gap",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"nets": {
+"m1": 1513857798,
+"m2": 1513857798,
+"m3": 1513857798
+},
+"gapCells": 12,
+"spansUp": 2,
+"autoLinks": 2,
+"postfixAppends": 259,
+"m1Live": true
+},
+"block": "aerial"
+},
+{
+"id": "M13b_far_consumer_powered",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"lamp": [
+{
+"id": 26744,
+"def": "StandingLamp",
+"faction": "New Arrivals",
+"net": 1513857798,
+"compNet": 1513857798,
+"powerOn": true,
+"outputW": -30,
+"wantsOn": true,
+"needsPowerOverlay": false,
+"connectParent": 26743
+}
+],
+"net": -1,
+"live": null,
+"note": "the lamp hooks to M3, 24 cells from the battery, across a walled ROOFED room (spans may pass over roofs)"
+},
+"block": "aerial"
+},
+{
+"id": "M13c_unlink_two_nets_relink_one",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"afterUnlink": {
+"m1": 1208805916,
+"m2": 1208805916,
+"m3": 434252082
+},
+"lampOffAfterUnlink": true,
+"afterRelink": {
+"m1": 1001539260,
+"m2": 1001539260,
+"m3": 1001539260
+}
+},
+"block": "aerial"
+},
+{
+"id": "M13d_refusals",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"m1->m3 (24 cells)": "OutOfRange",
+"m3->hostile mast": "Foreign",
+"m1->battery": "NotAnchor"
+},
+"block": "aerial"
+},
+{
+"id": "M13e_hostile_mast_not_autolinked",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"hostileMastLinks": []
+},
+"block": "aerial"
+},
+{
+"id": "R1_span_altitude_above_pawns_below_blueprints",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"block": "aerial"
+},
+{
+"id": "R2_spans_and_heads_drawn",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"spanDraws": 2,
+"topDraws": 4,
+"spanMeshes": 2,
+"groundVerts": 100
+},
+"block": "aerial"
+},
+{
+"id": "M14_gap_control_without_fix",
+"status": "PASS",
+"class": "HARNESS",
+"detail": {
+"registeredNets": {
+"m1": -1,
+"m2": null,
+"m3": -1
+},
+"compNets(stale pointer)": {
+"m1": 1001539260,
+"m3": 1001539260
+},
+"meaning": "PASS = the despawn gap is real: with the re-seed OFF both sides are left on NO registered net (their CompPower.transNet still points at the same deleted net: a same-net read alone looks healthy)"
+},
+"block": "aerial"
+},
+{
+"id": "M14a_remove_middle_both_ends_resolve",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"nets": {
+"m1": 618392808,
+"m2": null,
+"m3": 159701664
+},
+"fallenCords(dismantle coils)": 0,
+"netRepairs": [
+0,
+0
+],
+"watchdogRuns": 16
+},
+"block": "aerial"
+},
+{
+"id": "M14b_dead_pole_drops_live_and_dead_cords",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"m1Fallen": [
+{
+"toward": [
+104,
+185
+],
+"cutPartner": -1,
+"pts": 113,
+"wireStart": [
+92.658,
+188.672
+],
+"breakAt": [
+104.5,
+185.5
+],
+"laidLen": 11.4919,
+"tip": [
+95.8946,
+190.7478
+],
+"blocked": true,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+95.8804,
+185.135
+],
+"now": [
+95.8583,
+185.015
+],
+"grounded": true
+},
+{
+"laid": [
+95.8946,
+190.7478
+],
+"now": [
+95.8737,
+190.7743
+],
+"grounded": true
+},
+{
+"laid": [
+95.8315,
+192.1646
+],
+"now": [
+95.8315,
+192.1646
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+91.962,
+188.797
+],
+[
+92.658,
+188.672
+],
+[
+93.117,
+188.648
+]
+]
+}
+],
+"m1Live": true,
+"m3Fallen": [
+{
+"toward": [
+104,
+185
+],
+"cutPartner": -1,
+"pts": 258,
+"wireStart": [
+116.658,
+188.672
+],
+"breakAt": [
+104.5,
+185.5
+],
+"laidLen": 20.8534,
+"tip": [
+106.6156,
+184.407
+],
+"blocked": false,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+106.3435,
+187.6755
+],
+"now": [
+106.3435,
+187.6755
+],
+"grounded": true
+},
+{
+"laid": [
+106.6156,
+184.407
+],
+"now": [
+106.6156,
+184.407
+],
+"grounded": true
+},
+{
+"laid": [
+107.2864,
+183.8015
+],
+"now": [
+107.2864,
+183.8015
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+115.962,
+188.797
+],
+[
+116.658,
+188.672
+],
+[
+117.117,
+188.648
+]
+]
+}
+],
+"m3Live": false,
+"nets": {
+"m1": 53983640,
+"m2": null,
+"m3": 1320578018
+}
+},
+"block": "aerial"
+},
+{
+"id": "M14c_live_tip_glows",
+"status": "PASS",
+"class": "MOD",
+"detail": "look only (owner 2026-10-02): no shock; glow per frame at the live tip",
+"block": "aerial"
+},
+{
+"id": "M15_explosion_cuts_span",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cuts": 1,
+"spansCut": 1,
+"halves": [
+{
+"toward": [
+110,
+185
+],
+"cutPartner": 26743,
+"pts": 93,
+"wireStart": [
+104.658,
+188.672
+],
+"breakAt": [
+110.5,
+185.5
+],
+"laidLen": 7.7261,
+"tip": [
+109.5048,
+186.537
+],
+"blocked": false,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+109.9295,
+184.9464
+],
+"now": [
+109.786,
+185.0725
+],
+"grounded": true
+},
+{
+"laid": [
+109.5048,
+186.537
+],
+"now": [
+109.4958,
+186.43
+],
+"grounded": true
+},
+{
+"laid": [
+109.9907,
+185.9321
+],
+"now": [
+110.0807,
+186.0722
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+103.962,
+188.797
+],
+[
+104.658,
+188.672
+],
+[
+105.117,
+188.648
+]
+]
+},
+{
+"toward": [
+110,
+185
+],
+"cutPartner": 26751,
+"pts": 178,
+"wireStart": [
+116.658,
+188.672
+],
+"breakAt": [
+110.5,
+185.5
+],
+"laidLen": 13.974,
+"tip": [
+111.3664,
+186.7631
+],
+"blocked": false,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+112.0211,
+188.0858
+],
+"now": [
+112.0211,
+188.0858
+],
+"grounded": true
+},
+{
+"laid": [
+111.3664,
+186.7631
+],
+"now": [
+111.3664,
+186.7631
+],
+"grounded": true
+},
+{
+"laid": [
+111.8051,
+182.9483
+],
+"now": [
+111.8051,
+182.9483
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+115.962,
+188.797
+],
+[
+116.658,
+188.672
+],
+[
+117.117,
+188.648
+]
+]
+}
+],
+"nets": {
+"m1": 310550424,
+"m2": 310550424,
+"m3": 1965993528
+},
+"m2Live": true,
+"m3Live": false
+},
+"block": "aerial"
+},
+{
+"id": "M15a_wire_down_alert_lists_cut",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"down": 2,
+"ids": [
+26751,
+26743
+],
+"enabledOff": false
+},
+"block": "aerial"
+},
+{
+"id": "M15b_restring_rejoins",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"nets": {
+"m1": 1457522028,
+"m2": 1457522028,
+"m3": 1457522028
+}
+},
+"block": "aerial"
+},
+{
+"id": "M15c_wire_down_alert_clears_on_restring",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"down": 0
+},
+"block": "aerial"
+},
+{
+"id": "M15e_restring_is_a_colonist_job",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"order": {
+"success": true,
+"cmd": "restringorder:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 0,
+"spansRestrung": 0,
+"_probeSerial": 100
+},
+"before": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 0,
+"spansRestrung": 0,
+"_probeSerial": 101
+},
+"after": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": false,
+"cut": 0,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 110
+},
+"by": "Human475",
+"nets": {
+"m1": 1586658450,
+"m2": 1586658450,
+"m3": 1586658450
+},
+"jobDef": "RM_RestringSpan",
+"meaning": "PASS = the order alone leaves the span cut; the colonist's job restores it, clears the order and rejoins the nets"
+},
+"block": "aerial"
+},
+{
+"id": "M15f_restring_joined_run_one_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"schema": 1,
+"jobDef": "RM_RestringSpan",
+"readings": [
+{
+"cmd": "colonists",
+"reply": {
+"success": true,
+"cmd": "colonists",
+"pawns": [
+{
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+]
+}
+},
+{
+"cmd": "cstyles",
+"reply": {
+"success": true,
+"cmd": "cstyles",
+"defaultLook": "Scrapper",
+"defaultKey": "Scrapper",
+"missingStyleDefs": [],
+"notStylable": [],
+"globalMissing": [],
+"lookStrands": {
+"Scrapper": [
+"Strand_ScrapTaped"
+],
+"Industrial": [
+"Strand_BlackRubber",
+"Strand_CorrugatedSteel",
+"Strand_CoiledBlack"
+],
+"Modern": [
+"Strand_Orange",
+"Strand_Green",
+"Strand_Brown",
+"Strand_Yellow",
+"Strand_Blue"
+],
+"Futuristic": [
+"Strand"
+]
+},
+"counters": {
+"processed": 1666,
+"adopted": 0,
+"bridges": 0,
+"linkBridges": 0,
+"repainted": 0,
+"materialised": 0,
+"unpainted": 0,
+"legacyKept": 0,
+"restyles": 0,
+"pending": 0,
+"lampsFollowed": 0,
+"lampsKeptOwn": 0,
+"lampRestyles": 0,
+"runOfVisits": 231
+},
+"lamps": [
+{
+"id": 26466,
+"def": "StandingLamp",
+"rot": 0,
+"x": 162,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"run": 26450,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Furniture/LampStanding",
+"drawnTex": "LampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26744,
+"def": "StandingLamp",
+"rot": 0,
+"x": 117,
+"z": 187,
+"rawStyle": null,
+"look": null,
+"run": 26741,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Furniture/LampStanding",
+"drawnTex": "LampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26444,
+"def": "Battery",
+"rot": 0,
+"x": 152,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"run": 26445,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26487,
+"def": "Battery",
+"rot": 0,
+"x": 169,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"run": 26488,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26740,
+"def": "Battery",
+"rot": 0,
+"x": 91,
+"z": 185,
+"rawStyle": null,
+"look": null,
+"run": 26741,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+}
+],
+"lastMessage": null,
+"switchPaths": {
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p3": "RimMandrake/GimmeSomeSlack/PowerSwitch_p3",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p9": "RimMandrake/GimmeSomeSlack/PowerSwitch_p9",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/PowerSwitch_p5"
+},
+"members": [
+{
+"id": 26445,
+"def": "PowerConduit",
+"x": 153,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26446,
+"def": "PowerConduit",
+"x": 154,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26447,
+"def": "PowerConduit",
+"x": 155,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26448,
+"def": "PowerConduit",
+"x": 156,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26450,
+"def": "PowerConduit",
+"x": 158,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26451,
+"def": "PowerConduit",
+"x": 159,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26452,
+"def": "PowerConduit",
+"x": 160,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26453,
+"def": "PowerConduit",
+"x": 161,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26454,
+"def": "PowerConduit",
+"x": 162,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26455,
+"def": "PowerConduit",
+"x": 163,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26456,
+"def": "PowerConduit",
+"x": 164,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26457,
+"def": "PowerConduit",
+"x": 165,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26458,
+"def": "PowerConduit",
+"x": 166,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26459,
+"def": "PowerConduit",
+"x": 167,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26460,
+"def": "PowerConduit",
+"x": 163,
+"z": 154,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26461,
+"def": "PowerConduit",
+"x": 163,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26462,
+"def": "PowerConduit",
+"x": 167,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26463,
+"def": "PowerConduit",
+"x": 168,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26464,
+"def": "PowerConduit",
+"x": 178,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26465,
+"def": "PowerConduit",
+"x": 179,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26483,
+"def": "PowerConduit",
+"x": 180,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26488,
+"def": "PowerConduit",
+"x": 170,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26489,
+"def": "PowerConduit",
+"x": 170,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26490,
+"def": "PowerConduit",
+"x": 170,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26491,
+"def": "PowerConduit",
+"x": 171,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26492,
+"def": "PowerConduit",
+"x": 171,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26493,
+"def": "PowerConduit",
+"x": 171,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26494,
+"def": "PowerConduit",
+"x": 172,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26495,
+"def": "PowerConduit",
+"x": 172,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26496,
+"def": "PowerConduit",
+"x": 172,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26497,
+"def": "PowerConduit",
+"x": 173,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26498,
+"def": "PowerConduit",
+"x": 173,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26499,
+"def": "PowerConduit",
+"x": 173,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26500,
+"def": "PowerConduit",
+"x": 174,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26501,
+"def": "PowerConduit",
+"x": 175,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26502,
+"def": "PowerConduit",
+"x": 176,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26741,
+"runArea": 0
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26741,
+"runArea": 0
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26745,
+"runArea": 0
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26741,
+"runArea": 0
+}
+],
+"pieces": [
+{
+"key": "c:156,153:156.86,153.50|m:153,153:153.08,153.18|0#c:(156,153);c:(155,153);c:(154,153);c:(153,153);m:t26444;TerminalG\u00001/00.00/0.000.00/0.00,Battery\u00000/00.00/0.000.00/0.00,Nc:(158,153)Terminal158.14/153.50;LB0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+153,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Live",
+"Plug"
+]
+},
+{
+"key": "c:158,153:158.14,153.50|c:163,153:163.50,153.50|0#c:(158,153);c:(159,153);c:(160,153);c:(161,153);c:(162,153);c:(163,153);TerminalG\u0000-1/00.00/0.000.00/0.00,Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Nc:(156,153)Terminal156.86/153.50;s:(167,152)(168,152)StubWall167.94/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+158,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|m:163,155:163.08,155.25|0#c:(163,153);c:(163,154);c:(163,155);m:c26466;Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Consumer\u00000/00.00/0.000.00/0.00,Ns:(167,152)(168,152)StubWall167.94/152.50;B-4625196817309499392;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|s:167,152:167.94,152.50|0#c:(163,153);c:(164,153);c:(165,153);c:(166,153);c:(167,153);c:(167,152);s:(167,152)(168,152);Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;StubWallW\u00000/01.00/0.00168.00/152.50,Nw:(168,152)HiddenEnd168.50/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "c:178,159:178.14,159.50|c:180,159:180.86,159.50|0#c:(178,159);c:(179,159);c:(180,159);TerminalG\u0000-1/00.00/0.000.00/0.00,Terminal\u00001/00.00/0.000.00/0.00,Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+178,
+159
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "m:170,158:170.08,158.18|t:172,158:170.50,158.50|0#m:t26487;t:0;Battery\u00000/00.00/0.000.00/0.00,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;B0;T12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+170,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "s:175,159:175.94,159.50|t:172,158:173.80,159.50|0#s:(175,159)(176,159);c:(175,159);c:(174,159);t:0;StubWallW\u00000/01.00/0.00176.00/159.50,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Nc:(178,159)Terminal178.14/159.50;w:(176,159)HiddenEnd176.50/159.50;LT12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+172,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "node:c:(163,153)",
+"owner": [
+163,
+153
+],
+"strands": 0,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tape"
+]
+},
+{
+"key": "tangle:(172,158)",
+"owner": [
+172,
+158
+],
+"strands": 6,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tin"
+]
+}
+],
+"legacyPieces": 9,
+"legacySameMaterials": 9,
+"printedTex": {
+"EndFrayed_Dead": 12,
+"Junction_Tape": 4,
+"Junction_Tin": 8,
+"Junction_Tin_p13": 4,
+"Plug": 12,
+"Strand_ScrapTaped": 6230,
+"Strand_ScrapTaped(lod)": 994,
+"StrandShadow": 6210,
+"StubWall": 8
+},
+"_probeSerial": 112
+}
+},
+{
+"cmd": "cut:26751,26743",
+"reply": {
+"success": true,
+"cmd": "cut:26751,26743",
+"done": true,
+"_probeSerial": 113
+}
+},
+{
+"cmd": "cprocess",
+"reply": {
+"success": true,
+"cmd": "cprocess",
+"processed": 0,
+"_probeSerial": 114
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 19158,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 2070207722,
+"compNet": 2070207722,
+"gridNet": 2070207722,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1896272952,
+"compNet": 1896272952,
+"gridNet": 1896272952,
+"netLive": false,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Cut",
+"hp": 0
+}
+],
+"fallen": [
+{
+"toward": [
+110,
+185
+],
+"cutPartner": 26751,
+"pts": 178,
+"wireStart": [
+116.658,
+188.672
+],
+"breakAt": [
+110.5,
+185.5
+],
+"laidLen": 13.974,
+"tip": [
+111.3664,
+186.7631
+],
+"blocked": false,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+112.0211,
+188.0858
+],
+"now": [
+112.0211,
+188.0858
+],
+"grounded": true
+},
+{
+"laid": [
+111.3664,
+186.7631
+],
+"now": [
+111.3664,
+186.7631
+],
+"grounded": true
+},
+{
+"laid": [
+111.8051,
+182.9483
+],
+"now": [
+111.8051,
+182.9483
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+115.962,
+188.797
+],
+[
+116.658,
+188.672
+],
+[
+117.117,
+188.648
+]
+]
+}
+]
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 2070207722,
+"compNet": 2070207722,
+"gridNet": 2070207722,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Cut",
+"hp": 0
+}
+],
+"fallen": [
+{
+"toward": [
+110,
+185
+],
+"cutPartner": 26743,
+"pts": 93,
+"wireStart": [
+104.658,
+188.672
+],
+"breakAt": [
+110.5,
+185.5
+],
+"laidLen": 7.7261,
+"tip": [
+109.5048,
+186.537
+],
+"blocked": false,
+"wires": 3,
+"wireEnds": [
+{
+"laid": [
+109.9295,
+184.9464
+],
+"now": [
+109.9865,
+184.871
+],
+"grounded": true
+},
+{
+"laid": [
+109.5048,
+186.537
+],
+"now": [
+109.4935,
+186.6432
+],
+"grounded": true
+},
+{
+"laid": [
+109.9907,
+185.9321
+],
+"now": [
+109.9146,
+185.8544
+],
+"grounded": true
+}
+],
+"wireStarts": [
+[
+103.962,
+188.797
+],
+[
+104.658,
+188.672
+],
+[
+105.117,
+188.648
+]
+]
+}
+]
+}
+],
+"spansUp": 1,
+"spansCut": 1,
+"fallenCords": 2,
+"shockCells": 18,
+"shockOrphans": 0,
+"shockCellsFresh": 18,
+"externalContacts": 0,
+"shockCellList": [
+[
+105,
+183
+],
+[
+106,
+183
+],
+[
+106,
+184
+],
+[
+107,
+183
+],
+[
+107,
+184
+],
+[
+108,
+183
+],
+[
+108,
+184
+],
+[
+109,
+184
+],
+[
+105,
+186
+],
+[
+106,
+186
+],
+[
+106,
+185
+],
+[
+107,
+185
+],
+[
+107,
+186
+],
+[
+108,
+186
+],
+[
+109,
+186
+],
+[
+107,
+187
+],
+[
+108,
+187
+],
+[
+109,
+185
+]
+],
+"netRepairs": 0,
+"watchdogRuns": 24,
+"roofCuts": 0,
+"explosionCuts": 1,
+"kineticSways": 0,
+"autoLinks": 6,
+"orphanRelinks": 2,
+"liveWirePriced": 18,
+"postfixAppends": 311,
+"spanDraws": 1,
+"swayDraws": 1,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 2,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 3,
+"spanMeshes": 1,
+"lampMasts": [],
+"groundVerts": 62,
+"groundFallenPrinted": 2,
+"groundShadowsPrinted": 1,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [],
+"tapGuardRefused": 0,
+"tapEventsRaised": 0,
+"wind": 1.4915,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "True",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "False",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 115
+}
+},
+{
+"cmd": "crestyle:104,185:Modern_Orange",
+"reply": {
+"success": true,
+"cmd": "crestyle:104,185:Modern_Orange",
+"changed": 2,
+"message": "Restyled this run (2 pieces, 2 changed) to Modern: orange; lamps and batteries on it: 1 changed.",
+"_probeSerial": 116
+}
+},
+{
+"cmd": "crestyle:116,185:Industrial",
+"reply": {
+"success": true,
+"cmd": "crestyle:116,185:Industrial",
+"changed": 1,
+"message": "Restyled this run (1 pieces, 1 changed) to Industrial; lamps and batteries on it: 1 changed.",
+"_probeSerial": 117
+}
+},
+{
+"cmd": "cstyles",
+"reply": {
+"success": true,
+"cmd": "cstyles",
+"defaultLook": "Scrapper",
+"defaultKey": "Scrapper",
+"missingStyleDefs": [],
+"notStylable": [],
+"globalMissing": [],
+"lookStrands": {
+"Scrapper": [
+"Strand_ScrapTaped"
+],
+"Industrial": [
+"Strand_BlackRubber",
+"Strand_CorrugatedSteel",
+"Strand_CoiledBlack"
+],
+"Modern": [
+"Strand_Orange",
+"Strand_Green",
+"Strand_Brown",
+"Strand_Yellow",
+"Strand_Blue"
+],
+"Futuristic": [
+"Strand"
+]
+},
+"counters": {
+"processed": 1666,
+"adopted": 0,
+"bridges": 0,
+"linkBridges": 0,
+"repainted": 3,
+"materialised": 3,
+"unpainted": 0,
+"legacyKept": 0,
+"restyles": 2,
+"pending": 0,
+"lampsFollowed": 2,
+"lampsKeptOwn": 0,
+"lampRestyles": 0,
+"runOfVisits": 310
+},
+"lamps": [
+{
+"id": 26466,
+"def": "StandingLamp",
+"rot": 0,
+"x": 162,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"run": 26450,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Furniture/LampStanding",
+"drawnTex": "LampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26744,
+"def": "StandingLamp",
+"rot": 0,
+"x": 117,
+"z": 187,
+"rawStyle": "StandingLamp_Industrial",
+"look": "Industrial",
+"run": 26743,
+"runLook": "Industrial",
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Industrial/StandingLamp",
+"drawnTex": "StandingLamp",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26444,
+"def": "Battery",
+"rot": 0,
+"x": 152,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"run": 26445,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26487,
+"def": "Battery",
+"rot": 0,
+"x": 169,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"run": 26488,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26740,
+"def": "Battery",
+"rot": 0,
+"x": 91,
+"z": 185,
+"rawStyle": "Battery_Modern",
+"look": "Modern",
+"run": 26741,
+"runLook": "Modern",
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Modern/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+}
+],
+"lastMessage": "Restyled this run (1 pieces, 1 changed) to Industrial; lamps and batteries on it: 1 changed.",
+"switchPaths": {
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p3": "RimMandrake/GimmeSomeSlack/PowerSwitch_p3",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p9": "RimMandrake/GimmeSomeSlack/PowerSwitch_p9",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/PowerSwitch_p5"
+},
+"members": [
+{
+"id": 26445,
+"def": "PowerConduit",
+"x": 153,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26446,
+"def": "PowerConduit",
+"x": 154,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26447,
+"def": "PowerConduit",
+"x": 155,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26448,
+"def": "PowerConduit",
+"x": 156,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26450,
+"def": "PowerConduit",
+"x": 158,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26451,
+"def": "PowerConduit",
+"x": 159,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26452,
+"def": "PowerConduit",
+"x": 160,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26453,
+"def": "PowerConduit",
+"x": 161,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26454,
+"def": "PowerConduit",
+"x": 162,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26455,
+"def": "PowerConduit",
+"x": 163,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26456,
+"def": "PowerConduit",
+"x": 164,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26457,
+"def": "PowerConduit",
+"x": 165,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26458,
+"def": "PowerConduit",
+"x": 166,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26459,
+"def": "PowerConduit",
+"x": 167,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26460,
+"def": "PowerConduit",
+"x": 163,
+"z": 154,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26461,
+"def": "PowerConduit",
+"x": 163,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26462,
+"def": "PowerConduit",
+"x": 167,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26463,
+"def": "PowerConduit",
+"x": 168,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26464,
+"def": "PowerConduit",
+"x": 178,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26465,
+"def": "PowerConduit",
+"x": 179,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26483,
+"def": "PowerConduit",
+"x": 180,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26488,
+"def": "PowerConduit",
+"x": 170,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26489,
+"def": "PowerConduit",
+"x": 170,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26490,
+"def": "PowerConduit",
+"x": 170,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26491,
+"def": "PowerConduit",
+"x": 171,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26492,
+"def": "PowerConduit",
+"x": 171,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26493,
+"def": "PowerConduit",
+"x": 171,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26494,
+"def": "PowerConduit",
+"x": 172,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26495,
+"def": "PowerConduit",
+"x": 172,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26496,
+"def": "PowerConduit",
+"x": 172,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26497,
+"def": "PowerConduit",
+"x": 173,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26498,
+"def": "PowerConduit",
+"x": 173,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26499,
+"def": "PowerConduit",
+"x": 173,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26500,
+"def": "PowerConduit",
+"x": 174,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26501,
+"def": "PowerConduit",
+"x": 175,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26502,
+"def": "PowerConduit",
+"x": 176,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"rawStyle": "RM_AerialMast_Modern",
+"look": "Modern",
+"colour": null,
+"run": 26741,
+"runArea": 0
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"rawStyle": "RM_AerialMast_Industrial",
+"look": "Industrial",
+"colour": null,
+"run": 26743,
+"runArea": 0
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26745,
+"runArea": 0
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"rawStyle": "RM_AerialMast_Modern",
+"look": "Modern",
+"colour": null,
+"run": 26741,
+"runArea": 0
+}
+],
+"pieces": [
+{
+"key": "c:156,153:156.86,153.50|m:153,153:153.08,153.18|0#c:(156,153);c:(155,153);c:(154,153);c:(153,153);m:t26444;TerminalG\u00001/00.00/0.000.00/0.00,Battery\u00000/00.00/0.000.00/0.00,Nc:(158,153)Terminal158.14/153.50;LB0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+153,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Live",
+"Plug"
+]
+},
+{
+"key": "c:158,153:158.14,153.50|c:163,153:163.50,153.50|0#c:(158,153);c:(159,153);c:(160,153);c:(161,153);c:(162,153);c:(163,153);TerminalG\u0000-1/00.00/0.000.00/0.00,Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Nc:(156,153)Terminal156.86/153.50;s:(167,152)(168,152)StubWall167.94/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+158,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|m:163,155:163.08,155.25|0#c:(163,153);c:(163,154);c:(163,155);m:c26466;Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Consumer\u00000/00.00/0.000.00/0.00,Ns:(167,152)(168,152)StubWall167.94/152.50;B-4625196817309499392;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|s:167,152:167.94,152.50|0#c:(163,153);c:(164,153);c:(165,153);c:(166,153);c:(167,153);c:(167,152);s:(167,152)(168,152);Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;StubWallW\u00000/01.00/0.00168.00/152.50,Nw:(168,152)HiddenEnd168.50/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "c:178,159:178.14,159.50|c:180,159:180.86,159.50|0#c:(178,159);c:(179,159);c:(180,159);TerminalG\u0000-1/00.00/0.000.00/0.00,Terminal\u00001/00.00/0.000.00/0.00,Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+178,
+159
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "m:170,158:170.08,158.18|t:172,158:170.50,158.50|0#m:t26487;t:0;Battery\u00000/00.00/0.000.00/0.00,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;B0;T12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+170,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "s:175,159:175.94,159.50|t:172,158:173.80,159.50|0#s:(175,159)(176,159);c:(175,159);c:(174,159);t:0;StubWallW\u00000/01.00/0.00176.00/159.50,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Nc:(178,159)Terminal178.14/159.50;w:(176,159)HiddenEnd176.50/159.50;LT12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+172,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "node:c:(163,153)",
+"owner": [
+163,
+153
+],
+"strands": 0,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tape"
+]
+},
+{
+"key": "tangle:(172,158)",
+"owner": [
+172,
+158
+],
+"strands": 6,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tin"
+]
+}
+],
+"legacyPieces": 9,
+"legacySameMaterials": 9,
+"printedTex": {
+"EndFrayed_Dead": 12,
+"Junction_Tape": 4,
+"Junction_Tin": 8,
+"Junction_Tin_p13": 4,
+"Plug": 12,
+"Strand_ScrapTaped": 6230,
+"Strand_ScrapTaped(lod)": 994,
+"StrandShadow": 6210,
+"StubWall": 8
+},
+"_probeSerial": 118
+}
+},
+{
+"cmd": "restringorder:26751",
+"reply": {
+"success": true,
+"cmd": "restringorder:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 119
+}
+},
+{
+"cmd": "pawn:475=undraft",
+"reply": {
+"success": true,
+"cmd": "pawn:475=undraft",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": false,
+"downed": false,
+"job": null
+}
+}
+},
+{
+"cmd": "pawn:478=undraft",
+"reply": {
+"success": true,
+"cmd": "pawn:478=undraft",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": false,
+"downed": false,
+"job": null
+}
+}
+},
+{
+"cmd": "pawn:483=undraft",
+"reply": {
+"success": true,
+"cmd": "pawn:483=undraft",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": false,
+"downed": false,
+"job": null
+}
+}
+},
+{
+"cmd": "restringjob:26751",
+"reply": {
+"success": true,
+"cmd": "restringjob:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"by": "Human475",
+"_probeSerial": 120
+}
+},
+{
+"cmd": "colonists",
+"reply": {
+"success": true,
+"cmd": "colonists",
+"pawns": [
+{
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": false,
+"downed": false,
+"job": "RM_RestringSpan"
+},
+{
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": false,
+"downed": false,
+"job": null
+},
+{
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": false,
+"downed": false,
+"job": null
+}
+]
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 121
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 122
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 123
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 124
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 125
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 126
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 127
+}
+},
+{
+"cmd": "restringstate:26751",
+"reply": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": false,
+"cut": 0,
+"jobsDone": 2,
+"spansRestrung": 2,
+"_probeSerial": 128
+}
+},
+{
+"cmd": "cprocess",
+"reply": {
+"success": true,
+"cmd": "cprocess",
+"processed": 0,
+"_probeSerial": 129
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 21161,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+}
+],
+"spansUp": 2,
+"spansCut": 0,
+"fallenCords": 0,
+"shockCells": 0,
+"shockOrphans": 0,
+"shockCellsFresh": 0,
+"externalContacts": 0,
+"shockCellList": [],
+"netRepairs": 0,
+"watchdogRuns": 32,
+"roofCuts": 0,
+"explosionCuts": 1,
+"kineticSways": 0,
+"autoLinks": 6,
+"orphanRelinks": 2,
+"liveWirePriced": 0,
+"postfixAppends": 316,
+"spanDraws": 2,
+"swayDraws": 2,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 0,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 0,
+"spanMeshes": 2,
+"lampMasts": [],
+"groundVerts": 100,
+"groundFallenPrinted": 0,
+"groundShadowsPrinted": 2,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [],
+"tapGuardRefused": 0,
+"tapEventsRaised": 0,
+"wind": 1.3625,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "True",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "False",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 130
+}
+},
+{
+"cmd": "cstyles",
+"reply": {
+"success": true,
+"cmd": "cstyles",
+"defaultLook": "Scrapper",
+"defaultKey": "Scrapper",
+"missingStyleDefs": [],
+"notStylable": [],
+"globalMissing": [],
+"lookStrands": {
+"Scrapper": [
+"Strand_ScrapTaped"
+],
+"Industrial": [
+"Strand_BlackRubber",
+"Strand_CorrugatedSteel",
+"Strand_CoiledBlack"
+],
+"Modern": [
+"Strand_Orange",
+"Strand_Green",
+"Strand_Brown",
+"Strand_Yellow",
+"Strand_Blue"
+],
+"Futuristic": [
+"Strand"
+]
+},
+"counters": {
+"processed": 1666,
+"adopted": 0,
+"bridges": 1,
+"linkBridges": 1,
+"repainted": 4,
+"materialised": 3,
+"unpainted": 0,
+"legacyKept": 0,
+"restyles": 2,
+"pending": 0,
+"lampsFollowed": 3,
+"lampsKeptOwn": 0,
+"lampRestyles": 0,
+"runOfVisits": 392
+},
+"lamps": [
+{
+"id": 26466,
+"def": "StandingLamp",
+"rot": 0,
+"x": 162,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"run": 26450,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Furniture/LampStanding",
+"drawnTex": "LampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26744,
+"def": "StandingLamp",
+"rot": 0,
+"x": 117,
+"z": 187,
+"rawStyle": "StandingLamp_Modern",
+"look": "Modern",
+"run": 26741,
+"runLook": "Modern",
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Modern/StandingLamp",
+"drawnTex": "StandingLamp",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26444,
+"def": "Battery",
+"rot": 0,
+"x": 152,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"run": 26445,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26487,
+"def": "Battery",
+"rot": 0,
+"x": 169,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"run": 26488,
+"runLook": "Scrapper",
+"drawnPath": "Things/Building/Power/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+{
+"id": 26740,
+"def": "Battery",
+"rot": 0,
+"x": 91,
+"z": 185,
+"rawStyle": "Battery_Modern",
+"look": "Modern",
+"run": 26741,
+"runLook": "Modern",
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Modern/Battery",
+"drawnTex": "Battery_north",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+}
+],
+"lastMessage": "Joined a Industrial run to a larger Modern run (0 conduit cells): the Industrial run is now Modern.",
+"switchPaths": {
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p1",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p2",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p3": "RimMandrake/GimmeSomeSlack/PowerSwitch_p3",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p9": "RimMandrake/GimmeSomeSlack/PowerSwitch_p9",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p6",
+"RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Industrial/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Modern/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/PowerSwitch_p5",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p4": "RimMandrake/GimmeSomeSlack/PowerSwitch_p4",
+"RimMandrake/GimmeSomeSlack/PowerSwitch_p5": "RimMandrake/GimmeSomeSlack/PowerSwitch_p5"
+},
+"members": [
+{
+"id": 26445,
+"def": "PowerConduit",
+"x": 153,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26446,
+"def": "PowerConduit",
+"x": 154,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26447,
+"def": "PowerConduit",
+"x": 155,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26448,
+"def": "PowerConduit",
+"x": 156,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26445,
+"runArea": 4
+},
+{
+"id": 26450,
+"def": "PowerConduit",
+"x": 158,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26451,
+"def": "PowerConduit",
+"x": 159,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26452,
+"def": "PowerConduit",
+"x": 160,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26453,
+"def": "PowerConduit",
+"x": 161,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26454,
+"def": "PowerConduit",
+"x": 162,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26455,
+"def": "PowerConduit",
+"x": 163,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26456,
+"def": "PowerConduit",
+"x": 164,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26457,
+"def": "PowerConduit",
+"x": 165,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26458,
+"def": "PowerConduit",
+"x": 166,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26459,
+"def": "PowerConduit",
+"x": 167,
+"z": 153,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26460,
+"def": "PowerConduit",
+"x": 163,
+"z": 154,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26461,
+"def": "PowerConduit",
+"x": 163,
+"z": 155,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26462,
+"def": "PowerConduit",
+"x": 167,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26463,
+"def": "PowerConduit",
+"x": 168,
+"z": 152,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26450,
+"runArea": 14
+},
+{
+"id": 26464,
+"def": "PowerConduit",
+"x": 178,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26465,
+"def": "PowerConduit",
+"x": 179,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26483,
+"def": "PowerConduit",
+"x": 180,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26464,
+"runArea": 3
+},
+{
+"id": 26488,
+"def": "PowerConduit",
+"x": 170,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26489,
+"def": "PowerConduit",
+"x": 170,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26490,
+"def": "PowerConduit",
+"x": 170,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26491,
+"def": "PowerConduit",
+"x": 171,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26492,
+"def": "PowerConduit",
+"x": 171,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26493,
+"def": "PowerConduit",
+"x": 171,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26494,
+"def": "PowerConduit",
+"x": 172,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26495,
+"def": "PowerConduit",
+"x": 172,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26496,
+"def": "PowerConduit",
+"x": 172,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26497,
+"def": "PowerConduit",
+"x": 173,
+"z": 158,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26498,
+"def": "PowerConduit",
+"x": 173,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26499,
+"def": "PowerConduit",
+"x": 173,
+"z": 160,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26500,
+"def": "PowerConduit",
+"x": 174,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26501,
+"def": "PowerConduit",
+"x": 175,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26502,
+"def": "PowerConduit",
+"x": 176,
+"z": 159,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26488,
+"runArea": 15
+},
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"rawStyle": "RM_AerialMast_Modern",
+"look": "Modern",
+"colour": null,
+"run": 26741,
+"runArea": 0
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"rawStyle": "RM_AerialMast_Modern",
+"look": "Modern",
+"colour": null,
+"run": 26741,
+"runArea": 0
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"rawStyle": null,
+"look": null,
+"colour": null,
+"run": 26745,
+"runArea": 0
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"rawStyle": "RM_AerialMast_Modern",
+"look": "Modern",
+"colour": null,
+"run": 26741,
+"runArea": 0
+}
+],
+"pieces": [
+{
+"key": "c:156,153:156.86,153.50|m:153,153:153.08,153.18|0#c:(156,153);c:(155,153);c:(154,153);c:(153,153);m:t26444;TerminalG\u00001/00.00/0.000.00/0.00,Battery\u00000/00.00/0.000.00/0.00,Nc:(158,153)Terminal158.14/153.50;LB0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+153,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Live",
+"Plug"
+]
+},
+{
+"key": "c:158,153:158.14,153.50|c:163,153:163.50,153.50|0#c:(158,153);c:(159,153);c:(160,153);c:(161,153);c:(162,153);c:(163,153);TerminalG\u0000-1/00.00/0.000.00/0.00,Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Nc:(156,153)Terminal156.86/153.50;s:(167,152)(168,152)StubWall167.94/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+158,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|m:163,155:163.08,155.25|0#c:(163,153);c:(163,154);c:(163,155);m:c26466;Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Consumer\u00000/00.00/0.000.00/0.00,Ns:(167,152)(168,152)StubWall167.94/152.50;B-4625196817309499392;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "c:163,153:163.50,153.50|s:167,152:167.94,152.50|0#c:(163,153);c:(164,153);c:(165,153);c:(166,153);c:(167,153);c:(167,152);s:(167,152)(168,152);Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;StubWallW\u00000/01.00/0.00168.00/152.50,Nw:(168,152)HiddenEnd168.50/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+163,
+153
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "c:178,159:178.14,159.50|c:180,159:180.86,159.50|0#c:(178,159);c:(179,159);c:(180,159);TerminalG\u0000-1/00.00/0.000.00/0.00,Terminal\u00001/00.00/0.000.00/0.00,Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+178,
+159
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"EndFrayed_Dead"
+]
+},
+{
+"key": "m:170,158:170.08,158.18|t:172,158:170.50,158.50|0#m:t26487;t:0;Battery\u00000/00.00/0.000.00/0.00,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Ns:(175,159)(176,159)StubWall175.94/159.50;w:(176,159)HiddenEnd176.50/159.50;B0;T12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+170,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Plug"
+]
+},
+{
+"key": "s:175,159:175.94,159.50|t:172,158:173.80,159.50|0#s:(175,159)(176,159);c:(175,159);c:(174,159);t:0;StubWallW\u00000/01.00/0.00176.00/159.50,Tangle\u00000/00.00/0.000.00/0.00,Pm:170,158:170.08,158.18|t:172,158:170.50,158.50|0:B;s:175,159:175.94,159.50|t:172,158:173.80,159.50|0:B;Nc:(178,159)Terminal178.14/159.50;w:(176,159)HiddenEnd176.50/159.50;LT12;170,158;170,159;170,160;171,158;171,159;171,160;172,158;172,159;172,160;173,158;173,159;173,160#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"owner": [
+172,
+158
+],
+"strands": 1,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"StubWall"
+]
+},
+{
+"key": "node:c:(163,153)",
+"owner": [
+163,
+153
+],
+"strands": 0,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tape"
+]
+},
+{
+"key": "tangle:(172,158)",
+"owner": [
+172,
+158
+],
+"strands": 6,
+"g": 0,
+"look": "Scrapper",
+"variant": 0,
+"legacy": true,
+"legacySameMaterials": true,
+"mix": false,
+"mixTex": [],
+"strandTex": "Strand_ScrapTaped",
+"decalTex": [
+"Junction_Tin"
+]
+}
+],
+"legacyPieces": 9,
+"legacySameMaterials": 9,
+"printedTex": {
+"EndFrayed_Dead": 12,
+"Junction_Tape": 4,
+"Junction_Tin": 8,
+"Junction_Tin_p13": 4,
+"Plug": 12,
+"Strand_ScrapTaped": 6230,
+"Strand_ScrapTaped(lod)": 994,
+"StrandShadow": 6210,
+"StubWall": 8
+},
+"_probeSerial": 131
+}
+},
+{
+"cmd": "crestyle:104,185:Scrapper",
+"reply": {
+"success": true,
+"cmd": "crestyle:104,185:Scrapper",
+"changed": 3,
+"message": "Restyled this run (3 pieces, 3 changed) to Scrapper; lamps and batteries on it: 2 changed.",
+"_probeSerial": 132
+}
+},
+{
+"cmd": "crestyle:116,185:Scrapper",
+"reply": {
+"success": true,
+"cmd": "crestyle:116,185:Scrapper",
+"changed": 0,
+"message": "Restyled this run (3 pieces, 0 changed) to Scrapper; lamps and batteries on it: 0 changed.",
+"_probeSerial": 133
+}
+},
+{
+"cmd": "cprocess",
+"reply": {
+"success": true,
+"cmd": "cprocess",
+"processed": 0,
+"_probeSerial": 134
+}
+}
+],
+"cleanup": [
+{
+"colonists": [
+{
+"success": true,
+"cmd": "pawn:475=draft",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+111,
+185
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+},
+{
+"success": true,
+"cmd": "pawn:475=tp:126,125",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:478=draft",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+164,
+153
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+},
+{
+"success": true,
+"cmd": "pawn:478=tp:126,117",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:483=draft",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+96,
+167
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+},
+{
+"success": true,
+"cmd": "pawn:483=tp:125,118",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "colonists",
+"pawns": [
+{
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+]
+}
+]
+}
+],
+"parkBeforeCut": [
+{
+"success": true,
+"cmd": "pawn:475=draft",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:475=tp:126,125",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:478=draft",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:478=tp:126,117",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:483=draft",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "pawn:483=tp:125,118",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+},
+{
+"success": true,
+"cmd": "colonists",
+"pawns": [
+{
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": null
+},
+{
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": null
+}
+]
+}
+],
+"splitNets": [
+2070207722,
+1896272952
+],
+"before": [
+[
+"Modern",
+null,
+"RM_AerialMast_Modern"
+],
+[
+"Industrial",
+null,
+"RM_AerialMast_Industrial"
+]
+],
+"splitRuns": [
+26741,
+26743
+],
+"order": {
+"success": true,
+"cmd": "restringorder:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"_probeSerial": 119
+},
+"job": {
+"success": true,
+"cmd": "restringjob:26751",
+"designated": true,
+"cut": 1,
+"jobsDone": 1,
+"spansRestrung": 1,
+"by": "Human475",
+"_probeSerial": 120
+},
+"worker": {
+"success": true,
+"count": 1,
+"pawns": [
+{
+"thingId": "Human475",
+"thingIdNumber": 475,
+"name": "Rowan Abott",
+"nameShort": "Rowan",
+"title": "shop kid",
+"kindDef": "Colonist",
+"faction": "PlayerColony",
+"factionName": "New Arrivals",
+"gender": "Female",
+"ageBiologicalYears": 17,
+"ageChronologicalYears": 30,
+"developmentalStage": "Adult",
+"xenotype": "Baseliner",
+"ideo": "Cell of Faith",
+"childhood": "ShopKid36",
+"headType": "Female_AverageWide",
+"bodyType": "Female",
+"hair": "Senorita",
+"beard": "NoBeard",
+"position": {
+"x": 126,
+"z": 125
+},
+"traits": [
+{
+"def": "SpeedOffset",
+"degree": 2,
+"label": "Jogger",
+"forced": false
+},
+{
+"def": "Nudist",
+"degree": 0,
+"label": "Nudist",
+"forced": false
+}
+],
+"skills": [
+{
+"skill": "Shooting",
+"levelRaw": 1,
+"levelEffective": 1,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Melee",
+"levelRaw": 3,
+"levelEffective": 3,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Construction",
+"levelRaw": 2,
+"levelEffective": 2,
+"passion": "None",
+"xpSinceLastLevel": 29.8899136,
+"disabled": false
+},
+{
+"skill": "Mining",
+"levelRaw": 3,
+"levelEffective": 3,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Cooking",
+"levelRaw": 1,
+"levelEffective": 1,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Plants",
+"levelRaw": 1,
+"levelEffective": 1,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Animals",
+"levelRaw": 1,
+"levelEffective": 1,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Crafting",
+"levelRaw": 1,
+"levelEffective": 1,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Artistic",
+"levelRaw": 4,
+"levelEffective": 4,
+"passion": "Major",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Medicine",
+"levelRaw": 0,
+"levelEffective": 0,
+"passion": "None",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Social",
+"levelRaw": 5,
+"levelEffective": 5,
+"passion": "Major",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+},
+{
+"skill": "Intellectual",
+"levelRaw": 4,
+"levelEffective": 4,
+"passion": "Minor",
+"xpSinceLastLevel": 0.0,
+"disabled": false
+}
+],
+"apparel": [
+{
+"def": "Apparel_BasicShirt",
+"defName": "Apparel_BasicShirt",
+"stuff": "Synthread",
+"hp": 130
+},
+{
+"def": "Apparel_Pants",
+"defName": "Apparel_Pants",
+"stuff": "Synthread",
+"hp": 130
+}
+],
+"equipment": [],
+"hediffs": [
+{
+"def": "Gunshot",
+"part": "Arm",
+"severity": 5.0
+},
+{
+"def": "Scarification",
+"part": "Eye",
+"severity": 0.5
+},
+{
+"def": "Scarification",
+"part": "Leg",
+"severity": 0.5
+},
+{
+"def": "Scarification",
+"part": "Arm",
+"severity": 0.5
+}
+],
+"needs": [
+{
+"need": "Mood",
+"level": 0.7,
+"pct": 0.7
+},
+{
+"need": "Food",
+"level": 0.6439997,
+"pct": 0.6439997
+},
+{
+"need": "Rest",
+"level": 0.84133637,
+"pct": 0.84133637
+},
+{
+"need": "Joy",
+"level": 0.5012634,
+"pct": 0.5012634
+},
+{
+"need": "Beauty",
+"level": 0.4,
+"pct": 0.4
+},
+{
+"need": "Outdoors",
+"level": 1.0,
+"pct": 1.0
+},
+{
+"need": "DrugDesire",
+"level": 0.5,
+"pct": 0.5
+},
+{
+"need": "RoomSize",
+"level": 1.0,
+"pct": 1.0
+},
+{
+"need": "RM_Thirst",
+"level": 0.722001,
+"pct": 0.722001
+},
+{
+"need": "Bladder",
+"level": 0.9414996,
+"pct": 0.9414996
+},
+{
+"need": "Hygiene",
+"level": 0.67379874,
+"pct": 0.67379874
+}
+]
+}
+],
+"ticksGame": 19158,
+"operation": {
+"OperationId": "op_3764717d61f24bc5926f2417d1ccb455",
+"Status": "Completed",
+"Success": true,
+"DurationMs": 12
+},
+"state": {
+"programState": "Playing",
+"hasCurrentGame": true,
+"paused": true,
+"timeSpeed": "Paused",
+"tick": 19158
+}
+},
+"completion": {
+"success": true,
+"cmd": "restringstate:26751",
+"designated": false,
+"cut": 0,
+"jobsDone": 2,
+"spansRestrung": 2,
+"_probeSerial": 128
+},
+"joinedNets": [
+1235044540,
+1235044540
+],
+"after": [
+[
+"Modern",
+null,
+"RM_AerialMast_Modern"
+],
+[
+"Modern",
+null,
+"RM_AerialMast_Modern"
+]
+],
+"joinedRuns": [
+26741,
+26741
+]
+},
+"block": "aerial"
+},
+{
+"id": "M15d_diagonal_cut_halves_meet_on_line",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"breakAt": [
+97.2651,
+158.8356
+],
+"same": true,
+"t": 0.477,
+"perpToLine": 0.0,
+"tipsNearBreakApart": true,
+"tips": [
+[
+96.7298,
+157.9133
+],
+[
+97.3952,
+160.0594
+]
+],
+"isCellCentre(old aim)": false,
+"cuts": 1,
+"halves": 2,
+"linkedBefore": true,
+"masts": [
+[
+92,
+155
+],
+[
+102,
+162
+]
+],
+"blast": [
+97,
+158
+]
+},
+"block": "aerial"
+},
+{
+"id": "R3_sway_proxy",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"on": {
+"swayReason": "cpu",
+"swayDraws": 2,
+"wind": 1.3579,
+"plantSwayPref": true
+},
+"off": {
+"swayReason": "setting off",
+"swayDraws": 0
+}
+},
+"block": "aerial"
+},
+{
+"id": "R3b_sway_looks_each_draw",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"Pendulum": {
+"swayLook": "Pendulum",
+"swayDraws": 2,
+"swayReason": "cpu",
+"wind": 1.3579
+},
+"Rope": {
+"swayLook": "Rope",
+"swayDraws": 2,
+"swayReason": "cpu",
+"wind": 1.3579
+},
+"Gust": {
+"swayLook": "Gust",
+"swayDraws": 2,
+"swayReason": "cpu",
+"wind": 1.3579
+}
+},
+"block": "aerial"
+},
+{
+"id": "M19_tap_drains_one_way",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": [
+1,
+2,
+2,
+1,
+1
+],
+"victimStoredSet": 600.0,
+"tap": {
+"id": 26773,
+"ourNet": 707460754,
+"victimNet": 22346604,
+"victimFaction": "Bookoulbah Union",
+"outputW": 500,
+"powerOn": true,
+"lastStolenW": 500,
+"stolenTotalWd": 6.7916,
+"connected": true,
+"connectFaction": "New Arrivals"
+},
+"ourLamp": [
+{
+"id": 26772,
+"def": "StandingLamp",
+"faction": "New Arrivals",
+"net": 707460754,
+"compNet": 707460754,
+"powerOn": true,
+"outputW": -30,
+"wantsOn": true,
+"needsPowerOverlay": false,
+"connectParent": 26771
+}
+],
+"victimStored": [
+599.9579,
+598.1891,
+593.1354
+],
+"victimDrop600": 5.054,
+"expectedDrop600~": 5.0,
+"victimNet": 22346604,
+"ourNet": 707460754,
+"guardRefused": 0,
+"tapEvents": 3
+},
+"block": "aerial"
+},
+{
+"id": "M19n_taps_off_control",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"ourLampDark": true,
+"victimDrop600": 0.036599999999907595,
+"note": "battery self-discharge only (5 W ~ 0.05 Wd/600 ticks)"
+},
+"block": "aerial"
+},
+{
+"id": "M19m_tap_mixed_net_connects_own_conduit",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": [
+3,
+1,
+1
+],
+"mixedNet": true,
+"tap": {
+"id": 26780,
+"ourNet": 1807582030,
+"victimNet": 1807582030,
+"victimFaction": "Bookoulbah Union",
+"outputW": 0,
+"powerOn": true,
+"lastStolenW": 0,
+"stolenTotalWd": 0,
+"connected": true,
+"connectFaction": "New Arrivals"
+},
+"ourFaction": "New Arrivals",
+"guardRefused_t0": 0,
+"guardRefused_t300": 0
+},
+"block": "aerial"
+},
+{
+"id": "M17_owner_change_cuts_cross_owner_wires",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"linkedBefore": true,
+"cutWhenToggleOff": 0,
+"cutWhenOn": 1,
+"provisional": true
+},
+"block": "aerial"
+},
+{
+"id": "M20a_fallen_wire_shock_flip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"off": {
+"id": "Muffalo26790",
+"shocked": false,
+"dead": false,
+"start": [
+96,
+134
+],
+"end": [
+96,
+134
+]
+},
+"on": {
+"id": "Muffalo26794",
+"shocked": true,
+"dead": false,
+"start": [
+96,
+134
+],
+"end": [
+96,
+134
+]
+}
+},
+"block": "aerial"
+},
+{
+"id": "M20b_fallen_wire_knockback_flip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"knockback0": {
+"id": "Muffalo26799",
+"shocked": true,
+"dead": false,
+"start": [
+96,
+134
+],
+"end": [
+96,
+134
+]
+},
+"knockback3": [
+{
+"id": "Muffalo26802",
+"shocked": true,
+"dead": false,
+"start": [
+96,
+134
+],
+"end": [
+95,
+135
+]
+}
+]
+},
+"block": "aerial"
+},
+{
+"id": "M20c_fallen_wire_ignites_flip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"fireWhenOff_12sweeps": 0,
+"fireWhenOn": 1,
+"sweepsToIgnite": 2,
+"offObservations": [
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+}
+],
+"onObservations": [
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 1
+}
+],
+"note": "ignite is a 35% roll per 250-tick sweep; P(miss in 12) = 0.6%"
+},
+"block": "aerial"
+},
+{
+"id": "M20e_shock_cells_die_with_wire",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"before": {
+"shockCells": 21,
+"orphans": 0
+},
+"after": {
+"shockCells": 0,
+"orphans": 0,
+"onSite": []
+},
+"tip": [
+96,
+134
+],
+"trial": {
+"id": "Muffalo26842",
+"shocked": false,
+"dead": false,
+"start": [
+96,
+134
+],
+"end": [
+96,
+134
+]
+}
+},
+"block": "aerial"
+},
+{
+"id": "M20d_keep_wires_setting_roundtrip",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"off": "False",
+"on": "True",
+"behaviourOwed": "gravship launch rig; wiring only"
+},
+"block": "aerial"
+},
+{
+"id": "M21a_cut_wires_on_owner_change_off_keeps_link",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"linkedBefore": true,
+"readback": "False",
+"ownerSet": 3,
+"sweepCut": 0,
+"f1Links": [
+{
+"other": 26844,
+"state": "Up",
+"hp": 30
+}
+],
+"f2Links": [
+{
+"other": 26843,
+"state": "Up",
+"hp": 30
+}
+],
+"factions": [
+"New Arrivals",
+"Bookoulbah Union"
+]
+},
+"block": "aerial"
+},
+{
+"id": "M21b_cut_wires_on_owner_change_on_cuts_link",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"linkedBefore": true,
+"readback": "True",
+"ownerSet": 3,
+"sweepCut": 1,
+"f1Links": [],
+"f2Links": [],
+"factions": [
+"New Arrivals",
+"Bookoulbah Union"
+]
+},
+"block": "aerial"
+},
+{
+"id": "M21c_drip_loops_off_plain_curve",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "False",
+"spans": 1,
+"checks": [
+{
+"pts": 31,
+"want": 31,
+"other": 48,
+"ok": true
+},
+{
+"pts": 31,
+"want": 31,
+"other": 48,
+"ok": true
+},
+{
+"pts": 31,
+"want": 31,
+"other": 48,
+"ok": true
+}
+],
+"verts": [
+186
+],
+"depth": 0.12,
+"reach": 0.45
+},
+"block": "aerial"
+},
+{
+"id": "M21d_drip_loops_on_loop_samples",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "True",
+"spans": 1,
+"checks": [
+{
+"pts": 48,
+"want": 48,
+"other": 31,
+"ok": true
+},
+{
+"pts": 48,
+"want": 48,
+"other": 31,
+"ok": true
+},
+{
+"pts": 48,
+"want": 48,
+"other": 31,
+"ok": true
+}
+],
+"verts": [
+288
+],
+"depth": 0.12,
+"reach": 0.45
+},
+"block": "aerial"
+},
+{
+"id": "M22a_kinetic_sway_on_swings_never_cuts",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"schema": 1,
+"setting": "kineticSway",
+"enabled": true,
+"damageSelector": "kinetic",
+"damageDef": "Bomb",
+"readings": [
+{
+"cmd": "set:kineticSway=True",
+"reply": {
+"success": true,
+"cmd": "set:kineticSway=True",
+"value": "True",
+"_probeSerial": 220
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 27651,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26851,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1480342526,
+"compNet": 1480342526,
+"gridNet": 1480342526,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26852,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26852,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1480342526,
+"compNet": 1480342526,
+"gridNet": 1480342526,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26851,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+}
+],
+"spansUp": 3,
+"spansCut": 0,
+"fallenCords": 0,
+"shockCells": 0,
+"shockOrphans": 0,
+"shockCellsFresh": 0,
+"externalContacts": 0,
+"shockCellList": [],
+"netRepairs": 0,
+"watchdogRuns": 58,
+"roofCuts": 0,
+"explosionCuts": 3,
+"kineticSways": 0,
+"autoLinks": 12,
+"orphanRelinks": 2,
+"liveWirePriced": 0,
+"postfixAppends": 340,
+"spanDraws": 2,
+"swayDraws": 2,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 0,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 0,
+"spanMeshes": 3,
+"lampMasts": [],
+"groundVerts": 100,
+"groundFallenPrinted": 0,
+"groundShadowsPrinted": 2,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [
+{
+"id": 26773,
+"ourNet": 707460754,
+"victimNet": 22346604,
+"victimFaction": "Bookoulbah Union",
+"outputW": 500,
+"powerOn": true,
+"lastStolenW": 500,
+"stolenTotalWd": 48.4781,
+"connected": true,
+"connectFaction": "New Arrivals"
+}
+],
+"tapGuardRefused": 0,
+"tapEventsRaised": 24,
+"wind": 0.4852,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "True",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "True",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 221
+}
+},
+{
+"cmd": "explode:98,135,2.5,50,kinetic",
+"reply": {
+"success": true,
+"cmd": "explode:98,135,2.5,50,kinetic",
+"cuts": 0,
+"sways": 1,
+"damageDef": "Bomb",
+"synthetic": true,
+"kinetic": true,
+"harmsHealth": true,
+"spansReached": 1,
+"_probeSerial": 222
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 27654,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26851,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1480342526,
+"compNet": 1480342526,
+"gridNet": 1480342526,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26852,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26852,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1480342526,
+"compNet": 1480342526,
+"gridNet": 1480342526,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26851,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+}
+],
+"spansUp": 3,
+"spansCut": 0,
+"fallenCords": 0,
+"shockCells": 0,
+"shockOrphans": 0,
+"shockCellsFresh": 0,
+"externalContacts": 0,
+"shockCellList": [],
+"netRepairs": 0,
+"watchdogRuns": 58,
+"roofCuts": 0,
+"explosionCuts": 3,
+"kineticSways": 1,
+"autoLinks": 12,
+"orphanRelinks": 2,
+"liveWirePriced": 0,
+"postfixAppends": 340,
+"spanDraws": 2,
+"swayDraws": 2,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 0,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 0,
+"spanMeshes": 3,
+"lampMasts": [],
+"groundVerts": 100,
+"groundFallenPrinted": 0,
+"groundShadowsPrinted": 2,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [
+{
+"id": 26773,
+"ourNet": 707460754,
+"victimNet": 22346604,
+"victimFaction": "Bookoulbah Union",
+"outputW": 500,
+"powerOn": true,
+"lastStolenW": 500,
+"stolenTotalWd": 48.5031,
+"connected": true,
+"connectFaction": "New Arrivals"
+}
+],
+"tapGuardRefused": 0,
+"tapEventsRaised": 24,
+"wind": 0.4849,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "True",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "True",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 223
+}
+}
+],
+"anchors": [
+26851,
+26852
+],
+"censusSwayDelta": 1,
+"censusCutDelta": 0,
+"spanStillUp": true,
+"synthetic": true,
+"kinetic": true,
+"harmsHealth": true,
+"spansReached": 1,
+"settingBefore": "True",
+"settingAfter": "True",
+"hpBefore": [
+30,
+30
+],
+"hpAfter": [
+30,
+30
+]
+},
+"block": "aerial"
+},
+{
+"id": "M22b_kinetic_sway_off_does_nothing",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"schema": 1,
+"setting": "kineticSway",
+"enabled": false,
+"damageSelector": "kinetic",
+"damageDef": "Bomb",
+"readings": [
+{
+"cmd": "set:kineticSway=False",
+"reply": {
+"success": true,
+"cmd": "set:kineticSway=False",
+"value": "False",
+"_probeSerial": 227
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 27660,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26855,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1756218190,
+"compNet": 1756218190,
+"gridNet": 1756218190,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26856,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26856,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1756218190,
+"compNet": 1756218190,
+"gridNet": 1756218190,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26855,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+}
+],
+"spansUp": 3,
+"spansCut": 0,
+"fallenCords": 0,
+"shockCells": 0,
+"shockOrphans": 0,
+"shockCellsFresh": 0,
+"externalContacts": 0,
+"shockCellList": [],
+"netRepairs": 0,
+"watchdogRuns": 58,
+"roofCuts": 0,
+"explosionCuts": 3,
+"kineticSways": 1,
+"autoLinks": 13,
+"orphanRelinks": 2,
+"liveWirePriced": 0,
+"postfixAppends": 344,
+"spanDraws": 2,
+"swayDraws": 2,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 0,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 0,
+"spanMeshes": 3,
+"lampMasts": [],
+"groundVerts": 100,
+"groundFallenPrinted": 0,
+"groundShadowsPrinted": 2,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [
+{
+"id": 26773,
+"ourNet": 707460754,
+"victimNet": 22346604,
+"victimFaction": "Bookoulbah Union",
+"outputW": 500,
+"powerOn": true,
+"lastStolenW": 500,
+"stolenTotalWd": 48.5531,
+"connected": true,
+"connectFaction": "New Arrivals"
+}
+],
+"tapGuardRefused": 0,
+"tapEventsRaised": 24,
+"wind": 0.4844,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "False",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "True",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 228
+}
+},
+{
+"cmd": "explode:98,135,2.5,50,kinetic",
+"reply": {
+"success": true,
+"cmd": "explode:98,135,2.5,50,kinetic",
+"cuts": 0,
+"sways": 0,
+"damageDef": "Bomb",
+"synthetic": true,
+"kinetic": true,
+"harmsHealth": true,
+"spansReached": 1,
+"_probeSerial": 229
+}
+},
+{
+"cmd": "census",
+"reply": {
+"success": true,
+"cmd": "census",
+"ticksGame": 27663,
+"queues": {
+"overhead": 3006,
+"spanMat": 3006
+},
+"anchors": [
+{
+"id": 26741,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26743,
+"def": "RM_AerialMast",
+"x": 116,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": false,
+"links": [
+{
+"other": 26751,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26745,
+"def": "RM_AerialMast",
+"x": 110,
+"z": 195,
+"faction": "Bookoulbah Union",
+"net": 1072130748,
+"compNet": 1072130748,
+"gridNet": 1072130748,
+"netLive": false,
+"fallenLive": null,
+"links": [],
+"fallen": []
+},
+{
+"id": 26751,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 185,
+"faction": "New Arrivals",
+"net": 1235044540,
+"compNet": 1235044540,
+"gridNet": 1235044540,
+"netLive": true,
+"fallenLive": true,
+"links": [
+{
+"other": 26741,
+"state": "Up",
+"hp": 30
+},
+{
+"other": 26743,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26855,
+"def": "RM_AerialMast",
+"x": 92,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1756218190,
+"compNet": 1756218190,
+"gridNet": 1756218190,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26856,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+},
+{
+"id": 26856,
+"def": "RM_AerialMast",
+"x": 104,
+"z": 135,
+"faction": "New Arrivals",
+"net": 1756218190,
+"compNet": 1756218190,
+"gridNet": 1756218190,
+"netLive": false,
+"fallenLive": null,
+"links": [
+{
+"other": 26855,
+"state": "Up",
+"hp": 30
+}
+],
+"fallen": []
+}
+],
+"spansUp": 3,
+"spansCut": 0,
+"fallenCords": 0,
+"shockCells": 0,
+"shockOrphans": 0,
+"shockCellsFresh": 0,
+"externalContacts": 0,
+"shockCellList": [],
+"netRepairs": 0,
+"watchdogRuns": 58,
+"roofCuts": 0,
+"explosionCuts": 3,
+"kineticSways": 1,
+"autoLinks": 13,
+"orphanRelinks": 2,
+"liveWirePriced": 0,
+"postfixAppends": 344,
+"spanDraws": 2,
+"swayDraws": 2,
+"swayReason": "cpu",
+"swayLook": "Gust",
+"topDraws": 4,
+"dropDraws": 0,
+"look": "Scrapper",
+"spanPath": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"spanWidth": 0.14,
+"poleTex": {
+"RM_AerialMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast",
+"RM_AerialLampMast": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialLampMast",
+"RM_AerialWallBracket": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/WallBracket"
+},
+"hookupCablesPrinted": 0,
+"glowDraws": 0,
+"spanMeshes": 3,
+"lampMasts": [],
+"groundVerts": 100,
+"groundFallenPrinted": 0,
+"groundShadowsPrinted": 2,
+"altitudes": {
+"pawn": 8.4146,
+"pawnState": 9.1463,
+"span": 9.3293,
+"top": 9.2927,
+"blueprint": 9.5122,
+"weather": 11.3415
+},
+"taps": [
+{
+"id": 26773,
+"ourNet": 707460754,
+"victimNet": 22346604,
+"victimFaction": "Bookoulbah Union",
+"outputW": 500,
+"powerOn": true,
+"lastStolenW": 500,
+"stolenTotalWd": 48.5781,
+"connected": true,
+"connectFaction": "New Arrivals"
+}
+],
+"tapGuardRefused": 0,
+"tapEventsRaised": 24,
+"wind": 0.4842,
+"plantSwayPref": true,
+"settings": {
+"enabled": "True",
+"maxSpan": "20",
+"sag": "0.06",
+"autoLink": "True",
+"maxStrands": "3",
+"sway": "Auto",
+"swayStrength": "1",
+"swayLook": "Gust",
+"explosionsCut": "True",
+"kineticSway": "False",
+"tapsEnabled": "True",
+"tapRate": "500",
+"tapEvents": "True",
+"theftGoodwill": "True",
+"theftGoodwillPerDay": "2",
+"theftSightRange": "12",
+"keepWiresOnGravship": "True",
+"warnSnapAtLaunch": "True",
+"shockReach": "All",
+"shockOn": "True",
+"fallenWireShock": "True",
+"fallenWireIgnites": "True",
+"fallenWireKnockback": "2",
+"wireDownAlert": "True",
+"cutWiresOnOwnerChange": "True",
+"dripLoops": "True",
+"DripDepth": "0.12",
+"DripReach": "0.45"
+},
+"_probeSerial": 230
+}
+}
+],
+"anchors": [
+26855,
+26856
+],
+"censusSwayDelta": 0,
+"censusCutDelta": 0,
+"spanStillUp": true,
+"synthetic": true,
+"kinetic": true,
+"harmsHealth": true,
+"spansReached": 1,
+"settingBefore": "False",
+"settingAfter": "False",
+"hpBefore": [
+30,
+30
+],
+"hpAfter": [
+30,
+30
+]
+},
+"block": "aerial"
+},
+{
+"id": "M21e_keep_wires_on_gravship_off_setting_state",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "False",
+"censusRead": "False",
+"behaviourObserved": false,
+"owed": "gravship launch keeps spans aboard: engine-only path, offline AerialSelfTest PlanRemoval"
+},
+"block": "aerial"
+},
+{
+"id": "M21f_keep_wires_on_gravship_on_setting_state",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"readback": "True",
+"censusRead": "True",
+"behaviourObserved": false,
+"owed": "gravship launch keeps spans aboard: engine-only path, offline AerialSelfTest PlanRemoval"
+},
+"block": "aerial"
+},
+{
+"id": "S1_pick_reaches_blueprint",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"bad": [],
+"meaning": "PASS = each picked look is the designator's style (getter patch, any game mode) and is stored on the blueprint"
+},
+"block": "style"
+},
+{
+"id": "S2_blueprint_frame_building",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"bad": [],
+"finishbuild": {
+"success": true,
+"cmd": "finishbuild",
+"worker": "Rowan",
+"workerHasIdeo": true,
+"frames": 4,
+"built": 4,
+"errors": [],
+"_probeSerial": 250
+},
+"frameStyleRestored": 0,
+"meaning": "PASS = the engine carried each look blueprint -> frame -> building, and each mast DRAWS its look's art"
+},
+"block": "style"
+},
+{
+"id": "S3_god_mode",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"bad": [],
+"meaning": "PASS = god mode writes the picked look straight onto the building"
+},
+"block": "style"
+},
+{
+"id": "S4_copy_carries_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"copy": {
+"success": true,
+"cmd": "copy:26871:80,128",
+"godMode": false,
+"designatorStyle": "RM_AerialMast_Industrial",
+"made": {
+"id": 26875,
+"def": "Blueprint_RM_AerialMast",
+"x": 80,
+"z": 128,
+"rot": 0,
+"rawStyle": "RM_AerialMast_Industrial",
+"style": "RM_AerialMast_Industrial",
+"graphicPath": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Industrial/AerialMast",
+"drawnTex": "AerialMast",
+"kind": "blueprint"
+},
+"_probeSerial": 258
+},
+"built": "RM_AerialMast_Industrial",
+"lastPicked": {
+"RM_AerialMast": "Modern",
+"RM_AerialLampMast": null,
+"RM_AerialWallBracket": null
+},
+"meaning": "PASS = copying an Industrial mast builds Industrial although the button's last pick is Futuristic"
+},
+"block": "style"
+},
+{
+"id": "S5_reinstall_keeps_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"reinstall": {
+"success": true,
+"cmd": "reinstall:26869:80,120",
+"styleBefore": "RM_AerialMast_Futuristic",
+"minifiedStyle": "RM_AerialMast_Futuristic",
+"installBlueprint": 26879,
+"installStyle": "RM_AerialMast_Futuristic",
+"_probeSerial": 261
+},
+"after": {
+"id": 26869,
+"rawStyle": "RM_AerialMast_Futuristic",
+"graphicPath": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Futuristic/AerialMast"
+}
+},
+"block": "style"
+},
+{
+"id": "S8_legacy_unstyled_draws_default",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"build": true,
+"legacy": {
+"rawStyle": null,
+"style": "RM_AerialMast_Scrapper",
+"graphicPath": "RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper/AerialMast"
+},
+"defaultLook": "Scrapper",
+"meaning": "PASS = an unstyled mast stores NO style (an older save is unchanged) yet draws the default look"
+},
+"block": "style"
+},
+{
+"id": "S8b_legacy_joined_to_styled_stores_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"verdict": "Ok",
+"stored": "RM_AerialMast_Futuristic",
+"partner": "RM_AerialMast_Futuristic",
+"meaning": "PASS = strung to a styled run, an unstyled mast stores that run's look"
+},
+"block": "style"
+},
+{
+"id": "S6_spans_in_pole_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"spans": 8,
+"sameLook": 8,
+"mixedLook": 0,
+"bad": [],
+"lookSpans": {
+"Scrapper": {
+"tex": "Strand_Jawa",
+"path": "RimMandrake/GimmeSomeSlack/Strand_Jawa",
+"width": 0.14
+},
+"Industrial": {
+"tex": "Strand_BlackRubber",
+"path": "RimMandrake/GimmeSomeSlack/Styles/StarWars/Strand_BlackRubber",
+"width": 0.1
+},
+"Modern": {
+"tex": "Strand_BlackRubber",
+"path": "RimMandrake/GimmeSomeSlack/Styles/StarWars/Strand_BlackRubber",
+"width": 0.095
+},
+"Futuristic": {
+"tex": "Strand",
+"path": "RimMandrake/GimmeSomeSlack/Styles/Cybertek/Strand",
+"width": 0.095
+}
+},
+"meaning": "PASS = a same-look span draws that look's cable, and auto-link strung no span between two looks (stage 2)"
+},
+"block": "style"
+},
+{
+"id": "S9a_two_runs_two_styles",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"runs": 2,
+"piecesChecked": 2,
+"pieceBad": [],
+"switchDrawn": "PowerSwitch_p8",
+"errors": [],
+"meaning": "PASS = each run stores its picked style on every cell (the switch adopts its Modern run) and its cords print that look"
+},
+"block": "style"
+},
+{
+"id": "S9b_bridge_largest_wins",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"wrong": [],
+"switch": "PowerSwitch_Industrial",
+"switchDrawn": "PowerSwitch_p2",
+"message": "Joined a Modern run to a larger Industrial run (6 conduit cells): the Modern run is now Industrial.",
+"counters": {
+"processed": 1712,
+"adopted": 8,
+"bridges": 10,
+"linkBridges": 9,
+"repainted": 13,
+"materialised": 4,
+"unpainted": 0,
+"legacyKept": 0,
+"restyles": 4,
+"pending": 0,
+"lampsFollowed": 5,
+"lampsKeptOwn": 0,
+"lampRestyles": 0,
+"runOfVisits": 468
+},
+"pieceBad": [],
+"meaning": "PASS = bridging Industrial(6) and Modern(3) with a Futuristic cell: one run, all Industrial incl. the switch, a message naming both"
+},
+"block": "style"
+},
+{
+"id": "S9c_split_keeps_styles",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"deconstruct": {
+"success": true,
+"cmd": "cdeconstruct:65,149",
+"destroyed": "PowerConduit",
+"_probeSerial": 282
+},
+"left": [
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerConduit_Industrial"
+],
+"right": [
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerConduit_Industrial",
+"PowerSwitch_Industrial"
+],
+"meaning": "PASS = deconstructing the middle leaves two runs, each still Industrial"
+},
+"block": "style"
+},
+{
+"id": "S9d_restyle_and_materials",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"restyle": {
+"success": true,
+"cmd": "crestyle:67,149:Modern_Mix",
+"changed": 7,
+"message": "Restyled this run (7 pieces, 7 changed) to Modern: random mix of colours.",
+"_probeSerial": 285
+},
+"build": {
+"line": true,
+"finish": {
+"success": true,
+"cmd": "cfinishbuild",
+"workerHasIdeo": true,
+"built": 4,
+"errors": [],
+"_probeSerial": 288
+}
+},
+"rightColours": [
+"Strand_Blue",
+"Strand_Brown",
+"Strand_Orange"
+],
+"pieceBad": [],
+"unprintedStrands": [],
+"printedTex": {
+"EndFrayed_Dead": 24,
+"PlugTop": 8,
+"PowerStrip_Off": 4,
+"Strand": 376,
+"Strand(lod)": 128,
+"Strand_Blue": 278,
+"Strand_Blue(lod)": 94,
+"Strand_Brown": 236,
+"Strand_Brown(lod)": 80,
+"Strand_CoiledBlack": 224,
+"Strand_CoiledBlack(lod)": 76,
+"Strand_Orange": 338,
+"Strand_Orange(lod)": 114,
+"StrandShadow": 1452
+},
+"switchDrawn": "PowerSwitch_p4",
+"mixPieceTex": [
+"Strand_Orange",
+"Strand_Blue",
+"Strand_Brown"
+],
+"spur": true,
+"conds": {
+"restyle": true,
+"right": true,
+"left": true,
+"futuristic": true,
+"piecesChecked": 5,
+"mixPieces": 3,
+"eachPieceOneColour": true,
+"spurMix": true,
+"mixed": true,
+"lodMissing": []
+},
+"meaning": "PASS = Restyle repaints only its own run (Mix; switch Modern); each mix piece node to node is ONE colour and the run's >= 3 pieces show >= 2 colours (round 5), build mode keeps Futuristic, every piece prints its run's look and the section meshes hold every piece's strand"
+},
+"block": "style"
+},
+{
+"id": "S10_legacy_default_materials",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"build": true,
+"rawStyles": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"pieces": 1,
+"sameMaterials": 1,
+"defaultLook": "Scrapper",
+"defaultKey": "Scrapper",
+"materialisedBefore": 4,
+"materialisedAfter": 4,
+"meaning": "PASS = an unstyled line stores nothing, processing writes nothing, and every piece chooses the SAME Material objects as the pre-stage-2 default-look set (older saves look unchanged)"
+},
+"block": "style"
+},
+{
+"id": "S11_lamp_master_off_vanilla",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"on": {
+"id": 26917,
+"def": "StandingLamp",
+"rot": 0,
+"x": 80,
+"z": 155,
+"rawStyle": "StandingLamp_Modern",
+"look": "Modern",
+"run": null,
+"runLook": null,
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Modern/StandingLamp",
+"drawnTex": "StandingLamp",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+"off": {
+"id": 26917,
+"def": "StandingLamp",
+"rot": 0,
+"x": 80,
+"z": 155,
+"rawStyle": "StandingLamp_Modern",
+"look": "Modern",
+"run": null,
+"runLook": null,
+"drawnPath": "Things/Building/Furniture/LampStanding",
+"drawnTex": "LampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+"onAgain": {
+"id": 26917,
+"def": "StandingLamp",
+"rot": 0,
+"x": 80,
+"z": 155,
+"rawStyle": "StandingLamp_Modern",
+"look": "Modern",
+"run": null,
+"runLook": null,
+"drawnPath": "RimMandrake/GimmeSomeSlack/Styles/Modern/StandingLamp",
+"drawnTex": "StandingLamp",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+"placedOff": {
+"id": 26918,
+"def": "StandingLamp",
+"rot": 0,
+"x": 82,
+"z": 155,
+"rawStyle": "Morbid_StandingLamp",
+"look": null,
+"run": null,
+"runLook": null,
+"drawnPath": "Things/Building/BuildingStyles/Morbid/MorbidLampStanding",
+"drawnTex": "MorbidLampStanding",
+"flipped": false,
+"off": [
+0,
+0
+],
+"lit": false
+},
+"place": [
+true,
+true
+],
+"meaning": "PASS = master off: the styled lamp draws vanilla art at once (style kept), master on: its look again; a lamp built while off gets no GSS style"
+},
+"block": "style"
+},
+{
+"id": "S12a_D1_legacy_run_one_look",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"looksBefore": [
+"Scrapper"
+],
+"looksAfterDefaultChange": [
+"Industrial"
+],
+"mast": true,
+"missingCells": [
+[],
+[]
+],
+"meaning": "PASS = a styled mast built onto an unstyled run leaves ONE look on the run, and a later default change cannot split it (D1 refuted); FAIL = D1 confirmed"
+},
+"block": "style"
+},
+{
+"id": "S12b_D7_bulk_spawn_cost",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"visitsN": 35,
+"visits2N": 59,
+"ratio": 1.6857142857142857,
+"meaning": "PASS = doubling a styled line about doubles RunOf visits (linear); ~4x = the suspected O(N^2) flood per placement (D7 confirmed)"
+},
+"block": "style"
+},
+{
+"id": "S12c_D5_multilink_one_frame",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": true,
+"lookBefore": [
+[
+"Industrial",
+"Modern"
+],
+[
+"Industrial",
+"Modern"
+]
+],
+"multilink": {
+"success": true,
+"error": null,
+"ids": [
+26936,
+26939,
+26940
+],
+"linked": [
+[
+26936,
+26939
+],
+[
+26939,
+26940
+]
+],
+"pendingBefore": 0,
+"pendingAfter": 2
+},
+"planPairs": [
+[
+26945,
+26946
+],
+[
+26942,
+26945
+]
+],
+"controlVerdicts": [
+"Ok",
+"Ok"
+],
+"looksMulti": [
+"Industrial"
+],
+"looksControl": [
+"Industrial"
+],
+"runsMulti": [
+26936
+],
+"runsControl": [
+26942
+],
+"meaning": "PASS = linking >= 3 anchors of two runs in ONE call leaves the joined run ONE look, the same as linking the planned pairs one per cprocess (D5 refuted); FAIL = two looks on one run or a different winner (D5 confirmed)"
+},
+"block": "style"
+},
+{
+"id": "S12e_batched_links_merge",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": true,
+"planPairs": [
+[
+26948,
+26955
+],
+[
+26954,
+26955
+]
+],
+"linked": [
+[
+26948,
+26955
+],
+[
+26954,
+26955
+]
+],
+"looksBefore": [
+"Industrial",
+"Modern"
+],
+"looksAfter": [
+"Industrial"
+],
+"runs": [
+26948
+],
+"meaning": "PASS = two spans strung in one call onto an already-joined pair leave ONE look on the run"
+},
+"block": "style"
+},
+{
+"id": "SC_cords_all_slack",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"success": true,
+"cmd": "slack",
+"strands": 13,
+"under115": 0,
+"under13": 0,
+"median": 2.511,
+"tautest": [
+{
+"key": "c:80,147:80.14,147.50|c:83,147:83.86,147.50|0#c:(80,147);c:(81,147);c:(82,147);c:(83,147);TerminalG\u0000-1/00.00/0.000.00/0.00,Terminal\u00001/00.00/0.000.00/0.00,Nc:(80,149)Junction80.50/149.50;c:(87,149)Terminal87.86/149.50;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.047Junctions/0.047VU",
+"chord": 3.5,
+"ratio": 1.456
+},
+{
+"key": "c:156,153:156.86,153.50|m:153,153:153.08,153.18|0#c:(156,153);c:(155,153);c:(154,153);c:(153,153);m:t26444;TerminalG\u00001/00.00/0.000.00/0.00,Battery\u00000/00.00/0.000.00/0.00,Nc:(158,153)Terminal158.14/153.50;LB0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 4.4,
+"ratio": 1.504
+},
+{
+"key": "m:121,192:121.08,192.18|m:125,192:122.92,192.50|0#m:c26773;c:(122,192);c:(121,192);m:t26767;Consumer\u00000/00.00/0.000.00/0.00,Battery\u00000/00.00/0.000.00/0.00,NB0;B0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 3.0,
+"ratio": 1.568
+},
+{
+"key": "c:158,153:158.14,153.50|c:163,153:163.50,153.50|0#c:(158,153);c:(159,153);c:(160,153);c:(161,153);c:(162,153);c:(163,153);TerminalG\u0000-1/00.00/0.000.00/0.00,Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-;c:158,153:158.14,153.50|c:163,153:163.50,153.50|0:B-;c:163,153:163.50,153.50|m:163,155:163.08,155.25|0:A-;c:163,153:163.50,153.50|s:167,152:167.94,152.50|0:A-;Nc:(156,153)Terminal156.86/153.50;s:(167,152)(168,152)StubWall167.94/152.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 4.8,
+"ratio": 1.626
+},
+{
+"key": "c:69,149:69.50,149.50|c:69,152:69.50,152.86|0#c:(69,149);c:(69,150);c:(69,151);c:(69,152);Junctiont0/00.00/0.000.00/0.00,P1-1-1-0-1/0;c:66,149:66.14,149.50|c:69,149:69.50,149.50|0:B-;c:69,149:69.50,149.50|c:69,152:69.50,152.86|0:A-;c:69,149:69.50,149.50|m:71,149:71.92,149.50|0:AL;TerminalG\u00000/10.00/0.000.00/0.00,Nc:(66,149)Terminal66.14/149.50;c:(65,152)Terminal65.86/152.50;c:(69,155)Terminal69.86/155.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Strips/0.102Strips/0.102VU",
+"chord": 3.2,
+"ratio": 2.017
+},
+{
+"key": "c:80,149:80.50,149.50|m:80,149:82.39,154.92|0#c:(80,149);m:c26918;Junctiont0/00.00/0.000.00/0.00,P1-0-1-0-;c:80,149:80.50,149.50|c:87,149:87.86,149.50|0:A-;c:80,149:80.50,149.50|m:80,149:80.50,154.92|0:A-;c:80,149:80.50,149.50|m:80,149:82.39,154.92|0:A-;Consumer\u00000/00.00/0.000.00/0.00,Nc:(80,147)Terminal80.14/147.50;c:(83,147)Terminal83.86/147.50;B-4625196817309499392;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.047Junctions/0.047VU",
+"chord": 5.7,
+"ratio": 2.117
+},
+{
+"key": "m:125,192:124.08,192.50|m:126,192:127.92,193.25|0#m:c26772;c:(126,192);c:(125,192);m:c26773;Consumer\u00000/00.00/0.000.00/0.00,Consumer\u00000/00.00/0.000.00/0.00,NB-4625196817309499392;B0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 5.1,
+"ratio": 2.511
+},
+{
+"key": "c:74,147:74.14,147.50|m:77,147:78.50,146.92|0#c:(74,147);c:(75,147);c:(76,147);c:(77,147);m:t26923;Terminal\u0000-1/00.00/0.000.00/0.00,Transmitter\u00000/00.00/0.000.00/0.00,Nc:(80,147)Terminal80.14/147.50;c:(80,149)Junction80.50/149.50;DFB0;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 4.2,
+"ratio": 2.522
+},
+{
+"key": "c:62,152:62.14,152.50|c:65,152:65.86,152.50|0#c:(62,152);c:(63,152);c:(64,152);c:(65,152);Terminal\u0000-1/00.00/0.000.00/0.00,TerminalG\u00001/00.00/0.000.00/0.00,Nc:(62,149)Terminal62.14/149.50;c:(62,155)Terminal62.14/155.50;c:(64,149)Terminal64.86/149.50;c:(66,149)Terminal66.14/149.50;c:(69,149)Junction69.50/149.50;c:(69,152)Terminal69.50/152.86;c:(69,155)Terminal69.86/155.50;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.062Junctions/0.062VU",
+"chord": 3.5,
+"ratio": 2.604
+},
+{
+"key": "c:80,149:80.50,149.50|m:80,149:80.50,154.92|0#c:(80,149);m:c26917;Junctiont0/00.00/0.000.00/0.00,P1-0-1-0-;c:80,149:80.50,149.50|c:87,149:87.86,149.50|0:A-;c:80,149:80.50,149.50|m:80,149:80.50,154.92|0:A-;c:80,149:80.50,149.50|m:80,149:82.39,154.92|0:A-;Consumer\u00000/00.00/0.000.00/0.00,Nc:(80,147)Terminal80.14/147.50;c:(83,147)Terminal83.86/147.50;B-4625196817309499392;#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.047Junctions/0.047VU",
+"chord": 5.3,
+"ratio": 2.743
+},
+{
+"key": "c:80,149:80.50,149.50|c:87,149:87.86,149.50|0#c:(80,149);c:(81,149);c:(82,149);c:(83,149);c:(84,149);c:(85,149);c:(86,149);c:(87,149);Junctiont0/00.00/0.000.00/0.00,P1-0-1-0-;c:80,149:80.50,149.50|c:87,149:87.86,149.50|0:A-;c:80,149:80.50,149.50|m:80,149:80.50,154.92|0:A-;c:80,149:80.50,149.50|m:80,149:82.39,154.92|0:A-;Terminal\u00001/00.00/0.000.00/0.00,Nc:(80,147)Terminal80.14/147.50;c:(83,147)Terminal83.86/147.50;D#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.047Junctions/0.047VU",
+"chord": 6.8,
+"ratio": 2.89
+},
+{
+"key": "c:62,155:62.14,155.50|c:69,155:69.86,155.50|0#c:(62,155);c:(63,155);c:(64,155);c:(65,155);c:(66,155);c:(67,155);c:(68,155);c:(69,155);Terminal\u0000-1/00.00/0.000.00/0.00,Terminal\u00001/00.00/0.000.00/0.00,Nc:(62,152)Terminal62.14/152.50;c:(65,152)Terminal65.86/152.50;c:(69,152)Terminal69.50/152.86;DD#1,7,16,2.6,0.35,0.8,1,1,Wire,0.15,0.22,70,160000,0.05,1.2,2.6,0.06#Junctions/0.203Junctions/0.203VU",
+"chord": 7.5,
+"ratio": 3.319
+}
+]
+},
+"block": "scenes"
+},
+{
+"id": "SC_no_two_cords_alike",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"tooAlike": 0,
+"pairs": 32,
+"classes": [
+{
+"length": 4,
+"cords": 8,
+"pairs": 28,
+"tooAlike": 0,
+"min": 0.368,
+"mean": 1.193
+},
+{
+"length": 6,
+"cords": 3,
+"pairs": 3,
+"tooAlike": 0,
+"min": 0.923,
+"mean": 1.207
+},
+{
+"length": 8,
+"cords": 2,
+"pairs": 1,
+"tooAlike": 0,
+"min": 1.471,
+"mean": 1.471
+}
+],
+"exemptShorterThan": 3,
+"exempt": [
+{
+"length": 2,
+"cords": 4,
+"pairs": 6,
+"tooAlike": 0,
+"min": 0.303,
+"mean": 1.04
+}
+]
+},
+"block": "scenes"
+},
+{
+"id": "SC_doorway_run_is_one_cord",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"strands": 1,
+"cordEdges": 1
+},
+"block": "scenes"
+},
+{
+"id": "SC_cut_never_powered_both_dead",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"west": {
+"cell": [
+19,
+165
+],
+"wall": false,
+"registryLive": false,
+"netLive": false
+},
+"east": {
+"cell": [
+21,
+165
+],
+"wall": false,
+"registryLive": false,
+"netLive": false
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_cut_battery_each_side_both_live",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"west": {
+"cell": [
+19,
+177
+],
+"wall": false,
+"registryLive": true,
+"netLive": true
+},
+"east": {
+"cell": [
+21,
+177
+],
+"wall": false,
+"registryLive": true,
+"netLive": true
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_bend_draws_no_joint_tee_draws_one",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"bend": {
+"decals": {
+"FrayDead": 2
+},
+"nodes": [
+"terminal",
+"terminal"
+]
+},
+"tee": {
+"decals": {
+"FrayDead": 3,
+"PlugTop": 2,
+"PowerStripDark": 1
+},
+"nodes": [
+"terminal",
+"junction",
+"terminal",
+"terminal"
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_sparse_room_no_tangle",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"before": 1,
+"afterSparse": 1,
+"afterBlock": 2
+},
+"block": "scenes"
+},
+{
+"id": "SC_restring_drafted_no_job",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"order": {
+"success": true,
+"cmd": "restringorder:27134",
+"designated": true,
+"cut": 1,
+"jobsDone": 2,
+"spansRestrung": 2,
+"_probeSerial": 435
+},
+"after600": {
+"success": true,
+"cmd": "restringstate:27134",
+"designated": true,
+"cut": 1,
+"jobsDone": 2,
+"spansRestrung": 2,
+"_probeSerial": 436
+},
+"alert": 2,
+"roster": {
+"success": true,
+"cmd": "colonists",
+"pawns": [
+{
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+},
+{
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+},
+{
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+]
+},
+"drafts": {
+"475": {
+"success": true,
+"cmd": "pawn:475=draft",
+"pawn": {
+"id": 475,
+"name": "Rowan",
+"pos": [
+126,
+125
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+},
+"478": {
+"success": true,
+"cmd": "pawn:478=draft",
+"pawn": {
+"id": 478,
+"name": "Ellison",
+"pos": [
+126,
+117
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+},
+"483": {
+"success": true,
+"cmd": "pawn:483=draft",
+"pawn": {
+"id": 483,
+"name": "Shiki",
+"pos": [
+125,
+118
+],
+"drafted": true,
+"downed": false,
+"job": "Wait_Combat"
+}
+}
+},
+"meaning": "PASS = every colonist drafted, the order stands and nobody splices"
+},
+"block": "scenes"
+},
+{
+"id": "SC_restring_work_scheduler_takes_it",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"freed": [
+475,
+478,
+483
+],
+"played": 750,
+"before": {
+"success": true,
+"cmd": "restringstate:27134",
+"designated": true,
+"cut": 1,
+"jobsDone": 2,
+"spansRestrung": 2,
+"_probeSerial": 436
+},
+"after": {
+"success": true,
+"cmd": "restringstate:27134",
+"designated": false,
+"cut": 0,
+"jobsDone": 3,
+"spansRestrung": 3,
+"_probeSerial": 440
+},
+"why": null
+},
+"block": "scenes"
+},
+{
+"id": "SC_splicer_spared_bystander_shocked",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"job": {
+"success": true,
+"cmd": "restringjob:27134",
+"designated": true,
+"cut": 1,
+"jobsDone": 3,
+"spansRestrung": 3,
+"by": "Human475",
+"_probeSerial": 444
+},
+"stoodOnWire": true,
+"tip": [
+22,
+170
+],
+"bystander": {
+"id": "Muffalo27146",
+"shocked": true,
+"dead": false,
+"start": [
+22,
+170
+],
+"end": [
+24,
+170
+]
+},
+"splicerHediffs": [
+"Gunshot",
+"Scarification",
+"Scarification",
+"Scarification"
+]
+},
+"block": "scenes"
+},
+{
+"id": "SC_dead_wire_shocks_nobody",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"live": {
+"id": "Muffalo27160",
+"shocked": true,
+"dead": false,
+"start": [
+22,
+169
+],
+"end": [
+22,
+169
+]
+},
+"dead": {
+"id": "Muffalo27164",
+"shocked": false,
+"dead": false,
+"start": [
+22,
+169
+],
+"end": [
+22,
+169
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_dead_wire_lights_no_fuel",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"fires": 0,
+"sweeps": 12,
+"observations": [
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+},
+{
+"fuel": true,
+"fires": 0
+}
+],
+"note": "live, M20c lights it; P(miss in 12) = 0.6%"
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_live_shocks",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trial": {
+"id": "Muffalo27211",
+"shocked": true,
+"dead": false,
+"start": [
+19,
+165
+],
+"end": [
+19,
+165
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_dead_spares",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trial": {
+"id": "Muffalo27214",
+"shocked": false,
+"dead": false,
+"start": [
+21,
+165
+],
+"end": [
+21,
+165
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_cord_behind_spares",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trial": {
+"id": "Muffalo27216",
+"shocked": false,
+"dead": false,
+"start": [
+17,
+165
+],
+"end": [
+17,
+165
+]
+},
+"cell": "two back from the live end"
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_bites_aerial_master_off",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trial": {
+"id": "Muffalo27218",
+"shocked": true,
+"dead": false,
+"start": [
+19,
+165
+],
+"end": [
+19,
+165
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_unfinished_run_bites",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trial": {
+"id": "Muffalo27229",
+"shocked": true,
+"dead": false,
+"start": [
+22,
+173
+],
+"end": [
+22,
+173
+]
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_every_end_over_spark_budget",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"trials": [
+{
+"id": "Muffalo27231",
+"shocked": true,
+"dead": false,
+"start": [
+19,
+165
+],
+"end": [
+19,
+165
+]
+},
+{
+"id": "Muffalo27233",
+"shocked": true,
+"dead": false,
+"start": [
+22,
+173
+],
+"end": [
+22,
+173
+]
+}
+]
+},
+"block": "scenes"
+},
+{
+"id": "SC_floor_end_fixer_spared_other_builder_shocked",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"end": [
+19,
+165
+],
+"blueprints": {
+"cut": {
+"cell": [
+20,
+165
+],
+"id": "Blueprint_PowerConduit27234",
+"raw": {
+"success": true,
+"error": null,
+"message": "Blueprint for 'PowerConduit' placed at (20,165).",
+"placementCheck": {
+"accepted": true
+}
+}
+},
+"far": {
+"cell": [
+20,
+159
+],
+"id": "Blueprint_PowerConduit27235",
+"raw": {
+"success": true,
+"error": null,
+"message": "Blueprint for 'PowerConduit' placed at (20,159).",
+"placementCheck": {
+"accepted": true
+}
+}
+}
+},
+"steel": {
+"cut": "Steel27236",
+"far": "Steel27237"
+},
+"trials": {
+"fixer": {
+"pawn": 475,
+"onEnd": true,
+"job": "HaulToContainer",
+"target": [
+20,
+165
+],
+"accepted": true,
+"order": {
+"success": true,
+"accepted": true,
+"message": null,
+"afterJobDef": "HaulToContainer",
+"nowRunningRequested": true
+},
+"shocked": false,
+"posAfter": null,
+"clockStopped": null,
+"healed": true
+},
+"other": {
+"pawn": 478,
+"onEnd": true,
+"job": "HaulToContainer",
+"target": [
+20,
+159
+],
+"accepted": true,
+"order": {
+"success": true,
+"accepted": true,
+"message": null,
+"afterJobDef": "HaulToContainer",
+"nowRunningRequested": true
+},
+"shocked": true,
+"posAfter": null,
+"clockStopped": null,
+"healed": true
+}
+},
+"meaning": "PASS = the man fixing this end stood on it unharmed; the man building elsewhere was shocked on it"
+},
+"block": "scenes"
+},
+{
+"id": "SC_shock_reach_default_all",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"read": {
+"success": true,
+"action": "get",
+"field": "shockReach",
+"fieldKind": "static",
+"value": "All",
+"typeIdentity": {
+"resolvedVia": "GenTypes(cached)",
+"copiesInAppDomain": 1,
+"assembly": "RimMandrakeGimmeSomeSlack"
+},
+"ticksGame": 33897,
+"operation": {
+"OperationId": "op_ae67754161b54efb9997b097da60d0e7",
+"Status": "Completed",
+"Success": true,
+"DurationMs": 10
+},
+"state": {
+"programState": "Playing",
+"hasCurrentGame": true,
+"paused": true,
+"timeSpeed": "Paused",
+"tick": 33897
+}
+},
+"note": "read before any poke; a fresh settings file is a SITE fact"
+},
+"block": "scenes"
+},
+{
+"id": "SC_shock_switch_default_on",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"read": {
+"success": true,
+"action": "get",
+"field": "shockOn",
+"fieldKind": "static",
+"value": "True",
+"typeIdentity": {
+"resolvedVia": "GenTypes(cached)",
+"copiesInAppDomain": 1,
+"assembly": "RimMandrakeGimmeSomeSlack"
+},
+"ticksGame": 33897,
+"operation": {
+"OperationId": "op_072a4a060975443da24f414d3c0d0192",
+"Status": "Completed",
+"Success": true,
+"DurationMs": 8
+},
+"state": {
+"programState": "Playing",
+"hasCurrentGame": true,
+"paused": true,
+"timeSpeed": "Paused",
+"tick": 33897
+}
+},
+"note": "read before any poke; a fresh settings file is a SITE fact"
+},
+"block": "scenes"
+},
+{
+"id": "SC_shock_reach_three_values",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"seen": {
+"All": {
+"floorEnd": true,
+"fallenWire": true
+},
+"OnlyDownedLines": {
+"floorEnd": false,
+"fallenWire": true
+},
+"Off": {
+"floorEnd": false,
+"fallenWire": false
+}
+},
+"want": {
+"All": {
+"floorEnd": true,
+"fallenWire": true
+},
+"OnlyDownedLines": {
+"floorEnd": false,
+"fallenWire": true
+},
+"Off": {
+"floorEnd": false,
+"fallenWire": false
+}
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_shock_switch_off_keeps_reach",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"reachRead": {
+"success": true,
+"action": "get",
+"field": "shockReach",
+"fieldKind": "static",
+"value": "OnlyDownedLines",
+"typeIdentity": {
+"resolvedVia": "GenTypes(cached)",
+"copiesInAppDomain": 1,
+"assembly": "RimMandrakeGimmeSomeSlack"
+},
+"ticksGame": 34098,
+"operation": {
+"OperationId": "op_ce25ec50c46c4f2aa82c748c445af9a8",
+"Status": "Completed",
+"Success": true,
+"DurationMs": 11
+},
+"state": {
+"programState": "Playing",
+"hasCurrentGame": true,
+"paused": true,
+"timeSpeed": "Paused",
+"tick": 34098
+}
+},
+"seen": {
+"floorEnd": false,
+"fallenWire": true
+},
+"want": {
+"reach": "OnlyDownedLines",
+"floorEnd": false,
+"fallenWire": true
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_shock_reach_deck_cord_per_value",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"seen": {
+"All": {
+"fell": true,
+"shocked": true,
+"shocks": 1
+},
+"OnlyDownedLines": {
+"fell": true,
+"shocked": true,
+"shocks": 1
+},
+"Off": {
+"fell": true,
+"shocked": false,
+"shocks": 0
+}
+},
+"want": {
+"All": true,
+"OnlyDownedLines": true,
+"Off": false
+},
+"collapseRows": {
+"All": {
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cordsDropped": 4,
+"liveFalls60": 1,
+"liveFalls360": 1,
+"liveHalves": 1,
+"shocks": 1,
+"victimAt": [
+152,
+192
+],
+"hediffs": [
+"Scarification",
+"Scarification",
+"Scarification",
+"Scarification",
+"RM_FallenWireShock"
+],
+"lampDark": true
+}
+},
+"OnlyDownedLines": {
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cordsDropped": 4,
+"liveFalls60": 1,
+"liveFalls360": 1,
+"liveHalves": 1,
+"shocks": 1,
+"victimAt": [
+177,
+192
+],
+"hediffs": [
+"Bite",
+"Scarification",
+"Scarification",
+"Scarification",
+"Scarification",
+"RM_FallenWireShock"
+],
+"lampDark": true
+}
+},
+"Off": {
+"status": "UNMEASURED",
+"class": "SITE",
+"detail": {
+"cordsDropped": 4,
+"liveFalls60": 1,
+"liveFalls360": 1,
+"liveHalves": 1,
+"shocks": 0,
+"victimAt": [
+202,
+192
+],
+"hediffs": [
+"Scarification",
+"Scarification",
+"Scarification",
+"Scarification",
+"Scarification"
+],
+"lampDark": true,
+"verdictWithheld": "FAIL",
+"unmeasuredBecause": [
+{
+"scope": "COLLAPSE_CORD_SHOCKS_ONCE",
+"what": "Gimme Some Slack's fallen-wire shock is on",
+"why": "{'success': True, 'action': 'get', 'field': 'fallenWireShock', 'fieldKind': 'static', 'value': 'False', 'typeIdentity': {'resolvedVia': 'GenTypes(cached)', 'copiesInAppDomain': 1, 'assembly': 'RimMandrakeGimmeSomeSlack'}, 'ticksGame': 35608",
+"class": "SITE"
+}
+]
+}
+}
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_under_battery_dry",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cord": {
+"strands": 1,
+"pieces": 0,
+"kinds": [],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 1
+},
+"things": [
+{
+"def": "Battery",
+"category": "Building",
+"layer": "Building",
+"altitude": 5.488,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"drawnUnderCord": [],
+"cell": [
+14,
+165
+],
+"built": {
+"battery": 1,
+"conduit": 19,
+"table": 1
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_under_item_stack_dry",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cord": {
+"strands": 1,
+"pieces": 1,
+"kinds": [
+"FrayLive"
+],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 1
+},
+"things": [
+{
+"def": "Steel",
+"category": "Item",
+"layer": "Item",
+"altitude": 6.585,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"drawnUnderCord": [],
+"cell": [
+17,
+162
+],
+"built": {
+"battery": 1,
+"conduit": 19,
+"table": 1
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_under_furniture_dry",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cord": {
+"strands": 1,
+"pieces": 1,
+"kinds": [
+"FrayLive"
+],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 1
+},
+"things": [
+{
+"def": "Table3x3c",
+"category": "Building",
+"layer": "Building",
+"altitude": 5.488,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"drawnUnderCord": [],
+"cell": [
+22,
+168
+],
+"built": {
+"battery": 1,
+"conduit": 19,
+"table": 1
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_under_junction_piece_dry",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cord": {
+"strands": 3,
+"pieces": 1,
+"kinds": [
+"JunctionTape"
+],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 1
+},
+"things": [
+{
+"def": "Steel",
+"category": "Item",
+"layer": "Item",
+"altitude": 6.585,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"drawnUnderCord": [],
+"cell": [
+22,
+165
+],
+"built": {
+"battery": 1,
+"conduit": 19,
+"table": 1
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_under_liquid_pit",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"seen": {
+"dry": 1,
+"underLiquid": 0.468
+},
+"strands": {
+"dry": 1,
+"underLiquid": 1,
+"underDeep": 0
+},
+"battery": "PASS",
+"waterStubs": 2,
+"built": {
+"dug": 18,
+"pitBattery": 1,
+"battery": 1,
+"conduit": 15
+},
+"cells": {
+"dry": [
+31,
+162
+],
+"underLiquid": [
+33,
+162
+],
+"underDeep": [
+40,
+162
+],
+"battery": [
+34,
+162
+]
+},
+"fill": {
+"shallow": {
+"success": true,
+"error": null,
+"bodyWaterM": null,
+"waterM": 1.0
+},
+"deep": {
+"success": true,
+"error": null,
+"bodyWaterM": null,
+"waterM": 2.0
+}
+},
+"reads": {
+"dry": {
+"success": true,
+"cmd": "under",
+"cell": [
+31,
+162
+],
+"things": [
+{
+"def": "PowerConduit",
+"category": "Building",
+"layer": "Conduits",
+"altitude": 1.829,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"cord": {
+"strands": 1,
+"pieces": 0,
+"kinds": [],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 1
+}
+},
+"underLiquid": {
+"success": true,
+"cmd": "under",
+"cell": [
+33,
+162
+],
+"things": [
+{
+"def": "PowerConduit",
+"category": "Building",
+"layer": "Conduits",
+"altitude": 1.829,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"cord": {
+"strands": 1,
+"pieces": 0,
+"kinds": [],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 0.468
+}
+},
+"underDeep": {
+"success": true,
+"cmd": "under",
+"cell": [
+40,
+162
+],
+"things": [
+{
+"def": "PowerConduit",
+"category": "Building",
+"layer": "Conduits",
+"altitude": 1.829,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"cord": {
+"strands": 0,
+"pieces": 0,
+"kinds": [],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 0.308
+}
+},
+"battery": {
+"cord": {
+"strands": 2,
+"pieces": 0,
+"kinds": [],
+"altitude": 1.829,
+"strandQueue": 2900,
+"pieceQueue": 2901,
+"seen": 0.468
+},
+"things": [
+{
+"def": "Battery",
+"category": "Building",
+"layer": "Building",
+"altitude": 5.488,
+"queue": 2900,
+"shader": "Custom/Cutout",
+"depth": true
+}
+],
+"drawnUnderCord": []
+}
+}
+},
+"block": "scenes"
+},
+{
+"id": "SC_cord_end_one_kind",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"ends": 11,
+"both": 0,
+"fitSparks": 0,
+"none": 0,
+"terminalsFitted": 0,
+"wallTerminalsLoose": 0,
+"stubsLoose": 0,
+"bad": [],
+"error": null
+},
+"block": "scenes"
+},
+{
+"id": "SC_box_stub_slope",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"arms": 14,
+"taken": 10,
+"offLine": 0,
+"offSlope": 0,
+"short": 0,
+"empty": 0,
+"emptyAllowed": 2,
+"worstDeg": 0.007,
+"worstPos": 0,
+"bad": [],
+"error": null
+},
+"block": "scenes"
+},
+{
+"id": "D1_zero_tick_rereads_same",
+"status": "PASS",
+"class": "MOD",
+"detail": "30/30 scenes: geometry hash + census identical on 2 re-reads after all view toggles",
+"block": "session"
+},
+{
+"id": "D2_fresh_builder_same",
+"status": "PASS",
+"class": "MOD",
+"detail": "18 boards (ring boards ['B03_ground']): a fresh CordBuilder on the same map reproduces every laid edge",
+"block": "session"
+},
+{
+"id": "SL1_save_landed_new_file_only",
+"status": "PASS",
+"class": "HARNESS",
+"detail": {
+"new": [
+"RM_gss_proof_20261201082543.rws"
+],
+"changed": [],
+"gone": [],
+"size": [
+5705203,
+1796142354
+],
+"tool": true
+},
+"block": "save_load"
+},
+{
+"id": "WD_save_before_cut_refused",
+"status": "PASS",
+"class": "HARNESS",
+"detail": {
+"uncutScene": "stands",
+"refused": [
+"no cut span",
+"no live and dead fallen half",
+"no live and dead floor end beside the cut cell"
+],
+"cutLinksInSave": [
+0,
+4
+]
+},
+"block": "save_load"
+},
+{
+"id": "SL2_save_names_no_class_of_ours",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"counts": {
+"GimmeSomeSlack": 0,
+"RM_MapComponent_Aerial": 0,
+"RM_MapComponent_CordGraph": 0,
+"MessyConduit": 0,
+"restringJobDriver_allowed": 0
+},
+"first": []
+},
+"block": "save_load"
+},
+{
+"id": "SL3_after_load_census_equal",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"differs": {},
+"emptyBefore": [],
+"loadSeconds": 4,
+"relaidEdges": 0,
+"edges": 24,
+"sizes": {
+"aerialLinks": 11,
+"aerialFallen": 4,
+"masts": 19,
+"runCells": 42
+},
+"spawned": "ConduitTransparent"
+},
+"block": "save_load"
+},
+{
+"id": "WD_reload_true_to_grid",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cords": 4,
+"ends": 2,
+"poles": 2,
+"faults": []
+},
+"block": "save_load"
+},
+{
+"id": "WD_reload_live_dead_ends_equal",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"cords": 4,
+"ends": 2,
+"poles": 2,
+"faults": []
+},
+"block": "save_load"
+},
+{
+"id": "S12d_D4_pending_queue_save",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"built": true,
+"csavenow": {
+"success": true,
+"error": null,
+"pendingAtSave": 1,
+"saved": true
+},
+"liveAfterSave": {
+"ctrl": [
+"Industrial"
+],
+"ctrlCells": 4,
+"staged": [
+"Industrial"
+],
+"stagedCells": 4,
+"pending": 0
+},
+"afterLoad": {
+"ctrl": [
+"Industrial"
+],
+"ctrlCells": 4,
+"staged": [
+"Industrial"
+],
+"stagedCells": 4,
+"pending": 0
+},
+"meaning": "PASS = a member saved while still in the run rule's pending queue reads, after reload, ONE look on its run and the same looks as the control processed before the save (D4 refuted); FAIL = the pending resolution was lost (D4 confirmed)"
+},
+"block": "save_load"
+},
+{
+"id": "PT_daily_call_unseen_costs_nothing",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"moved": {},
+"charged": 0,
+"armed": {
+"ok": true,
+"reply": {
+"success": true,
+"before": "60",
+"after": "60000",
+"message": null,
+"error": null
+}
+},
+"step": null,
+"caught": 0,
+"victim": "OutlanderCivil/Andia",
+"perDay": 2,
+"stolenW": 500.0,
+"cleared": true
+},
+"block": "tap_goodwill"
+},
+{
+"id": "PT_daily_call_seen_costs_goodwill",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"moved": {
+"OutlanderCivil/Andia": [
+0,
+-2
+]
+},
+"charged": -2,
+"armed": {
+"ok": true,
+"reply": {
+"success": true,
+"before": "181",
+"after": "60000",
+"message": null,
+"error": null
+}
+},
+"step": null,
+"caught": 0,
+"victim": "OutlanderCivil/Andia",
+"perDay": 2,
+"stolenW": 500.0,
+"seenOnce": true,
+"witnesses": [
+"Human30904",
+"Human30910"
+],
+"witnessesInSight": [
+"Human30904",
+"Human30910"
+],
+"lord": {
+"success": true,
+"message": null,
+"error": null
+}
+},
+"block": "tap_goodwill"
+},
+{
+"id": "PT_daily_call_removed_costs_nothing",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"moved": {},
+"charged": 0,
+"armed": {
+"ok": true,
+"reply": {
+"success": true,
+"before": "231",
+"after": "60000",
+"message": null,
+"error": null
+}
+},
+"step": [],
+"caught": 0,
+"victim": "OutlanderCivil/Andia",
+"perDay": 2,
+"stolenW": 500.0,
+"clampLeft": []
+},
+"block": "tap_goodwill"
+},
+{
+"id": "Z_log_budget",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"errors": [],
+"throwers": [],
+"gssFrames": [],
+"newWarnings": 8,
+"siteClearErrorsExcluded": 0,
+"donorMapInitErrorsExcluded": 0,
+"controlNoiseExcluded": 0,
+"controlNoiseThrowers": [],
+"foreignSourceExcluded": 0,
+"foreignSources": [],
+"sinceSequence": 188,
+"readBack": 8,
+"tap": {
+"polls": 431,
+"lost": 0,
+"kept": 8
+}
+},
+"block": "session"
+},
+{
+"id": "SC_statics_clear_between_games",
+"status": "PASS",
+"class": "MOD",
+"detail": {
+"before": {
+"success": true,
+"cmd": "statics",
+"resets": 20,
+"taps": 1,
+"conduitPick": "Industrial",
+"skipReseed": false
+},
+"after": {
+"success": true,
+"cmd": "statics",
+"resets": 21,
+"taps": 0,
+"conduitPick": "",
+"skipReseed": false
+}
+},
+"block": "statics"
+}
+],
+"started": "2026-12-01T08:16:55",
+"tier": "UNMATCHED",
+"mod_hash": "6ca1c258a50775fe3e4051818a37a2fb04bc35f891e0d304b3cae545bce79390",
+"wall_s": 588.2
+}
