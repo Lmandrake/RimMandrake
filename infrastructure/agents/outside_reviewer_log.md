@@ -1045,3 +1045,10 @@ Outcome: CLEAN
 - what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_EA8B167ACE_BLIND   Tue Dec  1 10:47:49 PST 2026
+- files: design/specs/2026-11-29-stage-host/boundary.md (read; `stage_host.py` and `selftest_stage_host.py` already held clean marks)
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-stage-host/boundary.md` whole alongside `stage_host.py` and `selftest_stage_host.py`. All 9 promises match the code and tests (`boundary_check.py`: 9 of 9; `selftest_stage_host.py`: ALL PASS), ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate; noted one minor stale parenthetical example (`28 on 14 cores`) in `design/specs/2026-11-29-stage-host/polish.md`. Marked `boundary.md` clean; `new_machinery_review.py holds` exited 0 on all three files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_EA8B167ACE_BLIND
+- machine: Work Desktop; `./publish --help` exited RC=6 (`publish: the publish process ended with no exit code` on macOS without Linux `/proc`), so landed on branch per `outside_reviewer.md`.
