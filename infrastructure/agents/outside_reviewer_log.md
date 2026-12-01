@@ -1087,3 +1087,10 @@ Outcome: CLEAN
 - what: `AerialMath.cs` was already marked clean; read `AerialSettings.cs` (421 lines) and `gravship_scene.py` (539 lines) whole. Verified `selftest_gss_settings_sweep.py` (PASS), `selftest_gravship_scene_exit.py` (PASS, 5 cases), and `py_compile`. Marked `AerialSettings.cs` and `gravship_scene.py` clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_89B2C69F9D_WITH_FRESH_EYES   Tue Dec  1 11:07:53 PST 2026
+- files: src/RimMandrake/FlowWorks/review_map_coverage.py, src/RimMandrake/FlowWorks/northstar/walk_principles.py, src/RimMandrake/FlowWorks/northstar/selftest_walk_map.py
+- result: CLEAN
+- what: Read `review_map_coverage.py` (751 lines), `walk_principles.py` (181 lines), and `selftest_walk_map.py` (180 lines) whole. Verified `python3 src/RimMandrake/FlowWorks/northstar/selftest_walk_map.py` (PASS, 0 failed). Marked all three clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
