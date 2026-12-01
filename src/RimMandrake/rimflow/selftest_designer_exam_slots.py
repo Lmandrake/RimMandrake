@@ -81,13 +81,18 @@ def budget(conductor):
                                                          "mode": "CRUISE", "why": "fixture: owner out of window"}))
 
 
+# a bounded agent type: block_unbounded_agent.py refuses an omitted one, and since aec65b3540 the slot hook then steps
+# aside (reserves nothing, answers nothing), so a spawn without it tests nothing here
+SPAWN = {"prompt": "be the Reader", "model": "opus", "subagent_type": "rm-judge"}
+
+
 def hook(unit, session):
     env = dict(os.environ, RM_SPAWN_RESERVE_S="0", RM_SLOT_PROJECTS=str(projects), RM_STREAMS_DIR=str(streams),
                RM_ACCOUNT_USAGE_DIR=str(au), RM_SLOT_MACHINE="testhost", RM_SLOT_OWNER_LEDGER=str(tmp / "none.jsonl"),
                AGENT_SEAT="BENCH", RM_DISPATCHER_STATE=str(disp), CLAUDE_PROJECT_DIR=str(ROOT), RM_ROLE_UNIT=unit)
     body = json.dumps({"tool_name": "Agent", "cwd": "/x", "session_id": session,
                        "transcript_path": str(proj / (session + ".jsonl")),
-                       "tool_input": {"prompt": "be the Reader", "model": "opus"}})
+                       "tool_input": SPAWN})
     p = subprocess.run([sys.executable, str(HOOK)], input=body, env=env, capture_output=True, text=True, timeout=60)
     out = json.loads(p.stdout) if p.stdout.strip() else {}
     h = out.get("hookSpecificOutput") or {}
@@ -95,6 +100,12 @@ def hook(unit, session):
 
 
 def hook_checks():
+    # the spawn must pass the other Agent hook, or the slot hook answers nothing: every "allowed" case then passes for
+    # the wrong reason and every "refused" case reads None (RIMMANDRAKE_REPAIR_EXAM_SLOTS_SELFTEST_RED_FIVE_CASES)
+    sys.path.insert(0, str(HOOK.parent))
+    import block_unbounded_agent as UA
+    ok(UA.refused_type(SPAWN) is None, "payload: block_unbounded_agent.py lets the test's spawn (subagent_type %r) "
+       "through, so the slot hook decides it" % SPAWN["subagent_type"])
     rules = SA.load_rules(ROOT / "src/RimMandrake/rimflow/fixtures/settings/Utils/slot_rules.json")
     rr = rules.get("role_runs") or {}
     n = rr.get("rm-role-designer-")
