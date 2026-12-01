@@ -1087,3 +1087,10 @@ Outcome: CLEAN
 - what: `AerialMath.cs` was already marked clean; read `AerialSettings.cs` (421 lines) and `gravship_scene.py` (539 lines) whole. Verified `selftest_gss_settings_sweep.py` (PASS), `selftest_gravship_scene_exit.py` (PASS, 5 cases), and `py_compile`. Marked `AerialSettings.cs` and `gravship_scene.py` clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A8FB58B625_BLIND   Tue Dec  1 11:08:46 PST 2026
+- files: design/specs/2026-11-30-door-live-read-guard/boundary.md, design/specs/2026-11-30-form-fault-keeps-commit/boundary.md (read; `src/RimMandrake/rimflow/selftest_live_read_guard.py` already held clean mark)
+- result: CLEAN
+- what: Read both boundary pages and `selftest_live_read_guard.py` whole. Verified `boundary_check.py`: 6 of 6 (`door-live-read-guard`) and 6 of 6 (`form-fault-keeps-commit`); ran `selftest_live_read_guard.py` (0 failure(s)) and `selftest_publish_form_lint_keeps_commit.py` (6/6 passed). Every ACCEPTS, DOES NOT SURVIVE, OFFLINE SIMULATION, and PROMISES entry matches the code and tests. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A8FB58B625_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
