@@ -1064,6 +1064,12 @@
    "stage": 5,
    "what": "close",
    "why": "run bench-gss-owed-exam-st5-20261114: stage 5 done"
+  },
+  {
+   "at": "2026-12-01T16:46:58Z",
+   "stage": 5,
+   "what": "locked_change",
+   "why": "fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS: the locked version changed (bar rejoined_cut_wire_leaves_ground); the stale stage-3 pin also carried earlier scenes.json changes, each cited by its card; re-pinned stage 3 (scenes); stage 4 (scenes); sources OWNER:1795537666371266123@b7ec75bf4fa59a305a951a96b59e753f56d80b5f, OWNER:1795511661283841514@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb, OWNER:1795536302363953358@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb, OWNER:1796104415515303327@285afbd29e3e26147916146f558cc48a38b9fb76, OWNER:1796104415515303327@ef638f6e73b6371334373550f6639ce219b47c52, OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52, OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
   }
  ],
  "item": "GSS_SCRIPT_MEASURE_SITE_PREP_AND_CONTROLS",
@@ -1476,7 +1482,7 @@
     "floor": "34728591a021769d45f3e49a33497d4bdc2c27d2b6644948be328512d8335229",
     "owner": "b1b64cc7460cefdd50f74b0d01c96046c251c03c713524261da932462d91b724",
     "root": "5c921cf30165ed793e5b840aa662ce66ddc70d2c09639a665313c476d33b14ef",
-    "scenes": "9e9d499f8e711213ce063a8f7a2be11a520cb57934e83f778472ff1a2f229b4f",
+    "scenes": "54452ef40a9e3d68833625d041265d92de5c269e9fcae3cffcc1b433624687da",
     "sheet": "33b1cddc183d184ca4e68fdf603440e64fc2422a4cf79c8dc6590c770b6de57a",
     "tree": "e80c7f93fa487266c314df629cadc0944afc5c0200727f4756b50755fdc7c388"
    },
@@ -1489,10 +1495,30 @@
    "owner_uncited": [
     "1793766796952956687"
    ],
+   "pinned_at": {
+    "scenes": "a5a48dd7a25c99d44a5c792b76d6582bead88aff"
+   },
    "quick_look": {
     "offer": false,
     "why": "no question is put to him: the stage closes on mechanical checks of files his cards already decided"
    },
+   "repinned": [
+    {
+     "at": "2026-12-01T16:46:58Z",
+     "inputs": [
+      "scenes"
+     ],
+     "sources": [
+      "OWNER:1795537666371266123@b7ec75bf4fa59a305a951a96b59e753f56d80b5f",
+      "OWNER:1795511661283841514@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb",
+      "OWNER:1795536302363953358@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb",
+      "OWNER:1796104415515303327@285afbd29e3e26147916146f558cc48a38b9fb76",
+      "OWNER:1796104415515303327@ef638f6e73b6371334373550f6639ce219b47c52",
+      "OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52",
+      "OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
+     ]
+    }
+   ],
    "run": "bench-gss-owed-exam-st3-20261114",
    "stage": 3,
    "summary": "Stage 3 reopened only because scenes.json gained sc_cords_under_items (bar cords_draw_under_things, owner by card 2026-11-14: 'the cords bar gets a scene') and tree.json carries the owner-eased settings_switch_cleanly text (3c1ea6e655). No leaf, sheet line or floor line edited here; Gate A lint, scenes and floor are the program's checks."
@@ -1504,7 +1530,7 @@
     "floor": "34728591a021769d45f3e49a33497d4bdc2c27d2b6644948be328512d8335229",
     "owner": "b1b64cc7460cefdd50f74b0d01c96046c251c03c713524261da932462d91b724",
     "root": "5c921cf30165ed793e5b840aa662ce66ddc70d2c09639a665313c476d33b14ef",
-    "scenes": "9e9d499f8e711213ce063a8f7a2be11a520cb57934e83f778472ff1a2f229b4f",
+    "scenes": "54452ef40a9e3d68833625d041265d92de5c269e9fcae3cffcc1b433624687da",
     "sheet": "33b1cddc183d184ca4e68fdf603440e64fc2422a4cf79c8dc6590c770b6de57a",
     "tree": "e80c7f93fa487266c314df629cadc0944afc5c0200727f4756b50755fdc7c388"
    },
@@ -1516,10 +1542,30 @@
    "owner_uncited": [
     "1793766796952956687"
    ],
+   "pinned_at": {
+    "scenes": "a5a48dd7a25c99d44a5c792b76d6582bead88aff"
+   },
    "quick_look": {
     "offer": false,
     "why": "nothing is asked of him: the exam closes on its own score"
    },
+   "repinned": [
+    {
+     "at": "2026-12-01T16:46:58Z",
+     "inputs": [
+      "scenes"
+     ],
+     "sources": [
+      "OWNER:1795537666371266123@b7ec75bf4fa59a305a951a96b59e753f56d80b5f",
+      "OWNER:1795511661283841514@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb",
+      "OWNER:1795536302363953358@dd9c8c959edaad0b34ebab9c1b56ea0e3b16f7cb",
+      "OWNER:1796104415515303327@285afbd29e3e26147916146f558cc48a38b9fb76",
+      "OWNER:1796104415515303327@ef638f6e73b6371334373550f6639ce219b47c52",
+      "OWNER:1796105717630665211@ef638f6e73b6371334373550f6639ce219b47c52",
+      "OWNER:1796107567643059323@ef638f6e73b6371334373550f6639ce219b47c52"
+     ]
+    }
+   ],
    "run": "bench-gss-owed-exam-st4-20261114",
    "stage": 4,
    "summary": "Cold Reader exam on the locked 0.1.0 tree (e80c7f93) and sheet (33b1cddc): 24/24 frozen scenarios matched by two fresh Readers, accept_where_reject_core 0, control on owner_change_coils_wires missed e11. One exam, no rerun (owner by card 2026-11-14)."

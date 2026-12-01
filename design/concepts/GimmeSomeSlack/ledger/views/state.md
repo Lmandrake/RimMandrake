@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":25410,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=ca0b8f93a790f6b22fc9b11499543cf216a07cc5e5df7de78a8bf31f49442693 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":448121,"DISPATCH":25410,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=5d9bab5ffbcd2eb8d4e1688be090e5ef7afd3207495c5153421701fc993af287 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 702 events in 8 shards · reducer 1
+version 0.3.0 · stage offline_build · 703 events in 8 shards · reducer 1
 holder lease run-1796128315, token 10, last active 2026-12-01T14:52:56Z
 holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
@@ -275,7 +275,7 @@ holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 4
 
 ## Open questions (0)
 
-## Bars (66)
+## Bars (67)
 - bar:battery_takes_looks [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
 - bar:break_ends_live_dead [locked] verdict FAIL: inventory bar from record.json, proves at stage 6
 - bar:conduit_invisible [locked] verdict none: experience bar from tree.json, proves at stage 6
@@ -325,6 +325,7 @@ holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 4
 - bar:poles_draw_in_front_when_south [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
 - bar:power_theft [locked] verdict PASS: inventory bar from record.json, proves at stage 6
 - bar:rebuild_cost [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
+- bar:rejoined_cut_wire_leaves_ground [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 8 of 2…
 - bar:restring_cut_span [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:restring_job [locked] verdict none: inventory bar from record.json, proves at stage 6
 - bar:restyle_whole_line [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
@@ -352,6 +353,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 702 events (views/history.md; never read whole)
+- the full history: 703 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T14:56:41Z.1796137001898829482 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T14:56:41Z.1796137001898829482 prints what changed after this packet)
+cursor: t=2026-12-01T16:44:51Z.1796143491845028059 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T16:44:51Z.1796143491845028059 prints what changed after this packet)

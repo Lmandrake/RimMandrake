@@ -69,7 +69,8 @@
   "owner_change_coils_wires",
   "statics_clear_between_games",
   "no_hose_in_gss",
-  "walk_scavenger_base"
+  "walk_scavenger_base",
+  "rejoined_cut_wire_leaves_ground"
  ],
  "history": [
   {
@@ -150,6 +151,18 @@
    "added": [],
    "removed": [],
    "count": 66
+  },
+  {
+   "at": "2026-12-01T16:44:51Z",
+   "by": "BENCH",
+   "why": "fast add RIMMANDRAKE_CLEAR_CUT_SPAN_WHEN_NEW_LINKS_REJOIN_ITS_ENDS",
+   "how": "changed by his card",
+   "source": "OWNER:1796142581660397856",
+   "added": [
+    "rejoined_cut_wire_leaves_ground"
+   ],
+   "removed": [],
+   "count": 67
   }
  ]
 }
