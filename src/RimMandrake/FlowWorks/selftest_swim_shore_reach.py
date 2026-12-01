@@ -144,8 +144,9 @@ def main() -> int:
           f"{len(SWIM_MUTANTS) + 1}/{len(SWIM_MUTANTS) + 1} mutants red")
     if "--pins-only" in sys.argv[1:]:
         return 0
-    r = subprocess.run([sys.executable, str(STOCK), "--only", "Swim_shore_*"], capture_output=True, text=True,
-                       timeout=580)
+    # No deadline of its own: the stock suite builds the whole SelfTest project and waits on the shared dotnet_lock, and
+    # a 580 s one read a slow pass as CRASH (nightly 2026-12-01). The runner's hang guard ends a spin.
+    r = subprocess.run([sys.executable, str(STOCK), "--only", "Swim_shore_*"], capture_output=True, text=True)
     out = r.stdout + r.stderr
     ok = [c for c in CASES if re.search(r"^ok\s+" + re.escape(c) + r"\s*$", out, re.M)]
     for c in CASES:
