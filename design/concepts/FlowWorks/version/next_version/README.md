@@ -785,3 +785,13 @@ His answer, about 10:14 PM PST: *"Yes ship in 0.2.0 (fountain). We're really goi
 | Pipes at pits | **IN**, bars `pipe_follows_pit_floor_and_wall`, `buried_pipe_shows_and_exposes`, `pool_intake_feeds_pump`, `bigger_pump_serves_more` |
 | Several liquids on one network | **IN**, bars `set_liquid_per_tank_and_outlet`, `monitor_opens_network_panel`, `tank_side_shows_fill_and_liquid`; gas in pipes and ship loading orders **LATER** |
 | The name the player reads: "FlowWorks: Earth & Water" | **IN**, bar `mod_named_earth_and_water` |
+
+## Every liquid carries a conductivity (from his Gimme Some Slack walk, 2026-12-01)
+
+- His words, during his walk of Gimme Some Slack 0.3.0: "connection with FlowWorks: make sure all flowworks fluids have
+  Conductivity as a property alongside their color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in
+  conductive liquid can zap at a distance, and that this is displayed. Cut the power, George!"
+- Not placed in 0.2.0, which is locked. This is an entry for the version after it.
+- FlowWorks' part: each liquid declares its conductivity in its own def, against the contract that Gimme Some Slack owns.
+  Gimme Some Slack's part (the zap through the liquid, and how the player sees it) is on
+  `design/concepts/GimmeSomeSlack/version/next_version/README.md`.

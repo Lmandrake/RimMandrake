@@ -117,3 +117,51 @@ increment."*). No entry above is removed. The 0.3.0 scope is `../VERSION.json`; 
   checks with the brief that reads CALIBRATED then.
 - New from the scope page: bars `launch_names_wires_that_snap`, `launch_warning_forgets_unlinked_wire`,
   `launch_warning_switch_off`, `fallen_wire_curves_onto_ground`, `shock_switch_plain`, `every_switch_off_vanilla_power`.
+
+## From his walk of 0.3.0, 2026-12-01: entries for the next version
+
+His words are whole on the ledger, as two OWNER notes of 2026-12-01 on
+`RIMMANDRAKE_STAGE_SLACK_ZERO_THREE_WALK_NOW_SITTING_TRIAL`. Each entry below quotes the part that made it. None of these
+is 0.3.0 work: "These are next version changes."
+
+### "Safely retract wires": a colonist takes a broken wire back to its pole
+
+- His words: "a power pole with broken wires should have the colonist right-click action to "safely retract wires" back
+  to the pole (simply unlink). If you don't have this, and two poles are too far from each other to link, there's no way
+  to fix the dangerous sparking wire."
+- Two cases that he met on the walk. At station 43 a mast between two poles was gone, the two poles stood too far apart
+  to re-string, and nothing could clear the live wire on the ground. After the gravship landed: "poles correctly showed
+  some broken links but they could not be cured via unlink or anything else. The suggested "safely retract cables" option
+  here would clear this up too."
+- Pictures: `D:\ClaudeWork\rimmandrake\showings\walk_stage_GimmeSomeSlack_20261201_074821\his_look_station43_pole_inserted_old_wires_left.png`
+  and `his_look_station42_landed_poles_broken_links.png` in the same folder.
+
+### Link, unlink and retract are colonist jobs that take time
+
+- His words: "I also think we need to change the "link wires" to a job a colonist must achieve, just like the "safely
+  retract" as well as unlink. Laying conduit takes time, so should changing pole wire."
+- Today only re-string is a colonist job. Link and unlink act at once from the gizmo.
+
+### Shocking electrified defenses
+
+- His words: "Shocking electrified defenses, essentially a "grid" of broken cable ends you can lay out like a floor to zap
+  people passing over it."
+
+### What a zap does, and to whom: a design pass
+
+- His words: "better determination of what "zapping" does to you. Who gets stunned? Hurt? Manhunter/psychotic/enraged?
+  Animals, droids, mechanoids, humanoids. None of these should be slick, these are crude inventions as part of GSS. Do a
+  design pass to expand this idea out to add more fun."
+- Also from the walk, as a note and no change: he took a charged conduit apart, and the next remaining link zapped the
+  colonist. "This forces players to not work on "live wires," and... I think that's ok. But definitely a settings switch."
+  The switch exists ("Live wires can shock") and he passed it. "Wow, I really see the use of Switches now in electrical
+  setups with shocks included."
+
+### A live wire in a conductive liquid zaps at a distance (with FlowWorks)
+
+- His words: "connection with FlowWorks: make sure all flowworks fluids have Conductivity as a property alongside their
+  color, viscosity, mass, opacity. Then ensure leaving a live wire sitting in conductive liquid can zap at a distance, and
+  that this is displayed. Cut the power, George!"
+- Two mods. Gimme Some Slack is the acting mod: the zap is its code, and it owns the contract (`standing_rulings.md` §A
+  need that crosses two mods). FlowWorks declares the conductivity of each liquid in its own defs; its entry is on
+  `design/concepts/FlowWorks/version/next_version/README.md`.
