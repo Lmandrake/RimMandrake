@@ -1059,3 +1059,10 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CA672F28D9_BLIND   Tue Dec  1 11:05:13 PST 2026
+- files: design/specs/2026-11-30-file-carries-its-order/boundary.md (read; `src/RimMandrake/rimflow/selftest_file_order.py` already held clean mark)
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-file-carries-its-order/boundary.md` and `src/RimMandrake/rimflow/selftest_file_order.py` whole. Verified `boundary_check.py`: 9 of 9 promises covered; `selftest_file_order.py`: 7 of 9 passed (the 2 reds were macOS missing `/proc/self/cgroup` when `list_effect` runs `cmd:` checks; judged those two promises by the read alone). ACCEPTS, DOES NOT SURVIVE, LIMITS, Offline simulation, and all 9 promises are accurate. Marked `boundary.md` clean; `new_machinery_review.py holds` exited 0 on both files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CA672F28D9_BLIND
+- machine: Work Desktop; macOS lacks `/proc/self/cgroup` causing 2 `cmd:` failures in `selftest_file_order.py` (`t_a_suspected_order_is_returned_to_the_filer`, `t_the_owner_and_conductor_file_with_a_note`); `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
