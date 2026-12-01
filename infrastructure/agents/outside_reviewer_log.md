@@ -1045,3 +1045,10 @@ Outcome: CLEAN
 - what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_F5735EB259_BLIND   Tue Dec  1 10:50:58 PST 2026
+- files: design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-exit-reasons-shown-whole/boundary.md` and `src/RimMandrake/rimflow/selftest_exit_reasons_shown.py` whole. Both promises (`reasons-past-the-first-name-their-count`, `no-exit-line-cuts-its-reasons-silently`) match their named tests (`boundary_check.py`: 2 of 2; `selftest_exit_reasons_shown.py`: 0 failure(s)), and Offline simulation, ACCEPTS, and DOES NOT SURVIVE are accurate. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_F5735EB259_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
