@@ -53,6 +53,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Drops();
             LaunchWarning();
             RejoinClearsCut();
+            SeveredPoleClicks();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -537,6 +538,97 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
               Regex.IsMatch(settings, @"keepWiresOnGravship = true;\s*warnSnapAtLaunch = true;\s*shockReach = ShockReach\.All;") && Regex.IsMatch(settings, @"""keepWiresOnGravship"",\s*""warnSnapAtLaunch""\s*\}") &&
               settings.Contains(@"""Warn before wires snap at launch""") && Regex.IsMatch(settings, @"Independent\([^)]*""warnSnapAtLaunch"""),
               "Mod Settings: 'Warn before wires snap at launch' under Overhead lines, on by default, saved, reset to on, independent of the master switch");
+        }
+
+        // ------------------------------------------------------------------ clicks on the old severed pole (T_SEVERED_POLE_CLICKS_OFFLINE)
+        /// <summary>Owner, walk of 0.3.0 station 48, 2026-12-01: "Unlink All clears broken lines AND unlinks good connections too,
+        /// obviously, as now. Unlink Wire then needs to be improved so that you can click on the old severed pole and the dangerous
+        /// wires vanish. OR you can press Link Wire and click on the old severed pole and the line is restored. Period." The two
+        /// click decisions (AerialMath.LinkClick, AerialMath.UnlinkClick) are run on his scene; where the Verse half acts on them
+        /// (the two gizmos, TryLink, Restring, Unlink) is read from the source.
+        /// RULED OUT (sitting of 2026-12-01, live): "Unlink wire is broken in state". Its old float-menu row took the cut span and
+        /// both fallen halves down; the fault was the control (a menu at the cursor, where he clicked the pole on the map).</summary>
+        private static void SeveredPoleClicks()
+        {
+            void R(bool ok, string msg) { Console.WriteLine("  T_SEVERED_POLE_CLICKS_OFFLINE " + (ok ? "ok   " : "FAIL ") + msg); C(ok, msg); }
+            // his scene: masts A=1, B=2, C=3 in a row, 8 cells apart; A-B and B-C are cut, A-C is up
+            var edges = new List<(int a, int b, SpanState st)> { (1, 2, SpanState.Cut), (2, 3, SpanState.Cut), (1, 3, SpanState.Up) };
+            AnchorInfo Mast(int id, List<(int a, int b, SpanState st)> es, int max = 4) =>
+                A(id, id * 8, 0, 0, max, es.Where(e => e.a == id || e.b == id).Select(e => e.a == id ? e.b : e.a).ToArray());
+            bool CutBetween(List<(int a, int b, SpanState st)> es, int a, int b) =>
+                es.Any(e => Math.Min(e.a, e.b) == Math.Min(a, b) && Math.Max(e.a, e.b) == Math.Max(a, b) && e.st == SpanState.Cut);
+            bool Has(List<(int a, int b, SpanState st)> es, int a, int b, SpanState st) =>
+                es.Any(e => Math.Min(e.a, e.b) == Math.Min(a, b) && Math.Max(e.a, e.b) == Math.Max(a, b) && e.st == st);
+            string Show(List<(int a, int b, SpanState st)> es) => "[" + string.Join(" ", es.Select(e => $"{e.a}-{e.b}:{e.st}")) + "]";
+            List<(int, int, SpanState)> Stored(List<(int a, int b, SpanState st)> es) =>
+                es.SelectMany(e => new[] { (e.a, e.b, e.st), (e.b, e.a, e.st) }).ToList();
+
+            // Link wire from A onto the old severed pole B: the span is restored (TryLink: Restring, then the rejoin rule)
+            LinkAct act = AerialMath.LinkClick(Mast(1, edges), Mast(2, edges), 20, CutBetween(edges, 1, 2), out LinkVerdict v);
+            R(act == LinkAct.Restore && v == LinkVerdict.Ok, $"Link wire on the old severed pole restores the cut span (read {act}, {v}; the old rule read Refuse, AlreadyLinked)");
+            LinkAct back = AerialMath.LinkClick(Mast(2, edges), Mast(1, edges), 20, CutBetween(edges, 2, 1), out LinkVerdict vb);
+            R(back == LinkAct.Restore && vb == LinkVerdict.Ok, $"the same click from the severed pole's side restores it too (read {back}, {vb})");
+            var restored = edges.Select(e => Math.Min(e.a, e.b) == 1 && Math.Max(e.a, e.b) == 2 ? (a: e.a, b: e.b, st: SpanState.Up) : e).ToList();
+            List<(int A, int B)> gone = AerialMath.CutSpansRejoined(Stored(restored), 1, true);
+            restored.RemoveAll(e => gone.Contains((Math.Min(e.a, e.b), Math.Max(e.a, e.b))));
+            R(Has(restored, 1, 2, SpanState.Up) && Has(restored, 1, 3, SpanState.Up) && !restored.Any(e => e.st == SpanState.Cut),
+              $"after the restore A-B is one good span, A-C stays up and no cut span is left (B-C's ends are joined again; read {Show(restored)})");
+            // what still refuses, and what does not
+            LinkAct up = AerialMath.LinkClick(Mast(1, edges), Mast(3, edges), 20, CutBetween(edges, 1, 3), out LinkVerdict vu);
+            R(up == LinkAct.Refuse && vu == LinkVerdict.AlreadyLinked, $"Link wire on a pole whose span to this one is up is refused as before (read {up}, {vu})");
+            AnchorInfo roofed = Mast(2, edges); roofed.Roofed = true;
+            LinkAct ra = AerialMath.LinkClick(Mast(1, edges), roofed, 20, true, out LinkVerdict vr);
+            R(ra == LinkAct.Refuse && vr == LinkVerdict.Roofed, $"a roof over the severed pole refuses the restore, as the re-string job does (read {ra}, {vr})");
+            LinkAct full = AerialMath.LinkClick(Mast(1, edges, 2), Mast(2, edges, 2), 20, true, out LinkVerdict vf);
+            R(full == LinkAct.Restore && vf == LinkVerdict.Ok, $"an anchor with every insulator in use still restores its own cut span (read {full}, {vf})");
+            LinkAct shortR = AerialMath.LinkClick(Mast(1, edges), Mast(2, edges), 4, true, out LinkVerdict vs);
+            R(shortR == LinkAct.Restore && vs == LinkVerdict.Ok, $"a range setting made shorter since does not refuse the restore of a span that stands (read {shortR}, {vs})");
+            AnchorInfo foreign = Mast(2, edges); foreign.Faction = 3;
+            LinkAct fa = AerialMath.LinkClick(Mast(1, edges), foreign, 20, true, out LinkVerdict vfo);
+            R(fa == LinkAct.Refuse && vfo == LinkVerdict.Foreign, $"another faction's pole is never restored to (read {fa}, {vfo})");
+            // no cut span between the two: LinkClick is CanLink, case for case
+            int same = 0, n = 0;
+            foreach (AnchorInfo x in new[] { A(1, 0, 0), A(1, 0, 0, 0, 1, 9), A(1, 0, 0, 0, 4, 2), A(1, 0, 0, 3) })
+                foreach (AnchorInfo y in new[] { A(2, 5, 0), A(2, 25, 0), A(1, 0, 0), A(2, 5, 0, 0, 1, 9), A(2, 5, 0, 3), new AnchorInfo { Id = 2, X = 5, Roofed = true, MaxLinks = 4 }, new AnchorInfo { Id = 2, X = 5, IsAnchor = false } })
+                {
+                    n++;
+                    LinkVerdict want = AerialMath.CanLink(x, y, 20);
+                    LinkAct got = AerialMath.LinkClick(x, y, 20, false, out LinkVerdict gv);
+                    if (gv == want && got == (want == LinkVerdict.Ok ? LinkAct.String : LinkAct.Refuse)) same++;
+                }
+            R(same == n && n == 28, $"with no cut span between the two, a Link wire click is CanLink's verdict in {same} of {n} cases");
+
+            // Unlink wire from A, click on the old severed pole B: that span alone goes (Unlink: its link and both fallen halves)
+            R(AerialMath.UnlinkClick(Mast(1, edges), Mast(2, edges)) && AerialMath.UnlinkClick(Mast(2, edges), Mast(1, edges)), "Unlink wire accepts a click on the old severed pole, from either end");
+            var after = edges.Where(e => !(Math.Min(e.a, e.b) == 1 && Math.Max(e.a, e.b) == 2)).ToList();
+            R(Has(after, 2, 3, SpanState.Cut) && Has(after, 1, 3, SpanState.Up) && after.Count == 2, $"the click takes A-B alone: B-C stays cut and A-C stays up (read {Show(after)})");
+            R(AerialMath.UnlinkClick(Mast(1, edges), Mast(3, edges)), "Unlink wire accepts a click on a pole whose span is up (one good wire taken down, as before)");
+            R(!AerialMath.UnlinkClick(Mast(1, edges), A(4, 40, 0)) && !AerialMath.UnlinkClick(Mast(1, edges), Mast(1, edges)) &&
+              !AerialMath.UnlinkClick(Mast(1, edges), new AnchorInfo { Id = 2, IsAnchor = false }),
+              "Unlink wire refuses a pole this one holds no span to, itself, and a thing that is no anchor");
+
+            // where the Verse-bound half acts
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            R(dir != null, "found Source/Aerial for the click bindings");
+            if (dir == null) return;
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string verdict = Regex.Match(anchor, @"public static LinkVerdict Verdict\(CompAerialAnchor a, Thing b, out LinkAct act\)[\s\S]*?\n        \}").Value;
+            R(verdict.Contains("AerialMath.LinkClick(") && verdict.Contains("SpanState.Cut"), "the Link wire verdict is AerialMath.LinkClick, told whether the span between the two is cut");
+            string tryLink = Regex.Match(anchor, @"public static LinkVerdict TryLink\([\s\S]*?\n        \}").Value;
+            R(Regex.IsMatch(tryLink, @"act == LinkAct\.Restore[\s\S]*?Restring\(a, b\)[\s\S]*?ClearRejoinedCuts\(a\);"), "TryLink puts a cut span back up with Restring (its fallen halves go) and then runs the rejoin rule");
+            string restring = Regex.Match(anchor, @"public static bool Restring\([\s\S]*?\n        \}").Value;
+            R(restring.Contains("a.fallen.RemoveAll(f => f.cutPartner == b.thingIDNumber);") && restring.Contains("b.fallen.RemoveAll(f => f.cutPartner == a.thingIDNumber);") &&
+              restring.Contains("SpanState.Up") && restring.Contains("Changed(a, b);"), "Restring sets the span up and takes both fallen halves");
+            string gizmos = Regex.Match(anchor, @"public override IEnumerable<Gizmo> CompGetGizmosExtra\(\)[\s\S]*?\n        \}\r?\n").Value;
+            string unlinkWire = Regex.Match(gizmos, @"defaultLabel = pipe \? ""Unlink pipe span"" : ""Unlink wire"",[\s\S]*?\n                \};").Value;
+            R(unlinkWire.Contains("Find.Targeter.BeginTargeting(") && unlinkWire.Contains("AerialMath.UnlinkClick(") && Regex.IsMatch(unlinkWire, @"Unlink\(this, \w+\)") &&
+              !unlinkWire.Contains("FloatMenu"),
+              "Unlink wire is a click target on the map (the pole at the span's other end), not a menu at the cursor");
+            string linkWire = Regex.Match(gizmos, @"defaultLabel = pipe \? ""Link pipe span"" : ""Link wire"",[\s\S]*?\n            \};").Value;
+            R(linkWire.Contains("Verdict(this, t.Thing) == LinkVerdict.Ok") && linkWire.Contains("TryLink(this, t.Thing)") && linkWire.Contains("SpanState.Cut"),
+              "Link wire offers every pole its verdict allows, the old severed pole among them, and stays enabled on a full anchor that holds a cut span");
+            R(gizmos.Contains("action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o); },"),
+              "Unlink all takes down every span of the anchor, cut or up, as before");
         }
 
         // ------------------------------------------------------------------ a link rejoins a cut span (T_REJOIN_CLEARS_CUT_OFFLINE)

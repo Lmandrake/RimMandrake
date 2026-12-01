@@ -357,21 +357,37 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         }
 
         // ------------------------------------------------------------------ topology changes (all re-seed both ends)
-        public static LinkVerdict Verdict(CompAerialAnchor a, Thing b)
+        public static LinkVerdict Verdict(CompAerialAnchor a, Thing b) => Verdict(a, b, out _);
+
+        /// <summary>The verdict of a "Link wire" click from <paramref name="a"/> onto <paramref name="b"/>, and what an Ok click
+        /// does: a new span, or the cut span between the two put back up (AerialMath.LinkClick; owner, station 48, 2026-12-01).</summary>
+        public static LinkVerdict Verdict(CompAerialAnchor a, Thing b, out LinkAct act)
         {
+            act = LinkAct.Refuse;
             // GPT source read 2026-10-06 A5: either end destroyed while the targeter was open
             if (a == null || !a.Spawned || b == null || !b.Spawned) return LinkVerdict.Gone;
             // GPT review 2026-10-08 #16: a span never joins two maps (LivePartners would ignore it, leaving a dead slot)
             if (a.Map != b.Map) return LinkVerdict.Gone;
-            AnchorInfo bi = Of(b) is CompAerialAnchor bb ? bb.Info() : new AnchorInfo { Id = b.thingIDNumber, X = b.Position.x, Z = b.Position.z, Faction = FactionKey(b), IsAnchor = false };
-            return AerialMath.CanLink(a.Info(), bi, a.Range);
+            CompAerialAnchor bb = Of(b);
+            AnchorInfo bi = bb != null ? bb.Info() : new AnchorInfo { Id = b.thingIDNumber, X = b.Position.x, Z = b.Position.z, Faction = FactionKey(b), IsAnchor = false };
+            bool cutBetween = bb != null && a.LinkTo(bb)?.state == SpanState.Cut && bb.LinkTo(a) != null;
+            act = AerialMath.LinkClick(a.Info(), bi, a.Range, cutBetween, out LinkVerdict v);
+            return v;
         }
 
         public static LinkVerdict TryLink(CompAerialAnchor a, Thing target)
         {
-            LinkVerdict v = Verdict(a, target);
+            LinkVerdict v = Verdict(a, target, out LinkAct act);
             if (v != LinkVerdict.Ok) return v;
             CompAerialAnchor b = Of(target);
+            if (act == LinkAct.Restore)
+            {
+                // the old severed pole: the cut span goes back up as one good span and its fallen halves go (Restring), then the
+                // rejoin rule takes down any other cut span whose ends this joins again
+                if (!Restring(a, b)) return LinkVerdict.AlreadyLinked;
+                ClearRejoinedCuts(a);
+                return v;
+            }
             int now = Find.TickManager.TicksGame;
             // a cable that fell toward this very anchor is the one being strung again
             a.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == b.Position);
@@ -483,7 +499,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     ? "Hang an overhead pipe from this pole to another of your pipe poles within " + Range.ToString("0") +
                       " cells. The span crosses pits, trenches and canals; it is not walkable. The poles must stand under open sky."
                     : "String an overhead wire from this anchor to another of your masts or brackets within " +
-                      Range.ToString("0") + " cells. Linked anchors share one power grid. Wires may pass over roofed rooms; the anchors themselves must stand under open sky.",
+                      Range.ToString("0") + " cells. Linked anchors share one power grid. Wires may pass over roofed rooms; the anchors themselves must stand under open sky." +
+                      " Click an anchor whose wire to this one was cut to put that wire back up.",
                 icon = IconLink,
                 action = () => Find.Targeter.BeginTargeting(new TargetingParameters
                 {
@@ -495,7 +512,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (v != LinkVerdict.Ok) Messages.Message("Cannot link: " + VerdictText(v, Kind), parent, MessageTypeDefOf.RejectInput, false);
                     else SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 }),
-                Disabled = links.Count >= MaxLinks,
+                // a full anchor that holds a cut span stays enabled: its old severed pole is still a target (the span is restored)
+                Disabled = links.Count >= MaxLinks && !links.Any(l => l.state == SpanState.Cut && l.other != null),
                 disabledReason = "All " + MaxLinks + " insulators are in use.",
             };
             if (links.Count > 0)
@@ -503,14 +521,20 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 yield return new Command_Action
                 {
                     defaultLabel = pipe ? "Unlink pipe span" : "Unlink wire",
-                    defaultDesc = pipe ? "Take down one pipe span (it is lowered and stacked, not dropped)." : "Take down one wire (the cable is coiled, not dropped).",
+                    defaultDesc = pipe
+                        ? "Take down one pipe span: click the pole at its other end (it is lowered and stacked, not dropped)."
+                        : "Take down one wire: click the anchor at its other end. A cut wire's fallen halves go with it (the cable is coiled, not dropped).",
                     icon = IconUnlink,
-                    action = () => Find.WindowStack.Add(new FloatMenu(links.Where(l => l.other != null).Select(l =>
+                    // owner, walk of 0.3.0 station 48, 2026-12-01: "Unlink Wire then needs to be improved so that you can click on the
+                    // old severed pole and the dangerous wires vanish". It was a menu at the cursor; a click on the pole only closed it.
+                    action = () => Find.Targeter.BeginTargeting(new TargetingParameters
                     {
-                        CompAerialAnchor o = l.other;
-                        return new FloatMenuOption(o.parent.LabelShortCap + " (" + o.Position.x + ", " + o.Position.z + ")" + (l.state == SpanState.Cut ? " - cut" : ""),
-                            () => Unlink(this, o));
-                    }).ToList())),
+                        canTargetBuildings = true, canTargetPawns = false, canTargetItems = false, mapObjectTargetsMustBeAutoAttackable = false,
+                        validator = t => Of(t.Thing) is CompAerialAnchor o && AerialMath.UnlinkClick(Info(), o.Info()),
+                    }, t =>
+                    {
+                        if (Of(t.Thing) is CompAerialAnchor o && AerialMath.UnlinkClick(Info(), o.Info()) && Unlink(this, o)) SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                    }),
                 };
                 yield return new Command_Action
                 {

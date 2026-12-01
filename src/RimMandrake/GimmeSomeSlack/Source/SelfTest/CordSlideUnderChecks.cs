@@ -12,6 +12,10 @@
 //   under    a conduit run that goes on UNDER it (the walk's case) draws no device stub on a face midpoint: it enters at a
 //            corner like a lead, at a diagonal
 //   default  a device with no declaration keeps the slide point (the checks above, and SideKept below)
+//   inside   (owner, walk of 0.3.0 station 47, 2026-12-01: "the cable is NOT handled right. The one thing that was requested
+//            shows NO change at all") past the corner the cord goes on along the DIAGONAL to the device's middle, between two
+//            pipe arms. The first fix stopped reading at the footprint's edge: the cord crossed at the corner, then ran along
+//            the cell's edge to the port midpoint and in along that port's arm, so on screen it still ended at a pipe flange.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -116,6 +120,56 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return best;
         }
 
+        /// <summary>How deep a pipe port's arm reaches in from its cell-edge midpoint, and how near a cord may come to it, cells.</summary>
+        private const double ArmDepth = 0.3, ArmGap = 0.1;
+
+        /// <summary>The least distance from the part of a cord INSIDE the footprint to a pipe arm (the ArmDepth cell in from each
+        /// port midpoint), over every strand that ends inside m; the count of such strands; the worst strand's inside points.</summary>
+        private static double ArmClearance(List<LaidPiece> ps, MachineInfo m, out int strands, out string worst)
+        {
+            double best = double.MaxValue;
+            strands = 0; worst = "";
+            foreach (CordStrand s in ps.SelectMany(p => p.Strands).Where(s => !s.OverFace))
+            {
+                List<V2> q = new List<V2>(s.Pts);
+                if (RectD(m, q[q.Count - 1]) > 0) q.Reverse();
+                if (RectD(m, q[q.Count - 1]) > 0) continue;
+                strands++;
+                int i = q.Count - 1;
+                while (i > 0 && RectD(m, q[i]) <= 0) i--;
+                double mine = double.MaxValue;
+                for (int k = i + 1; k < q.Count; k++)
+                    foreach (V2 port in PortMidpoints(m))
+                    {
+                        V2 inward = port.X <= m.X0 + 1e-9 ? new V2(1, 0) : port.X >= m.X0 + m.W - 1e-9 ? new V2(-1, 0) : port.Z <= m.Z0 + 1e-9 ? new V2(0, 1) : new V2(0, -1);
+                        V2 d = q[k] - port;
+                        double t = Math.Max(0, Math.Min(ArmDepth, d.X * inward.X + d.Z * inward.Z));
+                        mine = Math.Min(mine, V2.Dist(q[k], port + inward * t));
+                    }
+                if (mine < best)
+                {
+                    best = mine;
+                    worst = string.Join(" ", q.GetRange(i, q.Count - i).Where((v, n) => n % 3 == 0).Select(v => $"({v.X:0.00},{v.Z:0.00})"));
+                }
+            }
+            return best;
+        }
+
+        /// <summary>Station 47 of the walk of 0.3.0: a battery's conduit run along z 10 from x 4 to x 16 that goes on THROUGH under a
+        /// 1x1 pump at (10,10) and out the other side (vanilla hooks the pump to the conduit under it).</summary>
+        private static CordWorld ThroughScene(out MachineInfo pump)
+        {
+            var wd = new CordWorld(24, 24);
+            for (int x = 4; x <= 16; x++) wd.SetConduit(new Cell(x, 10));
+            wd.SetBlocked(new Cell(3, 10), BlockKind.Device);
+            wd.Machines.Add(new MachineInfo { Id = "bat", Kind = MachineKind.Battery, X0 = 3, Z0 = 10, Hookups = new List<Cell> { new Cell(4, 10) } });
+            pump = new MachineInfo { Id = "pump", Kind = MachineKind.Consumer, X0 = 10, Z0 = 10, W = 1, H = 1 };
+            wd.SetBlocked(new Cell(10, 10), BlockKind.Device);
+            pump.Hookups.Add(new Cell(10, 10));
+            wd.Machines.Add(pump);
+            return wd;
+        }
+
         /// <summary>A battery's run along z 4 from x 2 to x 20 (it goes on past the junction), a branch of `len` cells north from
         /// x 11, a 1x1 pump on the branch's end (the live scene of cord_entry_pump_live.py).</summary>
         private static CordWorld TBranchScene(int len, out MachineInfo pump)
@@ -208,6 +262,30 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     }
                     Check(tEnds >= 3 && tBad == 0, $"corners, T branch: {tBad}/{tEnds} cords from a branch off a through run cross off a corner or near a port" + (tMsg.Count > 0 ? ": " + string.Join("; ", tMsg.Take(6)) : ""));
                     Console.WriteLine($"  slideunder corners, T branch: {tEnds} ends, {tBad} off a corner or near a port");
+                }
+                // inside (station 47 of the walk of 0.3.0, 2026-12-01, the owner's own look after the first fix): past the corner the
+                // cord ran along the cell's edge to the port midpoint and in along the port's arm
+                {
+                    int n = 0, bad = 0;
+                    var iMsg = new List<string>();
+                    void Read(string tag, CordWorld w, MachineInfo pump)
+                    {
+                        pump.DefName = Def;
+                        double gap = ArmClearance(new CordBuilder().Build(w, new BuildOptions(), c => true), pump, out int strands, out string worst);
+                        n += strands;
+                        if (strands == 0 || gap < ArmGap) { bad++; iMsg.Add($"{tag}: {strands} strands, {gap:0.00} from a pipe arm: {worst}"); }
+                    }
+                    { CordWorld w = ThroughScene(out MachineInfo pump); Read("through 1x1", w, pump); }
+                    foreach (int len in new[] { 1, 2, 3 }) { CordWorld w = TBranchScene(len, out MachineInfo pump); Read("branch " + len, w, pump); }
+                    foreach (bool under in new[] { false, true })
+                        for (int side = 0; side < 4; side++)
+                        {
+                            MachineInfo pump;
+                            CordWorld w = under ? UnderScene(side, 1, 1, out pump) : Scene(side, 1, 1, out pump);
+                            Read((under ? "under" : "beside") + " 1x1 side " + side, w, pump);
+                        }
+                    Check(n >= 12 && bad == 0, $"corners, inside: {bad} of 12 scenes run a cord along a pipe arm inside the footprint (nearer than {ArmGap} cell)" + (iMsg.Count > 0 ? ": " + string.Join("; ", iMsg.Take(4)) : ""));
+                    Console.WriteLine($"  slideunder corners, inside: {n} strands, {bad} scenes with a cord on a pipe arm");
                 }
                 // default: the same pump with no declaration keeps the slide point (0.18 into the cell), as before the contract
                 int kept = 0, all = 0;

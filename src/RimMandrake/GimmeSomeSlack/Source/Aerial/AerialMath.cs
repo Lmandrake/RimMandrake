@@ -26,6 +26,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     public enum SpanState { Up, Cut }
 
     public enum LinkVerdict { Ok, Self, AlreadyLinked, OutOfRange, FullA, FullB, Foreign, NotAnchor, Roofed, Gone, WrongKind }
+    /// <summary>What a "Link wire" click does: nothing, a new span, or the cut span between the two anchors put back up.</summary>
+    public enum LinkAct { Refuse, String, Restore }
 
     /// <summary>PIPE_POLES_BUILD_SAG_WITH_SUBSTANCE phase 4: what an overhead span carries. Power (masts, lamp masts, wall
     /// brackets: joins power nets) or Pipe (FlowWorks pipe poles: no power, a thicker, stiffer span). Set per anchor def on
@@ -314,6 +316,28 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (b.Linked.Count >= b.MaxLinks) return LinkVerdict.FullB;
             return LinkVerdict.Ok;
         }
+
+        /// <summary>What a "Link wire" click from <paramref name="a"/> onto <paramref name="b"/> does (owner, walk of 0.3.0
+        /// station 48, 2026-12-01: "you can press Link Wire and click on the old severed pole and the line is restored. Period.").
+        /// A new span where CanLink allows one (String). Where the two already hold a span and it is Cut
+        /// (<paramref name="cutBetween"/>): that span goes back up (Restore). Its insulator is held already and its length was
+        /// accepted when it was strung, so a full anchor and a shorter range setting do not refuse it; a roof over either anchor
+        /// does (the re-string job's own rule). Anything else is refused with CanLink's verdict.</summary>
+        public static LinkAct LinkClick(AnchorInfo a, AnchorInfo b, double range, bool cutBetween, out LinkVerdict verdict)
+        {
+            verdict = CanLink(a, b, range);
+            if (verdict == LinkVerdict.Ok) return LinkAct.String;
+            if (verdict != LinkVerdict.AlreadyLinked || !cutBetween) return LinkAct.Refuse;
+            if (a.Roofed || b.Roofed) { verdict = LinkVerdict.Roofed; return LinkAct.Refuse; }
+            verdict = LinkVerdict.Ok;
+            return LinkAct.Restore;
+        }
+
+        /// <summary>An "Unlink wire" click from <paramref name="a"/> onto <paramref name="b"/> takes a span down exactly when the
+        /// two hold one, up or cut (owner, station 48, 2026-12-01: "Unlink Wire then needs to be improved so that you can click
+        /// on the old severed pole and the dangerous wires vanish"). Every other span of either anchor stays.</summary>
+        public static bool UnlinkClick(AnchorInfo a, AnchorInfo b) =>
+            a != null && b != null && a.Id != b.Id && a.IsAnchor && b.IsAnchor && (a.Linked.Contains(b.Id) || b.Linked.Contains(a.Id));
 
         /// <summary>Auto-link on build: the nearest anchor this one may link to, or -1. Ties break on the lower id.
         /// An anchor that is already wired to a neighbour at least as near as that pick links nothing more: anchors built

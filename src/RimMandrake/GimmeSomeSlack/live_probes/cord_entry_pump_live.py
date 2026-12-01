@@ -14,10 +14,15 @@ READ    the rect census (GimmeSomeSlackProbe "rect:", stride 1): every polyline 
         its entry point = where it crosses into the footprint (the last vertex outside before the first inside one, or
         the end itself). The node list: device stubs in the device's neighbour cells. The declared defs
         (CordEntryRegistry.CornerDefs).
+        INSIDE the footprint (owner, walk of 0.3.0 station 47, 2026-12-01: "NO change at all"; the first fix moved only the
+        edge crossing, and the cord then ran along the cell's edge and up a pipe arm to the middle): the least distance from
+        the part of each polyline inside the footprint to a pipe arm (the 0.3 cell inward of each port midpoint).
 SUCCESS each pump has >= 1 entry, every entry <= 0.2 cell from a footprint corner and >= 0.35 from every port midpoint,
-        and no device stub beside it; RM_LiquidPump is in CornerDefs.
-CONTROL the Heater has >= 1 entry < 0.2 from a port midpoint (a device stub on its face): the reading can see the fault;
-        if it cannot, the run is APPARATUS FAULT, never a pass.
+        no cord inside its footprint nearer than 0.1 cell to a pipe arm, and no device stub beside it; RM_LiquidPump is in
+        CornerDefs.
+CONTROL the Heater has >= 1 entry < 0.2 from a port midpoint (a device stub on its face) AND a cord inside its footprint
+        nearer than 0.1 to an arm line: both readings can see the fault; if either cannot, the run is APPARATUS FAULT,
+        never a pass.
 FORBID  an exception from GimmeSomeSlack in the warning log during the run.
 END     the rect is destroyed.
 
@@ -72,6 +77,45 @@ def entries(polys, fp):
             elif first_in > 0:
                 out.append(tuple(walk[first_in - 1]))
     return out
+
+
+ARM_DEPTH, ARM_GAP = 0.3, 0.1
+
+
+def seg_dist(a, b, c, d):
+    """Least distance between segments ab and cd (sampled: both are short)."""
+    best = 9.0
+    for i in range(13):
+        p = (a[0] + (b[0] - a[0]) * i / 12.0, a[1] + (b[1] - a[1]) * i / 12.0)
+        for j in range(13):
+            q = (c[0] + (d[0] - c[0]) * j / 12.0, c[1] + (d[1] - c[1]) * j / 12.0)
+            best = min(best, math.hypot(p[0] - q[0], p[1] - q[1]))
+    return best
+
+
+def arm_gap(polys, fp):
+    """Least distance from cord INSIDE the footprint to a pipe arm; None when no cord is inside it."""
+    x0, z0, w, h = fp
+    cx, cz = x0 + w / 2.0, z0 + h / 2.0
+    arms = []
+    for p in ports(fp):
+        dx, dz = (0, 0)
+        if p[1] == z0: dz = 1
+        elif p[1] == z0 + h: dz = -1
+        elif p[0] == x0: dx = 1
+        else: dx = -1
+        arms.append((p, (p[0] + dx * ARM_DEPTH, p[1] + dz * ARM_DEPTH)))
+    best, at = None, None
+    for poly in polys or []:
+        for i in range(1, len(poly or [])):
+            a, b = poly[i - 1], poly[i]
+            if outside(fp, a) > 0 or outside(fp, b) > 0:
+                continue
+            for c, d in arms:
+                g = seg_dist(a, b, c, d)
+                if best is None or g < best:
+                    best, at = g, [round(a[0], 3), round(a[1], 3)]
+    return (None if best is None else round(best, 3)), at
 
 
 def judge(ent, fp):
@@ -151,7 +195,8 @@ def main(argv=None):
         res = {}
         for k, fp in devs.items():
             near = [n for n in nodes if n.get("t") == "stub_device" and outside(fp, (n["c"][0] + 0.5, n["c"][1] + 0.5)) <= 1.0]
-            res[k] = {"entries": judge(entries(polys, fp), fp), "deviceStubs": len(near),
+            gap, gap_at = arm_gap(polys, fp)
+            res[k] = {"entries": judge(entries(polys, fp), fp), "deviceStubs": len(near), "armGap": gap, "armGapAt": gap_at,
                       "polys": [[[round(q[0], 3), round(q[1], 3)] for q in poly] for poly in polys
                                 if poly and min(outside(fp, q) for q in poly) <= 0.6],
                       "nodes": [n for n in nodes if outside(fp, (n["c"][0] + 0.5, n["c"][1] + 0.5)) <= 1.5]}
@@ -171,6 +216,11 @@ def main(argv=None):
         rec["outcome"] = "APPARATUS FAULT"
         rec["why"] = "the control (an undeclared Heater over conduit) shows no entry on a port midpoint: the reading cannot see the fault"
         return finish(rec, a.out, 3)
+    hg = rec["devices"]["heater"]["armGap"]
+    if hg is None or hg >= ARM_GAP:
+        rec["outcome"] = "APPARATUS FAULT"
+        rec["why"] = "the control (an undeclared Heater over conduit) shows no cord on an arm line inside its footprint (gap %s): the inside reading cannot see the fault" % hg
+        return finish(rec, a.out, 3)
     bad = []
     for k in ("pump_u", "pump_b"):
         d = rec["devices"][k]
@@ -179,6 +229,10 @@ def main(argv=None):
         for e in d["entries"]:
             if e["corner"] > 0.2 or e["port"] < 0.35:
                 bad.append("%s: entry %s is %.2f from a corner, %.2f from a port" % (k, e["at"], e["corner"], e["port"]))
+        if d["armGap"] is None:
+            bad.append("%s: no cord read inside its footprint" % k)
+        elif d["armGap"] < ARM_GAP:
+            bad.append("%s: a cord inside its footprint lies %.2f cell from a pipe arm, at %s" % (k, d["armGap"], d["armGapAt"]))
         if d["deviceStubs"]:
             bad.append("%s: %d device stubs beside it" % (k, d["deviceStubs"]))
     if "RM_LiquidPump" not in json.dumps(rec.get("cornerDefs")):

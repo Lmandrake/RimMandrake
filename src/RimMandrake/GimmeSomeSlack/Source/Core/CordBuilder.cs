@@ -4888,23 +4888,35 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 else lamp.AddRange(ext);
                 return lamp;
             }
-            if (slide)
+            if (CordEntry.AtCorners(m.DefName) && !m.HasHome)
             {
-                // Ordinary machines carry their diagonal under the flange.
-                V2 dia = CordGraph.SlideArrive(m, tip, into), mid = tip + dia * SlideCarry;
-                int k0 = Math.Max(1, (int)Math.Ceiling(SlideCarry / 0.05));
-                for (int i = 1; i <= k0; i++) ext.Add(tip + (mid - tip) * (i / (double)k0));
-                tip = mid;
+                // a device with a pipe port on every side (a pump): straight on from the corner to the middle, between two pipe arms. The run
+                // to the middle is IN VIEW between the arms of such art, so it takes no turn onto the way in: the last CentroidApproach cell
+                // lay on a port's arm, and the cord read as coming in through a pipe connector (owner, walk of 0.3.0 station 47,
+                // 2026-12-01: "the cable is NOT handled right"). Its plug lies on the same line (EndDecor), so SeatPlugTails keeps the run.
+                int kc = Math.Max(1, (int)Math.Ceiling(V2.Dist(tip, c) / 0.05));
+                for (int i = 1; i <= kc; i++) ext.Add(tip + (c - tip) * (i / (double)kc));
             }
-            // Continue along the actual way in to the art base. In particular,
-            // do not add a cardinal hook over the last CentroidApproach cells.
-            double approach = CentroidApproach;
-            V2 pre = c - into * approach;
-            double d1 = V2.Dist(tip, pre);
-            int k1 = Math.Max(1, (int)Math.Ceiling(d1 / 0.05));
-            for (int i = 1; i <= k1; i++) ext.Add(tip + (pre - tip) * (i / (double)k1));
-            for (double d = 0.05; d < approach - 0.02; d += 0.05) ext.Add(pre + into * d);
-            ext.Add(c);
+            else
+            {
+                if (slide)
+                {
+                    // Ordinary machines carry their diagonal under the flange.
+                    V2 dia = CordGraph.SlideArrive(m, tip, into), mid = tip + dia * SlideCarry;
+                    int k0 = Math.Max(1, (int)Math.Ceiling(SlideCarry / 0.05));
+                    for (int i = 1; i <= k0; i++) ext.Add(tip + (mid - tip) * (i / (double)k0));
+                    tip = mid;
+                }
+                // Continue along the actual way in to the art base. In particular,
+                // do not add a cardinal hook over the last CentroidApproach cells.
+                double approach = CentroidApproach;
+                V2 pre = c - into * approach;
+                double d1 = V2.Dist(tip, pre);
+                int k1 = Math.Max(1, (int)Math.Ceiling(d1 / 0.05));
+                for (int i = 1; i <= k1; i++) ext.Add(tip + (pre - tip) * (i / (double)k1));
+                for (double d = 0.05; d < approach - 0.02; d += 0.05) ext.Add(pre + into * d);
+                ext.Add(c);
+            }
             if (m.HasHome)
             {
                 // on from the device's own cell straight into its wall, ending under the wall's centre
@@ -5111,7 +5123,9 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 }
                 tip = atS ? first[0] : first[first.Count - 1];
                 V2 a = atS ? first[Math.Min(first.Count - 1, 1)] : first[Math.Max(0, first.Count - 2)];
-                V2 plugInto = Snap4(tip - a);
+                // a corner-entry device's plug lies on its cord's own diagonal, between two pipe arms: squared to a side it lay along a pipe arm,
+                // and SeatPlugTails then laid the cord's last third of a cell along that arm (station 47, 2026-12-01)
+                V2 plugInto = mi != null && CordEntry.AtCorners(mi.DefName) && (tip - a).Len > 1e-9 ? (tip - a).Norm() : Snap4(tip - a);
                 piece.Decals.Add(new CordDecal(DecalKind.Plug, tip - plugInto * (PlugScale * 0.25), Math.Atan2(plugInto.Z, plugInto.X), PlugScale));
             }
             else if (nd.Type == NodeType.Junction && opt.PileFor(nd.Cell) == PileArt.Strips)
