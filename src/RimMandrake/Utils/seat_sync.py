@@ -780,13 +780,15 @@ def reset_merging(g: Git, head: str, target: str, keep: list[str] | None = None)
         try:
             note = reset_keep(g, head, target, keep)
         except Refused:
-            if g.run("rev-parse", "HEAD").strip() != target:   # the branch did not move: the old index goes back
+            if g.run("rev-parse", "HEAD").strip() == head:   # only the old HEAD owns the pre-carry index
                 back = "".join((f"{it['index'].split()[0]} {it['index'].split()[1]}\t{it['path']}\0" if it["index"]
                                 else f"0 {'0' * 40}\t{it['path']}\0") for it in items)
                 g.run("update-index", "-z", "--index-info", inp=back)
             raise
     except Refused as e:
-        if g.run("rev-parse", "HEAD").strip() == target:   # it moved after all (a displaced commit): carries are right
+        # Undo only while HEAD is still the one we carried from. A concurrent checkout can write the same bytes
+        # as the carry, so a byte comparison alone would let _uncarry remove lines from that checkout.
+        if g.run("rev-parse", "HEAD").strip() != head:
             raise
         undo = _undo_carries(g, items, park)
         if isinstance(e, DirtyConflict):

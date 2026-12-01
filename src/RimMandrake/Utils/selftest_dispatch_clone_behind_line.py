@@ -8,8 +8,11 @@ the next tick opened the alarm 22 times 2026-11-16..11-24 (ops_watch/series/matu
 86 min on 2026-11-19. `5` as an argument replays the instance's line and fails; with no argument the shipped rule is read
 from ops_watch_rules.json."""
 import json
+import os
 import sys
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 FIXTURE_ROOT = Path(__file__).resolve().parents[1] / "rimflow/fixtures/settings"
 
@@ -36,6 +39,20 @@ def main(argv):
         check(not OW._cmp(blip, rule["op"], line), "a one-tick lag of %.1f min does not alarm (line %s %g)" % (blip, rule["op"], line))
     for stuck in (40.0, 86.1):
         check(OW._cmp(stuck, rule["op"], line), "a clone stuck %.1f min behind alarms (line %s %g)" % (stuck, rule["op"], line))
+    # RIMMANDRAKE_FIND_WHAT_DROPPED_REVIEW_RECORD_LINE_DISPATCH_CLONE_STUCK: a clone stuck by a refused sync said only
+    # "behind 52"; the refusal (its text and the path) was in the reading's clone_sync and never reached the alarm line
+    refusal = ("sync: REFUSED: 1 dirty file(s) really overlap upstream's change: "
+               "infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl")
+    now = 1796155358
+    with tempfile.TemporaryDirectory() as td:
+        Path(td, "reading.json").write_text(json.dumps({
+            "at": now, "clone_sync": refusal,
+            "clone": {"measured": True, "behind": 52, "ahead": 0, "behind_min": 40.0, "level_pac": "12:02 PM"},
+            "hand_acts": {"overdue": 0}}), encoding="utf-8")
+        with patch.dict(os.environ, {"RM_MATURATION_DISPATCH_DIR": td}):
+            got = OW.c_maturation(now, {}, {})["maturation.clone_behind_min"]
+    check(got.get("v") == 40.0 and (got.get("x") or {}).get("sync") == refusal,
+          "the clone alarm's reading carries the complete refusal: %r" % (got.get("x"),))
     print("FAIL %d" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 

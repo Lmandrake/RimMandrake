@@ -3919,7 +3919,8 @@ def c_maturation(now, rules, ctx):
             "no hand_acts block in %s (%s)" % (p, rd.get("hand_acts_error") or "maturation_hands.observe did not run"))
         c = rd.get("clone") or {}       # the dispatch clone the timers run from, measured by the same tick
         out["maturation.clone_behind_min"] = M(c["behind_min"], "min", behind=c.get("behind"), ahead=c.get("ahead"),
-                                               level=c.get("level_pac")) if c.get("measured") else U(
+                                               level=c.get("level_pac"),
+                                               sync=str(rd.get("clone_sync") or "")) if c.get("measured") else U(
             "the dispatch clone: %s" % (c.get("why") or "no clone reading in %s" % p))
     except Exception as e:  # noqa: BLE001
         out[INGAME_VISIT_OWED_KEY] = U("%s: %s" % (type(e).__name__, e))

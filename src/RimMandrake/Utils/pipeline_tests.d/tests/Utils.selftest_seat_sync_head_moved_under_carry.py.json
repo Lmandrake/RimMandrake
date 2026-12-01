@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_seat_sync_head_moved_under_carry.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/Utils/seat_sync.py"
+  ],
+  "_why": "RIMMANDRAKE_FIND_WHAT_DROPPED_REVIEW_RECORD_LINE_DISPATCH_CLONE_STUCK: a refused move wrote old bytes over a file that HEAD held"
+}
