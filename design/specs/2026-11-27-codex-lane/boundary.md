@@ -97,6 +97,13 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   state `void_seen` included) is `stopped` at `max_voids_per_item` and goes to the Claude lane; no tick sends it again.
 - **the codex child reads no real state**: the Codex child runs with the Maturation and Dispatcher state paths
   pinned to a sandbox folder of its job (lesson of 2026-11-17: a Codex builder reached the real Dispatcher state).
+- **a job that names its sandbox gets it**: `run_codex` runs Codex under `workspace-write` unless its caller names
+  another sandbox. A Conductor's Codex job folder (`run_codex_job.py` on Archmagi) may hold `sandbox.txt` with one of
+  `read-only`, `workspace-write`, `danger-full-access` (`job_sandbox`); an unknown name raises and names the three.
+  The lane's own tickets write no `sandbox.txt` and stay `workspace-write`. Failure that happened, 2026-12-01: the
+  droid calibration jobs (item `RIMMANDRAKE_CALIBRATE_DROID_WAVEFORMS_TO_REAL_SAMPLES_FIRST`) could not reach the
+  GPU (`GPU access blocked by the operating system`; a plain Archmagi shell lists `/dev/dxg`), so the diffusion
+  generator that he asked Codex to drive was not driven.
 - **the scratch clone is freed when the patch is saved**: when a work unit ends (built, failed or void), it deletes
   its `cx-` scratch clone; the patch and the answer stay in the job folder. A path that is no `cx-` clone with a
   `.git` is never deleted.

@@ -661,9 +661,25 @@ def make_diff(clone, path):
     return r.stdout
 
 
-def run_codex(cwd, prompt, result, events, spend):
+SANDBOXES = ("read-only", "workspace-write", "danger-full-access")
+
+
+def job_sandbox(job_dir):
+    """-> the sandbox that a job folder names in sandbox.txt, or None when it names none. A Conductor's Codex job that
+    must drive the GPU names danger-full-access: workspace-write hides /dev/dxg. An unknown name raises ValueError."""
+    p = os.path.join(job_dir, "sandbox.txt")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        name = f.read().strip()
+    if name not in SANDBOXES:
+        raise ValueError("%s names sandbox %r; it takes one of %s" % (p, name, ", ".join(SANDBOXES)))
+    return name
+
+
+def run_codex(cwd, prompt, result, events, spend, sandbox=None):
     import agent_runner as AR
-    return AR.run(cwd, prompt, result, events, spend, sandbox="workspace-write", effort="high")
+    return AR.run(cwd, prompt, result, events, spend, sandbox=sandbox or "workspace-write", effort="high")
 
 
 def run_check(effect, root):

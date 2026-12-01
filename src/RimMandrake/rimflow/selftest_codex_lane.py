@@ -734,6 +734,32 @@ def t_the_lane_starts_nothing_over_the_machine_line():
         assert bool(row.get("load_could_not_look")) == said, (load, row)
 
 
+def t_a_job_that_names_its_sandbox_gets_it():
+    # a Conductor's Codex job that must drive the GPU names danger-full-access in sandbox.txt; workspace-write hides
+    # /dev/dxg (Archmagi 2026-12-01: droid_match wrote BLOCKED.md 'GPU access blocked by the operating system')
+    import agent_runner as AR
+    tmp = tempfile.mkdtemp(dir=_TMP)
+    seen = []
+    real = AR.run
+    AR.run = lambda *a, **kw: seen.append(kw.get("sandbox")) or "ran"
+    try:
+        assert CL.job_sandbox(tmp) is None, "no sandbox.txt names no sandbox"
+        CL.run_codex(tmp, "p", "r", "e", "s")
+        with open(os.path.join(tmp, "sandbox.txt"), "w") as f:
+            f.write("danger-full-access\n")
+        CL.run_codex(tmp, "p", "r", "e", "s", sandbox=CL.job_sandbox(tmp))
+        with open(os.path.join(tmp, "sandbox.txt"), "w") as f:
+            f.write("full\n")
+        try:
+            CL.job_sandbox(tmp)
+            raise AssertionError("an unknown sandbox name was taken")
+        except ValueError as e:
+            assert "full" in str(e) and "danger-full-access" in str(e), e
+    finally:
+        AR.run = real
+    assert seen == ["workspace-write", "danger-full-access"], seen
+
+
 def t_a_killed_units_clone_is_freed():
     # a unit killed before its result (seen 2026-11-30 2:30 AM PST, a hand stop): the tick that voids the try saves the
     # clone's diff in the job folder and frees the clone; one idle hour later the pool alarm rang on it (11:37Z)
@@ -784,7 +810,8 @@ def main():
              t_review_goes_by_code_review_brief, t_a_codex_review_of_new_machinery_ends_in_a_landed_result,
              t_the_lane_sends_at_the_burn_rate,
              t_the_scratch_clone_is_freed_when_the_patch_is_saved,
-             t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed)
+             t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed,
+             t_a_job_that_names_its_sandbox_gets_it)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:
