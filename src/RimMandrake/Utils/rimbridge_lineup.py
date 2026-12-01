@@ -29,14 +29,14 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rimbridge_client import RimBridge, resolve_endpoint
+from rimbridge_client import RimBridge, _reply_dict, resolve_endpoint
 
 BS = chr(92)
 ROOT = "Actions" + BS + "Spawn Pawn..."
 
 
 def kinds(rb):
-    d = rb.call("rimworld/list_debug_action_children", {"path": ROOT})
+    d, _ = _reply_dict(rb.call("rimworld/list_debug_action_children", {"path": ROOT}))
     return [c.get("label") for c in (d.get("children") or []) if c.get("label")]
 
 
@@ -54,6 +54,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
+    if a.per_row < 1:
+        ap.error("--per-row must be positive")
 
     host, port, token = resolve_endpoint()
     if not token:
@@ -78,47 +80,69 @@ def main():
                 print("   ", k)
             return 0
 
-        # RIMMANDRAKE_VALIDATE_BEFORE_BRIDGE_DESTROYS (p1.F22): god mode is a write; a dry run or a plan sends none
-        if a.apply and not a.dry_run:
-            rb.call("rimworld/set_god_mode", {"enabled": True})
+        if a.dry_run or not a.apply:
+            if a.dry_run:
+                for i, k in enumerate(ks):
+                    x = a.x + i % a.per_row * a.step
+                    z = a.z + i // a.per_row * a.row_gap
+                    print("   would place %-28s at (%d,%d)" % (k, x, z))
+            else:
+                print("plan only. Re-run with --apply.")
+            return 0
+        if not ks:
+            return 1
+
+        info, _ = _reply_dict(rb.call("rimworld/get_game_info", {}))
+        god = (info or {}).get("godMode")
+        if type(god) is not bool:
+            print("Could not read god mode before placing pawns.")
+            return 2
+
         ok = fail = 0
         first = last = None
-        for i, k in enumerate(ks):
-            x = a.x + (i % a.per_row) * a.step
-            z = a.z + (i // a.per_row) * a.row_gap
-            if a.dry_run:
-                print("   would place %-28s at (%d,%d)" % (k, x, z))
-                continue
-            if not a.apply:
-                continue
-            try:
-                r = rb.call("rimworld/execute_debug_action",
-                            {"path": ROOT + BS + k, "x": x, "z": z})
-                if r.get("success"):
-                    ok += 1
-                    first = first or (k, x, z)
-                    last = (k, x, z)
-                else:
+        restored = True
+        try:
+            if not god:
+                set_reply, _ = _reply_dict(rb.call("rimworld/set_god_mode", {"enabled": True}))
+                if (set_reply or {}).get("success") is not True:
+                    print("Could not enable god mode.")
+                    return 2
+            for i, k in enumerate(ks):
+                x = a.x + i % a.per_row * a.step
+                z = a.z + i // a.per_row * a.row_gap
+                try:
+                    r, _ = _reply_dict(rb.call("rimworld/execute_debug_action",
+                                               {"path": ROOT + BS + k, "x": x, "z": z}))
+                    if r.get("success") is True:
+                        ok += 1
+                        first = first or (k, x, z)
+                        last = (k, x, z)
+                    else:
+                        fail += 1
+                except Exception as e:
                     fail += 1
-            except Exception as e:
-                fail += 1
-                print("   !! %s -> %s" % (k, str(e)))
-        if a.apply:
-            print("placed ok=%d fail=%d" % (ok, fail))
-            print("first %s  last %s" % (first, last))
-            w = min(len(ks), a.per_row) * a.step
-            h = ((len(ks) - 1) // a.per_row + 1) * a.row_gap
+                    print("   !! %s -> %s" % (k, str(e)))
+        finally:
+            if not god:
+                try:
+                    rb.call("rimworld/set_god_mode", {"enabled": False})
+                    read, _ = _reply_dict(rb.call("rimworld/get_game_info", {}))
+                    restored = (read or {}).get("godMode") is False
+                except Exception as e:
+                    restored = False
+                    print("Could not restore god mode: %s" % e)
+        print("placed ok=%d fail=%d" % (ok, fail))
+        print("first %s  last %s" % (first, last))
+        if ok:
+            width = min(len(ks), a.per_row) * a.step
+            height = ((len(ks) - 1) // a.per_row + 1) * a.row_gap
             try:
-                rb.call("rimworld/frame_cell_rect",
-                        {"x": a.x, "z": a.z - 2, "width": w, "height": h + 4})
-            except Exception:
-                pass
-            rb.call("rimworld/take_screenshot",
-                    {"fileName": "lineup", "suppressMessage": True})
+                rb.call("rimworld/frame_cell_rect", {"x": a.x, "z": a.z - 2, "width": width, "height": height + 4})
+            except Exception as e:
+                print("Could not frame the lineup: %s" % e)
+            rb.call("rimworld/take_screenshot", {"fileName": "lineup", "suppressMessage": True})
             print("screenshot -> Screenshots/lineup.png")
-        elif not a.dry_run:
-            print("plan only. Re-run with --apply.")
-    return 0
+    return 1 if fail or not restored else 0
 
 
 if __name__ == "__main__":

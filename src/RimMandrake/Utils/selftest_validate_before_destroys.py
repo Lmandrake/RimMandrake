@@ -10,6 +10,7 @@ VBD_SRC=<dir> imports the three modules from another directory (how it was watch
 """
 import os
 import sys
+from unittest.mock import patch
 
 import importlib.util
 
@@ -41,6 +42,8 @@ class Stub:
 
     def call(self, tool, params=None, *a, **k):
         self.calls.append(tool)
+        if tool == "rimworld/get_game_info":
+            return {"godMode": True}
         if tool == "rimworld/get_cell_info":
             return {"cell": {"terrainDefName": "Soil"}}
         if tool == "rimworld/list_debug_action_children":
@@ -100,6 +103,27 @@ def main():
         finally:
             sys.argv = old
         check(not writes(s), "lineup_sends_no_write_with_%s" % ("_".join(a.strip("-") for a in argv) or "no_apply"), writes(s))
+    class Nullable(Stub):
+        def call(self, tool, params=None, **kwargs):
+            if tool == "rimbridge/get_bridge_status":
+                return {"state": None, "version": None, "companions": None, "patches": None}
+            if tool == "rimworld/apply_architect_designator":
+                return {"success": False, "message": "refused"}
+            return super().call(tool, params, **kwargs)
+
+    try:
+        r = L.run(Nullable(tools=["jawa/set_terrain"]), 2, False, False)
+    except Exception as e:
+        check(False, "null optional fields do not crash the latency bench", repr(e))
+    else:
+        check(r["context"].get("paused") is None and "not registered" not in r["context"].get("terrainBenchCell", ""),
+              "null optional fields and a disabled terrain run are reported honestly", r["context"])
+
+    s = Stub()
+    LU.RimBridge = lambda *a, **k: s
+    with patch.object(sys, "argv", ["rimbridge_lineup.py", "--apply"]):
+        check(LU.main() != 0 and "rimworld/execute_debug_action" in s.calls,
+              "a lineup with no successful spawns fails")
     print("validate before destroys: %d failure(s)" % len(fails))
     return 1 if fails else 0
 

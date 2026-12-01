@@ -137,41 +137,13 @@ def absent(r):
 
 # --------------------------------------------------------------- gates
 
-def census(s, expect=None):
-    """THE gate. Every other result is uninformative until this passes.
-
-    24 = the current GM deploy, with jawa/get_defs and jawa/fire_quest.
-    22 = the build before them.  21 = before world_stats.  20 = before order_pawn.
-    22 with the GM pair missing = a build made without --gm.
-    0 = RimBridgeServer never loaded the bundle at all.
-
-    🔴 The number is DERIVED from EXPECTED_TOOLS, never written twice. Three
-    documents disagreed about it on 2026-08-13 (17 / 20 / 21) and it moved again
-    the same night; a gate two files answer differently is worse than no gate.
-    """
-    if expect is None:
-        expect = len(EXPECTED_TOOLS)
-    names = {t.get("name") for t in s._rb.list_tools()}
-    jawa = sorted(n for n in names if n and n.startswith("jawa/"))
-    ok = len(jawa) == expect
-    record("A0", "companion census", PASS if ok else FAIL,
-           "%d jawa tools of %d expected (%d on the bridge overall)"
-           % (len(jawa), expect, len(names)))
-    if not ok:
-        print("\n     *** STOP AND READ THIS ***")
-        print("     The deployed companion is not the one this script was")
-        print("     written against. A tool count that is too low is a STALE")
-        print("     DEPLOY, and the DLL cannot be replaced while RimWorld runs.")
-        print("     Fix it in the shutdown window:")
-        print("       python.exe src/RimMandrake/bridgetools/build.py --gm --apply")
-        print("     Missing: %s" % (set(EXPECTED_TOOLS) - set(jawa) or "none"))
-    # 🔴 Must return falsy on ANY count mismatch, not just on zero tools. Before
-    # this fix, `run()` only stopped when the bridge reported literally no
-    # jawa/ tools at all -- a stale deploy short (or long) by even one tool
-    # printed "STOP AND READ THIS" and then the harness ran every item anyway,
-    # against the companion the docstring says nothing below is interpretable
-    # without. Found 2026-09-03 during the bridgetools review sweep.
-    return set(jawa) if ok else set()
+def census(s):
+    """Require the tools these checks call. Other registered tools can coexist."""
+    names = {tool.get("name") for tool in s._rb.list_tools()}
+    missing = sorted(set(EXPECTED_TOOLS) - names)
+    record("A0", "companion census", FAIL if missing else PASS,
+           "missing: %s" % ", ".join(missing) if missing else "%d required tools present" % len(EXPECTED_TOOLS))
+    return names if not missing else set()
 
 
 def settle(s, cfg):
@@ -222,8 +194,12 @@ def playable(s):
         return False, {"_callFailed": True,
                        "_message": str(r.get("message"))[:160]}
     st = r.get("state") or {}
-    ready = st.get("currentMapReady") and not st.get("longEventPending")
-    return ready, st
+    if (st.get("programState") != "Playing" or st.get("automationReady") is not True
+            or st.get("longEventPending")):
+        return False, st
+    mi = s.call("jawa/map_info") or {}
+    ready = mi.get("success") is True and mi.get("mapId") is not None
+    return ready, dict(st, currentMap=ready)
 
 
 EXPECTED_TOOLS = [
@@ -241,7 +217,7 @@ EXPECTED_TOOLS = [
     # from being believed at all.
     "jawa/get_defs", "jawa/fire_quest",
     # Same window, same rule: deployed BEFORE this line was written. md5 55b2362.
-    "jawa/list_things", "jawa/clear_ui",
+    "jawa/list_things", "jawa/clear_ui", "jawa/map_info",
 ]
 
 
@@ -285,7 +261,10 @@ def i_factions(s, cfg):
     cuts both ways, which is why this is checked by name rather than inferred.
     """
     r = s.call("jawa/list_factions", includeHidden=True)
-    rows = (r or {}).get("factions") or []
+    rows = (r or {}).get("factions")
+    if not ok(r) or not isinstance(rows, list):
+        record("A1", "Rebel Alliance stays suppressed", ERROR, "list_factions could not be read: %s" % r)
+        return
     names = {f.get("defName") for f in rows}
     want = "OuterRim_RebelAlliance"
     control = "Empire"          # vanilla Royalty vessel; see docstring (2026-08-20)
@@ -363,7 +342,12 @@ def i_cherry_picker(s, cfg):
     """
     cherry_drift(s)
     r = s.call("jawa/drain_log", limit=200, contains="Cherry Picker")
-    msgs = [m.get("text", "") for m in ((r or {}).get("messages") or [])]
+    rows = (r or {}).get("messages")
+    if not ok(r) or not isinstance(rows, list):
+        record("A6", "Cherry Picker: no total-loss line", ERROR, "drain_log could not be read: %s" % r)
+        cherry_keys(s, cfg)
+        return
+    msgs = [m.get("text", "") for m in rows]
     fatal = [m for m in msgs if "Error processing master def list" in m]
     failed = [m for m in msgs if "FAILED:" in m]
     record("A6", "Cherry Picker: no total-loss line",
@@ -441,9 +425,9 @@ def i_dune_seas(s, cfg):
         hit = any(abs((m or 0) - target) < 0.001 for _, m in soft)
         record("A5-%s" % biome, "dune seas widened in %s" % biome,
                PASS if hit else FAIL,
-               "SoftSand min = %s, want %.2f (vanilla 0.65); %d patchmaker(s)"
+               "SoftSand min = %s, want %.2f (vanilla 0.65); %s patchmaker(s)"
                % (", ".join("pm%s:%s" % (i, m) for i, m in soft) or "not found",
-                  target, extra.get("patchMakerCount")))
+                  target, extra.get("patchMakerCount", "unreadable")))
 
 
 def i_row5_xenotype(s, cfg):
@@ -607,6 +591,15 @@ def i_art_rows(s, cfg):
     shot on the ground: the ground sprite is a different, unfixed texture, and
     photographing it would be a false PASS.
     """
+    def facing_shot(pid, face, x, z, name):
+        try:
+            rotation = s.call("jawa/set_pawn_rotation", pawnId=pid, dir=face, lockRotation=True)
+            return s.look(x, z, name=name, zoom=11), rotation
+        finally:
+            restored = s.call("jawa/set_pawn_rotation", pawnId=pid, dir="unlock")
+            if not ok(restored):
+                raise RuntimeError("could not unlock rotation for %s: %s" % (pid, restored))
+
     bx, bz = cfg.x, cfg.z + 20
     step = 6
     for n, (rid, defName, kind, note) in enumerate(ART_ROWS):
@@ -632,12 +625,7 @@ def i_art_rows(s, cfg):
                        path="Actions" + chr(92) + "Wear apparel (selected)..."
                             + chr(92) + defName)
                 face = "west" if defName.startswith("VAEA") else "east"
-                s.call("jawa/set_pawn_rotation", pawnId=pid, dir=face,
-                       lockRotation=True)
-                shot = s.look(x, z, name=rid.lower(), zoom=11)
-                # 🔴 debugRotLocked is written by Thing.ExposeData and survives a
-                # save/load. Unlock every pawn we froze, in the same breath.
-                s.call("jawa/set_pawn_rotation", pawnId=pid, dir="unlock")
+                shot, _ = facing_shot(pid, face, x, z, rid.lower())
                 record(rid, defName, NEEDS_EYES,
                        "WORN, facing %s. %s" % (face.upper(), note), shot)
                 continue
@@ -664,11 +652,8 @@ def i_art_rows(s, cfg):
                                      or (st or {}).get("message"))[:90])
                         continue
                 face = "south" if "Cerean" in defName else "north"
-                rot = s.call("jawa/set_pawn_rotation", pawnId=pid, dir=face,
-                             lockRotation=True)
+                shot, rot = facing_shot(pid, face, x, z, rid.lower())
                 rrow = ((rot or {}).get("pawns") or [{}])[0]
-                shot = s.look(x, z, name=rid.lower(), zoom=11)
-                s.call("jawa/set_pawn_rotation", pawnId=pid, dir="unlock")
                 # A rotation that did not take makes the shot worthless -- say so
                 # on the row rather than letting the picture be judged as art.
                 warn = ("" if rrow.get("applied")
@@ -863,7 +848,7 @@ def cherry_keys(s, cfg):
 def run(s, cfg):
     have = census(s)
     if not have:
-        return
+        return False
     ready, st = playable(s)
     if not ready and st.get("_callFailed"):
         print("\n*** THE STATUS CALL ITSELF FAILED — this is NOT a verdict on the map ***")
@@ -871,15 +856,15 @@ def run(s, cfg):
         print("     The main thread is busy: the game is still coming up, or a")
         print("     long event is running. Tool metadata answers throughout, so")
         print("     a healthy-looking bridge proves nothing here. Wait and re-run.")
-        return
+        return False
     if not ready:
         print("\n*** MAP IS NOT CURRENT YET ***")
-        print("     mapCount=%s currentMapReady=%s longEventPending=%s"
-              % (st.get("mapCount"), st.get("currentMapReady"),
+        print("     mapCount=%s currentMap=%s longEventPending=%s"
+              % (st.get("mapCount"), st.get("currentMap"),
                  st.get("longEventPending")))
         print("Companion tools would fail with 'No current map', which reads")
         print("like a broken tool and is not one. Wait, then re-run.")
-        return
+        return False
 
     settle(s, cfg)
 
@@ -895,6 +880,7 @@ def run(s, cfg):
                                                       str(e)[:160]))
             if cfg.trace:
                 traceback.print_exc()
+    return True
 
 
 def ledger(cfg):
@@ -996,6 +982,17 @@ def _item_selftests():
                                                         for r in RESULTS]))
             bad += 1
 
+    del RESULTS[:]
+    fixture = FakeSession({"rimbridge/get_bridge_status": {"success": True, "state": {"programState": "Playing",
+                          "automationReady": True}}, "jawa/map_info": {"success": True, "mapId": 0}})
+    if not playable(fixture)[0]:
+        print("  SELFTEST BUG: a settled Playing game with a current map was refused")
+        bad += 1
+    i_factions(FakeSession({"jawa/list_factions": {"success": False, "message": "timed out"}}), cfg)
+    if any(r["verdict"] == PASS for r in RESULTS):
+        print("  SELFTEST BUG: a failed faction census was scored as evidence")
+        bad += 1
+
     # The A6 tri-state, the other half of the same bug: a call that did not run
     # must never be scored as a def that is absent.
     if absent({"success": False, "message": "No ThingDef named 'Foo'."}) is not True:
@@ -1071,7 +1068,9 @@ def main(argv=None):
 
     from core import Session                                   # noqa: E402
     with Session(strict=False) as s:
-        run(s, cfg)
+        complete = run(s, cfg)
+    if not complete:
+        return 2
     path = ledger(cfg)
     fails = [r for r in RESULTS if r["verdict"] in (FAIL, ERROR)]
     eyes = [r for r in RESULTS if r["verdict"] == NEEDS_EYES]

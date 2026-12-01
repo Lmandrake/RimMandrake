@@ -71,7 +71,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rimbridge_client import RimBridge, RimBridgeError, resolve_endpoint  # noqa: E402
+from rimbridge_client import RimBridge, RimBridgeError, _reply_dict, resolve_endpoint  # noqa: E402
 
 
 def percentile(sorted_vals, pct):
@@ -111,14 +111,14 @@ def find_designator(rb, category_def_name, id_suffix):
     designator nested under a dropdown still resolves."""
     cats = rb.call("rimworld/list_architect_categories", {}) or []
     if isinstance(cats, dict):
-        cats = cats.get("categories", [])
+        cats = cats.get("categories") or []
     cat_id = next((c.get("id") for c in cats
                    if c.get("categoryDefName") == category_def_name), None)
     if cat_id is None:
         return None
     listing = rb.call("rimworld/list_architect_designators",
                       {"categoryId": cat_id}) or {}
-    for d in listing.get("designators", []):
+    for d in listing.get("designators") or []:
         if str(d.get("id", "")).rsplit(":", 1)[-1] == id_suffix:
             return d["id"]
     return None
@@ -128,7 +128,17 @@ def timed(rb, tool, params):
     """One call, wall-clock around the round trip. Returns (ms, result)."""
     t0 = time.perf_counter()
     out = rb.call(tool, params)
-    return (time.perf_counter() - t0) * 1000.0, out
+    return (time.perf_counter() - t0) * 1000.0, _reply_dict(out)[0]
+
+
+def mutation_timing(rb, tool, args, label):
+    samples = []
+    for params in args:
+        ms, reply = timed(rb, tool, params)
+        if not isinstance(reply, dict) or reply.get("success") is not True:
+            return {"name": label, "failure": "instrument call did not succeed", "reply": reply}
+        samples.append(ms)
+    return summarise(label, samples)
 
 
 def _workload(rb, tools):
@@ -191,14 +201,14 @@ def run(rb, n, do_real, verbose):
 
     results["context"] = {
         "gameInfo": info,
-        "paused": (status or {}).get("state", {}).get("paused"),
-        "timeSpeed": (status or {}).get("state", {}).get("timeSpeed"),
-        "bridgeVersion": (status or {}).get("version", {}).get("bridgeVersion"),
-        "sdkVersion": (status or {}).get("version", {}).get("sdkVersion"),
-        "companionCount": (status or {}).get("companions", {}).get("totalCount"),
+        "paused": ((status or {}).get("state") or {}).get("paused"),
+        "timeSpeed": ((status or {}).get("state") or {}).get("timeSpeed"),
+        "bridgeVersion": ((status or {}).get("version") or {}).get("bridgeVersion"),
+        "sdkVersion": ((status or {}).get("version") or {}).get("sdkVersion"),
+        "companionCount": ((status or {}).get("companions") or {}).get("totalCount"),
         "toolCount": len(tools),
         "optionalPatchSuccessCount":
-            (status or {}).get("patches", {}).get("optionalPatchSuccessCount"),
+            ((status or {}).get("patches") or {}).get("optionalPatchSuccessCount"),
         "workload": _workload(rb, tools),
     }
 
@@ -210,8 +220,8 @@ def run(rb, n, do_real, verbose):
             break
     cx = cz = 125
     if isinstance(size, dict):
-        cx = int(size.get("x", 250)) // 2
-        cz = int(size.get("z", size.get("y", 250))) // 2
+        cx = int(size.get("x") or 250) // 2
+        cz = int(size.get("z") or size.get("y") or 250) // 2
     elif isinstance(size, (list, tuple)) and len(size) >= 2:
         cx, cz = int(size[0]) // 2, int(size[-1]) // 2
     results["context"]["probeCell"] = {"x": cx, "z": cz}
@@ -252,24 +262,11 @@ def run(rb, n, do_real, verbose):
     if designator_id is None:
         results["classes"].append({"name": "mutpath: designator dryRun",
                                    "skipped": "no concrete floor designator found"})
-        return results
-
-    dry_params = {"designatorId": designator_id, "x": cx, "z": cz,
-                  "width": 1, "height": 1, "dryRun": True}
-    ok_ms, probe = timed(rb, "rimworld/apply_architect_designator", dry_params)
-    if isinstance(probe, dict) and probe.get("success") is not False:
-        samples = [ok_ms]
-        for _ in range(n - 1):
-            ms, _out = timed(rb, "rimworld/apply_architect_designator", dry_params)
-            samples.append(ms)
-        results["classes"].append(summarise("mutpath: designator dryRun", samples))
-        if verbose:
-            print("  %-28s median %.3f ms" % ("mutpath: dryRun",
-                                              results["classes"][-1]["median_ms"]))
     else:
-        results["classes"].append({"name": "mutpath: designator dryRun",
-                                   "skipped": "probe call did not succeed",
-                                   "probe": probe})
+        dry_params = {"designatorId": designator_id, "x": cx, "z": cz,
+                      "width": 1, "height": 1, "dryRun": True}
+        results["classes"].append(mutation_timing(rb, "rimworld/apply_architect_designator",
+                                                 (dry_params for _ in range(n)), "mutpath: designator dryRun"))
 
     # -- companion: jawa/set_terrain ---------------------------------------
     # The whole point of measuring on the full stack is to decide whether live
@@ -282,52 +279,45 @@ def run(rb, n, do_real, verbose):
     # RIMMANDRAKE_VALIDATE_BEFORE_BRIDGE_DESTROYS (p1.F20): a write, so only under do_real, and only when the
     # original terrain was read (an unreadable original cannot be put back).
     tool_names = {t.get("name") for t in tools}
-    original = None
-    if "jawa/set_terrain" in tool_names and do_real:
-        original = ((rb.call("rimworld/get_cell_info", {"x": cx, "z": cz}) or {})
-                    .get("cell") or {}).get("terrainDefName")
-        results["context"]["terrainBenchCell"] = {"x": cx, "z": cz, "original": original}
-        if not original:
-            results["classes"].append({"name": "companion: jawa/set_terrain",
-                                       "skipped": "original terrain unreadable, so it could not be restored"})
-    if original:
-        flip = ["Sand", "Gravel"]
-        samples = []
-        try:
-            for i in range(n):
-                ms, _out = timed(rb, "jawa/set_terrain",
-                                 {"x": cx, "z": cz, "terrainDef": flip[i % 2]})
-                samples.append(ms)
-            results["classes"].append(summarise("companion: jawa/set_terrain", samples))
-            if verbose:
-                print("  %-28s median %.3f ms" % ("companion: set_terrain",
-                                                  results["classes"][-1]["median_ms"]))
-        finally:
-            if original:
-                rb.call("jawa/set_terrain", {"x": cx, "z": cz, "terrainDef": original})
-                back = ((rb.call("rimworld/get_cell_info", {"x": cx, "z": cz}) or {})
-                        .get("cell") or {}).get("terrainDefName")
-                results["context"]["terrainBenchRestored"] = (back == original)
-                if verbose and back != original:
-                    print("  !! probe cell left as %s, expected %s" % (back, original))
-    else:
+    if not do_real:
+        results["context"]["terrainBenchCell"] = "real mutations disabled"
+    elif "jawa/set_terrain" not in tool_names:
         results["context"]["terrainBenchCell"] = "jawa/set_terrain not registered"
+    else:
+        def terrain():
+            read, _ = _reply_dict(rb.call("rimworld/get_cell_info", {"x": cx, "z": cz}))
+            return ((read or {}).get("cell") or {}).get("terrainDefName")
 
-    # -- real mutation -----------------------------------------------------
-    if do_real:
-        # Paint a 1x1 concrete floor, walking across a strip so each call is a
-        # genuinely new placement rather than a no-op on an already-floored cell.
-        samples = []
-        for i in range(n):
-            ms, _out = timed(rb, "rimworld/apply_architect_designator",
-                             {"designatorId": designator_id,
-                              "x": cx + (i % 20) - 10, "z": cz + (i // 20) % 20 - 10,
-                              "width": 1, "height": 1})
-            samples.append(ms)
-        results["classes"].append(summarise("mutation: designator real", samples))
-        if verbose:
-            print("  %-28s median %.3f ms" % ("mutation: real",
-                                              results["classes"][-1]["median_ms"]))
+        original = terrain()
+        results["context"]["terrainBenchCell"] = {"x": cx, "z": cz, "original": original}
+        label = "companion: jawa/set_terrain"
+        if not original:
+            results["classes"].append({"name": label, "failure": "original terrain unreadable"})
+        else:
+            flip = ("Gravel", "Sand") if original == "Sand" else ("Sand", "Gravel")
+            try:
+                samples = ({"x": cx, "z": cz, "terrainDef": flip[i % 2]} for i in range(n))
+                results["classes"].append(mutation_timing(rb, "jawa/set_terrain", samples, label))
+            finally:
+                try:
+                    rb.call("jawa/set_terrain", {"x": cx, "z": cz, "terrainDef": original})
+                    results["context"]["terrainBenchRestored"] = terrain() == original
+                    if not results["context"]["terrainBenchRestored"]:
+                        results["context"]["terrainBenchRestoreError"] = "cell did not return to " + original
+                except Exception as e:  # a failed restore must not hide the fault that ended the run
+                    results["context"].update(terrainBenchRestored=False, terrainBenchRestoreError=str(e))
+                if not results["context"]["terrainBenchRestored"]:
+                    print("terrain restore failed: %s" % results["context"]["terrainBenchRestoreError"], file=sys.stderr)
+
+    if do_real and designator_id is not None:
+        samples = ({"designatorId": designator_id, "x": cx + i % 20 - 10,
+                    "z": cz + (i // 20) % 20 - 10, "width": 1, "height": 1} for i in range(n))
+        results["classes"].append(mutation_timing(rb, "rimworld/apply_architect_designator", samples,
+                                                 "mutation: designator real"))
+    if verbose:
+        for row in results["classes"][len(reads):]:
+            if "median_ms" in row:
+                print("  %-28s median %.3f ms" % (row["name"], row["median_ms"]))
 
     return results
 
@@ -348,6 +338,8 @@ def main(argv=None):
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args(argv)
+    if args.samples < 1:
+        ap.error("--samples must be positive")
 
     host, port, token = resolve_endpoint()
     if not token:
@@ -391,7 +383,8 @@ def main(argv=None):
             print("wrote %s" % os.path.abspath(args.out))
     else:
         print(text)
-    return 0
+    return int(any("failure" in row for row in report["classes"])
+               or report["context"].get("terrainBenchRestored") is False)
 
 
 if __name__ == "__main__":
