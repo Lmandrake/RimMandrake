@@ -1,0 +1,288 @@
+== A south
+WARN   0.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.3%   solid px 197,570
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,321)
+  alpha mix clear 39.70% | fringe 0.00% | mid 0.40% | solid 59.89%
+  corners   [0, 0, 0, 0]
+  sha256    081176d4e6eb1a97
+
+Smelter_PristineA_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.4%   solid px 197,769
+  subject   380x538 at (66,49)  aspect 0.706
+  centroid  (255,322)
+  alpha mix clear 38.98% | fringe 0.67% | mid 0.57% | solid 0.45%
+  corners   [0, 0, 0, 0]
+  sha256    0033824d8a8a4dd5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== A east
+WARN   0.69% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,175
+  subject   534x402 at (54,45)  aspect 1.328
+  centroid  (326,254)
+  alpha mix clear 38.30% | fringe 0.01% | mid 0.53% | solid 61.16%
+  corners   [0, 0, 0, 0]
+  sha256    23b20dabb82f005a
+
+Smelter_PristineA_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.4%   solid px 204,465
+  subject   544x402 at (46,45)  aspect 1.353
+  centroid  (324,254)
+  alpha mix clear 36.92% | fringe 0.69% | mid 0.55% | solid 0.39%
+  corners   [0, 0, 0, 0]
+  sha256    4434e5801fcbf629
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== A north
+WARN   0.66% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,826
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,314)
+  alpha mix clear 39.32% | fringe 0.00% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    eecc4fcf1f94ecd2
+
+Smelter_PristineA_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.6%   solid px 198,655
+  subject   381x538 at (66,49)  aspect 0.708
+  centroid  (256,315)
+  alpha mix clear 38.72% | fringe 0.66% | mid 0.56% | solid 0.39%
+  corners   [0, 0, 0, 0]
+  sha256    9b5a16b0f5d16663
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== A west
+WARN   0.76% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,167
+  subject   534x402 at (52,45)  aspect 1.328
+  centroid  (313,254)
+  alpha mix clear 38.29% | fringe 0.01% | mid 0.54% | solid 61.15%
+  corners   [0, 0, 0, 0]
+  sha256    4da30daca292675c
+
+Smelter_PristineA_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.6%   solid px 201,956
+  subject   539x402 at (51,45)  aspect 1.341
+  centroid  (314,255)
+  alpha mix clear 37.60% | fringe 0.76% | mid 0.52% | solid 0.35%
+  corners   [0, 0, 0, 0]
+  sha256    e6edf5a7e94155d5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== B south
+WARN   0.59% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.3%   solid px 197,570
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,321)
+  alpha mix clear 39.70% | fringe 0.00% | mid 0.40% | solid 59.89%
+  corners   [0, 0, 0, 0]
+  sha256    081176d4e6eb1a97
+
+Smelter_PristineB_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 197,015
+  subject   378x537 at (67,48)  aspect 0.704
+  centroid  (255,321)
+  alpha mix clear 39.28% | fringe 0.59% | mid 0.56% | solid 0.44%
+  corners   [0, 0, 0, 0]
+  sha256    bac44d992f2570a9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== B east
+WARN   0.62% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,175
+  subject   534x402 at (54,45)  aspect 1.328
+  centroid  (326,254)
+  alpha mix clear 38.30% | fringe 0.01% | mid 0.53% | solid 61.16%
+  corners   [0, 0, 0, 0]
+  sha256    23b20dabb82f005a
+
+Smelter_PristineB_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,154
+  subject   543x403 at (48,44)  aspect 1.347
+  centroid  (325,254)
+  alpha mix clear 37.38% | fringe 0.62% | mid 0.54% | solid 0.44%
+  corners   [0, 0, 0, 0]
+  sha256    6fbd311862d4b2af
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== B north
+WARN   0.76% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,826
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,314)
+  alpha mix clear 39.32% | fringe 0.00% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    eecc4fcf1f94ecd2
+
+Smelter_PristineB_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.3%   solid px 197,570
+  subject   379x535 at (66,50)  aspect 0.708
+  centroid  (255,314)
+  alpha mix clear 38.94% | fringe 0.76% | mid 0.57% | solid 0.23%
+  corners   [0, 0, 0, 0]
+  sha256    f5f6e860004c0368
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== B west
+WARN   0.82% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,167
+  subject   534x402 at (52,45)  aspect 1.328
+  centroid  (313,254)
+  alpha mix clear 38.29% | fringe 0.01% | mid 0.54% | solid 61.15%
+  corners   [0, 0, 0, 0]
+  sha256    4da30daca292675c
+
+Smelter_PristineB_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,037
+  subject   538x402 at (51,45)  aspect 1.338
+  centroid  (313,254)
+  alpha mix clear 37.52% | fringe 0.82% | mid 0.54% | solid 0.33%
+  corners   [0, 0, 0, 0]
+  sha256    1023d23eb5d7bcff
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== C south
+WARN   0.58% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.3%   solid px 197,570
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,321)
+  alpha mix clear 39.70% | fringe 0.00% | mid 0.40% | solid 59.89%
+  corners   [0, 0, 0, 0]
+  sha256    081176d4e6eb1a97
+
+Smelter_PristineC_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.5%   solid px 198,327
+  subject   378x542 at (67,47)  aspect 0.697
+  centroid  (256,323)
+  alpha mix clear 38.89% | fringe 0.58% | mid 0.56% | solid 0.57%
+  corners   [0, 0, 0, 0]
+  sha256    334b489808904c58
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== C east
+WARN   0.67% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,175
+  subject   534x402 at (54,45)  aspect 1.328
+  centroid  (326,254)
+  alpha mix clear 38.30% | fringe 0.01% | mid 0.53% | solid 61.16%
+  corners   [0, 0, 0, 0]
+  sha256    23b20dabb82f005a
+
+Smelter_PristineC_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.5%   solid px 201,653
+  subject   539x401 at (50,45)  aspect 1.344
+  centroid  (325,254)
+  alpha mix clear 37.79% | fringe 0.67% | mid 0.57% | solid 0.31%
+  corners   [0, 0, 0, 0]
+  sha256    a223be3e82a2eeda
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== C north
+WARN   0.69% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.7%   solid px 198,826
+  subject   379x537 at (66,49)  aspect 0.706
+  centroid  (255,314)
+  alpha mix clear 39.32% | fringe 0.00% | mid 0.40% | solid 60.28%
+  corners   [0, 0, 0, 0]
+  sha256    eecc4fcf1f94ecd2
+
+Smelter_PristineC_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.8%   solid px 199,241
+  subject   380x541 at (66,49)  aspect 0.702
+  centroid  (255,316)
+  alpha mix clear 38.51% | fringe 0.69% | mid 0.57% | solid 0.35%
+  corners   [0, 0, 0, 0]
+  sha256    8a09b589eb4de339
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0
+== C west
+WARN   0.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+AutomatedSmelter_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,167
+  subject   534x402 at (52,45)  aspect 1.328
+  centroid  (313,254)
+  alpha mix clear 38.29% | fringe 0.01% | mid 0.54% | solid 61.15%
+  corners   [0, 0, 0, 0]
+  sha256    4da30daca292675c
+
+Smelter_PristineC_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,117
+  subject   539x402 at (51,45)  aspect 1.341
+  centroid  (314,254)
+  alpha mix clear 37.31% | fringe 0.70% | mid 0.54% | solid 0.36%
+  corners   [0, 0, 0, 0]
+  sha256    59b4c90139dc0e2f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+rc=0

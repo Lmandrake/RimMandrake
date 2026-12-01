@@ -1,0 +1,176 @@
+{
+ "candidates": {
+  "A": {
+   "facings": {
+    "south": {
+     "verdict": "KEEP",
+     "notes": "B1: painted, no drawn keyline (B1a); the dark frame edge is metal, not an outline. B2 at 32 px: chrome dome, orange ring, copper coils and hazard-striped bays read as bold shapes, clearly apart from the ground. C3: the ring is a flattened ellipse at about the building camera. D3: body ~3x4 cells; only the output bay sticks out at the back, as in the source. Not given: a vanilla-human true-scale panel and sibling keeps; scale was judged from the stated footprint and drawSize.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "east": {
+     "verdict": "KEEP",
+     "notes": "Inputs on the right edge with amber arrows pointing left (in); green output on the left pointing left (out); coil banks in the left corners; dome in the middle, lit as in south. Same finish and size.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "north": {
+     "verdict": "KEEP",
+     "notes": "Inputs along the top with arrows pointing down (in); output at bottom centre with the green arrow pointing down (out); coils in the bottom corners. The dome in front of the input header is correct depth for the back edge.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "west": {
+     "verdict": "KEEP",
+     "notes": "Correct mirror layout of east: inputs on the left pointing right, output on the right pointing right, coils in the right corners.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    }
+   },
+   "turning": "SENSIBLE",
+   "disagreements": [
+    {
+     "part": "small vents and status lamps",
+     "facing": "east/west",
+     "seen": "minor greebles (grilles, a green lamp) do not follow the rotation exactly",
+     "severity": "polish"
+    }
+   ],
+   "one_machine": "YES",
+   "better_than_source": "yes",
+   "better_why": "Real metal shading, rivets, copper coil windings and hazard-striped bays replace the source's flat grey shapes and heavy black keyline.",
+   "pristine_and_damageable": "yes",
+   "polish": [
+    "The chrome dome carries blue-purple sky reflections that look glossier and more toy-like than RimWorld's muted metal; a duller steel would sit better in the game."
+   ]
+  },
+  "B": {
+   "facings": {
+    "south": {
+     "verdict": "KEEP",
+     "notes": "B1a: no keyline. B2: the white dome is the strongest value separation of the three at 32 px. The dome is ivory-painted panels with seams, cyan light strips and a signal-bar screen, so it reads as spacer tech rather than the source's grey steel. B4 (paint vs material) is a Lesson only and cannot carry a REDO alone. D3 fits as in A. Not given: a human panel and sibling keeps.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "east": {
+     "verdict": "KEEP",
+     "notes": "Inputs right, arrows in; output left, green out; coil canisters in the left corners; dome in the middle with the same 'II' lamp and cap.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "north": {
+     "verdict": "KEEP",
+     "notes": "Inputs top, arrows down; output bottom centre, green down; coils in the bottom corners.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "west": {
+     "verdict": "KEEP",
+     "notes": "Correct mirror of east.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    }
+   },
+   "turning": "SENSIBLE",
+   "disagreements": [
+    {
+     "part": "status screen and vent panel",
+     "facing": "east/north/west",
+     "seen": "the small screen sits mid-right in south, top-left in east, top-right in north and top-right in west, so it does not follow the turn",
+     "severity": "polish"
+    },
+    {
+     "part": "input bay cyan strips",
+     "facing": "south vs north",
+     "seen": "south bays carry cyan lights on the front lip; north bays carry them on the side rails",
+     "severity": "polish"
+    }
+   ],
+   "one_machine": "YES",
+   "better_than_source": "yes",
+   "better_why": "Clean panel seams, readable lamps and a well-modelled dome, all far more finished than the source's flat cel shapes.",
+   "pristine_and_damageable": "yes",
+   "polish": [
+    "The white painted shell and cyan neon move the machine away from the source's grey steel toward a glossy sci-fi look; it is the least like the donor's material."
+   ]
+  },
+  "C": {
+   "facings": {
+    "south": {
+     "verdict": "KEEP",
+     "notes": "B1/B1a: painted gunmetal with rivets, no keyline. B2 at 32 px: the dark dome reads against the rust deck and frame, with the orange ring, orange coils, amber and cyan lamps as clear shapes; the dome is plain but has clear shapes, so this is not grey mud. B4: the colours read as steel, copper and rust-red plate. C3 and D3 as in A. Not given: a human panel and sibling keeps.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "east": {
+     "verdict": "KEEP",
+     "notes": "Inputs right, amber arrows pointing left (in); output left, green arrow pointing left (out); coil housings in the left corners; dome in the middle, lit the same.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "north": {
+     "verdict": "KEEP",
+     "notes": "Inputs top, arrows down; output bottom centre, green down; coils in the bottom corners; same dome size as south.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    },
+    "west": {
+     "verdict": "KEEP",
+     "notes": "Correct mirror of east.",
+     "violated": "",
+     "quote": "",
+     "seen": "",
+     "redo_brief": ""
+    }
+   },
+   "turning": "SENSIBLE",
+   "disagreements": [
+    {
+     "part": "small screen / vent grille",
+     "facing": "east/west",
+     "seen": "the screen and grille greebles do not rotate exactly with the body (screen top-left in south, grilles in east, screen top-right in west)",
+     "severity": "polish"
+    }
+   ],
+   "one_machine": "YES",
+   "better_than_source": "yes",
+   "better_why": "Same layout as the source, now with riveted plate seams, real metal shading and glowing coil windings instead of flat grey with a black keyline.",
+   "pristine_and_damageable": "yes",
+   "polish": [
+    "The dome could be a shade lighter so its top separates more at 32 px."
+   ]
+  }
+ },
+ "pick": "C",
+ "pick_why": "All three pass with every facing KEEP and turning SENSIBLE. C stays closest to the source's grey-steel machine and RimWorld's muted industrial look, and its bolted plates, coil housings and bays are separate, clearly seamed parts that a later artist can damage one at a time.",
+ "proposals": [
+  "Give building judges either the true-scale panel beside a vanilla human that D1 names, or a stated waiver for buildings. Here the panel was not given, and scale was judged from footprint and drawSize alone.",
+  "Ship candidates on real alpha, or with an alpha overlay. On plain ground a judge cannot confirm D4 (no halo, no baked shadow).",
+  "If the owner rules B4 (colour reads as material, not paint), B's ivory-painted shell and A's iridescent chrome would be the cases it decides."
+ ],
+ "_seconds": 72.5,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_pristine/r1_ae9b74",
+ "_round": "1"
+}

@@ -102,3 +102,8 @@ Written by the Designer at stage 3, 2026-11-27 (run `rm-role-designer-1795776308
   `d_component_from_ruins`; shown to him on turn_04.md and on the sheet). A quest inside this mod would be a second
   source of the component and a different build. He can change the reading; a word from him moves this entry.
 - **Acceptance test:** none yet: the bar is an experience that the Designer writes first if he asks for it.
+
+## Pages beside this file (not entries)
+
+- `art_smelter_pristine_2026-11-30.md`: three candidate sets of the Pristine automated smelter, redrawn from the VFE
+  smelter, for his pick (item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`). Nothing is installed.
