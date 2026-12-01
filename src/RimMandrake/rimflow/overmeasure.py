@@ -220,14 +220,14 @@ def _planted(r):
 
 
 def prior_of(runs, upto):
-    """-> {check: [(i, row)]} of every run before the run key `upto` (None: every run)."""
+    """-> {check: [(i, row)]} of every non-planted run before the run key `upto` (None: every run)."""
     out, i = {}, 0
     for key, rows in runs:
         if key == upto:
             break
         for r in rows:
             t = _check(r)
-            if t:
+            if t and not _planted(r):
                 out.setdefault(t, []).append((i, r))
                 i += 1
     return out
@@ -272,8 +272,10 @@ def _new_of(rows):
 
 
 def judge_run(root, mod, runs, key, tt, tests):
-    rows = dict(runs)[key]
-    taken = [_check(r) for r in rows if _check(r) and not _planted(r)]
+    rows = [r for r in dict(runs)[key] if not _planted(r)]
+    taken = [_check(r) for r in rows if _check(r)]
+    if not taken:
+        return judge([], tests, {}, None, None)
     new = _new_of(rows)
     if not new:
         raise Unmeasured("the run's rows name no mod_sha")

@@ -269,12 +269,33 @@ def t_retired_item_not_refiled():
           out["dropped"])
 
 
+def t_planted_rows_ignored_in_prior():
+    """Planted-fault rows in an earlier run are not measurements of the mod: a planted FAIL does not erase a prior clean
+    PASS, and a planted PASS does not count as a prior clean PASS."""
+    with Repo() as r:
+        st = _baselined(r)
+        # 1) B already has a clean PASS from 0.1.0 + visit 1; an early planted-fault FAIL before visit 2 must not
+        #    erase B's clean PASS (so visit 2 running untouched B still raises OVER).
+        rows(r.root, "design/concepts/%s/version/in_game/early_rows.jsonl" % MOD, [
+            row("B", r.c2[:10], verdict="FAIL", outcome="MOD FAILURE", before_visit=2, item="IT_PLANT", planted=True),
+        ])
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("A", c), row("B", c)])
+        rd, got, _ = tick(r.root, st)
+        ok_fail_ignored = len(got) == 1 and got[0][0] == "run" and ": B;" in got[0][1]
+        # 2) A planted-fault PASS in prior_of must not count as a real prior row for a never-run check.
+        runs = [(("0.2.0", "early", 1, "IT_PLANT"), [row("C", r.c2[:10], stamps=["PLANTED miss"])]),
+                (("0.2.0", "visit", 1, None), [row("C", r.c2[:10])])]
+        ok_pass_ignored = "C" not in OM.prior_of(runs, ("0.2.0", "visit", 1, None))
+        check("planted-rows-ignored-in-prior", ok_fail_ignored and ok_pass_ignored, (got, ok_fail_ignored, ok_pass_ignored))
+
+
 def main():
     for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
               t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
               t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
               t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
-              t_earlier_versions_are_prior):
+              t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior):
         t()
     print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "all passed")
     return 1 if FAILS else 0
