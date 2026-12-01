@@ -477,3 +477,33 @@ Outcome: CLEAN
 - Verdict: CLEAN
 - Checks: `py_compile` on all 3 files; `boundary_check.py design/specs/2026-11-30-early-look/boundary.md --tests src/RimMandrake/rimflow/selftest_early_look.py` (7/7 promises covered); ran `selftest_early_look.py` (PASS: 0 failed), `selftest_pipeline_control.py` (PASS: 0 failures), and `selftest_maturation_autonomy.py` (ALL PASS) under `RM_DOOR_NO_LIVE_READS=1`.
 - Records: marked all 3 files clean at `31b6d1564b` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_9A3F33E4A3_WITH_FRESH_EYES — 2026-11-30 21:55 PST
+- Files: `src/RimMandrake/Utils/selftest_treecheck_slots.py` (commit `9a3f33e4a3`)
+- Verdict: CLEAN
+- Checks: `boundary_check.py design/specs/2026-11-24-treecheck-slots/boundary.md --tests src/RimMandrake/Utils/selftest_treecheck_slots.py` (19/19 promises covered); ran `selftest_treecheck_slots.py` both plain and with `RM_DOOR_NO_LIVE_READS=1` — GREEN: 0 red.
+- Records: marked `src/RimMandrake/Utils/selftest_treecheck_slots.py` clean at `f7334fc1c6` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_9D404EA10B_WITH_FRESH_EYES — 2026-11-30 21:57 PST
+- Files: `src/RimMandrake/FlowWorks/northstar/selftest_batch_reads.py` (commit `9d404ea10bac`)
+- Verdict: CLEAN
+- Checks: ran `selftest_batch_reads.py` both plain and with `RM_DOOR_NO_LIVE_READS=1` — PASS (0 problems; 64 round trips saved on `plot_C_limitless_canal`, all 6 planted bad-batch fallbacks and live-script clauses verified).
+- Records: marked `src/RimMandrake/FlowWorks/northstar/selftest_batch_reads.py` clean at `b72b6df651` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_9DEEEEBC66_WITH_FRESH_EYES — 2026-11-30 22:00 PST
+- Files: `src/RimMandrake/rimflow/maturation_dispatch.json` (commit `9deeeebc66`)
+- Verdict: CLEAN
+- Checks: validated JSON schema (44 keys); ran `selftest_time_budget_lint.py` (PASS, 0 red across 799 budgets), `selftest_mod_model_pin.py` (PASS, 17 tests, 0 failed), and `selftest_maturation_dispatch.py` under `RM_DOOR_NO_LIVE_READS=1` (all suites PASS except 3 macOS-only `/proc/self/cgroup` checks in `land-views`/`land-race`).
+- Records: marked `src/RimMandrake/rimflow/maturation_dispatch.json` clean at `f55aa55849` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_9FBCD9F86E_WITH_FRESH_EYES — 2026-11-30 22:02 PST
+- Files: `src/RimMandrake/FlowWorks/selftest_flowworks_heavy_jetty_cable.py`, `src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionStyles.xml` (commit `9fbcd9f86e26`)
+- Verdict: CLEAN
+- Checks: XML parse clean on `RM_SuspensionStyles.xml`; ran `selftest_flowworks_heavy_jetty_cable.py` (plain + `RM_DOOR_NO_LIVE_READS=1`, PASS) and `--canfail` (can-fail OK: both planted faults caught).
+- Records: marked both files clean at `991a8c7905` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_A60F0FFE0C_WITH_FRESH_EYES — 2026-11-30 22:03 PST
+- Files: `src/RimMandrake/FlowWorks/art_source/Fountain/judge_previews.py` (dirty; `jet.py`, `paint.py`, `previews.py`, `selftest_jet.py` already clean at `2316941d74`; commit `a60f0ffe0c86`)
+- Verdict: CLEAN
+- Checks: `py_compile` clean; verified `describe()` mapping, `gpt_consult.py` CLI flags (`--out`, `--timeout`, `-i`), and all 5 committed JSON outputs under `infrastructure/state/delegated/2026-11-30/flowworks_fountain_jet_*.json` (`PIL`/`numpy` absent on macOS; no live GPT consult invoked).
+- Records: marked `src/RimMandrake/FlowWorks/art_source/Fountain/judge_previews.py` clean at `746c987b26` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0 across all 5 files.
