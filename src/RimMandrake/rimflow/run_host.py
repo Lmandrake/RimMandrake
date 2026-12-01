@@ -395,6 +395,21 @@ def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False):
                                                                   shlex.quote(why)))
 
 
+STOP_HERE = "RM_STOP_HERE"     # set on a host's own stop that a scope stop sent: that stop reaches only its own runs
+
+
+def scope_stop_argv(host, target, mode="at_easy_spot", why="stopped from Archmagi", end=False):
+    """The host's own `./pipe stop <target>` for a stop of an item or a scope (control.host_stops runs it), with
+    STOP_HERE set so the host sends no stop on to another machine. Its own seat clone, no ./sync: a stop never waits on a
+    sync. Raises ValueError for a host with no door."""
+    t = door(host)
+    if not t:
+        raise ValueError("no ssh door to host %r (run_host.HOSTS)" % host)
+    flag = "--" + mode.replace("_", "-") + (" --end" if end else "")
+    return _ssh(t, "cd %s && %s=1 ./pipe stop %s %s --why %s" % (BENCH, STOP_HERE, shlex.quote(target), flag,
+                                                                shlex.quote(why)))
+
+
 def push_route(said):
     """The host's push probe (`ssh -T git@PUSH_ALIAS`) -> True: GitHub took the key; False: a measured no (the key was
     refused, or the host's ssh config has no such alias); None: no answer, or one that names neither (a network fault)."""

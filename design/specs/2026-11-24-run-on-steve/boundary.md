@@ -54,6 +54,13 @@ Code: `src/RimMandrake/rimflow/run_host.py`
   that a host launched by itself (no record here). Test: `t_one_item_one_live_run_across_machines`.
 - **stop-runs-the-hosts-pipe.** `stop_argv` runs the host's own `./pipe stop <unit> --<mode>`.
 - **pipe-stop-routes-a-remote-unit.** `./pipe stop <unit>` on a unit whose record names a host runs that stop, nothing here.
+- **a-scope-stop-reaches-each-host-run.** `./pipe stop <item or scope>` (and a unit that no run here holds) also sends
+  each host with a door its own `./pipe stop <target>` (`run_host.scope_stop_argv`, `control.host_stops`), with
+  `RM_STOP_HERE=1` so that host sends nothing on. It prints one line per host: what the host's stop reached, `NOT
+  DONE` with the host's words, or `COULD NOT LOOK` (ssh reached no host); the stop fails unless every host answered.
+  Seen 2026-12-01: `pipe stop item:RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_CODEX_FOR_HIS_CARD --kill` (ct_000415)
+  said "no run live" here while its bundle run lived 19 more minutes on SteveDesktop: a bundle on a host keeps only its
+  marker on this machine.
 - **host-ends-reach-the-conductor-log.** Each run that ended on the host in the last `RELAY_WINDOW_S` and has no
   `DETACHED RUN ENDED` line in this machine's Conductor log gets one (`relay_ends`), from each `rm-run-alive` beat
   (`run_alive.relay_host_ends`). The text is the host finish's own line (`conductor_text`) or one made from the host

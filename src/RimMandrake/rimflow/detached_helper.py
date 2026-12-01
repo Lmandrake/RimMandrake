@@ -3141,12 +3141,53 @@ def hand_park_hold(args, reader=None, now=None, env=None):
         return ("REFUSED: a hand launch of %s: the ledger could not be read (%s: %s), so whether the ticket is parked "
                 "is unknown. Give %s \"<why it starts anyway>\" to launch it." % (args.item, type(e).__name__, e,
                                                                                 SC.FLAG)), {}, {}
-    p = SC.check(items, items.get(args.item), time.time() if now is None else now)
+    it = items.get(args.item)
+    # the order to a provider is order_hold's (it refused before this, and nothing passes it): read the other parks
+    p = SC.check(items, it, time.time() if now is None else now, getattr(it, "provider", None))
     if p is None:
         return None, {}, {}
     if why:
         return None, {"despite_park": why, "park": p.why}, {SC.ENV: "%s: %s" % (args.item, why)}
     return SC.refusal(args.item, p, "a hand launch"), {}, {}
+
+
+def order_hold(args, env, reader=None):
+    """-> (held text or None, note or None). Every launch (a hand launch, a program's, one for another host) of a
+    ticket ordered to a provider that is not this run's is refused: this launcher starts Claude runs, so its starter is
+    claude unless the launch's env carries the provider's route for this one ticket (start_check.ROUTE_ENV: the Codex
+    lane's lander). Neither --despite-park nor --skip-launch-checks passes an order. A launch on a host is refused here
+    and again by the host's own launcher after its ./sync. A ledger that cannot be read holds nothing here: a hand launch
+    is held by hand_park_hold, and a program's run meets the order at its own claim. Page:
+    design/specs/2026-11-30-one-start-check/boundary.md. Item RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES."""
+    import start_check as SC
+    try:
+        items = (reader or PARK_READER or SC.read_items)()
+    except Exception as e:  # noqa: BLE001 - could not look: said, and the run's own claim reads the order
+        return None, "NOTE: whether %s is ordered to a provider is UNMEASURED here (the ledger could not be read: %s: " \
+                     "%s); the run's own claim reads it" % (args.item, type(e).__name__, e)
+    it = items.get(args.item)
+    if it is None:
+        return None, None
+    p = SC.ordered_park({"provider": getattr(it, "provider", None),
+                         "provider_reason": getattr(it, "provider_reason", None)}, SC.route_of(args.item, env))
+    return (None if p is None else SC.refusal(args.item, p, "a launch of a Claude run")), None
+
+
+def _read_once(reader):
+    """-> a reader that reads the ledger once for this launch: the order hold and the park hold share it."""
+    got = []
+
+    def once():
+        if not got:
+            try:
+                got.append((True, reader()))
+            except Exception as e:  # noqa: BLE001 - each hold says its own could-not-look
+                got.append((False, e))
+        ok, v = got[0]
+        if not ok:
+            raise v
+        return v
+    return once
 
 
 def hand_admit_of(args):
@@ -3237,7 +3278,15 @@ def main(argv=None):
             except EF.UnderFloor as e:
                 print("REFUSED: --effort %s: %s" % (args.effort, e))
                 return 2
-        park_held, park_extra, park_env = hand_park_hold(args)
+        import start_check as SC
+        once = _read_once(PARK_READER or SC.read_items)
+        order_held, order_note = order_hold(args, env, reader=once)
+        if order_held:
+            print(order_held)
+            return 2
+        if order_note:
+            print(order_note)
+        park_held, park_extra, park_env = hand_park_hold(args, reader=once)
         if park_held:
             print(park_held)
             return 2

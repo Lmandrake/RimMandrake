@@ -863,6 +863,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
         pk = SC.check_facts(it, now)
         if pk is not None and pk.kind == "blocked" and (it.get("block_stale") or offer):
             pk = SC.check_facts(dict(it, blocked=False), now)
+        if pk is not None and pk.kind == "ordered":     # an order to another provider: no Claude run, ever
+            put("ordered", pk.why)
+            continue
         if pk is not None and pk.kind == "waits_on":
             put("waits_on", "it waits on the open item(s) %s" % ", ".join(pk.on))
             continue

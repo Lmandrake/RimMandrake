@@ -3175,6 +3175,53 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False):
     return (OK if rc == 0 else FAILED), [head, said[-400:] or "(the host said nothing)"]  # cut-ok: terminal display
 
 
+HOST_RUNNER = None      # a test's stand-in for subprocess.run of the host stops; a test process with none sends none
+SSH_UNREACHED = 255     # ssh's own exit code when it reached no host (the host's command never ran)
+
+
+def host_stops(target, mode, why, end=False, runner=None, env=None):
+    """A stop of an item or a scope reaches each host: each host with a door (run_host.HOSTS) runs its own `./pipe
+    stop <target>` (run_host.scope_stop_argv), and that host's store finds its own runs of the scope, a run that this
+    machine holds no record of included. On 2026-12-01 a stop of item:RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_
+    CODEX_FOR_HIS_CARD (ct_000415) said "no run live" here while that item's bundle run lived on SteveDesktop 19 more
+    minutes: a bundle on a host keeps only its marker here. -> (ok, lines): one line per host, naming what its stop
+    reached or that it could not look; ok is False when a host could not look or its stop failed. Nothing is sent by a
+    host's own stop that a scope stop sent (run_host.STOP_HERE), nor to this machine, nor from a test process that set
+    no stand-in runner."""
+    import run_host
+    env = os.environ if env is None else env
+    if env.get(run_host.STOP_HERE):
+        return True, []
+    runner = runner or HOST_RUNNER
+    if runner is None:
+        if test_process():
+            return True, []
+        runner = subprocess.run
+    me = run_host._norm(socket.gethostname())
+    ok, lines = True, []
+    for key in sorted(run_host.HOSTS):
+        name = run_host.NAMES.get(key, key)
+        if key == me:
+            continue
+        argv = run_host.scope_stop_argv(key, target, mode, why, end=end)
+        try:
+            r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
+            rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
+        except Exception as e:  # noqa: BLE001 - could not look: its runs are not known stopped
+            rc, said = None, "%s: %s" % (type(e).__name__, e)
+        head = " ".join((said.splitlines() or ["(the host said nothing)"])[0].split())
+        if rc == 0:
+            lines.append("on %s: %s" % (name, head[:400]))  # cut-ok: terminal display
+            continue
+        ok = False
+        if rc is None or rc == SSH_UNREACHED:
+            lines.append("on %s: COULD NOT LOOK (%s): its runs of %s are not known stopped; pipe stop %s again when "
+                         "it answers" % (name, " ".join(said.split())[:300] or "rc %s" % rc, target, target))  # cut-ok: terminal display
+        else:
+            lines.append("on %s: NOT DONE (rc %s): %s" % (name, rc, " ".join(said.split())[:400]))  # cut-ok: terminal display
+    return ok, lines
+
+
 def cmd_stop(o):
     modes = [m for m, f in (("write_now", o.write_now), ("at_easy_spot", o.at_easy_spot), ("kill", o.kill)) if f]
     if len(modes) > 1:
@@ -3194,6 +3241,9 @@ def cmd_stop(o):
         return OK, ["%s stop: already done as %s (idempotency key %s): nothing changed" % (r["scope"], r["act"]["id"],
                                                                                          o.idem)]
     bad = [u for u in r["units"] if not u.get("ok")]
+    # a unit target goes on to the hosts only when no run of it lives here (a host run whose record this machine lacks)
+    far_ok, far = (True, []) if r["scope"].startswith("unit:") and r["units"] else host_stops(
+        o.target, mode, o.why, end=then == "end")
     head = "%s stop %s (%s%s): %s" % (r["scope"], "--" + mode.replace("_", "-"), "named" if named else
                                       "NO MODE GIVEN: the default; always name one", "" if r["store"] else
                                       "; STORE UNREADABLE: %s" % r.get("store_err"),
@@ -3206,7 +3256,7 @@ def cmd_stop(o):
     then_line = [] if mode == "kill" else [
         "then END: no run carries the work on" if then == "end" else
         "then CARRIED ON: a fresh run picks the work up from its LEFT OPEN note once the cause is gone (--end ends it)"]
-    return (FAILED if bad else OK), [head[:400], l2[:400]] + then_line + [  # cut-ok: terminal display
+    return (FAILED if bad or not far_ok else OK), [head[:400]] + far + [l2[:400]] + then_line + [  # cut-ok: terminal display
                                                              "undo: pipe undo %s --why \"...\" (withdraws the order while the run has not obeyed it)" % (
                                                                  r["act"]["id"] if r["act"] else "<act>")]
 

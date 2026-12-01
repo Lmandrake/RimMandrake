@@ -36,6 +36,8 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   `wait_reason`, `wait_unreadable`). A dict that lacks a field reads that field as absent.
 - `rimflow claim <ID>` and `rimflow start <ID>`, each with an optional `--despite-park "<why>"`.
 - `detached_helper.py launch ... [--despite-park "<why>"]`.
+- `rimflow provider <ID> --to codex|gemini|claude|none [--reason]` and `rimflow file ... --provider codex|gemini|claude`.
+  `check`, `check_facts` and `may_start` take an optional `starter` (default `claude`).
 
 ## DOES NOT SURVIVE
 
@@ -76,6 +78,20 @@ throwaway ledger on disk with the real `cli.py`), and runs the real decision cod
   aged block with no end goes to its run, which settles the block first; the steward's lane-cause offer). Such a launch
   carries the pass for that one ticket (`RM_START_DESPITE_PARK`), so the run's own `rimflow claim` is not refused. A
   launch of a ticket that is not parked carries no pass.
+
+- **an order to codex parks every other starter**: a ticket may carry the order "this runs on <provider>" (`codex`,
+  `gemini`, `claude`), set at filing (`rimflow file ... --provider codex`) or on an open ticket (`rimflow provider <ID>
+  --to codex|gemini|claude|none`). `check` returns the park `ordered` for every starter that is not that provider,
+  before any other park; a starter is `claude` unless it names another. So `rimflow claim` and `rimflow start`, every
+  `detached_helper.py launch` (a hand launch, a program's launch such as the ticket lane, a work bundle or a Shape run,
+  and a launch for SteveDesktop, refused here and again by the host's own launcher after its `./sync`), the ticket
+  lane (row `ordered`), the list offer, the red fixer launch and the continuation of a LEFT OPEN run leave it
+  unstarted. Neither `--despite-park` nor a carried pass passes an order; the refusal names `rimflow provider`. The
+  Codex lane asks as `codex` and takes a ticket ordered to Codex; when it cannot send one (its check runs no test, it
+  is parked, claimed, and so on), or after its Codex tries stopped, the lane still holds it out of the Claude lane and
+  its row `codex_order_waits` says what it lacks. A Claude run on the Codex route of one ticket (the Codex lane's
+  lander) carries `RM_START_ROUTE="<ID>: codex"`, and its claim and launch pass. Seen 2026-12-01: four Claude Opus
+  runs started on SteveDesktop on tickets whose order to Codex or Gemini lived only in their words.
 
 ## LIMITS
 

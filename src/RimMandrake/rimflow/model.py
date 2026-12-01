@@ -410,6 +410,9 @@ def parse_criteria(text):
 # proposed, ready or doing, and collapsing it into the state enum is what made the old
 # queues unable to say "ready, but waiting on an answer". Same for `needs`.
 NEEDS = ("offline", "deploy", "game-up", "bridge", "harvest", "owner")
+# The providers a ticket may be ordered to (the `provider` verb, `file --provider`); "none" on the verb lifts an order.
+# start_check.PROVIDERS reads this tuple.
+PROVIDERS = ("claude", "codex", "gemini")
 
 # 🔑 `needs` is the coupling between the game and the queue, and it is a DIFFERENT
 # axis from `blocked`. blocked means something is WRONG. needs means the WINDOW IS
@@ -511,7 +514,7 @@ VERBS = {
     # Informational: nothing replays them. An older reader strips them (_tolerate_unknown_fields).
     "file":      {"who": "any",   "req": ("for", "title", "kind"),
                   "opt": ("row", "target", "needs", "spec", "from", "name_note", "effect", "effectSeen", "not_now",
-                          "independent", "set")
+                          "independent", "set", "provider")
                   + PREFLIGHT_FIELDS},   # not_now: filing_gate.at_door, {"class", "evidence"} or {"program"} (2026-11-24)
     # independent: why a filing that the order signals suspect needs no order; set: the id of the set that
     # `rimflow file-set` filed it in (order_signals.py, design/specs/2026-11-30-file-carries-its-order)
@@ -572,6 +575,11 @@ VERBS = {
     # `needs` is exactly the kind of thing a seat notices about ANOTHER seat's item, and
     # the item's owner may be the one seat that cannot see the problem.
     "needs":     {"who": ("BENCH", "DECIDE", "owner"), "req": ("to",), "opt": ("reason",)},
+    # `provider` (RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES): the order "this runs on Codex" (codex,
+    # gemini, claude; none lifts it), also an option of `file`. start_check parks the ticket for every starter that is
+    # not that provider (design/specs/2026-11-30-one-start-check/boundary.md). Any seat: the Conductor orders another
+    # seat's ticket. A reader older than this entry refuses the verb into `world.errors` and the item keeps no order.
+    "provider":  {"who": "any", "req": ("to",), "opt": ("reason",)},
     "reassign":  {"who": ("BENCH", "DECIDE") + CODEX_SEATS, "req": ("to",), "opt": ("reason",)},
     # A seat un-sticks its OWN abandoned `doing` item back to `ready`. `next` offers
     # only `ready` and `doing` is invisible by design, but `reassign` — the other
@@ -1178,6 +1186,15 @@ def _check_needs(ev):
             "needs --to must be one of %s (got %r)" % (", ".join(NEEDS), ev.get("to")))
 
 
+def _check_provider(ev):
+    """A provider order names one of PROVIDERS (`provider --to none` lifts it): a typo would park the ticket for every
+    starter, the ordered one included, with no error."""
+    if ev.get("event") == "file" and ev.get("provider") is not None and ev["provider"] not in PROVIDERS:
+        raise SchemaError("file --provider must be one of %s (got %r)" % (", ".join(PROVIDERS), ev["provider"]))
+    if ev.get("event") == "provider" and ev.get("to") not in PROVIDERS + ("none",):
+        raise SchemaError("provider --to must be one of %s (got %r)" % (", ".join(PROVIDERS + ("none",)), ev.get("to")))
+
+
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 RECONCILE_VERDICTS = ("complete", "partial", "unrelated")
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
@@ -1318,6 +1335,7 @@ def validate(ev):
     _check_enums(ev)
     _check_caused_by(ev)
     _check_needs(ev)
+    _check_provider(ev)
     _check_capability(ev)
     return ev
 
@@ -1729,7 +1747,7 @@ def _seconds_between(a, b):
 # Same-second causal order of one window's writes. A verb not listed ranks with `note`.
 VERB_RANK = {
     "file": 0, "spawn": 1, "finding": 1,
-    "block": 2, "unblock": 2, "wait": 2, "unwait": 2, "needs": 2, "retarget": 2,
+    "block": 2, "unblock": 2, "wait": 2, "unwait": 2, "needs": 2, "retarget": 2, "provider": 2,
     "reassign": 3, "reclaim": 3, "lease": 3.5,
     "claim": 4, "start": 5,
     "note": 7, "effect": 7, "reconcile": 7, "live": 7, "guard": 7, "implemented": 7.5, "verify": 8,
@@ -1864,6 +1882,7 @@ class Item(object):
     __slots__ = ("id", "title", "kind", "owner", "row", "target", "needs", "state",
                  "blocked", "blocked_reason", "blocked_on", "blocked_until", "blocked_kind", "blocked_also",
                  "blocked_lift_at", "wait_until", "wait_reason", "wait_at", "window_note", "started_at",
+                 "provider", "provider_reason",
                  "this_deployment",
                  "created_at", "created_index", "closed_sha", "superseded_by",
                  "live", "live_broken", "live_repeats", "deaths", "live_from", "guard",
@@ -1886,6 +1905,7 @@ class Item(object):
         self.blocked_kind = self.blocked_lift_at = None
         self.blocked_also = ()
         self.wait_until = self.wait_reason = None   # a dated wait (RO2)
+        self.provider = self.provider_reason = None  # the order "this runs on <provider>" (start_check: PROVIDERS)
         self.wait_at = None         # when the current wait was set (owed.window_act reads a WINDOW ACT: note against it)
         self.window_note = None     # (ts, text) of the newest note starting WINDOW ACT: (owed.WINDOW_NOTE)
         self.started_at = None                      # the last `start`: focus is read from it and the lease's `taken`
@@ -2298,6 +2318,7 @@ def _apply_file(ev, index, world):
     item.caused_by = ev.get("caused_by")
     item.effect, item.effect_seen = ev.get("effect") or None, ev.get("effectSeen")
     item.file_set = ev.get("set") or None
+    item.provider = ev.get("provider") or None
     # 🔑 THE FILING IS THE ITEM'S FIRST HISTORY ENTRY — the same reason `spawn` records
     # its own, and it was missing here until 2026-09-03. Three live items rendered
     # "history (0 events)" while plainly existing, which reads as a gap in the record
@@ -2883,6 +2904,9 @@ def _apply_item_verb(ev, index, item, seat, world):
         item.target = ev["to"]
     elif verb == "needs":
         item.needs = ev["to"]
+    elif verb == "provider":
+        item.provider = None if ev["to"] == "none" else ev["to"]
+        item.provider_reason = None if ev["to"] == "none" else ev.get("reason")
     elif verb == "reassign":
         item.makers.append(item.owner)
         item.owner = ev["to"]

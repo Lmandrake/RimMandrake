@@ -76,6 +76,9 @@ def world(case):
         evs.append(_ev(10, event="block", id=T, reason="follows a done step", on=D, kind="item"))
     if case == "time_ended":
         evs.append(_ev(10, event="block", id=T, reason="a date", kind="time", lift_at=PASSED))
+    if case in ("ordered", "ordered_gemini"):
+        evs.append(_ev(10, event="provider", id=T, to="codex" if case == "ordered" else "gemini",
+                       reason="his order: this runs on " + ("Codex" if case == "ordered" else "Gemini")))
     if case in ("wait_ahead", "block_and_wait"):
         evs.append(_ev(11, event="wait", id=T, until=AHEAD, reason="the Conductor acts on the date"))
     w = model.replay(evs)
@@ -98,13 +101,13 @@ def planted():
     sc = SC()
     real = (sc.check, sc.check_facts)
 
-    def blocked_only_facts(d, now):
+    def blocked_only_facts(d, now, starter=None):
         d = d or {}
         if d.get("blocked"):
             return sc.Park("blocked", "planted: blocked", (), d.get("blocked_reason"), None)
         return None
 
-    def blocked_only(items, it, now):
+    def blocked_only(items, it, now, starter=None):
         return blocked_only_facts(sc.facts(items, it, now), now)
     sc.check, sc.check_facts = blocked_only, blocked_only_facts
     try:
@@ -343,11 +346,14 @@ def _tick_facts(case, **more):
     return d
 
 
+CASE = ["on_open"]    # the ticket case each launcher case reads (t_an_order_to_codex_parks_every_other_starter sets it)
+
+
 def case_ticket_lane():
     import list_dispatch as LD
     cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
            "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
-    rows, launches = LD.decide(cfg, {"items": {}}, {"items": {T: _tick_facts("on_open")}, "runs": {}, "other_live": 0},
+    rows, launches = LD.decide(cfg, {"items": {}}, {"items": {T: _tick_facts(CASE[0])}, "runs": {}, "other_live": 0},
                                NOW)
     return any((x.get("item") if isinstance(x, dict) else x) == T for x in launches) or any(
         r["item"] == T and r["decision"] == "launch" for r in rows)
@@ -355,21 +361,21 @@ def case_ticket_lane():
 
 def case_codex_lane():
     import codex_lane as CL
-    ok, _why = CL.eligible(_tick_facts("on_open", effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py"),
+    ok, _why = CL.eligible(_tick_facts(CASE[0], effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py"),
                            re.compile(r"selftest_"), NOW)
     return ok
 
 
 def case_list_offer():
     import list_home as LH
-    w = world("on_open")
+    w = world(CASE[0])
     o = LH.offer(w.items, [T], set(), reading=lambda it: {"mod": None}, now=NOW)
     return T in o["offer"]
 
 
 def case_work_bundle():
     import work_bundle as WB
-    w = world("on_open")
+    w = world(CASE[0])
     ready, _out = WB.ready_split([T], w.items, NOW, refused=lambda i: None, held=lambda i: None,
                                  leased=lambda it: False)
     return T in ready
@@ -380,7 +386,7 @@ def case_red_fixer():
     from pathlib import Path
     cfg = dict(RD.load_cfg(Path(HERE) / "fixtures/settings/rimflow/red_dispatch.json"), enabled=True, max_live=2,
                max_launches_per_night=3)
-    led = dict(RD.ledger_items_of(world("on_open"), [T], {}, NOW)[T])
+    led = dict(RD.ledger_items_of(world(CASE[0]), [T], {}, NOW)[T])
     facts = {"reds": [{"item": T, "key": "testing.red_x", "tests": ["src/RimMandrake/rimflow/selftest_x.py"],
                        "said": "FAIL x", "due": AHEAD}], "items": {T: led}, "runs": {}, "night": {}}
     import pipeline_pause as PP
@@ -395,7 +401,7 @@ def case_red_fixer():
 
 def case_left_open_continuation():
     import left_open_continue as LOC
-    w = world("on_open")
+    w = world(CASE[0])
     got = {"state": "doing", "wait_until": None, "start": SC().facts(w.items, w.items[T], NOW),
            "notes": [{"event": "note", "id": T, "ts": model.stamp(NOW - 60),
                       "text": "LEFT OPEN: step two is not done"}]}
@@ -610,10 +616,128 @@ def t_a_lane_pass_reaches_the_runs_claim():
     assert B in got and SC.ENV not in got[B], "an unparked ticket's launch carries a pass: %r" % got.get(B)
 
 
+# ---- an order to a provider binds every starter (RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES) ------
+
+def _hand(argv, extra_env=None, unit=None):
+    """-> (rc, printed, [launches]) of detached_helper.main(argv) on the ledger that RIMFLOW_LEDGER names, with a stand-in
+    launch and a stand-in host launch (no ssh, no unit)."""
+    import detached_helper as DH
+    seen = []
+    real = DH.launch, DH.launch_on_host
+    DH.launch = lambda seat, item, brief, mdl, max_s, budget, **kw: seen.append(("here", item, kw)) or (0, "ok")
+    DH.launch_on_host = lambda args, brief, env, **kw: seen.append(("host", args.item, env)) or 0
+    env_before = dict(os.environ)
+    os.environ.pop("RM_ROLE_UNIT", None)
+    if unit:
+        os.environ["RM_ROLE_UNIT"] = unit
+    os.environ.update(extra_env or {})
+    out = []
+    try:
+        with contextlib.redirect_stdout(_Sink(out)):
+            rc = DH.main(argv)
+    finally:
+        DH.launch, DH.launch_on_host = real
+        os.environ.clear()
+        os.environ.update(env_before)
+    return rc, "".join(out), seen
+
+
+def t_an_order_to_codex_parks_every_other_starter():
+    """Four Claude Opus runs started on SteveDesktop on 2026-12-01 on tickets whose order was Codex or Gemini: the order
+    lived only in the ticket's words. The order is now a ledger field, and every starter that is not the ordered
+    provider leaves the ticket unstarted; the Codex lane takes a ticket ordered to Codex."""
+    sc = SC()
+    w = world("ordered")
+    assert getattr(w.items[T], "provider", None) == "codex", "the ledger has no provider field: %r" % (
+        getattr(w.items[T], "provider", "(none)"),)
+    p = sc.check(w.items, w.items[T], NOW)
+    assert p is not None and p.kind == "ordered" and "codex" in p.why, "a Claude starter is not parked: %r" % (p,)
+    assert sc.check(w.items, w.items[T], NOW, starter="codex") is None, "the ordered provider itself is parked"
+    f = sc.facts(w.items, w.items[T], NOW)
+    assert f.get("provider") == "codex", f
+    assert sc.check_facts(f, NOW).kind == "ordered" and sc.check_facts(f, NOW, starter="codex") is None
+    assert sc.check(world("free").items, world("free").items[T], NOW, starter="codex") is None, \
+        "a ticket with no order parks the Codex lane"
+    # each launcher's real decision code: every Claude starter leaves it, the Codex lane takes it
+    bad = []
+    CASE[0] = "ordered"
+    try:
+        for name, case in LAUNCHER_CASES.items():
+            started = case()
+            if name == "the Codex lane" and not started:
+                bad.append("the Codex lane does not take a ticket ordered to Codex")
+            elif name != "the Codex lane" and started:
+                bad.append("%s started a ticket ordered to Codex" % name)
+        CASE[0] = "ordered_gemini"
+        if case_codex_lane():
+            bad.append("the Codex lane took a ticket ordered to Gemini")
+    finally:
+        CASE[0] = "on_open"
+    assert not bad, "\n    ".join([""] + bad)
+    # the ticket lane's row says why it waits
+    import list_dispatch as LD
+    cfg = {"enabled": True, "max_live": 2, "max_chain_depth": 2, "max_runs_per_item": 2, "max_never_started": 2,
+           "sonnet_cap_usd": 5, "opus_cap_usd": 12, "seat": "BENCH"}
+    rows, _l = LD.decide(cfg, {"items": {}}, {"items": {T: _tick_facts("ordered")}, "runs": {}, "other_live": 0}, NOW)
+    row = [r for r in rows if r["item"] == T]
+    assert row and row[0]["decision"] == "ordered" and "codex" in row[0]["why"].lower(), row
+    # the Codex lane: an ordered ticket whose check runs no test waits for Codex and its row says what it lacks; an
+    # ordered ticket whose Codex tries stopped never falls to the Claude lane
+    import codex_lane as CL
+    c = dict(LD.load_cfg())
+    c["codex_lane"], c["hosts"] = dict(c.get("codex_lane") or {}, enabled=True), {}
+    it = _tick_facts("ordered", effect="path-has:x::y", state="proposed")
+    fx = {"items": {T: it}, "runs": {}, "other_live": 0, "load": 1.0, "cores": 14}
+    out = CL.plan(c, {}, fx, NOW, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: True)
+    assert T in out["take"], "the Claude lane sees a ticket ordered to Codex that Codex cannot take: %r" % out
+    r = [x for x in out["rows"] if x["item"] == T]
+    assert r and r[0]["decision"] == "codex_order_waits" and "runs no selftest" in r[0]["why"], r
+    it2 = _tick_facts("ordered", effect="cmd:python3 src/RimMandrake/rimflow/selftest_x.py")
+    cst = {"items": {T: {"state": "void", "voids": 2, "why": "no result", "job": "/nowhere"}}}
+    out = CL.plan(c, cst, dict(fx, items={T: it2}), NOW, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: True)
+    r = [x for x in out["rows"] if x["item"] == T]
+    assert T in out["take"] and r and "Claude lane takes it" not in r[0]["why"], (out["take"], r)
+    # the ledger door: an order set at filing and by a verb; claim and start refused, the Conductor's --despite-park too
+    led = Led()
+    led.ok("file", T, "--for", "BENCH", "--title", "a ticket that runs on Codex", "--provider", "codex", "--not-now",
+           "independent: a selftest filing")
+    assert led.world().items[T].provider == "codex"
+    led.file(B)
+    led.ok("provider", B, "--to", "gemini", "--reason", "his order: Gemini reads it")
+    assert led.world().items[B].provider == "gemini"
+    for verb in ("claim", "start"):
+        rc, out = led.cli(verb, T)
+        assert rc != 0 and "codex" in out and "rimflow provider" in out, "%s passed: %s" % (verb, out[-500:])
+        rc, out = led.cli(verb, T, "--despite-park", "the Conductor wants it anyway", unit=None)
+        assert rc != 0 and "codex" in out, "--despite-park passed an order to Codex: %s" % out[-400:]
+    led.ok("claim", T, extra={"RM_START_ROUTE": "%s: codex" % T})     # the Codex lane's lander acts on its route
+    rc, out = led.cli("claim", B, extra={"RM_START_ROUTE": "%s: codex" % T})
+    assert rc != 0 and "gemini" in out, "a route for another ticket passed: %s" % out[-300:]
+    led.ok("provider", B, "--to", "none", "--reason", "the order is lifted")
+    led.ok("claim", B)
+    # a hand launch, a program's launch and a launch on SteveDesktop each refuse it; the route passes
+    led2 = Led()
+    led2.ok("file", T, "--for", "BENCH", "--title", "a ticket that runs on Codex", "--provider", "codex", "--not-now",
+            "independent: a selftest filing")
+    env = {"RIMFLOW_LEDGER": led2.path, "RIMFLOW_ITEMS": led2.items, "AGENT_SEAT": "BENCH", "RIMFLOW_SEAT": "BENCH"}
+    model.EVENTS = led2.path
+    argv = ["launch", "--seat", "BENCH", "--item", T, "--brief", "work it", "--model", "opus", "--budget-usd", "1"]
+    for more, what in (([], "a hand launch"), (["--by-program", "list_dispatch"], "the ticket lane's launch"),
+                       (["--by-program", "work_bundle"], "a work bundle's launch"),
+                       (["--host", "SteveDesktop", "--by-program", "list_dispatch"], "a launch on SteveDesktop"),
+                       (["--despite-park", "the Conductor wants it anyway"], "a hand launch past a park")):
+        rc, text, seen = _hand(argv + more, env)
+        assert rc != 0 and not seen and "codex" in text, "%s of a ticket ordered to Codex started: rc %r %r %r" % (
+            what, rc, text[-300:], seen)
+    rc, text, seen = _hand(argv + ["--by-program", "codex_lane", "--env", "RM_START_ROUTE=%s: codex" % T], env)
+    assert rc == 0 and len(seen) == 1, "the Codex lane's lander was refused: %r" % text[-300:]
+
+
 def main():
     tests = (t_a_parked_ticket_may_not_start, t_the_tick_facts_give_the_same_answer, t_every_launcher_asks_the_one_check,
              t_each_launcher_leaves_a_parked_ticket_unstarted, t_the_ledger_door_refuses_a_parked_claim_or_start,
-             t_a_hand_launch_of_a_parked_ticket_is_refused, t_a_lane_pass_reaches_the_runs_claim)
+             t_a_hand_launch_of_a_parked_ticket_is_refused, t_a_lane_pass_reaches_the_runs_claim,
+             t_an_order_to_codex_parks_every_other_starter)
     only = sys.argv[1:]
     bad = 0
     try:

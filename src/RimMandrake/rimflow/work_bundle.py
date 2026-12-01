@@ -518,7 +518,8 @@ def new_record(system, members, why, pipeline, now, launched_by=None, onboard=Fa
 
 
 ITEM_FIELDS = ("state", "blocked", "blocked_on", "blocked_also", "blocked_kind", "blocked_until", "blocked_lift_at",
-               "blocked_reason", "wait_until", "wait_reason", "released_dependents", "superseded_by")
+               "blocked_reason", "wait_until", "wait_reason", "released_dependents", "superseded_by", "provider",
+               "provider_reason")
 
 
 def _item_view(items):

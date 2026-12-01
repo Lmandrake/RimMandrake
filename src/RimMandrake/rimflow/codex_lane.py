@@ -192,8 +192,14 @@ def parked(it, now):
     launcher (design/specs/2026-11-30-one-start-check/boundary.md). A private reading of only `blocked` sent two tickets
     blocked on an open item to Codex on 2026-11-30 (RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY)."""
     import start_check as SC
-    p = SC.check_facts(it, now)
+    p = SC.check_facts(it, now, starter="codex")     # an order to Codex is this lane's; an order elsewhere parks it
     return None if p is None else "parked: %s" % p.why
+
+
+def ordered_here(it):
+    """-> True when the ticket of tick facts `it` is ordered to Codex: no Claude starter takes it, so this lane holds it
+    out of the Claude lane whether or not it can send it, and its row says why it waits."""
+    return str((it or {}).get("provider") or "").strip().lower() == "codex"
 
 
 def eligible(it, rx, now):
@@ -313,8 +319,15 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 continue
         if r.get("state") in ("void", "void_seen") and int(r.get("voids") or 0) >= max_voids:
             r["state"] = "stopped"      # two system failures in a row: the Claude lane takes it; the record says why
-            row(iid, "codex_stopped", "%d Codex tries in a row ended with no result, the last: %s; the Claude lane "
-                "takes it" % (r["voids"], _one(r.get("why"), 200)))
+            if not (iid in items and ordered_here(items[iid])):
+                row(iid, "codex_stopped", "%d Codex tries in a row ended with no result, the last: %s; the Claude lane "
+                    "takes it" % (r["voids"], _one(r.get("why"), 200)))
+                continue
+        if r.get("state") == "stopped" and iid in items and ordered_here(items[iid]):
+            out["take"].append(iid)     # his order is Codex: it never falls to Claude; it waits, and its row says why
+            row(iid, "codex_order_waits", "%d Codex tries in a row ended with no result, the last: %s; it is ordered to "
+                "Codex, so no Claude run takes it: it waits for a hand to send it again, or for its order to change "
+                "(`rimflow provider %s --to claude`)" % (int(r.get("voids") or 0), _one(r.get("why"), 200), iid))
             continue
         if r.get("state") == "void" and iid in items:
             out["take"].append(iid)       # a void try is sent again by a later tick, not by Claude in the same one
@@ -365,8 +378,11 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
         if r.get("state") not in (None, "void_seen") and not (
                 kind == "review" and r.get("state") == "failed" and r.get("kind") != "review"):
             continue
-        ok, _why = eligible(it, rx, now)
+        ok, why = eligible(it, rx, now)
         if not ok:
+            if ordered_here(it):    # ordered to Codex: no Claude run takes it; the row says what Codex lacks to take it
+                out["take"].append(iid)
+                row(iid, "codex_order_waits", "it is ordered to Codex, and the Codex lane cannot send it: %s" % why)
             continue
         out["take"].append(iid)
         if over:
@@ -426,7 +442,10 @@ def launch_lander(iid, brief, cfg=None):
     import list_dispatch as LD
     cfg = cfg or LD.load_cfg()
     cap = cfg.get("%s_cap_usd" % LANDER_MODEL) or LD._shipped().get("%s_cap_usd" % LANDER_MODEL)
-    return LD.launch(iid, LANDER_MODEL, cap, brief, cfg.get("seat", "BENCH"), None)
+    import start_check as SC
+    # the lander is a Claude run on the Codex route of this one ticket: its claim and start pass an order to Codex
+    return LD.launch(iid, LANDER_MODEL, cap, brief, cfg.get("seat", "BENCH"), None,
+                     env={SC.ROUTE_ENV: "%s: codex" % iid})
 
 
 LANDER = """Land a Codex result for list item {item} (the Codex lane, codex_lane.py; page

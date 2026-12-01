@@ -6,6 +6,11 @@ blocker (`blocked`), or by a dated wait (`rimflow wait`) whose date is ahead or 
 block holds is priority.block_holds, the one rule of blocks; this module adds no rule of its own. A block takes
 precedence over a wait.
 
+A ticket ordered to a provider (`rimflow provider <ID> --to codex`, `rimflow file ... --provider codex`) is parked
+(`ordered`) for every starter that is not that provider, before any other park. A starter is "claude" unless it says
+otherwise: the Codex lane asks with starter="codex", and a Claude run that acts on a provider's route for one ticket (the
+Codex lane's lander) carries ROUTE_ENV. `--despite-park` never passes an order: the order is changed by its own verb.
+
 Every program and ledger verb that starts, claims, continues or bundles work on a ticket asks this module: `rimflow
 claim` and `rimflow start`, a hand launch (detached_helper.py), the ticket lane (list_dispatch.py), the Codex lane, the
 list offer (list_home.py), the work bundle, the red fixer launch and the continuation of a LEFT OPEN run. The census of
@@ -32,6 +37,8 @@ Park = collections.namedtuple("Park", "kind why on reason until")
 
 FLAG = "--despite-park"
 ENV = "RM_START_DESPITE_PARK"       # "<ID>: <why>": the Conductor's --despite-park at a hand launch, for that ticket
+ROUTE_ENV = "RM_START_ROUTE"        # "<ID>: <provider>": this run acts on that provider's route for that one ticket
+CLAUDE = "claude"                   # the starter of every launcher that does not name another
 
 
 def _priority():
@@ -82,13 +89,15 @@ def block_facts(world, it, now):
 
 def facts(items, it, now):
     """-> the facts of a park, in the form of the ticket lane's tick facts: waits_on, blocked, blocked_reason,
-    wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None)."""
+    wait_until (epoch seconds or None), wait_reason, wait_unreadable (why the wait date cannot be read, or None),
+    provider (the provider the ticket is ordered to, or None), provider_reason."""
     if it is None:
         return {"waits_on": [], "blocked": False, "blocked_reason": None, "wait_until": None, "wait_reason": None,
-                "wait_unreadable": None}
+                "wait_unreadable": None, "provider": None, "provider_reason": None}
     waits, blocked = block_facts(items, it, now)
     d = {"waits_on": waits, "blocked": blocked, "blocked_reason": getattr(it, "blocked_reason", None),
-         "wait_until": None, "wait_reason": getattr(it, "wait_reason", None), "wait_unreadable": None}
+         "wait_until": None, "wait_reason": getattr(it, "wait_reason", None), "wait_unreadable": None,
+         "provider": getattr(it, "provider", None), "provider_reason": getattr(it, "provider_reason", None)}
     wu = getattr(it, "wait_until", None)
     if wu:
         e = _epoch(wu)
@@ -103,10 +112,27 @@ def _when(t):
     return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 
-def check_facts(d, now):
-    """-> a Park when the facts dict `d` (the form of facts()) parks its ticket, else None. A field that is absent
-    reads as absent; a wait date may be epoch seconds or an ISO string."""
+def ordered_park(d, starter=None):
+    """-> the `ordered` Park when the facts dict `d` orders its ticket to a provider that is not `starter` (default
+    claude), else None."""
     d = d or {}
+    want = str(d.get("provider") or "").strip().lower()
+    who = str(starter or CLAUDE).strip().lower()
+    if not want or want == who:
+        return None
+    r = d.get("provider_reason")
+    return Park("ordered", "it is ordered to %s%s: a %s starter never takes it; it waits for %s" % (
+        want, (" (%s)" % " ".join(str(r).split())) if r else "", who, want), (), r, None)
+
+
+def check_facts(d, now, starter=None):
+    """-> a Park when the facts dict `d` (the form of facts()) parks its ticket for `starter` (default claude), else
+    None. A field that is absent reads as absent; a wait date may be epoch seconds or an ISO string. An order to
+    another provider parks before any other park."""
+    d = d or {}
+    op = ordered_park(d, starter)
+    if op is not None:
+        return op
     waits = list(d.get("waits_on") or [])
     if waits:
         return Park("waits_on", "it waits on the open item(s) %s" % ", ".join(waits), tuple(waits),
@@ -128,21 +154,34 @@ def check_facts(d, now):
     return None
 
 
-def check(items, it, now):
-    """-> a Park when work may not start on `it` now, else None. `items`: a world or its items ({id: Item}); `it`: an
-    Item of it, or None (an item not in the ledger: nothing parks it)."""
-    return check_facts(facts(items, it, now), now)
+def check(items, it, now, starter=None):
+    """-> a Park when `starter` (default claude) may not start work on `it` now, else None. `items`: a world or its
+    items ({id: Item}); `it`: an Item of it, or None (an item not in the ledger: nothing parks it)."""
+    return check_facts(facts(items, it, now), now, starter)
 
 
-def may_start(items, it, now):
+def may_start(items, it, now, starter=None):
     """-> (True, None) or (False, why)."""
-    p = check(items, it, now)
+    p = check(items, it, now, starter)
     return (True, None) if p is None else (False, p.why)
 
 
+def route_of(iid, env=None):
+    """-> the provider whose route this process acts on for ticket `iid` (ROUTE_ENV, "<ID>: <provider>"), else claude."""
+    v = str((os.environ if env is None else env).get(ROUTE_ENV) or "")
+    head, sep, prov = v.partition(":")
+    if sep and head.strip() == iid and prov.strip():
+        return prov.strip().lower()
+    return CLAUDE
+
+
 def refusal(iid, park, verb):
-    """-> the refusal text of `verb` (claim, start, a hand launch) for a parked ticket: its blocker, and the two ways
-    to pass."""
+    """-> the refusal text of `verb` (claim, start, a hand launch) for a parked ticket: its blocker, and the ways to
+    pass. An order to a provider is passed only by changing the order."""
+    if park.kind == "ordered":
+        return ("REFUSED: %s of %s: %s. Nothing passes an order, --despite-park included: change the order with "
+                "`rimflow provider %s --to <claude|codex|gemini|none> --reason \"<why>\"`. Page: "
+                "design/specs/2026-11-30-one-start-check/boundary.md." % (verb, iid, park.why, iid))
     lift = ("`rimflow unwait %s --reason \"<why the date no longer holds>\"`" % iid if park.kind == "waiting" else
             "`rimflow unblock %s --reason \"<why the block no longer holds>\"`" % iid)
     return ("REFUSED: %s of %s: the ticket is parked: %s. Pass by one of two ways: lift the park with %s, or give "

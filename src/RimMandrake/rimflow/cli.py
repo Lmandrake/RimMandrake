@@ -2144,6 +2144,8 @@ def _file(args, seat, w, pf, evs=()):
     ev = {"seat": seat, "event": "file", "id": args.id, "title": args.title,
           "kind": args.kind, "row": args.row, "target": args.target_field,
           "needs": args.needs, "spec": args.spec, "caused_by": args.caused_by}
+    if getattr(args, "provider", None):
+        ev["provider"] = args.provider
     if name_note:
         ev["name_note"] = list(name_note)
     if fg.record:
@@ -2576,9 +2578,11 @@ def _start_door(w, it, seat, now, verb, args):
     names the blocker and the two ways to pass. A launched run never passes --despite-park."""
     import principal
     import start_check as SC
-    pk = SC.check(w.items, it, now)
+    pk = SC.check(w.items, it, now, SC.route_of(it.id) if it is not None else None)
     if pk is None:
         return {}
+    if pk.kind == "ordered":        # an order is changed by its own verb; no flag and no carried pass passes it
+        die(SC.refusal(it.id, pk, verb))
     why = (getattr(args, "despite_park", None) or "").strip()
     if why:
         if principal.who(seat=seat) is None:
@@ -3939,6 +3943,16 @@ def cmd_needs(args, seat):
            "reason": args.reason}, w, quiet=True)
     print("%s now needs %s. Lifecycle untouched — this says WHEN it can be worked, "
           "not that anything is wrong." % (args.id, args.to))
+    return 0
+
+
+def cmd_provider(args, seat):
+    """Order an item to a provider (codex, gemini, claude), or lift the order (none). Every starter that is not that
+    provider leaves the ticket unstarted (start_check.py; design/specs/2026-11-30-one-start-check/boundary.md)."""
+    _, w = load()
+    _emit({"seat": seat, "event": "provider", "id": args.id, "to": args.to, "reason": args.reason}, w, quiet=True)
+    print("%s: %s" % (args.id, "no provider order: any starter may take it" if args.to == "none" else
+                      "ordered to %s: every other starter leaves it unstarted; it waits for %s" % (args.to, args.to)))
     return 0
 
 
@@ -5435,6 +5449,8 @@ def build_parser():
     s.add_argument("--target-field", dest="target_field", default="v1",
                    help="v1|v2 — what this item targets (not the filter)")
     s.add_argument("--needs", choices=model.NEEDS)
+    s.add_argument("--provider", choices=model.PROVIDERS,
+                   help="the order 'this runs on <provider>': every other starter leaves the ticket (start_check.py)")
     s.add_argument("--spec", help="path to a draft spec, recorded as provenance")
     s.add_argument("--caused-by", dest="caused_by")
     _filing_flags(s)
@@ -5631,6 +5647,12 @@ def build_parser():
     s.add_argument("--to", required=True,
                    help="offline|deploy|game-up|bridge|harvest|owner")
     s.add_argument("--reason")   # optional since 2026-08-22 — nothing reads it
+
+    s = add("provider", "order an item to a provider: every other starter leaves it (codex|gemini|claude; none lifts)",
+            cmd_provider)
+    s.add_argument("id")
+    s.add_argument("--to", required=True, choices=model.PROVIDERS + ("none",))
+    s.add_argument("--reason", help="the order's words, or who ordered it")
 
     s = add("retarget", "move it between v1 and v2 — a planning move", cmd_retarget)
     s.add_argument("id")

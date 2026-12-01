@@ -511,6 +511,59 @@ def t_one_item_one_live_run_across_machines():
         undo()
 
 
+def t_a_scope_stop_reaches_each_host_run():
+    """`./pipe stop item:<ID> --kill` on Archmagi answered "no run live" on 2026-12-01 (act ct_000415) while the bundle
+    run rm-detached-bench-rimmandrake-hunt-old-ruling-contradictio-1796149170 lived 19 more minutes on SteveDesktop: that
+    run had no record here (a bundle on a host keeps only its marker) and no row in this machine's store. A stop of an
+    item or a scope now sends each host's own stop of that scope, and says what each host reached or that it could
+    not look."""
+    import argparse
+    import tempfile
+    import control
+    d = tempfile.mkdtemp(prefix="rh_scope_stop_")
+    os.environ["RM_CONTROL_DB"] = os.path.join(d, "c.db")
+    control.init(os.environ["RM_CONTROL_DB"])
+    ran = []
+    U = "rm-detached-bench-x-1796149170"
+
+    def host_ok(argv, **kw):
+        ran.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "item:X stop --kill (named): %s dead in 40 ms\nact ct_000017" % U, "")
+
+    def host_down(argv, **kw):
+        ran.append(argv)
+        return subprocess.CompletedProcess(argv, 255, "", "ssh: connect to host stevedesktop-wsl port 22: timed out")
+
+    def o(target):
+        return argparse.Namespace(target=target, why="his order: this runs on Codex", write_now=False,
+                                  at_easy_spot=False, kill=True, end=False, deadline=None, owner_said=None,
+                                  per_ruling=None, idem=None)
+    real = getattr(control, "HOST_RUNNER", None)
+    try:
+        control.HOST_RUNNER = host_ok
+        code, lines = control.cmd_stop(o("item:X"))
+        cmd = ran[0][-1] if ran else ""
+        assert ran and R.HOSTS["stevedesktop"] in ran[0], "no host stop was sent: %r" % (lines,)
+        assert "./pipe stop item:X --kill" in cmd and "RM_STOP_HERE=1" in cmd and "his order" in cmd, cmd
+        text = "\n".join(lines)
+        assert "SteveDesktop" in text and U in text, "the run that the host stop reached is not named: %s" % text
+        assert code == control.OK, (code, text)
+        del ran[:]
+        control.HOST_RUNNER = host_down
+        code, lines = control.cmd_stop(o("item:X"))
+        text = "\n".join(lines)
+        assert "SteveDesktop" in text and "COULD NOT LOOK" in text and code != control.OK, (code, text)
+        del ran[:]
+        os.environ["RM_STOP_HERE"] = "1"          # the host's own stop that a scope stop sent: no stop goes on from it
+        control.HOST_RUNNER = host_ok
+        control.cmd_stop(o("item:X"))
+        assert not ran, "a host's own stop sent another host stop: %r" % ran
+    finally:
+        os.environ.pop("RM_STOP_HERE", None)
+        os.environ.pop("RM_CONTROL_DB", None)
+        control.HOST_RUNNER = real
+
+
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
              t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
@@ -518,7 +571,8 @@ def main():
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
-             t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines)
+             t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines,
+             t_a_scope_stop_reaches_each_host_run)
     bad = 0
     for f in tests:
         try:

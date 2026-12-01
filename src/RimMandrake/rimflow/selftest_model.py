@@ -1177,6 +1177,7 @@ CANONICAL = {
     "spawn":     dict(seat="BUILD", name="N_B_1", **{"from": "A_B_1", "for": "BUILD"}),
     "retarget":  dict(seat="BUILD", id="A_B_1", to="v2"),
     "needs":     dict(seat="BUILD", id="A_B_1", to="offline"),
+    "provider":  dict(seat="BUILD", id="A_B_1", to="codex", reason="his order"),
     "reassign":  dict(seat="DECIDE", id="A_B_1", to="CHECK"),
     "reclaim":   dict(seat="BUILD", id="A_B_1"),
     "close":     dict(seat="BUILD", id="A_B_1", sha="abc1234"),
