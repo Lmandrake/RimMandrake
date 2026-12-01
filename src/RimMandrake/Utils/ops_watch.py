@@ -4609,6 +4609,28 @@ def stale_for_close(point, closes):
     return bool(t and last and t <= last)
 
 
+def code_holds(root, sha):
+    """-> True when commit `sha` is in the history of `root`'s HEAD (the code that runs there), False when the clone knows
+    the commit and HEAD lacks it, None when it cannot say (no sha, no repo, a commit this clone does not know, git
+    failing). OPS_STEVE_SEATS_RESTORE_QTWK_NZXC: only False holds a reopen; None judges as before."""
+    if not sha or not isinstance(sha, str):
+        return None
+    try:
+        r = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True,
+                           text=True, timeout=60, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return True if r.returncode == 0 else False if r.returncode == 1 else None
+
+
+def fix_deployed_from(closed_fixes, root=None):
+    """-> fix_deployed(item) for run_alarms: does the code running this pass hold the commit the item closed at?
+    closed_fixes is ctx["closed_fixes"] ({item: closed sha}); root defaults to the repo this file runs from."""
+    root = root or HERE.parents[2]
+    fixes = closed_fixes if isinstance(closed_fixes, dict) else {}
+    return lambda item: code_holds(root, fixes.get(item))
+
+
 def _book_locked(fn):
     """The cause book's writer lock (cause_book.locked) from the pass's load of causes.json to its save, the filing
     between them included: role_launch's cause attach (RELENTLESS_ROLE_LAUNCH_HARDEN_CAUSE_BOOK) waits a few seconds
@@ -4622,13 +4644,15 @@ def _book_locked(fn):
 
 
 @_book_locked
-def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=None, cause_tree=None):
+def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=None, cause_tree=None, fix_deployed=None):
     """Edge-triggered: file once on a NEW crossing, keep it while it holds, re-arm when it clears. A target with note_field
     also says what is new while it stays crossed: a note on its open item, or, the item closed (open_ids), a reopen. So
     does an alarm that got worse (ALARM_REPEAT_FIX_BREAK_ON_WORSE: its severity rose, or its value passed the target's
     stated `worse` step), which also gives the Conductor a line and, through worse_n, Operations a fresh alarm run.
     closed_at ({item: [close epoch, ...]}, the flow collector's ctx["closes"]): a closed item is not reopened on a
     reading whose `night` predates its last close (NIGHTLY_COP_FIX_RED_ENVEHB_GOEW): that night ran before the fix.
+    fix_deployed (item -> True/False/None, fix_deployed_from): nor on a reading made by code that lacks the commit the
+    item closed at (False; OPS_STEVE_SEATS_RESTORE_QTWK_NZXC): that pass ran without the fix. None judges as before.
     cause_tree: the clone whose committed tree says which test paths are gone (jam_classes.cause_key), or that
     exists(path) callable itself (a replay's recorded tree); None judges
     none gone, and every alarm is its own cause (its id), as before the cause book."""
@@ -4782,6 +4806,8 @@ def run_alarms(points, rules, now, known_ids, filer, open_ids=None, closed_at=No
             closed = bool(crossed and open_ids is not None and cur.get("item") and cur["item"] not in open_ids)
             if closed and stale_for_close(points.get(aid.split(":", 1)[1]), (closed_at or {}).get(cur["item"])):
                 return      # NIGHTLY_COP_FIX_RED_ENVEHB_GOEW: the only reading is from before the close; the next one judges
+            if closed and fix_deployed is not None and fix_deployed(cur["item"]) is False:
+                return      # OPS_STEVE_SEATS_RESTORE_QTWK_NZXC: this pass's code lacks the close's commit; a pass with it judges
             if not fresh and not worse and not closed:
                 return
             if open_ids is None or cur.get("item") in open_ids:
@@ -5881,7 +5907,8 @@ def run(now=None, rules=None, filer=None, families=None, compose=False, still_ow
                         fence("filing")
                         return _f(todo, conf)
             alarms = run_alarms(apts, rules, now, ctx.get("known_ids") or set(), afiler, ctx.get("open_ids"),
-                                ctx.get("closes"), cause_tree=alarm_conf(rules).get("clone") if afiler else None)
+                                ctx.get("closes"), cause_tree=alarm_conf(rules).get("clone") if afiler else None,
+                                fix_deployed=fix_deployed_from(ctx.get("closed_fixes")))
             if compose:
                 atomic_json(ap, {"t": now, "at": iso(now)})
             if compose and filer and held_detach:
