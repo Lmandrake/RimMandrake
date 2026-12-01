@@ -371,6 +371,12 @@ A `hold` blocks every advance until a later `release`.
 - **Routing a stage-6 check to SteveDesktop** when it is the free game: the admission rule exists, no check carries a
   `testq` block, nothing routes.
 
+- **A stage is a report card that one builder run completes, with judges started beside it** (his ruling of
+  2026-12-01, `design/RimMandrake/standing_rulings.md` §A stage is a report card). Today the tick starts a run for
+  each stage and a steward run at each boundary, and a judge starts cold. The design and its six build tickets:
+  `design/specs/2026-12-01-stages-are-report-cards/design.md` §14. Built so far: the fork measurement only
+  (`fork_measure.py` in that folder).
+
 ### Where the spec and the code disagree
 
 1. **A new blind judge after a fix.** His words (spec §4 Stages 4 and 5, Road back): fix it right there, "then send it

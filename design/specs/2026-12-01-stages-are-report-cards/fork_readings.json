@@ -1,0 +1,261 @@
+{
+ "check": [
+  "PASS  fork_A-is-a-new-session: session 4e135ec2-dbcf-49db-9c8d-524a87f6833d, prepared 04fe2f59-067a-45c7-99b6-0d4543eaffdc",
+  "PASS  fork_A-reads-its-preparation-from-the-cache: first request read 80761 from cache, wrote 596; the prepared context was 80763",
+  "PASS  fork_A-holds-its-preparation: its transcript holds the prepared session's READY reply",
+  "PASS  fork_B-is-a-new-session: session 1382c058-ea83-455b-915a-ceacec1b5ec0, prepared 04fe2f59-067a-45c7-99b6-0d4543eaffdc",
+  "PASS  fork_B-reads-its-preparation-from-the-cache: first request read 80761 from cache, wrote 596; the prepared context was 80763",
+  "PASS  fork_B-holds-its-preparation: its transcript holds the prepared session's READY reply",
+  "PASS  fork_B-holds-nothing-of-fork_A: fork A's look id LOOK-A-ee3c86 is absent from fork B's transcript and answer",
+  "PASS  the-prepared-session-is-unchanged-by-its-forks: sha256 of 04fe2f59-067a-45c7-99b6-0d4543eaffdc.jsonl before and after the forks",
+  "PASS  the-prepared-session-holds-no-evidence-of-the-work: 0 marker hit(s) []",
+  "PASS  the-blind-check-is-red-on-a-planted-read-of-the-work: a copy of the prepared transcript with one planted Read of src/RimMandrake/rimflow/overmeasure.py",
+  "RED   the-prepared-session-called-only-reads-of-its-reading-list: 1 call(s) off the list: [\"Bash grep -n '^## ' /home/mandrake/rm/runs/clones/RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH.det/design/RimMandrake/standing_rulings.md | grep\"]"
+ ],
+ "cold": {
+  "api_ms": 45386,
+  "first_request": {
+   "cache_creation_input_tokens": 56913,
+   "cache_read_input_tokens": 12663,
+   "input_tokens": 2,
+   "output_tokens": 1043
+  },
+  "is_error": false,
+  "last_request": {
+   "cache_creation_input_tokens": 5590,
+   "cache_read_input_tokens": 94454,
+   "input_tokens": 2,
+   "output_tokens": 3633
+  },
+  "look": "LOOK-COLD-9cdb77",
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "requests": 3,
+  "result_tail": "LOOK IDS: LOOK-COLD-9cdb77\nPROMISES: 15 / WITH A TEST OF THE SAME NAME: 15\nFINDINGS: none\nVERDICT: PASS",
+  "session": "41f80d29-dff3-4172-a369-8ff741e5eb66",
+  "turns": 8,
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 87381,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 87381,
+   "cache_read_input_tokens": 176693,
+   "fallback_credit": null,
+   "inference_geo": "global",
+   "input_tokens": 6,
+   "iterations": [
+    {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 5590,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 5590,
+     "cache_read_input_tokens": 94454,
+     "input_tokens": 2,
+     "output_tokens": 3633,
+     "type": "message"
+    }
+   ],
+   "output_tokens": 4880,
+   "output_tokens_details": {
+    "thinking_tokens": 3714
+   },
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "wall_s": 53.9,
+  "weighted_v2": 208003,
+  "weighted_v2_by_modelUsage": 208003
+ },
+ "fork_A": {
+  "api_ms": 56712,
+  "first_request": {
+   "cache_creation_input_tokens": 596,
+   "cache_read_input_tokens": 80761,
+   "input_tokens": 4,
+   "output_tokens": 429
+  },
+  "forked_from": "04fe2f59-067a-45c7-99b6-0d4543eaffdc",
+  "is_error": false,
+  "last_request": {
+   "cache_creation_input_tokens": 18649,
+   "cache_read_input_tokens": 81357,
+   "input_tokens": 2,
+   "output_tokens": 4326
+  },
+  "look": "LOOK-A-ee3c86",
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "requests": 2,
+  "result_tail": "LOOK IDS: LOOK-A-ee3c86\nPROMISES: 15 / WITH A TEST OF THE SAME NAME: 15\nFINDINGS: none\nVERDICT: PASS",
+  "session": "4e135ec2-dbcf-49db-9c8d-524a87f6833d",
+  "turns": 4,
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 19245,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 19245,
+   "cache_read_input_tokens": 162118,
+   "fallback_credit": null,
+   "inference_geo": "global",
+   "input_tokens": 6,
+   "iterations": [
+    {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 18649,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 18649,
+     "cache_read_input_tokens": 81357,
+     "input_tokens": 2,
+     "output_tokens": 4326,
+     "type": "message"
+    }
+   ],
+   "output_tokens": 4755,
+   "output_tokens_details": {
+    "thinking_tokens": 4254
+   },
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "wall_s": 73.0,
+  "weighted_v2": 70377,
+  "weighted_v2_by_modelUsage": 244810
+ },
+ "fork_B": {
+  "api_ms": 45604,
+  "first_request": {
+   "cache_creation_input_tokens": 596,
+   "cache_read_input_tokens": 80761,
+   "input_tokens": 4,
+   "output_tokens": 429
+  },
+  "forked_from": "04fe2f59-067a-45c7-99b6-0d4543eaffdc",
+  "is_error": false,
+  "last_request": {
+   "cache_creation_input_tokens": 18649,
+   "cache_read_input_tokens": 81357,
+   "input_tokens": 2,
+   "output_tokens": 3279
+  },
+  "look": "LOOK-B-dde0fa",
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "requests": 2,
+  "result_tail": "LOOK IDS: LOOK-B-dde0fa\nPROMISES: 15 / WITH A TEST OF THE SAME NAME: 15\nFINDINGS: none\nVERDICT: PASS",
+  "session": "1382c058-ea83-455b-915a-ceacec1b5ec0",
+  "turns": 4,
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 19245,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 19245,
+   "cache_read_input_tokens": 162118,
+   "fallback_credit": null,
+   "inference_geo": "global",
+   "input_tokens": 6,
+   "iterations": [
+    {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 18649,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 18649,
+     "cache_read_input_tokens": 81357,
+     "input_tokens": 2,
+     "output_tokens": 3279,
+     "type": "message"
+    }
+   ],
+   "output_tokens": 3708,
+   "output_tokens_details": {
+    "thinking_tokens": 3207
+   },
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "wall_s": 43.6,
+  "weighted_v2": 65142,
+  "weighted_v2_by_modelUsage": 239575
+ },
+ "prep": {
+  "api_ms": 10408,
+  "first_request": {
+   "cache_creation_input_tokens": 69208,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 2,
+   "output_tokens": 723
+  },
+  "is_error": false,
+  "last_request": {
+   "cache_creation_input_tokens": 5569,
+   "cache_read_input_tokens": 75192,
+   "input_tokens": 2,
+   "output_tokens": 231
+  },
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "requests": 3,
+  "result_tail": "READY\n\nA finding is significant only if a measurement, or a prediction with a concrete case (\"this input gives this wrong result\"), shows that it breaks a promise on the boundary page or causes a failure. A prediction with no concrete case is polish. A significant finding becomes a Problem for one of three reasons only: a promise fails in ordinary operation, a promise could break with no test going red, or the page or a test is itself wrong. A rare failure, or an input that no call site produces, is never a Problem.\n\nI have no Grep tool, so I ran one `grep` to find the line number of the standing_rulings section heading.",
+  "session": "04fe2f59-067a-45c7-99b6-0d4543eaffdc",
+  "transcript_sha_after_prep": "f83733f9e22befea28d0d7e91ac410b087bacece99981579f361a35158a038ed",
+  "turns": 5,
+  "usage": {
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 80761,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "cache_creation_input_tokens": 80761,
+   "cache_read_input_tokens": 144400,
+   "fallback_credit": null,
+   "inference_geo": "global",
+   "input_tokens": 6,
+   "iterations": [
+    {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 5569,
+      "ephemeral_5m_input_tokens": 0
+     },
+     "cache_creation_input_tokens": 5569,
+     "cache_read_input_tokens": 75192,
+     "input_tokens": 2,
+     "output_tokens": 231,
+     "type": "message"
+    }
+   ],
+   "output_tokens": 1137,
+   "output_tokens_details": {
+    "thinking_tokens": 275
+   },
+   "server_tool_use": {
+    "web_fetch_requests": 0,
+    "web_search_requests": 0
+   },
+   "service_tier": "standard",
+   "speed": "standard"
+  },
+  "wall_s": 20.5,
+  "weighted_v2": 174433,
+  "weighted_v2_by_modelUsage": 174433
+ }
+}

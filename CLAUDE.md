@@ -571,6 +571,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - A run that edits a deciding test records its red run with `maturation.py red-seen` before it closes.
   - A resume never crosses a blind boundary. A blind judge, the fresh reader of a fix, an examiner, a challenger and
     the coverage judge always start fresh.
+  - A fork of a prepared judge session is a fresh start, not a resume, when the prepared session holds no evidence of
+    the work (§A stage is a report card).
 - Fix tickets with one cause, or in the same files, in one run.
 - A brief that reviews, judges, audits or files findings states three things:
   - the level that is enough;
@@ -731,6 +733,25 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - The exit: the round is done, and each repair has its fresh validation.
 - A second round opens only on the Conductor's decision. A return to the stage after the round opens no round.
 - Full text: `design/RimMandrake/standing_rulings.md` §One blind round per mod version, new tests only.
+
+## A stage is a report card; a run does not end for a stage
+
+- A stage of the Maturation Pipeline is a report card. Its exit condition is a check, and a program reads it.
+- A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
+- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real
+  stop. A full context is not a stop: the run saves its state, and a fresh session of the same run goes on.
+- A real stop is one of these: his hold, a `pipe off`, the account line, a system failure, or nothing left but his
+  walk or one of his other four acts.
+- A judge is a separate context that is started beside the run. The run does not end to make room for the judge.
+- A judge that refuses the work fixes the fault, test first. A new judge that saw nothing of the fix or of the
+  fixer's reasoning then validates the result. The loop repeats until a judge passes the work.
+- The new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and
+  the rules, and holds no evidence of the work.
+- Rigor does not change. No builder judges its own work. No judge has an exchange with the builder before its decision.
+- The design names the parts that are built and the tickets of the parts that are not. The tick and the launchers do
+  only what is built. Do not do an unbuilt part by hand.
+- Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`. Full text:
+  `design/RimMandrake/standing_rulings.md` §A stage is a report card.
 
 ## A version heavy in visuals or UI offers him an early look
 

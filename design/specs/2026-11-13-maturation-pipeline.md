@@ -99,6 +99,8 @@ What these two messages mean in practice: §5, "The pipeline fixes its own defec
 10. **[HIS, by agreement]** The pipeline is done by hand on Explosive Knockback first.
     - **[PROPOSAL]** Only what proved boring by hand gets automated.
 11. **[HIS, 2026-11-15]** The pipeline fixes its own defects once they are detected. A clear problem with a known fix is a ticket to file and then do in the same run. Such a ticket is not for someone else (§5, "The pipeline fixes its own defects"). A mod's gaps still go through the stages.
+12. **[HIS, 2026-12-01]** A stage is a report card that a run completes. A run does not end because a card is complete, and judges are started beside the run ("Phases are report cards you can complete, not contracts to die and be reborn for every phase."). His words and what they rule: `design/RimMandrake/standing_rulings.md` §A stage is a report card. The design: `design/specs/2026-12-01-stages-are-report-cards/design.md`.
+    - §4 and §5 of this spec say what each stage needs and what the tick launches as built today: a run for each stage, and a steward run at a boundary. That is the state of the build, not a second rule. Each launch rule changes when its build ticket lands (§10 and §14 of the design).
 
 ---
 
@@ -424,6 +426,8 @@ Nothing changes in what Operations watches.
 ### Dispatch
 
 **[HIS]** "Dispatch ensuring timely execution of processing and agents, closing of finished agents, as before. Except that dispatch isn't working 'by the ticket' anymore. It instead knows which Mods we are currently advancing and is opportunistically allowing them access to the two live games or offline builders/fixers as they currently need as they move through the system."
+
+**[HIS, 2026-12-01]** A stage is a report card, and one builder run completes the cards (§2, line 12). The launch rules in this section are the build as it stands; `design/specs/2026-12-01-stages-are-report-cards/design.md` §10 names each one that changes and what replaces it.
 
 **[PROPOSAL]** What replaces "take the next ticket":
 

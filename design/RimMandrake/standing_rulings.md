@@ -3613,3 +3613,80 @@ and each road back cost 44.5 to 56.5 h (`design/specs/2026-11-29-one-week-of-mod
   --findings "..."`. The mod's next builder and in-game driver briefs carry his words as findings. The findings move no stage.
 - He walks the finished version as before. The early look does not replace his walk.
 - Code and promises: `design/specs/2026-11-30-early-look/boundary.md`.
+
+## A stage is a report card; one run completes the cards; judges are started beside it — owner, 2026-12-01
+
+His words, typed to the Conductor on the night of 2026-11-30 to 2026-12-01. Each one is an OWNER note on the ledger.
+
+About 12:08 AM PST 2026-12-01 (item `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE`): *"You know
+you can start a fresh reader judge instantly beneath an otherwise live game right away. In the very same game. No loss
+of game context. You can even have the builder stay with the game while the judge judges and then react live to his
+guidance. Is this ever done?"*
+
+About 12:12 AM PST (the same item): *"Precisely. Not only does the instant judge appear without reload, but if he
+finds something he does not like, he can then ask questions and deduce a fix and fix it right there. Then a new judge
+could even be summoned again to check that it all looks good. That's perfectly valid so long as the new judge doesn't
+consort with the builder until after his decision. This seems like a way faster way to go."*
+
+12:16 AM PST (item `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`): *"We previously ruled that
+it was acceptable to go from offline tests to online tests using the same context and builder. This just continues
+that: summon the judge in a parallel space. No more sleeping and waking of mod phases. Phases are report cards you can
+complete, not contracts to die and be reborn for every phase. That's needless ceremony rather than rigor."*
+
+About 12:19 AM PST (the same item): *"One could just keep going on this. Each judge that fails a mod also fixes it,
+then regenerates a new fresh judge. One might even imagine asking the judge to simply rewind their conversation to a
+previous time earlier just before checking the mod. Then proceeding anew without even needing to reload all the
+context and spin up a new Claude session. If still not good, fix it and spin up another again. This can continue quite
+quickly until it's gotten right without ever getting rid of blind review. I think this is really important and could
+massively accelerate our pipeline."*
+
+About 12:30 AM PST (the same item), his order for the design: *"Please spend some fable time fleshing out this
+improved pipeline concept all folding together: shared builder context as far as it will go from build all the way to
+offline and online tests, reloading context when needed. Then, instant judges as needed that either pass you or become
+fixers and then transform into fresh blind judges and so on until you're ready for a human walk. Document up that
+whole wave of improvements we've dreamed up and have it deeply reviewed. Also, have gpt look it over as well"*
+
+The evidence (measured 2026-12-01 on the last three versions that went through the pipeline; scripts in
+`D:\ClaudeWork\scratch\reportcards`): no run of Gimme Some Slack 0.2.0 (16 runs) or Pyrelands 0.2.0 (10 runs)
+crossed a stage; 7 of 16, 4 of 10 and 23 of 104 (FlowWorks 0.1.0) runs were steward runs at a stage boundary; the gap
+from the end of one work run to the start of the next at a stage move was 23 to 412 minutes on Gimme Some Slack 0.2.0.
+A fork of a prepared judge session judged one real code fix for 65k to 70k weighted tokens against 208k from a cold
+start (`design/specs/2026-12-01-stages-are-report-cards/fork_readings.json`).
+
+What he ruled:
+
+- A stage of the Maturation Pipeline is a report card. Its exit condition is a check, and a program reads it. A run
+  can complete a card at any time, in any order that the conditions allow.
+- A run does not end because a card is complete. A complete card is not a reason to start a new run, to read the mod
+  again or to load the game again.
+- One builder run holds a mod version from its first build card until its cards are complete or the run meets a real
+  stop. The run builds, tests offline, tests in the game and repairs in one context. A full context is not a stop: the
+  run saves its state and a fresh session of the same run goes on.
+- A judge is started beside the run, in a separate context. At a live game the judge looks at the same game, and no
+  game is loaded for the look.
+- A judge that refuses the work may then ask the builder, find the fix and make it, test first. A new judge then
+  validates the result. The new judge has no exchange with the builder before its decision. The loop repeats until a
+  judge passes the work.
+- The new judge may be the same judge taken back to before its look. That is built as a fork of a prepared judge
+  session: a session that has read its brief, the bars and the rules, and holds no evidence of the work.
+- Blind review stays. No builder judges its own work. No judge sees the builder's reasoning before its decision. A
+  fix is validated by a judge that did not make it.
+
+What the ruling does not change: the eight stages, their names and their order; the locked bars; each stage's exit
+condition; one blind round for each mod version, on new tests only; his walk and his other four acts; his holds and
+stops; the account plan; the model of each role; one driver for each game.
+
+What is a design and not yet his ruling, and what is built:
+
+- The design that makes the ruling exact is `design/specs/2026-12-01-stages-are-report-cards/design.md`. Its one-page
+  summary is `one_page.md` in that folder. Its promises are on `boundary.md` there.
+- §12 of the design lists nine choices that the design took for him (who makes the fix; how the loop stops when it
+  does not converge; where the loop applies; when the context is reloaded; what his hold does to a live run; who
+  completes a card; the judge's room; one writer of a file; when a game is held). Each one is open to his word.
+- §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
+  of §14 lands, the tick and the launchers do what they did: a run for each stage, a steward run at a boundary, a
+  judge that starts cold. No agent changes that by hand.
+- The step "a fresh judge beside the live game" in the builder, fixer and driver role files is the work of item
+  `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE`.
+- The outside review of the design is `reviews.md` in the design folder. The blind review is owed by item
+  `RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`.
