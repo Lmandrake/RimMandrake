@@ -751,3 +751,54 @@ Outcome: CLEAN
 - Machine notes: `selftest_gss_proof_drivers.py` passed every check except `t_97` (macOS read-only `/mnt`); `northstar/selftest_proof_all.py` passed all unit checks before `load_catalog("design")` (`numpy` / `design_spec` absent on macOS).
 - Notes: Read all 3 files whole (`make_test_table.py` 775 lines, `scene_rows.py` 1339 lines, `validation.py` 2528 lines), including `every_switch_off`, `ST5_every_switch_off_vanilla_power`, `EVERY_OFF_ROWS`, and `make_test_table.py`'s carried-row entry re-check and field-preservation loops. No bugs found.
 - Clean marks recorded: `design/concepts/GimmeSomeSlack/version/make_test_table.py`, `src/RimMandrake/GimmeSomeSlack/northstar/scene_rows.py`, `src/RimMandrake/GimmeSomeSlack/validation.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ce4e9b70ef` exits 0.
+
+## RIMMANDRAKE_READ_FIX_CE6B170B11_WITH_FRESH_EYES
+- Date: 2026-12-01 00:12 PST
+- Fix commit: ce6b170b11
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_stage_host.py`
+- Verdict: CLEAN
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_stage_host.py` — ALL PASS (9/9)
+  - `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_stage_host.py` — ALL PASS (9/9)
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-29-stage-host/boundary.md --tests src/RimMandrake/rimflow/selftest_stage_host.py` — promises covered 9 of 9
+- Notes: Read `selftest_stage_host.py` whole (358 lines). Isolated temp state/DB/host-switch fixtures, real `MD.tick` tests for all 9 promises including remote holder lease renewal and remote sealed blind judge file handoff/fallback. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_stage_host.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ce6b170b11` exits 0.
+
+## RIMMANDRAKE_READ_FIX_CFB526BCE7_WITH_FRESH_EYES
+- Date: 2026-12-01 00:14 PST
+- Fix commit: cfb526bce7b29d9f3714d82907d98f1feac126ca
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` (`src/RimMandrake/Utils/boundary_pages.json` no longer exists on disk — split into `src/RimMandrake/Utils/boundary_pages.d/`)
+- Verdict: CLEAN
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` — PASS (5/5)
+  - `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` — PASS (5/5)
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-29-check-rows-carry-time/boundary.md --tests src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` — promises covered 5 of 5
+- Notes: Read `selftest_check_rows_carry_time.py` whole (128 lines). Tests all 5 promises via real row writers in isolated temp roots. `src/RimMandrake/Utils/boundary_pages.json` was deleted in the `boundary_pages.d/` split, so `fresh_reader.py holds` returns exit 1 only for that deleted path. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`).
+
+## RIMMANDRAKE_READ_FIX_D437008166_WITH_FRESH_EYES
+- Date: 2026-12-01 00:15 PST
+- Fix commit: d43700816650
+- Files read:
+  - `src/RimMandrake/rimflow/selftest_bench_word_prose.py`
+- Verdict: CLEAN
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_bench_word_prose.py` — ALL PASS
+  - `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_bench_word_prose.py` — ALL PASS
+- Notes: Read `selftest_bench_word_prose.py` whole (119 lines). Checks `BENCH.md` removal, inbound refs, prose files (excluding agent logs like `outside_reviewer_log.md`), and quote/allowance sanity probes. No bugs found.
+- Clean marks recorded: `src/RimMandrake/rimflow/selftest_bench_word_prose.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds d43700816650` exits 0.
+
+## RIMMANDRAKE_READ_FIX_D4E856DAA0_WITH_FRESH_EYES
+- Date: 2026-12-01 00:17 PST
+- Fix commit: d4e856daa00ef47736dc23ecfb27447eff515261
+- Files read:
+  - `src/RimMandrake/Utils/testq/repeat_guard.py`
+- Verdict: CLEAN
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/testq/selftest_testq_invalid_guard.py` — PASS (0 failed, plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/testq/selftest_fill_game_work_pause.py` — PASS (plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/testq/selftest_testq_pipeline_admit.py` — PASS (0 failed, plain & `RM_DOOR_NO_LIVE_READS=1`)
+- Notes: Read `repeat_guard.py` whole (200 lines), including `hold`, `done_hold`, `DONE_READS`, `changed`, and `inert`. No bugs found.
+- Clean marks recorded: `src/RimMandrake/Utils/testq/repeat_guard.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds d4e856daa00ef47736dc23ecfb27447eff515261` exits 0.
