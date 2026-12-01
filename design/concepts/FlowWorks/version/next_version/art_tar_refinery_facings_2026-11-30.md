@@ -149,7 +149,7 @@ cell says where the place is in that picture, as drawn. The south column is in `
   `CLAMP_FIX` of `refine.py` (the clamp hangs on an edge of the silhouette, its frame in free air), and with this
   addition for each facing. In west the housing's feed-tank edge faces away, so west shows no clamp. In east and north
   the clamp hangs on the housing's edge beside the tank. That edit could not be checked in this run (the brief's check
-  cap), so it is not drawn. It is filed as an item (below).
+  cap), so it is not drawn. It is filed as the item `RIMMANDRAKE_FIX_TAR_REFINERY_REPAIRED_CLAMP_GRIPS_THREE_FACINGS`.
 - **The Kludged and Repaired machine bodies read "industrial"** in Kludged (all three) and in Repaired west round 1.
   Repaired round 2 reads "spacer" in all three. The run before saw the same on Kludged south. The brief asks no spacer
   reading of Kludged.
