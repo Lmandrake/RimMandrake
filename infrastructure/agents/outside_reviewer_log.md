@@ -1150,3 +1150,38 @@ Outcome: CLEAN
 - what: Read all 15 files whole (including `.srchash` and verified DLL bytes match stamp). Ran full suite: `selftest_gimmesomeslack.py` (`6020/6020 checks passed`), `selftest_gss_proof_leaves.py` (GREEN, 0 owed), `selftest_gss_scenes_gate_rows.py` (4/4), `selftest_human_review.py` (41/41), `human_review.py --plan` (31 stations ok), `selftest_gss_shock_outlives_wire.py` (ALL PASS, including DLL byte stamp check), `selftest_gss_shock_outlives_wire_binding.py` (ALL PASS), `selftest_gss_dropped_cords_ignore_aerial_master.py` (PASS), `selftest_gss_fixer_row.py` (PASS), and `selftest_gss_settings_sweep.py` (PASS). Marked all 15 clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND   Tue Dec  1 11:12:54 PST 2026
+- files: design/specs/2026-11-30-one-start-check/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-11-30-one-start-check.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_start_check.py.json
+- result: CLEAN
+- what: Read all three files whole. Verified `boundary_check.py`: 7 of 7 promises covered, `selftest_start_check.py`: 7 of 7 pass, `boundary_pages.d` entry links the page and selftest, and `pipeline_tests.d` row names the test and its real inputs. Marked all three clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND   Tue Dec  1 11:14:15 PST 2026
+- files: design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md, src/RimMandrake/Utils/shared_lists.py
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md`, `src/RimMandrake/Utils/shared_lists.py`, and `src/RimMandrake/Utils/selftest_shared_lists.py` whole. Verified `boundary_check.py`: 7 of 7 promises covered; `selftest_shared_lists.py`: ALL PASS (folder read, bad/twin row `Unreadable`, retired single-file refusal, 4-writer clean merge + same-row conflict, write/read equality + Windows-safe `row_name`, git tree read, digest sensitivity, and real repo folders). Marked both files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND   Tue Dec  1 11:16:12 PST 2026
+- files: design/specs/2026-11-30-judge-calibration-folder/boundary.md, infrastructure/state/judge_calibration/{art_eval_first_pass,art_judge_brief,code_review,coverage_judge,evidence_gate,findings_judge_stop,guiding_prose_reader,maturation_advance,operations_alarm_stop,rm_judge_stop,scene_look_judge_brief,set_down_judge}.json
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-judge-calibration-folder/boundary.md` whole and verified all 12 family JSON files (2 free_check rows with zero generated fields; 10 model_check rows with brief, hash, status, cases). Ran `boundary_check.py`: 4 of 4 promises covered; `selftest_judge_calibration.py`: PASS; `selftest_calibration_rows_current.py`: ALL PASS. Marked all 13 files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND   Tue Dec  1 11:17:33 PST 2026
+- files: design/specs/2026-11-30-retired-word-gone/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-retired-word-gone/boundary.md` whole. Verified `boundary_check.py`: 7 of 7 promises covered; ran `selftest_retired_word_gone.py` (PASS: 10714 files read, all 10 probes ok) and `selftest_retired_loops_check.py` (all green, cases 5e/5f/5g included). ACCEPTS, PROMISES, DOES NOT SURVIVE, Host half, and Offline simulation entries are accurate. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND   Tue Dec  1 11:24:09 PST 2026
+- files: src/RimMandrake/rimflow/work_starters.py, src/RimMandrake/rimflow/selftest_work_starters_census.py
+- result: CLEAN
+- what: Read `work_starters.py` (687 lines), `selftest_work_starters_census.py` (148 lines), and promise `each-starter-of-work-reads-what-binds-it` of `design/specs/2026-11-29-one-control-store/boundary.md` whole. Verified AST call graph (`Mod`, `Graph`, `_loaders`, `PROGRAM_VERBS`, `START_DOORS`, `START_ARGV`, `START_HINTS`), `Unreadable` fail-closed guards, stale `NOT_STARTERS` detection, and all 6 selftest cases (`selftest_work_starters_census.py`: 6/6 PASS; `work_starters.py census`: 13 starters, 8 kinds, 0 faults). Marked both files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
