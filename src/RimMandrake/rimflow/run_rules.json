@@ -16,7 +16,7 @@
     "plan_max_s": 500,
     "gate_plan_max_s": 180
   },
-  "_walls": "What a checker mode may not see (checker_box.profile, read by item_exam.py). enforce false changes no launch.",
+  "_walls": "What a checker mode may not see (checker_box.profile). enforce false changes no launch.",
   "walls": {
     "marker": {
       "enforce": true,

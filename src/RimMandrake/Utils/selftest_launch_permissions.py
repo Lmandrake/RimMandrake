@@ -204,7 +204,7 @@ def t_every_launch_specification_in_this_tree():
     KNOWN = {"infrastructure/stevedesktop/claude_session.sh"} | {"src/RimMandrake/" + x for x in (
         "Utils/install_wt_seat_profiles.py", "Utils/findings_judge.sh", "Utils/testq/steward.py", "rimflow/detached_helper.py",
         "rimflow/role_launch.py", "rimflow/seat_restart.py", "rimflow/dispatcher.py", "rimflow/coverage_judge.py",
-        "rimflow/designer_cleanse.py", "rimflow/item_exam.py")}
+        "rimflow/designer_cleanse.py")}
     check("the reader sees each route known on 2026-11-23 (a reader gone blind is red)", KNOWN <= seen, KNOWN - seen)
     path = "src/RimMandrake/Utils/install_wt_seat_profiles.py"
     with open(os.path.join(LP.ROOT, path), encoding="utf-8") as f:

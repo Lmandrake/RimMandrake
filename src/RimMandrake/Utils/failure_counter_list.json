@@ -252,10 +252,6 @@
   "src/RimMandrake/rimflow/signal_watch.py::_files_step::tries >= cfg['file_tries']": {
    "n": 1,
    "why": "an alarm that the filer itself is broken; the filing is tried again each pass"
-  },
-  "src/RimMandrake/rimflow/stage_dispute.py::role_stage_dispute::for _ in range(int(cfg.get('arbiter_tries', 2)))": {
-   "n": 1,
-   "why": "two asks of an arbiter; with no ruling the dispute reads void, nothing is charged (shadow)"
   }
  }
 }
