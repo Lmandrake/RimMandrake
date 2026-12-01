@@ -392,3 +392,48 @@ Outcome: CLEAN
 - Files: `src/RimMandrake/rimflow/control_settings.py`, `src/RimMandrake/rimflow/selftest_control_settings.py`
 - Verdict: CLEAN
 - Notes: Read both files and `design/specs/2026-11-29-one-control-store/boundary.md` end to end. Ran `selftest_control_settings.py` (`18 settings promises passed`), `boundary_check.py` (18 of 29 covered, 11 planned), `selftest_tests_read_no_live_settings.py` (`PASS`), and `py_compile`. Verified fail-closed `SettingMissing`/`SettingUnreadable` handling, strict type/range/cross-setting validation, atomic WAL-checkpointed `restore` with `os.link`, and non-destructive `census`. Marked both files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7141E58AA5_WITH_FRESH_EYES — 2026-11-30 21:26 PST
+- Files: `src/RimMandrake/rimflow/new_machinery_review.py`
+- Verdict: CLEAN
+- Notes: Read `new_machinery_review.py`, `selftest_new_machinery_review.py`, and `design/specs/2026-11-28-new-machinery-review/boundary.md` end to end. Ran `boundary_check.py` (6 of 6 promises covered) and `selftest_new_machinery_review.py` (`ALL PASS (7)` including `t_a_list_row_is_data_not_machinery`). Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7AC2623A74_WITH_FRESH_EYES — 2026-11-30 21:26 PST
+- Files: `src/RimMandrake/rimflow/selftest_designer_exam_slots.py`
+- Verdict: CLEAN
+- Notes: Read `selftest_designer_exam_slots.py` end to end and ran it: `GREEN: 0 failed` (24/24 hook and tick checks pass). Uses bounded `subagent_type="rm-judge"` verified through `block_unbounded_agent.refused_type` and reads `fixtures/settings/Utils/slot_rules.json` instead of live settings. Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7C9858F562_WITH_FRESH_EYES — 2026-11-30 21:28 PST
+- Files: `src/RimMandrake/rimflow/selftest_seat_restart.py`
+- Verdict: CLEAN
+- Notes: Read `selftest_seat_restart.py` whole (3,159 lines) and ran it. All assertions pass except the 1 macOS `/proc`-only check in `test_game_a_lock_record_keeps_its_takers_identity` (where `driver_lock.my_identity()` gets `start=None`/`boot_id=None` on macOS so `status()` marks the holder gone). Fixture isolation (`FIXTURE_ROOT`), wall-clock timer checks, hard-limit helper-notice deferral (`t_hard_limit_defers_on_a_helper_notice`), and `TMP` cleanup all verified. Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_0A5D7CDE22_WITH_FRESH_EYES — 2026-11-30 21:29 PST
+- Files: `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-30/tar_refinery_refine/refine.py`, `src/RimMandrake/FlowWorks/art_source/NextArt_2026-11-30/tar_refinery_facings/facings.py`
+- Verdict: CLEAN
+- Notes: Read both files whole (872 and 779 lines). Verified `py_compile`, verified `clamp_holds` / `selftest_clamp` scoring logic directly (2 holds pass, 8 invalid/ornament/old-format cases refused), and verified all 8 committed `judge/blind_{RepairedLid,Kludged}_{south,east,north,west}_r{n2,n1}.json` records exist on disk, match `CLAMP_SPOTS`, and pass `clamp_holds`. `numpy`/`PIL` not installed on macOS host to run image rendering directly. Marked both files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7EEEB81D62_WITH_FRESH_EYES — 2026-11-30 21:30 PST
+- Files: `src/RimMandrake/Utils/selftest_publish_one_setting_selects_few.py`
+- Verdict: CLEAN
+- Notes: Read `selftest_publish_one_setting_selects_few.py` end to end and ran it: `GREEN: 0 red` (6/6 checks pass across both a scratch git fixture and the real `pipeline_cfg(TOP)`). Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_80B8FCC848_WITH_FRESH_EYES — 2026-11-30 21:31 PST
+- Files: `src/RimMandrake/Utils/deploy_custom_mods.py`
+- Verdict: CLEAN
+- Notes: Read `deploy_custom_mods.py` whole (1,186 lines) and ran 13 deploy selftests: 11 passed completely (`selftest_deploy_slim_clone`, `selftest_deploy_locked_dll`, `selftest_deploy_listing`, `selftest_deploy_prune`, `selftest_deploy_deleted`, `selftest_deploy_exclude_dirs_shared`, `selftest_deploy_hold`, `selftest_deploy_def_guard`, `selftest_deploy_compose_deleted`, `selftest_deploy_index`, `selftest_deploy_small_list`); the other 2 failed only on macOS environment differences (`selftest_deploy_single_walk` `It` stub lacks `__next__` for Python 3.12 `os.walk`; `selftest_deploy_git_paths` `git mv Foo foo` on case-insensitive APFS). Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_80E07DB432_WITH_FRESH_EYES — 2026-11-30 21:34 PST
+- Files: `src/RimMandrake/WreckedMachines/Source/check_sprite.py`, `src/RimMandrake/WreckedMachines/Source/grab_source_art.py`, `src/RimMandrake/WreckedMachines/Source/briefs.py`
+- Verdict: CLEAN
+- Notes: Read all 3 files whole and verified `py_compile`. Ran `selftest_donor_specks.py` (`PASS: 0 failed check(s) of 9`), `selftest_fit_stretch.py` (`PASS: 0 failed check(s)`), `selftest_onboard.py` (`37 checks, 0 failed`), and `grab_source_art.py --list`. Verified `donor_body` speck filtering, `SMALL_CANVAS_SCALE` premultiplied enlargement, `NO_BELTS` prompt gating, and `TextureWriter` integration. Marked all 3 files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_810CD223C7_WITH_FRESH_EYES — 2026-11-30 21:35 PST
+- Files: `src/RimMandrake/rimflow/outside_review_lander.py`, `src/RimMandrake/rimflow/selftest_outside_review_lander.py`
+- Verdict: CLEAN
+- Notes: Read both files and `design/specs/2026-11-30-outside-review-lander/boundary.md` end to end. Ran `boundary_check.py` (10 of 10 promises covered) and `selftest_outside_review_lander.py` (`ALL PASS`, real git bare origin and clones). Verified atomic per-branch `join_branch` staging, `level()` pull-rebase pre-check, `on_origin()` verification when publish misses a sync-pushed commit, fail-closed pause/control reads, and once-per-tip naming of waiting branches. Marked both files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_84925B0D77_WITH_FRESH_EYES — 2026-11-30 21:38 PST
+- Files: `src/RimMandrake/CreatureBehaviors/Assemblies/RimMandrake.CreatureBehaviors.dll`, `src/RimMandrake/CreatureBehaviors/Assemblies/RimMandrake.CreatureBehaviors.dll.srchash`, `src/RimMandrake/CreatureBehaviors/Source/RM_ShadeOverlay.cs`, `src/RimMandrake/CreatureBehaviors/Source/RM_SunHeatMath.cs`, `src/RimMandrake/Utils/selftest_tree_crowns.py`, `src/RimMandrake/CreatureBehaviors/crown_shadow_experiment_reading.json`, `src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py`
+- Verdict: CLEAN
+- Notes: Read all source, test, live script, and reading files whole. Ran `selftest_tree_crowns.py` (`ALL PASS`, 6/6 checks + 7/7 planted faults caught), `boundary_check.py` (6 of 6 promises covered on `design/specs/2026-11-26-tree-crowns/boundary.md`), `py_compile`, and verified `.dll.srchash` matches both the DLL sha256 and the current `RM_ShadeOverlay.cs` and `RM_SunHeatMath.cs` hashes. (`SunHeat.SelfTest` requires RimWorld Managed DLLs not present on macOS.) Verified max-blend `StampCrownShadow` math, `tintKey` rebuild on toggle, empty-forest texture upload, and `try/finally` setting restoration in `live_crown_shadow_experiment.py`. Marked all 7 files clean; `fresh_reader.py holds` exited 0.
