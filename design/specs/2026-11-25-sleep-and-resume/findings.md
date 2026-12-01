@@ -128,7 +128,8 @@ filer with that record costs less than a resume and loses nothing.
 
 ## 5. The rule
 
-1. A judge-like role (judge, reader, examiner, challenger, coverage judge, an LLM filer) always starts fresh.
+1. A judge-like role (judge, reader, examiner, challenger, coverage judge, an LLM filer) always starts fresh, or as a
+   fork of a prepared judge session that passed the blindness check (`judge_beside.py`).
 2. Read C, the last main-thread context of the session, and the time since its last request.
 3. Resume when the model is the same, the time is under 50 min, and C ≤ 150k.
 4. Resume also when the model is the same and C ≤ 100k, at any time.

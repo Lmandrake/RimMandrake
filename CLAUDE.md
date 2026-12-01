@@ -722,7 +722,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - Two writers on one mod are expected. The worker does not wait for the other run.
 - `fast_add.py status <ID>` closes the ticket when five things hold: the offline cases pass, the live scene's run is
   recorded or UNRUN with its command, the bar is on the locked version, the station is on the walk map, and the fresh reader
-  ticket is filed. A note does not close the ticket.
+  ticket is filed (or a sealed look verdict from `judge_beside.py` covers the fix). A note does not close the ticket.
 - Full text: `design/RimMandrake/standing_rulings.md` §A fast add takes one small idea of his to the game. Page:
   `design/specs/2026-11-28-fast-add-lane/boundary.md`.
 
@@ -808,7 +808,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 - A run that holds a game with a scene staged starts a fresh judge then: a run that did not make the work. Do not
   reload the game. Do not stage the scene again.
-- The fresh judge gets the captures, the state reads and the bar. Before its decision, the fresh judge gets nothing of
+- The fresh judge gets the captures, the state reads and the bar from `judge_beside.py` (the program builds the packet
+  and takes the live evidence; no builder words enter). Before its decision, the fresh judge gets nothing of
   the builder's reasoning, theory or verdict, and has no exchange with the builder.
 - After its decision, a judge that refuses may ask questions and fix in the same game, test first. A new fresh judge
   checks each repair, on the same condition.
@@ -895,7 +896,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   break a stated promise or cause a failure. A prediction with no concrete case is not significant.
 - The reviewer fixes a significant finding in the same job. First write a test and see it fail. Then fix it and see
   the test pass.
-- A run that fixes code files the fresh reader of its fix as a ticket, before it ends (`python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <path>...`); the ticket lane launches the reader.
+- A run that fixes code files the fresh reader of its fix as a ticket, before it ends (`python3 src/RimMandrake/rimflow/fresh_reader.py file --fix <sha> <path>...`); the ticket lane launches the reader. A fix that already has the sealed verdict of a `judge_beside.py` look gets no fresh-reader ticket: the sealed verdict is the record.
 - A run that adds pipeline machinery files its blind Opus review before it ends. After `./publish` prints PUBLISHED <sha>, run
   `python3 src/RimMandrake/rimflow/new_machinery_review.py file <sha>...` with your published commits in order.
 - After a fix in a code review, one fresh reader who did not make the fix reads the fixed file once. If that reader

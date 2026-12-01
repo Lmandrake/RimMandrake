@@ -201,10 +201,20 @@ def holds(sha, paths, runner=None, flagged=None):
     return worst
 
 
-def owed_paths(sha, paths, holds_fn=None):
-    """-> the paths that still owe a fresh read: those whose `holds` is not 0. A file READ-CLEAN on its present bytes, or
-    FLAGGED (nobody reviews it again), owes none, and a ticket for it is refused by the filing gate (its check holds)."""
-    return [p for p in paths if (holds_fn or holds)(sha, [p]) != 0]
+def _sealed_look(sha, paths):
+    """-> sealed verdict if judge_beside has already read this fix, else None (never a second read)."""
+    import judge_beside as JB
+    return JB.has_sealed_look(sha, paths)
+
+
+def owed_paths(sha, paths, holds_fn=None, look_fn=None):
+    """-> the paths that still owe a fresh read: those whose `holds` is not 0 and that have no sealed verdict of a
+    judge_beside look. A file READ-CLEAN on its present bytes, FLAGGED (nobody reviews it again), or covered by a
+    sealed look verdict owes none, and a ticket for it is refused by the filing gate (its check holds)."""
+    chk_look = look_fn or _sealed_look
+    if chk_look(sha, paths):
+        return []
+    return [p for p in paths if not chk_look(sha, [p]) and (holds_fn or holds)(sha, [p]) != 0]
 
 
 def main(argv=None):

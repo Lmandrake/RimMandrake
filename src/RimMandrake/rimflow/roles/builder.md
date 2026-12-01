@@ -149,7 +149,8 @@ consort with the builder until after his decision. This seems like a way faster 
 - When you hold a game with a scene staged, and your work has a thing in it to judge (a look, a behaviour, the
   experience of a bar), start a fresh judge now: a run that did not make the work. Do not reload the game. Do not stage
   the scene again.
-- Give the fresh judge the captures, the state reads and the bar, with the scene's contract. Give it not your
+- Give the fresh judge the captures, the state reads and the bar, with the scene's contract (built and taken by
+  `judge_beside.py` so no builder words enter the packet). Give it not your
   reasoning, your theory or your verdict. Send it nothing more, and answer nothing, before it writes its decision.
 - The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A judge refuses flaws, not
   polish: polish is one line in its record and blocks nothing (`standing_rulings.md` §The judge refuses flaws, not

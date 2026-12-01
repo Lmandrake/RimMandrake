@@ -24,6 +24,10 @@ import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])   # decide reads the stage spend and its limit from this store
 
 import report_cards as RC            # noqa: E402
+import judge_beside as JB            # noqa: E402
+import fresh_reader as FR            # noqa: E402
+import fast_add as FA                # noqa: E402
+import refusal_contract as RCON      # noqa: E402
 import maturation_dispatch as MD     # noqa: E402
 import maturation_autonomy as AUT    # noqa: E402
 
@@ -409,6 +413,671 @@ def t_a_segment_is_judged_as_a_run_is_today():
               "stop order and one line; one that closed a line item gets neither (%s; %s)" % (fx.orders, fx2.orders))
 
 
+# ------------------------------------------------------------------ the judge beside the run (ticket 2)
+def _make_mod_repo():
+    root = temp_repo()
+    commit_file(root, "src/RimMandrake/%s/Kernel.cs" % MOD, "class Kernel { int ok() => 1; }\n")
+    commit_file(root, "src/RimMandrake/%s/ModSettings.cs" % MOD, "class ModSettings { bool on = true; }\n")
+    commit_file(root, "src/RimMandrake/%s/Ui.cs" % MOD, "class Ui { void Draw() {} }\n")
+    commit_file(root, "src/RimMandrake/Utils/shared_helper.py", "VAL = 'v1'\n")
+    commit_file(root, "design/concepts/%s/version/bars.md" % MOD, "# Bars\n- B1: works cleanly\n")
+    commit_file(root, "design/concepts/%s/version/polish.md" % MOD, "- earlier verdict: looked bad\n")
+    commit_file(root, "design/concepts/%s/version/blind_challenge/cycle_1/SUMMARY.md" % MOD, "REFUSED B1\n")
+    commit_file(root, "design/concepts/%s/version/evidence/fault_B1.patch" % MOD, "planted fault\n")
+    commit_file(root, "design/concepts/%s/version/passes/pass_1.json" % MOD, "{}\n")
+    commit_file(root, "design/concepts/%s/version/scene_runs.jsonl" % MOD, "{}\n")
+    commit_file(root, "design/concepts/%s/version/gaps_sorted.md" % MOD, "gap\n")
+    commit_file(root, "design/concepts/%s/ledger/HOLDER.1.jsonl" % MOD, "{\"kind\":\"cause.tried\"}\n")
+    sha = commit_file(root, "src/RimMandrake/Utils/shared_helper.py", "VAL = 'v2-after-lock'\n")
+    tt = {"version": "0.3.0", "tests": {
+        "B1": {"id": "B1", "bar": "B1", "kind": "offline", "stage": "4-5", "command": "pytest",
+               "file": "src/RimMandrake/%s/Kernel.cs" % MOD,
+               "reads": ["src/RimMandrake/Utils/shared_helper.py"],
+               "secret_builder_note": "should be stripped from room"},
+    }}
+    return root, sha, tt
+
+
+def _write_transcript(path, entries):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        for e in entries:
+            fh.write(json.dumps(e) + "\n")
+    return path
+
+
+def _tool_entry(name, inp, msg_id="m1"):
+    return {"type": "assistant", "message": {"id": msg_id, "role": "assistant",
+                                             "content": [{"type": "tool_use", "id": "t_" + msg_id,
+                                                          "name": name, "input": inp}]}}
+
+
+def _valid_refusal(sha, clause="B1", crit_text="B1: works cleanly", ev_ref="src/RimMandrake/TestMod/Kernel.cs",
+                   key_override=None, crit_verdict="sound"):
+    rec = {
+        "clause": clause,
+        "criterion_hash": RCON.criterion_hash(crit_text),
+        "evidence": [ev_ref],
+        "observed": "Kernel class ok method returns wrong number when called",
+        "would_pass": "Kernel class ok method returns expected positive value on zero input",
+        "smallest_fix": {"what": "change Kernel ok method return value to match bar",
+                         "attainable": "yes", "cost": "edit"},
+        "criterion_verdict": crit_verdict,
+        "criterion_why": "The bar states a clear observable behaviour.",
+        "key": key_override if key_override is not None else {
+            "line_item": clause, "target_id": "zero_input", "fault_class": "wrong value"},
+    }
+    return {"verdict": "REFUSE", "item": "ITEM_1", "family": "judge_beside_test", "sha": sha,
+            "passed": [], "refusals": [rec]}
+
+
+class FakeBridge:
+    def __init__(self, build="b1", tick=100, fp="fp1", fail_capture=None, tick_after=None, fp_after=None):
+        self._build, self._tick, self._fp = build, tick, fp
+        self._fail_capture = fail_capture
+        self._tick_after = tick_after
+        self._fp_after = fp_after
+        self.paused = False
+        self._tick_reads = 0
+        self._fp_reads = 0
+
+    def loaded_build(self):
+        return self._build
+
+    def pause(self):
+        self.paused = True
+
+    def read_tick(self):
+        self._tick_reads += 1
+        if self._tick_after is not None and self._tick_reads == 2:
+            return self._tick_after
+        return self._tick
+
+    def scene_fingerprint(self):
+        self._fp_reads += 1
+        if self._fp_after is not None and self._fp_reads == 2:
+            return self._fp_after
+        return self._fp
+
+    def take_capture(self, name):
+        if self._fail_capture == name:
+            return {"error": "capture failed"}
+        return {"path": "/captures/%s.png" % name}
+
+    def read_state(self, name):
+        return {"ok": True, "state": name}
+
+
+class FakeGameLock:
+    def __init__(self, initial="builder-1"):
+        self.current = {"ArchBig": initial}
+        self.events = []
+
+    def holder(self, game):
+        return self.current.get(game)
+
+    def acquire_for_look(self, game, look_id):
+        self.events.append(("acquire", game, look_id, self.current.get(game)))
+        self.current[game] = look_id
+
+    def restore_builder(self, game, prev_holder, look_id):
+        self.events.append(("restore", game, prev_holder, self.current.get(game)))
+        self.current[game] = prev_holder
+
+
+def t_the_room_holds_only_its_allowed_list():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    man = JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt)
+    walked = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                    for dp, _ds, fs in os.walk(room) for f in fs)
+    tt_in_room = json.load(open(os.path.join(room, "design/concepts/%s/version/test_table.json" % MOD)))
+    forbidden_hit = [p for p in walked if any(x in p for x in (
+        "polish.md", "blind_challenge", "fault_", "passes/", "scene_runs", "gaps_sorted", "ledger/"))]
+    return ok(not forbidden_hit and ("src/RimMandrake/%s/Kernel.cs" % MOD) in walked
+              and "secret_builder_note" not in tt_in_room["tests"]["B1"] and bool(man["files"]),
+              "the-room-holds-only-its-allowed-list: only allowed files and cut test_table fields enter room; "
+              "polish/blind_challenge/fault_patch/ledger absent (hit=%s; walked=%s)" % (forbidden_hit, walked))
+
+
+def t_the_room_holds_the_shared_files_of_the_judged_commit():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt)
+    p = os.path.join(room, "src/RimMandrake/Utils/shared_helper.py")
+    content = open(p, encoding="utf-8").read() if os.path.isfile(p) else ""
+    return ok("v2-after-lock" in content,
+              "the-room-holds-the-shared-files-of-the-judged-commit: shared read file at judged commit is copied "
+              "(%r)" % content.strip())
+
+
+def t_the_room_has_no_history():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt)
+    has_git = os.path.exists(os.path.join(room, ".git"))
+    r = subprocess.run(["git", "-C", room, "rev-parse", "--git-dir"], capture_output=True, text=True)
+    # room is under /tmp, outside repo, so git must not find a repo inside room
+    in_room_git = (r.returncode == 0 and os.path.realpath(r.stdout.strip()).startswith(os.path.realpath(room)))
+    return ok(not has_git and not in_room_git,
+              "the-room-has-no-history: no .git folder and no git history in room")
+
+
+def t_the_room_of_lane_one_holds_no_file_outside_its_list():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    kernels = ["src/RimMandrake/%s/Kernel.cs" % MOD]
+    settings = ["src/RimMandrake/%s/ModSettings.cs" % MOD]
+    JB.build_room(root, sha, MOD, "blind_round", room, ["B1"], test_table=tt, lane="lane1",
+                  kernels=kernels, settings=settings)
+    before = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                    for dp, _ds, fs in os.walk(room) for f in fs)
+    refused_early = False
+    try:
+        JB.expand_after_lane_one(root, sha, MOD, room, ["B1"], test_table=tt, lane1_committed=False)
+    except JB.Refused:
+        refused_early = True
+    JB.expand_after_lane_one(root, sha, MOD, room, ["B1"], test_table=tt, lane1_committed=True)
+    after = sorted(os.path.relpath(os.path.join(dp, f), room).replace("\\", "/")
+                   for dp, _ds, fs in os.walk(room) for f in fs)
+    ui_rel = "src/RimMandrake/%s/Ui.cs" % MOD
+    return ok(ui_rel not in before and kernels[0] in before and settings[0] in before
+              and refused_early and ui_rel in after,
+              "the-room-of-lane-one-holds-no-file-outside-its-list: lane 1 holds bars/kernels/settings only until "
+              "committed, then full allowed list enters (before=%s; refused=%s; after_has_ui=%s)"
+              % (before, refused_early, ui_rel in after))
+
+
+def t_the_program_computes_the_scope():
+    owed = ["B1", "B2"]
+    small_err = large_err = ""
+    try:
+        JB.validate_request({"mod": MOD, "kind": "blind_round", "sha": "a" * 40, "scope": ["B1"]}, owed)
+    except JB.Refused as e:
+        small_err = str(e)
+    try:
+        JB.validate_request({"mod": MOD, "kind": "blind_round", "sha": "a" * 40, "scope": ["B1", "B2", "B3"]}, owed)
+    except JB.Refused as e:
+        large_err = str(e)
+    exact = JB.validate_request({"mod": MOD, "kind": "blind_round", "sha": "a" * 40}, owed)
+    return ok(exact is True and "B1, B2" in small_err and "B1, B2" in large_err,
+              "the-program-computes-the-scope: smaller or larger scope refused with owed scope printed (%r; %r)"
+              % (small_err[:80], large_err[:80]))
+
+
+def t_a_look_is_owed_only_for_the_delta():
+    walk_passes = {"B_OLD_CLEAN": {"verdict": "PASS", "commit": "1" * 40},
+                   "B_OLD_TOUCHED": {"verdict": "PASS", "commit": "1" * 40}}
+    last_passes = {"B_NEW_PASSED": {"verdict": "PASS", "commit": "2" * 40}}
+    touched_map = {"B_OLD_CLEAN": False, "B_OLD_TOUCHED": True, "B_NEW_PASSED": False}
+    sc = JB.compute_scope(
+        ["B_OLD_CLEAN", "B_OLD_TOUCHED", "B_NEW_PASSED", "B_NEW"],
+        round_scope={"B_NEW_PASSED", "B_NEW"},
+        last_passes=last_passes,
+        walk_passes=walk_passes,
+        touched=lambda item, _p: touched_map.get(item, True),
+    )
+    return ok(sc["owed"] == ["B_OLD_TOUCHED", "B_NEW"] and "B_OLD_CLEAN" in sc["skipped"]
+              and "B_NEW_PASSED" in sc["skipped"],
+              "a-look-is-owed-only-for-the-delta: walk-passed untouched bar is in no scope; new and touched are owed "
+              "(%s)" % sc)
+
+
+def t_a_card_reads_a_look_for_each_owed_line_item():
+    sha = "a" * 40
+    v1 = {"sealed": True, "void": False, "verdict": "PASS", "commit": sha, "scope": ["B1"]}
+    v2 = {"sealed": True, "void": False, "verdict": "PASS", "commit": sha, "scope": ["B2"]}
+    one_missing = JB.card_looks_complete(["B1", "B2"], [v1], sha)
+    all_done = JB.card_looks_complete(["B1", "B2"], [v1, v2], sha)
+    return ok(one_missing == (False, ["B2"]) and all_done == (True, []),
+              "a-card-reads-a-look-for-each-owed-line-item: missing owed item keeps card open (%s; %s)"
+              % (one_missing, all_done))
+
+
+def t_the_packet_holds_no_word_of_the_builder():
+    err = ""
+    try:
+        JB.build_packet({"mod": MOD, "kind": "code_fix", "sha": "a" * 40, "reasoning": "trust me it works"},
+                        ["B1"], "roles/code_review.md", {"B1": "works"}, {}, {"room": _TMP, "files": []}, "L1")
+    except JB.Refused as e:
+        err = str(e)
+    pkt = JB.build_packet({"mod": MOD, "kind": "code_fix", "sha": "a" * 40},
+                          ["B1"], "roles/code_review.md", {"B1": "works"}, {}, {"room": _TMP, "files": []}, "L1")
+    return ok("reasoning" in err and "reasoning" not in pkt and pkt["scope"] == ["B1"],
+              "the-packet-holds-no-word-of-the-builder: free-text field refused by name (%r)" % err)
+
+
+def t_the_program_takes_the_evidence_of_a_live_look():
+    br = FakeBridge(build="buildB", tick=500)
+    contract = {"captures": ["cap1", "cap2"], "state_reads": ["st1"]}
+    ev = JB.gather_live_evidence(contract, br, "buildB")
+    # Hostile case 1: builder hands in pictures of build A for build B -> refused
+    stale_refused = False
+    try:
+        JB.gather_live_evidence(contract, br, "buildB",
+                                builder_captures=[{"name": "cap1", "build": "buildA", "tick": 500}])
+    except JB.Refused:
+        stale_refused = True
+    # Hostile case 2: 4 of 5 captures (one capture fails) -> COULD NOT LOOK
+    br_bad = FakeBridge(build="buildB", tick=500, fail_capture="cap5")
+    cnl = False
+    try:
+        JB.gather_live_evidence({"captures": ["cap1", "cap2", "cap3", "cap4", "cap5"]}, br_bad, "buildB")
+    except JB.CouldNotLook:
+        cnl = True
+    return ok(br.paused and len(ev["captures"]) == 2
+              and all(c["build"] == "buildB" and c["tick"] == 500 for c in ev["captures"])
+              and stale_refused and cnl,
+              "the-program-takes-the-evidence-of-a-live-look: program stamps captures with build/tick; stale builder "
+              "capture refused; missing capture is COULD NOT LOOK (stale=%s, cnl=%s)" % (stale_refused, cnl))
+
+
+def t_the_look_holds_the_games_lock():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    br = FakeBridge(build="b1", tick=200, fp="fp1")
+    gl = FakeGameLock("builder-unit-1")
+    seen_holder = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        seen_holder.append(gl.holder("ArchBig"))
+        return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 20}}
+
+    sealed_holder = []
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
+        "roles/live_look.md", {"B1": "works"}, runner, test_table=tt, bridge=br, game_lock=gl,
+        scene_contract={"captures": ["c1"]}, deployed_build="b1",
+        on_sealed=lambda r: sealed_holder.append(gl.holder("ArchBig")),
+    )
+    return ok(seen_holder == [res["look_id"]] and sealed_holder == [res["look_id"]]
+              and gl.holder("ArchBig") == "builder-unit-1",
+              "the-look-holds-the-games-lock: lock names look from start through seal, then returns to builder "
+              "(during=%s; at_seal=%s; after=%s)" % (seen_holder, sealed_holder, gl.holder("ArchBig")))
+
+
+def t_a_look_whose_tick_or_scene_moved_is_taken_again():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    br = FakeBridge(build="b1", tick=200, fp="fp1", tick_after=205)  # moves on attempt 1, stable on attempt 2
+    gl = FakeGameLock("builder-1")
+    calls = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(attempt)
+        return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
+        "roles/live_look.md", {"B1": "works"}, runner, test_table=tt, bridge=br, game_lock=gl,
+        scene_contract={"captures": ["c1"]}, deployed_build="b1",
+    )
+    return ok(calls == [1, 2] and res["verdict"] == "PASS" and res["attempts"] == 2 and len(res["void_reasons"]) == 1,
+              "a-look-whose-tick-or-scene-moved-is-taken-again: moved tick voids attempt 1 and retakes once "
+              "(calls=%s; attempts=%s; void=%s)" % (calls, res["attempts"], res["void_reasons"]))
+
+
+def t_a_look_on_a_build_that_the_game_has_not_loaded_is_refused():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    br = FakeBridge(build="buildA", tick=200)
+    gl = FakeGameLock("builder-1")
+    err = ""
+    try:
+        JB.run_look(
+            root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
+            "roles/live_look.md", {"B1": "works"}, lambda **k: {}, test_table=tt, bridge=br, game_lock=gl,
+            scene_contract={"captures": ["c1"]}, deployed_build="buildB",
+        )
+    except JB.Refused as e:
+        err = str(e)
+    verdicts = JB.read_sealed_verdicts(root, MOD)
+    return ok("load the game" in err and "buildB" in err and not verdicts,
+              "a-look-on-a-build-that-the-game-has-not-loaded-is-refused: refused with path to pass and no verdict "
+              "recorded (%r; verdicts=%d)" % (err, len(verdicts)))
+
+
+def t_a_link_among_the_files_to_copy_is_refused():
+    ev_dir = tempfile.mkdtemp(prefix="ev_", dir=_TMP)
+    outside = os.path.join(_TMP, "secret_outside.txt")
+    open(outside, "w").write("builder secret")
+    link_path = os.path.join(ev_dir, "cap_link.png")
+    os.symlink(outside, link_path)
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    link_refused = outside_refused = False
+    try:
+        JB.copy_evidence_no_links([link_path], [ev_dir], room)
+    except JB.Refused:
+        link_refused = True
+    try:
+        JB.copy_evidence_no_links([outside], [ev_dir], room)
+    except JB.Refused:
+        outside_refused = True
+    real_cap = os.path.join(ev_dir, "real.png")
+    open(real_cap, "wb").write(b"PNG")
+    copied = JB.copy_evidence_no_links([real_cap], [ev_dir], room)
+    return ok(link_refused and outside_refused and copied == ["evidence/real.png"]
+              and not os.path.islink(os.path.join(room, "evidence/real.png")),
+              "a-link-among-the-files-to-copy-is-refused: symlink and outside path refused; regular copy succeeds "
+              "(link=%s; outside=%s; copied=%s)" % (link_refused, outside_refused, copied))
+
+
+def t_the_prepared_session_reads_only_its_list():
+    allowed = [os.path.join(_TMP, "role.md")]
+    open(allowed[0], "w").write("role text")
+    argv = JB.prepare_argv("s1", allowed)
+    clean_tp = _write_transcript(os.path.join(_TMP, "prep_ok.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    grep_tp = _write_transcript(os.path.join(_TMP, "prep_grep.jsonl"),
+                                [_tool_entry("Read", {"file_path": allowed[0]}, "m1"),
+                                 _tool_entry("Grep", {"pattern": "foo"}, "m2")])
+    r_ok = JB.check_prepared_blindness(clean_tp, allowed, [])
+    r_bad = JB.check_prepared_blindness(grep_tp, allowed, [])
+    return ok("--allowedTools" in argv and argv[argv.index("--allowedTools") + 1] == "Read"
+              and r_ok["ok"] and not r_bad["ok"] and bool(r_bad["off_list"]),
+              "the-prepared-session-reads-only-its-list: launched Read-only; grep off-list turns blindness check red "
+              "(ok=%s; bad=%s)" % (r_ok, r_bad))
+
+
+def t_a_prepared_session_that_holds_the_work_is_red():
+    allowed = [os.path.join(_TMP, "role2.md")]
+    open(allowed[0], "w").write("role text")
+    clean_tp = _write_transcript(os.path.join(_TMP, "p_clean.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    dirty_tp = _write_transcript(os.path.join(_TMP, "p_dirty.jsonl"),
+                                 [_tool_entry("Read", {"file_path": allowed[0]}, "m1"),
+                                  {"type": "assistant", "message": {"id": "m2", "content": "checked src/RimMandrake/TestMod/Kernel.cs"}}])
+    markers = ["src/RimMandrake/TestMod/Kernel.cs", "deadbeef1234", "RIMMANDRAKE_TEST_ITEM"]
+    g = JB.check_prepared_blindness(clean_tp, allowed, markers)
+    r = JB.check_prepared_blindness(dirty_tp, allowed, markers)
+    return ok(g["ok"] and not r["ok"] and bool(r["marker_hits"]),
+              "a-prepared-session-that-holds-the-work-is-red: work marker turns blindness red, absent is green "
+              "(green=%s; red=%s)" % (g["ok"], r["marker_hits"]))
+
+
+def t_only_the_recorded_prepared_session_is_forked():
+    allowed = [os.path.join(_TMP, "role3.md")]
+    open(allowed[0], "w").write("role")
+    tp = _write_transcript(os.path.join(_TMP, "p_sha.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    rec = JB.prepare_session(MOD, "code_fix", _TMP, allowed,
+                             lambda **k: {"session_id": k["session_id"], "transcript": tp})
+    ok_same = JB.verify_fork_target(rec, requested_session_id=rec["session_id"])
+    wrong_id = JB.verify_fork_target(rec, requested_session_id="other-session")
+    with open(tp, "a", encoding="utf-8") as fh:
+        fh.write('{"mutated": true}\n')
+    mutated = JB.verify_fork_target(rec, requested_session_id=rec["session_id"])
+    return ok(ok_same[0] is True and wrong_id[0] is False and mutated[0] is False and "sha256" in mutated[1],
+              "only-the-recorded-prepared-session-is-forked: recorded id ok, wrong id or mutated sha refused "
+              "(%s; %s; %s)" % (ok_same, wrong_id, mutated))
+
+
+def t_a_session_that_was_given_a_packet_is_never_forked():
+    allowed = [os.path.join(_TMP, "role4.md")]
+    open(allowed[0], "w").write("role")
+    tp = _write_transcript(os.path.join(_TMP, "p_used.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    rec = JB.prepare_session(MOD, "code_fix", _TMP, allowed,
+                             lambda **k: {"session_id": k["session_id"], "transcript": tp})
+    rec["given_packet"] = True
+    r1 = JB.verify_fork_target(rec)
+    rec2 = dict(rec, given_packet=False, verdict_returned=True)
+    r2 = JB.verify_fork_target(rec2)
+    return ok(r1[0] is False and r2[0] is False,
+              "a-session-that-was-given-a-packet-is-never-forked: used or verdict-returned session refused (%s; %s)"
+              % (r1, r2))
+
+
+def t_a_fork_holds_nothing_of_an_earlier_fork():
+    root, sha, tt = _make_mod_repo()
+    allowed = [os.path.join(_TMP, "role5.md")]
+    open(allowed[0], "w").write("role")
+    prep_tp = _write_transcript(os.path.join(_TMP, "p_fork.jsonl"), [_tool_entry("Read", {"file_path": allowed[0]})])
+    prep = JB.prepare_session(MOD, "code_fix", _TMP, allowed,
+                              lambda **k: {"session_id": k["session_id"], "transcript": prep_tp})
+    prep_bytes = open(prep_tp, "rb").read()
+    fork_tps = []
+
+    def fake_fork_runner(packet, launch, attempt, retry_errors):
+        # Simulate real claude --fork-session: copies prep_tp (never earlier forks) + appends this look's line
+        tp = os.path.join(_TMP, "fork_%s.jsonl" % packet["look_id"])
+        with open(tp, "wb") as fh:
+            fh.write(prep_bytes)
+            fh.write((json.dumps({"look_id": packet["look_id"]}) + "\n").encode("utf-8"))
+        fork_tps.append((packet["look_id"], tp))
+        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp, "prep_message_ids": ["m1"],
+                "usage": {"input_tokens": 500, "output_tokens": 50}}
+
+    r1 = JB.run_look(root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+                     allowed[0], {"B1": "works"}, fake_fork_runner, test_table=tt, prep_rec=prep)
+    r2 = JB.run_look(root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+                     allowed[0], {"B1": "works"}, fake_fork_runner, test_table=tt, prep_rec=prep)
+    tp2_text = open(fork_tps[1][1], encoding="utf-8").read()
+    return ok(r1["mode"] == "fork" and r2["mode"] == "fork" and r1["look_id"] not in tp2_text
+              and JB.sha256_file(prep_tp) == prep["transcript_sha256"],
+              "a-fork-holds-nothing-of-an-earlier-fork: fork 2 holds no line of fork 1 and prep unchanged")
+
+
+def t_a_forks_spend_is_its_own():
+    import role_launch as RL
+    res = {
+        "usage": {"input_tokens": 1000, "cache_creation_input_tokens": 500,
+                  "cache_read_input_tokens": 80000, "output_tokens": 200},
+        "modelUsage": {"claude-opus-5-5": {"inputTokens": 10000, "cacheCreationInputTokens": 70000,
+                                           "cacheReadInputTokens": 80000, "outputTokens": 2000}},
+    }
+    own = JB.fork_spend(res, model="opus")
+    with_parent = RL.run_tokens(res)
+    # Opus 5.5 weights: 1*1000 + 2*500 + 0.05*80000 + 5*200 = 7000; modelUsage is 164,000
+    return ok(own == 7000 and with_parent > 100_000,
+              "a-forks-spend-is-its-own: spend read from usage (%s), not modelUsage (%s)" % (own, with_parent))
+
+
+def t_no_prepared_session_means_a_cold_start():
+    root, sha, tt = _make_mod_repo()
+    r_none = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", {"B1": "works"},
+        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        test_table=tt, prep_rec=None,
+    )
+    bad_prep = {"session_id": "bad", "transcript": os.path.join(_TMP, "missing.jsonl"), "transcript_sha256": "00"}
+    r_bad = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", {"B1": "works"},
+        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        test_table=tt, prep_rec=bad_prep,
+    )
+    return ok(r_none["mode"] == "cold" and r_none["verdict"] == "PASS"
+              and r_bad["mode"] == "cold" and r_bad["verdict"] == "PASS",
+              "no-prepared-session-means-a-cold-start: absent or refused prepared session starts cold and returns "
+              "verdict (%s; %s)" % (r_none["mode"], r_bad["mode"]))
+
+
+def t_the_judges_unit_gets_a_clean_environment():
+    dirty = {"PATH": "/usr/bin", "HOME": "/home/x", "RM_DETACHED_UNIT": "rm-b1", "RM_ROLE_UNIT": "rm-b1",
+             "RM_WORK_BUNDLE": "WB-1", "RM_MODLEDGER_WRITER": "HOLDER.1", "CLAUDE_CODE_SESSION_ID": "abc",
+             "RIMFLOW_SEAT": "BENCH"}
+    spec = JB.judge_launch_spec("/tmp/room1", "code_fix", base_env=dirty)
+    env, argv = spec["env"], spec["argv"]
+    leaked = [k for k in env if any(k.startswith(p) for p in JB.BUILDER_ENV_PREFIXES)]
+    dis = argv[argv.index("--disallowedTools") + 1] if "--disallowedTools" in argv else ""
+    return ok(not leaked and "PATH" in env and "session_search" in dis,
+              "the-judges-unit-gets-a-clean-environment: no builder env vars leaked and session_search disallowed "
+              "(leaked=%s; dis=%s)" % (leaked, dis))
+
+
+def t_the_verdict_is_sealed_before_any_exchange():
+    root, sha, tt = _make_mod_repo()
+    order = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        return {"verdict_obj": _valid_refusal(sha), "usage": {"input_tokens": 100, "output_tokens": 20}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
+        given_builder=lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
+                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]},
+        on_sealed=lambda r: order.append(("sealed", r["writer"], r["sealed"])),
+        on_exchange=lambda r: order.append(("exchange", r["sealed"])),
+    )
+    return ok(len(order) == 2 and order[0][0] == "sealed" and order[0][1].startswith("JUDGE.")
+              and order[0][2] is True and order[1] == ("exchange", True) and res["sealed"],
+              "the-verdict-is-sealed-before-any-exchange: verdict sealed under JUDGE.<id> before builder exchange "
+              "(%s)" % (order,))
+
+
+def t_a_refusal_is_a_record_of_the_refusal_contract():
+    root, sha, tt = _make_mod_repo()
+    calls = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(retry_errors)
+        if retry_errors is None:
+            # Missing key & empty would_pass -> malformed
+            bad = _valid_refusal(sha)
+            bad["refusals"][0].pop("key")
+            bad["refusals"][0]["would_pass"] = "fix it"
+            return {"verdict_obj": bad, "usage": {"input_tokens": 100, "output_tokens": 10}}
+        return {"verdict_obj": _valid_refusal(sha), "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/code_review.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
+        given_builder=lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
+                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]},
+    )
+    return ok(len(calls) == 2 and calls[0] is None and bool(calls[1]) and res["reasked_for_contract"]
+              and res["verdict"] == "REFUSE" and res["refusals"][0]["key"]["fault_class"] == "wrong value",
+              "a-refusal-is-a-record-of-the-refusal-contract: malformed refusal rejected and judge asked once more "
+              "(calls=%d; errs=%s)" % (len(calls), calls[1][:2] if len(calls) > 1 else None))
+
+
+def t_an_untested_briefs_refusal_starts_no_fix():
+    root, sha, tt = _make_mod_repo()
+    exchanged = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        return {"verdict_obj": _valid_refusal(sha), "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/live_look.md", {"B1": "B1: works cleanly"}, runner, test_table=tt,
+        calibration_status="UNTESTED",
+        given_builder=lambda pkt: {"sha": sha, "criteria": {"B1": "B1: works cleanly"},
+                                   "inputs": {"src/RimMandrake/TestMod/Kernel.cs": None}, "root": pkt["room"]},
+        on_exchange=lambda r: exchanged.append(r),
+    )
+    stored = JB.read_sealed_verdicts(root, MOD)
+    return ok(res["verdict"] == "REFUSE" and res["starts_fix"] is False and res["holds_card"] is False
+              and not exchanged and len(stored) == 1,
+              "an-untested-briefs-refusal-starts-no-fix: stored and shown, starts no fix, holds no card "
+              "(starts_fix=%s; holds_card=%s; exchanged=%d)" % (res["starts_fix"], res["holds_card"], len(exchanged)))
+
+
+def t_a_verdict_names_what_it_judged():
+    root, sha, tt = _make_mod_repo()
+    br = FakeBridge(build="build42", tick=777, fp="fp7")
+    gl = FakeGameLock("builder-1")
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, tempfile.mkdtemp(dir=_TMP), ["B1"],
+        "roles/live_look.md", {"B1": "works"},
+        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        test_table=tt, bridge=br, game_lock=gl, scene_contract={"captures": ["c1"]}, deployed_build="build42",
+    )
+    return ok(res["commit"] == sha and res["game"] == "ArchBig" and res["loaded_build"] == "build42"
+              and res["tick_start"] == 777 and res["tick_end"] == 777,
+              "a-verdict-names-what-it-judged: records commit, game, loaded_build, tick_start and tick_end (%s)"
+              % {k: res.get(k) for k in ("commit", "game", "loaded_build", "tick_start", "tick_end")})
+
+
+def t_a_picture_look_counts_on_the_build_that_it_saw():
+    v = {"sealed": True, "void": False, "verdict": "PASS", "commit": "a" * 40, "scope": ["B1"],
+         "loaded_build": "buildA", "mod_list_hash": "ml1"}
+    same = JB.picture_look_valid(v, "buildA", "ml1")
+    diff_build = JB.picture_look_valid(v, "buildB", "ml1")       # shared GUI style def changed deployed build
+    diff_list = JB.picture_look_valid(v, "buildA", "ml2")        # another mod on the list changed
+    card_on_b = JB.card_looks_complete(["B1"], [v], "a" * 40, touched=lambda i, x: False,
+                                       current_build="buildB", kind="live_game")
+    return ok(same is True and diff_build is False and diff_list is False and card_on_b == (False, ["B1"]),
+              "a-picture-look-counts-on-the-build-that-it-saw: build or mod-list change invalidates in-scope "
+              "picture look even when check reads untouched (same=%s; diff_build=%s; diff_list=%s; card=%s)"
+              % (same, diff_build, diff_list, card_on_b))
+
+
+def t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket():
+    root, sha, tt = _make_mod_repo()
+    fixed_path = "src/RimMandrake/%s/Kernel.cs" % MOD
+    JB.seal_verdict(root, MOD, {"look_id": "L-FIX-1", "mod": MOD, "kind": "code_fix", "commit": sha,
+                                "verdict": "PASS", "scope": ["B1"], "files": [fixed_path], "paths": [fixed_path],
+                                "void": False})
+    owed = FR.owed_paths(sha, [fixed_path], holds_fn=lambda s, ps: 1,
+                         look_fn=lambda s, ps: JB.has_sealed_look(s, ps, root=root, mod=MOD))
+    # fast_add.parts accepts the sealed look in place of a fresh-reader ticket
+    vdir = os.path.join(root, "design", "concepts", MOD, "version")
+    os.makedirs(os.path.join(vdir, "in_game"), exist_ok=True)
+    # Build minimal fast-add fixture where all 4 other parts pass and tickets() is empty
+    fa_id = "RIMMANDRAKE_FAST_ADD_SEALED_LOOK_TEST"
+    tt_fa = {"version": "0.3.0", "tests": {
+        "T_OFF": {"id": "T_OFF", "kind": "offline", "fast_add": fa_id, "command": "true",
+                  "runs_today": {"ran": True, "rc": 0, "result": "PASS", "command": "true", "build": "x"}},
+        "T_LIVE": {"id": "T_LIVE", "kind": "live_minimal", "fast_add": fa_id},
+    }}
+    open(os.path.join(vdir, "test_table.json"), "w").write(json.dumps(tt_fa))
+    open(os.path.join(vdir, "locked_bars.json"), "w").write(json.dumps({"ids": ["B_FA"]}))
+    open(os.path.join(vdir, "in_game", "early_rows.jsonl"), "w").write(
+        json.dumps({"test": "T_LIVE", "verdict": "PASS"}) + "\n")
+    st_file = "design/concepts/%s/version/walk_station.md" % MOD
+    open(os.path.join(root, st_file), "w").write(fa_id + "\n")
+    rec = {"id": fa_id, "mod": MOD, "version": "0.3.0", "idea": "test",
+           "parts": {"bar_id": "B_FA", "station": "1", "station_file": st_file, "fix_sha": sha}}
+    miss_with_look, _ = FA.parts(root, rec, run=True, tickets=lambda: {},
+                                 look_fn=lambda r, s, m: JB.has_sealed_look(s, root=r, mod=m))
+    miss_without, _ = FA.parts(root, rec, run=True, tickets=lambda: {}, look_fn=lambda r, s, m: None)
+    return ok(owed == [] and miss_with_look == []
+              and any("MISSING fresh reader" in m for m in miss_without),
+              "a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket: fresh_reader owes nothing and fast_add "
+              "counts sealed look (owed=%s; with=%s; without=%s)" % (owed, miss_with_look, miss_without))
+
+
+def t_a_look_that_read_outside_its_room_is_void():
+    root, sha, tt = _make_mod_repo()
+    room = tempfile.mkdtemp(prefix="room_", dir=_TMP)
+    outside_file = os.path.join(_TMP, "builder_clone_file.cs")
+    open(outside_file, "w").write("secret")
+    calls = []
+
+    def runner(packet, launch, attempt, retry_errors):
+        calls.append(attempt)
+        tp = os.path.join(_TMP, "look_out_%d.jsonl" % attempt)
+        if attempt == 1:
+            _write_transcript(tp, [_tool_entry("Read", {"file_path": outside_file}, "m_out")])
+        else:
+            in_room = os.path.join(room, "src/RimMandrake/%s/Kernel.cs" % MOD)
+            _write_transcript(tp, [_tool_entry("Read", {"file_path": in_room}, "m_in")])
+        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp,
+                "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, room, ["B1"],
+        "roles/code_review.md", {"B1": "works"}, runner, test_table=tt,
+    )
+    # Also test when both attempts read outside -> stays VOID (neither PASS nor REFUSE)
+    room2 = tempfile.mkdtemp(prefix="room2_", dir=_TMP)
+
+    def always_outside(packet, launch, attempt, retry_errors):
+        tp = os.path.join(_TMP, "look_out_both_%d.jsonl" % attempt)
+        _write_transcript(tp, [_tool_entry("Read", {"file_path": outside_file}, "m_out")])
+        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp,
+                "usage": {"input_tokens": 100, "output_tokens": 10}}
+
+    res2 = JB.run_look(
+        root, {"mod": MOD, "kind": "code_fix", "sha": sha}, room2, ["B1"],
+        "roles/code_review.md", {"B1": "works"}, always_outside, test_table=tt,
+    )
+    return ok(calls == [1, 2] and res["verdict"] == "PASS" and len(res["void_reasons"]) == 1
+              and res2["void"] is True and res2["verdict"] == "VOID" and not res2["sealed"],
+              "a-look-that-read-outside-its-room-is-void: outside read voids attempt and retakes; repeated stays "
+              "VOID (%s; %s)" % (res["void_reasons"], res2["verdict"]))
+
+
 
 
 def main(argv=None):
@@ -427,7 +1096,35 @@ def main(argv=None):
              t_a_kill_gives_back_only_the_attempt_in_flight,
              t_the_rows_of_a_killed_run_stand,
              t_a_live_run_is_read_each_hour_and_not_ended,
-             t_a_segment_is_judged_as_a_run_is_today]   # named here: boundary_check reads which tests main() runs
+             t_a_segment_is_judged_as_a_run_is_today,
+             t_the_room_holds_only_its_allowed_list,
+             t_the_room_holds_the_shared_files_of_the_judged_commit,
+             t_the_room_has_no_history,
+             t_the_room_of_lane_one_holds_no_file_outside_its_list,
+             t_the_program_computes_the_scope,
+             t_a_look_is_owed_only_for_the_delta,
+             t_a_card_reads_a_look_for_each_owed_line_item,
+             t_the_packet_holds_no_word_of_the_builder,
+             t_the_program_takes_the_evidence_of_a_live_look,
+             t_the_look_holds_the_games_lock,
+             t_a_look_whose_tick_or_scene_moved_is_taken_again,
+             t_a_look_on_a_build_that_the_game_has_not_loaded_is_refused,
+             t_a_link_among_the_files_to_copy_is_refused,
+             t_the_prepared_session_reads_only_its_list,
+             t_a_prepared_session_that_holds_the_work_is_red,
+             t_only_the_recorded_prepared_session_is_forked,
+             t_a_session_that_was_given_a_packet_is_never_forked,
+             t_a_fork_holds_nothing_of_an_earlier_fork,
+             t_a_forks_spend_is_its_own,
+             t_no_prepared_session_means_a_cold_start,
+             t_the_judges_unit_gets_a_clean_environment,
+             t_the_verdict_is_sealed_before_any_exchange,
+             t_a_refusal_is_a_record_of_the_refusal_contract,
+             t_an_untested_briefs_refusal_starts_no_fix,
+             t_a_verdict_names_what_it_judged,
+             t_a_picture_look_counts_on_the_build_that_it_saw,
+             t_a_fix_that_a_look_has_read_gets_no_fresh_reader_ticket,
+             t_a_look_that_read_outside_its_room_is_void]   # named here: boundary_check reads which tests main() runs
     argv = sys.argv[1:] if argv is None else argv
     only = None
     if "--only" in argv:

@@ -358,6 +358,7 @@ A `hold` blocks every advance until a later `release`.
 | Refusal records, judge calibration registry, neutral fixer | `refusal_contract.py` | `selftest_refusal_contract.py`, `selftest_judge_calibration.py` |
 | Program-checked exits of the blind challenge and in-game acceptance: `advance` refuses a forward move whose exit reading is not met; a steward's word alone moves nothing; his newer OWNER event is the only override (clause `exit_met`) | `maturation.py` (`exit_met_clause`) | `selftest_maturation.py` |
 | Report cards, one builder run across cards, program card completion (`autocard`), stops reaching a live run (hold, `pipe off`, stage ceiling, cut after 2 acts), system-kill split (credits only act in flight), hourly and segment progress readings | `report_cards.py`, `maturation_dispatch.py`, `maturation_autonomy.py`, `control.py` | `selftest_report_cards.py` |
+| Judge beside the run: listed room (no history, no links), Read-only prepared sessions & blindness check, fork spend from `usage`, program-taken live evidence & game lock, refusal-contract + fault keys, calibration gate, sealed verdicts, no second fresh-reader ticket | `judge_beside.py`, `fresh_reader.py`, `fast_add.py` | `selftest_report_cards.py` |
 
 ### Designed but not built
 
@@ -372,10 +373,9 @@ A `hold` blocks every advance until a later `release`.
 - **Routing a stage-6 check to SteveDesktop** when it is the free game: the admission rule exists, no check carries a
   `testq` block, nothing routes.
 
-- **Judges beside the run, judge loop, reload inside the unit, spend on the card, over-measure for looks/reloads**
-  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 2 to 6). Ticket 1 (one builder run across
-  the cards, program card completion, stops reaching a live run, kill split, hourly and segment progress readings) is
-  built (`report_cards.py`).
+- **Judge loop, reload inside the unit, spend on the card, over-measure for looks/reloads**
+  (`design/specs/2026-12-01-stages-are-report-cards/design.md` §14, tickets 3 to 6). Tickets 1 and 2 (`report_cards.py`,
+  `judge_beside.py`) are built.
 
 ### Where the spec and the code disagree
 

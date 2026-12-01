@@ -530,9 +530,10 @@ def _ran_green(root, k, t):
     return r.returncode == 0
 
 
-def parts(root, rec, run=False, tickets=None):
+def parts(root, rec, run=False, tickets=None, look_fn=None):
     """-> (missing, facts). missing: one line per part that does not hold. facts: offline_green, live_pass, station.
     tickets: the fresh reader tickets reader ({id: paths}); None leaves the fresh reader part unread (the page).
+    look_fn: optional reader(root, sha, mod) -> sealed look verdict; a sealed look counts as the fresh reader ticket.
     Raises CouldNotLook when a record that a part needs cannot be read."""
     iid, mod, p = rec["id"], rec["mod"], rec.get("parts") or {}
     v = vdir(root, mod)
@@ -602,14 +603,16 @@ def parts(root, rec, run=False, tickets=None):
             missing.append("MISSING fresh reader: no fix sha is recorded (`fresh_reader.py file --fix <sha> <path>...`, "
                            "then `fast_add.py record %s --fix-sha <sha>`)" % iid)
         else:
-            try:
-                have = tickets()
-            except Exception as e:      # noqa: BLE001  the ledger could not be read: could not look
-                raise CouldNotLook("the fresh reader tickets: %s" % e)
-            base = "RIMMANDRAKE_READ_FIX_%s" % re.sub(r"[^0-9A-Fa-f]", "", sha)[:10].upper()
-            if not any(str(i).startswith(base) for i in have or {}):
-                missing.append("MISSING fresh reader: no reader ticket of the fix %s (`fresh_reader.py file --fix %s "
-                               "<path>...`)" % (sha, sha))
+            sealed = (look_fn or _sealed_look)(root, sha, mod)
+            if not sealed:
+                try:
+                    have = tickets()
+                except Exception as e:      # noqa: BLE001  the ledger could not be read: could not look
+                    raise CouldNotLook("the fresh reader tickets: %s" % e)
+                base = "RIMMANDRAKE_READ_FIX_%s" % re.sub(r"[^0-9A-Fa-f]", "", sha)[:10].upper()
+                if not any(str(i).startswith(base) for i in have or {}):
+                    missing.append("MISSING fresh reader: no reader ticket or sealed look of the fix %s "
+                                   "(`fresh_reader.py file --fix %s <path>...`)" % (sha, sha))
     return missing, facts
 
 
@@ -625,12 +628,17 @@ def word_of(rec, facts):
     return "building"
 
 
+def _sealed_look(root, sha, mod):
+    import judge_beside as JB
+    return JB.has_sealed_look(sha, root=root, mod=mod)
+
+
 def _reader_tickets():
     import fresh_reader as FR
     return FR.reader_tickets()
 
 
-def status(root, iid, run=False, tickets=None):
+def status(root, iid, run=False, tickets=None, look_fn=None):
     """-> (rc, lines, word): rc 0 done, 1 not done, 2 could not look."""
     try:
         rec = read_record(root, iid)
@@ -640,7 +648,7 @@ def status(root, iid, run=False, tickets=None):
         return 2, ["COULD NOT LOOK: no record of the fast add %s (%s); open it with `fast_add.py open` or adopt it"
                    % (iid, rec_rel(iid))], "UNMEASURED"
     try:
-        missing, facts = parts(root, rec, run=run, tickets=tickets or _reader_tickets)
+        missing, facts = parts(root, rec, run=run, tickets=tickets or _reader_tickets, look_fn=look_fn)
     except CouldNotLook as e:
         return 2, ["COULD NOT LOOK: %s" % e], "UNMEASURED"
     word = word_of(rec, facts)

@@ -2,17 +2,20 @@
 
 > **The owner (about 2:25 PM PST 2026-12-01):** "report cards is a dumb description... It really should be stated more like 'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring handoff, ticketing, re-instantiation, and the loss of context that implies.'"
 
-**A page of promises for machinery that is partly built.** Ticket 1 of `design.md` §14 is built; the promises
+**A page of promises for machinery that is partly built.** Tickets 1 and 2 of `design.md` §14 are built; the promises
 of the other tickets carry their PLANNED marks. The design is `design.md` in this folder. Item
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
 Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
-Code that this page names (built by ticket 1, `RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT`):
+Code that this page names (built by tickets 1 and 2):
 
 - `src/RimMandrake/rimflow/report_cards.py` (new): the cards, the delta, a card completed by a program, the stop
   causes, the cut, the kill split, the hour and segment readings (`observe`), the builder brief's `CARDS_RULE`.
+- `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, live evidence & game lock, blindness check,
+  sealed verdicts.
+- `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/maturation_dispatch.py`: `decide` reads a met exit beside a live builder run and starts a
   card's judge beside it; the tick splits each kill before `decide` and calls `report_cards.observe` after it.
 - `src/RimMandrake/rimflow/maturation_autonomy.py`: the act `autocard` (the program's completion of a card).
@@ -20,12 +23,8 @@ Code that this page names (built by ticket 1, `RIMMANDRAKE_COMPLETE_CARDS_IN_ONE
 
 Code that this page will name when the other tickets of `design.md` §14 land:
 
-- `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, the judge loop, the blindness check.
 - `src/RimMandrake/rimflow/maturation.py`: a card completes by a program.
-- `src/RimMandrake/rimflow/maturation_dispatch.py`: the tick's launch decision (`decide`), the stop order, the
-  progress reading, the void of an attempt, the ceiling by card.
 - `src/RimMandrake/rimflow/detached_helper.py`: the reload inside the unit.
-- `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/overmeasure.py`: looks and reloads.
 
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
@@ -149,93 +148,93 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 
 ### The judge beside the run
 
-- **the-room-holds-only-its-allowed-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-room-holds-only-its-allowed-list.**
   A room built for a look holds the files of its kind's allowed list at the judged commit and no other file.
   (Planted: a `polish.md` line with an earlier verdict, a folder of an earlier blind cycle and a `fault_*.patch` in
   the mod's version folder; none is in the room.)
-- **the-room-holds-the-shared-files-of-the-judged-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-room-holds-the-shared-files-of-the-judged-commit.**
   A file outside the mod's folder that a check of the scope reads, and that changed after the lock, is in the room
   as it is at the judged commit.
-- **the-room-has-no-history.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-room-has-no-history.**
   A room holds no git history and no commit message of the work.
-- **the-room-of-lane-one-holds-no-file-outside-its-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-room-of-lane-one-holds-no-file-outside-its-list.**
   In the blind round, before the judge's own tests are committed, the room holds the locked bars, the logic kernels
   and the settings as shipped, and no other file of the judged tree; the rest of the allowed list is copied in only
   after that commit.
-- **the-program-computes-the-scope.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-program-computes-the-scope.**
   The scope of a look is every owed line item of its kind on the judged commit; a request that names a smaller or a
   larger scope is refused with the owed scope printed.
-- **a-look-is-owed-only-for-the-delta.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-look-is-owed-only-for-the-delta.**
   A line item is owed a look only when it is new or changed in the version (`round_scope`) or touched since its last
   pass; a bar that his walk of the last version passed and that nothing touched is in no scope.
-- **a-card-reads-a-look-for-each-owed-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-card-reads-a-look-for-each-owed-line-item.**
   A card whose owed line item has no passed look reads open, whatever other looks passed.
-- **the-packet-holds-no-word-of-the-builder.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-packet-holds-no-word-of-the-builder.**
   The packet of a look is built from the allowed fields only; a request that carries free text is refused with the
   field named.
-- **the-program-takes-the-evidence-of-a-live-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-program-takes-the-evidence-of-a-live-look.**
   At the start of a look at a live game the program takes each capture and state read that the scene's contract or
   the walk station names, each stamped with the loaded build and the game tick; a capture of the builder with
   another build or tick is refused; a named capture that cannot be taken stops the look as COULD NOT LOOK. (The
   cases: the pictures of build A handed in for build B; four of five captures.)
-- **the-look-holds-the-game's-lock.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-look-holds-the-game's-lock.**
   From the start of a look at a live game to its seal, the game's driver lock names the look; after the seal it
   names the builder run again.
-- **a-look-whose-tick-or-scene-moved-is-taken-again.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-look-whose-tick-or-scene-moved-is-taken-again.**
   A look at a live game whose game tick or scene fingerprint at the end differs from the start is void and is taken
   again once.
-- **a-look-on-a-build-that-the-game-has-not-loaded-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-look-on-a-build-that-the-game-has-not-loaded-is-refused.**
   With build B deployed after the game loaded build A, a look for B is refused with its path to pass (load the game
   on B). It is never recorded as a verdict on B.
-- **a-link-among-the-files-to-copy-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-link-among-the-files-to-copy-is-refused.**
   A link among the files that a room would get, or a path whose real path is outside the allowed list, is refused;
   the room gets copies only.
-- **the-prepared-session-reads-only-its-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-prepared-session-reads-only-its-list.**
   A prepared session is launched with a Read tool only, limited to its reading list; the blindness check is red when
   its transcript shows any tool call that is not a Read of a listed file. (Seen red on a real session that ran one
   `grep` against its brief: `fork_measure.py check`.)
-- **a-prepared-session-that-holds-the-work-is-red.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-prepared-session-that-holds-the-work-is-red.**
   The blindness check is red when the prepared session's transcript holds a marker of the work that it will judge (a
   path of the mod's files, a commit of the work, an item id), and green when it holds none. (Seen red on a planted
   read and green on a real session.)
-- **only-the-recorded-prepared-session-is-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **only-the-recorded-prepared-session-is-forked.**
   A fork starts from the recorded prepared session id only, and is refused when the sha256 of that session's
   transcript differs from the recorded one.
-- **a-session-that-was-given-a-packet-is-never-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-session-that-was-given-a-packet-is-never-forked.**
   A session that was given the work, or that returned a verdict, is never forked and never asked for a second
   verdict.
-- **a-fork-holds-nothing-of-an-earlier-fork.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-fork-holds-nothing-of-an-earlier-fork.**
   Two forks of one prepared session: the transcript of the second holds no line of the first.
-- **a-fork's-spend-is-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-fork's-spend-is-its-own.**
   The spend recorded for a fork is read from its result's `usage`, not from `modelUsage`, which adds the prepared
   session's usage.
-- **no-prepared-session-means-a-cold-start.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **no-prepared-session-means-a-cold-start.**
   A look with no prepared session, or with one that the blindness check refuses, starts cold in a room and still
   returns its verdict.
-- **the-judge's-unit-gets-a-clean-environment.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-judge's-unit-gets-a-clean-environment.**
   The launch that the program builds for a judge holds no environment variable of the builder run and no
   session-search tool.
-- **the-verdict-is-sealed-before-any-exchange.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **the-verdict-is-sealed-before-any-exchange.**
   The verdict of a look is written under the judge's own name in the mod ledger and sealed before the program passes
   any word between the judge and the builder.
-- **a-refusal-is-a-record-of-the-refusal-contract.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-refusal-is-a-record-of-the-refusal-contract.**
   Each Problem of a REFUSE holds the fields that `refusal_contract.py check` requires (`would_pass`, `smallest_fix`,
   `criterion_verdict` among them) and the key of the fault (line item, input or scene id, class of the observed
   result); a refusal that lacks one is refused and the judge is asked once more.
-- **an-untested-brief's-refusal-starts-no-fix.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **an-untested-brief's-refusal-starts-no-fix.**
   The refusal of a look whose brief is not CALIBRATED is stored and shown; it starts no fixer and no neutral fixer,
   and it holds no card.
-- **a-verdict-names-what-it-judged.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-verdict-names-what-it-judged.**
   A verdict records the commit; at a live game also the game, the build that the game has loaded and the game tick
   at the start and the end of the look.
-- **a-picture-look-counts-on-the-build-that-it-saw.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-picture-look-counts-on-the-build-that-it-saw.**
   For a line item in scope, a look on build A does not count on build B when a deployed file of the mod
   or a mod of its list changed, also when no file that the line item's check reads changed. (The case: a shared GUI
   style def.)
-- **a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket.**
   `fresh_reader.py file` files nothing for a fix that has the sealed verdict of a look, and `fast_add.py status`
   counts that verdict as it counts the ticket.
-- **a-look-that-read-outside-its-room-is-void.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+- **a-look-that-read-outside-its-room-is-void.**
   A look whose transcript shows a read of a path outside its room is void: it is taken again, and it is neither a
   pass nor a refusal. (A second detector; the room is the first.)
 

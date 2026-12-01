@@ -1,0 +1,1126 @@
+#!/usr/bin/env python3
+"""judge_beside.py: a judge started beside a live builder run, in its own listed room, with program-taken evidence.
+
+Item RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE (ticket 2 of design/specs/2026-12-01-stages-are-report-cards/
+design.md section 14; promises on boundary.md beside it; tests: selftest_report_cards.py).
+
+The owner (about 2:25 PM PST 2026-12-01): "report cards is a dumb description... It really should be stated more like
+'A single session, work bundle, or rejuvenating session can pass as many stages as there is evidence without requiring
+handoff, ticketing, re-instantiation, and the loss of context that implies.'"
+
+What this module holds (real code; offline tests drive it with a fake judge, fake game lock, fake clock and temp repo):
+
+  room        build_room / build_lane_one_room / expand_after_lane_one: builds a plain folder holding ONLY the allowed
+              list for the look kind at the judged commit, with no git history, no polish.md, no earlier blind cycle,
+              no fault_*.patch, no ledger or PROGRESS notes. Any symlink or realpath outside the allowed list is refused.
+  scope       compute_scope: computes every owed line item of a look kind from round_scope, earlier passes, his walk
+              pass, and the change relation. Requests naming a smaller or larger scope, or free text, are refused.
+  prepare     prepare_argv / prepare_session / check_prepared_blindness / can_fork_prepared: launches a prepared judge
+              session with Read-only tools on its reading list, checks every tool call and work marker, hashes the
+              transcript, refuses to fork any mutated session or any session that saw a packet or gave a verdict.
+  look        run_look / gather_live_evidence: takes live captures and state reads itself stamped with loaded build and
+              game tick, holds the game's driver lock from start to seal, checks loaded vs deployed build, voids and
+              retakes once if tick/scene moved or if the transcript read outside its room, checks refusal_contract +
+              fault key (re-asking once on malformed), checks calibration gate, seals the verdict under the judge's
+              name BEFORE any exchange, and records fork spend from result["usage"] (never modelUsage).
+  no-re-read  sealed_verdict_for_fix / has_sealed_look: fresh_reader.py and fast_add.py read sealed look verdicts so
+              a fix that a look has read gets no second fresh-reader ticket.
+
+    python3 src/RimMandrake/rimflow/judge_beside.py prepare <Mod> <kind> [--model opus]
+    python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> <kind> --sha <commit> [--game <name>]
+    python3 src/RimMandrake/rimflow/judge_beside.py show <Mod> [--json]
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import uuid
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import probe_result as PR   # noqa: E402
+import time_budget          # noqa: E402
+
+LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
+PICTURE_KINDS = ("live_game", "art")
+FAULT_CLASSES = (
+    "crash",
+    "wrong value",
+    "wrong place",
+    "overlap",
+    "cannot be read",
+    "missing",
+    "extra",
+    "wrong after save and load",
+    "other",
+)
+TEST_TABLE_ROOM_FIELDS = ("id", "bar", "command", "reads", "file", "kind", "stage")
+REQUEST_ALLOWED_FIELDS = frozenset({
+    "mod", "kind", "sha", "game", "scene", "card", "paths", "repaired_check", "readings",
+})
+# Environment variables belonging to a builder run are stripped before launching a judge unit.
+BUILDER_ENV_PREFIXES = (
+    "RM_DETACHED_", "RM_ROLE_", "RM_WORK_BUNDLE", "RM_MODLEDGER_",
+    "RM_HOST_GUARD_", "CLAUDE_CODE_", "RIMFLOW_", "RM_BUILDER_",
+)
+SAFE_ENV_KEYS = ("PATH", "HOME", "LANG", "LC_ALL", "TERM", "USER", "TZ", "TMPDIR")
+FORBIDDEN_JUDGE_TOOLS = ("session_search", "search_sessions", "mcp__session_search", "mcp__claude_sessions__search")
+# Files/folders under design/concepts/<Mod>/ that MUST NEVER enter a judge room.
+FORBIDDEN_MOD_PATHS = (
+    "version/polish.md",
+    "version/blind_challenge/",
+    "version/passes/",
+    "version/scene_runs.jsonl",
+    "version/gaps_sorted.md",
+    "version/evidence/fault_",
+    "ledger/",
+    "journal.md",
+)
+# Maximum consecutive retakes on our own fault (moved tick/scene, read outside room): ticket 2 takes again once.
+MAX_FAULT_RETAKES = 1
+SEALED_REL = os.path.join("version", "judge_looks", "verdicts.jsonl")
+
+
+class Refused(Exception):
+    """A look or prepare request was refused with a concrete reason and path to pass."""
+
+
+class CouldNotLook(Exception):
+    """An input, capture, or build reading could not be made: COULD NOT LOOK, never PASS or REFUSE."""
+
+
+def iso(t=None):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() if t is None else t))
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _is_blind(x):
+    return isinstance(x, PR.Answer) and not x.ok
+
+
+# ------------------------------------------------------------------ git helpers (no history copied into room)
+def _git(root, *args):
+    try:
+        p = subprocess.run(["git", "-C", root] + list(args), capture_output=True, timeout=time_budget.CALL_S)
+    except (OSError, subprocess.SubprocessError) as e:
+        return PR.could_not_look("git %s failed: %s" % (" ".join(args[:2]), e))
+    if p.returncode != 0:
+        err = (p.stderr or b"").decode("utf-8", "replace").strip()
+        return PR.could_not_look("git %s exited %d: %s" % (" ".join(args[:2]), p.returncode, err))
+    return p.stdout
+
+
+def git_ls_tree(root, commit, prefix=None):
+    """-> [(mode, path)] for every entry under prefix at commit, or probe_result.could_not_look."""
+    args = ["ls-tree", "-r", "-z", commit]
+    if prefix:
+        args += ["--", prefix]
+    raw = _git(root, *args)
+    if _is_blind(raw):
+        return raw
+    out = []
+    for ent in raw.decode("utf-8", "replace").split("\0"):
+        if not ent:
+            continue
+        meta, tab, path = ent.partition("\t")
+        parts = meta.split()
+        if tab and len(parts) >= 3:
+            out.append((parts[0], path))
+    return out
+
+
+def git_show_bytes(root, commit, rel):
+    """-> bytes of `rel` at `commit`, or probe_result.could_not_look."""
+    return _git(root, "show", "%s:%s" % (commit, rel))
+
+
+def _check_not_link_in_tree(entries, rel):
+    for mode, p in entries:
+        if p == rel and mode == "120000":
+            raise Refused("link refused in judged commit: %s (a room takes copies only, never links)" % rel)
+
+
+def _check_safe_rel(rel):
+    norm = os.path.normpath(str(rel).replace("\\", "/"))
+    if norm.startswith("..") or os.path.isabs(norm) or norm == ".git" or norm.startswith(".git/"):
+        raise Refused("path outside allowed room root refused: %s" % rel)
+    return norm.replace("\\", "/")
+
+
+def _write_room_file(room, rel, data):
+    rel = _check_safe_rel(rel)
+    dst = os.path.join(room, rel)
+    real_room = os.path.realpath(room)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    # Refuse if any parent component inside room is a symlink escaping room.
+    real_parent = os.path.realpath(os.path.dirname(dst))
+    if not (real_parent == real_room or real_parent.startswith(real_room + os.sep)):
+        raise Refused("symlink escape inside room refused: %s" % rel)
+    with open(dst, "wb") as fh:
+        fh.write(data if isinstance(data, bytes) else str(data).encode("utf-8"))
+    return dst
+
+
+def copy_evidence_no_links(src_files, allowed_roots, room, subdir="evidence"):
+    """Copy local evidence files into room/<subdir>/, refusing any symlink or any path whose realpath lies outside
+    `allowed_roots`. -> [room-relative paths copied]."""
+    roots = [os.path.realpath(r) for r in (allowed_roots or ())]
+    copied = []
+    for src in src_files or ():
+        s = str(src)
+        if os.path.islink(s):
+            raise Refused("symlink refused in evidence: %s (a room takes copies only, never links)" % s)
+        # Also refuse if any intermediate component below an allowed root is a symlink.
+        real = os.path.realpath(s)
+        if roots and not any(real == r or real.startswith(r + os.sep) for r in roots):
+            raise Refused("path resolves outside allowed list: %s -> %s" % (s, real))
+        if not os.path.isfile(s):
+            raise CouldNotLook("evidence file missing or unreadable: %s" % s)
+        # Check parent components from allowed root down to file for symlinks
+        for r in roots:
+            if os.path.abspath(s).startswith(r + os.sep):
+                cur = os.path.abspath(s)
+                while cur != r and len(cur) > len(r):
+                    if os.path.islink(cur):
+                        raise Refused("symlink in path component refused: %s" % cur)
+                    cur = os.path.dirname(cur)
+        rel = os.path.join(subdir, os.path.basename(s)).replace("\\", "/")
+        with open(s, "rb") as fh:
+            _write_room_file(room, rel, fh.read())
+        copied.append(rel)
+    return copied
+
+
+def empty_room(room):
+    """Empty a judge's room between two looks without removing the room folder itself."""
+    os.makedirs(room, exist_ok=True)
+    for name in os.listdir(room):
+        if name == ".claude":
+            continue
+        p = os.path.join(room, name)
+        if os.path.islink(p) or os.path.isfile(p):
+            os.unlink(p)
+        elif os.path.isdir(p):
+            shutil.rmtree(p)
+
+
+# ------------------------------------------------------------------ room builders (allowed lists)
+def _cut_test_table(tt, scope):
+    tests = (tt or {}).get("tests") or {}
+    if isinstance(tests, list):
+        tests = {t.get("id"): t for t in tests if isinstance(t, dict) and t.get("id")}
+    scope_set = set(scope or ())
+    kept = {}
+    for tid, spec in tests.items():
+        if not isinstance(spec, dict):
+            continue
+        if scope_set and tid not in scope_set and spec.get("bar") not in scope_set:
+            continue
+        kept[tid] = {k: spec[k] for k in TEST_TABLE_ROOM_FIELDS if k in spec}
+    return {"version": (tt or {}).get("version"), "tests": kept}
+
+
+def _scope_read_paths(tt, scope):
+    """-> sorted list of repo-relative paths declared by checks in `scope` (`reads` and `file`)."""
+    cut = _cut_test_table(tt, scope)["tests"]
+    out = set()
+    for spec in cut.values():
+        for p in spec.get("reads") or ():
+            if isinstance(p, str) and p:
+                out.add(p.split("::", 1)[0].strip().lstrip("./"))
+        if isinstance(spec.get("file"), str) and spec["file"]:
+            out.add(spec["file"].strip().lstrip("./"))
+    return sorted(out)
+
+
+def _is_forbidden_mod_path(mod, rel):
+    prefix = "design/concepts/%s/" % mod
+    if not rel.startswith(prefix):
+        return False
+    sub = rel[len(prefix):]
+    return any(sub == f or sub.startswith(f) for f in FORBIDDEN_MOD_PATHS)
+
+
+def _copy_from_commit(root, commit, rel, room, tree_entries=None):
+    rel = _check_safe_rel(rel)
+    if tree_entries is not None:
+        _check_not_link_in_tree(tree_entries, rel)
+    else:
+        ent = git_ls_tree(root, commit, rel)
+        if _is_blind(ent):
+            raise CouldNotLook(ent.cause)
+        _check_not_link_in_tree(ent, rel)
+    data = git_show_bytes(root, commit, rel)
+    if _is_blind(data):
+        raise CouldNotLook(data.cause)
+    return _write_room_file(room, rel, data)
+
+
+def build_room(root, commit, mod, kind, room, scope, test_table=None, bars=None, evidence_files=(),
+               evidence_roots=(), extra_allowed=(), lane=None, kernels=(), settings=()):
+    """Build a judge's room at `room` holding ONLY the allowed list at `commit`, with no git history, no polish.md,
+    no earlier blind cycle, no fault_*.patch, no ledger or PROGRESS notes.
+    For blind_round lane='lane1': holds ONLY locked bars, logic kernels, and shipped settings.
+    -> {"room", "commit", "kind", "lane", "files": [room-rel paths]}."""
+    if kind not in LOOK_KINDS:
+        raise Refused("unknown look kind %r (%s)" % (kind, ", ".join(LOOK_KINDS)))
+    empty_room(room)
+    files = []
+
+    # 1. Locked bars of the scope (always in room)
+    if bars is not None:
+        _write_room_file(room, "scope_bars.json", json.dumps(bars, indent=1, sort_keys=True) + "\n")
+        files.append("scope_bars.json")
+    else:
+        bars_rel = "design/concepts/%s/version/bars.md" % mod
+        ent = git_ls_tree(root, commit, bars_rel)
+        if not _is_blind(ent) and ent:
+            _copy_from_commit(root, commit, bars_rel, room, ent)
+            files.append(bars_rel)
+
+    # Lane 1 of blind_round: strictly locked bars, logic kernels, and shipped settings — nothing else of judged tree.
+    if kind == "blind_round" and lane == "lane1":
+        for rel in sorted(set(list(kernels or ()) + list(settings or ()))):
+            if _is_forbidden_mod_path(mod, rel):
+                raise Refused("forbidden file requested for lane 1 room: %s" % rel)
+            _copy_from_commit(root, commit, rel, room)
+            files.append(rel)
+        return {"room": room, "commit": commit, "kind": kind, "lane": "lane1", "files": sorted(set(files))}
+
+    # 2. Mod source folder at commit (copies only, links refused)
+    mod_prefix = "src/RimMandrake/%s" % mod
+    mod_entries = git_ls_tree(root, commit, mod_prefix)
+    if _is_blind(mod_entries):
+        raise CouldNotLook(mod_entries.cause)
+    for mode, rel in mod_entries:
+        if mode == "120000":
+            raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
+        _copy_from_commit(root, commit, rel, room, mod_entries)
+        files.append(rel)
+
+    # 3. Cut test table (only scope items and allowed fields)
+    if test_table is not None:
+        cut = _cut_test_table(test_table, scope)
+        rel_tt = "design/concepts/%s/version/test_table.json" % mod
+        _write_room_file(room, rel_tt, json.dumps(cut, indent=1, sort_keys=True) + "\n")
+        files.append(rel_tt)
+        # 4. Shared files read by any check of the scope, at the judged commit
+        for rel in _scope_read_paths(test_table, scope):
+            if _is_forbidden_mod_path(mod, rel) or rel in files:
+                continue
+            ent = git_ls_tree(root, commit, rel)
+            if _is_blind(ent):
+                raise CouldNotLook(ent.cause)
+            if ent:
+                for mode, p in ent:
+                    if mode == "120000":
+                        raise Refused("link refused in shared read path: %s" % p)
+                    _copy_from_commit(root, commit, p, room, ent)
+                    files.append(p)
+
+    # 5. Any explicit allowed files (e.g. code_fix paths, boundary pages), refusing forbidden mod paths
+    for rel in extra_allowed or ():
+        rel = _check_safe_rel(rel)
+        if _is_forbidden_mod_path(mod, rel):
+            raise Refused("forbidden work-reasoning path refused for room: %s" % rel)
+        if rel not in files:
+            _copy_from_commit(root, commit, rel, room)
+            files.append(rel)
+
+    # 6. Evidence files copied (links and realpaths outside allowed_roots refused)
+    if evidence_files:
+        copied = copy_evidence_no_links(evidence_files, evidence_roots, room, subdir="evidence")
+        files.extend(copied)
+
+    return {"room": room, "commit": commit, "kind": kind, "lane": lane, "files": sorted(set(files))}
+
+
+def expand_after_lane_one(root, commit, mod, room, scope, test_table=None, lane1_committed=False, extra_allowed=()):
+    """Copy the rest of the allowed list into a blind_round lane-1 room ONLY after lane 1's own tests are committed."""
+    if not lane1_committed:
+        raise Refused("cannot copy full allowed list into lane 1 room before lane 1's tests are committed")
+    added = []
+    mod_prefix = "src/RimMandrake/%s" % mod
+    mod_entries = git_ls_tree(root, commit, mod_prefix)
+    if _is_blind(mod_entries):
+        raise CouldNotLook(mod_entries.cause)
+    for mode, rel in mod_entries:
+        if mode == "120000":
+            raise Refused("link refused in mod source at %s: %s" % (commit[:12], rel))
+        if not os.path.exists(os.path.join(room, rel)):
+            _copy_from_commit(root, commit, rel, room, mod_entries)
+            added.append(rel)
+    if test_table is not None:
+        cut = _cut_test_table(test_table, scope)
+        rel_tt = "design/concepts/%s/version/test_table.json" % mod
+        _write_room_file(room, rel_tt, json.dumps(cut, indent=1, sort_keys=True) + "\n")
+        added.append(rel_tt)
+        for rel in _scope_read_paths(test_table, scope):
+            if _is_forbidden_mod_path(mod, rel) or os.path.exists(os.path.join(room, rel)):
+                continue
+            ent = git_ls_tree(root, commit, rel)
+            if _is_blind(ent):
+                raise CouldNotLook(ent.cause)
+            for mode, p in ent:
+                if mode == "120000":
+                    raise Refused("link refused in shared read path: %s" % p)
+                _copy_from_commit(root, commit, p, room, ent)
+                added.append(p)
+    for rel in extra_allowed or ():
+        rel = _check_safe_rel(rel)
+        if _is_forbidden_mod_path(mod, rel):
+            raise Refused("forbidden path refused: %s" % rel)
+        if not os.path.exists(os.path.join(room, rel)):
+            _copy_from_commit(root, commit, rel, room)
+            added.append(rel)
+    return sorted(set(added))
+
+
+# ------------------------------------------------------------------ scope & delta & packet (pure)
+def compute_scope(line_items, round_scope=None, last_passes=None, walk_passes=None, touched=None,
+                  kind="blind_round", current_build=None):
+    """-> {"owed": [ids], "skipped": [ids], "why": {id: why}}.
+    A line item is owed a look iff:
+    - it is new or changed in the version (`round_scope` contains it, or `round_scope` is None for a first version), OR
+    - it has no earlier pass (neither in `last_passes` nor in `walk_passes`), OR
+    - `touched(item, earlier_pass)` is not False (True or unreadable).
+    For picture/live looks on an in-scope item (an item not skipped by his walk pass): an earlier look on build A does
+    NOT count on build B when current_build != earlier_pass.build (any deployed file or mod list changed).
+    A bar that his walk of the last version passed and that is NOT in round_scope and NOT touched is in NO scope."""
+    last_passes = last_passes or {}
+    walk_passes = walk_passes or {}
+    out = {"owed": [], "skipped": [], "why": {}}
+    for item in line_items or ():
+        in_round = (round_scope is None) or (item in round_scope)
+        wpass = walk_passes.get(item)
+        lpass = last_passes.get(item)
+        if not in_round and isinstance(wpass, dict) and wpass.get("verdict") == "PASS":
+            t = touched(item, wpass) if touched else False
+            if t is False:
+                out["skipped"].append(item)
+                out["why"][item] = "his walk of the last version passed it and nothing touched it"
+                continue
+            out["owed"].append(item)
+            out["why"][item] = "touched since his walk pass" if t is True else "relation since walk pass unreadable"
+            continue
+        if isinstance(lpass, dict) and lpass.get("verdict") == "PASS":
+            if kind in PICTURE_KINDS:
+                lbuild = lpass.get("build") or lpass.get("loaded_build")
+                if current_build and lbuild and lbuild == current_build:
+                    out["skipped"].append(item)
+                    out["why"][item] = "earlier picture look passed on the same deployed build %s" % current_build
+                else:
+                    out["owed"].append(item)
+                    out["why"][item] = ("deployed build changed (%s -> %s): picture look counts on the build it saw"
+                                        % (lbuild or "unknown", current_build or "unknown"))
+                continue
+            t = touched(item, lpass) if touched else None
+            if t is False:
+                out["skipped"].append(item)
+                out["why"][item] = "earlier look passed and nothing it reads changed"
+                continue
+            out["owed"].append(item)
+            out["why"][item] = "touched since earlier look" if t is True else "relation unreadable"
+            continue
+        out["owed"].append(item)
+        out["why"][item] = "new or changed in this version with no passing look"
+    return out
+
+
+def picture_look_valid(verdict, current_build, mod_list_hash=None):
+    """-> True iff a picture/live-game look verdict still counts on `current_build` (and `mod_list_hash` when given).
+    Any change to a deployed file of the mod or a mod of its list invalidates it for an in-scope line item."""
+    if not isinstance(verdict, dict) or verdict.get("verdict") != "PASS":
+        return False
+    vbuild = verdict.get("loaded_build") or verdict.get("build")
+    if not current_build or not vbuild or vbuild != current_build:
+        return False
+    if mod_list_hash is not None and verdict.get("mod_list_hash") != mod_list_hash:
+        return False
+    return True
+
+
+def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, current_build=None,
+                        kind="blind_round", mod_list_hash=None):
+    """-> (True, "") when EVERY owed line item has a valid sealed PASS look on `commit` (or untouched since it; for
+    picture looks, on `current_build`), else (False, missing_list)."""
+    missing = []
+    by_item = {}
+    for v in sealed_verdicts or ():
+        if not isinstance(v, dict) or v.get("void") or not v.get("sealed"):
+            continue
+        if v.get("verdict") != "PASS":
+            continue
+        for item in v.get("scope") or ():
+            by_item.setdefault(item, []).append(v)
+    for item in owed_items or ():
+        ok = False
+        for v in by_item.get(item, ()):
+            if kind in PICTURE_KINDS:
+                if picture_look_valid(v, current_build, mod_list_hash):
+                    ok = True
+                    break
+            else:
+                if v.get("commit") == commit:
+                    ok = True
+                    break
+                if touched and touched(item, v) is False:
+                    ok = True
+                    break
+        if not ok:
+            missing.append(item)
+    return (not missing), missing
+
+
+def validate_request(req, computed_scope):
+    """Refuse any request with free text / disallowed fields (naming the field), or a scope smaller/larger than the
+    computed owed scope (printing the owed scope)."""
+    if not isinstance(req, dict):
+        raise Refused("look request must be a mapping")
+    extra = sorted(k for k in req if k not in REQUEST_ALLOWED_FIELDS and k not in ("scope", "line_items"))
+    if extra:
+        raise Refused("disallowed free-text/extra field(s) in look request: %s (the program builds the packet from "
+                      "allowed fields only)" % ", ".join(extra))
+    for k in ("scope", "line_items"):
+        if k in req and req[k] is not None:
+            asked = sorted(req[k])
+            owed = sorted(computed_scope)
+            if asked != owed:
+                raise Refused("request scope %s does not match computed owed scope %s (owed: %s)" % (
+                    asked, owed, ", ".join(owed) or "none"))
+    if req.get("kind") not in LOOK_KINDS:
+        raise Refused("unknown look kind %r (%s)" % (req.get("kind"), ", ".join(LOOK_KINDS)))
+    if not (isinstance(req.get("sha"), str) and re.match(r"^[0-9a-f]{7,40}$", req["sha"])):
+        raise Refused("look request requires a git commit sha")
+    return True
+
+
+def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, look_id):
+    """Build the judge's packet strictly from fixed allowed inputs — ZERO words from the builder."""
+    validate_request(req, computed_scope)
+    return {
+        "look_id": look_id,
+        "mod": req["mod"],
+        "kind": req["kind"],
+        "commit": req["sha"],
+        "role_file": role_file,
+        "scope": list(computed_scope),
+        "bars": bars,
+        "evidence": evidence,
+        "room": room_manifest["room"],
+        "files": list(room_manifest["files"]),
+    }
+
+
+# ------------------------------------------------------------------ clean environment, prepared sessions, blindness
+def clean_env(base_env=None, room=None, kind=None):
+    """-> environment dict for a judge unit: holds NO builder-run env vars and NO session-search config."""
+    src = os.environ if base_env is None else base_env
+    out = {}
+    for k in SAFE_ENV_KEYS:
+        if k in src:
+            out[k] = src[k]
+    for k in list(out):
+        if any(k.startswith(p) for p in BUILDER_ENV_PREFIXES):
+            out.pop(k, None)
+    if room:
+        out["RM_JUDGE_ROOM"] = room
+    if kind:
+        out["RM_JUDGE_KIND"] = kind
+    return out
+
+
+def prepare_argv(session_id, reading_list, model="opus"):
+    """-> argv for launching a prepared judge session: Read tool ONLY, no session-search tools."""
+    return [
+        "claude", "-p",
+        "--model", model,
+        "--session-id", session_id,
+        "--allowedTools", "Read",
+        "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
+        "--output-format", "json",
+    ]
+
+
+def judge_launch_spec(room, kind, model="opus", fork_session_id=None, base_env=None):
+    """-> {"argv", "env", "cwd", "mode"} for launching a judge (fork or cold) with clean env and no session-search."""
+    argv = [
+        "claude", "-p",
+        "--model", model,
+        "--disallowedTools", ",".join(FORBIDDEN_JUDGE_TOOLS),
+        "--output-format", "json",
+    ]
+    if fork_session_id:
+        argv += ["--resume", fork_session_id, "--fork-session"]
+        mode = "fork"
+    else:
+        mode = "cold"
+    return {"argv": argv, "env": clean_env(base_env, room, kind), "cwd": room, "mode": mode}
+
+
+def off_list_calls(transcript_path, reading_list, repo_root=REPO):
+    """-> list of tool calls in `transcript_path` that are NOT a Read of a file on `reading_list`."""
+    allowed = {os.path.realpath(p if os.path.isabs(p) else os.path.join(repo_root, p)) for p in reading_list or ()}
+    bad, seen = [], set()
+    with open(transcript_path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            m = o.get("message") if isinstance(o, dict) else None
+            if o.get("type") != "assistant" or not isinstance(m, dict):
+                continue
+            for b in m.get("content") or ():
+                if not isinstance(b, dict) or b.get("type") != "tool_use":
+                    continue
+                tid = b.get("id")
+                if tid and tid in seen:
+                    continue
+                if tid:
+                    seen.add(tid)
+                inp = b.get("input") or {}
+                fp = str(inp.get("file_path") or "")
+                if b.get("name") == "Read" and fp and os.path.realpath(fp) in allowed:
+                    continue
+                bad.append("%s %s" % (b.get("name"), str(inp.get("command") or fp or inp)[:160]))
+    return bad
+
+
+def transcript_markers(transcript_path, markers):
+    """-> [(line_no, marker)] for any line in `transcript_path` holding a work marker (case-insensitive)."""
+    hits = []
+    ms = [m for m in (markers or ()) if isinstance(m, str) and m]
+    if not ms:
+        return hits
+    with open(transcript_path, encoding="utf-8", errors="replace") as fh:
+        for n, line in enumerate(fh, 1):
+            low = line.lower()
+            for m in ms:
+                if m.lower() in low:
+                    hits.append((n, m))
+    return hits
+
+
+def check_prepared_blindness(transcript_path, reading_list, work_markers, repo_root=REPO):
+    """-> {"ok": bool, "off_list": [...], "marker_hits": [...]}. Red on ANY tool call off the reading list OR ANY
+    marker of the work (mod path, commit, item id)."""
+    off = off_list_calls(transcript_path, reading_list, repo_root)
+    hits = transcript_markers(transcript_path, work_markers)
+    return {"ok": (not off and not hits), "off_list": off, "marker_hits": hits}
+
+
+def check_look_transcript_in_room(transcript_path, room, reading_list=(), repo_root=REPO, skip_message_ids=()):
+    """Second detector: scan a look's transcript for any Read/tool path outside `room` (ignoring the prepared session's
+    own message ids and reading_list). -> list of offending paths (empty = clean)."""
+    real_room = os.path.realpath(room)
+    allowed_prep = {os.path.realpath(p if os.path.isabs(p) else os.path.join(repo_root, p))
+                    for p in (reading_list or ())}
+    skip = set(skip_message_ids or ())
+    bad = []
+    with open(transcript_path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            m = o.get("message") if isinstance(o, dict) else None
+            if o.get("type") != "assistant" or not isinstance(m, dict):
+                continue
+            if m.get("id") in skip:
+                continue
+            for b in m.get("content") or ():
+                if not isinstance(b, dict) or b.get("type") != "tool_use":
+                    continue
+                inp = b.get("input") or {}
+                for key in ("file_path", "path"):
+                    raw = inp.get(key)
+                    if not isinstance(raw, str) or not raw.strip():
+                        continue
+                    cand = raw if os.path.isabs(raw) else os.path.join(real_room, raw)
+                    real = os.path.realpath(cand)
+                    in_room = (real == real_room or real.startswith(real_room + os.sep))
+                    if not in_room and real not in allowed_prep:
+                        bad.append(raw)
+    return bad
+
+
+def prepare_session(mod, kind, room, reading_list, runner, model="opus", now=None, work_markers=(), repo_root=REPO):
+    """Run a prepared judge session with Read-only tools on `reading_list`, verify blindness, and return its record."""
+    sid = "prep-%s-%s-%s" % (mod, kind, uuid.uuid4().hex[:10])
+    argv = prepare_argv(sid, reading_list, model=model)
+    env = clean_env(room=room, kind=kind)
+    res = runner(argv=argv, cwd=room, env=env, reading_list=list(reading_list), session_id=sid)
+    tp = res.get("transcript")
+    if not tp or not os.path.isfile(tp):
+        raise CouldNotLook("prepared session %s wrote no transcript" % sid)
+    chk = check_prepared_blindness(tp, reading_list, work_markers, repo_root=repo_root)
+    if not chk["ok"]:
+        raise Refused("prepared session failed blindness check: off_list=%s markers=%s"
+                      % (chk["off_list"][:3], chk["marker_hits"][:3]))
+    return {
+        "session_id": res.get("session_id") or sid,
+        "transcript": tp,
+        "transcript_sha256": sha256_file(tp),
+        "reading_list": list(reading_list),
+        "model": model,
+        "room": room,
+        "mod": mod,
+        "kind": kind,
+        "last_used_at": time.time() if now is None else now,
+        "given_packet": False,
+        "verdict_returned": False,
+    }
+
+
+def verify_fork_target(prep_rec, requested_session_id=None, work_markers=(), repo_root=REPO):
+    """Check whether `prep_rec` may be forked -> (True, "") or (False, why).
+    Refuses if: no record, wrong session_id, session saw a packet or returned a verdict, transcript missing,
+    sha256 changed, or blindness check is red."""
+    if not isinstance(prep_rec, dict) or not prep_rec.get("session_id"):
+        return False, "no prepared session recorded"
+    if requested_session_id is not None and requested_session_id != prep_rec["session_id"]:
+        return False, "session %s is not the recorded prepared session %s" % (
+            requested_session_id, prep_rec["session_id"])
+    if prep_rec.get("given_packet") or prep_rec.get("verdict_returned"):
+        return False, "session %s already saw a packet or returned a verdict and is never forked" % prep_rec["session_id"]
+    tp = prep_rec.get("transcript")
+    if not tp or not os.path.isfile(tp):
+        return False, "prepared session transcript is missing: %s" % tp
+    cur_sha = sha256_file(tp)
+    if cur_sha != prep_rec.get("transcript_sha256"):
+        return False, "prepared session transcript sha256 changed (%s != %s)" % (
+            cur_sha[:12], str(prep_rec.get("transcript_sha256"))[:12])
+    chk = check_prepared_blindness(tp, prep_rec.get("reading_list") or (), work_markers, repo_root=repo_root)
+    if not chk["ok"]:
+        return False, "prepared session failed blindness check (off_list=%d, markers=%d)" % (
+            len(chk["off_list"]), len(chk["marker_hits"]))
+    return True, ""
+
+
+def fork_spend(result_dict, model=None):
+    """Read a fork's own weighted_v2 spend strictly from result["usage"], NEVER from result["modelUsage"]
+    (which adds the prepared session's usage). Uses modelUsage keys only to identify the concrete model name when
+    `model` is not a concrete key in MODEL_PRICES. -> int weighted tokens or probe_result.could_not_look."""
+    import role_launch as RL
+    if not isinstance(result_dict, dict) or not isinstance(result_dict.get("usage"), dict):
+        return PR.could_not_look("fork result has no `usage` dict")
+    models = sorted((result_dict.get("modelUsage") or {}).keys())
+    use_model = model if (model and model in getattr(RL, "MODEL_PRICES", {})) else (models[0] if models else model)
+    try:
+        tok = RL.run_tokens({"usage": result_dict["usage"]}, model=use_model)
+    except Exception as e:      # noqa: BLE001
+        return PR.could_not_look("fork spend unpriceable: %s" % e)
+    if tok is None:
+        return PR.could_not_look("fork spend returned None")
+    return int(round(tok))
+
+
+# ------------------------------------------------------------------ refusal contract & fault keys
+def check_fault_key(refusal):
+    """-> list of errors on a refusal's fault key: {line_item, target_id, fault_class}."""
+    errs = []
+    key = refusal.get("key") if isinstance(refusal, dict) else None
+    if not isinstance(key, dict):
+        return ["missing fault key {line_item, target_id, fault_class}"]
+    if not str(key.get("line_item") or "").strip():
+        errs.append("key.line_item is missing or empty")
+    if not str(key.get("target_id") or "").strip():
+        errs.append("key.target_id is missing or empty")
+    if key.get("fault_class") not in FAULT_CLASSES:
+        errs.append("key.fault_class %r is not one of %s" % (key.get("fault_class"), ", ".join(FAULT_CLASSES)))
+    return errs
+
+
+def validate_verdict(verdict, given):
+    """Validate a judge's verdict against refusal_contract.check + fault keys on every Problem.
+    -> list of errors (empty = valid)."""
+    import refusal_contract as RC_MOD
+    if not isinstance(verdict, dict):
+        return ["verdict is not a JSON object"]
+    decision = str(verdict.get("verdict") or "").upper()
+    if decision not in ("PASS", "REFUSE"):
+        return ["verdict must be PASS or REFUSE, got %r" % verdict.get("verdict")]
+    if decision == "PASS":
+        if verdict.get("refusals"):
+            return ["PASS verdict must not carry refusals"]
+        return []
+    # REFUSE: must satisfy refusal_contract.check AND every refusal must carry its fault key
+    errs = list(RC_MOD.check(verdict, given=given))
+    refs = verdict.get("refusals")
+    if not isinstance(refs, list) or not refs:
+        errs.append("REFUSE verdict must carry at least one refusal record")
+    else:
+        for i, rec in enumerate(refs):
+            for e in check_fault_key(rec):
+                errs.append("refusal %d: %s" % (i, e))
+    return errs
+
+
+# ------------------------------------------------------------------ live game evidence & lock
+def check_loaded_build(loaded_build, deployed_build, load_time=None, deploy_time=None):
+    """Verify the game has `deployed_build` loaded.
+    - If loaded_build and deployed_build are known and differ -> Refused with path to pass (load the game on B).
+    - If loaded_build is absent, fall back to load_time vs deploy_time; if neither readable -> CouldNotLook."""
+    if loaded_build and deployed_build:
+        if loaded_build != deployed_build:
+            raise Refused("game has build %s loaded, not deployed build %s. Path to pass: load the game on build %s."
+                          % (loaded_build, deployed_build, deployed_build))
+        return loaded_build
+    if load_time is not None and deploy_time is not None:
+        if deploy_time > load_time:
+            raise Refused("build deployed at %s after game loaded at %s. Path to pass: load the game on the deployed "
+                          "build." % (deploy_time, load_time))
+        return deployed_build or ("loaded@%s" % load_time)
+    raise CouldNotLook("cannot determine which build the game has loaded (neither loaded_build nor load/deploy times)")
+
+
+def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=()):
+    """Program takes every capture and state read named in `scene_contract`, stamped with `loaded_build` and game tick.
+    - Refuses any builder-supplied capture whose build or tick differs from (loaded_build, tick_start).
+    - Stops as CouldNotLook if any named capture or state read cannot be taken."""
+    bridge.pause()
+    tick_start = bridge.read_tick()
+    if tick_start is None:
+        raise CouldNotLook("could not read game tick at start of look")
+    fp_start = bridge.scene_fingerprint()
+    if fp_start is None:
+        raise CouldNotLook("could not read scene fingerprint at start of look")
+    # Validate any builder-supplied captures offered alongside
+    for bc in builder_captures or ():
+        if not isinstance(bc, dict):
+            raise Refused("malformed builder capture offered")
+        if bc.get("build") != loaded_build or bc.get("tick") != tick_start:
+            raise Refused("builder capture %r stamped (build=%s, tick=%s) does not match live game (build=%s, tick=%s)"
+                          % (bc.get("name"), bc.get("build"), bc.get("tick"), loaded_build, tick_start))
+    captures, state_reads = [], []
+    for name in (scene_contract or {}).get("captures") or ():
+        cap = bridge.take_capture(name)
+        if not cap or cap.get("error"):
+            raise CouldNotLook("named capture %r could not be taken: %s" % (name, (cap or {}).get("error", "absent")))
+        captures.append(dict(cap, name=name, build=loaded_build, tick=tick_start))
+    for name in (scene_contract or {}).get("state_reads") or ():
+        sr = bridge.read_state(name)
+        if sr is None or (isinstance(sr, dict) and sr.get("error")):
+            raise CouldNotLook("named state read %r could not be taken" % name)
+        state_reads.append({"name": name, "data": sr, "build": loaded_build, "tick": tick_start})
+    return {
+        "loaded_build": loaded_build,
+        "tick_start": tick_start,
+        "scene_fp_start": fp_start,
+        "captures": captures,
+        "state_reads": state_reads,
+    }
+
+
+# ------------------------------------------------------------------ sealing & persistence
+def seal_verdict(root, mod, record, mod_ledger_seal=None):
+    """Seal a verdict under the judge's own name (`JUDGE.<look_id>`) BEFORE any exchange with the builder.
+    Writes an append-only sealed JSONL record under `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl`
+    with its sha256 seal, and calls `mod_ledger_seal(record)` when supplied."""
+    rec = dict(record)
+    rec["writer"] = "JUDGE.%s" % rec["look_id"]
+    rec["sealed"] = True
+    rec["sealed_at"] = rec.get("sealed_at") or iso()
+    canonical = json.dumps(rec, sort_keys=True, ensure_ascii=False)
+    rec["seal_sha256"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    p = os.path.join(root, "design", "concepts", mod, SEALED_REL)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, sort_keys=True, ensure_ascii=False) + "\n")
+    if mod_ledger_seal:
+        mod_ledger_seal(rec)
+    return rec
+
+
+def read_sealed_verdicts(root, mod=None):
+    """-> list of sealed verdict records under `design/concepts/<Mod>/version/judge_looks/verdicts.jsonl`."""
+    concepts = os.path.join(root, "design", "concepts")
+    if not os.path.isdir(concepts):
+        return []
+    mods = [mod] if mod else sorted(os.listdir(concepts))
+    out = []
+    for m in mods:
+        p = os.path.join(concepts, m, SEALED_REL)
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if not ln:
+                    continue
+                try:
+                    rec = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(rec, dict) and rec.get("sealed"):
+                    out.append(rec)
+    return out
+
+
+def has_sealed_look(sha, paths=None, root=REPO, mod=None):
+    """-> the matching sealed verdict dict if `sha` has a sealed PASS look covering `paths` (or any sealed PASS look on
+    that commit when paths is None), else None. Used by fresh_reader.py and fast_add.py so a fix read by a look gets no
+    second fresh-reader ticket."""
+    if not sha:
+        return None
+    want = str(sha).lower()
+    want_paths = set(paths or ())
+    for rec in reversed(read_sealed_verdicts(root, mod=mod)):
+        if rec.get("void") or rec.get("verdict") != "PASS":
+            continue
+        c = str(rec.get("commit") or "").lower()
+        if not c or not (c == want or c.startswith(want) or want.startswith(c)):
+            continue
+        if not want_paths:
+            return rec
+        covered = set(rec.get("files") or ()) | set(rec.get("paths") or ())
+        if want_paths <= covered:
+            return rec
+    return None
+
+
+# ------------------------------------------------------------------ the main look orchestrator
+def run_look(
+    root,
+    req,
+    room,
+    computed_scope,
+    role_file,
+    bars,
+    judge_runner,
+    test_table=None,
+    prep_rec=None,
+    work_markers=(),
+    given_builder=None,
+    calibration_status="CALIBRATED",
+    bridge=None,
+    game_lock=None,
+    scene_contract=None,
+    deployed_build=None,
+    builder_captures=(),
+    mod_list_hash=None,
+    extra_allowed=(),
+    evidence_files=(),
+    evidence_roots=(),
+    on_sealed=None,
+    on_exchange=None,
+    now=None,
+):
+    """Execute one look end-to-end:
+    1. Validate request (no builder words, exact computed scope).
+    2. For live_game: verify loaded build == deployed build; acquire game lock for the look; take program evidence.
+    3. Build allowed-list room (no history, no links, no forbidden files).
+    4. Decide fork (verified prepared session) vs cold start; build clean env + launch spec.
+    5. Run judge_runner; check transcript stayed inside room; for live_game check tick & scene fp unchanged.
+       If moved or read outside room: void and retake ONCE.
+    6. Validate verdict against refusal_contract + fault keys; if malformed, re-ask judge ONCE.
+    7. Compute spend from result["usage"] (never modelUsage).
+    8. Seal verdict under JUDGE.<look_id> BEFORE calling on_exchange or releasing the game lock back to the builder.
+    9. Apply calibration gate: an UNTESTED/FAILED brief's REFUSE is stored and shown, starts_fix=False, holds_card=False.
+    -> sealed verdict dict (or void/could-not-look dict)."""
+    validate_request(req, computed_scope)
+    mod, kind, commit = req["mod"], req["kind"], req["sha"]
+    is_live = (kind == "live_game")
+    if is_live and (bridge is None or game_lock is None):
+        raise CouldNotLook("live_game look requires bridge and game_lock")
+
+    # Verify loaded build BEFORE acquiring lock or taking evidence
+    loaded_build = None
+    if is_live:
+        loaded_build = check_loaded_build(
+            bridge.loaded_build(), deployed_build,
+            load_time=getattr(bridge, "load_time", lambda: None)(),
+            deploy_time=getattr(bridge, "deploy_time", lambda: None)(),
+        )
+
+    attempt = 0
+    void_reasons = []
+    last_spend = 0
+    while attempt <= MAX_FAULT_RETAKES:
+        attempt += 1
+        look_id = "LOOK-%s-%s-%d-%s" % (mod, kind, attempt, uuid.uuid4().hex[:6])
+        lock_held = False
+        prev_holder = None
+        live_ev = None
+        try:
+            if is_live:
+                prev_holder = game_lock.holder(req.get("game") or "ArchBig")
+                game_lock.acquire_for_look(req.get("game") or "ArchBig", look_id)
+                lock_held = True
+                live_ev = gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=builder_captures)
+
+            manifest = build_room(
+                root, commit, mod, kind, room, computed_scope,
+                test_table=test_table, bars=bars,
+                evidence_files=evidence_files, evidence_roots=evidence_roots,
+                extra_allowed=extra_allowed,
+            )
+            evidence_payload = live_ev if is_live else {"files": manifest["files"], "commit": commit}
+            packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+
+            # Decide fork vs cold start
+            can_fork, fork_why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "no prepared session")
+            fork_sid = prep_rec["session_id"] if can_fork else None
+            launch = judge_launch_spec(room, kind, model=(prep_rec or {}).get("model", "opus"),
+                                       fork_session_id=fork_sid)
+
+            res = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
+            sp = fork_spend(res, model=(prep_rec or {}).get("model", "opus"))
+            spend_tokens = 0 if _is_blind(sp) else sp
+            last_spend += spend_tokens
+
+            # Mark the judge's own session as having seen a packet / returned a verdict (never forked!)
+            judge_session = {
+                "session_id": res.get("session_id") or ("sess-" + look_id),
+                "given_packet": True,
+                "verdict_returned": True,
+                "forked_from": fork_sid,
+            }
+
+            # Check 1: transcript did not read outside the room (second detector)
+            tp = res.get("transcript")
+            if tp and os.path.isfile(tp):
+                outside = check_look_transcript_in_room(
+                    tp, room, reading_list=(prep_rec or {}).get("reading_list") or (), repo_root=root,
+                    skip_message_ids=res.get("prep_message_ids") or (),
+                )
+                if outside:
+                    void_reasons.append("read outside room: %s" % ", ".join(outside[:4]))
+                    if attempt <= MAX_FAULT_RETAKES:
+                        continue
+                    return {
+                        "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
+                        "verdict": "VOID", "void": True, "void_reasons": list(void_reasons),
+                        "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
+                    }
+
+            # Check 2: for live_game, tick and scene fingerprint did not move during look
+            tick_end = None
+            if is_live:
+                tick_end = bridge.read_tick()
+                fp_end = bridge.scene_fingerprint()
+                if tick_end != live_ev["tick_start"] or fp_end != live_ev["scene_fp_start"]:
+                    void_reasons.append("live state moved during look (tick %s->%s, fp %s->%s)" % (
+                        live_ev["tick_start"], tick_end, live_ev["scene_fp_start"], fp_end))
+                    if attempt <= MAX_FAULT_RETAKES:
+                        continue
+                    return {
+                        "look_id": look_id, "mod": mod, "kind": kind, "commit": commit,
+                        "verdict": "VOID", "void": True, "void_reasons": list(void_reasons),
+                        "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
+                    }
+
+            # Check 3: validate refusal contract + fault keys; ask judge ONCE more if malformed
+            given = given_builder(packet) if given_builder else {
+                "sha": commit,
+                "criteria": {str(i): str(bars.get(i, i) if isinstance(bars, dict) else i) for i in computed_scope},
+                "inputs": {f: None for f in manifest["files"]},
+                "root": room,
+            }
+            verdict_obj = res.get("verdict_obj")
+            errs = validate_verdict(verdict_obj, given)
+            reasked = False
+            if errs:
+                reasked = True
+                res2 = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=errs)
+                sp2 = fork_spend(res2, model=(prep_rec or {}).get("model", "opus"))
+                if not _is_blind(sp2):
+                    last_spend += sp2
+                verdict_obj = res2.get("verdict_obj")
+                errs = validate_verdict(verdict_obj, given)
+                if errs:
+                    raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
+
+            verdict_word = str(verdict_obj["verdict"]).upper()
+            calibrated = (calibration_status == "CALIBRATED")
+            starts_fix = (verdict_word == "REFUSE" and calibrated)
+            holds_card = (verdict_word == "REFUSE" and calibrated)
+
+            record = {
+                "look_id": look_id,
+                "mod": mod,
+                "kind": kind,
+                "commit": commit,
+                "scope": list(computed_scope),
+                "files": list(manifest["files"]),
+                "paths": list(req.get("paths") or ()),
+                "mode": launch["mode"],
+                "forked_from": fork_sid,
+                "fork_fallback_why": None if can_fork else fork_why,
+                "judge_session": judge_session,
+                "verdict": verdict_word,
+                "refusals": verdict_obj.get("refusals") or [],
+                "passed": verdict_obj.get("passed") or [],
+                "reasked_for_contract": reasked,
+                "calibration_status": calibration_status,
+                "starts_fix": starts_fix,
+                "holds_card": holds_card,
+                "spend_tokens": last_spend,
+                "attempts": attempt,
+                "void": False,
+                "void_reasons": list(void_reasons),
+                "at": iso(now),
+            }
+            if is_live:
+                record.update({
+                    "game": req.get("game") or "ArchBig",
+                    "loaded_build": loaded_build,
+                    "mod_list_hash": mod_list_hash,
+                    "tick_start": live_ev["tick_start"],
+                    "tick_end": tick_end,
+                    "scene_fp": live_ev["scene_fp_start"],
+                })
+            elif deployed_build:
+                record["loaded_build"] = deployed_build
+                record["mod_list_hash"] = mod_list_hash
+
+            # SEAL BEFORE ANY EXCHANGE AND BEFORE RELEASING LOCK BACK TO BUILDER
+            sealed = seal_verdict(root, mod, record, mod_ledger_seal=on_sealed)
+            if on_exchange and starts_fix:
+                on_exchange(sealed)
+            return sealed
+        finally:
+            if lock_held:
+                game_lock.restore_builder(req.get("game") or "ArchBig", prev_holder, look_id)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sh = sub.add_parser("show", help="show sealed judge verdicts for a mod")
+    sh.add_argument("mod")
+    sh.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    recs = read_sealed_verdicts(REPO, a.mod)
+    if a.json:
+        print(json.dumps(recs, indent=1, sort_keys=True))
+    else:
+        if not recs:
+            print("%s: no sealed looks recorded" % a.mod)
+        for r in recs:
+            print("%s  %-14s %-6s commit=%s scope=%s" % (
+                r.get("look_id"), r.get("kind"), r.get("verdict"),
+                str(r.get("commit") or "")[:12], ",".join(r.get("scope") or ())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

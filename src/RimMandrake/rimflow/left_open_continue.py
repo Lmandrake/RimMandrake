@@ -45,8 +45,9 @@ began): the brief is the header, that record and the previous brief, and the rec
 With no progress record it resumes anyway, so nothing is lost (continue_resume_why). The Conductor's manual
 `detached_helper.py launch --resume` follows the same rule (conductor_resume). Boundary:
 design/specs/2026-11-21-live-sitting-context-burn/boundary.md (RIMMANDRAKE_STOP_RESUME_REWRITING_CONTEXT_A_MILLION_AT_ONCE).
-A blind role never resumes: a judge, reader, examiner, challenger or coverage
-judge starts fresh every time (RIMMANDRAKE_LAUNCH_SIX_CONTEXT_KEEPING_CHANGES_FROM_THE_SCAN; owner 2026-11-20: "The
+A blind role never resumes a judgement: a judge, reader, examiner, challenger or coverage
+judge starts fresh every time, or as a fork of a prepared judge session that passed the blindness check
+(`judge_beside.py`; RIMMANDRAKE_LAUNCH_SIX_CONTEXT_KEEPING_CHANGES_FROM_THE_SCAN; owner 2026-11-20: "The
 needless churn of shutdown->reload context->figure out what to do when you literally started that way before
 shutdown. That needs to STOP." and "blind judges and others don't inherit the builder's context").
 """
