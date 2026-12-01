@@ -4,7 +4,7 @@ keepWiresOnGravship; a live launch on a scratch quicktest, the origin map is des
 
     python.exe src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on|off|off_autolink|launch_warning [--shot NAME] [--out RESULT.json]
 
-launch_warning is GS5 (sc_launch_warns_snapping_wires): no flight; the launch confirmation is opened and cancelled three times (see gs5_scene).
+launch_warning is GS5 (sc_launch_warns_snapping_wires): no flight; the launch confirmation is opened and cancelled three times (see GS5_launch_dialog_names_snapping_wires).
 
 Flies bridgetools/prove_gravship.py's own ship (its recipe knows every engine gate), staged as scenes.json sc_gravship asks: two wall
 brackets on walls aboard joined by a span, a battery and two consumers (lamps) on one floor run (one net, asserted before the launch),
@@ -195,7 +195,7 @@ def gs5_main(a):
     det = {"setting": "warnSnapAtLaunch", "opened_by": "jawa/static_call GravshipUtility.PreLaunchConfirmation(engine, noop): no flight"}
     rc = None
     try:
-        rc = gs5_scene(det)
+        rc = GS5_launch_dialog_names_snapping_wires(det)
     except SystemExit as e:
         det["error"] = "staging refused (prove_gravship need() exit %s): see the FAIL: line above" % (e.code,)
         rc = 2
@@ -213,7 +213,7 @@ def gs5_main(a):
     return rc
 
 
-def gs5_scene(det):
+def GS5_launch_dialog_names_snapping_wires(det):
     src = open(PROVE, encoding="utf-8").read()
     head = src.split("# -- 4b. colonists aboard", 1)[0]
     g = {"__file__": PROVE, "__name__": "prove_gravship_scene"}
