@@ -1304,3 +1304,10 @@ Outcome: CLEAN
 - what: Blind read of boundary page and all four simulator/fixture/selftest files whole; router_sim.py keeps event arrival vs. pickup and quota truth vs. observation distinct, replays real work_router decisions against Dec 1 history, checks every machine on stop, runs reproducible adversarial scenarios, and turns checks red on planted faults. boundary_check.py covered 8 of 8 promises and selftest_router_sim.py passed 8/8; marked all four clean and new_machinery_review.py holds exits 0.
 - landed: main (pending publish)
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_E423D59C33_WITH_FRESH_EYES   Tue Dec  1 13:29:29 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py
+- result: CLEAN
+- what: Read station_048_rejoin.py whole; stage(..., advance=False) and stage_paused_walk load the base walk save paused, verify the clock stays frozen across a 2s check and throughout staging, sweep live hostiles and verify none remain, clear the western pump plant, stage A-C cut -> B-A -> B-C while checking both intermediate fallen-half phases and final clean Up links with no fallen wire, place signs/camera, and restore settings in stage's finally block. py_compile passed; marked clean and fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
