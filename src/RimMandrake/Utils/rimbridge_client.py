@@ -857,6 +857,8 @@ def read_only_static(params):
     """-> None when this jawa/static_call is a reviewed read (READ_ONLY_STATIC_CALLS), else why it is not."""
     p = params if isinstance(params, dict) else {}
     pair = (p.get("type"), p.get("method"))
+    if pair == ("System.Environment", "GetEnvironmentVariable") and p.get("args") == "RM_SCENE_STATE":
+        return None
     return None if pair in READ_ONLY_STATIC_CALLS else "%s.%s is not a reviewed read-only static call" % pair
 
 # Tools the owner has RETIRED. The bridge still registers them; we refuse to be the
@@ -893,6 +895,10 @@ def _retired(tool):
 
 class RimBridgeError(RuntimeError):
     """A GABP-level failure: bad handshake, transport break, or tool error."""
+
+
+class RimBridgeTransportError(RimBridgeError, ConnectionError):
+    """A request could not complete on this connection."""
 
 
 class RetiredToolError(RimBridgeError):
@@ -1210,13 +1216,13 @@ class RimBridge:
             self.sock.sendall(head + body)
         except OSError as ex:
             self.close()
-            raise RimBridgeError("bridge send failed (%s); connection closed" % ex) from ex
+            raise RimBridgeTransportError("bridge send failed (%s); connection closed" % ex) from ex
 
     def _malformed(self, why):
         snippet = self.buf[:120]  # cut-ok: a snippet of a raw protocol buffer that may be megabytes; the buffer is the full text
         self.close()
         self.buf = bytearray()
-        raise RimBridgeError("malformed bridge frame (%s): %r; connection closed, any call in flight is INDETERMINATE"
+        raise RimBridgeTransportError("malformed bridge frame (%s): %r; connection closed, any call in flight is INDETERMINATE"
                              % (why, snippet))
 
     def _recv_raw(self):
@@ -1273,10 +1279,10 @@ class RimBridge:
                 "long event or the call may be frame-bound" % self.timeout) from ex
         except OSError as ex:
             self.close()
-            raise RimBridgeError("bridge receive failed (%s); connection closed" % ex) from ex
+            raise RimBridgeTransportError("bridge receive failed (%s); connection closed" % ex) from ex
         if not chunk:
             self.close()
-            raise RimBridgeError("bridge closed the connection")
+            raise RimBridgeTransportError("bridge closed the connection")
         self.buf += chunk
 
     def _timed_out(self, dl, cause=None):
@@ -1286,7 +1292,7 @@ class RimBridge:
         msg = ("timed out: %s (%d event(s) arrived meanwhile; RimWorld may be in a long event or the call may be "
                "frame-bound)" % (load_policy.deadline_exceeded("bridge request", dl.elapsed(), dl.limit_s,
                                                                  alive=self._alive_probe()), n_ev))
-        raise RimBridgeError(msg) from cause
+        raise RimBridgeTransportError(msg) from cause
 
     def _alive_probe(self):
         """Game liveness for a deadline message. RIMBRIDGE_ALIVE_PROBE=off reads UNKNOWN without asking (tests)."""
@@ -1310,8 +1316,8 @@ class RimBridge:
                 self.abandoned.discard(msg.get("id"))
                 continue
             # A response for some other id means the stream desynced.
-            raise RimBridgeError("unexpected response id %r (wanted %r)"
-                                 % (msg.get("id"), want_id))
+            self.close()
+            raise RimBridgeTransportError("unexpected response id %r (wanted %r)" % (msg.get("id"), want_id))
 
     def _request(self, method, params=None):
         rid = str(uuid.uuid4())
@@ -1581,7 +1587,10 @@ class RimBridge:
                             "transport": "ok" if answered else outcome}, **_stall_fields(t0)))
             if mutating and status == "INDETERMINATE":
                 _mark_indeterminate(start, str(ex))
-                if tool in RUN_TOOLS and (params or {}).get("action") == "start" and EVIDENCE_LOG:
+                action = (params or {}).get("action")
+                can_read_back = (tool in RUN_TOOLS and action == "start"
+                                 or tool == "jawa/session" and action in ("open", "close", "abort"))
+                if can_read_back and EVIDENCE_LOG:
                     ex.indeterminate_cid = cid
             else:
                 _inflight_clear(cid)
@@ -1704,7 +1713,10 @@ class RimBridge:
         leaf = tool.split("/", 1)[-1]
         if tool == "jawa/static_call" and getattr(self, "static_reads", False):
             return read_only_static(params) is None
-        if (tool in RUN_TOOLS or tool == "jawa/safe_advance") and (params or {}).get("action") == "status":
+        action = (params or {}).get("action")
+        if (tool in RUN_TOOLS or tool == "jawa/safe_advance") and action == "status":
+            return True
+        if tool == "jawa/session" and action == "state":
             return True
         return leaf.startswith(READ_ONLY_PREFIXES) or tool in READ_ONLY_TOOLS
 

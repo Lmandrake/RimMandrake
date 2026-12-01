@@ -37,7 +37,7 @@ class FakeRB(object):
     def __exit__(self, *a):
         return False
 
-    def looks_read_only(self, tool):
+    def looks_read_only(self, tool, params=None):
         return tool.split("/", 1)[-1].startswith(("get_", "list_"))
 
     def check_params(self, tool, params):
@@ -114,12 +114,9 @@ class FakeRetiredRB(FakeRB):
 
 
 rb = FakeRetiredRB()
-try:
-    TimedTransport(rb, pipeline=True).call_many([("rimworld/get_game_info", {}), ("rimworld/list_bad", {})])
-    check("a refused call in a pipelined batch raises", False, "no raise")
-except ValueError:
-    check("a refused call sends nothing (no orphan replies to desync the stream)", rb.queue == [],
-          "%d request(s) on the wire" % len(rb.queue))
+out = TimedTransport(rb, pipeline=True).call_many([("rimworld/get_game_info", {}), ("rimworld/list_bad", {})])
+check("a refused call reports each failure and sends nothing (no orphan replies)",
+      isinstance(out[0], RuntimeError) and isinstance(out[1], ValueError) and rb.queue == [])
 
 r = run("allvolatile")
 check("nothing stable -> UNMEASURED, never PASS", r["status"] == "UNMEASURED", r["evidence"])
@@ -129,6 +126,46 @@ try:
     check("mutating tool refused", False, "no raise")
 except ValueError as ex:
     check("mutating tool refused", "spawn_thing" in str(ex), str(ex))
+
+class LateReply(FakeRB):
+    abandoned = {"late"}
+
+    def _recv_raw(self):
+        if self.queue:
+            super()._recv_raw()  # consume the fake event; the new replies are now queued
+            return {"type": "response", "id": "late", "result": {"old": True}}
+        return super()._recv_raw()
+
+
+rb = LateReply()
+t = TimedTransport(rb, pipeline=True)
+out = t.call_many(CALLS)
+check("a late reply leaves every current answer matched and the stream drained",
+      all(isinstance(r, dict) for r in out) and not rb.abandoned and not rb.replies)
+
+from unittest.mock import patch
+import rimbridge_client
+from northstar_driver.session import FastSession
+
+
+class FakeLive(FakeRB):
+    def __init__(self, host, port, token, **kw):
+        super().__init__()
+        self.token = token
+
+    def list_tools(self):
+        return []
+
+
+s = FastSession(focus=False)
+tokens = iter(("first", "next"))
+with patch.object(rimbridge_client, "resolve_endpoint", side_effect=lambda *a: ("localhost", 1, next(tokens))), \
+        patch.object(rimbridge_client, "RimBridge", FakeLive):
+    s._open()
+    before = s._rb.rb
+    s._reconnect()
+    check("a reconnect opens a fresh transport with a fresh endpoint token", s._rb.rb is not before and s._rb.rb.token == "next")
+    s._disconnect()
 
 print("%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

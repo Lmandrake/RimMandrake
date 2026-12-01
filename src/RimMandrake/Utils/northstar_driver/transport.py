@@ -52,10 +52,10 @@ class CallLog(object):
 class TimedTransport(object):
     """Wrap a RimBridge (or anything with .call/.list_tools)."""
 
-    def __init__(self, rb, pipeline=False):
+    def __init__(self, rb, pipeline=False, log=None):
         self.rb = rb
         self.pipeline = pipeline
-        self.log = CallLog()
+        self.log = CallLog() if log is None else log
 
     def __enter__(self):
         self.rb.__enter__()
@@ -85,7 +85,7 @@ class TimedTransport(object):
         """calls: [(tool, params)] -> [result | Exception]. Order preserved."""
         # A mutating call never rides the pipeline: rb.call is where its evidence and INDETERMINATE marker are
         # written (BRIDGE_CALL_EVIDENCE_WIRE_LOST_REPLY_UNKNOWN), so only all-read-only batches are pipelined.
-        mutating = any(not self.rb.looks_read_only(t) for t, _ in calls) if hasattr(self.rb, "looks_read_only") \
+        mutating = any(not self.rb.looks_read_only(t, p) for t, p in calls) if hasattr(self.rb, "looks_read_only") \
             else True
         if not (self.pipeline and hasattr(self.rb, "_send")) or mutating:
             out = []
@@ -95,17 +95,25 @@ class TimedTransport(object):
                 except Exception as ex:   # reported per-call, never swallowed
                     out.append(ex)
             return out
-        from rimbridge_client import GABP_VERSION, _retired, RetiredToolError
+        from rimbridge_client import GABP_VERSION, _retired, RetiredToolError, RimBridgeError, RimBridgeTransportError
         # Validate the WHOLE batch before the first send: a refusal after some requests are on the wire leaves their
         # replies unread, and the next rb.call dies on "unexpected response id" (the stream desyncs).
-        for tool, params in calls:
-            why = _retired(tool)
-            if why is not None:
-                raise RetiredToolError("%s is RETIRED: %s" % (tool, why))
-            self.rb.check_params(tool, params)
+        for index, (tool, params) in enumerate(calls):
+            try:
+                why = _retired(tool)
+                if why is not None:
+                    raise RetiredToolError("%s is RETIRED: %s" % (tool, why))
+                self.rb.check_params(tool, params)
+            except (RimBridgeError, ValueError) as ex:
+                return [ex if i == index else RuntimeError("batch was refused before sending: %s" % tool)
+                        for i in range(len(calls))]
         t0 = time.perf_counter()
         ids = []
         got = {}
+        failure = None
+        abandoned = getattr(self.rb, "abandoned", None)
+        if abandoned is None:
+            abandoned = self.rb.abandoned = set()
         # BRIDGE_DEADLINES_UNIFY_ONE_ABSOLUTE_POLICY: the batch has ONE absolute deadline (each call's timeout, summed:
         # the bridge serialises them), so events arriving between replies cannot stretch it the way per-read timeouts did
         import load_policy
@@ -119,26 +127,34 @@ class TimedTransport(object):
                 self.rb._send({"v": GABP_VERSION, "id": rid, "type": "request",
                                "method": "tools/call",
                                "params": {"name": tool, "arguments": params or {}}})
-            while len(got) < len(ids):
+            pending = set(ids)
+            while pending:
                 msg = self.rb._recv_raw()
                 if msg.get("type") == "event":
                     self.rb.events.append(msg)
                     continue
-                got[msg.get("id")] = msg
-        except Exception:
-            # a timeout/close mid-batch: the late replies belong to nobody; rb._recv_response drops abandoned ids
-            if not hasattr(self.rb, "abandoned"):
-                self.rb.abandoned = set()
-            self.rb.abandoned.update(r for r in ids if r not in got)
-            raise
+                rid = msg.get("id")
+                if rid in abandoned:
+                    abandoned.discard(rid)
+                    continue
+                if rid not in pending:
+                    if hasattr(self.rb, "close"):
+                        self.rb.close()
+                    raise RimBridgeTransportError("unexpected response id %r in batch" % rid)
+                got[rid] = msg
+                pending.remove(rid)
+        except (RimBridgeError, OSError) as ex:
+            # The next read discards late answers for the IDs that this batch gave up on.
+            abandoned.update(r for r in ids if r not in got)
+            failure = ex
         finally:
             self.rb._deadline = None
         per = (time.perf_counter() - t0) * 1000.0 / max(1, len(calls))
         out = []
-        for (tool, _), rid in zip(calls, ids):
-            m = got.get(rid)
+        for index, (tool, _) in enumerate(calls):
+            m = got.get(ids[index]) if index < len(ids) else None
             if m is None:
-                out.append(RuntimeError("no response for %s" % tool))
+                out.append(failure or RuntimeError("no response for %s" % tool))
                 self.log.add(tool, per, False)
             elif m.get("error"):
                 e = m["error"]

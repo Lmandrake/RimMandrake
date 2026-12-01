@@ -75,7 +75,10 @@ def own_endpoint():
     """The "host:port" of the game this process drives, as rimbridge_client resolves it from the environment
     (RIMBRIDGE_HOST / GABP_SERVER_PORT; game b's env sets the port), else the default game's."""
     host = os.environ.get("RIMBRIDGE_HOST") or "127.0.0.1"
-    port = os.environ.get("GABP_SERVER_PORT") or "5174"
+    port = os.environ.get("GABP_SERVER_PORT")
+    if not port:
+        import game_instance
+        port = game_instance.port()
     return "%s:%s" % (host, port)
 
 
@@ -96,26 +99,30 @@ def foreign_activity(log=None, now=None, own_pid=None, window_s=WINDOW_S, alive=
     (default own_endpoint()); RIMMANDRAKE_SCOPE_BRIDGE_MARKER_TO_ITS_GAME_A_STOPS_B: a row whose call went to another
     game is not a second client on this one (game a's FlowWorks run refused every game-b site load, 2026-11-21)."""
     log = default_log() if log is None else log
-    if not log or not os.path.exists(log):
+    if not log:
         return None
     now = time.time() if now is None else now
     own_pid = os.getpid() if own_pid is None else own_pid
     alive = writer_alive if alive is None else alive
     lineage = os.environ.get(LINEAGE_ENV, "") if lineage is None else lineage
     endpoint = own_endpoint() if endpoint is None else endpoint
-    try:
-        with open(log, "rb") as fh:
-            fh.seek(0, 2)
-            n = fh.tell()
-            fh.seek(max(0, n - TAIL_BYTES))
-            lines = fh.read().decode("utf-8", "replace").splitlines()
-    except OSError:
-        return None
+    lines = []
+    # An active call can straddle an evidence log rotation.
+    for path in (log, log + ".1"):
+        try:
+            with open(path, "rb") as fh:
+                fh.seek(0, 2)
+                fh.seek(max(0, fh.tell() - TAIL_BYTES))
+                lines[:0] = fh.read().decode("utf-8", "replace").splitlines()
+        except OSError:
+            continue
     starts, ended = {}, {}
     for ln in lines:
         try:
             r = json.loads(ln)
         except ValueError:
+            continue
+        if not isinstance(r, dict):
             continue
         if r.get("ev") == "start":
             starts[r.get("cid")] = r

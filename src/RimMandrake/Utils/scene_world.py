@@ -68,6 +68,7 @@ class RealBridge(object):
         if not token:
             raise Fault("NO_GAME", detail="no bridge token for that game: it is not up")
         self.S = self.rb.RimBridge(host=host, port=port, token=token, timeout=CALL_TIMEOUT_S, client_name="scene.py")
+        self.S.static_reads = True
         try:
             self.S.connect()
         except self.rb.RimBridgeError as e:

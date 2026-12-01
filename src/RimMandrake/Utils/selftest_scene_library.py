@@ -1052,6 +1052,71 @@ def test_lock_child_env_names_no_dropped_variable():
     assert "RM_INSTANCES_ROOT" in names and "GABP_TOKEN" in names and out["PATH"] == "p", out
 
 
+def test_review_scene_open_lost_reply_keeps_cleanup():
+    W = world(run_until=True)
+    hand = W.game._session
+
+    def lost(args):
+        result = hand(args)
+        if args["action"] == "open":
+            raise scene.ReplyLost("reply lost after opening")
+        return result
+
+    W.game._session = lost
+    faulted("COULD_NOT_LOOK", scene.open, "ArchSmall")
+    must(untouched(W) is None, "the orphaned session record is still present")
+
+
+def test_review_cleanup_continues_after_station_refusal():
+    W, s = opened(world(run_until=True), calm="standard")
+    s._stations = ["removed"]
+    with patch.object(scene.names, "put_back_stations", side_effect=ValueError("replaced plan")):
+        faulted("CLOSE_INCOMPLETE", s.close)
+    must(untouched(W) is None and s.bridge.closed, "station cleanup stopped the other cleanup")
+
+
+def test_review_run_transport_fault_has_receipt():
+    W, s = opened(world(run_until=True))
+    W.game.fail["jawa/session"] = "status did not answer"
+    e = faulted("COULD_NOT_LOOK", s.run, 20, limit=200)
+    must(e.receipt.entry["name"] == "s.run", "the failed run has no receipt")
+
+
+def test_review_receipt_write_failure_releases_open_and_attach():
+    for connect in (scene.open, scene.attach):
+        W = world(run_until=True) if connect is scene.open else dead_driver()[0]
+        with patch.object(W, "save", side_effect=OSError("disk full")):
+            try:
+                connect("ArchSmall")
+            except OSError:
+                pass
+            else:
+                raise AssertionError("expected the receipt write to fail")
+        must(untouched(W) is None, "the missing receipt orphaned the session")
+
+
+def test_review_end_session_recovers_unmarked_session_and_drains():
+    W, _ = dead_driver()
+    W.game.env.clear()
+    hand = W.game._session
+    polls = 0
+
+    def draining(args):
+        nonlocal polls
+        if args["action"] == "abort":
+            W.game.session["stage"] = "closing"
+        if W.game.session and W.game.session["stage"] == "closing":
+            polls += 1
+            if polls >= 3:
+                W.game.session["stage"] = "aborted"
+        return hand({"action": "state"})
+
+    W.game.session["leaseEnded"] = True
+    W.game._session = draining
+    must(scene.end_session("ArchSmall") == 0 and polls >= 3 and W.lock is None,
+         "an unmarked companion session was not drained")
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1075,7 +1140,9 @@ def main():
             test_names_not_built_say_so, test_tools_and_raw_census, test_lock_child_env_names_no_dropped_variable,
             test_load_answers_the_known_load_windows_only,
             test_accept_keeps_its_identity_when_the_judge_appends_the_scene_ledger, test_row_scenes_hand_their_rows_to_the_judge,
-            t_with_owner_passes_the_pipe_hold]
+            t_with_owner_passes_the_pipe_hold, test_review_scene_open_lost_reply_keeps_cleanup,
+            test_review_cleanup_continues_after_station_refusal, test_review_run_transport_fault_has_receipt,
+            test_review_receipt_write_failure_releases_open_and_attach, test_review_end_session_recovers_unmarked_session_and_drains]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

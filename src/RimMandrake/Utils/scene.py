@@ -163,6 +163,7 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
                                    lambda p: s._settle(p, where), lambda p: s._calm(p, needs.get("calm"), rec), lambda p: s._arm(p, contract, rec, overlay))):
             step(report[at])
             report[at]["state"] = "done"
+        s.receipt = s._finish(rec, did=["%s: %s" % (p["phase"], d) for p in report for d in p["did"]])
     except BaseException as e:
         report[at]["state"] = "refused"
         for phase, line in s._put_back():
@@ -172,7 +173,6 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
             e.report = report
             e.args = ("%s\n%r" % (e, report),)
         raise
-    s.receipt = s._finish(rec, did=["%s: %s" % (p["phase"], d) for p in report for d in p["did"]])
     return s
 
 
@@ -202,6 +202,7 @@ class Session(object):
         self._stations = []                     # the ids of the stage stations that s.stage took (scene_stations.py)
         self._deviation = None
         self._deviation_supported = False
+        self._lost_session_open = None
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
 
     # ---- the bridge
@@ -214,8 +215,14 @@ class Session(object):
         try:
             r = self._call(tool, **args)
         except (CallFailed, ReplyLost) as e:
-            raise Fault("COULD_NOT_LOOK", detail="%s: %s" % (tool, e))
+            raise Fault("COULD_NOT_LOOK", detail="%s: %s" % (tool, e)) from e
         return r
+
+    def _catalog(self):
+        try:
+            return self.bridge.tools()
+        except (CallFailed, ReplyLost) as e:
+            raise Fault("COULD_NOT_LOOK", detail="the bridge's tool list: %s" % e) from e
 
     def _get_state(self):
         """The text in the game process. -> dict. Another process's text (a child inherited it) reads as none."""
@@ -258,12 +265,15 @@ class Session(object):
         if self.closed:
             raise Refused("SESSION_CLOSED", "this session has ended; open a session")
         rec = self._receipt(name, request)
-        d = self._get_state()
-        if (d["session"] or {}).get("id") != self.id:
-            raise Fault("SESSION_LOST", detail="the game process holds session %r, not %s: the game was restarted, or another driver ended this session" % (
-                (d["session"] or {}).get("id"), self.id))
-        self.stamps = d["stamps"]
-        rec.game["tick_before"] = self._status().get("tick")
+        try:
+            d = self._get_state()
+            if (d["session"] or {}).get("id") != self.id:
+                raise Fault("SESSION_LOST", detail="the game process holds session %r, not %s: the game was restarted, or another driver ended this session" % (
+                    (d["session"] or {}).get("id"), self.id))
+            self.stamps = d["stamps"]
+            rec.game["tick_before"] = self._status().get("tick")
+        except Fault as e:
+            raise self._fault_receipt(rec, e)
         return rec
 
     def _read_deviation(self, reply):
@@ -340,10 +350,7 @@ class Session(object):
     def _identify(self, p, wanted, where, rec):
         rec.could_not_look += self._require_game_health()
         self.bridge = self.W.connect(self.letter)
-        try:
-            descriptors = self.bridge.tools()
-        except (CallFailed, ReplyLost) as e:
-            raise Fault("COULD_NOT_LOOK", detail="the bridge's tool list: %s" % e)
+        descriptors = self._catalog()
         self._tools = {t["name"]: t for t in descriptors if isinstance(t, dict) and t.get("name")}
         if not self._tools:
             raise Fault("COULD_NOT_LOOK", detail="the bridge listed no tool: its companion did not load")
@@ -521,6 +528,7 @@ class Session(object):
                 if "paused the game" not in p["did"]:
                     p["did"].append("paused the game")
                 ready = False
+            ready = ready and st.get("tick") is not None
             same = same + 1 if ready and st.get("tick") == last else (1 if ready else 0)
             last = st.get("tick") if ready else None
             if self.W.clock() > end:
@@ -540,15 +548,13 @@ class Session(object):
             return
         self._calmed = True                     # owed from before the call: a lost reply may have set it
         r = self._look("jawa/quiet_site", action="calm", clear=True, minutes=CALM_MINUTES)
-        if r.get("success") is not True:
-            raise Fault("NOT_CALM", detail="the calm tool refused: %s" % str(r.get("message") or r))
         p["did"] += ["calm: %s" % x for x in r.get("repaired") or []]
         for c in r.get("controls") or []:
             if c.get("status") == "COULD_NOT_READ":
                 rec.could_not_look.append("calm control %s: %s" % (c.get("name"), c.get("detail")))
         rec.could_not_look += ["calm does not cover: %s" % x for x in r.get("notCovered") or []]
-        if r.get("verdict") != "CALM":
-            raise Fault("NOT_CALM", done=list(p["did"]), detail="%s: %s" % (r.get("verdict"), [
+        if r.get("success") is not True or r.get("verdict") != "CALM":
+            raise Fault("NOT_CALM", done=list(p["did"]), detail="%s: %s" % (r.get("verdict") or r.get("message") or r, [
                 (c.get("name"), c.get("detail"), c.get("things")) for c in r.get("controls") or [] if c.get("status") in ("NOT_CALM", "COULD_NOT_READ")]))
 
     def _arm(self, p, contract, rec, overlay=None):
@@ -560,10 +566,18 @@ class Session(object):
         p["did"].append("wrote the session record in the game process")
         if hands.RUN_UNTIL in self._tools and hands.SESSION in self._tools:
             args = {} if overlay is None else {"overlay": overlay}
-            r = self._look(hands.SESSION, action="open", driver=self.id, **args)
-            if r.get("success") is not True:
-                raise Fault(r.get("refused") or "SESSION_NOT_OPENED", done=list(p["did"]), detail=str(r.get("message") or r))
             self._insession = True
+            try:
+                r = self._call(hands.SESSION, action="open", driver=self.id, **args)
+            except ReplyLost as e:
+                self._lost_session_open = e
+                raise Fault("COULD_NOT_LOOK", detail=str(e)) from e
+            except CallFailed as e:
+                self._insession = False
+                raise Fault("COULD_NOT_LOOK", detail=str(e)) from e
+            if r.get("success") is not True:
+                self._insession = False
+                raise Fault(r.get("refused") or "SESSION_NOT_OPENED", done=list(p["did"]), detail=str(r.get("message") or r))
             self._read_deviation(r)
             if overlay is not None and not self._deviation_supported:
                 raise Fault("COULD_NOT_LOOK", detail="the companion did not return the requested deviation record")
@@ -590,6 +604,41 @@ class Session(object):
         return bad is None
 
     # ---- the end
+    def _hand_state(self):
+        r = self._look(hands.SESSION, action="state")
+        if r.get("success") is not True or r.get("stage") not in ("none", "open", "closing", "closed", "aborted"):
+            raise Fault("COULD_NOT_LOOK", detail="could not read the companion session: %s" % r)
+        return r
+
+    def _end_hand(self, how, driver, state=None):
+        if state is None or state.get("stage") == "open":
+            try:
+                state = self._call(hands.SESSION, action=how, driver=driver)
+            except ReplyLost as e:
+                state = self._hand_state()
+                if state.get("driver") != driver or state.get("stage") not in ("closing", "closed", "aborted"):
+                    raise Fault("COULD_NOT_LOOK", detail=str(e)) from e
+                if e.reconcile is not None:
+                    e.reconcile("companion session %s reports %s" % (state.get("session"), state["stage"]))
+            except CallFailed as e:
+                raise Fault("COULD_NOT_LOOK", detail=str(e)) from e
+        if state.get("success") is not True:
+            raise Fault(state.get("refused") or "SESSION_NOT_CLOSED", detail=str(state.get("message") or state))
+        session = state.get("session")
+        end = self.W.clock() + CLOSE_SESSION_S
+        while state.get("stage") == "closing" and self.W.clock() < end:
+            self.W.sleep(POLL_S)
+            state = self._hand_state()
+            if state.get("session") != session:
+                raise Fault("SESSION_NOT_CLOSED", detail="the companion changed session while %s was closing" % session)
+        if state.get("stage") not in ("closed", "aborted"):
+            raise Fault("SESSION_NOT_CLOSED", detail="session %s still reports stage %s" % (session, state.get("stage")))
+        self._read_deviation(state)
+        self._insession = False
+        if self._deviation and self._deviation.get("spoiled"):
+            raise Fault("SPOILED", detail="the game could not put all deviations back")
+        return "the game's session: %s" % state["stage"]
+
     def _put_back(self, how="close"):
         """-> [(phase, line)], each thing that open changed, in reverse order (`abort` leaves the calm). Never raises."""
         out = []
@@ -597,27 +646,23 @@ class Session(object):
         def step(phase, fn):
             try:
                 out.append((phase, fn()))
-            except (Fault, Refused, CallFailed, ReplyLost, OSError) as e:
+                return True
+            except Exception as e:  # one failed cleanup must leave the others a chance to run
                 out.append((phase, "NOT PUT BACK: %s: %s" % (type(e).__name__, str(e).split("\n")[0])))
+                return False
 
         def end_session():
-            self._insession = False
-            r = self._look(hands.SESSION, action=how, driver=self.id)
-            if r.get("success") is not True:
-                raise Fault(r.get("refused") or "SESSION_NOT_CLOSED", detail=str(r.get("message") or r))
-            session = r.get("session")
-            end = self.W.clock() + CLOSE_SESSION_S
-            while r.get("stage") == "closing" and self.W.clock() < end:
-                self.W.sleep(POLL_S)
-                r = self._look(hands.SESSION, action="state")
-                if r.get("success") is not True or r.get("session") != session:
-                    raise Fault("SESSION_NOT_CLOSED", detail="could not confirm the close of session %s: %s" % (session, str(r)))
-            if r.get("stage") not in ("closed", "aborted"):
-                raise Fault("SESSION_NOT_CLOSED", detail="session %s still reports stage %s" % (session, r.get("stage")))
-            self._read_deviation(r)
-            if self._deviation and self._deviation.get("spoiled"):
-                raise Fault("SPOILED", detail="the game could not put all deviations back")
-            return "%s the game's session" % ("closed" if how == "close" else "aborted")
+            state = None
+            if self._lost_session_open is not None:
+                state = self._hand_state()
+                if state.get("driver") != self.id:
+                    raise Fault("COULD_NOT_LOOK", detail="the open reply was lost and its session could not be identified")
+                reconcile = self._lost_session_open.reconcile
+                if reconcile is not None:
+                    reconcile("found companion session %s for driver %s" % (state.get("session"), self.id))
+                self._lost_session_open = None
+            self._deviation = None
+            return self._end_hand(how, self.id, state)
 
         def forget():
             d = self._get_state()
@@ -643,19 +688,18 @@ class Session(object):
             return "driver lock: %s" % line
         if self._stations and self.bridge is not None:
             step("stage", lambda: names.put_back_stations(self))
-        if self._insession:
-            step("arm", end_session)
-        if self._recorded:
+        ended = not self._insession or step("arm", end_session)
+        if self._recorded and ended:
             step("arm", forget)
         if self._calmed and how == "close":
             step("calm", uncalm)
         if self._loaded:
             out.append(("load", "NOT PUT BACK: the map that was there before %s was replaced" % self._loaded))
         if self.bridge is not None:
-            try:
+            def disconnect():
                 self.bridge.close()
-            except OSError as e:
-                out.append(("identify", "the socket did not close: %s" % e))
+                return "closed the socket"
+            step("identify", disconnect)
         if self._locked:
             step("lock", unlock)
         return out
@@ -728,20 +772,37 @@ class Session(object):
                              "s.cancel_run, s.close, s.abort, s.run_dir" % name)
 
     # ---- state
+    def _fault_receipt(self, rec, e):
+        fault = e
+        if not isinstance(e, Fault):
+            fault = Fault("COULD_NOT_LOOK", detail=str(e))
+            fault.__cause__ = e
+        if fault.name == "COULD_NOT_LOOK":
+            rec.could_not_look.append(fault.detail)
+        fault.receipt = self._finish(rec, did=fault.done)
+        return fault
+
     @property
     def state(self):
         rec = self._begin("s.state")
-        st = self._status()
+        try:
+            st = self._status()
+            live = self.hand.live() if self.hand else None
+        except (Fault, CallFailed, ReplyLost) as e:
+            raise self._fault_receipt(rec, e)
         out = State(paused=st.get("paused"), tick=st.get("tick"), last_run=self._run, open_act=self._open_act, stamps=list(self.stamps),
-                    trace=self._run and self._run.get("trace"), live_run=self.hand.live() if self.hand else None)
+                    trace=self._run and self._run.get("trace"), live_run=live)
         out.receipt = self._finish(rec)
         return out
 
     def cancel_run(self):
         rec = self._begin("s.cancel_run")
-        live = self.hand.live() if self.hand else None
-        if live:
-            self.hand.cancel(live)
+        try:
+            live = self.hand.live() if self.hand else None
+            if live:
+                self.hand.cancel(live)
+        except (Fault, CallFailed, ReplyLost) as e:
+            raise self._fault_receipt(rec, e)
         self._finish(rec, did=["cancelled run %s" % live] if live else [])
         return bool(live)
 
@@ -789,9 +850,8 @@ class Session(object):
             if self.contract is not None:       # the last run of a session is the run that the judge reads (contract.md)
                 self.W.save(os.path.join(self.run_dir, "contract.json"), json.dumps(self.contract.plan(res.request, res.tick_from), indent=1, sort_keys=True))
             return res
-        except Fault as e:
-            e.receipt = self._finish(rec, did=e.done)
-            raise
+        except (Fault, CallFailed, ReplyLost) as e:
+            raise self._fault_receipt(rec, e)
 
     def _play(self, rec, tree, ticks, tracks, limit, speed, rand=None):
         live = self.hand.live()
@@ -901,7 +961,9 @@ class Session(object):
         seen, at, stalled = (row.get("tick"), row.get("rows")), self.W.clock(), False
         while row.get("stage") != "closed":
             self.W.sleep(POLL_S)
-            row = self._ask(request) or row
+            row = self._ask(request)
+            if row is None:
+                raise Fault("COULD_NOT_LOOK", detail="the running request is no longer known to the bridge", request=request)
             now = (row.get("tick"), row.get("rows"))
             if now != seen:
                 seen, at = now, self.W.clock()
@@ -934,7 +996,7 @@ class Session(object):
         """Take the dead driver's session, stop its run, pause the game."""
         self._lock({"did": rec.did})
         self.bridge = self.W.connect(self.letter)
-        self._tools = {t["name"]: t for t in self.bridge.tools()}
+        self._tools = {t["name"]: t for t in self._catalog()}
         self.pid = (self._look("jawa/running_mods", details=False, assembly="", loadedOf="ours").get("loaded") or {}).get("pid")
         if self.pid is None:
             raise Fault("COULD_NOT_LOOK", detail="the game's process id")
@@ -1029,7 +1091,10 @@ class Session(object):
             self._finish(rec)
             raise Fault("REPLY_LOST", done=list(rec.did), detail=str(e))
         out = Reply(r)
-        self._status()
+        try:
+            self._status()
+        except Fault as e:
+            raise self._fault_receipt(rec, e)
         out.receipt = self._finish(rec)
         return out
 
@@ -1274,7 +1339,7 @@ def accept(script, plant_=None, extra=None, game=None):
     finally:
         sys.stdin.close()
         sys.stdin = old_in
-        LAUNCH["game"] = None                 # the named game is this accept's only
+        LAUNCH.update(game=None, overlay=None, rands=[], plant=None)
     _rc, after = W.git("rev-parse", "HEAD")
     _rc2, dirty = W.git("status", "--porcelain", "--untracked-files=all")
     if after.strip() != commit or not_ledger(dirty).strip():
@@ -1300,54 +1365,68 @@ def attach(game):
     name, key, letter = _game_key(game)
     s = Session(W, name, key, letter)
     rec = s._receipt("scene.attach")
+    taken = False
     try:
         s._take(rec)
-    except BaseException:
+        taken = True
+        s.receipt = s._finish(rec)
+    except BaseException as e:
         s.closed = True
-        s._calmed = s._insession = s._recorded = False      # only the lock and the socket are put back: what was taken stays open,
-        s._put_back()                                       # for the next attach
+        if not taken:
+            # An incomplete takeover leaves the session available to the next recovery attempt.
+            s._calmed = s._insession = s._recorded = False
+        s._put_back()
+        if isinstance(e, (CallFailed, ReplyLost)):
+            raise Fault("COULD_NOT_LOOK", detail=str(e)) from e
         raise
-    s.receipt = s._finish(rec)
     return s
 
 
 def end_session(game):
-    """End the session of a driver that is dead: its record, the game's session and its calm. Nothing else is changed."""
+    """End a dead driver's session, including one whose process record was lost."""
     W = _world()
     name, key, letter = _game_key(game)
     s = Session(W, name, key, letter)
-    lock = {"did": []}
-    s._lock(lock)
+    s._lock({"did": []})
     try:
         s.bridge = W.connect(letter)
-        s._tools = {t["name"]: t for t in s.bridge.tools()}
+        s._tools = {t["name"]: t for t in s._catalog()}
         s.pid = (s._look("jawa/running_mods", details=False, assembly="", loadedOf="ours").get("loaded") or {}).get("pid")
         if s.pid is None:
             raise Fault("COULD_NOT_LOOK", detail="the game's process id")
         d = s._get_state()
         rec = d["session"]
-        if rec is None:
+        st = s._hand_state() if hands.SESSION in s._tools else {}
+        active = st.get("stage") in ("open", "closing")
+        if rec is None and not active:
             print("%s: no session is open" % name)
             return 0
-        alive = W.alive(rec.get("driver"))
-        if alive is not False:
-            raise Refused("DRIVER_ALIVE", "the driver of %s %s: %s" % (rec.get("id"), "is alive" if alive else "could not be inspected", rec.get("driver")))
+        driver = st.get("driver") if active else (rec or {}).get("id")
+        ident = (rec or {}).get("driver")
+        alive = W.alive(ident) if ident and driver == rec.get("id") else None
+        if alive is not False and not (alive is None and active and st.get("leaseEnded") is True):
+            raise Refused("DRIVER_ALIVE", "the driver of %s %s: %s" % (
+                driver, "is alive" if alive else "could not be inspected", ident))
         did = []
-        if hands.SESSION in s._tools:
-            r = s._look(hands.SESSION, action="abort", driver=rec.get("id"))
-            did.append("the game's session: %s" % ("aborted" if r.get("success") is True else r.get("refused") or r.get("message")))
-        if rec.get("calm"):
+        if active:
+            did.append(s._end_hand("abort", driver, st))
+        if (rec or {}).get("calm"):
             r = s._look("jawa/quiet_site", action="release")
-            did.append("calm: %s" % ("released" if r.get("success") is True else "NOT RELEASED %s" % r.get("message")))
-        d["session"] = None
-        s._set_state(d)
-        print("%s: ended session %s (%s); %s; the map is as the dead driver left it" % (name, rec.get("id"), rec.get("script"), "; ".join(did) or "nothing else was owed"))
+            if r.get("success") is not True:
+                raise Fault("CALM_NOT_RELEASED", detail=str(r.get("message") or r))
+            did.append("calm released")
+        if rec is not None:
+            d["session"] = None
+            s._set_state(d)
+        print("%s: ended session %s (%s); %s" % (name, driver, (rec or {}).get("script"), "; ".join(did) or "nothing else was owed"))
         return 0
     finally:
-        if s.bridge is not None:
-            s.bridge.close()
-        if s._locked:
-            print("driver lock: %s" % W.lock_release(letter))
+        try:
+            if s.bridge is not None:
+                s.bridge.close()
+        finally:
+            if s._locked:
+                print("driver lock: %s" % W.lock_release(letter))
 
 
 def raw_census(files=None):
