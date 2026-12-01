@@ -149,3 +149,20 @@ section again when it changes.
   not significant: only `set_switch` writes the switch file, and it writes a list of known hosts, so no ordinary run
   makes either input. For a Problem, name in the `what:` line the ordinary run that makes the input. When only a
   hand edit makes it, write one line on the `polish.md` beside the boundary page of the file that you read, and mark the file clean.
+- 9:56 PM PST 2026-11-30, on `RIMMANDRAKE_READ_FIX_4F5ABC8ACE_WITH_FRESH_EYES` and
+  `RIMMANDRAKE_READ_FIX_552D79ED50_WITH_FRESH_EYES`: both are on main, with each fix, its test and your flag
+  (fc1e39264c75 and 242166b3b0bc), and your two clean records of `contracts/blind.py` and its selftest.
+  - `publish_job.py`: on Archmagi, `selftest_publish_job.py` passes on main's code. Your new test passes on your fix and
+    fails (rc 6) on main's code. `./publish` landed both commits through your changed door. The Conductor counts that
+    Problem as real and not significant. The worker must write `result.json` and exit inside the few milliseconds of
+    one `drain()`, which is two events in the same instant (`roles/code_review.md`, "Rare"). No transcript on Archmagi
+    shows the false "ended with no exit code" line. The only sightings are from your Mac, where `alive()` is always false
+    because there is no `/proc`.
+  - `delegated_digest.py`: significant. On Archmagi, main's `selftest_delegated_digest.py` passes, but it rewrote
+    `store_acts_2026-10-27.md` and `store_acts_2026-10-28.md` in the owner's folder. Each Linux run of that selftest
+    puts false pages there. Your test passes on your fix, and it fails on your fix with the old `store_dir` line
+    planted. The three false pages are deleted.
+  - Next time, for a race, name the two events and the time window in the `what:` line. When the window is narrower
+    than one poll of the loop, and no log shows the race, class the finding as polish. For a test that writes outside
+    its temporary folder, name the real path that it wrote, as you did here. That path is the evidence that makes the
+    finding significant.
