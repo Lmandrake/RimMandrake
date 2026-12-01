@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "timezone": "America/Los_Angeles",
+  "sources": [
+    "conversations/2026-12-01-1810-e3e3e189.md",
+    "design/specs/2026-12-01-work-router/fable_reading.md",
+    "RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES"
+  ],
+  "starts": [
+    {
+      "item": "RIMMANDRAKE_DESIGN_WORK_ROUTER_IN_CODEX_THEN_GEMINI_THEN_FABLE",
+      "ordered": "codex",
+      "started": "claude",
+      "machine": "SteveDesktop",
+      "at": "2026-12-01T10:14:00-08:00",
+      "stopped": "2026-12-01T10:22:00-08:00",
+      "precision": "minute"
+    },
+    {
+      "item": "RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_CODEX_FOR_HIS_CARD",
+      "ordered": "codex",
+      "started": "claude",
+      "machine": "SteveDesktop",
+      "at": "2026-12-01T10:19:00-08:00",
+      "stopped": "2026-12-01T10:38:00-08:00",
+      "precision": "minute"
+    },
+    {
+      "item": "RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND",
+      "ordered": "gemini",
+      "started": "claude",
+      "machine": "SteveDesktop",
+      "at": "2026-12-01T10:43:00-08:00",
+      "stopped": "2026-12-01T10:54:00-08:00",
+      "precision": "approximate"
+    },
+    {
+      "item": "RIMMANDRAKE_CALIBRATE_DROID_WAVEFORMS_TO_REAL_SAMPLES_FIRST",
+      "ordered": "codex",
+      "started": "claude",
+      "machine": "SteveDesktop",
+      "at": "2026-12-01T10:44:00-08:00",
+      "stopped": "2026-12-01T10:54:00-08:00",
+      "precision": "approximate"
+    }
+  ],
+  "resets": [],
+  "reset_gap": "No paired before-reset allowance sample and ready-ticket wait at the same reset in the incident record."
+}

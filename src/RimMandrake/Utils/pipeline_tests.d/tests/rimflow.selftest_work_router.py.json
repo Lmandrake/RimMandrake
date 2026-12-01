@@ -10,6 +10,8 @@
     "src/RimMandrake/Utils/account_plan.py",
     "src/RimMandrake/Utils/account_plan.seed.json",
     "src/RimMandrake/Utils/account_usage.py",
-    "design/specs/2026-12-01-work-router/boundary.md"
+    "design/specs/2026-12-01-work-router/boundary.md",
+    "src/RimMandrake/rimflow/start_check.py",
+    "design/specs/2026-12-01-work-router/dec1_replay.json"
   ]
 }

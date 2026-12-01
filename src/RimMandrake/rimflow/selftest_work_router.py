@@ -238,6 +238,28 @@ def t_commands_only_read_and_render():
         check.assertIn("missing fixture", errors["Detached records"])
 
 
+def t_dec1_replay_shows_four_wrong_provider_starts():
+    fixture = R.object_file(R.REPLAY_FIXTURE)
+    result = R.replay(fixture)
+    check.assertEqual(len(result["wrong_starts"]), 4)
+    check.assertEqual({r["machine"] for r in result["wrong_starts"]}, {"SteveDesktop"})
+    check.assertEqual(sorted(r["ordered"] for r in result["wrong_starts"]), ["codex", "codex", "codex", "gemini"])
+    check.assertEqual({r["new_verdict"] for r in result["wrong_starts"]}, {"ordered"})
+
+
+def t_replay_counts_reset_room_only_with_evidence():
+    fixture = R.object_file(R.REPLAY_FIXTURE)
+    check.assertIsNone(R.replay(fixture)["points_erased"])
+    check.assertIn("reset", R.replay(fixture)["reset_gap"])
+    fixture["resets"] = [
+        {"left": 28, "line": 10, "waited": True, "source": "paired observation"},
+        {"left": 20, "line": 5, "waited": False, "source": "paired observation"},
+    ]
+    check.assertEqual(R.replay(fixture)["points_erased"], 18)
+    fixture["resets"][0]["left"] = None
+    check.assertIsNone(R.replay(fixture)["points_erased"])
+
+
 def main():
     tests = (
         t_stale_readings_are_labeled,
@@ -251,6 +273,8 @@ def main():
         t_dec1_morning_shows_why_codex_is_idle,
         t_routes_use_recorded_evidence_and_weighted_spend,
         t_commands_only_read_and_render,
+        t_dec1_replay_shows_four_wrong_provider_starts,
+        t_replay_counts_reset_room_only_with_evidence,
     )
     for test in tests:
         test()

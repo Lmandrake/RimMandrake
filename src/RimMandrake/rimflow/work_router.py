@@ -877,10 +877,38 @@ def render(snapshot):
     return "\n".join(out) + "\n"
 
 
+REPLAY_FIXTURE = Path(__file__).resolve().parents[3] / "design/specs/2026-12-01-work-router/dec1_replay.json"
+
+
+def replay(fixture):
+    """Compare recorded starts with today's shared starter check and count measured reset room."""
+    import start_check
+
+    wrong = []
+    for event in fixture["starts"]:
+        if event["ordered"] == event["started"]:
+            continue
+        at = datetime.fromisoformat(event["at"]).timestamp()
+        verdict = start_check.check_facts({"provider": event["ordered"]}, at, starter=event["started"])
+        wrong.append(dict(event, new_verdict=verdict.kind if verdict else "allowed"))
+    resets = fixture["resets"]
+    complete = bool(resets) and all(r.get("source") and isinstance(r.get("waited"), bool)
+                                    and number(r.get("left")) and number(r.get("line")) for r in resets)
+    points = sum(max(0, r["left"] - r["line"]) for r in resets if r["waited"]) if complete else None
+    return dict(date=fixture["date"], wrong_starts=wrong, points_erased=points,
+                reset_gap=None if complete else fixture.get("reset_gap", "reset or ready work could not be read"))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("snapshot", "page", "plan"))
+    parser.add_argument("command", choices=("snapshot", "page", "plan", "replay"))
+    parser.add_argument("fixture", nargs="?", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "replay":
+        print(json.dumps(replay(object_file(args.fixture or REPLAY_FIXTURE)), indent=2, allow_nan=False))
+        return 0
+    if args.fixture:
+        parser.error("only replay takes a fixture path")
     snapshot = collect()
     if args.command == "page":
         print(render(snapshot), end="")
