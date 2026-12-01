@@ -6371,6 +6371,16 @@
    "precondition": "Before its scene may run: `python3 src/RimMandrake/rimflow/raid_pause.py show` no longer reads PAUSED for this scene (his pause of 2026-11-23, lifted when the Bridge 2 scene library holds a raid still, design/specs/2026-11-23-bridge-v2/), or names it allowed. Until then the bar is UNRUN, never FAIL. No other bar of 0.2.0 reads this bar or its scene, and it is last in the order of work, so it can move to a later version alone (his words: 'that's the last bar in case we need to push it farther').",
    "kind_tag": "B",
    "kind_b": "the raiders' choices are the game's AI by design; what spoils a run: a raid that never reaches the works, or the raid pause. Control tried: the walk map's single approach. Budget and x_of_y are written by Stage 3 before the first run"
+  },
+  "T_JOIN_GIRTH_OTHER_LOOKS_OFFLINE": {
+   "stage": "4-5",
+   "file": "src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py",
+   "observes": "selftest_fw_join_girth.py -- the Scrapper, Industrial and Futuristic Flange and Coupler stand proud of the pipe they join (FLANGE_GIRTH_FIX_OTHER_LOOKS_STILL_SKINNY; Modern's twin is T_MODERN_FIT_OFFLINE).",
+   "reads": [],
+   "id": "T_JOIN_GIRTH_OTHER_LOOKS_OFFLINE",
+   "kind": "offline",
+   "command": "python3 src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py",
+   "note": "supports only: art fit of a passed look, decides no bar (FLANGE_GIRTH_FIX_OTHER_LOOKS_STILL_SKINNY)"
   }
  },
  "bars": [

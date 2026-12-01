@@ -1,0 +1,28 @@
+{
+ "judge_model": "Opus (rm-judge subagent, blind: given the constraints and the images only, not the maker's reasoning)",
+ "item": "FLANGE_GIRTH_FIX_OTHER_LOOKS_STILL_SKINNY",
+ "class": "art geometric correction (delegation_policy.md section 2, item 2: rows repeated across the pipe, no new drawing, no change of style or colour)",
+ "round": 1,
+ "player_truth": "src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py: each ring >= 1.3 x the 0.136-cell pipe bore (coupler <= its look's pump flange), profile along the pipe unchanged; FAILS on the shipped rings (0.129/0.121 cell), PASSES installed (0.191 cell)",
+ "source": "src/RimMandrake/FlowWorks/art_source/JoinsGirth/girth_fit_looks.py (originals in orig/)",
+ "constraints": [
+  "each ring stands proud of (wider than) the pipe",
+  "bolts stay round, evenly spread",
+  "no visible defect from the redraw at game scale: no streak, seam, hole or cut-off edge",
+  "each piece keeps its look's style and colours"
+ ],
+ "given": [
+  "/mnt/d/ClaudeWork/scratch/flange_girth/judge_A_enlarged.png (7x, old | new)",
+  "/mnt/d/ClaudeWork/scratch/flange_girth/judge_B_on_pipe.png (game scale on a mock pipe at the true bore)"
+ ],
+ "verdicts": [
+  {"piece": "Scrapper Flange", "verdict": "ACCEPT", "note": "round 1 polish: bolts sat a little high; repaired (row 77 no longer repeated), repair check ACCEPT (scrapper_flange_opts.png panel 2)"},
+  {"piece": "Scrapper Coupler", "verdict": "ACCEPT"},
+  {"piece": "Industrial Flange", "verdict": "ACCEPT"},
+  {"piece": "Industrial Coupler", "verdict": "ACCEPT"},
+  {"piece": "Futuristic Flange", "verdict": "ACCEPT"},
+  {"piece": "Futuristic Coupler", "verdict": "ACCEPT"}
+ ],
+ "polish_not_done": "judge notes visible only at 7x, none at game scale: Futuristic Flange flat grey block under the bottom bolt; Scrapper Coupler rust smeared vertically (reads as wear); Futuristic Coupler edge bolts read as short ticks at 7x; Scrapper Flange after repair sits a little low",
+ "judged": "2026-12-01"
+}

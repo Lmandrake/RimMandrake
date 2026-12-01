@@ -37,8 +37,10 @@ def _plain_rows(a, y0, y1):
     return [y for y in range(y0 + CAP, y1 - CAP) if op[y].any() and not silver[y].any()]
 
 
-def fit(im, cells=RING_CELLS):
-    """Widen the ring across the pipe to `cells` (rounded to whole px), centred on its old centre row."""
+def fit(im, cells=RING_CELLS, plain=None):
+    """Widen the ring across the pipe to `cells` (rounded to whole px), centred on its old centre row. `plain(a, y0, y1)`
+    picks the rows to repeat (default: rows with no silver bolt pixel, right for the blue Modern ring; the steel and rust
+    looks use the hand table art_source/JoinsGirth/girth_fit_looks.PLAIN)."""
     a = np.asarray(im.convert("RGBA"))
     h = a.shape[0]
     rows = np.where((a[..., 3] > ALPHA).any(1))[0]
@@ -47,7 +49,7 @@ def fit(im, cells=RING_CELLS):
     extra = want - (y1 - y0)
     if extra <= 0:
         return Image.fromarray(a.copy(), "RGBA")
-    plain = _plain_rows(a, y0, y1)
+    plain = (plain or _plain_rows)(a, y0, y1)
     if not plain:
         raise ValueError("no plain row to repeat")
     reps = {y: extra // len(plain) for y in plain}
