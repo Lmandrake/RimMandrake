@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""selftest_overmeasure.py: the promises of design/specs/2026-11-30-overmeasure/boundary.md, each a test of the same
+name. Item RIMMANDRAKE_FLAG_OVER_MEASURING_RUNS_BY_PROGRAM_NOT_BY_HAND. Offline: a throwaway git repository with one
+mod (TMod) whose check A exercises a def file that a commit changes and whose check B exercises one that no commit
+changes; B's only PASS is in version/previous/0.1.0. Exit 0 all pass, 1 a promise is broken."""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import overmeasure as OM      # noqa: E402
+
+MOD = "TMod"
+FAILS = []
+
+
+def check(name, ok, detail=""):
+    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, "" if ok else ": %s" % (detail,)))
+    if not ok:
+        FAILS.append(name)
+
+
+def git(root, *a):
+    r = subprocess.run(["git", "-C", root] + list(a), capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise RuntimeError("git %s: %s" % (a, r.stderr))
+    return r.stdout.strip()
+
+
+def write(root, rel, text):
+    p = os.path.join(root, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def rows(root, rel, rs):
+    write(root, rel, "".join(json.dumps(r) + "\n" for r in rs))
+
+
+def row(t, sha, verdict="PASS", outcome="SUCCESS", **kw):
+    return dict({"test": t, "verdict": verdict, "outcome": outcome, "site_checked": True, "mod_sha": sha}, **kw)
+
+
+def fixture():
+    """-> (root, c1, c2): 0.1.0 ran A and B at c1 (PASS); c2 changes A's def only; the current version is 0.2.0."""
+    root = tempfile.mkdtemp(prefix="overmeasure_")
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "selftest@example.invalid")
+    git(root, "config", "user.name", "selftest")
+    v = "design/concepts/%s/version" % MOD
+    tests = {"A": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/a.xml"]},
+             "B": {"kind": "live", "stage": "6", "exercises": ["src/RimMandrake/TMod/Defs/b.xml"]}}
+    write(root, v + "/test_table.json", json.dumps({"tests": tests}))
+    write(root, v + "/VERSION.json", json.dumps({"mod": MOD, "version": "0.2.0"}))
+    write(root, "src/RimMandrake/TMod/Defs/a.xml", "<a>1</a>\n")
+    write(root, "src/RimMandrake/TMod/Defs/b.xml", "<b>1</b>\n")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", "c1")
+    c1 = git(root, "rev-parse", "HEAD")
+    write(root, "src/RimMandrake/TMod/Defs/a.xml", "<a>2</a>\n")
+    git(root, "commit", "-q", "-am", "c2: A's def changes")
+    c2 = git(root, "rev-parse", "HEAD")
+    rows(root, v + "/previous/0.1.0/in_game/visit_1/rows.jsonl", [row("A", c1[:10]), row("B", c1[:10])])
+    return root, c1, c2
+
+
+def bump(root, n):
+    """A commit that changes A's def again: -> its short sha. Each visit runs on its own bump, so A is touched."""
+    write(root, "src/RimMandrake/TMod/Defs/a.xml", "<a>%d</a>\n" % (n + 10))
+    git(root, "commit", "-q", "-am", "A's def changes before visit %d" % n)
+    return git(root, "rev-parse", "HEAD")[:10]
+
+
+def visit(root, n, rs):
+    rows(root, "design/concepts/%s/version/in_game/visit_%d/rows.jsonl" % (MOD, n), rs)
+
+
+def tick(root, st, facts=None, raise_=None):
+    got, needs = [], []
+    fx = {"raise": raise_ or (lambda kind, text: (got.append((kind, text)) or (True, "filed (fake)"))),
+          "need": lambda text, now: needs.append(text)}
+    rd = OM.observe(root, st, facts if facts is not None else {MOD: {"stage": "offline_build"}}, 1000.0, {}, fx)
+    return rd, got, needs
+
+
+class Repo:
+    """A throwaway fixture repository, removed on exit."""
+    def __enter__(self):
+        self.root, self.c1, self.c2 = fixture()
+        return self
+
+    def __exit__(self, *a):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+
+def _baselined(r):
+    """-> st after a first pass that saw one run (visit 1, A and B at c2) and baselined it."""
+    visit(r.root, 1, [row("A", r.c2[:10]), row("B", r.c2[:10])])
+    st = {}
+    tick(r.root, st)
+    return st
+
+
+def t_baseline_files_nothing():
+    with Repo() as r:
+        visit(r.root, 1, [row("A", r.c2[:10]), row("B", r.c2[:10])])
+        st = {}
+        rd, got, _ = tick(r.root, st)
+        check("baseline-files-nothing", not got and rd["overmeasure"]["baseline"] == 1, (got, rd["overmeasure"]))
+
+
+def t_planted_untouched_raises():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("A", c), row("B", c)])
+        rd, got, needs = tick(r.root, st)
+        ok = (len(got) == 1 and got[0][0] == "run" and "1 OVER" in got[0][1] and ": B;" in got[0][1]
+              and "touched 1" in got[0][1] and needs and rd.get("needs_conductor"))
+        check("planted-untouched-raises", ok, (got, needs, rd["overmeasure"]))
+
+
+def t_one_key_raises_once():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("A", c), row("B", c)])
+        tick(r.root, st)
+        rd, got, _ = tick(r.root, st)
+        check("one-key-raises-once", not got and rd["overmeasure"]["judged"] == 0, (got, rd["overmeasure"]))
+
+
+def t_touched_only_raises_nothing():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("A", c)])
+        rd, got, _ = tick(r.root, st)
+        check("touched-only-raises-nothing", not got and rd["overmeasure"]["judged"] == 1, (got, rd["overmeasure"]))
+
+
+def t_live_run_waits():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("B", c)])
+        rd, got, _ = tick(r.root, st, {MOD: {"stage": "offline_build", "live_units": ["rm-x"]}})
+        rd2, got2, _ = tick(r.root, st, {MOD: {"stage": "offline_build", "live_units": []}})
+        check("live-run-waits", not got and len(got2) == 1, (got, got2))
+
+
+def t_brief_over_raises():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("B", c)])
+        tick(r.root, st)        # visit 2: B ran on HEAD; A's last pass is older than A's change
+        rd, got, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 3, "to_run": ["A", "B"], "live_units": []}})
+        ok1 = len(got) == 1 and got[0][0] == "brief" and "the brief of visit 3" in got[0][1] and ": B;" in got[0][1]
+        rd, got, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 4, "to_run": ["A"], "live_units": []}})
+        check("brief-over-raises", ok1 and not got, got)
+
+
+def t_unlanded_raise_retries():
+    with Repo() as r:
+        st = _baselined(r)
+        c = bump(r.root, 2)
+        visit(r.root, 2, [row("B", c)])
+        rd, got, _ = tick(r.root, st, raise_=lambda kind, text: (False, "ingest.lock stayed busy"))
+        rd2, got2, _ = tick(r.root, st)
+        check("unlanded-raise-retries", rd["overmeasure"]["unmeasured"] and len(got2) == 1, (rd["overmeasure"], got2))
+
+
+def t_earlier_versions_are_prior():
+    """B's only PASS is in version/previous/0.1.0, and the first run of 0.2.0 runs B again with no change to it (the
+    case of RIMMANDRAKE_CARRY_INGAME_ROWS_ACROSS_VERSION_OPEN_ALL_RERUN)."""
+    with Repo() as r:
+        st = {}
+        tick(r.root, st)                      # the first pass: nothing of 0.2.0 on disk yet
+        visit(r.root, 1, [row("A", r.c2[:10]), row("B", r.c2[:10])])
+        rd, got, _ = tick(r.root, st)
+        check("earlier-versions-are-prior", len(got) == 1 and ": B;" in got[0][1] and "touched 1" in got[0][1],
+              (got, rd["overmeasure"]))
+
+
+def _pure():
+    tests = {k: {"kind": "live", "stage": "6"} for k in "ABCDE"}
+    prior = {"B": [(0, row("B", "x"))], "C": [(0, row("C", "x", verdict="FAIL", outcome="MOD FAILURE"))],
+             "D": [(0, row("D", "x"))], "E": [(0, row("E", "x"))]}
+    res = OM.judge(["A", "B", "C", "D", "E", "Z"], tests, prior, lambda p: {t: "untouched" for t in p},
+                   lambda p: {"D": "the mod list changed", "E": "the new mod list cannot be read: tier refused"})
+    return tests, prior, res
+
+
+def t_never_run_and_failed_are_owed():
+    tests, prior, res = _pure()
+    check("never-run-and-failed-are-owed",
+          res["why"].get("A") == "never run" and res["why"].get("C") == "no clean pass" and res["over"] == ["B"],
+          res)
+
+
+def t_unreadable_owed_is_not_over():
+    tests, prior, res = _pure()
+    check("unreadable-owed-is-not-over", "E" in res["blind"] and "E" not in res["over"]
+          and res["why"].get("D", "").startswith("owed"), res)
+
+
+
+def t_unmeasured_raises_nothing():
+    tests, prior, _ = _pure()
+
+    def blind(p):
+        raise OSError("git gone")
+    try:
+        OM.judge(["B"], tests, prior, blind, lambda p: {})
+        check("unmeasured-raises-nothing", False, "no Unmeasured")
+    except OM.Unmeasured:
+        check("unmeasured-raises-nothing", True)
+
+
+def t_no_site_check_is_owed():
+    tests = {"B": {"kind": "live", "stage": "6"}}
+    check("no-site-check-is-owed", OM.clean_pass(tests["B"], [(0, row("B", "x", site_checked=False))]) is None)
+
+
+class FakeIng:
+    def __init__(self):
+        self.calls = []
+
+    def rimflow(self, *a):
+        self.calls.append(a)
+        return 0, "ok"
+
+    def publish(self, n, message=None):
+        self.calls.append(("publish", message))
+        return "published"
+
+
+def _raises():
+    out = {}
+    for s in (None, "done", "doing", "dropped"):
+        ing = FakeIng()
+        ok, did = OM.raise_item("run", "TMod 0.2.0 visit 2: ran 2, 1 OVER", state=lambda i, s=s: s, ing=ing, lock=object())
+        out[s] = (ok, [c[0] for c in ing.calls], ing.calls)
+    return out
+
+
+def t_fixed_id_per_cause():
+    out, iid = _raises(), OM.FIXED["run"][0]
+    check("fixed-id-per-cause", out[None][0] and out[None][1] == ["spawn", "note", "publish"]
+          and iid in out[None][2][0] and OM.FIXED["brief"][0] != iid, out[None])
+
+
+def t_repeat_reopens():
+    out = _raises()
+    check("repeat-reopens", out["done"][1] == ["live", "note", "publish"] and "broken" in out["done"][2][0]
+          and out["doing"][1] == ["note", "publish"], (out["done"], out["doing"]))
+
+
+def t_retired_item_not_refiled():
+    out = _raises()
+    check("retired-item-not-refiled", out["dropped"][0] is True and out["dropped"][1] == []
+          and "nothing was filed" in OM.raise_item("run", "x", state=lambda i: "dropped", ing=FakeIng(), lock=object())[1],
+          out["dropped"])
+
+
+def main():
+    for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
+              t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
+              t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
+              t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
+              t_earlier_versions_are_prior):
+        t()
+    print("%d FAILED: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "all passed")
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

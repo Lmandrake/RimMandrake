@@ -1,0 +1,80 @@
+# A program finds a run or a brief that measures more than its change touches
+
+Code: `src/RimMandrake/rimflow/overmeasure.py`, and its call in the Maturation tick
+(`src/RimMandrake/rimflow/maturation_dispatch.py`, `_tick`, beside `run_peek`).
+Tests: `src/RimMandrake/rimflow/selftest_overmeasure.py`. Item `RIMMANDRAKE_FLAG_OVER_MEASURING_RUNS_BY_PROGRAM_NOT_BY_HAND`.
+
+The owner, about 10:54 PM PST 2026-11-30: "If the pipeline goes hog-wild and over-measures and over-proves, file
+fix-the-form tickets immediately to stop this kind of behavior. We shouldn't have to do this by hand. It should be
+automatic." The rule it enforces: root `CLAUDE.md` §After a change, only the checks that the change touches run again.
+
+## What it judges
+
+- **A run**: the in-game checks that one visit of a mod's current version ran (`version/in_game/visit_N/rows.jsonl`), or
+  that one builder's or fixer's early live run ran (`version/in_game/early_rows.jsonl`, grouped by item). A row on a
+  planted fault is not a measurement of the mod and is left out.
+- **A brief**: the checks that the Stage 6 brief of the mod's open visit lists (`ingame_facts`' `to_run`, which the tick
+  already reads).
+
+A check is **owed** when one of these holds; else a run or brief that takes it takes it **OVER**:
+- it has no row in any version of the mod (`version/previous/<v>/in_game` included);
+- its last reading is not a clean PASS (the deciding row of `live_kinds.reading` is not a PASS with SUCCESS, or its site
+  was not checked): the rule of `maturation.ingame_to_run`;
+- `rerun_relation.py` reads it touched, or with no readable relation, from its last clean PASS to the run's last
+  `mod_sha` (a brief: to HEAD);
+- the mod list owes it a row (`build_match.planned_list_owed`), or an UNRUN row owes it (`maturation.unrun_owed`).
+
+The row source is independent of `build_match.carried_rows`: it reads every version itself, so a brief builder that
+loses the earlier versions' rows (`RIMMANDRAKE_CARRY_INGAME_ROWS_ACROSS_VERSION_OPEN_ALL_RERUN`) shows here as OVER.
+
+Offline checks are out of scope: they cost no game, and nothing records per run which offline checks ran.
+
+## Offline simulation: yes
+
+The selftest runs the real code on a throwaway git repository with one mod: a fake ledger (the raise is stood in) and
+real git, relation and rows. No copy of the logic.
+
+## ACCEPTS (the only inputs this is built for)
+
+- The tick's `facts` ({mod: facts}); a mod at `in_game` carries `stage`, `visit` and `to_run`; `live_units` is a list or
+  UNMEASURED.
+- The rows files as `maturation.py live-row` and the visit drivers write them, and a `version/previous/<v>` folder per
+  closed version, named by its semantic version.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **baseline-files-nothing.** The runs on disk at the first pass are history: they are recorded as judged and file
+  nothing. `overmeasure.py runs --mod M` judges them by hand.
+- **planted-untouched-raises.** A new run that executed one check with a clean PASS that no change touched raises one
+  item of the run cause, with the counts, and a NEEDS CONDUCTOR line (the Conductor log and the tick's
+  `needs_conductor`).
+- **touched-only-raises-nothing.** A run of touched checks only raises nothing.
+- **earlier-versions-are-prior.** A clean PASS in `version/previous/<v>/in_game` counts: the first run of a new version
+  that runs an untouched check again raises.
+- **brief-over-raises.** A Stage 6 brief that lists an untouched clean PASS raises an item of the brief cause; a brief
+  of owed checks only raises nothing.
+- **one-key-raises-once.** A run or brief is judged again only when its rows or its list change, and a check is raised
+  once per run or brief.
+- **live-run-waits.** While a mod has a live unit, its new runs are not judged; the first tick after the unit ends
+  judges them.
+- **unlanded-raise-retries.** A raise that did not land (a busy lock, a refused write) leaves the run unjudged, so the
+  next tick raises it again.
+- **never-run-and-failed-are-owed.** A check with no row, or whose last reading is a FAIL, is owed.
+- **no-site-check-is-owed.** A PASS whose site was not checked is no clean pass.
+- **unreadable-owed-is-not-over.** An owed reason that says it cannot read (a mod list that does not resolve on this
+  machine) makes the check UNMEASURED: neither owed nor OVER.
+- **unmeasured-raises-nothing.** A relation or owed reader that fails makes the judgment UNMEASURED; it raises nothing.
+- **fixed-id-per-cause.** Each cause has one fixed item (`FIXED`: brief, run). The first raise spawns it under this
+  item, adds the finding as a note and publishes.
+- **repeat-reopens.** A raise on a done, built or validated item reopens it (`rimflow live --result broken`) and notes;
+  on an open item it only notes.
+- **retired-item-not-refiled.** A raise on a dropped or superseded item files nothing and says so on the NEEDS
+  CONDUCTOR line.
+
+## DOES NOT SURVIVE
+
+- **a-relation-that-over-touches.** The judge agrees with `rerun_relation.py` by design. A check that the relation
+  reads touched by a coarse link (a Python name clash) is owed here too.
+- **a-run-that-runs-only-during-a-live-unit.** A mod whose live unit never ends (a stuck unit) has its runs judged only
+  after the unit is gone.
+- **runs-before-the-scanner.** A run on disk at the first pass is never filed (baseline-files-nothing).

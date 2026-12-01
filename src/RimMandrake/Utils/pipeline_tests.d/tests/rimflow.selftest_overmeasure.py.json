@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_overmeasure.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/overmeasure*.py",
+    "src/RimMandrake/rimflow/rerun_relation.py",
+    "src/RimMandrake/rimflow/live_kinds.py"
+  ],
+  "_why": "overmeasure: a run or brief that measures beyond its change is filed"
+}

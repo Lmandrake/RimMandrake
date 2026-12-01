@@ -5229,6 +5229,12 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
             RP.observe(now, rd, fx.get("peek"), d, facts)
         except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
             rd["peek_error"] = "%s: %s" % (e.__class__.__name__, e)
+        try:        # a run or a Stage 6 brief that measures more than its change touches: its cause's item, filed at once
+            import overmeasure as OM    # noqa: E402  (RIMMANDRAKE_FLAG_OVER_MEASURING_RUNS_BY_PROGRAM_NOT_BY_HAND; owner, 2026-11-30)
+            if not stale and (not fx or "overmeasure" in fx):
+                OM.observe(root, st, facts, now, rd, fx.get("overmeasure"))
+        except Exception as e:      # noqa: BLE001  this reading failing never costs the tick
+            rd["overmeasure_error"] = "%s: %s" % (e.__class__.__name__, e)
         _write(os.path.join(d, "state.json"), st)
         _write(os.path.join(d, "reading.json"), rd)
         with open(os.path.join(d, "ticks.jsonl"), "a", encoding="utf-8") as f:

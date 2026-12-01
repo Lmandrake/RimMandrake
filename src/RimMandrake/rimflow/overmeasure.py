@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""overmeasure.py: a program, not a hand, finds an in-game run or a Stage 6 brief that measures more than its change
+touches, and files the fix ticket at once. No model, no tokens.
+
+The owner, about 10:54 PM PST 2026-11-30: "If the pipeline goes hog-wild and over-measures and over-proves, file
+fix-the-form tickets immediately to stop this kind of behavior. We shouldn't have to do this by hand. It should be
+automatic." Item RIMMANDRAKE_FLAG_OVER_MEASURING_RUNS_BY_PROGRAM_NOT_BY_HAND; page
+design/specs/2026-11-30-overmeasure/boundary.md; selftest selftest_overmeasure.py. Root CLAUDE.md §After a change,
+only the checks that the change touches run again.
+
+What it judges, for each mod of the tick (maturation_dispatch.py calls observe each tick; a run end is judged on the
+first tick that sees its rows):
+  a run    the checks that one in-game visit of the mod's current version ran (version/in_game/visit_N/rows.jsonl), or
+           that one builder's or fixer's early live run ran (early_rows.jsonl, by item);
+  a brief  the checks that the Stage 6 brief of the mod's open visit lists (ingame_facts' to_run).
+A check is OWED (may run) when it has no row in any version of the mod (version/previous/<v>/in_game included), its
+last reading is not a clean PASS (a FAIL, a spoiled or unclassed run, no site check), rerun_relation.py reads it
+touched or with no readable relation since its last PASS, the mod list owes it a row (build_match.planned_list_owed),
+or an UNRUN row owes it (maturation.unrun_owed). A check that a run or brief takes beyond the owed set is OVER.
+
+A judgment with an OVER check files one ticket for its cause, with one fixed id per cause (FIXED: brief, run). A
+repeat on a done item reopens it (`rimflow live --result broken`), on an open item adds a note. Each raise is a NEEDS
+CONDUCTOR line. A judgment that cannot read a row file, the relation or an owed reason raises nothing and says
+UNMEASURED.
+
+    python3 src/RimMandrake/rimflow/overmeasure.py brief --mod M [--visit N]   judge the brief of visit N (default: the
+                                                                             next visit), at HEAD; files nothing
+    python3 src/RimMandrake/rimflow/overmeasure.py runs --mod M                judge every run of the current version;
+                                                                             files nothing
+Exit 0: no OVER check; 1: an OVER check; 3: UNMEASURED (the cause named).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+PARENT = "RIMMANDRAKE_FLAG_OVER_MEASURING_RUNS_BY_PROGRAM_NOT_BY_HAND"
+FIXED = {
+    "brief": ("RIMMANDRAKE_FIX_STAGE_SIX_BRIEF_LISTING_UNTOUCHED_CHECKS",
+              "A Stage 6 brief lists in-game checks that no change touched since their last clean PASS (overmeasure.py "
+              "finds it each tick). Fix the code that builds the brief's to_run (maturation.ingame_to_run and the rows "
+              "it reads) so that it lists only the checks that are touched, new, never run, not a clean pass or owed. "
+              "Acceptance test: overmeasure.py brief --mod <the mod in the notes> exits 0"),
+    "run": ("RIMMANDRAKE_FIX_INGAME_RUN_EXECUTING_UNTOUCHED_CHECKS",
+            "An in-game run executed checks that no change touched since their last clean PASS (overmeasure.py finds it "
+            "each tick). Fix what made the run take them (its brief, its driver script, a proof_all --live run of every "
+            "check) so that a run executes only the checks that are touched, new, never run, not a clean pass or owed. "
+            "Acceptance test: overmeasure.py runs --mod <the mod in the notes> lists no new OVER run"),
+}
+REOPEN_STATES = ("done", "built", "validated")
+RETIRED_STATES = ("dropped", "superseded")
+SHOW = 12       # the OVER ids a line names; the count is always whole
+# an owed reason that is a could-not-look (build_match.planned_list_owed's "cannot be read", "git cannot read")
+BLIND = re.compile(r"cannot (be )?read")
+VERSION_DIR = re.compile(r"^(\d+)\.(\d+)\.(\d+)(.*)$")
+
+
+class Unmeasured(Exception):
+    """Could not look: a row file, the relation or an owed reason cannot be read. Never "nothing over"."""
+
+
+# ---- the pure core ---------------------------------------------------------------------------------------------------
+
+def clean_pass(spec, runs):
+    """runs: [(i, row)] of one check, oldest first. -> the row of its deciding clean PASS, or None (no clean pass: the
+    check is owed). The rule of maturation.ingame_to_run: the deciding row (live_kinds.reading, else the later row) reads
+    PASS with a SUCCESS or no outcome, and its site was checked."""
+    import live_kinds as LK
+    runs = [(i, r) for i, r in runs or [] if isinstance(r, dict)]
+    if not runs:
+        return None
+    x = LK.reading(spec, runs)
+    if x is not None:
+        r, ok = x["use"], bool(x["passes"])
+    else:
+        r = None
+        for _, row in runs:
+            r = LK.later(r, row)
+        ok = str(r.get("verdict", "")).upper() == "PASS"
+    return r if ok and r.get("site_checked") is True else None
+
+
+def judge(taken, tests, prior, relate, owed):
+    """taken: the check ids a run executed or a brief lists. tests: {id: spec} (the table's stage-6 checks). prior:
+    {id: [(i, row)]}, every earlier row of every version. relate({id: row}) -> {id: state of rerun_relation} ("touched",
+    "unreadable", "untouched"). owed({id: row}) -> {id: why}. -> {taken, over: [ids], why: {id: why owed}, blind: {id: why it
+    could not be looked at (neither owed nor over)}, outside: [ids not in the table]}. Raises Unmeasured when relate or owed cannot read."""
+    taken = list(dict.fromkeys(taken))
+    out = {"taken": len(taken), "over": [], "why": {}, "blind": {}, "outside": [t for t in taken if t not in tests]}
+    passed = {}
+    for t in taken:
+        if t not in tests:
+            continue
+        if not prior.get(t):
+            out["why"][t] = "never run"
+            continue
+        r = clean_pass(tests[t], prior[t])
+        if r is None:
+            out["why"][t] = "no clean pass"
+        else:
+            passed[t] = r
+    if passed:
+        try:
+            states, why_owed = relate(passed), owed(passed)
+        except Unmeasured:
+            raise
+        except Exception as e:      # noqa: BLE001  a reading that fails is could-not-look, never "nothing over"
+            raise Unmeasured("%s: %s" % (type(e).__name__, e))
+        for t in passed:
+            st = states.get(t)
+            if st in ("touched", "unreadable"):
+                out["why"][t] = st
+            elif st != "untouched":
+                raise Unmeasured("the relation gave %s no state" % t)
+            elif t in why_owed and BLIND.search(why_owed[t]):
+                out["blind"][t] = why_owed[t]       # could not look: neither owed nor over
+            elif t in why_owed:
+                out["why"][t] = "owed: %s" % why_owed[t]
+            else:
+                out["over"].append(t)
+    return out
+
+
+def counts(res):
+    """-> {why: n} of the owed checks, and over."""
+    c = {}
+    for w in res["why"].values():
+        k = w.split(":", 1)[0]
+        c[k] = c.get(k, 0) + 1
+    c["over"] = len(res["over"])
+    return c
+
+
+def line(kind, mod, version, where, res):
+    c = counts(res)
+    return ("%s %s %s: %s %d check(s), %d OVER (a clean PASS that no change touched): %s%s; owed: %s" % (
+        mod, version, where, "lists" if kind == "brief" else "ran", res["taken"], len(res["over"]),
+        ", ".join(res["over"][:SHOW]), " and %d more" % (len(res["over"]) - SHOW) if len(res["over"]) > SHOW else "",
+        ", ".join("%s %d" % (k, v) for k, v in sorted(c.items()) if k != "over") or "none")) + (
+        "; UNMEASURED %d (%s)" % (len(res["blind"]), next(iter(res["blind"].values()))[:160]) if res.get("blind") else "")  # cut-ok: a display line; the reasons stay whole in res["blind"]
+
+
+# ---- reading the rows of every version -------------------------------------------------------------------------------
+
+def _jsonl(p):
+    """-> [row] of a jsonl file, [] when absent. Raises Unmeasured when it is there and cannot be read."""
+    if not os.path.exists(p):
+        return []
+    try:
+        with open(p, encoding="utf-8") as f:
+            return [json.loads(x) for x in f if x.strip()]
+    except (OSError, ValueError) as e:
+        raise Unmeasured("%s cannot be read (%s)" % (p, e))
+
+
+def _visits(d):
+    ks = []
+    for n in os.listdir(d) if os.path.isdir(d) else []:
+        m = re.match(r"^visit_(\d+)$", n)
+        if m:
+            ks.append(int(m.group(1)))
+    return sorted(ks)
+
+
+def _runs_in(d, version):
+    """-> [(run key, [rows])] of one version's in_game folder, in order: the early rows of visit k (by item), then visit k."""
+    early = [r for r in _jsonl(os.path.join(d, "early_rows.jsonl")) if isinstance(r, dict)]
+    ks = sorted(set(_visits(d)) | {r["before_visit"] for r in early if isinstance(r.get("before_visit"), int)})
+    out = []
+    for k in ks:
+        by = {}
+        for r in early:
+            if r.get("before_visit") == k:
+                by.setdefault(str(r.get("item") or r.get("by") or "early"), []).append(r)
+        out += [((version, "early", k, item), rows) for item, rows in by.items()]
+        rows = [r for r in _jsonl(os.path.join(d, "visit_%d" % k, "rows.jsonl")) if isinstance(r, dict)]
+        if rows:
+            out.append(((version, "visit", k, None), rows))
+    return out
+
+
+def _vkey(name):
+    m = VERSION_DIR.match(name)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4)) if m else None
+
+
+def all_runs(root, mod):
+    """-> (version, [(run key, [rows])]): every in-game run of the mod, oldest version first; the current version last."""
+    import maturation as M
+    vd = os.path.join(M.mod_dir(root, mod), "version")
+    try:
+        with open(os.path.join(vd, "VERSION.json"), encoding="utf-8") as f:
+            version = json.load(f).get("version")
+    except (OSError, ValueError) as e:
+        raise Unmeasured("version/VERSION.json cannot be read (%s)" % e)
+    prev = os.path.join(vd, "previous")
+    olds = sorted((v for v in (os.listdir(prev) if os.path.isdir(prev) else []) if _vkey(v) and v != version), key=_vkey)
+    out = []
+    for v in olds:
+        out += _runs_in(os.path.join(prev, v, "in_game"), v)
+    out += _runs_in(os.path.join(vd, "in_game"), version)
+    return version, out
+
+
+def _check(r):
+    return r.get("test") or r.get("id")
+
+
+def _planted(r):
+    """A run on a planted fault checks the check, not the mod: it is not a measurement of the mod."""
+    return bool(r.get("planted")) or any("PLANTED" in str(s) for s in r.get("stamps") or [])
+
+
+def prior_of(runs, upto):
+    """-> {check: [(i, row)]} of every run before the run key `upto` (None: every run)."""
+    out, i = {}, 0
+    for key, rows in runs:
+        if key == upto:
+            break
+        for r in rows:
+            t = _check(r)
+            if t:
+                out.setdefault(t, []).append((i, r))
+                i += 1
+    return out
+
+
+# ---- the relation and the owed reasons, read from the repo -----------------------------------------------------------
+
+def table(root, mod):
+    import maturation as M
+    tt, err = M.read_json(root, mod, "version/test_table.json")
+    if tt is None:
+        raise Unmeasured("version/test_table.json: %s" % err)
+    return tt, dict(M.ingame_tests(tt))
+
+
+def readers(root, mod, tt, tests, new):
+    """-> (relate, owed) for judge, at commit `new`."""
+    import build_match as BM
+    import maturation as M
+    import rerun_relation as RR
+
+    def relate(passed):
+        res = RR.relate(root, mod, {t: tests[t] for t in passed}, passed, new=new, compare_mod_lists=True)
+        relate.new = res.get("new")
+        return {t: (res["rows"].get(t) or {}).get("state") for t in passed}
+
+    def owed(passed):
+        why = dict(BM.planned_list_owed(root, mod, [(t, tests[t]) for t in passed], passed, getattr(relate, "new", None)))
+        for u in M.unrun_owed(root, mod, tt, carried=passed):
+            if u.get("check") in passed:
+                why.setdefault(u["check"], "an UNRUN row: %s" % u.get("owed_why", ""))
+        return why
+    return relate, owed
+
+
+def _new_of(rows):
+    """The commit a run measured: its last row's mod_sha (a mid-run fix moves it)."""
+    for r in reversed(rows):
+        if r.get("mod_sha"):
+            return str(r["mod_sha"])
+    return None
+
+
+def judge_run(root, mod, runs, key, tt, tests):
+    rows = dict(runs)[key]
+    taken = [_check(r) for r in rows if _check(r) and not _planted(r)]
+    new = _new_of(rows)
+    if not new:
+        raise Unmeasured("the run's rows name no mod_sha")
+    relate, owed = readers(root, mod, tt, tests, new)
+    return judge(taken, tests, prior_of(runs, key), relate, owed)
+
+
+def judge_brief(root, mod, runs, version, n, to_run, tt, tests, new="HEAD"):
+    """The brief of visit n of the current version: every row before that visit (its early rows included) is prior."""
+    upto = next((k for k, _ in runs if k[0] == version and k[1] == "visit" and k[2] >= n), None)
+    relate, owed = readers(root, mod, tt, tests, new)
+    return judge(list(to_run), tests, prior_of(runs, upto), relate, owed)
+
+
+def run_where(key):
+    v, kind, k, item = key
+    return "visit %d" % k if kind == "visit" else "early run of %s before visit %d" % (item, k)
+
+
+# ---- raising: one fixed item per cause --------------------------------------------------------------------------------
+
+def item_state(iid):
+    import model
+    it = model.replay(model.read()).items.get(iid)
+    return it.state if it else None
+
+
+def _ingest():
+    import importlib.util
+    path = os.path.join(REPO, "src", "RimMandrake", "Utils", "testq", "ingest.py")
+    spec = importlib.util.spec_from_file_location("overmeasure_ingest", path)
+    ing = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ing)
+    return ing
+
+
+def raise_item(kind, text, state=item_state, ing=None, lock=None):
+    """File or reopen the cause's fixed item with `text`, under the ingest lock, and publish. -> (ok, what was done)."""
+    iid, title = FIXED[kind]
+    if lock is None:
+        import dispatcher as D
+        lk = D.git_lock()
+        if lk is None:
+            return False, "ingest.lock stayed busy; nothing filed (the next tick tries again)"
+    else:
+        lk = lock
+    try:
+        import fulltext as FT
+        ing = ing or _ingest()
+        s = state(iid)
+        why = "overmeasure.py (deterministic, no AI): " + text
+        if s in RETIRED_STATES:
+            return True, "%s is %s, so nothing was filed or reopened (file a successor if the cause is back)" % (iid, s)
+        if s is None:
+            rc, out = ing.rimflow("spawn", "--from", PARENT, "--for", "BENCH", "--needs", "offline", "--name", iid,
+                                  "--title", title, "--why", why)
+            did = "filed %s" % iid
+        elif s in REOPEN_STATES:
+            rc, out = ing.rimflow("live", iid, "--result", "broken", "--detail", FT.fit(text, 300))   # the whole text is the note below
+            did = "reopened %s (was %s)" % (iid, s)
+        else:
+            rc, out = 0, ""
+            did = "noted on %s (%s)" % (iid, s)
+        if rc:
+            return False, "%s refused: %s" % (did, FT.fit(out, 300, tail=True))
+        rc, out = ing.rimflow("note", iid, "--text", "OVER-MEASURE: " + text)
+        if rc:
+            return False, "%s, and its note was refused: %s" % (did, FT.fit(out, 300, tail=True))
+        pub = ing.publish(1, message="ledger: overmeasure %s %s" % (did.split()[0], iid))
+        return True, "%s; publish: %s" % (did, pub)
+    finally:
+        if lock is None:
+            lk.close()
+
+
+def conductor_need(text, now, path=None):
+    """One NEEDS CONDUCTOR line in the Conductor log (the guards quiet_scan.conductor_need uses)."""
+    import detached_helper as DH
+    import doorbell
+    import conductor_log_guard
+    path = path or DH.conductor_log_path()
+    if (os.path.abspath(path) == os.path.abspath(DH.REAL_LOG)
+            and os.environ.get("RM_DISPATCHER_STATE", doorbell.DEFAULT_STATE) != doorbell.DEFAULT_STATE):
+        raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
+    conductor_log_guard.refuse_if_test(path)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("\n%s — NEEDS CONDUCTOR (overmeasure): %s\n" % (DH.iso(now), text))
+
+
+# ---- the tick ---------------------------------------------------------------------------------------------------------
+
+def _sig(rows):
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
+
+
+def observe(root, st, facts, now, rd, fx=None):
+    """One pass over the tick's mods. st["overmeasure"] holds what was judged ({key: sig}), what was raised ({key: [ids]})
+    and the baseline (the runs on disk at the first pass are history: judged by hand with `runs`, never filed). A mod
+    with a live unit has its runs judged after the unit ends (a visit still writes rows). A finding raises its cause's item
+    once per judged key; rd["overmeasure"] reads what was judged, raised and could not be looked at. A failure in here
+    never costs the tick: the caller guards it."""
+    fx = fx or {}
+    om = st.setdefault("overmeasure", {})
+    seen = om.setdefault("judged", {})
+    raised = om.setdefault("raised", {})       # {key: [the OVER ids already raised]}: a key raises a check once
+    first = not om.get("baseline_at")
+    out = rd.setdefault("overmeasure", {"judged": 0, "raised": [], "unmeasured": [], "baseline": 0})
+    do_raise = fx.get("raise", raise_item)
+    need = fx.get("need", conductor_need)
+    for mod, f in sorted((facts or {}).items()):
+        if not isinstance(f, dict):
+            continue
+        try:
+            version, runs = all_runs(root, mod)
+        except Unmeasured as e:
+            out["unmeasured"].append("%s: %s" % (mod, e))
+            continue
+        todo = []
+        live = f.get("live_units")
+        for key, rows in runs:
+            if key[0] != version:
+                continue
+            if isinstance(live, list) and live and not first:
+                break       # a run still writes rows: it is judged on the first tick after it ends
+            k = "run|%s|%s|%s|%s|%s" % ((mod,) + key)
+            sig = _sig(rows)
+            if seen.get(k) == sig:
+                continue
+            if first:
+                seen[k] = sig
+                out["baseline"] += 1
+                continue
+            todo.append(("run", k, sig, key, rows))
+        if f.get("stage") == "in_game" and isinstance(f.get("to_run"), list) and f.get("visit"):
+            k = "brief|%s|%s|%s" % (mod, version, f["visit"])
+            sig = _sig(sorted(f["to_run"]))
+            if seen.get(k) != sig:
+                todo.append(("brief", k, sig, f["visit"], f["to_run"]))
+        if todo:
+            try:
+                tt, tests = table(root, mod)
+            except Unmeasured as e:     # a mod with nothing to judge needs no table (a concept at the Designer)
+                out["unmeasured"].append("%s: %s" % (mod, e))
+                continue
+        for kind, k, sig, key, what in todo:
+            try:
+                if kind == "run":
+                    res, where = judge_run(root, mod, runs, key, tt, tests), run_where(key)
+                else:
+                    res, where = judge_brief(root, mod, runs, version, key, what, tt, tests), "the brief of visit %d" % key
+            except Unmeasured as e:
+                out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
+                continue
+            out["judged"] += 1
+            told = set(raised.get(k) or [])
+            if [t for t in res["over"] if t not in told]:
+                text = line(kind, mod, version, where, res)
+                ok, did = do_raise(kind, text)
+                out["raised"].append({"key": k, "ok": ok, "did": did, "text": text})
+                if not ok:
+                    out["unmeasured"].append("%s: the raise did not land (%s); judged again next tick" % (k, did))
+                    rd.setdefault("needs_conductor", []).append("over-measure, not yet filed: %s (%s)" % (text, did))
+                    continue
+                raised[k] = sorted(told | set(res["over"]))
+                msg = "over-measure: %s. %s. Fix the cause, or say why the over checks are owed." % (text, did)
+                rd.setdefault("needs_conductor", []).append(msg)
+                try:
+                    need(msg, now)
+                except Exception as e:      # noqa: BLE001  the line stays on the reading and the page
+                    out["unmeasured"].append("%s: the NEEDS CONDUCTOR line was not written (%s)" % (k, e))
+            seen[k] = sig
+    if first:
+        om["baseline_at"] = now
+    return rd
+
+
+# ---- the hand commands -----------------------------------------------------------------------------------------------
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("brief", help="judge the brief of a visit of the current version, at HEAD")
+    b.add_argument("--mod", required=True)
+    b.add_argument("--visit", type=int, help="default: the visit after the last one on disk")
+    r = sub.add_parser("runs", help="judge every run of the current version")
+    r.add_argument("--mod", required=True)
+    for p in (b, r):
+        p.add_argument("--root", default=REPO)
+    a = ap.parse_args(argv)
+    root = os.path.abspath(a.root)
+    try:
+        version, runs = all_runs(root, a.mod)
+        tt, tests = table(root, a.mod)
+        if a.cmd == "brief":
+            import maturation as M
+            n = a.visit or max([k[2] for k, _ in runs if k[0] == version and k[1] == "visit"] + [0]) + 1
+            to_run, _ = M.ingame_to_run(root, a.mod, n, tt)
+            res = judge_brief(root, a.mod, runs, version, n, to_run, tt, tests)
+            print(line("brief", a.mod, version, "the brief of visit %d" % n, res))
+            return 1 if res["over"] else 0
+        over = 0
+        for key, _ in [x for x in runs if x[0][0] == version]:
+            res = judge_run(root, a.mod, runs, key, tt, tests)
+            print(line("run", a.mod, version, run_where(key), res))
+            over += bool(res["over"])
+        if not [x for x in runs if x[0][0] == version]:
+            print("%s %s: no in-game run of this version yet" % (a.mod, version))
+        return 1 if over else 0
+    except Unmeasured as e:
+        print("UNMEASURED: %s" % e)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
