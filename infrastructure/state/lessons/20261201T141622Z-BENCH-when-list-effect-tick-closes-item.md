@@ -1,0 +1,2 @@
+When the list_effect tick closes an item, it files a remainder from the item's last PROGRESS note, even when a later commit that names the item finished that note's 'next'. Before you shape such a remainder, compare the note's time with git log for commits that name the parent item; if a later commit did the work, close the remainder with that commit's sha. Cost when missed: one wasted Shape or Work run on work that is already done.
+item: RIMMANDRAKE_FINISH_BUILD_SLACK_SHOCK_SWITCH_TWO_UNBUILT_PARTS
