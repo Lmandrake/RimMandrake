@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import push_refusal_census as P  # noqa: E402
 
 FAILS = []
-RM = "/home/mandrake/rm/relentless/clones/SOME_ITEM"
+RM = "/home/mandrake/rm/runs/clones/SOME_ITEM"
 T0 = dt.datetime(2026, 11, 3, 18, 0, tzinfo=dt.timezone.utc)
 
 
@@ -99,7 +99,7 @@ def main():
         check(by["bare"]["retried_errors"] == 1, "a bare 'push failed' retry is counted")
         check(by["submit"]["outcome"].startswith("origin: submit") and by["submit"]["rejections"] == 1,
               "a submit-ref refusal is an origin refusal")
-        check(by["clean1"]["writer"] == "relentless worker", "writer from cwd: %s" % by["clean1"]["writer"])
+        check(by["clean1"]["writer"] == "pool clone run", "writer from cwd: %s" % by["clean1"]["writer"])
         base, n = P.lost(rows)
         check(n == 3 and base == 9.0, "median clean landing is 9.0 s over 3 (got %s over %d)" % (base, n))
         check(by["moved2"]["lost"] == 21.0 and by["gaveup"]["lost"] == 60.0 and by["pusherr"]["lost"] == 3.0

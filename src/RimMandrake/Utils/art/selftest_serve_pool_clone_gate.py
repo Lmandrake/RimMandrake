@@ -51,7 +51,7 @@ def fake_pool():
 
 
 def t_sheet_in_a_pool_clone_is_refused():
-    for where in ("/home/mandrake/rm/runs/clones/X.det", "/home/mandrake/rm/relentless/clones/X.det"):
+    for where in ("/home/mandrake/rm/runs/clones/X.det",):
         rc, _ = quiet(SV.pool_clone_gate, Path(where) / SHEET)
         check(f"a sheet in the pool clone {where} is refused", rc == 4, f"rc={rc}")
 

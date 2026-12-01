@@ -55,10 +55,6 @@ def reset_clean(c):
             _git(c, "update-ref", "-d", ref)
     _git(c, "reflog", "expire", "--expire=now", "--all")
     _git(c, "clean", "-q", "-ffdx")
-    try:
-        os.remove(os.path.join(c, ".git", "relentless.json"))      # no fence: the next lease writes its own
-    except FileNotFoundError:
-        pass
 
 
 def park(c, root, keep, damage=None):

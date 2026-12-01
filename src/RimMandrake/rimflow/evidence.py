@@ -676,7 +676,7 @@ def _store_dir(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--store-dir", help="the Relentless store dir (default: run_store.Store().dir)")
+    ap.add_argument("--store-dir", help="the run store dir (default: run_store.Store().dir)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify", help="verify one record, or every record and the index")
     v.add_argument("--item")

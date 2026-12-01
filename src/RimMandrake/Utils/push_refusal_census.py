@@ -71,10 +71,10 @@ REFUSED = re.compile(r"^(REFUSED: |fatal: |error: )", re.M)
 def writer_of(cwd, path):
     """-> the clone family that ran the call; '(subagent)' when the transcript is a subagent's."""
     c = cwd or ""
-    if "/rm/relentless/clones/" in c:
-        w = "relentless worker"
+    if "/rm/runs/clones/" in c:
+        w = "pool clone run"
     elif "/walled/" in c:
-        w = "relentless checker"
+        w = "walled checker"
     elif re.search(r"/rm/bench\b", c):
         w = "bench seat clone"
     elif re.search(r"/rm/foundry\b", c):
@@ -307,8 +307,7 @@ def report(rows, since, until, nfiles, base, nclean, jhits, jerr):
         L.append("%d refusal/failure lines in the window (unit start lines excluded):" % len(jhits))
         L += ["- `%s`" % h.replace("`", "'") for h in jhits[:20]]
     L += ["", "## Blind spots", "",
-          "- The Relentless supervisor's own books `./publish` and other timer pushes log no retry lines; only "
-          "their failures reach the journal (above).",
+          "- Timer pushes log no retry lines; only their failures reach the journal (above).",
           "- A transcript deleted or not yet flushed is not counted; a landing run through a wrapper whose "
           "command line names none of the landing tools is not seen.",
           "- A result Claude saved to a file (output too large) carries no markers in the transcript: such a call "

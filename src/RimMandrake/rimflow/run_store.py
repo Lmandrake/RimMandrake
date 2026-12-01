@@ -31,7 +31,7 @@ import clone_integrity  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.join(HERE, "run_rules.json")
 DEFAULT_ROOT = "/home/mandrake/rm/runs"
-RESTORE_EMAIL = "relentless@localhost"     # the committer of every commit restore_commits carries back into a clone
+RESTORE_EMAIL = "run-store@localhost"     # the committer of every commit restore_commits carries back into a clone
 GAME = "game"           # relentless_game.GAME: the store status of an item in its game phase
 NOT_READ = object()
 # dirt no worker made on purpose: session dumps and ledger shards the seats' projection rewrites. Bundled, never restored
@@ -462,7 +462,7 @@ class Effects(object):
             if r.returncode:
                 bad.append("%s: %s" % (name, r.stderr))
         if bad:
-            self.store.learn(item, "\n%s relentless: your clone was evicted from a full pool and its WIP did not all "
+            self.store.learn(item, "\n%s run store: your clone was evicted from a full pool and its WIP did not all "
                              "come back; it is in %s (%s)\n" % (iso(time.time()), bundle, "; ".join(bad)))
         return bad
 
@@ -483,7 +483,7 @@ class Effects(object):
         shas = self.git(c, "rev-list", "--reverse", "--first-parent", tip, "--not", "--remotes", timeout=300).stdout.split() if tip else []
         for sha in shas:
             merge = len(self.git(c, "rev-list", "--parents", "-n1", sha, timeout=60).stdout.split()) > 2
-            r = self.git(c, "-c", "user.name=relentless", "-c", "user.email=" + RESTORE_EMAIL, "cherry-pick", "--allow-empty",
+            r = self.git(c, "-c", "user.name=run-store", "-c", "user.email=" + RESTORE_EMAIL, "cherry-pick", "--allow-empty",
                          *(("-m", "1") if merge else ()), sha, timeout=300)
             if not r.returncode:
                 picked += 1
@@ -515,7 +515,7 @@ class Effects(object):
                 side.append(want)
         for sha, ref in sorted((h for h in heads if h[1].startswith("refs/rm-stash/")), key=lambda h: -int(h[1].rsplit("/", 1)[1])):
             subject = self.git(c, "log", "-1", "--format=%s", sha, timeout=60).stdout.strip()
-            r = self.git(c, "-c", "user.name=relentless", "-c", "user.email=relentless@localhost", "stash", "store", "-m", subject, sha, timeout=60)
+            r = self.git(c, "-c", "user.name=run-store", "-c", "user.email=" + RESTORE_EMAIL, "stash", "store", "-m", subject, sha, timeout=60)
             if r.returncode:
                 bad.append("stash %s did not come back: %s" % (sha[:10], r.stderr))
             else:
@@ -532,7 +532,7 @@ class Effects(object):
         if stashes:
             said.append("%d stash(es) back on git stash list" % len(stashes))
         if said:
-            self.store.learn(item, "\n%s relentless: your clone went back while the item was put down; %s (bundle: %s)\n" % (
+            self.store.learn(item, "\n%s run store: your clone went back while the item was put down; %s (bundle: %s)\n" % (
                 iso(time.time()), "; ".join(said), bundle))
         return bad
 

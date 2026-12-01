@@ -173,7 +173,7 @@ def transcript(path, calls):
 
 def t_publish(d):
     proj = os.path.join(d, "projects")
-    transcript(os.path.join(proj, "-home-mandrake-rm-relentless-clones-X", "a.jsonl"), [
+    transcript(os.path.join(proj, "-home-mandrake-rm-runs-clones-X", "a.jsonl"), [
         (0, "./publish a -m x", "REFUSED: replaying y stopped on a conflict in: z"),
         (100, "git status", "clean"),
         (160, "cd /c && ./publish a -m x", "PUBLISHED deadbeef"),

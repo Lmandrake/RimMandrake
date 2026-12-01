@@ -431,7 +431,7 @@ PUBLISH_RE = re.compile(r"(^|[;&|\s(])\./publish\b")
 
 
 def writer_model(dirname):
-    if dirname.startswith("-home-mandrake-rm-relentless-clones-"):
+    if dirname.startswith("-home-mandrake-rm-runs-clones-"):
         return "per_writer_clone"
     if dirname.startswith("-home-mandrake-rm-bench") or dirname.startswith("-home-mandrake-rm-foundry"):
         return "shared_seat_clone"

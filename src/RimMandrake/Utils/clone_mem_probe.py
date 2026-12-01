@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""clone_mem_probe.py — the memory one relentless clone costs, and who holds it.
+"""clone_mem_probe.py — the memory one pool clone costs, and who holds it.
 
-Makes one clone exactly as relentless.py does (`scratch_clone.py clone ... --checkout --fetch`, RM_SEAT=clones) inside a
+Makes one clone exactly as a pool clone run does (`scratch_clone.py clone ... --checkout --fetch`, RM_SEAT=clones) inside a
 transient systemd user scope of its own, so the cgroup's memory.peak covers that clone and nothing else — the same counter
-systemd shows as rm-relentless.service's MemoryPeak. It samples, every SAMPLE_S:
+systemd shows as a run unit's MemoryPeak. It samples, every SAMPLE_S:
   - the scope's memory.current and memory.stat (anon vs file = page cache),
   - every process in the scope (VmRSS by command line), so the anon peak has a name.
 Writes one JSON record per run under the agent storage root and prints a verdict. The clone is removed afterwards.
@@ -19,7 +19,7 @@ It runs where the live store, GitHub or Lodestar cannot be reached (a blind chec
   - record dir: $RM_PROBE_OUT, else <agent storage>/rimmandrake/clone_mem_probe, else a fresh dir under $TMPDIR;
   - store: the live store (RM_OBJSTORE or ~/rm/store.git) when readable, else (or with --private-store) a private store
     seeded OUTSIDE the measured scope from this checkout's HEAD tree, so its packs are not charged to the clone;
-  - --fetch (as relentless passes it) only when the live store is used and origin answers within 30 s.
+  - --fetch (as a pool clone run passes it) only when the live store is used and origin answers within 30 s.
 The checkout — `git read-tree -mu HEAD` writing the whole worktree — is the same in every mode, and it is what is measured.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 SAMPLE_S = 0.02
 RM = Path(os.environ.get("RM_HOME", Path.home() / "rm"))
-PROBE_ROOT = RM / "scratch" / "memprobe"   # ext4, beside the pool: the same filesystem a relentless clone is written to
+PROBE_ROOT = RM / "scratch" / "memprobe"   # ext4, beside the pool: the same filesystem a pool clone is written to
 
 
 def out_dir() -> tuple[Path, str]:
@@ -87,7 +87,7 @@ def live_store_readable() -> bool:
 
 
 def private_root() -> Path:
-    """Beside the pool when writable (same ext4 a relentless clone is written to), else TMPDIR."""
+    """Beside the pool when writable (same ext4 a pool clone is written to), else TMPDIR."""
     try:
         PROBE_ROOT.mkdir(parents=True, exist_ok=True)
         return Path(tempfile.mkdtemp(prefix="private-", dir=PROBE_ROOT))
@@ -193,7 +193,7 @@ def inner(args) -> int:
     name = "probe-%s-%d" % (time.strftime("%Y%m%d-%H%M%S"), os.getpid())
     dest = dest_root / "clones" / name
     env = dict(os.environ, RM_SCRATCH_ROOT=str(dest_root), RM_SEAT="clones")
-    cmd = ["python3", str(REPO / "src/RimMandrake/Utils/scratch_clone.py"), "clone", "relentless memprobe",
+    cmd = ["python3", str(REPO / "src/RimMandrake/Utils/scratch_clone.py"), "clone", "pool memprobe",
            "--name", name, "--checkout"] + (["--fetch"] if args.fetch else [])
     rec = {"cgroup": str(cg), "cmd": cmd, "dest": str(dest), "samples": 0,
            "peak_current": 0, "at_peak": {}, "max_anon": 0, "max_file": 0, "top_rss": {},
@@ -278,7 +278,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="exit 1 unless the recorded attribution still holds")
     ap.add_argument("--private-store", action="store_true", help="seed a private store from this checkout even when "
                     "the live store is readable")
-    ap.add_argument("--no-fetch", action="store_true", help="never fetch origin (relentless passes --fetch)")
+    ap.add_argument("--no-fetch", action="store_true", help="never fetch origin (a pool clone run passes --fetch)")
     ap.add_argument("--inner-out", help=argparse.SUPPRESS)
     ap.add_argument("--fetch", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -305,7 +305,7 @@ def main() -> int:
                 time.time() - t0, how, "" if args.private_store else " (live store %s unreadable)" % live_store()))
         else:
             fetch = not args.no_fetch and origin_answers()
-            print("store: live %s; fetch %s" % (live_store(), "on, as relentless" if fetch else
+            print("store: live %s; fetch %s" % (live_store(), "on, as a pool clone run" if fetch else
                                                 "OFF (%s)" % ("--no-fetch" if args.no_fetch else "origin did not answer")))
         return measure(args, od, env, fetch)
     finally:

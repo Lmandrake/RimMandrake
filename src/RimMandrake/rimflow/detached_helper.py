@@ -1077,7 +1077,7 @@ def evict_clone(item, clone, before=None):
     fx = R.Effects(R.rules(), store)
     out = fx.remove_clone({"clone": clone, "item": item}, before)
     if os.path.isdir(clone):
-        return out, "the clone stayed: its bundle or its removal failed (alarm on the relentless journal)"
+        return out, "the clone stayed: its bundle or its removal failed (alarm on the run store journal)"
     return out, None
 
 

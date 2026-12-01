@@ -733,7 +733,7 @@ def owned_by_item(c: Path) -> bool:
 
 def clone_idle_s(c: Path) -> float:
     newest = 0.0
-    for n in (".git/index", ".git/HEAD", ".git/FETCH_HEAD", ".git/logs/HEAD", ".git/relentless"):
+    for n in (".git/index", ".git/HEAD", ".git/FETCH_HEAD", ".git/logs/HEAD"):
         try:
             newest = max(newest, (c / n).stat().st_mtime)
         except OSError:
@@ -1173,15 +1173,9 @@ def pool_reuse(dest: Path, fetch: bool = False) -> Path | None:
             continue
         try:
             os.rename(c, dest)
-            # a help-* consult clone was gagged (pushurl=read-only-consult, relentless.help_checkout); a worker must push
+            # a help-* consult clone was gagged (pushurl=read-only-consult); a worker must push
             # to origin, or its ./publish dies "read-only-consult does not appear to be a git repository"
             git("config", "--unset-all", "remote.origin.pushurl", cwd=dest, check=False)
-            # a clone that last served a relentless lease keeps its fence marker; the new owner's pre-push hook would refuse
-            # every push in that stranger's name (HELPERCLONE_FIX_STALE_FENCE_OF_A_STRANGER). A relentless lease writes its own.
-            try:
-                (dest / ".git" / "relentless.json").unlink()
-            except FileNotFoundError:
-                pass
             try:
                 refresh()
             except Exception:

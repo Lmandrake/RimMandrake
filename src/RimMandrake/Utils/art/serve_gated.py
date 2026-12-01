@@ -227,12 +227,11 @@ def off_tree_gate(p: Path) -> int:
 
 
 def helper_clone_roots() -> list[Path]:
-    """The roots that hold helpers' clones, read at call time: the pool, its retired path (the same directory reached by a
-    second path) and rm/scratch."""
+    """The roots that hold helpers' clones, read at call time: the pool and rm/scratch."""
     if str(HERE.parent) not in sys.path:
         sys.path.insert(0, str(HERE.parent))
     import scratch_clone as SC  # noqa: E402
-    return [SC.pool_root(), SC.RM / "relentless" / "clones", SC.scratch_root()]
+    return [SC.pool_root(), SC.scratch_root()]
 
 
 def pool_clone_gate(p: Path) -> int:
