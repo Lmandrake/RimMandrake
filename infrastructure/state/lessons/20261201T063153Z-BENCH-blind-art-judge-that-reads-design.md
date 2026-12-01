@@ -1,0 +1,3 @@
+A blind art judge that reads design/RimMandrake/art_judge_brief.md answers UNSURE on every picture when it is not given the real-alpha texture and the true-scale panel beside a vanilla human (the brief: 'If one of these is missing, answer UNSURE: not given <what>'). The smelter grades run lost 7 of 12 verdicts in round 1 this way. Give every judge call the texture file itself, the human panel, the other facings and the sibling keeps (smelter_grades/grades.py judge_facing).
+item: RIMMANDRAKE_DRAW_SMELTER_THREE_GRADES_FROM_HIS_PRISTINE_PICK_C
+home: skills/generating-rimworld-sprites/references/one_machine_grades_and_facings.md
