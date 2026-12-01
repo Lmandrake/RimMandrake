@@ -17,5 +17,7 @@
     "src/RimMandrake/Utils/ops_watch_rules.json",
     "design/specs/2026-12-01-work-router/tripped_us.md",
     "src/RimMandrake/rimflow/router_sim_dec1.json"
-  ]
+  ],
+  "any_change": true,
+  "_why": "The JSON fixtures are offline test inputs. A fixture edit must rerun the replay."
 }

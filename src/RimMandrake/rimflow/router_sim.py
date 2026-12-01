@@ -554,8 +554,9 @@ class Simulation:
         if runs is not None:
             for iid, attempt in self.attempts.items():
                 if attempt.state in LIVE:
+                    bundle = iid if attempt.members[1:] else None
                     for member in attempt.members:
-                        runs[member] = {"live": [str(attempt.id)], "bundle": iid if len(attempt.members) > 1 else None}
+                        runs[member] = {"live": [str(attempt.id)], "bundle": bundle}
         facts = dict(items=items, load=m.load, cores=m.cores, runs=runs,
                      hosts={STEVE: self.host_facts(STEVE)} if see_remote else {})
         state = {"items": {iid: {"state": "built"} for iid in built}}

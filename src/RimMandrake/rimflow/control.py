@@ -3218,7 +3218,7 @@ def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None):
             continue
         ok = False
         if rc is None or rc in (0, SSH_UNREACHED):
-            cause = " ".join(said.split())[:300] or ("no stop receipt" if rc == 0 else "rc %s" % rc)
+            cause = " ".join(said.split())[:300] or ("no stop receipt" if rc == 0 else "rc %s" % rc)  # cut-ok: terminal display
             lines.append("on %s: COULD NOT LOOK (%s): its runs of %s are not known stopped; pipe stop %s again when "
                          "it answers" % (name, cause, target, target))  # cut-ok: terminal display
         else:
