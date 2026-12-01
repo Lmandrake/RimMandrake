@@ -48,3 +48,34 @@
 - what: `build_match.py` keeps all promises across its six boundary pages (`code_review_status.py check` CLEAN; `selftest_rerun_relation.py` 0 of 134 failed). Test gap (Reason 2) in `selftest_his_word_build_match.py` for promise `walk-reading-command-writes-the-walk-build`: `run_writer_case` only ran with a clean stand-in, so neither a deploy owed (`walk_source`) nor an ArchBig ModsConfig-vs-save mismatch was tested (disabling either check in `build_match.py` left all tests passing). Added tests for both clauses (commit `448daa7bbf`), verified FAIL on both planted faults and PASS on real code, and marked both files clean.
 - landed: branch outside-review/RIMMANDRAKE_READ_FIX_180210BD66_WITH_FRESH_EYES
 - machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT); also test change goes to branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_1E94851AF0_WITH_FRESH_EYES   Mon Nov 30 19:31:32 PST 2026
+- files: src/RimMandrake/Utils/guiding_prose.py, src/RimMandrake/Utils/selftest_guiding_prose.py
+- result: PROBLEM
+- what: `guiding_prose.py` keeps all 19 promises of `design/specs/2026-11-23-guiding-prose-check/boundary.md` and was marked clean unchanged. Reason 3 (wrong test) in `selftest_guiding_prose.py`: `launch_main(principal=True)` set `AGENT_SEAT="BENCH"` without setting `RIMFLOW_SEAT="BENCH"`, so any non-BENCH seat (`RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `OPS`, etc.) failed 5 assertions in `t_a_principal_launch_gets_its_faults_before_the_start` and `t_a_brief_a_program_wrote_is_never_returned` on real code. Fixed by saving, setting, and restoring `RIMFLOW_SEAT="BENCH"` (commit `8aa8555479`), verified `PASS: 0 failure(s)` under `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, and flagged `selftest_guiding_prose.py`.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_1E94851AF0_WITH_FRESH_EYES
+- machine: macOS lacks `~/.claude/skills/clear-findings/tools/clarify.py`, so `selftest_guiding_prose.py` was run with `CLEAR_FINDINGS_TOOLS="$HOME/dev/MandrakeWorkflows/skills/clear-findings/tools"` and `PUBLISH_INLINE=1`; `./publish` cannot run on macOS (same refusal as PREFLIGHT); also test change goes to branch per `outside_reviewer.md`.
+
+
+## RIMMANDRAKE_READ_FIX_1ECCD06DB0_WITH_FRESH_EYES   Mon Nov 30 19:35:27 PST 2026
+- files: src/RimMandrake/WreckedMachines/selftest_wm_onboarding_table.py
+- result: CLEAN
+- what: Read `selftest_wm_onboarding_table.py` against `T_ONBOARDING_TABLE_OFFLINE` (`design/concepts/WreckedMachines/version/test_table.json`) and `design/concepts/WreckedMachines/models.md` (`Onboarding table against the donor`). All five rows (`kludged_is_a_part`, `refurbished_is_whole`, `row_names_real`, `conditions_kept`, `list_exists`) and patch application (`FindMod`, `Sequence`, `Conditional`, `Add`, `Replace`, `Remove`, unknown -> `CouldNotLook`) match the spec, including checking `list_exists` on code-built donors and distinguishing `MayRequire` / `MayRequireAnyOf`. Verified exit 2 (`COULD NOT LOOK`) without VFEF installed on macOS, and verified PASS + 9 of 9 planted faults caught on a synthetic VFEF smelter fixture against the repo's real Defs and patches (`RSW_AlloyForge_Durasteel.xml`, `RSW_Smelter_Alloys.xml`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_1ECCD06DB0_WITH_FRESH_EYES
+- machine: macOS lacks Windows Steam VFE Factory workshop defs (`/mnt/c/Program Files (x86)/Steam/.../3686924415`), so live VFEF run exited 2 (`COULD NOT LOOK`); verified execution and 9/9 planted faults with a synthetic `--vfef` fixture in temp dir; `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_216AC138AC_WITH_FRESH_EYES   Mon Nov 30 19:36:51 PST 2026
+- files: design/specs/2026-11-28-pipeline-repairs-told/repairs_told.py
+- result: CLEAN
+- what: Read `repairs_told.py` and `selftest_repairs_told.py` against `repairs_told.py`'s contract and `design/specs/2026-11-23-list-dispatch/boundary.md` (`a-run-now-tick-keeps-the-whole-lane-reading`). Confirmed `counts`, `repairs` (including `partial` run-now readings -> `None`/UNMEASURED, stale/missing readings, unknown decisions), `decide` (once-then-reraise after 12h, note timestamp >= `held_at`, `second` waiting on `first` and first full Pacific day with an ended bundle), and `conductor_log_guard.refuse_if_test`. Ran `selftest_repairs_told.py`: 11/11 PASS (`0 failure(s)`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_216AC138AC_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_235A595465_WITH_FRESH_EYES   Mon Nov 30 19:38:40 PST 2026
+- files: src/RimMandrake/Pyrelands/Source/PyrelandsAshCover.cs
+- result: CLEAN
+- what: Read `SectionLayer_PyrelandsAsh` in `PyrelandsAshCover.cs` alongside `PyrelandsAsh.IsAshMap` (`PyrelandsAshSand.cs`) and `RM_FireEcoKernel.AshCoverOpacity` / `AshVisibleDepth` (`RM_FireEcoKernel.cs`). Verified `Regenerate()` checks `PyrelandsAsh.IsAshMap(Map)` (which guards non-null `Map.sandGrid` and `OdysseyActive`) and reads each cell's `SandGrid.GetDepth(c)` directly rather than `SandGrid.TotalDepth` (which vanilla's `ExposeData` does not restore on load); verified bit packing (`Steps=64`, `WetBit=128`), `VisibleSteps=2`, `AlphaAt` indexing bounds across `bw = Width+2` and `bh = Height+2`, noise wrapping (`NoiseSide=96`, spacings 12 and 3), `lastThick` change cache, and submesh disabling when empty. Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_235A595465_WITH_FRESH_EYES
+- machine: macOS lacks Windows RimWorld/Unity Managed DLLs and live game, so C# `SectionLayer` could not be compiled or run live; `./publish` cannot run on macOS (same refusal as PREFLIGHT).
