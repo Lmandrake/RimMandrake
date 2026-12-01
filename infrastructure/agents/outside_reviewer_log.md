@@ -1199,3 +1199,10 @@ Outcome: CLEAN
 - what: Read `filing_gate.py` (669 lines) whole, along with `design/specs/2026-11-24-filing-gate/boundary.md` and `selftest_filing_gate.py`. Ran `selftest_filing_gate.py` (ALL PASS). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND   Tue Dec  1 11:27:29 PST 2026
+- files: src/RimMandrake/rimflow/selftest_rows_across_versions.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_rows_across_versions.py` (246 lines) whole against the four earlier-version-row promises of `design/specs/2026-11-21-rerun-only-related/boundary.md`. Ran `selftest_rows_across_versions.py`: `0 of 4 checks failed` on real code, and both built-in mutations (`--mutate lexical_versions` and `--mutate no_stale_split`) failed their exact target check (`RC=1`). Verified full env isolation and temp-dir cleanup. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
