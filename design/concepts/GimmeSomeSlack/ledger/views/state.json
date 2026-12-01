@@ -1,10 +1,10 @@
 {
  "_view": {
-  "body_sha256": "3e8403e5cacea544b4f8e81ca377ac3593b49a8d78697255d8ae74ff07f7eea6",
+  "body_sha256": "2283ae98169ef6d546d05a06f717059b89be26fe146ecf7f171415d0dea274dd",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 443819,
-   "DISPATCH": 20369,
+   "BACKFILL": 447574,
+   "DISPATCH": 20876,
    "HOLDER.run-1794828190": 994,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037
@@ -238,6 +238,12 @@
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "FAIL"
    },
+   "bar:cord_enters_pipe_device_at_corner": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
+    "verdict": null
+   },
    "bar:cord_shape_variation_probe": {
     "status": "locked",
     "text": "instrument bar from tree.json, proves at stage 6",
@@ -304,10 +310,22 @@
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "UNMEASURED"
    },
+   "bar:every_switch_off_vanilla_power": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
+    "verdict": null
+   },
    "bar:fallen_span_on_ground": {
     "status": "locked",
     "text": "experience bar from tree.json, proves at stage 6",
     "ts": "2026-11-16T07:11:06Z",
+    "verdict": null
+   },
+   "bar:fallen_wire_curves_onto_ground": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
     "verdict": null
    },
    "bar:fallen_wire_shock": {
@@ -375,6 +393,24 @@
     "text": "inventory bar from record.json, proves at stage 6",
     "ts": "2026-11-16T07:11:06Z",
     "verdict": "PASS"
+   },
+   "bar:launch_names_wires_that_snap": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
+    "verdict": null
+   },
+   "bar:launch_warning_forgets_unlinked_wire": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
+    "verdict": null
+   },
+   "bar:launch_warning_switch_off": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
+    "verdict": null
    },
    "bar:live_wire_lights_fuel": {
     "status": "locked",
@@ -506,6 +542,12 @@
     "status": "locked",
     "text": "experience bar from tree.json + record.json, proves at stage 6",
     "ts": "2026-11-16T07:11:06Z",
+    "verdict": null
+   },
+   "bar:shock_switch_plain": {
+    "status": "locked",
+    "text": "locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6",
+    "ts": "2026-12-01T06:06:50Z",
     "verdict": null
    },
    "bar:spans_above_everything": {
@@ -1087,7 +1129,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 653,
+  "events": 661,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -4749,6 +4791,6 @@
     "where": "CordBuilder AsyncLay graph job"
    }
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
  }
 }

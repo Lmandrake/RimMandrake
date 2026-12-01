@@ -1,242 +1,33 @@
 {
   "schema": 1,
   "mod": "GimmeSomeSlack",
-  "version": "0.2.0",
-  "stage": "passed",
-  "stage_label": "Version passed (Passed)",
-  "since": "2026-11-24T15:01:50-08:00",
-  "since_from": "advance by BENCH",
+  "version": "0.3.0",
+  "stage": "preflight",
+  "stage_label": "Preflight (Stage 2)",
+  "since": "2026-11-30T22:06:45-08:00",
+  "since_from": "next-version by BENCH",
   "at_door": false,
   "seeded": {
-    "at": "2026-11-23T02:24:49-08:00",
+    "at": "2026-11-30T22:06:45-08:00",
     "by": "maturation.py next-version",
-    "from_version": "0.1.1",
-    "previous": "version/stage_record_0.1.1.json"
+    "from_version": "0.2.0",
+    "previous": "version/stage_record_0.2.0.json"
   },
   "cycles": {
-    "visit": 1,
-    "total": 1
+    "visit": 0,
+    "total": 0
   },
-  "pre_human_arrivals": 2,
+  "pre_human_arrivals": 0,
   "spend": [],
   "moves": [
     {
-      "from": "0.1.1 at passed",
+      "from": "0.2.0 at passed",
       "to": "preflight",
-      "at": "2026-11-23T02:24:49-08:00",
-      "by": "DESIGNER",
-      "why": "0.2.0 MINOR opened from his own words (whole-line restyle 2026-11-22; look icons and wall lamp, his walk 2026-11-20), locked under Evidence-for-Ask; 57 bars; brief RIMMANDRAKE_OPEN_SLACK_NEXT_VERSION_SO_THREE_MODS_ADVANCE_TONIGHT",
-      "version_from": "0.1.1",
-      "version_to": "0.2.0"
-    },
-    {
-      "from": "preflight",
-      "to": "offline_build",
-      "at": "2026-11-23T02:47:42-08:00",
+      "at": "2026-11-30T22:06:45-08:00",
       "by": "BENCH",
-      "why": "Stage 2 preflight for 0.2.0 ran (preflight_throwaway.py, verdict refuse, 2 refusals, both unbuilt 0.2.0 deciders = Stage 3 work); T_GATE's stale red re-measured green",
-      "unit": "rm-detached-bench-rimmandrake-steward-gimmesomeslack-prefl-1795429792",
-      "confirmed": {
-        "steward_confirms": "read version/preflight.json for 0.2.0 (2026-11-23, 31.2 s): 17 checks pass or note; refusal built_mod_decider_entries_exist = sc_look_menu_icons, sc_restyle_whole_line, sc_wall_lamp_looks, scene entry points specified at this lock, unbuilt check (Stage 3 builds them red first); refusal built_mod_offline_deciders_run = T_LINE_RESTYLE_OFFLINE, T_LOOK_ICONS_OFFLINE, T_MAST_BEHIND_TALL_SOUTH_PICTURE_OFFLINE, T_WALL_LAMP_LOOKS_OFFLINE, specified not built, unbuilt check (Stage 3). No spec fault: every named file, def, mod and held statement is real and placed; lock pins current. First run also refused built_offline_tests_green on T_GATE: a stale FAIL of 2026-11-22 20:15 from the O7 D9 pin alone (HARNESS, repaired 9004eb0a49 red/green by its maker); class RECORD GAP, rerun for real today (proof_all.py --offline-gate exit 0, red [], 9 O-rows PASS) and recorded in test_table.json; verdict: advance."
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "preflight_record",
-        "steward_confirms"
-      ]
-    },
-    {
-      "from": "offline_build",
-      "to": "blind_challenge",
-      "at": "2026-11-23T10:38:25-08:00",
-      "by": "BENCH",
-      "why": "steward run RIMMANDRAKE_CONFIRM_GIMMESOMESLACK_OFFLINE_BUILD_HAND_STEPS: only hand step walk_bars_confirmed left; read its deciders",
-      "unit": "rm-detached-bench-rimmandrake-confirm-gimmesomeslack-offli-1795458963",
-      "confirmed": {
-        "steward_confirms": "walk_scavenger_base (the one bar of 57 not flagged runnable in test_table.json 0.2.0): deciders sc_walk + LOOK_STAGE8. sc_walk is live_full, its entry exists (src/RimMandrake/GimmeSomeSlack/northstar/gss_playtest_runner.py::scene_walk, line 240; scenes.json sc_walk present; build item GSS_SCENES_BUILD_EVERY_CORD_A_FOIL closed 45c9c5a2d9); it is UNRUN on 0.2.0 and owed to Stage 6 on his full list (ArchBig). It ran PASS on 0.1.1 (previous/0.1.1/in_game/visit_2/rows.jsonl, 315 mods) and was in the 203-of-203 rerun on the build he walked. LOOK_STAGE8 is his stage-8 walk, no entry by nature. Support T_H_PLAYTEST_RUNNER PASS 43/43 re-run now. Known and already on polish (visit 2): the table's observes text for sc_walk names more than the runner reads. Verdict: the scene entry exists and runs; only his look waits; confirmed."
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "every_bar_has_a_check_that_runs",
-        "walk_bars_confirmed",
-        "table_version",
-        "fourth_cycle",
-        "judge_certificate"
-      ]
-    },
-    {
-      "from": "blind_challenge",
-      "to": "in_game",
-      "at": "2026-11-23T12:59:36-08:00",
-      "by": "BENCH",
-      "why": "steward run RIMMANDRAKE_CONFIRM_GIMMESOMESLACK_CYCLE_ONE_EXIT_MET_RUN_TWO: blind cycle 1 of 0.2.0 exit met, no mod fix in the cycle, no fresh reader owed",
-      "unit": "rm-detached-bench-rimmandrake-confirm-gimmesomeslack-cycle-1795467258",
-      "confirmed": {
-        "steward_confirms": "Read blind_challenge/cycle_1 of 0.2.0 (judge rm-detached-bench-rimmandrake-judge-gimmesomeslack-blind-c-1795461095): exit_met true, problems_open 0, offline bars no_hose and no_hose_in_gss green; verdict met. Diffs of both tests edited read (650bdab37b adds scans and two mutants; cf5a867a53 keeps the 5 ms and one-third bounds, each frame's best of 4 passes, assertion kept): nothing weakened, skipped or deleted. Rerun here: T_NO_HOSE green, plants NH_HOSE_PICTURE_UNDER_INNOCENT_NAME and NH_DESCRIPTION_PROMISES_HOSE red, RT_SLOW_FRAME red (23.92 ms against 5 ms); certificate to in_game OK. Lane-1 FAIL rows are Polish: SWAY_STAYS_HANGING_SLIDER_VANILLA_WIND_GUST only past the shipped strength, FALLEN_STRANDS_ONE_PER_WIRE and FALLEN_WIRE_LIES_ON_OPEN_GROUND (0.047 cell) are stricter than any bar's words. The 30 not_kernel bars each name a Stage 6 decider in test_table.json (walk_scavenger_base also the Stage 8 look), owed there."
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "steward_confirms",
-        "exit_met",
-        "judge_certificate"
-      ]
-    },
-    {
-      "from": "in_game",
-      "to": "in_game",
-      "at": "2026-11-23T18:00:42-08:00",
-      "by": "BENCH",
-      "why": "visit 1: 206 of 206 PASS, its one mod fix 01c8191ac9 read sound (fix_reviews.jsonl), no line classed wrong, no bar undecided. The owner-sighting fix 1e926ebe4c (CordBuilder.cs) landed after the rows were made, so the change relation sends all 206 checks to run again on its build (build_match, 294942e..9820c9eb8f); the next visit deploys the source first, reruns them, and takes the UNRUN live look of unrun.jsonl (review/wall_plug_look.py).",
-      "unit": "rm-detached-bench-rimmandrake-route-gimmesomeslack-visit-o-1795484190",
-      "confirmed": {
-        "steward_confirms": "read visit_1/SUMMARY.md, rows.jsonl, the diffs of 01c8191ac9 and 1e926ebe4c with their tests red at the parent and green at the fix; both sound; check-only re-run on another build than his walk's"
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold"
-      ]
-    },
-    {
-      "from": "in_game",
-      "to": "in_game",
-      "at": "2026-11-24T02:26:57-08:00",
-      "by": "BENCH",
-      "why": "visit 2: 205 of 206 PASS, fix 37c34e81fc read sound (fix_reviews.jsonl), no mod-wrong line left; bar walk_scavenger_base undecided because its one check sc_walk is wrong (its code plays no week and loads no list), repair filed as RIMMANDRAKE_DECIDE_SLACK_WALK_BAR_CODE_PLAYS_NO_WEEK. The mod is not sent back a stage for a check. f6be36c45e and 66f251bb97 landed after the rows, so the change relation sends 205 checks to visit 3 on their build.",
-      "unit": "rm-detached-bench-rimmandrake-route-gimmesomeslack-visit-t-1795515045",
-      "confirmed": {
-        "steward_confirms": "read visit_2/SUMMARY.md, rows.jsonl, strange.jsonl, the diff of 37c34e81fc, its test red at the parent (246 of 480) and green at the fix, both pictures; verdict sound; visit 3 after the check's repair closes"
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold"
-      ]
-    },
-    {
-      "from": "in_game",
-      "to": "pre_human",
-      "at": "2026-11-24T07:18:45-08:00",
-      "by": "BENCH",
-      "why": "visit 3: 207 of 207 in-game checks PASS on checked sites on ad72a3cec3 (mod_hash sha256:d4de5c356cc7); its one mod fix read sound by a fresh reader; no mod wrong line, no undecided bar",
-      "unit": "rm-detached-bench-rimmandrake-route-gimmesomeslack-visit-t-1795531905",
-      "confirmed": {
-        "steward_confirms": "read visit_3/SUMMARY.md, the sc_save_reload_wire_down rows, strange.jsonl (7 explained, 1 filed), the diffs of ad72a3cec3 and 8d5d5c5740 (no assertion weakened), wd_plant.txt, gravship_plant.txt, red_seen T_CORE and T_H_SMALL_SCENES, the after picture; ran the fix's test red at the parent (10 of 5859) and green at the fix; verdict sound (fix_reviews.jsonl, 131066817b); exit met"
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "steward_confirms",
-        "exit_met",
-        "build_match",
-        "unrun_run"
-      ]
-    },
-    {
-      "from": "pre_human",
-      "to": "his_walk",
-      "at": "2026-11-24T08:17:51-08:00",
-      "by": "BENCH",
-      "why": "walk brief arrival_1 written",
-      "unit": "rm-detached-bench-rimmandrake-steward-gimmesomeslack-pre-h-1795536311",
-      "confirmed": {},
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "walk_checks_stand",
-        "walk_brief",
-        "walk_items_closed"
-      ]
-    },
-    {
-      "from": "his_walk",
-      "to": "in_game",
-      "at": "2026-11-24T10:54:01-08:00",
-      "by": "DISPATCH",
-      "why": "in-game checks are owed before he walks (P_A8_same_frame_dirty_not_dropped, P_B13_hidden_conduit_hookup_not_drawn, P_B1_rope_settle, P_B3_whip_live_ends, P_B3c_spark_rides_whip, P_B4b_sparks_thrown_ticking, P_B4c_spark_intensity_scales_downed, P_B4d_spark_budget_shared_visible_first, P_B5_selection_highlight, P_B6_tangle_lit_strips, P_B6b_strips_dark_when_dead, P_B7_ground_cords_never_sway, P_B8_lod_far_zoom, P_B9_cutscene_guard_idle, P_D1_zero_tick_rereads_same, P_D2_fresh_builder_same, P_GS3_auto_link_on_keep_wires_off_span_stays_down, P_M10_tangle_threshold_setting, P_M11_dive_through_setting, P_M12a_slide_under_off_plug_on_cell_centre, P_M12b_slide_under_on_plug_off_centre, P_M13a_linked_one_net_across_gap, P_M13b_far_consumer_powered, P_M13c_unlink_two_nets_relink_one, P_M13d_refusals, P_M13e_hostile_mast_not_autolinked, P_M14_gap_control_without_fix, P_M14a_remove_middle_both_ends_resolve, P_M14b_dead_pole_drops_live_and_dead_cords, P_M14c_live_tip_glows, P_M15_explosion_cuts_span, P_M15a_wire_down_alert_lists_cut, P_M15b_restring_rejoins, P_M15c_wire_down_alert_clears_on_restring, P_M15d_diagonal_cut_halves_meet_on_line, P_M15e_restring_is_a_colonist_job, P_M15f_restring_joined_run_one_look, P_M17_owner_change_cuts_cross_owner_wires, P_M19_tap_drains_one_way, P_M19m_tap_mixed_net_connects_own_conduit, P_M19n_taps_off_control, P_M1_conduit_transparent, P_M1_cords_exist, P_M1_node_census, P_M1c_end_pieces, P_M1e_machine_on_inwall_run_draws_a_cord, P_M1f_machine_on_hidden_conduit_draws_none, P_M20a_fallen_wire_shock_flip, P_M20b_fallen_wire_knockback_flip, P_M20c_fallen_wire_ignites_flip, P_M20d_keep_wires_setting_roundtrip, P_M20e_shock_cells_die_with_wire, P_M21a_cut_wires_on_owner_change_off_keeps_link, P_M21b_cut_wires_on_owner_change_on_cuts_link, P_M21c_drip_loops_off_plain_curve, P_M21d_drip_loops_on_loop_samples, P_M21e_keep_wires_on_gravship_off_setting_state, P_M21f_keep_wires_on_gravship_on_setting_state, P_M22a_kinetic_sway_on_swings_never_cuts, P_M22b_kinetic_sway_off_does_nothing, P_M2_cords_only_within_net, P_M2b_no_vertex_unwalkable, P_M2c_no_sharp_bends, P_M5_local_invalidation, P_M6_overlay_lines_intact, P_M7_off_restores_vanilla, P_M7b_on_again_invisible, P_M8_break_two_ends_live_dead, P_M8c_source_off_reads_dead_250, P_MX_C00_empty, P_MX_D00_n1_S0, P_MX_D05_n10_S1, P_MX_D10_n100_S2, P_MX_D15_n1000_S3, P_MX_F00_T0_S0, P_MX_F04_T1_S0, P_MX_F11_T2_S3, P_MX_F13_T3_S1, P_MX_F18_T4_S2, P_MX_F21_T5_S1, P_MX_F25_T6_S1, P_MX_F30_T7_S2, P_MX_F33_T8_S1, P_MX_F39_T9_S3, P_MX_F42_T10_S2, P_MX_F47_T11_S3, P_MX_F51_T12_S3, P_MX_F54_T13_S2, P_MX_F56_T14_S0, P_MX_F60_T15_S0, P_P1B_perf_rebuild, P_R1_span_altitude_above_pawns_below_blueprints, P_R2_spans_and_heads_drawn, P_R3_sway_proxy, P_R3b_sway_looks_each_draw, P_S10_legacy_default_materials, P_S11_lamp_master_off_vanilla, P_S12a_D1_legacy_run_one_look, P_S12b_D7_bulk_spawn_cost, P_S12c_D5_multilink_one_frame, P_S12d_D4_pending_queue_save, P_S12e_batched_links_merge, P_S1_pick_reaches_blueprint, P_S2_blueprint_frame_building, P_S3_god_mode, P_S4_copy_carries_look, P_S5_reinstall_keeps_look, P_S6_spans_in_pole_look, P_S7_save_load_styles, P_S8_legacy_unstyled_draws_default, P_S8b_legacy_joined_to_styled_stores_look, P_S9a_two_runs_two_styles, P_S9b_bridge_largest_wins, P_S9c_split_keeps_styles, P_S9d_restyle_and_materials, P_SC_bend_draws_no_joint_tee_draws_one, P_SC_box_stub_slope, P_SC_cord_end_one_kind, P_SC_cords_all_slack, P_SC_cut_battery_each_side_both_live, P_SC_cut_never_powered_both_dead, P_SC_dead_wire_lights_no_fuel, P_SC_dead_wire_shocks_nobody, P_SC_doorway_run_is_one_cord, P_SC_floor_end_bites_aerial_master_off, P_SC_floor_end_cord_behind_spares, P_SC_floor_end_dead_spares, P_SC_floor_end_every_end_over_spark_budget, P_SC_floor_end_fixer_spared_other_builder_shocked, P_SC_floor_end_live_shocks, P_SC_floor_end_unfinished_run_bites, P_SC_no_two_cords_alike, P_SC_restring_drafted_no_job, P_SC_restring_work_scheduler_takes_it, P_SC_shock_reach_deck_cord_per_value, P_SC_shock_reach_default_all, P_SC_shock_reach_three_values, P_SC_sparse_room_no_tangle, P_SC_splicer_spared_bystander_shocked, P_SC_statics_clear_between_games, P_SC_under_battery_dry, P_SC_under_furniture_dry, P_SC_under_item_stack_dry, P_SC_under_junction_piece_dry, P_SC_under_liquid_pit, P_SL1_save_landed_new_file_only, P_SL2_save_names_no_class_of_ours, P_SL3_after_load_census_equal, P_ST1_styles_textures_load, P_ST2_switch_changes_textures, P_ST3_extcord_colour_modes, P_ST4_settings_roundtrip, P_ST5_restore_default_and_master, P_SW1_highlight_off_draws_no_ring, P_SW2_lod_off_far_zoom_draws_full, P_SW3_break_readout_off_no_glow_no_whip, P_SW4_sparks_only_overlay_shut_no_glow, P_SW5_hide_hookup_off_leaves_vanilla_wire, P_SW6_needless_loops_off_reaches_builder, P_Z_log_budget, sc_conduit_invisible, sc_cords_slack, sc_cords_under_items, sc_cut_ends, sc_dense_tangle, sc_fallen_span, sc_floor_end_shock, sc_four_looks, sc_fuel_ignition, sc_gravship, sc_junction_strips, sc_look_menu_icons, sc_no_repeat, sc_no_roof_over_pole, sc_no_sharp_turn, sc_owner_change, sc_pole_icons_loaded, sc_pole_south_of_tree, sc_removal_consequence, sc_restring, sc_restyle_whole_line, sc_rewire_cost, sc_save_reload_wire_down, sc_settings, sc_shock, sc_shock_reach, sc_shock_restring, sc_spans, sc_statics_new_game, sc_stub_joins, sc_switch_light, sc_switch_off_ends, sc_tap_theft, sc_true_to_grid, sc_wall_lamp_looks, sc_walls): the Maturation tick opens the next visit for only these (RIMMANDRAKE_FIX_CHANGE_RELATION_BLIND_TO_CSHARP_NINE_ROWS_MISSED)",
-      "unit": null,
-      "confirmed": {},
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold"
-      ]
-    },
-    {
-      "from": "in_game",
-      "to": "pre_human",
-      "at": "2026-11-24T14:55:20-08:00",
-      "by": "BENCH",
-      "why": "RIMMANDRAKE_RECORD_SLACK_VERSION_PASS_AFTER_HIS_WALK_ALL_STATIONS_PASSED: visit 4, 208 of 208 in-game checks PASS on the build he walked; its one owed fresh read of 5bfe7b4d0e is sound (visit_4/fix_reviews.jsonl); he passed his walk (OWNER:1795551645304319538); the Conductor relaunched this item for the pass",
-      "unit": "rm-detached-bench-rimmandrake-record-slack-version-pass-af-1795560142",
-      "confirmed": {
-        "steward_confirms": "Read visit_4/SUMMARY.md and fix_reviews.jsonl: 208 of 208 PASS on folder sha256:b7a89e075b4d (1e22ca37eb), build_match 208 count and 0 to run as recorded by the visit's run, no mod-wrong line, no bar undecided; ship_to_ground_wire_snaps read live 3 of 3 (its take-off message was read in code only); fresh read of 5bfe7b4d0e by this run: red at the parent (16 of 16 lamps, 766 of 766 cords), green at the commit. This run did not rerun the 208 rows. The exit is met."
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "steward_confirms",
-        "exit_met",
-        "build_match",
-        "unrun_run"
-      ]
-    },
-    {
-      "from": "pre_human",
-      "to": "his_walk",
-      "at": "2026-11-24T14:58:44-08:00",
-      "by": "BENCH",
-      "why": "RIMMANDRAKE_RECORD_SLACK_VERSION_PASS_AFTER_HIS_WALK_ALL_STATIONS_PASSED: walk brief arrival_2 written",
-      "unit": "rm-detached-bench-rimmandrake-record-slack-version-pass-af-1795560142",
-      "confirmed": {},
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "walk_checks_stand",
-        "walk_brief",
-        "walk_items_closed"
-      ]
-    },
-    {
-      "from": "his_walk",
-      "to": "passed",
-      "at": "2026-11-24T15:01:50-08:00",
-      "by": "BENCH",
-      "why": "RIMMANDRAKE_RECORD_SLACK_VERSION_PASS_AFTER_HIS_WALK_ALL_STATIONS_PASSED: he walked GSS_020_CLOSE_WALK_20261124 and passed every station",
-      "unit": "rm-detached-bench-rimmandrake-record-slack-version-pass-af-1795560142",
-      "confirmed": {
-        "owner_said": "OWNER:1795551645304319538"
-      },
-      "checks_passed": [
-        "order",
-        "by",
-        "version",
-        "hold",
-        "owner_said",
-        "walk_build",
-        "raid_bars_decided",
-        "pass_record_new"
-      ]
+      "why": "his scope answer OWNER:1796104415515303327 (about 9:53 PM PST 2026-11-30): one small increment with every entry of scope_proposal_0.3.0.md that still has work; 0.3.0 locked at 007a65398a (66 bars)",
+      "version_from": "0.2.0",
+      "version_to": "0.3.0"
     }
   ]
 }

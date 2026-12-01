@@ -1,5 +1,5 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":443819,"DISPATCH":20369,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=5c05ea542bfa8f337ddcd71a969e0053d4dce1cfec8f72785e6dd926f345e708 -->
-# GimmeSomeSlack — mod ledger history (653 events, merged across shards)
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":20876,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=7d746cc149c7785a9be7d32cd497fcb70bf6e2a2c671aa7ffe478662bc906ec5 -->
+# GimmeSomeSlack — mod ledger history (661 events, merged across shards)
 
 - 2026-11-16T07:11:06Z BACKFILL#1 spend spend v0.1.0: 
 - 2026-11-16T07:11:06Z BACKFILL#2 stage.accepted stage v0.1.0: offline_build -> blind_challenge: Stage 3 exit: every bar has a check that runs; the one walk bar proves at Stage 8
@@ -654,3 +654,11 @@
 - 2026-11-26T02:20:11Z BACKFILL#570 bar.locked bar:wall_lamp_takes_looks v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 6 of 2026-11-24T19:53:56Z): inventory bar, from record.json, proves at stage 6
 - 2026-11-26T02:20:11Z BACKFILL#571 bar.locked bar:battery_takes_looks v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 6 of 2026-11-24T19:53:56Z)
 - 2026-11-26T02:20:11Z BACKFILL#572 bar.locked bar:ship_to_ground_wire_snaps v0.2.0: locked for 0.2.0 in version/locked_bars.json (record 6 of 2026-11-24T19:53:56Z)
+- 2026-12-01T06:06:45Z DISPATCH#59 version.open version v0.3.0: opened by next-version (BENCH): his scope answer OWNER:1796104415515303327 (about 9:53 PM PST 2026-11-30): one small increment with every entry of scope_proposal_0.3.0.md that still has work; 0.3.0 locked at 007a65398a (66 bars)
+- 2026-12-01T06:06:50Z BACKFILL#573 bar.locked bar:launch_names_wires_that_snap v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#574 bar.locked bar:launch_warning_forgets_unlinked_wire v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#575 bar.locked bar:launch_warning_switch_off v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#576 bar.locked bar:fallen_wire_curves_onto_ground v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#577 bar.locked bar:shock_switch_plain v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#578 bar.locked bar:every_switch_off_vanilla_power v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6
+- 2026-12-01T06:06:50Z BACKFILL#579 bar.locked bar:cord_enters_pipe_device_at_corner v0.3.0: locked for 0.3.0 in version/locked_bars.json (record 7 of 2026-12-01T06:05:30Z): inventory bar, from record.json, proves at stage 6

@@ -1,6 +1,6 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":443819,"DISPATCH":20369,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=197e91614b572d25ec3d85945bb9b0767cab110cb6a2c70cb94ed27ca74dbc31 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":20876,"HOLDER.run-1794828190":994,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=96f999bc7232061e78a5653e603970e1698cb3e18340bb0442eb034d7eb9f497 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.2.0 · stage passed · 653 events in 5 shards · reducer 1
+version 0.3.0 · stage passed · 661 events in 5 shards · reducer 1
 holder lease run-1794835732, token 7, last active 2026-11-16T13:29:05Z
 holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 400000
 
@@ -275,11 +275,12 @@ holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 4
 
 ## Open questions (0)
 
-## Bars (59)
+## Bars (66)
 - bar:battery_takes_looks [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
 - bar:break_ends_live_dead [locked] verdict FAIL: inventory bar from record.json, proves at stage 6
 - bar:conduit_invisible [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:connectivity_truth [locked] verdict FAIL: inventory bar from record.json, proves at stage 6
+- bar:cord_enters_pipe_device_at_corner [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
 - bar:cord_shape_variation_probe [locked] verdict PASS: instrument bar from tree.json, proves at stage 6
 - bar:cord_slack_lay [locked] verdict PASS: inventory bar from record.json, proves at stage 6
 - bar:cords_draw_under_things [locked] verdict none: inventory bar from record.json, proves at stage 6
@@ -291,7 +292,9 @@ holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 4
 - bar:dense_block_tangle [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:downed_spans [locked] verdict PASS: inventory bar from record.json, proves at stage 6
 - bar:drawing_true_to_grid [locked] verdict UNMEASURED: experience bar from tree.json, proves at stage 6
+- bar:every_switch_off_vanilla_power [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
 - bar:fallen_span_on_ground [locked] verdict none: experience bar from tree.json, proves at stage 6
+- bar:fallen_wire_curves_onto_ground [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
 - bar:fallen_wire_shock [locked] verdict UNMEASURED: inventory bar from record.json, proves at stage 6
 - bar:fallen_wire_shocks_crossers [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:floor_end_shock [locked] verdict PASS: inventory bar from record.json, proves at stage 6
@@ -303,6 +306,9 @@ holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 4
 - bar:gravship_keeps_connections [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:invisible_conduit [locked] verdict PASS: inventory bar from record.json, proves at stage 6
 - bar:junction_strips [locked] verdict PASS: inventory bar from record.json, proves at stage 6
+- bar:launch_names_wires_that_snap [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
+- bar:launch_warning_forgets_unlinked_wire [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
+- bar:launch_warning_switch_off [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
 - bar:live_wire_lights_fuel [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:look_menu_icons [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
 - bar:mod_settings [locked] verdict PASS: inventory bar from record.json, proves at stage 6
@@ -325,6 +331,7 @@ holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 114312 of ceiling 4
 - bar:settings_switch_cleanly [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:ship_to_ground_wire_snaps [locked] verdict none: locked for 0.2.0 in version/locked_bars.json (record 6 of 2…
 - bar:shock_reach_setting [locked] verdict none: experience bar from tree.json + record.json, proves at stag…
+- bar:shock_switch_plain [locked] verdict none: locked for 0.3.0 in version/locked_bars.json (record 7 of 2…
 - bar:spans_above_everything [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:statics_clear_between_games [locked] verdict none: experience bar from tree.json, proves at stage 6
 - bar:strip_at_every_junction [locked] verdict none: experience bar from tree.json, proves at stage 6
@@ -345,6 +352,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 653 events (views/history.md; never read whole)
+- the full history: 661 events (views/history.md; never read whole)
 
-cursor: t=2026-11-26T02:20:11Z.1795659611306651821 (modledger.py since --mod GimmeSomeSlack t=2026-11-26T02:20:11Z.1795659611306651821 prints what changed after this packet)
+cursor: t=2026-12-01T06:06:50Z.1796105210144356922 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T06:06:50Z.1796105210144356922 prints what changed after this packet)
