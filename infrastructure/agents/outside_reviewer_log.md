@@ -1108,3 +1108,10 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND   Tue Dec  1 11:14:15 PST 2026
+- files: design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md, src/RimMandrake/Utils/shared_lists.py
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-shared-lists-one-file-per-row/boundary.md`, `src/RimMandrake/Utils/shared_lists.py`, and `src/RimMandrake/Utils/selftest_shared_lists.py` whole. Verified `boundary_check.py`: 7 of 7 promises covered; `selftest_shared_lists.py`: ALL PASS (folder read, bad/twin row `Unreadable`, retired single-file refusal, 4-writer clean merge + same-row conflict, write/read equality + Windows-safe `row_name`, git tree read, digest sensitivity, and real repo folders). Marked both files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
