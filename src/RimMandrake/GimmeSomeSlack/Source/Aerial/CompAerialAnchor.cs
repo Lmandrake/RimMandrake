@@ -375,7 +375,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return v;
         }
 
-        public static LinkVerdict TryLink(CompAerialAnchor a, Thing target)
+        /// <param name="byHand">The Link wire button (the player's own act): each end also coils every broken wire it holds whose
+        /// partner is gone (AerialMath.CordsTakenByLink; owner, walk of 0.3.0 station 48, 2026-12-01: "Wires on ground remain
+        /// despite new linking"). Auto-link passes false and keeps its one-for-one replacement rule, so Wire down still lists
+        /// the losses a replacement did not take back.</param>
+        public static LinkVerdict TryLink(CompAerialAnchor a, Thing target, bool byHand = false)
         {
             LinkVerdict v = Verdict(a, target, out LinkAct act);
             if (v != LinkVerdict.Ok) return v;
@@ -385,11 +389,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 // the old severed pole: the cut span goes back up as one good span and its fallen halves go (Restring), then the
                 // rejoin rule takes down any other cut span whose ends this joins again
                 if (!Restring(a, b)) return LinkVerdict.AlreadyLinked;
+                a.CoilCords(AerialMath.CordsTakenByLink(byHand, a.Info(), a.Cords()));
+                b.CoilCords(AerialMath.CordsTakenByLink(byHand, b.Info(), b.Cords()));
                 ClearRejoinedCuts(a);
                 return v;
             }
             int now = Find.TickManager.TicksGame;
-            // a cable that fell toward this very anchor is the one being strung again
+            // a link by hand clears each end's broken wires of dead partners; any link takes the cable that fell toward this very
+            // anchor (the one being strung again)
+            a.CoilCords(AerialMath.CordsTakenByLink(byHand, a.Info(), a.Cords()));
+            b.CoilCords(AerialMath.CordsTakenByLink(byHand, b.Info(), b.Cords()));
             a.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == b.Position);
             b.fallen.RemoveAll(f => f.cutPartner == -1 && f.toward == a.Position);
             a.links.Add(new SpanLink { other = b, changedTick = now });
@@ -427,6 +436,27 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             foreach ((int p, int q) in AerialMath.CutSpansRejoined(spans, a.thingIDNumber, AerialSettings.rejoinClearsCut))
                 if (reached.TryGetValue(p, out CompAerialAnchor pa) && reached.TryGetValue(q, out CompAerialAnchor qa)) Unlink(pa, qa);
+        }
+
+        /// <summary>The broken wires lying round this anchor, as AerialMath reads them (CordInfo).</summary>
+        internal List<CordInfo> Cords() =>
+            fallen.Select(f => new CordInfo { Partner = f.cutPartner, AimX = f.AimX, AimZ = f.AimZ, TowardX = f.toward.x, TowardZ = f.toward.z }).ToList();
+
+        /// <summary>Coil the fallen cords at these indices of <see cref="fallen"/> (the cable is coiled, not dropped): they leave
+        /// the ground layer, and with them their sparks and shock contacts. Returns how many went.</summary>
+        internal int CoilCords(List<int> idx)
+        {
+            if (idx == null || idx.Count == 0) return 0;
+            int n = 0;
+            foreach (int i in idx.Distinct().OrderByDescending(i => i))
+                if (i >= 0 && i < fallen.Count) { fallen.RemoveAt(i); n++; }
+            if (n > 0 && Spawned)
+            {
+                RM_MapComponent_Aerial comp = Map.GetComponent<RM_MapComponent_Aerial>();
+                comp?.DirtyGround(this);
+                comp?.Notify_SpansChanged();
+            }
+            return n;
         }
 
         public static bool Unlink(CompAerialAnchor a, CompAerialAnchor b)
@@ -508,7 +538,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     validator = t => Of(t.Thing) != null && Verdict(this, t.Thing) == LinkVerdict.Ok,
                 }, t =>
                 {
-                    LinkVerdict v = t.Thing != null ? TryLink(this, t.Thing) : LinkVerdict.NotAnchor;
+                    LinkVerdict v = t.Thing != null ? TryLink(this, t.Thing, byHand: true) : LinkVerdict.NotAnchor;
                     if (v != LinkVerdict.Ok) Messages.Message("Cannot link: " + VerdictText(v, Kind), parent, MessageTypeDefOf.RejectInput, false);
                     else SoundDefOf.Tick_High.PlayOneShotOnCamera();
                 }),
@@ -516,32 +546,42 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 Disabled = links.Count >= MaxLinks && !links.Any(l => l.state == SpanState.Cut && l.other != null),
                 disabledReason = "All " + MaxLinks + " insulators are in use.",
             };
-            if (links.Count > 0)
+            // owner, walk of 0.3.0 station 48, 2026-12-01: "Unlink button should remain even on a lone pole if it has broken wires
+            // hanging, so it can be used to undo them." A dead partner leaves no link behind (PostDeSpawn), only its fallen wires.
+            if (AerialMath.ShowUnlink(Info(), Cords()))
             {
                 yield return new Command_Action
                 {
                     defaultLabel = pipe ? "Unlink pipe span" : "Unlink wire",
                     defaultDesc = pipe
-                        ? "Take down one pipe span: click the pole at its other end (it is lowered and stacked, not dropped)."
-                        : "Take down one wire: click the anchor at its other end. A cut wire's fallen halves go with it (the cable is coiled, not dropped).",
+                        ? "Take down one pipe span: click the pole at its other end (it is lowered and stacked, not dropped). Click a fallen pipe, or this pole, to clear the pipes of a pole that is gone."
+                        : "Take down one wire: click the anchor at its other end. A cut wire's fallen halves go with it (the cable is coiled, not dropped)." +
+                          " A wire whose far anchor is gone: click where it lies, or where that anchor stood; click this anchor to clear them all.",
                     icon = IconUnlink,
                     // owner, walk of 0.3.0 station 48, 2026-12-01: "Unlink Wire then needs to be improved so that you can click on the
                     // old severed pole and the dangerous wires vanish". It was a menu at the cursor; a click on the pole only closed it.
+                    // A broken wire of a dead partner has no pole to click: the ground where it lies, or this anchor itself, is the target.
                     action = () => Find.Targeter.BeginTargeting(new TargetingParameters
                     {
                         canTargetBuildings = true, canTargetPawns = false, canTargetItems = false, mapObjectTargetsMustBeAutoAttackable = false,
-                        validator = t => Of(t.Thing) is CompAerialAnchor o && AerialMath.UnlinkClick(Info(), o.Info()),
+                        canTargetLocations = true,
+                        validator = t => (Of(t.Thing) is CompAerialAnchor o && o != this && AerialMath.UnlinkClick(Info(), o.Info()))
+                                         || AerialMath.UnlinkCordClick(Info(), Cords(), t.Cell.x, t.Cell.z).Count > 0,
                     }, t =>
                     {
-                        if (Of(t.Thing) is CompAerialAnchor o && AerialMath.UnlinkClick(Info(), o.Info()) && Unlink(this, o)) SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                        if (Of(t.Thing) is CompAerialAnchor o && o != this && AerialMath.UnlinkClick(Info(), o.Info()))
+                        {
+                            if (Unlink(this, o)) SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                        }
+                        else if (CoilCords(AerialMath.UnlinkCordClick(Info(), Cords(), t.Cell.x, t.Cell.z)) > 0) SoundDefOf.Tick_Low.PlayOneShotOnCamera();
                     }),
                 };
                 yield return new Command_Action
                 {
                     defaultLabel = "Unlink all",
-                    defaultDesc = "Take down every wire on this anchor.",
+                    defaultDesc = "Take down every wire on this anchor, and clear every broken wire lying here whose far anchor is gone.",
                     icon = IconUnlink,
-                    action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o); },
+                    action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o); CoilCords(AerialMath.OrphanCords(Info(), Cords())); },
                 };
             }
             if (links.Any(l => l.state == SpanState.Cut && l.other != null))

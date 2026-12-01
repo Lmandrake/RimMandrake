@@ -91,6 +91,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public List<int> Linked = new List<int>();
     }
 
+    /// <summary>One fallen cord lying at an anchor, as the unlink rules see it (CompAerialAnchor.FallenCord): Partner = the
+    /// anchor whose cut span it belongs to, -1 = that anchor is dead; Aim = where the wire's end lies (the cut point);
+    /// Toward = the cell of its dead pole (or of the cut, while the partner lives).</summary>
+    public struct CordInfo { public int Partner; public float AimX, AimZ; public int TowardX, TowardZ; }
+
     /// <summary>One span that falls to the floor when its other anchor dies: it lies from Survivor's base
     /// toward the dead anchor's cell (TowardDead).</summary>
     public struct FallenSpec { public int Survivor; public bool TowardDead; }
@@ -338,6 +343,63 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// on the old severed pole and the dangerous wires vanish"). Every other span of either anchor stays.</summary>
         public static bool UnlinkClick(AnchorInfo a, AnchorInfo b) =>
             a != null && b != null && a.Id != b.Id && a.IsAnchor && b.IsAnchor && (a.Linked.Contains(b.Id) || b.Linked.Contains(a.Id));
+
+        // ------------------------------------------------------------------ broken wires of a dead partner (T_LONE_POLE_BROKEN_WIRES_OFFLINE)
+        /// <summary>A fallen cord no span of <paramref name="a"/> can reach: its partner is dead (cutPartner -1, the way
+        /// CompAerialAnchor.PostDeSpawn re-tags it), or it names a partner this anchor no longer holds a span to.</summary>
+        public static bool IsOrphanCord(AnchorInfo a, CordInfo c) => c.Partner == -1 || !a.Linked.Contains(c.Partner);
+
+        /// <summary>The indices of <paramref name="a"/>'s orphan cords (<see cref="IsOrphanCord"/>), in list order.</summary>
+        public static List<int> OrphanCords(AnchorInfo a, IList<CordInfo> cords)
+        {
+            var r = new List<int>();
+            for (int i = 0; i < cords.Count; i++) if (IsOrphanCord(a, cords[i])) r.Add(i);
+            return r;
+        }
+
+        /// <summary>The Unlink buttons show on an anchor that holds a span, or that has a broken wire lying at it (owner, walk
+        /// of 0.3.0 station 48, 2026-12-01: "Unlink button should remain even on a lone pole if it has broken wires hanging, so it
+        /// can be used to undo them").</summary>
+        public static bool ShowUnlink(AnchorInfo a, IList<CordInfo> cords) => a.Linked.Count > 0 || OrphanCords(a, cords).Count > 0;
+
+        /// <summary>How near the straight line from the anchor to a broken wire's end a click must land to take that wire.
+        /// [guess, not measured] the laid cord's slack loops wander about a cell off that line, plus half a cell from the
+        /// clicked cell's centre. The exact targets stay the anchor itself and the cell where the wire's pole stood.</summary>
+        public const float CordClickReach = 1.5f;
+
+        /// <summary>An "Unlink wire" click from <paramref name="a"/> on cell (<paramref name="cx"/>, <paramref name="cz"/>) that
+        /// is no anchor it holds a span to: the orphan cords it takes. On the anchor itself: every one. Elsewhere: each whose
+        /// dead pole stood within one cell of the click, or whose lying wire (anchor to its end) passes within
+        /// <see cref="CordClickReach"/> of it.</summary>
+        public static List<int> UnlinkCordClick(AnchorInfo a, IList<CordInfo> cords, int cx, int cz)
+        {
+            List<int> orphans = OrphanCords(a, cords);
+            if (cx == a.X && cz == a.Z) return orphans;
+            float px = cx + 0.5f, pz = cz + 0.5f;
+            return orphans.Where(i =>
+            {
+                CordInfo c = cords[i];
+                if (Math.Max(Math.Abs(cx - c.TowardX), Math.Abs(cz - c.TowardZ)) <= 1) return true;
+                return SegmentDistance(a.X + 0.5f, a.Z + 0.5f, c.AimX, c.AimZ, px, pz) <= CordClickReach;
+            }).ToList();
+        }
+
+        /// <summary>The orphan cords at one end of a new or restored span that the link coils up. A link made by hand
+        /// (the Link wire button) takes every broken wire of a dead partner at both ends: the crew stringing the new wire
+        /// coils the dead line (the Conductor's reading of the owner's station 48 note, 2026-12-01; his own words on the
+        /// rejoin rule: "Linking should have repaired the old lines."). An auto-link keeps its one-for-one rule
+        /// (CompAerialAnchor.TryLink's exact-cell pickup, then RM_MapComponent_Aerial.TryAutoLink's closest orphan), so the
+        /// Wire down alert still lists the losses a replacement did not take back.</summary>
+        public static List<int> CordsTakenByLink(bool byHand, AnchorInfo end, IList<CordInfo> cords) =>
+            byHand ? OrphanCords(end, cords) : new List<int>();
+
+        private static float SegmentDistance(float ax, float az, float bx, float bz, float px, float pz)
+        {
+            float dx = bx - ax, dz = bz - az, len2 = dx * dx + dz * dz;
+            float t = len2 <= 1e-6f ? 0f : Math.Max(0f, Math.Min(1f, ((px - ax) * dx + (pz - az) * dz) / len2));
+            float ex = ax + t * dx - px, ez = az + t * dz - pz;
+            return (float)Math.Sqrt(ex * ex + ez * ez);
+        }
 
         /// <summary>Auto-link on build: the nearest anchor this one may link to, or -1. Ties break on the lower id.
         /// An anchor that is already wired to a neighbour at least as near as that pick links nothing more: anchors built

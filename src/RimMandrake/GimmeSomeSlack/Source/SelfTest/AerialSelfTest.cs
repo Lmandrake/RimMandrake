@@ -54,6 +54,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             LaunchWarning();
             RejoinClearsCut();
             SeveredPoleClicks();
+            LonePoleBrokenWires();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -625,10 +626,78 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
               !unlinkWire.Contains("FloatMenu"),
               "Unlink wire is a click target on the map (the pole at the span's other end), not a menu at the cursor");
             string linkWire = Regex.Match(gizmos, @"defaultLabel = pipe \? ""Link pipe span"" : ""Link wire"",[\s\S]*?\n            \};").Value;
-            R(linkWire.Contains("Verdict(this, t.Thing) == LinkVerdict.Ok") && linkWire.Contains("TryLink(this, t.Thing)") && linkWire.Contains("SpanState.Cut"),
+            R(linkWire.Contains("Verdict(this, t.Thing) == LinkVerdict.Ok") && linkWire.Contains("TryLink(this, t.Thing, byHand: true)") && linkWire.Contains("SpanState.Cut"),
               "Link wire offers every pole its verdict allows, the old severed pole among them, and stays enabled on a full anchor that holds a cut span");
-            R(gizmos.Contains("action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o); },"),
+            R(gizmos.Contains("action = () => { foreach (CompAerialAnchor o in links.Select(l => l.other).Where(o => o != null).ToList()) Unlink(this, o);"),
               "Unlink all takes down every span of the anchor, cut or up, as before");
+        }
+
+        // ------------------------------------------------------------------ broken wires of a dead partner (T_LONE_POLE_BROKEN_WIRES_OFFLINE)
+        /// <summary>Owner, walk of 0.3.0 station 48, 2026-12-01: "The bombs blew up two of the three poles, leaving the one pole
+        /// having only a Link button with nothing to Link to (no way to clear up the wires). Unlink button should remain even on
+        /// a lone pole if it has broken wires hanging, so it can be used to undo them. ... Wires on ground remain despite new
+        /// linking. ... unlink wire or unlink all does NOT remove the broken wires." His scene as CompAerialAnchor.PostDeSpawn
+        /// leaves it (measured live on his save GSS_48_LONE_POLE_HIS_STATE_20261201_1510: the survivor holds links [] and two
+        /// cords with cutPartner -1): masts A=1 (8,0), B=2 (16,0) dead, C=3 (24,0) alone; C's dead-anchor fall lies toward A's
+        /// cell, the cut half of B-C lies toward the cut at x 20 and is re-tagged toward B's cell.
+        /// RULED OUT (sitting of 2026-12-01): "the halves still belong to a link record whose far end died". There is no record:
+        /// PostDeSpawn deletes the survivor's link and re-tags its halves -1, so every rule keyed on a link missed them.</summary>
+        private static void LonePoleBrokenWires()
+        {
+            void R(bool ok, string msg) { Console.WriteLine("  T_LONE_POLE_BROKEN_WIRES_OFFLINE " + (ok ? "ok   " : "FAIL ") + msg); C(ok, msg); }
+            var cords = new List<CordInfo>
+            {
+                new CordInfo { Partner = -1, AimX = 8.5f, AimZ = 0.5f, TowardX = 8, TowardZ = 0 },     // the A-C span, up when A died
+                new CordInfo { Partner = -1, AimX = 20.3f, AimZ = 0.4f, TowardX = 16, TowardZ = 0 },   // C's half of the cut B-C span
+            };
+            AnchorInfo c = A(3, 24, 0);
+            R(AerialMath.OrphanCords(c, cords).Count == 2, "both broken wires of the lone pole are orphans: no span it holds reaches them");
+            R(AerialMath.ShowUnlink(c, cords), "the lone pole with broken wires lying keeps its Unlink buttons (the old rule showed them only while it held a span)");
+            R(!AerialMath.ShowUnlink(c, new List<CordInfo>()), "a bare pole with no span and no wire lying shows no Unlink button");
+            AnchorInfo cLinked = A(3, 24, 0, 0, 4, 2);
+            var cutHalf = new List<CordInfo> { new CordInfo { Partner = 2, AimX = 20.3f, AimZ = 0.4f, TowardX = 20, TowardZ = 0 } };
+            R(AerialMath.OrphanCords(cLinked, cutHalf).Count == 0, "a cut half whose partner lives is no orphan (Unlink on that partner takes it, as before)");
+            R(AerialMath.OrphanCords(A(3, 24, 0), cutHalf).Count == 1, "a half naming a partner this pole holds no span to is an orphan, whoever that partner was");
+
+            // Unlink wire on the lone pole: a click on the pole itself takes every broken wire
+            var self = AerialMath.UnlinkCordClick(c, cords, 24, 0);
+            R(self.Count == 2, $"Unlink wire, click on the pole itself: both broken wires go (read {self.Count})");
+            var atA = AerialMath.UnlinkCordClick(c, cords, 8, 0);
+            var nearA = AerialMath.UnlinkCordClick(c, cords, 9, 1);
+            R(atA.SequenceEqual(new[] { 0 }) && nearA.SequenceEqual(new[] { 0 }), "a click where dead pole A stood (or the cell beside it) takes A's wire alone");
+            var onWire = AerialMath.UnlinkCordClick(c, cords, 21, 1);
+            R(onWire.Contains(1), "a click on the lying half of B-C takes it");
+            var empty = AerialMath.UnlinkCordClick(c, cords, 24, 8);
+            R(empty.Count == 0, "a click far from every broken wire takes none (the targeter refuses it)");
+            R(AerialMath.UnlinkCordClick(cLinked, cutHalf, 24, 0).Count == 0, "a click on the pole itself never takes a live partner's cut half (its span is unlinked by clicking that partner)");
+
+            // a link by hand from the lone pole coils its broken wires; an auto-link keeps its one-for-one rule
+            AnchorInfo cNew = A(3, 24, 0, 0, 4, 42);
+            R(AerialMath.CordsTakenByLink(true, cNew, cords).Count == 2, "Link wire by hand from the lone pole to a new pole coils both broken wires (the old rule kept every one not aimed at the new pole's cell)");
+            R(AerialMath.CordsTakenByLink(false, cNew, cords).Count == 0, "an auto-link takes no extra wire here (the replacement rule stays one for one, so Wire down still lists the rest)");
+
+            // where the Verse half acts
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            R(dir != null, "found Source/Aerial for the broken-wire bindings");
+            if (dir == null) return;
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string death = Regex.Match(anchor, @"public override void PostDeSpawn\([\s\S]*?\n        \}").Value;
+            R(death.Contains("p.links.RemoveAll(l => l.other == this);") && death.Contains("f.cutPartner = -1;"),
+              "the premise holds: a partner's death deletes the survivor's link and re-tags its halves -1");
+            string gizmos = Regex.Match(anchor, @"public override IEnumerable<Gizmo> CompGetGizmosExtra\(\)[\s\S]*?\n        \}\r?\n").Value;
+            R(gizmos.Contains("if (AerialMath.ShowUnlink(Info(), Cords()))"), "the Unlink buttons are gated on AerialMath.ShowUnlink, not on holding a span");
+            string unlinkWire = Regex.Match(gizmos, @"defaultLabel = pipe \? ""Unlink pipe span"" : ""Unlink wire"",[\s\S]*?\n                \};").Value;
+            R(unlinkWire.Contains("canTargetLocations = true") && unlinkWire.Contains("AerialMath.UnlinkCordClick(") && unlinkWire.Contains("CoilCords("),
+              "Unlink wire takes a click on the ground or the pole itself and coils the broken wires AerialMath.UnlinkCordClick names");
+            string unlinkAll = Regex.Match(gizmos, @"defaultLabel = ""Unlink all"",[\s\S]*?\n                \};").Value;
+            R(unlinkAll.Contains("CoilCords(AerialMath.OrphanCords(Info(), Cords()))"), "Unlink all also coils every broken wire of a dead partner");
+            string tryLink = Regex.Match(anchor, @"public static LinkVerdict TryLink\([\s\S]*?\n        \}").Value;
+            R(tryLink.Contains("bool byHand") && Regex.Matches(tryLink, @"CoilCords\(AerialMath\.CordsTakenByLink\(byHand, ").Count >= 2,
+              "TryLink coils each end's broken wires by AerialMath.CordsTakenByLink");
+            R(gizmos.Contains("TryLink(this, t.Thing, byHand: true)"), "the Link wire button links by hand");
+            string coil = Regex.Match(anchor, @"internal int CoilCords\([\s\S]*?\n        \}").Value;
+            R(coil.Contains("fallen.RemoveAt(") && coil.Contains("DirtyGround(this)") && coil.Contains("Notify_SpansChanged()"),
+              "CoilCords takes the cords off the ground layer and the shock contacts");
         }
 
         // ------------------------------------------------------------------ a link rejoins a cut span (T_REJOIN_CLEARS_CUT_OFFLINE)
