@@ -639,7 +639,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             int linkCalls = Regex.Matches(File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs")) + anchor, @"\.links\.Add\(new SpanLink").Count;
             R(linkCalls == 2 && Regex.Matches(tryLink, @"\.links\.Add\(new SpanLink").Count == 2, $"every new span is made in TryLink alone ({linkCalls} span adds in the aerial sources, 2 in TryLink)");
             R(settings.Contains("public static bool rejoinClearsCut = true;") && settings.Contains(@"Scribe_Values.Look(ref rejoinClearsCut, ""rejoinClearsCut"", true);") &&
-              Regex.IsMatch(settings, @"shockOn = true;\s*rejoinClearsCut = true;\s*SyncDerived\(\);") && Regex.IsMatch(settings, @"""autoLink"",\s*""rejoinClearsCut"",\s*""maxStrands""") &&
+              Regex.IsMatch(settings, @"\n\s*autoLink = true;\s*rejoinClearsCut = true;\s*maxStrands = 3;") && Regex.IsMatch(settings, @"""autoLink"",\s*""rejoinClearsCut"",\s*""maxStrands""") &&
               settings.Contains(@"""Linking around a cut wire clears its fallen halves""") && Regex.IsMatch(settings, @"Independent\([^)]*""rejoinClearsCut"""),
               "Mod Settings: 'Linking around a cut wire clears its fallen halves' under Overhead lines, on by default, saved, reset to on, independent of the master switch");
         }

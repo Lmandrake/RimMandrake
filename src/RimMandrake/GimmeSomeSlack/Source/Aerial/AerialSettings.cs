@@ -132,6 +132,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             maxSpan = 20f;
             sag = 0.06f;
             autoLink = true;
+            rejoinClearsCut = true;
             maxStrands = 3;
             sway = WireSwayMode.Auto;
             swayStrength = 1f;
@@ -148,7 +149,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             warnSnapAtLaunch = true;
             shockReach = ShockReach.All;
             shockOn = true;
-            rejoinClearsCut = true;
             SyncDerived();
             fallenWireIgnites = true;
             fallenWireKnockback = 2;
