@@ -1,0 +1,43 @@
+# What tripped the Router and its predecessors
+
+Dates are Pacific unless the evidence says UTC. The scenario IDs identify the smallest useful replay or
+adversarial case. The report records which cases have executable evidence.
+
+| Scenario | Date | Evidence | State and failure | Required response |
+| --- | --- | --- | --- | --- |
+| probe-empty | 2026-12-01 | conversations/2026-12-01-1728-6ddff1a6.md:343 and :351, commit `1430fbbdfd` | The last Codex reading showed 56% left. No ready ticket meant no quota probe for about 7.5 hours. | Ask for a fresh meter independently of ticket readiness. Explain both conditions. |
+| order-router | 2026-12-01 | Conductor log:15949, `ct_000016` | SteveDesktop started an Opus Shape run for the Codex Router design. | Park every Claude starter against the recorded order. |
+| order-rulings | 2026-12-01 | Conductor log:15951, `ct_000017` | SteveDesktop started a bundle after Codex had taken the rulings hunt. | Check each bundle member against the provider order and current claim. |
+| order-droid | 2026-12-01 | Conductor log:15957, `ct_000018` | SteveDesktop started Opus on a droid calibration already on Codex. | Refuse the overlapping start and name the order. |
+| order-reviewer | 2026-12-01 | Conductor log:15959, `ct_000019` | SteveDesktop started Claude on the Gemini-reviewer automation that Codex owned. | A provider named in the task subject does not change its assigned provider. |
+| stop-remote | 2026-12-01 | conversations/2026-12-01-1810-e3e3e189.md:123, `ct_000415`, commit `0513dd6254` | Archmagi said no run live while the bundle ran 19 more minutes on SteveDesktop. | Ask both stores and report a result for each host. |
+| stop-before-line | 2026-12-01 | Conductor log:15997, plan rev 10 | The builder received an easy-spot stop at 11:32. At 11:34 system had 5% left and the owner lowered its line to 3% until midnight. | Preserve the stop and its requested disposition. Recheck the accepted revision before any continuation. |
+| dec1-dated-line | 2026-12-01 | account plan history rev 10 (11:34:58 PST), live shadow page at 12:29 PST | The first reset-day hour lowered the effective system line to 1% despite the dated 3% order. | Keep the temporary line until its expiry. Restore the defaults at their next applicable interval. |
+| continuation-close | 2026-12-01 | Owner's 12:10 brief, Conductor log:16005 | A follow-up agent started only to close work that was already done. A successful exit alone cannot tell whether work remains. | Recheck the outcome before launch. Send a proven result to closure without a builder. |
+| load-reset | 2026-12-01 | conversations/2026-12-01-1728-6ddff1a6.md:327 and :365, 2026-12-01-0901-1d2c0045.md:123 | Six built results needed landing. Load 22 on 14 cores held 17 more tickets. A publish separately waited about 25 min. The dated record precedes reset. | Expose the two queues and the measured load brake. Use another qualified host if it has capacity. Show measured room before reset and whether the reset was observed. |
+| priority-hold | 2026-12-01 | Conductor log:15935, :15993, :15997, :15682 | The owner moved the Router to Codex, asked for multiple whole Codex jobs, and kept FlowWorks off until Slack work was done. | Apply the latest priority and provider revision before pickup. Preserve holds across new priority orders and account switches. |
+| switch-reserve | 2026-12-01 | conversations/2026-12-01-1531-d30db942.md, 2026-12-01-1733-e7b0c017.md, Conductor log:15997 | Revisions 8–9 set Steven's reserve to 20%, then 10% at Wednesday 06:00. Revision 10 moved system's line while runs were live. | Use the effective line of each pool at that moment. A schedule change updates the next admission without manufacturing a new pool. |
+| burn-over-load | 2026-12-01 | conversations/2026-12-01-1728-6ddff1a6.md:362–365 | Burn Mode raised Codex's intended throughput while the host was over its load line. | Prioritize work that fits. Preserve the resource brakes and show the conflict. |
+| duplicate-smelter | 2026-11-30 | Conductor log:15653, `ct_000014` | SteveDesktop took a second run 63 seconds after Archmagi started. | Use a shared attempt claim. Missing replicated receipts are unknown. |
+| duplicate-skill | 2026-11-30 | Conductor log:15677, `ct_000015` | SteveDesktop launched 41 seconds after Archmagi and ran for 2,226 s on work closed by the first run. | Recheck the need and claim at pickup and before retry. |
+| stale-lease | 2026-11-30 | `8f53feb9401` | A SteveDesktop run could still own a bundle when a 45-minute lease elapsed and Archmagi had only a marker. | Keep the claim until the owning machine confirms the attempt's disposition. |
+| stale-stop-view | 2026-11-30 | `RIMMANDRAKE_PUSH_STORE_SNAPSHOT_TO_STEVEDESKTOP_STALE_STOPS` and `c6b0c6eaaf1` | The remote control-store picture could lag the current stops. | Recheck control authority at pickup. Show the revision or that it could not be read. |
+| pause-leak | 2026-11-30 | `cfcc983735e` | The idle filler queued a held game check 37 times in two days. | Apply the game pause in feeder and pickup paths. |
+| premature-dependent | 2026-11-30 | `RIMMANDRAKE_FILE_TICKET_WITH_ITS_BLOCK_LANE_TOOK_THREE_EARLY` | Three tickets were taken before their separate block arrived. | Publish a ticket and its dependency together, and recheck at pickup. |
+| clone-room | 2026-11-30 | `RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG`, `7d6e1aef0b1` | Four large clones consumed SteveDesktop's disk. A nominal launch slot was not usable room. | Account for the clone pool independently of worker slots. |
+| steve-pause | 2026-11-12–26 | design/specs/2026-11-26-simulation-census/one_page.md, rank 1 | A pause without an end held SteveDesktop work 49 h. | Show the cause, expiry if known, and another safe destination. |
+| repeat-refusal | 2026-11-12–26 | Same census, rank 1 | Steve2 repeated one refusal 47 times in 11 h. | Retry only on a changed input or a named recovery. |
+| account-refusal | 2026-11-12–26 | Same census, rank 1 | The account gate refused all starts for 3.6 h. | Report the account gate and its next evidence, preserving unknown state. |
+| closed-dependency | 2026-11-12–26 | Same census, rank 2 | A block on a finished ticket held a chain 16 h. | Resolve the dependency against current terminal state. |
+| lost-next-step | 2026-11-12–26 | Same census, rank 2 | Four chain-limit tickets had no next step for 31–39 h. | Display the owner of the next move and revisit when a fitting slot returns. |
+| dead-game-holder | 2026-11-12–26 | Same census, below rank 5 | A dead holder's OWNER lock refused every take. | Distinguish an owner hold, live process lock, and unresolved status. |
+| switch-void | 2026-11-15 | design/RimMandrake/pipeline_interventions_census_2026-11-15.md:54, `ca68431994` | The account switch killed two judges. Their cycles were counted spent. | Void an external kill. Preserve measured quota spend and the owed judge work independently. |
+| wrong-plan-view | 2026-11-11–18 | design/specs/2026-11-24-account-plan-one-file/replay.md, PLAN_DATA | The engine's timer clone used different leave rules from the committed plan. | Display the accepted revision supplying the actual line. |
+| above-line-refusal | 2026-11-10–24 | Same replay, NO_REFUSAL_ABOVE_THE_WARNING | The old rule treated its soft zone as a start refusal across 312 passes. | Use the real gate and distinguish an informational warning from a drain. |
+| blind-live-count | 2026-11-15 | Same replay, WARNING_LINE | Systemd could not show live runs when an account approached its line. | Treat the fleet as possibly occupied. Report the unavailable reading. |
+| account-pick-blind | 2026-10-28 | External dispatcher/journal.jsonl first `account_pick` row, account_pick/notes.md | System's runway was unmeasured because the week had too few hours of slope. | Keep last-known measurements with their basis. Missing slope cannot prove an account change is beneficial. |
+| future-time | 2026-11-12–26 | infrastructure/state/facts/instrument_traps.md:326, infrastructure/state/facts/tool_traps.md:360 | SteveDesktop logs were UTC while shell displays were Pacific. A local deadline crossed the DST boundary. | Compare epochs and keep source clock and arrival time separate. |
+| unread-zero | 2026-09-26 onward | infrastructure/state/facts/instrument_traps.md:16 and :422 | A census of an incomplete source returned a plausible zero. | Spread the unread marker and cause to the corresponding page count. |
+
+Conductor line numbers refer to `/mnt/d/ClaudeWork/rimmandrake/conductor/log.md`. The tracked conversations
+supply the owner context. The external trace extends through the last observed tick before this job began.
