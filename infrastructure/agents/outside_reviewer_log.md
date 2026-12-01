@@ -539,3 +539,27 @@ Outcome: CLEAN
   - 14 ExplosiveKnockback Python selftests with `RM_DOOR_NO_LIVE_READS=1`: `landing_cover_order`, `landing_job_search`, `no_haul_back_for_stack_in_flight`, `save_in_air`, `scene_goods_forbidden`, `carry_static`, `hook_scope`, `stage3_scenes`, `stage6_visit1`, `stage6_visit2`, `pit_fetch`, `journal_jolt`, `goods_obstacles` ALL PASS; `proofgate` R1/D1/C1/R2/S1/G1 PASS (P1 unmeasured on macOS due to missing `wslpath`)
 - Verdict: CLEAN
 - Clean marks recorded: all 3 files; `fresh_reader.py holds aeb2e0ad34 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_B0EFF1A6CC_WITH_FRESH_EYES
+- Time: 2026-11-30 23:02 PST
+- Fix SHA: b0eff1a6cc
+- Files checked:
+  - src/RimMandrake/Utils/testq/ingest.py (read whole, 1281 lines)
+- Checks run:
+  - `selftest_testq_retest.py`, `selftest_testq_unmeasured.py`, `selftest_testq_invalid_guard.py` -> ALL PASS (`RM_DOOR_NO_LIVE_READS=1`)
+  - `selftest_ingest.py` -> all unit/in-process checks PASS (subprocess `cli.py` calls hit macOS-only `FileNotFoundError: '/proc/self/cgroup'` in `own_cgroup.py`)
+  - Direct in-process verification of `self_healing`, `repair_history` (including unreadable JSON tracking), and `repair_prose` (OWNED vs non-OWNED) -> ALL PASS
+- Verdict: CLEAN
+- Clean marks recorded: `src/RimMandrake/Utils/testq/ingest.py`; `fresh_reader.py holds b0eff1a6cc ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_1DE74EBD9E_WITH_FRESH_EYES
+- Time: 2026-11-30 23:16 PST
+- Fix SHA: 1de74ebd9ed3
+- Files checked:
+  - src/RimMandrake/rimflow/outside_review_lander.py (read whole, 483 lines)
+  - src/RimMandrake/rimflow/selftest_outside_review_lander.py (read whole, 388 lines)
+- Checks run:
+  - `python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` -> ALL PASS (rc=0)
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_outside_review_lander.py` -> ALL PASS (rc=0)
+- Verdict: CLEAN
+- Clean marks recorded: both files; `fresh_reader.py holds 1de74ebd9ed3 ...` rc=0.
