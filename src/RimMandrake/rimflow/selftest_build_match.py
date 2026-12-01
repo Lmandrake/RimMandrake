@@ -541,6 +541,23 @@ def cli_checks(tmp):
     check(r.returncode == 1 and "min_t" in r.stdout and "game build" in r.stdout and "read 2" in r.stdout,
           "`build_match.py check` exits 1 naming the row to re-run and its reason: rc %d %s" % (
               r.returncode, r.stdout.strip().splitlines()[-1:] if r.stdout.strip() else r.stderr[-200:]))
+    import contextlib, io
+    mod = sys.modules[__name__]
+    saved_fails, saved_cases = list(FAILS), list(CASES)
+    try:
+        FAILS.clear()
+        CASES[0] = 0
+        fake = subprocess.CompletedProcess([], 1, "0 of 1 mutants caught\n", "")
+        with contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(sys, "argv", [os.path.abspath(__file__)]), \
+                patch.object(subprocess, "run", return_value=fake), \
+                patch.object(mod, "io_checks"), patch.object(mod, "compare_checks"), \
+                patch.object(mod, "cli_checks"), patch.object(mod, "tick_walk_checks"):
+            bare_rc = main()
+    finally:
+        FAILS[:] = saved_fails
+        CASES[:] = saved_cases
+    check(bare_rc == 1, "bare run exits 1 when --mutants fails even if every check passes (rc %s)" % bare_rc)
 
 
 def tick_walk_checks(tmp):
@@ -548,6 +565,7 @@ def tick_walk_checks(tmp):
     import deploy_custom_mods as D
     import maturation as M
     import maturation_dispatch as MD
+    import scratch_clone
 
     root = os.path.join(tmp, "tick")
     mod = "Comp"
@@ -599,12 +617,17 @@ def tick_walk_checks(tmp):
         with patch.object(sys, "argv", argv), patch.object(D, "_MODS", [mods]), patch.object(D, "_CONFIG", [config]), \
                 patch.object(D, "_is_real_game", return_value=False), patch.object(D, "mod_dirs", return_value=[]), \
                 patch.object(D, "load_holds", return_value=[]), patch.object(D, "folded_refusal"), \
+                patch.object(D, "widen_slim_clone", return_value=None), \
                 patch.object(D.biomes_compose, "folded_ids", return_value=[]), \
                 patch.object(D.biomes_compose, "build", return_value=("RimMandrake.Biomes", staged, [])), \
                 patch.object(D, "_run", side_effect=run):
             return D.main()
 
-    check(compose_apply(lambda: None, apply=False) == 0 and not os.path.exists(stamp),
+    with patch.object(scratch_clone, "is_slim", return_value=False) as slim_check:
+        plan_rc = compose_apply(lambda: None, apply=False)
+    check(slim_check.call_count == 0,
+          "compose_apply never inspects or widens the caller's live clone (%d call(s))" % slim_check.call_count)
+    check(plan_rc == 0 and not os.path.exists(stamp),
           "a compose plan leaves the walk build stamp alone")
     check(compose_apply(lambda: None) == 0 and os.path.isfile(stamp) and
           json.load(open(stamp, encoding="utf-8"))["mod_hash"] == h,
@@ -843,7 +866,7 @@ def main():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("%d of %d checks failed" % (len(FAILS), CASES[0]))
-    return 1 if FAILS else 0
+    return 1 if (FAILS or mutants_rc) else 0
 
 
 if __name__ == "__main__":
