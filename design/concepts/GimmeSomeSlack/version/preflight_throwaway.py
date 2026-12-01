@@ -51,6 +51,16 @@ REPAIRS = [
          flaw="it globbed owner_look_defects_*.md only and never saw his walk record gss_walk_20261120.md: a blind pass",
          repair="every numbered row of a gss_walk_*.md 'His points' table counts",
          red="the committed 0.1.0 table: refuse (16 walk rows unplaced); GSS_PREFLIGHT_PLANT=1: refuse", green="0.1.1 table: pass (18 placed)"),
+    dict(check="inventory_evidence_exists", sitting="RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE",
+         flaw="it read every reference but ITEM: as a bare path, so the real 0.3.0 references 'commits ac9d96bf60, b1c4092b41' "
+              "and 'AerialSelfTest.cs (FallenTouchdown)' read missing",
+         repair="'commit(s) <sha>[, <sha>]' is real when each is a commit here; '<path> (<symbol>)' when the file holds the symbol",
+         red="GSS_PREFLIGHT_PLANT=1: refuse, naming 'commits ac9d96bf60, 0000000badc0' and 'AerialSelfTest.cs (PlantedNoSuchSymbol)'",
+         green="real 0.3.0 record: pass (n=99)"),
+    dict(check="built_mod_offline_deciders_run", sitting="RIMMANDRAKE_STEWARD_GIMMESOMESLACK_PREFLIGHT_STAGE_RUN_THREE",
+         flaw="a test row with no runs_today (T_CORD_ENTERS_HOLE_OFFLINE) crashed the run with KeyError",
+         repair="a row with no runs_today reads as not run", red="0.3.0 table before the repair: KeyError, no record",
+         green="0.3.0 table: T_CORD_ENTERS_HOLE_OFFLINE listed as not run"),
 ]
 
 
@@ -108,15 +118,25 @@ check("named_files_exist", not missing_files and not missing_dirs, sum(1 + len(v
 LEDGER_IDS = set()
 for f in glob.glob("infrastructure/state/ledger/events/*.jsonl"):
     LEDGER_IDS.update(re.findall(r'"id":"([^"]+)"', open(f, encoding="utf-8").read()))
-ev_missing = []
-for i in rec["inventory"]:
-    for e in i.get("impl_evidence") or []:
-        if e.startswith("ITEM:"):
-            iid = e[5:]
-            if iid not in LEDGER_IDS:  # many old items live only in the ledger, with no prose file
-                ev_missing.append("%s: %s" % (i["id"], e))
-        elif not os.path.exists(re.sub(r":\d+$", "", e)):  # a path may carry :line
-            ev_missing.append("%s: %s" % (i["id"], e))
+def ev_real(e):
+    """One impl_evidence reference is real: ITEM:<id> in the ledger; 'commit(s) <sha>[, <sha>]' each a commit here;
+    '<path> (<symbol>)' the path exists and holds the symbol; else a path that may carry :line."""
+    if e.startswith("ITEM:"):
+        return e[5:] in LEDGER_IDS  # many old items live only in the ledger, with no prose file
+    m = re.match(r"^commits?\s+([0-9a-f]{7,40}(?:\s*,\s*[0-9a-f]{7,40})*)$", e)
+    if m:
+        return all(subprocess.run(["git", "cat-file", "-e", s + "^{commit}"], capture_output=True).returncode == 0
+                   for s in re.split(r"\s*,\s*", m.group(1)))
+    m = re.match(r"^(\S+) \(([A-Za-z_][A-Za-z0-9_.]*)\)$", e)
+    if m:
+        return os.path.isfile(m.group(1)) and m.group(2) in open(m.group(1), encoding="utf-8", errors="replace").read()
+    return os.path.exists(re.sub(r":\d+$", "", e))
+
+
+if PLANT:  # the two forms ev_real learned on 2026-11-30, each with a reference that is not real
+    rec["inventory"][0]["impl_evidence"] = rec["inventory"][0]["impl_evidence"] + [
+        "commits ac9d96bf60, 0000000badc0", G + "Source/SelfTest/AerialSelfTest.cs (PlantedNoSuchSymbol)"]
+ev_missing = ["%s: %s" % (i["id"], e) for i in rec["inventory"] for e in i.get("impl_evidence") or [] if not ev_real(e)]
 check("inventory_evidence_exists", not ev_missing, sum(len(i.get("impl_evidence") or []) for i in rec["inventory"]),
       line="; ".join(ev_missing), evidence="record.json impl_evidence names a path or item that does not exist",
       smallest_fix="correct the reference in record.json (a fact, not a bar)", return_to="1")
@@ -126,14 +146,14 @@ deciders = {t for b in BARS for t in b["decides"] if t in TESTS}  # an unlisted 
 absent = sorted(t for t in deciders if TESTS[t]["kind"] != "offline" and TESTS[t]["kind"] != "look" and not TESTS[t].get("entry_exists"))
 check("built_mod_decider_entries_exist", not absent, len([t for t in deciders if TESTS[t]["kind"] not in ("offline", "look")]),
       line=", ".join(absent), evidence="scenes.json names entry points that are not defined: 'def <entry>(' occurs 0 times in the named file",
-      smallest_fix="Stage 3 builds the entry points (item GSS_SCENES_BUILD_EVERY_CORD_A_FOIL, live), each red first",
+      smallest_fix="Stage 3 builds the entry points, each red first",
       return_to="3")
-spec_off = sorted(t for t in deciders if TESTS[t]["kind"] == "offline" and not TESTS[t]["runs_today"].get("ran"))
+spec_off = sorted(t for t in deciders if TESTS[t]["kind"] == "offline" and not (TESTS[t].get("runs_today") or {}).get("ran"))
 check("built_mod_offline_deciders_run", not spec_off, len([t for t in deciders if TESTS[t]["kind"] == "offline"]),
       line=", ".join(spec_off), evidence="specified at this lock, not built", smallest_fix="Stage 3 builds them, red first",
       return_to="3")
-red = sorted(t for t, v in TESTS.items() if v["kind"] == "offline" and v["runs_today"].get("ran") and v["runs_today"].get("result") != "PASS")
-check("built_offline_tests_green", not red, sum(1 for v in TESTS.values() if v["kind"] == "offline" and v["runs_today"].get("ran")),
+red = sorted(t for t, v in TESTS.items() if v["kind"] == "offline" and (v.get("runs_today") or {}).get("ran") and (v.get("runs_today") or {}).get("result") != "PASS")
+check("built_offline_tests_green", not red, sum(1 for v in TESTS.values() if v["kind"] == "offline" and (v.get("runs_today") or {}).get("ran")),
       line=", ".join(red), evidence="ran red today" + "".join("; %s is filed as %s" % (t, TESTS[t]["known_red"]) for t in red if TESTS[t].get("known_red")),
       smallest_fix="fix the mod, or (a flawed criterion) the neutral fixer repairs the bar with the owner; never loosen the test",
       return_to="3")
