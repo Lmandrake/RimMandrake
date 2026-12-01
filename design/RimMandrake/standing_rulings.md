@@ -3646,12 +3646,16 @@ offline and online tests, reloading context when needed. Then, instant judges as
 fixers and then transform into fresh blind judges and so on until you're ready for a human walk. Document up that
 whole wave of improvements we've dreamed up and have it deeply reviewed. Also, have gpt look it over as well"*
 
-The evidence (measured 2026-12-01 on the last three versions that went through the pipeline; scripts in
-`D:\ClaudeWork\scratch\reportcards`): no run of Gimme Some Slack 0.2.0 (16 runs) or Pyrelands 0.2.0 (10 runs)
-crossed a stage; 7 of 16, 4 of 10 and 23 of 104 (FlowWorks 0.1.0) runs were steward runs at a stage boundary; the gap
-from the end of one work run to the start of the next at a stage move was 23 to 412 minutes on Gimme Some Slack 0.2.0.
-A fork of a prepared judge session judged one real code fix for 65k to 70k weighted tokens against 208k from a cold
-start (`design/specs/2026-12-01-stages-are-report-cards/fork_readings.json`).
+The evidence was measured on 2026-12-01, on the last three versions that went through the pipeline. The scripts are
+in `D:\ClaudeWork\scratch\reportcards`.
+
+- No run of Gimme Some Slack 0.2.0 (16 runs) or Pyrelands 0.2.0 (10 runs) crossed a stage.
+- A steward run is a run that confirms the exit of one stage and moves the mod to the next stage. Steward runs were
+  7 of 16 runs (Gimme Some Slack 0.2.0), 4 of 10 (Pyrelands 0.2.0) and 23 of 104 (FlowWorks 0.1.0).
+- On Gimme Some Slack 0.2.0, the gap at a stage move was 23 to 412 minutes. The gap is from the end of one work run to
+  the start of the next.
+- A fork of a prepared judge session judged one real code fix for 65k to 70k weighted tokens. The same judgement
+  from a cold start cost 208k (`design/specs/2026-12-01-stages-are-report-cards/fork_readings.json`).
 
 What he ruled:
 
@@ -3667,8 +3671,9 @@ What he ruled:
 - A judge that refuses the work may then ask the builder, find the fix and make it, test first. A new judge then
   validates the result. The new judge has no exchange with the builder before its decision. The loop repeats until a
   judge passes the work.
-- The new judge may be the same judge taken back to before its look. That is built as a fork of a prepared judge
-  session: a session that has read its brief, the bars and the rules, and holds no evidence of the work.
+- The new judge may be the same judge taken back to before its look. The judge taken back is built as a fork of a
+  prepared judge session. A prepared judge session has read its brief, the bars and the rules, and holds no evidence
+  of the work.
 - Blind review stays. No builder judges its own work. No judge sees the builder's reasoning before its decision. A
   fix is validated by a judge that did not make it.
 

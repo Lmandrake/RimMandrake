@@ -737,11 +737,15 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 ## A stage is a report card; a run does not end for a stage
 
 - A stage of the Maturation Pipeline is a report card. Its exit condition is a check, and a program reads it.
-- A complete card is not a reason to end a run, to start a new run, to read the mod again or to load the game again.
+- A complete card is not a reason to end a run or to start a new run. A complete card is also not a reason to read
+  the mod again or to load the game again.
 - One builder run holds a mod version from its first build card until its cards are complete or the run meets a real
   stop. A full context is not a stop: the run saves its state, and a fresh session of the same run goes on.
-- A real stop is one of these: his hold, a `pipe off`, the account line, a system failure, or nothing left but his
-  walk or one of his other four acts.
+- A real stop is one of these:
+  - his hold or a `pipe off`;
+  - the leave line of the account (the level at which the account plan, `./acct`, ends the runs on that account);
+  - a system failure;
+  - nothing left but his walk or one of his other four acts.
 - A judge is a separate context that is started beside the run. The run does not end to make room for the judge.
 - A judge that refuses the work fixes the fault, test first. A new judge that saw nothing of the fix or of the
   fixer's reasoning then validates the result. The loop repeats until a judge passes the work.
