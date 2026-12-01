@@ -13,17 +13,17 @@
   "test_blob": "39ea3b4360cbee8337798b179acd787553dfd7e3"
  },
  "T_CORE": {
-  "at": "2026-11-25T12:29:29Z",
+  "at": "2026-12-01T16:55:14Z",
   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
-  "last": "5917/5921 checks passed",
-  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n@@ -693,7 +693,7 @@\n                     LastPending++;\n                     continue;\n                 }\n-                if (LastLaidOnCaller > 0 && System.Diagnostics.Stopwatch.GetTimestamp() >= layUntil)\n+                if (LastLaidOnCaller > 0 && LastLaidOnCaller % 4 == 0 && System.Diagnostics.Stopwatch.GetTimestamp() >= layUntil)\n                 {\n                     // over the lay budget: keep showing this edge's previous piece (not cached under the new key) until a later Build\n                     if (shown.TryGetValue(ekey, out LaidPiece prev)) { outp.Add(prev); shownNext[ekey] = prev; }\n",
+  "last": "6020/6023 checks passed",
+  "patch": "diff --git a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\nindex f7836ac9620..4479d4a6ffa 100644\n--- a/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs\n@@ -2894,8 +2894,7 @@ namespace RimMandrake.GimmeSomeSlack.Core\n                 VId v = atA ? e.A : e.B;\n                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];\n                 if (nd.Type != NodeType.Junction || !far.IsMachine || far.Machine == null || far.Machine.Foot\n-                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips\n-                    || CordEntry.AtCorners(far.Machine.DefName)) continue;   // a corner-entry device: its lead comes in at a corner (NubSkipsCorners)\n+                    || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) != PileArt.Strips) continue;\n                 V2 ad = ArmDir(g, e, atA);\n                 var arm = new Cell((int)ad.X, (int)ad.Z);\n                 if (!g.MachineArmsOf(v).Contains(arm)) continue;\n@@ -2933,11 +2932,8 @@ namespace RimMandrake.GimmeSomeSlack.Core\n             {\n                 VId v = atA ? e.A : e.B;\n                 CordNode nd = g.Nodes[v], far = g.Nodes[atA ? e.B : e.A];\n-                // NubSkipsCorners (GSS 0.3.0 walk, station 47, 2026-12-01): the arm's straight plug lands on the middle of the\n-                // device's side, the pipe port of a device that declares CordEntryMode.Corners; its lead takes the routed lay to the corner\n                 if (nd.Type != NodeType.Junction || nd.IsBlob || !v.IsCellish || !far.IsMachine || far.Machine == null\n-                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips\n-                    || CordEntry.AtCorners(far.Machine.DefName)) continue;\n+                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips) continue;\n                 V2 a = ArmDir(g, e, atA);\n                 if (!g.MachineArmsOf(v).Contains(new Cell((int)a.X, (int)a.Z))) continue;\n                 MachineInfo m = far.Machine;\n",
   "patch_files": [
    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
   ],
-  "patch_sha": "6811fbe785307ab9",
+  "patch_sha": "92cea2e8c88caa4b",
   "rc": 1,
-  "test_blob": "66996cc51098614aa14db5c62bca60e7a0bcc423"
+  "test_blob": "656d12448a20d0c0e7bfc9304b8967f197963ac2"
  },
  "T_FALLEN_CURVE_OFFLINE": {
   "at": "2026-12-01T10:03:19Z",
