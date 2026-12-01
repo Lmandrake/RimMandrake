@@ -4,17 +4,19 @@
 `RIMMANDRAKE_MAKE_STAGES_REPORT_CARDS_ONE_RUN_COMPLETES_NO_REBIRTH`. His rulings: the OWNER notes of 12:16 AM and
 about 12:19 AM PST 2026-12-01 on that item, and of about 12:12 AM on
 `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE` (`design.md` §1 holds each one word for word).
+Merged once with the blind review (`blind_review.md`) on 2026-12-01.
 
 Code that this page will name when the tickets of `design.md` §14 land:
 
 - `src/RimMandrake/rimflow/judge_beside.py` (new): the room, prepare, look, the judge loop, the blindness check.
 - `src/RimMandrake/rimflow/maturation.py`: a card completes by a program.
-- `src/RimMandrake/rimflow/maturation_dispatch.py`: the tick's launch decision (`decide`), the ceiling by card, the
-  void of an attempt.
+- `src/RimMandrake/rimflow/maturation_dispatch.py`: the tick's launch decision (`decide`), the stop order, the
+  progress reading, the void of an attempt, the ceiling by card.
 - `src/RimMandrake/rimflow/detached_helper.py`: the reload inside the unit.
+- `src/RimMandrake/rimflow/fresh_reader.py`, `fast_add.py`: no second read of a fix that a look has read.
 - `src/RimMandrake/rimflow/overmeasure.py`: looks and reloads.
 
-PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT is the first of six build items of this page.
+PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT is the first of six build items of this page.
 
 Each promise is owed a test of the same name in one tests file, `src/RimMandrake/rimflow/selftest_report_cards.py`.
 That file is not written yet. Each promise names the item that builds it as `(PLANNED: <ITEM>)`.
@@ -22,19 +24,26 @@ That file is not written yet. Each promise names the item that builds it as `(PL
 an item writes the tests of its promises, sees each one red on a planted fault, and removes its marks. `./publish`
 refuses a page whose promise has no mark and no test. So the red state of each build ticket is its mark on this page.
 
+Every test of this page runs offline: the real code against planted facts, a fake clock, a fake judge that returns
+planted verdicts, a fake game lock and a folder that stands in for a room. No test needs a model call or a game.
+
 ## ACCEPTS (the only inputs these parts are built for)
 
-- **an-advancing-mod-with-locked-bars.** A mod on the advancing list with a locked Design Version, its test table and
-  its exit readings (`maturation.py`), not on his hold.
-- **a-look-request.** `judge_beside.py look <Mod> <kind> --scope <line items> --sha <commit> [--evidence <folder>]`,
-  where each line item is in the mod's test table, the commit is on origin/main, and the evidence folder is under the
-  mod's capture folder and holds no link.
+- **an-advancing-mod-with-locked-bars.** A mod on the advancing list with a locked Design Version, its test table
+  (with `round_scope` and the paths that each check reads) and its exit readings (`maturation.py`), not on his hold.
+- **a-look-request.** `judge_beside.py look <Mod> <kind> --sha <commit>`, where the commit is on origin/main. The
+  request names no scope and gives no evidence.
+- **a-scene-contract.** For a look at a live game: the scene's contract or the walk station, which names each
+  capture and state read of the scene.
 - **a-prepared-judge-session.** A session id with the sha256 of its transcript, the reading list that it was prepared
   from, the model, and the time of its last request, as `judge_beside.py prepare` records them.
-- **a-verdict.** The judge's answer in the fixed shape: PASS, or REFUSE with each Problem as (line item, promise or
-  bar, the concrete case: input and wrong result).
+- **a-calibration-status.** The status of the brief of each kind of look (UNTESTED, CALIBRATED or FAILED), as
+  `refusal_contract.py` reads it.
+- **a-verdict.** The judge's answer in the fixed shape: PASS, or REFUSE with each Problem as a record of the refusal
+  contract with the key of its fault.
 - **a-fix-with-its-test.** A commit on origin/main by a fixer, with one test that was red on the judged commit and is
   green on the fix.
+- **a-run's-recorded-acts.** The rows, looks, published fixes and progress notes of a live run, each with its time.
 - **a-run-state-file.** The builder run's state file and its `PROGRESS:` notes, as `roles/builder.md` §Your context
   describes them, with the game state in the mod ledger's `session.checkpoint`.
 - **card-marks.** One line from the builder run each time it turns to a card (mod, card, time).
@@ -44,8 +53,9 @@ refuses a page whose promise has no mark and no test. So the red state of each b
 - **a-judge-that-goes-outside-its-room.** The room closes the ways in by what it holds. Where the machine cannot keep
   the judge's unit from reading the builder's clone, a judge that opens a full path outside the room is not stopped.
   The transcript check after the look names only what a tool call shows.
-- **a-work-file-that-carries-the-builder's-reasoning.** A comment or a document in the mod that tells the judge why
-  the builder thinks the work is right is read by the judge as part of the work.
+- **a-work-file-that-carries-reasoning.** A comment or a document in the mod that tells the judge why the builder
+  thinks the work is right, and a fixer's test that is named for the judge's finding, are read by the next judge as
+  part of the work.
 - **two-builder-runs-on-one-mod-by-hand.** A hand launch of a second builder run on a mod is not stopped by this page
   (the launcher's one-run fence stops the tick's own launches).
 - **a-prompt-cache-that-died.** A fork after the cache life costs about as much as a cold start. Nothing fails; the
@@ -56,8 +66,13 @@ refuses a page whose promise has no mark and no test. So the red state of each b
   they are blind to the builder, not that they differ from each other.
 - **a-game-that-dies-under-the-run.** The run reads the dead game, takes a game again and stages again. This is a
   cold load; no promise here removes it.
-- **two-bars-that-cannot-both-hold-with-no-test-that-shows-it.** The stop "a fix breaks an earlier fix" reads the
-  tests that the fixes left. A circle between two fixes of which neither left a test is seen only by the spend line.
+- **a-judge-that-fills-the-key-of-a-fault-differently.** The stop on the same key reads what the judge wrote. Two
+  judges that class one fault in two classes pass that stop. The stop on two line items that take turns reads no key.
+- **a-circle-that-leaves-no-test-and-no-common-file.** Two fixes that undo each other through different files, of
+  which neither left a test that a program can run, are seen only by the card's spend line.
+- **a-shared-drawing-file-and-a-bar-that-owes-no-look.** A change to a file that a picture is drawn with, and that
+  the bar's check does not read, does not make a look owed for a bar that his walk passed. His walk sees that picture
+  next (`design.md` §12, his question).
 - **the-bridge-cannot-say-which-build-is-loaded.** Then the look at a live game reads the load time against the
   deploy time; if neither can be read, the look reads COULD NOT LOOK and is not taken.
 
@@ -65,133 +80,264 @@ refuses a page whose promise has no mark and no test. So the red state of each b
 
 ### The cards and the tick
 
-- **a-complete-card-ends-no-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) With a builder run live on a mod and the exit reading of its Offline build card
-  met, `decide` launches nothing on that mod and stops nothing on it.
-- **a-program-completes-a-card.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) When a card's exit reading is met, the stage record gets the completion with
-  `by: program` and the commit that the reading was made on, and no steward run is launched for it.
-- **an-unmet-reading-completes-nothing.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) A card whose exit reading is not met, or could not be read, is not
-  completed, whatever a run or a steward says. A reading that could not be made reads COULD NOT LOOK, never complete.
-- **a-completion-on-an-older-commit-counts-by-the-delta-only.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) A completion on commit A, read when the mod is at
-  commit B, reads complete only when nothing between A and B touches what the card's exit reads. (The case: the tick
-  reads green rows for A, the builder publishes B, the tick writes the completion; on B the card reads open.)
-- **one-builder-run-for-a-version.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) `decide` starts a builder run only for an advancing mod that has open cards
-  before his walk, no live run, and no real stop; it never starts a second one.
-- **a-judge-owed-and-not-asked-is-started.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) A card that owes a look, with no live run that asked for it, gets the
-  look from the tick on its next pass.
-- **a-failed-line-item-opens-its-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) A line item that goes red after its card completed makes each card whose
-  exit reads it read open again; no stage record moves back and no run ends for it.
-- **a-held-mod-stops-at-the-next-turn.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) With his hold or a `pipe off` on the mod, a live builder run is told to stop
-  at its next turn, and the tick starts nothing on the mod.
-- **the-walk-brief-waits-for-the-other-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARD_BY_PROGRAM_NO_RUN_ENDS) The walk-brief reader is started only when every other card before
-  his walk is complete.
-- **a-look-rides-on-its-run's-slot.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) With every run slot held by a builder run that waits for a look, each look
-  still starts.
+- **a-complete-card-ends-no-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  With a builder run live on a mod and the exit reading of its Offline build card met, `decide` launches nothing on
+  that mod and stops nothing on it.
+- **a-program-completes-a-card.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  When a card's exit reading is met, the stage record gets the completion with `by: program` and the commit that the
+  reading was made on, and no steward run is launched for it.
+- **an-unmet-reading-completes-nothing.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A card whose exit reading is not met, or could not be read, is not completed, whatever a run or a steward says. A
+  reading that could not be made reads COULD NOT LOOK, never complete.
+- **a-completion-on-an-older-commit-counts-by-the-delta-only.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A completion on commit A, read when the mod is at commit B, reads complete only when nothing between A and B
+  touches what the card's exit reads. (The case: the tick reads green rows for A, the builder publishes B, the tick
+  writes the completion; on B the card reads open.)
+- **one-builder-run-for-a-version.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  `decide` starts a builder run only for an advancing mod that has open cards before his walk, no live run, and no
+  real stop; it never starts a second one.
+- **a-judge-owed-and-not-asked-is-started.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A card that owes a look, with no live run that asked for it, gets the look from the tick on its next pass.
+- **a-failed-line-item-opens-its-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A line item that goes red after its card completed makes each card whose exit reads it read open again; no stage
+  record moves back and no run ends for it.
+- **the-walk-brief-waits-for-the-other-cards.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  The walk-brief reader is started only when every other card before his walk is complete.
+- **a-hold-reaches-a-live-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  With his hold or a `pipe off` on a mod that has a live builder run, the tick writes one stop order for that run
+  and starts nothing on the mod. (The case: a hold placed two hours into a run for a whole version.)
+- **a-passed-spend-line-reaches-a-live-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  When the spend at a stage passes the stage ceiling while a run is live there, the tick writes one stop order for
+  that run and one NEEDS CONDUCTOR line.
+- **a-run-that-does-not-take-the-order-is-cut.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A run that recorded two more acts after its stop order, and is still live, is cut from outside; the cut voids only
+  the act in flight.
+- **a-kill-gives-back-only-the-attempt-in-flight.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  For a killed run that recorded acts, the tokens up to its last recorded act (a row, a look, a published fix, a
+  progress note) stay counted at their stage; only the tokens after that act are taken off the ceiling. (The case: a
+  run killed at hour 10 after 40M weighted does not get the whole ceiling as its next cap.)
+- **the-rows-of-a-killed-run-stand.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  The rows that a killed run recorded with their build identity still count for their cards; the look, the scene run
+  or the fix that was in flight is void and counts as no trial.
+- **a-live-run-is-read-each-hour-and-not-ended.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A live run whose open set of line items is the same as one hour before, with no act recorded in that hour, gets
+  one NEEDS CONDUCTOR line and no stop order; a run that recorded an act in the hour gets no line.
+- **a-segment-is-judged-as-a-run-is-today.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A segment of a live run that ends (a reload, or the end and restart of the run) with the same open set of line
+  items as it started gets the stop order and one NEEDS CONDUCTOR line, by the test that judges an ended run today
+  (`progressed`); a segment that closed a line item gets neither.
+- **a-look-rides-on-its-run's-slot.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  With every run slot held by a builder run that waits for a look, each look still starts while the machine's load
+  is under its line; over the line the look waits and says so.
+- **a-look-with-no-live-run-takes-the-mod's-slot.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  A look that the tick starts for a mod with no live run counts on that mod's own run slot.
+- **a-card-mark-with-no-game-work-releases-the-game.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  A run that marks a card with no game work while it holds a game's lock gets the line "save the scene and release
+  the game"; a mark for a card with game work gets none.
 
 ### The judge beside the run
 
-- **the-room-holds-nothing-written-after-the-lock.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A room built for a look holds the judged tree of the mod's own
-  folders as one commit with no message on top of the lock commit; it holds no ledger line, journal line, cause
-  record, progress note or verdict that was written after the lock, and no commit message of the work.
-- **the-packet-holds-no-word-of-the-builder.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) The packet of a look is built from the allowed fields only; a request
-  that carries free text, or a pointer outside the mod's folders and the capture folder, is refused with the field
-  named.
-- **a-link-in-the-evidence-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) An evidence folder that holds a link, or a pointer whose real path is
-  outside the allowed folders, is refused; accepted evidence is copied into the room.
-- **the-prepared-session-reads-only-its-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A prepared session is launched with a Read tool only, limited to its
-  reading list; the blindness check is red when its transcript shows any tool call that is not a Read of a listed
-  file. (Seen red on a real session that ran one `grep` against its brief: `fork_measure.py check`.)
-- **a-prepared-session-that-holds-the-work-is-red.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) The blindness check is red when the prepared session's
-  transcript holds a marker of the work that it will judge (a path of the mod's files, a commit of the work, an item
-  id), and green when it holds none. (Seen red on a planted read and green on a real session.)
-- **only-the-recorded-prepared-session-is-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A fork starts from the recorded prepared session id only, and is
-  refused when the sha256 of that session's transcript differs from the recorded one.
-- **a-session-that-was-given-a-packet-is-never-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A session that was given the work, or that returned a
-  verdict, is never forked and never asked for a second verdict.
-- **a-fork-holds-nothing-of-an-earlier-fork.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) Two forks of one prepared session: the transcript of the second holds
-  no line of the first.
-- **a-fork's-spend-is-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) The spend recorded for a fork is read from its result's `usage`, not from
-  `modelUsage`, which adds the prepared session's usage.
-- **no-prepared-session-means-a-cold-start.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A look with no prepared session, or with one that the blindness check
-  refuses, starts cold in a room and still returns its verdict.
-- **the-verdict-is-sealed-before-any-exchange.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) The verdict of a look is written under the judge's own name in the
-  mod ledger and sealed before the program passes any word between the judge and the builder.
-- **a-verdict-names-what-it-judged.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A verdict records the commit; at a live game also the game, the build that the
-  game has loaded and the game tick at the start and the end of the look.
-- **a-look-on-a-build-that-the-game-has-not-loaded-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) With build B deployed after the game loaded build A,
-  a look for B is refused with its path to pass (load the game on B). It is never recorded as a verdict on B.
-- **a-look-whose-game-tick-moved-is-taken-again.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A look at a live game whose tick at the end differs from its tick
-  at the start is void and is taken again once.
-- **the-blind-round-gives-the-code-second.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) In the blind round, the packet with the code is given only after the
-  judge's own tests, written from the bars alone, are committed.
-- **a-look-that-read-a-fenced-path-is-void.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT) A look whose transcript shows a read of a path outside its room is
-  void: it is taken again, and it is neither a pass nor a refusal. (A second detector; the room is the first.)
+- **the-room-holds-only-its-allowed-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A room built for a look holds the files of its kind's allowed list at the judged commit and no other file.
+  (Planted: a `polish.md` line with an earlier verdict, a folder of an earlier blind cycle and a `fault_*.patch` in
+  the mod's version folder; none is in the room.)
+- **the-room-holds-the-shared-files-of-the-judged-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A file outside the mod's folder that a check of the scope reads, and that changed after the lock, is in the room
+  as it is at the judged commit.
+- **the-room-has-no-history.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A room holds no git history and no commit message of the work.
+- **the-room-of-lane-one-holds-no-file-outside-its-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  In the blind round, before the judge's own tests are committed, the room holds the locked bars, the logic kernels
+  and the settings as shipped, and no other file of the judged tree; the rest of the allowed list is copied in only
+  after that commit.
+- **the-program-computes-the-scope.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The scope of a look is every owed line item of its kind on the judged commit; a request that names a smaller or a
+  larger scope is refused with the owed scope printed.
+- **a-look-is-owed-only-for-the-delta.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A line item is owed a look only when it is new or changed in the version (`round_scope`) or touched since its last
+  pass; a bar that his walk of the last version passed and that nothing touched is in no scope.
+- **a-card-reads-a-look-for-each-owed-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A card whose owed line item has no passed look reads open, whatever other looks passed.
+- **the-packet-holds-no-word-of-the-builder.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The packet of a look is built from the allowed fields only; a request that carries free text is refused with the
+  field named.
+- **the-program-takes-the-evidence-of-a-live-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  At the start of a look at a live game the program takes each capture and state read that the scene's contract or
+  the walk station names, each stamped with the loaded build and the game tick; a capture of the builder with
+  another build or tick is refused; a named capture that cannot be taken stops the look as COULD NOT LOOK. (The
+  cases: the pictures of build A handed in for build B; four of five captures.)
+- **the-look-holds-the-game's-lock.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  From the start of a look at a live game to its seal, the game's driver lock names the look; after the seal it
+  names the builder run again.
+- **a-look-whose-tick-or-scene-moved-is-taken-again.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A look at a live game whose game tick or scene fingerprint at the end differs from the start is void and is taken
+  again once.
+- **a-look-on-a-build-that-the-game-has-not-loaded-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  With build B deployed after the game loaded build A, a look for B is refused with its path to pass (load the game
+  on B). It is never recorded as a verdict on B.
+- **a-link-among-the-files-to-copy-is-refused.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A link among the files that a room would get, or a path whose real path is outside the allowed list, is refused;
+  the room gets copies only.
+- **the-prepared-session-reads-only-its-list.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A prepared session is launched with a Read tool only, limited to its reading list; the blindness check is red when
+  its transcript shows any tool call that is not a Read of a listed file. (Seen red on a real session that ran one
+  `grep` against its brief: `fork_measure.py check`.)
+- **a-prepared-session-that-holds-the-work-is-red.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The blindness check is red when the prepared session's transcript holds a marker of the work that it will judge (a
+  path of the mod's files, a commit of the work, an item id), and green when it holds none. (Seen red on a planted
+  read and green on a real session.)
+- **only-the-recorded-prepared-session-is-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A fork starts from the recorded prepared session id only, and is refused when the sha256 of that session's
+  transcript differs from the recorded one.
+- **a-session-that-was-given-a-packet-is-never-forked.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A session that was given the work, or that returned a verdict, is never forked and never asked for a second
+  verdict.
+- **a-fork-holds-nothing-of-an-earlier-fork.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  Two forks of one prepared session: the transcript of the second holds no line of the first.
+- **a-fork's-spend-is-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The spend recorded for a fork is read from its result's `usage`, not from `modelUsage`, which adds the prepared
+  session's usage.
+- **no-prepared-session-means-a-cold-start.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A look with no prepared session, or with one that the blindness check refuses, starts cold in a room and still
+  returns its verdict.
+- **the-judge's-unit-gets-a-clean-environment.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The launch that the program builds for a judge holds no environment variable of the builder run and no
+  session-search tool.
+- **the-verdict-is-sealed-before-any-exchange.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The verdict of a look is written under the judge's own name in the mod ledger and sealed before the program passes
+  any word between the judge and the builder.
+- **a-refusal-is-a-record-of-the-refusal-contract.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  Each Problem of a REFUSE holds the fields that `refusal_contract.py check` requires (`would_pass`, `smallest_fix`,
+  `criterion_verdict` among them) and the key of the fault (line item, input or scene id, class of the observed
+  result); a refusal that lacks one is refused and the judge is asked once more.
+- **an-untested-brief's-refusal-starts-no-fix.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  The refusal of a look whose brief is not CALIBRATED is stored and shown; it starts no fixer and no neutral fixer,
+  and it holds no card.
+- **a-verdict-names-what-it-judged.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A verdict records the commit; at a live game also the game, the build that the game has loaded and the game tick
+  at the start and the end of the look.
+- **a-picture-look-counts-on-the-build-that-it-saw.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A passed look at a picture or at a live game on build A does not count on build B when a deployed file of the mod
+  or a mod of its list changed, also when no file that the line item's check reads changed. (The case: a shared GUI
+  style def.)
+- **a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  `fresh_reader.py file` files nothing for a fix that has the sealed verdict of a look, and `fast_add.py status`
+  counts that verdict as it counts the ticket.
+- **a-look-that-read-outside-its-room-is-void.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
+  A look whose transcript shows a read of a path outside its room is void: it is taken again, and it is neither a
+  pass nor a refusal. (A second detector; the room is the first.)
 
 ### The judge loop
 
-- **a-pass-ends-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) The loop on a line item ends at the first PASS.
-- **a-refusal-needs-its-concrete-case.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) A REFUSE with a Problem that names no input and no wrong result starts no
-  fix and no new look; it is returned to the judge once, and then recorded as polish.
-- **the-refusing-judge-fixes-test-first.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) After a sealed REFUSE, the same judge session is continued as the fixer;
-  its fix counts only with a test that was red on the judged commit and is green on the fix.
-- **the-builder-does-not-publish-a-held-file.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) While a fixer holds a line item, a publish by the builder run of a
-  file that the line item reads is handed back with its path to pass; a publish of another file lands.
-- **the-next-look-judges-the-published-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) The look after a fix is a fork (or a cold start) on the commit that
-  `./publish` printed; its scope is every line item touched since the last judged commit, the builder's changes
-  included; its packet names no Problem of the look before.
-- **a-fix-that-breaks-an-earlier-fix-stops-both-line-items.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) When a fix turns red the test that an earlier fix of
-  this version left, the loop stops on the line items of both fixes with one NEEDS CONDUCTOR line; the other line
-  items go on. (The case: bar A wants alphabetical order, bar B wants the order of entry.)
-- **the-same-fault-again-stops-its-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) When a look refuses with the concrete case that an earlier fix of the
-  same line item claimed to repair, the loop stops on that line item with one NEEDS CONDUCTOR line.
-- **three-faults-on-one-bar-do-not-stop-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) Three refusals on one bar, each with a different concrete case
-  and each repaired with no earlier test turned red, stop nothing.
-- **the-third-refusal-raises-a-sign-and-no-stop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) At the third refusal on one line item in one version, counted
-  across a PASS, one NEEDS CONDUCTOR line is written with the history of the rounds, and the loop goes on.
-- **a-dead-fork-spends-no-trial.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) A look whose process died is void; it is forked again and counts as no round.
-- **the-loop-never-writes-a-pass-of-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_FIXER_FORK_STOP_ON_CIRCLE) Only a judge's PASS completes a look. The program, the fixer and the
-  builder cannot write one.
+- **a-pass-ends-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  The loop on a line item ends at the first PASS.
+- **a-refusal-needs-its-concrete-case.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  A REFUSE with a Problem that names no input and no wrong result starts no fix and no new look; it is returned to
+  the judge once, and then recorded as polish.
+- **the-judge-fixes-a-fault-of-the-mod-test-first.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  After a sealed REFUSE whose `criterion_verdict` is sound, the same judge session is continued as the fixer; its
+  fix counts only with a test that was red on the judged commit and is green on the fix.
+- **a-flawed-criterion-goes-to-the-neutral-fixer.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  After a sealed REFUSE whose `criterion_verdict` is flawed or unattainable, the neutral fixer is started for that
+  criterion; the judge is not continued as a fixer, the builder gets no fix to make, and a fork judges again after
+  the repair. (The case: a judge that would rewrite the check that it refused on.)
+- **the-fixer-publishes-from-a-clone-not-from-the-room.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  The fixer step names a clone from the pool as the fixer's second working folder; a publish from the room is
+  refused.
+- **the-builder-does-not-publish-a-held-file.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  While a fixer holds a line item, a publish by the builder run of a file that the line item reads is handed back
+  with its path to pass; a publish of another file lands.
+- **the-next-look-judges-the-published-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  The look after a fix is a fork (or a cold start) on the commit that `./publish` printed; its scope is every line
+  item touched since the last judged commit, the builder's changes included; its packet names no Problem of the look
+  before.
+- **a-fix-that-breaks-an-earlier-fix-stops-both-line-items.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  When a fix turns red the test that an earlier fix of this version left, and the fixer classes it a real return,
+  the loop stops on the line items of both fixes with one NEEDS CONDUCTOR line; the other line items go on. (The
+  case: bar A wants alphabetical order, bar B wants the order of entry.)
+- **a-test-classed-wrong-stops-nothing-and-owes-a-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  When the fixer classes the red test of an earlier fix as wrong for the new behaviour, no line item stops; the
+  repaired test owes a look, and its row does not count before that look passes. (The case: a test that pins the
+  text "No target".)
+- **the-same-key-again-stops-its-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  When a look refuses with the key (line item, input or scene id, class of the observed result) that an earlier fix
+  of the same line item claimed to repair, the loop stops on that line item with one NEEDS CONDUCTOR line; two
+  refusals with the same words and different keys stop nothing.
+- **two-line-items-that-take-turns-stop-both.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  When the refusals of a version go A, B, A between two line items and the fixes between them changed a file in
+  common, the loop stops on both with one NEEDS CONDUCTOR line; the same record with no file in common stops
+  nothing. (The case: "readable at night" against "does not hide the terrain".)
+- **three-faults-on-one-bar-do-not-stop-the-loop.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  Three refusals on one bar, each with a different key and each repaired with no earlier test turned red, stop
+  nothing.
+- **the-third-refusal-of-a-bar-brings-the-neutral-fixer-and-the-alarm.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  At the third refusal of one bar in one version, counted across a PASS, the bar's criterion goes to the neutral
+  fixer for a read and the alarm `REFUSAL_NOTHING_COULD_EVER_PASS` is raised; the loop on that bar goes on when the
+  criterion is read sound.
+- **a-repaired-check-owes-a-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  The row of a check or a scene that the builder repaired does not count for its card's exit until a look on the
+  repaired check, with its two readings, passed.
+- **a-dead-fork-spends-no-trial.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  A look whose process died is void; it is forked again and counts as no round.
+- **the-loop-never-writes-a-pass-of-its-own.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  Only a judge's PASS completes a look. The program, the fixer and the builder cannot write one.
 
 ### The builder run and its reload
 
-- **a-reload-keeps-the-unit.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) A session that ends with "state saved, restart me" is followed by a fresh session in
-  the same unit, the same clone and under the same game lock.
-- **a-reload-spends-no-trial.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) A reload counts as no trial, no turn, no look and no cycle.
-- **a-reload-measures-nothing-again.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) The rows that the last segment recorded stand for the next segment; a check
-  that the next segment runs with no change that touches it is read by the over-measure program as over.
-- **the-checkpoint-names-the-game-state.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) Before a reload at a game, the checkpoint holds the game's name, the
-  deployed build and the staged scene's save.
-- **a-new-segment-reconciles-first.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) The brief of a new segment opens with the reconcile step; with a checkpoint
-  that differs from the live game (a staged item that is gone), the segment's packet says "stage again from the
-  save" before any other act.
-- **a-cause-record-of-an-older-build-is-marked.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) In the packet of a new segment, a cause record whose files changed
-  since the build that it names carries the words "found on an older build".
-- **a-full-context-is-not-a-stop.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS) A run whose context passed the holder ceiling is never ended by the tick for
-  that; the run reloads at its next natural boundary.
+- **a-reload-keeps-the-unit.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  A session that ends with "state saved, restart me" is followed by a fresh session in the same unit, the same clone
+  and under the same game lock.
+- **a-reload-spends-no-trial.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  A reload counts as no trial, no turn, no look and no cycle.
+- **a-reload-measures-nothing-again.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  The rows that the last segment recorded stand for the next segment.
+- **the-checkpoint-names-the-game-state.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  Before a reload at a game, the checkpoint holds the game's name, the deployed build and the staged scene's save.
+- **a-new-segment-reconciles-first.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  The brief of a new segment opens with the reconcile step; with a checkpoint that differs from the live game (a
+  staged item that is gone), the segment's packet says "stage again from the save" before any other act.
+- **a-cause-record-of-an-older-build-is-marked.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  In the packet of a new segment, a cause record whose files changed since the build that it names carries the words
+  "found on an older build".
+- **a-full-context-is-not-a-stop.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  A run whose context passed the holder ceiling is never ended by the tick for that; the run reloads at its next
+  natural boundary.
+- **a-waiting-run-wakes-within-fifty-minutes.** (PLANNED: RIMMANDRAKE_RELOAD_BUILDER_CONTEXT_INSIDE_UNIT_GAME_STAYS)
+  The wait command that a run is given for a look or a game returns at the latest 50 minutes after its start, with
+  the words "still waiting" when the wait is not over.
 
-### Spend, trials and voids
+### Spend on the card
 
-- **the-ceiling-is-read-on-the-card.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) The tokens of a run that crossed cards are split at its card marks; the stage
-  ceiling stops the card whose sum passed it, with a NEEDS CONDUCTOR line, and no other card.
-- **every-launch-has-a-card.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) A look, a judge's fix, a preparation and a reload are each booked on the card that
-  the program named at the launch. (The case: a builder that spends 20k and judges that spend 2M pass the card's
-  line.)
-- **a-segment's-first-tokens-count-on-the-last-card.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) The tokens of a segment before its first mark count on the
-  card of the last mark of the segment before; a run with no mark counts on the first open card. No token is on no
-  card.
-- **a-void-voids-the-attempt-in-flight.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) A killed run voids the look, the scene run or the fix that was in flight;
-  the rows that it recorded with their build identity stand.
-- **a-void-run's-spend-follows-his-card.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) The spend of an attempt that a system failure voided is taken off the
-  ceiling as his card of 2026-11-18 says, as today.
-- **a-look-taken-again-for-our-fault-counts-and-stops-at-two.** (PLANNED: RIMMANDRAKE_READ_CEILING_TRIAL_VOID_BY_CARD_AND_ATTEMPT) A look that is void for a moved game tick, a fenced
-  read or a refused blindness check counts its tokens on its card; the second such look in a row on one scope stops
-  with a NEEDS CONDUCTOR line and is not sent a third time.
+- **the-ceiling-is-read-on-the-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  The tokens of a run that crossed cards are split at its card marks; when the sum of one card passes the stage
+  ceiling, the run gets the stop order and one NEEDS CONDUCTOR line names that card; a card under its line stops
+  nothing.
+- **a-mark-is-checked-against-the-acts.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  Where the acts that a run recorded between two marks (rows, looks, fixes) belong to another card than the mark,
+  those tokens count on the card of the acts. (The case: a run that marks a complete card while it works on in-game
+  repairs.)
+- **every-launch-has-a-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  A look, a judge's fix, a neutral fixer's repair, a preparation and a reload are each booked on the card that the
+  program named at the launch. (The case: a builder that spends 20k and judges that spend 2M pass the card's line.)
+- **a-segment's-first-tokens-count-on-the-last-card.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  The tokens of a segment before its first mark count on the card of the last mark of the segment before; a run with
+  no mark counts on the first open card. No token is on no card.
+- **a-look-taken-again-for-our-fault-counts-and-stops-at-two.** (PLANNED: RIMMANDRAKE_BOOK_SPEND_ON_CARD_EVERY_LAUNCH_HAS_ONE)
+  A look that is void for a moved game tick or scene, a read outside its room or a refused blindness check counts
+  its tokens on its card; the second such look in a row on one scope stops with a NEEDS CONDUCTOR line and is not
+  sent a third time.
 
 ### Over-measure
 
-- **a-look-with-an-untouched-passed-line-item-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_JUDGE_LOOKS_AND_RELOADS) A look whose scope holds a line item that an earlier look
-  passed and that no change touched since files the fixed over-measure ticket.
-- **a-check-run-again-only-for-a-new-session-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_JUDGE_LOOKS_AND_RELOADS) A check that a segment ran after a reload, with a clean pass
-  of the segment before and no change that touches it, files the fixed over-measure ticket.
+- **a-look-with-an-untouched-passed-line-item-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+  A look whose scope holds a line item that an earlier look passed and that no change touched since files the fixed
+  over-measure ticket.
+- **his-walk-pass-counts-as-the-earlier-pass.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+  A look whose scope holds a bar that his walk of the last version passed and that no change touched since files the
+  fixed over-measure ticket.
+- **a-check-run-again-only-for-a-new-session-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
+  A check that a segment ran after a reload, with a clean pass of the segment before and no change that touches it,
+  files the fixed over-measure ticket.
 
 ## LIMITS (each one with its danger and its evidence)
 
@@ -201,6 +347,14 @@ refuses a page whose promise has no mark and no test. So the red state of each b
   The limit ends no work: the run reloads. It is his number (card of 2026-11-15).
 - **The stage ceiling, read on the card** (`stage_ceiling_tokens`). Danger and evidence: as its own page says
   (`design/specs/2026-11-19-stage-ceiling/boundary.md`); the number is his.
+- **One hour with the same open line items and no recorded act: a line, never a stop.** Danger: a live run that
+  spends and does nothing, unread because it does not end. Evidence: the alarm that exists for this danger and its
+  line of 60 minutes (`OPS_MATURATION_IDLE_ADVANCING_MOD`; four advancing mods sat 6 to 9 hours with nothing on them
+  on 2026-11-14). The hour ends no work: of 1,373 gaps between two recorded acts of working runs, 10 were longer than
+  60 minutes (`measure/act_gaps.py`), so an hour that ended a run would end working runs.
+- **Two acts after a stop order, then the cut.** Danger: a run that does not take the order goes on under his hold.
+  Evidence: an instruction is not a fence (the prepared session of `fork_measure.py` ran a command against its
+  brief). The cut voids only the act in flight.
 - **The wake of a waiting run, at least once in 50 minutes.** Danger: a context that leaves the prompt cache is
   written again in full on the next request (a cold resume: a median of 869k weighted, measured, against 320k warm).
   Evidence: `design/specs/2026-11-25-sleep-and-resume/findings.md` (warm up to 57.2 min, cold from 88 min). This is a
@@ -208,8 +362,9 @@ refuses a page whose promise has no mark and no test. So the red state of each b
 - **Two looks in a row that our own fault spoiled.** Danger: the same input sent again unchanged, with no end.
   Evidence: the launch that was sent again every tick into one refusal on the night of 2026-11-20
   (`REPAIR_LAUNCH_MOST` in `maturation_dispatch.py`). It ends no judgement of the mod: the Conductor reads the line.
-- **No count of rounds ends the judge loop.** The stops read a circle (a fix breaks an earlier fix; the same fault
-  again), the card's spend line and a real stop (`design.md` §5).
+- **No count of rounds ends the judge loop.** The stops read a circle (a fix breaks an earlier fix; the same key
+  again; two line items take turns), the card's spend line and a real stop (`design.md` §5). The counts of his ruling
+  of 2026-11-12 bring a read by the neutral fixer and an alarm, and end no loop.
 
 ## Offline simulation: yes
 

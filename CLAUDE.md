@@ -744,11 +744,17 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A real stop is one of these:
   - his hold or a `pipe off`;
   - the leave line of the account (the level at which the account plan, `./acct`, ends the runs on that account);
+  - the spend stop of the run, or the stage ceiling (the spend limit of one stage);
   - a system failure;
   - nothing left but his walk or one of his other four acts.
 - A judge is a separate context that is started beside the run. The run does not end to make room for the judge.
-- A judge that refuses the work fixes the fault, test first. A new judge that saw nothing of the fix or of the
-  fixer's reasoning then validates the result. The loop repeats until a judge passes the work.
+- A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the
+  fix or of the fixer's reasoning then validates the result. For a mod, the loop repeats until a judge passes the work.
+- A fault of the criterion goes to the neutral fixer, never to the judge that refused. The criterion is the bar's
+  words, and the check or the scene that decides the bar (§A fault of form, "A refusal carries its path to pass").
+- For pipeline code, the rule of §Code is clean stays: there is no third read.
+- A look by a judge is owed only for a line item that is new, changed or touched. No look goes back to a bar that an
+  earlier walk passed and that nothing touched (§After a change, only the checks that the change touches run again).
 - The new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and
   the rules, and holds no evidence of the work.
 - Rigor does not change. No builder judges its own work. No judge has an exchange with the builder before its decision.

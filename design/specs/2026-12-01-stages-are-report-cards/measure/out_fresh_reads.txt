@@ -1,0 +1,3 @@
+fresh-reader tickets: 401, closed 395, first event 2026-11-27T07:01:29Z
+flagged files since 2026-11-27: 115 | distinct fixes named by sha: 62 | flags that name no sha: 36
+share of closed fresh reads that ended in a flag: 15.7% to 24.8% (the flags with no sha are 0 to 36 more fixes)

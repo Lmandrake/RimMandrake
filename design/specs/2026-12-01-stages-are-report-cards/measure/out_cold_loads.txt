@@ -1,0 +1,6 @@
+records with an end: 22 | text that did not parse: 0
+fields: ['at', 'clone', 'end', 'game', 'generation', 'kind', 'mod', 'paths', 'sha', 'state', 'text', 'unit']
+states: {'wait': 9, 'ok': 13} | kinds: {'walk': 10, 'visit': 12}
+ok records: 13 of 22
+minutes from start to end: n=13 min 1.5 median 3.7 max 12.1
+each: 1.5 1.6 1.6 1.7 2.5 3.4 3.7 4.2 5.7 6.3 9.2 11.8 12.1

@@ -3685,13 +3685,24 @@ What is a design and not yet his ruling, and what is built:
 
 - The design that makes the ruling exact is `design/specs/2026-12-01-stages-are-report-cards/design.md`. Its one-page
   summary is `one_page.md` in that folder. Its promises are on `boundary.md` there.
-- §12 of the design lists nine choices that the design took for him (who makes the fix; how the loop stops when it
+- §12 of the design lists the choices that the design took for him (who makes the fix; how the loop stops when it
   does not converge; where the loop applies; when the context is reloaded; what his hold does to a live run; who
-  completes a card; the judge's room; one writer of a file; when a game is held). Each one is open to his word.
+  completes a card; the judge's room; one writer of a file; when a game is held; and four that the merge of the blind
+  review added). Each one is open to his word.
+- Three questions are his, and the design keeps his standing ruling for each one until he answers (§12 of the design,
+  and `one_page.md` there):
+  - who repairs a check that a judge finds wrong. His ruling of 2026-11-12 stands (§A refusal carries its path to
+    pass): a flawed criterion goes to a neutral fixer that is independent of the judge. So the judge of a loop fixes a
+    fault of the mod only;
+  - whether a look ever goes back to a bar that his walk passed. His words of about 10:47 PM PST 2026-11-30 stand:
+    only what is new or changed is judged again;
+  - what a kill gives back to the stage ceiling. His card of 2026-11-18 takes a void run off the ceiling; for a run
+    of a whole version the design reads that as the attempt in flight.
 - §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
   of §14 lands, the tick and the launchers do what they did: a run for each stage, a steward run at a boundary, a
   judge that starts cold. No agent changes that by hand.
 - The step "a fresh judge beside the live game" in the builder, fixer and driver role files is the work of item
   `RIMMANDRAKE_SEAT_FRESH_JUDGE_BESIDE_LIVE_GAME_BUILDER_REACTS_LIVE`.
-- The outside review of the design is `reviews.md` in the design folder. The blind review is owed by item
-  `RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`.
+- The outside review of the design is `reviews.md` in the design folder. The blind review is `blind_review.md`
+  there (verdict: sound after nine changes); the design's author merged it once on 2026-12-01, and `reviews.md` says
+  what was done with each finding.
