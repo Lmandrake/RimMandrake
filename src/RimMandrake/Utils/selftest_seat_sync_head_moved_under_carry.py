@@ -11,6 +11,11 @@ later ./sync refused: 52 commits behind.
 Upstream appends to a union shard (T1), then changes an unrelated file (T2). A second writer moves to T2
 just after the carry or just after the index update. In the latter case an editor save makes the reset refuse.
 After either refusal both the shard and its index entry must match HEAD.
+
+`--at REV` replays seat_sync.py as it was at commit REV (the rest of the repo stays as now): the class guard of
+OPS_DISPATCH_CLONE_BEHIND_UNSTICK_YUYW is shown red on the 2026-12-01 instance with `--at a642abb183^`.
+
+    python3 src/RimMandrake/Utils/selftest_seat_sync_head_moved_under_carry.py [--at REV]
 """
 import os
 import subprocess
@@ -42,6 +47,20 @@ def write(root, rel, text):
     os.makedirs(os.path.dirname(p) or root, exist_ok=True)
     with open(p, "w") as f:
         f.write(text)
+
+
+def replay_at(rev):
+    """-> seat_sync as it was at `rev`, with __file__ the real path, so its paths resolve into this repo."""
+    import types
+    rel = "src/RimMandrake/Utils/seat_sync.py"
+    root = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    src = subprocess.run(["git", "-C", root, "show", "%s:%s" % (rev, rel)], capture_output=True, text=True, check=True,
+                         timeout=60, stdin=subprocess.DEVNULL).stdout  # hang guard: a local git show takes < 1 s
+    mod = types.ModuleType("seat_sync")
+    mod.__file__ = os.path.join(root, rel)
+    sys.modules["seat_sync"] = mod
+    exec(compile(src, "%s@%s" % (rel, rev), "exec"), mod.__dict__)
+    return mod
 
 
 def run_case(move_during_reset):
@@ -104,7 +123,12 @@ def run_case(move_during_reset):
         check(not status, f"the shard and its index entry match HEAD (status: {status!r})")
 
 
-def main():
+def main(argv):
+    global S
+    if "--at" in argv:
+        rev = argv[argv.index("--at") + 1]
+        S = replay_at(rev)
+        print("     seat_sync.py replayed at %s" % rev)
     for move_during_reset in (False, True):
         run_case(move_during_reset)
     print("ALL PASS" if not FAILS else "%d FAIL" % len(FAILS))
@@ -112,4 +136,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
