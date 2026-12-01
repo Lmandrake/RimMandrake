@@ -1059,3 +1059,10 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_748CF08C86_BLIND   Tue Dec  1 11:03:54 PST 2026
+- files: design/specs/2026-11-30-early-look/boundary.md, design/specs/2026-11-30-one-blind-round-new-tests/boundary.md (read; `early_look.py`, `selftest_blind_one_round.py`, and `selftest_early_look.py` already held clean marks)
+- result: CLEAN
+- what: Read both boundary pages and `early_look.py` whole. Verified `boundary_check.py` 7 of 7 (`early-look`) and 8 of 8 (`one-blind-round-new-tests`), and ran `selftest_early_look.py` (PASS: 0 failed) and `selftest_blind_one_round.py` (PASS: 0 failed). ACCEPTS, DOES NOT SURVIVE, and all promises match the real code and tests. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all five files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_748CF08C86_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
