@@ -1313,10 +1313,10 @@
     "OWNER:1796105717630665211",
     "design/concepts/FlowWorks/version/next_version/scope_proposal_0.2.0.md"
    ],
-   "speaker": "owner",
-   "quote": "Every mod has Mod Settings (standing ruling); GUIDING_PRINCIPLES entries 1 and 2",
+   "speaker": "standing ruling",
    "note": "0.2.0 MINOR, opened 2026-11-30 on his scope answer (OWNER:1796105717630665211, about 10:14 PM PST): \"Yes ship in 0.2.0 (fountain). We're really going to address raids? I guess so... that's the last bar in case we need to push it farther, ok? I still feel we need better testing technology for raids, but perhaps we're ready after all this pipeline and BRIDGE work. Leave the tossed flame in Flowworks for now until Ignotion has it, so we can pass bars ok today. Ok. This agreement looks good. Lock it in for FlowWorks, but we don't start it until GSS next increment is done.\" The Conductor's reading, told to him: the page cut in two; nothing of 0.2.0 needs Ignition. Page block 'The conversion'. Order of work: 22 of 24.",
-   "proof_note": "offline: T_CONVERSION_OFFLINE, T_SETTINGS_SWEEP_OFFLINE (Stage 3 builds it, red first); live: sc_every_switch_off (Stage 6)"
+   "proof_note": "offline: T_CONVERSION_OFFLINE, T_SETTINGS_SWEEP_OFFLINE (Stage 3 builds it, red first); live: sc_every_switch_off (Stage 6)",
+   "ruling": "CLAUDE.md §Every mod ships superb Mod Settings and §A mechanic works by its physical conditions (GUIDING_PRINCIPLES.md entries 1 and 2); standing_rulings.md §Every mod ships superb Mod Settings"
   },
   {
    "id": "mod_named_earth_and_water",
