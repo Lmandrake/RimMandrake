@@ -1240,7 +1240,9 @@ def return_clone(unit, now=None, runner=subprocess.run, evictor=None, busy=None,
     if not kept:
         rec["returned"] = now
     write_record(rec, root)
-    if bundle or kept:
+    if (bundle or kept) and not os.path.isdir(os.path.dirname(os.path.abspath(log_path or conductor_log_path()))):
+        steps.append("no conductor log on this host (%s)" % (log_path or conductor_log_path()))     # SteveDesktop: none
+    elif bundle or kept:
         try:
             conductor_line("%s on %s: clone %s %s. %s. READ: rimflow show %s." % (
                 unit, item, clone, "KEPT" if kept else "returned, leftovers bundled at %s" % bundle, "; ".join(steps), item),

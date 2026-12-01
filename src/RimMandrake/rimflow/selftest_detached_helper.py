@@ -464,6 +464,15 @@ def _test_return():
     with open(os.environ["RM_CONDUCTOR_LOG"]) as f:
         check("LEFTOVERS" in f.read() and "bundled at /store/orphans/bundles/LEFTOVERS-1" in open(os.environ["RM_CONDUCTOR_LOG"]).read(),
               "return: the Conductor log says where the leftovers went")
+    # polish of design/specs/2026-11-19-run-return-reap/polish.md: SteveDesktop has no Conductor log, and every return there
+    # ended "conductor log FAILED: [Errno 2]" (rm-clone-return.service, 2026-11-28)
+    unit, clone = det_clone("NO_LOG_HOST")
+    calls, run = sh_runner(shard_dirty=False)
+    seen, ev = fake_evictor(bundle="/store/orphans/bundles/NO_LOG_HOST-1")
+    nolog = os.path.join(TMP, "no_conductor_dir", "log.md")
+    rc, text = DH.return_clone(unit, now=T0 + 6, runner=run, evictor=ev, busy=not_busy, log_path=nolog)
+    check(rc == 0 and "no conductor log on this host" in text and "FAILED" not in text and not os.path.exists(nolog),
+          "return: a host with no Conductor log says so, and is no failure (%s)" % text[-120:])
 
     # a bundle that cannot be made keeps the clone, loudly; an evictor that raises does too
     for what, kw in (("a failed bundle", dict(kept="the clone stayed: its bundle failed")), ("a raising evictor", dict(raises=True))):
