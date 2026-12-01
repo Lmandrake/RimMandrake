@@ -58,6 +58,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
 RUN_KEYS = ("kind", "file", "entry", "reads", "exercises", "command", "tier", "why_full_list")
 DERIVED_EXT = (".dll", ".pdb", ".srchash")
+# media whose new bytes at the same path a whole-mod check does not rerun for (an art change is judged as pictures)
+MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tga", ".dds", ".psd", ".wav", ".ogg", ".mp3", ".mp4")
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 # a row or check id: two parts or more, not PASS; a shipped def name (RM_, RSW_, RUT_) is none (Pyrelands visit 8: "RM_FurnaceBeast"
 # made every def that names the creature part of the check)
@@ -338,9 +340,29 @@ def _strip_doc(body):
     return body
 
 
-def _refs(node):
+def _aliases(nodes):
+    """-> {name: module} for the modules the import statements among `nodes` (and inside them) bind: `import a.b as M`
+    binds M to b, `import a` binds a to a, `from p import m as M` binds M to m (a module, or a name whose attributes
+    are then read as a module's)."""
+    out = {}
+    for st in nodes:
+        for n in ast.walk(st):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    out[a.asname or a.name.split(".")[0]] = (a.name if a.asname else a.name.split(".")[0]).split(".")[-1]
+            elif isinstance(n, ast.ImportFrom):
+                for a in n.names:
+                    if a.name != "*":
+                        out[a.asname or a.name] = a.name
+    return out
+
+
+def _refs(node, mods=None):
     """Names a node reaches: Name ids, attribute names, and dict reads as 'N[k]' (a constant
-    key) or 'N[?]' (a computed key); a Name used any other way reaches the whole N."""
+    key) or 'N[?]' (a computed key); a Name used any other way reaches the whole N. An attribute read through a module
+    name (`mods`: {name: module}, _aliases) is '@module.attr': it reaches attr in that module's file only
+    (python-module-attribute-reaches-only-its-module)."""
+    mods = mods or {}
     out = set()
     keyed = set()
     for n in ast.walk(node):
@@ -366,7 +388,8 @@ def _refs(node):
         if isinstance(n, ast.Name) and id(n) not in keyed:
             out.add(n.id)
         elif isinstance(n, ast.Attribute):
-            out.add(n.attr)
+            out.add("@%s.%s" % (mods[n.value.id], n.attr) if isinstance(n.value, ast.Name) and n.value.id in mods
+                    else n.attr)
     return out
 
 
@@ -428,11 +451,12 @@ def py_symbols(text):
         return None
     out, other = {}, []
     defs = {st.name: st for st in tree.body if isinstance(st, ast.FunctionDef)}
+    top = _aliases([st for st in tree.body if isinstance(st, (ast.Import, ast.ImportFrom))])
     for st in tree.body:
         if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             body = _strip_doc(list(st.body))
             dump = ast.dump(st.__class__(**dict(ast.iter_fields(st), body=body)))
-            out[st.name] = (dump, _refs(st), _strings(st))
+            out[st.name] = (dump, _refs(st, dict(top, **_aliases([st]))), _strings(st))
         elif isinstance(st, (ast.Assign, ast.AnnAssign)) and len(getattr(st, "targets", [st.target if
                                                                                          hasattr(st, "target") else None])) == 1:
             tgt = st.targets[0] if isinstance(st, ast.Assign) else st.target
@@ -444,14 +468,14 @@ def py_symbols(text):
                                                           for k in v.keys):
                 out[tgt.id] = ("dict", set(), set())
                 for k, val in zip(v.keys, v.values):
-                    out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), _refs(val), _strings(val) | {k.value})
+                    out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), _refs(val, top), _strings(val) | {k.value})
             elif isinstance(v, (ast.Tuple, ast.List, ast.Set)) and v.elts and all(
                     isinstance(e, ast.Constant) and isinstance(e.value, str) for e in v.elts):
                 out[tgt.id] = ("dict", set(), set())         # a literal of names relates element by element
                 for e in v.elts:
                     out["%s[%s]" % (tgt.id, e.value)] = ("in", {e.value} if IDENT.match(e.value) else set(), {e.value})
             else:
-                out[tgt.id] = (ast.dump(v), _refs(v), _strings(v))
+                out[tgt.id] = (ast.dump(v), _refs(v, top), _strings(v))
         elif isinstance(st, (ast.Import, ast.ImportFrom)):
             for a in st.names:
                 nm = (a.asname or a.name).split(".")[0]
@@ -487,6 +511,7 @@ def py_reach(tables, seeds, added=frozenset()):
     while grew:
         grew = False
         for p, tab in tables.items():
+            mod = "@%s." % os.path.basename(p)[:-3]       # 'M.x' through `import <this file> as M` reaches x here only
             for sym, (dump, refs, strs) in tab.items():
                 if sym in reached[p] or sym == "<module>":
                     continue
@@ -497,11 +522,11 @@ def py_reach(tables, seeds, added=frozenset()):
                     keyed = sym in names or ("%s[?]" % n in names and k in strings)
                     # an entry added to a table is reached by its key only: a loop over the whole table meets one
                     # more entry, the new feature's, and that feature's own checks look it up by key
-                    hit = anchor or keyed or (n in names and (p, sym) not in added)
+                    hit = anchor or keyed or ((n in names or mod + n in names) and (p, sym) not in added)
                 else:
                     # a def that writes a row id an anchor names (row(rows, "M8_...")) makes that row: reached, though
                     # its own strings name nothing further
-                    hit = anchor or sym in names or (dump != "dict" and bool(strs & ids))
+                    hit = anchor or sym in names or mod + sym in names or (dump != "dict" and bool(strs & ids))
                 if hit:
                     reached[p].add(sym)
                     names |= refs
@@ -1159,6 +1184,7 @@ class Relation:
         self._scope = {}
         self._py = {}
         self.old_tests = old_tests          # {old sha: {id: spec}} for a test; else read from git
+        self._redrawn = {}                  # {old sha: media files whose bytes alone changed} (media_redrawn)
         self.compare_mod_lists = compare_mod_lists
         self._evidence = None
         self.declare(read_declarations(os.path.join(root, DECLARATIONS % mod)))
@@ -1181,6 +1207,7 @@ class Relation:
                 keep.update(m.values())
         for k in [k for k in self._py if isinstance(k, tuple) and (o in k or (k[0] in BLOB_KINDS and k[1] not in keep))]:
             del self._py[k]
+        self._redrawn.pop(o, None)
         self.git.drop(o, keep)
 
     def _scope_for(self, old):
@@ -1197,6 +1224,17 @@ class Relation:
         if not o or not self.new:
             return None
         return self.git.changed(o, self.new, self._scope_for(o))
+
+    def media_redrawn(self, old):
+        """-> the media files under the mod (MEDIA_EXT: textures, sounds, video) whose bytes changed between OLD and NEW
+        and that stand at the same path at both commits; an added, removed or renamed one is not in it. A whole-mod check
+        does not rerun for these alone (media-bytes-alone-touch-no-whole-mod-check). git unable to say: an empty set."""
+        if old not in self._redrawn:
+            out = self.git._git("diff", "--no-renames", "--name-only", "--diff-filter=M", old, self.new, "--",
+                                mod_root(self.mod))
+            names = (out.decode("utf-8", "replace") if isinstance(out, bytes) else out or "").splitlines()
+            self._redrawn[old] = frozenset(f for f in names if f.lower().endswith(MEDIA_EXT))
+        return self._redrawn[old]
 
     def unshipped(self, path):
         """True when the mod's .hashignore at NEW lists the path: a file that never ships and never changes what the mod
@@ -1710,13 +1748,19 @@ class Relation:
                 return "touched", "its test-table entry changed (%s)" % ", ".join(keys), ["test_table.json"]
         if whole:
             under = [f for f in ch if covers(mod_root(self.mod), f)]
-            # an ignored file never ships, but a check that declares it reads it (its own script above all)
-            hit = [f for f in under if not self.unshipped(f) or any(covers(p, f) for p in paths)]
+            mine_ = [p for p in paths if _clean(p).rstrip("/") != mod_root(self.mod)]
+            redrawn = self.media_redrawn(o)
+            # an ignored file never ships, but a check that declares it reads it (its own script above all); new bytes of
+            # a texture or sound that stays at its path are judged as pictures, by the checks that declare it
+            hit = [f for f in under if any(covers(p, f) for p in mine_) or not (self.unshipped(f) or f in redrawn)]
             if hit:
                 return "touched", "a whole-mod check: %d changed file(s) under the mod" % len(hit), hit
-            if under:
+            if under and all(self.unshipped(f) for f in under):
                 return ("untouched", "a whole-mod check, and each of the %d changed file(s) under the mod is one its "
                         ".hashignore lists (never ships; the mod hash does not move)" % len(under), [])
+            if under:
+                return ("untouched", "a whole-mod check, and the %d changed file(s) under the mod are new bytes of media "
+                        "files at the same paths (or .hashignore'd): an art change is judged as pictures" % len(under), [])
             return "untouched", "a whole-mod check, and nothing under the mod changed", []
         imported = self.py_closure([p for p in paths if p.endswith(".py")], o)
         rec = self.shipped_cs(o)[1]

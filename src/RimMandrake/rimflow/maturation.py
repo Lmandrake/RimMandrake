@@ -1944,9 +1944,12 @@ PREVIOUS_DIR = "version/previous"
 
 def numbered_evidence(root, mod):
     """-> the version's numbered evidence present (paths under the mod's folder): blind cycle folders, in-game visit
-    folders and walk-brief arrival files, each numbered by a record counter next_version starts again at 0."""
+    folders, the early rows file (each row names the visit it joins) and walk-brief arrival files, each numbered by a
+    record counter next_version starts again at 0. The rows set aside stay rows of the mod: build_match.
+    earlier_version_rows reads them, so the change relation, not the version move, decides which checks run again."""
     out = []
-    for d, rx in ((BLIND_DIR, r"cycle_\d+$"), (INGAME_DIR, r"visit_\d+$"), (WALK_BRIEF_DIR, r"arrival_\d+\.md$")):
+    for d, rx in ((BLIND_DIR, r"cycle_\d+$"), (INGAME_DIR, r"visit_\d+$|early_rows\.jsonl$"),
+                  (WALK_BRIEF_DIR, r"arrival_\d+\.md$")):
         full = os.path.join(mod_dir(root, mod), d)
         out += ["%s/%s" % (d, f) for f in sorted(os.listdir(full) if os.path.isdir(full) else []) if re.match(rx, f)]
     return out
@@ -5593,7 +5596,8 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     # (a spoiled run speaks for nobody: a check with only spoiled runs here keeps its earlier row too, live_kinds.py)
     ran_here = {r.get("test") or r.get("id") for r in rows or [] if not LK.spoiled(r)}
     here = {r.get("test") or r.get("id") for r in rows or []}
-    carried = {t: r for t, r in (BM.carried_rows(root, mod, n - 1).items() if n > 1 else ()) if t and t not in ran_here
+    # visit 1 of a new Design Version carries the rows of the earlier versions the same way (visit 0, _version)
+    carried = {t: r for t, r in BM.carried_rows(root, mod, n - 1).items() if t and t not in ran_here
                and not (t in here and LK.spoiled(r))}
     rows = [carried[t] for t in sorted(carried)] + list(rows or [])
     # an earlier row counts against its check only as a real FAIL: an UNMEASURED row (a run the 540 s command bound
@@ -6976,7 +6980,7 @@ def unclassed_lines(root, mod, n, tt):
             if w in (LK.UNRESOLVED, LK.REFUSED):
                 out.append("- `%s`: %s (%s, build %s, evidence `%s`) reads %s%s. Its row: `%s`." % (
                     t, "a live run before visit %d by item %s" % (v, r.get("item")) if r.get("_early") else
-                    "a run of visit %d" % v, r.get("at") or "no time", str(r.get("mod_sha"))[:10],
+                    "a run of version %s" % r["_version"] if r.get("_version") else "a run of visit %d" % v, r.get("at") or "no time", str(r.get("mod_sha"))[:10],
                     r.get("evidence") or r.get("job") or "none named", w, " (%s)" % why if why else "",
                     rel(mod, EARLY_FILE if r.get("_early") else "%s/visit_%d/rows.jsonl" % (INGAME_DIR, v))))
     return out

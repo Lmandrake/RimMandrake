@@ -1,7 +1,8 @@
 # BOUNDARY: the change relation (`rerun_relation.py`) and the build match that uses it, Design Version 0.1.0
 
 Code: `src/RimMandrake/rimflow/rerun_relation.py` and `src/RimMandrake/rimflow/build_match.py`. Tests of the same
-names: `src/RimMandrake/rimflow/selftest_rerun_relation.py`.
+names: `src/RimMandrake/rimflow/selftest_rerun_relation.py` (it runs `selftest_rows_across_versions.py`, a mod tree with
+set-aside versions, and reports each of its promises under its own name).
 The Dispatch forecast also uses `deploy_custom_mods.py`, `build_match.py`, `maturation.py` and
 `maturation_dispatch.py`. The stamp checks live in `src/RimMandrake/rimflow/selftest_build_match.py`.
 
@@ -30,6 +31,13 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   compiled from (its `.srchash`).
 
 ## DOES NOT SURVIVE (not handled)
+
+- **media-bytes-that-break-the-load.** New bytes of a texture or sound at the same path that the game cannot load (a
+  corrupt or wrong-format file) rerun no whole-mod check, so the log budget does not see the load error. The guards are
+  the offline checks that read the file (an art census), the art installer's validator, and the judge's look at the
+  picture.
+- **early-row-with-no-time.** An early row with no `at`, or a time that cannot be compared with the version's opening, is
+  read as a row of the current version (its old reading). `maturation.py live-row` stamps every row with `at`.
 
 - **a-change-no-declaration-connects.** A change can break a check whose declarations do not name what changed (a
   Python name reached only by a computed import or `getattr` on a string the check does not carry; a C# file the
@@ -81,6 +89,13 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
 - **whole-mod-check-reruns-on-any-change.** A check that declares `"*"`, the mod folder itself, or is a full-list check
   (`kind` `live_full`), reruns on any change under the mod, the DLL included, except a file the mod's `.hashignore`
   lists (it never ships and the mod hash leaves it out; same grammar as `modcheck/status.py` `mod_hash`).
+- **media-bytes-alone-touch-no-whole-mod-check.** New bytes of a media file (a texture, sound or video: MEDIA_EXT) that
+  stands at the same path at both commits rerun no whole-mod or full-list check; a check that declares the file or a
+  folder over it still reruns. A media file added, removed or renamed reruns them, since a def may then name a path that
+  is missing or new. An art change is judged as pictures (owner, 2026-11-30: "ONLY grabbing images from art changes
+  rather than validating whole bars"). (GSS 0.3.0, 2026-11-30: a planted change of one wall-lamp PNG reran
+  sc_save_reload_wire_down and P_Z_log_budget, the whole live proof_all; with this, no in-game check and the 3 offline
+  checks that read the texture.)
 - **whole-mod-check-skips-hashignored.** A change only to files the mod's `.hashignore` lists reruns no whole-mod or
   full-list check; the same change beside a shipped file still reruns them. An ignored file that a whole-mod check
   declares (its own script) still reruns that check.
@@ -133,11 +148,36 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   touch a check only when the names its entry and id reach (across its declared Python files) include one of them; a
   dict literal relates key by key. A shipped def name (RM_, RSW_, RUT_) is never read as a row id. A top-level call that
   only registers another file's chains relates by itself. A file that does not parse at either commit relates whole.
+- **python-module-attribute-reaches-only-its-module.** An attribute read through a name an import binds (`M.x` after
+  `import m as M`, at the top of the file or inside the symbol) reaches `x` only in the declared file named `m.py`; a
+  module outside the declared files reaches none of them. Any other attribute (`self.x`, `B.call`) reaches every
+  declared `x`, as before. (GSS, 2026-11-30: `LP.main(...)` of FlowWorks' lines_proof in scene_rows.py reached
+  validation.py's `main`, and through it every offline gate.)
 - **json-relates-by-entry.** In a changed JSON file that holds an object whose `id` (or key) is the check's id or
   entry, only that object's change touches the check; otherwise the file relates whole.
 - **spec-change-reruns.** A check whose own test-table entry changed between the two commits in what it runs
   (`kind`, `file`, `entry`, `reads`, `exercises`, `command`, `tier`, `why_full_list`) reruns. A live check's tier
   change is judged by its mod-list relation when the caller compares the lists.
+- **earlier-version-rows-carry-by-the-relation.** A row of an earlier Design Version of the mod (set aside by
+  `maturation.py next-version` in `version/previous/<v>/in_game/`) counts in the new version as a row of an earlier visit
+  does: the change relation between its commit and now decides it. Every reader reads it the same way, as visit 0 with
+  `_version` <v> (`build_match._visit_rows`: `carried_rows`, `rows_before`, `check_runs`): the relation's command line,
+  the visit brief (`maturation.ingame_to_run`, so `./pipe why`), the Stage 6 exit (visit 1 carries it), the build match
+  (`check_visit`), the walk (`walk_owed`, `unrun_owed`) and the window's red deciders (`visit_first.red_deciders`). A row
+  of visit 0 is never a row of the visit now (`_visit` is 0). (Measured 2026-11-30: GimmeSomeSlack 0.3.0 read "214
+  check(s), 2 touched, 212 with no row, 0 untouched"; with this, 221 checks: 188 touched, 12 with no row (run by no
+  version), 21 untouched; item RIMMANDRAKE_CARRY_INGAME_ROWS_ACROSS_VERSION_OPEN_ALL_RERUN.)
+- **newest-row-of-any-version-decides.** The set-aside versions are read oldest first by semantic version (0.9.0 before
+  0.10.0), each version's visits in order, so the newest row of any version decides its check: a newest FAIL runs again,
+  and a spoiled run (ENVIRONMENT FAULT, APPARATUS FAULT) never replaces a row that is not spoiled (`live_kinds.later`).
+- **new-or-changed-check-in-the-version-runs.** A check new in the version has no row and runs; a check whose test-table
+  entry changed what it runs since its row's commit runs (spec-change-reruns); a carried row whose commit git cannot
+  resolve is unreadable alone and runs, and the other checks keep their answers.
+- **early-row-before-the-version-opened-is-the-earlier-versions.** An early row (`version/in_game/early_rows.jsonl`) made
+  before the version opened (the stage record's `seeded.at` from next-version) is a row of the version it opened from,
+  never one of this version's visit of the same `before_visit` number; next-version now sets the file aside with the
+  visits (`maturation.numbered_evidence`). (GimmeSomeSlack: two rows of 0.2.0 marked `before_visit` 5 stood in 0.3.0's
+  folder.)
 - **rows-from-several-builds.** Each row is related from its own commit: rows made on two earlier commits are judged
   apart.
 - **a-path-outside-the-repo-is-not-in-the-change.** A declared path outside the repository (absolute, a drive path, or

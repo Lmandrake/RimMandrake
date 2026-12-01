@@ -1084,31 +1084,123 @@ def last_rows(rows):
     return out
 
 
-def early_rows(root, mod):
-    """-> [row]: the runs of in-game checks that a builder or fixer made outside a visit (maturation.py live-row,
-    version/in_game/early_rows.jsonl), oldest first, each with its int `before_visit`: the visit whose rows it joins, read
-    before that visit's own rows (design/specs/2026-11-24-live-checks-in-builder-run/boundary.md). [] when there is none.
-    Raises ValueError when the file is there and cannot be read, since an UNRESOLVED run in it would be missed."""
+def _early_file(path, label):
+    """-> [row] of one early_rows.jsonl with an int `before_visit`; [] when there is none. Raises ValueError when the
+    file is there and cannot be read."""
     import maturation as M
-    p = os.path.join(M.mod_dir(root, mod), M.EARLY_FILE)
-    if not os.path.exists(p):
+    if not os.path.exists(path):
         return []
-    rows = M._jsonl(p)
+    rows = M._jsonl(path)
     if rows is None:
-        raise ValueError("%s is there and cannot be read" % M.EARLY_FILE)
+        raise ValueError("%s is there and cannot be read" % label)
     return [r for r in rows if isinstance(r, dict) and "_bad" not in r and isinstance(r.get("before_visit"), int)]
 
 
-def _visit_rows(root, mod, n, *, strict):
-    """-> [(visit, row)] in the order they were made: for each visit k up to n (n None: every visit on disk and every
-    early row), the early rows of visit k, then visit k's rows.jsonl. strict: a rows.jsonl there that cannot be read
+def _iso(t):
+    try:
+        return __import__("datetime").datetime.fromisoformat(str(t))
+    except (TypeError, ValueError):
+        return None
+
+
+def version_opened(root, mod):
+    """-> (opened, version): when the current Design Version opened (the stage record's `seeded.at`, written by
+    `maturation.py next-version`) and the version it opened from; (None, None) when the record names no such move."""
+    import maturation as M
+    rec, _ = M.read_json(root, mod, M.RECORD)
+    s = rec.get("seeded") if isinstance(rec, dict) else None
+    if not isinstance(s, dict) or s.get("by") != "maturation.py next-version":
+        return None, None
+    return _iso(s.get("at")), s.get("from_version")
+
+
+def _before_open(r, opened):
+    t = _iso(r.get("at"))
+    try:
+        return opened is not None and t is not None and t < opened
+    except TypeError:       # one time with a zone and one without: not known to be earlier
+        return False
+
+
+def _split_early(root, mod, strict):
+    """-> (current, stale, from_version): the rows of version/in_game/early_rows.jsonl made in this version, and those
+    made before it opened (the file was not set aside then: they are rows of the version it opened from)."""
+    import maturation as M
+    try:
+        rows = _early_file(os.path.join(M.mod_dir(root, mod), M.EARLY_FILE), M.EARLY_FILE)
+    except ValueError:
+        if strict:
+            raise
+        rows = []
+    opened, was = version_opened(root, mod)
+    return [r for r in rows if not _before_open(r, opened)], [r for r in rows if _before_open(r, opened)], was
+
+
+def early_rows(root, mod):
+    """-> [row]: the runs of in-game checks that a builder or fixer made outside a visit (maturation.py live-row,
+    version/in_game/early_rows.jsonl) in the current Design Version, oldest first, each with its int `before_visit`: the
+    visit whose rows it joins, read before that visit's own rows (design/specs/2026-11-24-live-checks-in-builder-run/
+    boundary.md). A row made before the version opened is a row of the earlier version (earlier_version_rows), never one
+    of this version's visit of the same number. [] when there is none. Raises ValueError when the file is there and
+    cannot be read, since an UNRESOLVED run in it would be missed."""
+    return _split_early(root, mod, True)[0]
+
+
+def _semver_key(name):
+    m = re.match(r"^(\d+)\.(\d+)\.(\d+)(.*)$", name)
+    # a release sorts after its pre-releases (0.3.0-rc.1 < 0.3.0); a name that is no version sorts first, by name
+    return (1, int(m.group(1)), int(m.group(2)), int(m.group(3)), m.group(4) == "", m.group(4)) if m else (0, 0, 0, 0,
+                                                                                                          False, name)
+
+
+def earlier_version_rows(root, mod, strict=False):
+    """-> [row] of the in-game checks of the mod's earlier Design Versions, oldest first: for each version set aside in
+    version/previous/<v>/ (maturation.py next-version), oldest version first, its visits in order with each visit's
+    early rows before its own; then the early rows made before the current version opened. Each row carries `_visit` 0
+    (before visit 1 of this version) and `_version` <v>; a row that names no check is left out. The change relation
+    decides whether each still counts, as it does for a row of an earlier visit (design/specs/2026-11-21-rerun-only-
+    related/boundary.md, earlier-version-rows-carry-by-the-relation). strict: a rows file there that cannot be read
     raises ValueError; else it reads as no rows."""
+    import maturation as M
+    base = os.path.join(M.mod_dir(root, mod), M.PREVIOUS_DIR)
+    out = []
+    names = sorted((v for v in (os.listdir(base) if os.path.isdir(base) else [])
+                    if os.path.isdir(os.path.join(base, v, "in_game"))), key=_semver_key)
+    for v in names:
+        d = os.path.join(base, v, "in_game")
+        label = "%s/%s/in_game" % (M.PREVIOUS_DIR, v)
+        try:
+            early = _early_file(os.path.join(d, "early_rows.jsonl"), label + "/early_rows.jsonl")
+        except ValueError:
+            if strict:
+                raise
+            early = []
+        have = sorted(int(m.group(1)) for m in (re.match(r"visit_(\d+)$", f) for f in os.listdir(d)) if m)
+        for k in sorted(set(have) | {r["before_visit"] for r in early}):
+            rows = [r for r in early if r["before_visit"] == k]
+            p = os.path.join(d, "visit_%d" % k, "rows.jsonl")
+            if k in have and os.path.exists(p):
+                got = M._jsonl(p)
+                if got is None and strict:
+                    raise ValueError("%s/visit_%d/rows.jsonl is there and cannot be read" % (label, k))
+                rows += got or []
+            out += [dict(r, _visit=0, _version=v) for r in rows if isinstance(r, dict) and (r.get("test") or r.get("id"))]
+    _, stale, was = _split_early(root, mod, strict)
+    out += [dict(r, _visit=0, _version=str(was or "earlier")) for r in stale if r.get("test") or r.get("id")]
+    return out
+
+
+def _visit_rows(root, mod, n, *, strict):
+    """-> [(visit, row)] in the order they were made: first the rows of the mod's earlier Design Versions as visit 0
+    (earlier_version_rows), then for each visit k up to n (n None: every visit on disk and every early row), the early
+    rows of visit k, then visit k's rows.jsonl. strict: a rows.jsonl there that cannot be read raises ValueError; else it
+    reads as no rows."""
     import maturation as M
     have = M.visit_numbers(root, mod)
     early = early_rows(root, mod) if strict else _early_or_none(root, mod)
     top = n if n is not None else max(have + [r["before_visit"] for r in early] + [0])
     ks = sorted({v for v in have if v <= top} | {r["before_visit"] for r in early if r["before_visit"] <= top})
-    out = []
+    out = [(0, r) for r in earlier_version_rows(root, mod, strict=strict)]
     for k in ks:
         out += [(k, dict(r, _early=True)) for r in early if r["before_visit"] == k]
         p = os.path.join(M.mod_dir(root, mod), M.INGAME_DIR, "visit_%d" % k, "rows.jsonl")
@@ -1122,10 +1214,7 @@ def _visit_rows(root, mod, n, *, strict):
 
 
 def _early_or_none(root, mod):
-    try:
-        return early_rows(root, mod)
-    except ValueError:
-        return []
+    return _split_early(root, mod, False)[0]
 
 
 def carried_rows(root, mod, n=None):

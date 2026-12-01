@@ -415,6 +415,48 @@ def t_whole_mod_check_skips_hashignored():
         tr.close()
 
 
+def t_media_bytes_alone_touch_no_whole_mod_check():
+    """An art change is judged as pictures (owner, 2026-11-30: "ONLY grabbing images from art changes rather than
+    validating whole bars"): new bytes of a texture or sound that was there and stays there rerun no whole-mod or
+    full-list check; the checks that declare the file or its folder still rerun. A media file added, removed or renamed
+    reruns them, since a def may now name a path that is missing or a new one. GSS 0.3.0, 2026-11-30: a planted change
+    of Aerial/Insulator.png reran sc_save_reload_wire_down and P_Z_log_budget, so the whole live proof_all."""
+    tr = Tree()
+    try:
+        tr.write("src/RimMandrake/Planted/Textures/Planted/Lamp.png", "png0")
+        tr.write("src/RimMandrake/Planted/Sounds/Hum.ogg", "ogg0")
+        tests = table({"sc_art": {"id": "sc_art", "kind": "live_minimal", "stage": "6", "tier": "t",
+                                  "reads": ["src/RimMandrake/Planted/Textures/"]}})
+        tr.set_table(tests)
+        base = tr.commit("art")
+        tr.write("src/RimMandrake/Planted/Textures/Planted/Lamp.png", "png1")
+        tr.write("src/RimMandrake/Planted/Sounds/Hum.ogg", "ogg1")
+        tr.commit("new bytes of two media files")
+        res = relate(tr, all_rows(base, tests), tests)
+        ok("media-bytes-alone-touch-no-whole-mod-check: new bytes of a texture and a sound rerun only the check that "
+           "declares the texture's folder", sorted(res["touched"]) == ["sc_art"], res["touched"])
+        tr.write("src/RimMandrake/Planted/Textures/Planted/Lamp_east.png", "png2")
+        tr.commit("a texture added")
+        res = relate(tr, all_rows(base, tests), tests)
+        ok("media-bytes-alone-touch-no-whole-mod-check: an added texture reruns the whole-mod and full-list checks",
+           sorted(res["touched"]) == ["sc_art", "sc_full", "sc_whole"], res["touched"])
+        mid = tr.git("rev-parse", "HEAD")
+        tr.git("rm", "-q", "src/RimMandrake/Planted/Sounds/Hum.ogg")
+        tr.commit("a sound removed")
+        res = relate(tr, all_rows(mid, tests), tests)
+        ok("media-bytes-alone-touch-no-whole-mod-check: a removed sound reruns the whole-mod and full-list checks",
+           sorted(res["touched"]) == ["sc_full", "sc_whole"], res["touched"])
+        tr.write("src/RimMandrake/Planted/Textures/Planted/Lamp.png", "png3")
+        tr.write("src/RimMandrake/Planted/Defs/Loose.xml", "<Defs><!-- shipped --></Defs>\n")
+        last = tr.git("rev-parse", "HEAD")
+        tr.commit("texture bytes beside a def")
+        res = relate(tr, all_rows(last, tests), tests)
+        ok("media-bytes-alone-touch-no-whole-mod-check: texture bytes beside a shipped def still rerun both",
+           sorted(res["touched"]) == ["sc_art", "sc_full", "sc_whole"], res["touched"])
+    finally:
+        tr.close()
+
+
 def t_csharp_relates_by_source_file():
     tr = Tree()
     try:
@@ -809,6 +851,78 @@ def t_python_relates_by_symbol():
         res = relate(tr, all_rows(tr.base, tt), tests=tt)
         ok("python-relates-by-symbol: a changed entry of a table reruns a check that loops over the whole table",
            res["rows"]["sc_floor"]["state"] == "touched" and res["rows"]["sc_a"]["state"] == "untouched", res["rows"])
+    finally:
+        tr.close()
+
+
+SCENES_PY = '''
+import helpers as H
+
+
+def scene_far(rows):
+    import lines_proof as LP
+    LP.main(["--only", "X"])
+
+
+def scene_near(rows):
+    H.run(rows)
+'''
+
+VALID_MAIN_PY = '''
+OFFLINE_CALL_S = 600
+
+
+def offline_gate():
+    return OFFLINE_CALL_S
+
+
+def main():
+    return offline_gate()
+'''
+
+HELPERS_PY = '''
+def run(rows):
+    return 1
+
+
+def main():
+    return 2
+'''
+
+
+def t_python_module_attribute_reaches_only_its_module():
+    """`M.name` read through `import m as M` reaches `name` in m's own file only; a module outside the declared files
+    reaches none of them. (GSS, 2026-11-30: `LP.main(...)` of FlowWorks' lines_proof in scene_rows.py reached
+    validation.py's `main`, and through it every offline gate: 52 live checks read touched for a timeout constant.)"""
+    tr = Tree()
+    try:
+        d = "src/RimMandrake/Planted/"
+        tr.write(d + "scenes_py.py", SCENES_PY)
+        tr.write(d + "valid_main.py", VALID_MAIN_PY)
+        tr.write(d + "helpers.py", HELPERS_PY)
+        files = [d + "scenes_py.py", d + "valid_main.py", d + "helpers.py"]
+        spec = {"kind": "live_minimal", "stage": "6", "tier": "t", "file": d + "scenes_py.py", "reads": files}
+        tests = {"sc_far": dict(spec, id="sc_far", entry="scene_far"),
+                 "sc_near": dict(spec, id="sc_near", entry="scene_near")}
+        tr.set_table(tests)
+        base = tr.commit("module attributes")
+        tr.edit(d + "valid_main.py", "OFFLINE_CALL_S = 600", "OFFLINE_CALL_S = 6000")
+        tr.commit("an offline constant")
+        res = relate(tr, all_rows(base, tests), tests)
+        ok("python-module-attribute-reaches-only-its-module: an outside module's `main` reaches no declared `main`",
+           res["touched"] == [], res["touched"])
+        mid = tr.git("rev-parse", "HEAD")
+        tr.edit(d + "helpers.py", "return 1", "return 3")
+        tr.commit("the helper a scene calls through its module")
+        res = relate(tr, all_rows(mid, tests), tests)
+        ok("python-module-attribute-reaches-only-its-module: `H.run` reaches run in helpers.py",
+           res["touched"] == ["sc_near"], res["touched"])
+        mid = tr.git("rev-parse", "HEAD")
+        tr.edit(d + "helpers.py", "return 2", "return 4")
+        tr.commit("helpers.main, which no scene calls")
+        res = relate(tr, all_rows(mid, tests), tests)
+        ok("python-module-attribute-reaches-only-its-module: `LP.main` does not reach helpers.main either",
+           res["touched"] == [], res["touched"])
     finally:
         tr.close()
 
@@ -1618,6 +1732,41 @@ def t_tick_uses_deploy_build_without_walking():
     ok("tick-uses-deploy-build-without-walking", not bad, "; ".join(bad))
 
 
+_ACROSS = {}
+
+
+def _across(name):
+    """The promises about the rows of a mod's earlier Design Versions live in selftest_rows_across_versions.py (a mod tree
+    with set-aside versions, read through maturation); it runs once, in its own process, and each promise is reported here
+    under its own name."""
+    if not _ACROSS:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_rows_across_versions.py")], capture_output=True,
+                           text=True, timeout=1200)  # budget: danger=a hung child selftest holds this one for ever; evidence=none recorded, a hang guard only; longest=10s (selftest_rows_across_versions.py alone, 2026-11-30)
+        for ln in r.stdout.splitlines():
+            w = ln.split(None, 2)
+            if len(w) >= 2 and w[0] in ("ok", "FAIL"):
+                _ACROSS[w[1].rstrip(":")] = (w[0] == "ok", ln)
+        _ACROSS.setdefault("", (r.returncode == 0, r.stdout[-400:] + r.stderr[-400:]))
+    got = _ACROSS.get(name) or (False, "not reported: %s" % _ACROSS[""][1])
+    ok(name, got[0], got[1])
+
+
+def t_earlier_version_rows_carry_by_the_relation():
+    _across("earlier-version-rows-carry-by-the-relation")
+
+
+def t_newest_row_of_any_version_decides():
+    _across("newest-row-of-any-version-decides")
+
+
+def t_new_or_changed_check_in_the_version_runs():
+    _across("new-or-changed-check-in-the-version-runs")
+
+
+def t_early_row_before_the_version_opened_is_the_earlier_versions():
+    _across("early-row-before-the-version-opened-is-the-earlier-versions")
+
+
 def main():
     if "--mutate" in sys.argv:
         _mutate(sys.argv[sys.argv.index("--mutate") + 1])
@@ -1631,12 +1780,14 @@ def main():
     t_unreadable_relation_reruns_alone()
     t_whole_mod_check_reruns_on_any_change()
     t_whole_mod_check_skips_hashignored()
+    t_media_bytes_alone_touch_no_whole_mod_check()
     t_csharp_relates_by_source_file()
     t_csharp_relates_by_scene_section()
     t_csharp_code_after_a_switch_runs_when_a_section_falls_out()
     t_csharp_reads_the_types_it_names()
     t_declared_exercises_bound_the_types_named()
     t_python_relates_by_symbol()
+    t_python_module_attribute_reaches_only_its_module()
     t_python_def_name_is_no_row_id()
     t_python_chain_registration_is_the_other_files()
     t_json_relates_by_entry()
@@ -1663,6 +1814,10 @@ def main():
     t_changed_member_no_check_declares_is_listed()
     t_declared_none_is_read_as_no_csharp()
     t_tick_uses_deploy_build_without_walking()
+    t_earlier_version_rows_carry_by_the_relation()
+    t_newest_row_of_any_version_decides()
+    t_new_or_changed_check_in_the_version_runs()
+    t_early_row_before_the_version_opened_is_the_earlier_versions()
     ok("the run left infrastructure/state/ledger/events/ unchanged", _ledger_digest() == before)
     print("%d of %d checks failed" % (len(FAILS), len(SEEN)))
     return 1 if FAILS else 0
