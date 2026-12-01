@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""jam_classes.py — every Relentless jam is fixed as a CLASS (JAM_CLASS_BUILD_OPS_DETECTOR_PER_CLASS).
+"""jam_classes.py — every run store jam is fixed as a CLASS (JAM_CLASS_BUILD_OPS_DETECTOR_PER_CLASS).
 
 Owner, 2026-11-03: "absolutely, fix the class should be the rule." (design/RimMandrake/improvement_loop_rules_2026-11-03.md)
 The registry is jam_classes.json beside this file. A jam is a row of the belt's journal (store/journal.jsonl) with
@@ -9,8 +9,7 @@ do=alarm and a kind the registry lists; its reason is the why, less any "breaker
            exists (or a stated reason none is safe), a fix stamp that parses, and examples that match it and no other
            class; the two meta targets exist too. Exit 0 clean, 1 with the problems.
   census   the jams in the last window_days: per class, the unnamed ones (no class matches: name the class) and the
-           repeats (a class jamming after its fixed.at: the fix did not hold). ops_watch.c_relentless reads this as
-           relentless.jam_unnamed and relentless.jam_repeat, whose targets alarm.
+           repeats (a class jamming after its fixed.at: the fix did not hold). evidence_metrics.py reads it.
 
 Nothing here edits the journal or the registry: a repeat clears when someone fixes the class again and moves fixed.at,
 an unnamed jam when its class is added, or either when its row leaves the window.
@@ -33,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 REGISTRY = HERE / "jam_classes.json"
 OPS_RULES = REPO / "src/RimMandrake/Utils/ops_watch_rules.json"
+RUNS_ROOT = "/home/mandrake/rm/runs"     # run_store.DEFAULT_ROOT, not imported (this module stays light)
 BREAKER_PREFIX = re.compile(r"^breaker open until \S+: ")
 ID_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
@@ -112,11 +112,11 @@ def lint(reg, targets, repo=REPO, check_sha=True):
     for m in reg.get("meta_targets") or []:
         if m not in targets:
             bad.append("meta target %s: no ops_watch_rules.json target has that name" % m)
-    if len(reg.get("meta_targets") or []) != 2:
-        bad.append("meta_targets: the unnamed-jam target and the repeat target, both")
+    if len(reg.get("meta_targets") or []) not in (0, 2):
+        bad.append("meta_targets: the unnamed-jam target and the repeat target, both (or none while no alarm reads the census)")
     classes = reg.get("classes")
-    if not isinstance(classes, list) or not classes:
-        return bad + ["classes: a non-empty list"]
+    if not isinstance(classes, list):
+        return bad + ["classes: a list (empty while no run store jam has a class)"]
     seen = set()
     for c in classes:
         cid = c.get("id")
@@ -287,12 +287,7 @@ def census(reg, journal, now):
 
 
 def default_journal():
-    root = os.environ.get("RM_RUNS_ROOT")
-    if not root:
-        with open(settings_path(OPS_RULES), encoding="utf-8") as f:
-            root = (json.load(f).get("relentless") or {}).get("root")
-    if not root:
-        raise SystemExit("jam_classes: no RM_RUNS_ROOT and ops_watch_rules.json relentless.root is unset")
+    root = os.environ.get("RM_RUNS_ROOT") or RUNS_ROOT
     return Path(root) / "store" / "journal.jsonl"
 
 

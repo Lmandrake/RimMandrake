@@ -119,8 +119,13 @@ def main():
     check(nostore["all"]["tokens"].get("value") == em.UNMEASURED and nostore["all"]["worker_hours"].get("value") == em.UNMEASURED,
           "no store: tokens and worker hours say UNMEASURED with why, never 0")
 
-    # jams by class, through the real registry's matchers
-    reg = jam_classes.load()
+    # jams by class, through the real registry's kinds and the real matcher, on two fixture classes (the live list is
+    # empty since 2026-11-30: its twelve classes were jams of the retired build tick)
+    reg = dict(jam_classes.load(), classes=[
+        {"id": "clone_jam", "plain": "a clone could not be made", "match": ["^clone failed: "],
+         "examples": ["clone failed: the pool is full"]},
+        {"id": "books_jam", "plain": "the books clone stood behind origin", "match": ["^books behind origin "],
+         "examples": ["books behind origin for 40 min"]}])
     ex = {c["id"]: c["examples"][0] for c in reg["classes"] if c.get("examples")}
     kind = reg["kinds"][0]
     two = sorted(ex)[:2]
