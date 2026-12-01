@@ -726,6 +726,21 @@ def main() -> int:
         sh("git", "-C", str(fseed), "push", "-q", "origin", "HEAD:refs/heads/main")
         sh("git", "clone", "-q", str(fbare), str(scr / "foreign"))
         check(sc.clone_unlanded(scr / "foreign")[0] == [], f"a foreign repo's pushed commits are landed: {sc.clone_unlanded(scr / 'foreign')}")
+        # 2026-12-01, three pool rings: a Codex job clone whose main is landed keeps backup/* branches (the line before a repair,
+        # kept on purpose); every local branch was counted as work. A backup branch is a copy, not the work line; any other
+        # side branch is still held.
+        def _side(branch: str, msg: str, at: str) -> None:
+            env = {**os.environ, "GIT_AUTHOR_DATE": at, "GIT_COMMITTER_DATE": at}
+            sh("git", "-C", str(scr / "foreign"), "checkout", "-q", "-b", branch)
+            subprocess.run(["git", "-C", str(scr / "foreign"), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                            "--allow-empty", "-m", msg], check=True, env=env)
+            sh("git", "-C", str(scr / "foreign"), "checkout", "-q", "main")
+        _side("backup/pre-repair", "backup line", "1700005700 +0000")
+        check(sc.clone_unlanded(scr / "foreign")[0] == [], f"a backup/* branch is a copy, not work: {sc.clone_unlanded(scr / 'foreign')}")
+        _side("outside-review/x", "review line", "1700005800 +0000")
+        check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "foreign")[0],
+              f"a side branch that is not a backup is still held: {sc.clone_unlanded(scr / 'foreign')}")
+        sh("git", "-C", str(scr / "foreign"), "branch", "-q", "-D", "outside-review/x")
         subprocess.run(["git", "-C", str(scr / "foreign"), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "unpushed foreign"],
                        check=True, env={**os.environ, "GIT_AUTHOR_DATE": "1700005900 +0000", "GIT_COMMITTER_DATE": "1700005900 +0000"})
         check("1 commit(s) on no remote" in sc.clone_unlanded(scr / "foreign")[0], "a foreign repo's unpushed commit is held")

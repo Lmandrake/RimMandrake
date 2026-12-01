@@ -1022,7 +1022,8 @@ def clone_unlanded(c: Path) -> tuple[list[str], float]:
     foreign = is_foreign_repo(c, tips[0])
     if foreign:     # the mirror cannot prove a push of another repo: its own remote refs do
         tips = tips + sr.git(c, "for-each-ref", "--format=%(objectname)", "refs/remotes/").stdout.split()
-    r = sr.git(c, "rev-list", "--ignore-missing", "--exclude=refs/remotes/*", "--exclude=refs/tags/*", "--all", "--stdin",
+    # refs/heads/backup/*: a kept copy of a line that moved on (a Codex job clone's pre-repair line), not the work line.
+    r = sr.git(c, "rev-list", "--ignore-missing", "--exclude=refs/remotes/*", "--exclude=refs/tags/*", "--exclude=refs/heads/backup/*", "--all", "--stdin",
                stdin="".join(f"^{t}\n" for t in tips))
     if r.returncode:
         return ["unreadable: " + r.stderr.strip()[:80]], 0.0
