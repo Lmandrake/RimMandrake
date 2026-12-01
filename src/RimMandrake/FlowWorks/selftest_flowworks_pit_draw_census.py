@@ -257,14 +257,25 @@ def bubble_art():
     if not os.path.exists(png):
         return bad + ["vent bubble art missing: " + png]
     from PIL import Image
-    a = list(Image.open(png).convert("RGBA").getchannel("A").tobytes())
+    return bad + bubble_alpha_bad(list(Image.open(png).convert("RGBA").getchannel("A").tobytes())) + sunk_vent_art()
+
+
+# The ghost-bubble guard (owner 2026-11-13: "not faint ghost bubbles"). The harm is vanilla's VatBubble look, mean alpha
+# ~0.29 over its covered pixels. His pick of 2026-11-30 ("Option A looks good"), installed at be0eca9350, measures ~0.45;
+# the 0.75 floor of the 2026-11-13 art (~0.88) would refuse his own pick. The floor sits midway between the ghost and his pick.
+BUBBLE_MEAN_ALPHA_FLOOR = 0.37
+
+
+def bubble_alpha_bad(a):
+    """The alpha bytes of a bubble picture -> its faults: a ghost (mean covered alpha under the floor) or no opaque rim."""
+    bad = []
     cov = [v for v in a if v > 0]
     mean = sum(cov) / len(cov) / 255.0 if cov else 0.0
-    if mean < 0.75:
-        bad.append("vent bubble art mean alpha %.2f < 0.75 (vanilla VatBubble ~0.29: ghost bubbles)" % mean)
-    if max(a) < 250:
+    if mean < BUBBLE_MEAN_ALPHA_FLOOR:
+        bad.append("vent bubble art mean alpha %.2f < %.2f (vanilla VatBubble ~0.29: ghost bubbles)" % (mean, BUBBLE_MEAN_ALPHA_FLOOR))
+    if not a or max(a) < 250:
         bad.append("vent bubble art has no opaque rim")
-    return bad + sunk_vent_art()
+    return bad
 
 
 def sunk_vent_art():
@@ -282,7 +293,7 @@ def sunk_vent_art():
         bad.append("sunk vent: the hole's centre is not dark and solid")
     if max(px[0, 0][3], px[w - 1, 0][3], px[0, h - 1][3], px[w - 1, h - 1][3]) > 0:
         bad.append("sunk vent: hard square edge (corners not clear)")
-    bright = max((max(p[:3]) for p in im.getdata() if p[3] > 10), default=0)
+    bright = max((max(p[:3]) for p in zip(*(im.getchannel(c).tobytes() for c in "RGBA")) if p[3] > 10), default=0)
     if bright > 70:
         bad.append("sunk vent: a pale ring (a visible pixel at %d/255)" % bright)
     xml = read("FlowWorks/Defs/LiquidTypes/FleckDefs/RM_LiquidBubble.xml")
@@ -306,6 +317,7 @@ def main(argv):
         "an unclassified draw site": check(found + ["Planted/Source/RM_NewOverlay.cs"], SITES, ROUTES),
         "a removed route": check(found, SITES, ROUTES + [("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs", r"NO_SUCH_ROUTE_PLANTED", "planted")]),
         "a stale row": check(found, dict(SITES, **{"Gone/Source/RM_Gone.cs": GATE}), ROUTES),
+        "a ghost bubble (vanilla VatBubble, mean alpha ~0.29, opaque rim)": bubble_alpha_bad([255] * 6 + [64] * 94),
         "a returned ripple": check(found, SITES, ROUTES, absent=ABSENT + [("FlowWorks/Source/Superdeep/RM_SubmergeDraw.cs",
                                                                            r"FloorSeen", "planted")]),
     }

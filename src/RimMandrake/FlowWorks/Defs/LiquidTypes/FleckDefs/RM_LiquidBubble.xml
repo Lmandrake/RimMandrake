@@ -26,7 +26,7 @@
   </FleckDef>
   <!-- RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE (owner 2026-11-13, a sunk geyser under 1 m: "They are too large and too
        transparent. It should be bubbling water, not faint ghost bubbles rising up."): the geyser plume's bubble. Its own art
-       (Textures/Things/Mote/RM_VentBubble.png: white, body alpha ~0.85, opaque rim), every vanilla bubble and foam texture
+       (Textures/Things/Mote/RM_VentBubble.png: white, opaque rim; since 2026-11-30 his Option A, mean alpha ~0.45), every vanilla bubble and foam texture
        measuring at most 92/255 alpha. Small (drawSize 0.12 x 0.5..2.05), short-lived (0.35 s), jittered by the shaking
        shader, tinted per liquid by RM_GeyserTubMath.BubbleColour; thrown by RM_MapComponent_GeyserPits.Plume. -->
   <FleckDef ParentName="FleckBase_Thrown">
