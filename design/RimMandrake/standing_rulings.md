@@ -3696,8 +3696,9 @@ What is a design and not yet his ruling, and what is built:
     fault of the mod only;
   - whether a look ever goes back to a bar that his walk passed. His words of about 10:47 PM PST 2026-11-30 stand:
     only what is new or changed is judged again;
-  - what a kill gives back to the stage ceiling. His card of 2026-11-18 takes a void run off the ceiling; for a run
-    of a whole version the design reads that as the attempt in flight.
+  - what a kill gives back to the stage ceiling (the limit on the weighted tokens that one mod may spend at one
+    stage). His card of 2026-11-18 takes a void run off the stage ceiling; for a run of a whole version the design
+    reads that as the attempt in flight.
 - §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
   of §14 lands, the tick and the launchers do what they did: a run for each stage, a steward run at a boundary, a
   judge that starts cold. No agent changes that by hand.
