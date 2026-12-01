@@ -1,5 +1,12 @@
 # Explosive Knockback 0.3.0 scope proposal
 
+**His answer (about 9:53 PM PST 2026-11-30, ledger `OWNER:1796104415515303327`):** after his words on Pyrelands (*"most
+of what the next wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now"*) he
+said: *"Similar for Explosive Knockback needs Ignition too."* Explosive Knockback 0.3.0 is not opened. The wave of air
+from a large fire needs Ignition (`design/pre_design_concepts/ignition.md`): the design of Ignition decides where the
+wave lives and what Explosive Knockback reads from it. The entries of this page that are not about the wave stay on the
+next-version list of Explosive Knockback.
+
 ## Your decisions
 
 - **Should the wave from a large fire be the reason to open this version?**

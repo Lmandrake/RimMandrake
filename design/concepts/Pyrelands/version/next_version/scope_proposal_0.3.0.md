@@ -1,5 +1,12 @@
 # Pyrelands 0.3.0 scope proposal
 
+**His answer (about 9:53 PM PST 2026-11-30, ledger `OWNER:1796104415515303327`):** *"For Pyrelands, most of what the next
+wave was going to be was about fire and wind, and that all seems like it belongs in Ignition now."* Pyrelands 0.3.0 is
+not opened. The blocks of this page about fire, wind, smoke and ash (the upwind Burn, fire that grows in the wind, smoke
+that the player can see and avoid, the ash storm) are input to the design of Ignition
+(`design/pre_design_concepts/ignition.md`). The entries of this page that are not about fire and wind stay on the
+next-version list of Pyrelands. His earlier ruling still binds: nothing leaves Pyrelands until Ignition is a sound home.
+
 ## Your decisions
 
 - **Should this version make the burn a danger the player can see and act on?** Yes. Take the upwind Burn fix, fire tuning, visible smoke, and the ash storm together.\

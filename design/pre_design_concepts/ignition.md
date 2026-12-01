@@ -159,6 +159,19 @@ What these words settle:
   is part of the name that the player reads in the mod list (the name in About.xml). The packageId
   (`mandrake.rm.ignition`), the defNames and the namespaces do not change.
 
+His words, about 9:53 PM PST, after he read the scope pages of Pyrelands 0.3.0 and Explosive Knockback 0.3.0:
+
+> For Pyrelands, most of what the next wave was going to be was about fire and wind, and that all seems like it belongs
+> in Ignition now. Similar for Explosive Knockback needs Ignition too.
+
+What these words settle:
+
+- **The next fire and wind work is designed in Ignition, not in Pyrelands 0.3.0.** Neither Pyrelands 0.3.0 nor Explosive
+  Knockback 0.3.0 is opened. Their scope pages are input to Ignition's design: the upwind Burn, fire that grows in the
+  wind, visible smoke and plumes, the ash storm (`design/concepts/Pyrelands/version/next_version/scope_proposal_0.3.0.md`),
+  and the wave of air from a large fire (`design/concepts/ExplosiveKnockback/version/next_version/scope_proposal_0.3.0.md`).
+- His earlier ruling still binds: nothing that Pyrelands ships today leaves Pyrelands until Ignition is a sound home.
+
 Not yet answered by him: the engine (ours to prove), what ash lies on, and the choices that wait (crafts and chores,
 smoke on the world map, gases of other makers, hooks for faction work).
 
