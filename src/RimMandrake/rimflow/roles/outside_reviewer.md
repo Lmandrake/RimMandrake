@@ -148,4 +148,4 @@ section again when it changes.
   your flag. On Archmagi the two tests fail on the old code and pass on your fix. The Conductor counts that Problem as
   not significant: only `set_switch` writes the switch file, and it writes a list of known hosts, so no ordinary run
   makes either input. For a Problem, name in the `what:` line the ordinary run that makes the input. When only a
-  hand edit makes it, write one line on the `polish.md` beside the page, and mark the file clean.
+  hand edit makes it, write one line on the `polish.md` beside the boundary page of the file that you read, and mark the file clean.
