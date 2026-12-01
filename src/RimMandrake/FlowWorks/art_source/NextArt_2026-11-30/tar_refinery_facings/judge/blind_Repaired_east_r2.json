@@ -1,0 +1,29 @@
+{
+ "key": "Repaired_east",
+ "token": "a31006f9",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole, sealed and lit, with no smoke, leaks or holes. It still reads wrong: a rusted orange dome caps the end of the clean dark horizontal tank, a scuffed blue plate box is bolted on at the right, a worn yellow drum is fitted at the left, and a screw clamp is cranked down on the blue box. Those are mended parts on a working machine, not kludges on a broken one.",
+ "flaws": [],
+ "polish": [
+  "The rust on the top lid and top pipe ring is fairly mild next to the rusted end dome, so the repair reads more from mismatched colours than from damage.",
+  "The square box on top of the copper elbow pipe is held up only by that pipe and looks a little top-heavy, but it is connected.",
+  "The cyan glow strip along the front of the base plate is thin and easy to miss at game size."
+ ],
+ "clamps": [
+  {
+   "where": "Right side, on top of the blue riveted plate box above the rusted end dome: a brown C/G-frame screw clamp with a T-handle.",
+   "jaws_close_on": "The screw pad presses down on the top of the blue box. The frame curves down the box's right edge, but its lower jaw is hidden behind the rusted dome, so what it closes on underneath cannot be seen.",
+   "verdict": "half"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 20.6,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

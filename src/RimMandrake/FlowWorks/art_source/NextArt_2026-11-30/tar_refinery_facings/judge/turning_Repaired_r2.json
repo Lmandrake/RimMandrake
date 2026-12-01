@@ -1,0 +1,38 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "chimney",
+   "facing": "west",
+   "seen": "The chimney stands full height at the right, in the right place. But it is galvanised steel all the way from base to cap, with one collar near the top. The south and north pictures show a rust-brown old lower half and a galvanised upper half joined by a thick collar. So in west the two-metal repair cannot be read. The stack is also clearly thicker and straight, not crooked.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_top",
+   "facing": "south, east, north, west",
+   "seen": "The bolted cap of bare galvanised steel is there in all four pictures, but it is about the width of the column, not clearly wider than it. The mismatched red, blue and yellow railing pipe is correct.",
+   "severity": "polish"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The table calls for this frame to show partly at the right, at middle height. In the east picture it is barely visible behind the exchanger housing.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "east",
+   "seen": "The table calls for the pump box to show partly at the right, at middle height. In the east picture it cannot be told apart behind the exchanger housing.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "South: every place matches the table. The olive blister plate with a lumpy weld bead sits on the column's front-right at middle height and cuts the cyan LED ring. A copper overhead pipe has a bolted joint box mid-span. An oversized orange cap is welded on the front end of the black feed tank (left, low). The exchanger is boxed in a faded-blue housing with a separate lid, and the C-clamp hangs on its feed-tank edge in free air, its T-handle screw on the lid's lip. A dull-yellow squat vessel stands in place of the red vessel. A rust-orange patch with a weld bead sits on the front of the receiver. The pump box has an olive lid bolted down with a row of bolts. The tank frame is timber with steel angle brackets and holds one olive replacement tank. The chimney has a rusty lower half and a galvanised upper half with a collar. The ladder is yellow on its lower half, and a blue-painted beam sits at the skid's front-left corner. East: the feed tank lies across the bottom, its whole black left end showing and the orange cap on its right end. The exchanger housing and clamp are at the right, the yellow vessel is at the left, and the chimney cap is at the top-left. The column top and the copper pipe with its box are there, the yellow ladder shows at the right edge of the column, and the blue beam is at the skid's near right corner. No column blister shows, which is correct. North: everything is mirrored as the table says. The feed tank's back end is whole black steel with a bolted hatch and no orange. The olive blister peeks out on the column's left. The overhead pipe and chimney are at the left. The exchanger with its clamp and the yellow vessel are at the right. There is no ladder and no receiver patch, which is correct. West: the tank frame is at the left and the chimney at the right. The olive blister is on the column's left side. The edge of the rust-orange receiver patch shows at the left of the receiver. The top of the feed tank shows behind the other parts, the blue housing is at the left, and the yellow ladder strip and the copper pipe with its box are there. Parts, colours, LEDs, gauges and finish match across the four pictures, except the chimney in west.",
+ "flaws": [],
+ "polish": [
+  "West chimney: make the lower half the old rusty metal, and the upper half galvanised, slightly crooked, behind a thick collar, as in south and north. Bring its thickness in line with the other facings.",
+  "Column cap: make it plainly wider than the column so that it reads as oversized.",
+  "East: the tank frame and pump box barely show at the right edge. Showing a little of each would help the picture read as the same machine."
+ ],
+ "_seconds": 44.6
+}

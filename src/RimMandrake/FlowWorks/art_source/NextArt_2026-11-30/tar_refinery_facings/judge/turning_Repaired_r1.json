@@ -1,0 +1,74 @@
+{
+ "rotation": "MOSTLY",
+ "disagreements": [
+  {
+   "site": "exchanger",
+   "facing": "west",
+   "seen": "At left, middle height, the exchanger shows as bare cyan fins in a steel frame. The faded-blue housing, the overhanging lid and the C-clamp are all missing, so this facing shows the unrepaired exchanger while the other three show it boxed in.",
+   "severity": "flaw"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "The blue housing with its C-clamp sits at centre-low, where it should be. A second, bare stack of cyan fins in a steel frame also stands at right, middle-to-high height beside the column. That stack is not in the south or north views, and the bare fins contradict the housing.",
+   "severity": "flaw"
+  },
+  {
+   "site": "column_wound",
+   "facing": "west",
+   "seen": "The olive welded plate is on the RIGHT side of the column as you see it, to the right of the LED display and partly behind the receiver. The table puts it on the LEFT side, and the display shows that the front of the column faces left in this view.",
+   "severity": "flaw"
+  },
+  {
+   "site": "tank_frame",
+   "facing": "east",
+   "seen": "The timber-and-steel frame with its odd tank does not show at right, middle height. The right edge shows only the steel frame with cyan fins.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "east",
+   "seen": "The pump box is not readable at right, middle height. The only box visible at that height is the blue exchanger housing.",
+   "severity": "polish"
+  },
+  {
+   "site": "ladder",
+   "facing": "east",
+   "seen": "The ladder at right is plain rusty steel all the way down. Its lower half is not clearly the yellow replacement; only a yellow rail or pipe runs beside it.",
+   "severity": "polish"
+  },
+  {
+   "site": "skid",
+   "facing": "east",
+   "seen": "A separate bolted block marks the near right corner, but the block is the same grey steel as the skid, not a beam of the wrong colour.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "north",
+   "seen": "This view shows the box's back, yet it shows the same green display and red valve wheel as the front in south. It is also nearly fully visible rather than partial.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "west",
+   "seen": "Only its top and orange cap show behind the other parts, which is correct, but it sits at upper-left rather than in the middle.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "PARTLY",
+ "seen": "South is the most complete view. The feed tank's front end has a bulging orange cap. The exchanger is boxed in a faded-blue housing, with a C-clamp on its feed-tank edge whose screw and T-handle press down on the lid. A squat yellow vessel with a red wheel replaces the red vessel. An olive blister plate with a weld bead sits on the column's right side across its LED ring. The column has a galvanised bolted cap and a railing of red, blue and yellow pipe. The overhead pipe is copper with a bolted box mid-span. A rust-orange patch sits on the receiver's front-left. The pump box has a green bulging bolted lid. The tank frame is timber with steel brackets and holds a blue tank and an olive tank. The chimney's upper half is galvanised above a collar. The ladder's lower half is yellow. The front-left skid corner is a blue-grey beam. North agrees with south well: the back end of the feed tank is whole and black, the clamp is on the feed-tank edge, the copper pipe runs at left, the olive plate shows as a partial on the column's left, and the ladder and receiver patch are hidden. East shows the tank across the bottom with its orange cap at the right end and the left end whole, as the table asks, but it adds a bare fin stack. West gets the receiver patch, chimney, tank frame, yellow ladder and copper pipe right. West also drops the exchanger housing and clamp in favour of bare fins, and puts the column plate on the wrong side. Finish, palette and parts otherwise match across all four views.",
+ "flaws": [
+  "West shows the exchanger as bare cyan fins with no blue housing and no C-clamp, so the Repaired fix vanishes when the building is rotated west.",
+  "East shows a bare cyan fin stack at right that no other view has, next to the housed exchanger. The exchanger reads as being in two places, half repaired.",
+  "West puts the olive column plate on the column's back-right instead of its front-left, so the fix jumps sides on rotation."
+ ],
+ "polish": [
+  "The east view does not clearly show the tank frame or pump box at its right edge.",
+  "In east, the ladder's yellow lower half is not readable.",
+  "In east, the skid's replacement corner is grey, not a wrong-colour beam.",
+  "North repeats the pump box's front-face display and valve wheel on its back.",
+  "East adds pressure gauges on the column that the south view does not show on that side."
+ ],
+ "_seconds": 57.5
+}

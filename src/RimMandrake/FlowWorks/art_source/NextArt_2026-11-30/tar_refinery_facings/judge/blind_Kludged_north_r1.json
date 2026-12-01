@@ -1,0 +1,69 @@
+{
+ "key": "Kludged_north",
+ "token": "716f487f",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "There is still an open, torn hole in the main column with a riveted red plate half-hung over it. A rope-lashed blue barrel, a strapped-on CRT box with loose wires, a jerry can and a red drum jammed onto the column top are all wrong-part fixes forcing the machine to run, and the lit lamps show it partly works. That is kludged, not a finished repair and not a dead wreck.",
+ "flaws": [],
+ "polish": [
+  "The camera is close to a straight-on front view with little top-down tilt, so it may sit a little flat next to other buildings' oblique camera.",
+  "The dark base plate carries cyan LED dots, a spacer note on an otherwise industrial body.",
+  "The punched bullet holes in the blue barrel and the right tank are small and read more as decals than as damage.",
+  "The wooden slats around the top of the column read unclearly, somewhere between a shingle skirt and splints."
+ ],
+ "clamps": [
+  {
+   "where": "top right, at the end of the black hose where it enters the red drum on top of the column",
+   "jaws_close_on": "the hose end and the drum's inlet neck",
+   "verdict": "grips"
+  },
+  {
+   "where": "top left, at the bend of the black hose next to the red rag",
+   "jaws_close_on": "the hose and the metal elbow fitting it joins",
+   "verdict": "grips"
+  },
+  {
+   "where": "lower end of the left black hose, at the top of the left white tank",
+   "jaws_close_on": "the hose end and the tank's top nozzle",
+   "verdict": "grips"
+  },
+  {
+   "where": "a yellow strap with a buckle around the middle of the central column",
+   "jaws_close_on": "the red riveted patch's edge and the column wall under it",
+   "verdict": "grips"
+  },
+  {
+   "where": "three yellow straps with buckles around the horizontal tank on the right",
+   "jaws_close_on": "only the tank shell itself; nothing is held to the tank",
+   "verdict": "flat"
+  },
+  {
+   "where": "metal bands around the yellow jerry can",
+   "jaws_close_on": "the can, with no clear tie to the frame behind it",
+   "verdict": "flat"
+  },
+  {
+   "where": "ring bands on the corrugated flue pipe at far left",
+   "jaws_close_on": "joints between pipe segments",
+   "verdict": "grips"
+  },
+  {
+   "where": "ring collars on the bottom manifold pipe running along the base",
+   "jaws_close_on": "joints between pipe sections",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [
+  "A red rag wrapped and tied with rope around the bend of the left black hose.",
+  "Rope lashing crossed around the blue barrel, tying it into its wooden frame at the left.",
+  "A strip of cloth or tape wrapped over the top of the CRT computer box, holding it down."
+ ],
+ "_seconds": 28.4,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

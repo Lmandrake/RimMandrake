@@ -1,0 +1,122 @@
+{
+ "Kludged": {
+  "raw": "Kludged_sheet_B",
+  "raw_size": [
+   1254,
+   1254
+  ],
+  "south": {
+   "scale": 0.95,
+   "shift": [
+    17,
+    -1
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.834,
+    "mean_rgb_change_on_shared_pixels": 72.0,
+    "share_of_shared_pixels_changed_over_40": 0.789
+   }
+  },
+  "east": {
+   "scale": 0.96,
+   "shift": [
+    -14,
+    27
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.865,
+    "mean_rgb_change_on_shared_pixels": 68.8,
+    "share_of_shared_pixels_changed_over_40": 0.773
+   }
+  },
+  "north": {
+   "scale": 0.9,
+   "shift": [
+    -8,
+    11
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.843,
+    "mean_rgb_change_on_shared_pixels": 70.9,
+    "share_of_shared_pixels_changed_over_40": 0.747
+   }
+  },
+  "west": {
+   "scale": 0.87,
+   "shift": [
+    4,
+    30
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.853,
+    "mean_rgb_change_on_shared_pixels": 75.3,
+    "share_of_shared_pixels_changed_over_40": 0.803
+   }
+  },
+  "sheet_south_against_passed_south": {
+   "silhouette_iou": 0.865,
+   "mean_rgb_change_on_shared_pixels": 60.0,
+   "share_of_shared_pixels_changed_over_40": 0.693
+  }
+ },
+ "Repaired": {
+  "raw": "Repaired_sheet_A_D",
+  "raw_size": [
+   1254,
+   1254
+  ],
+  "south": {
+   "scale": 0.84,
+   "shift": [
+    -23,
+    34
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.9,
+    "mean_rgb_change_on_shared_pixels": 61.0,
+    "share_of_shared_pixels_changed_over_40": 0.719
+   }
+  },
+  "east": {
+   "scale": 0.95,
+   "shift": [
+    -22,
+    45
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.857,
+    "mean_rgb_change_on_shared_pixels": 58.0,
+    "share_of_shared_pixels_changed_over_40": 0.623
+   }
+  },
+  "north": {
+   "scale": 0.84,
+   "shift": [
+    -28,
+    38
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.851,
+    "mean_rgb_change_on_shared_pixels": 56.6,
+    "share_of_shared_pixels_changed_over_40": 0.624
+   }
+  },
+  "west": {
+   "scale": 0.8,
+   "shift": [
+    12,
+    51
+   ],
+   "against_pristine": {
+    "silhouette_iou": 0.896,
+    "mean_rgb_change_on_shared_pixels": 60.9,
+    "share_of_shared_pixels_changed_over_40": 0.676
+   }
+  },
+  "sheet_south_against_passed_south": {
+   "silhouette_iou": 0.876,
+   "mean_rgb_change_on_shared_pixels": 50.6,
+   "share_of_shared_pixels_changed_over_40": 0.575
+  }
+ }
+}

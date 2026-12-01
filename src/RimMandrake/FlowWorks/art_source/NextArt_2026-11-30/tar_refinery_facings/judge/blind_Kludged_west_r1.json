@@ -1,0 +1,51 @@
+{
+ "key": "Kludged_west",
+ "token": "053e2ec1",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The left tank still has an open torn hole showing a dark inside, and the blue drum is punctured. Tar leaks from under the white tank onto the base. The fixes are improvised (rope lashings, a cloth-wrapped hose, a ratchet strap holding a rusty plate, a mismatched oil drum on top), but the lit lamps and base lights show the machine runs again: forced back to life, not properly mended.",
+ "flaws": [],
+ "polish": [
+  "The tar drip runs over the front edge of the base plate and could look like it falls off the footprint",
+  "The jagged broken top of the right exhaust pipe is very small at game size",
+  "At 64 px a cell the busy rope and hardware detail on the left half blurs together"
+ ],
+ "clamps": [
+  {
+   "where": "Top: where the black hose's upper end meets the outlet on the rusty red drum",
+   "jaws_close_on": "A metal band collar squeezing the hose end over the drum's outlet stub",
+   "verdict": "grips"
+  },
+  {
+   "where": "Middle of the white tank's top: where the black hose's lower end enters the tank",
+   "jaws_close_on": "A metal band collar squeezing the hose end over the tank's inlet neck",
+   "verdict": "grips"
+  },
+  {
+   "where": "Upper middle of the black hose, just below the cloth wrap",
+   "jaws_close_on": "A banded collar around a joint in the hose",
+   "verdict": "grips"
+  },
+  {
+   "where": "Around the left tall tank, through the yellow strap with a metal buckle",
+   "jaws_close_on": "A ratchet or band strap pressing the jagged red patch plate onto the tank wall",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [
+  "A red and white cloth rag wrapped and knotted around the black hose near the top, beside the drum",
+  "Rope lashed in an X pattern around the wooden crate that holds the blue drum, tying the drum into the crate",
+  "Rope lashings joining the rungs to the rails of the wooden ladder on the left side of the tank",
+  "Rope tying the bundle of wooden planks at the top left onto the railing",
+  "Twine or wire wound around the copper exhaust pipe on the right, at two places",
+  "Wire bands holding the strip of rusty red slats onto the white tank"
+ ],
+ "_seconds": 28.7,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

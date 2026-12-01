@@ -1,0 +1,52 @@
+{
+ "key": "Kludged_east",
+ "token": "3ef58ce5",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is heavily rusted and still has open bullet holes in the big horizontal tank, the top drum and the blue panel. It is held together with rope lashings, a rope-and-stick ladder, a plank platform, a mismatched retro monitor box, loose bricks and planks, and tar dripping from the base. That makes it a forced-back-to-life machine with no clean patching.",
+ "flaws": [],
+ "polish": [
+  "Loose bricks and planks at the lower right corner read as clutter left on the base rather than part of the machine",
+  "Two small cyan LED lights on the base plinth are the only hint of spacer technology and clash slightly with the industrial body",
+  "The top drum's red-and-white paint is close in value to the rust, so the drum's shape blurs at game size",
+  "The black tar pooling on the base is dark and hard to read at 64 px a cell"
+ ],
+ "clamps": [
+  {
+   "where": "Top centre, the metal collar on the grey elbow pipe where it enters the top red drum",
+   "jaws_close_on": "The joint between the elbow pipe and the drum's inlet stub (a bolted collar over the seam)",
+   "verdict": "grips"
+  },
+  {
+   "where": "Middle of the tall white tank, the yellow strap with a metal buckle",
+   "jaws_close_on": "Only the tank body; the strap circles the cylinder with no seam, patch or second part under the buckle",
+   "verdict": "flat"
+  },
+  {
+   "where": "Lower horizontal tank, left yellow ratchet strap with a buckle",
+   "jaws_close_on": "Only the tank skin; it binds nothing to the tank and covers no hole",
+   "verdict": "flat"
+  },
+  {
+   "where": "Lower horizontal tank, right yellow ratchet strap with a buckle",
+   "jaws_close_on": "Only the tank skin; it binds nothing to the tank and covers no hole",
+   "verdict": "flat"
+  }
+ ],
+ "cloth_ties": [
+  "Rope wound round the tall rusty exhaust pipe at upper left, near its base where it meets the tank top",
+  "Rope lashings tie the stick ladder's rungs to its rails, running up the front of the tall tank",
+  "Rope lashes the wooden plank platform to the top of the tank, with a frayed tail hanging down",
+  "Rope cross-lashing ties the blue panel into its wooden frame at upper right",
+  "Rope or wire wrapped round the yellow gas canister at left, tying it against the tank",
+  "Rope tied round the top of the retro monitor box at mid-right"
+ ],
+ "_seconds": 28.4,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

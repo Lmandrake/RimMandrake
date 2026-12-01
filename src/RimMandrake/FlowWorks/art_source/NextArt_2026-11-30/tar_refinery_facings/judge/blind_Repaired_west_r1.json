@@ -1,0 +1,34 @@
+{
+ "key": "Repaired_west",
+ "token": "2f7b7b83",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole, closed and working, with lit status lights and no open holes, leaks, smoke or jammed parts. Two riveted patch plates in the wrong colour, a rust-orange one on the white front tank and an olive-green one bulging across the seam of the rear column, seal over old damage, and a mismatched yellow tank sits behind. That is mended work, not factory-fresh.",
+ "flaws": [],
+ "polish": [
+  "The cyan LED strips, green status dots and LED bar display add a light spacer accent to a body that is mostly industrial (riveted steel, copper pipe, handwheel valves, pressure gauge).",
+  "The olive patch is a separate plate that sits a little proud of the column's curve. It reads as a bolted-on extension, which fits Repaired, but it could look pasted on at small size.",
+  "At game size the rust-orange patch on the front tank is the only strong damage cue. The olive patch blends with the shadows."
+ ],
+ "clamps": [
+  {
+   "where": "Left vertical yellow/grey pipe, upper band at about the height of the cyan radiator's bottom (left edge of the frame)",
+   "jaws_close_on": "A band wrapped around a joint between two pipe segments, bolted toward the frame post. Only the band shows, with no distinct jaws, so it may be a coupling rather than a clamp.",
+   "verdict": "half"
+  },
+  {
+   "where": "Left vertical pipe, lower band beside the olive drum near the base",
+   "jaws_close_on": "The same kind of band around a pipe joint next to the frame. No separate jaws are visible.",
+   "verdict": "half"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 28.5,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

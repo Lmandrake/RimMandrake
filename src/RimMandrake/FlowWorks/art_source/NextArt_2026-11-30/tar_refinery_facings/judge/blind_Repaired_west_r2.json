@@ -1,0 +1,59 @@
+{
+ "key": "Repaired_west",
+ "token": "58d8a04a",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and sealed, with nothing leaking, burning or missing. But it is visibly mended: a riveted olive-green plate is patched over the white tank, a yellow tank and a rusty copper pipe don't match the rest, and a crude wooden crate frame with bolted brackets holds the lower-left drums. It reads as competently mended by someone who didn't fully understand it, not as Pristine, Kludged or Wrecked.",
+ "flaws": [],
+ "polish": [
+  "The chain that hangs down the green patch on the central tank has no clear purpose or anchor and reads as clutter.",
+  "The T-handle screw over the blue box is hard to read at game size: at 64 px a cell it is a few pixels.",
+  "At game size the yellow tank behind the tall right column is mostly hidden and reads as a smudge of color."
+ ],
+ "clamps": [
+  {
+   "where": "Top-left, over the blue box: a T-handle screw clamp on a pipe bracket",
+   "jaws_close_on": "The screw presses down on the blue box lid; no lower jaw shows under the lid",
+   "verdict": "half"
+  },
+  {
+   "where": "Tall right steel column, the bolted collar about a third of the way down",
+   "jaws_close_on": "A band around the column at the joint between two column sections",
+   "verdict": "grips"
+  },
+  {
+   "where": "Tall right steel column, the bolted collar near the base",
+   "jaws_close_on": "A band around the foot of the column where it meets the base flange",
+   "verdict": "grips"
+  },
+  {
+   "where": "Yellow pipe down the far-left side, the upper pipe bracket",
+   "jaws_close_on": "The yellow pipe and the blue box wall behind it",
+   "verdict": "grips"
+  },
+  {
+   "where": "Yellow pipe down the far-left side, the lower pipe bracket beside the crate frame",
+   "jaws_close_on": "The yellow pipe and the side of the crate frame",
+   "verdict": "grips"
+  },
+  {
+   "where": "Copper elbow at the top of the central tank, the bolted collar where it enters the tank lid",
+   "jaws_close_on": "The copper pipe and the lid flange",
+   "verdict": "grips"
+  },
+  {
+   "where": "Railing ring around the tank lid, small brackets on the posts",
+   "jaws_close_on": "The yellow/blue rail and the lid posts",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 26.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

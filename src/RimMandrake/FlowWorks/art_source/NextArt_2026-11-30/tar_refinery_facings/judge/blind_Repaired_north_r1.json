@@ -1,0 +1,31 @@
+{
+ "key": "Repaired_north",
+ "token": "5f27600b",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and running, with lit LED strips, green status lights and a glowing gauge, and it shows no holes, leaks, smoke or missing parts. Mismatched pieces mark it as mended: a scratched, rust-flecked blue plate box, an olive-green panel tucked behind the columns, and a big copper C-clamp holding the blue box closed against the tank. That reads as Repaired, not Kludged or Pristine.",
+ "flaws": [
+  "The image is close to square (about 283 x 264 px at game size), not the 1:2 shape that a 2 x 4-cell footprint suggests. The sprite may be drawn larger than its footprint or squashed. I could not confirm this without the def's drawSize."
+ ],
+ "polish": [
+  "There is light rust and grime on the top dome, the copper pipe and the blue box, but it is too little to read as damage.",
+  "The small blue and olive canisters in the wooden crate at left look like loose stored props rather than parts of the machine.",
+  "The olive panel behind the central column is barely visible, so it reads weakly as a patch."
+ ],
+ "clamps": [
+  {
+   "where": "Right of centre, on the right edge of the blue plate box where it meets the black cylindrical tank, below the yellow valve housing",
+   "jaws_close_on": "The screw jaw presses down on the top of the blue box near its right edge. The C-body wraps around that edge, and the lower jaw sits on the box's side face beside the tank, so the clamp bites the blue box's edge (the box-to-tank seam).",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 24.6,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

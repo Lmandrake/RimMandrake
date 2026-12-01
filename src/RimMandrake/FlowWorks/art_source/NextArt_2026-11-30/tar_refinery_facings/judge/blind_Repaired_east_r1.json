@@ -1,0 +1,29 @@
+{
+ "key": "Repaired_east",
+ "token": "e89f3e8c",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and running (green and orange status lights, a lit LED level meter, cyan strips), with no leaks, holes or loose hoses. But it carries mismatched add-ons: a rusty copper riveted end cap on the horizontal tank, a rust-spotted blue-grey plate box bolted over the tank, a dented yellow canister, pipes in mixed copper, yellow and blue, and a C-clamp holding the box down. That reads as mended, not as factory-fresh.",
+ "flaws": [],
+ "polish": [
+  "The rust spots on the steel plates repeat the same speckle pattern and look a little uniform",
+  "The cyan LED strips and the brass, copper and steampunk valves and gauges mix two styles, so the original technology level is slightly muddled",
+  "The cyan strip on the base runs off the left edge of the plinth with no end cap"
+ ],
+ "clamps": [
+  {
+   "where": "front-centre, on the rusty blue-grey plate box that sits on top of the horizontal black tank, just right of the yellow canister",
+   "jaws_close_on": "the upper jaw hooks over the box's top edge and the lower jaw sits at the box's bottom edge, where the box meets the black tank; it reads as holding the box down onto the tank, though that seam is faint",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 25.2,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

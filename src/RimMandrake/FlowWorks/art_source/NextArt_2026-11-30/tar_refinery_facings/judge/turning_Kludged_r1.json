@@ -1,0 +1,33 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "column_wound",
+   "facing": "north",
+   "seen": "The plate and the gaping hole sit on the left of the column, as the table says. They are drawn almost face-on and nearly in full, so a front-right wound reads as if it were on the back face as well. The table expects only a partial view at the left edge.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "west",
+   "seen": "The yellow gas cylinder stands at middle height near the centre-left of the picture, in front of the column foot. The table puts it on the right.",
+   "severity": "polish"
+  },
+  {
+   "site": "pump_box",
+   "facing": "south",
+   "seen": "The beige computer box has three lit lamps (red, amber, green) where the brief asks for two. The green screen, the cloth strips and the cable tangle are present.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four pictures show the same kludged refinery. Every facing has the upturned rusty drum cap with half of the platform in planks and rag ties. Every facing has the sagging black hose with a rag-wrapped joint and clamp bands. The yellow ratchet strap holds the crooked rust-red plate on the column, with the dark hole gaping above it. The receiver is a pale vessel with corrugated iron over its hole, a lantern and a gauge. The feed tank has two yellow straps. The car radiator has a fan. The dented yellow gas cylinder has a hazard label. The beige box has a green screen. The blue drum sits in a rope-lashed frame. The crooked stovepipe chimney has a jagged top and wire wraps. The ladder has lashed rungs, and cyan lights run along the dark skid. South: the feed tank is at the left with its patchwork riveted dish facing you and a tar pool below; the exchanger and cylinder are at the left; the wound is on the column's right; the receiver patch, pump box and tank frame are at the right; planks and bricks sit at the front-left corner. East: the tank lies across the bottom with its patched end on the right and its rusted whole end on the left; the planks and bricks are at the near right; the ladder, pump box, radiator and drum frame are at the right; the cylinder is at the left; the chimney rises at the left. North: the feed tank is at the right with a whole, dark, rusted back end; the cylinder and radiator are at the right; the hose and receiver are at the left with no corrugated patch; the drum frame and chimney are at the left; there is no ladder and no visible broken corner. West: the drum frame is at the near left and low; the full chimney is at the right; the receiver patch is on the receiver's left; the wound is on the column's left; the ladder is at the left; only the strapped top of the feed tank peeks out behind; there is no pump box and the near skid is whole.",
+ "flaws": [],
+ "polish": [
+  "North: the column wound is drawn too face-on. Pushing it toward the column's left edge would keep it from reading as a second wound on the back.",
+  "The receiver's lantern and gauge appear on its front face (south) and on its back face (north). This could be read as a duplicated detail rather than the same detail turned.",
+  "South: the pump box has three lamps where the brief asks for two.",
+  "West: the yellow cylinder could move a little right, to match the table and to sit beside the exchanger in the same way the south picture places it."
+ ],
+ "_seconds": 52.6
+}

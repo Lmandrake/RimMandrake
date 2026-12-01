@@ -1,0 +1,29 @@
+{
+ "key": "Repaired_north",
+ "token": "09e3cd2d",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "A complete, running machine (cyan strips lit, green status lights, gauges) with no holes, leaks or smoke. Its parts don't match: a copper pipe, a yellow and blue hose ring on the tank top, a blue riveted box, olive-green panels and a wooden crate frame on the left. Rust spots and stains show it was mended competently by hand rather than newly built.",
+ "flaws": [],
+ "polish": [
+  "the rust spots on the white tanks are faint at game size, so the repairs read mostly from the mismatched colours",
+  "the thin cyan strip along the front of the base sits a little apart from the machine at full size",
+  "the wooden crate rack on the left reads as storage more than as part of the machine"
+ ],
+ "clamps": [
+  {
+   "where": "right side, on the front of the blue riveted box next to the dark horizontal tank, with a T-handle screw coming down from the valve pipe above",
+   "jaws_close_on": "the screw end and the lower curled jaw both rest on the face and top edge of the one blue box, with no second part or seam between them",
+   "verdict": "flat"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 20.1,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}
