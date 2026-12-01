@@ -89,6 +89,7 @@ class Fx(object):
                 "codex_notice": lambda: self.room, "codex_advice": lambda: self.adv,
                 "codex_launch": lambda iid, job: (self.codex.append(iid) or (0, "ok", "rm-codex-lane-%s" % iid)),
                 "codex_alive": lambda unit: True,
+                "patch_check": lambda path: (True, ""),
                 "codex_lander": lambda iid, brief: (self.landers.append((iid, brief)) or (0, "DETACHED l", "l-" + iid)),
                 "need": lambda *a, **k: None}
 
@@ -844,6 +845,43 @@ def t_a_whole_item_owns_its_proof_and_landing():
     assert kw["sandbox"] == "danger-full-access"
 
 
+def t_a_built_patch_goes_to_an_open_claude_host():
+    fresh_state()
+    job = tempfile.mkdtemp(dir=_TMP)
+    with open(os.path.join(job, "patch.diff"), "w", encoding="utf-8") as f:
+        f.write("checked patch")
+    cst = {"items": {"A": {"state": "built", "job": job, "unit": "built"}}}
+    ff = dict(facts({"A": item()}), hosts={"SteveDesktop": {"live": 0, "left": 39, "gate": True, "pool_more": 2}})
+    c = cfg()
+    c["hosts"] = {"SteveDesktop": {"max_live": 6}}
+    out = CL.plan(c, cst, ff, NOW, (CL.SHORT, ""), (True, ""), (False, "at line"), lambda u: False)
+    assert out["land"] == ["A"], out
+    sent = []
+    fx = {"patch_check": lambda path: (True, ""),
+          "put_file": lambda host, name, text: ("/remote/" + text, None),
+          "codex_remote_lander": lambda iid, brief, host, acct: (sent.append((host, brief)) or (0, "", "lander"))}
+    CL.execute(c, cst, out, ff, NOW, fx)
+    assert sent and sent[0][0] == "SteveDesktop" and "/remote/checked patch" in sent[0][1], sent
+
+
+def t_a_stale_patch_returns_to_codex_before_landing():
+    fresh_state()
+    job = tempfile.mkdtemp(dir=_TMP)
+    with open(os.path.join(job, "patch.diff"), "w", encoding="utf-8") as f:
+        f.write("stale patch")
+    for flag, expected in ((False, "void_seen"), (None, "built")):
+        cst = {"items": {"A": {"state": "built", "job": job, "unit": "built"}}}
+        ff = facts({"A": item()})
+        out = CL.plan(cfg(), cst, ff, NOW, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: False)
+        called = []
+        CL.execute(cfg(), cst, out, ff, NOW, {"patch_check": lambda path: (flag, "patch does not apply"),
+                                               "codex_lander": lambda *a: called.append(a) or (0, "", "lander")})
+        assert not called and cst["items"]["A"]["state"] == expected, (out, cst, called)
+        if flag is False:
+            retry = CL.plan(cfg(), cst, ff, NOW + 1, (CL.SHORT, ""), (True, ""), (True, ""), lambda u: False)
+            assert retry["send"] == ["A"], retry
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -858,7 +896,8 @@ def main():
              t_the_scratch_clone_is_freed_when_the_patch_is_saved,
              t_the_lane_starts_nothing_over_the_machine_line, t_a_killed_units_clone_is_freed,
              t_a_job_that_names_its_sandbox_gets_it, t_a_hand_send_is_visible_to_the_next_tick,
-             t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing)
+             t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
+             t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:

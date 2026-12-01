@@ -25,6 +25,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -299,6 +300,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                                 **({"load_could_not_look": ocnl} if ocnl else {})))
 
     live = {"build": 0, "review": 0}
+    landers_placed = {}
+    out["landing_hosts"] = {}
     for iid in sorted(recs):
         r = recs[iid]
         if r.get("state") == "sent":
@@ -347,13 +350,24 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             out["take"].append(iid)
             pw = parked(items[iid], now)
             rp = review_pause(items[iid])
+            host, host_why = None, None
+            if (over or not account[0]) and r.get("kind") != "review":
+                host, host_why = LD.host_first(cfg, facts.get("hosts"), landers_placed, items[iid])
             if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
                 row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
+            elif facts.get("paused") or items[iid].get("off_unreadable") or (items[iid].get("off") and not rp):
+                why = facts.get("paused") or items[iid].get("off_unreadable") or items[iid]["off"]
+                row(iid, "codex_parked", "the lander waits for the ticket switch: %s" % why)
             elif rp:        # his code review pause holds the Claude judge; Codex's read waits, built
                 row(iid, "codex_built", "Codex read the files; the Sonnet judge waits for the code review pause "
                     "to lift: %s" % _one(rp, 200))
+            elif host:
+                landers_placed[host] = landers_placed.get(host, 0) + 1
+                out["landing_hosts"][iid] = host
+                out["land"].append(iid)
+                row(iid, "codex_land", "Codex's patch gets one Sonnet lander on %s" % host)
             elif over:
-                row(iid, "codex_built", "Codex's result passes its check; the lander waits: %s" % owhy)
+                row(iid, "codex_built", "Codex's result passes its check; the lander waits: %s" % (host_why or owhy))
             elif account[0]:
                 out["land"].append(iid)
                 row(iid, "codex_land", "Codex's result passes its check: one Sonnet lander reads and lands it")
@@ -444,14 +458,36 @@ def launch_work(iid, job):
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip(), unit if r.returncode == 0 else None
 
 
-def launch_lander(iid, brief, cfg=None):
+def launch_lander(iid, brief, cfg=None, host=None, account=None):
     import list_dispatch as LD
     cfg = cfg or LD.load_cfg()
     cap = cfg.get("%s_cap_usd" % LANDER_MODEL) or LD._shipped().get("%s_cap_usd" % LANDER_MODEL)
     import start_check as SC
-    # the lander is a Claude run on the Codex route of this one ticket: its claim and start pass an order to Codex
-    return LD.launch(iid, LANDER_MODEL, cap, brief, cfg.get("seat", "BENCH"), None,
-                     env={SC.ROUTE_ENV: "%s: codex" % iid})
+
+    env = {SC.ROUTE_ENV: "%s: codex" % iid}
+    if account:
+        env["RM_PICKED_ACCOUNT"] = account
+    return LD.launch(iid, LANDER_MODEL, cap, brief, cfg.get("seat", "BENCH"), None, host=host, env=env)
+
+
+def patch_check(patch):
+    """Check against the fetched main tree with a private index. None means the check could not look."""
+    try:
+        with open(patch, "rb") as f:
+            if not f.read(1):
+                return None, "the saved patch is empty"
+        with tempfile.TemporaryDirectory(prefix="codex-apply-") as temporary:
+            env = dict(os.environ, GIT_INDEX_FILE=os.path.join(temporary, "index"))
+            for args in (["fetch", "--quiet", "origin", "main"], ["read-tree", "origin/main"]):
+                r = subprocess.run(["git", *args], cwd=REPO, env=env, capture_output=True, text=True,
+                                   timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+                if r.returncode:
+                    return None, _one(r.stderr, 300) or "git %s failed" % args[0]
+            r = subprocess.run(["git", "apply", "--check", "--cached", patch], cwd=REPO, env=env,
+                               capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+            return not r.returncode, _one(r.stderr, 300)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, str(exc)
 
 
 LANDER = """Land a Codex result for list item {item} (the Codex lane, codex_lane.py; page
@@ -466,8 +502,8 @@ Codex's own last words:        {answer}
 
 Steps:
 0. Start the item: python3 src/RimMandrake/rimflow/cli.py start {item} --seat BENCH --why "Codex lane lander" --publish
-1. Apply the patch in YOUR clone: git apply --3way {patch_q}
-   If it does not apply on origin/main, port it by hand; the patch is the design, your clone is the truth.
+1. Apply the patch in YOUR clone: git apply {patch_q}
+   If main changed and it no longer applies, leave the item open and report the conflict for a Codex rebuild.
 2. Run the check in your clone until it reads holds:
    python3 src/RimMandrake/rimflow/list_effect.py check {check_q}
    If it does not hold and you cannot make it hold, land NOTHING: end with a note on the item that starts
@@ -517,7 +553,7 @@ Steps:
 """
 
 
-def lander_brief(iid, rec, it):
+def lander_brief(iid, rec, it, patch=None):
     job = rec.get("job") or ""
     res = result_of(job) or {}
     if rec.get("kind") == "review" or res.get("kind") == "review":
@@ -525,7 +561,7 @@ def lander_brief(iid, rec, it):
         return REVIEW_LANDER.format(item=iid, title=(it or {}).get("title") or res.get("title") or "-", check=eff,
                                     check_q=shlex.quote(eff), files=", ".join(res.get("files") or ()) or "-",
                                     findings=res.get("findings") or "-", gpt_job=res.get("gpt_job") or "-")
-    patch = os.path.join(job, "patch.diff")
+    patch = patch or os.path.join(job, "patch.diff")
     return LANDER.format(item=iid, title=(it or {}).get("title") or res.get("title") or "-",
                          check=res.get("effect") or (it or {}).get("effect"),
                          check_q=shlex.quote(res.get("effect") or (it or {}).get("effect") or ""),
@@ -566,12 +602,37 @@ def execute(cfg, cst, out, facts, now, fx=None):
         (fx.get("codex_free_job") or free_job_clone)(job)
     for iid in out["land"]:
         rec = recs[iid]
+        host = (out.get("landing_hosts") or {}).get(iid)
+        patch = None
+        if rec.get("kind") != "review" and (result_of(rec.get("job")) or {}).get("kind") != "review":
+            patch = os.path.join(rec["job"], "patch.diff")
+            applies, why = (fx.get("patch_check") or patch_check)(patch)
+            if applies is False:
+                rec.update(state="void_seen", why="patch no longer applies: " + why, at=now)
+                rows[iid].update(decision="codex_rebuild", why=rec["why"])
+                continue
+            if applies is None:
+                rows[iid].update(decision="codex_built", why="patch check could not look: " + why)
+                continue
         try:
-            rc, text, unit = do_land(iid, lander_brief(iid, rec, items.get(iid)))
+            if host:
+                import run_host
+                with open(patch, encoding="utf-8") as f:
+                    patch, why = (fx.get("put_file") or run_host.put_file)(
+                        host, os.path.basename(rec["job"]) + ".diff", f.read())
+                if not patch:
+                    rows[iid].update(decision="codex_built", why=why)
+                    continue
+                account = (facts.get("hosts", {}).get(host) or {}).get("account")
+                remote_land = fx.get("codex_remote_lander") or (
+                    lambda item, brief, machine, acct: launch_lander(item, brief, cfg, machine, acct))
+                rc, text, unit = remote_land(iid, lander_brief(iid, rec, items.get(iid), patch), host, account)
+            else:
+                rc, text, unit = do_land(iid, lander_brief(iid, rec, items.get(iid), patch))
         except Exception as e:  # noqa: BLE001
             rc, text, unit = 99, "%s: %s" % (type(e).__name__, e), None
         if rc == 0 and unit:
-            rec.update(state="landing", lander=unit, at=now)
+            rec.update(state="landing", lander=unit, at=now, landing_host=host)
             rows[iid].update(decision="codex_landing", unit=unit)
         else:
             rows[iid].update(decision="codex_lander_failed", why=_one(text, 300) or "rc %s" % rc)

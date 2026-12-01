@@ -191,3 +191,13 @@ The hand door uses the neighboring starter's `provider` field contract.
 - **a hand send is visible to the next tick**: a permitted hand send launches one unit and records it in the lane before releasing the tick lock. The next tick reads `codex_live` and sends no second run.
 - **a hand send obeys stops orders and claims**: a stopped, parked or leased item, a different provider order, or a duplicate live lane record starts no unit.
 - **a whole item owns its proof and landing**: the worker gets the item and brief, can publish them through the repo door, preserves in-progress work, and never produces a patch for a Claude lander.
+
+## A lander's host and patch
+
+Build landers can use a supported offline host with an open Claude gate and room when
+Archmagi cannot take them. Codex review judges need the local consult receipt.
+A remote lander gets the checked patch through the host's file door and its brief
+names the file on that host.
+
+- **a built patch goes to an open claude host**: with Archmagi at its account or load line, a ready patch goes to SteveDesktop when its host gate, capacity and work switch allow it. The brief points at the received patch.
+- **a stale patch returns to codex before landing**: check the patch against the current origin/main tree before spending a lander. A conflict returns the item to Codex. An unread source or unavailable transfer leaves it built.
