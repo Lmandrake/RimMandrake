@@ -21,9 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-RETIRED_UNITS = (
-    "rm-relentless.timer", "rm-relentless.service", "rm-relentless-release.timer", "rm-relentless-release.service",
-    "rm-relentless-wake.path", "rm-relentless-wake.service", "rm-relentless-job@.service",
+RETIRED_UNITS = (                 # the retired build tick's own units are deleted, masks included (2026-11-30)
     "rm-store-ledger-diff.timer", "rm-store-ledger-diff.service",
     "rm-artisan-now.timer", "rm-artisan-now.service", "rm-whittle-now.timer", "rm-whittle-now.service",
     "whittle-claude@.service",
