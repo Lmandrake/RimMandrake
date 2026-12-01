@@ -90,6 +90,7 @@ DRY_DIR = os.path.join(SCRATCH, "dry")
 ERRORS = os.path.join(SCRATCH, "errors.log")
 LEFTOVERS = "/mnt/d/ClaudeWork/backups/leftovers/acts.jsonl"
 OWNER_DIR = "/mnt/d/ClaudeWork/rimmandrake/ops_watch/owner"     # the owner's folder: no launched agent is given it
+_DEFAULT_OWNER_DIR = OWNER_DIR
 ACT_ID = re.compile(r"ct_[0-9]{6,}")
 RELEASES = os.path.join(os.environ.get("RM_MATURATION_DISPATCH_DIR") or os.path.join(
     os.environ.get("RM_DISPATCHER_STATE", "/mnt/d/ClaudeWork/rimmandrake/dispatcher"), "maturation"), "releases.jsonl")
@@ -414,13 +415,14 @@ def store_act_read(p=None):
 
 
 def gather(events, root=ROOT, ddir=DELEGATED_DIR, leftovers=LEFTOVERS, added=None, commits=None, art_events=None,
-           releases=RELEASES, deletions=None):
+           releases=RELEASES, deletions=None, store_acts=None):
     """Every source read; each injectable for the selftest. events None = the ledger did not read."""
     marks, inst = art_reads(art_events)
     return {"ledger": ledger_read(events), "verdict": verdict_read(root, ddir, added),
             "commit": commit_read(root, commits), "marks": marks, "art_install": inst,
             "leftovers": leftovers_read(leftovers), "release": release_read(releases),
-            "deletion": deletion_read(root, deletions), "store_act": store_act_read()}
+            "deletion": deletion_read(root, deletions),
+            "store_act": store_act_read() if store_acts is None else store_acts}
 
 
 # -------------------------------------------------------------------------------------------------- state -----
@@ -764,7 +766,9 @@ def run(a, sources=None):
     store = reads.get("store_act")
     if store is not None:
         store_text = _store_page(date, store, seen["store_act"])
-        store_dir = os.path.join(out_dir, "owner") if a.dry_run else OWNER_DIR
+        local_owner = a.dry_run or (a.out_dir is not None and os.path.realpath(out_dir) != os.path.realpath(OUT_DIR)
+                                    and OWNER_DIR == _DEFAULT_OWNER_DIR)
+        store_dir = os.path.join(out_dir, "owner") if local_owner else OWNER_DIR
         store_out = os.path.abspath(os.path.join(store_dir, f"store_acts_{date}.md"))
     if not a.dry_run:
         if "store_floor" not in st and store is not None and store["state"] == "measured":
