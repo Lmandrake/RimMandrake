@@ -3367,7 +3367,12 @@ def _remainder_gate(args, seat, evs, w, it, no_code, evidence, notes):
         return {"remainder": args.remainder}, []
     unit = (os.environ.get("RM_ROLE_UNIT") or "").strip()
     run, boss = unit.startswith("rm-detached-"), principal.who(seat=seat)
-    texts = [CR.last_note(evs, iid)]
+    note = CR.last_note_event(evs, iid)
+    old = _note_older_than_work(iid, note)
+    if old:
+        print("close: %s: its last note (%s) is older than %s, a later work commit of its run; it is not read as unbuilt "
+              "parts" % (iid, note.get("ts"), old[1][:12]), file=sys.stderr)
+    texts = [str((note or {}).get("text") or "") if not old else ""]
     if run or boss:     # a program's close words hold its check's output, which are nobody's statement about the work
         texts += [evidence, no_code, args.reason or "", model.AGENT_WHY or ""]
     spec = "\n".join(b for n, b in read_prose(iid) if n.lower() == "spec")
@@ -3385,6 +3390,28 @@ def _remainder_gate(args, seat, evs, w, it, no_code, evidence, notes):
     if run:
         die(CR.repair(iid, seat, parts, CR.name(iid, w.items)))
     return {}, parts
+
+
+def _note_older_than_work(iid, note):
+    """-> (epoch, sha) of a work commit on origin/main of the note's run (close_remainder.work_commits) made after the
+    note, else None; None also when git cannot be read (the note is then read, as before)."""
+    import close_remainder as CR
+    at = model.epoch(note.get("ts")) if note else None
+    if at is None:      # no note, or its time cannot be read: the note is read, as before
+        return None
+    unit = str(note.get("role_unit") or "").strip()
+    args = ["log", gitindex_ref(), "--since=%s" % note["ts"], "--format=%x1e%H%x00%ct%x00%B", "--name-only", "-z",
+            "-F", "--grep=" + iid]
+    if unit:
+        args += ["--grep=Made-in-unit: " + unit]
+    try:    # hang guard (call deadline class): one git log of one item since one note, seconds at most
+        r = subprocess.run(["git"] + args, cwd=os.environ.get("RIMFLOW_GIT_CWD") or model.ROOT, capture_output=True,
+                           text=True, timeout=120, stdin=subprocess.DEVNULL, errors="replace")
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode:
+        return None
+    return CR.stale(at, CR.work_commits(r.stdout, iid, unit))
 
 
 def _file_remainder(args, seat, w, parts):

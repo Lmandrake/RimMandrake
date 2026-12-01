@@ -774,6 +774,19 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                     "close that `rimflow close` refused: %s" % (live, _one(ref.get("why"), 200)))
                 continue
             if ref.get("fp") != [it.get("effect"), it.get("events")]:
+                # a run that still works the item closes it, or this tick does after that run ends (item
+                # RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: two closes under a live run on 2026-12-01)
+                import list_effect as LE
+                held = ("run %s is live on it" % ", ".join(run["live"]) if run.get("live") else
+                        "the live work bundle %s holds it" % run["bundle"] if run.get("bundle") else it.get("run_hold"))
+                if held:
+                    put("in_bundle" if run.get("bundle") and not run.get("live") else "live",
+                        "the check holds and %s%s" % (held, LE.HOLD_TAIL))
+                    continue
+                if runs_blind or it.get("run_hold_blind"):
+                    put("blind", "the check holds, but whether a run holds it is unknown (%s), so no close"
+                        % (it.get("run_hold_blind") or facts.get("recent")))
+                    continue
                 put("close", "the check holds: the work is done (%s)" % _one(it.get("out"), 160))
                 continue
             import list_effect as LE
@@ -2188,6 +2201,8 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     cfg = _shipped()
     items = {}
     vfw = None      # visit_first.Waits, made at the first mod ticket (the visit goes first)
+    import work_bundle as WB_
+    ended = None    # the units whose end note is on the ledger (work_bundle.ended_runs), read at the first doing item
     for iid, x in open_.items():
         acc = None
         sf = LS.facts(x)
@@ -2242,6 +2257,16 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
             d["walk_wait"] = ww
         if x.state == "doing" and LM.lease_status(x, now) == "live":
             d["claimed"] = "doing under %s, whose lease is live to %s" % (x.owner, (x.lease or {}).get("expires"))
+        if x.effect and x.state == "doing":     # a run that holds it holds its close (list_effect.run_hold)
+            try:
+                if ended is None:
+                    ended = WB_.ended_runs(LM.read())
+                hold = LE.run_hold(x, now, ended)
+            except Exception as e:  # noqa: BLE001 - could not look whether a run holds it: decide sends no close
+                d["run_hold_blind"] = "%s: %s" % (type(e).__name__, _one(e, 200))
+            else:
+                if hold:
+                    d["run_hold"] = hold
         if cwait:
             d["conductor_wait"] = True      # its reason names the Conductor: a take run at its date (decide)
             if wact:

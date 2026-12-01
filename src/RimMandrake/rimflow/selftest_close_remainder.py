@@ -203,6 +203,58 @@ def t_a_program_close_files_the_remainder_itself_and_closes():
     check(rc == 0 and len(led.events("file")) == 1, "program: its check's output is not read as a statement about the work")
 
 
+def _repo_with(commits):
+    """-> a throwaway git repo whose origin/main holds `commits`: (epoch, message, path) each, oldest first."""
+    Led.n += 1
+    d = os.path.join(TMP, "git%d" % Led.n)
+    os.makedirs(d)
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    subprocess.run(["git", "init", "-q", d], check=True, env=env)
+    for at, msg, path in commits:
+        full = os.path.join(d, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "a") as f:
+            f.write("%s\n" % at)
+        stamp = "@%d +0000" % at
+        subprocess.run(["git", "-C", d, "add", path], check=True, env=env)
+        subprocess.run(["git", "-C", d, "commit", "-q", "-m", msg], check=True,
+                       env=dict(env, GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp))
+    subprocess.run(["git", "-C", d, "update-ref", "refs/remotes/origin/main", "HEAD"], check=True, env=env)
+    return d
+
+
+def t_a_program_close_files_no_remainder_from_a_note_older_than_the_runs_newest_commit():
+    """Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (2026-12-01): the list_effect tick closed
+    RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT and filed RIMMANDRAKE_FINISH_BUILD_SLACK_SHOCK_SWITCH_TWO_UNBUILT_PARTS
+    from its run's PROGRESS note of 12:40Z; the run's commit ef638f6e73 of 13:04Z had built what the note named, and a
+    run was spent to find that. A note older than a later work commit of its run (Made-in-unit: <its unit>, or a subject
+    that names the item) is not read as the closer's words; a ledger-only commit does not make it old."""
+    import time as _t
+    saved = os.environ.get("RIMFLOW_GIT_CWD")
+    try:
+        later = int(_t.time()) + 3600
+        for commits, files, what in (
+                ([(later, "other work\n\nMade-in-unit: %s" % RUN, "src/a.py")], 0, "a later commit of the note's run"),
+                ([(later, "%s: the fix" % ITEM, "src/a.py")], 0, "a later commit whose subject names the item"),
+                ([(later, "ledger: %s note" % ITEM, "infrastructure/state/ledger/events/BENCH.jsonl")], 1,
+                 "a later ledger-only commit does not make the note old"),
+                ([(later - 7200, "%s: early work" % ITEM, "src/a.py")], 1, "a commit before the note does not make it old"),
+                ([(later, "unrelated work\n\nMade-in-unit: rm-detached-bench-another-1", "src/a.py")], 1,
+                 "a later commit of another run does not make the note old")):
+            os.environ["RIMFLOW_GIT_CWD"] = _repo_with(commits)
+            led = Led()
+            led.ok("note", ITEM, "--text", LANE_NOTE)
+            rc, out = led.close("--no-code", "outcome check cmd:x holds at abc1234. Output: PASS", unit=TICK)
+            filed = [e for e in led.events("file") if e.get("caused_by") == ITEM]
+            check(rc == 0 and led.closed() and len(filed) == files,
+                  "stale note: %s: %d remainder(s) filed (rc %d, %s)" % (what, len(filed), rc, out[-200:]))
+    finally:
+        if saved is None:
+            os.environ.pop("RIMFLOW_GIT_CWD", None)
+        else:
+            os.environ["RIMFLOW_GIT_CWD"] = saved
+
+
 def t_the_owner_and_the_conductor_window_are_never_refused():
     led = Led()
     rc, out = led.close("--evidence", "PASS; the page is not built", unit=None)
@@ -266,6 +318,7 @@ def main():
              t_no_remainder_closes_with_its_reason_recorded,
              t_words_that_name_nothing_unbuilt_close_as_before,
              t_a_program_close_files_the_remainder_itself_and_closes,
+             t_a_program_close_files_no_remainder_from_a_note_older_than_the_runs_newest_commit,
              t_the_owner_and_the_conductor_window_are_never_refused,
              t_a_run_end_files_the_remainder_its_report_declares_once]
     try:

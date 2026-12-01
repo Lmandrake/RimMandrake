@@ -51,6 +51,12 @@ with no remainder linked gets one ticket, filed by the program, with the report 
   content, not a part of this work, and is not read; a plain statement in the same sentence still is.
 - **a-program-close-files-the-remainder-itself-and-closes.** The list tick's close writes one `file` (and a note with the
   words) and then the `close`.
+- **a-program-close-files-no-remainder-from-a-note-older-than-the-runs-newest-commit.** The closer's last note is not
+  read for unbuilt parts when a work commit on origin/main is newer than the note and is that note's run's
+  (`Made-in-unit: <the note's role_unit>`) or names the item in its subject (`close_remainder.work_commits`, `stale`).
+  A commit that touches only ledger shards, a commit older than the note, or another run's commit leaves the note read.
+  When git cannot be read, the note is read, as before. Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES
+  (a remainder filed from a 12:40Z progress note whose work the run's 13:04Z commit ef638f6e73 had done).
 - **the-owner-and-the-conductor-window-are-never-refused.** Their close goes on, with the note on the event.
 - **a-run-end-files-the-remainder-its-report-declares-once.** One ticket for a done item whose report declares unbuilt
   parts. None with a remainder linked, with `noRemainder` on the close, for an item still open, or for a report that

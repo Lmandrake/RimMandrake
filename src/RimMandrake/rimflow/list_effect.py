@@ -25,6 +25,8 @@ Per open item that carries a check, one decision:
     pipeline_paused | off | blind   the pause, a `pipe off` (all, family:list_effect, item:<ID>), or an unreadable store
     work            the check fails (step 2 launches one helper; this step does nothing)
     blind           the check could not be run: nothing
+    run_live        the check holds, but a run holds the item (run_hold: its live unit, its live bundle or its lease): no
+                    close until that run ends; could not look whether a run holds it: blind
     closed_by_check the check holds: `rimflow close --no-code` with the check, head sha and output (seat BENCH,
                     role_unit rm-list-effect.service: the pipeline's act, never his or the Conductor's)
     close_refused   `rimflow close` refused: said once on the Needs Conductor line per refusal cause at one state of
@@ -362,6 +364,13 @@ def _world(observe=None):
     return LM.replay(observe=observe)
 
 
+def _events():
+    import model as LM
+    if os.environ.get("RIMFLOW_LEDGER"):
+        LM.EVENTS = os.environ["RIMFLOW_LEDGER"]
+    return LM.read()
+
+
 def _pause(now):
     import pipeline_pause as PP     # an unreadable pause store reads paused (its own rule)
     return PP.blocks(None, now)
@@ -470,6 +479,35 @@ def live_runs_on(iid):
             and rec.get("status") in ("launching", "running") and DH.live_status(rec) in ("launching", "running")]
 
 
+def live_bundle_of(iid):
+    """-> the id of a live work bundle that holds the item as a member, or None. Raises when the store cannot be read."""
+    import work_bundle as WB
+    for bid, rec in sorted(WB.all_bundles().items()):
+        if rec.get("state") in WB.LIVE_STATES and iid in (rec.get("members") or []):
+            return bid
+    return None
+
+
+def run_hold(it, now, ended, units=(), bundle=None):
+    """-> why a run holds the item, else None. Pure over its inputs. A run holds it when its unit is live (units), a live
+    work bundle holds it (bundle), or its lease holds it (work_bundle.lease_hold: a live lease, or a launched run's lapsed
+    lease while no end note names its unit, `ended`). Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: on
+    2026-12-01 a tick closed two items whose checks held while their runs still worked them."""
+    import work_bundle as WB
+    if units:
+        return "run %s is live on it" % ", ".join(units)
+    if bundle:
+        return "the live work bundle %s holds it" % bundle
+    lh = WB.lease_hold(it, now, ended)
+    if lh is True:
+        ls = getattr(it, "lease", None) or {}
+        return "its lease is live to %s (%s)" % (ls.get("expires"), ls.get("role_unit") or ls.get("seat") or "a window")
+    return lh or None
+
+
+HOLD_TAIL = "; the tick closes it after that run ends (or that run closes it)"
+
+
 # One ring per refusal cause at one state of the item (its check, its state word): a run's note changes the item, so
 # the beat sends the close again, and the same refusal then rang again each beat. No ring while a live run works the
 # item: the run's own end line reaches the Conductor, and the ring waits for it. Why: item
@@ -529,7 +567,8 @@ def _one(s, n):
 
 def tick(apply=False, publish=True, root=None, fx=None, now=None):
     """One beat. -> the reading. fx (tests): pause(now), blocked(iid), close(iid, text, why, publish), need(text, now),
-    run_many(texts, root, world, write) (check_once.run_many), lane_takes(it), live_runs(iid) (live_runs_on)."""
+    run_many(texts, root, world, write) (check_once.run_many), lane_takes(it), live_runs(iid) (live_runs_on),
+    bundle_of(iid) (live_bundle_of), events() (the ledger's events, for the end notes of runs)."""
     fx = fx or {}
     root = root or check_root()
     now = time.time() if now is None else now
@@ -583,6 +622,7 @@ def _tick(apply, publish, root, fx, now, d):
     import check_once
     ran, cstats = fx.get("run_many", check_once.run_many)([rows[i]["effect"] for i in todo], root, world=w,
                                                           write=apply)
+    ended = None        # the units whose end note is on the ledger, read once at the first item whose check holds
     for iid in todo:
         it, row = w.items[iid], rows[iid]
         eff = row["effect"]
@@ -604,6 +644,19 @@ def _tick(apply, publish, root, fx, now, d):
         if ref.get("fp") == fp:
             put("close_refused", ref.get("why") or "refused")
             ring_once(iid, s, row, fx, do_need, now)       # a ring that a live run held back
+            continue
+        try:
+            if ended is None:
+                import work_bundle as WB
+                ended = WB.ended_runs(fx["events"]() if "events" in fx else _events())
+            held = run_hold(it, now, ended, units=fx.get("live_runs", live_runs_on)(iid),
+                            bundle=fx.get("bundle_of", live_bundle_of)(iid))
+        except Exception as e:  # noqa: BLE001 - could not look whether a run holds it: never "no run", so no close
+            put("blind", "the check holds, but the tick could not look whether a run holds the item (%s: %s), so it "
+                         "sends no close" % (type(e).__name__, _one(e, 200)))
+            continue
+        if held:
+            put("run_live", "the check holds and %s%s" % (held, HOLD_TAIL))
             continue
         if not apply:
             put("would_close", "the check holds: %s" % _one(out, 200))

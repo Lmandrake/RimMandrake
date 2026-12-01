@@ -96,9 +96,17 @@ Item: `RIMMANDRAKE_BUILD_LIST_OUTCOME_CHECKS_SEVEN_DONE_NEVER_CLOSED`, step 1 of
   again after a note and gets the same cause writes no second line, and its row says when the cause was said. While a
   detached run launches or runs on the item (`live_runs_on`), the beat writes no line and the ring stays pending; it
   rings once on the first beat after that run ends, if the refusal still stands, with no second close. A new cause
-  rings again. Run records that cannot be read ring, as before. Item
+  rings again. When the run records cannot be read, the beat sends no close and reads `blind`
+  (a-live-run-holds-its-item-and-the-tick-closes-it-after-the-run-ends), so nothing new rings. Item
   RIMMANDRAKE_RING_REFUSED_CLOSE_ONCE_FOUR_RINGS_ONE_ITEM (four lines on 2026-11-27 for one owed criterion while a live
   run worked to earn it).
+- **a-live-run-holds-its-item-and-the-tick-closes-it-after-the-run-ends.** A beat sends no close to an item whose check
+  holds while a run holds the item (`run_hold`): a detached run launches or runs on it (`live_runs_on`), a live work
+  bundle holds it as a member (`live_bundle_of`), or its lease holds it (`work_bundle.lease_hold`: a live lease, or a
+  launched run's lapsed lease while no end note names its unit). The row reads `run_live` and names that run, on a dry
+  beat too. The first beat after that run ends closes it. When the beat cannot look whether a run holds the item, it
+  sends no close and reads `blind`. Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (two closes under a
+  live run on 2026-12-01; one filed a remainder item from the run's stale note, and a run was spent on it).
 - **a-refused-close-says-its-own-cause.** A refused `close_item` returns `close refused (<cause>): <the close's own
   words>; repair: <repair>` (`refusal_line`, `CLOSE_CAUSES`: an owed criterion, a card's unaccounted work, a missing
   live line, a guard, else "a cause this tool does not know"). The publish wrapper's "nothing to publish" line is

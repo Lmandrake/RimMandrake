@@ -77,6 +77,15 @@ def last_start(evs, iid):
     return at
 
 
+def last_note_event(evs, iid):
+    """-> the item's last note event since its last start (not a run-ended note), or None."""
+    got = None
+    for e in evs[last_start(evs, iid):]:
+        if e.get("id") == iid and e.get("event") == "note" and not str(e.get("text") or "").startswith(RUN_ENDED):
+            got = e
+    return got
+
+
 def last_note(evs, iid):
     """-> the text of the item's last note since its last start, or ""."""
     text = ""
@@ -84,6 +93,43 @@ def last_note(evs, iid):
         if e.get("id") == iid and e.get("event") == "note" and not str(e.get("text") or "").startswith(RUN_ENDED):
             text = str(e.get("text") or "")
     return text
+
+
+# A ledger landing is the note itself, not work: a commit whose files are all under this folder never makes a note old.
+LEDGER_DIR = "infrastructure/state/ledger/"
+
+
+def work_commits(log, iid, unit):
+    """-> [(epoch, sha)] of the work commits in `log` (git log --format=%x1e%H%x00%ct%x00%B --name-only -z) of the
+    note's run: the message names `Made-in-unit: <unit>`, or its subject names the item. A commit whose files are all
+    ledger shards is not work. Pure."""
+    named = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(iid))
+    out = []
+    for chunk in str(log or "").split("\x1e")[1:]:
+        sha, at, rest = (chunk.split("\0", 2) + ["", ""])[:3]
+        body, _, files = rest.partition("\n\0")
+        if not files:
+            body, _, files = rest.partition("\0")
+        paths = [f.strip() for f in re.split(r"[\0\n]", files) if f.strip()]
+        if paths and all(f.startswith(LEDGER_DIR) for f in paths):
+            continue
+        subject = body.strip().split("\n", 1)[0]
+        mine = bool(unit) and re.search(r"^Made-in-unit:\s*%s\s*$" % re.escape(unit), body, re.M)
+        if mine or named.search(subject):
+            try:
+                out.append((int(at), sha))
+            except ValueError:
+                continue
+    return out
+
+
+def stale(note_at, commits):
+    """-> the (epoch, sha) of the newest work commit made after the note (note_at: its epoch), else None: the note is
+    older than its run's newest commit, so its words say what was left at that time, not at the close. Pure. Item
+    RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES: a remainder was filed from a 12:40Z progress note whose
+    `next:` the 13:04Z commit ef638f6e73 had built."""
+    later = [c for c in commits if c[0] > note_at]
+    return max(later) if later else None
 
 
 def holds(items, iid, cand):

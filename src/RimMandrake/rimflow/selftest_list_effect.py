@@ -509,23 +509,88 @@ def t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item():
     chk(lambda: rings() == 1, "a beat with a live run on the item writes no Needs Conductor line (%d)" % rings())
     chk(lambda: "rm-detached-bench-the-run-1" in rd["items"][iid]["why"], "the row names the live run: %s"
         % rd["items"][iid]["why"][-200:])
+    chk(lambda: sent.count(iid) == 2, "a beat with a live run on the item sends no close (%d)" % sent.count(iid))
     L.tick(apply=True, publish=False, root=X["root"], fx=fx)
-    chk(lambda: rings() == 1 and sent.count(iid) == 3, "an unchanged beat while it is live: no close, no ring (%d, %d)"
+    chk(lambda: rings() == 1 and sent.count(iid) == 2, "an unchanged beat while it is live: no close, no ring (%d, %d)"
         % (rings(), sent.count(iid)))
     live["units"] = []
     L.tick(apply=True, publish=False, root=X["root"], fx=fx)
     chk(lambda: rings() == 2 and sent.count(iid) == 3,
-        "after the run ends, the new cause that still stands rings once, with no second close (%d, %d)"
-        % (rings(), sent.count(iid)))
+        "after the run ends, the close is sent once and its refusal rings once (%d, %d)" % (rings(), sent.count(iid)))
     L.tick(apply=True, publish=False, root=X["root"], fx=fx)
     chk(lambda: rings() == 2, "and once only (%d)" % rings())
-    # could not look whether a run is live: it rings, as before (a new cause, so it would ring)
+    # could not look whether a run is live: no close is sent (it could close under a live run), so nothing new rings
     said["line"] = "close refused (a cause this tool does not know): a third cause"
     live["units"] = "unreadable"
     cli("note", iid, "--text", "another change", "--why", "selftest")
     rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
-    chk(lambda: rings() == 3 and "could not look" in rd["items"][iid].get("live_could_not_look", ""),
-        "run records that cannot be read ring the new cause (%d)" % rings())
+    chk(lambda: rings() == 2 and sent.count(iid) == 3 and rd["items"][iid]["decision"] == "blind",
+        "run records that cannot be read: blind, no close, no ring (%d, %d, %s)" % (rings(), sent.count(iid),
+                                                                                   rd["items"][iid]["decision"]))
+
+
+def t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends():
+    """Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (2026-12-01): the tick closed
+    RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW before its run's fix landed, and
+    RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT while its run still worked it (a remainder item from a stale note,
+    and a run spent on it). While a run holds the item (its unit is live, its live bundle holds it, its lease is live,
+    or a launched run's lease lapsed and no note says the run ended) the beat sends no close and says which run; when
+    that run ends, the next beat closes it. Could not look whether a run holds it: no close (blind)."""
+    import time_budget
+    L = LE()
+    iid = "RIMMANDRAKE_TEST_LIST_EFFECT_RUN_HOLDS_ITS_ITEM"
+    page("led/held.md", "x\n")
+    file_item(iid, "path-has:led/held.md::LANDED")
+    page("led/held.md", "LANDED\n")
+    got, close_all = calls()
+
+    def close(i, text, why, publish):
+        return close_all(i, text, why, publish) if i == iid else (0, "closed")     # another test's open item
+    live = {"units": ["rm-detached-bench-the-run-2"], "bundle": None}
+
+    def live_runs(i):
+        if live["units"] == "unreadable":
+            raise OSError("run records gone")
+        return list(live["units"]) if i == iid else []
+    fx = {"pause": lambda now: None, "blocked": lambda i: None, "close": close, "live_runs": live_runs,
+          "bundle_of": lambda i: live["bundle"] if i == iid else None, "need": lambda t, now: None}
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    row = rd["items"][iid]
+    chk(lambda: not got and row["decision"] == "run_live" and "rm-detached-bench-the-run-2" in row["why"],
+        "a live run on the item: no close, the row names the run (%s: %s)" % (row["decision"], row["why"][:160]))
+    rd = L.tick(apply=False, publish=False, root=X["root"], fx=fx)
+    chk(lambda: rd["items"][iid]["decision"] == "run_live", "a dry beat reads the same hold, not would_close")
+    live.update(units=[], bundle="WB-pipeline-x-20261201-123155")
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: not got and "WB-pipeline-x-20261201-123155" in rd["items"][iid]["why"],
+        "a live bundle that holds the item: no close (%s)" % rd["items"][iid]["why"][:160])
+    live.update(units="unreadable", bundle=None)
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx)
+    chk(lambda: not got and rd["items"][iid]["decision"] == "blind" and "could not look" in rd["items"][iid]["why"],
+        "could not look whether a run holds it: blind, no close (%s)" % rd["items"][iid]["why"][:160])
+    # a lease: live, then lapsed with a launched run's unit and no end note, then that run's end note
+    live.update(units=[])
+    env = dict(os.environ, RIMFLOW_SEAT="BENCH", RM_ROLE_UNIT="rm-detached-bench-the-run-3")
+    for k in ("CLAUDE_SESSION_ID", "CLAUDE_CODE_SESSION_ID"):
+        env.pop(k, None)
+    r = subprocess.run([sys.executable, CLI, "claim", iid, "--why", "selftest"], cwd=REPO, env=env,
+                       capture_output=True, text=True, timeout=time_budget.CALL_S, stdin=subprocess.DEVNULL)
+    chk(lambda: r.returncode == 0 and world().items[iid].lease, "fixture: a launched run claimed it with a lease (%s)"
+        % (r.stdout + r.stderr)[-200:])
+    cli("start", iid, "--why", "selftest")
+    now = time.time()
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx, now=now)
+    chk(lambda: not got and rd["items"][iid]["decision"] == "run_live" and "lease" in rd["items"][iid]["why"],
+        "a live lease holds it (%s)" % rd["items"][iid]["why"][:160])
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx, now=now + 50 * 60)
+    chk(lambda: not got and rd["items"][iid]["decision"] == "run_live" and "rm-detached-bench-the-run-3"
+        in rd["items"][iid]["why"], "a launched run's lapsed lease with no end note holds it (%s)"
+        % rd["items"][iid]["why"][:160])
+    cli("note", iid, "--text", "DETACHED run rm-detached-bench-the-run-3 ended success (exited 0) after 9 s.",
+        "--why", "selftest")
+    rd = L.tick(apply=True, publish=False, root=X["root"], fx=fx, now=now + 50 * 60)
+    chk(lambda: [g[0] for g in got] == [iid] and rd["items"][iid]["decision"] == "closed_by_check",
+        "after the run ends, the next beat closes it (%s, %s)" % (got, rd["items"][iid]["decision"]))
 
 
 def t_a_close_of_an_item_already_done_is_not_a_refusal():
@@ -698,13 +763,14 @@ def main():
     os.makedirs(X["state"])
     keys = ("RIMFLOW_LEDGER", "RIMFLOW_ITEMS", "RIMFLOW_GITINDEX", "RIMFLOW_GIT_CWD", "RIMFLOW_PROBE", "RM_LIST_EFFECT_DIR",
             "RM_LIST_EFFECT_ROOT", "RM_CONTROL_DB", "RM_PIPELINE_PAUSE_FILE", "RM_DISPATCHER_STATE", "RM_ROLE_UNIT",
-            "RM_RUN_TMP_ROOT")
+            "RM_RUN_TMP_ROOT", "RM_WORK_BUNDLE_DIR")
     saved = {k: os.environ.get(k) for k in keys}
     os.environ.update(RIMFLOW_LEDGER=os.path.join(top, "events.jsonl"), RIMFLOW_ITEMS=os.path.join(top, "items"),
                       RIMFLOW_GITINDEX="off", RIMFLOW_GIT_CWD=X["git"], RIMFLOW_PROBE="no-reading", RM_LIST_EFFECT_DIR=X["state"],
                       RM_LIST_EFFECT_ROOT=X["root"], RM_CONTROL_DB=os.path.join(top, "control.db"),
                       RM_PIPELINE_PAUSE_FILE=os.path.join(top, "pause.json"),
-                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_RUN_TMP_ROOT=os.path.join(top, "runs"))
+                      RM_DISPATCHER_STATE=os.path.join(top, "dstate"), RM_RUN_TMP_ROOT=os.path.join(top, "runs"),
+                      RM_WORK_BUNDLE_DIR=os.path.join(top, "bundles"))
     os.environ.pop("RM_ROLE_UNIT", None)
     os.makedirs(os.environ["RIMFLOW_ITEMS"])
     try:
@@ -727,6 +793,7 @@ def main():
                   t_the_tick_launches_nothing_and_files_nothing,
                   t_a_refused_close_is_not_sent_again_unchanged, t_a_refused_close_a_run_can_repair_rings_no_one,
                   t_one_refusal_rings_once_and_never_while_a_live_run_works_the_item,
+                  t_a_live_run_holds_its_item_and_the_tick_closes_it_after_the_run_ends,
                   t_a_close_of_an_item_already_done_is_not_a_refusal, t_a_refused_close_says_its_own_cause, t_a_dry_beat_writes_nothing,
                   t_closed_reads_item_states_for_a_check, t_both_ticks_keep_an_operational_item_open_until_its_live_promise_holds):
             try:

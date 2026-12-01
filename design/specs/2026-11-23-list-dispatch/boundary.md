@@ -73,7 +73,11 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   stop or an owner hold on the mod). Measured 2026-11-27: a lane run that repaired `maturation_hands.py` carried
   `RM_CONTROL_MOD=ExplosiveKnockback` and the status page read "helper on it" under that passed mod. Tested by
   `t_a_run_carries_a_mod_only_when_mod_work_reads_the_ticket_as_that_mods`.
-- **the-check-runs-before-every-attempt.** An item whose check holds reads `close`, whatever its runs (an item whose close
+- **a-check-that-holds-is-not-closed-while-a-run-holds-the-item.** An item whose check holds and that a live run, a
+  live work bundle or a run's lease holds (`list_effect.run_hold`, the `run_hold` fact) reads `live` or `in_bundle` and
+  names that run: no close. When the run records or the lease facts cannot be read, it reads `blind`: no close. After
+  the run ends, it reads `close`. Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES.
+- **the-check-runs-before-every-attempt.** An item whose check holds and that no run holds reads `close`, whatever its ended runs (an item whose close
   was refused before and that a live run works reads `live`: a-refused-close-a-run-can-repair-gets-one-run); the tick closes it
   as the pipeline's act (`list_effect.close_item`, role unit `rm-list-dispatch.service`) if its live gate allows it,
   and launches nothing on it. Both ticks share the live gate on the outcome-check boundary page. An

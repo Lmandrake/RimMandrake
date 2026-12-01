@@ -114,6 +114,28 @@ def t_the_check_runs_before_every_attempt():
     chk(lambda: LD().UNIT == "rm-list-dispatch.service", "the close is the lane unit's act")
 
 
+def t_a_check_that_holds_is_not_closed_while_a_run_holds_the_item():
+    """Item RIMMANDRAKE_HOLD_EFFECT_CLOSE_WHILE_RUN_LIVE_TWO_MISFIRES (2026-12-01): a tick closed an item whose check held
+    while its run still worked it, twice; the second time the close filed a remainder from the run's 12:40Z progress note,
+    and a run was spent to find that 13:04Z ef638f6e73 had done it. A live run, a live bundle or a lease (live, or a
+    launched run's lapsed lease with no end note: run_hold) holds the close; the close comes after that run ends."""
+    hold = "the launched run rm-detached-bench-x-1 took it at 2026-12-01T12:34:25Z; its lease lapsed"
+    for runs, extra, want, what in (
+            ({"A": {"live": ["rm-detached-bench-x-1"], "ended": []}}, {}, "live", "a live run"),
+            ({"A": {"live": [], "ended": [], "bundle": "WB-x-20261201-123155"}}, {}, "in_bundle", "a live bundle"),
+            ({}, {"run_hold": hold}, "live", "a launched run's lease (run_hold)")):
+        rows, launches, _ = run({"A": it(verdict="holds", **extra)}, runs=runs)
+        r = rows["A"]
+        chk(lambda r=r, want=want: r["decision"] == want and "after" in r["why"] and launches == [],
+            "%s on an item whose check holds: %s, no close (%s: %s)" % (what, want, r["decision"], r["why"][:160]))
+    rows, _ = LD().decide(dict(CFG), {"items": {}}, {"items": {"A": it(verdict="holds")}, "runs": None, "other_live": 0,
+                                                     "recent": "the run-record folder could not be listed"}, NOW)
+    chk(lambda: rows[0]["decision"] == "blind", "whether a run is live cannot be read: blind, no close (%s)"
+        % rows[0]["decision"])
+    chk(lambda: dec({"A": it(verdict="holds")}, runs={"A": {"live": [], "ended": ["rm-detached-bench-x-1"]}})
+        == ("close", []), "after the run ends: close")
+
+
 def t_one_work_run_then_one_more_only_on_a_named_next_act():
     one = {"unit": "u1", "failed": None, "next": None}
     nxt = {"unit": "u1", "failed": None, "next": "apply the 103 commands"}
@@ -2781,6 +2803,7 @@ def t_a_ready_row_says_which_host_would_take_it():
 def main():
     for t in (t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,
+              t_a_check_that_holds_is_not_closed_while_a_run_holds_the_item,
               t_a_lead_takes_the_ready_tickets_of_its_home,
               t_one_work_run_then_one_more_only_on_a_named_next_act,
               t_a_launch_that_never_started_is_not_spent, t_a_list_run_that_died_spends_no_run,
