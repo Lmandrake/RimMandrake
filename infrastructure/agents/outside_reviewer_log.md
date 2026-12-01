@@ -1129,3 +1129,10 @@ Outcome: CLEAN
 - what: Read `old_rulings_census_accept.py` (241 lines) whole. Verified `--selfcheck` (PASS 11/11) and bare run (`the census HOLDS (0 fault(s))`). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND   Tue Dec  1 11:24:09 PST 2026
+- files: src/RimMandrake/rimflow/work_starters.py, src/RimMandrake/rimflow/selftest_work_starters_census.py
+- result: CLEAN
+- what: Read `work_starters.py` (687 lines), `selftest_work_starters_census.py` (148 lines), and promise `each-starter-of-work-reads-what-binds-it` of `design/specs/2026-11-29-one-control-store/boundary.md` whole. Verified AST call graph (`Mod`, `Graph`, `_loaders`, `PROGRAM_VERBS`, `START_DOORS`, `START_ARGV`, `START_HINTS`), `Unreadable` fail-closed guards, stale `NOT_STARTERS` detection, and all 6 selftest cases (`selftest_work_starters_census.py`: 6/6 PASS; `work_starters.py census`: 13 starters, 8 kinds, 0 faults). Marked both files clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
