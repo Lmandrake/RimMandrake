@@ -322,11 +322,62 @@ def t_a_behind_clone_levels_first():
         w.done()
 
 
+def t_a_lost_race_is_run_again():
+    """Another writer in the shared dispatch clone wins a race; the beat runs the lost step once more (Archmagi,
+    2026-11-30: a fetch ref race at 21:11 PST, publish's 'HEAD moved ... Nothing was lost; re-run' at 22:12 PST)."""
+    w = World()
+    real = L._run
+    try:
+        w.branch("A", None, append={REC: rec(1) + "\n"})
+        seen = []
+
+        def fetch_races_once(cmd, **kw):
+            if "fetch" in cmd and not seen:
+                seen.append(cmd)
+                return subprocess.CompletedProcess(cmd, 1, "", "error: fetching ref refs/remotes/origin/main failed: "
+                                                   "incorrect old value provided")
+            return real(cmd, **kw)
+        L._run = fetch_races_once
+        code, r = w.tick()
+        check(seen and code == L.OK and r["status"] == "landed",
+              "a fetch that loses a ref race once is run again and the beat lands", (code, r.get("status"), r.get("why")))
+        L._run = real
+        w.branch("B", None, append={REC: rec(2) + "\n"})
+        calls = []
+
+        def publish_races_once(root, msg, paths):
+            calls.append(paths)
+            if len(calls) == 1:
+                git(root, "add", "--", *paths)
+                git(root, "commit", "-q", "-m", msg, "--", *paths)
+                return False, ("REFUSED: the branch was not moved. Your commit is intact on HEAD and nothing was lost; "
+                               "re-run ./publish.")
+            git(root, "push", "-q", "origin", "HEAD:main")
+            return git(root, "rev-parse", "HEAD").strip(), "PUBLISHED"
+        code, r = w.tick(publish=publish_races_once)
+        check(len(calls) == 2 and code == L.OK and r["status"] == "landed" and rec(2) in (w.origin_text(REC) or ""),
+              "a publish refused with 're-run' is run once more and the beat lands", (len(calls), code, r.get("status")))
+        L._run = lambda cmd, **kw: (subprocess.CompletedProcess(cmd, 1, "", "incorrect old value provided")
+                                    if "fetch" in cmd else real(cmd, **kw))
+        w.branch("C", None, append={REC: rec(3) + "\n"})
+        code, r = w.tick()
+        check(code == L.COULD_NOT_LOOK and r["status"] == "could_not_look",
+              "a fetch that loses every time still reads could_not_look", (code, r.get("status")))
+        L._run = real
+        n = []
+        code, r = w.tick(publish=lambda root, msg, paths: (n.append(1), (False, "REFUSED: nothing was lost; re-run"))[1])
+        check(len(n) == 2 and code == L.NOT_LANDED, "a publish refused twice runs twice, then reads not_landed",
+              (len(n), code, r.get("why")))
+    finally:
+        L._run = real
+        w.done()
+
+
 def main():
     for t in (t_records_only_branch_lands, t_a_landed_branch_is_skipped, t_the_log_never_loses_a_line,
               t_polish_merges_or_waits, t_a_bad_record_waits, t_a_waiting_branch_is_named_once,
               t_pause_and_off_stop_it, t_could_not_look_is_not_zero, t_a_landing_that_publish_missed_counts,
-              t_a_behind_clone_levels_first):
+              t_a_behind_clone_levels_first, t_a_lost_race_is_run_again):
         print(t.__name__)
         t()
     print("FAIL: %d check(s) failed" % len(FAILS) if FAILS else "ALL PASS")

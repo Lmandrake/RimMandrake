@@ -81,5 +81,9 @@ tests run the real program on real git, a local bare origin with real branches.
 - **a-behind-clone-levels-first.** When the clone's `HEAD` holds a path that the beat writes in another version than
   `origin/main`, the beat runs a plain `git pull --rebase` first. When the pull refuses, nothing is written, and
   the reading names the path and the refusal.
-
+- **a-lost-race-is-run-again.** The beat runs in the dispatch clone, which other writers share. A fetch that fails
+  because another writer holds the ref ("incorrect old value provided", "cannot lock ref") runs once more. A publish
+  that refuses with its own words "nothing was lost; re-run" runs once more. A second loss keeps its reading:
+  `could_not_look` for the fetch, `not_landed` for the publish. The instances: Archmagi, 2026-11-30, 9:11 PM PST (the
+  fetch) and 10:12 PM PST (the publish); each failed the unit and raised a timer incident.
 Later lists beside this page: `polish.md` (none yet); `next_version.md` (none yet).

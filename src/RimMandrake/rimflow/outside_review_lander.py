@@ -16,6 +16,7 @@ Page: design/specs/2026-11-30-outside-review-lander/boundary.md. Item: RIMMANDRA
     outside_review_lander.py tick --apply    one beat (the unit rm-outside-review-land.service)
 
 Exit 0 done (landed, nothing to land, or no branches); 2 could not look; 3 paused or off; 4 written but not landed.
+A fetch or publish that loses a race with another writer of the shared clone runs once more before it reads 2 or 4.
 Reading: <dispatcher state>/outside_review_land/reading.json.
 """
 import argparse
@@ -40,19 +41,32 @@ OK, COULD_NOT_LOOK, PAUSED, NOT_LANDED = 0, 2, 3, 4
 
 GIT_TIMEOUT_S = 1800  # budget: class=call
 PUBLISH_TIMEOUT_S = 21600  # budget: class=publish
+FETCH_RACE_WORDS = ("incorrect old value provided", "cannot lock ref")
+PUBLISH_RERUN_WORDS = "nothing was lost; re-run"   # publish's own words for a race it lost; its fix is one more run
+RACE_PAUSE_S = 2   # a pause, not a limit: lets the other writer finish its ref update before the one retry
 
 
 class CouldNotLook(Exception):
     pass
 
 
+_run = subprocess.run   # the one door to git (tests stand in a git that loses a race)
+
+
 def git(root, *args, ok_codes=(0,)):
     """-> stdout. Raises CouldNotLook with git's words when git cannot answer."""
-    try:
-        r = subprocess.run(["git", "-C", root] + list(args), capture_output=True, text=True, errors="replace",
-                           stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S)
-    except (OSError, subprocess.TimeoutExpired) as e:
-        raise CouldNotLook("git %s: %s" % (args[0], e))
+    for attempt in (1, 2):
+        try:
+            r = _run(["git", "-C", root] + list(args), capture_output=True, text=True, errors="replace",
+                     stdin=subprocess.DEVNULL, timeout=GIT_TIMEOUT_S)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            raise CouldNotLook("git %s: %s" % (args[0], e))
+        # a fetch that another writer of the shared clone beat to the ref lock is run once more (Archmagi, 2026-11-30
+        # 21:11 PST: "incorrect old value provided"); a second loss is a reading, could_not_look
+        if not (attempt == 1 and args[0] == "fetch" and r.returncode
+                and any(w in (r.stderr or "") for w in FETCH_RACE_WORDS)):
+            break
+        time.sleep(RACE_PAUSE_S)
     if r.returncode not in ok_codes:
         raise CouldNotLook("git %s exit %d: %s" % (" ".join(args[:2]), r.returncode, (r.stderr or r.stdout).strip()))
     return r.stdout
@@ -422,8 +436,15 @@ def tick(root=None, apply=False, fx=None, now=None):
     msg = ("outside review lander: land %d records-only branch(es)%s\n\nBranches: %s\nLog: %s\n"
            % (len(landing), "" if landing else " (the log only)", ", ".join(PREFIX + n for n in names) or "none",
               p["log"] or "unchanged"))
-    sha, said = fx.get("publish", _publish)(root, msg, paths)
+    pub = fx.get("publish", _publish)
+    sha, said = pub(root, msg, paths)
     extra = {}
+    if not sha and PUBLISH_RERUN_WORDS in (said or "").lower():
+        # another writer of the shared clone moved HEAD under this publish (Archmagi, 2026-11-30 22:12 PST); the commit
+        # is intact on HEAD, and publish's own repair is one more run
+        sha, again = pub(root, msg, paths)
+        said = "%s\n(run again: %s)" % (said, again)
+        extra["publish_runs"] = 2
     if not sha:
         # publish's own words are not the outcome: in the dispatch clone the tick's clone sync can push the commit
         # first, and publish then says "nothing to publish" (Archmagi, 2026-11-30 20:45 PST). Origin decides.
