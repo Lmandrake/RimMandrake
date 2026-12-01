@@ -6,3 +6,45 @@
 - what: Preflight check of loop commands on Desktop macOS. `./sync --dry-run` (RC=0, IN SYNC 04f9f066d), open ticket list (RC=0, 94 open tickets), brief print for `RIMMANDRAKE_READ_FIX_064D2F1738_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds` (RC=1, DIRTY), and `code_review_status.py check` (RC=3, UNREADABLE) all ran. `./publish` cannot run on this macOS machine, so commits will land on `outside-review/<TICKET ID>` branches per `outside_reviewer.md`.
 - landed: branch outside-review/PREFLIGHT
 - machine: `./publish --help` exited RC=6: `publish: the publish process (pid 55478) ended with no exit code (killed, or the machine stopped it); its output is in /Users/mandrake/dev/RimMandrake/.git/publish-jobs/1796093339915929000-55458. A local commit may wait: run ./publish again`; `PUBLISH_INLINE=1 ./publish --help` exited RC=0, but `PUBLISH_INLINE=1 ./publish` on `outside_reviewer_log.md` exited RC=2 with `could not open the check slot line /home/mandrake/rm/.check-slots ([Errno 45] Operation not supported: '/home/mandrake')` and `REFUSED: 1 whole-tree check(s) red after your commit: src/RimMandrake/rimflow/selftest_entrypoint_inventory.py (subprocess.CalledProcessError: Command '['git', ..., 'add', '-A']' returned non-zero exit status 128.)`.
+
+## RIMMANDRAKE_READ_FIX_064D2F1738_WITH_FRESH_EYES   Mon Nov 30 18:57:03 PST 2026
+- files: src/RimMandrake/Utils/selftest_check_tree_owner.py
+- result: CLEAN
+- what: Read `selftest_check_tree_owner.py` against its actual boundary page `design/specs/2026-11-27-check-tree-owner/boundary.md` (the brief listed an unrelated unreadable page `testq/boundary.md`). All seven promises have matching named tests that verify the real behavior (SIGTERM/SIGHUP cleanup, SIGKILL next-run reap, imported `wrong_check` exit and SIGKILL reap, live owner kept across publish and 3-day sweep, aged unmarked check trees swept while young and in-use trees stay). No broken promise, test gap, or wrong test line found.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_064D2F1738_WITH_FRESH_EYES
+- machine: `selftest_check_tree_owner.py` could not run to completion on macOS because `publish._kill_own_sessions()` and `selftest_own_dirs.proc_start()` depend on Linux `/proc`; `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+## RIMMANDRAKE_READ_FIX_069A4DE447_WITH_FRESH_EYES   Mon Nov 30 19:01:56 PST 2026
+- files: src/RimMandrake/rimflow/machine_line.py, src/RimMandrake/Utils/selftest_ops_watch_machine_load.py
+- result: PROBLEM
+- what: `machine_line.py` keeps all promises across its three boundary pages (`hand-launch-load-hold`, `machine-load-watch`, `door-live-read-guard`) and was marked clean unchanged. Reason 3 (wrong test): `selftest_ops_watch_machine_load.py` read fixture `list_dispatch.json` (`alarm_load_per_core` unset, line 14.0) while running `ops_watch.py` without `RM_UNDER_SELFTEST=1`, so `ops_watch.py` read live `list_dispatch.json` (`alarm_load_per_core: 2.0`, alarm line 28.0) and failed 4 assertions standalone and under `code_review_status.py check` (which read `DIRTY`). Fixed by setting `os.environ.setdefault("RM_UNDER_SELFTEST", "1")` before imports (commit `45b3cff975`), verified `selftest_ops_watch_machine_load.py`, `selftest_ops_alarm_line.py`, and `code_review_status.py check src/RimMandrake/rimflow/machine_line.py` all pass/CLEAN, and flagged `selftest_ops_watch_machine_load.py`.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_069A4DE447_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT); also code/test change goes to branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_0E55D43F10_WITH_FRESH_EYES   Mon Nov 30 19:06:50 PST 2026
+- files: src/RimMandrake/rimflow/start_check.py, src/RimMandrake/rimflow/list_home.py, src/RimMandrake/rimflow/selftest_start_check.py
+- result: TEST GAP
+- what: `start_check.py` and `list_home.py` both keep every promise on their boundary pages (`2026-11-30-one-start-check/boundary.md` and `2026-11-23-old-tickets-by-home/boundary.md`). Test gap (Reason 2) in `selftest_start_check.py`: promise `the-ledger-door-refuses-a-parked-claim-or-start` promises that a claim of a ticket already `doing` is a lease renewal and is not refused, but removing `and it.state != "doing"` in `cli.py:2615` left all 7 tests green. Added a lease-renewal claim check with `--token` on the already-`doing` parked ticket (commit `61398cb07b`), confirmed FAIL on the planted `cli.py` fault and PASS (7 of 7) on real code, and marked all three files clean.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_0E55D43F10_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT); also test change goes to branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_0EF68B1A15_WITH_FRESH_EYES   Mon Nov 30 19:08:45 PST 2026
+- files: src/RimMandrake/Utils/maturation_restricted.py, src/RimMandrake/rimflow/raid_pause.py
+- result: CLEAN
+- what: Read `maturation_restricted.py` against `design/specs/2026-11-29-restricted-now-section/boundary.md` (12/12 tests pass) and `raid_pause.py` against `design/specs/2026-11-23-raid-tests-paused/boundary.md` (15/15 tests pass, 5/5 planted faults caught). All promises hold including `since` stamping on pause/lift, five-part ordering, token-blindness, read-only behavior, and unreadable/failed source reporting. No significant findings.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_0EF68B1A15_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT); phone overview font unavailable in `selftest_maturation_restricted.py` (`could not look at the phone overview: cannot open resource`).
+
+## RIMMANDRAKE_READ_FIX_104871C0F0_WITH_FRESH_EYES   Mon Nov 30 19:12:53 PST 2026
+- files: src/RimMandrake/CreatureBehaviors/Source/SelfTest/Program.cs
+- result: CLEAN
+- what: Read `Program.cs` whole against `design/specs/2026-11-26-direct-sun/boundary.md` and `design/specs/2026-11-26-tree-crowns/boundary.md` (the brief listed an unrelated unreadable page `testq/boundary.md`). All 7 Direct Sun C# selftest promises and all 9 Tree Crowns / drawn crown shadow C# selftest promises match their named cases with exact geometry checks, reflection guards, and non-stacking shadow assertions; `selftest_tree_crowns.py` and `selftest_direct_sun.py` both passed with all planted faults caught. No significant findings.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_104871C0F0_WITH_FRESH_EYES
+- machine: `RimMandrakeCreatureBehaviors.SunHeat.SelfTest.csproj` references RimWorld Managed DLLs on Windows (`C:\Program Files (x86)\Steam\...`), so C# execution could not run on macOS; `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+## RIMMANDRAKE_READ_FIX_180210BD66_WITH_FRESH_EYES   Mon Nov 30 19:27:19 PST 2026
+- files: src/RimMandrake/rimflow/build_match.py, src/RimMandrake/rimflow/selftest_his_word_build_match.py
+- result: TEST GAP
+- what: `build_match.py` keeps all promises across its six boundary pages (`code_review_status.py check` CLEAN; `selftest_rerun_relation.py` 0 of 134 failed). Test gap (Reason 2) in `selftest_his_word_build_match.py` for promise `walk-reading-command-writes-the-walk-build`: `run_writer_case` only ran with a clean stand-in, so neither a deploy owed (`walk_source`) nor an ArchBig ModsConfig-vs-save mismatch was tested (disabling either check in `build_match.py` left all tests passing). Added tests for both clauses (commit `448daa7bbf`), verified FAIL on both planted faults and PASS on real code, and marked both files clean.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_180210BD66_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT); also test change goes to branch per `outside_reviewer.md`.
