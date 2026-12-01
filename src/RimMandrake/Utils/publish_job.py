@@ -193,14 +193,15 @@ class Follow:
         """Follow until the worker writes its result or dies. -> its exit code."""
         while True:
             r = self.job.result()
-            if r is None and not self.job.alive() and self.job.pid():
+            dead = r is None and bool(self.job.pid()) and not self.job.alive()
+            if dead:
                 r = self.job.result()                  # the result may land between the two reads
             self.drain()
             if r is not None:
                 self.job.mark_reported()
                 rc = r.get("rc")
                 return rc if isinstance(rc, int) else 1
-            if self.job.pid() and not self.job.alive():
+            if dead:
                 self.drain()
                 self.job.mark_reported()
                 _say("the publish process (pid %s) ended with no exit code (killed, or the machine stopped it); its "
@@ -320,6 +321,8 @@ def entry(argv, main):
                  % (j.pid()[0], j.meta.get("started", "?")))
             _caller_signals(j)
             return Follow(j).to_end()
+        if r is None:
+            r = j.result()                             # the result may land between result() and alive()
         if r is not None and r.get("rc") == 0:
             _say("this same call already ran (started %s) and nobody read its end; its output follows"
                  % j.meta.get("started", "?"))
