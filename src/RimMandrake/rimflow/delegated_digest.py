@@ -394,7 +394,7 @@ def store_act_read(p=None):
     import control
 
     try:
-        rows = control._q("SELECT id, ts, kind, scope, before, after, who FROM acts ORDER BY rev", p=p)
+        rows = control._q("SELECT id, ts, at_pacific, kind, scope, before, after, who FROM acts ORDER BY rev", p=p)
     except control.Unreadable:
         return _read("unmeasured", "error")
     r = _read()
@@ -410,6 +410,7 @@ def store_act_read(p=None):
             continue
         # the page's projection reads only `t` (blind.RAW_FIELDS); the rest is for the owner's file
         r["items"].append((aid, t, {"source": "store_act", "t": t, "act_id": aid, "kind": row["kind"],
+                                    "at_pacific": row["at_pacific"] or control.pac(row["ts"]),
                                     "scope": row["scope"], "before": before, "after": after, "who": row["who"]}))
     return r
 
@@ -649,7 +650,7 @@ def _store_page(date, read, seen):
             undo = f'`./pipe undo {act["act_id"]} --why "..."`'
         else:
             undo = f"no undo for {kind}"
-        lines.append(f'- {act["act_id"]} {act["t"].strftime("%Y-%m-%d %H:%M")} UTC | {quoted(act["scope"])} | '
+        lines.append(f'- {act["act_id"]} {act["at_pacific"]} | {quoted(act["scope"])} | '
                      f'before {quoted(act["before"])} | after {quoted(act["after"])} | by {quoted(act["who"])} | {undo}')
     return "\n".join(lines) + "\n"
 

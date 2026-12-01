@@ -124,7 +124,7 @@ Deterministic Python (his requirement):
 - **one-command-shows-every-value.** `./pipe settings [name]` prints every setting of every group with its value, who set
   it, when and why, in one call. A setting with no row prints `MISSING` and the step that writes it.
 - **every-act-reaches-the-digest-with-its-undo.** The daily digest (`src/RimMandrake/rimflow/delegated_digest.py`) has
-  one line for each act of the store since the last digest: the scope, before, after, who, and the
+  one line for each act of the store since the last digest: the scope, Pacific time, before, after, who, and the
   `./pipe undo <act>` command for kinds that support it. The lines go to the owner's file
   `D:\ClaudeWork\rimmandrake\ops_watch\owner\store_acts_<date>.md`; the token-blind page shows only their count and
   where they are, because a value can be an account figure (the Conductor, 2026-11-30). The acts before the first

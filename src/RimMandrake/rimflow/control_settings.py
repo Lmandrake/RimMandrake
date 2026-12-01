@@ -562,7 +562,7 @@ def _replay_settings(conn, act):
     kind, after, before = act["kind"], json.loads(act["after"]), json.loads(act["before"])
     if kind not in ("import", "set", "undo") or not isinstance(after, dict) or not isinstance(before, dict) or not after:
         raise ValueError(f"settings act {act['id']} is not an import, a set or an undo of a map")
-    if (kind == "import") != (act["scope"] != SCOPE) or (kind != "import" and before.keys() != after.keys()):
+    if (kind == "import") != (act["scope"] != SCOPE) or (bool(before) if kind == "import" else before.keys() != after.keys()):
         raise ValueError(f"settings act {act['id']}: {kind} in scope {act['scope']} with keys {sorted(before)}")
     for name, value in sorted(after.items()):
         row = conn.execute("SELECT value FROM settings WHERE name=?", (name,)).fetchone()
@@ -603,7 +603,9 @@ def _replay(source, store):
                 raise C.Refused(f"{source} line {number}: {exc}") from exc
         conn.execute("UPDATE meta SET v=? WHERE k='rev'", (str(len(lines)),))
     with closing(sqlite3.connect(store)) as conn:
-        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        busy, _, _ = conn.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+        if busy:
+            raise C.Refused(f"{store}: restore checkpoint could not finish")
     return len(lines)
 
 
@@ -611,7 +613,7 @@ def restore(source, destination):
     """Build a new store at `destination` from the acts export `source`. Never writes a store in place: an existing
     file, the store this process uses and the live store are refused. -> the revision."""
     source, destination = Path(source), Path(destination)
-    stores = {Path(p).resolve() for p in (C.DEFAULT_DB, os.environ.get("RM_CONTROL_DB")) if p}
+    stores = {Path(p).resolve() for p in (C.DEFAULT_DB, C.db_path())}
     if destination.resolve() in stores:
         raise C.Refused(f"{destination} is a control store path; restore to a new path")
     if os.path.lexists(destination):
@@ -656,7 +658,7 @@ def pipe(argv):
     put = commands.add_parser("set", help="set one or more NAME VALUE pairs",
                               epilog='For resource counts, use pipe set MOD RESOURCE N --why "reason".')
     put.add_argument("pairs", metavar="NAME VALUE", nargs="+")
-    put.add_argument("--why", required=True)
+    put.add_argument("--why")
     put.add_argument("--owner-said")
     put.add_argument("--by-card")
     put.add_argument("--per-ruling")

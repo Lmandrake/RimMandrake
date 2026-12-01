@@ -245,16 +245,21 @@ def _err(e):
 
 
 # budget: danger=a locked store holds its caller; its reach leaves no record; no record of its run
-def connect(p=None, timeout=3.0):
+def connect(p=None, timeout=3.0, *, read_only=False):
     """-> an open connection to an initialised store. Raises Unreadable (with its cause) on anything else."""
     p = p or db_path()
     if not os.path.exists(p):
         raise Unreadable("not initialised: %s does not exist (create it with `pipe init --import`)" % p)
-    if not os.access(p, os.R_OK | os.W_OK):
+    if not os.access(p, os.R_OK if read_only else os.R_OK | os.W_OK):
         raise Unreadable("permission denied on %s" % p)
     try:
-        c = sqlite3.connect(p, timeout=timeout, isolation_level=None)
+        if read_only:
+            from pathlib import Path
+
+            p = Path(p).absolute().as_uri() + "?mode=ro"
+        c = sqlite3.connect(p, timeout=timeout, isolation_level=None, uri=read_only)
         c.row_factory = sqlite3.Row
+        c.execute("PRAGMA foreign_keys=ON")
         c.execute("PRAGMA busy_timeout=%d" % int(timeout * 1000))
         row = c.execute("SELECT v FROM meta WHERE k='schema'").fetchone()
     except sqlite3.Error as e:
@@ -272,6 +277,7 @@ def init(p=None):
     # budget: danger=a locked store holds its caller; its reach leaves no record; no record of its run
     c = sqlite3.connect(p, timeout=5, isolation_level=None)
     try:
+        c.execute("PRAGMA foreign_keys=ON")
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript(SCHEMA)
         c.execute("INSERT OR IGNORE INTO meta VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
@@ -318,7 +324,8 @@ class txn:
 # budget: danger=a locked store holds its caller; its reach leaves no record; no record of its run
 def read(p=None, timeout=1.5):
     """A connection for reads (WAL: a reader never waits on a writer)."""
-    return connect(p, timeout)
+    p = p or db_path()
+    return connect(p, timeout, read_only=not os.access(p, os.W_OK))
 
 
 def _q(sql, args=(), p=None, one=False):
@@ -778,7 +785,7 @@ def lift_owner(mod, said=None, date=None, p=None, now=None, held_said=None, per_
         else:
             text, kw = "the Conductor lifted his hold: %s" % why.strip(), {"per_ruling": CONDUCTOR_LIFT}
         _act(c, "lift", "mod:" + key(mod), dict(old) if old else None, {"lifted": [key(mod), d, w]}, text,
-             idem="lift:owner:%s:%s:%d" % (key(mod), d, int(now * 1000)), now=now, **kw)
+             now=now, **kw)
         c.execute("DELETE FROM switches WHERE scope=? AND layer='owner'", ("mod:" + key(mod),))
         return dict(old) if old else None
 
@@ -932,9 +939,10 @@ def _reserve(mod, resource, run, win, base, qty, p, now, pid, used, reaped):
             return False, "%s %s: none available (%s)" % (mod, resource, fmt_acct(acc))
         _ensure_pid_identity(c, "reservations")
         holder = pid or os.getpid()
+        identity = _pid_identity(holder)
         c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at, pid, host, pid_identity) VALUES "
                   "(?,?,?,?,?, 'held', ?,?,?,?)", (run, mod, resource, win, qty, now, holder, socket.gethostname(),
-                                                    _pid_identity(holder)))
+                                                    identity.value if identity.ok else None))
         return True, _account(c, mod, resource, win, base, used=used)
 
 
@@ -1841,11 +1849,12 @@ def _admit(spec, now, p, reaped):
             _release(c, "run=?", (replaced,), "replaced by its re-admission %s" % rid, now)
         r = rev(c)
         _ensure_pid_identity(c, "runs")
+        identity = _pid_identity(os.getpid())
         c.execute("INSERT INTO runs (id, unit, family, mod, item, stage, role, model, state, rev, admitted_at, pid, host, "
                   "spec, pid_identity) VALUES (?,?,?,?,?,?,?,?, 'admitted', ?,?,?,?,?,?)",
                   (rid, spec["unit"], spec["family"], spec.get("mod"), spec.get("item"), spec.get("stage"),
                    spec.get("role"), spec.get("model"), r, now, os.getpid(), socket.gethostname(),
-                   json.dumps(spec, sort_keys=True, default=str), _pid_identity(os.getpid())))
+                   json.dumps(spec, sort_keys=True, default=str), identity.value if identity.ok else None))
         for res in spec.get("resources") or []:
             c.execute("INSERT INTO reservations (run, mod, resource, win, qty, state, at) VALUES (?,?,?,?,?, 'held', ?)",
                       (rid, key(res.get("mod") or spec.get("mod")), res["resource"], res.get("win", ""),
@@ -2204,10 +2213,10 @@ def _pid_identity(pid, fields=None):
 
     try:
         start = (fields if fields is not None else _proc_fields(pid))[19]
-    except (OSError, IndexError):
-        return None
+    except (OSError, IndexError) as e:
+        return P.could_not_look("pid %d start time: %s" % (pid, e))
     boot = current_boot_id()
-    return f"{boot}:{start}" if boot else None
+    return P.value(f"{boot}:{start}") if boot else P.could_not_look("the Linux boot ID is unavailable")
 
 
 def _holder_alive(row):
@@ -2219,8 +2228,10 @@ def _alive(pid, identity=None):
         fields = _proc_fields(pid)
         if fields[0] in ("Z", "X"):
             return False
-        current = _pid_identity(pid, fields) if identity else None
-        return current is None or current == identity
+        if not identity:   # rows without a recorded identity use the PID's liveness
+            return True
+        current = _pid_identity(pid, fields)
+        return not current.ok or current.value == identity
     except (FileNotFoundError, ProcessLookupError, IndexError):
         return False
     except OSError:
@@ -3405,6 +3416,8 @@ def doctor():
             if ok != "ok":      # a damaged store is not a healthy one (round-four claim 11)
                 raise Unreadable("corrupt: quick_check says %s" % str(ok)[:200].replace("\n", " | "))  # cut-ok: exception message
             lines = ["store %s: quick_check ok, rev %d" % (db_path(), rev(c))]
+            if not os.access(db_path(), os.W_OK):
+                raise Unreadable("permission denied on %s" % db_path())
             c.execute("PRAGMA busy_timeout=3000")   # a held write lock is no healthy store (slice review 17)
             c.execute("BEGIN IMMEDIATE")
             c.execute("ROLLBACK")

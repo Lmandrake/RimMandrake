@@ -154,7 +154,7 @@ def t_a_write_is_checked_against_its_declaration(tmp):
     refused(C.Refused, lambda: S.set_values({ENABLED: False, "lane.typo": 1}, WHY), "lane.typo")
     assert acts(db) == snapshot and S.setting(ENABLED) is True
     code, output = command(C.main, "set", ENABLED, "false")
-    assert code == C.REFUSED and "--why" in output and acts(db) == snapshot
+    assert code == C.REFUSED and 'Give the reason with --why' in output and acts(db) == snapshot
     code, output = command(C.main, "set", TOTAL, "-1", "--why", WHY)
     assert code == C.REFUSED and TOTAL in output and "int in [0, 8]" in output, output
     assert acts(db) == snapshot
@@ -478,6 +478,10 @@ def t_the_store_is_restored_from_the_acts_file(tmp):
     with patch.object(C, "DEFAULT_DB", str(tmp / "default.db")):
         code, output = restore_command(exported, tmp / "default.db")
     assert code != 0 and not (tmp / "default.db").exists(), output
+    process_store = tmp / "process.db"
+    with patch.object(C, "db_path", return_value=process_store):
+        code, output = restore_command(exported, process_store)
+    assert code != 0 and "control store path" in output and not process_store.exists(), output
     # A file that the store could not have written is refused by line, and leaves no store.
     lines = exported.read_text(encoding="utf-8").split("\n")
     gap = tmp / "gap.jsonl"
@@ -491,6 +495,13 @@ def t_the_store_is_restored_from_the_acts_file(tmp):
                       encoding="utf-8")
     code, output = restore_command(forged, tmp / "forged.db")
     assert code != 0 and f"line {revision}" in output and "lane.ratio" in output, output
+    assert not (tmp / "forged.db").exists()
+    first = json.loads(lines[0])
+    assert first["kind"] == "import"
+    first["before"] = json.dumps({ENABLED: True})
+    forged.write_text("\n".join([json.dumps(first), *lines[1:]]), encoding="utf-8")
+    code, output = restore_command(forged, tmp / "forged.db")
+    assert code != 0 and "line 1" in output and ENABLED in output, output
     assert not (tmp / "forged.db").exists()
 
 
@@ -534,7 +545,7 @@ def t_every_act_reaches_the_digest_with_its_undo(tmp):
     for act in (imported, first, lifted):
         line = next(ln for ln in owner.splitlines() if act["id"] in ln)
         undo = f"./pipe undo {act['id']} --why" if act is first else "no undo"
-        for part in (act["scope"], act["before"], act["after"], act["who"], undo):
+        for part in (act["scope"], act["before"], act["after"], act["who"], act["at_pacific"], undo):
             assert part in line, (part, line)
     assert len([ln for ln in owner.splitlines() if ln.startswith("- ct_")]) == 4, owner
     assert "ct_0" not in page and '"lane.total"' not in page and "store acts" in page, page
