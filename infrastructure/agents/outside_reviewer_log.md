@@ -1045,3 +1045,10 @@ Outcome: CLEAN
 - what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4F5ABC8ACE_BLIND   Tue Dec  1 10:49:38 PST 2026
+- files: design/specs/2026-11-29-publish-outlives-its-caller/boundary.md (read; `src/RimMandrake/Utils/publish_job.py` already FLAGGED on present bytes and `holds` exited 0)
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-publish-outlives-its-caller/boundary.md` whole alongside `publish_job.py` and `selftest_publish_job.py`. Every section (design, Offline simulation, limits with danger and measured evidence, ACCEPTS, DOES NOT SURVIVE, and all 7 PROMISES) matches `publish_job.py` and `selftest_publish_job.py` (`boundary_check.py`: 7 of 7 promises covered). Judged by read alone because `selftest_publish_job.py` requires Linux `/proc`. Marked `boundary.md` clean; `new_machinery_review.py holds` exited 0 on both files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4F5ABC8ACE_BLIND
+- machine: Work Desktop; macOS lacks Linux `/proc` required by `publish_job._start_ticks` and `selftest_publish_job.py`; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
