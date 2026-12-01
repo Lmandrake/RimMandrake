@@ -243,7 +243,10 @@ def t_a_remote_run_keeps_its_mod_and_stage():
     rec = DH.read_record("rm-detached-bench-remote-1") or {}
     runs = MN.runs_for_mods([MOD], [dict(rec, live_state="running")], [], {}, NOW, spend=lambda r: (1.0, None, False))[MOD]
     remote_cmd = seen[0][-1] if seen else ""
-    return (rc == 0 and rec.get("host") == "SteveDesktop" and rec.get("env") == env and len(runs) == 1
+    # The router adds attempt and account metadata. This promise guards the steering keys from the caller.
+    recorded_env = rec.get("env") or {}
+    return (rc == 0 and rec.get("host") == "SteveDesktop"
+            and all(recorded_env.get(k) == v for k, v in env.items()) and len(runs) == 1
             and runs[0].get("live") and "--by-program" in remote_cmd and "RM_CONTROL_STAGE=offline_build" in remote_cmd
             ), (rc, rec, runs, remote_cmd[-400:])
 

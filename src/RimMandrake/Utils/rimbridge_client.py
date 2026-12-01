@@ -88,7 +88,9 @@ Dependency-free: Python 3.8+ stdlib only. Keep it that way.
 """
 
 import sys as _rm_sys, pathlib as _rm_pl  # noqa: E401
-_rm_sys.path.insert(0, str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "RimMandrake" / "Utils"))
+_MODULE_PATH = _rm_pl.Path(__file__).resolve()
+_RIMFLOW_DIR = str(_MODULE_PATH.parents[1] / "rimflow")
+_rm_sys.path.insert(0, str(_MODULE_PATH.parents[3] / "src" / "RimMandrake" / "Utils"))
 from rmpaths import rm_path, rm_str, rm_win  # noqa: E402,F401  (data root: rmpaths.py)
 import argparse
 import calendar
@@ -904,9 +906,8 @@ class RaidPausedError(RimBridgeError):
 def _raid_refusal(tool, params):
     """raid_pause's refusal text for this call, or None. A module that cannot be read refuses a call that names a raid."""
     try:
-        rimflow_dir = str(_rm_pl.Path(__file__).resolve().parents[1] / "rimflow")
-        if rimflow_dir not in sys.path:
-            sys.path.append(rimflow_dir)
+        if _RIMFLOW_DIR not in sys.path:
+            sys.path.append(_RIMFLOW_DIR)
         import raid_pause
         return raid_pause.refuse_call(tool, params)
     except Exception as ex:  # noqa: BLE001
@@ -989,9 +990,8 @@ def _driver_crossing(host):
     if not _local_host(host):
         return None
     try:
-        rimflow_dir = str(_rm_pl.Path(__file__).resolve().parents[1] / "rimflow")
-        if rimflow_dir not in sys.path:
-            sys.path.append(rimflow_dir)
+        if _RIMFLOW_DIR not in sys.path:
+            sys.path.append(_RIMFLOW_DIR)
         import host_guard
         return host_guard.crossing()
     except Exception as ex:  # noqa: BLE001 - a guard that cannot run must refuse, never allow by default

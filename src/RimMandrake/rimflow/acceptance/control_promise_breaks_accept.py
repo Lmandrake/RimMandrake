@@ -31,6 +31,7 @@ PAGE = os.path.join(REPO, "design", "specs", "2026-11-18-pipeline-control-surfac
 sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 import boundary_check as B  # noqa: E402
 
+RUN_ONE_FILE = "selftest_control_promise_one.py"
 RUN_ONE = r"""
 import shutil, subprocess, sys
 sys.path.insert(0, ".")
@@ -203,7 +204,7 @@ brk("next-fits-a-screen", "forecast_brief() gives each waiting mod's whole reaso
 def run_test(rimflow, test):
     """-> ("GREEN"|"RED"|"UNRUN"|"ERROR", line)."""
     try:
-        r = subprocess.run([sys.executable, "-c", RUN_ONE, test], cwd=rimflow, capture_output=True, text=True,
+        r = subprocess.run([sys.executable, RUN_ONE_FILE, test], cwd=rimflow, capture_output=True, text=True,
                            timeout=600)
     except subprocess.TimeoutExpired:
         return "ERROR", "timed out after 600 s"
@@ -230,6 +231,9 @@ def main(argv):
             shutil.copytree(os.path.join(REPO, "src", "RimMandrake", d), os.path.join(tmp, "src", "RimMandrake", d),
                             symlinks=True, ignore=shutil.ignore_patterns("__pycache__"))
         rimflow = os.path.join(tmp, "src", "RimMandrake", "rimflow")
+        # The child-launch promise strips the environment marker. Its parent must be a named selftest program.
+        with open(os.path.join(rimflow, RUN_ONE_FILE), "w", encoding="utf-8") as f:
+            f.write(RUN_ONE)
         files = {}      # name -> its unbroken text
         for n in names:
             for e in BREAKS[n][1]:
