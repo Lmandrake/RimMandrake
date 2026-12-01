@@ -38,12 +38,20 @@ SHORT, AMPLE, COULD_NOT_LOOK = "SHORT", "AMPLE", "COULD_NOT_LOOK"
 # account_plan.decide writes this phrase when no other Claude account can take over from the live one
 # (selftest t_room_short_sends_a_proven_ticket_to_codex goes red if account_plan.py stops saying it)
 NO_TAKEOVER = "no account can take over"
+# account_plan.can_use writes "COULD NOT LOOK: codex reads ESTIMATE (...)" when the meter reading is the only blind part
+# (selftest t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready goes red if account_plan.py stops saying it)
+READING_BLIND = "reads ESTIMATE"
 LANDER_MODEL = "sonnet"     # Agent_Policy ladder: a test proves the code, so Sonnet reads and lands it
 SANDBOX_KEYS = ("RM_MATURATION_DISPATCH_DIR", "RM_DISPATCHER_STATE", "RM_LIST_DISPATCH_DIR")
 CODE_REVIEW = os.path.join(HERE, "roles", "code_review.md")
 DEFAULT_RX = r"^cmd:.*(selftest_|_accept\.py)"
 # Hang guard (the class of call_deadline_lint.py) for one `systemctl --user is-active` read.
 SYSTEMCTL_TIMEOUT_S = 60  # budget: class=hang
+# budget: danger=a probe that cures nothing (Codex down, or its rollout shape changed) would be sent again on every
+# budget: 10-min tick, 144 Codex calls a day that spend his share for no reading; evidence: concrete case, the probe
+# budget: raises on any Codex failure (agent_runner.codex_probe). A probe that cures the reading keeps it fresh for the
+# budget: meter's stale_h (6 h), so this spacing binds only after a probe that did not cure it.
+PROBE_SPACING_S = 3600
 # Hang guard for the scratch clone and the diff (a git call on a 4 GB tree under load).
 GIT_TIMEOUT_S = 3600  # budget: class=hang
 
@@ -108,6 +116,52 @@ def share(adv):
 def read_advice():
     import codex_advice
     return codex_advice.advice()
+
+
+def reading_stale():
+    """-> True when Codex's weekly reading is an ESTIMATE that one fresh Codex call can cure (agent_runner._stale: the
+    last rollout reading is older than the meter's stale_h, or a floor); False otherwise. Codex writes its rate-limit
+    reading only in the rollout of a call, so with no call the reading only ages."""
+    if os.environ.get("RM_UNDER_SELFTEST"):
+        return False        # a test child never reads the live machine's meter
+    import agent_runner as AR
+    return AR._stale(AR._read_meter())
+
+
+def probe():
+    """The one cheapest Codex call that writes a fresh reading (agent_runner.codex_probe). Raises on any failure."""
+    if os.environ.get("RM_UNDER_SELFTEST"):
+        raise RuntimeError("a test child sends no Codex call")
+    import agent_runner as AR
+    AR.codex_probe()
+
+
+def refresh(cfg, cst, facts, now, room_r, share_r, account, alive, fx):
+    """-> share_r, read again after one probe when the lane would send a ticket and the only thing that stops it is a
+    stale Codex reading (the advice names READING_BLIND, and the meter reads stale). Item RIMMANDRAKE_REFRESH_CODEX_READING_WHEN_STALE_LANE_SENT_NOTHING_NINE_HOURS: on 2026-11-30
+    the reading was 9.2 h old, the lane read COULD NOT LOOK at Codex's leave line and held 36 tickets until one hand
+    gpt_consult call made it MEASURED. A LINE or an OK answer is never probed; nor a blind answer whose meter is not
+    stale (no plan, a broken reader): a call cures neither."""
+    import copy
+    if room_r[0] != SHORT or share_r[0] or READING_BLIND not in share_r[1]:
+        return share_r
+    last = cst.get("probe") or {}
+    if isinstance(last.get("at"), (int, float)) and now - last["at"] < PROBE_SPACING_S:
+        return share_r
+    if not plan(cfg, copy.deepcopy(cst), facts, now, room_r, (True, "if the reading were fresh"), account,
+                alive)["send"]:
+        return share_r      # no ticket would go: no probe spends his share
+    if not (fx["codex_stale"] if "codex_stale" in fx else reading_stale)():
+        return share_r
+    try:
+        (fx["codex_probe"] if "codex_probe" in fx else probe)()
+    except Exception as e:  # noqa: BLE001 - a probe that failed sends nothing; its record says why
+        cst["probe"] = {"at": now, "ok": False, "why": "the probe failed: %s: %s" % (type(e).__name__, _one(e, 300))}
+        return False, "%s; a fresh reading was asked and the probe failed (%s: %s)" % (
+            share_r[1], type(e).__name__, _one(e, 200))
+    again = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
+    cst["probe"] = {"at": now, "ok": True, "why": "after the probe: " + _one(again[1], 300)}
+    return again
 
 
 def unit_alive(unit):
@@ -413,7 +467,10 @@ def step(cfg, st, facts, now, fx, apply, account):
             return facts, []
         room_r = room((fx["codex_notice"] if "codex_notice" in fx else read_notice)(), now)
         share_r = share((fx["codex_advice"] if "codex_advice" in fx else read_advice)())
-        out = plan(cfg, cst, facts, now, room_r, share_r, account, fx.get("codex_alive", unit_alive))
+        alive = fx.get("codex_alive", unit_alive)
+        if apply:       # a dry tick spends no Codex call
+            share_r = refresh(cfg, cst, facts, now, room_r, share_r, account, alive, fx)
+        out = plan(cfg, cst, facts, now, room_r, share_r, account, alive)
         if apply:
             execute(cfg, cst, out, facts, now, fx)
         else:
@@ -709,6 +766,9 @@ def main(argv=None):
         print("room: %s: %s" % rr)
         print("Codex share: %s: %s" % ("left" if sr[0] else "not sent", sr[1]))
         print("the lane sends: %s" % ("yes" if rr[0] == SHORT and sr[0] else "no"))
+        if rr[0] == SHORT and not sr[0] and READING_BLIND in sr[1]:
+            print("a fresh reading: the next applied tick that has a ticket ready sends one Codex probe (at most one "
+                  "each %d min) and reads the line again" % (PROBE_SPACING_S // 60))
         return 2 if rr[0] == COULD_NOT_LOOK else 0
     if a.cmd == "status":
         import list_dispatch as LD

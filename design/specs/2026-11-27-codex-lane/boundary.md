@@ -68,6 +68,15 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
   launches no lander and lands nothing; the item gets a note and goes back to the Claude lane.
 - **his codex share is left**: when Codex is at or under its leave line in the account plan (his share of the Codex
   week), or the advice could not look, no job goes to Codex, for a build and for a review.
+- **a stale codex reading is refreshed when a ticket is ready**: Codex writes its weekly reading only in the rollout
+  of a call, so with no call the reading ages into an ESTIMATE and the advice could not look. When the room is short,
+  the advice is blind only because the reading is an ESTIMATE (`account_plan.can_use`: `reads ESTIMATE`), the meter
+  reads stale, and the lane would send at least one ticket on a fresh reading, an applied tick sends one probe
+  (`agent_runner.codex_probe`, a one-word `gpt_consult` call), reads the advice again and acts on that answer. No probe
+  goes when no ticket is ready, on a dry tick, for a blindness that a call cannot cure (no plan file, a broken reader),
+  or within `PROBE_SPACING_S` of the last probe. Failure that happened, 2026-11-30: the reading was 9.2 h old and the
+  lane held 36 tickets until one hand `gpt_consult` call (item
+  `RIMMANDRAKE_REFRESH_CODEX_READING_WHEN_STALE_LANE_SENT_NOTHING_NINE_HOURS`).
 - **a passing result gets one sonnet lander**: a result whose check holds launches one Sonnet lander, whose brief
   names the patch, the check and `roles/code_review.md`.
 - **one try per ticket**: a ticket gets at most one Codex try; a try that a system failure ended (its unit gone

@@ -325,6 +325,66 @@ def t_his_codex_share_is_left():
     assert r["state"] == "refused" and not sent, r
 
 
+STALE_ADV = {"state": "UNMEASURED", "why": "COULD NOT LOOK: codex reads ESTIMATE (last reading 9.2 h old: a floor)"}
+
+
+def t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready():
+    """RIMMANDRAKE_REFRESH_CODEX_READING_WHEN_STALE_LANE_SENT_NOTHING_NINE_HOURS: on 2026-11-30 the reading was 9.2 h
+    old, the lane said COULD NOT LOOK at Codex's leave line and held 36 tickets until a hand gpt_consult call."""
+    def run(items, adv_after, stale=True, probe_ok=True, apply=True, prior=None):
+        fxo = Fx(adv=STALE_ADV)
+        probes = []
+
+        def probe():
+            probes.append(1)
+            if not probe_ok:
+                raise RuntimeError("codex down")
+            fxo.adv = adv_after
+        f = fxo.tick_fx(items)
+        f.update(codex_stale=lambda: stale, codex_probe=probe)
+        fresh_state()
+        if prior is not None:
+            with open(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"), "w") as fh:
+                json.dump({"codex_lane": prior}, fh)
+        rd = LD.tick(cfg(), apply, fx=f, now=NOW)
+        return fxo, probes, rd
+    # a ready ticket and a stale reading: one probe, the advice is read again, and the ticket goes to Codex
+    fxo, probes, rd = run({"A": item()}, OK_ADV)
+    assert probes == [1], ("the lane took no fresh reading", probes, rd["items"].get("A"))
+    assert fxo.codex == ["A"], ("the fresh reading did not send the ready ticket", fxo.codex, rd["items"].get("A"))
+    # the fresh reading says his line is reached: one probe, nothing is sent
+    fxo, probes, rd = run({"A": item()}, {"state": "LINE", "why": "NO: codex has 24% left, at or under its 25% line"})
+    assert probes == [1] and fxo.codex == [] and fxo.claude == ["A"], (probes, fxo.codex, fxo.claude)
+    # no ticket ready: no probe spends his share
+    fxo, probes, rd = run({"A": item(verdict="holds")}, OK_ADV)
+    assert probes == [] and fxo.codex == [], (probes, fxo.codex)
+    # a blind advice whose meter is not stale (no plan, a broken reader): a probe cures nothing, so none is sent
+    fxo, probes, rd = run({"A": item()}, OK_ADV, stale=False)
+    assert probes == [] and fxo.codex == [], (probes, fxo.codex)
+    # a blind advice for another cause (no plan file): a probe cures nothing, so none is sent
+    fxo = Fx(adv={"state": "UNMEASURED", "why": "COULD NOT LOOK: NONE: no plan file at /x/plan.json; repair: ./acct init"})
+    f, probes = fxo.tick_fx({"A": item()}), []
+    f.update(codex_stale=lambda: True, codex_probe=lambda: probes.append(1))
+    fresh_state()
+    LD.tick(cfg(), True, fx=f, now=NOW)
+    assert probes == [] and fxo.codex == [], ("a probe for a blindness it cannot cure", probes, fxo.codex)
+    # the phrase the lane matches is the one account_plan.can_use writes for a reading that is not MEASURED
+    with open(os.path.join(REPO, "src", "RimMandrake", "Utils", "account_plan.py"), encoding="utf-8") as fh:
+        ap = fh.read()
+    assert '"COULD NOT LOOK: %s reads %s (%s)"' in ap and '"MEASURED" if ok else "ESTIMATE"' in ap, \
+        "account_plan.py no longer writes %r for a stale Codex reading: codex_lane.refresh reads it" % CL.READING_BLIND
+    # a dry tick spends nothing
+    fxo, probes, rd = run({"A": item()}, OK_ADV, apply=False)
+    assert probes == [] and fxo.codex == [], (probes, fxo.codex)
+    # a probe that fails sends nothing, and the next tick inside PROBE_SPACING_S sends no second probe
+    fxo, probes, rd = run({"A": item()}, OK_ADV, probe_ok=False)
+    assert probes == [1] and fxo.codex == [] and fxo.claude == ["A"], (probes, fxo.codex, fxo.claude)
+    fxo, probes, rd = run({"A": item()}, OK_ADV, prior={"probe": {"at": NOW - 60, "ok": False}})
+    assert probes == [] and fxo.codex == [], ("a second probe inside the spacing", probes)
+    fxo, probes, rd = run({"A": item()}, OK_ADV, prior={"probe": {"at": NOW - CL.PROBE_SPACING_S - 1, "ok": False}})
+    assert probes == [1] and fxo.codex == ["A"], ("no probe after the spacing", probes, fxo.codex)
+
+
 def t_a_passing_result_gets_one_sonnet_lander():
     tmp = tempfile.mkdtemp(dir=_TMP)
     job = _job(tmp)
@@ -556,6 +616,7 @@ def main():
              t_a_member_of_a_live_bundle_or_run_is_never_sent, t_room_ample_sends_none, t_a_mod_ticket_is_never_sent,
              t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
+             t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
              t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved,
