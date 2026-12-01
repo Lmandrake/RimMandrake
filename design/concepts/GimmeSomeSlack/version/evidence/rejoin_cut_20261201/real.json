@@ -1,0 +1,116 @@
+{
+ "planted": false,
+ "rows": [
+  [
+   "48_cut_staged",
+   "PASS",
+   {
+    "A": [
+     [
+      48636,
+      "Cut"
+     ]
+    ],
+    "C": [
+     [
+      48635,
+      "Cut"
+     ]
+    ],
+    "halfA": 1,
+    "halfC": 1,
+    "shockInStation": 22,
+    "fallenLiveA": true
+   }
+  ],
+  [
+   "48_unjoined_cut_stays",
+   "PASS",
+   {
+    "A": [
+     [
+      48636,
+      "Cut"
+     ],
+     [
+      48944,
+      "Up"
+     ]
+    ],
+    "C": [
+     [
+      48635,
+      "Cut"
+     ]
+    ],
+    "halfA": 1,
+    "halfC": 1
+   }
+  ],
+  [
+   "48_rejoined_cut_cleared",
+   "PASS",
+   {
+    "A": [
+     [
+      48944,
+      "Up"
+     ]
+    ],
+    "B": [
+     [
+      48635,
+      "Up"
+     ],
+     [
+      48636,
+      "Up"
+     ]
+    ],
+    "C": [
+     [
+      48944,
+      "Up"
+     ]
+    ],
+    "halfA": 0,
+    "halfC": 0,
+    "fallenA": 0,
+    "fallenB": 0,
+    "fallenC": 0,
+    "shockInStation": [],
+    "shockOrphans": 0,
+    "shockCellsFresh": 0
+   }
+  ],
+  [
+   "48_links_up_nothing_else",
+   "PASS",
+   {
+    "A": [
+     [
+      48944,
+      "Up"
+     ]
+    ],
+    "B": [
+     [
+      48635,
+      "Up"
+     ],
+     [
+      48636,
+      "Up"
+     ]
+    ],
+    "C": [
+     [
+      48944,
+      "Up"
+     ]
+    ],
+    "fallenB": 0
+   }
+  ]
+ ]
+}
