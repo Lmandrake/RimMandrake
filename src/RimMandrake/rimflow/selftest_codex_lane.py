@@ -169,14 +169,17 @@ def t_a_member_of_a_live_bundle_or_run_is_never_sent():
         assert fxo.codex == [], (why, "sent to Codex", fxo.codex)
 
 
-def t_room_ample_sends_none():
+def t_codex_room_sends_whatever_the_claude_room():
+    """His order by card, 2026-12-01 about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder."
+    The lane sent only while the Claude room was short; an ample room, or a notice that could not be read, now sends
+    too. Codex's own leave line (his codex share is left) is the only room that decides a send."""
     for room in (AMPLE, notice(age_s=3600), {}, None, notice(could_not_look=True)):
         fxo = Fx(room=room if room is not None else {})
         if room is None:
             fxo.room = None
         rd = tick({"A": item()}, fxo)
-        assert fxo.codex == [], (room, fxo.codex)
-        assert fxo.claude == ["A"], (room, "the Claude lane keeps it", fxo.claude, rd["items"]["A"])
+        assert fxo.codex == ["A"], ("Codex has room and the lane sent nothing", room, fxo.codex, rd["items"]["A"])
+        assert fxo.claude == [], (room, "the Claude lane launched it too", fxo.claude)
     st, _w = CL.room(AMPLE, NOW)
     assert st == CL.AMPLE, st
     st, w = CL.room(notice(age_s=3600), NOW)
@@ -624,7 +627,7 @@ def t_a_killed_units_clone_is_freed():
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
-             t_a_member_of_a_live_bundle_or_run_is_never_sent, t_room_ample_sends_none, t_a_mod_ticket_is_never_sent,
+             t_a_member_of_a_live_bundle_or_run_is_never_sent, t_codex_room_sends_whatever_the_claude_room, t_a_mod_ticket_is_never_sent,
              t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
              t_a_stale_codex_reading_is_probed_at_the_next_tick,

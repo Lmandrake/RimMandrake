@@ -3041,7 +3041,7 @@ def tick(cfg, apply, fx=None, now=None, only=None):
         if only and facts.get("items") is not None:     # the Conductor's run-now: these items, every gate
             gone = [i for i in only if i not in facts["items"]]
             facts = dict(facts, lane_items=facts["items"], items={i: facts["items"][i] for i in only if i in facts["items"]})
-        # the Codex lane (codex_lane.py): while the Claude room is short it takes the test-proven tickets first, and
+        # the Codex lane (codex_lane.py): whenever Codex has room it takes the test-proven tickets first, and
         # the Claude lane does not see them; a run-now (--only) is the Conductor's and goes to Claude
         import codex_lane as CL
         lane_facts, cx_rows = (facts, []) if only else CL.step(cfg, st, facts, now, fx, apply, account)

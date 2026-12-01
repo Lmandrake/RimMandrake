@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""codex_lane.py: while the Claude room is short, test-proven list tickets go to Codex, and only a passing result lands.
+"""codex_lane.py: whenever Codex has room, test-proven list tickets go to Codex, and only a passing result lands.
 
 Item RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT; page design/specs/2026-11-27-codex-lane/boundary.md; tests
 selftest_codex_lane.py; settings: the `codex_lane` block of list_dispatch.json. A step of `list_dispatch.py tick`:
@@ -8,7 +8,8 @@ selftest_codex_lane.py; settings: the `codex_lane` block of list_dispatch.json. 
     execute()  start one Codex work unit per sent ticket (family codex_lane), one Sonnet lander per passing result
     work()     the work unit: the gate, a scratch clone, Codex in it (agent_runner, Dispatch's door), the diff, the check
 
-    python3 src/RimMandrake/rimflow/codex_lane.py room              the room and the Codex share, as the tick reads them
+    python3 src/RimMandrake/rimflow/codex_lane.py room              the Codex share (it decides a send) and the Claude
+                                                                    room (said on the rows, decides nothing)
     python3 src/RimMandrake/rimflow/codex_lane.py status            each ticket the lane holds, with its state
     python3 src/RimMandrake/rimflow/codex_lane.py work --job DIR    one Codex work unit (the tick starts it)
     python3 src/RimMandrake/rimflow/codex_lane.py review PATH...    a code review by roles/code_review.md through Codex,
@@ -75,7 +76,8 @@ def check_rx(cfg):
 def room(notice, now):
     """-> (SHORT | AMPLE | COULD_NOT_LOOK, why) from the account plan's notice. Short: the fleet is stopped, the live
     account is at its line, or no other account can take over from it. A missing, stale or blind notice is could not
-    look, and the lane then sends nothing."""
+    look. The reading is said on the lane's rows and decides no send: his order by card of 2026-12-01 ("For CODEX,
+    BURN BABY BURN!") sends whenever Codex has room."""
     import account_plan as AP
     if not isinstance(notice, dict) or not notice:
         return COULD_NOT_LOOK, "COULD NOT LOOK: no notice of the account plan could be read"
@@ -293,9 +295,10 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             else:
                 row(iid, "codex_built", "Codex's result passes its check; the lander waits for the account gate: %s"
                     % _one(account[1], 200))
-    if room_r[0] != SHORT or not share_r[0]:
-        why = room_r[1] if room_r[0] != SHORT else share_r[1]
-        cst["last"] = {"at": now, "sends": False, "why": why}
+    # Codex's own room decides a send; the Claude room is said and decides nothing (his order by card, 2026-12-01
+    # about 9:24 AM PST: "For CODEX, BURN BABY BURN! We should have been using it harder.")
+    if not share_r[0]:
+        cst["last"] = {"at": now, "sends": False, "why": share_r[1]}
         return out
     cst["last"] = {"at": now, "sends": True, "why": "%s; %s" % (room_r[1], share_r[1])}
     rx = check_rx(cfg)
@@ -317,14 +320,15 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             continue
         out["take"].append(iid)
         if over:
-            row(iid, "codex_waits", "the room is short; it waits: %s; nothing starts on this machine" % owhy)
+            row(iid, "codex_waits", "Codex has room; it waits: %s; nothing starts on this machine" % owhy)
             continue
         if live >= max_live:
-            row(iid, "codex_waits", "the room is short; it waits for a Codex slot (%d of %d live)" % (live, max_live))
+            row(iid, "codex_waits", "Codex has room; it waits for a Codex slot (%d of %d live)" % (live, max_live))
             continue
         live += 1
         out["send"].append(iid)
-        row(iid, "codex_send", "the room is short (%s): Codex builds it; its check decides" % _one(room_r[1], 160))
+        row(iid, "codex_send", "Codex has room (%s); Claude room: %s: Codex builds it; its check decides"
+            % (_one(share_r[1], 100), _one(room_r[1], 100)))
     return out
 
 
@@ -372,8 +376,8 @@ def launch_lander(iid, brief, cfg=None):
 
 
 LANDER = """Land a Codex result for list item {item} (the Codex lane, codex_lane.py; page
-design/specs/2026-11-27-codex-lane/boundary.md). Codex built it in its own scratch clone while the Claude room was
-short. You are the Claude run that reads it, judges it and lands it. You are Sonnet because a test proves the code.
+design/specs/2026-11-27-codex-lane/boundary.md). Codex built it in its own scratch clone. You are the Claude run
+that reads it, judges it and lands it. You are Sonnet because a test proves the code.
 
 Title: {title}
 Its outcome check, which failed before Codex:   {check}
@@ -765,11 +769,11 @@ def main(argv=None):
         sr = share(read_advice())
         print("room: %s: %s" % rr)
         print("Codex share: %s: %s" % ("left" if sr[0] else "not sent", sr[1]))
-        print("the lane sends: %s" % ("yes" if rr[0] == SHORT and sr[0] else "no"))
+        print("the lane sends: %s (the Codex share decides; the Claude room decides nothing)" % ("yes" if sr[0] else "no"))
         if not sr[0] and READING_BLIND in sr[1]:
             print("a fresh reading: the next applied tick sends one Codex probe (at most one each %d min after a probe "
                   "that did not cure it) and reads the line again" % (PROBE_SPACING_S // 60))
-        return 2 if rr[0] == COULD_NOT_LOOK else 0
+        return 0
     if a.cmd == "status":
         import list_dispatch as LD
         st = LD._read(os.path.join(LD.sdir(create=False), "state.json"), None)

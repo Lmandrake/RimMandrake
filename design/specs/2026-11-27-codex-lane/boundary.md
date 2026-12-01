@@ -1,4 +1,4 @@
-# The Codex lane: test-proven list tickets go to Codex while the Claude room is short
+# The Codex lane: test-proven list tickets go to Codex whenever Codex has room
 
 Item `RIMMANDRAKE_BUILD_CODEX_LANE_WHEN_CLAUDE_ROOM_IS_SHORT` (promised to the owner on the account-room card of
 2026-11-26; launched by `RIMMANDRAKE_ROUTE_REVIEWS_PROVEN_TICKETS_TO_CODEX_ROOM_SHORT`).
@@ -10,7 +10,8 @@ Settings: the `codex_lane` block of `src/RimMandrake/rimflow/list_dispatch.json`
 
 ## What it does
 
-While the Claude room is short, each tick of the ticket lane takes the test-proven tickets of
+Whenever Codex has room (its own leave line in the account plan), each tick of the ticket lane takes the
+test-proven tickets of
 `list_home.py offer` out of the Claude lane and sends each one to Codex, in its own scratch clone. When Codex ends,
 the Codex work unit runs the ticket's own check in that clone. Only a result whose check holds goes on: one Sonnet
 run (a test proves the code) applies the diff in its own clone, runs the check again, judges each Problem in the diff
@@ -43,17 +44,22 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
 
 ## PROMISES
 
-- **room short sends a proven ticket to codex**: when the notice is fresh and reads the room short (no account can
-  take over, the fleet is stopped, or the live account is at its line), a ticket that the lane offers, whose check
-  fails now and runs a selftest or an `_accept.py`, is sent to Codex, and the Claude lane does not launch it.
+- **room short sends a proven ticket to codex**: when the notice is fresh and reads the Claude room short (no account
+  can take over, the fleet is stopped, or the live account is at its line) and Codex has room, a ticket that the lane
+  offers, whose check fails now and runs a selftest or an `_accept.py`, is sent to Codex, and the Claude lane does not
+  launch it.
 - **a member of a live bundle or run is never sent**: a ticket that is a member of a live work bundle, or that a live
   run works, is not sent to Codex; nor is any ticket while the run records could not be read. The Claude lane's own row
   for it says which (`in_bundle`, `live`, `blind`).
 - **a fresh reader ticket stays with the claude lane**: a ticket that reads a fix (`fresh_reader.is_reader`) is never
   sent to Codex, whatever file names its check reads; its check reads review records, and the Claude lane supplies the
   reader's brief.
-- **room ample sends none**: when the room is not short, or the notice is missing or stale (could not look), no
-  ticket goes to Codex, and every ticket stays with the Claude lane.
+- **codex room sends whatever the claude room**: when Codex has room, a ticket that the lane offers is sent to Codex
+  whatever the Claude room reads: ample, short, or a notice that is missing, stale or blind (could not look). The
+  Claude room is said on the lane's `codex_send` row and decides nothing. His order by card, about 9:24 AM PST
+  2026-12-01: "For CODEX, BURN BABY BURN! We should have been using it harder. Let's eat it up! Max priority!"
+  (item `RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS`). Codex's own leave line and the account
+  plan's reset-day rule still decide (`his codex share is left`).
 - **a mod ticket is never sent**: a ticket that is one mod's work (`mod_work`, a `mod:` home or a mod folder in its
   title), or whose mod reading could not be made, is never sent to Codex.
 - **a parked ticket is never sent**: a ticket that is parked is never sent to Codex. Parked means a block that holds
