@@ -947,6 +947,48 @@ def t_the_other_doors_take_the_same_check():
           (rc, out[-500:]))
 
 
+def t_a_stop_note_of_a_stopped_run_is_no_set_down():
+    """RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW: a run stopped write-now wrote the note its stop order asks
+    for, and the gate refused it twice as an owner-act set-down because it named the Conductor or the owner. A stop
+    note records where a stopped run is; it is no set-down, and a refusal can lose that state."""
+    st = scratch("stop-note")
+    order = {"id": 17, "act": "ct_000406", "kind": "stop", "mode": "write_now", "then": "continue",
+             "seen_at": "2026-12-01T08:22:00Z", "why": "the Conductor gives the design to the Fable run"}
+
+    def note(text, stopped):
+        return FG.at_defer("note", SD["id"], text, unit=UNIT, owner=False, program="", state_dir=st,
+                           live_units=LIVE, judge_fn=lambda sd, earlier: {"verdict": "REFUSED", "missing": "x"},
+                           binds=lambda: True, now="2026-12-01T08:23:00Z", stopped=stopped)
+    real = ("LEFT OPEN: STOPPED (write-now, stop act ct_000406): the Conductor stopped this run on the owner's order; "
+            "done: claim only; half-done: nothing; unlanded: none; next: start the brief from step 1")
+    d = note(real, order)
+    check("a write-now stop note that names the Conductor passes, judge not asked",
+          d.go and d.record and "ct_000406" in d.record.get("checked", ""), d)
+    check("the at-easy-spot stop note passes too",
+          note(real.replace("write-now", "at-easy-spot"), dict(order, mode="at_easy_spot")).go)
+    check("the order's own head (no act in the brackets) passes",
+          note("LEFT OPEN: STOPPED (write-now): done: x; next: the Conductor's Fable run takes it", order).go)
+    unread = note(real, FG.STOP_UNREAD)
+    check("a stop note passes when the stop store cannot be read, and says so",
+          unread.go and "could not be read" in unread.record.get("checked", ""), unread)
+    check("the same words from a run that no stop order reached are still refused", not note(real, None).go)
+    check("a stopped run's set-down with no reason is still refused (it is no stop note)",
+          not note("LEFT OPEN: the Conductor rules on the scope: shrink or drop", order).go)
+    check("a stop note is no stop note of a wait or a block",
+          not FG.at_defer("wait", SD["id"], real, unit=UNIT, owner=False, program="", state_dir=st, live_units=LIVE,
+                          judge_fn=None, now="2026-12-01T08:24:00Z", stopped=order).go)
+    calls = []
+    got = FG.stop_of(UNIT, run_stop=lambda u: calls.append(u) or order)
+    check("stop_of reads the order that reached the unit", got == order and calls == [UNIT], (got, calls))
+
+    def boom(u):
+        raise FG.StopStoreUnreadable("db locked")
+    check("stop_of says could not look when the store is unreadable", FG.stop_of(UNIT, run_stop=boom) == FG.STOP_UNREAD)
+    body = _body(open(CLI, encoding="utf-8").read(), "def _defer_door(door, iid, text):")
+    check("the note door passes the run's stop order to the gate", "filing_gate.stop_of(" in body and
+          "stopped=" in body, body[:400])
+
+
 def t_the_blind_brief_asks_three_theories():
     src = open(os.path.join(HERE, "maturation.py"), encoding="utf-8").read()
     body = _body(src, "def blind_brief_text(")
@@ -1002,6 +1044,7 @@ def main():
         t_the_judge_is_told_no_spend,
         t_the_judge_call_is_one_bare_model_call,
         t_the_other_doors_take_the_same_check,
+        t_a_stop_note_of_a_stopped_run_is_no_set_down,
         t_the_blind_brief_asks_three_theories,
     )
     for fn in tests:

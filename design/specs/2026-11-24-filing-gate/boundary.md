@@ -119,6 +119,12 @@ there is of a promise here. The hook has its own selftest, `.claude/hooks/selfte
   the Conductor or the owner passes only when it names one of the five acts, a looser bar, or a hold to lift. Such a reason is read as class `owner-act`: options that it names (his A or B on art he kept) are his to pick, so the choice-between-known-fixes check does not refuse it. A refusal
   exits 6, writes no event and is recorded. The same act done again that passes resolves that refusal. The owner,
   the Conductor window and a program are never refused.
+- **a-stop-note-of-a-stopped-run-is-no-set-down.** A note that starts `STOPPED (write-now` or `STOPPED (at-easy-spot`
+  (after `LEFT OPEN: ` or not), from a run that a stop order reached (`control.run_stop` of its unit), is the note that
+  the stop order asks for. It records where the stopped run is and is no set-down: the gate passes it with no words
+  check and no judge, and the record names the stop act. When the stop store cannot be read, such a note passes and its
+  record says so: a refused stop note can lose the LEFT OPEN state of a stopped run. The same words from a run that no
+  stop order reached, any other note of a stopped run, and a wait or a block still take the check above.
 - **the-blind-brief-asks-three-theories.** The blind judge's brief (`maturation.blind_brief_text`) names "the cause is
   still unknown after three theories, each tested", not "the fix is not known".
 - **a-run-mod-that-cannot-be-read-is-not-a-refusal.** When the mod of the run cannot be read, `other-mod` is filed, the

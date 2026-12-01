@@ -2104,8 +2104,9 @@ def _defer_door(door, iid, text):
         live = filing_gate.facts(str(model.ROOT), None)[0]
     except Exception:  # noqa: BLE001 - could not look: a named run is then not read as live
         live = None
+    stopped = filing_gate.stop_of(unit) if door == "note" else None     # a stop note is no set-down
     d = filing_gate.at_defer(door, iid, text, unit=unit, owner=False, program="", state_dir=filing_gate.state_dir(),
-                             live_units=live, judge_fn=_set_down_judge(), binds=_set_down_binds)
+                             live_units=live, judge_fn=_set_down_judge(), binds=_set_down_binds, stopped=stopped)
     if d.err:
         sys.stderr.write(d.err + "\n")
     if not d.go:

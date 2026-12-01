@@ -524,12 +524,52 @@ def defer_check(door, text, unit, live_units):
     return None, rec
 
 
-def at_defer(door, iid, text, unit, owner, program, state_dir, live_units, judge_fn=None, binds=None, now=None):
+# the head of the note that a stop order asks for (control.STOP_TEXT): "LEFT OPEN: STOPPED (write-now): done: ..."; a
+# run may add the act in the brackets ("STOPPED (write-now, stop act ct_000406)")
+_STOP_NOTE = re.compile(r"^\s*(LEFT OPEN:\s*)?STOPPED \((write-now|at-easy-spot)\b")
+STOP_UNREAD = "could not look"          # stop_of: the stop store could not be read
+
+
+class StopStoreUnreadable(Exception):
+    """A stand-in for control.Unreadable in a test."""
+
+
+def stop_of(unit, run_stop=None):
+    """-> the stop order that reached `unit` and that it obeyed (control.run_stop), None when none did, or STOP_UNREAD
+    when the stop store could not be read (control.Unreadable, or anything else that it raises)."""
+    try:
+        if run_stop is None:
+            import control
+            run_stop = control.run_stop
+        return run_stop(unit)
+    except Exception:  # noqa: BLE001 - could not look: the stop note then passes and its record says so
+        return STOP_UNREAD
+
+
+def stop_note(door, text, stopped):
+    """-> the record of a stop note (the note that a stop order asks for, from a run that the order reached), or None.
+    A stop note records where a stopped run is: no set-down (RIMMANDRAKE_ACCEPT_STOP_NOTE_AT_NOTE_GATE_WRITE_NOW)."""
+    if door != "note" or not stopped or not _STOP_NOTE.search(text or ""):
+        return None
+    if stopped == STOP_UNREAD:
+        checked = "stop note: the stop store could not be read"
+    else:
+        checked = "stop note: stop act %s (%s)" % (stopped.get("act") or "?", stopped.get("mode") or "?")
+    return {"door": door, "reason": (text or "").strip(), "checked": checked}
+
+
+def at_defer(door, iid, text, unit, owner, program, state_dir, live_units, judge_fn=None, binds=None, now=None,
+             stopped=None):
     """The gate of the other doors of a defer (door "wait", "block" or "note"). -> Door(go, rc, text, record, err).
-    The owner, the Conductor window (no unit) and a program are never refused."""
+    The owner, the Conductor window (no unit) and a program are never refused. `stopped` (stop_of): the stop order
+    that reached this run; its stop note passes with no check (stop_note)."""
     unit = (unit or "").strip()
     if owner or program or not unit:
         return Door(True, 0, "", None, "")
+    rec = stop_note(door, text, stopped)
+    if rec is not None:
+        resolve_again(unit, state_dir, iid, door, now=now)
+        return Door(True, 0, "", rec, "")
     stop, rec = defer_check(door, text, unit, live_units)
     if stop:
         err = record_refusal(unit, state_dir, iid, fulltext.fit(text or "", 120), door,
