@@ -310,6 +310,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     # Codex units and landers started past the gate that holds the Claude lane
     import list_dispatch as LD
     over, owhy, ocnl = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+    claude_hold = LD.claude_pause_reason(cfg)
 
     def row(iid, decision, why):
         out["rows"].append(dict({"item": iid, "decision": decision, "why": why},
@@ -375,7 +376,7 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             pw = parked(items[iid], now)
             rp = review_pause(items[iid])
             host, host_why = None, None
-            if (over or not account[0]) and r.get("kind") != "review":
+            if not claude_hold and (over or not account[0]) and r.get("kind") != "review":
                 host, host_why = LD.host_first(cfg, facts.get("hosts"), landers_placed, items[iid])
             if pw:          # a block or a wait that came after the send: the result waits, built, for the ticket
                 row(iid, "codex_parked", "Codex's result passes its check; no lander while the ticket is %s" % pw)
@@ -385,6 +386,8 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             elif rp:        # his code review pause holds the Claude judge; Codex's read waits, built
                 row(iid, "codex_built", "Codex read the files; the Sonnet judge waits for the code review pause "
                     "to lift: %s" % _one(rp, 200))
+            elif claude_hold:
+                row(iid, "codex_built", "The Sonnet lander waits. %s" % claude_hold)
             elif host:
                 landers_placed[host] = landers_placed.get(host, 0) + 1
                 out["landing_hosts"][iid] = host

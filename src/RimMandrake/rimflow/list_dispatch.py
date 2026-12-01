@@ -658,6 +658,7 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
     led = set()     # the systems whose bundle a launch row of this tick leads (work_bundle.group)
     games_taken = set()     # the games this tick's judge launches took: a second judge never takes the same one
     paused, pool = facts.get("paused"), facts.get("pool")
+    claude_hold = claude_pause_reason(cfg)
     recent = facts.get("recent")
     max_runs = int(cfg.get("max_runs_per_item", 2))
     max_never = int(cfg.get("max_never_started", 2))
@@ -1008,6 +1009,9 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
             only = "its %s takes %s, a game of Archmagi" % ("judge" if judge else "live check", game)
         if ctake:   # its clear writes this lane's state.json, which lives on Archmagi
             only = "a chain take run clears the lane's state on Archmagi"
+        if claude_hold:
+            put("off", claude_hold)
+            continue
         gated = dict(it, needs="archmagi (%s)" % only) if only else it
         if cfg.get("hosts"):
             row["host_no"] = host_refusals(cfg, gated)      # the page counts what SteveDesktop could take
@@ -1164,6 +1168,8 @@ def _decide(cfg, st, facts, now, account=(True, ""), hold=None):
                 return None, "list_dispatch.json has enabled: false"
             if paused:
                 return None, paused
+            if claude_hold:
+                return None, claude_hold
             only = (cfg.get("archmagi_only_homes") or {}).get(home)
             needs = (((facts.get("onboard") or {}).get("homes") or {}).get(home) or {}).get("needs") or {}
             if not only and needs:
@@ -1429,7 +1435,7 @@ def pause_reading(items):
 
 
 def set_pause(text, on, reason, key=PAUSE_KEY, now=None):
-    """-> list_dispatch.json's `text` with its one `key` line (code_review_pause or game_work_pause) set on or off (and
+    """-> list_dispatch.json's `text` with its one pause `key` line set on or off (and
     `reason`, when given). Every other line stays byte for byte. Raises ValueError when the file has no such line.
     A pause turned on from off gets `since` (now, Pacific ISO); one already on keeps its `since`; off drops it. The
     "Restricted now" section of MATURATION_NOW prints it (design/specs/2026-11-29-restricted-now-section/boundary.md)."""
@@ -1448,6 +1454,20 @@ def set_pause(text, on, reason, key=PAUSE_KEY, now=None):
     if reason:
         cur["reason"] = reason
     return text[:m.start()] + m.group(1) + json.dumps(cur, ensure_ascii=False) + m.group(3) + text[m.end():]
+
+
+CLAUDE_PAUSE_KEY = "claude_pause"
+
+
+def claude_pause_reason(cfg):
+    """Return the reason Claude starts wait, or None when this pause is off."""
+    pause = cfg.get(CLAUDE_PAUSE_KEY, {"on": False})
+    if not isinstance(pause, dict) or not isinstance(pause.get("on"), bool):
+        return "Claude start pause: UNMEASURED (claude_pause needs a boolean `on`); Claude starts wait"
+    if not pause["on"]:
+        return None
+    until = "; until %s" % pause["until"] if pause.get("until") else ""
+    return "Claude start pause: on (%s%s)" % (pause.get("reason") or "no reason written", until)
 
 
 GAME_PAUSE_KEY = "game_work_pause"
@@ -3369,6 +3389,19 @@ def _game_status():
     return 0
 
 
+def _claude_status():
+    try:
+        cfg = load_cfg(CFG_PATH)
+        if not isinstance(cfg, dict):
+            raise ValueError("list_dispatch.json needs a settings object")
+        reason = claude_pause_reason(cfg)
+    except (OSError, ValueError) as e:
+        print("Claude start pause: UNMEASURED (%s)" % e)
+        return 2
+    print(reason or "Claude start pause: off")
+    return 0
+
+
 def _print(rd):
     print(_pause_line(rd.get("pause")))
     print(_game_pause_line(rd.get("game_pause")))
@@ -3397,9 +3430,9 @@ def main(argv=None):
     t.add_argument("--only", nargs="+", metavar="ID", help="the Conductor's run-now: decide only these items (every "
                                                           "gate and slot still applies)")
     sub.add_parser("status")
-    pz = sub.add_parser("pause", help="the code review pause: on|off|show (code_review_pause); the game work pause: "
-                                      "game on|off|status (game_work_pause)")
-    pz.add_argument("words", nargs="+", metavar="[game] on|off|show|status")
+    pz = sub.add_parser("pause", help="code review: on|off|show; game work: game on|off|status; "
+                                      "Claude starts: claude on|off|status")
+    pz.add_argument("words", nargs="+", metavar="[game|claude] on|off|show|status")
     pz.add_argument("--why", help="the reason, written in the setting (on)")
     c = sub.add_parser("clear")
     c.add_argument("item")
@@ -3409,30 +3442,34 @@ def main(argv=None):
         _print(tick(load_cfg(), o.apply, only=o.only))
         return 0
     if o.cmd == "status":
+        pause_rc = _claude_status()
         try:
             rd = saved_status()
         except (OSError, ValueError):
             print("UNMEASURED: no reading yet at %s" % os.path.join(sdir(create=False), "reading.json"))
             return 2
         _print(rd)
-        return 0
+        return pause_rc
     if o.cmd == "pause":
-        game = o.words[0] == "game"
-        mode = (o.words[1:] or [""])[0] if game else o.words[0]
-        if len(o.words) != (2 if game else 1) or mode not in (("on", "off", "status", "show") if game else
-                                                               ("on", "off", "show")):
-            print("REFUSED: pause takes on|off|show (the code review pause) or game on|off|status (the game work "
-                  "pause); got %r" % " ".join(o.words))
+        targets = {"game": (GAME_PAUSE_KEY, "game work", _game_status),
+                   "claude": (CLAUDE_PAUSE_KEY, "Claude start", _claude_status)}
+        target = targets.get(o.words[0])
+        mode = o.words[-1]
+        modes = ("on", "off", "show", "status") if target else ("on", "off", "show")
+        if len(o.words) != (2 if target else 1) or mode not in modes:
+            print("REFUSED: pause takes on|off|show, game on|off|status, or claude on|off|status; got %r"
+                  % " ".join(o.words))
             return 2
-        if game and mode in ("status", "show"):
-            return _game_status()
+        if target and mode in ("status", "show"):
+            return target[2]()
         if mode == "show":
             print(_pause_line(pause_reading({})))
             return 0
         with open(CFG_PATH, encoding="utf-8") as f:
             text = f.read()
+        key, label = target[:2] if target else (PAUSE_KEY, "code review")
         try:
-            new = set_pause(text, mode == "on", o.why, key=GAME_PAUSE_KEY if game else PAUSE_KEY)
+            new = set_pause(text, mode == "on", o.why, key=key)
         except ValueError as e:
             print("REFUSED: %s" % e)
             return 2
@@ -3441,7 +3478,7 @@ def main(argv=None):
             f.write(new)
         os.replace(tmp, CFG_PATH)
         print("%s pause %s in %s; it binds the lane once landed: ./publish -m \"<reason>\" %s"
-              % ("game work" if game else "code review", mode, CFG_PATH, os.path.relpath(CFG_PATH)))
+              % (label, mode, CFG_PATH, os.path.relpath(CFG_PATH)))
         return 0
     # The tick's lock: an applied tick reads state.json, decides for minutes and writes its copy back, so a clear written
     # in between was lost (2026-11-27 10:10 AM PST). The clear waits for a running tick and writes on top of its state.

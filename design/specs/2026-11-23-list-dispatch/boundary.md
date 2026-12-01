@@ -49,6 +49,12 @@ waited for the Conductor's hand, because no program launched them. Each promise 
 
 ## PROMISES (each one is owed a test of the same name)
 
+- **the-claude-pause-holds-starts-on-both-hosts.** With `claude_pause.on` in `list_dispatch.json`, the ticket lane plans
+  no Claude Work, Shape, judge, bundle or onboarding starts on Archmagi or SteveDesktop. Existing runs keep their
+  place and the lane can still close passing checks and adopt outcome checks. Codex and Gemini sends go through their
+  usual gates. A built result that needs a Sonnet lander waits. With the pause off or absent, Claude starts use their
+  usual gates. `status` and `pause claude status` show the current setting, including its reason and end while on.
+
 - **decide-is-pure-and-says-why-on-every-row.** `decide(cfg, st, facts, now, account)` reads only its inputs (and two
   files: a host's work switch, `host_work_switch.json` through `switch_refuses`, and the shipped `list_dispatch.json`
   for a key a partial cfg leaves out), writes only `st`, and returns one row per item with a non-empty `why`. A ledger that could not be read (`facts["items"]` is

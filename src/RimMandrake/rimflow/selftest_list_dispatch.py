@@ -2812,6 +2812,61 @@ def t_a_ready_row_says_which_host_would_take_it():
         "the written reading carries host_no (%s)" % rd["items"]["C"])
 
 
+def t_the_claude_pause_holds_starts_on_both_hosts():
+    import contextlib
+    import io
+    import fresh_reader as FR
+
+    ld = LD()
+    pause = {"reason": "save the account", "until": "Wed 2026-12-02 12:00 PM PST"}
+    base = dict(CFG, codex_lane={"enabled": True, "whole_first": True, "gemini": True})
+    items = {"CLAUDE": it(), "CODEX": it(effect="cmd:python3 x/selftest_example.py"),
+             "GEMINI": it(title=FR.title("1234567890", ["x.py"], "maker")),
+             "LANDER": it(), "LIVE": it(), "PASS": it(verdict="holds")}
+    facts = {"items": items, "runs": {"LIVE": {"live": ["u-live"]}}, "load": 0.5, "cores": 8}
+    fx = {"facts": lambda st: facts, "account": lambda: (True, "free"),
+          "codex_notice": lambda: None, "codex_advice": lambda: {"state": "OK"}, "gemini_available": lambda: True}
+    state = {"codex_lane": {"items": {"LANDER": {"state": "built"}}}}
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_LIST_DISPATCH_DIR": d}), \
+            patch.object(ld, "switch_refuses", return_value=None):
+        Path(d, "state.json").write_text(json.dumps(state), encoding="utf-8")
+        for host in ("Archmagi", "SteveDesktop"):
+            cfg = dict(base, hosts={"SteveDesktop": {"max_live": 6}} if host == "SteveDesktop" else {})
+            facts["hosts"] = {"SteveDesktop": {"live": 0, "left": 50.0}}
+            off = ld.tick(dict(cfg, claude_pause=dict(pause, on=False)), False, fx=fx, now=NOW)["items"]
+            reading = ld.tick(dict(cfg, claude_pause=dict(pause, on=True)), False, fx=fx, now=NOW)
+            on = reading["items"]
+            chk(lambda: off["CLAUDE"]["decision"] == "would_launch"
+                and (host == "Archmagi" or host in off["CLAUDE"]["why"]),
+                "%s has room and plans a Claude start with the hold off" % host)
+            chk(lambda: on["CLAUDE"]["decision"] == "off" and pause["reason"] in on["CLAUDE"]["why"],
+                "%s plans no Claude start with the hold on (got %s)" % (host, on["CLAUDE"]["decision"]))
+            for item, decision in (("CODEX", "would_codex"), ("GEMINI", "would_gemini")):
+                chk(lambda: on[item]["decision"] == off[item]["decision"] == decision
+                    and on[item]["why"] == off[item]["why"], "%s keeps its send plan on %s" % (item, host))
+            chk(lambda: off["LANDER"]["decision"] == "would_land" and on["LANDER"]["decision"] == "codex_built"
+                and pause["reason"] in on["LANDER"]["why"], "a built result's Sonnet lander waits under the hold")
+            chk(lambda: on["LIVE"]["decision"] == "live" and on["PASS"]["decision"] == "would_close",
+                "the hold leaves live runs in place and the lane can still close passing checks")
+        Path(d, "reading.json").write_text(json.dumps(reading), encoding="utf-8")
+        path = Path(d, "list_dispatch.json")
+        settings = dict(cfg, claude_pause=dict(pause, on=True))
+        lines = ["  %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in settings.items()]
+        path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+        with patch.object(ld, "CFG_PATH", str(path)):
+            for args in (("status",), ("pause", "claude", "status")):
+                with contextlib.redirect_stdout(io.StringIO()) as buf:
+                    rc = ld.main(args)
+                line = buf.getvalue().splitlines()[0]
+                chk(lambda: rc == 0 and line.startswith("Claude start pause: on")
+                    and pause["reason"] in line and pause["until"] in line,
+                    "%s shows the current hold, reason and end" % " ".join(args))
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = ld.main(("pause", "claude", "off"))
+            chk(lambda: rc == 0 and json.loads(path.read_text(encoding="utf-8")) ==
+                dict(settings, claude_pause=dict(pause, on=False)), "pause claude off changes only the Claude setting")
+
+
 def main():
     for t in (t_decide_is_pure_and_says_why_on_every_row,
               t_the_check_runs_before_every_attempt,
@@ -2871,6 +2926,7 @@ def main():
               t_the_game_work_pause_holds_every_route_of_game_work,
               t_the_game_work_pause_never_holds_pipeline_work,
               t_the_game_pause_command_sets_one_line_and_counts_the_held,
+              t_the_claude_pause_holds_starts_on_both_hosts,
               t_a_homeless_ticket_only_shapes_while_game_work_is_paused,
               t_a_lane_cause_ticket_seen_in_two_incidents_gets_one_work_run,
               t_a_lane_cause_counts_the_incidents_of_its_copies_and_joined_tickets,
