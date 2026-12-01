@@ -1045,3 +1045,10 @@ Outcome: CLEAN
 - what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_58B76837DE_WITH_FRESH_EYES   Tue Dec  1 10:50:25 PST 2026
+- files: src/RimMandrake/MandrakePatches/Source/LightOrder/LightOrderRule.cs, src/RimMandrake/MandrakePatches/Source/LightOrder/LightOrder.cs, src/RimMandrake/MandrakePatches/Source/LightOrder/LightOrderProof.cs, src/RimMandrake/MandrakePatches/prove_light_order_live.py
+- result: CLEAN
+- what: Read all four files and `Scenario/LightOrder/Scenarios.cs` whole. Verified `python3 src/RimMandrake/MandrakePatches/selftest_light_order.py` (PASS, 16,408 cases read) and `python3 src/RimMandrake/MandrakePatches/prove_light_order_live.py --selftest` (PASS, 17 cases read, 0 wrong). Marked all four files clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
