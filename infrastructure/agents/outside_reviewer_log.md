@@ -1136,3 +1136,10 @@ Outcome: CLEAN
 - what: Read `CordBuilder.cs` (6,050 lines) whole. Ran `selftest_gimmesomeslack.py` (`6020/6020 checks passed`, including 5,120 fuzz cases) and `selftest_gss_cord_entry_census.py` (`GREEN: 13 pipe devices declared port-clear, 0 faults`). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_EE98977632_WITH_FRESH_EYES   Tue Dec  1 11:24:21 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py, src/RimMandrake/GimmeSomeSlack/validation.py
+- result: CLEAN
+- what: Read `selftest_gss_statics_census.py` and `validation.py` (2,539 lines) whole. Ran `selftest_gss_statics_census.py` (PASS, 397 statics across 81 files with planted checks refused) and `validation.py` offline checks (`O1_mod_files`, `O2_settings_defaults`, `O7_gpt_read_fixes`, `O8_lamp_mast_vanilla_register` all PASS). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
