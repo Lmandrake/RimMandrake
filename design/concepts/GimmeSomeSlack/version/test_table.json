@@ -8914,11 +8914,11 @@
    "note": "supports only, registered so the certificate and the blind brief see it (RIMMANDRAKE_REGISTER_UNLISTED_SELFTESTS_THREE_MODS_157_UNSEEN)",
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 0.15,
-    "last": "FAIL",
-    "at": "2026-12-01T18:51:03Z",
-    "result": "FAIL",
+    "rc": 0,
+    "seconds": 0.22,
+    "last": "PASS",
+    "at": "2026-12-01T19:29:02Z",
+    "result": "PASS",
     "build": "8e9fee4cb66f81ebe4b7",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_cords_under_items.py",
     "margins": []
