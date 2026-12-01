@@ -1,0 +1,236 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly, with no keyline. The rust-brown body is darker than the ground, and at 32 px a cell the dome, the three top bays and the output bay still read as bold shapes. B3: the same artist, layout and scale as the Pristine set. C: north is the rear (inputs at the top, output at the bottom). In the set, the four facings agree on size and palette, and east and west are 5 x 4. D: at true scale it is about 3 cells wide and 4 tall beside the human, and only the output bay's lip sticks slightly past the bottom edge. The texture has no halo, ground shadow or scenery. E4: it matches the owner's words for Wrecked: rusted and corroded, with the cap smashed, the belt torn, a coil housing blown out and every lamp dark.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [
+    "a torn plate flap and a loose roller lying in the right input bay (input_left)",
+    "the torn output belt hanging out of the bottom bay, with spike-like broken teeth",
+    "the frayed copper windings spilling from the two broken coil housings in the bottom-left bank",
+    "the oval blast hole where the third bottom-left coil housing was",
+    "the dome's ragged blast hole on its lower-left, with petals of curled shell",
+    "the bent triangular cap frame with a bare stub inside it",
+    "the torn deck panel on the right edge, with a loose cable and frayed copper wire",
+    "a loose curled plate shard at the dome's lower right",
+    "the ring's windows blown out and dark"
+   ],
+   "polish": [
+    "the output bay's frame sits slightly past the footprint's bottom edge (the kept Pristine set does the same)"
+   ]
+  },
+  "B": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly, with no keyline. At 32 px a cell it reads clearly, with a lit ring, a green output lamp and amber input lamps. B3: the same layout and scale as the Pristine set. C: the facings in the set agree. D: the same footprint as D, and the texture is clean. E4: the 'wrong-colored metal patches' are there: an olive patch with a weld bead on the dome's lower-left, an olive housing with a canvas belt in the right input bay, brass coil housings in the bottom-left bank and a brass knob in place of the triangular cap. Everything is lit and inside, so it reads as mended by someone who did not fully understand the machine.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": [
+    "The owner's 'clumsy extensions of once elegant shapes bulge out' is faint here: the only outward jog is the stepped edge of the red deck plate near the added monitor at upper right. Clearer bulging housings over the mends would sell the grade better.",
+    "the side_left mend (a weld bead along the red plate's right edge) and the output bay's weld-beaded header show only at large zoom",
+    "the beaded seams round the patch and the cap knob read as weld beads; they are not ties and were not counted as ties"
+   ]
+  },
+  "C": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly, with no keyline. Its warm copper-brown sits clearly apart from the ground at 32 px a cell, with bold shapes and a few lit points. B3: the same layout and scale as the Pristine set. C: the facings in the set agree. C6: the hose lies along the dome and shows no bore. D: the same footprint, though the corrugated sheet hangs slightly past the bottom edge. The texture is clean. E4: it matches the owner's words for Kludged: the wrong plates, hose, cables and a computer; the output is half-blocked; the ring has mixed orange, white and red lamps with dark gaps; the input arrow is hand-painted.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "right input bay (input_left), upper slat, left end",
+     "kind": "rope",
+     "thing_1": "the wooden slat",
+     "thing_2": "the bay's left side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "right input bay, upper slat, right end",
+     "kind": "rope",
+     "thing_1": "the wooden slat",
+     "thing_2": "the bay's right side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "right input bay, lower slat, left end",
+     "kind": "rope",
+     "thing_1": "the wooden slat",
+     "thing_2": "the bay's left side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "right input bay, lower slat, right end",
+     "kind": "rope",
+     "thing_1": "the wooden slat",
+     "thing_2": "the bay's right side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "where the hose meets the copper pot on the dome's top",
+     "kind": "clamp",
+     "thing_1": "the hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-left coil bank, left canister",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the canister it is wrapped round",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-left coil bank, right canister",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the canister it is wrapped round",
+     "verdict": "holds"
+    },
+    {
+     "where": "left edge above the bottom-left bank, upper strap across the cable bundle",
+     "kind": "band",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck panel",
+     "verdict": "holds"
+    },
+    {
+     "where": "left edge above the bottom-left bank, lower strap across the cable bundle",
+     "kind": "band",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck panel",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, left top corner of the corrugated sheet",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the output bay's left frame post",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, right top corner of the corrugated sheet",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the output bay's right frame post",
+     "verdict": "holds"
+    },
+    {
+     "where": "inside the output bay, the lamp's hanger",
+     "kind": "wire",
+     "thing_1": "the caged lamp",
+     "thing_2": "the output bay's header",
+     "verdict": "holds"
+    },
+    {
+     "where": "round the base of the green monitor at right",
+     "kind": "cloth",
+     "thing_1": "the monitor",
+     "thing_2": "cannot",
+     "verdict": "ornament"
+    }
+   ],
+   "debris": [
+    "two twisted red wires above the hazard plate, frayed at their upper ends and fastening nothing",
+    "rusty metal shards on the deck: upper left by the dome, upper right by the dome, and right beside the monitor",
+    "rag or insulation stuffing bursting out round the riveted plate over the dome hole"
+   ],
+   "polish": [
+    "The cloth round the monitor's base wraps only the monitor. It should either lash the monitor to a visible bracket or the deck rail, or be dropped.",
+    "the corrugated sheet sits slightly past the footprint's bottom edge"
+   ]
+  },
+  "D": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "E3: this is the Pristine grade, and the owner kept one Pristine set of this machine tonight, so the verdict is KEEP. On its own merits it also passes. B: clean brushed steel with no keyline, and at 32 px a cell it reads as bold shapes, clearly apart from the ground. C: the set's facings agree. D: it sits on the footprint, and the texture is clean. It matches the owner's Pristine words: clean, every part whole, every lamp lit.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": [
+    "the output bay's lip sits slightly past the footprint's bottom edge"
+   ]
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four have the same outer deck and camera. Each has three bays along the top with amber lamps, one output bay at the bottom middle, a bank of three coil housings in each bottom corner, and the stepped dome in the same central place over the red plate. Their parts sit in the same places, and they register exactly side by side at 64 px a cell. The east, west and south facings in the four sets agree as well.",
+ "wounds": [
+  {
+   "site": "input_left",
+   "grade": "all",
+   "seen": "The Wrecked torn flap and loose roller, the Kludged rope-lashed slats with the painted arrow, and the Refurbished olive housing with the canvas belt all sit in the right top bay.",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "The Wrecked torn belt and the Kludged corrugated sheet with its hanging lamp sit in the bottom middle bay. The Refurbished mend is only a weld bead round the bay's header, which a player sees only at large zoom.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "grade": "all",
+   "seen": "The Wrecked bottom-left bank (two broken housings and a blast hole), the Kludged replacement there (a motor and two rope-tied canisters) and the Refurbished brass housings there are all in the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "dome_hole",
+   "grade": "all",
+   "seen": "The Wrecked hole, the Kludged riveted plate with its stuffing and the Refurbished olive weld patch all sit on the dome's lower-left front face.",
+   "severity": "polish"
+  },
+  {
+   "site": "cap",
+   "grade": "all",
+   "seen": "The Wrecked bent triangle with a bare stub, the Kludged copper pot with its hose and the Refurbished brass knob all sit in the middle of the dome's top.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "Refurbished",
+   "seen": "The Wrecked windows are blown out and dark, and the Kludged lamps are mixed with dark gaps. The Refurbished ring is simply lit all round, with no visible mend except where the dome patch overlaps its left segments.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "The Wrecked torn panel with exposed wire and the Kludged hazard-striped plate both sit on the deck's right edge, midway. The Refurbished mend there is only a weld bead on the red plate's right edge, faint at play zoom.",
+   "severity": "polish"
+  },
+  {
+   "site": "extra fixes (not a listed wound)",
+   "grade": "Kludged / Refurbished",
+   "seen": "The added green monitor sits at the lower right on the Kludged grade and at the upper right on the Refurbished grade. Neither sits on a listed wound, so no story break.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "Add a brief line that requires each grade's wound, fix and mend to sit on the same named place across grades. This judgment had to come from the task text, not the brief.",
+  "Add a brief line or measurement for the Refurbished grade's 'clumsy extensions \u2026 bulge out' (for example, a visible outward housing on at least one mended site). At present E4 can only weigh it by eye, and this candidate is weak on it.",
+  "Add a brief line on whether a building's output bay lip may sit past the footprint edge. All four grades, the kept Pristine set included, sit slightly past it, and D3 does not say how much overflow is allowed."
+ ],
+ "_seconds": 111.1,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_north_r2_b36478",
+ "_truth": {
+  "A": "Wrecked",
+  "B": "Refurbished",
+  "C": "Kludged",
+  "D": "Pristine"
+ },
+ "_view": "north",
+ "_round": "2"
+}

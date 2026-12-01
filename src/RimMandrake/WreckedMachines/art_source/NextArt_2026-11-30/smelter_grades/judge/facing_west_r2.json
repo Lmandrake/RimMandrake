@@ -1,0 +1,191 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly with no keyline, and the material reads as metal (rust-browned steel, olive-green patch plate, brass knob and brass coil housings). Same artist, palette family and size class as the Pristine keep (D). B2: at 32 px the dome, the lit ring, the green arrow and the bays read as bold shapes clearly apart from the olive ground. C: the set holds S/E/N/W with consistent size and parts. The west facing is its own file, laid out as the mirror of east with the same patch sites. C3 camera matches the Pristine keep. D: content runs about 4.1 x 3.15 cells on the 4 x 3 rotated footprint. That is the same slight output-bay overhang the owner-picked Pristine has, so it is not an overflow REDO. I saw no backdrop or halo on plain ground (judged by eye; alpha not measured, PIL missing). E: no donor art seen.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": [
+    "Reads very close to Pristine apart from the green dome patch, the brass knob, the brass coil bank and the tan box over the top input bay. The owner's 'clumsy extensions \u2026 bulge out' is barely shown: no bulging housing anywhere.",
+    "Beaded weld seams (round the cap knob, the dome patch and the red deck panel) read as rows of rivets or beads, not as patches. They are not ties."
+   ]
+  },
+  "B": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly with no keyline. Rust-copper metal, wood planks, rope, cloth and a hazard plate all read as their materials. Same scale and camera as the Pristine keep. B2: at 32 px the dome, the mixed ring lamps (amber/white/red), the lantern and the green screen read clearly against the ground. C: the set holds S/E/N/W, with the same kludges in each facing's matching place. C6: the hose enters the cap spout through a clamp collar and shows no open bore. D: same footprint and slight overhang as Pristine. No backdrop by eye (alpha not measured).",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top input bay (left edge, top), upper rope knot",
+     "kind": "rope",
+     "thing_1": "the wooden plank slats laid across the bay",
+     "thing_2": "the bay's upper cross-rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "top input bay, lower rope knot",
+     "kind": "rope",
+     "thing_1": "the wooden plank slats",
+     "thing_2": "the bay's lower cross-rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "on the dome top, where the hose meets the pot-shaped cap",
+     "kind": "clamp",
+     "thing_1": "the black hose",
+     "thing_2": "the cap pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay (right edge, middle), top wire twist",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet hung over the bay mouth",
+     "thing_2": "the bay's upper frame corner",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, bottom wire twist",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the bay's lower frame corner",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay interior, lantern hanger",
+     "kind": "wire",
+     "thing_1": "the caged lantern",
+     "thing_2": "the bay's ceiling/frame",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-right corner, left wrapped canister, rope round its middle",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the canister it is wrapped round",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-right corner, right wrapped canister, rope round its middle",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the canister",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [
+    "Torn scrap flakes on the deck at the dome's lower-left, with a punched hole in the deck plate there",
+    "Torn, bent strip on the deck's bottom edge, middle",
+    "Bent scrap shard at the top edge right of the green-screen computer",
+    "Crack in the dome shell, upper-left",
+    "Ragged torn edge of the dome shell showing round the bolted red plate"
+   ],
+   "polish": [
+    "The orange cable from the computer down to the replacement motor is a power lead, not a tie. It reads well as a kludge.",
+    "B adds damage (bottom-edge tear, deck hole at lower-left) that the Wrecked picture C does not show at those spots."
+   ]
+  },
+  "C": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B: painterly with no keyline. Rusted, torn steel reads as metal. Same artist and size class as the Pristine keep. B2: at 32 px this is the darkest of the four (dark rust-brown on olive-brown ground). It still sits clearly darker than the ground, and the dome, the big black hole, the hanging belt and the bay columns read as bold shapes, so neither grey-mud fault applies. C: the set holds S/E/N/W, with the same wound sites mirrored consistently. D: same footprint and overhang as Pristine. The hanging output belt drops a little past the frame on the right, inside the drawSize. No backdrop by eye (alpha not measured).",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [
+    "Small knotted tangle of copper wire at the torn top edge between dome and screen. It fastens nothing.",
+    "Shredded conveyor belt hanging out of the output bay",
+    "Spilled copper coil windings in the gutted bottom-right coil housings",
+    "Broken cylinders inside the ripped-open top input bay",
+    "Peeled, torn dome shell sheet over its upper-right"
+   ],
+   "polish": [
+    "The broken cap is drawn as a beaded triangular outline round a bare stub. It reads as the cap's empty frame, which suits the wreck."
+   ]
+  },
+  "D": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "E3: this is the owner-picked Pristine set, so the verdict is KEEP. It breaks no line anyway: painterly with no keyline, brushed steel reads as metal, every lamp lit, all four facings consistent, and alpha is clean by eye (not measured).",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": []
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four share the same frame, footprint, camera and part layout: three input bays down the left with arrow lamps, the output bay on the right middle with its slight overhang, coil banks top-right and bottom-right, a screen top-right, a vent grille bottom-right, the dome centred with its ring and cap, and the bottom-edge cyan strips. Outer bounds match at 64 px side by side.",
+ "wounds": [
+  {
+   "site": "input_left",
+   "grade": "Wrecked/Kludged/Refurbished",
+   "seen": "C: top input bay ripped open with broken cylinders inside. B: the same bay rope-lashed with wooden planks. A: the same bay sealed with a tan box in an olive-green bolted frame. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "C: belt shredded and hanging out. B: corrugated sheet wired over the mouth with a lantern inside. A: the output bay is fully factory-clean, with an intact belt and lit green arrow, and has no patch or wrong-coloured metal. The mend is missing.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "grade": "Wrecked/Kludged/Refurbished",
+   "seen": "C: bottom-right housings gutted with copper spilling out. B: replaced by two cloth-wrapped canisters and a motor. A: brass-coloured replacement housings. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "dome_hole",
+   "grade": "Wrecked/Kludged/Refurbished",
+   "seen": "C: a large hole on the dome's right/lower-right. B: a red plate bolted over a jagged hole there. A: an olive-green patch plate on the dome's right/lower-right. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "cap",
+   "grade": "Wrecked/Kludged/Refurbished",
+   "seen": "C: the triangle cap broken to an outline and stub. B: replaced by a pot with a hose. A: replaced by a round brass knob. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "Refurbished",
+   "seen": "C: ring segments dark, holed and missing. B: mismatched amber/white/red lamps with dark gaps. A: a fully lit, uniform amber ring, partly covered on the right by the dome patch, with no visible mend of its own.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "C: the deck's top edge torn ragged between the top input bay and the top-right coil bank. B: a hazard-striped plate bolted there. A: that top edge is intact, with its cyan strip lit and no patch. The mend is missing.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "Refurbished should carry a visible wrong-coloured mend on every wound site the Wrecked grade shows. In A, the output bay, the ring and the deck's top edge are restored to factory with no patch, which thins the 'mended by those who do not understand it' read.",
+  "Refurbished should show at least one 'clumsy extension' bulge (the owner's words). A has none, and with the dome patch covered it reads near-Pristine.",
+  "Damage added only in the Kludged grade (B's deck hole at lower-left, B's bottom-edge tear) should appear in the Wrecked grade too, or be left out of Kludged.",
+  "Alpha was judged by eye only (PIL not installed here). A measured halo/shadow check on the four textures would settle D4."
+ ],
+ "_seconds": 111.1,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_west_r2_84901a",
+ "_truth": {
+  "A": "Refurbished",
+  "B": "Kludged",
+  "C": "Wrecked",
+  "D": "Pristine"
+ },
+ "_view": "west",
+ "_round": "2"
+}

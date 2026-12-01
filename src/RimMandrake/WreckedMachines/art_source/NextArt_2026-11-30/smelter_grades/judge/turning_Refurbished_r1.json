@@ -1,0 +1,61 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "side_left",
+   "facing": "east",
+   "seen": "Grey readout with a green screen is on the bottom edge, but well right of centre, beside the tan-belt input bay rather than midway between the bottom-left coil bank and that bay",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "facing": "north",
+   "seen": "Readout is on the right edge, but high up, directly under the top-right tan-belt input bay, not midway down toward the bottom-right coil bank",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "facing": "west",
+   "seen": "Readout is on the top edge but pushed right against the top-right coil bank, not midway between that bank and the top-left input bay",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "facing": "all",
+   "seen": "No separate rust-orange welded plate shows on the left side: the rust-orange deck surrounds the dome evenly on both sides, so the plate does not read as a patch over a cavity",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "facing": "east, north, west",
+   "seen": "All segments glow amber, but the bronze frames on a few segments are clear only in south; in the other three the segments look uniform",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "facing": "all",
+   "seen": "Green arrow lamp lit and belt whole, but the housing looks like the same weathered dark steel as the other bays, not new bare galvanised sheet with lumpy welds",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "facing": "east",
+   "seen": "The top-left bank is brass as it should be, but the olive-green paint is barely visible and the bottom-left graphite bank also reads warm copper, so the mismatch is weak",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four pictures are the same 3x4 machine (portrait in south and north, landscape in east and west) with the same Refurbished mends turned correctly. Tan canvas belt on an olive plate with an amber lamp is at front-left: bottom-left in south, bottom of the right stack in east, top-right in north, top of the left stack in west. The green-lit output bay is at the back: top, left, bottom, right. Brass and olive coil bank is at back-right: top-right, top-left, bottom-left, bottom-right. The olive bolted dome patch with its weld bead faces that bank in every view: upper-right, upper-left, lower-left front face, lower-right front face. Round bronze cap is in the middle of the dome top in all four. Amber ring is lit all round. The green-screen readout is on the left-side deck edge in each view, though not always midway. Lighting and camera stay fixed and do not turn with the machine, as they should.",
+ "flaws": [],
+ "polish": [
+  "Move the side-left readout to the middle of its edge in the east, north and west pictures",
+  "Make the side-left rust-orange plate a distinct welded patch with seams, set apart from the rust-orange deck elsewhere",
+  "Show the bronze frames on a few ring segments in east, north and west, as in south",
+  "Give the output bay housing a bright galvanised look with lumpy welds so it reads as new",
+  "Strengthen the olive paint on the back-right coil bank in east, and keep the other bank graphite in all views"
+ ],
+ "_seconds": 37.1,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/turning_Refurbished_r1_302324",
+ "_grade": "Refurbished",
+ "_round": "1"
+}

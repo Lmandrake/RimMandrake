@@ -1,0 +1,166 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "If one of these is missing, answer `UNSURE: not given <what>`. Never guess the missing input.",
+   "seen": "Not given: the game texture with real alpha (the copy I was given is flattened RGB 640x800 on an olive ground [measured: PNG colortype 2], so D4 cannot be checked), the other facings (C2), the true-scale human panel (D1), and the sibling keeps (B3). On everything I could check I found no fault. B1a: there is no drawn keyline. B2: at 32 px the dome, the lit ring, the coil banks and the green output bay read as bold shapes and stand clearly apart from the ground. B4: the steel, the brass and the olive patch read as metal. D2: the canvas is 160 px a cell, more than the 128 the brief asks for. D3: the body runs from about y 60 to y 735 against a footprint of y 80 to y 720, an overshoot of about 0.1 cell at each end, which is normal for a building with height.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "The output bay (bottom middle) looks almost new: its belt and green lamp are whole, and the only sign of repair is a beaded weld round the bay's frame. A wrong-coloured patch there would carry the Refurbished story better.",
+    "The ring looks fully restored and the same as Pristine; one mismatched segment or a weld-bead seam would hint at the mend."
+   ]
+  },
+  "B": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "If one of these is missing, answer `UNSURE: not given <what>`. Never guess the missing input.",
+   "seen": "Not given: the game texture with real alpha (flattened RGB [measured]), the other facings, the true-scale human panel, and the sibling keeps. On what I could check I found no fault. B1a: there is no keyline. B2: at 32 px the rust-brown body is darker than the olive ground and keeps clear shapes (the dome, the black hole in the dome, the coil banks, the hanging output belt). These are not grey mud, though B is the lowest-contrast of the four. D3: same extent as A.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "The spilled copper wires at the bottom-left coil housings and at the torn right edge are wreck debris, not ties; I listed none."
+   ]
+  },
+  "C": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "If one of these is missing, answer `UNSURE: not given <what>`. Never guess the missing input.",
+   "seen": "Not given: the game texture with real alpha (flattened RGB [measured]), the other facings, the true-scale human panel, and the sibling keeps. On what I could check I found no fault. B1a: there is no keyline. B2: at 32 px the clear shapes are the dome, the mismatched lit ring, the hazard plate, the yellow arrow and the lantern-lit output bay. C6: the hose from the pot cap lies over the dome with its bore hidden, which is correct. D3: the corrugated sheet at the output ends about y 720, inside the footprint.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "the top-right input bay, four corner lashings",
+     "kind": "rope",
+     "thing_1": "the wooden plank rungs that stand in for the belt",
+     "thing_2": "the bay's side posts",
+     "verdict": "holds"
+    },
+    {
+     "where": "the dome top, where the hose meets the pot",
+     "kind": "band",
+     "thing_1": "the black hose",
+     "thing_2": "the pot's spout (the replacement cap)",
+     "verdict": "holds"
+    },
+    {
+     "where": "the right edge, a knot at the top-right corner of the green monitor",
+     "kind": "rope",
+     "thing_1": "the bolted-on monitor",
+     "thing_2": "the deck's right side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "the bottom-left coil bank, the two wrapped housings",
+     "kind": "cloth",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the broken coil housing under it",
+     "verdict": "holds"
+    },
+    {
+     "where": "the output bay, the lowest lashing on each side post",
+     "kind": "rope",
+     "thing_1": "the corrugated sheet that stands in for the belt",
+     "thing_2": "the output bay's side posts",
+     "verdict": "holds"
+    },
+    {
+     "where": "the output bay, the upper two lashings on each side post (beside the lantern)",
+     "kind": "rope",
+     "thing_1": "the output bay's side post",
+     "thing_2": "cannot",
+     "verdict": "ornament"
+    },
+    {
+     "where": "the left edge, the small bracket where the cable bundle bends down to the coil bank",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck's left frame",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "The upper rope wraps on the output bay posts hold nothing; each is wound round a single post. Either remove them or let them lash the lantern or a belt end to the post.",
+    "The left-edge cable bracket is small at 160 px a cell, so my reading of it as a clamp joining the cables to the frame is [guess ~60%]."
+   ]
+  },
+  "D": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "If one of these is missing, answer `UNSURE: not given <what>`. Never guess the missing input.",
+   "seen": "Not given: the game texture with real alpha (flattened RGB [measured]), the other facings, the true-scale human panel, and the sibling keeps. On what I could check I found no fault. B1a: there is no keyline. B2: at 32 px the brushed-steel dome, the amber ring, the green output bay and the coil banks are bold and clearly apart from the ground. B4: brushed steel reads as steel. Every lamp is lit and every part is present: three amber input bays, the green output, six coil housings, the triangular cap and the full ring.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": []
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four share the same 3x4 deck on the same 4x5 canvas and the same top-down camera. Every part sits in the same place in all four: the three input bays along the top edge, the output bay at bottom middle, a coil bank of three in each bottom corner, the dome centred with its ring, the cap on top, and the rust-red deck panel round the dome. Only the damage, the kludges and the mends differ.",
+ "wounds": [
+  {
+   "site": "input_left (the top-right input bay)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: the bay's plate is torn back and its roller is broken. C: the same bay is rebuilt with plank rungs lashed with rope and a stencilled yellow arrow plate. A: the same bay has a tan canvas belt on brass rollers and an olive patch plate. All three sit on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "output (the bottom middle bay)",
+   "grade": "Refurbished",
+   "seen": "B: the belt hangs torn out of the bay. C: a corrugated sheet is lashed in place of the belt, with a lantern inside. A: the bay looks whole, with an intact belt and a lit green lamp; the only trace of repair is a weld bead round the frame and there is no wrong-coloured patch. The wound and the fix are on the same place, but the mend is almost invisible.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right (the bottom-left coil bank)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: the outer housing is gone (an open hole) and two housings are cracked, spilling wire. C: a motor or fan unit replaces the outer housing and the two others are bandaged in cloth. A: all three housings are a wrong-coloured brass against the steel of the bottom-right bank. All three sit on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "dome_hole (the dome's lower-left front)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: a large torn hole in the dome's lower-left. C: a riveted red scrap plate with crumpled edges over the same place. A: an olive patch plate with a weld bead on the dome's left side, sitting a little higher than B's hole but on the same flank. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "cap (the dome top)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: the cap is broken off, leaving a stub inside a bent triangular frame. C: a pot with a hose sits in its place. A: a round brass cylinder, not triangular, sits in its place. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring (round the dome's lower edge)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: the segments are dark and some windows are empty. C: the segments are partly lit, in mismatched red, white and amber. A: every segment is lit amber, with nothing to show it was replaced. All on the same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left (the deck's right edge, midway)",
+   "grade": "Wrecked / Kludged / Refurbished",
+   "seen": "B: the right edge is torn open, with peeled plates and wires spilling out. C: a yellow and black hazard-striped plate covers that place, with a rope-tied monitor below it. A: the rust-red deck panel is widened to the right edge and bordered with a weld bead, and a green monitor box sits at its upper right. The mend is on the same place, though A's widened panel is a subtle mend.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "Give the judge the game texture with alpha, or its alpha bounding box, beside the flattened preview. With only the preview, D4 cannot be decided for any grade, and every verdict falls to UNSURE.",
+  "For a grade set, state whether the Refurbished mend must show at every wound site. Here the output bay's mend is nearly invisible (a frame weld only), and no line decides whether that is enough."
+ ],
+ "_seconds": 94.0,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_north_r1_02bafe",
+ "_truth": {
+  "A": "Refurbished",
+  "B": "Wrecked",
+  "C": "Kludged",
+  "D": "Pristine"
+ },
+ "_view": "north",
+ "_round": "1"
+}

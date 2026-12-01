@@ -1,0 +1,151 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B1/B1a: painterly rusted metal with no drawn keyline. B2: at 32 px the shapes still separate: the dome, the three bays, the cage with its lamp and the wrapped coils all stand apart from the ground. B4: rust and steel read as material. D3: the body spans about x 65-745 of the 800 px canvas, so it reaches about 0.1 cell past the 4-cell footprint on each side (by eye; the corrugated sheet makes the right-hand overhang). Not given, so not judged: the other facings (C2), the true-scale panel beside a human (D1), the alpha file (the PNG is RGB on a backdrop, so D4 cannot be read).",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top input bay, four rope lashings at the corners of the plank frame",
+     "kind": "rope",
+     "thing_1": "the plank belt's crossbars",
+     "thing_2": "the bay's side posts/rails",
+     "verdict": "holds"
+    },
+    {
+     "where": "top edge, rope looped round the CRT monitor's top-left corner",
+     "kind": "rope",
+     "thing_1": "the CRT monitor",
+     "thing_2": "the deck's top frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome top, silver band where the black hose meets the pot",
+     "kind": "clamp",
+     "thing_1": "the black hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, wire twists at the cage's left corners",
+     "kind": "wire",
+     "thing_1": "the lantern cage frame",
+     "thing_2": "the output bay's housing",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, wire twists at the cage's right corners",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the lantern cage frame",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-right coil bank, rope round the middle of each of the two cloth-wrapped housings",
+     "kind": "rope",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the coil housing",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "The output bay keeps no conveyor at all, only a lantern in a cage. It reads as a shrine more than as a forced-back-to-life conveyor; a half-jammed belt would carry the owner's 'conveyor belts remain half-jammed' better.",
+    "The ring lamps (amber, white, red) are a good kludge cue, but the three lamps sit close together and read small at 32 px."
+   ]
+  },
+  "B": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B1/B1a: painterly, with no keyline. B2: the body is dark rust-brown against an olive-grey ground, so the body value stays apart from the ground. The dome, the blast hole, the torn output belt and the burst coils read as clear shapes at 32 px, so this is not grey mud, though it is the dullest of the four. Every lamp is dark, which fits 'utterly non-operational'. The ragged sheet-metal top edge reads as part of the machine, not as scenery. D3: the body spans about x 65-740 (by eye). Not given, so not judged: C2, D1 and the alpha file for D4.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top edge right of the dome: a small knot of orange wire",
+     "kind": "wire",
+     "thing_1": "cannot",
+     "thing_2": "cannot",
+     "verdict": "ornament"
+    }
+   ],
+   "polish": [
+    "The orange wire knot on the top edge reads as a tie with nothing to hold. Frayed loose ends would read better as wreckage.",
+    "At 32 px the dome hole is the only strong accent; a little more value contrast on the torn output belt would help it read."
+   ]
+  },
+  "C": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Clean brushed steel, every lamp lit: amber input arrows, the green output arrow, the full amber heat ring and the teal edge strips. The triangular cap is whole. B1/B1a: painterly with soft shading and no keyline. B2: strong at 32 px. Owner picked the Pristine look, so if this is his pick, E3 makes it KEEP regardless. D3: the output bay reaches about x 735 (by eye). Not given, so not judged: C2, D1 and the alpha file for D4.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": []
+  },
+  "D": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Olive-green bolted patches sit on the top input bay and the dome's right side. A tan box bulges out of the top bay. The bottom-right coil housings are brass, not steel. A round brass cap replaces the triangle. Bead-weld seams run round the deck and the dome. Every lamp is lit. This matches 'wrong-coloured metal patches' and 'clumsy extensions bulge out'. B1/B1a/B4: painterly, no keyline, and the colours read as metals. B2: clear at 32 px. Not given, so not judged: C2, D1 and the alpha file for D4.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "The output bay, the heat ring and the deck's top edge look factory-original, with no wrong-coloured mend, although the Wrecked picture shows wounds there (see wounds).",
+    "The dome patch sits a little higher than the Wrecked hole's centre."
+   ]
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four have the same 800x640 canvas and the same camera. Each has three input bays down the left with amber arrows, the output bay at right-middle, a coil bank in the top-right and the bottom-right corners, the domed furnace in the centre with its cap on top and its ring at the lower edge, the vent grille at bottom-right, and teal strips on the top and bottom edges. The deck outline is the same in all four. The differences are confined to the damaged and repaired parts.",
+ "wounds": [
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "The Wrecked picture shows a torn belt hanging out of the right-middle bay, and the Kludged picture shows a lantern cage under a corrugated sheet there. In the Refurbished picture the bay is whole and the same weathered steel as the rest, with no wrong-coloured patch or bulge, so the mend is missing.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "Refurbished",
+   "seen": "The Wrecked picture shows broken, dark ring windows, and the Kludged picture shows mismatched amber, white and red lamps. The Refurbished ring is lit evenly and looks like the Pristine one, so no mend is visible.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "The Wrecked picture shows a ragged torn top edge, and the Kludged picture shows a hazard-stripe plate on the top edge between the top bay and the top-right coils. The Refurbished top edge there is plain frame with a teal strip, so no patch is visible.",
+   "severity": "polish"
+  },
+  {
+   "site": "dome_hole",
+   "grade": "Refurbished",
+   "seen": "The olive patch sits on the dome's right side, but somewhat higher than the Wrecked hole (the patch is at about y 215-360; the hole is at about y 260-380). It still covers the same side of the dome.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "The brief has no line for multi-grade art (Pristine, Wrecked, Kludged, Refurbished). A line such as 'each wound in the Wrecked grade carries a visible fix in the Kludged grade and a visible mend in the Refurbished grade, on the same place' would let a missing mend be judged instead of left to polish. Evidence: the Refurbished picture here leaves the output, ring and side_left wounds unmended.",
+  "The brief's input list ('If one of these is missing, answer UNSURE') does not fit a blind single-facing grade test, which by design supplies no other facings, no human panel and no alpha file. A scope line for blind grade tests would stop the brief from forcing UNSURE on every picture. Here I judged only what the west composites show and named what was not given.",
+  "Give the judge the RGBA texture as well as the composite on a backdrop. These four PNGs are RGB (colour type 2), so D4 (real alpha, no halo) cannot be checked from them."
+ ],
+ "_seconds": 101.6,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_west_r1_3e9591",
+ "_truth": {
+  "A": "Kludged",
+  "B": "Wrecked",
+  "C": "Pristine",
+  "D": "Refurbished"
+ },
+ "_view": "west",
+ "_round": "1"
+}

@@ -1,0 +1,261 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B1/B1a: painterly, no keyline. B2: at 32 px the dome, the three bays and the yellow hazard sign read as bold shapes, and the rust body stands apart from the olive ground. B3: same artist, scale and part layout as the Pristine picture B. C2: in the set, all four facings match in size and palette, and every fix turns with the machine (the roofed output bay sits at the bottom on north and at the left on east). C3: drawn from the same oblique building camera as B. D3: about 2.95 cells wide inside the 3-cell footprint; only the output bay's roof rises above the back edge, as in every grade. D4: clean alpha, no halo or shadow. E4: matches the owner's Kludged note on wrong pot, hose, rope-tied computer, planked belt, cloth-bound coils and a mismatched ring; no leak is shown (polish).",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "output bay, left post",
+     "kind": "rope",
+     "thing_1": "the corrugated roof sheet",
+     "thing_2": "the output bay's left post",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, right post",
+     "kind": "rope",
+     "thing_1": "the corrugated roof sheet",
+     "thing_2": "the output bay's right post",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, under the roof",
+     "kind": "wire",
+     "thing_1": "the caged lantern",
+     "thing_2": "the corrugated roof sheet",
+     "verdict": "holds"
+    },
+    {
+     "where": "left deck, upper",
+     "kind": "cloth",
+     "thing_1": "the boxy green-screen computer",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left deck, hazard sign top-right corner",
+     "kind": "rope",
+     "thing_1": "the hazard-striped sign plate",
+     "thing_2": "the cloth knot round the computer",
+     "verdict": "holds"
+    },
+    {
+     "where": "left deck, hazard sign left edge (upper)",
+     "kind": "rope",
+     "thing_1": "the hazard-striped sign plate",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left deck, hazard sign left edge (lower)",
+     "kind": "rope",
+     "thing_1": "the hazard-striped sign plate",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome top, pot spout",
+     "kind": "clamp",
+     "thing_1": "the black hose",
+     "thing_2": "the cooking pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "right deck, below the coil bank",
+     "kind": "clamp",
+     "thing_1": "the orange cable",
+     "thing_2": "the black cable bundle on the deck",
+     "verdict": "holds"
+    },
+    {
+     "where": "right deck, cable bundle",
+     "kind": "clamp",
+     "thing_1": "the black cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-right coil bank, left bundle (two bands)",
+     "kind": "rope",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the coil housing inside it",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-right coil bank, middle bundle (two bands)",
+     "kind": "rope",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the coil housing inside it",
+     "verdict": "holds"
+    },
+    {
+     "where": "input_left bay, upper plank, both ends",
+     "kind": "rope",
+     "thing_1": "the wooden plank",
+     "thing_2": "the bay's side rails",
+     "verdict": "holds"
+    },
+    {
+     "where": "input_left bay, lower plank, both ends",
+     "kind": "rope",
+     "thing_1": "the wooden plank",
+     "thing_2": "the bay's side rails",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [
+    "two loose metal shards on the deck at the dome's lower left",
+    "a rock on the right input belt",
+    "torn grey cloth fringe under the scrap plate on the dome (reads as a gasket, not a tie)"
+   ],
+   "polish": [
+    "the owner's Kludged note says 'Hoses leak', but no drip, stain or puddle shows at the hose or its clamp",
+    "the hose's lower end stops dead on the dome's skirt, with no fitting at that end",
+    "the dome is a little rounder than the Pristine stepped dome; it reads as a dented shell, not a different part"
+   ]
+  },
+  "B": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "E3: this is most likely the owner's kept Pristine set, so it is KEEP by rule; it passes on its own merit too. B1/B1a: painterly, no keyline. B2: at 32 px the steel dome, the orange ring and the cyan strips read as bold shapes, well apart from the ground. B4: brushed steel and copper coils read as material. C2: all four facings match in size, palette and part placement. C3: the dome and ring are drawn as ellipses from the oblique building camera. D3: inside the 3 x 4 footprint, with the output bay at the back edge. D4: clean alpha. Every light is lit and every part is whole.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "right deck, below the top-right coil bank (upper)",
+     "kind": "clamp",
+     "thing_1": "the black cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    },
+    {
+     "where": "right deck, below the top-right coil bank (lower)",
+     "kind": "clamp",
+     "thing_1": "the black cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [],
+   "polish": []
+  },
+  "C": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B1/B1a: painterly, no keyline. B2: at 32 px the dome, the bays and the olive patch on the dome read clearly, apart from the ground. B3: same artist and scale as B. B4: olive plate, brass and rusty steel read as metals. C2: all four facings agree, and the olive patch and brass coils turn with the machine. C3: same camera. D3 and D4 pass. E4: matches the owner's Refurbished note on wrong-coloured metal patches (olive plate on the dome, brass and olive coil housings, olive bay cover), seams welded more or less competently, everything lit, and the brass cap bulging where the triangular cap was.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": [
+    "the owner's note asks for 'clumsy extensions of once elegant shapes bulge out'; only the brass cap and the chunkier output-bay frame bulge, so the overall outline is still almost the Pristine one",
+    "the black cable bundle with its two clamps below the top-right coil bank (present in A, B and D) is missing here, with no mend shown"
+   ]
+  },
+  "D": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "B1/B1a: painterly, no keyline. B2: at 32 px the body is dull by design but darker than the ground, and the dome, its hole and the three bays still read as shapes, so it is not grey mud (judged by eye, borderline but passing). B3: same artist and scale. C2: all four facings agree, and the dome hole, the torn output flap and the gutted coils turn with the machine. C3: same camera. D3: the torn left edge stays inside the footprint. D4: clean alpha; the shards lie on the deck, not on the ground. E4: matches the owner's Wrecked note on rusted and corroded metal, missing parts (cap, one coil housing, the left belt) and every lamp dead.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "right deck, below the top-right coil bank (upper)",
+     "kind": "clamp",
+     "thing_1": "the black cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    },
+    {
+     "where": "right deck, below the top-right coil bank (lower)",
+     "kind": "clamp",
+     "thing_1": "the black cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [
+    "torn belt flap hanging across the output bay",
+    "severed cable bundle with frayed copper ends at the deck's torn left edge",
+    "copper windings spilling from the two broken coil housings in the top-right bank",
+    "metal shards on the deck at the dome's lower left",
+    "a torn sheet and broken rollers in the input_left bay",
+    "a rock on the right input belt",
+    "the shot-through screen on the upper-left deck"
+   ],
+   "polish": []
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "Same 3 x 4 footprint, same camera and the same part map in all four: three input bays along the bottom edge, the output bay top-middle, a three-housing coil bank in each top corner, the dome with its ring and cap centred, the cyan strips and vent grilles on both side rails, the small display at upper-left. The sets agree in every facing. Minor: the Pristine dome is a flatter stepped frustum, while the other three are slightly rounder; at play zoom the dome reads as the same part.",
+ "wounds": [
+  {
+   "site": "input_left",
+   "grade": "all",
+   "seen": "Wrecked: belt gone, rollers cracked, a torn sheet in the left bay. Kludged: two rope-lashed planks across the same left bay and a painted arrow replacing the lamp. Refurbished: an olive cover plate and a canvas belt in the same left bay. Same place in all three.",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "grade": "all",
+   "seen": "Wrecked: torn belt flap and broken frame top-middle. Kludged: a corrugated roof roped on, a lantern, the green lamp dark. Refurbished: a chunky re-welded frame with its green lamp lit. Same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "grade": "all",
+   "seen": "Wrecked: two housings burst with copper spilling out, the third gone with the corner frame torn. Kludged: two cloth-and-rope bundles plus a motor unit in the third slot. Refurbished: two brass housings and one olive housing. Same corner.",
+   "severity": "polish"
+  },
+  {
+   "site": "dome_hole",
+   "grade": "all",
+   "seen": "Wrecked: a torn hole at the dome's upper right. Kludged: a bolted scrap plate over torn cloth at the upper right. Refurbished: an olive patch welded at the upper right. Same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "cap",
+   "grade": "all",
+   "seen": "Wrecked: triangular cap gone, a bare shaft on a broken mount. Kludged: a cooking pot with a hose on the dome top centre. Refurbished: a brass cylinder cap at the centre. Same place.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "all",
+   "seen": "Wrecked: segments smashed or empty. Kludged: mismatched lamps (amber, dead, white, red, amber). Refurbished: lit segments, three set in bolted brass frames. Same ring.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "Wrecked: the deck's left edge torn midway, with severed cables. Kludged: a hazard sign roped over the same midway stretch. Refurbished: the mend is a large orange plate whose weld seam runs down the whole left side from the display to the input bay; it covers side_left but is not a local patch there, and the left cyan strip is whole.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "The owner's grade notes (Kludged 'Hoses leak'; Refurbished 'clumsy extensions ... bulge out') are requirements under E4 but have no yes/no wording; add a short Must-show list per grade (for example 'at least one visible leak stain at a hose joint'; 'at least two repairs that break the Pristine outline'), so a judge can check them rather than weigh them.",
+  "A Refurbished picture should keep every Pristine part that its Wrecked picture still shows (here the clamped cable bundle at upper right is in Wrecked and Kludged but gone in Refurbished); a 'parts carried across grades' line would make this checkable.",
+  "Add a B2 note for Wrecked grades: a deliberately dull, dead body passes B2 when its main shapes (dome, bays) stay legible at 32 px, so a judge does not count intended dullness as grey mud."
+ ],
+ "_seconds": 129.8,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_south_r2_02802b",
+ "_truth": {
+  "A": "Kludged",
+  "B": "Pristine",
+  "C": "Refurbished",
+  "D": "Wrecked"
+ },
+ "_view": "south",
+ "_round": "2"
+}

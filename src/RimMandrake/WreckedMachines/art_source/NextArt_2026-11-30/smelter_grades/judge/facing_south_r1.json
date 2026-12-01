@@ -1,0 +1,223 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "",
+   "seen": "UNSURE: not given the alpha texture or the true-scale human panel. All four large files are 8-bit RGB with no alpha channel (PNG colour type 2), flattened onto a tan ground, so D4 (real alpha) cannot be judged. Every line that can be judged passes. B1/B1a: painterly, no keyline. B2: at 32 px the dome, the three bays and the coil banks read as bold shapes, and the rust-brown body sits clearly apart from the tan ground; the lit ring lamps help. C3: the dome is drawn as an oblique ellipse and the deck reads as an oblique plan; no fault seen. C6: the pot spout and hose sit in their own planes, and no bore shows on a lying pipe. D3: the silhouette fills the 3x4 footprint and is centred. The corrugated roof over the output rises about 10 px above the frame (perspective overhang, not overflow). No ground shadow and no scenery is drawn.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "left side, monitor box",
+     "kind": "cloth",
+     "thing_1": "the tied-on green monitor",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left side, top-left corner of the hazard-striped plate",
+     "kind": "rope",
+     "thing_1": "the hazard-striped scrap plate",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left side, lower edge of the hazard plate",
+     "kind": "rope",
+     "thing_1": "the hazard-striped scrap plate",
+     "thing_2": "the deck's left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left side, rope tail hanging below the hazard plate toward the left vent",
+     "kind": "rope",
+     "thing_1": "the hazard-striped scrap plate",
+     "thing_2": "the left vent grille",
+     "verdict": "loose"
+    },
+    {
+     "where": "left input bay, two lashings on its left rail",
+     "kind": "rope",
+     "thing_1": "the plank-ladder belt",
+     "thing_2": "the bay's left side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "left input bay, two lashings on its right rail",
+     "kind": "rope",
+     "thing_1": "the plank-ladder belt",
+     "thing_2": "the bay's right side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, left post",
+     "kind": "wire",
+     "thing_1": "the corrugated tin roof sheet",
+     "thing_2": "the output bay's left post",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, right post",
+     "kind": "wire",
+     "thing_1": "the corrugated tin roof sheet",
+     "thing_2": "the output bay's right post",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, X-shaped knot in the middle of the belt",
+     "kind": "rope",
+     "thing_1": "the output belt roller",
+     "thing_2": "cannot",
+     "verdict": "ornament"
+    },
+    {
+     "where": "output bay, lamp hanging under the roof",
+     "kind": "wire",
+     "thing_1": "the hanging lamp",
+     "thing_2": "the corrugated tin roof sheet",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-right coil bank, first housing",
+     "kind": "cloth",
+     "thing_1": "the rag wrap",
+     "thing_2": "the coil housing",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-right coil bank, second housing",
+     "kind": "cloth",
+     "thing_1": "the rag wrap",
+     "thing_2": "the coil housing",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome top, at the pot's spout",
+     "kind": "clamp",
+     "thing_1": "the dark hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome top to top-right corner",
+     "kind": "wire",
+     "thing_1": "the pot cap",
+     "thing_2": "the alternator that replaces the third coil",
+     "verdict": "holds"
+    },
+    {
+     "where": "right side, cable bundle",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "The X-knot on the output roller reads as decoration; a rope binding the roller to the bay's post would tell the 'half-jammed' story better.",
+    "One rope tail below the hazard plate hangs free."
+   ]
+  },
+  "B": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "",
+   "seen": "UNSURE: not given the alpha texture or the true-scale human panel (the file is RGB, colour type 2, flattened on a tan ground). Every line that can be judged passes. B1/B1a: painterly brushed steel, no keyline. B2: at 32 px it is the clearest of the four, with grey steel, an orange ring, green and amber lamps, and good separation from the ground. B4: the steel reads as metal; the rust-red side panels lean toward paint, but that is a Lesson line only. C3: the dome is an oblique cone with an elliptical ring. D3: the silhouette fills the footprint and is centred. Every lamp is lit and every part is present and whole.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "right side, upper cable clip",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    },
+    {
+     "where": "right side, lower cable clip",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    }
+   ],
+   "polish": []
+  },
+  "C": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "",
+   "seen": "UNSURE: not given the alpha texture or the true-scale human panel (the file is RGB, colour type 2, flattened on a tan ground). Every line that can be judged passes. B2: this is the darkest of the four and all rust-brown, but at 32 px the dome, the hole, the three bays and both coil banks still read as shapes, and the dark body sits apart in value from the lighter tan ground, so neither grey-mud fault applies. B1a: no keyline. C3: same camera as the others. D3: the silhouette fills the footprint, and the ragged torn edges stay inside it. No debris lies outside the body.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "right side, upper cable clip",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    },
+    {
+     "where": "right side, lower cable clip",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck plate",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "At play zoom the wounds (the dome hole, the torn side panel) are visible but low in contrast; a slightly darker hole interior would read faster."
+   ]
+  },
+  "D": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "UNSURE",
+   "violated": "",
+   "quote": "",
+   "seen": "UNSURE: not given the alpha texture or the true-scale human panel (the file is RGB, colour type 2, flattened on a tan ground). Every line that can be judged passes. B1/B1a: painterly, no keyline. B2: it reads clearly at 32 px: an olive patch, an orange ring, a canvas belt and lit lamps. B4: the olive and brass patches read as different metals, with no paint-like coating. C3: same camera. D3: the silhouette fills the footprint and is centred. The mismatched metal tells the 'mended by those who do not understand it' story: an olive patch, mismatched coil housings, a brass knob cap, and a canvas belt in place of the slatted one.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "The cable bundle on the right side that A, B and C carry is absent here; the deck area at the back-right is plain.",
+    "The side_left mend is only a weld-bead seam down the left edge, faint at play zoom."
+   ]
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four have the same 3x4 deck, the same camera, and the dome at the same centre and size. Each has three input bays along the bottom, one output bay top-middle, three coil housings in each top corner, a left status screen and a right cable/vent column. Only the grade dressing differs (A's tin roof rises about 10 px above the frame).",
+ "wounds": [
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "The Wrecked panel is torn open with wires spilling out midway down the left edge, and the Kludged picture lashes a hazard plate there. The Refurbished mend at the same spot is only a weld-bead seam and orange plating, so it barely reads as a mend at play zoom. The mend is in the right place, just weak.",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "The Wrecked output bay has a torn top and a hanging shutter flap, and the Kludged picture puts a tin roof and lamp there. The Refurbished output bay shows only a riveted frame with weld beads, the same place but subtle.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "The blind-grade set should include the alpha-bearing textures (or state that the RGB composites stand in for them), so D4 can be judged and not left UNSURE. All four files here are RGB, colour type 2.",
+  "Add a brief line on Refurbished grades: every Wrecked wound should carry a mend visible at 32 px play zoom. Evidence: D's side_left mend is a faint weld seam.",
+  "Add a brief line on ties: a kludge tie must bind two named parts. Evidence: A's X-knot on the output roller binds nothing."
+ ],
+ "_seconds": 110.2,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_south_r1_5645a3",
+ "_truth": {
+  "A": "Kludged",
+  "B": "Pristine",
+  "C": "Wrecked",
+  "D": "Refurbished"
+ },
+ "_view": "south",
+ "_round": "1"
+}

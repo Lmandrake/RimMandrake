@@ -1,0 +1,182 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Rust-brown machine with wrong parts forced onto it. Two rope-bound cloth bundles and a small motor sit where the top-left coil bank was. On the left edge, a lantern niche under a corrugated sheet sits where the output bay was. A red riveted plate covers the dome's upper-left. A pot with a hose replaces the cap. The ring is lit in mixed colours (orange, red, white, some dark). The bottom-right input bay has a rope-tied plank belt and a painted yellow arrow instead of a lamp. A hazard-striped plate and a rope-tied green-screen monitor sit on the bottom edge. B1/B1a: painterly, no drawn keyline. B2: at 32 px the dome, the right-hand bays and the warm lamps read as bold shapes, clearly apart from the ground. B4: the rust reads as material. C6: the hose lies in its plane and shows no open bore. Not checkable from these inputs: C2 (only the east facing was given), D1 (no true-scale panel beside a human was given), D4 (the files are RGB on a flat backdrop, so there is no alpha channel to judge). D3: the corrugated sheet hangs about 0.25 cell past the left edge of the footprint [guess ~70%, measured by eye on an 800x640 canvas whose 4x3 footprint is x 80-720]. The other three grades overhang by about 0.1 cell at the conveyor ends, so I read this as an overhang tolerance, not a float or a gross overflow.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top-left, round each of the two cloth bundles",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "cannot (no part shows under the cloth; the rope only knots the cloth to itself)",
+     "verdict": "ornament"
+    },
+    {
+     "where": "left lantern niche, its two outer corners at the corrugated sheet",
+     "kind": "rope",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the niche's left frame post",
+     "verdict": "holds"
+    },
+    {
+     "where": "left lantern niche, its two inner (right-hand) corners",
+     "kind": "rope",
+     "thing_1": "the niche's right frame post",
+     "thing_2": "cannot (nothing else meets it there)",
+     "verdict": "ornament"
+    },
+    {
+     "where": "left niche, the rope tangle under the lantern",
+     "kind": "rope",
+     "thing_1": "the lantern",
+     "thing_2": "cannot (the rope lies coiled on the niche floor; the lantern hangs from above)",
+     "verdict": "ornament"
+    },
+    {
+     "where": "bottom edge, under the green-screen monitor",
+     "kind": "rope",
+     "thing_1": "the green-screen monitor",
+     "thing_2": "the deck's bottom frame rail (the rope wraps over the rail's edge)",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-right input bay, the four corners of the plank belt",
+     "kind": "rope",
+     "thing_1": "the plank belt",
+     "thing_2": "the bay's side rails",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome top, the white band where the hose meets the pot",
+     "kind": "clamp",
+     "thing_1": "the hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-left, the orange cable from the small motor to the dome's red plate",
+     "kind": "wire",
+     "thing_1": "the small motor",
+     "thing_2": "the red riveted plate on the dome",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "The corrugated sheet overhangs the footprint by about 0.25 cell on the left; trim it to the roughly 0.1 cell overhang the other grades show.",
+    "The rope wraps on the cloth bundles and on the inner niche corners read as decoration; tie them to a visible part (the coil housing ends, the deck rail) or drop them.",
+    "Not checked: no alpha (RGB review copy), no other facings, no human-scale panel."
+   ]
+  },
+  "B": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The same machine, whole and working, with mismatched mending. An olive-green riveted patch covers the dome's upper-left. The cap is a plain brass knob on a riveted collar, not the factory triangle. The bottom-right input bay has an olive patch over its housing and a bulging beige box with a pipe frame in place of its belt. A small green meter box sits on the lower deck. The ring is fully lit. The output bay's green lamp and the other two input lamps are lit. B1/B1a: painterly, no keyline. B2: at 32 px it reads as bold shapes with good value contrast. B4: patches read as different metals, not paint. Not checkable from these inputs: C2, D1 and D4 (see A). D3: overhang about 0.1 cell, the same as Pristine.",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "The top-left coil bank (the wrecked one) shows no mend; it looks exactly like the undamaged bottom-left bank.",
+    "The output bay shows no mend.",
+    "Not checked: no alpha (RGB review copy), no other facings, no human-scale panel."
+   ]
+  },
+  "C": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "The same machine, dead and torn. The top coil housing in the top-left bank is gone, an empty socket, and the other two are smashed with frayed copper. The output belt on the left is torn and hangs over the edge. There is a ragged hole in the dome's upper-left. The cap is broken to a triangle frame and a stub post. The ring windows are dark, empty or cracked. The deck's bottom edge has a torn-open hole with spilled cables. In the bottom-right input bay the belt is gone, bare rollers show and a bent rail peels off. Every lamp is dark. B2: at 32 px it is mostly brown, but the dome, the frame and the right-hand bays stay clear shapes, darker than the ground. Neither grey-mud fault applies. B4: rust and corrosion read as material. Not checkable from these inputs: C2, D1 and D4 (see A).",
+   "redo_brief": "",
+   "ties": [],
+   "polish": [
+    "At play zoom the dome hole and the deck hole are the only wounds that read; a slightly lighter rim on the torn edges would help them read.",
+    "Not checked: no alpha (RGB review copy), no other facings, no human-scale panel."
+   ]
+  },
+  "D": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Clean brushed steel, whole and fully lit. Three amber-arrow input bays on the right edge. A green-arrow output bay on the left, middle. Two banks of three copper coil housings on the left. A dome with a lit ring of heat segments and a triangular cap block. A red-brown deck plate and cyan rail lamps. B1/B1a/B2/B4 pass: at 32 px it is the clearest of the four. This is the owner's pick of the Pristine look, so E3 applies. Not checkable from these inputs: C2, D1 and D4 (see A). D3: the conveyor ends overhang the footprint by about 0.1 cell.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "left of the dome, the sleeve on the cable pair from the top-left coil bank",
+     "kind": "clamp",
+     "thing_1": "the upper cable",
+     "thing_2": "the lower cable",
+     "verdict": "holds"
+    },
+    {
+     "where": "left of the dome, the sleeve on the cable pair from the bottom-left coil bank",
+     "kind": "clamp",
+     "thing_1": "the upper cable",
+     "thing_2": "the lower cable",
+     "verdict": "holds"
+    }
+   ],
+   "polish": [
+    "Not checked: no alpha (RGB review copy), no other facings, no human-scale panel."
+   ]
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four show the same frame, the same three right-edge input bays, the left middle output bay, the coil banks at the top-left and bottom-left, and the central dome with ring and cap. The footprint and camera angle are the same in all four, and so are the dome's ellipse and position. The Kludged picture swaps parts in two places (cloth bundles for the coils, a lantern niche for the output bay), but the swaps sit in those parts' slots.",
+ "wounds": [
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "The output bay looks factory-intact with its green lamp lit; there is no patch or mend where the Wrecked picture's belt hangs torn.",
+   "severity": "polish"
+  },
+  {
+   "site": "output",
+   "grade": "Kludged",
+   "seen": "The output conveyor is replaced outright by a lantern niche under a corrugated sheet; there is no conveyor or green lamp, so the machine shows no output path. It sits on the right place, but it reads as 'output removed' rather than 'output forced to run'.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "grade": "Refurbished",
+   "seen": "The top-left coil bank is identical to the undamaged bottom-left bank, with no mend shown, although the Wrecked picture has one housing missing and two smashed.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "Refurbished",
+   "seen": "The ring is fully lit and looks original, with no visible mend; the dome patch sits above it.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "The deck's bottom edge between the bottom-left coil bank and the bottom input bay shows no patch; the only new object nearby is a small green meter box, which does not read as sealing the Wrecked picture's torn hole.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "Write an overhang tolerance into D3 for buildings whose drawSize exceeds the footprint (for example 'up to 0.25 cell past the footprint at the edges of conveyors or attachments'). The owner-picked Pristine overhangs by about 0.1 cell, so D3's bare 'overflows the footprint is REDO' cannot be applied literally to this family.",
+  "Add a line saying that a Refurbished grade shows a visible mend at every wound site listed for the subject, if the owner wants that; today no line requires it, so the missing mends here at output, coils, ring and side_left are polish only.",
+  "Ask for real-alpha copies, or state that the judge's copies are composited, so that D4 can be judged; these review PNGs are RGB with no alpha channel."
+ ],
+ "_seconds": 106.1,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_east_r1_57df5a",
+ "_truth": {
+  "A": "Kludged",
+  "B": "Refurbished",
+  "C": "Wrecked",
+  "D": "Pristine"
+ },
+ "_view": "east",
+ "_round": "1"
+}

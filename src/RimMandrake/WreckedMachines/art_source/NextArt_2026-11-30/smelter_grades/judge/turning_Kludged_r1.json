@@ -1,0 +1,30 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "coils_back_right",
+   "facing": "north",
+   "seen": "The alternator and the two cloth-wrapped housings are in the bottom-left coil bank, as the table gives. The orange extension cable from the alternator to the dome is not visible; only dark cables run up the left deck beside the alternator.",
+   "severity": "polish"
+  },
+  {
+   "site": "coils_back_right",
+   "facing": "west",
+   "seen": "The alternator and the wrapped housings are in the bottom-right corner, as the table gives. The orange cable runs down the deck on the dome's right side from near the beige computer toward the coil bank. It does not clearly run from the alternator to the dome, so it reads more like a loose cable than the alternator's feed.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four facings show the same Kludged smelter, turned correctly. input_left (rope-tied planks and rubber mat with a painted yellow arrow) is bottom-left in south, bottom of the right edge in east, top-right in north and top of the left edge in west. The arrow points into the machine every time. output (rusty corrugated tin roof wired to the rails, a lit caged lamp, the belt knotted) is top-middle in south, left-middle in east, bottom-middle in north and right-middle in west. coils_back_right (alternator plus two grey-cloth-wrapped housings) is top-right, top-left, bottom-left and bottom-right in south, east, north and west. The opposite coil bank stays intact with three coils. dome_hole (crooked rust-red plate with rags round it) is upper-right, upper-left, lower-left on the front face and lower-right on the front face, all as the table gives. cap is the upturned pot with a clamped black hose running down the dome in all four. ring shows dim orange segments, one white bulb and one red bulb, with dark segments, in all four. side_left (hazard-striped plate with cut cables and a beige computer with a green screen tied on with cloth) is on the left edge in south, the bottom edge in east, the right edge in north and the top edge in west. The other two input bays keep their lit orange triangle lamps in every view. Rust, palette and level of detail match across the four pictures.",
+ "flaws": [],
+ "polish": [
+  "North: the orange extension cable from the alternator to the dome is missing.",
+  "West: the orange cable's route is ambiguous; it does not clearly connect the alternator to the dome.",
+  "East: an extra unpatched hole in the dome's shell at the upper right (the machine's front-right) has no clear match in the other facings.",
+  "The corrugated tin roof over the output bay sticks slightly past the footprint edge in every facing. It is consistent, but check that it does not overlap the next cell in game."
+ ],
+ "_seconds": 41.6,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/turning_Kludged_r1_8ae1a3",
+ "_grade": "Kludged",
+ "_round": "1"
+}

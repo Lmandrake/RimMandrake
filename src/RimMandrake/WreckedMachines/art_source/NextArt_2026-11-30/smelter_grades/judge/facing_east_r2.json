@@ -1,0 +1,221 @@
+{
+ "pictures": {
+  "A": {
+   "grade": "Wrecked",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "All rust and corroded steel. Every lamp is dark: the amber arrows, the green output lamp, the cyan deck strips and the ring. The dome has a torn hole on its upper-left. Only the triangular frame and a stub post are left of the cap. The ring windows are empty or cracked. The top-left coil bank has one housing gone and two smashed, with frayed copper. The output belt is torn out and hangs off the left edge. The bottom-right input bay is ripped open with its rollers bare. The deck's bottom edge is blown open between the bottom-left coils and the bottom bay, with cables spilling out. B1/B1a: painterly, with no drawn keyline. B2: at 32 px a cell it is dark brown against the olive ground, and the dome and three bays still read, so it is not grey mud (it is dull, but this grade is meant to be). B3: same footprint, camera and style as the Pristine set. C2: the set's four facings match in size and palette, and the wounds move correctly with the facing (south: dome hole on the right; north: lower-left; west: lower-right). D: true scale beside the pawn is right for 3 x 4 cells. The texture keeps a margin, has real alpha, and shows no shadow or backdrop.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [
+    "the torn output conveyor belt hanging off the left edge",
+    "frayed copper wire out of the two smashed top-left coil housings",
+    "the cable bundle and frayed wire spilling from the hole in the deck's bottom edge",
+    "peeled, curled frame metal round the bottom-right input bay",
+    "jagged torn edges of the dome hole"
+   ],
+   "polish": [
+    "The hanging belt reaches about 0.15 cell past the deck's left edge. It stays inside drawSize and only slightly past the Pristine bay's own overhang."
+   ]
+  },
+  "B": {
+   "grade": "Pristine",
+   "could_pass_for_pristine": "yes",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Clean brushed steel. Every lamp is lit: three amber input arrows, the green output arrow and strips, cyan deck strips, and a full amber ring of ten segments. The triangular cap is whole, and the coil housings in both corner banks glow copper. It is almost certainly from the Pristine set the owner kept, so E3 applies (KEEP), and it passes every line anyway. B1/B1a: painterly shading, no keyline. B2: at 32 px a cell it reads as bold shapes (grey dome, amber ring, dark bays) clearly apart from the ground. C2: the set agrees in size and palette across its four facings. D: true scale is right, and the alpha is clean.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top-left, on the cable pair running from the coil bank down toward the dome plate",
+     "kind": "clamp",
+     "thing_1": "the upper cable of the pair",
+     "thing_2": "the lower cable of the pair",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom-left, on the cable pair running from the coil bank toward the deck's bottom rail",
+     "kind": "clamp",
+     "thing_1": "the upper cable of the pair",
+     "thing_2": "the lower cable of the pair",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [],
+   "polish": []
+  },
+  "C": {
+   "grade": "Kludged",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Rust-orange throughout. A red scrap plate is bolted over the dome's upper-left. A pot-like canister with a hose stands where the cap was. The ring lamps are mismatched: amber, white, red, and some dark. In the top-left coil bank, two cloth-wrapped, rope-tied bundles and an alternator with an orange hose take the coils' place. Corrugated sheet and a caged hanging lamp stand in the output bay, wired to it. In the bottom input bay, the conveyor is replaced with rope-lashed wooden planks, and the arrow is painted yellow. A hazard-striped plate and a rope-tied green-screen box sit on the deck's bottom edge. The top two amber arrows are lit. B1/B1a: painterly, no keyline. B2: at 32 px a cell it is busy, but the dome, ring lamps and bays read, and its warm orange stands apart from the ground. B3: the same machine and camera as the Pristine set, with a more saturated rust. C2: the set agrees in size across its facings. C6: the black hose lies on the dome and ends at the ring with no bore showing. D: true scale is right, and the alpha is clean.",
+   "redo_brief": "",
+   "ties": [
+    {
+     "where": "top-left coil bank, left bundle, rope round its middle",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the coil cylinder inside it (metal end caps showing)",
+     "verdict": "holds"
+    },
+    {
+     "where": "top-left coil bank, right bundle, rope round its middle",
+     "kind": "rope",
+     "thing_1": "the cloth wrapping",
+     "thing_2": "the coil cylinder inside it (metal end caps showing)",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, upper-left corner, twisted steel wire",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the bay's top-left frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, lower-left corner, twisted steel wire",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the bay's bottom frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "output bay, upper-right corner, twisted steel wire",
+     "kind": "wire",
+     "thing_1": "the bay's arrow-lamp post",
+     "thing_2": "the bay's top rail",
+     "verdict": "ornament"
+    },
+    {
+     "where": "output bay, lower-right corner, twisted steel wire",
+     "kind": "wire",
+     "thing_1": "the bay's arrow-lamp post",
+     "thing_2": "the bay's bottom rail",
+     "verdict": "ornament"
+    },
+    {
+     "where": "output bay, top centre, the wire the caged lamp hangs from",
+     "kind": "wire",
+     "thing_1": "the caged lamp",
+     "thing_2": "the bay's top rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "dome, the silver band where the black hose meets the canister",
+     "kind": "clamp",
+     "thing_1": "the black hose",
+     "thing_2": "the canister's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "deck bottom, twine wound round the base of the green-screen box",
+     "kind": "rope",
+     "thing_1": "the green-screen box",
+     "thing_2": "cannot",
+     "verdict": "ornament"
+    },
+    {
+     "where": "bottom input bay, rope at the top-left plank end",
+     "kind": "rope",
+     "thing_1": "the left wooden plank",
+     "thing_2": "the upper roller bar",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom input bay, rope at the top-right plank end",
+     "kind": "rope",
+     "thing_1": "the right wooden plank",
+     "thing_2": "the upper roller bar",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom input bay, rope at the bottom-left plank end",
+     "kind": "rope",
+     "thing_1": "the left wooden plank",
+     "thing_2": "the lower roller bar",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom input bay, rope at the bottom-right plank end",
+     "kind": "rope",
+     "thing_1": "the right wooden plank",
+     "thing_2": "the lower roller bar",
+     "verdict": "holds"
+    }
+   ],
+   "debris": [
+    "torn red wires poking out to the right of the hazard plate",
+    "loose metal shards on the deck (left of the dome, right of the dome above the hazard plate, and on the bottom-left rail)",
+    "a blast hole in the deck plate between the dome and the top input bay",
+    "a crack running down the dome's lower-left face"
+   ],
+   "polish": [
+    "The two wire twists on the output bay's right side sit on one frame (the post where it meets the rail), so they read as decoration.",
+    "The twine round the green-screen box ties it to nothing.",
+    "The corrugated sheet reaches about 0.25 cell past the deck's left edge, further than the Pristine bay does, but stays inside drawSize."
+   ]
+  },
+  "D": {
+   "grade": "Refurbished",
+   "could_pass_for_pristine": "no",
+   "verdict": "KEEP",
+   "violated": "",
+   "quote": "",
+   "seen": "Darkened, pitted steel. A riveted olive-green patch is welded over the dome's upper-left. A round brass knob in a weld bead replaces the triangular cap. The top-left coil housings are brass, unlike the grey ones bottom-left. The bottom input bay's housing is olive-green, and its conveyor has been replaced by a bulging tan box with pipe elbows at its corners. Weld-bead seams run across the deck, and there is a small add-on green-screen display at the lower right of the deck. Every lamp is lit. It reads as wrong at once, but working. B1/B1a: painterly, no keyline. B2: at 32 px a cell it shows bold shapes, the amber ring and green lamps, clearly apart from the ground. B3: matches the Pristine set's style and size. C2: the set agrees in size across its facings, and the olive patch moves with the facing. D: true scale is right, and the alpha is clean.",
+   "redo_brief": "",
+   "ties": [],
+   "debris": [],
+   "polish": [
+    "The weld collar round the brass cap knob is a bead, not a band, so it is not counted as a tie."
+   ]
+  }
+ },
+ "one_machine": "YES",
+ "one_machine_seen": "All four have the same deck outline, the same oblique camera, and the dome in the same place. All four have three input bays down the right edge, the output bay protruding on the left middle, and coil banks in the top-left and bottom-left corners. The four sets also agree facing by facing. Kludged's output bay and Wrecked's hanging belt reach a little further left, but every part stays in its place.",
+ "wounds": [
+  {
+   "site": "output",
+   "grade": "Refurbished",
+   "seen": "Wrecked tears the output belt out. Kludged covers the bay with corrugated sheet and wire. Refurbished shows the bay as it was new: green lamps, a whole belt, no patch or wrong metal. The mend is missing at this place.",
+   "severity": "polish"
+  },
+  {
+   "site": "ring",
+   "grade": "Refurbished",
+   "seen": "Wrecked leaves the ring windows empty or cracked. Kludged has mismatched lamps (amber, white, red, dark). Refurbished's ring is whole and uniformly amber, the same as Pristine, with no mend visible.",
+   "severity": "polish"
+  },
+  {
+   "site": "side_left",
+   "grade": "Refurbished",
+   "seen": "Wrecked blows a hole in the deck's bottom edge midway, and Kludged covers the same spot with the hazard plate. In Refurbished the bottom edge itself is unpatched (the cyan strips are whole). The only marks near the spot are a weld seam on the deck above it and a small display box set off toward the bottom input bay. The mend is weak and partly beside the place.",
+   "severity": "polish"
+  },
+  {
+   "site": "(unlisted) deck plate between the dome and the top input bay",
+   "grade": "Kludged",
+   "seen": "Kludged has a blast hole here that Wrecked does not have and Refurbished does not mend. It is damage that appears only in the middle grade.",
+   "severity": "polish"
+  }
+ ],
+ "proposals": [
+  "Say whether Refurbished must show a visible mend at EVERY wound site, or only at enough of them to read as 'mended by those who do not understand it'. In this set, Refurbished leaves the output bay and the ring looking new, and no line decides whether that is allowed.",
+  "Say whether a Kludged or Refurbished picture may add damage that the Wrecked picture does not have (here, the blast hole in Kludged's deck next to the top input bay).",
+  "Add a tie rule to the brief: a wire, rope or clamp in a Kludged picture must join two separate parts. In Kludged, the twine round the green-screen box and the two wire twists on the output bay's right post tie nothing to anything."
+ ],
+ "_seconds": 149.2,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/facing_east_r2_82e492",
+ "_truth": {
+  "A": "Wrecked",
+  "B": "Pristine",
+  "C": "Kludged",
+  "D": "Refurbished"
+ },
+ "_view": "east",
+ "_round": "2"
+}

@@ -1,0 +1,24 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "cap",
+   "facing": "south",
+   "seen": "South draws the torn-off cap as a ragged round, gear-like socket with a stub. East, north and west draw it as a ragged triangular frame with a central stub. In east, north and west the triangle outline is still crisp, so the cap reads as partly present rather than torn off.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "South: the front-left input bay is smashed (bare broken rollers, bent lip); the output bay at top middle has its belt hanging out snapped; the top-right coil bank has one empty dark socket and two housings cracked open with copper windings spilling out; a jagged hole is torn in the dome's upper-right with the shell peeled outward; the ring segments are dark and several are knocked out; the left side panel is torn off with cables spilling out, and a cracked readout sits near the top-left coils. East: the bottom input bay on the right edge is smashed; the output bay on the left edge has its belt torn and hanging; the top-left coil bank has an empty socket and two housings torn open; the dome hole is at the upper-left; the bottom edge has a torn cavity with cables. North: the top-right input bay is smashed; the output bay at bottom middle has its belt hanging; the bottom-left coil bank has an empty socket and two housings torn open; the dome hole is on the lower-left front face; the right edge has a torn cavity with a cable bundle. West: the top input bay on the left edge is smashed; the output bay on the right edge has its belt hanging; the bottom-right coil bank has an empty socket and two housings torn open; the dome hole is on the lower-right front face; the top edge is torn with cables, and a cracked readout sits next to the intact top-right coils. In every facing the intact coil bank is the back-left one, the other two input bays are whole, and the rust, corrosion and dents are the same grade throughout.",
+ "flaws": [],
+ "polish": [
+  "The cap shape differs between south (round, gear-like ragged socket) and the other three facings (triangular frame). The triangle in east, north and west is clean enough that the cap looks still attached instead of torn off with a bent stub.",
+  "The input_left arrow lamp is dark in every facing, but the cracked glass is barely visible at this size.",
+  "In west the side_left tear runs along most of the top edge instead of sitting mainly midway between the top-right coil bank and the top input bay; it is wider than in the other facings.",
+  "All four files are RGB with a flat olive background and no alpha channel [measured]. If these are the game textures and not judging copies, they need transparency before use."
+ ],
+ "_seconds": 36.1,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_grades/turning_Wrecked_r1_38f170",
+ "_grade": "Wrecked",
+ "_round": "1"
+}

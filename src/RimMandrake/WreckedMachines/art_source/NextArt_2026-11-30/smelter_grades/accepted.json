@@ -1,0 +1,178 @@
+{
+ "Kludged_east": {
+  "before": "Smelter_Kludged_east_before_ties.png",
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 8535,
+  "iou_vs_pristine": 0.975,
+  "offset": [
+   64,
+   88
+  ],
+  "raw": "Kludged_east_ties_A.png",
+  "scale": 0.9065,
+  "share_changed_over_40_at_128px": 0.0009
+ },
+ "Kludged_north": {
+  "before": "Smelter_Kludged_north_before_ties.png",
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 9366,
+  "iou_vs_pristine": 0.973,
+  "offset": [
+   120,
+   104
+  ],
+  "raw": "Kludged_north_ties_A.png",
+  "scale": 0.9169,
+  "share_changed_over_40_at_128px": 0.0165
+ },
+ "Kludged_south": {
+  "before": "Smelter_Kludged_south_before_ties.png",
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 8397,
+  "iou_vs_pristine": 0.974,
+  "offset": [
+   128,
+   64
+  ],
+  "raw": "Kludged_south_ties_A.png",
+  "scale": 0.9978,
+  "share_changed_over_40_at_128px": 0.0013
+ },
+ "Kludged_west": {
+  "before": "Smelter_Kludged_west_before_ties.png",
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 7124,
+  "iou_vs_pristine": 0.977,
+  "offset": [
+   100,
+   96
+  ],
+  "raw": "Kludged_west_ties_A.png",
+  "scale": 0.8809,
+  "share_changed_over_40_at_128px": 0.0024
+ },
+ "Refurbished_east": {
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 27656,
+  "iou_vs_pristine": 0.989,
+  "offset": [
+   100,
+   92
+  ],
+  "raw": "Refurbished_sheet_A.png",
+  "scale": 0.9935
+ },
+ "Refurbished_north": {
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 20984,
+  "iou_vs_pristine": 0.996,
+  "offset": [
+   128,
+   96
+  ],
+  "raw": "Refurbished_sheet_A.png",
+  "scale": 0.9967
+ },
+ "Refurbished_south": {
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 10379,
+  "iou_vs_pristine": 0.981,
+  "offset": [
+   128,
+   84
+  ],
+  "raw": "Refurbished_south_A.png",
+  "scale": 0.8986
+ },
+ "Refurbished_west": {
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 24700,
+  "iou_vs_pristine": 0.992,
+  "offset": [
+   104,
+   88
+  ],
+  "raw": "Refurbished_sheet_A.png",
+  "scale": 0.9937
+ },
+ "Wrecked_east": {
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 29989,
+  "iou_vs_pristine": 0.993,
+  "offset": [
+   96,
+   92
+  ],
+  "raw": "Wrecked_sheet_A.png",
+  "scale": 0.992
+ },
+ "Wrecked_north": {
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 20220,
+  "iou_vs_pristine": 0.989,
+  "offset": [
+   128,
+   92
+  ],
+  "raw": "Wrecked_sheet_A.png",
+  "scale": 0.9999
+ },
+ "Wrecked_south": {
+  "canvas": [
+   1024,
+   1280
+  ],
+  "haze_px_trimmed": 15525,
+  "iou_vs_pristine": 0.98,
+  "offset": [
+   128,
+   88
+  ],
+  "raw": "Wrecked_south_A.png",
+  "scale": 0.9057
+ },
+ "Wrecked_west": {
+  "canvas": [
+   1280,
+   1024
+  ],
+  "haze_px_trimmed": 30943,
+  "iou_vs_pristine": 0.981,
+  "offset": [
+   96,
+   88
+  ],
+  "raw": "Wrecked_sheet_A.png",
+  "scale": 1.0009
+ }
+}
