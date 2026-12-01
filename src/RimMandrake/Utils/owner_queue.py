@@ -5,10 +5,10 @@ FLEETWATCH_NEEDS_FIX_NOTHING_WHILE_MODS_WAIT: the board's header read "Nothing."
 because the header came from a field nobody wrote and the mods from `needs == owner`. Both use the same needs_you()
 lines for the refresh (`mod_and_header_disagree_on_open_dependency`), with the plain question he must answer for each.
 
-An open item is his when the ledger routes it to him (needs=owner, or blocked with kind owner) AND, if Relentless
+An open item is his when the ledger routes it to him (needs=owner, or blocked with kind owner) AND, if the run store
 holds it, the hold is one only he can lift: an `owner_call` (a delegation_policy §2 line) or a `game` hold for a
-flyer's flight (§2.6). Every other Relentless hold (proof_weak, spend, strikes, ...) is a tooling outcome — a harness
-failure is never his. Relentless routes those to the seat, not the ledger's needs=owner (RELENTLESS_HOLD_FIX_TOOLING_ISNT_OWNERS);
+flyer's flight (§2.6). Every other run store hold (proof_weak, spend, strikes, ...) is a tooling outcome — a harness
+failure is never his. Those go to the seat, not the ledger's needs=owner (RELENTLESS_HOLD_FIX_TOOLING_ISNT_OWNERS);
 they are the seat queue, read with --seat. Reading the hold here as well keeps a needs=owner another writer set from counting.
 
 A Designer turn that closed waiting_owner is his too, until an OWNER event naming its item lands
@@ -37,7 +37,7 @@ line there shows its ledger title.
 
     python3 src/RimMandrake/Utils/owner_queue.py            # the list, one line each
     python3 src/RimMandrake/Utils/owner_queue.py --misrouted  # routed to him but not his
-    python3 src/RimMandrake/Utils/owner_queue.py --seat       # Relentless's tooling holds: the seat's to read and lift
+    python3 src/RimMandrake/Utils/owner_queue.py --seat       # the run store's tooling holds: the seat's to read and lift
 """
 import argparse
 import json
@@ -68,7 +68,7 @@ _certs_memo = {}
 
 
 def hold_of(rs):
-    """Relentless's current hold as a dict, or None (the store keeps a dict; anything else is no hold)."""
+    """The run store's current hold as a dict, or None (the store keeps a dict; anything else is no hold)."""
     h = (rs or {}).get("hold")
     return h if isinstance(h, dict) else None
 
@@ -162,7 +162,7 @@ def phase_wait(it):
 
 
 def tooling_hold(rs):
-    """A Relentless hold that is not his to lift, or None."""
+    """A run store hold that is not his to lift, or None."""
     h = hold_of(rs)
     if h is None or (rs or {}).get("status") != "held":
         return None
@@ -561,13 +561,13 @@ def read_view(now, path=None, fresh_s=VIEW_FRESH_S):
 
 
 def misrouted(items, rel):
-    """[(item, hold kind)] routed to him by the ledger but held by Relentless for a tooling reason."""
+    """[(item, hold kind)] routed to him by the ledger but held in the run store for a tooling reason."""
     return [(iid, tooling_hold(rel.get(iid)).get("kind")) for iid, it in sorted(items.items())
             if routed(it) and tooling_hold(rel.get(iid)) is not None]
 
 
 def seat_queue(rel):
-    """[(item, hold kind, why)] every tooling hold, whatever the ledger says: the seat's queue. Lift: relentless.py unhold."""
+    """[(item, hold kind, why)] every tooling hold, whatever the ledger says: the seat's queue. Lift: clear `hold` in the item's store state.json."""
     return [(iid, tooling_hold(rs).get("kind"), tooling_hold(rs).get("why") or "") for iid, rs in sorted(rel.items())
             if tooling_hold(rs) is not None]
 
@@ -580,7 +580,7 @@ def main():
     sys.path.insert(0, HERE)
     import fleet_mods
     evs, world = fleet_mods.ledger()
-    rel = fleet_mods.relentless_states(strict=True)     # a state it cannot read must fail, not drop that item's hold
+    rel = fleet_mods.run_store_states(strict=True)     # a state it cannot read must fail, not drop that item's hold
     if a.seat:
         for iid, kind, why in seat_queue(rel):
             print("%s\t%s\t%s" % (iid, kind, why))

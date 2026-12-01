@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fleet_mods.py — ledger readings shared by the status programs (`ledger`, `relentless_states`), plus receipts, mods worked on lately, the factory line.
+"""fleet_mods.py — ledger readings shared by the status programs (`ledger`, `run_store_states`), plus receipts, mods worked on lately, the factory line.
 
 FLEETWATCH_PAGE_SHRINK_LESS_BASH_MORE_MODS (owner, by card 2026-11-02): "there should be a lower section that has a
 list of all Mods worked on in the past week or so and where they stand. What was done? Each task that contributed to
@@ -17,7 +17,7 @@ that mod (one line)." Everything here is computed in Python. No page draws the r
   detached_done(hours)  finished detached dispatcher helpers (dispatcher/detached/*.json), the receipts' second source.
 
 Inputs (read-only): `git log origin/main --since=7.days --name-only` (one call), the rimflow ledger (model.read),
-the Relentless store (~/rm/runs/store), infrastructure/state/modcheck_status.json, src/*/*/About/About.xml.
+the run store (~/rm/runs/store, run_store.py), infrastructure/state/modcheck_status.json, src/*/*/About/About.xml.
 
     python3 src/RimMandrake/Utils/fleet_mods.py [--days 7]      # prints {"factory":…, "receipts":[…], "mods":[…]}
 """
@@ -299,7 +299,7 @@ def ledger():
     return evs, model.replay(evs)
 
 
-def relentless_states(strict=False):
+def run_store_states(strict=False):
     """Every item's state. strict: an item whose state cannot be read raises (a short list would drop its hold and its
     receipt, and read as true); otherwise it is skipped."""
     out = {}
@@ -357,7 +357,7 @@ def ledger_verdict(it):
 
 
 def check_of(item, it, rel):
-    """An item's blind-check verdict from the Relentless store, else the ledger; None = never checked."""
+    """An item's blind-check verdict from the run store, else the ledger; None = never checked."""
     return verdict_of(rel.get(item)) or (ledger_verdict(it) if it is not None else None)
 
 
@@ -373,7 +373,7 @@ def finish_mark(verdict, ok=True):
 
 
 def receipts(now, commits_by_item, rel, world, evs, detached_done=()):
-    """Rows (status Done/Ended) for items finished since local midnight: Relentless done_at today, plus finished
+    """Rows (status Done/Ended) for items finished since local midnight: the run store's done_at today, plus finished
     detached helper rows passed in. Each carries a `receipt` the page renders without thinking."""
     since = local_midnight(now)
     out = {}
@@ -383,7 +383,7 @@ def receipts(now, commits_by_item, rel, world, evs, detached_done=()):
         v = verdict_of(s)
         out[item] = {"item": item, "status": "Done", "glyph": finish_mark(v)[0],
                      "finished_at": int(s["done_at"]), "started": int(s.get("enrolled_at") or s["done_at"]),
-                     "relentless": True,
+                     "store": True,
                      "receipt": {"ok": v != "FAIL", "check": v,
                                  "outcome": outcome(commits_by_item.get(item, [])),
                                  "commits": sum(1 for c in commits_by_item.get(item, []) if real_files(c["files"])),
@@ -456,7 +456,7 @@ def waits_on(it, rs, evs=None, owner_wait=None):
     return ""
 
 
-HOLD_PLANS = {   # a Relentless tooling hold -> (who it waits on, what is planned); owner card 2026-11-03: every stuck line
+HOLD_PLANS = {   # a run store tooling hold -> (who it waits on, what is planned); owner card 2026-11-03: every stuck line
     # "says what is planned to unstick it and who it waits on"
     "proof_weak": ("the Conductor", "its proof kept reading weak; the Conductor rewrites the proof so a blind checker "
                                     "can rerun it, or drops the item"),
@@ -473,7 +473,7 @@ def first_sentence(text, cap=160):
     return t if len(t) <= cap else t[:cap].rsplit(" ", 1)[0] + " …"
 
 
-SNAG_PREFIX = re.compile(r"^\s*(?:relentless\s+)?snag\s+[a-z_]+\s*:\s*", re.I)
+SNAG_PREFIX = re.compile(r"^\s*(?:[a-z]+\s+)?snag\s+[a-z_]+\s*:\s*", re.I)
 ITEM_ID = re.compile(r"\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+){2,}\b")
 SLUG = re.compile(r"\b[a-z]+(?:_[a-z]+)+\b(?![.(/])")
 
@@ -514,7 +514,7 @@ def stuck_of(it, rs, evs=None, known=None, asks=None, owner_wait=None):
                                                  "result or a turn to certify"}
     h = owner_queue.tooling_hold(rs)
     if h is not None:
-        who, plan = HOLD_PLANS.get(h.get("kind"), ("the Conductor", "the Conductor reads why Relentless stopped and "
+        who, plan = HOLD_PLANS.get(h.get("kind"), ("the Conductor", "the Conductor reads why its runs stopped and "
                                                                     "decides the next step"))
         return {"waits": who, "plan": plan}
     if getattr(it, "blocked", False):
@@ -542,11 +542,11 @@ def stuck_of(it, rs, evs=None, known=None, asks=None, owner_wait=None):
     if status == "game":
         return {"waits": "a free game", "plan": "it runs on the first free game (game a or game b on Archmagi, or a SteveDesktop game); each game takes one test at a time"}
     if status == "retired":
-        return {"waits": "the Conductor", "plan": "Relentless stopped trying; the Conductor rewrites or drops it"}
+        return {"waits": "the Conductor", "plan": "its runs stopped trying; the Conductor rewrites or drops it"}
     if status == "blocked":
         return {"waits": "another item", "plan": "starts again by itself once the item it waits on is done"}
     if status == "held":        # his kind of hold not yet on the ledger: never 'you' until is_his says so
-        return {"waits": "Relentless", "plan": "it is being handed to you; it joins Needs you once the hand-over is "
+        return {"waits": "the pipeline", "plan": "it is being handed to you; it joins Needs you once the hand-over is "
                                                "on record"}
     return None
 
@@ -692,7 +692,7 @@ def mods(now, log, world, evs, rel, mc, folders, days=DAYS, needs=None):
 
 
 def factory(now, store=STORE):
-    """Header facts: factory ok or the plain reason it is not, running/target workers, Relentless tokens today (UTC)."""
+    """Header facts: factory ok or the plain reason it is not, running/target workers, run store tokens today (UTC)."""
     st = load_json(os.path.join(store, "staffing.json"), {})
     br = load_json(os.path.join(store, "breaker.json"), {})
     integ = load_json(os.path.join(store, "integrity.json"), {})
@@ -714,7 +714,7 @@ def factory(now, store=STORE):
 def gather(now, days=DAYS, detached_done=()):
     log = parse_log(git_log(days))
     evs, world = ledger()
-    rel = relentless_states(strict=True)
+    rel = run_store_states(strict=True)
     with open(MODCHECK) as f:      # unread, every mod would claim "modcheck not run": let the reading fail instead
         mc = json.load(f)
     folders = mod_folders()

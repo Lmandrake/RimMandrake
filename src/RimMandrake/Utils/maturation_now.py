@@ -474,7 +474,7 @@ def live_facts(mods):
         out["notes"] = [e for e in evs if isinstance(e, dict) and e.get("event") == "note"]
         out["titles"] = {k: str(getattr(v, "title", "") or "") for k, v in (world.items or {}).items()}
         out["closed"] = {k for k, v in (world.items or {}).items() if getattr(v, "state", None) in CLOSED_STATES}
-        rel = fleet_mods.relentless_states(strict=True)
+        rel = fleet_mods.run_store_states(strict=True)
         n = owner_queue.needs_you(world.items, rel, evs=evs, turns=owner_queue.designer_turns())
         out["intake"] = len(n["awaiting_designer"])
         out["questions"] = n["lines"]

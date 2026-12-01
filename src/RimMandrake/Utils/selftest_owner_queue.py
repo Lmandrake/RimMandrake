@@ -74,7 +74,7 @@ def mod_and_header_disagree_on_open_dependency():
         with open(mc, "w") as f:
             f.write("{}")
         with patch.multiple(M, ledger=lambda: (events, D.replay(events, strict=True)), git_log=lambda days: log,
-                            relentless_states=lambda **_: {}, mod_folders=lambda: {"Graffiti": "Graffiti"},
+                            run_store_states=lambda **_: {}, mod_folders=lambda: {"Graffiti": "Graffiti"},
                             factory=lambda now: {}, MODCHECK=mc), patch.object(Q, "designer_turns", return_value={}):
             report = M.gather(T0)
             mod = report["mods"][0]
@@ -169,17 +169,17 @@ check("misrouted lists tooling holds", [k for k, _ in Q.misrouted(items, rel)] =
 
 def run_main(*flags):
     """owner_queue's own main(), the flag parsing and printing included, on the fixture store: -> (exit code, lines)."""
-    saved = sys.argv, M.ledger, M.relentless_states, Q.designer_turns
+    saved = sys.argv, M.ledger, M.run_store_states, Q.designer_turns
     cli_items = dict(items, M_STRIKES=it("owner"))
     cli_rel = dict(rel, M_STRIKES=held("strikes", "3 strikes"))
-    sys.argv, M.ledger, M.relentless_states = ["owner_queue.py"] + list(flags), (lambda: ([], NS(items=cli_items))), (lambda **_: cli_rel)
+    sys.argv, M.ledger, M.run_store_states = ["owner_queue.py"] + list(flags), (lambda: ([], NS(items=cli_items))), (lambda **_: cli_rel)
     Q.designer_turns = lambda root=None: {}  # the live Designer queue is not the fixture's (it leaked real turns in, 2026-11-05)
     out = io.StringIO()
     try:
         with contextlib.redirect_stdout(out):
             rc = Q.main()
     finally:
-        sys.argv, M.ledger, M.relentless_states, Q.designer_turns = saved
+        sys.argv, M.ledger, M.run_store_states, Q.designer_turns = saved
     return rc, out.getvalue().splitlines()
 
 
@@ -213,7 +213,7 @@ RZ = {"Z": {"status": "done", "done_at": 1999999000, "enrolled_at": 1999998000, 
 rc = M.receipts(2000000000, {}, RZ, W, [], [{"item": "Z", "status": "Done", "started": 1999998500, "finished_at": 1999999500}])
 check("a newer detached run beats an older Relentless one", len(rc) == 1 and rc[0]["finished_at"] == 1999999500)
 rc = M.receipts(2000000000, {}, RZ, W, [], [{"item": "Z", "status": "Done", "started": 1999997000, "finished_at": 1999999500}])
-check("an older run finishing later does not", len(rc) == 1 and rc[0].get("relentless"))
+check("an older run finishing later does not", len(rc) == 1 and rc[0].get("store"))
 
 # RUNNING_PAGE_FIX_REVIEW_LEFTOVERS: an answered item leaves the list; a later routing gives it back
 evs = [{"event": "file", "needs": "owner", "seat": "OWNER"}, {"event": "note", "seat": "BENCH", "text": "t"}, {"event": "note", "seat": "OWNER", "text": "RULED"},

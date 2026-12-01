@@ -162,11 +162,11 @@ def open_items(world, seat, now):
 
 
 def owner_pending(world, evs):
-    """owner_queue.needs_you over the ledger and Relentless's holds: the status board's own answer."""
+    """owner_queue.needs_you over the ledger and the run store's holds: the status board's own answer."""
     try:
         import owner_queue
         import fleet_mods
-        rel = fleet_mods.relentless_states()
+        rel = fleet_mods.run_store_states()
         n = owner_queue.needs_you(world.items, rel, questions=owner_queue.load_questions(), evs=evs,
                                   turns=owner_queue.designer_turns())
     except Exception as e:      # noqa: BLE001  a reader that fails says so; it never reads as "nothing waits"
@@ -241,7 +241,7 @@ def next_lines(world, evs, seat, now):
 
 
 def build(seat, evs=None, world=None, now=None):
-    """-> the file's text, at most MAX_LINES lines. Pure over (seat, events, now) apart from the Relentless store."""
+    """-> the file's text, at most MAX_LINES lines. Pure over (seat, events, now) apart from the run store."""
     if evs is None:
         ledger_head()
         evs = model.read()
