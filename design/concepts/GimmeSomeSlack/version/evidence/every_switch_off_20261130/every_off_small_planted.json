@@ -1,0 +1,113 @@
+{
+ "scene": "ST5_every_switch_off_vanilla_power",
+ "status": "FAIL",
+ "rows": [
+  {
+   "id": "SC_every_off_read_back",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "switches": 25,
+    "notOff": {},
+    "plantedKeptOn": [
+     "enabled"
+    ]
+   }
+  },
+  {
+   "id": "SC_every_off_lamp_powered",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "lamp": [
+     23,
+     166
+    ],
+    "powerOn": true,
+    "poweredAfterTicks": 210,
+    "net": {
+     "success": true,
+     "cmd": "net",
+     "x": 23,
+     "z": 166,
+     "net": -1,
+     "things": [
+      {
+       "id": 33709,
+       "def": "StandingLamp",
+       "faction": "New Arrivals",
+       "net": 1789563244,
+       "compNet": 1789563244,
+       "powerOn": true,
+       "outputW": -30,
+       "wantsOn": true,
+       "needsPowerOverlay": false,
+       "connectParent": 33708
+      }
+     ],
+     "_probeSerial": 21
+    }
+   }
+  },
+  {
+   "id": "SC_every_off_vanilla_art",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "invisibleApplied": true,
+    "spawnedConduitTexture": "ConduitTransparent",
+    "layerVisible": true,
+    "layerVerts": 1336,
+    "texPaths": {
+     "PowerConduit": "RimMandrake/GimmeSomeSlack/ConduitTransparent",
+     "WaterproofConduit": "RimMandrake/GimmeSomeSlack/ConduitTransparent"
+    },
+    "decals": {
+     "Plug": 2
+    }
+   }
+  },
+  {
+   "id": "SC_every_off_no_new_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": [],
+    "newLines": 0
+   }
+  },
+  {
+   "id": "SC_every_off_restored",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "moved": {},
+    "switches": 25
+   }
+  },
+  {
+   "id": "SCENE_sc_every_switch_off",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "rows": {
+     "SC_every_off_read_back": [
+      "PASS"
+     ],
+     "SC_every_off_lamp_powered": [
+      "PASS"
+     ],
+     "SC_every_off_vanilla_art": [
+      "FAIL"
+     ],
+     "SC_every_off_no_new_errors": [
+      "PASS"
+     ],
+     "SC_every_off_restored": [
+      "PASS"
+     ]
+    }
+   }
+  }
+ ]
+}

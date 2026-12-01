@@ -1235,3 +1235,105 @@ def wall_lamp_looks(B, V, rows, log):
         B.probe("set:enabled=True")
     V.row(rows, "SC_wall_lamp_shot", "UNMEASURED", "LOOK",
           {"shot": dst, "judge": "each wall lamp reads as its look's wall lamp, hung on its wall, from north, east, west and south"})
+
+
+EVERY_OFF_ROWS = ["SC_every_off_read_back", "SC_every_off_lamp_powered", "SC_every_off_vanilla_art", "SC_every_off_no_new_errors",
+                  "SC_every_off_restored"]
+_SETTINGS_TYPES = (("RimMandrake.GimmeSomeSlack.GimmeSomeSlackSettings", "Source/GimmeSomeSlackMod.cs", "probe"),
+                   ("RimMandrake.GimmeSomeSlack.Aerial.AerialSettings", "Source/Aerial/AerialSettings.cs", "ap"))
+
+
+def _switch_fields(src_path):
+    """Every feature switch of one settings class, read from its source: each `public static bool` and enum field
+    (ShockReach). AerialSettings.fallenWireShock is a mirror that SyncDerived writes from shockReach, so it is read, never set."""
+    import re
+    text = open(src_path, encoding="utf-8").read()
+    bools = re.findall(r"public static bool (\w+)\s*=", text)
+    enums = re.findall(r"public static (ShockReach) (\w+)\s*=", text)
+    return [(f, "bool") for f in bools if f != "fallenWireShock"] + [(f, t) for t, f in enums]
+
+
+def every_switch_off(B, V, rows):
+    """sc_every_switch_off (bar every_switch_off_vanilla_power, 0.3.0): every feature switch of both settings classes off
+    (each bool False, shockReach None), read back off; then a battery, a conduit run and a standing lamp built on a cleared
+    site. Rows: the lamp is powered over the conduit (AerialProbe net:), the cord census reads vanilla conduit art and no
+    cord layer drawn, Player.log gains no error line, and every switch is put back to its value before the scene.
+    Rows: EVERY_OFF_ROWS. Planted control (the can-fail): GSS_PLANT_KEEP_ON=<field> leaves that switch at its value and out of the
+    read-back, as a mod whose 'every switch off' left one feature on would; with GSS_PLANT_KEEP_ON=enabled the art row reads FAIL."""
+    import os
+    keep_on = set(filter(None, (os.environ.get("GSS_PLANT_KEEP_ON") or "").split(",")))
+    gss = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
+    base = max([e.get("Sequence") or 0 for e in lg0] or [0])
+    before, fields = {}, []
+    for tn, src, door in _SETTINGS_TYPES:
+        for f, kind in _switch_fields(os.path.join(gss, src)):
+            if door == "probe" and f in keep_on:
+                continue
+            fields.append((tn, door, f, kind))
+            before[(tn, f)] = B.call("jawa/mod_settings_field", typeName=tn, action="get", field=f).get("value")
+
+    def off_value(kind):
+        return "None" if kind == "ShockReach" else "False"
+
+    def put(values):
+        """values: {(type, field): value}; the cord class in one setmany (one Apply), the aerial class one set each."""
+        cord = ["%s=%s" % (f, values[(tn, f)]) for tn, door, f, k in fields if door == "probe" and (tn, f) in values]
+        if cord:
+            B.probe("setmany:" + ";".join(cord))
+        for tn, door, f, k in fields:
+            if door == "ap" and (tn, f) in values:
+                B.ap("set:%s=%s" % (f, values[(tn, f)]))
+
+    def read():
+        return {(tn, f): B.call("jawa/mod_settings_field", typeName=tn, action="get", field=f).get("value") for tn, door, f, k in fields}
+
+    try:
+        put({(tn, f): off_value(k) for tn, door, f, k in fields})
+        now = read()
+        not_off = {"%s.%s" % (tn.rsplit(".", 1)[1], f): now[(tn, f)] for tn, door, f, k in fields
+                   if str(now[(tn, f)]) not in ("False", "false", "None")}
+        V.row(rows, "SC_every_off_read_back", "PASS" if fields and not not_off else "FAIL", "HARNESS",
+              {"switches": len(fields), "notOff": not_off, "plantedKeptOn": sorted(keep_on)})
+        x, z = SC0
+        _site(B, V)
+        bat, lamp = (x, z), (x + 9, z + 1)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % bat, faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops=V.ops("PowerConduit", _line(x + 1, z, x + 9, z)), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="StandingLamp:%d,%d,0" % lamp, faction="player", wipeExisting=False)
+        B.ticks(3)
+        _fill(B, (x - 2, z - 2, 14, 6))
+        B.ticks(6)
+        from validation_aerial import observed_power
+        # a freshly built consumer reads PowerOn false for ~100-170 ticks until vanilla's net switches it on (measured here
+        # 2026-11-30: still off at 60 ticks with default settings), so wait on that, up to 600 ticks, and record the wait
+        waited, on, net = 0, None, {}
+        while waited <= 600:
+            net = B.ap("net:%d,%d" % lamp)
+            on = observed_power(net, "StandingLamp")
+            if on is not False:
+                break
+            B.ticks(30)
+            waited += 30
+        valid = not not_off
+        V.row(rows, "SC_every_off_lamp_powered", ("PASS" if on is True else "FAIL" if on is False else "UNMEASURED") if valid else "UNMEASURED",
+              "MOD" if on is not None and valid else "HARNESS", {"lamp": list(lamp), "powerOn": on, "poweredAfterTicks": waited, "net": net})
+        c = B.probe("census")
+        tp = c.get("texPaths") or {}
+        vanilla = (c.get("success") is not False and not c.get("invisibleApplied") and bool(tp) and all(v != V.TRANSPARENT for v in tp.values())
+                   and c.get("spawnedConduitTexture") not in (None, "ConduitTransparent") and not c.get("layerVisible")
+                   and not (c.get("layerVerts") or 0))
+        V.row(rows, "SC_every_off_vanilla_art", ("PASS" if vanilla else "FAIL") if valid else "UNMEASURED", "MOD" if valid else "HARNESS",
+              {k: c.get(k) for k in ("invisibleApplied", "spawnedConduitTexture", "layerVisible", "layerVerts", "texPaths", "decals")})
+        lg = B.call("rimbridge/list_logs", limit=500, minimumLevel="warning")
+        new = [e for e in lg.get("logs") or [] if (e.get("Sequence") or 0) > base]
+        errs = [str(e.get("Message"))[:300] for e in new if str(e.get("Level", "")).lower() in ("error", "exception")]
+        V.row(rows, "SC_every_off_no_new_errors", ("PASS" if not errs else "FAIL") if lg.get("success") is not False else "UNMEASURED",
+              "MOD", {"errors": errs[:5], "newLines": len(new)})
+    finally:
+        put(before)
+        after = read()
+        moved = {"%s.%s" % (tn.rsplit(".", 1)[1], f): [before[(tn, f)], after[(tn, f)]] for tn, door, f, k in fields
+                 if str(before[(tn, f)]) != str(after[(tn, f)])}
+        V.row(rows, "SC_every_off_restored", "PASS" if not moved else "FAIL", "HARNESS", {"moved": moved, "switches": len(fields)})
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % SITE, categories="All")

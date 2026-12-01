@@ -561,7 +561,18 @@ for rid, leaves in proof_leaves.ROW_LEAVES.items():
 _committed = json.load(open(C + "version/test_table.json"))
 CARRIED = sorted(k for k in _committed["tests"] if k not in tests)
 for k in CARRIED:
-    tests[k] = _committed["tests"][k]
+    tests[k] = dict(_committed["tests"][k])
+    # a carried in-game row re-reads whether its entry is in the code: a run that writes the entry flips it to runnable
+    # (RIMMANDRAKE_RECHECK_SLACK_CARRIED_ENTRY_ROWS_NEVER_FLIP, 0.3.0 Stage 3, 2026-11-30: sc_every_switch_off stayed ABSENT)
+    _t = tests[k]
+    if _t.get("kind") != "offline" and _t.get("entry") and _t.get("file") and os.path.exists(_t["file"]):
+        # an entry named for its file's stem is the whole script (live_probes/cord_entry_pump_live.py), present with its file
+        _ex = (os.path.splitext(os.path.basename(_t["file"]))[0] == _t["entry"] or
+               re.search(r"^\s*def %s\(" % re.escape(_t["entry"]), open(_t["file"]).read(), re.M) is not None)
+        if _ex != bool(_t.get("entry_exists")):
+            _t["entry_exists"] = _ex
+            _t["runs_today"] = dict(ran=False, why="live: this run is offline only; entry %s in the code" % ("exists" if _ex else "ABSENT"))
+            _t.pop("command_note", None) if _ex else None
 for _b in _committed["bars"]:
     for _s in _b["supports"]:
         if _s in CARRIED:
@@ -569,6 +580,21 @@ for _b in _committed["bars"]:
     for _d in _b["decides"]:
         if _d in CARRIED:
             OFF_DECIDES.setdefault(_b["id"], []).append(_d)
+# ---- keep: a row this script makes keeps every field the committed table holds for it, except what this script measures
+# (entry_exists, runs_today). Later runs set testq, cheaper_why, claims, kind (the full list is retired) and the like on the
+# committed table by hand; a remake dropped them all (198 testq blocks, 4 cheaper_why, 2026-11-30, 0.3.0 Stage 3,
+# RIMMANDRAKE_RECHECK_SLACK_CARRIED_ENTRY_ROWS_NEVER_FLIP).
+MEASURED = ("entry_exists", "runs_today")
+for k, t in tests.items():
+    if k in CARRIED or k not in _committed["tests"]:
+        continue
+    for f, v in _committed["tests"][k].items():
+        if f not in MEASURED:
+            t[f] = v
+    if t.get("kind") == "live_minimal":
+        t.pop("why_full_list", None)
+    if t.get("entry_exists"):
+        t.pop("command_note", None)
 print("carried from the committed table:", ", ".join(CARRIED) or "none", flush=True)
 
 # ---- bars ----
@@ -639,6 +665,22 @@ for bid in ids:
         any_test_runnable_today=any(runnable(t) for t in decides + sup),
         any_decider_runnable_today=any(runnable(t) for t in decides)))
 
+# ---- keep (bars): a bar keeps every field the committed table holds for it (decides, supports, held, new_in, changed_in and
+# the like, set by later runs), and its runnable and green flags are measured again from those deciders
+BAR_MEASURED = ("offline_green_today", "every_decider_runnable_today", "any_test_runnable_today", "any_decider_runnable_today")
+_cbars = {b["id"]: b for b in _committed["bars"]}
+for b in bars:
+    for f, v in (_cbars.get(b["id"]) or {}).items():
+        if f not in BAR_MEASURED:
+            b[f] = v
+    dec = [t for t in b["decides"] if t in tests]
+    off_dec = [t for t in dec if tests[t]["kind"] == "offline"]
+    b["offline_decides"] = off_dec
+    b["offline_green_today"] = bool(off_dec) and all(tests[t]["runs_today"].get("result") == "PASS" for t in off_dec)
+    b["every_decider_runnable_today"] = bool(b["decides"]) and len(dec) == len(b["decides"]) and all(runnable(t) for t in dec)
+    b["any_test_runnable_today"] = any(runnable(t) for t in dec + [t for t in b["supports"] if t in tests])
+    b["any_decider_runnable_today"] = any(runnable(t) for t in dec)
+
 corr = []
 S_TXT = {s["id"]: json.dumps(s) for s in scn["scenes"]}
 for gid, where, needles in CORRECTIONS:
@@ -667,7 +709,7 @@ json.dump(out, open(C + "version/test_table.json", "w"), indent=1)
 def rt(t):
     r = t["runs_today"]
     if r.get("ran"):
-        return "%s rc=%s %ss" % (r["result"], r["rc"], r["seconds"])
+        return "%s rc=%s %ss" % (r["result"], r.get("rc", "?"), r.get("seconds", "?"))   # a row recorded by hand may lack rc/seconds
     if t["kind"] == "offline":
         return "SPECIFIED"
     return "entry %s" % ("exists" if t.get("entry_exists") else "ABSENT")

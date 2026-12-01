@@ -2207,7 +2207,9 @@ SCENE_OWN_ROWS = {"sc_cords_under_items": "UNDER_ROWS",
                   "sc_switch_light": "SWITCH_LIGHT_ROWS",
                   # 0.2.0 MINOR (bars restyle_whole_line, look_menu_icons, wall_lamp_takes_looks)
                   "sc_restyle_whole_line": "RESTYLE_LINE_ROWS", "sc_look_menu_icons": "LOOK_ICON_ROWS",
-                  "sc_wall_lamp_looks": "WALL_LAMP_ROWS"}
+                  "sc_wall_lamp_looks": "WALL_LAMP_ROWS",
+                  # 0.3.0 MINOR (bar every_switch_off_vanilla_power)
+                  "sc_every_switch_off": "EVERY_OFF_ROWS"}
 
 
 def scene_rows_for(sid, scenes=None, row_leaves=None):
@@ -2416,7 +2418,12 @@ def scene_wall_lamp_looks(B, V, rows):
     UNMEASURED until a judge reads the capture)."""
     return _own_scene("sc_wall_lamp_looks", "wall_lamp_looks", B, V, rows, [])
 
-ONE_SCENES = ("scene_switch_off_ends", "scene_pole_icons_loaded", "scene_pole_south_of_tree", "scene_no_roof_over_pole", "scene_switch_light",
+def ST5_every_switch_off_vanilla_power(B, V, rows):
+    """0.3.0 sc_every_switch_off (bar every_switch_off_vanilla_power): scene_rows.every_switch_off, decided by EVERY_OFF_ROWS.
+    validation.py --scene ST5_every_switch_off_vanilla_power (game up on the gimmesomeslack tier, bridge held)."""
+    return _own_scene("sc_every_switch_off", "every_switch_off", B, V, rows)
+
+ONE_SCENES = ("ST5_every_switch_off_vanilla_power", "scene_switch_off_ends", "scene_pole_icons_loaded", "scene_pole_south_of_tree", "scene_no_roof_over_pole", "scene_switch_light",
               "scene_restyle_whole_line", "scene_look_menu_icons", "scene_wall_lamp_looks")
 
 
