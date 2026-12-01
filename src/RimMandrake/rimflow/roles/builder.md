@@ -163,7 +163,7 @@ consort with the builder until after his decision. This seems like a way faster 
   judge.
 - You keep the game for the whole of this. Release it when the last judge has decided.
 - Write each decision on the row that it judged (`observed`, with the path of the judge's record). The decision is
-  evidence for your run. It replaces no stage. These blind boundaries stay as they are, each run started fresh: the
+  evidence for your run. The decision replaces no stage. These blind boundaries stay as they are, each run started fresh: the
   one blind round of a version (Stages 4 and 5), the fresh reader of a code fix, the examiner, the challenger and the
   coverage judge. A resume never crosses them.
 - How to start the judge without leaving the game:
@@ -174,11 +174,12 @@ consort with the builder until after his decision. This seems like a way faster 
     captures and state reads, and it changes nothing in the game before its decision. After a refusal, continue the
     same judge with SendMessage for its questions and its fix. A detached run counts its subagents on its own
     allowance (`slot_rules.json` `role_runs`, `rm-detached-`), not on the Conductor's.
-  - What it costs: one fresh Opus context for each judge (rm-judge loads no `CLAUDE.md`), plus the images that it
-    reads. It costs no game time, no clone and no launch.
-  - A detached run (`detached_helper.py launch`) that reads the captures is the other route. It costs a launch, a clone
-    and a full session start, it cannot read the game, and your run has no foreground wait for its end. Use it only
-    when your run has no Agent tool and the game can be released first.
+  - The cost of this route: one fresh Opus context for each judge (rm-judge loads no `CLAUDE.md`), plus the images
+    that the judge reads. This route costs no game time, no clone and no launch.
+  - A detached run (`detached_helper.py launch`) that reads the captures is the other route. A detached judge costs a
+    launch, a clone and a full session start. A detached judge cannot read the game, and your run has no foreground
+    wait for the end of that run. Use this route only when your run has no Agent tool and the game can be released
+    first.
   - The subagent definitions rm-bridge and rm-fixer have no Agent tool. When one of them drives the game, the run that
     started it starts the judge after it returns, while that run still holds the game.
 <!-- fresh-judge: end -->

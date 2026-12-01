@@ -3558,8 +3558,8 @@ build run did it by its own choice (ArchSmall, the fallen-wire scene, 11:51 PM P
 
 - A run that holds a game with a scene staged, and has a thing in it to judge, starts a fresh judge then: a run that
   did not make the work. The game is not reloaded and the scene is not staged again.
-- The fresh judge gets the captures, the state reads and the bar. It does not get the builder's reasoning, theory or
-  verdict, and it has no exchange with the builder, before it decides. That is his one condition.
+- The fresh judge gets the captures, the state reads and the bar. Before its decision, the fresh judge gets none of
+  the builder's reasoning, theory or verdict, and has no exchange with the builder. This is his one condition.
 - After its decision, a judge that refuses may ask the builder questions, find the fix and make it in the same game,
   test first. A new fresh judge checks each repair, under the same condition.
 - The builder keeps the game for the whole of this, and releases it when the last judge has decided.
@@ -3574,16 +3574,17 @@ build run did it by its own choice (ArchSmall, the fallen-wire scene, 11:51 PM P
   run's own Agent tool with an `rm-judge` subagent (no reload, no clone, no launch; its commands run under the run's
   game lock), or a detached run that reads the captures (only when the run has no Agent tool). The Sitting's agent
   file (`.claude/agents/rm-testpilot.md`) got the Agent tool for this. Check: `selftest_fresh_judge_beside_game.py`.
-- **The measure.** The count of mod returns from the blind challenge and from the in-game stage for a fault that a
-  judge beside the game could have seen. Read it from the stage records:
+- **The measure.** The measure is a count of mod returns from the blind challenge and from the in-game stage. A
+  return counts when a judge beside the game could have seen its fault. Read the count from the stage records:
   - a return is a move in `moves` of `design/concepts/<Mod>/version/stage_record.json` (and of each
     `stage_record_<version>.json`) whose `from` is `blind_challenge` or `in_game` and whose `to` is `offline_build`,
     `blind_challenge` or `in_game` (the roads back, `ROADS_BACK` in `maturation.py`);
   - for a return from `in_game`, take the checks with a `FAIL` row and outcome `MOD FAILURE` in that visit's
     `version/in_game/visit_<n>/rows.jsonl`; for a return from `blind_challenge`, take the live checks that its
     Problems (named in the move's `why`) name;
-  - the return counts when one of those checks has a row in `version/in_game/early_rows.jsonl` of the same version,
-    from before the move's `at`, written by a run that held a game with that scene staged (its `unit`);
+  - the return counts when one of those checks has an earlier row in `version/in_game/early_rows.jsonl`. That row is
+    of the same version and from before the move's `at`. A run that held a game with that scene staged wrote that row
+    (its `unit`);
   - compare the count for the versions built before 2026-12-01 with the count after. A falling count says the step
     works. No tool reads it yet; read it by hand from those files, and file a tool only when a decision waits on it.
 
