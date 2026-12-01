@@ -718,3 +718,36 @@ Outcome: CLEAN
   - `python3 src/RimMandrake/Utils/boundary_check.py` — PASS (exit 0 across all registered boundary pages)
 - Notes: Read `boundary_check.py` (244 lines) and `selftest_boundary_check.py` (272 lines) whole, including `_offline_names` CLI-option guard detection, `PLANNED:` / `(PLANNED: <ITEM>)` staged-promise support, and `boundary_pages.d/` loading. No bugs found.
 - Clean marks recorded: `src/RimMandrake/Utils/boundary_check.py`, `src/RimMandrake/Utils/selftest_boundary_check.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds c8fa00c5dfb4c5202507aa2670e35583afbe79a7` exits 0.
+
+## RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES
+- Date: 2026-12-01 00:04 PST
+- Fix commit: ca4ee835b917
+- Files read:
+  - `src/RimMandrake/rimflow/role_launch.py`
+- Verdict: PROBLEM (fixed + regression test + flagged on branch `outside-review/RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES`)
+- What: In `role_launch.py::decide_roles`, line 1608 explicitly clears `cfg.update(daily_token_cap=None, token_aware=False)` when `cfg.get("runner") == "codex"`, so Codex runs are not governed by Claude's `daily_token_cap`. However, line 1829 read `daily = role.get("daily_token_cap")` instead of `cfg.get("daily_token_cap")`, bypassing line 1608. On a role with `daily_token_cap` (both `Designer` and `DesignerCodex` have `8000000` in `dispatcher_schedule.json`) and a Codex `run_now` after Claude spend earlier that day, `decide_roles` refused the Codex run with `role:<name>:cap` when `caps_advisory=False` and raised a false `role:<name>:overspend_day` alarm when `caps_advisory=True`. Added `test_codex_run_ignores_claude_daily_token_cap` in `src/RimMandrake/rimflow/selftest_role_launch.py` (observed 2/2 failures before the fix), changed line 1829 to `daily = cfg.get("daily_token_cap")`, and observed 0 failures after.
+- Checks run:
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch.py` — FAIL (2/2 on new test before fix), PASS (0 failures after fix; plain and `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch_decide_mut.py` — ALL OK
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_caps_advisory.py` — PASS (0 failures)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_role_launch_reject_routes.py` (with temp `RM_CONTROL_DB`/`RM_MATURATION_DISPATCH_DIR`) — PASS (0 failures)
+  - `selftest_role_launch_floor_names.py`, `selftest_role_launch_cause_book_harden.py`, `selftest_role_launch_long_prompt.py`, `selftest_role_unitstate_notfound.py`, `selftest_role_resume_account.py`, `selftest_role_run_now.py`, `selftest_role_start_package.py`, `selftest_role_tokens.py`, `selftest_role_transcript_tokens.py`, `selftest_role_degraded_reading.py`, `selftest_role_run_cost.py`, `selftest_role_clone_level.py`, `selftest_role_ops_budget_measured.py`, `selftest_run_now_levels_role_clone.py`, `selftest_stage5_program.py`, `selftest_run_void.py`, `selftest_void_counters.py` — PASS
+- Machine notes: `selftest_role_launch_props.py` skipped (`hypothesis` not installed); `selftest_role_unit_stamp.py` and `selftest_codex_runner.py` hit macOS read-only `/mnt` and `/private/var` symlink differences.
+- Flag recorded: `src/RimMandrake/rimflow/role_launch.py` (`infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ca4ee835b917` exits 0.
+- Landed: branch `outside-review/RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES` (changes code + test; awaits Conductor review).
+
+## RIMMANDRAKE_READ_FIX_CE4E9B70EF_WITH_FRESH_EYES
+- Date: 2026-12-01 00:10 PST
+- Fix commit: ce4e9b70ef
+- Files read:
+  - `design/concepts/GimmeSomeSlack/version/make_test_table.py`
+  - `src/RimMandrake/GimmeSomeSlack/northstar/scene_rows.py`
+  - `src/RimMandrake/GimmeSomeSlack/validation.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile` on all 3 files — PASS
+  - `RM_UNDER_SELFTEST=1 python3` on `selftest_gss_look_scenes.py`, `selftest_gss_review_leftovers.py`, `selftest_gss_weakclose_guards.py`, `selftest_gss_switch_light_scene.py`, `northstar/selftest_gss_proof_leaves.py`, `northstar/selftest_gss_scenes_gate_rows.py`, `northstar/selftest_gss_small_scenes.py`, `northstar/selftest_gss_texpath.py`, `northstar/selftest_gss_wall_end_rows.py`, `northstar/selftest_live_stub_joins_probe.py` — ALL PASS
+  - Direct verification of `validation.scene_rows_for("sc_every_switch_off")` (`EVERY_OFF_ROWS`) and `scene_rows._switch_fields` on both settings classes — PASS
+- Machine notes: `selftest_gss_proof_drivers.py` passed every check except `t_97` (macOS read-only `/mnt`); `northstar/selftest_proof_all.py` passed all unit checks before `load_catalog("design")` (`numpy` / `design_spec` absent on macOS).
+- Notes: Read all 3 files whole (`make_test_table.py` 775 lines, `scene_rows.py` 1339 lines, `validation.py` 2528 lines), including `every_switch_off`, `ST5_every_switch_off_vanilla_power`, `EVERY_OFF_ROWS`, and `make_test_table.py`'s carried-row entry re-check and field-preservation loops. No bugs found.
+- Clean marks recorded: `design/concepts/GimmeSomeSlack/version/make_test_table.py`, `src/RimMandrake/GimmeSomeSlack/northstar/scene_rows.py`, `src/RimMandrake/GimmeSomeSlack/validation.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds ce4e9b70ef` exits 0.
