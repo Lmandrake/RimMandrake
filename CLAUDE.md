@@ -770,8 +770,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 ## A small change can land after an offline check
 
-- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`. It runs the related offline checks and one blind
-  review of the change. A review repair gets one fresh read.
+- Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`.
+  A Tweak runs the related offline checks and one blind review of the change. A review repair gets one fresh read.
 - A Tweak adds zero bars and keeps the version, stage and walk state. Its receipt is in the mod's folder. A gathered
   walk is optional. Deeper checks stay in the receipt for a later large change.
 - Take an eligible new bar and station through fast add. Take failed bars, higher-risk changes and live evidence
