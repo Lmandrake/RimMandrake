@@ -1220,3 +1220,31 @@ Outcome: CLEAN
 - what: `outside_review_lander.py` keeps all 11 promises of `design/specs/2026-11-30-outside-review-lander/boundary.md`. Test gap (Reason 2) in `selftest_outside_review_lander.py` for promise `the-log-never-loses-a-line`: two explicit clauses ("A branch that rewrote its log gives no entry, and the reading names it" and "A log that differs only in its last newline counts as the same lines") had no test — removing `tip[:len(base)] != base` in `log_block()` or dropping trailing-newline normalization in `log_lines()` left all 11 tests green. Added both cases in `t_the_log_never_loses_a_line` (commit `5cceed4c60`), confirmed each planted fault FAILS its new check and real code PASSES (`ALL PASS`, `boundary_check.py`: 11 of 11), and marked `boundary.md` and `selftest_outside_review_lander.py` clean (`new_machinery_review.py holds` exited 0).
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), and test change goes on branch for Conductor review per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_0513DD6254_WITH_FRESH_EYES   Tue Dec  1 12:32:07 PST 2026
+- files: src/RimMandrake/rimflow/start_check.py, src/RimMandrake/rimflow/model.py
+- result: CLEAN
+- what: Read `start_check.py` (222 lines) and `model.py` (3,423 lines) whole along with `design/specs/2026-11-30-one-start-check/boundary.md`, `selftest_start_check.py`, and `design/specs/2026-11-18-pipeline-control-surface/boundary.md`. Verified `boundary_check.py` (8 of 8 and 40 of 40 promises covered), `selftest_start_check.py` (8 of 8 pass), and `selftest_control.py` (PASS). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_83CDE6F568_WITH_FRESH_EYES   Tue Dec  1 12:32:07 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs, src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_MapComponent_Aerial.cs, src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs, src/RimMandrake/GimmeSomeSlack/review/station_048_rejoin.py
+- result: CLEAN
+- what: Read all four files whole (`CompAerialAnchor.cs`, `RM_MapComponent_Aerial.cs`, `AerialSelfTest.cs`, `station_048_rejoin.py`). Verified `ClearRejoinedCuts` walks up spans and unlinks rejoined cut spans, `TryAutoLink` counts only true orphans (`cutPartner == -1`), `station_048_rejoin.py` compiles cleanly and restores settings in `finally`, and `selftest_gimmesomeslack.py` passed (`6022/6022 checks passed`, including all 5,832 `RejoinClearsCut` cases). Marked all four clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_824A12E448_BLIND   Tue Dec  1 12:32:07 PST 2026
+- files: design/specs/2026-12-01-work-router/boundary.md, src/RimMandrake/rimflow/work_router.py
+- result: CLEAN
+- what: Read `boundary.md` (39 lines), `work_router.py` (854 lines), and `selftest_work_router.py` (261 lines) whole. Verified `boundary_check.py` (11 of 11 promises covered), `selftest_work_router.py` (`11 promises passed`), and live read-only `work_router.py page` (exit 0). Marked both clean; `new_machinery_review.py holds` exited 0.
+- landed: main
+- machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND   Tue Dec  1 12:32:07 PST 2026
+- files: src/RimMandrake/rimflow/fixtures/settings/rimflow/item_exam.json, src/RimMandrake/rimflow/fixtures/settings/rimflow/stage_dispute.json
+- result: COULD NOT LOOK
+- what: Sixteen of the ticket's eighteen files already hold clean records (`holds` exits 0). The remaining two files do not exist on disk; `new_machinery_review.py holds` exited 1 with `UNREVIEWABLE  src/RimMandrake/rimflow/fixtures/settings/rimflow/item_exam.json  (no such file under the repo root)` and `UNREVIEWABLE  src/RimMandrake/rimflow/fixtures/settings/rimflow/stage_dispute.json  (no such file under the repo root)`.
+- landed: main
+- machine: nothing
