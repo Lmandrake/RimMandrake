@@ -3179,11 +3179,11 @@ def remote_stop(target, mode, why, root=None, runner=subprocess.run, end=False):
 
 
 HOST_RUNNER = None      # a test's stand-in for subprocess.run of the host stops; a test process with none sends none
-SSH_UNREACHED = 255     # ssh's own exit code when it reached no host (the host's command never ran)
+SSH_UNREACHED = 255     # ssh lost transport, including when the reply never arrived
 
 
-def host_stops(target, mode, why, end=False, runner=None, env=None):
-    """A stop of an item or a scope reaches each host: each host with a door (run_host.HOSTS) runs its own `./pipe
+def host_stops(target, mode, why, end=False, runner=None, env=None, idem=None):
+    """A stop of an item or a scope reaches each host: each host with a stop door (run_host.STOP_HOSTS) runs its own `./pipe
     stop <target>` (run_host.scope_stop_argv), and that host's store finds its own runs of the scope, a run that this
     machine holds no record of included. On 2026-12-01 a stop of item:RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_
     CODEX_FOR_HIS_CARD (ct_000415) said "no run live" here while that item's bundle run lived on SteveDesktop 19 more
@@ -3202,24 +3202,25 @@ def host_stops(target, mode, why, end=False, runner=None, env=None):
         runner = subprocess.run
     me = run_host._norm(socket.gethostname())
     ok, lines = True, []
-    for key in sorted(run_host.HOSTS):
+    for key in sorted(run_host.STOP_HOSTS):
         name = run_host.NAMES.get(key, key)
         if key == me:
             continue
-        argv = run_host.scope_stop_argv(key, target, mode, why, end=end)
+        argv = run_host.scope_stop_argv(key, target, mode, why, end=end, idem=idem)
         try:
             r = runner(argv, capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)  # budget: class=call
             rc, said = r.returncode, ((r.stdout or "") + (r.stderr or "")).strip()
         except Exception as e:  # noqa: BLE001 - could not look: its runs are not known stopped
             rc, said = None, "%s: %s" % (type(e).__name__, e)
         head = " ".join((said.splitlines() or ["(the host said nothing)"])[0].split())
-        if rc == 0:
+        if rc == 0 and said:
             lines.append("on %s: %s" % (name, head[:400]))  # cut-ok: terminal display
             continue
         ok = False
-        if rc is None or rc == SSH_UNREACHED:
+        if rc is None or rc in (0, SSH_UNREACHED):
+            cause = " ".join(said.split())[:300] or ("no stop receipt" if rc == 0 else "rc %s" % rc)
             lines.append("on %s: COULD NOT LOOK (%s): its runs of %s are not known stopped; pipe stop %s again when "
-                         "it answers" % (name, " ".join(said.split())[:300] or "rc %s" % rc, target, target))  # cut-ok: terminal display
+                         "it answers" % (name, cause, target, target))  # cut-ok: terminal display
         else:
             lines.append("on %s: NOT DONE (rc %s): %s" % (name, rc, " ".join(said.split())[:400]))  # cut-ok: terminal display
     return ok, lines
@@ -3241,12 +3242,27 @@ def cmd_stop(o):
     r = stop(o.target, mode, o.why, deadline_s=dl, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem,
              then=then)
     if r["replayed"]:
-        return OK, ["%s stop: already done as %s (idempotency key %s): nothing changed" % (r["scope"], r["act"]["id"],
-                                                                                         o.idem)]
+        act = r["act"]
+        lines = ["%s stop: local act %s already recorded (idempotency key %s)" %
+                 (act["scope"], act["id"], o.idem)]
+        if act["kind"] != "stop" or act["scope"] != r["scope"]:
+            return REFUSED, lines + ["use a new key for a different act or scope"]
+        if not act["scope"].startswith("unit:"):
+            try:
+                current = next((s for s in switches() if s["scope"] == act["scope"] and s["layer"] == "control"), None)
+            except Unreadable as exc:
+                return UNREADABLE, lines + ["COULD NOT LOOK at the current scope stop: %s" % exc]
+            if current is None or current["act"] != act["id"]:
+                return OK, lines + ["the current scope has lifted or replaced this stop"]
+            saved = json.loads(act["after"])
+            far_ok, far = host_stops(act["scope"], saved["mode"], act["why"], end=saved["mode"] != "kill" and saved["then"] == "end",
+                                     idem=o.idem)
+            return (OK if far_ok else FAILED), lines + far
+        return OK, lines
     bad = [u for u in r["units"] if not u.get("ok")]
     # a unit target goes on to the hosts only when no run of it lives here (a host run whose record this machine lacks)
     far_ok, far = (True, []) if r["scope"].startswith("unit:") and r["units"] else host_stops(
-        o.target, mode, o.why, end=then == "end")
+        o.target, mode, o.why, end=then == "end", idem=o.idem)
     head = "%s stop %s (%s%s): %s" % (r["scope"], "--" + mode.replace("_", "-"), "named" if named else
                                       "NO MODE GIVEN: the default; always name one", "" if r["store"] else
                                       "; STORE UNREADABLE: %s" % r.get("store_err"),

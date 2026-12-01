@@ -55,9 +55,11 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 - **stop-runs-the-hosts-pipe.** `stop_argv` runs the host's own `./pipe stop <unit> --<mode>`.
 - **pipe-stop-routes-a-remote-unit.** `./pipe stop <unit>` on a unit whose record names a host runs that stop, nothing here.
 - **a-scope-stop-reaches-each-host-run.** `./pipe stop <item or scope>` (and a unit that no run here holds) also sends
-  each host with a door its own `./pipe stop <target>` (`run_host.scope_stop_argv`, `control.host_stops`), with
+  each host with a stop door its own `./pipe stop <target>` (`run_host.scope_stop_argv`, `control.host_stops`), with
   `RM_STOP_HERE=1` so that host sends nothing on. It prints one line per host: what the host's stop reached, `NOT
-  DONE` with the host's words, or `COULD NOT LOOK` (ssh reached no host); the stop fails unless every host answered.
+  DONE` with the host's words, or `COULD NOT LOOK` when delivery is uncertain or no receipt returns. SteveDesktop also sends the stop to
+  Archmagi. A retry with the same idempotency key reuses the original scope stop and retries remote delivery while it is still in effect.
+  The remote store receives the same key and records the act once.
   Seen 2026-12-01: `pipe stop item:RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_CODEX_FOR_HIS_CARD --kill` (ct_000415)
   said "no run live" here while its bundle run lived 19 more minutes on SteveDesktop: a bundle on a host keeps only its
   marker on this machine.

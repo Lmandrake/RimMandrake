@@ -534,10 +534,10 @@ def t_a_scope_stop_reaches_each_host_run():
         ran.append(argv)
         return subprocess.CompletedProcess(argv, 255, "", "ssh: connect to host stevedesktop-wsl port 22: timed out")
 
-    def o(target):
+    def o(target, idem=None):
         return argparse.Namespace(target=target, why="his order: this runs on Codex", write_now=False,
                                   at_easy_spot=False, kill=True, end=False, deadline=None, owner_said=None,
-                                  per_ruling=None, idem=None)
+                                  per_ruling=None, idem=idem)
     real = getattr(control, "HOST_RUNNER", None)
     try:
         control.HOST_RUNNER = host_ok
@@ -553,6 +553,27 @@ def t_a_scope_stop_reaches_each_host_run():
         code, lines = control.cmd_stop(o("item:X"))
         text = "\n".join(lines)
         assert "SteveDesktop" in text and "COULD NOT LOOK" in text and code != control.OK, (code, text)
+        del ran[:]
+        control.HOST_RUNNER = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", "")
+        code, lines = control.cmd_stop(o("item:SILENT"))
+        assert code != control.OK and "SteveDesktop: COULD NOT LOOK" in "\n".join(lines), lines
+        control.HOST_RUNNER = host_down
+        code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
+        assert code != control.OK and ran and "COULD NOT LOOK" in "\n".join(lines), lines
+        del ran[:]
+        control.HOST_RUNNER = host_ok
+        code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
+        assert code == control.OK and ran and "SteveDesktop" in "\n".join(lines), lines
+        assert "--idem retry-stop" in ran[0][-1] and "--kill" in ran[0][-1] and "--end" not in ran[0][-1], ran
+        del ran[:]
+        control.switch("item:RETRY", False, "the owner lifted the stop")
+        code, lines = control.cmd_stop(o("item:RETRY", idem="retry-stop"))
+        assert code == control.OK and not ran and "lifted or replaced" in "\n".join(lines), lines
+        from unittest.mock import patch
+        with patch.object(control.socket, "gethostname", return_value="SteveDesktop"):
+            code, lines = control.cmd_stop(o("item:REVERSE"))
+        assert code == control.OK and ran and "archmagi-wsl" in ran[0], lines
+        assert "Archmagi" in "\n".join(lines), lines
         del ran[:]
         os.environ["RM_STOP_HERE"] = "1"          # the host's own stop that a scope stop sent: no stop goes on from it
         control.HOST_RUNNER = host_ok

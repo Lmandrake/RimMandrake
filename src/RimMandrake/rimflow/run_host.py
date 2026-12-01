@@ -22,7 +22,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 LOCAL_NAMES = ("archmagi", "local", "")
 # lower-case name -> ssh target. The bare alias `stevedesktop` lands in Windows PowerShell; WSL is this door.
 HOSTS = {"stevedesktop": "mandrake@stevedesktop-wsl"}
-NAMES = {"stevedesktop": "SteveDesktop"}               # the machine's name, as a line names it
+STOP_HOSTS = {**HOSTS, "archmagi": "archmagi-wsl"}
+STOP_HOSTS = {**HOSTS, "archmagi": "archmagi-wsl"}
+NAMES = {"stevedesktop": "SteveDesktop", "archmagi": "Archmagi"}               # the machine's name, as a line names it
 PUSH_ALIAS = "github-rimmandrake-write"            # the host's ssh alias of the write key (its push route)
 LOGIN = "export PATH=$HOME/.local/bin:$PATH; "     # claude and claude-account are on PATH only in a login shell
 BENCH = "~/rm/bench"                               # the host's own seat clone: its launcher makes the run's clone
@@ -443,16 +445,17 @@ def stop_argv(rec, mode="at_easy_spot", why="stopped from Archmagi", end=False):
 STOP_HERE = "RM_STOP_HERE"     # set on a host's own stop that a scope stop sent: that stop reaches only its own runs
 
 
-def scope_stop_argv(host, target, mode="at_easy_spot", why="stopped from Archmagi", end=False):
+def scope_stop_argv(host, target, mode="at_easy_spot", why="stopped from Archmagi", end=False, idem=None):
     """The host's own `./pipe stop <target>` for a stop of an item or a scope (control.host_stops runs it), with
     STOP_HERE set so the host sends no stop on to another machine. Its own seat clone, no ./sync: a stop never waits on a
-    sync. Raises ValueError for a host with no door."""
-    t = door(host)
+    sync. Raises ValueError for a host with no stop door."""
+    t = STOP_HOSTS.get(_norm(host))
     if not t:
-        raise ValueError("no ssh door to host %r (run_host.HOSTS)" % host)
+        raise ValueError("no ssh stop door to host %r" % host)
     flag = "--" + mode.replace("_", "-") + (" --end" if end else "")
-    return _ssh(t, "cd %s && %s=1 ./pipe stop %s %s --why %s" % (BENCH, STOP_HERE, shlex.quote(target), flag,
-                                                                shlex.quote(why)))
+    repeat = " --idem " + shlex.quote(idem) if idem else ""
+    return _ssh(t, "cd %s && %s=1 ./pipe stop %s %s --why %s%s" % (BENCH, STOP_HERE, shlex.quote(target), flag,
+                                                                  shlex.quote(why), repeat))
 
 
 def push_route(said):
