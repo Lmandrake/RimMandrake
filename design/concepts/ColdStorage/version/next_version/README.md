@@ -1,0 +1,15 @@
+# ColdStorage: next version (after the current build)
+
+Divergent work: anything that extends the current vision of ColdStorage. Each entry is a pre-written ticket with its acceptance test, who proposed it, when, and why it was not taken now. **Protected: append-only for agents; removing an entry is his call.** No version opens from this file: his review of the scope comes first.
+
+## COLD_STORAGE_CHAMBER_BUILD_DRINKS_CHILLER: the drinks chiller, the cooling chamber stocked for a cantina's drinks (moved from the ledger 2026-12-01)
+- **What the player sees:** a "drinks chiller" in the cooling ladder. It is the 2x2 cooling chamber with the same power, range and chemfuel option, but it starts at a cellar-cool 4 C and its shelves are set for drinks (beer, milk, blue and green milk, Vanilla Brewing Expanded drinks). The player can widen the filter like any shelf. Interim art: the chamber's.
+- **Design:** `design/RimStarWars/cold_storage_line_2026-10-26.md` §4.1 (the `RSW_CoolingChamber` row, "drinks-chiller label variant") and §2 (the canon "Chiller / drinks chiller" row). `design/concepts/ColdStorage/admission_proposal.md` puts it at "later (0.2.0)".
+- **What is built:** the def `RSW_DrinksChiller` in `src/RimStarWars/Cuisine/Defs/RSW_CoolingUnits.xml` (mod `mandrake.rsw.cuisine`, `MayRequire="mandrake.rm.coldstorage"`), at `b7e5a76822c`. The comps fault (`<comps Inherit="False">` dropped the Ideology style comp) is fixed at `82601c3c80f1` (`DRINKS_CHILLER_FIX_COMPS_DROP_STYLEABLE`): chamber and chiller are siblings under the abstract `RSW_CoolingChamberBase`. Offline: `python3 src/RimMandrake/ColdStorage/selftest_coldstorage.py` pins both (214 passed, 0 failed on 2026-12-01).
+- **What it still needs:** the in-game checks only. No in-game run is recorded for the chiller.
+- **Acceptance test (when the version opens, as plain bars):**
+  - with Cold Storage and Cuisine loaded, the player can build a drinks chiller after the cooling-units research and air conditioning; it places as 2x2, it starts at 4 C, and its shelves take drinks;
+  - the chiller has its own entry in Cold Storage Mod Settings (buildable on/off, chemfuel option), and the chemfuel switch works as on the chamber;
+  - a built chiller offers an Ideology style choice like the chamber (the `DRINKS_CHILLER_FIX_COMPS_DROP_STYLEABLE` check).
+- **Why not now:** the owner's game-work pause (2026-11-27, 2026-11-29: Pyrelands and FlowWorks advance; every other mod's game work waits). ColdStorage 0.1.0 is open with no locked design.
+- **Moved whole from the ledger 2026-12-01** by the Workshop Pipeline's Shape run (seat BENCH): the item's title ("was not built") was overtaken by `b7e5a76822c`; only its in-game checks stayed open, and a mod keeps its own open work (CLAUDE.md §Mods keep their own state).
