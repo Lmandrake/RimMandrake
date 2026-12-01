@@ -290,10 +290,43 @@ def t_a_stdin_message_reaches_the_worker(tmp):
           "from the caller's stdin (rc %s, %r)" % (r.returncode, (r.stdout + r.stderr)[-300:]))
 
 
+def t_follow_result_during_drain(tmp):
+    """A worker that writes result.json and exits during Follow.drain() returns its rc, never DIED_EXIT."""
+    import publish_job as pj
+    job_dir = os.path.join(tmp, "job")
+    os.makedirs(job_dir)
+    open(os.path.join(job_dir, "out.log"), "w").write("")
+    open(os.path.join(job_dir, "err.log"), "w").write("")
+    open(os.path.join(job_dir, "pid"), "w").write("99999 12345\n")
+
+    class RacingJob(pj.Job):
+        def __init__(self, d):
+            super().__init__(d)
+            self._alive = True
+
+        def alive(self):
+            return self._alive
+
+    job = RacingJob(job_dir)
+    follow = pj.Follow(job)
+    orig_drain = follow.drain
+
+    def drain_and_finish():
+        orig_drain()
+        open(os.path.join(job_dir, "result.json"), "w").write(json.dumps({"rc": 0}))
+        job._alive = False
+
+    follow.drain = drain_and_finish
+    rc = follow.to_end()
+    check(rc == 0 and job.reported(),
+          "a-second-call-follows-a-running-publish: worker finishing during drain returns rc 0, not DIED_EXIT "
+          "(got rc %s)" % rc)
+
+
 def main():
     for t in (t_a_killed_caller_still_lands, t_a_second_call_reports_the_end, t_a_read_end_is_not_read_again,
               t_a_second_call_follows_a_running_publish, t_a_refusal_keeps_its_exit_and_its_stream,
-              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker):
+              t_an_ended_refusal_is_run_again, t_a_stdin_message_reaches_the_worker, t_follow_result_during_drain):
         tmp = tempfile.mkdtemp(prefix=t.__name__[2:20] + "-", dir=BASE)
         try:
             t(tmp)
