@@ -1,8 +1,8 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":24717,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=41e5fd2342287e03e5196f72cb11e96562ea666dc5c19298ca8a8feb60736736 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":25410,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=ca0b8f93a790f6b22fc9b11499543cf216a07cc5e5df7de78a8bf31f49442693 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 700 events in 8 shards · reducer 1
+version 0.3.0 · stage offline_build · 702 events in 8 shards · reducer 1
 holder lease run-1796128315, token 10, last active 2026-12-01T14:52:56Z
-holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 154669 of ceiling 400000
+holder session 69e2d3c1-dc7a-4288-9ef0-14a206149f0b, context 471340 of ceiling 400000 — ROTATE DUE
 
 ## Last checkpoint (HOLDER.run-1796128315, 2026-12-01T14:52:56Z)
 - done: Shock switch built: shockOn + ShockRule.Now/Loaded, T_SHOCK_SWITCH_OFFLINE red seen, table 0 of 66 not runnable (663a4fdbd1), sc_shock_reach live PASS on ArchBig, red on two plants (d2050822aa). Bundle tickets: one done already, one dropped.
@@ -352,6 +352,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 39 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 700 events (views/history.md; never read whole)
+- the full history: 702 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T14:52:56Z.1796136776002296864 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T14:52:56Z.1796136776002296864 prints what changed after this packet)
+cursor: t=2026-12-01T14:56:41Z.1796137001898829482 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T14:56:41Z.1796137001898829482 prints what changed after this packet)
