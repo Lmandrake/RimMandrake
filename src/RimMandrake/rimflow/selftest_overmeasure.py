@@ -132,7 +132,13 @@ def t_one_key_raises_once():
         visit(r.root, 2, [row("A", c), row("B", c)])
         tick(r.root, st)
         rd, got, _ = tick(r.root, st)
-        check("one-key-raises-once", not got and rd["overmeasure"]["judged"] == 0, (got, rd["overmeasure"]))
+        # Changing the list of the same brief re-judges it, but a check already raised for that brief is not raised twice.
+        bump(r.root, 3)
+        _, got_b1, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 3, "to_run": ["A", "B"], "live_units": []}})
+        rd_b2, got_b2, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 3, "to_run": ["B"], "live_units": []}})
+        ok = (not got and rd["overmeasure"]["judged"] == 0
+              and len(got_b1) == 1 and rd_b2["overmeasure"]["judged"] == 1 and not got_b2)
+        check("one-key-raises-once", ok, (got, rd["overmeasure"], got_b1, got_b2, rd_b2["overmeasure"]))
 
 
 def t_touched_only_raises_nothing():
