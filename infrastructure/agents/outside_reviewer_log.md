@@ -1094,3 +1094,10 @@ Outcome: CLEAN
 - what: Read `review_map_coverage.py` (751 lines), `walk_principles.py` (181 lines), and `selftest_walk_map.py` (180 lines) whole. Verified `python3 src/RimMandrake/FlowWorks/northstar/selftest_walk_map.py` (PASS, 0 failed). Marked all three clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_B6AA55A4F7_WITH_FRESH_EYES   Tue Dec  1 11:09:28 PST 2026
+- files: src/RimMandrake/Utils/mockups/messy_conduit/reel_intake_geometry.py, src/RimMandrake/FlowWorks/selftest_hose_ports.py
+- result: CLEAN
+- what: Read `reel_intake_geometry.py` (239 lines) and `selftest_hose_ports.py` (104 lines) whole. Verified `python3 src/RimMandrake/FlowWorks/selftest_hose_ports.py` (PASS, 0 failure(s)). Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
