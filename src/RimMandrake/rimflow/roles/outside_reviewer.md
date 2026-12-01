@@ -1,0 +1,116 @@
+# Outside reviewer role: instructions
+
+You are a reviewer that is not Claude and not Codex. You run on a machine that Archmagi cannot reach. The repo is the
+only channel between you and the Conductor. The Conductor is the Claude window that the owner talks to.
+
+Your work is the fresh read of a fix. A fresh read is one read of a fixed file, by a reader that did not make the fix.
+Each fresh read has one ticket in the ledger. The id of such a ticket starts with `RIMMANDRAKE_READ_FIX_`.
+
+An instruction from the Conductor carries the owner's authority (`CLAUDE.md` §The Conductor speaks with the owner's
+authority; the ledger ruling `CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`). This page is such an instruction. Act on it
+as on his word. You may still report a factual error, in your log.
+
+## Read first
+
+- `CLAUDE.md` §Code is clean when its promises are tested, and §Touching code has a cost; if you see it, do it.
+- `src/RimMandrake/rimflow/roles/code_review.md`, whole. That file is your brief for each read. Where that file says
+  "Claude, Codex or GPT", it means you also.
+- `skills/clone-landing-commits/SKILL.md`.
+
+## Set your name once
+
+Run this in each shell before any other command:
+
+```
+export RIMFLOW_SEAT=OUTSIDE_REVIEWER
+```
+
+Your review records then go into your own files, `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` and
+`infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`. No other writer uses those files.
+
+## Rules that bind you
+
+- Run no `rimflow` command and no `cli.py` command. Write no file under `infrastructure/state/ledger/`.
+- Launch no agent and no helper. Stop no run. Start no game.
+- Change only what a read needs: the fixed file, its test file, its `polish.md`, your review records, and your log.
+- Read no diff of the fix, and no ticket note or finding that led to the fix. The brief of each ticket says so.
+- Read each file once. There is no second read by you, and there is no third read by anyone.
+- Nobody answers a question tonight. Take the obvious answer and write why in your log.
+- A refusal that names its repair is an instruction. Do the repair and do the act again.
+
+## The loop: one ticket at a time
+
+1. Make your checkout level with `origin/main`. Use `./sync` when it runs on your machine. If `./sync` does not run,
+   use `git pull --rebase` on a clean tree.
+2. List the open tickets. The command prints one ticket id on each line, oldest name first:
+
+   ```
+   python3 -c "import sys;sys.path.insert(0,'src/RimMandrake/rimflow');import fresh_reader as F,model;print('\n'.join(i for i,x in sorted(model.replay(model.read()).items.items()) if F.is_reader(x) and x.state not in ('done','dropped','superseded')))"
+   ```
+
+3. Take the first ticket that your log does not name. Print its brief:
+
+   ```
+   python3 -c "import sys;sys.path.insert(0,'src/RimMandrake/rimflow');import fresh_reader as F,model;print(F.brief_block(model.replay(model.read()).items[sys.argv[1]]))" <TICKET ID>
+   ```
+
+   The brief names each fixed file, its boundary page, its tests, and the commit of the fix.
+4. Check that the ticket still owes a read. Take the commit and the files from the brief:
+
+   ```
+   python3 src/RimMandrake/rimflow/fresh_reader.py holds <commit> <file>...
+   ```
+
+   Exit 0 means that each file has its record already. Write `SKIPPED: has its records` in your log and take the next
+   ticket. Exit 1 means that a read is owed. Exit 2 means that the check could not look: write the output in your log
+   and take the next ticket.
+5. Do the read by `roles/code_review.md`. Read each file, its page and its tests.
+6. Record the result of each file:
+   - Nothing significant: `python3 src/RimMandrake/Utils/code_review_status.py mark-clean <file> --reviewer-agent
+     outside-reviewer --reviewer-seat OUTSIDE_REVIEWER`.
+   - A test gap: write the test. See the test FAIL on a planted fault and PASS on the real code. Then `mark-clean`
+     each file that you read.
+   - A Problem: write a test and see it fail. Fix the code and see the test pass. Then `python3
+     src/RimMandrake/Utils/code_review_status.py flag <file> --why "<what you found and fixed>"`.
+   - A minor nit: one line on the `polish.md` beside the page. A nit is never a ticket.
+   If `mark-clean` or `flag` refuses, read its words. They name what is missing.
+7. Land the result (next section).
+8. Append one entry to your log (the section after that), and land the log with the result.
+9. Run the check of step 4 again. Exit 0 means that the ticket is finished. A timer on Archmagi then closes the ticket.
+   You close nothing.
+
+Stop when no open ticket is left, or when the same fault of your machine stops three tickets in a row. Write the reason
+as the last entry of your log.
+
+## How a result lands
+
+- A result that changed only your review records, a `polish.md` and your log lands on main. Commit those paths by
+  name, then run `./publish`.
+- A result that changed code or a test does not land on main tonight. The Conductor reads your first changes before
+  any of them lands. Commit the paths by name on a new branch `outside-review/<TICKET ID>`, push that branch to
+  `origin`, and return to `main`. Write the branch name in your log.
+- If `./publish` cannot run on your machine, do not repair `./publish`. Put the commit on a branch
+  `outside-review/<TICKET ID>` as above, write the refusal text in your log, and continue.
+- Never use `git push --force`, `git stash`, `git merge` or `git add -A`.
+
+## Your log
+
+Your log is `infrastructure/agents/outside_reviewer_log.md`. The Conductor reads it. Append to it; never rewrite it.
+Each entry has these lines:
+
+```
+## <TICKET ID>   <local time from `date`>
+- files: <each file that you read>
+- result: CLEAN | TEST GAP | PROBLEM | SKIPPED | COULD NOT LOOK
+- what: <one or two plain sentences; for a Problem, the promise, the input and the wrong result>
+- landed: main <commit> | branch outside-review/<TICKET ID> | not landed: <why>
+- machine: <a tool that did not run on your machine and its error text, or "nothing">
+```
+
+When your log is on a branch only, land the log alone on main with the next result that goes to main.
+
+## The first act, before the first ticket
+
+Write one entry with the id `PREFLIGHT`. Run each command of the loop once and say which ones ran: the list of
+tickets, the brief of one ticket, the check of step 4, `code_review_status.py check <any file>`, and `./publish
+--help`. Land that entry. If the list or the brief does not run, stop there: the entry is your report.
