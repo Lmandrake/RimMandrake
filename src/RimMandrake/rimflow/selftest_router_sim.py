@@ -130,10 +130,10 @@ def t_planted_faults_turn_checks_red():
         function = getattr(module, name)
         source = inspect.getsource(function)
         check.assertEqual(source.count(original), 1, f"mutation seam moved: {case_id}")
-        namespace = dict(vars(module))
-        exec(compile(source.replace(original, replacement, 1), f"<router mutant {case_id}>", "exec"), namespace)
+        functions = {}
+        exec(compile(source.replace(original, replacement, 1), f"<router mutant {case_id}>", "exec"), vars(module), functions)
         case = by_id[case_id]
-        with check.subTest(mutant=case_id), patch.object(module, name, namespace[name]):
+        with check.subTest(mutant=case_id), patch.object(module, name, functions[name]):
             sim = S.replay(case["events"], case.get("epoch", S.EPOCH))
             check.assertTrue(any(row not in sim.trace for row in case["expect"]), sim.trace)
 
