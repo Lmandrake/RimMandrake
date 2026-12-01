@@ -153,8 +153,23 @@ stage (the in-game build match, the Stage 6 exit, the visit brief, `./pipe why`,
   module outside the declared files reaches none of them. Any other attribute (`self.x`, `B.call`) reaches every
   declared `x`, as before. (GSS, 2026-11-30: `LP.main(...)` of FlowWorks' lines_proof in scene_rows.py reached
   validation.py's `main`, and through it every offline gate.)
+- **python-tuple-assignment-relates-by-name.** A top-level assignment to a tuple or list of plain names (`A, B = 1, 2`) is one
+  symbol per name, each with its own value; a value that is not a literal of the same length (`A, B = f()`) is each name's
+  value whole. A nested or starred target is still module-level state. (GSS 0.3.0, 2026-12-01: `KINK_ARC, KINK_DEG,
+  KINK_STEP, FORCE_NEAR = ...`, added to validation_aerial.py for one new scene, read as a changed `<module>` and reran 175
+  in-game checks; with this, none of them for that file.)
+- **python-dict-call-table-relates-by-key.** A table built by `dict(...)` with string keys (`dict(_M, **{"k": v}, k2=v2)`)
+  relates key by key, as a dict literal; the tables it copies are the entry `N[*]`, which a use of the whole table reaches
+  and a check anchored in one entry does not. (GSS northstar/proof_leaves.py `ROW_LEAVES = dict(_MATRIX, **{...})`: one
+  symbol held every row id, so a check anchored in it reached every def that writes any row id, the offline gates
+  OFFLINE_CALL_S, o3_csharp_selftest, o4_oracle and o6_review_round1 among them: 137 GSS checks on 2026-12-01; 5 after,
+  each through the proof class that runs the offline gate.)
 - **json-relates-by-entry.** In a changed JSON file that holds an object whose `id` (or key) is the check's id or
   entry, only that object's change touches the check; otherwise the file relates whole.
+- **reading-counts-live-checks-that-name-no-csharp-member.** The command line prints, beside its counts, how many in-game
+  checks (`kind` starts `live`) name no C# member of their own: no declared part (`F.cs::Type,member` or `~`), no `none`,
+  and no declared `.cs` file (a folder's included) in which the check's id or entry anchors at the commit now. A change of
+  shipped C# relates each of them by whole files, or reruns it. (GSS 0.3.0, 2026-12-01: 221 of 221.)
 - **spec-change-reruns.** A check whose own test-table entry changed between the two commits in what it runs
   (`kind`, `file`, `entry`, `reads`, `exercises`, `command`, `tier`, `why_full_list`) reruns. A live check's tier
   change is judged by its mod-list relation when the caller compares the lists.

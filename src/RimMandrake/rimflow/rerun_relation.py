@@ -439,6 +439,35 @@ def _registers_a_file(st, defs):
     return v.func.id if registered else None
 
 
+def _dict_call(v):
+    """`dict(A, {"k": v}, **{"k2": v2}, k3=v3)` -> ([the copied non-literal arguments], [(key, value node)]) when every
+    literal key is a string; None for anything else. Later keys win, as in the call."""
+    if not (isinstance(v, ast.Call) and isinstance(v.func, ast.Name) and v.func.id == "dict"):
+        return None
+    copied, pairs = [], {}
+
+    def lit(d):
+        return isinstance(d, ast.Dict) and all(isinstance(k, ast.Constant) and isinstance(k.value, str) for k in d.keys)
+
+    for a in v.args:
+        if isinstance(a, ast.Starred):
+            return None
+        if lit(a):
+            pairs.update((k.value, val) for k, val in zip(a.keys, a.values))
+        else:
+            copied.append(a)
+    for kw in v.keywords:
+        if kw.arg is not None:
+            pairs[kw.arg] = kw.value
+        elif lit(kw.value):
+            pairs.update((k.value, val) for k, val in zip(kw.value.keys, kw.value.values))
+        else:
+            copied.append(kw.value)
+    if not pairs:
+        return None
+    return copied, list(pairs.items())
+
+
 def py_symbols(text):
     """-> {symbol: (dump, refs, strings)} or None when the text does not parse. Symbols: each top-level def or class by
     name; each assignment to one name by that name, a dict literal of constant keys also key by key ('N[k]') and a
@@ -460,12 +489,32 @@ def py_symbols(text):
         elif isinstance(st, (ast.Assign, ast.AnnAssign)) and len(getattr(st, "targets", [st.target if
                                                                                          hasattr(st, "target") else None])) == 1:
             tgt = st.targets[0] if isinstance(st, ast.Assign) else st.target
+            if (isinstance(tgt, (ast.Tuple, ast.List)) and tgt.elts and st.value is not None
+                    and all(isinstance(e, ast.Name) for e in tgt.elts)):
+                # `A, B = 1, 2` relates name by name; `A, B = f()` gives each name the whole value
+                # (python-tuple-assignment-relates-by-name)
+                v = st.value
+                each = (v.elts if isinstance(v, (ast.Tuple, ast.List)) and len(v.elts) == len(tgt.elts)
+                        and not any(isinstance(e, ast.Starred) for e in v.elts) else [v] * len(tgt.elts))
+                for n, val in zip(tgt.elts, each):
+                    out[n.id] = (ast.dump(val), _refs(val, top), _strings(val))
+                continue
             if not isinstance(tgt, ast.Name) or st.value is None:
                 other.append(st)
                 continue
             v = st.value
-            if isinstance(v, ast.Dict) and v.keys and all(isinstance(k, ast.Constant) and isinstance(k.value, str)
-                                                          for k in v.keys):
+            lit = _dict_call(v)
+            if lit is not None:
+                # `T = dict(_M, **{...})`: key by key as a dict literal; what it copies is the entry 'T[*]', which a use of
+                # the whole table reaches (python-dict-call-table-relates-by-key)
+                copied, pairs = lit
+                out[tgt.id] = ("dict", set(), set())
+                out["%s[*]" % tgt.id] = ("\n".join(ast.dump(c) for c in copied), set().union(*[_refs(c, top) for c in copied]),
+                                         set())
+                for k, val in pairs:
+                    out["%s[%s]" % (tgt.id, k)] = (ast.dump(val), _refs(val, top), _strings(val) | {k})
+            elif isinstance(v, ast.Dict) and v.keys and all(isinstance(k, ast.Constant) and isinstance(k.value, str)
+                                                            for k in v.keys):
                 out[tgt.id] = ("dict", set(), set())
                 for k, val in zip(v.keys, v.values):
                     out["%s[%s]" % (tgt.id, k.value)] = (ast.dump(val), _refs(val, top), _strings(val) | {k.value})
@@ -1712,6 +1761,26 @@ class Relation:
                 hit.append(f)
         return ("touched", "%s changed, and %s" % (", ".join(hit), named), hit) if hit else None
 
+    def names_no_csharp(self, tid):
+        """True for an in-game check (`kind` starts `live`) that names no C# member of its own at the commit now: no
+        declared part (`F.cs::Type,member` or `~`), no `none`, and no declared `.cs` file (a folder's included) in which its
+        id or entry anchors. A change of shipped C# relates such a check by whole files, or reruns it
+        (reading-counts-live-checks-that-name-no-csharp-member)."""
+        spec = self.tests.get(tid) or {}
+        if not str(spec.get("kind", "")).startswith("live"):
+            return False
+        ex = self._declared_exercises(tid, spec)
+        if _says_none(ex) or self._parts(tid, spec):
+            return False
+        paths, whole = self._paths(tid, spec)
+        if whole:
+            return True
+        seeds = {s for s in (tid, spec.get("entry")) if s}
+        tree = self.git.tree(self.new, mod_root(self.mod) + "/") if self.new else None
+        files = {p for p in paths if p.endswith(".cs")} | {f for f in (tree or {}) if f.endswith(".cs")
+                                                           and any(covers(p, f) for p in paths)}
+        return not any(self._cs_reach(self.new, f, seeds)[1] for f in sorted(files))
+
     def _declared_exercises(self, tid, spec):
         return _aslist(spec.get("exercises")) + self.extra.get(tid, [])
 
@@ -1785,7 +1854,7 @@ class Relation:
             tables_new = {p: self._syms(self.new, p) for p in decl_py}
             tables_old = {p: self._syms(o, p) for p in decl_py}
             added = {(p, k) for p in decl_py for k in (tables_new.get(p) or {})
-                     if "[" in k and k not in (tables_old.get(p) or {})}
+                     if "[" in k and not k.endswith("[*]") and k not in (tables_old.get(p) or {})}
             reach = py_reach({p: (tables_new[p] or {}) for p in decl_py if tables_new[p] is not None}, seeds, added)
             reach_old = py_reach({p: (tables_old[p] or {}) for p in decl_py if tables_old[p] is not None}, seeds)
             for f in pys:
@@ -1968,6 +2037,9 @@ def main(argv=None):
         print("RUN    %s: no row yet" % t)
     for f in res["undeclared"]:
         print("UNDECLARED  %s: changed, and no check declares it" % f)
+    rel = Relation(a.root, a.mod, tests, new=a.new)
+    print("%d in-game check(s) name no C# member of their own (no F.cs::Type,member, no none, no anchor by id or entry): "
+          "a change of shipped C# relates each of them by whole files" % sum(1 for t in tests if rel.names_no_csharp(t)))
     print("relation: %d check(s), %d touched, %d with no readable relation, %d with no row, %d untouched; "
           "%d changed file(s) under the mod no check declares" % (
               len(tests), len(res["touched"]), len(res["unreadable"]), len(res["norow"]), len(res["untouched"]),

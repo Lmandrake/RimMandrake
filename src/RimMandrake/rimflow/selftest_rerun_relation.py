@@ -15,6 +15,7 @@ main() checks that infrastructure/state/ledger/events/ is byte-for-byte unchange
   --mutate all_untouched      plants "the relation says untouched for every check"; the run must go red
 """
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -977,6 +978,93 @@ def t_python_chain_registration_is_the_other_files():
        "<module>" in RR.py_changed(a, b), sorted(RR.py_changed(a, b)))
 
 
+TUPLE_OLD = '''
+def kink_turns(pts):
+    return pts
+
+
+def scene_a(rows):
+    rows("A_row_one")
+    return 1
+'''
+
+TUPLE_NEW = '''
+KINK_ARC, KINK_DEG = 0.12, 50.0
+
+
+def kink_turns(pts):
+    return [p for p in pts if p > KINK_ARC]
+
+
+def scene_a(rows):
+    rows("A_row_one")
+    return 1
+'''
+
+
+def t_python_tuple_assignment_relates_by_name():
+    """GSS 0.3.0, 2026-12-01: `KINK_ARC, KINK_DEG, KINK_STEP, FORCE_NEAR = 0.12, 50.0, 0.02, 0.3` added to validation_aerial.py for
+    one new scene read as a changed '<module>', so 175 in-game checks that reach anything in that file reran."""
+    a, b = RR.py_symbols(TUPLE_OLD), RR.py_symbols(TUPLE_NEW)
+    chg = RR.py_changed(a, b)
+    ok("python-tuple-assignment-relates-by-name: names assigned together by a tuple are no module-level state",
+       "<module>" not in chg and {"KINK_ARC", "KINK_DEG"} <= chg, sorted(chg))
+    c = RR.py_symbols(TUPLE_NEW.replace("0.12, 50.0", "0.12, 45.0"))
+    ok("python-tuple-assignment-relates-by-name: a changed value changes its own name only",
+       RR.py_changed(b, c) == {"KINK_DEG"}, sorted(RR.py_changed(b, c)))
+    got = RR.py_reach({"v.py": b}, {"kink_turns"})["v.py"]
+    ok("python-tuple-assignment-relates-by-name: a def that reads one of the names reaches it",
+       "KINK_ARC" in got and "KINK_DEG" not in got, sorted(got))
+    d, e = (RR.py_symbols(TUPLE_NEW.replace("0.12, 50.0", "limits(%s)" % n)) for n in ("1", "2"))
+    ok("python-tuple-assignment-relates-by-name: one value unpacked into several names changes each of them",
+       {"KINK_ARC", "KINK_DEG"} <= RR.py_changed(d, e) and "<module>" not in RR.py_changed(d, e), sorted(RR.py_changed(d, e)))
+    f, g = (RR.py_symbols(TUPLE_NEW.replace("KINK_ARC, KINK_DEG = 0.12, 50.0", "(KINK_ARC, KINK_DEG), X = %s" % v))
+            for v in ("(0.12, 50.0), 1", "(0.12, 45.0), 1"))
+    ok("python-tuple-assignment-relates-by-name: a nested target still relates as module-level state",
+       "<module>" in RR.py_changed(f, g), sorted(RR.py_changed(f, g)))
+
+
+DICT_CALL = '''
+_MATRIX = {"MX_one": ["leaf_m"]}
+ROW_LEAVES = dict(_MATRIX, **{
+    "R1_row_one": ["leaf_a"],
+    "R2_row_two": ["leaf_b"],
+})
+
+
+def scene_a(rows):
+    rows("R1_row_one")
+
+
+def gate_two(rows):
+    rows("R2_row_two")
+
+
+def all_leaves():
+    return sorted(ROW_LEAVES)
+'''
+
+
+def t_python_dict_call_table_relates_by_key():
+    """GSS northstar/proof_leaves.py, polish line of 2026-11-30: `ROW_LEAVES = dict(_MATRIX, **{...})` was one symbol whose strings
+    held every row id, so a check anchored in it reached every def that writes any row id (validation.py's offline gates)."""
+    a = RR.py_symbols(DICT_CALL)
+    got = RR.py_reach({"v.py": a}, {"R1_row_one"})["v.py"]
+    ok("python-dict-call-table-relates-by-key: a check anchored in one entry does not reach the defs of the other rows",
+       "ROW_LEAVES[R1_row_one]" in got and "gate_two" not in got, sorted(got))
+    b = RR.py_symbols(DICT_CALL.replace('"R2_row_two": ["leaf_b"]', '"R2_row_two": ["leaf_c"]'))
+    ok("python-dict-call-table-relates-by-key: a changed entry changes that entry only",
+       RR.py_changed(a, b) == {"ROW_LEAVES[R2_row_two]"}, sorted(RR.py_changed(a, b)))
+    whole = RR.py_reach({"v.py": a}, {"all_leaves"})["v.py"]
+    ok("python-dict-call-table-relates-by-key: a use of the whole table reaches every entry and the table it copies",
+       {"ROW_LEAVES[R1_row_one]", "ROW_LEAVES[R2_row_two]", "_MATRIX[MX_one]"} <= whole, sorted(whole))
+    c = RR.py_symbols(DICT_CALL.replace("dict(_MATRIX, **{", "dict(_OTHER, **{"))
+    ch = RR.py_changed(a, c)
+    ok("python-dict-call-table-relates-by-key: a changed table it copies is a change that a whole-table use reaches, and one entry's "
+       "check does not", ch == {"ROW_LEAVES[*]"} and "ROW_LEAVES[*]" in RR.py_reach({"v.py": c}, {"all_leaves"})["v.py"]
+       and "ROW_LEAVES[*]" not in RR.py_reach({"v.py": c}, {"R1_row_one"})["v.py"], sorted(ch))
+
+
 def t_json_relates_by_entry():
     tr = Tree()
     try:
@@ -1689,6 +1777,44 @@ def t_declared_none_is_read_as_no_csharp():
     ok(name + ": none with prose in brackets reads as none", got == {"none": "untouched", "blank": "unreadable"}, got)
 
 
+def t_reading_counts_live_checks_that_name_no_csharp_member():
+    """GSS 0.3.0, 2026-12-01: 133 in-game checks listed whole C# files and anchored in none, so every change of those files
+    reran them, and nothing the relation printed said so. The command line counts them for every mod."""
+    tr = Tree()
+    try:
+        tr.write("src/RimMandrake/Planted/Source/P.cs", 'class P { string Run(string c) { switch (c) { case "scene_p": return "1"; '
+                 'default: return ""; } } }\n')
+        tests = table({
+            "sc_part": {"id": "sc_part", "kind": "live_minimal", "stage": "6", "tier": "t",
+                        "exercises": ["src/RimMandrake/Planted/Source/A.cs::A"]},
+            "sc_none": {"id": "sc_none", "kind": "live_minimal", "stage": "6", "tier": "t", "exercises": ["none"],
+                        "reads": ["src/RimMandrake/Planted/Source/C.cs"]},
+            "sc_p": {"id": "sc_p", "kind": "live_minimal", "stage": "6", "tier": "t", "entry": "scene_p",
+                     "reads": ["src/RimMandrake/Planted/Source/P.cs"]},
+            "sc_folder": {"id": "sc_folder", "kind": "live_minimal", "stage": "6", "tier": "t",
+                          "exercises": ["src/RimMandrake/Planted/Source/"]},
+            "off_a": {"id": "off_a", "kind": "offline", "file": "src/RimMandrake/Planted/validation.py"},
+        })
+        tr.set_table(tests)
+        tr.commit("checks")
+        rel = RR.Relation(tr.root, MOD, tests)
+        got = sorted(t for t in tests if rel.names_no_csharp(t))
+        # sc_a, sc_b, sc_c list whole files and anchor in none; sc_blank, sc_whole, sc_full and sc_folder name no member;
+        # sc_part names a part, sc_none says none, sc_p anchors by its entry's case; an offline check is not counted
+        want = ["sc_a", "sc_b", "sc_blank", "sc_c", "sc_folder", "sc_full", "sc_whole"]
+        ok("reading-counts-live-checks-that-name-no-csharp-member: each in-game check with no part, no none and no anchor",
+           got == want, got)
+        out = io.StringIO()
+        with patch.object(sys, "stdout", out):
+            RR.main(["--mod", MOD, "--root", tr.root, "--old", tr.base])
+        line = [ln for ln in out.getvalue().splitlines() if "name no C# member" in ln]
+        ok("reading-counts-live-checks-that-name-no-csharp-member: the command line prints the count",
+           line == ["%d in-game check(s) name no C# member of their own (no F.cs::Type,member, no none, no anchor by id "
+                    "or entry): a change of shipped C# relates each of them by whole files" % len(want)], out.getvalue()[-600:])
+    finally:
+        tr.close()
+
+
 def _ledger_digest():
     h = hashlib.sha256()
     d = os.path.join(REPO, "infrastructure", "state", "ledger", "events")
@@ -1790,6 +1916,8 @@ def main():
     t_python_module_attribute_reaches_only_its_module()
     t_python_def_name_is_no_row_id()
     t_python_chain_registration_is_the_other_files()
+    t_python_tuple_assignment_relates_by_name()
+    t_python_dict_call_table_relates_by_key()
     t_json_relates_by_entry()
     t_spec_change_reruns()
     t_rows_from_several_builds()
@@ -1813,6 +1941,7 @@ def main():
     t_reached_part_follows_the_declared_csharp()
     t_changed_member_no_check_declares_is_listed()
     t_declared_none_is_read_as_no_csharp()
+    t_reading_counts_live_checks_that_name_no_csharp_member()
     t_tick_uses_deploy_build_without_walking()
     t_earlier_version_rows_carry_by_the_relation()
     t_newest_row_of_any_version_decides()
