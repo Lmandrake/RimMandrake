@@ -2203,7 +2203,8 @@ def runs_check(d, paused, cnl):
         return False
     if d.get("off"):
         import codex_lane as CL
-        return bool(CL.review_pause(d))
+        import fresh_reader as FR
+        return bool(CL.review_pause(d) or FR.is_reader(d))
     return True
 
 

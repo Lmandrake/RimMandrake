@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_gemini_lane.py",
+  "seconds": 60,
+  "inputs": [
+    "src/RimMandrake/rimflow/gemini_lane.py",
+    "src/RimMandrake/rimflow/codex_lane.py"
+  ]
+}

@@ -55,9 +55,7 @@ fake Codex meter, a fake Codex runner, a fake check and a fake launcher.
 - **a member of a live bundle or run is never sent**: a ticket that is a member of a live work bundle, or that a live
   run works, is not sent to Codex; nor is any ticket while the run records could not be read. The Claude lane's own row
   for it says which (`in_bundle`, `live`, `blind`).
-- **a fresh reader ticket stays with the claude lane**: a ticket that reads a fix (`fresh_reader.is_reader`) is never
-  sent to Codex, whatever file names its check reads; its check reads review records, and the Claude lane supplies the
-  reader's brief.
+- **a fresh reader ticket stays with the claude lane**: a ticket that reads a fix (`fresh_reader.is_reader`) uses an independent Gemini read when it has room. Otherwise the Claude lane keeps the ticket under its review pause.
 - **codex room sends whatever the claude room**: when Codex has room, a ticket that the lane offers is sent to Codex
   whatever the Claude room reads: ample, short, or a notice that is missing, stale or blind (could not look). The
   Claude room is said on the lane's `codex_send` row and decides nothing. His order by card, about 9:24 AM PST
@@ -185,7 +183,7 @@ One record per ticket in `<list_dispatch state dir>/codex_lane/state.json`:
 `codex_lane.py send <ID> [--brief FILE] [--sandbox MODE]` sends a whole Codex item from
 its ledger title and optional brief. It shares the Workshop tick lock and state. A whole
 run owns the work through proof and private publication. It records its result and keeps
-its own clone if work remains there. Gemini fresh reads join this door in router step 8.
+its own clone if work remains there. Gemini work uses the same door with `--provider gemini [--model gemini-ID]`.
 The hand door uses the neighboring starter's `provider` field contract.
 
 - **a hand send is visible to the next tick**: a permitted hand send launches one unit and records it in the lane before releasing the tick lock. The next tick reads `codex_live` and sends no second run.
@@ -210,3 +208,8 @@ names the file on that host.
 ## Claims at run-now
 
 - **a codex claim holds run now.** A Workshop run-now tick reads the active Codex claim and starts nothing on that item. The detached hand door reads the same claim before launch.
+
+## Gemini fresh reads
+
+- **claude saving review pause admits zero claude steps but honors pipe off.** The code review pause lets an independent Gemini fresh read take a lane slot. An item stop or the game-work pause prevents the read. A Claude judge on a Codex review still waits for the review pause.
+- **a gemini hand send keeps its pinned model.** A hand send records the Gemini provider and its model on one whole job. The next tick reads the same live job. A Claude model is refused.

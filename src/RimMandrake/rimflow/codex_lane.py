@@ -325,6 +325,11 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
             res = r.get("remote_result") if r.get("host") else result_of(r.get("job") or "")
             if res and res.get("state") in ("built", "failed", "void", "whole_returned"):
                 r.update(state=res["state"], why=res.get("why"), at=now)
+                if str(r.get("kind") or "").startswith("gemini"):
+                    if res.get("quota_refusal"):
+                        cst["gemini_quota"] = res.get("why") or "provider quota refused"
+                    elif res["state"] == "whole_returned":
+                        cst.pop("gemini_quota", None)
                 if res["state"] == "void":
                     # a refusal at his leave line is no system failure: it spends no try and is no strike
                     r["voids"] = int(r.get("voids") or 0) + (0 if res.get("refused") else 1)
@@ -337,7 +342,9 @@ def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
                 k = r.get("kind") or "build"
                 live[k] = live.get(k, 0) + 1
                 out["take"].append(iid)
-                row(iid, "codex_live", "Codex works it in its unit %s" % (r.get("unit") or "awaiting host receipt"))
+                label = "Gemini" if k.startswith("gemini") else "Codex"
+                row(iid, label.lower() + "_live",
+                    "%s works it in its unit %s" % (label, r.get("unit") or "awaiting host receipt"))
                 continue
         if r.get("whole") and r.get("state") == "void":
             r["state"] = "whole_returned"
@@ -509,7 +516,10 @@ def launch_work(iid, job, unit=None):
     unit = unit or "rm-codex-lane-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", iid.lower())[:40].strip("-"), int(time.time()))
     args = ["--user", "--quiet", "--collect", "--working-directory", REPO, "--",
             sys.executable, os.path.abspath(__file__), "work", "--job", job]
-    r = C.launch_unit(args, {"family": FAMILY, "unit": unit, "item": iid, "model": "codex"},
+    with open(os.path.join(job, "job.json"), encoding="utf-8") as f:
+        request = json.load(f)
+    model = request.get("model") if request.get("provider") == "gemini" else "codex"
+    r = C.launch_unit(args, {"family": FAMILY, "unit": unit, "item": iid, "model": model},
                       capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
     if getattr(r, "refused", False):
         return 75, r.why or "refused by control", None
@@ -643,7 +653,14 @@ def execute(cfg, cst, out, facts, now, fx=None):
         kind = (out.get("kinds") or {}).get(iid) or "build"
         host = (out.get("send_hosts") or {}).get(iid)
         hand = out.get("hand") or {}
-        whole = bool(hand.get("whole") or (kind == "build" and (host or lane_cfg(cfg).get("whole_first"))))
+        whole = bool(hand.get("whole") or kind.startswith("gemini") or
+                     (kind == "build" and (host or lane_cfg(cfg).get("whole_first"))))
+        if kind == "gemini-read":
+            import gemini_lane as GL
+            from fresh_reader import brief_block
+
+            hand = dict(hand, provider="gemini", model=hand.get("model") or GL.DEFAULT_MODEL,
+                        brief=brief_block(it) + "\n" + (hand.get("brief") or ""))
         packet = dict(item=iid, effect=it.get("effect"), title=it.get("title"), out=_one(it.get("out"), 2000),
                       kind=kind, at=now, attempt=attempt, brief="", **{k: v for k, v in hand.items() if k != "brief"})
         packet.update(whole=whole, brief=hand.get("brief", ""))
@@ -672,7 +689,8 @@ def execute(cfg, cst, out, facts, now, fx=None):
         r = recs.get(iid) or {}
         if rc == 0 and unit:
             recs[iid] = dict(r, state="sent", job=job, unit=unit, at=now, kind=kind, whole=whole, attempt=attempt)
-            rows[iid].update(decision="codex_sent", unit=unit, host=host)
+            rows[iid].update(decision="gemini_sent" if kind.startswith("gemini") else "codex_sent",
+                             unit=unit, host=host)
         elif host:
             rows[iid].update(decision="codex_live", host=host, why="awaiting launch receipt: " + _one(text, 300))
         else:
@@ -719,7 +737,7 @@ def execute(cfg, cst, out, facts, now, fx=None):
             rows[iid].update(decision="codex_lander_failed", why=_one(text, 300) or "rc %s" % rc)
 
 
-DRY = {"codex_send": "would_codex", "codex_land": "would_land"}
+DRY = {"codex_send": "would_codex", "codex_land": "would_land", "gemini_send": "would_gemini"}
 
 
 def step(cfg, st, facts, now, fx, apply, account):
@@ -737,6 +755,9 @@ def step(cfg, st, facts, now, fx, apply, account):
         if apply and lane_cfg(cfg).get("enabled") and not facts.get("paused"):
             share_r = refresh(cst, now, share_r, fx)
         out = plan(cfg, cst, facts, now, room_r, share_r, account, alive)
+        from work_router import gemini_account
+        offer_gemini(cfg, cst, out, facts, now,
+                     fx.get("gemini_available") or (lambda: gemini_account().kind == "value"))
         if apply:
             import list_dispatch as LD
             persist = lambda: LD._write(os.path.join(LD.sdir(), "state.json"), st)
@@ -749,6 +770,52 @@ def step(cfg, st, facts, now, fx, apply, account):
         return facts, [{"item": "-codex-lane", "decision": "blind",
                         "could_not_look": "the Codex lane raised %s: %s" % (type(e).__name__, _one(e, 300)),
                         "why": "the Codex lane could not look; every ticket stays with the Claude lane"}]
+
+
+def gemini_park(item, now, manual=False):
+    import fresh_reader as FR
+    import list_dispatch as LD
+    import start_check as SC
+
+    off = item.get("off")
+    if off and str(off).startswith(LD.PAUSE_PREFIX) and (FR.is_reader(item) or (manual and kind_of(item) == "review")):
+        off = None
+    park = SC.check_facts(item, now, starter="gemini")
+    return (item.get("off_unreadable") or item.get("held") or off or (park.why if park else None))
+
+
+def offer_gemini(cfg, cst, out, facts, now, available):
+    import fresh_reader as FR
+    import list_dispatch as LD
+
+    lane = lane_cfg(cfg)
+    if not lane.get("gemini") or facts.get("paused") or not available():
+        return
+    over, _, unread = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
+    if over or unread or facts.get("runs") is None:
+        return
+    records = cst.get("items") or {}
+    live = sum(r.get("state") == "sent" for r in records.values()) + len(out["send"])
+    for iid, item in (facts.get("items") or {}).items():
+        if live >= int(lane.get("max_live", 2)):
+            break
+        if iid in out["take"] or iid in records or not FR.is_reader(item) or gemini_park(item, now):
+            continue
+        run = facts["runs"].get(iid) or {}
+        if item.get("claimed") or run.get("live") or run.get("bundle") or item.get("needs") not in (None, "offline"):
+            continue
+        if item.get("verdict") != "fails":
+            continue
+        if cst.get("gemini_quota"):
+            out["take"].append(iid)
+            out["rows"].append({"item": iid, "decision": "gemini_waits",
+                                "why": "the shared Gemini account reported quota exhaustion"})
+            continue
+        live += 1
+        out["take"].append(iid)
+        out["send"].append(iid)
+        out["kinds"][iid] = "gemini-read"
+        out["rows"].append({"item": iid, "decision": "gemini_send", "why": "Archmagi has room for a fresh Gemini read"})
 
 
 def hand_facts(iid, now):
@@ -782,7 +849,7 @@ def hand_facts(iid, now):
             "load": load.value if load.ok else None, "cores": os.cpu_count()}
 
 
-def send(iid, brief="", sandbox=None, *, cfg=None, fx=None, now=None):
+def send(iid, brief="", sandbox=None, *, provider="codex", model=None, cfg=None, fx=None, now=None):
     """Share the applied tick's lock and persist the same lane record."""
     import list_dispatch as LD
 
@@ -798,6 +865,13 @@ def send(iid, brief="", sandbox=None, *, cfg=None, fx=None, now=None):
         return refuse("give a ledger item ID")
     if sandbox and sandbox not in SANDBOXES:
         return refuse("sandbox must be one of " + ", ".join(SANDBOXES))
+    import gemini_lane as GL
+    if provider not in ("codex", "gemini"):
+        return refuse("choose codex or gemini")
+    if provider == "gemini":
+        model = model or GL.DEFAULT_MODEL
+        if not GL.usable_model(model):
+            return refuse("Gemini work requires a named gemini- model")
     with open(os.path.join(LD.sdir(), "tick.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         st = LD._read(path, {})
@@ -811,9 +885,12 @@ def send(iid, brief="", sandbox=None, *, cfg=None, fx=None, now=None):
         if not item:
             return refuse("no open ledger item")
         order = item.get("provider")
-        if order and order != "codex":
+        if order and order != provider:
             return refuse("the ticket is ordered to %s" % order)
-        reason = item.get("held") or item.get("off_unreadable") or item.get("off") or parked(item, now)
+        if provider == "gemini":
+            reason = gemini_park(item, now, manual=True)
+        else:
+            reason = item.get("held") or item.get("off_unreadable") or item.get("off") or parked(item, now)
         if reason or item.get("claimed"):
             return refuse(reason or "the ticket has a live lease")
         runs = facts.get("runs")
@@ -822,11 +899,16 @@ def send(iid, brief="", sandbox=None, *, cfg=None, fx=None, now=None):
         over, why, _ = LD.machine_load(cfg, facts.get("load"), facts.get("cores"))
         if over:
             return refuse(why)
-        allowed, why = share((fx.get("codex_advice") or read_advice)())
-        if not allowed:
-            return refuse(why)
+        if provider == "codex":
+            allowed, why = share((fx.get("codex_advice") or read_advice)())
+            if not allowed:
+                return refuse(why)
         out = {"send": [iid], "land": [], "rows": [{"item": iid, "why": "whole item sent by hand"}],
-               "hand": {"whole": True, "brief": brief, "sandbox": sandbox}}
+               "hand": {"whole": True, "brief": brief, "sandbox": sandbox, "provider": provider, "model": model}}
+        if provider == "gemini":
+            from fresh_reader import is_reader
+            out["kinds"] = {iid: "gemini-read" if is_reader(item) else "gemini"}
+
         execute(cfg, cst, out, facts, now, fx)
         LD._write(path, st)
         return out["rows"][0]
@@ -1011,7 +1093,7 @@ def work(job_dir, fx=None):
 
         os.environ["RM_ACCOUNT_PLAN_DIR"] = os.path.join(job_dir, "account-plan")
         account_plan.write_atomic(Path(os.environ["RM_ACCOUNT_PLAN_DIR"], "plan.json"), job["policy"])
-    if (fx.get("gate") or gate)():
+    if job.get("provider") != "gemini" and (fx.get("gate") or gate)():
         return done("void", "refused before Codex ran: Codex is at its leave line (his share of the week)",
                     refused=True)
     if job.get("kind") == "review":
@@ -1039,6 +1121,12 @@ def work(job_dir, fx=None):
         os.makedirs(os.path.join(sandbox, k.lower()), exist_ok=True)
         os.environ[k] = os.path.join(sandbox, k.lower())
     try:
+        if job.get("provider") == "gemini":
+            import gemini_lane as GL
+
+            prompt = codex_prompt(job, clone, job_dir).replace("You are Codex and own", "You are Gemini and own", 1)
+            record = (fx.get("gemini") or GL.run)(clone, prompt, job.get("model"), job_dir, job.get("effect"))
+            return done(**record)
         options = {"sandbox": job.get("sandbox") or "danger-full-access"} if job.get("whole") else {}
         r = (fx.get("codex") or run_codex)(clone, codex_prompt(job, clone, job_dir), os.path.join(job_dir, "answer.md"),
                                            os.path.join(job_dir, "events.jsonl"), os.path.join(job_dir, "spend.json"),
@@ -1268,6 +1356,8 @@ def main(argv=None):
     h.add_argument("item")
     h.add_argument("--brief", type=argparse.FileType("r"))
     h.add_argument("--sandbox", choices=SANDBOXES)
+    h.add_argument("--provider", choices=("codex", "gemini"), default="codex")
+    h.add_argument("--model", help="the pinned Gemini model")
     w = sub.add_parser("work")
     w.add_argument("--job", required=True)
     r = sub.add_parser("review")
@@ -1304,12 +1394,12 @@ def main(argv=None):
         return 0
     if a.cmd == "send":
         try:
-            result = send(a.item, a.brief.read() if a.brief else "", a.sandbox)
+            result = send(a.item, a.brief.read() if a.brief else "", a.sandbox, provider=a.provider, model=a.model)
         except (OSError, ValueError) as exc:
             print("COULD NOT LOOK: %s" % exc, file=sys.stderr)
             return 2
         print(json.dumps(result))
-        return 0 if result["decision"] == "codex_sent" else 4
+        return 0 if result["decision"] in ("codex_sent", "gemini_sent") else 4
     if a.cmd == "work":
         res = work(a.job)
         print(json.dumps({k: res.get(k) for k in ("item", "state", "why")}))

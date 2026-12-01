@@ -251,7 +251,11 @@ def account_rows(policy, frame, raw, codex, stale, now, errors):
                        periods=allowance(policy, meters, entry, name, now))
         accounts[name] = row
     gemini = raw.get("agy") if raw is not None else None
-    accounts["agy"] = account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale"))
+    from gemini_lane import account as gemini_budget
+
+    policy_row = gemini_budget()
+    accounts["agy"] = dict(account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale")),
+                           budget_basis=policy_row["budget_basis"], hosts=policy_row["hosts"])
     if gemini is None:
         accounts["agy"]["why"] = errors.get("Claude meter", "no Antigravity quota reading")
     return accounts
@@ -570,8 +574,10 @@ def codex_runs(state, reasons, now, errors):
             status = "running" if alive else "recorded live"
             if alive is None:
                 errors["Codex unit status"] = f"{CNL}: systemd did not confirm all sent units"
+        provider = "Gemini" if launch.get("provider") == "gemini" else "Codex"
         rows.append(dict(item=launch["item"], unit=rec.get("unit"), at=LP.epoch(launch.get("at")),
-                         ended=end if result else None, status=status, provider="Codex", machine=rec.get("host") or ARCH, account="codex",
+                         ended=end if result else None, status=status, provider=provider,
+                         machine=rec.get("host") or ARCH, account="agy" if provider == "Gemini" else "codex",
                          why=reasons.get(rec.get("unit")) or launch.get("route_reason"),
                          weighted_tokens=None, spend_basis=UNMEASURED))
     return rows
@@ -808,6 +814,10 @@ def render(snapshot):
             reset = "≈ " + reset
         out.append(f"| {row['provider']} {name} | {meter_cell(row)} | "
                    f"{allowance_cell(days[0])} | {allowance_cell(days[1])} | {reset} |")
+    gemini = snapshot["accounts"].get("agy") or {}
+    if gemini.get("budget_basis") and gemini.get("left") is None:
+        out.extend(["", f"Gemini budget assumption · {gemini['budget_basis']} shared by "
+                         + " and ".join(gemini["hosts"])])
     errors, runs, waits = snapshot["errors"], snapshot["runs"], snapshot["waits"]
     incomplete = any(source in ("Detached records", "Codex lane", "Outside reviewer log")
                      or source.startswith("Codex run ") for source in errors)

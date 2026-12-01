@@ -928,6 +928,40 @@ def t_a_codex_claim_holds_run_now():
     assert CL.claim_refusal("A") and CL.claim_refusal("OTHER") is None
 
 
+def t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off():
+    fresh = dict(title=FR.PREFIX + "tests.py at abcdef1 (made by a different run; the reader is never that run)",
+                 effect="cmd:python3 src/RimMandrake/rimflow/fresh_reader.py holds abcdef1 tests.py")
+    c = cfg()
+    c["codex_lane"]["gemini"] = True
+    paused = LD.PAUSE_PREFIX + "Claude room"
+    for switch, wanted in ((paused, ["READ"]), ("OFF (item:READ)", []), ("game work is paused: owner", [])):
+        fresh_state()
+        fxo = Fx()
+        fx = fxo.tick_fx({"READ": item(**fresh, off=switch)})
+        fx["gemini_available"] = lambda: True
+        result = LD.tick(c, True, fx=fx, now=NOW)
+        assert fxo.codex == wanted and not fxo.claude, result["items"]
+        assert result["items"]["READ"]["decision"] == ("gemini_sent" if wanted else "off"), result["items"]
+    with __import__("unittest.mock", fromlist=["patch"]).patch("control.blocked", return_value="OFF (item:READ)"):
+        assert LD._off("READ", None, item(**fresh))[0] == "OFF (item:READ)"
+
+
+def t_a_gemini_hand_send_keeps_its_pinned_model():
+    fresh_state()
+    fxo = Fx()
+    fx = fxo.tick_fx({"A": item(provider="gemini")})
+    refused = CL.send("A", provider="gemini", model="claude-opus", cfg=cfg(), fx=fx, now=NOW)
+    assert refused["decision"] == "refused" and not fxo.codex, refused
+    sent = CL.send("A", provider="gemini", model="gemini-4-neon-high", cfg=cfg(), fx=fx, now=NOW)
+    assert sent["decision"] == "gemini_sent", sent
+    rec = CL.saved_status()["items"]["A"]
+    with open(os.path.join(rec["job"], "job.json"), encoding="utf-8") as f:
+        packet = json.load(f)
+    assert packet["provider"] == "gemini" and packet["model"] == "gemini-4-neon-high" and packet["whole"], packet
+    rd = LD.tick(cfg(), True, fx=fx, now=NOW + 1)
+    assert rd["items"]["A"]["decision"] == "gemini_live" and fxo.codex == ["A"] and not fxo.claude
+
+
 def main():
     # the tests are listed here, in main(): code_review_status.py reads which tests main() runs from this list
     tests = (t_room_short_sends_a_proven_ticket_to_codex, t_a_fresh_reader_ticket_stays_with_the_claude_lane,
@@ -945,7 +979,9 @@ def main():
              t_a_hand_send_obeys_stops_orders_and_claims, t_a_whole_item_owns_its_proof_and_landing,
              t_a_built_patch_goes_to_an_open_claude_host, t_a_stale_patch_returns_to_codex_before_landing,
              t_codex_send_goes_to_stevedesktop_over_load, t_codex_first_spills_only_compatible_work,
-             t_a_codex_claim_holds_run_now)
+             t_a_codex_claim_holds_run_now,
+             t_claude_saving_review_pause_admits_zero_claude_steps_but_honors_pipe_off,
+             t_a_gemini_hand_send_keeps_its_pinned_model)
     bad = 0
     saved = {k: os.environ.get(k) for k in CL.SANDBOX_KEYS}
     try:
