@@ -1122,3 +1122,10 @@ Outcome: CLEAN
 - what: Read `selftest_flowworks_pit_draw_census.py` (342 lines) whole and ran it (PASS). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_F260D87257_WITH_FRESH_EYES   Tue Dec  1 11:19:17 PST 2026
+- files: design/specs/2026-11-30-old-rulings-census/old_rulings_census_accept.py
+- result: CLEAN
+- what: Read `old_rulings_census_accept.py` (241 lines) whole. Verified `--selfcheck` (PASS 11/11) and bare run (`the census HOLDS (0 fault(s))`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
