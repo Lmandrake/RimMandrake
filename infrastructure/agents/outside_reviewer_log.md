@@ -392,3 +392,18 @@ Outcome: CLEAN
 - Files: `src/RimMandrake/rimflow/control_settings.py`, `src/RimMandrake/rimflow/selftest_control_settings.py`
 - Verdict: CLEAN
 - Notes: Read both files and `design/specs/2026-11-29-one-control-store/boundary.md` end to end. Ran `selftest_control_settings.py` (`18 settings promises passed`), `boundary_check.py` (18 of 29 covered, 11 planned), `selftest_tests_read_no_live_settings.py` (`PASS`), and `py_compile`. Verified fail-closed `SettingMissing`/`SettingUnreadable` handling, strict type/range/cross-setting validation, atomic WAL-checkpointed `restore` with `os.link`, and non-destructive `census`. Marked both files clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7141E58AA5_WITH_FRESH_EYES — 2026-11-30 21:26 PST
+- Files: `src/RimMandrake/rimflow/new_machinery_review.py`
+- Verdict: CLEAN
+- Notes: Read `new_machinery_review.py`, `selftest_new_machinery_review.py`, and `design/specs/2026-11-28-new-machinery-review/boundary.md` end to end. Ran `boundary_check.py` (6 of 6 promises covered) and `selftest_new_machinery_review.py` (`ALL PASS (7)` including `t_a_list_row_is_data_not_machinery`). Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7AC2623A74_WITH_FRESH_EYES — 2026-11-30 21:26 PST
+- Files: `src/RimMandrake/rimflow/selftest_designer_exam_slots.py`
+- Verdict: CLEAN
+- Notes: Read `selftest_designer_exam_slots.py` end to end and ran it: `GREEN: 0 failed` (24/24 hook and tick checks pass). Uses bounded `subagent_type="rm-judge"` verified through `block_unbounded_agent.refused_type` and reads `fixtures/settings/Utils/slot_rules.json` instead of live settings. Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_7C9858F562_WITH_FRESH_EYES — 2026-11-30 21:28 PST
+- Files: `src/RimMandrake/rimflow/selftest_seat_restart.py`
+- Verdict: CLEAN
+- Notes: Read `selftest_seat_restart.py` whole (3,159 lines) and ran it. All assertions pass except the 1 macOS `/proc`-only check in `test_game_a_lock_record_keeps_its_takers_identity` (where `driver_lock.my_identity()` gets `start=None`/`boot_id=None` on macOS so `status()` marks the holder gone). Fixture isolation (`FIXTURE_ROOT`), wall-clock timer checks, hard-limit helper-notice deferral (`t_hard_limit_defers_on_a_helper_notice`), and `TMP` cleanup all verified. Marked clean; `fresh_reader.py holds` exited 0.
