@@ -1,51 +1,63 @@
 {
  "mod": "GimmeSomeSlack",
- "version": "0.2.0",
+ "version": "0.3.0",
  "kind": "MINOR",
  "state": "locked",
- "locked_on": "2026-11-23",
- "locked_by": "pipeline",
- "per_ruling": "RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME",
- "why": "Divergent additions from his own words, opened as a MINOR on the obvious reading: the whole-line restyle (his words 2026-11-22, OWNER:1795387443867018723), the look icons (his walk 2026-11-20, OWNER:1795218772062482262) and the wall lamp looks (his walk 2026-11-20, OWNER:1795217435873952971, homed in GSS by the design pass he ordered). No recorded evidence argues against 0.2.0 or against these bars (his Evidence-for-Ask ruling, 2026-11-15).",
- "opened_by": "Designer run RIMMANDRAKE_OPEN_SLACK_NEXT_VERSION_SO_THREE_MODS_ADVANCE_TONIGHT (the Conductor's brief)",
- "scope": [
-  "RIMMANDRAKE_SPREAD_SLACK_LOOK_ALONG_LINE_EACH_MOD_ITS_OWN_ITEMS",
-  "RIMMANDRAKE_WIRE_STYLE_ICONS_INTO_EVERY_LOOK_MENU",
-  "RIMMANDRAKE_DESIGN_HOME_FOR_VANILLA_ELECTRICAL_ART (wall lamp share)",
-  "RIMMANDRAKE_ORDER_SLACK_MAST_BEHIND_TALL_SOUTHERN_PICTURES",
-  "RIMMANDRAKE_CUT_SLACK_REVIEW_STATIONS_NOBODY_READS",
-  "RIMMANDRAKE_CORRECT_SLACK_TWO_FALSE_LINES_AFTER_HIS_WALK",
-  "RIMMANDRAKE_JUDGE_SLACK_COVERAGE_AGAIN_UNDER_CALIBRATED_BRIEF"
- ],
+ "locked_on": "2026-11-30",
+ "locked_by": "owner",
+ "scope_answer": "OWNER:1796104415515303327",
+ "owner_words": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back. (about 9:53 PM PST 2026-11-30, after reading version/next_version/scope_proposal_0.3.0.md)",
+ "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+ "conductor_reading": "The Conductor's brief of 9:58 PM PST 2026-11-30 (told to him; he may correct it): the increment is small and its number is 0.3.0, because the scope adds new bars and so is not a patch; no bar of 0.2.0 moves; one version holds all of the scope, the built cord fix included, and no separate 0.2.1 opens; 'everything listed there' is every entry of the page that still has work; an entry the page dropped because the work is already built stays dropped.",
+ "why": "Divergent additions on his scope answer, opened as a MINOR: the launch warning of wires that will snap, the fallen wire's curve, two plain Mod Settings switches and the built cord-entry fix. Read against the code of 2026-11-30, every small finding of the 0.2.0 close-out still holds, so each is work that adds no bar.",
+ "opened_by": "Designer run RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW (the Conductor's brief)",
+ "scope": "version/next_version/scope_proposal_0.3.0.md, every entry that still has work; the cord fix of RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE (built at ac9d96bf60, b1c4092b41) inside it",
  "bars_new": [
-  "restyle_whole_line",
-  "look_menu_icons",
-  "wall_lamp_takes_looks"
+  "launch_names_wires_that_snap",
+  "launch_warning_forgets_unlinked_wire",
+  "launch_warning_switch_off",
+  "fallen_wire_curves_onto_ground",
+  "shock_switch_plain",
+  "every_switch_off_vanilla_power",
+  "cord_enters_pipe_device_at_corner"
+ ],
+ "bars_changed": {
+  "shock_reach_setting": "its None value moves to the plain switch shock_switch_plain; the reach is Only downed lines or All under the switch, default All; a save that chose None loads with the switch off (record.json what_0_2_0 keeps the old words)",
+  "gravship_keeps_connections": "its words do not change; its live check flies one ship once (keep wires on) after T_KEEP_WIRES_OFF_OFFLINE proves the other switch value offline"
+ },
+ "work_no_bar": [
+  "the single flight for the wiring test: T_KEEP_WIRES_OFF_OFFLINE (offline, red on a planted fault that ignores the switch), then the gravship scene flies once with keep wires on (page entry 'Use a single flight to check the wiring rules')",
+  "poles that wait for their auto-link in one tick link as one chain, not in pairs (RM_MapComponent_Aerial.cs link queue; polish.md, fresh read of 8c13ce0390)",
+  "the ship's stump of a snapped wire lies toward its partner after a ship lands turned (CompAerialAnchor.cs launchSnapped keeps an unturned map offset)",
+  "a battery that touches its run only through another battery takes the run's look (ConduitStyles.cs lamp hook)",
+  "with the cords master switch off, a switch shows no baked glow (SwitchLightDraw.cs)",
+  "at the Connected reach, the look menu of a lamp that wears its own look marks its own look, not the run's (ConduitStylePicker.cs)",
+  "the battery art pass: the painted gauge window of each look lined up with the vanilla charge bar, and the Modern case's north and east depth made level (page entry LATER and the art judge's note; polish.md)"
  ],
  "art_items": {
-  "look_menu_icons": "the four look icons are judged and kept in the art store (RIMMANDRAKE_DESIGN_HOME_FOR_VANILLA_ELECTRICAL_ART, design/specs/2026-11-20-vanilla-electrical-art-home/commissions.md); install through art install only, under RIMMANDRAKE_INSTALL_SLACK_LOOK_ICONS_AND_WALL_LAMP_FROM_ART_STORE",
-  "wall_lamp_takes_looks": "the twelve wall lamp pictures are judged and kept in the art store (same item and record); install under RIMMANDRAKE_INSTALL_SLACK_LOOK_ICONS_AND_WALL_LAMP_FROM_ART_STORE"
+  "battery art pass (work_no_bar)": "the eight battery pictures (four looks, north and east) edited so the painted gauge window sits under the vanilla charge bar, the Modern case's depth levelled; existing regenerated art searched first (artpipe_state.py find, the sheets' .decisions.json); a judge agent that did not make the art compares with the kept pictures (art_judge_brief.md); art install only. The battery pictures are a kept set of the 2026-11-24 close-out: an edit that keeps the design is not a replacement of kept art; a redraw that changes the design is his act."
  },
- "mod_settings": "Every 0.1.1 switch stays. The wall lamp's looks ride the master switch as the standing lamp's do (off: vanilla art, no restart); the whole-line restyle and the icons are parts of the look picker and add no switch. Defaults equal the shipped behaviour.",
+ "mod_settings": "Every 0.2.0 switch stays. New: 'Warn before wires snap at launch' under Overhead lines, on by default; 'Live wires can shock', a plain on/off, on by default, with the reach choice (Only downed lines / All, default All) under it. A saved None loads as shocks off; a saved Only downed lines or All keeps its reach. Both act on the current map; with every switch off the colony loads and uses vanilla power. No switch names a biome. Defaults equal the shipped behaviour.",
+ "offline_simulation": "yes: the shipped C# launch rule (AerialMath.PlanRemoval, shared by the dialog and the take-off) and fallen-wire shape against a fake map and game, and the shipped settings against saved values; varied over anchor places, span states, both keep-wires values, both new switches, every old shock reach, open and blocked ground, wire lengths, directions, strand counts and seeds. Left out: the real dialog, the drawn cable at play zoom and the map transfer, read by one cancelled-dialog scene, one look and one flight (plan.md, ## offline simulation).",
+ "early_look": "marked in plan.md: the launch dialog and the fallen wire's curve",
  "out_of_scope": {
-  "reach menu (this item / all connected / all on map)": "built and checked live in 0.1.1 (c3633a8f30, e851961457)",
-  "Gust as the default overhead sway": "built in 0.1.1 (c3633a8f30, his pick at the walk of 2026-11-22)",
-  "RIMMANDRAKE_LOOSEN_SLACK_POLE_WIRE_SWAY_STILL_TOO_STIFF": "answered by his walk of 2026-11-22 ('all three of your motions are beautiful. But the Gusts works best') and the Gust default of 0.1.1",
-  "RIMMANDRAKE_STYLE_SLACK_BATTERY_LIKE_THE_LAMP": "the battery's home is the new mod Machine Looks by the design pass he ordered (design/specs/2026-11-20-vanilla-electrical-art-home/design.md)",
-  "RIMMANDRAKE_REWORD_GSS_NO_HOSE_BAR_POLES_DRAW_PIPES": "a polish ticket; the leaf lives in the concept tree, whose edit reopens the Designer's stage 3",
-  "RIMMANDRAKE_TRACE_SLACK_FLOWWORKS_TIER_MINIFIED_LOOKUP_ERROR": "FlowWorks' file (RM_PitAccess.cs), not this mod"
+  "A wire snaps between the ship and the ground": "built and passed in 0.2.0 (bar ship_to_ground_wire_snaps); the page dropped it as built",
+  "The look menu shows a picture for each look": "built and passed in 0.2.0 (bar look_menu_icons); FlowWorks owns its own menu; the page dropped it as built",
+  "A battery wears the look of its run": "built and passed in 0.2.0 (bar battery_takes_looks); the page dropped it as built",
+  "Remove spare stops from the review map": "dropped by the 0.2.0 close-out (his order of 2026-11-24, all real work in one run): the walk uses a staged save the generator does not rebuild; nothing a player sees",
+  "Repeat the old coverage review": "dropped by the 0.2.0 close-out as paperwork; the 0.3.0 blind round judges the new and changed checks with the brief that reads CALIBRATED then"
  },
- "previous": "version/previous/0.1.1/VERSION.json",
- "bars_total": 59,
+ "previous": "version/previous/0.2.0/VERSION.json",
+ "bars_total": 66,
  "bars_met": "UNMEASURED",
- "locked_from_commit": "403dab5985a7d5e32e5545a6d44fa068b7415c3c",
+ "locked_from_commit": "285afbd29e3e26147916146f558cc48a38b9fb76",
  "measured_from": {
-  "bars_total": "required ids at locked_from_commit 403dab5985a7: record.json inventory (32) + tree.json leaves (26), shock_reach_setting in both = 57; the 54 bars of 0.1.1 (all kept, MINOR) plus restyle_whole_line, look_menu_icons and wall_lamp_takes_looks",
+  "bars_total": "required ids at locked_from_commit 285afbd29e3e: record.json inventory (41) + tree.json leaves (26), shock_reach_setting in both = 66; the 59 bars of 0.2.0 (all kept, MINOR) plus the seven new bars",
   "bars_met": "not measured at the lock: preflight and the stages after it measure it",
-  "bars_total_after_lock": "59 on 2026-11-24: the 57 above plus battery_takes_looks and ship_to_ground_wire_snaps, which his order of 2026-11-24 (OWNER:1795546467448705900) took into 0.2.0 (locked_bars.json history); each has its rows in test_table.json"
+  "locked_from_commit": "the published design commit of the opening run (record.json, scenes.json, test_table.json, vision.md, plan.md), 2026-11-30"
  },
  "caveats": [
-  "The coverage re-judge under a calibrated brief falls due now (next_version/README.md, entry 1; item RIMMANDRAKE_JUDGE_SLACK_COVERAGE_AGAIN_UNDER_CALIBRATED_BRIEF).",
-  "locked by the pipeline under his Evidence-for-Ask ruling, not on his card; the delegated record is infrastructure/state/delegated/2026-11-23/GimmeSomeSlack-design-version-0.2.0.json"
+  "cord_enters_pipe_device_at_corner was built and checked for patch 0.2.1; whether its census has a maturation.py red-seen record is unread here, so Stage 3 records it if absent",
+  "every_switch_off_vanilla_power has no offline decider: the whole game with every switch off is the claim, so one live scene decides it; the settings sweep supports it"
  ]
 }

@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "mod": "GimmeSomeSlack",
- "version": "0.2.0",
- "locked_from_commit": "403dab5985a7d5e32e5545a6d44fa068b7415c3c",
+ "version": "0.3.0",
+ "locked_from_commit": "285afbd29e3e26147916146f558cc48a38b9fb76",
  "ids": [
   "invisible_conduit",
   "cord_slack_lay",
@@ -36,6 +36,15 @@
   "restyle_whole_line",
   "look_menu_icons",
   "wall_lamp_takes_looks",
+  "battery_takes_looks",
+  "ship_to_ground_wire_snaps",
+  "launch_names_wires_that_snap",
+  "launch_warning_forgets_unlinked_wire",
+  "launch_warning_switch_off",
+  "fallen_wire_curves_onto_ground",
+  "shock_switch_plain",
+  "every_switch_off_vanilla_power",
+  "cord_enters_pipe_device_at_corner",
   "conduit_invisible",
   "cords_lie_slack",
   "no_unforced_sharp_turn",
@@ -60,9 +69,7 @@
   "owner_change_coils_wires",
   "statics_clear_between_games",
   "no_hose_in_gss",
-  "walk_scavenger_base",
-  "battery_takes_looks",
-  "ship_to_ground_wire_snaps"
+  "walk_scavenger_base"
  ],
  "history": [
   {
@@ -133,6 +140,16 @@
    ],
    "removed": [],
    "count": 59
+  },
+  {
+   "at": "2026-12-01T06:05:30Z",
+   "by": "BENCH",
+   "why": "0.3.0 locked on his scope answer OWNER:1796104415515303327: 59 bars of 0.2.0 kept plus seven new, derived from locked_from_commit 285afbd29e3e",
+   "how": "required_ids at locked_from_commit 285afbd29e3e26147916146f558cc48a38b9fb76 (66), less bars_moved_to_next_version (0), plus bars_added_after_lock (0)",
+   "source": null,
+   "added": [],
+   "removed": [],
+   "count": 66
   }
  ]
 }
