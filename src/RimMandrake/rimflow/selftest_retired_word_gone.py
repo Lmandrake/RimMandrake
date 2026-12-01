@@ -5,7 +5,7 @@ Item RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES. T
 on reading "launch family relentless is switched off" on a status page: "Please retire anything about relentless that
 isn't still used for Maturation and Workbench pipelines... then rename them to be part of our modern pipelines formally
 so it absolutely isn't relentless anymore, ok? No more confusing Relentless verbiage." Result page:
-design/specs/2026-11-30-relentless-names-gone/one_page.md.
+design/specs/2026-11-30-relentless-names-gone/one_page.md; boundary page design/specs/2026-11-30-retired-word-gone/boundary.md.
 
 The tree part runs here, at ./publish (publish_tree_checks.json). The host part (installed units, state folders, the
 control store's switches) is read by retired_loops_check.py, every deadman pass, because a test may not read live state.
@@ -35,6 +35,7 @@ import tokenize
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from era_text import PAST  # noqa: E402
+from settings_source import settings_path  # noqa: E402  a live settings file is read as its test fixture
 
 WORD = re.compile(r"relentless", re.I)
 ITEM_ID = re.compile(r"\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+){2,}\b")      # RIMMANDRAKE_..._RELENTLESS_..., RELENTLESS_X_Y
@@ -251,7 +252,7 @@ def main():
         files[p] = None
         if not in_scope(p) or history(p):
             continue
-        full = os.path.join(REPO, p)
+        full = str(settings_path(os.path.join(REPO, p)))
         if not os.path.isfile(full):
             continue                    # tracked but absent in this checkout (a slim clone's media): nothing to read
         try:
@@ -271,7 +272,7 @@ def main():
     for x in unread:
         print("UNREADABLE " + x)
     for x in hits:
-        print("RELENTLESS " + x)
+        print("RETIRED NAME " + x)
     for x in problems:
         print("PROBLEM " + x)
     if hits or problems or unread:

@@ -1,7 +1,7 @@
 # Boundary: the guard that keeps the retired name out of live things
 
-Item `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES`. Result page: `one_page.md` beside this
-file.
+Item `RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES`. Result page:
+`design/specs/2026-11-30-relentless-names-gone/one_page.md` (the path the item names; a dated record).
 
 Code: `src/RimMandrake/rimflow/selftest_retired_word_gone.py` (the tree half, a whole-tree check at `./publish`) and
 `src/RimMandrake/Utils/retired_loops_check.py` (the host half, an arm of `deadman_check.py`, every 15 min).
