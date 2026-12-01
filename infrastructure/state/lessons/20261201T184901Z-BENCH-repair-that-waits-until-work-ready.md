@@ -1,0 +1,3 @@
+A repair that waits until work is ready never fires when no work is ready, and the blind reading it should cure then hides the real cause. The Codex lane probed a stale reading only when a ticket would go; for 7.5 h on 2026-12-01 no ticket was eligible (review tickets matched the selftest regex only by the accident of a path name, and the tick ran no check for a paused ticket), so the lane read COULD NOT LOOK at Codex's line and nobody saw that zero tickets were eligible. Before you gate a repair on demand, print the demand count beside the blind reading.
+item: RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS
+home: design/specs/2026-11-27-codex-lane/boundary.md
