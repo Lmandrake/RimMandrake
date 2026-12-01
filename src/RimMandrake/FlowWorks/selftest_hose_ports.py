@@ -46,6 +46,27 @@ def reel():
     body = m.group(0) if m else ""
     check("ReelIntakeGeometry.OutletTip(" in body, "reel: HoseReelRect.NozzleTip reads the measured table (ReelIntakeGeometry.OutletTip)")
     check(not re.search(r"9\.0 / 256|ReelDrawSize = 2\.8", hm), "reel: no hand-measured nozzle constant (u 9/256, drawSize 2.8) left in HoseMath.cs")
+    reel_generator_writes_only_on_write()
+
+
+def reel_generator_writes_only_on_write():
+    """The generator writes ReelIntakeGeometry.cs only when it is told to (--write). A run with --help, with no
+    argument or with an argument it does not know writes nothing. Before 2026-12-01 every argument except --check
+    rewrote the file."""
+    out = os.path.join(SRC, "ReelIntakeGeometry.cs")
+    before = open(out, "rb").read()
+    stamp = os.stat(out).st_mtime_ns
+    try:
+        for args, want_rc, label in ((["--help"], 0, "--help"), ([], 2, "no argument"), (["--bogus"], 2, "an unknown argument")):
+            r = subprocess.run([sys.executable, GEN] + args, capture_output=True, text=True, timeout=120)
+            untouched = os.stat(out).st_mtime_ns == stamp and open(out, "rb").read() == before
+            check(untouched, "reel: the generator run with %s leaves ReelIntakeGeometry.cs untouched" % label)
+            check(r.returncode == want_rc, "reel: the generator run with %s exits %d (got %d)" % (label, want_rc, r.returncode))
+            check("usage" in (r.stdout + r.stderr).lower(), "reel: the generator run with %s prints its usage" % label)
+    finally:
+        if open(out, "rb").read() != before:
+            with open(out, "wb") as f:
+                f.write(before)
 
 
 def tank():

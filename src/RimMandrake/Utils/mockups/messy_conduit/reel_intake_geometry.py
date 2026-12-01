@@ -21,11 +21,14 @@ REEL_FACINGS_REDRAW_NORTH_SOUTH_OWED (owner card 2026-10-22, "install all 16"): 
 south rot90 cw: its outlet on the left), so every table row is in the frame HoseReelRect.ToArt/FromArt already use, and
 the C# keeps one set of rules. Frames: 0 = west (east is it mirrored), 1 = north, 2 = south; 8 rows per frame.
 
-Run: python3 src/RimMandrake/Utils/mockups/messy_conduit/reel_intake_geometry.py   (rewrites the .cs; deterministic)
+Run: python3 src/RimMandrake/Utils/mockups/messy_conduit/reel_intake_geometry.py --write   (rewrites the .cs; deterministic)
      ... --check   exit 1 when the committed .cs no longer matches the installed art / drawSize (FlowWorks/selftest_hose_ports.py)
-     ... --out P   write the generated .cs to P instead
+     ... --out P   write the generated .cs to P instead of the committed file
      ... --tex D   measure candidate art under D (laid out like Textures/.../Hose) instead of the installed art
+The tool writes a file only on --write or --out. A run with no argument, with --help or with an argument that the tool
+does not know prints the usage and writes nothing (selftest_hose_ports.py: reel_generator_writes_only_on_write).
 """
+import argparse
 import os
 import re
 import sys
@@ -206,17 +209,26 @@ namespace RimMandrake.FlowWorks.Hose
 
 def main(argv):
     global TEX
-    if "--tex" in argv:
-        TEX = os.path.abspath(argv[argv.index("--tex") + 1])
+    ap = argparse.ArgumentParser(
+        prog=os.path.basename(__file__),
+        description="Measure the hose reel art and generate ReelIntakeGeometry.cs. Writes a file only on --write or --out.")
+    act = ap.add_mutually_exclusive_group(required=True)
+    act.add_argument("--check", action="store_true", help="read only: exit 1 when the committed .cs does not match the installed art")
+    act.add_argument("--write", action="store_true", help="rewrite the committed ReelIntakeGeometry.cs")
+    act.add_argument("--out", metavar="P", help="write the generated .cs to P; the committed file is not touched")
+    ap.add_argument("--tex", metavar="D", help="measure candidate art under D instead of the installed art")
+    args = ap.parse_args(argv)   # --help exits 0; no action or an unknown argument exits 2; neither writes
+    if args.tex:
+        TEX = os.path.abspath(args.tex)
     cs = generate()
-    if "--check" in argv:
+    if args.check:
         have = open(OUT, newline="").read()
         if have != cs:
-            print("STALE: %s does not match the installed reel art at drawSize %g -- re-run %s" % (OUT, DRAW, os.path.basename(__file__)))
+            print("STALE: %s does not match the installed reel art at drawSize %g -- re-run %s --write" % (OUT, DRAW, os.path.basename(__file__)))
             return 1
         print("OK: reel intake/outlet geometry matches the installed art at drawSize %g" % DRAW)
         return 0
-    out = argv[argv.index("--out") + 1] if "--out" in argv else OUT
+    out = args.out if args.out else OUT
     with open(out, "w", newline="\n") as f:
         f.write(cs)
     print("wrote", out)

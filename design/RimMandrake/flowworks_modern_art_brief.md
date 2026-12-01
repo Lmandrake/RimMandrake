@@ -100,7 +100,7 @@ Three product classes (refs 12–17):
 - **Commercial spring reel** (Reelcraft stainless / Eley powder-coated): open stainless or powder-coated aluminium
   drum on a compact base with a guide arm and rollers; industrial blue/black or bare stainless; black rubber hose.
 Every picture keeps the old outlet/inlet positions as closely as possible: `ReelIntakeGeometry.cs` is generated
-from the art by `src/RimMandrake/Utils/mockups/messy_conduit/reel_intake_geometry.py` and must be re-run on install.
+from the art by `src/RimMandrake/Utils/mockups/messy_conduit/reel_intake_geometry.py` and must be re-run on install (`--write`).
 
 ### Other Modern liquid pieces (listed; not redrawn in this pass)
 `Pump/Modern/RM_LiquidPump.png` (same red-repaint problem: should become a thermoplastic jet/utility pump, ref 18,
