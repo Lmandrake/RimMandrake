@@ -11,6 +11,10 @@ Fields: id, group (the map area it stands in), title (one plain line), do (what 
 bars (the locked bar ids it serves).
 """
 
+# The Design Version whose locked bars this walk serves. A version locked later owes its new bars a principle and a station
+# before its walk build (stage pre_human); its builder then sets this to that version (review_map_coverage.walk_locked_bars).
+WALK_VERSION = "0.1.0"
+
 GROUPS = (
     ("holes", "Holes and how deep they read"),
     ("water", "Water and other liquids in holes"),

@@ -75,6 +75,23 @@ _l, p3 = COV.walk_coverage(not_on_walk={k: v for k, v in WP.NOT_ON_THE_WALK.item
 check("can-fail: a locked bar neither served nor listed is caught", any("ice_cuts_and_melts" in p for p in p3), p3[:3])
 _l, p4 = COV.walk_coverage(md_text="")
 check("can-fail: a principle missing from the page is caught", any("not on the page" in p for p in p4))
+# the walk serves the locked bars of the version it was built for (WP.WALK_VERSION); a later version that is locked but
+# not yet at its walk build (pre_human) owes no station yet, and from pre_human on, a walk of an older version is red
+_ids, _note, _pw = COV.walk_locked_bars(walk_version="0.1.0", cur_version="0.2.0", stage="preflight",
+                                        cur_ids=["a", "b", "new"], prev_ids={"0.1.0": ["a", "b"]})
+check("a locked later version before its walk build: the walk is checked on its own version's bars", _ids == ["a", "b"] and not _pw,
+      (_ids, _pw))
+for _stage in ("pre_human", "his_walk", "passed"):
+    _ids, _note, _pw = COV.walk_locked_bars(walk_version="0.1.0", cur_version="0.2.0", stage=_stage,
+                                            cur_ids=["a", "b", "new"], prev_ids={"0.1.0": ["a", "b"]})
+    check("can-fail: version 0.2.0 at %s with a walk of 0.1.0 is caught" % _stage,
+          _ids == ["a", "b", "new"] and any("0.2.0" in p and "0.1.0" in p for p in _pw), (_ids, _pw))
+_ids, _note, _pw = COV.walk_locked_bars(walk_version="0.1.0", cur_version="0.2.0", stage="preflight",
+                                        cur_ids=["a", "new"], prev_ids={})
+check("can-fail: an older walk version with no locked bars on record is caught", any("0.1.0" in p for p in _pw), _pw)
+_ids, _note, _pw = COV.walk_locked_bars(walk_version="0.2.0", cur_version="0.2.0", stage="his_walk",
+                                        cur_ids=["a", "new"], prev_ids={})
+check("a walk of the current version is checked on the current locked bars", _ids == ["a", "new"] and not _pw, (_ids, _pw))
 check("the plan stands clear of the calm site's own geysers", not W.geyser_problems(d.stations, [(192, 184), (162, 97), (222, 69), (59, 141), (129, 211)]))
 check("can-fail: a geyser inside a station is caught (the calm site's 59,141 in the old north-south row)",
       W.geyser_problems([dict(n=1, short="x", shows="bridge_kinds", rect=(57, 140, 3, 6))], [(59, 141)]))

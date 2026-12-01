@@ -644,6 +644,50 @@ def write(S, path=OUT, items=None):
 # it must show (northstar/walk_principles.py, page design/concepts/FlowWorks/version/walk_brief/station_principles.md).
 PRINCIPLES_MD = os.path.join(HERE, "..", "..", "..", "design", "concepts", "FlowWorks", "version", "walk_brief", "station_principles.md")
 LOCKED = os.path.join(HERE, "..", "..", "..", "design", "concepts", "FlowWorks", "version", "locked_bars.json")
+VERSION_DIR = os.path.dirname(LOCKED)
+WALK_FROM_STAGES = ("pre_human", "his_walk", "passed")  # from pre_human on, the walk map is built for the current version
+
+
+def walk_locked_bars(walk_version=None, cur_version=None, stage=None, cur_ids=None, prev_ids=None):
+    """-> (bar ids the walk must place, note, problems). The walk map serves the locked bars of the version it was built
+    for (walk_principles.WALK_VERSION). A later version that is locked but not yet at its walk build (stage before
+    pre_human) owes no station: the walk is checked on its own version's bars (version/previous/<v>/locked_bars.json).
+    From pre_human on, a walk of an older version is a problem, checked on the current bars. Pure when every argument
+    is given; else it reads the files."""
+    import json
+    if walk_version is None:
+        import walk_principles as WP
+        walk_version = WP.WALK_VERSION
+    if cur_version is None or stage is None:
+        with open(os.path.join(VERSION_DIR, "VERSION.json"), encoding="utf-8") as f:
+            cur_version = cur_version or json.load(f)["version"]
+        if stage is None:
+            with open(os.path.join(VERSION_DIR, "stage_record.json"), encoding="utf-8") as f:
+                rec = json.load(f)
+            stage = rec["stage"] if rec.get("version") == cur_version else "UNREADABLE"
+    if cur_ids is None:
+        with open(LOCKED, encoding="utf-8") as f:
+            cur_ids = json.load(f)["ids"]
+    if walk_version == cur_version:
+        return list(cur_ids), "the walk serves the current version %s" % cur_version, []
+    if stage in WALK_FROM_STAGES or stage not in ("intake", "designer", "preflight", "offline_build", "blind_challenge",
+                                                  "in_game"):
+        return list(cur_ids), "", ["the walk map serves version %s, but version %s stands at stage %s, where its walk is "
+                                   "built: give every new bar a principle and a station, then set WALK_VERSION"
+                                   % (walk_version, cur_version, stage)]
+    if prev_ids is None:
+        pf = os.path.join(VERSION_DIR, "previous", walk_version, "locked_bars.json")
+        prev_ids = {}
+        if os.path.exists(pf):
+            with open(pf, encoding="utf-8") as f:
+                prev_ids[walk_version] = json.load(f)["ids"]
+    if walk_version not in prev_ids:
+        return list(cur_ids), "", ["the walk map serves version %s, and no locked bars of %s are on record"
+                                   % (walk_version, walk_version)]
+    owed = [b for b in cur_ids if b not in set(prev_ids[walk_version])]
+    return list(prev_ids[walk_version]), ("the walk serves version %s; version %s stands at %s, before its walk build, and "
+                                          "owes a station for %d new bar(s)" % (walk_version, cur_version, stage,
+                                                                                len(owed))), []
 
 
 def walk_coverage(stations=None, principles=None, not_on_walk=None, locked=None, md_text=None):
@@ -660,20 +704,20 @@ def walk_coverage(stations=None, principles=None, not_on_walk=None, locked=None,
     stations = WM.plan().stations if stations is None else stations
     principles = WP.PRINCIPLES if principles is None else principles
     not_on_walk = WP.NOT_ON_THE_WALK if not_on_walk is None else not_on_walk
+    probs = []
+    note = ""
     if locked is None:
-        with open(LOCKED, encoding="utf-8") as f:
-            locked = json.load(f)["ids"]
+        locked, note, probs = walk_locked_bars()
     if md_text is None:
         md_text = open(PRINCIPLES_MD, encoding="utf-8").read() if os.path.exists(PRINCIPLES_MD) else ""
     ids = [p["id"] for p in principles]
     by = {}
-    probs = []
     for st in stations:
         if st.get("shows") not in ids:
             probs.append("station %s %r shows no listed principle (%r)" % (st["n"], st.get("short"), st.get("shows")))
         else:
             by.setdefault(st["shows"], []).append(st["n"])
-    lines = []
+    lines = [note] if note else []
     for p in principles:
         got = by.get(p["id"], [])
         lines.append("%-18s %-60s stations %s" % (p["id"], p["title"][:60], ", ".join(map(str, got)) or "NONE"))
@@ -701,7 +745,7 @@ if __name__ == "__main__":
         print("\n".join(_lines))
         for _p in _probs:
             print("PROBLEM:", _p)
-        print("WALK COVERAGE: %d principles, %d problems" % (len(_lines), len(_probs)))
+        print("WALK COVERAGE: %d lines, %d problems" % (len(_lines), len(_probs)))
         _sys.exit(1 if _probs else 0)
     print("usage: review_map_coverage.py walk   (the inventory coverage runs from review_map.py --plan)")
     _sys.exit(2)
