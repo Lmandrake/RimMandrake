@@ -25,7 +25,8 @@ The scene's contract (kind A: the staging is deterministic, one valid run decide
   success     after A-B only, A-C is still cut with both halves (the ends are not joined yet: row 48_unjoined_cut_stays);
               after B-C, no link A-C at either end, no fallen half of it, no shock cell in the station and no shock orphan
               (row 48_rejoined_cut_cleared)
-  forbidden   A-B or B-C not up after its link; a span or fallen wire of another anchor changed (row 48_links_up_nothing_else)
+  forbidden   A-B or B-C not up after its link, a span of A, B or C that the scene did not make, or a fallen wire on B
+              (row 48_links_up_nothing_else)
   end         the reads after the second link and 30 ticks (the between-sweep contact rebuild)
 --planted: the switch rejoinClearsCut off for the run (the planted fault): 48_rejoined_cut_cleared must FAIL.
 Prints one row per read: PASS / FAIL / COULD NOT LOOK. Exit 0 all PASS, 1 any FAIL, 2 could not stage or read."""
