@@ -1108,3 +1108,10 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D4E856DAA0_BLIND   Tue Dec  1 11:14:58 PST 2026
+- files: design/specs/2026-11-30-testq-filler/boundary.md (check only, not re-read)
+- result: SKIPPED
+- what: SKIPPED: has its records (`new_machinery_review.py holds` exited 0 on `origin/main`: already marked clean at `6e95a88f92` under `RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND`).
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D4E856DAA0_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed log entry on branch per `outside_reviewer.md`.
