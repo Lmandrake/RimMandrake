@@ -119,7 +119,7 @@ reads it first. Your read saves that run. Each ticket names new files, the run t
   `SKIPPED: has its records` in your log), 1 means that a read is owed, 2 means that the check could not look.
 - Output: your records in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl` and
   `infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`, by `code_review_status.py mark-clean <file>
-  --reviewer-agent outside-reviewer --reviewer-seat OUTSIDE_REVIEWER` or `flag`, as in step 6 of the loop. They land
+  --reviewer-agent outside-reviewer --reviewer-seat OUTSIDE_REVIEWER` or `flag`, as in step 6 of the loop. Your records land
   as §How a result lands says: records only on main, a code or test change on the branch `outside-review/<TICKET
   ID>`.
 - The brief that the program prints is written for a Claude run. Four of its steps are not yours: do not run its
