@@ -7,6 +7,7 @@ jawa/mod_settings_field, answered by RM_MapComponent_Aerial on its next frame), 
 
     python.exe validation_aerial.py --live                      # on the current map (after validation.py --live)
     python.exe validation_aerial.py --flips                     # only M20a-e: the fallen-wire / gravship setting flips
+    python.exe validation_aerial.py --wire-clicks severed|lone  # station 48 click regressions, on a disposable small-list map
     python.exe validation_aerial.py --flips --kinetic-damage RM_Repulse_Palm  # actual KineticArms M22 proof
     python.exe validation_aerial.py --save-load NAME            # M16: links + span states survive save/load
     python.exe validation_aerial.py --removal-check NAME        # M9b: a save WITH anchors on a tier WITHOUT the mod
@@ -22,6 +23,21 @@ LEARNED (each line is a check below):
     on (M14a) it must read a net. If the control ever reads a net, the theory went false and the fix is dead code.
   * A clamp built as a TRANSMITTER would merge the grids by adjacency (every vanilla generator is a transmitter);
     the clamp is a plain CompPowerTrader connector, guarded onto our faction's nets (M19 net ids must differ).
+  * Station 48, severed poles (2026-12-01): the old Unlink wire did clear A-B through a menu option. A map
+    click was the missing entry point. Link wire refused the cut partner as AlreadyLinked. The owner's
+    confusing image read A-B Cut, B-C Cut and A-C Up. On the fix, Unlink wire clicked on B cleared just A-B.
+    Link wire clicked on B restored A-B and cleared B-C through the rejoin rule. The reverse read restored
+    B-C and cleared A-B. Unlink all on B left A-C up. Reads:
+    /mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/PROGRESS.md and st48_fix_{a,b,c,d}.txt beside it.
+    O3 covers AerialSelfTest.SeveredPoleClicks. The scripted `--wire-clicks severed` scene is UNRUN.
+  * Station 48, lone pole (2026-12-01): the dead partner leaves no link record. PostDeSpawn leaves a fallen
+    cord with cutPartner -1 toward its cell. The old gizmos counted links, Unlink all walked links, and a new
+    link cleared only cords toward its target cell. A pending auto-link on the paused-built replacement caused
+    the link seen after reload. Auto-link left both cords. The fixer clicked a dead partner's cell and the
+    pole itself with the new span up, then checked Unlink all and Link wire on a true lone pole. The faint
+    line at the bases survived cleanup. Its identity as a vanilla power line was a guess.
+    Reads: /mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/PROGRESS.md and fix_{a,b,c,d}_census.txt beside it.
+    O3 covers AerialSelfTest.LonePoleBrokenWires. The scripted `--wire-clicks lone` scene is UNRUN.
 """
 import json
 import math
@@ -423,6 +439,126 @@ def restring_style_job(B, rows, left, right):
 
 def build_mast(B, cell, faction="player", d="RM_AerialMast"):
     return B.call("jawa/build_batch", ops="%s:%d,%d" % (d, cell[0], cell[1]), faction=faction, wipeExisting=False)
+
+
+def wire_click_state(census, ids):
+    """Read fixture links, cut partners, and the target cells of fallen cords whose partners are gone."""
+    if census.get("success") is not True or not isinstance(census.get("anchors"), list):
+        return None
+    masts = [a for a in census["anchors"] if a["id"] in ids]
+    return {
+        "masts": sorted(a["id"] for a in masts),
+        "links": sorted((a["id"], link["other"], link["state"]) for a in masts for link in a["links"]),
+        "fallen": sorted((a["id"], f["cutPartner"], tuple(f["toward"]) if f["cutPartner"] < 0 else ())
+                         for a in masts for f in a["fallen"]),
+    }
+
+
+def wire_gizmo(B, mast, label, target):
+    selected = B.call("jawa/select_things", ids="RM_AerialMast%d" % mast, action="select")
+    if selected.get("success") is not True:
+        return None, {"selection": selected}
+    listing = B.call("rimworld/list_selected_gizmos")
+    if listing.get("success") is not True:
+        return None, {"gizmos": listing}
+    gizmo = next((g for g in listing.get("gizmos", []) if g.get("label") == label), None)
+    if not gizmo or gizmo.get("disabled"):
+        return False, {"gizmo": gizmo}
+    press = B.call("rimworld/execute_gizmo", gizmoId=gizmo.get("gizmoId") or gizmo["id"])
+    if press.get("success") is not True or target is None:
+        return press.get("success"), {"press": press}
+    pick = B.call("jawa/targeter_pick", x=target[0], z=target[1])
+    return pick.get("success"), {"press": press, "pick": pick}
+
+
+def wire_click_trial(B, rows, rect, cells, action):
+    """Stage with the probe, then drive the actual gizmo and targeter. Each action starts with its own cut."""
+    rid = "wire_click_" + action
+    if not V.VC.prepare_site(B, rect, rows, rid + "_site"):
+        return
+    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", cells), faction="player", wipeExisting=False)
+    B.call("jawa/map_commit")
+    B.ticks(4)
+    census = B.ap("census")
+    if census.get("success") is not True or not all(p in anchors_by_pos(census) for p in cells):
+        V.row(rows, rid, "UNMEASURED", "SITE", {"why": "fixture masts unreadable"})
+        return
+
+    x, y, z, other = cells
+    a, b, c, d = ids = tuple(anchors_by_pos(census)[p]["id"] for p in cells)
+
+    def pair(i, j, state):
+        return [(i, j, state), (j, i, state)]
+
+    severed = action in ("unlink", "restore")
+    keep = action in ("unlink", "restore", "cell")
+    kept_links = pair(a, d, "Up") if keep else []
+    if keep:
+        B.ap("link:%d,%d" % (a, d))
+    B.ap("link:%d,%d" % (a, b))
+    B.ap("cut:%d,%d" % (a, b))
+    if severed:
+        standing = ids
+        before_links = kept_links + pair(a, b, "Cut")
+        before_fallen = [(a, b, ()), (b, a, ())]
+    else:
+        B.ap("link:%d,%d" % (a, c))
+        B.ap("kill:%d" % b)
+        B.ap("kill:%d" % c)
+        standing = (a, d)
+        before_links = kept_links
+        before_fallen = [(a, -1, y), (a, -1, z)]
+
+    before = wire_click_state(B.ap("census"), ids)
+    opportunity = {"masts": sorted(standing), "links": sorted(before_links), "fallen": sorted(before_fallen)}
+    if before != opportunity:
+        V.row(rows, rid, "UNMEASURED", "SITE", {"before": before, "wanted": opportunity})
+        return
+
+    label, target, new_links, fallen = {
+        "unlink": ("Unlink wire", y, [], []),
+        "restore": ("Link wire", y, pair(a, b, "Up"), []),
+        "cell": ("Unlink wire", y, [], [(a, -1, z)]),
+        "self": ("Unlink wire", x, [], []),
+        "all": ("Unlink all", None, [], []),
+        "new": ("Link wire", other, pair(a, d, "Up"), []),
+    }[action]
+    clicked, ui = wire_gizmo(B, a, label, target)
+    after = wire_click_state(B.ap("census"), ids)
+    expected = {"masts": sorted(standing), "links": sorted(kept_links + new_links), "fallen": fallen}
+    status = "UNMEASURED" if clicked is None or after is None else "PASS" if clicked and after == expected else "FAIL"
+    V.row(rows, rid, status, "HARNESS" if status == "UNMEASURED" else "MOD",
+          {"before": before, "ui": ui, "after": after, "wanted": expected})
+
+
+def wire_clicks(B, rows, case, origin):
+    """Run the station 48 click regressions on cleared soil; restore the auto-link setting after teardown."""
+    x, z = origin
+    rect = (x - 3, z - 3, 23, 13)
+    cells = ((x, z), (x + 8, z), (x + 16, z), (x, z + 6))
+    prior = _aerial_setting(B, "autoLink")
+    if prior not in ("True", "False"):
+        V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"autoLink": prior})
+        return
+    started = False
+    try:
+        B.ap("set:autoLink=False")
+        if _aerial_setting(B, "autoLink") != "False":
+            V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not turn auto-link off"})
+            return
+        actions = ("unlink", "restore") if case == "severed" else ("cell", "self", "all", "new")
+        started = True
+        for action in actions:
+            wire_click_trial(B, rows, rect, cells, action)
+    finally:
+        try:
+            if started:
+                B.call("rimworld/clear_selection")
+                B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % rect, categories="Building")
+        finally:
+            B.ap("set:autoLink=%s" % prior)
+        if _aerial_setting(B, "autoLink") != prior:
+            V.row(rows, "wire_click_settings", "UNMEASURED", "HARNESS", {"why": "could not restore auto-link"})
 
 
 FALLEN_CURVE_ROWS = ["FW_staged", "FW_open_ground_no_kink", "FW_wall_kinks_forced_only", "FW_live_end_sparks_dead_does_not",
@@ -2098,6 +2234,7 @@ def main(argv=None):
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--flips", action="store_true", help="only the M20 settings-flip rows (short)")
     ap.add_argument("--fallen-curve", action="store_true", help="0.3.0 sc_fallen_wire_curve_look: FW_fallen_wire_curves_on_open_ground only")
+    ap.add_argument("--wire-clicks", choices=("severed", "lone"), help="station 48 regression on a disposable map")
     ap.add_argument("--kinetic-damage", default="kinetic", metavar="DEF",
                     help="M22 blast selector: synthetic kinetic by default; pass a registered defName for cross-mod proof")
     ap.add_argument("--save-load", default=None, metavar="NAME")
@@ -2108,6 +2245,18 @@ def main(argv=None):
     ap.add_argument("--origin", default=None, metavar="X,Z", help="--theft catch: scene origin (default 20,20)")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
+    if a.wire_clicks:
+        try:
+            origin_x, origin_z = (int(v) for v in (a.origin or "150,150").split(","))
+        except ValueError:
+            ap.error("--origin must be X,Z")
+        rows = []
+        wire_clicks(A(), rows, a.wire_clicks, (origin_x, origin_z))
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as f:
+                json.dump({"scene": a.wire_clicks, "rows": rows}, f, indent=1)
+        statuses = {r["status"] for r in rows}
+        return 1 if "FAIL" in statuses else 0 if statuses == {"PASS"} else 2
     if a.merge:
         return merge(a.merge[0], a.merge[1:])
     if a.theft:

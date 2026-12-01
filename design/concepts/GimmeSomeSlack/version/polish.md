@@ -26,4 +26,5 @@ Lines written after that change:
 - **Art judge, 2026-11-24**: the Modern battery's north end face is a little shallower than its east front face; not visible at play
   zoom (infrastructure/state/delegated/2026-11-24/GSS_Close_Battery_SwitchUnlit.json).
   **Taken into 0.3.0 (2026-11-30) as art work that adds no bar**, with the gauge window above (one art pass on the battery).
-- `src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs`: a one-cell lead into a corner-entry pump (no nub since b77e4e3144) is laid as a routed lead that swings round to the pump's far corner. risk: at his walk, station 47's middle pump may read as a needless loop (capture D:\ClaudeWork\rimmandrake\showings\walk_stage_GimmeSomeSlack_20261201_081253\zoom_030\47_cord_enters_pump_at_corner.png); the near corner would read cleaner. Found 2026-12-01, RIMMANDRAKE_STAGE_SLACK_ZERO_THREE_WALK_NOW_SITTING_TRIAL.
+- record: At station 47 the cord to pump (39,98) loops to the far corner even though the conduit at (39,97) is nearer.
+- record: At station 48 restoring one span takes down the other cut span through the rejoin rule.

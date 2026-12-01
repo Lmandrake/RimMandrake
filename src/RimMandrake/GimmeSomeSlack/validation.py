@@ -43,6 +43,14 @@ GimmeSomeSlackProbe (written and read with the existing jawa/mod_settings_field 
 component answers on its next frame), never from screenshots.
 
 LEARNED (seed; each line is a check below, not prose only):
+  * Station 47 (2026-12-01): the old footprint check passed both pumps at 0.131 cell from a corner, even
+    though the cords met a pipe arm inside the cell (gap 0.001). The trace first blamed Unbend. The fixer
+    ruled it out: SeatPlugTails followed the cardinal Snap4 plug axis. The corner branch of IntoArt and the
+    diagonal EndDecor plug seat the tail between arms. DLL mismatch, a missing Corners declaration and stale
+    saved cords were proposed but not tested as separate causes. The O3 check "corners, inside" caught 12/12
+    old lays. The arm-gap read on ArchSmall measured 0.121 on both fixed pumps, and the owner passed 47.
+    Reads: /mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/{su_red.txt,su_fix4.txt,armgap_old.json,armgap_fix.txt}.
+    The staged live_probes/cord_entry_pump_live.py command with its heater control is UNRUN on this fix.
   * HARNESS (lane F 2026-10-02): a fresh map can put a SteamGeyser inside the scene; the clear's destroy_batch then
     logs a red "Tried to destroy non-destroyable thing" that Z_log_budget charged to the mod. Counted separately now.
   * Power nets and connector hookups are made on the next TICK (PowerNetManager in MapPreTick), so

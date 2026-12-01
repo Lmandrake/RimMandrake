@@ -14,6 +14,8 @@ The hose is not on this map: it moved to FlowWorks, and so did its review statio
 
 - Build menu: clicking a conduit, switch, pole, lamp mast, wall bracket or floor lamp button opens a menu of four looks (Scrapper, Industrial, Modern, Futuristic); conduit adds the Modern colour entries (random mix, one colour per run, orange, green, brown, yellow, blue). The button remembers your last pick.
 - 'Restyle... > All connected' sits on any selected conduit, switch or pole: it repaints the whole run (art only, free).
+- Select a pole and press Unlink wire, then click the linked pole or the cell where a destroyed partner stood. Click the selected pole itself to clear every fallen wire of its destroyed partners.
+- Press Link wire and click the severed pole to restore the span.
 - A run = connected conduit cells + switches + the poles and brackets wired into them. Batteries and machines end a run. Joining two runs of different looks: the run with more conduit cells wins; a tie goes to the older run.
 - Mod Settings > RimMandrake: Gimme Some Slack: master switch OFF restores vanilla conduit art instantly.
 - Unpause (space) to see motion: sway, live-end sparks. Pause again to study a frame.
@@ -382,7 +384,7 @@ two power poles carrying power OVER a solid granite block that lies hidden under
 
 - mine into the block from the west (god mode): the fog lifts cell by cell and the wire is revealed overhead
 - toggle the roof overlay (bottom-right): the block is all mountain roof
-- select a pole > Unlink wire: the east lamp goes dark; Link it again
+- Select the west pole, press **Unlink wire**, then click the east pole. Its lamp goes dark. Press **Link wire** and click the east pole again.
 
 ## Row G - challenge configurations (north gallery)
 
@@ -558,7 +560,7 @@ three runs in the DEFAULT look, top to bottom: plain power conduit, waterproof c
 
 a 3x3 steel wall block with a wall bracket on each face (north, east, south, west), all four strung from one power mast; a lamp beside each bracket
 
-**Poke it:** select a bracket > Unlink wire, then Link wire
+**Poke it:** select a bracket, press **Unlink wire** and click the mast, then press **Link wire** and click the mast again.
 
 **Look for / suspected weak spot:** the west bracket is the east art mirrored: is its insulator on the right side? the north one mostly hidden
 
@@ -570,7 +572,7 @@ a 3x3 steel wall block with a wall bracket on each face (north, east, south, wes
 
 **Try**
 
-- select a bracket > Unlink wire: only its lamp goes dark; Link wire to put it back
+- Select a bracket, press **Unlink wire**, then click the mast. Only that bracket's lamp goes dark. Press **Link wire** and click the mast again.
 - deconstruct a wall cell under a bracket: the bracket has nothing to hang on (what happens to it?)
 
 ### 27. TAP CLAMP POSES

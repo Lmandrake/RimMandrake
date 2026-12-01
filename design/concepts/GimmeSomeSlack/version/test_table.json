@@ -9203,30 +9203,111 @@
     "margins": []
    }
   },
+  "T_PUMP_ARM_GAP_OFFLINE": {
+   "id": "T_PUMP_ARM_GAP_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "CordSlideUnderChecks: corners, inside",
+   "observes": "A cord stays between the pipe arms inside a corner-entry device. The cases lay the cord over and beside conduit from all four sides, on a through run, and on branches one to three cells long.",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/CordSlideUnderChecks.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --slideunder-only",
+   "built_in_stage": "3",
+   "runs_today": {
+    "ran": true,
+    "result": "PASS",
+    "rc": 0,
+    "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --slideunder-only",
+    "last": "15/15 checks passed (slideunder only)",
+    "at": "2026-12-01",
+    "build": "6fba205541f3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/su_fix4.txt"
+    ]
+   },
+   "red_seen": [
+    {
+     "outcome": "FAIL",
+     "observation": "The inside check failed on all 12 old corner lays; 14/15 checks passed overall.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/su_red.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/poly0.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/poly0b.txt"
+     ]
+    }
+   ]
+  },
   "sc_cord_entry_pump": {
    "id": "sc_cord_entry_pump",
    "kind": "live_minimal",
    "stage": "6",
-   "tier": "gimmesomeslack",
+   "tier": "flowworks",
    "file": "src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
    "entry": "cord_entry_pump_live",
    "entry_exists": true,
    "new": true,
-   "observes": "a FlowWorks pump with a conduit under it and a lead from a conduit beside it, and the vanilla Heater as the undeclared control: the pump's cord meets it at a corner on a diagonal and through no pipe port; the heater draws as before",
+   "observes": "A FlowWorks pump over conduit and a pump fed by a side lead. Measure both the footprint crossing and clearance from the pipe arms inside the cell. A vanilla Heater controls both reads.",
    "reads": [
     "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs",
-    "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs"
+    "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs",
+    "src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py"
    ],
    "why_game": "the drawn cord at a FlowWorks device needs both mods loaded and the cord layer drawn",
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py (game up on a list with both mods, bridge held)",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
    "built_in_stage": "3",
    "for_bar": "cord_enters_pipe_device_at_corner",
    "runs_today": {
     "ran": false,
-    "why": "live: this run is offline only",
-    "last_live": "MOD FAILURE on the first build, SUCCESS on b1c4092b41, Steve1 2026-11-29 (version/evidence/cord_entry_live_20261129/run3_build2_success.json)"
-   }
+    "result": "UNRUN",
+    "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
+    "why": "The fixer measured the walk save. This staged script was not run for the repair."
+   },
+   "cheaper_why": "The offline lay test checks the core geometry. The live scene reads the FlowWorks declaration, the actual device hookups and the laid polylines with both mods loaded.",
+   "contract": {
+    "kind": "A",
+    "claim": "A declared pump takes power between its arms on a diagonal, over conduit or beside it.",
+    "entry_point": "The script stages two RM_LiquidPump devices, charged battery, conduit and an undeclared vanilla Heater on clear soil.",
+    "valid_opportunity": "Read a stride-1 rect census. The Heater must cross near a face midpoint (under 0.2 cell) and run within 0.1 cell of an arm line. A missing control is an apparatus fault.",
+    "success": "RM_LiquidPump is in CornerDefs. Each pump has a cord entry within 0.2 cell of a corner and at least 0.35 from port midpoints. Its inside cord stays at least 0.1 cell from the arm segments.",
+    "forbidden_effects": "A device stub beside either pump, or a new Gimme Some Slack exception during the scene.",
+    "end": "Read both pumps and the Heater, remove the fixture and read the warning log."
+   },
+   "prior_live": "The earlier edge-only script reported MOD FAILURE on its first build and SUCCESS on b1c4092b41, Steve1 2026-11-29 (version/evidence/cord_entry_live_20261129/run3_build2_success.json).",
+   "sitting_reads": [
+    {
+     "outcome": "MOD FAILURE",
+     "observation": "Both crossings were 0.131 cell from a corner and passed the old edge check. The inside clearance was 0.001 cell at both pumps.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/armgap_old.json",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/shots/look0_pumps.png"
+     ],
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "The two pumps at (35,96) and (39,98) both read 0.121 cell from the nearest arm. The crossing was 0.109 cell from the corner and 0.393 from the nearest port. The capture showed diagonal entry between arms.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/armgap_fix.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/shots/fix1_pumps_close.png"
+     ],
+     "build": "6fba205541f3",
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    }
+   ],
+   "learned": [
+    "Checking only the footprint crossing missed the final run inside the cell. SeatPlugTails followed the cardinal Snap4 plug axis. The initial Unbend theory was ruled out, and pinning the inside run was dropped.",
+    "DLL mismatch, a missing Corners declaration on the live list and stale saved cords were considered but not tested as independent causes.",
+    "The owner passed station 47 in his 2026-12-01 OWNER note on RIMMANDRAKE_STAGE_SLACK_ZERO_THREE_WALK_NOW_SITTING_TRIAL."
+   ]
   },
   "sc_every_switch_off": {
    "id": "sc_every_switch_off",
@@ -9387,6 +9468,267 @@
     "ran": false,
     "why": "live: recorded in version/in_game/early_rows.jsonl"
    }
+  },
+  "T_SEVERED_POLE_CLICKS_OFFLINE": {
+   "id": "T_SEVERED_POLE_CLICKS_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest.SeveredPoleClicks",
+   "observes": "LinkClick accepts the cut partner from either end, keeps ordinary link refusals and takes the restore branch. The Verse binding uses Restring to set the span up and take both fallen halves, then applies the rejoin rule. Unlink wire targets the selected partner and Unlink all takes every span.",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "built_in_stage": "3",
+   "runs_today": {
+    "ran": true,
+    "result": "PASS",
+    "rc": 0,
+    "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+    "last": "275/275 aerial checks passed",
+    "at": "2026-12-01",
+    "build": "6fba205541f3",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_fix1.txt"
+    ]
+   },
+   "red_seen": [
+    {
+     "outcome": "FAIL",
+     "observation": "9 of the 20 click checks failed on the old rule; 266/275 aerial checks passed.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_red.txt"
+     ]
+    }
+   ]
+  },
+  "sc_severed_pole_clicks": {
+   "id": "sc_severed_pole_clicks",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "wire_clicks",
+   "entry_exists": true,
+   "new": true,
+   "observes": "Unlink wire and Link wire each target a cut partner still on the map.",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "why_game": "The Verse gizmo, targeting filters and resulting anchor and fallen-cord state exist in the running game.",
+   "cheaper_why": "The offline checks decide the rule and source binding. Staging the small set of masts and reading the census before and after the real gizmo tests the player entry point.",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-clicks severed",
+   "built_in_stage": "3",
+   "contract": {
+    "kind": "A",
+    "claim": "Clicking the severed partner takes down just the cut span with Unlink wire and restores it with Link wire.",
+    "entry_point": "Press the selected mast's actual gizmo and pick the partner's cell through the real targeter.",
+    "valid_opportunity": "A-B is Cut at both ends with both halves on the ground. A separate A-D span is Up. Stage each action afresh.",
+    "success": "Unlink takes the A-B records and halves away at both ends. Link puts A-B Up at both ends with both halves gone.",
+    "forbidden_effects": "A change to A-D, any new fallen cord, or a change to another staged mast or span.",
+    "end": "Read the census after each click, clear the plot and restore the auto-link setting."
+   },
+   "runs_today": {
+    "ran": false,
+    "result": "UNRUN",
+    "command": "python.exe src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-clicks severed",
+    "why": "The fixer measured the walk save. This staged script was not run for the repair."
+   },
+   "sitting_reads": [
+    {
+     "outcome": "MOD FAILURE",
+     "observation": "A-B and B-C were Cut, A-C was Up. Unlink wire opened a two-option FloatMenu (no map target). Selecting the B option did clear A-B and its halves.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_census0.json",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_unlinkwire_old_click.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_census1.json"
+     ],
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "MOD FAILURE",
+     "observation": "Link wire on B then click C was refused by the targeter. The cut partner was classified AlreadyLinked.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_link_old.txt"
+     ],
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "Unlink wire on A then click B removed A-B and both halves. B-C stayed Cut and A-C stayed Up.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_fix_a.txt"
+     ],
+     "build": "6fba205541f3",
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "Link wire on A then click B restored A-B and removed its halves; the rejoin rule also cleared B-C. On reload, Link wire on B then click C restored B-C and the rule cleared A-B.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_fix_b.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_fix_d.txt"
+     ],
+     "build": "6fba205541f3",
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "Unlink all on B left B bare and A-C Up.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_47_48/st48_fix_c.txt"
+     ],
+     "build": "6fba205541f3",
+     "game": "ArchSmall",
+     "save": "GSS_4748_HIS_FAILING_STATE_20261201_141047",
+     "date": "2026-12-01"
+    }
+   ],
+   "learned": [
+    "The old Unlink wire control did work through its menu. It did not offer the map click the owner tried.",
+    "The apparent third wire was A-C newly linked while the two original cut spans still lay on the ground. Restoring one cut creates an Up route that the rejoin rule can use to clear the other."
+   ]
+  },
+  "T_LONE_POLE_BROKEN_WIRES_OFFLINE": {
+   "id": "T_LONE_POLE_BROKEN_WIRES_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest.LonePoleBrokenWires",
+   "observes": "The rules find fallen cords without a linked partner, keep the Unlink gizmos, and select the cord by dead cell or all such cords by self-click. Unlink all and hand-link coil them; auto-link keeps its same-cell replacement rule. The Verse bindings remove the ground cords and their shock contacts.",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+   "built_in_stage": "3",
+   "runs_today": {
+    "ran": true,
+    "result": "PASS",
+    "rc": 0,
+    "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --no-export --aerial-only",
+    "last": "295/295 aerial checks passed",
+    "at": "2026-12-01",
+    "build": "5f050785db2",
+    "evidence": [
+     "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/green1.txt",
+     "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/full1.txt"
+    ]
+   },
+   "red_seen": [
+    {
+     "outcome": "FAIL",
+     "observation": "6 Verse binding checks failed; 289/295 aerial checks passed.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/red1.txt"
+     ]
+    },
+    {
+     "outcome": "FAIL",
+     "observation": "Planting the old gizmo visibility and new-link rules failed 2 checks; 293/295 aerial checks passed.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/mut1.txt"
+     ]
+    }
+   ]
+  },
+  "sc_lone_pole_broken_wires": {
+   "id": "sc_lone_pole_broken_wires",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "wire_clicks",
+   "entry_exists": true,
+   "new": true,
+   "observes": "A mast with fallen cords of two destroyed partners offers usable Unlink controls. A hand-link to a replacement coils the old fallen cords.",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "why_game": "The Verse gizmo, targeting filters and resulting anchor and fallen-cord state exist in the running game.",
+   "cheaper_why": "The offline checks decide the rule and source binding. Staging the small set of masts and reading the census before and after the real gizmo tests the player entry point.",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-clicks lone",
+   "built_in_stage": "3",
+   "contract": {
+    "kind": "A",
+    "claim": "Clean up one dead partner's wire by cell, all dead partners' wires by self-click or Unlink all, or coil them when linking by hand.",
+    "entry_point": "Kill the two partner masts, then press the selected survivor's real gizmo and use the map targeter where needed.",
+    "valid_opportunity": "Both partners are gone, their link records are absent, and the survivor has two cords tagged -1 aimed at different dead cells. For the cell click a separate Up span stands. For self-click, Unlink all and new Link the survivor has no span.",
+    "success": "A click on the old cell takes that cord alone. A self-click clears both. Unlink all clears both from the lone pole. A hand-link to a new pole puts that link Up and removes both fallen cords.",
+    "forbidden_effects": "A change to the Up span in the cell trial, clearing the other dead partner's wire on a cell click, or any extra span or fallen cord.",
+    "end": "Read the census after each action on a fresh fixture, clear the plot and restore the auto-link setting."
+   },
+   "runs_today": {
+    "ran": false,
+    "result": "UNRUN",
+    "command": "python.exe src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-clicks lone",
+    "why": "The fixer measured the walk save. This staged script was not run for the repair."
+   },
+   "sitting_reads": [
+    {
+     "outcome": "MOD FAILURE",
+     "observation": "C at (36,46) had links [] and two fallen cords tagged -1. Neither Unlink gizmo was shown. A manual link to (30,46) went Up but left both cords; Unlink all took down the span and still left both cords.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/census0.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/old_giz.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/old_link_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/old_unlinkall_census.txt"
+     ],
+     "game": "ArchSmall",
+     "save": "GSS_48_LONE_POLE_HIS_STATE_20261201_1510",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "With C linked to (30,46), Unlink wire then click destroyed A's cell (20,46) removed A's cord alone. Clicking C itself then cleared the last cord toward (28,46). The new span stayed Up after both clicks.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_a.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_a_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_b.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_b_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_b_cleared_small.png"
+     ],
+     "build": "5f050785db2",
+     "game": "ArchSmall",
+     "save": "GSS_48_LONE_POLE_HIS_STATE_20261201_1510",
+     "date": "2026-12-01"
+    },
+    {
+     "outcome": "SUCCESS",
+     "observation": "After removing the replacement link, the true lone pole offered both Unlink gizmos. Unlink all cleared both cords. On a separate reset, manual Link to (30,46) put the span Up and cleared both cords.",
+     "evidence": [
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_c0_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_c.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_c_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_d0_census.txt",
+      "/mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/fix_d_census.txt"
+     ],
+     "build": "5f050785db2",
+     "game": "ArchSmall",
+     "save": "GSS_48_LONE_POLE_HIS_STATE_20261201_1510",
+     "date": "2026-12-01"
+    }
+   ],
+   "learned": [
+    "PostDeSpawn removes the span record and marks a surviving fallen cord -1, with toward set to the dead cell. Counting only link records hid both Unlink controls. The old new-link cleanup matched only the destination cell.",
+    "The surprising Up span after loading came from rmAerialAutoLinkPending=True on the replacement built while paused. Auto-link left both orphans as designed. The faint base-to-base line stayed after cleanup. Its source was not established."
+   ]
   }
  },
  "bars": [
@@ -10596,7 +10938,9 @@
     "T_CORE",
     "sc_cord_entry_pump"
    ],
-   "supports": [],
+   "supports": [
+    "T_PUMP_ARM_GAP_OFFLINE"
+   ],
    "held": [
     "OWNER.jsonl#OWNER:1796104415515303327"
    ],
@@ -11060,7 +11404,9 @@
     "P_M14b_dead_pole_drops_live_and_dead_cords",
     "P_M14c_live_tip_glows",
     "P_M15_explosion_cuts_span",
-    "P_M15d_diagonal_cut_halves_meet_on_line"
+    "P_M15d_diagonal_cut_halves_meet_on_line",
+    "T_LONE_POLE_BROKEN_WIRES_OFFLINE",
+    "sc_lone_pole_broken_wires"
    ],
    "held": [
     "gss_walk_20261120.md#4"
@@ -11392,7 +11738,9 @@
     "sc_rejoin_clears_cut_wire"
    ],
    "supports": [
-    "T_SETTINGS_SWEEP_OFFLINE"
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "T_SEVERED_POLE_CLICKS_OFFLINE",
+    "sc_severed_pole_clicks"
    ],
    "held": [
     "OWNER.jsonl#OWNER:1796142581660397856"

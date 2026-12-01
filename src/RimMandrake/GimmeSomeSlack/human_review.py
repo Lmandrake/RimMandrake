@@ -487,7 +487,7 @@ def stations_round8(mk):
        ["each bracket sits flat on its own face: the east and west ones mirror each other, the north one shows only a sliver "
         "(the wall hides most of it), the south one shows whole",
         "each wire lands on the bracket's insulator, not on the wall or the bracket's middle", "all four lamps lit"],
-       ["select a bracket > Unlink wire: only its lamp goes dark; Link wire to put it back",
+       ["select a bracket, press Unlink wire, then click the mast. Only that bracket's lamp goes dark. Press Link wire and click the mast again",
         "deconstruct a wall cell under a bracket: the bracket has nothing to hang on (what happens to it?)"],
        walls=rect_cells(9, 5, 3, 3), devs=[("Battery", (0, 12), 1, 1.0), ("StandingLamp", (6, 6), None, None),
                                          ("StandingLamp", (14, 6), None, None), ("StandingLamp", (10, 2), None, None),
@@ -616,7 +616,7 @@ def stations_round2(mk):
         "the lamp and the heater beside the east pole are lit: power crossed the block"],
        ["mine into the block from the west (god mode): the fog lifts cell by cell and the wire is revealed overhead",
         "toggle the roof overlay (bottom-right): the block is all mountain roof",
-        "select a pole > Unlink wire: the east lamp goes dark; Link it again"],
+        "select the west pole, press Unlink wire, then click the east pole. Its lamp goes dark. Press Link wire and click the east pole again"],
        rock=rect_cells(10, 2, 16, 17),
        devs=[("Battery", (7, 10), 0, 1.0), ("StandingLamp", (29, 8), None, None), ("Heater", (29, 12), None, None)],
        masts=[("RM_AerialMast", (8, 10)), ("RM_AerialMast", (27, 10))], links=[(0, 1)],
@@ -973,7 +973,7 @@ CARD = {
          "the cord in the water: does it dive, or lie on top as if on soil?"),
     25: ("untick one conduit kind; `--set gss.needlessLoops=False`; `--set gss.enabled=False`",
          "hidden conduit must draw NOTHING; the stub's loop must not reach the waterproof row; an unticked kind must go vanilla without a reload"),
-    26: ("select a bracket > Unlink wire, then Link wire",
+    26: ("select a bracket, press Unlink wire and click the mast, then press Link wire and click the mast again",
          "the west bracket is the east art mirrored: is its insulator on the right side? the north one mostly hidden"),
     27: ("`--style Cybertek` (or any look): four clamp arts",
          "north-south cord: handles must turn AWAY from our cord's side; jaws along their cord, never across"),
@@ -1482,6 +1482,13 @@ class Review(object):
 
 
 # ------------------------------------------------------------------------------------------------ key sheet
+WIRE_CLICKS = (
+    "Select a pole and press Unlink wire, then click the linked pole or the cell where a destroyed partner stood. "
+    "Click the selected pole itself to clear every fallen wire of its destroyed partners.",
+    "Press Link wire and click the severed pole to restore the span.",
+)
+
+
 def keysheet(S, style, live=None):
     os.makedirs(OUT, exist_ok=True)
     look = LOOK.get(style, style)
@@ -1504,6 +1511,7 @@ def keysheet(S, style, live=None):
            "(Scrapper, Industrial, Modern, Futuristic); conduit adds the Modern colour entries (random mix, one colour per run, "
            "orange, green, brown, yellow, blue). The button remembers your last pick.",
            "- 'Restyle... > All connected' sits on any selected conduit, switch or pole: it repaints the whole run (art only, free).",
+           *("- " + step for step in WIRE_CLICKS),
            "- A run = connected conduit cells + switches + the poles and brackets wired into them. Batteries and machines end a "
            "run. Joining two runs of different looks: the run with more conduit cells wins; a tie goes to the older run.",
            "- Mod Settings > RimMandrake: Gimme Some Slack: master switch OFF restores vanilla conduit art instantly.",
@@ -1589,6 +1597,7 @@ th{color:var(--teal)}td.fb{color:var(--rust)}td.own{color:var(--muted)}
 <h1>Gimme Some Slack &mdash; human review</h1>
 <p class="sub">Reviewing the <b>per-build style</b> design: the look is picked on the build button and stored on each piece. Stations 1&ndash;10 stand side by side in four looks. Default look (station 11 and the stations 12&ndash;30 but 24, which store no look): <b>%s</b>; change it in Mod Settings &rsaquo; Default style. The game is paused, god mode on, clear weather, noon, Peaceful.</p>
 <div class="box" style="margin-top:14px"><b>Everywhere:</b> each build button opens a four-look menu (conduit adds the Modern colours: random mix, one colour per run, orange, green, brown, yellow, blue) and remembers your pick. 'Restyle... > All connected' sits on any selected conduit, switch or pole. Joining two looks: the run with more conduit cells wins, a tie goes to the older run. Master switch OFF = vanilla conduit art. Unpause for motion.</div>
+<ul>%s</ul>
 %s
 <h2>Mod Settings &mdash; one switch each</h2><p class="sub">Global: they change every station at once. Flip one live with <code>human_review.py --set gss.FIELD=VALUE</code> / <code>--set aerial.FIELD=VALUE</code>, or in Mod Settings &rsaquo; Gimme Some Slack.</p>
 <div class="tw"><table><tr><th>setting</th><th>shipped</th><th>what it does</th><th>where to look</th></tr>%s</table></div>
@@ -1601,7 +1610,7 @@ th{color:var(--teal)}td.fb{color:var(--rust)}td.own{color:var(--muted)}
 <p>Old station &rarr; new station (densified 2026-10-05, owner: <i>"reduce the number of north Star verifications and verification stations for the human review sheet as well. If so, remove them."</i>): 47 stations &rarr; 33 (eight stations were added 2026-10-15, now 24&ndash;31; the same day the hose stations moved to the FlowWorks review map, leaving 31; the left column is the 47-station map, not today's numbers; plan: design/RimMandrake/gimmesomeslack_verification_consolidation_2026-10-05.md section 4). A removed one names the station that still shows it.</p>
 <div class="tw"><table><tr><th>old (47-station map)</th><th>new</th><th>station</th></tr>%s<tr><td>F</td><td><b>F</b></td><td>free build area (unchanged)</td></tr><tr><td>M</td><td><b>M</b></td><td>art-slot board (unchanged; now carries a note)</td></tr></table></div>
 </details>
-</body></html>""" % (E(look), "\n".join(
+</body></html>""" % (E(look), "".join("<li>%s</li>" % E(step) for step in WIRE_CLICKS), "\n".join(
         '<h2>%s</h2>%s<div class="grid">%s</div>' % (E(name.replace(" - ", " — ", 1)), '<p class="sub">%s</p>' % E(blurb) if blurb else "",
                                                      "".join(c for c, s in zip(cards, S) if s["row"] == row))
         for row, name, blurb in ROWS), settab, boardnote, "".join("<th>%s</th>" % lk for lk in LOOKS), arttab, maptab)
