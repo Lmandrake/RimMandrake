@@ -438,11 +438,28 @@ def test_triage_and_bridge_free_classed():
     check(class_of(cw) == "conductor act", "a Conductor act -> its own class, not unclassified")
 
 
+def test_store_act_isolated():
+    """--out-dir away from OUT_DIR writes store_acts_<date>.md under <out-dir>/owner (never production OWNER_DIR),
+    and gather(store_acts=...) is injectable like every other source."""
+    with tempfile.TemporaryDirectory() as tmp:
+        r = D.gather([], tmp, os.path.join(tmp, "none"), os.path.join(tmp, "none.jsonl"), added={}, commits=[],
+                     art_events=[], deletions={"flagged": []}, store_acts=D._read())
+        check(r["store_act"]["state"] == "measured" and r["store_act"]["items"] == [],
+              "store_act: gather() accepts injectable store_acts")
+        rc = D.main(args(tmp, "2026-10-27", cut=ts(20)), sources=(r, IDS, RESOLVE))
+        local_owner = os.path.abspath(os.path.join(tmp, "out", "owner", "store_acts_2026-10-27.md"))
+        st = json.load(open(os.path.join(tmp, "state.json")))
+        sp = st["digests"]["2026-10-27"]["store_page"]["out"]
+        check(rc == 0 and os.path.isfile(local_owner) and sp == local_owner,
+              "store_act: non-dry-run with custom --out-dir writes store_acts under <out-dir>/owner, not OWNER_DIR (%s)"
+              % sp)
+
+
 def main():
     global IDS
     IDS = _ids()
     for t in (test_triage_and_bridge_free_classed, test_blind_counts_body_malformed, test_window_fail_force_pending, test_identity,
-              test_refusals_prelaunch, test_deletion_read, test_real):
+              test_refusals_prelaunch, test_deletion_read, test_store_act_isolated, test_real):
         try:
             t()
         except Exception as e:  # noqa: BLE001
