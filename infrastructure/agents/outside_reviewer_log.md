@@ -1283,3 +1283,24 @@ Outcome: CLEAN
 - what: Blind read of boundary page and gemini_lane.py whole; enforces gemini- non-orchestrator model gate, invokes agy with generous timeout and records answer.md, verifies clean published main ancestor before running outcome check, and classifies quota refusals. boundary_check.py covered 3 of 3 promises and selftest_gemini_lane.py passed 3/3; marked clean and new_machinery_review.py holds exits 0.
 - landed: main (pending publish)
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_B689D8709B_WITH_FRESH_EYES   Tue Dec  1 13:22:33 PST 2026
+- files: src/RimMandrake/Utils/tickburst_step.py, src/RimMandrake/Utils/modcheck/clockgate.py, src/RimMandrake/Utils/selftest_rimbridge_client_rough_edges.py, src/RimMandrake/Utils/modcheck/selftest_clockgate.py
+- result: CLEAN
+- what: Read all four files whole; tickburst_step.advance bounds multi-chunk safe_advance wall time against a monotonic deadline, clockgate.has_safe_advance does not cache transient failures and advance_chunk sends unpaused steps straight to the legacy tool, and all three selftests passed (selftest_rimbridge_client_rough_edges.py 42/42 ok, selftest_clockgate.py 88/88 passed, selftest_tickburst_stepswitch.py RESULT: PASS). Marked all four clean; fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_READ_FIX_EA103457E9_WITH_FRESH_EYES   Tue Dec  1 13:22:33 PST 2026
+- files: src/RimMandrake/rimflow/work_router.py, src/RimMandrake/rimflow/list_home.py
+- result: CLEAN
+- what: Read both files whole; work_router.py quota-line/lane/cooldown/audit logic and list_home.py home/group/flag/parked/rule-placement logic hold cleanly. boundary_check.py covered 12 of 12 promises for work-router (selftest_work_router.py: 14 promises passed) and 11 of 11 for old-tickets-by-home (selftest_list_home.py: ALL PASS). Marked both clean; fresh_reader.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_EA103457E9_BLIND   Tue Dec  1 13:22:33 PST 2026
+- files: design/specs/2026-12-01-router-simulator/boundary.md, src/RimMandrake/rimflow/router_sim.py, src/RimMandrake/rimflow/router_sim_cases.json, src/RimMandrake/rimflow/router_sim_dec1.json, src/RimMandrake/rimflow/selftest_router_sim.py
+- result: CLEAN
+- what: Blind read of boundary page and all four simulator/fixture/selftest files whole; router_sim.py keeps event arrival vs. pickup and quota truth vs. observation distinct, replays real work_router decisions against Dec 1 history, checks every machine on stop, runs reproducible adversarial scenarios, and turns checks red on planted faults. boundary_check.py covered 8 of 8 promises and selftest_router_sim.py passed 8/8; marked all four clean and new_machinery_review.py holds exits 0.
+- landed: main (pending publish)
+- machine: nothing
