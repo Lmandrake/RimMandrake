@@ -3697,7 +3697,8 @@ What is a design and not yet his ruling, and what is built:
   - whether a look ever goes back to a bar that his walk passed. His words of about 10:47 PM PST 2026-11-30 stand:
     only what is new or changed is judged again;
   - what a kill gives back to the stage ceiling (the limit on the weighted tokens that one mod may spend at one
-    stage). His card of 2026-11-18 takes a void run off the stage ceiling. For a run of a whole version the
+    stage). A void run is a run that was killed, timed out or never started, or that the owner or the Conductor
+    stopped. His card of 2026-11-18 takes the tokens of a void run off the stage ceiling. For a run of a whole version the
     design takes off only the tokens from the run's last recorded act (a check run, a look, a published fix or a
     progress note) to the kill.
 - §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
