@@ -854,3 +854,31 @@ Outcome: CLEAN
   - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/Utils/selftest_rm_pool_room.py` — non-`du`/non-`/dev/shm` checks passed (SLIM_MEDIA/SLIM_PATTERNS, missing/non-numeric floor, full-checkout owed trees, empty-pool-no-store, no-pool-folder); 7 macOS-only failures from BSD `du` rejecting GNU `--block-size=1` and absence of `/dev/shm`
 - Notes: Read `selftest_rm_pool_room.py` whole (296 lines). Isolates `RM_TREECHECK_SLOTS` via `slots` parameter (testing both 2 slots and 1 slot), tests leftover sparse-checkout pattern files with `sparseCheckout = false`, and binds all 8 boundary promises cleanly. No bugs found.
 - Clean marks recorded: `src/RimMandrake/Utils/selftest_rm_pool_room.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds b7028d5191` exits 0.
+
+## RIMMANDRAKE_READ_FIX_E1F78DC97D_WITH_FRESH_EYES
+- Date: 2026-12-01 00:42 PST
+- Fix commit: e1f78dc97d
+- Files read:
+  - `src/RimMandrake/rimflow/overmeasure.py`
+- Verdict: PROBLEM (FIXED + TESTED + FLAGGED)
+- Bug found & fixed:
+  - `prior_of()` (`src/RimMandrake/rimflow/overmeasure.py:222-233`) included planted-fault rows (`_planted(r)`) even though `boundary.md` and `_planted(r)` state planted-fault runs are not measurements of the mod and `judge_run()` already excluded them from `taken`. An earlier planted-fault `FAIL` row therefore overwrote a prior clean `PASS` (hiding subsequent untouched OVER reruns), while a planted-fault `PASS` row (missed plant) falsely counted as a prior clean `PASS`. Also filtered planted rows before `_new_of()` in `judge_run()` so a planted-only run returns empty rather than raising `Unmeasured` or taking a planted row's `mod_sha`.
+- Checks run:
+  - Added regression test `t_planted_rows_ignored_in_prior` in `src/RimMandrake/rimflow/selftest_overmeasure.py` — observed `FAIL planted-rows-ignored-in-prior: ([], False, False)` before fix.
+  - Applied fix in `src/RimMandrake/rimflow/overmeasure.py`.
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/selftest_overmeasure.py` — ALL PASS (16/16).
+  - `RM_UNDER_SELFTEST=1 RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_overmeasure.py` — ALL PASS (16/16).
+  - `python3 src/RimMandrake/Utils/boundary_check.py design/specs/2026-11-30-overmeasure/boundary.md --tests src/RimMandrake/rimflow/selftest_overmeasure.py` — PASS (`promises covered 15 of 15`).
+- Flag recorded: `src/RimMandrake/rimflow/overmeasure.py` (`infrastructure/state/code_review/flags/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e1f78dc97d` exits 0 (`FLAGGED`).
+
+## RIMMANDRAKE_READ_FIX_E51741D598_WITH_FRESH_EYES
+- Date: 2026-12-01 00:46 PST
+- Fix commit: e51741d5986c
+- Files read:
+  - `src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py` — R1 PASS (no proof names in release DLL), D1 PASS (69 names each reach Build case), C1 PASS (15 restore captures each invoked), R2/S1 PASS, G1 PASS; P1 returned RC 2 (`UNMEASURED, not a pass or a fail`) on macOS because `wslpath` is absent
+- Notes: Read `selftest_explosiveknockback_proofgate.py` whole (214 lines). Hang guard (`BUILD_HANG_GUARD_S = 5400`) catches `TimeoutExpired` and cleanly yields UNMEASURED rather than crashing; `#Strings` heap parser and static/runtime checks are solid. No bugs found.
+- Clean marks recorded: `src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e51741d5986c` exits 0.
