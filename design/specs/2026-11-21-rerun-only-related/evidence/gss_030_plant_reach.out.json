@@ -1,0 +1,132 @@
+{
+ "0.3.0 change (1e22ca37eb..HEAD 1c31cde48d)": {
+  "S_core": [
+   "touched",
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: a using or namespace line changed (related whole); src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: AerialProbe/FallenPts(Map map, RM_MapComponent_Aerial comp), AerialProbe/Run(Map map, RM_MapComponent_Aerial comp, string cmd); src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs: RM_FallenWireShock/RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null); src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs: recompiled into the DLL (its .srchash hash differs; related whole); src/RimMandrake/GimmeSomeSlack/Source/CordW"
+  ],
+  "S_aerial": [
+   "touched",
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: a using or namespace line changed (related whole); src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: AerialProbe/FallenPts(Map map, RM_MapComponent_Aerial comp), AerialProbe/Run(Map map, RM_MapComponent_Aerial comp, string cmd); src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs: RM_FallenWireShock/RebuildContacts(RM_MapComponent_Aerial aerial, Map map, Dictionary<int, IntVec3> contacts, List<IntVec3> tips, HashSet<int> dropped = null); src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs: recompiled into the DLL (its .srchash hash differs; related whole); src/RimMandrake/GimmeSomeSlack/Source/CordW"
+  ]
+ },
+ "plant_unbend": {
+  "synthetic": {
+   "S_core": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs: CordSlacken/Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)"
+   ],
+   "S_aerial": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs: CordSlacken/Unbend(CordWorld w, List<V2> P, double pinA, double pinB, string endA, string endB, Func<V2, bool> clear, List<CordTie> ties, int whipA, int whipB, bool tipA = false, bool tipB = false)"
+   ]
+  },
+  "real (today's declarations)": {
+   "sc_switch_light": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs: no member or case section of it names sc_switch_light or scene_switch_light (related whole)"
+   ],
+   "sc_stub_joins": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs: no member or case section of it names main or sc_stub_joins (related whole)"
+   ],
+   "sc_spans": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs)"
+   ],
+   "sc_pole_icons_loaded": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Core/CordSlacken.cs)"
+   ]
+  }
+ },
+ "plant_unkink_fallen": {
+  "synthetic": {
+   "S_core": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: AerialMath/UnkinkFallen(FallenLay lay, Func<int, int, bool> walkable)"
+   ],
+   "S_aerial": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: AerialMath/UnkinkFallen(FallenLay lay, Func<int, int, bool> walkable)"
+   ]
+  },
+  "real (today's declarations)": {
+   "sc_switch_light": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs)"
+   ],
+   "sc_stub_joins": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs)"
+   ],
+   "sc_spans": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: no member or case section of it names sc_spans or scene_spans (related whole)"
+   ],
+   "sc_pole_icons_loaded": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: no member or case section of it names sc_pole_icons_loaded or scene_pole_icons_loaded (related whole)"
+   ]
+  }
+ },
+ "plant_probe_fallenpts": {
+  "synthetic": {
+   "S_core": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: AerialProbe/FallenPts(Map map, RM_MapComponent_Aerial comp)"
+   ],
+   "S_aerial": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: AerialProbe/FallenPts(Map map, RM_MapComponent_Aerial comp)"
+   ]
+  },
+  "real (today's declarations)": {
+   "sc_switch_light": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs)"
+   ],
+   "sc_stub_joins": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs)"
+   ],
+   "sc_spans": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: no member or case section of it names sc_spans or scene_spans (related whole)"
+   ],
+   "sc_pole_icons_loaded": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs: no member or case section of it names sc_pole_icons_loaded or scene_pole_icons_loaded (related whole)"
+   ]
+  }
+ },
+ "plant_settings_tooltip": {
+  "synthetic": {
+   "S_core": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs)"
+   ],
+   "S_aerial": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs)"
+   ]
+  },
+  "real (today's declarations)": {
+   "sc_switch_light": [
+    "touched",
+    "src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs: no member or case section of it names sc_switch_light or scene_switch_light (related whole)"
+   ],
+   "sc_stub_joins": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs)"
+   ],
+   "sc_spans": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs)"
+   ],
+   "sc_pole_icons_loaded": [
+    "untouched",
+    "declared file(s) changed only in parts it does not reach (src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs)"
+   ]
+  }
+ }
+}
