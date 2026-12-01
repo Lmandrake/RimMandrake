@@ -204,9 +204,9 @@ def state_dir():
 _RUNS_DIRS = set()
 
 
-def runs_dir(root=None):
+def runs_dir(root=None, *, create=True):
     d = os.path.join(root or state_dir(), "detached")
-    if d not in _RUNS_DIRS:
+    if create and d not in _RUNS_DIRS:
         os.makedirs(d, exist_ok=True)
         _RUNS_DIRS.add(d)
     return d
@@ -220,13 +220,15 @@ def _remade(path):
     _RUNS_DIRS.add(d)
 
 
-def record_path(unit, root=None):
-    return os.path.join(runs_dir(root), unit + ".json")
+def record_path(unit, root=None, *, create=True):
+    d = runs_dir(root) if create else runs_dir(root, create=False)
+    return os.path.join(d, unit + ".json")
 
 
-def read_record(unit, root=None):
+def read_record(unit, root=None, *, create=True):
     try:
-        return maturation_read_cache.read_json(record_path(unit, root))
+        p = record_path(unit, root) if create else record_path(unit, root, create=False)
+        return maturation_read_cache.read_json(p)
     except (OSError, ValueError):
         return None
 
@@ -467,18 +469,19 @@ def is_record(rec, unit):
     return isinstance(rec, dict) and rec.get("unit") == unit
 
 
-def record_units(root=None):
+def record_units(root=None, *, create=True):
     """-> the sorted units that have a record file in the folder (no other writer's file). An OSError when the folder
     cannot be listed: could not look is never "no records"."""
-    return sorted(u for u in map(record_unit, os.listdir(runs_dir(root))) if u)
+    d = runs_dir(root) if create else runs_dir(root, create=False)
+    return sorted(u for u in map(record_unit, os.listdir(d)) if u)
 
 
-def all_records(root=None, unreadable=None):
+def all_records(root=None, unreadable=None, *, create=True):
     """Each run record in the folder. A file named as a record that cannot be read or parsed goes to
     `unreadable(name)`; one that parses but does not name its unit is not a record, and is not looked at, like every
     other writer's file. An OSError when the folder cannot be listed."""
-    for u in record_units(root):
-        rec = read_record(u, root)
+    for u in record_units(root, **({} if create else {"create": False})):
+        rec = read_record(u, root, **({} if create else {"create": False}))
         if is_record(rec, u):
             yield rec
         elif rec is None and unreadable is not None:

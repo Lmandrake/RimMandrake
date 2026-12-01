@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-work-router/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_work_router.py"
+}

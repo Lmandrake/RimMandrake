@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_work_router.py",
+  "seconds": 10,
+  "inputs": [
+    "src/RimMandrake/rimflow/work_router.py",
+    "src/RimMandrake/rimflow/codex_lane.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/list_dispatch.py",
+    "src/RimMandrake/rimflow/list_home.py",
+    "src/RimMandrake/Utils/account_plan.py",
+    "src/RimMandrake/Utils/account_plan.seed.json",
+    "src/RimMandrake/Utils/account_usage.py",
+    "design/specs/2026-12-01-work-router/boundary.md"
+  ]
+}

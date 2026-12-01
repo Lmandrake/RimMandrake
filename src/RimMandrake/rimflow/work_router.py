@@ -1,0 +1,770 @@
+#!/usr/bin/env python3
+"""Read the work router's allowance and routes, and preview placements in shadow mode."""
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, time as midnight, timedelta
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "Utils"))
+
+import account_plan as AP
+import account_usage as AU
+import codex_lane as CL
+import detached_helper as DH
+import fresh_reader as FR
+import list_dispatch as LD
+import list_home as LH
+import list_pipeline as LP
+import mod_work as MW
+import model
+import new_machinery_review as NMR
+import order_signals
+import outside_review_lander as OR
+import role_launch as RL
+
+CNL = "COULD NOT LOOK"
+UNMEASURED = "UNMEASURED"
+ARCH, STEVE = "Archmagi", "SteveDesktop"
+ACTIVE = ("launching", "running")
+SCREEN_ROWS = 3
+
+
+def number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def read_source(errors, source, fn, *args):
+    try:
+        return fn(*args)
+    except (Exception, SystemExit) as exc:  # a source failure must leave the other readings visible
+        errors[source] = f"{CNL} ({type(exc).__name__}): {exc}"
+        return None
+
+
+def object_file(path):
+    with open(path, encoding="utf-8") as handle:
+        value = json.load(handle)
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} has no status object")
+    return value
+
+
+def day_start(at, offset=0):
+    day = datetime.fromtimestamp(at, AP.TZ).date() + timedelta(days=offset)
+    return datetime.combine(day, midnight.min, AP.TZ).timestamp()
+
+
+def account_row(provider, reading, stale=False):
+    state = reading.get("state")
+    left = reading.get("left")
+    return {
+        "provider": provider,
+        "state": "MEASURED" if state == "MEASURED" else
+                 "ESTIMATE" if state == "ESTIMATE" or (stale and reading.get("last_left") is not None) else UNMEASURED,
+        "stale": bool(stale),
+        "left": left if not stale and number(left) else None,
+        "last_left": reading.get("last_left"),
+        "line": None,
+        "reset": reading.get("reset"),
+        "age_min": reading.get("age_min"),
+        "reset_passed": bool(reading.get("reset_passed")),
+        "why": reading.get("why"),
+        "periods": [],
+    }
+
+
+def plan_env(readings, entry, at):
+    def reset(account):
+        value = readings.get(account, {}).get("reset")
+        if number(value):
+            while value <= at:
+                value += AP.WEEK
+            return value
+        return None
+
+    def left(account):
+        row = readings.get(account, {})
+        return row.get("left") if row.get("reset") is None or at < row["reset"] else None
+
+    return AP.Env(at, left, reset, age=lambda a: readings.get(a, {}).get("age_min"), entry=entry.get)
+
+
+def allowance(policy, readings, entry, account, now):
+    """The existing plan evaluated at its explicit step, reset-day and schedule boundaries."""
+    reset = readings[account].get("reset")
+    steps = [step for step in policy["steps"] if step["use"] == account]
+    starts = (now, day_start(now, 1), day_start(now, 2))
+    cuts = set(starts)
+    # Reset and step changes on another pool can also affect a conditional step.
+    cuts.update(row["reset"] for row in readings.values() if number(row.get("reset")))
+    reset_day = policy["numbers"]["reset_day"]
+    if reset is not None and account in reset_day["accounts"]:
+        cuts.add(reset - reset_day["hours"] * 3600)
+    for step in steps:
+        cuts.update(t for key in ("from", "ends") if (t := AP.stamp(step.get(key))) is not None)
+        end_pool = step.get("ends_at_reset_of")
+        began = AP.stamp(step.get("from"))
+        if end_pool and began is not None:
+            end = plan_env(readings, entry, now).first_reset_after(end_pool, began)
+            if end is not None:
+                cuts.add(end)
+        for at in (now, reset):
+            if at is None or at >= starts[-1]:
+                continue
+            rule = AP.line_of_step(policy, step, account, plan_env(readings, entry, at))
+            schedule = (rule or {}).get("schedule")
+            if schedule:
+                cuts.update(p["at"] for p in schedule["points"] if not p["outside"])
+
+    days = []
+    for start, end in zip(starts, starts[1:]):
+        boundaries = sorted(t for t in cuts if start <= t <= end)
+        periods = []
+        for lo, hi in zip(boundaries, boundaries[1:]):
+            env = plan_env(readings, entry, lo + min(0.001, (hi - lo) / 2))
+            rule = AP.rule_of(policy, account, env) or {}
+            last = AP.rule_of(policy, account, plan_env(readings, entry, hi - min(0.001, (hi - lo) / 2))) or {}
+            line, line_end = rule.get("line"), last.get("line")
+            await_meter = reset is not None and lo >= reset
+            left = env.left(account)
+            room = round(max(0, left - line), 2) if number(left) and number(line) else None
+            period = dict(start=lo, end=hi, line=line, line_end=line_end, room_pts=room, await_meter=await_meter,
+                          step=rule.get("step"), conditional=lo > now and room is not None, note=rule.get("note"))
+            if (periods and periods[-1]["line"] == periods[-1]["line_end"] == line == line_end
+                    and all(periods[-1][k] == period[k] for k in ("step", "await_meter", "note"))):
+                periods[-1]["end"] = hi
+            else:
+                periods.append(period)
+        days.append(periods)
+    return days
+
+
+def claude_readings(now):
+    rows = AU.read_now(now)
+    if rows.get("updated") is None and not rows.get("accounts"):
+        # The public meter folds I/O failures into an empty view. Recover the file's actual error.
+        object_file(AU.DATA_DIR / "latest.json")
+        raise ValueError("account_usage returned no timestamp or account readings")
+    return rows["accounts"]
+
+
+def codex_reading(now):
+    # gather(slow=True) writes this frame, and the direct rollout reader writes a cache.
+    path = AP.plan_dir() / "frame.json"
+    frame = object_file(path)
+    reading, at = frame.get("codex"), frame.get("at")
+    if not isinstance(reading, dict) or not number(at):
+        raise ValueError(f"{path} has no timed Codex reading")
+    reading = dict(reading)
+    if number(reading.get("age_min")):
+        reading["age_min"] = round(reading["age_min"] + (now - at) / 60, 1)
+    reset = reading.get("reset")
+    stale = reading.get("state") == "ESTIMATE" or now - at > AP.NOTICE_FRESH_S
+    if stale or (number(reset) and reset <= now):
+        reading.update(left=None, ok=False)
+    if number(reset) and reset <= now:
+        while reset <= now:
+            reset += AP.WEEK
+        reading.update(state="RESET PASSED", reset_passed=True, last_left=None, reset=reset,
+                       why="the recorded Codex window reset; awaiting a fresh meter")
+    reading["reset_approximate"] = number(reset)
+    return reading, stale
+
+
+def account_rows(policy, frame, raw, codex, stale, now, errors):
+    names = AP.claude_accounts(policy) if policy else AP.claude_accounts(AP.first_plan())
+    meters = {name: AP.reading(raw.get(name), now) for name in names}
+    meters["codex"] = codex
+    accounts = {}
+    for name, reading in meters.items():
+        is_codex = name == "codex"
+        sample = stale if is_codex else (raw.get(name) or {}).get("stale", False)
+        row = account_row("Codex" if is_codex else "Claude", reading, sample)
+        if is_codex and "Codex meter" in errors:
+            row["why"] = errors["Codex meter"]
+        elif is_codex:
+            row["reset_approximate"] = reading.get("reset_approximate", False)
+        elif not is_codex:
+            source = raw.get(name) or {}
+            if "Claude meter" in errors:
+                row["why"] = errors["Claude meter"]
+            row["session"] = {key: source.get(f"session_{key}") for key in ("pct_left", "resets_at")}
+            row["model_weeks"] = source.get("model_weeks")
+        if policy and name in policy["accounts"]:
+            entry = frame.get("entry") or {}
+            rule = AP.rule_of(policy, name, plan_env(meters, entry, now)) or {}
+            row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
+                       periods=allowance(policy, meters, entry, name, now))
+        accounts[name] = row
+    gemini = raw.get("agy")
+    accounts["agy"] = account_row("Gemini", AP.reading(gemini, now), bool((gemini or {}).get("stale")))
+    if gemini is None:
+        accounts["agy"]["why"] = "no Antigravity quota reading"
+    return accounts
+
+
+def gemini_account():
+    # The sign-in marker is evidence from disk. Leave credentials unopened and the CLI unstarted.
+    marker = Path.home() / ".gemini/antigravity-cli/antigravity-oauth-token"
+    try:
+        marker.stat()
+    except FileNotFoundError:
+        return None
+    return "agy" if shutil.which("agy") else None
+
+
+def machines_of(dispatch, cfg, frame, policy, now, errors):
+    machines = {}
+    published = (dispatch or {}).get("machines") or {}
+    arch_load = LD.load_now()
+    local = {"account": frame.get("live"), "at": now}
+    remote = read_source(errors, f"{STEVE} account notice", object_file,
+                         AP.plan_dir() / "machine.stevedesktop.json") or {}
+    gemini = read_source(errors, f"{ARCH} Gemini sign-in", gemini_account)
+    for host, notice in ((ARCH, local), (STEVE, remote)):
+        row = published.get(host) or {}
+        recent = number((dispatch or {}).get("at")) and now - dispatch["at"] <= AP.NOTICE_FRESH_S
+        live, limit = row.get("live"), row.get("max_live")
+        free = max(0, limit - live) if number(live) and number(limit) else None
+        if number(row.get("pool_more")) and free is not None:
+            free = min(free, row["pool_more"])
+        account = notice.get("account")
+        if not account or notice.get("could_not_look"):
+            cause = frame.get("live_why") if host == ARCH else notice.get("message")
+            errors[f"{host} account"] = f"{CNL}: {cause or 'no live account was reported'}"
+            account = None
+        if free is None:
+            errors[f"{host} slots"] = f"{CNL}: the dispatcher published no live count or slot limit"
+        load = arch_load.value if host == ARCH and arch_load.ok else row.get("load")
+        if load is None:
+            reason = arch_load.cause if host == ARCH else "the dispatcher publishes no remote load"
+            errors[f"{host} load"] = f"{CNL}: {reason}"
+        if host == ARCH:
+            over, why, blind = LD.machine_load(cfg or {}, load, row.get("cores") or os.cpu_count())
+            load_open = None if blind or cfg is None or load is None else not over
+            decision = (read_source(errors, f"{host} account gate", AP.can_use, policy, frame, account)
+                        if policy and account else None)
+            verdict, gate_why = decision or (None, None)
+            gate = None if verdict in (None, AP.COULD_NOT_LOOK) else verdict == AP.OK
+        else:
+            load_open, why = None, None
+            refusal = AP.notice_refusal(notice, now)
+            gate_why = refusal or row.get("gate_why")
+            gate = (False if refusal else row.get("gate")) if AP.fresh_record(notice, now) else None
+        if gate is None:
+            errors.setdefault(f"{host} account gate", f"{CNL}: {gate_why or 'no current plan decision'}")
+        machines[host] = dict(live_account=account, account_at=LP.epoch(notice.get("at")), load=load,
+                              load_line=row.get("machine_line"), load_open=load_open, load_why=why,
+                              live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
+                              account_stale=host == STEVE and not AP.fresh_record(notice, now),
+                              gate=gate, gate_why=gate_why, gemini_account=gemini if host == ARCH else None)
+    return machines
+
+
+def codex_lane(state, cfg):
+    if state is None:
+        return None
+    records = state.get("items") or {}
+    options = CL.lane_cfg(cfg or {})
+    sent = Counter(row.get("kind") or "build" for row in records.values() if row.get("state") == "sent")
+    slots = None if cfg is None else {
+        kind: max(0, int(options.get(key, 2)) - sent[kind]) if options.get("enabled") else 0
+        for kind, key in (("build", "max_live"), ("review", "max_live_reviews"))
+    }
+    return dict(states=dict(Counter(r.get("state") or UNMEASURED for r in records.values())),
+                tickets={i: {k: r.get(k) for k in ("state", "kind", "why")} for i, r in records.items()},
+                slots=slots, last=state.get("last"))
+
+
+def claude_lane(status):
+    if status.get("partial") or not isinstance(status.get("items"), dict):
+        raise ValueError("no full Workshop ticket status")
+    rows = [r for r in status["items"].values() if not (r.get("decision") or "").startswith("codex")]
+    return dict(at=status.get("at"), ready=sum(r.get("decision") in LD.READY_ROWS or r.get("stage") == "ready" for r in rows),
+                running=sum(r.get("decision") in ("live", "launched", "in_bundle") for r in rows))
+
+
+def codex_ordered(text):
+    direct = r"(?:\b(?:run|runs|use|send|route|assign)\b.{0,70}\b(?:in|on|to|with|using)\s+Codex\b|\buse\s+Codex\b)"
+    for line in (text or "").splitlines():
+        line = re.sub(r"[*`_]", "", line)
+        if re.search(r"^\s*(?:[-#]+\s*)?(?:owner(?:'s)?\s+)?(?:order|provider)\s*:\s*(?:Codex\b|" + direct + ")",
+                     line, re.I) or re.search(r"^\s*(?:[-#]+\s*)?(?:" + direct + r")|^\s*Codex[- ]only\b", line, re.I):
+            return True
+    return False
+
+
+def ticket_order(it):
+    prose = order_signals.prose_text(it.id, model)
+    read_only = re.search(r"^(?:[-#*]+\s*)?(?:Work|Mode|Work kind)\s*:\s*read[- ]only\b", prose, re.I | re.M)
+    return codex_ordered(it.title) or codex_ordered(prose), bool(read_only)
+
+
+def outside_tickets(items):
+    return sorted(i for i, it in items.items() if it.state not in LH.CLOSED and (FR.is_reader(it) or NMR.is_review(it)))
+
+
+def offer_rows(items, status, state, cfg, now, errors):
+    lane = status["items"]
+    # Use the Workshop's ready rows as the evidence of readiness, then its existing offer filter for blocks and mods.
+    candidates = {i: r for i, r in lane.items() if i in items and
+                  (r.get("decision") in LD.READY_ROWS or r.get("stage") == "ready")}
+    offered = LH.offer(items, candidates, MW.mods(), now=now)
+    codex_records = (state or {}).get("items") or {}
+    rx = CL.check_rx(cfg or {})
+    rows = []
+    unread_orders = {}
+    for iid in offered["offer"]:
+        rec, view = codex_records.get(iid) or {}, candidates[iid]
+        if rec.get("state") in ("sent", "built", "landing") or view.get("decision") in ("codex_sent", "codex_live", "launched"):
+            continue
+        it = items[iid]
+        order, read_only = read_source(unread_orders, iid, ticket_order, it) or (None, False)
+        facts = dict(title=it.title, effect=it.effect, verdict=LP.lane_verdict(view.get("decision"), bool(it.effect)),
+                     needs=it.needs, home=(it.home or {}).get("home"))
+        kind = CL.kind_of(facts)
+        test_proven, _ = CL.eligible(facts, rx, now)
+        rows.append(dict(item=iid, codex_only=order, test_proven=test_proven, codex_kind=kind, needs=it.needs,
+                         read_only=read_only or FR.is_reader(it) or NMR.is_review(it), host_no=view.get("host_no") or {}))
+    if unread_orders:
+        errors["Ticket orders"] = f"{CNL}: {len(unread_orders)} unread, including {next(iter(unread_orders.values()))}"
+    if offered["blind"]:
+        errors["Ticket homes"] = f"{CNL}: {len(offered['blind'])} unread, including {next(iter(offered['blind'].values()))}"
+    return rows
+
+
+def plan(snapshot):
+    """One independent recommendation per ready offer, based on one observed snapshot."""
+    machines, accounts = snapshot["machines"], snapshot["accounts"]
+    codex = accounts.get("codex") or {}
+    codex_slots = (snapshot["lanes"].get("Codex") or {}).get("slots")
+    arch = machines.get(ARCH) or {}
+    # Offers are independent what-ifs. Shadow has no reservations to carry from one row to the next.
+    rows = []
+    for offer in snapshot.get("offers") or ():
+        route = dict(item=offer["item"], machine=None, provider=None, account=None)
+        why = "wait for a Claude host with room on its plan account"
+        if offer.get("codex_only") is None and "codex_only" in offer:
+            why = f"{CNL}: the ticket's order is unreadable"
+        else:
+            offline = (offer.get("needs") or "offline") == "offline"
+            slots = None if codex_slots is None else codex_slots.get(offer.get("codex_kind", "build"))
+            block = codex_block(codex, arch, slots, offline)
+            if (offer.get("codex_only") or offer.get("test_proven")) and block is None:
+                route.update(machine=ARCH, provider="Codex", account="codex")
+                why = "ordered to Codex" if offer.get("codex_only") else "its check fails and runs a test; Codex has room"
+            elif offer.get("codex_only"):
+                why = f"ordered to Codex; wait for {block}"
+            else:
+                for name, host in machines.items():
+                    if offline and offer.get("read_only") and host.get("gemini_account") and host.get("load_open") is True:
+                        route.update(machine=name, provider="Gemini", account=host["gemini_account"])
+                        why = "read-only work and this machine has Gemini sign-in evidence"
+                        break
+                else:
+                    for name in (STEVE, ARCH) if offline else (ARCH,):
+                        host = machines.get(name) or {}
+                        account = host.get("live_account")
+                        quota = accounts.get(account) or {}
+                        if (host.get("gate") is True and host.get("load_open") is not False and not host.get("slots_stale")
+                                and (host.get("free_slots") or 0) > 0 and not offer.get("host_no", {}).get(name)
+                                and number(quota.get("left")) and number(quota.get("line")) and quota["left"] > quota["line"]):
+                            route.update(machine=name, provider="Claude", account=account)
+                            why = "the host has a free Claude slot and its live plan account has room"
+                            break
+        rows.append(dict(route, why=why))
+    return rows
+
+
+def codex_block(meter, host, slots, offline):
+    if not offline:
+        return "a Codex host that fits its work"
+    if meter.get("stale") or not number(meter.get("left")):
+        return "a fresh Codex meter"
+    if not number(meter.get("line")):
+        return "a Codex line from the account plan"
+    if meter["left"] <= meter["line"]:
+        return "Codex room above its line"
+    if host.get("load_open") is not True:
+        return "Archmagi load room"
+    if not number(slots):
+        return "a readable Codex slot count"
+    if slots <= 0:
+        return "a free Codex slot"
+    return None
+
+
+def detached_records(errors):
+    bad = []
+    rows = list(DH.all_records(unreadable=bad.append, create=False))
+    if bad:
+        errors["Detached records"] = f"{CNL}: {len(bad)} record(s) could not be read, including {', '.join(bad[:3])}"
+    return rows
+
+
+def finished_today(ended, now):
+    return number(ended) and day_start(now) <= ended <= now
+
+
+def run_rows(records, reasons, now, errors):
+    rows = []
+    for record in records:
+        unit, status = record["unit"], record.get("status")
+        ended = LP.epoch(record.get("ended") or (record.get("host_end") or {}).get("ended"))
+        if status in ACTIVE:
+            seen = record.get("observed")
+            if seen == "dead":
+                continue
+            if seen in ("remote", DH.UNIT_COULD_NOT_LOOK):
+                source = f"{record.get('host') or ARCH} detached status"
+                errors[source] = f"{CNL}: only the stored running state is available for some units"
+                status = "recorded live"
+        elif not finished_today(ended, now):
+            continue
+        try:
+            tokens, basis = RL.tokens_v2(record)
+        except (ValueError, TypeError, KeyError, RL.UnknownModel):
+            tokens, basis = None, UNMEASURED
+        rows.append(dict(item=record.get("item") or unit, unit=unit, at=LP.epoch(record.get("at")), ended=ended,
+                         status=status, provider=record.get("provider") or "Claude",
+                         machine=record.get("machine") or record.get("host") or ARCH, account=record.get("account"),
+                         why=reasons.get(unit) or record.get("route_reason") or record.get("why"),
+                         weighted_tokens=tokens, spend_basis=basis))
+    return rows
+
+
+def codex_runs(state, reasons, now, errors):
+    if state is None:
+        return []
+    tracked = {str(Path(r["job"])): r for r in (state.get("items") or {}).values() if r.get("job")}
+    path = Path(LD.sdir(create=False)) / "codex_lane/jobs"
+    if not tracked and not path.exists():
+        return []
+    jobs = read_source(errors, "Codex run records", lambda: sorted(path.iterdir())) or []
+    rows = []
+    for job in jobs:
+        rec = tracked.get(str(job), {})
+        sent = rec.get("state") == "sent"
+        if not job.is_dir():
+            continue
+        # A result can finish today even when the run started before midnight.
+        result_path = job / "result.json"
+        try:
+            end = result_path.stat().st_mtime
+        except FileNotFoundError:
+            end = None
+        except OSError as exc:
+            errors["Codex run records"] = f"{CNL}: {exc}"
+            continue
+        if not sent and not finished_today(end, now):
+            continue
+        launch = read_source(errors, f"Codex run {job.name}", object_file, job / "job.json")
+        if launch is None:
+            continue
+        result = CL.result_of(job) if end is not None else None
+        if end is not None and result is None:
+            errors[f"Codex run {job.name}"] = f"{CNL}: {result_path} could not be read"
+        if not result and not sent:
+            continue
+        status = (result or {}).get("state")
+        if not status:
+            alive = CL.unit_alive(rec["unit"]) if rec.get("unit") else None
+            if alive is False:
+                continue
+            status = "running" if alive else "recorded live"
+            if alive is None:
+                errors["Codex unit status"] = f"{CNL}: systemd did not confirm all sent units"
+        rows.append(dict(item=launch["item"], unit=rec.get("unit"), at=LP.epoch(launch.get("at")),
+                         ended=end if result else None, status=status, provider="Codex", machine=ARCH, account="codex",
+                         why=reasons.get(rec.get("unit")) or launch.get("route_reason"),
+                         weighted_tokens=None, spend_basis=UNMEASURED))
+    return rows
+
+
+GEMINI_HEADER = re.compile(r"^##\s+(\S+)\s+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+                           r"(\w+\s+\d+\s+\d\d:\d\d:\d\d)\s+P[SD]T\s+(\d{4})")
+GEMINI_DATE = re.compile(r"^- Date:\s+(\d{4}-\d\d-\d\d\s+\d\d:\d\d)\s+P[SD]T\b", re.M)
+
+
+def gemini_runs(now):
+    text = (Path(OR.REPO) / OR.LOG).read_text(encoding="utf-8")
+    rows = []
+    for entry in OR.log_entries(OR.log_lines(text)):
+        heading = entry.splitlines()[0]
+        if not heading.startswith("## RIMMANDRAKE_"):
+            continue
+        timed = GEMINI_HEADER.match(heading)
+        dated = GEMINI_DATE.search(entry)
+        if timed:
+            at = datetime.strptime(f"{timed[2]} {timed[3]}", "%b %d %H:%M:%S %Y")
+        elif dated:
+            at = datetime.fromisoformat(dated[1])
+        else:
+            continue
+        ended = at.replace(tzinfo=AP.TZ).timestamp()
+        if not finished_today(ended, now):
+            continue
+        machine = re.search(r"^- machine:\s*(Archmagi|SteveDesktop|Work Desktop)\b", entry, re.M | re.I)
+        rows.append(dict(item=heading.split()[1], at=None, ended=ended, status="reported",
+                         provider="Gemini", machine=machine[1] if machine else None, account=None,
+                         why=None, weighted_tokens=None, spend_basis=UNMEASURED))
+    return rows
+
+
+def collect():
+    now = AP.clock()
+    errors = {}
+    loaded = read_source(errors, "Account plan", AP.plan_in_force)
+    policy, plan_note = loaded if loaded else (None, None)
+    if policy is None and plan_note:
+        errors["Account plan"] = f"{CNL}: {plan_note.removeprefix(CNL + ': ')}"
+    elif plan_note:
+        errors["Account plan file"] = f"{CNL}: {plan_note}"
+    raw = read_source(errors, "Claude meter", claude_readings, now) or {}
+    codex, stale = read_source(errors, "Codex meter", codex_reading, now) or (AP.reading(None, now), False)
+    frame = read_source(errors, "Account plan facts", AP.gather, now, False) or {}
+    frame.update(now=now, rows=raw, codex=codex)
+    accounts = account_rows(policy, frame, raw, codex, stale, now, errors)
+    burn = read_source(errors, "Burn Mode", AP.burn_mode, policy, frame) if policy else None
+    dispatch = read_source(errors, "Claude lane", LD.saved_status)
+    state = read_source(errors, "Codex lane", CL.saved_status)
+    cfg = read_source(errors, "Dispatcher settings", LD.load_cfg)
+    machines = machines_of(dispatch, cfg, frame, policy, now, errors)
+    cl_state = read_source(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
+    evs = read_source(errors, "Ticket ledger (checkout)", model.read)
+    world = read_source(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
+    items = world.items if world is not None else None
+    outside = outside_tickets(items) if items is not None else None
+    offers = (read_source(errors, "Ready offers", offer_rows, items, dispatch, state, cfg, now, errors)
+              if items is not None and cl_state is not None else None)
+    if offers is None:
+        errors.setdefault("Ready offers", f"{CNL}: needs both the ticket ledger and a full Claude lane reading")
+    lane_rows = (dispatch or {}).get("items") or {}
+    reasons = {r["unit"]: r["why"] for r in lane_rows.values()
+               if r.get("unit") and r.get("why") and r.get("decision") in ("launched", "codex_sent", "codex_landing")}
+    records = read_source(errors, "Detached records", detached_records, errors) or []
+    for rec in records:
+        if rec.get("status") in ACTIVE:
+            rec["observed"] = DH.unit_reading(rec, now=now)
+    runs = read_source(errors, "Detached records", run_rows, records, reasons, now, errors) or []
+    runs.extend(read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors) or [])
+    runs.extend(read_source(errors, "Outside reviewer log", gemini_runs, now) or [])
+    runs.sort(key=lambda r: (r.get("ended") or r.get("at") or 0, r["item"]), reverse=True)
+    waits = [{"item": i, "state": r.get("decision"), "why": r.get("why"), "until": LP.epoch(r.get("hold_until"))}
+             for i, r in lane_rows.items() if r.get("stage") == "waiting" or
+             r.get("decision") in ("codex_waits", "codex_parked", "codex_built", "slots_full", "machine_load", "pool_full")]
+    return dict(schema=1, at=now, accounts=accounts, machines=machines,
+                policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
+                lanes={"Claude": cl_state, "Codex": read_source(errors, "Codex lane", codex_lane, state, cfg),
+                       "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
+                offers=offers, runs=runs, waits=waits, errors=errors)
+
+
+def pac(at, fmt="%a %H:%M %Z"):
+    return datetime.fromtimestamp(at, AP.TZ).strftime(fmt) if number(at) else UNMEASURED
+
+
+def compact(text, width=135):
+    text = " ".join(str(text or "").split()).replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
+    text = re.sub(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)",
+                  lambda m: pac(AP.stamp(m[0])), text)
+    text = re.sub(r"\s*\(\d\d:\d\dZ\)", "", text)
+    text = re.sub(r"\$\s*\d[\d,.]*|\b\d[\d,.]*\s+(?:USD|dollars)\b", "provider budget", text)
+    return text if len(text) <= width else text[:width - 1] + "…"
+
+
+def allowance_cell(periods):
+    out = []
+    for idx, row in enumerate(periods):
+        line = row["line"]
+        detail = f"{line:g}% line" if number(line) else "line unknown"
+        if number(row["line_end"]) and row["line_end"] != line:
+            detail = f"{line:g}→{row['line_end']:g}% line"
+        if len(periods) > 1:
+            key, at = ("to", row["end"]) if idx == 0 else ("from", row["start"])
+            detail += f" {key} {pac(at, '%H:%M')}"
+        if row["await_meter"]:
+            detail += ", await fresh meter"
+        elif row["room_pts"] is not None:
+            detail += f", {row['room_pts']:g} pts" + (" if unchanged" if row["conditional"] else "")
+        out.append(detail)
+    return " / ".join(out) or UNMEASURED
+
+
+def meter_cell(row):
+    if (row.get("why") or "").startswith(CNL):
+        return CNL
+    age = row.get("age_min")
+    mark = row["state"] + (" STALE" if row.get("stale") else "")
+    if number(age):
+        mark += f" {age:g}m"
+    if number(row.get("left")):
+        return f"{row['left']:g}% LEFT ({mark})"
+    if number(row.get("last_left")):
+        return f"{row['last_left']:g}% last seen ({mark})"
+    return mark + (" · window reset" if row.get("reset_passed") else "")
+
+
+def codex_idle(snapshot, shadow):
+    lane = snapshot["lanes"].get("Codex")
+    if not lane or lane["states"].get("sent"):
+        return ""
+    meter = snapshot["accounts"]["codex"]
+    if snapshot.get("offers") is None:
+        return f"Codex idle at last tick · {CNL}: ready offers"
+    if not snapshot["offers"]:
+        why = "no ready ticket"
+    elif not any(o.get("codex_only") or o.get("test_proven") for o in snapshot["offers"]):
+        why = "no ready Codex ticket"
+    elif any(row["provider"] == "Codex" for row in shadow):
+        why = "ready Codex work in the shadow plan"
+    else:
+        why = "ready work waits for Codex room"
+    if meter.get("stale"):
+        why += " · a fresh Codex meter is due"
+    return "Codex idle · " + why
+
+
+def spend_line(runs, now):
+    spend = defaultdict(int)
+    unknown = 0
+    for rec in runs:
+        if not finished_today(rec["ended"], now):
+            continue
+        tokens = rec["weighted_tokens"]
+        if tokens is None or rec["spend_basis"] == "v1_bound":
+            unknown += 1
+            continue
+        pool = rec["account"] or f"{rec['provider']} / unattributed"
+        spend[pool] += tokens
+    parts = [f"{pool} {tokens:,} weighted tokens" for pool, tokens in sorted(spend.items())]
+    parts.append(f"{unknown} run(s) UNMEASURED" if unknown else UNMEASURED if not spend else "")
+    return "Recorded spend on runs ended today · " + " · ".join(filter(None, parts))
+
+
+def count_text(counts):
+    return ", ".join(f"{key} {value}" for key, value in sorted(counts.items())) or "none"
+
+
+def machine_line(name, host):
+    account, load, slots = host["live_account"], host.get("load"), host["free_slots"]
+    login = account + (" (stale notice)" if host.get("account_stale") else "") if account else CNL
+    return (f"{name} · {login} · load {f'{load:.1f}' if number(load) else CNL} · "
+            f"{str(slots) + ' free Claude slots' if slots is not None else CNL}"
+            + (" (last tick, stale)" if host.get("slots_stale") and slots is not None else ""))
+
+
+def destination(row):
+    return " / ".join(row.get(k) or UNMEASURED for k in ("machine", "provider", "account"))
+
+
+def route_preview(runs):
+    """One recent route per provider first, then additional rows when space remains."""
+    by_provider = {}
+    for row in runs:
+        by_provider.setdefault(row["provider"], row)
+    preview = list(by_provider.values())[:SCREEN_ROWS]
+    if len(preview) < SCREEN_ROWS:
+        preview.extend(row for row in runs if row not in preview)
+    return preview[:SCREEN_ROWS]
+
+
+def route_line(row, width=80):
+    return (f"- {pac(row.get('ended') or row.get('at'), '%a %H:%M')} · {row['item']} · "
+            f"{destination(row)} · {row.get('status') or UNMEASURED} · "
+            f"{compact(row.get('why') or 'route reason UNMEASURED', width)}")
+
+
+def shadow_line(row):
+    place = "WOULD " + destination(row) if row["provider"] else "WAIT"
+    return f"- {row['item']} · {place} · {compact(row['why'])}"
+
+
+def render(snapshot):
+    now = snapshot["at"]
+    today, tomorrow = pac(now, "%a %b %d"), pac(day_start(now, 1), "%a %b %d")
+    out = [f"# Work router · {pac(now, '%a %b %d %H:%M %Z')}", "",
+           f"| Account | Meter | Today {today} | Tomorrow {tomorrow} | Next reset |",
+           "| --- | --- | --- | --- | --- |"]
+    for name, row in snapshot["accounts"].items():
+        days = row.get("periods") or ([], [])
+        reset = pac(row.get("reset"))
+        if row.get("reset_approximate") and reset != UNMEASURED:
+            reset = "≈ " + reset
+        out.append(f"| {row['provider']} {name} | {meter_cell(row)} | "
+                   f"{allowance_cell(days[0])} | {allowance_cell(days[1])} | {reset} |")
+    out.extend(["", spend_line(snapshot["runs"], now)])
+    for name, host in snapshot["machines"].items():
+        out.append(f"- {machine_line(name, host)}")
+    lanes = snapshot["lanes"]
+    codex, claude, outside = (lanes.get(name) for name in ("Codex", "Claude", "Outside reviewer"))
+    out.append("- Lanes · Codex " + (count_text(codex["states"]) if codex else CNL)
+               + " · Claude " + (f"{claude['ready']} ready, {claude['running']} running" if claude else CNL)
+               + " · Outside reviewer " + (f"{outside['open']} open" if outside else CNL))
+    risk = {name: row["at_risk_pts"] for name, row in (snapshot.get("burn_mode") or {}).get("accounts", {}).items()
+            if row.get("state") == "on"}
+    if risk:
+        out.append("- At risk before reset · " + " · ".join(f"{name} {pts:g} pts" for name, pts in risk.items()))
+    runs, shadow = snapshot["runs"], plan(snapshot)
+    shown_runs = route_preview(runs)
+    out += ["", f"**Routes** · {len(runs)} recorded live or ended today"]
+    out.extend(route_line(row) for row in shown_runs)
+    out += ["", f"**Shadow plan and waits** · {len(shadow)} shadow rows, {len(snapshot['waits'])} recorded waits"]
+    idle = codex_idle(snapshot, shadow)
+    if idle:
+        out.append(f"- {idle}")
+    out.extend(shadow_line(row) for row in shadow[:SCREEN_ROWS])
+    if snapshot["waits"]:
+        by_state = defaultdict(list)
+        for row in snapshot["waits"]:
+            by_state[row["state"] or UNMEASURED].append(row)
+        states = sorted(by_state, key=lambda key: (key != "codex_waits", -len(by_state[key]), key))
+        for state in states[:2]:
+            group = by_state[state]
+            wait = sorted(group, key=lambda r: (r["until"] is None, r["until"] or 0, r["item"]))[0]
+            until = f" to {pac(wait['until'])}" if wait["until"] else ""
+            label = f"{len(group)} {state.replace('_', ' ')}{until}"
+            out.append(f"- {label} · e.g. {compact(wait['why'], 85) or UNMEASURED}")
+    if snapshot["errors"]:
+        out += ["", "**Read gaps** · " + " · ".join(f"{name} {compact(why, 100)}"
+                                                    for name, why in sorted(snapshot["errors"].items()))]
+    detail = []
+    if len(runs) > len(shown_runs):
+        detail += ["", "**Recorded routes**", ""]
+        detail.extend(route_line(row, width=300) for row in runs)
+    if len(shadow) > SCREEN_ROWS:
+        detail += ["", "**More shadow decisions**", ""]
+        detail.extend(shadow_line(row) for row in shadow[SCREEN_ROWS:])
+    if snapshot["waits"]:
+        detail += ["", "**Recorded waits**", ""]
+        detail.extend(f"- {row['item']} · {row['state']} · {compact(row['why'], 200) or UNMEASURED}"
+                      for row in snapshot["waits"])
+    if detail:
+        out += ["", "<details>", "<summary>Route, shadow and wait details</summary>", *detail, "", "</details>"]
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("snapshot", "page", "plan"))
+    args = parser.parse_args(argv)
+    snapshot = collect()
+    if args.command == "page":
+        print(render(snapshot), end="")
+    else:
+        result = snapshot if args.command == "snapshot" else dict(schema=snapshot["schema"], at=snapshot["at"],
+                                                                 rows=plan(snapshot), errors=snapshot["errors"])
+        print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

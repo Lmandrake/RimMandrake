@@ -161,6 +161,16 @@ def _read(p, default):
         return default
 
 
+def saved_status(name="reading.json"):
+    """Read a published lane status without creating its directory or hiding an I/O error."""
+    path = os.path.join(sdir(create=False), name)
+    with open(path, encoding="utf-8") as f:
+        row = json.load(f)
+    if not isinstance(row, dict) or not row:
+        raise ValueError("%s has no lane status object" % path)
+    return row
+
+
 def _write(p, obj):
     with open(p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False)
@@ -3380,8 +3390,9 @@ def main(argv=None):
         _print(tick(load_cfg(), o.apply, only=o.only))
         return 0
     if o.cmd == "status":
-        rd = _read(os.path.join(sdir(create=False), "reading.json"), None)
-        if not rd:
+        try:
+            rd = saved_status()
+        except (OSError, ValueError):
             print("UNMEASURED: no reading yet at %s" % os.path.join(sdir(create=False), "reading.json"))
             return 2
         _print(rd)

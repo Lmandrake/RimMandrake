@@ -260,6 +260,15 @@ def result_of(job):
         return None
 
 
+def saved_status():
+    """The structured reading printed by status."""
+    import list_dispatch as LD
+    lane = LD.saved_status("state.json").get("codex_lane") or {}
+    if not isinstance(lane, dict) or not isinstance(lane.get("items", {}), dict):
+        raise ValueError("the dispatcher state has an invalid Codex lane")
+    return lane
+
+
 def plan(cfg, cst, facts, now, room_r, share_r, account, alive):
     """-> {"take", "send", "land", "rows"}. Pure over its arguments; edits cst (the lane's own state). take: the ids
     the Claude lane does not see this tick; send: new Codex jobs; land: built results whose lander starts now."""
@@ -929,11 +938,11 @@ def main(argv=None):
         return 0
     if a.cmd == "status":
         import list_dispatch as LD
-        st = LD._read(os.path.join(LD.sdir(create=False), "state.json"), None)
-        if st is None:
+        try:
+            cst = saved_status()
+        except (OSError, ValueError):
             print("COULD NOT LOOK: no state file of the ticket lane at %s" % LD.sdir(create=False))
             return 2
-        cst = st.get("codex_lane") or {}
         recs = cst.get("items") or {}
         print("the Codex lane holds %d tickets; last tick: %s" % (len(recs), json.dumps(cst.get("last"))))
         for iid in sorted(recs):

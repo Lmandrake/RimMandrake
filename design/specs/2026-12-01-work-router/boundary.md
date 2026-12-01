@@ -1,0 +1,36 @@
+# Work router slice 1
+
+Code: `src/RimMandrake/rimflow/work_router.py`.
+
+## Accepts
+
+`snapshot` emits schema 1 JSON. `plan` emits its shadow decisions as JSON. `page`
+renders the same snapshot to Markdown on stdout. These commands accept the existing
+account plan, the timed Claude and Codex meters, published lane readings, the checkout
+ledger, and run records. Run the commands on Archmagi. The Workshop status supplies
+readiness, and the offer filter checks which of those tickets still belong in the
+queue. Shadow evaluates each offer independently against the same room. An explicit
+Codex order is taken from a ticket's labeled order or an unambiguous Codex-only
+instruction. Gemini uses local Antigravity sign-in evidence and an Antigravity meter
+row when one exists. The fleet page uses Pacific time.
+
+## Failures outside the slice
+
+Reads can describe different moments. A last published tick can miss newer tickets,
+host changes and remote unit exits. Older records can lack route, account or end-time
+evidence. Some observations, such as the cached Codex reset and dated Gemini log entries,
+have limited time precision. The slice cannot recover unread records, prove a cached
+Gemini sign-in still works, or discover provider work that produced no shared record.
+The screen shows recent routes and a sample of plans and waits. The page folds the
+remaining rows into a details section. JSON holds the full available detail.
+
+## PROMISES
+
+- **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room.
+- **unread_sources_keep_their_reasons.** Failed reads have COULD NOT LOOK with a cause and no invented count.
+- **daily_allowance_keeps_the_weekly_pool.** Today and tomorrow use the plan's leave lines across Pacific midnight, schedule changes and resets. A reset needs a new sample.
+- **codex_orders_never_fall_back_to_claude.** An explicit Codex order is a Codex route or a wait.
+- **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room.
+- **dec1_morning_shows_why_codex_is_idle.** With last-known room, a stale Codex meter and no ready ticket, the page says both why the lane is idle and what measurement is owed.
+- **routes_use_recorded_evidence_and_weighted_spend.** Live runs and today's ends use recorded destinations and reasons. Unattributed spend remains unattributed and spend uses weighted tokens.
+- **commands_only_read_and_render.** Snapshot, plan and page have no claim, refresh, launch, switch or control write. Only the caller's redirection writes the Markdown file.
