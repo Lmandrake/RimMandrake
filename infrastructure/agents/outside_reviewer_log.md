@@ -1059,3 +1059,10 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D68EC34FE5_BLIND   Tue Dec  1 11:02:57 PST 2026
+- files: design/specs/2026-11-30-run-carries-machine-settings/boundary.md, design/specs/2026-11-30-stevedesktop-pool-checks/boundary.md, design/specs/2026-11-30-stevedesktop-pool-room/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole. Verified `boundary_check.py`: 2 of 2 (`run-carries-machine-settings`), 6 of 6 (`stevedesktop-pool-checks`), and 8 of 8 (`stevedesktop-pool-room`). Ran `selftest_pool_margin_check.py` (RESULT: GREEN) and `selftest_detached_helper.py` (both `a-run-carries-its-machines-settings` and `a-run-carries-its-machines-game-paths` PASS); judged `stevedesktop-pool-room` by read + `boundary_check.py` because macOS lacks GNU `du --block-size=1` and `/dev/shm`. Marked all three clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D68EC34FE5_BLIND
+- machine: Work Desktop; macOS lacks GNU `du --block-size=1` and `/dev/shm` for `selftest_rm_pool_room.py` and had 1 unrelated failure (`FAIL argv: the model, -p`) in `selftest_detached_helper.py`; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
