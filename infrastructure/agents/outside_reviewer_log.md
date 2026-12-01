@@ -442,3 +442,20 @@ Outcome: CLEAN
 - Files: `src/RimMandrake/rimflow/acceptance/tick_peak_accept.py`
 - Verdict: CLEAN
 - Notes: Read `tick_peak_accept.py` whole (96 lines). Ran all three outcome-check test functions in `selftest_own_cgroup.py` (`t_outcome_check`, `t_outcome_check_reads_a_week_of_launches`, `t_tick_peak_reading_rewrites_its_holds_file_only_while_it_holds`): `0 of 16 checks failed`. Verified CLI returns exit 2 (`COULD NOT LOOK`) cleanly when `journalctl` is absent on macOS, handles empty `-g` match (exit 1 + empty stdout/stderr) as empty journal, and parses week window/filter accurately. Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_8A60AF155E_WITH_FRESH_EYES — 2026-11-30 21:41 PST
+- Files: `src/RimMandrake/rimflow/control_acts_export.py`
+- Verdict: CLEAN
+- Notes: Read `control_acts_export.py` and `design/specs/2026-11-19-control-acts-export/boundary.md` whole. Ran `boundary_check.py` (8 of 8 promises covered) and `selftest_control_acts_export.py` (`PASS`). Verified LF-only splitting (`split("\n")` / `rsplit("\n", 1)`) for U+2028 safety, temporary-index plumbing commit, fetch-race and push-race retries, and reading freshness only on success. Marked clean; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_8B77F4DD98_WITH_FRESH_EYES — 2026-11-30 21:44 PST
+- Files: `src/RimMandrake/Utils/account_live.py`, `src/RimMandrake/Utils/rimbridge_client.py`, `src/RimMandrake/Utils/selftest_account_end.py`, `src/RimMandrake/Utils/selftest_account_plan.py`, `src/RimMandrake/Utils/telemetry/wsl_export.py`, `src/RimMandrake/rimflow/selftest_list_shape.py`, `src/RimMandrake/rimflow/selftest_live_read_guard.py`, `src/RimMandrake/rimflow/selftest_pilot_stage_runs.py`, `src/RimMandrake/rimflow/test_process.py` (commit `8b77f4dd98`)
+- Verdict: CLEAN
+- Checks: `py_compile` on all 4 non-test modules; ran all 5 touched selftests (`selftest_live_read_guard.py`, `selftest_account_end.py`, `selftest_account_plan.py`, `selftest_list_shape.py`, `selftest_pilot_stage_runs.py`) both plain and with `RM_DOOR_NO_LIVE_READS=1` — ALL PASS (0 failures); also ran `selftest_account_live.py` with `RM_DOOR_NO_LIVE_READS=1` (OK).
+- Records: marked all 9 files clean at `f0de43eccc` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_8F53FEB940_WITH_FRESH_EYES — 2026-11-30 21:46 PST
+- Files: `src/RimMandrake/rimflow/selftest_work_bundle.py` (commit `8f53feb940`)
+- Verdict: CLEAN
+- Checks: `boundary_check.py design/specs/2026-11-24-work-bundles/boundary.md --tests src/RimMandrake/rimflow/selftest_work_bundle.py` (60/60 promises covered); ran `selftest_work_bundle.py` both plain and with `RM_DOOR_NO_LIVE_READS=1` — PASS (0 failed).
+- Records: marked `src/RimMandrake/rimflow/selftest_work_bundle.py` clean at `13ac216486` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
