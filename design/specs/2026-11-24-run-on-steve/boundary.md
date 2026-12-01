@@ -39,6 +39,19 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 - **record-names-host-unit-item.** The record on this machine names host, unit and item.
 - **live-until-the-host-says-ended.** A remote run is live while its unit is live or the host cannot be read; its end
   state is the host record's status, copied into this machine's record (`host_end`).
+- **one-item-one-live-run-across-machines.** One item has one live run, whichever machine runs it. The pool clone
+  `<ITEM>.det` guards one machine (`clone_holders`), but a run on a host takes the host's own clone. So each launch reads
+  this machine's run records again under the item's clone lock (`detached_helper.item_held`): `launch --host` is
+  refused (rc 2, `ONE LIVE RUN PER ITEM`, the run named, nothing sent over ssh) while any run here or on a host is live
+  on the item, and holds the lock until its own record of the run is written; a launch here is refused while a run that
+  this machine launched on a host is live on the item. A host that cannot be read counts live; a record folder that
+  cannot be listed refuses, saying could not look. The run that a launch runs inside (`RM_DETACHED_UNIT`) is not
+  counted. The path to pass: wait for that run's end, or stop it (`./pipe stop <unit>`). Seen 2026-11-30: the
+  Conductor's run `rm-detached-bench-rimmandrake-redraw-smelter-pristine-from-1796103086` went live on Archmagi (its
+  record landed 28 s after its launch time, once its clone was made), and 63 s later the lane started
+  `...-1796103149` on SteveDesktop on the same item, from a tick that had read the records before that record landed;
+  6 minutes of duplicate art work (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST). Not covered: a run
+  that a host launched by itself (no record here). Test: `t_one_item_one_live_run_across_machines`.
 - **stop-runs-the-hosts-pipe.** `stop_argv` runs the host's own `./pipe stop <unit> --<mode>`.
 - **pipe-stop-routes-a-remote-unit.** `./pipe stop <unit>` on a unit whose record names a host runs that stop, nothing here.
 - **host-ends-reach-the-conductor-log.** Each run that ended on the host in the last `RELAY_WINDOW_S` and has no

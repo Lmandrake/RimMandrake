@@ -399,9 +399,17 @@ checked against the lane of those days; every other use of the replay has no wai
   wins: `launch_bundle` leaves out each member that a live run record of its own item holds (its reason in the
   record's `left_out`; when every member is held, nothing launches and it says why), and a hand launch on a member of a
   live bundle is refused, naming the bundle, its run and the path to pass (`--skip-launch-checks "<why>"`). A launch by
-  a program (`--by-program`) or from inside a run is not refused here. Not covered: a bundle or a run on another host
-  (SteveDesktop's own store), and `holder_bundle` (the Maturation Pipeline's road back). Test:
-  `t_a_hand_launch_and_a_bundle_never_take_one_ticket`.
+  a program (`--by-program`) or from inside a run is not refused here. A bundle sent to a host and a run on a host are
+  covered by **a-bundle-on-a-host-leaves-out-a-member-a-run-here-holds** and by
+  `design/specs/2026-11-24-run-on-steve/boundary.md` **one-item-one-live-run-across-machines**. Not covered:
+  `holder_bundle` (the Maturation Pipeline's road back). Test: `t_a_hand_launch_and_a_bundle_never_take_one_ticket`.
+- **a-bundle-on-a-host-leaves-out-a-member-a-run-here-holds.** The host's own sort reads only the host's records, so
+  `launch_remote` reads this machine's run records first, under the bundle store's lock (`run_holds`, as
+  `launch_bundle` does): a member that a live run here holds is not sent, and is in the marker's `left_out` with that
+  run named; when every member is held, nothing goes over ssh and no placeholder stays (rc 2, the runs named). Seen
+  2026-11-30 on the single-run path: the Conductor's run went live on Archmagi, and 63 s later the lane started a second
+  run on SteveDesktop on the same item (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST). Test:
+  `t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds`.
 - **a-lapsed-run-lease-holds-its-ticket.** A launched run never renews its lease, so the lease lapses after 45 minutes
   while the run still works, and the run's record lives only on the machine that launched it. So a ticket that is
   `doing` under a lapsed lease whose `role_unit` names a run is held (`work_bundle.lease_hold`), with the run named,

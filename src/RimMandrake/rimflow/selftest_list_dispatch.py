@@ -171,6 +171,27 @@ def t_a_list_run_that_died_spends_no_run():
     os.remove(os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json"))
 
 
+def t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing():
+    """The launch reads the run records again under the item's clone lock (detached_helper.item_held). When a run that
+    landed after the tick read the records holds the item (2026-11-30: the Conductor's run on Archmagi, the lane's second
+    run on SteveDesktop 63 s later), the refusal reads `live`: no never-started attempt is written, so the item is not
+    sent toward stopped (max_never_started) or system_wait for another run's life."""
+    import detached_helper as DH
+    fx = {"facts": lambda st: {"items": {"A": it()}, "runs": {}, "other_live": 0}, "account": lambda: (True, ""),
+          "launch": lambda *a, **k: (2, DH.one_run_refusal("A", [("rm-detached-bench-a-1", "this machine")]), None),
+          "need": lambda *a: None, "close": lambda *a: (0, ""), "effect": lambda *a: (0, "")}
+    p = os.path.join(os.environ["RM_LIST_DISPATCH_DIR"], "state.json")
+    rd = LD().tick(dict(CFG), apply=True, fx=fx, now=NOW)
+    st = json.load(open(p)) if os.path.exists(p) else {}
+    row = rd["items"]["A"]
+    chk(lambda: row["decision"] == "live" and "rm-detached-bench-a-1" in row["why"], "a launch a live run refused reads "
+        "live and names that run (%s: %s)" % (row["decision"], str(row.get("why"))[:120]))
+    chk(lambda: not ((st.get("items") or {}).get("A") or {}).get("attempts"),
+        "a launch a live run refused writes no attempt")
+    if os.path.exists(p):
+        os.remove(p)
+
+
 def t_a_stop_names_the_outcome_the_reason_and_the_smallest_act():
     st = att({"unit": "u1", "failed": None, "next": None})
     rows, _, st2 = run({"A": it()}, runs={"A": {"live": [], "ended": ["u1"]}}, st=st)
@@ -2820,7 +2841,8 @@ def main():
               t_a_dead_lane_run_is_finished_and_its_clone_returned,
               t_a_young_launching_record_is_not_touched,
               t_a_unit_that_cannot_be_read_finishes_nothing,
-              t_the_tick_runs_the_dead_run_chore):
+              t_the_tick_runs_the_dead_run_chore,
+              t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a promise whose test cannot run is a FAIL, never a crash

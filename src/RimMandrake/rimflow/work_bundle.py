@@ -1007,6 +1007,13 @@ def launch_remote(host, system, members, why, pipeline, now=None, runner=subproc
         live = live_bundles()
         if system in live:
             return 2, "%s already has a live bundle, %s; one live bundle per system" % (system, live[system])
+        # a run that lives here is not in the host's records: its member is not sent (one item has one live run;
+        # RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST), read under the lock a hand launch here takes
+        here = run_holds(members, now=now)
+        if here and all(m in here for m in members):
+            return 2, "every member of %s is held by a live run: %s" % (system, "; ".join(
+                "%s: %s" % (m, here[m]) for m in members))
+        members = [m for m in members if m not in here]
         held = new_record(system, members, why, pipeline, now, launched_by, onboard=onboard)
         held.update(host=host, asked=list(members))
         store_write(held)
@@ -1029,7 +1036,7 @@ def launch_remote(host, system, members, why, pipeline, now=None, runner=subproc
             raise
         return 1, {"launch_out": out}
     out = ((r.stdout or "") + (r.stderr or "")).strip()
-    left = {i: _one(y, 200) for i, y in LEFT_OUT_RX.findall(r.stdout or "")}
+    left = dict(here, **{i: _one(y, 200) for i, y in LEFT_OUT_RX.findall(r.stdout or "")})
     m = REMOTE_LAUNCHED_RX.search(r.stdout or "")
     if not m:
         said = [ln for ln in out.splitlines() if ln.startswith(("REFUSED:", "NO BUNDLE:"))]

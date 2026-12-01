@@ -485,6 +485,51 @@ def all_records(root=None, unreadable=None):
             unreadable(u + ".json")
 
 
+# One item has one live run, on whichever machine it runs (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST).
+# On this machine the pool clone <ITEM>.det is the guard (clone_holders), but a run on a host takes the host's own clone:
+# on 2026-11-30 the Conductor's run went live here and, 63 s later, the lane started a second run on SteveDesktop on the
+# same item, from a tick that had read the records before that run's record landed. So each launch, local or on a host,
+# reads the records again under the item's clone lock (clone_lock), just before it starts.
+ONE_RUN = "ONE LIVE RUN PER ITEM"
+
+
+def item_holders(item, remote_only=False, exclude=(), runner=subprocess.run, now=None, root=None):
+    """-> [(unit, where)]: each run of this machine's records that is live on `item` (live_status launching or running;
+    a run on a host that cannot be read is live). remote_only: only the runs this machine launched on a host (a run here
+    holds its pool clone, which clone_holders reads). exclude: units not counted (the run this launch runs inside).
+    Raises OSError when the record folder cannot be listed: could not look is never "none"."""
+    out = []
+    for rec in all_records(root):
+        if rec.get("item") != item or rec.get("unit") in exclude or rec.get("status") not in ("launching", "running"):
+            continue
+        if remote_only and not rec.get("host"):
+            continue
+        if live_status(rec, runner=runner, now=now) in ("launching", "running"):
+            out.append((rec["unit"], rec.get("host") or "this machine"))
+    return out
+
+
+def one_run_refusal(item, holders, could_not_look=None):
+    """-> the refusal of a second run on `item`: the live run(s), or why the records could not be read, and the path."""
+    if could_not_look:
+        what = "the run records could not be read (%s), so whether a run is live on %s is unknown" % (could_not_look, item)
+    else:
+        what = "%s is live on %s" % ("; ".join("%s on %s" % h for h in holders), item)
+    return ("REFUSED: %s: %s, and one item has one live run. To pass: wait for that run to end, or stop it "
+            "(`./pipe stop <unit>`), then launch again." % (ONE_RUN, what))
+
+
+def item_held(item, remote_only=False, runner=subprocess.run, now=None):
+    """-> the refusal text when a live run holds `item` (item_holders, less the run this launch runs inside), else
+    None."""
+    try:
+        held = item_holders(item, remote_only=remote_only, exclude=tuple(u for u in (parent_of(os.environ),) if u),
+                            runner=runner, now=now)
+    except OSError as e:
+        return one_run_refusal(item, [], "%s: %s" % (type(e).__name__, e))
+    return one_run_refusal(item, held) if held else None
+
+
 def clone_holders(dest, runner=subprocess.run, now=None, root=None, kept_ok=False):
     """-> [(unit, wait, why)] for every run that still holds the clone at `dest`. wait=True: it is giving the clone back
     (its stop steps or its -return unit are going), so launch may wait; False: refuse now. `why` names the command that
@@ -1992,6 +2037,9 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
     held = clone_holders(dest, runner, now, kept_ok=bool(clone))     # again, under the lock: no waiting now
     if held:
         return 2, "refused: clone %s was taken while this launch waited: %s" % (dest, " | ".join(h[2] for h in held))
+    twin = item_held(item, remote_only=True, runner=runner, now=now)    # a run on a host holds no clone here
+    if twin:
+        return 2, twin
     if clone:
         how = "given " + clone
     else:
@@ -2963,7 +3011,23 @@ def status(show_all=False, runner=subprocess.run):
 
 def launch_on_host(args, brief, env, runner=subprocess.run, reader=None):
     """`launch --host H`: the host's own launcher runs it (run_host.py); this machine keeps a record naming host, unit
-    and item. -> rc: 0 started, 2 refused, 5 could not look, else the host's rc."""
+    and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN), 5 could not look,
+    else the host's rc. Held under the item's clone lock from the record read to this machine's record of the run, as a
+    launch here holds it from its holder check to its record: so a launch here and one on a host never both start."""
+    dest = os.path.join(pool_root(), "clones", args.item + ".det")
+    try:
+        with clone_lock(dest):
+            twin = item_held(args.item, runner=runner)
+            if twin:
+                print(twin)
+                return 2
+            return _launch_on_host(args, brief, env, runner, reader)
+    finally:
+        if not os.path.isdir(dest):     # no clone of the item stands here: its lock file goes too
+            drop_clone_lock(dest)
+
+
+def _launch_on_host(args, brief, env, runner, reader):
     import tempfile
     import run_host
     facts = (reader or run_host.read_facts)(args.host, args.item, os.environ.get("RM_PICKED_ACCOUNT"))

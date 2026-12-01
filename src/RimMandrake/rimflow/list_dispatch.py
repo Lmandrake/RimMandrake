@@ -117,6 +117,7 @@ import failure_class as FC  # noqa: E402
 from form_fault import FORM_HEAD  # noqa: E402
 import new_machinery_review as NMR  # noqa: E402
 import start_check as SC  # noqa: E402
+ONE_RUN = "ONE LIVE RUN PER ITEM"     # detached_helper.ONE_RUN: the launch found a live run on the item (item_held)
 
 ITEM = "RIMMANDRAKE_BUILD_LIST_LANE_ON_RED_DISPATCH_GOALS_FIRST"
 UNIT = "rm-list-dispatch.service"
@@ -2917,6 +2918,9 @@ def execute(cfg, st, rows, launches, facts, now, fx=None):
             kw["env"] = {SC.ENV: "%s: the ticket lane launched a %s run past its park by its own rule (%s)" % (
                 iid, row.get("kind") or "work", _one(pk.why, 200))}
         rc, text, unit = do_launch(iid, row["model"], row["cap"], brief, cfg.get("seat", "BENCH"), run_mod(it), **kw)
+        if rc and ONE_RUN in (text or ""):    # a run that landed after this tick read the records holds it: no attempt
+            row.update(decision="live", why="at launch: " + (_one(text, 300) or "a live run holds it"))
+            continue
         ok = rc == 0 and bool(unit)
         s.pop("told", None)
         s.setdefault("attempts", []).append({"at": now, "unit": unit, "model": row["model"], "cap": row["cap"],

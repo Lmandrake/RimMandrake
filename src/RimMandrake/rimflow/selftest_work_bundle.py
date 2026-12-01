@@ -2054,8 +2054,38 @@ def t_a_lapsed_run_lease_holds_its_ticket():
         "the onboarding left_out, the hand launch and the mod's bundle all read lease_hold")
 
 
+def t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds():
+    """A bundle sent to a host reads this machine's run records under the store lock first (run_holds), as a bundle
+    here does: the host's own sort cannot see a run that lives here (2026-11-30, item
+    RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST: the Conductor's run here, a lane run on SteveDesktop on
+    the same item 63 s later). A held member is not sent and is left out with its run named; when every member is held,
+    nothing goes over ssh."""
+    import detached_helper as DH
+    W = WB()
+    DH.write_record({"seat": "BENCH", "item": "LV1", "unit": "rm-detached-bench-lv1-here", "status": "launching",
+                     "at": NOW - 10, "model": "opus", "budget_usd": 100.0, "state": os.environ["RM_DISPATCHER_STATE"]})
+    seen = []
+
+    def runner(argv, **kw):
+        seen.append(argv)
+        return types.SimpleNamespace(returncode=0, stderr="", stdout=(
+            "SYNCED abc -> def\nBUNDLE WB-pipeline-onerun-1 of pipeline:onerun launched: rm-detached-onerun-1; "
+            "1 member(s): LV2\n"))
+    rc, rec = W.launch_remote("SteveDesktop", "pipeline:onerun", ["LV1", "LV2"], "why", "workshop", now=NOW, runner=runner)
+    cmd = seen[0][-1] if seen else ""
+    chk(lambda: rc == 0 and "./pipe bundle LV2 --why" in cmd and "LV1" not in cmd,
+        "launch_remote: a member a run here holds is not sent to the host (%s %s)" % (rc, cmd[-120:]))
+    chk(lambda: "rm-detached-bench-lv1-here" in (rec.get("left_out") or {}).get("LV1", ""),
+        "launch_remote: the held member is left out with its run named (%s)" % rec.get("left_out"))
+    seen.clear()
+    rc2, why2 = W.launch_remote("SteveDesktop", "pipeline:onerun2", ["LV1"], "why", "workshop", now=NOW, runner=runner)
+    chk(lambda: rc2 == 2 and "rm-detached-bench-lv1-here" in str(why2) and not seen
+        and not W.live_bundles().get("pipeline:onerun2"),
+        "launch_remote: every member held: nothing goes over ssh and no placeholder stays (%s %s)" % (rc2, why2))
+
+
 def main():
-    for t in [t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
+    for t in [t_a_bundle_on_a_host_leaves_out_a_member_a_run_here_holds, t_sort_runs_each_members_test_and_closes_only_green, t_sort_dry_closes_nothing, t_members_are_one_system,
               t_ready_members_only, t_one_live_bundle_per_system, t_the_record_is_written_at_launch,
               t_the_brief_names_every_member_and_the_role, t_the_brief_carries_the_polish_of_its_files, t_the_lane_launches_one_bundle_per_system,
               t_the_lane_bundles_a_home_not_a_ticket, t_a_bundle_on_another_machine_is_live_here,

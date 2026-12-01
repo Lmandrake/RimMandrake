@@ -88,6 +88,14 @@ waited for the Conductor's hand, because no program launched them. Each promise 
   next launch waits `SYSTEM_WAIT_S`, so a launch that cannot start is not sent again on every tick. A launch refused for
   its form reads `stopped` with its repair. A run that died of a cause outside the work is not counted either
   (`design/specs/2026-11-23-one-failure-classifier/boundary.md`).
+- **a-launch-refused-by-a-live-run-reads-live-and-spends-nothing.** The tick reads the run records once, before its
+  launches; a run whose record lands after that read (a hand launch: its record lands only once its clone is made) is
+  seen by the launch itself (`detached_helper.item_held`, under the item's clone lock), which refuses with
+  `ONE LIVE RUN PER ITEM` and the run's name. The row then reads `live`, naming that run, and no attempt is written: the
+  item is not sent toward `system_wait` or `stopped` for another run's life. Seen 2026-11-30: the Conductor's run went
+  live on Archmagi at 9:31:26 PM PST, its record landed at 9:31:55, the tick began at 9:31:49, and the lane's second
+  run started on SteveDesktop (RIMMANDRAKE_STOP_LANE_SECOND_RUN_ON_ITEM_LIVE_ON_OTHER_HOST). Test:
+  `t_a_launch_refused_by_a_live_run_reads_live_and_spends_nothing`.
 - **a-stop-names-the-outcome-the-reason-and-the-smallest-act.** A `stopped` row carries `need` with `outcome` (the
   check that still fails), `why_not_recovered` and `smallest_act`, all non-empty. The tick writes it once as a Needs
   Conductor line, and not again until the item changes.

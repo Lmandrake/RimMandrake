@@ -422,6 +422,95 @@ def t_host_end_wakes_the_conductor_here_once():
         assert "COULD NOT LOOK" in shown and "SteveDesktop:/h/rm-a.out.json" in shown, shown[:600]
 
 
+def _one_run_world(recs):
+    """A run-record folder and a clone pool of their own, holding `recs`. -> (state dir, pool, undo)."""
+    import tempfile
+    import detached_helper as DH
+    tmp = tempfile.mkdtemp(prefix="selftest_one_run_")
+    keep = {k: os.environ.get(k) for k in ("RM_DISPATCHER_STATE", "RM_DETACHED_POOL")}
+    os.environ["RM_DISPATCHER_STATE"], os.environ["RM_DETACHED_POOL"] = os.path.join(tmp, "state"), os.path.join(tmp, "pool")
+    for rec in recs:
+        DH.write_record(dict(rec, state=os.environ["RM_DISPATCHER_STATE"]))
+
+    def undo():
+        for k, v in keep.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    return tmp, undo
+
+
+def t_one_item_one_live_run_across_machines():
+    """One item has one live run, whichever machine runs it. Seen 2026-11-30: the Conductor's run
+    rm-detached-bench-rimmandrake-redraw-smelter-pristine-from-1796103086 went live on Archmagi (its record landed 28 s
+    after its launch time, once its clone was made), and 63 s after its launch the lane started
+    rm-detached-bench-rimmandrake-redraw-smelter-pristine-from-1796103149 on SteveDesktop on the same item: the lane's
+    tick had read the records before that record landed, and the remote launch read none. (a) A launch on a host is
+    refused while a run on this machine is live on the item, before any ssh; (b) a launch here is refused while a run
+    this machine launched on a host is live on the item; (c) a launch on an item that no live run holds goes on."""
+    import argparse
+    import contextlib
+    import io
+    import time
+    import detached_helper as DH
+    item, now = "RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE", time.time()
+    here = {"seat": "BENCH", "item": item, "unit": "rm-detached-bench-rimmandrake-redraw-smelter-pristine-from-1796103086",
+            "model": "opus", "budget_usd": 100.0, "at": now - 28, "status": "launching"}
+    _, undo = _one_run_world([here])
+    try:        # (a) the incident: the lane's launch on SteveDesktop, 63 s after the Conductor's launch here
+        args = argparse.Namespace(host="SteveDesktop", item=item, model="opus", budget_usd=120, seat="bench",
+                                  next_act_owner="list_dispatch", effort=None, by_program="list_dispatch")
+        host = Fake([(r"detached_helper.py launch", "DETACHED rm-detached-bench-second\n")])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = DH.launch_on_host(args, "brief", {}, runner=host, reader=lambda *a: GOOD)
+        out = buf.getvalue()
+        assert rc == 2 and DH.ONE_RUN in out and here["unit"] in out, (rc, out)
+        assert not [c for c in host.calls if c and c[0] == "ssh"], host.calls
+        assert DH.read_record("rm-detached-bench-second") is None
+    finally:
+        undo()
+    there = dict(R.record("SteveDesktop", item, "rm-detached-bench-on-steve", "opus", 120.0, now - 30),
+                 next_act_owner="list_dispatch")
+    tmp, undo = _one_run_world([there])
+    clone = os.path.join(tmp, "given")
+    os.makedirs(os.path.join(clone, "src", "RimMandrake", "Utils"))
+    open(os.path.join(clone, "src", "RimMandrake", "Utils", "claude_bounded.sh"), "w").close()
+    def run(argv, **kw):        # origin/main files each item; the host says its run is live
+        if argv[:2] == ["git", "grep"]:
+            iid = argv[argv.index("-e") + 1]
+            return subprocess.CompletedProcess(argv, 0, json.dumps({"seat": "BENCH", "event": "file", "id": iid,
+                                                                    "title": "t", "for": "BENCH"}), "")
+        if argv[0] == "ssh":
+            return subprocess.CompletedProcess(argv, 0, json.dumps({"active": "active", "record": {"status": "running"}}), "")
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    class Started(Exception):
+        pass
+
+    def started(*a, **k):
+        raise Started()
+    keep = DH.reserve_record
+    DH.reserve_record = started     # past the guard a launch writes its record: here, that is the second run starting
+    try:        # (b) the other order: the lane's run is live on SteveDesktop, and the Conductor launches here
+        try:
+            rc, text = DH.launch("BENCH", item, "brief", "opus", None, 100, now=now, runner=run, known={item}, clone=clone)
+        except Started:
+            rc, text = 0, "the second run started"
+        assert rc == 2 and DH.ONE_RUN in text and there["unit"] in text and "SteveDesktop" in text, (rc, text)
+        try:    # (c) another item: nothing holds it, and the launch reaches its record
+            rc, text = DH.launch("BENCH", "SOME_OTHER_ITEM", "brief", "opus", None, 100, now=now, runner=run,
+                                 known={"SOME_OTHER_ITEM"}, clone=clone)
+            reached = text
+        except Started:
+            reached = True
+        assert reached is True, "a launch on an item that no live run holds never reached its record: %s" % (reached,)
+    finally:
+        DH.reserve_record = keep
+        undo()
+
+
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
              t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
@@ -429,7 +518,7 @@ def main():
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,
              t_both_remote_launchers_share_the_sync, t_host_ends_reach_the_conductor_log,
-             t_host_end_wakes_the_conductor_here_once)
+             t_host_end_wakes_the_conductor_here_once, t_one_item_one_live_run_across_machines)
     bad = 0
     for f in tests:
         try:
