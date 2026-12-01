@@ -250,3 +250,28 @@ Outcome: CLEAN
   - `src/RimMandrake/FlowWorks/northstar/selftest_extensions.py`: `PASS -- 62 core rows, 54 extension chains / 150 components, 87 bars (65 core, 18 extension-only), 109 toggles` (RC=0).
 - Marked both files clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
 - Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_53F1DD11F4_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_54431B65F3_WITH_FRESH_EYES   Mon Nov 30 20:56:15 PST 2026
+
+Files: `src/RimMandrake/GimmeSomeSlack/Source/SelfTest/HoleEntryChecks.cs` (commit `54431b65f37521b1746c03a96e24372f923d8513`)
+
+Outcome: CLEAN
+- Read `HoleEntryChecks.cs` alongside `src/RimMandrake/GimmeSomeSlack/Source/Core/HoleEntry.cs` and `Program.cs`.
+- Ran `dotnet run --project src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ -- --holes-only --textures src/RimMandrake/GimmeSomeSlack/Textures`: `36/36 checks passed` (`RC=0`), including the planted empty-leads fault check and all 16 Stub PNG luminance checks.
+- Verified slim-clone behavior with a missing `--textures` path: fails by name cleanly (`35/36 checks passed`, `RC=1`) without throwing or aborting later families.
+- Marked clean via `code_review_status.py mark-clean`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_54431B65F3_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
+
+## RIMMANDRAKE_READ_FIX_552D79ED50_WITH_FRESH_EYES   Mon Nov 30 21:03:18 PST 2026
+
+Files: `src/RimMandrake/contracts/blind.py`, `src/RimMandrake/contracts/selftest_blind_contract.py`, `src/RimMandrake/rimflow/delegated_digest.py` (commit `552d79ed50d1c17438ecef80a89c91bf62d66fa9`)
+
+Outcome: PROBLEM (Reason 1: broken promise)
+- `contracts/blind.py` and `contracts/selftest_blind_contract.py` are clean: verified `store_act` projection/rendering passes `Page.text()` and `page_problem()` without leaking any act values, and `py_compile` passes (`hypothesis` not installed on macOS, so property tests report `UNMEASURED`).
+- Found two real defects in `src/RimMandrake/rimflow/delegated_digest.py`:
+  1. `run()` wrote `store_acts_<date>.md` directly into production `OWNER_DIR` (`/mnt/d/ClaudeWork/rimmandrake/ops_watch/owner`) whenever `not a.dry_run`, ignoring `--out-dir` — silently polluting the live owner folder on Linux during non-dry-run tests (`selftest_blind_harden.py` F8/F9/F11, `selftest_delegated_digest.py` `test_window_fail_force_pending`/`test_identity`) and crashing those tests with `OSError: [Errno 30] Read-only file system: '/mnt'` on macOS.
+  2. `gather()` documented "Every source read; each injectable for the selftest" but called `store_act_read()` with no injectable `store_acts` parameter, causing tests calling `gather()` to read the live control store.
+- Added regression test `test_store_act_isolated` in `src/RimMandrake/rimflow/selftest_delegated_digest.py` (verified FAIL before the fix), fixed `delegated_digest.py` (commit `08e4cf13dd`) so custom `--out-dir` (when `OWNER_DIR` is not explicitly overridden) writes `store_acts_<date>.md` under `<out-dir>/owner/` and `gather()` accepts `store_acts=None`.
+- Re-ran all four selftests after the fix: `selftest_blind_harden.py` (`0 failure(s)`), `selftest_delegated_digest.py` (`0 failure(s)`), `selftest_delegated_digest_owner_asks.py` (`0 failure(s)`), and `selftest_control_settings.py` (`18 settings promises passed`).
+- Marked `contracts/blind.py` and `contracts/selftest_blind_contract.py` clean and flagged `rimflow/delegated_digest.py`; `fresh_reader.py holds` exited 0.
+- Landed on branch `outside-review/RIMMANDRAKE_READ_FIX_552D79ED50_WITH_FRESH_EYES` (`./publish` unavailable on macOS).
