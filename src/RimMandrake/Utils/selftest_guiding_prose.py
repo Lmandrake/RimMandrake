@@ -339,12 +339,13 @@ def launch_main(brief, rc=0, boom=None, stand_in=False, principal=False, extra=(
     import detached_helper as DH
     old, oldc, own = DH.launch, G.check_brief, DH.OWN_LAUNCH
     oldreader = DH.LOAD_READER
-    oldenv = {k: os.environ.get(k) for k in ("RM_ROLE_UNIT", "AGENT_SEAT")}
+    oldenv = {k: os.environ.get(k) for k in ("RM_ROLE_UNIT", "AGENT_SEAT", "RIMFLOW_SEAT")}
     started = []
     try:
         if principal:
             os.environ.pop("RM_ROLE_UNIT", None)
             os.environ["AGENT_SEAT"] = "BENCH"
+            os.environ["RIMFLOW_SEAT"] = "BENCH"
         DH.launch = lambda *a, **k: (started.append(a) or (rc, "launched: unit x" if rc == 0 else "refused: no"))
         DH.OWN_LAUNCH = own if stand_in else DH.launch
         # these cases read the prose gate, not the hand-launch load hold: an idle stand-in reading, so that a busy
