@@ -1059,3 +1059,10 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0EF68B1A15_BLIND   Tue Dec  1 10:59:47 PST 2026
+- files: design/specs/2026-11-29-restricted-now-section/boundary.md (read; `src/RimMandrake/Utils/maturation_restricted.py` already held clean mark)
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-restricted-now-section/boundary.md` and `src/RimMandrake/Utils/maturation_restricted.py` whole. All 12 promises match their named tests (`boundary_check.py`: 12 of 12; `selftest_maturation_restricted.py`: ALL PASS, 12 tests), and ACCEPTS (all 14 sources), DOES NOT SURVIVE, and Offline simulation accurately match `maturation_restricted.py`. Marked `boundary.md` clean; `new_machinery_review.py holds` exited 0 on both files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0EF68B1A15_BLIND
+- machine: Work Desktop; phone overview font unavailable in `selftest_maturation_restricted.py` on macOS (`could not look at the phone overview: cannot open resource`); `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
