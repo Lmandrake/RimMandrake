@@ -507,8 +507,8 @@ def ring_once(iid, s, row, fx, do_need, now):
     s.pop("ring", None)
 
 
-def conductor_need(text, now, path=None):
-    """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses)."""
+def conductor_need(text, now, path=None, source="list_effect"):
+    """One Needs Conductor line in the Conductor log (the guards red_dispatch.conductor_need uses), labelled by source."""
     import detached_helper as DH
     import doorbell
     import conductor_log_guard
@@ -518,7 +518,7 @@ def conductor_need(text, now, path=None):
         raise RuntimeError("refusing to write the REAL conductor log from a test process: " + path)
     conductor_log_guard.refuse_if_test(path)
     with open(path, "a", encoding="utf-8") as f:
-        f.write("\n%s — NEEDS CONDUCTOR (list_effect): %s\n" % (DH.iso(now), text))
+        f.write("\n%s — NEEDS CONDUCTOR (%s): %s\n" % (DH.iso(now), source, text))
     return path
 
 
