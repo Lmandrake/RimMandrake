@@ -248,8 +248,8 @@ The sheet also did some things well, so this is a trade and not a failure. The s
 viewing direction of each cell. Its four panels were more alike in style than four independent runs. That sheet (the smelter,
 four facings drawn in one pass) did not deliver verifiable damage correspondence between views.
 
-**A sheet that DEGRADES four accepted Pristine facings in one edit does deliver it.** This was measured on the FlowWorks
-tar refinery. Image 1 was a 2×2 sheet of the four Pristine facings. Image 2 was the accepted south of the grade. The
+**A sheet that DEGRADES four accepted Pristine facings in one edit does deliver it.** The degrade sheet was measured on the
+FlowWorks tar refinery. Image 1 was a 2×2 sheet of the four Pristine facings. Image 2 was the accepted south of the grade. The
 prompt listed the wounds that are the same in every picture. For each worn grade, one such edit passed a blind turning
 check with no flaw. One facing at
 a time had kept a turning flaw. Each facing got a cell of about 496 px, enough for that machine at the game's size. The
