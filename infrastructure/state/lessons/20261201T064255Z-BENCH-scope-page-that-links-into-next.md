@@ -1,0 +1,2 @@
+A scope page that links into next_version/README.md or polish.md by line number (README.md#L234, polish.md#L11) goes wrong when either file grows: FlowWorks' page pointed some 'Queue L<n>' links at the wrong entry by 2026-11-30. Name a README entry by its heading, and mark polish lines in place (prefix tag, same line count) rather than inserting or deleting lines that a page links to.
+item: RIMMANDRAKE_LOCK_FLOWWORKS_ZERO_TWO_ON_HIS_ANSWER_DOES_NOT_START
