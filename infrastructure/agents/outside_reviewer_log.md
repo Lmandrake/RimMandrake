@@ -1052,3 +1052,10 @@ Outcome: CLEAN
 - what: Read all four files and `Scenario/LightOrder/Scenarios.cs` whole. Verified `python3 src/RimMandrake/MandrakePatches/selftest_light_order.py` (PASS, 16,408 cases read) and `python3 src/RimMandrake/MandrakePatches/prove_light_order_live.py --selftest` (PASS, 17 cases read, 0 wrong). Marked all four files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND   Tue Dec  1 10:57:12 PST 2026
+- files: design/specs/2026-11-29-hand-launch-load-hold/boundary.md, design/specs/2026-11-29-machine-load-watch/boundary.md (read; `src/RimMandrake/rimflow/machine_line.py` already held clean mark)
+- result: CLEAN
+- what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
