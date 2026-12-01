@@ -87,3 +87,27 @@
 - what: `mod_owner_hold.py` keeps all promises (verified path-loading from a clean interpreter with `rimflow` off `sys.path`, `selftest_mod_owner_hold.py` ALL PASS, and all hold/mirror tests in `selftest_control.py` PASS) and was marked clean unchanged. Reason 1 (broken promise) in `host_work_switch.py`: its fail-closed contract promises that an unreadable switch file reads as SWITCHED (`UNREADABLE`, could not look) for every host, never admitting work it cannot prove allowed, but `load()` ran `return {host_key(r["host"]): r for r in rows}` outside its `try` block and did not check `isinstance(rows, list)`. Concrete cases: `{"switches": ""}` silently returned `None` (unswitched), and `{"switches": [{"host": "UnknownBox"}]}` crashed `switched("SteveDesktop")` with an uncaught `ValueError`. Added both failing cases in `selftest_host_work_switch.py`, saw them fail, fixed `host_work_switch.py` (commit `e25e80ac4e`), verified `selftest_host_work_switch.py` ALL PASS (with `RM_DISPATCHER_STATE`/`RM_DETACHED_ROOT` set to a writable temp dir on macOS), and flagged `host_work_switch.py`; `fresh_reader.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_READ_FIX_239B01FF28_WITH_FRESH_EYES
 - machine: macOS `/mnt` is read-only so `selftest_host_work_switch.py` needed `RM_DISPATCHER_STATE`/`RM_DETACHED_ROOT` in a temp dir, and `selftest_control.py` had macOS-only failures (`systemctl`/`/proc` absent, none in `mod_owner_hold` tests); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_2663746989_WITH_FRESH_EYES   Mon Nov 30 19:46:35 PST 2026
+- files: src/RimMandrake/rimflow/refusal_contract.py
+- result: CLEAN
+- what: Read `refusal_contract.py` whole against `design/specs/2026-11-30-judge-calibration-folder/boundary.md` (4/4 promises) and `design/specs/2026-11-26-code-review-calibration/boundary.md` (6/6 promises). Verified `code_review_status.py check` CLEAN on both pages, `.gitignore` lists `infrastructure/state/judge_calibration.json`, and all four selftests passed (`selftest_code_review_calibration.py`, `selftest_refusal_contract.py`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_2663746989_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_2D4EE884EB_WITH_FRESH_EYES   Mon Nov 30 19:49:44 PST 2026
+- files: src/RimMandrake/rimflow/seat_restart.py
+- result: CLEAN
+- what: Read `seat_restart.py` (`_is_helper_notice`, `cursor_verdict`, `cursor_scan`, `recheck_at_kill`) against `design/specs/2026-11-29-hard-restart-notice-defers/boundary.md` and `design/specs/2026-11-19-seat-restart-reads/boundary.md`. Verified all three helper-notice shapes defer a `hard` (or `deferred`) restart until the notice's turn ends while human input and peer messages still cancel, and soft backstops still cancel on notices. Verified `selftest_seat_restart_reads.py` (3/3), `selftest_owed_sources.py` (6/6), `selftest_wake_words.py` (8/8), `selftest_wake_reads_once.py` (4/4), and all `selftest_seat_restart.py` tests including `t_hard_limit_defers_on_a_helper_notice` and `t_dispatcher_ticks_use_wall_clock_slots` PASS (only 1 macOS-specific failure in `selftest_seat_restart.py:788` because `driver_lock._alive()` reads Linux `/proc/<pid>/stat`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_2D4EE884EB_WITH_FRESH_EYES
+- machine: macOS lacks Linux `/proc/<pid>/stat` so `driver_lock._alive()` returns False on own pid (1 failure in `selftest_seat_restart.py:788`); `./publish` cannot run on macOS (same refusal as PREFLIGHT).
+
+
+## RIMMANDRAKE_READ_FIX_2E9F379EF4_WITH_FRESH_EYES   Mon Nov 30 19:54:07 PST 2026
+- files: src/RimMandrake/rimflow/model.py, src/RimMandrake/Utils/bridge_holder.py
+- result: CLEAN
+- what: Read `bridge_holder.py` whole and `model.py` (`RETIRED_RUN_SEAT`, `BRIDGE_HOLDERS`, `write_name`, `read_name`, `to_disk`, `from_disk`, `_check_seat`, `append`, `read`) against `design/specs/2026-11-20-owner-words-not-refused/boundary.md` and `bridge_holder.py`'s contract. Verified `RELENTLESS` is retired from `bridge_holder.HOLDERS`, `bridge_holder.identity` / `held_by` / `rimflow_env` keep stdlib-only Windows compatibility, `model.py` keeps `RETIRED_RUN_SEAT` read-only for old ledger lines (folding non-bridge events to `BENCH`, preserving historical `bridge` events, never writing `RELENTLESS`), live ledger replay (98,482 events) has zero `RELENTLESS` seat/bridge errors, `selftest_model.py` passed 74/74, and `selftest_owner_words_not_refused.py` passed 0 failed. Marked both clean; `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_2E9F379EF4_WITH_FRESH_EYES
+- machine: `./publish` cannot run on macOS (same refusal as PREFLIGHT).
