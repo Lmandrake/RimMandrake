@@ -245,6 +245,8 @@ infrastructure/state/queue/FOUNDRY.md
 # Every seat's view is rendered, runner seats included (CLAUDE_ARCHMAGI_OFFLINE1.md ...: 15 of them sat
 # untracked in the seat clone, 2026-11-16). Only the hand-written files stay tracked.
 infrastructure/state/queue/*.md
+# a view writer killed mid-write (SIGKILL skips render._write's unlink) leaves <view>.md.tmp.<pid>.<ns>: 0 bytes, never read
+infrastructure/state/queue/*.md.tmp.*
 !infrastructure/state/queue/CHECK_CLOSED.md
 !infrastructure/state/queue/DECIDE_ARCHIVE.md
 # modset_builder's before-copies of the live mod list and its swap marker: copies of a live file, rewritten

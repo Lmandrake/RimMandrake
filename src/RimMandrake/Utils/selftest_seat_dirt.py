@@ -244,6 +244,12 @@ def main():
               % (r, show("design/concepts/Lagged/ledger/DISPATCH.jsonl")))
         check(show("conversations/2026-11-22-0000-older.md").startswith("record v3"),
               "after tidy origin keeps its newer conversation record")
+    # A queue-view writer killed mid-write (SIGKILL skips render._write's unlink) leaves a 0-byte
+    # <view>.md.tmp.<pid>.<ns> beside the ignored views; it must be ignored like the views, not counted as dirt.
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    ig = subprocess.run(["git", "-C", repo, "check-ignore", "-q",
+                         "infrastructure/state/queue/CLAUDE_ARCHMAGI_OFFLINE3.md.tmp.1779942.1796151463294228714"])
+    check(ig.returncode == 0, "an orphaned queue-view tmp file is git-ignored (check-ignore exit %d)" % ig.returncode)
     fetch_cost()
     if FAILS:
         print("FAIL %d" % len(FAILS))
