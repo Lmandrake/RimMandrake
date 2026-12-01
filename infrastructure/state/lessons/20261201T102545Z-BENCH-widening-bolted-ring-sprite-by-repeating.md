@@ -1,0 +1,3 @@
+Widening a bolted ring sprite by repeating rows: an automatic row picker (least row-to-row change over all columns, or local minima over the bolt columns only) takes rows inside rust or steel bolts and stretches them into ovals; a hand table of one gap row between each pair of bolts, read off a 12x row-labelled enlargement, kept them round (art_source/JoinsGirth/girth_fit_looks.py PLAIN). Also: an owner art pick that replaces a design (Modern reel C) leaves the old design's pin rows red in the offline art selftest until someone re-pins them to the art ledger, so the install run should run selftest_fw_offline_art.
+item: FLANGE_GIRTH_FIX_OTHER_LOOKS_STILL_SKINNY
+home: src/RimMandrake/FlowWorks/art_source/JoinsGirth/girth_fit_looks.py
