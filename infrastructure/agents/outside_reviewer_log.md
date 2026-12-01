@@ -1108,3 +1108,10 @@ Outcome: CLEAN
 - what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND   Tue Dec  1 11:17:33 PST 2026
+- files: design/specs/2026-11-30-retired-word-gone/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-30-retired-word-gone/boundary.md` whole. Verified `boundary_check.py`: 7 of 7 promises covered; ran `selftest_retired_word_gone.py` (PASS: 10714 files read, all 10 probes ok) and `selftest_retired_loops_check.py` (all green, cases 5e/5f/5g included). ACCEPTS, PROMISES, DOES NOT SURVIVE, Host half, and Offline simulation entries are accurate. Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
