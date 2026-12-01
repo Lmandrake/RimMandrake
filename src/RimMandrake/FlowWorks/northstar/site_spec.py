@@ -36,7 +36,7 @@ TIER = "fw_gss_sitting"
 GOLDEN_NAME = "NS_FlowWorks_TrialSite_v2"
 REPO_SIDECAR_DIR = os.path.join(ROOT, "infrastructure", "state", "northstar")
 DLL_REL = os.path.join("Assemblies", "RimMandrakeFlowWorks.dll")
-SEATS = ("BENCH", "FOUNDRY", "RELENTLESS")   # who `--seat` may name: RELENTLESS holds the bridge, it is no ledger seat
+SEATS = ("BENCH", "FOUNDRY")   # who `--seat` may name
 
 # --------------------------------------------------------------------- Mod Settings
 # Shipped defaults, MEASURED from every settings class's static initialisers (one key per class below).

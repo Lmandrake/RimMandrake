@@ -210,11 +210,14 @@ SEATS = ("BENCH", "FOUNDRY", "OWNER", "DECIDE", "BUILD", "CHECK", "REP", "RUNNER
 # A retired seat -> the seat that inherits its open items (owner by card 2026-11-02, "What should happen to FOUNDRY?"
 # -> "Retire it"). The one copy; cli.RETIRED_SEATS is this dict.
 RETIRED_SEATS = {"FOUNDRY": "BENCH"}
-# Who may hold the bridge without being a seat (RELENTLESS_SEAT_UNTANGLE_FROM_BENCH). Relentless owns its items as BENCH,
-# the key the Conductor's window also runs under, so a hold keyed on BENCH read as "ours" from both sides: Relentless saw
-# the owner's joint session as itself, and its own hold kept the Conductor's restart waiting 16 min (2026-11-03). Only
-# `bridge` events carry one of these; nobody files for, or runs as, a holder.
-RELENTLESS_HOLDER, BRIDGE_HOLDERS, BRIDGE_SEAT_ENV = bridge_holder.RELENTLESS, bridge_holder.HOLDERS, bridge_holder.ENV
+# Who may hold the bridge without being a seat (RELENTLESS_SEAT_UNTANGLE_FROM_BENCH): a worker that shares the key BENCH
+# holds as its own name, so a hold keyed on BENCH never reads as "ours" from both sides. Only `bridge` events carry one
+# of these; nobody files for, or runs as, a holder.
+# RETIRED_RUN_SEAT is the name the retired build tick wrote (its shard events/RELENTLESS.jsonl, and `seat`/`for`/`to` on
+# BENCH lines until 2026-11-30). It is READ ONLY: old lines fold to BENCH (a `bridge` line keeps it, the holder it was),
+# and nothing writes it (RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES).
+RETIRED_RUN_SEAT = "RELENTLESS"
+BRIDGE_HOLDERS, BRIDGE_SEAT_ENV = bridge_holder.HOLDERS + (RETIRED_RUN_SEAT,), bridge_holder.ENV
 bridge_identity = bridge_holder.identity
 # 🔑 DISPLAY NAME vs SEAT KEY (CONDUCTOR_NAME_RENAME_BENCH_STEPS_ASIDE, owner 2026-10-28: "make the Conductor
 # actually be named the Conductor, instead of Bench"). The v3 Conductor keeps seat KEY "BENCH" — every past event,
@@ -239,26 +242,24 @@ def canonical(seat):
 
 # 🔑 BENCH IS A READ ALIAS, NO LONGER WRITTEN (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP, owner 2026-11-03: "1+2
 # yes, 3 hold for later ... Let's not break ourselves for name correctness."). In memory the shared key stays "BENCH",
-# so every permission check, owner compare and route below is untouched. On DISK a new event names who wrote it: the
-# Conductor's window as CONDUCTOR, a Relentless worker (bridge_holder.ENV says RELENTLESS) as RELENTLESS; an item filed
-# or reassigned to the shared queue is `for`/`to` RELENTLESS, the builder that takes it. Reading folds all three back to
-# BENCH, exactly as FOUNDRY's old lines still replay; a `bridge` line keeps RELENTLESS, the distinct holder. The shard
-# file stays events/BENCH.jsonl: a path, and the folder/path rename is the step he held.
-WRITE_NAMES = ("CONDUCTOR", "RELENTLESS")
+# so every permission check, owner compare and route below is untouched. On DISK a new event from BENCH, and an item
+# filed or reassigned to BENCH (`for`/`to`), says CONDUCTOR. Reading folds CONDUCTOR and RETIRED_RUN_SEAT back to BENCH,
+# exactly as FOUNDRY's old lines still replay. The shard file stays events/BENCH.jsonl: a path, and the folder/path
+# rename is the step he held.
+WRITE_NAMES = ("CONDUCTOR",)
 _SEAT_FIELDS = {"file": ("for",), "spawn": ("for",), "reassign": ("to",)}
 
 
 def write_name(seat, env=None):
-    """-> the name an event from `seat` is written under: BENCH -> RELENTLESS in a Relentless process, else CONDUCTOR."""
-    if seat != "BENCH":
-        return seat
-    return RELENTLESS_HOLDER if bridge_holder.identity(seat, env) == RELENTLESS_HOLDER else "CONDUCTOR"
+    """-> the name an event from `seat` is written under: BENCH -> CONDUCTOR; any other seat is itself. `env` is kept for
+    the callers that pass it."""
+    return "CONDUCTOR" if seat == "BENCH" else seat
 
 
 def read_name(name, verb=None):
-    """-> the in-memory seat key for a name read from disk: CONDUCTOR and RELENTLESS are BENCH, except a `bridge`
-    event's RELENTLESS, which is the holder Relentless takes the bridge as."""
-    if name == "CONDUCTOR" or (name == RELENTLESS_HOLDER and verb != "bridge"):
+    """-> the in-memory seat key for a name read from disk: CONDUCTOR and RETIRED_RUN_SEAT are BENCH, except a `bridge`
+    event's RETIRED_RUN_SEAT, which keeps the holder it was."""
+    if name == "CONDUCTOR" or (name == RETIRED_RUN_SEAT and verb != "bridge"):
         return "BENCH"
     return name
 
@@ -269,7 +270,7 @@ def to_disk(ev, env=None):
         ev["seat"] = write_name("BENCH", env)
     for f in _SEAT_FIELDS.get(ev.get("event"), ()):
         if ev.get(f) == "BENCH":
-            ev[f] = RELENTLESS_HOLDER
+            ev[f] = "CONDUCTOR"
     return ev
 
 
@@ -667,7 +668,7 @@ VERBS = {
     # can judge whether to wait or go offline. Optional — a take without one is still a take.
     # `host` (BRIDGE_LOCK_WIDEN_ONE_PER_HOST, 2026-10-25): which machine's game. Absent means Archmagi, so every
     # event written before the widening still reads as the Archmagi bridge it was.
-    "bridge":    {"who": ("BENCH", "FOUNDRY", "CHECK", RELENTLESS_HOLDER) + CODEX_SEATS, "req": ("state",), "opt": ("purpose", "host", "idleProbe")},
+    "bridge":    {"who": ("BENCH", "FOUNDRY", "CHECK", RETIRED_RUN_SEAT) + CODEX_SEATS, "req": ("state",), "opt": ("purpose", "host", "idleProbe")},
     # 🔑 `text` is what --note lands in, and it was MISSING here until
     # 2026-08-23: cmd_game has always set ev["text"], so every `rimflow game
     # --note` and every `./game up "note"` raised SchemaError instead. The flag
@@ -1482,7 +1483,7 @@ def append(ev, path=None):
     # resolved before validation could carry a path separator.
     guard_shard = path is None
     path = path or shard_path(ev["seat"])
-    ev = to_disk(dict(ev))      # validated as BENCH, written as CONDUCTOR/RELENTLESS (see WRITE_NAMES)
+    ev = to_disk(dict(ev))      # validated as BENCH, written as CONDUCTOR (see WRITE_NAMES)
     line = json.dumps(ev, separators=(",", ":"), ensure_ascii=False) + "\n"
     blob = line.encode("utf-8")
     if len(blob) >= PIPE_BUF:
@@ -2152,7 +2153,7 @@ def _who_refusal(ev, item):
     if seat in who:
         return None
     if verb == "bridge":
-        return ("only a live window (BENCH, FOUNDRY) or Relentless takes the bridge, one at a time. "
+        return ("only a live window or a worker that holds as itself takes the bridge, one at a time. "
                 "This is not a formality: two seats driving one live game produce "
                 "results neither can attribute.")
     if verb == "game":

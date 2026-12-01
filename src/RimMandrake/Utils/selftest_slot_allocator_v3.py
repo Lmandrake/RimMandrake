@@ -77,9 +77,6 @@ def ov(**kw):
 live = SA.load_rules()
 check("Maturation holds the whole machine share", SA.split_seats(7, live["seats"], live, "ELSEWHERE", "CRUISE")
       == {"BENCH": 0, "MATURATION": 7})
-old_word = SA.decide(inp(override=ov(seats={"RELENTLESS": 2})), {}, live, NOW)
-check("a saved RELENTLESS word applies to the Maturation share", old_word["seats"].get("MATURATION") == 2,
-      old_word["seats"])
 check("slot_rules.json ships the v3 split (no 25% share)", (live.get("split") or {}).get("rule") == "v3"
       and "builder_share" not in (live.get("split") or {}), live.get("split"))
 check("slot_rules.json sets the Conductor's session n", isinstance((live.get("split") or {}).get("conductor_session_n"), int),

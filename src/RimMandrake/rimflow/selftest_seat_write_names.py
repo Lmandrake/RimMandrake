@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP step 2 (owner 2026-11-03: "1+2 yes"): new ledger events say CONDUCTOR or
-RELENTLESS, never BENCH; BENCH stays a read alias, so old lines replay and the shared key in memory is unchanged.
+"""SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP step 2 (owner 2026-11-03: "1+2 yes"): new ledger events say CONDUCTOR,
+never BENCH; BENCH stays a read alias, so old lines replay and the shared key in memory is unchanged. Since 2026-11-30
+(RIMMANDRAKE_RETIRE_RELENTLESS_NAMES_RENAME_LIVE_ONES_TO_MODERN_PIPELINES) nothing writes the retired tick's seat name,
+model.RETIRED_RUN_SEAT; its old lines still fold to BENCH.
 Runs the real cli on a throwaway ledger; touches nothing real."""
 import json
 import os
@@ -27,11 +29,11 @@ def main():
     import model
     # Pure functions first: the whole name space.
     check(model.write_name("BENCH", {}) == "CONDUCTOR", "the Conductor's window writes CONDUCTOR")
-    check(model.write_name("BENCH", {"RIMFLOW_BRIDGE_SEAT": "RELENTLESS"}) == "RELENTLESS",
-          "a Relentless process writes RELENTLESS")
+    check(model.write_name("BENCH", {"RIMFLOW_BRIDGE_SEAT": model.RETIRED_RUN_SEAT}) == "CONDUCTOR",
+          "a process that still names the retired holder writes CONDUCTOR")
     for s in model.SEATS:
         if s != "BENCH":
-            check(model.write_name(s, {"RIMFLOW_BRIDGE_SEAT": "RELENTLESS"}) == s, "%s is written as itself" % s)
+            check(model.write_name(s, {"RIMFLOW_BRIDGE_SEAT": model.RETIRED_RUN_SEAT}) == s, "%s is written as itself" % s)
             check(model.read_name(s) == s, "%s reads as itself" % s)
     for n in ("BENCH", "CONDUCTOR", "RELENTLESS"):
         check(model.read_name(n, "note") == "BENCH", "%s reads as the shared key on a note" % n)
@@ -94,7 +96,7 @@ def main():
                      "--kind", "task", "--for", "BENCH", "--why", "selftest")
         check(rc == 0, "the Conductor files an item (rc=%s %s)" % (rc, out.strip()[-200:]))
         rc, out = rf(True, "note", "SEAT_NAMES_RENAME_ON_DISK_ONLY", "--text", "a worker's note", "--why", "selftest")
-        check(rc == 0, "a Relentless worker notes it (rc=%s %s)" % (rc, out.strip()[-200:]))
+        check(rc == 0, "a process that names the retired holder notes it (rc=%s %s)" % (rc, out.strip()[-200:]))
 
         raw = []
         for root, _, names in os.walk(tmp):
@@ -108,10 +110,11 @@ def main():
         noted = [e for _, e in new if e["event"] == "note"]
         check(bool(filed) and filed[0]["seat"] == "CONDUCTOR", "the file line says seat CONDUCTOR (%s)"
               % (filed and filed[0].get("seat")))
-        check(bool(filed) and filed[0]["for"] == "RELENTLESS", "the file line says for RELENTLESS (%s)"
+        check(bool(filed) and filed[0]["for"] == "CONDUCTOR", "the file line says for CONDUCTOR (%s)"
               % (filed and filed[0].get("for")))
-        check(bool(noted) and noted[0]["seat"] == "RELENTLESS", "the worker's note says seat RELENTLESS (%s)"
+        check(bool(noted) and noted[0]["seat"] == "CONDUCTOR", "the note says seat CONDUCTOR, never the retired name (%s)"
               % (noted and noted[0].get("seat")))
+        check(not any("RELENTLESS" in json.dumps(e) for _, e in new), "no new line names the retired tick")
         check(all(n == "BENCH.jsonl" for n, _ in new), "the shard file is still BENCH.jsonl (held: a path)")
         check(not any("BENCH" in (e.get("seat"), e.get("for"), e.get("to")) for _, e in new),
               "no new line says BENCH in seat, for or to")

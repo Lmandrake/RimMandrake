@@ -385,8 +385,9 @@ def seat_events_since(clone, seat, since_iso, on_skip=None):
                     on_skip({"seat": seat, "id": r.value.get("id"), "ts": repr(r.value.get("ts"))[:80]})
                 continue
             ev = r.value
-            # BENCH's shard holds lines written as CONDUCTOR/RELENTLESS (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP)
-            if (ev.get("seat") == seat or (seat == "BENCH" and ev.get("seat") in ("CONDUCTOR", "RELENTLESS"))) \
+            # BENCH's shard holds lines written as CONDUCTOR (SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP); no process has
+            # written the retired tick's seat name since 2026-11-13, and this reads a recent window only
+            if (ev.get("seat") == seat or (seat == "BENCH" and ev.get("seat") == "CONDUCTOR")) \
                     and CC.ledger_ts(ev) > since_iso:
                 out.append(ev)
     except FileNotFoundError:   # any other read error raises into the seat's guard: an unreadable shard is not a silent seat

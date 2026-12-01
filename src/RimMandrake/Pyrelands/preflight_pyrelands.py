@@ -899,7 +899,7 @@ def main(argv=None):
     ap.add_argument("--storyteller-before", help="gate C: storyteller to restore (gate A evidence)")
     ap.add_argument("--restore-tier", action="store_true", help="gate C: game is CLOSED; restore the full list")
     ap.add_argument("--evidence", help="write the rows JSON here")
-    ap.add_argument("--seat", help="seat that must hold the bridge (default $AGENT_SEAT, else BENCH; RELENTLESS names a Relentless hold)")
+    ap.add_argument("--seat", help="seat that must hold the bridge (default $AGENT_SEAT, else BENCH)")
     a = ap.parse_args(argv)
     global SEAT
     if a.seat:

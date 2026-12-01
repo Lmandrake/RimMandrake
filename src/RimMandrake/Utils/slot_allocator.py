@@ -1396,8 +1396,6 @@ def seat_label(key):
 def seat_key(name):
     """A seat name as a person, a hook or an override file writes it (CONDUCTOR, BENCH, bench) -> the allocator key."""
     n = str(name).strip().upper()
-    if n == "RELENTLESS":  # keep saved owner overrides on the renamed share
-        return BUILDER
     return {v: k for k, v in SEAT_NAMES.items()}.get(n, n)
 
 

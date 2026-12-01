@@ -178,7 +178,7 @@ def prove(s, P, seat, running=None, loader=None, live=None, tier_list=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", choices=("gate", "ensure", "prove"))
-    ap.add_argument("--seat", default="RELENTLESS", choices=S.SEATS)
+    ap.add_argument("--seat", default="BENCH", choices=S.SEATS)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     if a.verb == "gate":

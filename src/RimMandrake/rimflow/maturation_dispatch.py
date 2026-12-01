@@ -3110,7 +3110,7 @@ def file_and_publish(item, title, why, needs="offline", spec=None):
         return False, "ingest.lock stayed busy; nothing filed"
     try:
         ing = _ingest()
-        rc, out = ing.rimflow("spawn", "--from", ITEM, "--for", "RELENTLESS", "--needs", needs, "--name", item,
+        rc, out = ing.rimflow("spawn", "--from", ITEM, "--for", "BENCH", "--needs", needs, "--name", item,
                               "--title", title, *(["--spec", spec] if spec else []), "--why", why)
         if rc:
             return False, "spawn refused: %s" % out

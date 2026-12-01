@@ -695,7 +695,7 @@ def _file_lesson(proof, rec, lesson_dir):
     old = L.DIR
     try:
         L.DIR = lesson_dir
-        return L.add(text, seat="RELENTLESS", slug="tickburst adopt %s diverges %s" % (proof, rec["guard"]), home=GUARD_AUDIT)
+        return L.add(text, seat="BENCH", slug="tickburst adopt %s diverges %s" % (proof, rec["guard"]), home=GUARD_AUDIT)
     finally:
         L.DIR = old
 

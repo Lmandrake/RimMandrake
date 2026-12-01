@@ -271,12 +271,11 @@ SESSION_VERBS = ("claim", "start")
 def _stamp_session(ev, env=None):
     """Stamp `session` on a claim/start from CLAUDE_CODE_SESSION_ID (WRAPUP_CLAIMS_FIX_ROBOT_BLAMED_ON_WINDOW): the
     wrap-up attributes a window's still-doing claims by the session that wrote them, not by the seat key it shares
-    with the Relentless supervisor. Never stamped in a Relentless process (bridge identity RELENTLESS), nor when the
-    id is unset or malformed: an unstamped event falls back to the census's legacy seat rule. -> ev."""
+    with the Conductor's helpers. Never stamped when the id is unset or malformed: an unstamped event falls back to the
+    census's legacy seat rule. -> ev."""
     env = os.environ if env is None else env
     sid = (env.get("CLAUDE_CODE_SESSION_ID") or "").strip()
-    if (ev.get("event") in SESSION_VERBS and SESSION_RE.fullmatch(sid) and not ev.get("session")
-            and model.write_name(ev.get("seat"), env) != model.RELENTLESS_HOLDER):
+    if ev.get("event") in SESSION_VERBS and SESSION_RE.fullmatch(sid) and not ev.get("session"):
         ev["session"] = sid
     return ev
 
@@ -1568,7 +1567,7 @@ def cmd_show(args, seat):
         rel = priority.release_reason(w, it, model.epoch_now())
         print("BLOCKED: %s" % priority.block_line(it))
         print("  %s" % (("ENDED (%s): offered again; the next claim clears it." % rel) if rel
-                        else "holds: never offered (rimflow next, relentless) until it ends"))
+                        else "holds: never offered (rimflow next, the pipelines) until it ends"))
     if it.closed_sha:
         print("closed at %s" % it.closed_sha)
     if it.live or it.live_repeats:
@@ -1811,18 +1810,18 @@ def cmd_namecheck(args, seat):
 
 
 # Owner by card 2026-11-02 ("What should happen to FOUNDRY?" -> "Retire it"): no FOUNDRY window. Work filed, spawned or
-# reassigned to it goes to BENCH, the key Relentless and the Conductor's roles run under; its old events still replay.
+# reassigned to it goes to BENCH, the key the Conductor and its helpers run under; its old events still replay.
 RETIRED_SEATS = model.RETIRED_SEATS
 
 
 def _unretire(name):
-    name = model.read_name(name)        # CONDUCTOR / RELENTLESS are typed for the shared key BENCH (model.WRITE_NAMES)
+    name = model.read_name(name)        # CONDUCTOR is typed for the shared key BENCH (model.WRITE_NAMES)
     to = RETIRED_SEATS.get(name)
     if to is None:
         return name
     if os.environ.get("RIMFLOW_LEDGER"):   # a test ledger keeps its fixture seats (as _reader_or_die does)
         return name
-    print("%s is retired (owner by card 2026-11-02): this goes to %s, where Relentless takes it." % (name, to))
+    print("%s is retired (owner by card 2026-11-02): this goes to %s, the Conductor's key." % (name, to))
     return to
 
 
@@ -4824,7 +4823,7 @@ def _refuse_pipe_hold(hk, despite=None):
 def cmd_bridge(args, seat):
     """Dispatch only. Each action is its own function so the take rule — the one piece
     with a real race in it — can be read and tested without the other three."""
-    seat = model.bridge_identity(seat)      # Relentless holds as itself, so every holder-vs-seat check below can tell
+    seat = model.bridge_identity(seat)      # a worker holds as itself, so every holder-vs-seat check below can tell
     evs, w = load()
     holder, since, purpose = w.bridge_holder, w.bridge_since, w.bridge_purpose
 
