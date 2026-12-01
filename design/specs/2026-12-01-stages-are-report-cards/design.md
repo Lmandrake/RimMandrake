@@ -656,9 +656,11 @@ Each one is the obvious reading of his words or of a standing rule. Each one is 
 
 ## 14. The build: the smallest set that makes the ruling true for Gimme Some Slack 0.3.0
 
-Nothing here is built. This run built only the fork measurement. Each ticket carries a red acceptance test: the
-selftest file that it names does not exist, so its check fails today. Each promise is on `boundary.md` with the name
-of its test. The order is the order of the list. The build waits for the blind review of this design
+Nothing here is built. This run built only the fork measurement. Each ticket carries a red acceptance test: each
+promise on `boundary.md` names the ticket that builds it as `(PLANNED: <ticket>)`, and the ticket's check is red
+while the page still holds its mark. The run that builds a ticket writes the tests of its promises in
+`src/RimMandrake/rimflow/selftest_report_cards.py`, sees each one red on a planted fault, and removes its marks;
+`./publish` refuses a page whose promise has no mark and no test (`boundary_check.py`). The order is the order of the list. The build waits for the blind review of this design
 (`RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`).
 
 1. **The judge program, with its room** (`RIMMANDRAKE_BUILD_JUDGE_BESIDE_ROOM_PREPARE_FORK_SEALED_VERDICT`). New

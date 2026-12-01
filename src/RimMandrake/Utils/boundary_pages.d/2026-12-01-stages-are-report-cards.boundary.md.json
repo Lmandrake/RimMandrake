@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-01-stages-are-report-cards/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_report_cards.py"
+}
