@@ -1101,3 +1101,10 @@ Outcome: CLEAN
 - what: Read `reel_intake_geometry.py` (239 lines) and `selftest_hose_ports.py` (104 lines) whole. Verified `python3 src/RimMandrake/FlowWorks/selftest_hose_ports.py` (PASS, 0 failure(s)). Marked both clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND   Tue Dec  1 11:11:11 PST 2026
+- files: design/specs/2026-11-30-testq-filler/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-11-30-testq-filler.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.testq.selftest_fill_game_work_pause.py.json
+- result: CLEAN
+- what: Read all three files whole. Verified `boundary_check.py`: 3 of 3 promises covered, `selftest_fill_game_work_pause.py`: 0 failure(s), `boundary_pages.d` entry points at the page and selftest, and `pipeline_tests.d` row names the test and all 7 real input files. Marked all three clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
