@@ -328,7 +328,7 @@ def t_his_codex_share_is_left():
 STALE_ADV = {"state": "UNMEASURED", "why": "COULD NOT LOOK: codex reads ESTIMATE (last reading 9.2 h old: a floor)"}
 
 
-def t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready():
+def t_a_stale_codex_reading_is_probed_at_the_next_tick():
     """RIMMANDRAKE_REFRESH_CODEX_READING_WHEN_STALE_LANE_SENT_NOTHING_NINE_HOURS: on 2026-11-30 the reading was 9.2 h
     old, the lane said COULD NOT LOOK at Codex's leave line and held 36 tickets until a hand gpt_consult call."""
     def run(items, adv_after, stale=True, probe_ok=True, apply=True, prior=None):
@@ -355,9 +355,20 @@ def t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready():
     # the fresh reading says his line is reached: one probe, nothing is sent
     fxo, probes, rd = run({"A": item()}, {"state": "LINE", "why": "NO: codex has 24% left, at or under its 25% line"})
     assert probes == [1] and fxo.codex == [] and fxo.claude == ["A"], (probes, fxo.codex, fxo.claude)
-    # no ticket ready: no probe spends his share
+    # no ticket ready: the stale reading is probed all the same, at this tick. RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_
+    # SAT_IDLE_SEVEN_HOURS: on 2026-12-01 the lane read COULD NOT LOOK from 1:54 to 9:40 AM PST and never probed (its
+    # state held no probe record), because no ticket was ready; a stale reading must cost at most one tick
     fxo, probes, rd = run({"A": item(verdict="holds")}, OK_ADV)
-    assert probes == [] and fxo.codex == [], (probes, fxo.codex)
+    assert probes == [1] and fxo.codex == [], ("a stale reading was not probed with no ticket ready", probes, fxo.codex)
+    fxo, probes, rd = run({}, OK_ADV)
+    assert probes == [1], ("a stale reading was not probed with no ticket at all", probes)
+    # the Claude room does not decide the probe: an ample room probes too
+    fxo = Fx(adv=STALE_ADV, room=AMPLE)
+    f, probes = fxo.tick_fx({"A": item()}), []
+    f.update(codex_stale=lambda: True, codex_probe=lambda: probes.append(1))
+    fresh_state()
+    LD.tick(cfg(), True, fx=f, now=NOW)
+    assert probes == [1], ("a stale reading was not probed while the Claude room is ample", probes)
     # a blind advice whose meter is not stale (no plan, a broken reader): a probe cures nothing, so none is sent
     fxo, probes, rd = run({"A": item()}, OK_ADV, stale=False)
     assert probes == [] and fxo.codex == [], (probes, fxo.codex)
@@ -616,7 +627,7 @@ def main():
              t_a_member_of_a_live_bundle_or_run_is_never_sent, t_room_ample_sends_none, t_a_mod_ticket_is_never_sent,
              t_a_parked_ticket_is_never_sent, t_a_parked_tickets_result_is_not_landed,
              t_a_result_that_fails_its_check_is_not_landed, t_his_codex_share_is_left,
-             t_a_stale_codex_reading_is_refreshed_when_a_ticket_is_ready,
+             t_a_stale_codex_reading_is_probed_at_the_next_tick,
              t_a_passing_result_gets_one_sonnet_lander, t_one_try_per_ticket,
              t_two_failed_launches_return_the_ticket_to_claude, t_the_codex_child_reads_no_real_state,
              t_review_goes_by_code_review_brief, t_the_scratch_clone_is_freed_when_the_patch_is_saved,
