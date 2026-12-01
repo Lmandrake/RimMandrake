@@ -1,0 +1,186 @@
+{
+ "Kludged_east": {
+  "cold": {
+   "raw": "Kludged_east_unlit_A.png",
+   "residual": 3.09,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1257
+  },
+  "working": {
+   "raw": "Kludged_east_work_A.png",
+   "residual": 1.88,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0622
+  }
+ },
+ "Kludged_north": {
+  "cold": {
+   "raw": "Kludged_north_unlit_A.png",
+   "residual": 3.51,
+   "scale": 0.998,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1166
+  },
+  "working": {
+   "raw": "Kludged_north_work_A.png",
+   "residual": 1.42,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0377
+  }
+ },
+ "Kludged_south": {
+  "cold": {
+   "raw": "Kludged_south_unlit_A.png",
+   "residual": 3.11,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0771
+  },
+  "working": {
+   "raw": "Kludged_south_work_A.png",
+   "residual": 1.95,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0366
+  }
+ },
+ "Kludged_west": {
+  "cold": {
+   "raw": "Kludged_west_unlit_A.png",
+   "residual": 2.21,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0679
+  },
+  "working": {
+   "raw": "Kludged_west_work_A.png",
+   "residual": 1.85,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.0382
+  }
+ },
+ "Pristine_east": {
+  "cold": {
+   "raw": "Pristine_east_unlit_A.png",
+   "residual": 2.05,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1982
+  }
+ },
+ "Pristine_north": {
+  "cold": {
+   "raw": "Pristine_north_unlit_A.png",
+   "residual": 1.86,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1561
+  }
+ },
+ "Pristine_south": {
+  "cold": {
+   "raw": "Pristine_south_unlit_A.png",
+   "residual": 2.71,
+   "scale": 0.998,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1874
+  }
+ },
+ "Pristine_west": {
+  "cold": {
+   "raw": "Pristine_west_unlit_A.png",
+   "residual": 1.97,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1905
+  }
+ },
+ "Refurbished_east": {
+  "cold": {
+   "raw": "Refurbished_east_unlit_A.png",
+   "residual": 3.55,
+   "scale": 0.998,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.2355
+  }
+ },
+ "Refurbished_north": {
+  "cold": {
+   "raw": "Refurbished_north_unlit_A.png",
+   "residual": 3.09,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1539
+  }
+ },
+ "Refurbished_south": {
+  "cold": {
+   "raw": "Refurbished_south_unlit_A.png",
+   "residual": 2.45,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.1609
+  }
+ },
+ "Refurbished_west": {
+  "cold": {
+   "raw": "Refurbished_west_unlit_A.png",
+   "residual": 2.47,
+   "scale": 1.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "zone_share": 0.167
+  }
+ }
+}

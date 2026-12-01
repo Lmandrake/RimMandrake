@@ -1,35 +1,35 @@
 {
  "Kludged_east": {
-  "before": "Smelter_Kludged_east_before_ties.png",
+  "before": "Smelter_Kludged_east_before_ties2.png",
   "canvas": [
    1280,
    1024
   ],
-  "haze_px_trimmed": 8535,
-  "iou_vs_pristine": 0.975,
+  "haze_px_trimmed": 8321,
+  "iou_vs_pristine": 0.976,
   "offset": [
-   64,
+   72,
    88
   ],
-  "raw": "Kludged_east_ties_A.png",
-  "scale": 0.9065,
-  "share_changed_over_40_at_128px": 0.0009
+  "raw": "Kludged_east_ties2_A.png",
+  "scale": 0.9119,
+  "share_changed_over_40_at_128px": 0.0012
  },
  "Kludged_north": {
-  "before": "Smelter_Kludged_north_before_ties.png",
+  "before": "Smelter_Kludged_north_before_ties2.png",
   "canvas": [
    1024,
    1280
   ],
-  "haze_px_trimmed": 9366,
-  "iou_vs_pristine": 0.973,
+  "haze_px_trimmed": 10120,
+  "iou_vs_pristine": 0.971,
   "offset": [
    120,
-   104
+   96
   ],
-  "raw": "Kludged_north_ties_A.png",
-  "scale": 0.9169,
-  "share_changed_over_40_at_128px": 0.0165
+  "raw": "Kludged_north_ties2_B.png",
+  "scale": 0.9107,
+  "share_changed_over_40_at_128px": 0.0014
  },
  "Kludged_south": {
   "before": "Smelter_Kludged_south_before_ties.png",

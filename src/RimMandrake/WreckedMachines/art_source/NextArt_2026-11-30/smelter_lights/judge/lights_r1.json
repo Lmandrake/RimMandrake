@@ -1,0 +1,241 @@
+{
+ "ties": {
+  "east": {
+   "ties": [
+    {
+     "where": "top left, a rope band round the middle of each of the two cloth-wrapped canisters",
+     "kind": "rope",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the canister it wraps (holds the cloth shut on it)",
+     "verdict": "holds"
+    },
+    {
+     "where": "left, a silver wire loop at the top corner of the corrugated sheet",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the lantern bay's frame post",
+     "verdict": "holds"
+    },
+    {
+     "where": "left, a silver wire loop at the bottom corner of the corrugated sheet",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the lantern bay's lower frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom centre, the rope lashing round the screen's base with a knot, its two legs running down over the deck's bottom rail (the repair)",
+     "kind": "rope",
+     "thing_1": "the screen",
+     "thing_2": "the deck's bottom frame rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "right conveyor, rope loops at the top and bottom ends of the two wooden slats",
+     "kind": "rope",
+     "thing_1": "the wooden slats",
+     "thing_2": "the conveyor's top and bottom rails",
+     "verdict": "holds"
+    },
+    {
+     "where": "the silver band where the black hose meets the pot",
+     "kind": "clamp",
+     "thing_1": "the hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    }
+   ],
+   "verdict": "KEEP",
+   "quote": "",
+   "seen": "In the BEFORE picture, the rope round the screen's base wrapped only the screen. In the AFTER picture, the rope ends in a knot and its two legs come down over the bottom rail, so the rope now lashes the screen to the deck frame. Everything else is unchanged and still reads as a scavenger repair (rope, wire, a corrugated sheet). Debris, not ties: the frayed red wires next to the hazard plate, the torn metal shards on the deck, the torn shard at the bottom-left edge and the hole punched at the top right. Note: both tie pictures still show the lit lamps; the cold pair is the picture that carries this repair."
+  },
+  "north": {
+   "ties": [
+    {
+     "where": "top right conveyor, rope loops at both ends of the two wooden slats",
+     "kind": "rope",
+     "thing_1": "the wooden slats",
+     "thing_2": "the conveyor's side rails",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom left, a rope band round each of the two cloth-wrapped canisters",
+     "kind": "rope",
+     "thing_1": "the cloth wrap",
+     "thing_2": "the canister it wraps",
+     "verdict": "holds"
+    },
+    {
+     "where": "bottom centre, silver wire loops at the left and right ends of the corrugated sheet",
+     "kind": "wire",
+     "thing_1": "the corrugated sheet",
+     "thing_2": "the lantern bay's frame posts",
+     "verdict": "holds"
+    },
+    {
+     "where": "right, the rope band round the screen's base, knotted on the right side rail with tails hanging (the repair)",
+     "kind": "rope",
+     "thing_1": "the screen",
+     "thing_2": "the deck's right side rail",
+     "verdict": "holds"
+    },
+    {
+     "where": "the silver band where the black hose meets the pot",
+     "kind": "clamp",
+     "thing_1": "the hose",
+     "thing_2": "the pot's spout",
+     "verdict": "holds"
+    },
+    {
+     "where": "left, two metal brackets across the black cable bundle",
+     "kind": "clamp",
+     "thing_1": "the cable bundle",
+     "thing_2": "the deck panel under it",
+     "verdict": "holds"
+    }
+   ],
+   "verdict": "KEEP",
+   "quote": "",
+   "seen": "In the AFTER picture, the screen's rope band runs right and ends in a knot that sits on the deck's right side rail, so the rope ties the screen to the frame. The picture still reads as scavenged: rope, wire, a torn red plate and a corrugated sheet. Debris, not ties: the frayed red wires above the hazard plate and the scattered metal shards. Lamps are still lit here too, as in the east tie picture."
+  }
+ },
+ "pairs": {
+  "Kludged_south": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "Cold: the heat-ring openings are dark with no flame or smoke; the lantern is a dark glass cage; the screen is dark; the two triangle lamps are dark. Up close, the right-side LED strips are a faint dark teal, so they read as off [measured, 3x crop]. The left strips were checked only at reduced size [guess ~75% off]. All parts are in place."
+  },
+  "Kludged_east": {
+   "same_machine": "YES",
+   "reads_cold": "PARTLY",
+   "still_lit": [
+    "the three LED strips along the top edge stay light blue and read as glowing (3x crop)"
+   ],
+   "vanished": [],
+   "verdict": "REDO",
+   "seen": "The heat ring, the lantern, the screen and the triangles are dark, and all parts are in place. The top LED strips still read as lit: in the cold picture they are pale blue, not the dark teal the same strips have in the cold Kludged west picture. This breaks the owner's rule above the brief: 'small indicator lamps, LED strips and screens are also off (dark fixtures that stay in place)'. Smallest fix: darken the top strips to the dark teal used in the cold Kludged west picture."
+  },
+  "Kludged_north": {
+   "same_machine": "YES",
+   "reads_cold": "PARTLY",
+   "still_lit": [
+    "the three cyan LED strips down the left side are as bright as in the working picture (3x crop)"
+   ],
+   "vanished": [],
+   "verdict": "REDO",
+   "seen": "The heat ring is dark, the lantern is a dark cage, the screen is dark and the triangles are dark. The left-side cyan LED strips glow bright cyan in the cold picture. This breaks the owner's rule above the brief: 'LED strips and screens are also off (dark fixtures that stay in place)'. Smallest fix: dim the left strips to dark teal."
+  },
+  "Kludged_west": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "Seen in a 2x crop: the heat-ring openings are dark; the lantern is a dark cage; the screen is dark green-grey; the three triangles are dark; the top and bottom LED strips are dark teal. All parts are in place."
+  },
+  "Refurbished_south": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The heat-ring slots are dark recesses; the green conveyor rails, the triangles, the screen, the cyan side strips and the orange conveyor edges are all dark fixtures still in place. The copper coils in the glass tubes look the same as in the working picture and read as bare copper, not light [measured, 2x crop]."
+  },
+  "Refurbished_east": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the triangles, the green and orange conveyor edges, the cyan strips and the screen are dark and still in place; the copper coils are unchanged."
+  },
+  "Refurbished_north": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the conveyor edge strips, the triangles, the screen and the side strips are dark fixtures still in place."
+  },
+  "Refurbished_west": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the triangles, the conveyor edges, the cyan strips and the screen are dark and still in place."
+  },
+  "Pristine_south": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the green top rails, the triangles, the cyan bars over the conveyors, the side strips and the screen are dark fixtures still in place."
+  },
+  "Pristine_east": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the triangles, the conveyor edges and the strips are dark and still in place."
+  },
+  "Pristine_north": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the orange and cyan conveyor edges, the triangles, the side strips and the green rails are dark fixtures still in place."
+  },
+  "Pristine_west": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [],
+   "vanished": [],
+   "verdict": "KEEP",
+   "seen": "The ring slots are dark; the triangles, the conveyor edges, the cyan strips and the screen are dark and still in place."
+  }
+ },
+ "working": {
+  "south": {
+   "reads_as_fire": "YES",
+   "malfunctioning": "YES",
+   "same_machine": "YES",
+   "verdict": "KEEP",
+   "seen": "Seen in a 4x crop: real flame tongues in three of the openings (dull red embers, orange, and a sickly yellow-green); the openings between them are dead and dark; a grey wisp of smoke leaks up beside the hose. It reads as an uneven, dirty fire, not lamps."
+  },
+  "east": {
+   "reads_as_fire": "YES",
+   "malfunctioning": "YES",
+   "same_machine": "YES",
+   "verdict": "KEEP",
+   "seen": "Yellow-green flame in the left opening, orange in the middle one and red in the right one; the other openings are dark; a faint smoke wisp rises over the red flame."
+  },
+  "north": {
+   "reads_as_fire": "YES",
+   "malfunctioning": "YES",
+   "same_machine": "YES",
+   "verdict": "KEEP",
+   "seen": "Red, orange and yellow flames in separate openings, dark openings between them, and a smoke trail leaking up at the left by the torn plate."
+  },
+  "west": {
+   "reads_as_fire": "YES",
+   "malfunctioning": "YES",
+   "same_machine": "YES",
+   "verdict": "KEEP",
+   "seen": "A red-orange flame at the left with smoke rising, a dim orange one in the middle and a yellow-green one at the right with smoke; the openings between them are dark."
+  }
+ },
+ "polish": [
+  "Kludged working pictures: each flame fills its opening like a flat square patch; a little spill of light onto the ring rim would sell it as fire inside the furnace.",
+  "Both tie pictures (T_east, T_north) still show the lit lamps; judge the tie repair on the cold pair that carries it."
+ ],
+ "_seconds": 126.5,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_lights/r1_3a3f66",
+ "_round": "1"
+}

@@ -1,0 +1,39 @@
+{
+ "pairs": {
+  "P_Kludged_east": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [
+    ""
+   ],
+   "vanished": [
+    ""
+   ],
+   "verdict": "KEEP",
+   "seen": "Every part matches the working picture, including the shroud, hoses, coils, scrap, sign, rope ladder and arrow. The heat-ring openings are dark grey with no flame, glow or smoke. Both arrow lamps are dark brown triangles that stay in place. The caged hanging lamp is unlit, and its alcove has lost the amber wash. The crate screen is a dark grey-green blank. The cyan LED slits along the top and bottom edges are still there as dim teal slits."
+  },
+  "P_Kludged_north": {
+   "same_machine": "YES",
+   "reads_cold": "YES",
+   "still_lit": [
+    ""
+   ],
+   "vanished": [
+    ""
+   ],
+   "verdict": "KEEP",
+   "seen": "Every part matches the working picture, including the vents, rope ladder, arrow, hazard sign, crate screen, coils, generator and corrugated flap. The heat-ring slots are dark, and the red, orange and yellow glows are gone. A couple of slots carry a faint reddish rust tint, but it does not read as glow. The two arrow lamps under the top vents are present and unlit. The hanging lamp is a dark cage. The screen is off, with only ghost-grey bar outlines. The left and right cyan LED strips are still there as dark teal slits."
+  }
+ },
+ "polish": [
+  "North cold, full size: the two arrow-lamp triangles under the top vents are a noticeably more saturated orange than the east view's arrow lamps, so they could just about read as dimly lit; darkening them toward the east view's brown would match the two views.",
+  "North cold: the faint bar-graph outline on the dead screen is fine as a fixture detail, but it could be dimmed slightly further so the screen clearly reads as powered off."
+ ],
+ "_seconds": 22.8,
+ "_cwd": "/mnt/d/ClaudeWork/rimmandrake/blind_smelter_lights/repair_r2_30a90a",
+ "_round": "2",
+ "_names": [
+  "Kludged_east",
+  "Kludged_north"
+ ]
+}

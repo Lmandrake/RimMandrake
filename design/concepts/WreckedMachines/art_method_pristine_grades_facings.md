@@ -68,6 +68,21 @@ This method differs in four ways:
   at each grade. He calls them his original work, "based on the VFE actual smelter" (about 8:05 AM PST 2026-11-30).
   They are a reference for the look of each grade, not a source of layout.
 
+## No lit light in the permanent picture; the smelter's light is its fire
+
+- The rule for every picture of this mod: the permanent picture shows no lit light, flame, glow or smoke. Each lamp,
+  LED, screen and heat ring is a dark, cold fixture. The light is a layer that the game draws only while the machine
+  works. His words: "For the smelter art, you should not encode glowing lights into an object. Lights should turn on when power is connected not as part of permanent art. But it's ok to keep them as suggestions. I think it would be very cool if the light flickered and erratically shone in the kludged and held solid in the refurbished with occasional pulses of power from within." (about 10:36 PM PST 2026-11-30)
+- The smelter's light is its fire: "The smelter's lights don't come from bulbs. It is a smelter. It's the presence of (or malfunctioning levels of) flame and smoke within." (about 10:48 PM PST 2026-11-30). The glow in the heat ring is flame seen
+  through the openings; smoke belongs to the same story.
+- Where the smelter's pictures are (`src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/`):
+  `bases/Smelter_<Grade>_<view>_cold.png` (the permanent picture), `layers/Smelter_<Grade>_<view>_fire.png` (the
+  layer), `working/Smelter_Kludged_<view>_working.png` (Kludged at work: malfunctioning flame and smoke; the other
+  grades use their lit picture as the working picture). Grades Kludged, Refurbished (files: Repaired) and Pristine.
+  Wrecked has no layer: it is cold and dark (measured: no glowing blob). The tool: `lights.py`; the check: `check.json`.
+- Result page: `version/next_version/art_smelter_lights_2026-11-30.md`. The behaviour is on the next-version list
+  (`version/next_version/README.md` §The light of a machine is a layer). Nothing is installed; 0.1.0 does not change.
+
 ## What is particular to this mod
 
 - **A donor has all four facings,** so the Pristine facings take their layout from the donor facings, not from a

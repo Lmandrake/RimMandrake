@@ -536,7 +536,8 @@ def look(out: Path, raws: list[str]) -> None:
 # The blind checks: Opus through the art evaluation pipeline's own call. The judge drew nothing.
 
 DEFS = """The four grades of this machine (the owner's words for three of them):
-- Pristine: newly built, as it left the factory: clean, every part present and whole, every light lit.
+- Pristine: newly built, as it left the factory: clean, every part present and whole (its lights are dark fixtures:
+  the light is a layer, never permanent art).
 - Wrecked: "The device is ancient, scavenged, abused, and has clearly survived a devastating attack. Rusted, corroded,
   missing key parts, and utterly non-operational. It is a broken memory of what it once was, holding only enough of its
   original shape to inspire visions of what it could once have been."

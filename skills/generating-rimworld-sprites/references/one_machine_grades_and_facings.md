@@ -261,9 +261,9 @@ with the picture under a random name. Records go to `judge/` beside the script.
 - **`CAM`** (`draw4.py`): the building camera (orthographic, about 35 degrees above the horizon, light from overhead
   and in front, round tops are ellipses about 0.56 as tall as wide), real transparent background, no ground, no cast
   shadow, no text, no drawn outline, and "make the changes big and bold, not fine detail".
-- **`STEADY`** (`refine.py`): no smoke, steam, flame, sparks or glow from a hole in the picture. A steady lamp, LED or
-  screen may be lit. Smoke, flame and moving light belong to a later animated layer; `EMITTERS` lists where, by part
-  and facing (`refine.py emitters`).
+- **`STEADY`** (`refine.py`): no smoke, steam, flame, sparks or glow from a hole in the picture. No lamp, LED or
+  screen is lit either (§No lit light in permanent object art). Smoke, flame and light belong to a layer; `EMITTERS`
+  lists where, by part and facing (`refine.py emitters`).
 - **`CLAMP`** (`refine.py`), sharpened by the owner (about 9:08 PM PST 2026-11-30): "Just please make sure the Clamps
   are actually applying useful pressure to clamp two things together: clamp something shut, clamp two objects
   together. That's what they're for. They are not adhered on the side of a box like an ornament." A clamp presses two
@@ -272,6 +272,43 @@ with the picture under a random name. Records go to `judge/` beside the script.
   is a tie, not a clamp.
 - **The footprint:** every fallen or added piece lies ON the skid, inside the outline. Nothing lies on the ground
   beside the machine.
+
+## No lit light in permanent object art
+
+The owner, about 10:36 PM PST 2026-11-30: "For the smelter art, you should not encode glowing lights into an object. Lights should turn on when power is connected not as part of permanent art. But it's ok to keep them as suggestions. I think it would be very cool if the light flickered and erratically shone in the kludged and held solid in the refurbished with occasional pulses of power from within."
+
+- **The rule, for all object art:** the permanent picture shows no lit light, flame or glow. Each lamp, LED strip,
+  screen and heat ring stays in the picture as a dark, cold fixture. The light is a separate layer that the game draws
+  only while the object works.
+- **A machine's light is what it is.** For the smelter he said, about 10:48 PM PST 2026-11-30: "The smelter's lights don't come from bulbs. It is a smelter. It's the presence of (or malfunctioning levels of) flame and smoke within." So the smelter's
+  light is its fire, seen through the openings of its heat ring, with its smoke. Ask what makes the light of each
+  machine before you draw it as bulbs.
+- **The grades tell the story through the light:** its colour, how regularly it is present, and its animation (flicker
+  or pulse). Kludged: malfunctioning, erratic, uneven colour, missing in some places. Refurbished: present everywhere,
+  one colour, solid with occasional pulses. Pristine: steady and clean. Wrecked: cold and dark.
+
+The method (the smelter, `src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/lights.py`; result page
+`design/concepts/WreckedMachines/version/next_version/art_smelter_lights_2026-11-30.md`):
+
+1. The lit picture is the suggestion. It shows where each light is and how it looks when on. Keep it on disk.
+2. One edit draws the COLD picture: the same machine with no flame, glow or smoke, and every light a dark fixture. Where
+   the lit picture shows the wrong light (bulbs where fire belongs), a second edit draws the WORKING picture.
+3. Lay each edit onto its source canvas (Codex kept the framing: scale 0.998 to 1.000 and shift 0 on all 18 edits) and take only
+   the zone that it changed on purpose. Outside that zone the result is the source picture to the pixel.
+4. The layer is the exact alpha-over difference (working = cold, then the layer with a plain alpha blend). The game
+   drives the layer's alpha by a strength: per region (each opening, wisp or lamp) for a flicker, one for the whole
+   machine for a pulse.
+5. The check by program: the pair rebuilds; nothing outside the zone changed; the zone is small. It is red on a planted
+   moved part, a missing flame and a redrawn base. A blind judge decides whether each light reads as off.
+
+What failed:
+
+| failure | repair |
+|---|---|
+| A program cannot tell bright paint (a hazard stripe, a painted arrow, an orange cable) from a lamp left lit: both are bright, saturated pixels in the cold picture | the program reports such blobs as a reading; the blind judge decides "reads as off" |
+| Codex left short cyan LED strips lit in two cold edits (Kludged east and north) | darken them by program at the strips of the working picture (`lights.py douse`); one repair look |
+| The first prompt turned off bulbs; he then said the smelter's light is its fire | ask what makes the light before the first draw |
+| A pulse from 0.88 to 1.0 of the layer's strength was too faint to see | hold at 0.8 and pulse with a hotter, whiter glow of the same openings |
 
 ## What failed, and the repair
 
@@ -312,7 +349,8 @@ None of these steps was done on the tar refinery yet. Its builder does them in t
 - **A non-rectangular or very tall machine.** Only the tar refinery (2 x 4 cells) ran this method.
 - **Kludged that reads as spacer under the salvage** at the game's size. Two rounds failed. Untried: let the fixes
   cover less of the composite, or draw fewer, larger fixes.
-- **The cost of the animated layer** for smoke, flame and moving light in the game: UNMEASURED.
+- **The cost of the animated layer** for smoke, flame and moving light in the game: UNMEASURED. The light layers of
+  the smelter exist offline (§No lit light in permanent object art); no game code draws them yet.
 - **How many Codex calls a new machine needs** with every rule above in the prompts from the start: the tar refinery
   runs guessed 1 or 2 calls per grade for the three facings; that is a guess, not a measurement.
 

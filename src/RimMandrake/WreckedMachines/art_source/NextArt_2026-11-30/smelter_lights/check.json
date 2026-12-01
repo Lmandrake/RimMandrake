@@ -1,0 +1,324 @@
+{
+ "Kludged_south": {
+  "rebuild_max": 7.2,
+  "rebuild_px_over": 1,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.0907,
+  "glow_blobs_working": 12,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 783,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Kludged_east": {
+  "rebuild_max": 3.0,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1546,
+  "glow_blobs_working": 44,
+  "glow_left_in_cold": [
+   [
+    174,
+    423,
+    29
+   ],
+   [
+    148,
+    484,
+    49
+   ],
+   [
+    165,
+    496,
+    57
+   ],
+   [
+    297,
+    538,
+    13
+   ],
+   [
+    297,
+    550,
+    14
+   ],
+   [
+    594,
+    788,
+    19
+   ],
+   [
+    696,
+    808,
+    49
+   ],
+   [
+    690,
+    820,
+    111
+   ],
+   [
+    704,
+    832,
+    19
+   ],
+   [
+    688,
+    839,
+    104
+   ],
+   [
+    668,
+    838,
+    14
+   ],
+   [
+    749,
+    839,
+    26
+   ],
+   [
+    667,
+    842,
+    17
+   ]
+  ],
+  "glow_px_cold": 6155,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Kludged_north": {
+  "rebuild_max": 3.0,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1297,
+  "glow_blobs_working": 29,
+  "glow_left_in_cold": [
+   [
+    501,
+    923,
+    17
+   ],
+   [
+    522,
+    923,
+    18
+   ],
+   [
+    414,
+    999,
+    14
+   ],
+   [
+    413,
+    1058,
+    12
+   ]
+  ],
+  "glow_px_cold": 529,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Kludged_west": {
+  "rebuild_max": 3.5,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.0847,
+  "glow_blobs_working": 18,
+  "glow_left_in_cold": [
+   [
+    304,
+    718,
+    14
+   ]
+  ],
+  "glow_px_cold": 300,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Refurbished_south": {
+  "rebuild_max": 4.3,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.2,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1609,
+  "glow_blobs_working": 29,
+  "glow_left_in_cold": [
+   [
+    759,
+    245,
+    196
+   ],
+   [
+    197,
+    231,
+    34
+   ],
+   [
+    196,
+    250,
+    16
+   ]
+  ],
+  "glow_px_cold": 1446,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Refurbished_east": {
+  "rebuild_max": 5.0,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.1,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.2355,
+  "glow_blobs_working": 35,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 1508,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Refurbished_north": {
+  "rebuild_max": 5.4,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1539,
+  "glow_blobs_working": 28,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 1765,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Refurbished_west": {
+  "rebuild_max": 4.8,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.167,
+  "glow_blobs_working": 25,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 1917,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Pristine_south": {
+  "rebuild_max": 4.2,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1874,
+  "glow_blobs_working": 32,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 1119,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Pristine_east": {
+  "rebuild_max": 5.0,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1982,
+  "glow_blobs_working": 44,
+  "glow_left_in_cold": [
+   [
+    250,
+    187,
+    167
+   ],
+   [
+    252,
+    669,
+    200
+   ]
+  ],
+  "glow_px_cold": 1040,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Pristine_north": {
+  "rebuild_max": 5.2,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1561,
+  "glow_blobs_working": 25,
+  "glow_left_in_cold": [
+   [
+    832,
+    1014,
+    34
+   ],
+   [
+    194,
+    1021,
+    26
+   ],
+   [
+    832,
+    1021,
+    19
+   ]
+  ],
+  "glow_px_cold": 1993,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Pristine_west": {
+  "rebuild_max": 3.4,
+  "rebuild_px_over": 0,
+  "rebuild_p999": 3.0,
+  "outside_zone_max": 0.0,
+  "zone_share": 0.1905,
+  "glow_blobs_working": 25,
+  "glow_left_in_cold": [],
+  "glow_px_cold": 1377,
+  "rebuilds": true,
+  "in_place": true,
+  "small_zone": true,
+  "passes": true
+ },
+ "Wrecked_measured": {
+  "south": {
+   "glow_px": 0,
+   "glow_blobs": 0
+  },
+  "east": {
+   "glow_px": 0,
+   "glow_blobs": 0
+  },
+  "north": {
+   "glow_px": 7,
+   "glow_blobs": 0
+  },
+  "west": {
+   "glow_px": 1,
+   "glow_blobs": 0
+  }
+ }
+}

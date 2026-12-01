@@ -103,7 +103,29 @@ Written by the Designer at stage 3, 2026-11-27 (run `rm-role-designer-1795776308
   source of the component and a different build. He can change the reading; a word from him moves this entry.
 - **Acceptance test:** none yet: the bar is an experience that the Designer writes first if he asks for it.
 
+## The light of a machine is a layer: it comes on when the machine works, and tells its grade (Wrecked Machines 0.2.0)
+
+- **What the player would see:** a machine with no power or no work is cold and dark: no lamp, flame or glow. When it
+  works, its light comes on, and the light tells its grade. On the smelter the light is the fire within: Kludged shows
+  malfunctioning flame and smoke (flame in some openings and not others, an uneven dirty colour, flaring and guttering
+  erratically, smoke that leaks); Refurbished shows flame in every opening, one clean colour, held solid with an
+  occasional pulse of power from within; Pristine is steady and clean; Wrecked stays cold and dark.
+- **What the mod would need:** a light layer for each graded machine and facing (made offline: cold picture, working
+  picture, layer by program), and code that draws the layer by power, by work and by grade (a flicker per region for
+  Kludged, one pulse for the whole machine for Refurbished). The smelter's layers and an offline sketch of the
+  animation exist: `art_smelter_lights_2026-11-30.md`. The other machines' art still holds lit lights.
+- **His words, word for word:**
+  - about 10:36 PM PST 2026-11-30 (OWNER:1796107017253143030): "For the smelter art, you should not encode glowing lights into an object. Lights should turn on when power is connected not as part of permanent art. But it's ok to keep them as suggestions. I think it would be very cool if the light flickered and erratically shone in the kludged and held solid in the refurbished with occasional pulses of power from within."
+  - about 10:45 PM PST 2026-11-30: "Yes, very well. 0.2.0 Wrecked Machines includes the story of kludged->refurbished through the color, regularity of presence, and animated flickering or pulsing lights as well."
+  - about 10:48 PM PST 2026-11-30: "The smelter's lights don't come from bulbs. It is a smelter. It's the presence of (or malfunctioning levels of) flame and smoke within."
+- **Who, when, why not now:** the owner, 2026-11-30, words above. The Conductor placed it on this list, not in 0.1.0:
+  it needs a light layer for every graded machine and new code, and 0.1.0 is parked at its first look (his digest).
+  He named the version: Wrecked Machines 0.2.0. The version opens only on his scope review.
+- **Acceptance test:** none yet: the Designer writes the bars (experiences, no tuning number) at the scope review.
+
 ## Pages beside this file (not entries)
 
 - `art_smelter_pristine_2026-11-30.md`: three candidate sets of the Pristine automated smelter, redrawn from the VFE
   smelter, for his pick (item `RIMMANDRAKE_REDRAW_SMELTER_PRISTINE_FROM_VFE_MODERN_PIPELINE`). Nothing is installed.
+- `art_smelter_lights_2026-11-30.md`: the smelter's cold pictures and fire layers, an offline animation of the grades'
+  light, and the checks (item `RIMMANDRAKE_SPLIT_SMELTER_LIGHTS_FROM_ART_POWER_LIGHTS_THEM`). Nothing is installed.

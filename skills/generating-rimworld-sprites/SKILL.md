@@ -386,6 +386,13 @@ camera.
 Anchor the camera with a grey geometry guide as image 1 of an edit. Check with `validate_sprite.py --upright-cylinder`.
 Numbers and method: `references/building_camera_perspective.md`.
 
+## 🔴 No lit light in permanent object art — owner, 2026-11-30
+
+The permanent picture of an object shows no lit light, flame or glow: each lamp, screen and heat ring is a dark, cold
+fixture, and the light is a layer that the game draws only while the object works. A machine's light is what makes it
+(the smelter's light is its fire). Rule, method and check: `references/one_machine_grades_and_facings.md` §No lit light
+in permanent object art.
+
 ## Facings, mirroring, appendages and flight
 
 For facings, mirroring, Spastic appendages and flight frames, read the `rimworld-sprite-facings` skill.
