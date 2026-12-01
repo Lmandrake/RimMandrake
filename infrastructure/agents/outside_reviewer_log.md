@@ -1031,3 +1031,10 @@ Outcome: CLEAN
 - what: Read `selftest_fw_offline_art.py` whole (733 lines) and verified `parity()` passes against C# (`LiquidJoinRule.cs`, `HoseMath.cs`) and `latest_live_art_sha()` matches the `origin/main` blobs for all 6 Modern hose reels, Modern pump, and all 4 sprinkler heads byte-for-byte. All sections retain can-fail controls, Modern reel C is pinned to the art ledger with a `firehose_reel.build` can-fail check, and `modern_blue_parts` skips reels cleanly. Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: slim sparse checkout omits `*.png` on disk so full pixel-render sections raise `FileNotFoundError`; verified `parity()` and art-ledger SHA matches directly against `origin/main` git blobs.
+
+## RIMMANDRAKE_READ_FIX_30DAE19A23_WITH_FRESH_EYES   Tue Dec  1 10:37:31 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs, src/RimMandrake/GimmeSomeSlack/Source/Aerial/FallenUnkink.cs
+- result: CLEAN
+- what: Read `AerialMath.cs` (1504 lines) and `FallenUnkink.cs` (43 lines) whole. Ran `python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --aerial-only`: `255/255 checks passed` (RC=0), including `FallenPolishHooked`, `T_FALLEN_CURVE_OFFLINE` (open-ground kinks 0, wall unforced kinks 0, shock cells match `GroundCells`), `T_LAUNCH_WARNING_OFFLINE` (46,656-map sweep, 0 wrong), and `T_REJOIN_CLEARS_CUT_OFFLINE` (5,832-case sweep, 0 wrong). Marked both files clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
