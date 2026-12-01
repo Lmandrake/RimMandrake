@@ -513,3 +513,15 @@ Outcome: CLEAN
 - Verdict: CLEAN
 - Checks: `py_compile` clean; ran `jam_classes.py lint` (0 classes, clean), `selftest_ops_watch_cause_book.py` (ALL PASS, 8/8 planted breaks caught), and `selftest_evidence_metrics.py` (PASS) under `RM_DOOR_NO_LIVE_READS=1`.
 - Records: marked `src/RimMandrake/rimflow/jam_classes.py` clean at `9944df892b` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_AC9D96BF60_WITH_FRESH_EYES — 2026-11-30 22:46 PST
+- Files: `src/RimMandrake/GimmeSomeSlack/Source/Core/CordGraph.cs`, `src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs`, `src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs`, `src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs`, `src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py` (commit `ac9d96bf60`)
+- Verdict: CLEAN
+- Checks: ran `selftest_gss_cord_entry_census.py` (`GREEN: 13 pipe devices declared port-clear, 0 faults`); ran full `GimmeSomeSlack` C# SelfTest (`dotnet run -c Release`) — `5944/5944 checks passed` (including `CordSlideUnderChecks` + `RunCorners`: 16 pump ends, 12 lead-beside corner ends, 12 run-under corner ends, 0 stubs, 0 failures); verified `RimMandrake_GimmeSomeSlack.csproj` includes both `Core\CordEntry.cs` and `CordEntryExtension.cs`.
+- Records: marked all 5 files clean at `007a65398a` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
+
+## RIMMANDRAKE_READ_FIX_324F548C9F_WITH_FRESH_EYES — 2026-11-30 22:48 PST
+- Files: `design/concepts/GimmeSomeSlack/version/preflight_throwaway.py` (commit `324f548c9f`)
+- Verdict: CLEAN
+- Checks: `py_compile` clean; ran `GSS_PREFLIGHT_PLANT=1 python3 design/concepts/GimmeSomeSlack/version/preflight_throwaway.py` (read-only plant mode: caught all 7 planted faults + 2 real Stage-3 refusals without crashing on missing `runs_today`; verified `ev_real` commit-list and symbol-in-path forms).
+- Records: marked `design/concepts/GimmeSomeSlack/version/preflight_throwaway.py` clean at `19e671371c` in `infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`; `fresh_reader.py holds` exited 0.
