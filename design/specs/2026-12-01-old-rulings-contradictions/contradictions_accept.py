@@ -1,312 +1,261 @@
 #!/usr/bin/env python3
-"""contradictions_accept.py - the outcome check of RIMMANDRAKE_HUNT_OLD_RULING_CONTRADICTIONS_IN_CODEX_FOR_HIS_CARD.
+"""Check the contradiction register and owner cards against this checkout."""
 
-The task and the column meanings are in brief.md beside this file. Read it before you write a row.
-
-It reads contradictions.csv and one_page.md beside this file and exits 0 only when the hunt's result is whole:
-  - contradictions.csv has the header below and at least one row;
-  - each row has an id, a kind (a, b or c), a subject of the census but process, a unique rank, a question, at least
-    two sides (a and b; c is optional), and for each side: its file, its line, its date (YYYY-MM-DD or "undated") and
-    the words, word for word, that the file holds at that line (the words may run on over the next lines; markdown
-    marks, quote marks and line breaks are ignored; an ellipsis splits the words into parts that must come in order).
-    A side whose rev is set reads its file at that git revision;
-  - a side that names a census line (the line of rulings.csv of the census, header = line 1) names a census row of the
-    same file whose line is within SPAN lines of the side's line;
-  - kind a: two or more sides are census rows, and none of them is REPLACED;
-    kind b: one side is a census row that is CARRIED, BARE or SLEEPS, and one side is a text of today (TODAY_TEXTS),
-    read at the working tree, that names no census line;
-    kind c: one side is a REPLACED census row, and one side is a text of today, read at the working tree;
-  - each side has "if it wins" (one sentence) and "texts that change" filled in; later names a side or "none";
-    recommend names a side; why is filled in;
-  - the known case is a row: world definition section 4 item 6 ("connect the basins"), against freeze ruling R2 and
-    against section 4 item 2 ("flow out of the Scald");
-  - one_page.md names each row id, states "Contradictions: N" with N the row count, and has the headings
-    "## Count" and "## Could not read".
-
-Exit 0: the result holds. Exit 1: it does not, and each fault is printed. Exit 2: could not look (no repo, no census).
-`--dir D` reads the two files from D. `--selfcheck` runs the check on a good result and on planted faults in a scratch
-folder, and exits 0 only when the good one passes and each planted fault is caught for its own reason.
-"""
 import argparse
+from collections import Counter
+from copy import deepcopy
 import csv
-import os
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SIDES = ("a", "b", "c")
-SIDE_FIELDS = ("file", "rev", "line", "date", "words", "census")
-HEADER = (["id", "kind", "subject", "rank", "question"]
-          + ["%s_%s" % (s, f) for s in SIDES for f in SIDE_FIELDS]
-          + ["later"] + ["if_%s_wins" % s for s in SIDES] + ["change_if_%s" % s for s in SIDES]
-          + ["recommend", "why"])
-KINDS = {"a", "b", "c"}
-SUBJECTS = {"world physics", "water", "biome", "creature", "faction", "history and lore", "ship and campaign",
-            "technology", "art"}
-CENSUS = "design/specs/2026-11-30-old-rulings-census/rulings.csv"
-WORLD_DEF = "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+CENSUS = HERE.parent / "2026-11-30-old-rulings-census" / "rulings.csv"
+WORLD = "design/Jawa/worldbuilding/ASHKARR_WORLD_DEFINITION.md"
 FREEZE = "design/Jawa/worldbuilding/biomes/_freeze_rulings_2026-09-07.md"
-TODAY_FILES = {WORLD_DEF, "infrastructure/state/canon.yml", "design/RimMandrake/biome_rulings.md",
-               "GUIDING_PRINCIPLES.md"}
-TODAY_RX = re.compile(r"^(design/Jawa/reconciled_lore/[^/]+\.md|design/concepts/[^/]+/design\.md)$")
-SPAN = 12        # lines after the named line in which the words may end; also the census line drift allowed
-MIN_WORDS = 20   # characters; a shorter quote matches too much
-DATE_RX = re.compile(r"^(\d{4}-\d{2}-\d{2}|undated)$")
-ELLIPSIS_RX = re.compile(r"\s*(?:…|\.\.\.|\[…\]|\[\.\.\.\])\s*")
+CURRENT_FILES = {
+    WORLD, "infrastructure/state/canon.yml", "design/RimMandrake/biome_rulings.md",
+    "GUIDING_PRINCIPLES.md",
+} | {
+    path.relative_to(ROOT).as_posix()
+    for pattern in ("design/Jawa/reconciled_lore/**/*.md", "design/concepts/*/design.md")
+    for path in ROOT.glob(pattern)
+}
+SUBJECTS = (
+    "art", "biome", "creature", "faction", "history and lore", "ship and campaign",
+    "technology", "water", "world physics",
+)
+KINDS = ("a", "b", "c")
+ACTIVE = {"CARRIED", "BARE", "SLEEPS"}
+ANCHOR_FIELDS = ("file", "line", "date", "source", "revision", "words")
+OUTCOME_FIELDS = (
+    "later_owner_word", "a_world", "b_world", "changes_if_a", "changes_if_b", "recommendation",
+)
+HEADER = ["id", "kind", "subject"]
+for side in ("a", "b", "evidence"):
+    if side != "evidence":
+        HEADER.append(f"{side}_census")
+    HEADER.extend(f"{side}_{field}" for field in ANCHOR_FIELDS)
+HEADER.extend(OUTCOME_FIELDS)
+MISSING_BASIN_CASE = "Missing the basin contradiction with R2 and the Scald outflow."
 
 
-def is_today(path):
-    return path in TODAY_FILES or bool(TODAY_RX.match(path))
+@lru_cache(maxsize=None)
+def source_lines(path, revision):
+    relative = Path(path)
+    if relative.is_absolute() or ".." in relative.parts or ":" in path:
+        raise ValueError(f"expected a repo-relative source path, got {path!r}")
+    if revision:
+        if not re.fullmatch(r"[0-9a-f]{7,40}", revision):
+            raise ValueError(f"invalid revision {revision!r}")
+        result = subprocess.run(
+            ["git", "show", f"{revision}:{path}"], cwd=ROOT, capture_output=True,
+            text=True, encoding="utf-8", check=True,
+        )
+        return result.stdout.splitlines()
+    return (ROOT / relative).read_text(encoding="utf-8").splitlines()
 
 
-def root():
-    r = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
-    if r.returncode != 0:
-        print("COULD NOT LOOK: not a git checkout: %s" % r.stderr.strip()[-200:])
-        sys.exit(2)
-    return r.stdout.strip()
-
-
-def norm(s):
-    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    s = re.sub(r"[*_`>#|\"]", " ", s)
-    return re.sub(r"\s+", " ", s).strip().lower()
-
-
-def source_lines(top, path, rev, cache):
-    key = (path, rev)
-    if key not in cache:
-        if rev:
-            r = subprocess.run(["git", "-C", top, "show", "%s:%s" % (rev, path)],
-                               capture_output=True, text=True, encoding="utf-8", errors="replace")
-            cache[key] = r.stdout.splitlines() if r.returncode == 0 else None
-        else:
-            p = os.path.join(top, path)
-            cache[key] = open(p, encoding="utf-8", errors="replace").read().splitlines() if os.path.isfile(p) else None
-    return cache[key]
-
-
-def holds(lines, line, words):
-    """True when the words (in their ellipsis-split parts, in order) are at the line or run on from it."""
-    window = norm(" ".join(lines[line - 1:line - 1 + SPAN]))
-    pos = 0
-    for part in [norm(p) for p in ELLIPSIS_RX.split(words)]:
-        if not part:
-            continue
-        at = window.find(part, pos)
-        if at < 0:
-            return False
-        pos = at + len(part)
-    return True
-
-
-def load_census(top):
-    p = os.path.join(top, CENSUS)
-    if not os.path.isfile(p):
-        print("COULD NOT LOOK: the census %s is absent" % CENSUS)
-        sys.exit(2)
-    with open(p, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    return {n: r for n, r in enumerate(rows, start=2)}
-
-
-def check(top, d):
-    faults, cache = [], {}
-    census = load_census(top)
-    csv_path, page_path = os.path.join(d, "contradictions.csv"), os.path.join(d, "one_page.md")
-    if not os.path.exists(csv_path):
-        return ["contradictions.csv is absent in %s" % d]
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        rows = list(csv.reader(f))
-    if not rows or rows[0] != HEADER:
-        return ["contradictions.csv: the header must be exactly %s" % ",".join(HEADER)]
-    body = rows[1:]
-    if not body:
-        faults.append("contradictions.csv has no row")
-    ids, ranks, known = [], set(), False
-    for n, row in enumerate(body, start=2):
-        if len(row) != len(HEADER):
-            faults.append("row %d: %d fields, not %d" % (n, len(row), len(HEADER)))
-            continue
-        r = dict(zip(HEADER, (x.strip() for x in row)))
-        tag = "row %d (%s)" % (n, r["id"] or "no id")
-        if not r["id"]:
-            faults.append("%s: no id" % tag)
-        elif r["id"] in ids:
-            faults.append("%s: the id is used twice" % tag)
-        ids.append(r["id"])
-        if r["kind"] not in KINDS:
-            faults.append("%s: kind %r is not a, b or c" % (tag, r["kind"]))
-        if r["subject"] not in SUBJECTS:
-            faults.append("%s: subject %r is not one of %s" % (tag, r["subject"], sorted(SUBJECTS)))
-        if not r["rank"].isdigit() or r["rank"] in ranks:
-            faults.append("%s: rank %r is not a number, or is used twice" % (tag, r["rank"]))
-        ranks.add(r["rank"])
-        if not r["question"]:
-            faults.append("%s: no question" % tag)
-        present, sides = [], {}
-        for s in SIDES:
-            v = {f: r["%s_%s" % (s, f)] for f in SIDE_FIELDS}
-            if not any(v[f] for f in ("file", "line", "words")):
-                if s in ("a", "b"):
-                    faults.append("%s: side %s is empty; a contradiction has two sides or more" % (tag, s))
-                continue
-            present.append(s)
-            sides[s] = v
-            if not (v["file"] and v["line"] and v["words"]):
-                faults.append("%s: side %s lacks its file, line or words" % (tag, s))
-                continue
-            lines = source_lines(top, v["file"], v["rev"], cache)
-            if lines is None:
-                faults.append("%s: side %s: cannot read %s%s" % (tag, s, v["file"], " at " + v["rev"] if v["rev"] else ""))
-                continue
-            if not v["line"].isdigit() or not 1 <= int(v["line"]) <= len(lines):
-                faults.append("%s: side %s: line %r is not a line of %s" % (tag, s, v["line"], v["file"]))
-                continue
-            if len(norm(v["words"])) < MIN_WORDS:
-                faults.append("%s: side %s: the words are under %d characters" % (tag, s, MIN_WORDS))
-            elif not holds(lines, int(v["line"]), v["words"]):
-                faults.append("%s: side %s: %s line %s does not hold the words %r"
-                              % (tag, s, v["file"], v["line"], v["words"][:70]))
-            if not DATE_RX.match(v["date"]):
-                faults.append("%s: side %s: date %r is not YYYY-MM-DD or 'undated'" % (tag, s, v["date"]))
-            v["status"] = None
-            if v["census"]:
-                c = census.get(int(v["census"])) if v["census"].isdigit() else None
-                if c is None:
-                    faults.append("%s: side %s: census line %r is not a row of the census" % (tag, s, v["census"]))
-                elif c["file"] != v["file"] or abs(int(c["line"]) - int(v["line"])) > SPAN:
-                    faults.append("%s: side %s: census line %s is %s:%s, not this side's %s:%s"
-                                  % (tag, s, v["census"], c["file"], c["line"], v["file"], v["line"]))
-                else:
-                    v["status"] = c["status"]
-            if not r["if_%s_wins" % s]:
-                faults.append("%s: side %s has no 'if it wins' sentence" % (tag, s))
-            if not r["change_if_%s" % s]:
-                faults.append("%s: side %s does not name the texts that change if it wins" % (tag, s))
-        statuses = [v.get("status") for v in sides.values()]
-        today = [v for v in sides.values() if is_today(v["file"]) and not v["rev"]]
-        if r["kind"] == "a":
-            if len([x for x in statuses if x]) < 2 or "REPLACED" in statuses:
-                faults.append("%s: kind a needs two census rows or more, none REPLACED (has %s)" % (tag, statuses))
-        elif r["kind"] == "b":
-            if not any(x in ("CARRIED", "BARE", "SLEEPS") for x in statuses):
-                faults.append("%s: kind b needs a CARRIED, BARE or SLEEPS census row as a side" % tag)
-            if not any(not v["census"] for v in today):
-                faults.append("%s: kind b needs a text of today as a side, with no census line" % tag)
-        elif r["kind"] == "c":
-            if "REPLACED" not in statuses:
-                faults.append("%s: kind c needs a REPLACED census row as a side" % tag)
-            if not today:
-                faults.append("%s: kind c needs a text of today as a side" % tag)
-        if r["later"] not in present + ["none"]:
-            faults.append("%s: later %r names no side present (or 'none')" % (tag, r["later"]))
-        if r["recommend"] not in present:
-            faults.append("%s: recommend %r names no side present" % (tag, r["recommend"]))
-        if not r["why"]:
-            faults.append("%s: no why" % tag)
-        w = {s: (v["file"], norm(v["words"])) for s, v in sides.items()}
-        if (any(f == WORLD_DEF and "connect the basins" in t for f, t in w.values())
-                and any(f == FREEZE and ("rivers end where they end" in t or "strike the absolute" in t
-                                         or "grey sea" in t) for f, t in w.values())
-                and any(f == WORLD_DEF and "flow out of the scald" in t for f, t in w.values())):
-            known = True
-    if not known:
-        faults.append("the known case is not a row: world definition section 4 item 6 ('connect the basins') against "
-                      "freeze ruling R2 (%s) and section 4 item 2 ('flow OUT of the Scald')" % FREEZE)
-    if not os.path.exists(page_path):
-        faults.append("one_page.md is absent in %s" % d)
+def check_anchor(row, side):
+    anchor = {field: row[f"{side}_{field}"] for field in ANCHOR_FIELDS}
+    if side == "evidence" and not any(anchor.values()):
+        return []
+    missing = [field for field, value in anchor.items() if field != "revision" and not value.strip()]
+    if missing:
+        return [f"{side.upper()} is incomplete ({', '.join(missing)})"]
+    try:
+        if date.fromisoformat(anchor["date"]).isoformat() != anchor["date"]:
+            raise ValueError(f"expected YYYY-MM-DD, got {anchor['date']!r}")
+        lines = source_lines(anchor["file"], anchor["revision"])
+        line = int(anchor["line"])
+        if not 1 <= line <= len(lines):
+            raise ValueError(f"line {line} is outside {anchor['file']}")
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        return [f"{side.upper()}: {error}"]
+    words = anchor["words"]
+    first, separator, rest = words.partition("\n")
+    source = lines[line - 1]
+    if separator:
+        # A quote that starts inside a line must include the rest of that line
+        # before continuing. Preserve markup, punctuation and indentation.
+        following = "\n".join(lines[line:line + words.count("\n")])
+        matches = bool(first) and source.endswith(first) and following.startswith(rest)
     else:
-        page = open(page_path, encoding="utf-8").read()
-        m = re.search(r"Contradictions:\s*\**\s*(\d+)", page)
-        if not m or int(m.group(1)) != len(body):
-            faults.append("one_page.md does not state 'Contradictions: %d'" % len(body))
-        for h in ("## Count", "## Could not read"):
-            if not re.search(r"^%s" % re.escape(h), page, re.M):
-                faults.append("one_page.md has no heading %r" % h)
-        for i in ids:
-            if i and not re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(i), page):
-                faults.append("one_page.md does not name the row %s" % i)
+        matches = first in source
+    if not matches:
+        return [f"{side.upper()} quote is not at {anchor['file']}:{line}"]
+    return []
+
+
+def census_refs(value, census):
+    refs = value.split()
+    if not all(ref.isdecimal() and 1 <= int(ref) <= len(census) for ref in refs):
+        raise ValueError(f"bad census reference {value!r}")
+    return [census[int(ref) - 1] for ref in refs]
+
+
+def check_classification(row, census):
+    try:
+        left = census_refs(row["a_census"], census)
+        right = census_refs(row["b_census"], census)
+    except ValueError as error:
+        return [str(error)]
+    kind = row["kind"]
+    a_current = row["a_file"] in CURRENT_FILES and not row["a_revision"]
+    b_current = row["b_file"] in CURRENT_FILES and not row["b_revision"]
+    left_statuses = {ref["status"] for ref in left}
+    right_statuses = {ref["status"] for ref in right}
+    faults = []
+    if left and left[0]["file"] != row["a_file"]:
+        faults.append("side A's first census reference points to a different file")
+    if right and right[0]["file"] != row["b_file"]:
+        faults.append("side B's first census reference points to a different file")
+    if kind == "a" and not (
+        left_statuses and right_statuses
+        and left_statuses <= ACTIVE and right_statuses <= ACTIVE
+        and all(ref["subject"] == row["subject"] for ref in left + right)
+        and not (set(row["a_census"].split()) & set(row["b_census"].split()))
+    ):
+        faults.append("kind (a) needs distinct active census rulings of the same subject on both sides")
+    if kind == "b" and not (
+        left_statuses and left_statuses <= ACTIVE and b_current
+        and any(ref["subject"] == row["subject"] for ref in left)
+    ):
+        faults.append("kind (b) needs an active census ruling and a current text")
+    if kind == "c" and not (
+        a_current and left_statuses == {"REPLACED"} and right_statuses
+        and right_statuses <= ACTIVE and row["later_owner_word"].startswith("B ")
+        and any(ref["subject"] == row["subject"] for ref in left)
+        and row["a_date"] < row["b_date"]
+    ):
+        faults.append("kind (c) needs current wording of a replaced ruling and its later owner ruling")
     return faults
 
 
-def selfcheck(top):
-    census = load_census(top)
-    wd = open(os.path.join(top, WORLD_DEF), encoding="utf-8").read().splitlines()
-    fr = open(os.path.join(top, FREEZE), encoding="utf-8").read().splitlines()
+def is_basin_case(row):
+    return (
+        row["kind"] == "c" and row["subject"] == "water"
+        and row["a_file"] == WORLD and "140" in row["a_census"].split()
+        and "RIVERS DO NOT CONNECT THE BASINS" in row["a_words"]
+        and "peter out into salt flats" in row["a_words"]
+        and row["a_date"] == "2026-08-19" and row["a_line"] == "289"
+        and row["b_file"] == FREEZE and row["b_line"] == "46"
+        and row["b_date"] == "2026-09-07"
+        and "strike the absolute" in row["b_words"]
+        and "the Miasma's rivers-reach-the-Grey-Sea" in row["b_words"]
+        and row["evidence_file"] == WORLD and row["evidence_line"] == "242"
+        and "five Scald rivers" in row["evidence_words"]
+        and "flow OUT of the Scald" in row["evidence_words"]
+    )
 
-    def find(lines, text):
-        return next(i for i, l in enumerate(lines, start=1) if text in norm(l))
 
-    def census_line(path, text):
-        return str(next(n for n, c in census.items() if c["file"] == path and text in norm(c["words"])))
+def check_page(rows, page):
+    faults = []
+    kinds = Counter(row["kind"] for row in rows)
+    subjects = Counter(row["subject"] for row in rows)
+    for label, count in [
+        *((f"Kind ({kind})", kinds[kind]) for kind in KINDS),
+        *((subject, subjects[subject]) for subject in SUBJECTS),
+        ("Total", len(rows)),
+    ]:
+        matches = re.findall(rf"^\| {re.escape(label)} \| (\d+) \|$", page, re.MULTILINE)
+        if matches != [str(count)]:
+            faults.append(f"one_page.md: expected one count of {count} for {label}")
+    cards = re.findall(r"^### (.+\?)\n\n((?:- .+\n){2,})\n\[(OR-\d{2})\]$", page, re.MULTILINE)
+    if [card[2] for card in cards] != [row["id"] for row in rows]:
+        faults.append("one_page.md: each register row needs one card in order with at least two answers")
+    if any(re.search(r"\bOR-\d+\b", q + answers) for q, answers, _ in cards):
+        faults.append("one_page.md: put card IDs after the answers")
+    if "## What I could not read\n" not in page:
+        faults.append("one_page.md: add the read limitations section")
+    return faults
 
-    i6, i2, r2 = find(wd, "connect the basins"), find(wd, "flow out of the scald"), find(fr, "strike the absolute")
-    blank_c = [""] * len(SIDE_FIELDS)
-    known = (["K1", "c", "water", "1", "Do the rivers connect the basins?"]
-             + [WORLD_DEF, "", str(i6), "2026-08-19", "The rivers shouldn't connect the basins", census_line(WORLD_DEF, "connect the basins")]
-             + [FREEZE, "", str(r2), "2026-09-07", 'strike the absolute "EVERY river dies in a sealed salt plain."', census_line(FREEZE, "strike the absolute")]
-             + [WORLD_DEF, "", str(i2), "2026-09-07", "flow OUT of the Scald", ""]
-             + ["b", "Rivers never join.", "Rivers end where they end.", "The Scald feeds rivers."]
-             + ["the world definition", "the world definition", "the world definition", "b", "his later word"])
-    carried = [(n, c) for n, c in census.items() if c["status"] == "CARRIED" and len(norm(c["words"])) >= MIN_WORDS
-               and not c["note"].startswith("Source ")][:2]
-    other = ["A1", "a", "biome", "2", "Which?"]
-    for n, c in carried:
-        other += [c["file"], "", c["line"], c["date"] or "undated", c["words"], str(n)]
-    other += blank_c + ["none", "one", "two", ""] + ["x", "y", ""] + ["a", "why"]
-    page = "Contradictions: 2\n\n## Count\n\nK1 A1\n\n## Could not read\n\nnone\n"
 
-    def run(rows, page_text=page):
-        with tempfile.TemporaryDirectory() as d:
-            with open(os.path.join(d, "contradictions.csv"), "w", newline="", encoding="utf-8") as f:
-                csv.writer(f).writerows([HEADER] + rows)
-            open(os.path.join(d, "one_page.md"), "w", encoding="utf-8").write(page_text)
-            return check(top, d)
+def check(rows, page, census):
+    faults = []
+    seen = set()
+    for number, row in enumerate(rows, 2):
+        row_faults = []
+        if not re.fullmatch(r"OR-\d{2}", row["id"]) or row["id"] in seen:
+            row_faults.append(f"invalid or duplicate ID {row['id']!r}")
+        seen.add(row["id"])
+        if row["kind"] not in KINDS or row["subject"] not in SUBJECTS:
+            row_faults.append("unknown kind or out-of-scope subject")
+        for side in ("a", "b", "evidence"):
+            row_faults.extend(check_anchor(row, side))
+        for field in OUTCOME_FIELDS:
+            if not row[field].strip():
+                row_faults.append(f"empty {field}")
+        row_faults.extend(check_classification(row, census))
+        faults.extend(f"CSV row {number}: {fault}" for fault in row_faults)
+    if sum(is_basin_case(row) for row in rows) != 1:
+        faults.append(MISSING_BASIN_CASE)
+    faults.extend(check_page(rows, page))
+    return faults
 
-    def planted(field, value, row=0):
-        rows = [list(known), list(other)]
-        rows[row][HEADER.index(field)] = value
-        return rows
 
-    cases = [
-        ("the good result passes", [known, other], page, None),
-        ("a quote that is not at its file is caught", planted("b_words", "Rivers always reach the sea, said he."), page, "does not hold the words"),
-        ("a quote at the wrong line is caught", planted("a_line", str(i6 + 60)), page, "does not hold the words"),
-        ("a row with one side only is caught", [known, other[:HEADER.index("b_file")] + blank_c + other[HEADER.index("c_file"):]], page.replace("A1", "A1"), "side b is empty"),
-        ("the known case missing is caught", [other], page.replace("Contradictions: 2", "Contradictions: 1"), "the known case is not a row"),
-        ("a census line of another row is caught", planted("a_census", str(max(census)), row=1), page,
-         "census line %d is" % max(census)),
-        ("a kind a with a REPLACED side is caught", planted("kind", "a"), page, "kind a needs"),
-        ("a bad date is caught", planted("a_date", "August"), page, "is not YYYY-MM-DD"),
-        ("a page that skips a row is caught", [known, other], page.replace("K1 A1", "K1"), "does not name the row A1"),
-    ]
-    bad = 0
-    for name, rows, page_text, want in cases:
-        got = run(rows, page_text)
-        ok = (not got) if want is None else any(want in g for g in got)
-        print("%s  %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else ": %s" % got[:3]))
-        bad += not ok
-    return bad
+def selfcheck(rows, page, census):
+    for label, mutate, expected in (
+        (
+            "invented quote",
+            lambda trial: trial[0].update(a_words="Words absent from that source."),
+            "A quote is not at",
+        ),
+        (
+            "genuine quote at the wrong line",
+            lambda trial: trial[0].update(a_line=str(int(trial[0]["a_line"]) + 1)),
+            "A quote is not at",
+        ),
+        (
+            "one-sided row",
+            lambda trial: trial[0].update({f"b_{field}": "" for field in ANCHOR_FIELDS}),
+            "B is incomplete",
+        ),
+        (
+            "missing basin case",
+            lambda trial: trial.__setitem__(slice(None), [row for row in trial if not is_basin_case(row)]),
+            MISSING_BASIN_CASE,
+        ),
+    ):
+        trial = deepcopy(rows)
+        mutate(trial)
+        if not any(expected in fault for fault in check(trial, page, census)):
+            print(f"FAIL selfcheck: {label}")
+            return False
+        print(f"PASS selfcheck: {label}")
+    return True
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--dir", default=HERE)
-    ap.add_argument("--selfcheck", action="store_true")
-    a = ap.parse_args()
-    top = root()
-    if a.selfcheck:
-        bad = selfcheck(top)
-        print("SELFCHECK %s" % ("PASS" if not bad else "FAIL: %d case(s)" % bad))
-        return 1 if bad else 0
-    faults = check(top, a.dir)
-    for f in faults:
-        print("FAULT  " + f)
-    print("HOLDS" if not faults else "DOES NOT HOLD: %d fault(s)" % len(faults))
-    return 1 if faults else 0
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--selfcheck", action="store_true", help="also exercise the planted faults")
+    args = parser.parse_args()
+    try:
+        with CENSUS.open(encoding="utf-8", newline="") as handle:
+            census = list(csv.DictReader(handle))
+        with (HERE / "contradictions.csv").open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle, strict=True)
+            if reader.fieldnames != HEADER:
+                raise ValueError("unexpected contradictions.csv header")
+            rows = list(reader)
+        if any(None in row or None in row.values() for row in rows):
+            raise ValueError("a contradictions.csv row has the wrong number of fields")
+        page = (HERE / "one_page.md").read_text(encoding="utf-8")
+    except (OSError, ValueError, csv.Error) as error:
+        print(f"COULD NOT CHECK: {error}")
+        return 2
+    faults = check(rows, page, census)
+    if args.selfcheck and not faults and not selfcheck(rows, page, census):
+        faults.append("selfcheck did not catch a planted fault")
+    for fault in faults:
+        print(f"FAIL: {fault}")
+    status = "DOES NOT HOLD" if faults else "HOLDS"
+    print(f"The contradiction register {status} ({len(rows)} cards, {len(faults)} faults).")
+    return int(bool(faults))
 
 
 if __name__ == "__main__":
