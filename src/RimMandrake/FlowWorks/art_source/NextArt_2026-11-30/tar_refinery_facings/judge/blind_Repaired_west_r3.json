@@ -1,0 +1,45 @@
+{
+ "key": "Repaired_west",
+ "token": "e5ee0df3",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The clean white tanks with cyan LED strips and green status lights still work, but wrong-colored plates sit bolted over the body: an olive-green riveted patch on the central tank and a rust-spotted blue plate on the left. Mismatched yellow, copper and olive parts are added on. I see no leaks, smoke or open holes, so this is a mended machine, not a kludged or wrecked one.",
+ "flaws": [],
+ "polish": [
+  "The rust specks on the blue left plate are faint at game size, so the repair reads mostly through color mismatch.",
+  "The olive-green patch on the central tank is partly hidden behind the copper pipe and the white tank.",
+  "Spacer touches (LED strips, the battery-bar indicator, green lights) mix with plain industrial copper and yellow pipework, so the original body's era is a little mixed.",
+  "Nothing marks the product as tar rather than any liquid: the tanks and pipes read as a generic refinery."
+ ],
+ "clamps": [
+  {
+   "where": "Top of the tank lid, where the copper pipe elbow comes out of the bolted square box",
+   "jaws_close_on": "A bolted band collar around the joint between the copper pipe and its housing",
+   "verdict": "grips"
+  },
+  {
+   "where": "Copper pipe at the bend over the right side of the top tank",
+   "jaws_close_on": "A riveted band around the seam between two copper pipe sections",
+   "verdict": "grips"
+  },
+  {
+   "where": "Copper pipe where it meets the cap of the white central tank",
+   "jaws_close_on": "A band collar around the pipe end against the tank cap",
+   "verdict": "grips"
+  },
+  {
+   "where": "Near the top of the grey vertical column at front right",
+   "jaws_close_on": "A bolted band collar around the seam between the column's cap section and its body",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 21.7,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

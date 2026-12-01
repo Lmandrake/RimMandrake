@@ -1,0 +1,49 @@
+{
+ "key": "RepairedLid_south",
+ "token": "b455d737",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and lit, but wrong-colored patch plates are riveted over old damage: a bulging olive plate on the main column and a rust-orange plate on the right tank. A C-clamp holds the left box's lid down, and a scrap wooden crate frame sits on the right. That is a mended machine, with no live damage, smoke or leaks.",
+ "flaws": [],
+ "polish": [
+  "The original body mixes riveted industrial steel with spacer touches (cyan LED rings, LED level gauges, green status lights), so the technology reads as a cross between industrial and spacer.",
+  "The picture is close to square, not clearly the 2 x 4 cell footprint's proportions; check it against the in-game footprint.",
+  "The rust-weathered left tank and blue box look almost as old as the Wrecked level, which slightly blurs Repaired against Wrecked.",
+  "The wooden crate rack on the right reads as a separate prop bolted on, not part of the refinery."
+ ],
+ "clamps": [
+  {
+   "where": "left side, the large C-clamp on the blue box beside the dark tank",
+   "thing_1": "the gray lid plate on top of the box",
+   "thing_2": "the blue box's body / rim under the lid",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  },
+  {
+   "where": "bottom horizontal pipe along the base, the band brackets at intervals",
+   "thing_1": "the long gray pipe",
+   "thing_2": "the base rail / plinth it rests on",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  },
+  {
+   "where": "top of the right tank, the band collar where the copper pipe meets the tank",
+   "thing_1": "the copper downpipe",
+   "thing_2": "the tank's top nozzle",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 28.8,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

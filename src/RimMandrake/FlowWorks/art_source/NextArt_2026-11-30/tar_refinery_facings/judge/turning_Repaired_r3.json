@@ -1,0 +1,39 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "chimney",
+   "facing": "west",
+   "seen": "The whole chimney is one galvanised stack, standing taller and thicker than in the other facings. Its lower half is not the rusty brown metal seen in south and north, and the upper half is not visibly crooked above the collar. The finish does not match the other three facings.",
+   "severity": "polish"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "The C-clamp's frame sticks out past the housing's right edge (the machine's front) in free air. It does not sit on the near face toward the feed tank, so the clamp reads as moved toward the front compared with the south facing, where it is on the feed-tank (left) edge.",
+   "severity": "polish"
+  },
+  {
+   "site": "feed_tank",
+   "facing": "west",
+   "seen": "Only the tank top shows, with its LED strip, as the table expects. It sits at the upper left behind the exchanger housing rather than in the middle.",
+   "severity": "polish"
+  },
+  {
+   "site": "ladder",
+   "facing": "west",
+   "seen": "The yellow lower ladder is hard to read. A yellow vertical pipe at the low left may be it, but no rungs are visible.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "All four facings show one refinery with the same parts and repair language. South: orange-primer cap on the feed tank's front end; faded-blue exchanger housing with a separate lid and one C-clamp on the feed-tank edge (frame in free air, T-handle screw pressing the lip); dull yellow vessel with red valve wheel; boxy olive blister plate with a lumpy weld bead on the column's front-right, cutting through the cyan ring; oversized bolted galvanised cap; railing in mixed red, blue and yellow pipe; copper overhead pipe with a bolted joint box mid-span; rust-orange patch on the receiver's front; olive bolted pump lid; steel angle bolted to the timber tank frame, with a blue tank and an olive replacement tank; chimney with a silver upper half and a collar; yellow lower ladder; blue steel beam at the skid's front-left corner. East: tank across the bottom, orange cap on the right end, left end whole black; yellow vessel at left; copper pipe and joint box high in the middle; chimney dome at the upper left; blue beam at the near right skid corner; column wound and receiver hole hidden, as the table says. North: plain black back end on the feed tank (correct, no cap); olive blister on the column's left; copper pipe at the upper left; pump lid at the left; no ladder; no receiver patch. West: tank frame at the lower left, olive blister on the column's left, thin rust-orange patch on the receiver's left side, copper pipe and joint box, yellow vessel at the right, near skid whole.",
+ "flaws": [],
+ "polish": [
+  "West chimney: the lower half should be the rusty brown metal seen in south and north, and the stack should be about the same height and thickness as in the other facings, with the upper half a little crooked.",
+  "East exchanger clamp: move it onto the housing's edge on the feed-tank (near) side, so it matches the south facing.",
+  "West: give the yellow lower ladder visible rungs at the column's left so the ladder reads.",
+  "East: the pump box and tank frame should show partially at the right edge, but they are barely visible."
+ ],
+ "_seconds": 44.2
+}

@@ -1,0 +1,32 @@
+{
+ "key": "Repaired_west",
+ "token": "c75dc2a2",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and appears to be running, with lit cyan strips and green status lights, and nothing leaks or burns. But it carries mismatched repairs: an olive-green plate bolted over the white tank, a rust-spotted blue-grey slab on the left, and a wooden-framed crate holding two odd drums, all fastened onto a once-clean white composite body. That reads as competently mended, not new and not kludged.",
+ "flaws": [],
+ "polish": [
+  "The cyan LED strip at the base and the LED bar display at the upper left are small next to the dense rivet detail and could blur at 64 px a cell",
+  "The chain or beaded cable that runs down the left and right edges of the olive patch plate is hard to read at game size; it could pass for a hose or for decoration",
+  "The yellow railing pipes on the left edge and around the top lid are thin and tend to merge with the rivets at 1x"
+ ],
+ "clamps": [
+  {
+   "where": "the bolted collar ring around the tall grey column, near its top",
+   "thing_1": "the upper section of the grey column",
+   "thing_2": "the lower section of the grey column",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 19.6,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

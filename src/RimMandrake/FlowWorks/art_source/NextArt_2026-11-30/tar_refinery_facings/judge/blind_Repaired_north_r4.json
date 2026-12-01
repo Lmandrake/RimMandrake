@@ -1,0 +1,30 @@
+{
+ "key": "Repaired_north",
+ "token": "6cb459e3",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine runs: its cyan LED strips, green status lights and charge bar are all lit, and nothing smokes or leaks. Its original white composite body carries mismatched add-ons: a rusty blue steel box, olive-drab plate boxes, a guard rail at the top built from pipe segments in different colours (yellow, blue, copper), a wooden crate frame bolted on at the left, rust streaks, and a C-clamp holding the blue box. Together these read as a competent but wrong-looking mend.",
+ "flaws": [],
+ "polish": [
+  "The wooden crate frame at the left reads as primitive next to the spacer tanks. It fits a repair story, but it is the weakest-looking part.",
+  "The C-clamp is small and its lower jaw is hard to make out at game size.",
+  "Rust streaks on the white tanks are faint at 64 px a cell, so the repaired state depends mostly on the coloured add-ons.",
+  "It reads as a refinery or distillation plant in general. Nothing (dark tar, barrels of tar) says tar in particular."
+ ],
+ "clamps": [
+  {
+   "where": "Right of centre, on top of the rusty blue box and against the left end of the horizontal grey tank",
+   "jaws_close_on": "The screw jaw presses down on the top of the blue box. The C-frame curves down past the box's right edge, and its lower jaw rests against the box's side where it meets the tank. It reads as holding the blue box against the tank, though the two jaws are not directly opposite each other.",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 24.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

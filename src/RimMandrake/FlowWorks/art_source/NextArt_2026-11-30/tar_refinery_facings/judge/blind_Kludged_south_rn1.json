@@ -1,0 +1,59 @@
+{
+ "key": "Kludged_south",
+ "token": "e1f54c0b",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is working again, with a lit green monitor, status lights and lit lanterns, but the jury-rigging is crude and some damage is still open. The central tower still has an open torn hole, and holes still pierce the left tank and the blue barrel. Bolted scrap patches, a bundle of corrugated scrap tied on with rope, a rope ladder, rags and an exposed tangle of wires all mark forced, wrong repairs.",
+ "flaws": [],
+ "polish": [
+  "Loose bricks and planks spill past the base platform at the bottom left and may sit outside the 2 x 4 footprint",
+  "The picture's outline is nearly square, so its fit to a 2 x 4 footprint depends on the in-game draw size",
+  "The lantern glow is warm, but no flame, smoke or sparks are drawn"
+ ],
+ "clamps": [
+  {
+   "where": "top of the rusty drum on the central tower, where the dark hose's metal elbow joins the drum's outlet",
+   "thing_1": "the dark hose's elbow end",
+   "thing_2": "the drum's outlet stub",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  },
+  {
+   "where": "upper right of the dark hose, beside the cloth rag, where the hose meets a short metal pipe section",
+   "thing_1": "the dark hose",
+   "thing_2": "the metal pipe section",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  },
+  {
+   "where": "top of the right-hand white tank, where the descending hose/pipe seats on the tank's top collar",
+   "thing_1": "the descending hose end",
+   "thing_2": "the right tank's top collar",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [
+  "two yellow buckled straps around the left horizontal tank",
+  "a yellow buckled strap around the central tower over the torn patch",
+  "rope lashing around the dark hose near the top",
+  "rope lashing the wooden plank platform to the tower's railing",
+  "rope ties binding the corrugated scrap bundle on the right tank",
+  "ropes crisscrossing the blue barrel inside the wooden crate",
+  "rope lashings at every rung of the rope ladder",
+  "rope wrap around the yellow gas cylinder",
+  "wire coil wrapped around the right-hand exhaust pipe",
+  "cloth rags draped over the hose, the platform, the torn patch and the monitor"
+ ],
+ "_seconds": 25.3,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

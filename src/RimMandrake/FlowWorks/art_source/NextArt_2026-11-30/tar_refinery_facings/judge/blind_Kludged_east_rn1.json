@@ -1,0 +1,40 @@
+{
+ "key": "Kludged_east",
+ "token": "5b83fe43",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Bullet holes in the main tank and the top drum are still open. The machine is held together with makeshift parts: rope-lashed ladder and barrels, a red drum that doesn't match the rest set on top, a bolted-on monitor box, planks and bricks, and tar leaking over the base. It has been forced back to work, not mended.",
+ "flaws": [],
+ "polish": [
+  "The cyan status lights on the base plinth are a little sci-fi for an otherwise industrial body, but they are small",
+  "Tar drips at the base merge into the dark plinth and are hard to read at game size",
+  "The bricks and plank at the bottom right are close to the footprint edge"
+ ],
+ "clamps": [
+  {
+   "where": "top centre, bolted band coupling on the grey elbow pipe where it enters the red drum",
+   "thing_1": "the grey elbow pipe",
+   "thing_2": "the straight pipe stub going into the drum lid",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [
+  "two yellow ratchet straps with buckles around the horizontal tank",
+  "yellow buckled strap around the tall white column",
+  "rope lashings tying the ladder rungs to the rails and the column",
+  "rope lashings around the blue barrel at the right",
+  "rope wrapped round the copper flue pipe at top left",
+  "rope round the yellow gas bottle at left",
+  "rope tying the wooden plank platform at the top of the column"
+ ],
+ "_seconds": 20.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

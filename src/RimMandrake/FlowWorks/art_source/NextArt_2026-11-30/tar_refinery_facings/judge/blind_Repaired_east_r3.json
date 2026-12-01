@@ -1,0 +1,29 @@
+{
+ "key": "Repaired_east",
+ "token": "2aed7b22",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and closed, with no holes, smoke or leaks, so it is not Kludged or Wrecked. A wrong-coloured blue steel plate is bolted over the right side and held down by a big C-clamp, the end cap of the horizontal tank is rusty orange, and rust and grime show on the steel and the yellow canister. It reads as a competent but clumsy mend.",
+ "flaws": [],
+ "polish": [
+  "The cyan LED strips and green status lights on the white tank give it a light spacer accent on an otherwise industrial riveted body",
+  "The rusty domed end cap on the right of the lower tank looks pasted on and is not shaded the same way as the steel next to it",
+  "The blue patch plate is bolted at the corners but sits a little flat, with no clear depth against the tank wall"
+ ],
+ "clamps": [
+  {
+   "where": "right side, middle height, beside the white tank and above the rusty end cap of the lower tank",
+   "jaws_close_on": "The screw pad presses down on the blue patch plate, and the lower jaw sits under the plate's edge next to the tank end cap. It closes on the patch plate and the body under it.",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 20.8,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

@@ -1,0 +1,45 @@
+{
+ "rotation": "SENSIBLE",
+ "disagreements": [
+  {
+   "site": "chimney",
+   "facing": "west",
+   "seen": "The chimney is the nearest, largest part in this view, but it is drawn as one straight galvanised pipe with a dome top and a collar high up. South and north show a rusty copper-brown lower half, a galvanised upper half and a bent galvanised top, so west loses the two-metal repair and the chimney's shape changes.",
+   "severity": "polish"
+  },
+  {
+   "site": "red_vessel",
+   "facing": "north",
+   "seen": "The yellow replacement vessel sits at the right at middle height, above and behind the exchanger and feed tank, where the table says right, low. It is the same yellow squat vessel with a red wheel, so this is a height difference only.",
+   "severity": "polish"
+  },
+  {
+   "site": "exchanger",
+   "facing": "east",
+   "seen": "Mostly the dark grey lid and the C-clamp show; the housing's faded blue reads only as a blue side panel at the right edge. The clamp is correctly on the near, feed-tank edge, but the blue housing is hard to read in this facing.",
+   "severity": "polish"
+  },
+  {
+   "site": "column_top",
+   "facing": "south/east/north/west",
+   "seen": "The bolted galvanised cap and the mismatched red, yellow and blue railing show in all four facings. The cap is about the column's width, not clearly oversized or wider than the column.",
+   "severity": "polish"
+  },
+  {
+   "site": "ladder",
+   "facing": "west",
+   "seen": "The yellow lower ladder is not clearly visible. The only yellow is a vertical pipe at the far left beside the tank frame and exchanger, low and away from the column, so the ladder's partial showing is ambiguous.",
+   "severity": "polish"
+  }
+ ],
+ "one_machine": "YES",
+ "seen": "South: orange-primer end cap bulging on the black feed tank at the left; faded-blue exchanger housing with an overhanging dark lid and one C-clamp on its feed-tank (left) edge, the C-frame in free air and the T-handle screw pressing the lid; a yellow squat vessel replacing the red vessel; an olive-green boxy blister with a lumpy weld bead on the column's front-right, cutting the cyan ring; copper overhead pipe with a bolted joint box; a rust-orange welded patch on the receiver's front-left; an olive bulging pump-box lid ringed with bolts; tank frame of steel angle bolted to timber, with blue and olive tanks; chimney with a galvanised upper half over copper-brown below and a collar; the lower ladder half yellow; a blue steel beam at the skid's front-left corner. East: the feed tank lies across the bottom with the orange cap on its RIGHT end and the left end whole; yellow vessel at the left; clamp on the near (feed-tank) edge of the exchanger lid; copper pipe and joint box at the top; galvanised chimney dome at upper left; column wound not visible; blue beam at the skid's near right. North: the feed tank's back end is whole black steel with a bolted hatch and no cap; blue exchanger housing with the clamp on its right (tank) side; olive blister partly visible at the column's left; copper pipe at the left; chimney with galvanised upper half and collar; pump box and tank frame at the left; no receiver patch and no ladder. West: tank frame at the left, low; olive blister on the column's left side; edge of the rust patch on the receiver's left; only the feed tank's top shows; yellow vessel behind at the right; copper pipe and joint box in the middle, high; no pump box; the near skid is whole. Parts, colours and finish match across the four facings except the chimney's form in west.",
+ "flaws": [],
+ "polish": [
+  "West chimney: draw it to match south and north, with a copper-brown lower half, a galvanised upper half joined by a thick collar, and the bent top.",
+  "Column cap: make it visibly wider than the column so it reads as oversized.",
+  "East: make more of the exchanger housing's faded blue visible under the lid.",
+  "West: the yellow lower ladder half is barely readable."
+ ],
+ "_seconds": 50.7
+}

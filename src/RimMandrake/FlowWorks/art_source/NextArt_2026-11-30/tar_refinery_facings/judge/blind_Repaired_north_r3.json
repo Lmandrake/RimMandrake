@@ -1,0 +1,44 @@
+{
+ "key": "Repaired_north",
+ "token": "6a167e28",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is complete, lit and sealed, with no holes, leaks or smoke. But the parts do not match one another: a rust-stained blue-painted steel box is bolted on beside the tank, an olive-green patched housing bulges out behind the middle column, copper pipes run against the steel ones, the rail ring at the top of the column is made of yellow, blue and copper segments, and a flexible ducting stack sits on the left. It reads as mended by people who did not understand it, but working.",
+ "flaws": [],
+ "polish": [
+  "The rust and wear on the blue box is fairly light at game size, so the repaired look depends mostly on colour mismatch, and a quick glance could take the machine for a weathered pristine one.",
+  "The wooden crate frame on the left that holds two canisters looks like a separate prop leaning on the machine rather than part of it.",
+  "The cyan LED strip along the front of the base sits slightly in front of the wooden base frame."
+ ],
+ "clamps": [
+  {
+   "where": "Right side, on the front of the blue box, under the T-fitting from the yellow tank: a big C-shaped bracket with a vertical threaded screw.",
+   "jaws_close_on": "Unclear. The screw comes down from the T-fitting and the C-shaped frame curls around the box's upper-right face; no seam or second part is clearly held between the two jaws. It may be a pipe bend rather than a clamp.",
+   "verdict": "flat"
+  },
+  {
+   "where": "Ring around the copper riser pipe at the top-left, just above the left tank's dome.",
+   "jaws_close_on": "A band collar around the copper pipe where it meets the steel flange on the tank.",
+   "verdict": "grips"
+  },
+  {
+   "where": "Small brackets holding the stems of the two pressure gauges to the faces of the left and middle tanks.",
+   "jaws_close_on": "The gauge stem pipe against the tank wall.",
+   "verdict": "grips"
+  },
+  {
+   "where": "Flanged collars on the horizontal manifold pipe along the bottom front.",
+   "jaws_close_on": "The joints between pipe sections (pipe flanges, more than clamps).",
+   "verdict": "grips"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 28.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

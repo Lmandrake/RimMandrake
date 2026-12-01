@@ -1,0 +1,32 @@
+{
+ "key": "RepairedLid_west",
+ "token": "d384b726",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "low",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The body is clean and whole: white tanks with cyan light strips and green status lights, with no rust holes, smoke or missing parts. It reads as mended rather than new because a wrong-coloured olive plate is riveted over the back column and the dark block and drum crate on the left look grimy and mismatched.",
+ "flaws": [],
+ "polish": [
+  "The wear is mild, so at game size the level sits close to Pristine and the repair is told almost only by the olive patch plate",
+  "The white tank surface is lightly mottled, which could read as texture noise rather than age",
+  "The copper pipes and yellow side tank mix an industrial style into the spacer body; this fits a refinery but softens the 'mended by people who don't understand it' look"
+ ],
+ "clamps": [
+  {
+   "where": "small bolted brackets spaced round the top rim of the tall tank, gripping the yellow/grey ring pipe",
+   "thing_1": "the yellow/grey ring pipe",
+   "thing_2": "the tank's top rim/flange",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 22.4,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

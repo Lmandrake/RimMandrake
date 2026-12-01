@@ -463,6 +463,46 @@ def ask(q: str, cwd: Path) -> dict:
     return v
 
 
+# The clamp question. The owner, about 9:08 PM PST 2026-11-30: "Just please make sure the Clamps are actually applying
+# useful pressure to clamp two things together: clamp something shut, clamp two objects together. That's what they're
+# for. They are not adhered on the side of a box like an ornament." The question before ("does it grip an edge?")
+# passed a clamp hung on a box's side. Now the judge must NAME the two things between the jaws, or the clamp fails.
+CLAMP_QUESTION = """List EVERY clamp you can find (C-clamp, G-clamp, hose clamp, pipe clamp, band clamp). A strap, rope
+   or cloth tie that goes round parts is NOT a clamp: list it under "cloth_ties". A clamp's job is to press two things
+   together, or to hold one thing shut on another. For each clamp, look at what lies BETWEEN its two jaws (for a band
+   clamp: what its band squeezes together) and name the TWO separate things that it presses together, each a part you
+   can see as its own part (for example "the lid" and "the box's rim", "the patch plate" and "the cracked wall", "the
+   hose" and "the pipe stub"). If you cannot name two separate things between its jaws, write "cannot": a clamp stuck
+   on the side of a box like an ornament, a jaw in free air, or both jaws on one plain surface. Say whether BOTH jaw pads
+   visibly touch the work, and whether the screw is turned tight on the work. Verdict: "holds" (two named things, both
+   jaws on the work), "ornament" (you cannot name two things, or it reads as stuck on for decoration), or "loose" (two
+   things named, but a jaw is in free air or the screw does not reach the work). An empty list is an answer."""
+
+
+def clamp_holds(c: dict) -> bool:
+    """One clamp of a blind answer passes only when the judge named two separate things between its jaws, both jaws
+    touch the work and the screw (if any) is tight. An answer in the old form ("grips") is not a pass of this check."""
+    things = [str(c.get(k, "")).strip().lower() for k in ("thing_1", "thing_2")]
+    named = all(x and x not in ("cannot", "none", "nothing", "-", "n/a") and not x.startswith("cannot") for x in things)
+    return (c.get("verdict") == "holds" and named and things[0] != things[1]
+            and str(c.get("both_jaws_touch", "")).lower() == "yes"
+            and str(c.get("screw_tight", "")).lower() in ("yes", "no screw"))
+
+
+def selftest_clamp() -> None:
+    """The scoring of the clamp question, red and green: python3 refine.py selftest-clamp."""
+    good = {"where": "lid", "thing_1": "the lid", "thing_2": "the box's rim", "both_jaws_touch": "yes",
+            "screw_tight": "yes", "verdict": "holds"}
+    band = dict(good, thing_1="the hose", thing_2="the pipe stub", screw_tight="no screw")
+    assert clamp_holds(good) and clamp_holds(band)
+    bad = [dict(good, thing_2="cannot"), dict(good, thing_1=""), dict(good, verdict="ornament"),
+           dict(good, both_jaws_touch="no"), dict(good, screw_tight="no"), dict(good, thing_2="the lid"),
+           dict(good, thing_2="cannot name a second part"), {"where": "x", "jaws_close_on": "lid lip", "verdict": "grips"}]
+    for b in bad:
+        assert not clamp_holds(b), b
+    print("selftest-clamp: PASS (2 holds, %d refused)" % len(bad))
+
+
 def one(key: str, rnd: str) -> dict:
     token = secrets.token_hex(4)
     cwd = SCRATCH / f"r{rnd}_{token}"
@@ -486,21 +526,19 @@ size (64 px a cell) from the game's building camera, on plain ground. You see it
    disconnected, text or a frame in the picture, smoke, flame or sparks drawn in the picture? Polish is not a flaw.
 
 Then read {large}, the same picture at full size, and answer question 5 from it.
-5. List EVERY clamp you can find (C-clamp, G-clamp, hose clamp, pipe clamp, band clamp). For each: where it is, what its
-   two jaws close on, and your verdict: "grips" (its jaws close on two parts, on a seam, or on a patch and the wall under
-   it, both jaws showing), "flat" (it lies on a surface with nothing between its jaws) or "half" (only part of a clamp).
-   Also list each cloth or rope tie that ties parts together. An empty list is an answer.
+5. {CLAMP_QUESTION}
 
 Answer with ONE JSON object and nothing else:
 {{"level": "Wrecked|Kludged|Repaired|Pristine", "could_pass_for_pristine": "yes|no", "confidence": "high|medium|low",
 "technology": "primitive|industrial|spacer", "reads_as_refinery": "yes|no", "seen": "what decided the level, in one or
 two sentences", "flaws": ["..."], "polish": ["..."],
-"clamps": [{{"where": "", "jaws_close_on": "", "verdict": "grips|flat|half"}}], "cloth_ties": ["..."]}}"""
+"clamps": [{{"where": "", "thing_1": "", "thing_2": "", "both_jaws_touch": "yes|no",
+"screw_tight": "yes|no|no screw", "verdict": "holds|ornament|loose"}}], "cloth_ties": ["..."]}}"""
     v = ask(q, cwd)
     lv = truth(key)
     return {"key": key, "token": token, "truth": lv, **v, "named_right": v.get("level") == lv,
             "pass_ok": lv == "Pristine" or str(v.get("could_pass_for_pristine", "")).lower() == "no",
-            "clamps_ok": all(c.get("verdict") == "grips" for c in v.get("clamps", []))}
+            "clamps_ok": all(clamp_holds(c) for c in v.get("clamps", []))}
 
 
 def judge(rnd: str, keys: list[str]) -> None:
@@ -824,6 +862,8 @@ def main(argv):
         print(emitter_table())
     elif cmd == "pick":
         pick(Path(args[1]))
+    elif cmd == "selftest-clamp":
+        selftest_clamp()
     else:
         print(__doc__)
 

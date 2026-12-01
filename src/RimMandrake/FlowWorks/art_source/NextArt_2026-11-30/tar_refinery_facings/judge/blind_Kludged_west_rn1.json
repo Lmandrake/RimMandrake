@@ -1,0 +1,47 @@
+{
+ "key": "Kludged_west",
+ "token": "2af5b139",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The tall tank still has an open, jagged hole. Mismatched parts are lashed onto the body: a rust plate held on by a yellow cargo strap, a rag-wrapped hose, rope round a blue barrel, a wooden ladder and a scrap-plank patch, and black tar leaks onto the base. Lit lanterns and cyan base lights show that it partly runs again, so it is past Wrecked but has not been sealed up as Repaired.",
+ "flaws": [],
+ "polish": [
+  "The two lanterns glow with a contained flame inside the glass; they read as lamps, not as fire leaking from the machine, but a strict no-flame rule might question them.",
+  "The black tar puddle and the drip off the base edge run slightly past the plinth at the bottom centre.",
+  "The cyan lights on the base strip are very small at game size."
+ ],
+ "clamps": [
+  {
+   "where": "top of the black hose where it enters the red drum on the tall tank",
+   "thing_1": "the black hose",
+   "thing_2": "the drum's outlet stub",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  },
+  {
+   "where": "lower end of the black hose where it meets the top of the white tank",
+   "thing_1": "the black hose",
+   "thing_2": "the white tank's top nozzle",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [
+  "a yellow cargo strap with a buckle round the tall tank, holding the rusty plate over the hole",
+  "a red and cream rag wrapped round the black hose under the drum",
+  "rope lashed in crossing bands round the blue barrel and its wooden crate",
+  "wire wraps round the copper exhaust pipe on the right",
+  "wire bands round the rust-plank patch on the white tank",
+  "rope lashings on the wooden ladder rungs"
+ ],
+ "_seconds": 18.1,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

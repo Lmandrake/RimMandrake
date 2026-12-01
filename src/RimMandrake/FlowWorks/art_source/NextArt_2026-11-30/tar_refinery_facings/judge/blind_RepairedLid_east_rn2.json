@@ -1,0 +1,40 @@
+{
+ "key": "RepairedLid_east",
+ "token": "161233a1",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is sealed, whole and runs (lit status lights and charge meter), but it carries wrong-colored mends: a bulging rusty orange riveted cap on the end of the horizontal tank, a dented yellow pot with a valve tacked on at the front, and a ring pipe pieced from copper, blue-grey and yellow sections. There is no smoke, leak or open hole, so it reads as mended rather than kludged.",
+ "flaws": [],
+ "polish": [
+  "The cyan LED strips and status lights sit on a riveted steel tank that is otherwise industrial; they mix the eras a little",
+  "The orange patch on the tank end is very saturated and draws the eye more than the main column does",
+  "The square block at the top that the copper elbow enters is not clearly part of anything; it reads as a floating junction box, although it does connect to the pipe"
+ ],
+ "clamps": [
+  {
+   "where": "right side, a T-handle screw clamp over the dark grey plate on the base",
+   "thing_1": "the dark grey cover plate",
+   "thing_2": "the housing or tank top below the cover plate",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  },
+  {
+   "where": "the brackets on the ring pipe round the top of the column, where the colored pipe sections meet the vertical posts",
+   "thing_1": "the ring pipe",
+   "thing_2": "the vertical support post",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 23.7,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

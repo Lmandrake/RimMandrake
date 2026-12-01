@@ -1,0 +1,41 @@
+{
+ "key": "Repaired_north",
+ "token": "bd9c3e4b",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine is whole and working, with no smoke, leaks or holes. It is still visibly mended: a rail ring made of segments in different colours (yellow, blue, orange, grey), boxes in the wrong colours (an olive one and a blue-grey one) bolted onto the clean white tanks, a crude timber crate frame, a copper pipe that doesn't match the rest, and a big C-clamp on the side box. That reads as a repair, not factory-new and not jury-rigged.",
+ "flaws": [],
+ "polish": [
+  "The white tanks with cyan strips are almost spotless, so the repair shows only in the added parts and not on the original body",
+  "The big C-clamp is the strongest 'mended' cue, but it does not clearly press two parts together",
+  "In the small view, the olive box behind the tanks and the crate frame are hard to read",
+  "The left-side crate with drums reads more as storage than as part of the machine"
+ ],
+ "clamps": [
+  {
+   "where": "Large C-clamp on the blue-grey box at front right, between the tall tank and the horizontal drum, with its T-handle screw on top",
+   "thing_1": "cannot",
+   "thing_2": "cannot",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "ornament"
+  },
+  {
+   "where": "Bolted band collar on the left exhaust stack, where the silver elbow chimney meets the rusty brown stack pipe",
+   "thing_1": "the silver elbow chimney",
+   "thing_2": "the rusty brown stack pipe",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 26.3,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

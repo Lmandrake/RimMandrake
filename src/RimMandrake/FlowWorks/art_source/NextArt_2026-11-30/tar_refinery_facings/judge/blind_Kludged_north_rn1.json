@@ -1,0 +1,58 @@
+{
+ "key": "Kludged_north",
+ "token": "16be9d02",
+ "truth": "Kludged",
+ "level": "Kludged",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "industrial",
+ "reads_as_refinery": "yes",
+ "seen": "Holes are still open: a torn gap in the tall column, bullet holes in the right tank and in the blue drum. A rusted plate is only half riveted over the column's tear, and rope lashings, a red rag on the hose, a taped-on CRT computer and loose wires show a forced, unfinished revival rather than a competent repair.",
+ "flaws": [
+  "The pale left tank shows a thin teal streak, which reads faintly like a glow or leak mark but is not clearly smoke or flame",
+  "The base has cyan LED light strips, which clash with the industrial body (minor)"
+ ],
+ "polish": [
+  "The tall column's gaping hole reads dark and deep, so it could carry more interior detail",
+  "The wooden slats hanging under the red drum on top read as clutter and their purpose is unclear",
+  "The hanging lamps glow nicely but their mounts are thin"
+ ],
+ "clamps": [
+  {
+   "where": "Bottom end of the black hose where it meets the top of the left pale tank",
+   "thing_1": "the black hose",
+   "thing_2": "the pipe stub on the tank top",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  },
+  {
+   "where": "Top end of the black hose where it meets the red drum on the tall column",
+   "thing_1": "the black hose",
+   "thing_2": "the drum's inlet stub",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  },
+  {
+   "where": "Silver band at the upper bend of the left hose, next to the rope and red rag",
+   "thing_1": "the black hose",
+   "thing_2": "the metal elbow pipe",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [
+  "Rope lashed crosswise around the blue drum in its wooden frame",
+  "Rope wrapped around the hose bend at the top left, with a red rag tied on",
+  "Yellow ratchet strap with buckle around the tall column, over the patch plate",
+  "Yellow straps around the horizontal right tank",
+  "Tape or cloth wrapped over the top of the CRT computer box",
+  "Wire band around the yellow gas canister"
+ ],
+ "_seconds": 19.5,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

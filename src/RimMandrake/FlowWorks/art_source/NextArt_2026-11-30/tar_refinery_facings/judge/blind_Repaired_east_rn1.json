@@ -1,0 +1,33 @@
+{
+ "key": "Repaired_east",
+ "token": "c4fe897c",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine runs and is sealed, with no smoke, leaks or open holes. But wrong-coloured blue riveted patch plates are bolted over the right side, a rusted copper end cap sits on the dark tank, and a big C-clamp is fixed on: it was mended by someone who did not understand it, not wrecked or kludged.",
+ "flaws": [],
+ "polish": [
+  "The original body mixes riveted industrial tanks, gauges and a red valve wheel with cyan LED strips, green status lights and an LED level bar, so the spacer reading comes only from the lights.",
+  "The rusted orange end cap on the horizontal tank looks more wrecked than mended, beside the otherwise clean body.",
+  "The C-clamp grips only the edge of one blue patch plate, so it does not tell the 'clamp holding the case closed' story.",
+  "The top copper elbow and its bolted box are hard to read at game size."
+ ],
+ "clamps": [
+  {
+   "where": "right side, a large copper C-clamp on the edge of the blue patch plate above the horizontal tank's rusted end cap",
+   "thing_1": "the blue patch plate (the screw pad presses its top face, the lower jaw pad its underside)",
+   "thing_2": "cannot: only the one plate's edge lies between the jaws, no second part",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "ornament"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 27.0,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}

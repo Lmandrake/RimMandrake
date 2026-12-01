@@ -1,0 +1,32 @@
+{
+ "key": "RepairedLid_north",
+ "token": "74ec47b8",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "medium",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "The machine runs with nothing leaking or burning, but its parts don't match. The rail round the tank top is made of mismatched coloured segments, an olive housing bulges out between the tanks, there are rust-blotched blue and grey panels, and a big C-clamp holds the box lid shut, so it reads as mended, not new or kludged.",
+ "flaws": [],
+ "polish": [
+  "The white tank bodies are a little too clean and uniform beside the rusty parts, so the repair story rests on the add-ons more than on patches over damage to the tanks themselves.",
+  "The tank at the top left and its copper elbow pipe look nearly pristine; a visible patch plate there would help the Repaired read.",
+  "At 64 px a cell the C-clamp and the multicoloured rail are readable, but the patchwork on the bulging olive housing is easy to lose."
+ ],
+ "clamps": [
+  {
+   "where": "right side, on top of the blue box in front of the horizontal steel tank",
+   "thing_1": "the grey lid slab on top of the blue box",
+   "thing_2": "the blue box's body / wall under the lid",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 18.6,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": true
+}

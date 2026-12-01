@@ -1,0 +1,40 @@
+{
+ "key": "Repaired_south",
+ "token": "4fa23f4c",
+ "truth": "Repaired",
+ "level": "Repaired",
+ "could_pass_for_pristine": "no",
+ "confidence": "high",
+ "technology": "spacer",
+ "reads_as_refinery": "yes",
+ "seen": "Wrong-coloured riveted plates (rusty orange on the right tank and the left drum's end, a bulging olive plate on the main column) seal the old damage neatly, and a big C-clamp sits on the left box. Every light and display is on, and there is no smoke, flame or open hole, so this reads as mended and running, not kludged.",
+ "flaws": [],
+ "polish": [
+  "The ladder is grey steel above and yellow below, a mismatch that reads as a replaced part but is easy to miss at 64 px a cell",
+  "Lots of small bolt heads and rivet beads turn to noise at game size",
+  "The olive bulge plate on the main column is the clearest 'clumsy extension', but it reads more as an add-on panel than a bulge containing repairs inside"
+ ],
+ "clamps": [
+  {
+   "where": "the large C-clamp on the left, on the blue box beside the dark drum",
+   "thing_1": "cannot",
+   "thing_2": "cannot",
+   "both_jaws_touch": "yes",
+   "screw_tight": "yes",
+   "verdict": "ornament"
+  },
+  {
+   "where": "the band brackets around the long horizontal pipe along the base (about four of them)",
+   "thing_1": "the horizontal pipe",
+   "thing_2": "the base frame",
+   "both_jaws_touch": "yes",
+   "screw_tight": "no screw",
+   "verdict": "holds"
+  }
+ ],
+ "cloth_ties": [],
+ "_seconds": 19.8,
+ "named_right": true,
+ "pass_ok": true,
+ "clamps_ok": false
+}
