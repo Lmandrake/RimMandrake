@@ -1,0 +1,289 @@
+{
+ "scene": "ST6_shock_switch",
+ "status": "PASS",
+ "rows": [
+  {
+   "id": "SC_shock_reach_default_all",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": {
+     "success": true,
+     "action": "get",
+     "field": "shockReach",
+     "fieldKind": "static",
+     "value": "All",
+     "typeIdentity": {
+      "resolvedVia": "GenTypes",
+      "copiesInAppDomain": 1,
+      "assembly": "RimMandrakeGimmeSomeSlack"
+     },
+     "ticksGame": 2,
+     "operation": {
+      "OperationId": "op_c831266d205749f6975015254589c1e0",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 14
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 2
+     }
+    },
+    "note": "read before any poke; a fresh settings file is a SITE fact"
+   }
+  },
+  {
+   "id": "SC_shock_switch_default_on",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "read": {
+     "success": true,
+     "action": "get",
+     "field": "shockOn",
+     "fieldKind": "static",
+     "value": "True",
+     "typeIdentity": {
+      "resolvedVia": "GenTypes(cached)",
+      "copiesInAppDomain": 1,
+      "assembly": "RimMandrakeGimmeSomeSlack"
+     },
+     "ticksGame": 2,
+     "operation": {
+      "OperationId": "op_f3eadde8db2f48a78aae3944e320b1b1",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 5
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 2
+     }
+    },
+    "note": "read before any poke; a fresh settings file is a SITE fact"
+   }
+  },
+  {
+   "id": "SC_shock_reach_three_values",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "seen": {
+     "All": {
+      "floorEnd": true,
+      "fallenWire": true
+     },
+     "OnlyDownedLines": {
+      "floorEnd": false,
+      "fallenWire": true
+     },
+     "Off": {
+      "floorEnd": false,
+      "fallenWire": false
+     }
+    },
+    "want": {
+     "All": {
+      "floorEnd": true,
+      "fallenWire": true
+     },
+     "OnlyDownedLines": {
+      "floorEnd": false,
+      "fallenWire": true
+     },
+     "Off": {
+      "floorEnd": false,
+      "fallenWire": false
+     }
+    }
+   }
+  },
+  {
+   "id": "SC_shock_switch_off_keeps_reach",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "reachRead": {
+     "success": true,
+     "action": "get",
+     "field": "shockReach",
+     "fieldKind": "static",
+     "value": "OnlyDownedLines",
+     "typeIdentity": {
+      "resolvedVia": "GenTypes(cached)",
+      "copiesInAppDomain": 1,
+      "assembly": "RimMandrakeGimmeSomeSlack"
+     },
+     "ticksGame": 203,
+     "operation": {
+      "OperationId": "op_4398cfd258724273982d265dd29d11a9",
+      "Status": "Completed",
+      "Success": true,
+      "DurationMs": 6
+     },
+     "state": {
+      "programState": "Playing",
+      "hasCurrentGame": true,
+      "paused": true,
+      "timeSpeed": "Paused",
+      "tick": 203
+     }
+    },
+    "seen": {
+     "floorEnd": false,
+     "fallenWire": true
+    },
+    "want": {
+     "reach": "OnlyDownedLines",
+     "floorEnd": false,
+     "fallenWire": true
+    }
+   }
+  },
+  {
+   "id": "SC_shock_reach_deck_cord_per_value",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "seen": {
+     "All": {
+      "fell": true,
+      "shocked": true,
+      "shocks": 1
+     },
+     "OnlyDownedLines": {
+      "fell": true,
+      "shocked": true,
+      "shocks": 1
+     },
+     "Off": {
+      "fell": true,
+      "shocked": false,
+      "shocks": 0
+     }
+    },
+    "want": {
+     "All": true,
+     "OnlyDownedLines": true,
+     "Off": false
+    },
+    "collapseRows": {
+     "All": {
+      "status": "PASS",
+      "class": "MOD",
+      "detail": {
+       "cordsDropped": 4,
+       "liveFalls60": 1,
+       "liveFalls360": 1,
+       "liveHalves": 1,
+       "shocks": 1,
+       "victimAt": [
+        152,
+        192
+       ],
+       "hediffs": [
+        "Stab",
+        "HearingLoss",
+        "HearingLoss",
+        "Frail",
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "RM_FallenWireShock"
+       ],
+       "lampDark": true
+      }
+     },
+     "OnlyDownedLines": {
+      "status": "PASS",
+      "class": "MOD",
+      "detail": {
+       "cordsDropped": 4,
+       "liveFalls60": 1,
+       "liveFalls360": 1,
+       "liveHalves": 1,
+       "shocks": 1,
+       "victimAt": [
+        177,
+        192
+       ],
+       "hediffs": [
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "RM_FallenWireShock"
+       ],
+       "lampDark": true
+      }
+     },
+     "Off": {
+      "status": "UNMEASURED",
+      "class": "SITE",
+      "detail": {
+       "cordsDropped": 4,
+       "liveFalls60": 1,
+       "liveFalls360": 1,
+       "liveHalves": 1,
+       "shocks": 0,
+       "victimAt": [
+        202,
+        192
+       ],
+       "hediffs": [
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "Scarification",
+        "Scarification"
+       ],
+       "lampDark": true,
+       "verdictWithheld": "FAIL",
+       "unmeasuredBecause": [
+        {
+         "scope": "COLLAPSE_CORD_SHOCKS_ONCE",
+         "what": "Gimme Some Slack's fallen-wire shock is on",
+         "why": "{'success': True, 'action': 'get', 'field': 'fallenWireShock', 'fieldKind': 'static', 'value': 'False', 'typeIdentity': {'resolvedVia': 'GenTypes(cached)', 'copiesInAppDomain': 1, 'assembly': 'RimMandrakeGimmeSomeSlack'}, 'ticksGame': 1603,",
+         "class": "SITE"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "SCENE_sc_shock_reach",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "rows": {
+     "SC_shock_reach_deck_cord_per_value": [
+      "PASS"
+     ],
+     "SC_shock_reach_default_all": [
+      "PASS"
+     ],
+     "SC_shock_reach_three_values": [
+      "PASS"
+     ],
+     "SC_shock_switch_default_on": [
+      "PASS"
+     ],
+     "SC_shock_switch_off_keeps_reach": [
+      "PASS"
+     ]
+    }
+   }
+  }
+ ]
+}
