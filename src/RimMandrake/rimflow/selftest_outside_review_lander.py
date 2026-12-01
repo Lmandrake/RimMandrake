@@ -214,6 +214,23 @@ def t_the_log_never_loses_a_line():
         check(all(x in got2.split("\n") for x in got.rstrip("\n").split("\n")) and "## CONDUCTOR NOTE" in got2,
               "no line of main's log is removed", got2)
         check("## C" in got2 and got2.count("## B") == 1, "the landing branch's new block is appended once", got2)
+        # a log differing only in its last newline counts as the same lines (nothing written or published)
+        w.branch("D", {LOG: got2.rstrip("\n")})
+        pubs_before = len(w.pubs)
+        code_d, r_d = w.tick()
+        check(code_d == L.OK and len(w.pubs) == pubs_before and LOG not in (r_d.get("writes") or [])
+              and r_d.get("log") is None,
+              "a log differing only in its last newline counts as the same lines",
+              (code_d, r_d.get("status"), r_d.get("log"), r_d.get("writes")))
+        # a landing branch that rewrote its base log gives no entry, and the reading names it
+        base_b_log = get(w.origin, "refs/heads/outside-review/B", LOG) or ""
+        w.branch("E", {LOG: base_b_log.replace("# log", "# REWRITTEN", 1) + "\n\n## E\n- result: CLEAN\n"},
+                 append={REC: rec(5) + "\n"}, start="origin/outside-review/B")
+        code_e, r_e = w.tick()
+        got3 = w.origin_text(LOG)
+        check(code_e == L.OK and r_e["status"] == "landed" and "## E" not in got3
+              and "rewrote" in (r_e.get("log") or "") and "E" in (r_e.get("log") or ""),
+              "a branch that rewrote its log gives no entry and the reading names it", (code_e, r_e.get("log"), got3))
     finally:
         w.done()
 
