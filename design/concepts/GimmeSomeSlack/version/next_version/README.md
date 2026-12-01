@@ -98,3 +98,22 @@ Appended by `RIMMANDRAKE_CLOSE_SLACK_VERSION_ALL_REAL_WORK_ONE_RUN_ONE_CONTEXT` 
   the base); `selftest_gimmesomeslack.py` corner checks (red on the parent, green 5930/5930); live
   `live_probes/cord_entry_pump_live.py` (MOD FAILURE on the first build, SUCCESS on `b1c4092b41`; evidence
   `../evidence/cord_entry_live_20261129/`).
+
+## 0.3.0 opened, 2026-11-30: what his answer took from this list
+
+Appended by the Designer run `RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW` on his scope answer
+(`OWNER:1796104415515303327`, about 9:53 PM PST 2026-11-30: *"EVERYTHING listed there, let's get it all in a small version
+increment."*). No entry above is removed. The 0.3.0 scope is `../VERSION.json`; its bars are `../locked_bars.json`.
+
+- **Patch 0.2.1, power cords into pipe devices at a corner:** in 0.3.0, bar `cord_enters_pipe_device_at_corner` (built at
+  `ac9d96bf60`, `b1c4092b41`). No 0.2.1 opens: his answer put everything in one increment.
+- **One flight for both keep-wires switch values, proven offline:** in 0.3.0 as work that adds no bar (row
+  `T_KEEP_WIRES_OFF_OFFLINE`; the gravship checks fly once after it is green both ways).
+- **A ship-to-ground wire that snaps at take-off:** not 0.3.0 work. It was built and passed in 0.2.0 (bar
+  `ship_to_ground_wire_snaps`); the scope page dropped it as built.
+- **Proper icons, the battery in the four looks:** built and passed in 0.2.0; the scope page dropped them as built.
+- **Delete the review stations nobody reads, re-judge coverage under a calibrated brief:** not 0.3.0 work; the 0.2.0
+  close-out dropped both (above), and the scope page keeps them dropped. The blind round of 0.3.0 judges the new and changed
+  checks with the brief that reads CALIBRATED then.
+- New from the scope page: bars `launch_names_wires_that_snap`, `launch_warning_forgets_unlinked_wire`,
+  `launch_warning_switch_off`, `fallen_wire_curves_onto_ground`, `shock_switch_plain`, `every_switch_off_vanilla_power`.

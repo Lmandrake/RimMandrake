@@ -720,7 +720,7 @@
   },
   {
    "id": "shock_reach_setting",
-   "what": "One Mod Setting for how far shock reaches: None / Only downed lines / All, default All",
+   "what": "Under the 'Live wires can shock' switch, one Mod Setting for how far shock reaches: Only downed lines / All, default All; a save that chose None loads with the switch off.",
    "impl": "absent",
    "search_scope": "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs: only the bool fallenWireShock exists; SwitchFlipChecks.cs flips that bool",
    "proof": "missing",
@@ -729,7 +729,9 @@
    "source": [
     "OWNER:1793996551266756043",
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
-   ]
+   ],
+   "what_0_2_0": "One Mod Setting for how far shock reaches: None / Only downed lines / All, default All",
+   "changed_in": "0.3.0 by his scope answer OWNER:1796104415515303327: the None value moves to the plain switch shock_switch_plain (page entry 'The conversion and Mod Settings')"
   },
   {
    "id": "cords_draw_under_things",
@@ -965,6 +967,141 @@
     "OWNER:1795546467448705900"
    ],
    "note": "his words of 2026-11-24: 'Yes, the wire should snap ship-to-ground. Of course it would.' Offline: AerialSelfTest GravshipLaunch. Live: three flights, in-game visit 4, 2026-11-24. The take-off message was not read live; the code that shows it was read (CompAerialAnchor.cs, NotifyGroundedAtLaunch)."
+  },
+  {
+   "id": "launch_names_wires_that_snap",
+   "what": "Before a gravship launches, its launch dialog names each anchor left on the ground whose overhead power wire to the ship will snap, and says where that anchor stands, so the player can cancel and unlink the wire first. A wire that is already cut, and a wire between two anchors aboard, are not named.",
+   "impl": "absent",
+   "search_scope": "grep of src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs and src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs: the snap is found only at take-off (PostDeSpawn, PlanRemoval) and told after it (NotifyGroundedAtLaunch); no patch of the launch dialog in src/RimMandrake/GimmeSomeSlack/Source",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page entry 'See which wires will snap before launch' (IN). The launch dialog and the take-off use one rule for which wires snap (AerialMath.PlanRemoval)."
+  },
+  {
+   "id": "launch_warning_forgets_unlinked_wire",
+   "what": "After the player cancels a launch and unlinks a wire that was named, the next launch dialog no longer names it.",
+   "impl": "absent",
+   "search_scope": "as launch_names_wires_that_snap: no launch dialog warning exists",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page bar 2. The warning reads the anchors' links each time the dialog opens; nothing is cached."
+  },
+  {
+   "id": "launch_warning_switch_off",
+   "what": "Mod Settings has a 'Warn before wires snap at launch' switch under Overhead lines, on by default; with it off the launch dialog names no wire, and the wires still snap at take-off as before.",
+   "impl": "absent",
+   "search_scope": "grep of src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs: no launch warning field",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page bar 3 and the page's Mod Settings entry (IN)."
+  },
+  {
+   "id": "fallen_wire_curves_onto_ground",
+   "what": "A fallen overhead power wire curves from its anchor down onto open ground and lies there like a loose cable, with no sharp bend where it touches down; only a wall or another blocked cell may force a tight turn, and the cells where the wire can shock a pawn are the cells where it is drawn.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/SectionLayer_RM_AerialGround.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/AerialSelfTest.cs (FallenTouchdown)"
+   ],
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md",
+    "design/concepts/GimmeSomeSlack/version/polish.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page entry 'A fallen wire bends sharply at the ground' (IN). Today: the soft sideways limit and the one-curve drop of 0.2.0; AerialSelfTest FallenTouchdown still records lays that turn sharply where the ground path doubles back at the foot of the drop (polish.md, 2026-11-24). His words on the fall: 'falls straight, turns by about 90 degrees on the ground, and runs straight again, so it reads as a bent rod'."
+  },
+  {
+   "id": "shock_switch_plain",
+   "what": "Mod Settings has a plain 'Live wires can shock' switch, on by default; with it off no live wire or sparking cord end shocks anyone, and with it on again the shocks come back with the reach the player chose before.",
+   "impl": "absent",
+   "search_scope": "grep of src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs and src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs: shock is one three-way choice (None / Only downed lines / All), no on/off",
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page entry 'The conversion and Mod Settings' (IN). A saved None loads as the switch off with the reach All; a saved Only downed lines or All loads as the switch on with that reach. shock_reach_setting changes with it (VERSION.json bars_changed)."
+  },
+  {
+   "id": "every_switch_off_vanilla_power",
+   "what": "With every feature switch of the mod off, the player can load a colony and build, power and use it as in vanilla: power flows through the vanilla conduits, nothing of the mod is drawn, and no error is logged.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py"
+   ],
+   "proof": "missing",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). Page bar 6 and CLAUDE.md §Every mod ships superb Mod Settings ('a game that still works when every switch is off'). The per-switch flips are settings_switch_cleanly; this bar is all switches off at once."
+  },
+  {
+   "id": "cord_enters_pipe_device_at_corner",
+   "what": "A power cord goes into a pipe device such as a pump at a corner of the device, on a diagonal, never through a pipe port, both when the cord comes from beside the device and when a conduit runs under it; a device that declares nothing keeps today's look.",
+   "impl": "present",
+   "impl_evidence": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs",
+    "ITEM:RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE",
+    "commits ac9d96bf60, b1c4092b41"
+   ],
+   "proof": "current",
+   "scope": "opened_by_owner",
+   "scope_source": "OWNER:1796104415515303327",
+   "source": [
+    "OWNER:1796104415515303327",
+    "design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md",
+    "OWNER:1795990737436647888",
+    "OWNER:1795993180778967302",
+    "ITEM:RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE"
+   ],
+   "speaker": "owner",
+   "quote": "Seems like GSS doesn't need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now. EVERYTHING listed there, let's get it all in a small version increment. Or push back.",
+   "note": "0.3.0 MINOR, opened 2026-11-30 on his scope answer (the Conductor's reading: one small version that holds every entry of the page that still has work). The cord fix built for patch 0.2.1 goes inside 0.3.0 by his answer; no 0.2.1 opens. Mixed-mod rule (standing_rulings.md §A need that crosses two mods): Gimme Some Slack owns the contract and the census; FlowWorks declares Corners in its own defs. His words, 2026-11-29: 'The electric cables need to go into pipe devices like pumps that take pipe connections in all directions from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd.' His look: a Gimme Some Slack station on a joint walk with FlowWorks.",
+   "proof_evidence": [
+    "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py green 13/13 (red 13 on the base)",
+    "selftest_gimmesomeslack.py corner checks red on the parent, green 5930/5930",
+    "live_probes/cord_entry_pump_live.py SUCCESS on b1c4092b41, Steve1 2026-11-29 (design/concepts/GimmeSomeSlack/version/evidence/cord_entry_live_20261129/run3_build2_success.json)"
+   ]
   }
  ],
  "contradictions": [

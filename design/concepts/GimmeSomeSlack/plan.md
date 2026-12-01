@@ -80,3 +80,19 @@ is the workshop floor, his pick by card 2026-11-05 (`d_flagship`, OWNER:17939506
 `scene_floor_end_shock` and `scene_shock_reach` in `src/RimMandrake/GimmeSomeSlack/validation.py`, plus the widened
 `scene_shock`, `scene_shock_restring` control, `scene_statics_new_game` load path, `scene_settings` lamp/patch-map/power-pole
 reads, `scene_restring` grounded and jump-to reads and `scene_spans` lamp mast, all under `GSS_SCENES_BUILD_EVERY_CORD_A_FOIL`.
+
+## offline simulation
+
+0.3.0 (2026-11-30): **yes.** The launch rule and the fallen-wire shape have more cases than a live flight or a still
+picture can show, and a flight is slow.
+- Form: the shipped C# (the one `AerialMath.PlanRemoval` that the take-off and the new launch warning share, and the shipped
+  fallen-wire shape) against a fake map and game, in the mod's C# SelfTest (`selftest_gimmesomeslack.py`), and the shipped
+  settings against saved values (`selftest_gss_settings_sweep.py`).
+- Varied: where each anchor stands (aboard, on the ground), each span up or cut, both keep-wires values, the warning and shock
+  switches on and off, saved settings with each old shock reach; for the shape, open and blocked ground, wire lengths,
+  directions, strand counts and shape seeds; the shock cells against the drawn cells, live and dead ends, and the colonist
+  re-stringing that wire.
+- Left out: the real launch dialog, the drawn cable at play zoom and the map transfer at launch. One dialog scene (cancelled,
+  no flight), one look at a fallen wire, and one flight (keep wires on) read those.
+
+Early look: 0.3.0 (the launch dialog that names the wires that will snap, and a fallen wire curving onto open ground beside one a wall turns)

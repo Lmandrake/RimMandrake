@@ -757,6 +757,85 @@
     "drawing_true_to_grid"
    ],
    "why": "a draw-order read at five cells, no play moment a showcase would be built round; its own scene decides it. Added after the lock by his card 2026-11-14 (OWNER:1794721009209581159: the cords bar gets a scene)"
+  },
+  {
+   "capability": "launch_names_wires_that_snap",
+   "by": [
+    "sc_gravship"
+   ],
+   "checks": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "why": "a dialog read beside staged anchors, cancelled each time: no flight and no play moment a showcase is built round. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "launch_warning_forgets_unlinked_wire",
+   "by": [
+    "sc_launch_warns_snapping_wires"
+   ],
+   "checks": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "why": "the second read of the same dialog scene, after an unlink. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "launch_warning_switch_off",
+   "by": [
+    "sc_launch_warns_snapping_wires"
+   ],
+   "checks": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "why": "a switch read in the same dialog scene. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "fallen_wire_curves_onto_ground",
+   "by": [
+    "sc_fallen_wire_curve_look"
+   ],
+   "checks": [
+    "T_FALLEN_CURVE_OFFLINE",
+    "sc_fallen_wire_curve_look"
+   ],
+   "why": "the shape is swept offline over its cases; one staged look at play zoom decides how it reads. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "shock_switch_plain",
+   "by": [
+    "sc_shock_reach"
+   ],
+   "checks": [
+    "T_SHOCK_SWITCH_OFFLINE",
+    "sc_shock_reach"
+   ],
+   "why": "a switch and its saved values, read offline; the existing shock scene reads the crossings. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "every_switch_off_vanilla_power",
+   "by": [
+    "sc_settings"
+   ],
+   "checks": [
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_every_switch_off"
+   ],
+   "why": "one loaded colony with every switch off, not a play moment. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
+  },
+  {
+   "capability": "cord_enters_pipe_device_at_corner",
+   "by": [
+    "sc_cord_entry_pump"
+   ],
+   "checks": [
+    "T_CORD_ENTRY_CENSUS",
+    "T_CORE",
+    "sc_cord_entry_pump"
+   ],
+   "why": "built for patch 0.2.1 and taken into 0.3.0 by his answer; the census and the live probe exist and passed. His look is a Gimme Some Slack station on a joint walk with FlowWorks. New at 0.3.0 (2026-11-30, RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW): the deciding rows are in version/test_table.json; Stage 3 builds the new ones red first."
   }
  ]
 }

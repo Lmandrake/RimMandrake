@@ -1,4 +1,4 @@
-# Gimme Some Slack: the vision (0.1.0, and the 0.2.0 delta below)
+# Gimme Some Slack: the vision (0.1.0, and the 0.2.0 and 0.3.0 deltas below)
 
 Written only from the root paragraph he approved (`record.json` root, OWNER:1793895896496551063), `sheet.md` and his quoted words there. No sentence is inferred. Convergent and Divergent are measured against this text.
 
@@ -24,10 +24,38 @@ Divergent additions, each from his own words; lines 1 to 9 above stay as they ar
     2026-11-20: *"the "change style" really needs some proper icons to represent the different options (true on ALL mods
     that use our style switches)"*).
 12. The wall lamp takes the looks as the standing lamp does (his walk, 2026-11-20: *"the Wall Lamp doesn't even have any
-    yet"*). The battery and the other machines go to a new mod, Machine Looks, by the design pass that he ordered
-    (`design/specs/2026-11-20-vanilla-electrical-art-home/design.md`); they are not in this mod.
+    yet"*). The battery takes the looks too, in this mod, by his order of 2026-11-24 (`OWNER:1795546467448705900`, bar
+    `battery_takes_looks`); the other machines go to a new mod, Machine Looks
+    (`design/specs/2026-11-20-vanilla-electrical-art-home/design.md`).
+13. When a gravship takes off, an overhead wire from the ship to an anchor left on the ground snaps (his words,
+    2026-11-24: *"Yes, the wire should snap ship-to-ground. Of course it would."*).
 
 What 0.2.0 does not change: no new mechanic, so `GUIDING_PRINCIPLES.md` entries 1, 3 and 5 add nothing here. The icons and
 the wall lamp's looks show a real choice the player made (entries 2 and 4). Each look draws only what is wired (line 4).
 Mod Settings: the wall lamp's looks ride the master switch, as the standing lamp's do (off: vanilla art, no restart); the
 whole-line restyle and the icons are parts of the look picker and add no switch; every 0.1.1 switch stays.
+
+## 0.3.0: the vision delta (MINOR, opened 2026-11-30)
+
+A small increment on his scope answer (`OWNER:1796104415515303327`, about 9:53 PM PST 2026-11-30: *"Seems like GSS doesn't
+need a full new version, it's more of an incremental improvement. Agree? If so, let's get that started right now.
+EVERYTHING listed there, let's get it all in a small version increment. Or push back."*). Lines 1 to 13 stay. Every 0.2.0
+bar is kept; `shock_reach_setting` loses its None value to the new switch (line 17).
+
+14. Before a gravship launches, its launch dialog names each anchor left on the ground whose wire to the ship will snap,
+    and where it stands, so the player can cancel and unlink it first. A cut wire and a wire between two anchors aboard are
+    not named. The take-off and the dialog use one rule for which wires snap.
+15. A fallen overhead wire curves down from its anchor and lies on open ground like a loose cable (his words on the fall:
+    *"falls straight, turns by about 90 degrees on the ground, and runs straight again, so it reads as a bent rod"*); only a
+    wall forces a tight turn, and a pawn is shocked only where the wire is drawn.
+16. A power cord goes into a pipe device such as a pump at a corner, on a diagonal, never through a pipe port (his words,
+    2026-11-29: *"The electric cables need to go into pipe devices like pumps that take pipe connections in all directions
+    from diagonals... otherwise they look like they come in through a pipe connector and it looks very odd."*). Gimme Some
+    Slack owns the contract; FlowWorks declares it on its own devices.
+17. Mod Settings gains two plain switches, on by default: *Warn before wires snap at launch* (under Overhead lines) and
+    *Live wires can shock* (the reach choice, Only downed lines or All, under it). With every switch off, a colony loads
+    and uses vanilla power.
+
+What 0.3.0 does not change: the cord's lay, the looks and the overhead lines' behaviour in play. The launch warning and the
+shock switch read the conditions where they act (the ship's footprint and its links; the wire's power), never a biome
+(`GUIDING_PRINCIPLES.md` entries 1 and 2). Work that adds no bar is listed in `VERSION.json` `work_no_bar`.

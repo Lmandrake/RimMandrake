@@ -5,6 +5,9 @@ new version, it's more of an incremental improvement. Agree? If so, let's get th
 there, let's get it all in a small version increment. Or push back."* The Conductor's reading, told to him: one small
 version, 0.3.0, that holds every entry of this page that still has work, with the cord fix inside it and no separate
 0.2.1. The Designer run on `RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW` opens it.
+**Opened 2026-11-30:** 0.3.0 (MINOR) with seven new bars (the launch warning, its unlink and its switch; the fallen wire's
+curve; the plain shock switch; every switch off; the cord at a pipe device's corner), `shock_reach_setting` changed, and the
+single flight, the five close-out findings and the battery art pass as work that adds no bar (`../VERSION.json`).
 
 ## Your decisions
 

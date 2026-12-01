@@ -13,9 +13,16 @@ Lines written after that change:
   lands turned; a battery that touches its run only through another battery does not take the run's look; with the cords master
   switch off the Futuristic switch's glow is not put out; at the Connected reach the look menu marks the run's look as current, for
   a lamp that wears its own look too.
+  **Taken into 0.3.0 (2026-11-30, his scope answer `OWNER:1796104415515303327`) as work that adds no bar**, each of the five;
+  read against the code of 2026-11-30: the files are unchanged since that read, except CompAerialAnchor.cs (1e22ca37eb), read
+  again: the stump still keeps an unturned map offset (launchSnapped, PostSwapMap). Each still holds; the line stays until the
+  0.3.0 builder does it.
 - **Fallen wire, 2026-11-24**: after the soft sideways limit and the one-curve drop, 13 of 640 measured lays still turn over 100
   degrees within 0.15 cell where the ground path doubles back at the foot of the drop (160 before; AerialSelfTest FallenTouchdown).
+  **Taken into 0.3.0 (2026-11-30) as bar `fallen_wire_curves_onto_ground`.**
 - **Battery charge bar, 2026-11-24**: vanilla's yellow charge bar covers each look's gauge window (capture
   st34_battery_four_looks.png in the close-out showings folder); it reads as the battery's meter.
+  **Taken into 0.3.0 (2026-11-30) as art work that adds no bar:** the painted gauge window lined up with the charge bar.
 - **Art judge, 2026-11-24**: the Modern battery's north end face is a little shallower than its east front face; not visible at play
   zoom (infrastructure/state/delegated/2026-11-24/GSS_Close_Battery_SwitchUnlit.json).
+  **Taken into 0.3.0 (2026-11-30) as art work that adds no bar**, with the gauge window above (one art pass on the battery).

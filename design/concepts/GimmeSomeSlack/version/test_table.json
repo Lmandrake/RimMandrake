@@ -2554,7 +2554,8 @@
      "build": "release"
     },
     "by": "testq_blocks.py"
-   }
+   },
+   "changed_in_0_3_0": "Stage 3: the None case becomes the switch off (bar shock_switch_plain); the reach cases stay"
   },
   "sc_restring": {
    "id": "sc_restring",
@@ -8840,6 +8841,232 @@
     "why": "live: this run is offline only",
     "last_live": "PASS 3 of 3 flights (row GS4_ground_wire_snaps_at_launch), ArchBig 2026-11-24, build 1e22ca37eb"
    }
+  },
+  "T_LAUNCH_WARNING_OFFLINE": {
+   "id": "T_LAUNCH_WARNING_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest LaunchWarning",
+   "observes": "the shipped launch rule (the one AerialMath.PlanRemoval that the take-off uses) against a fake map: anchors aboard and on the ground, spans up and cut, both keep-wires values; the warning names exactly the ground anchors whose up span to an anchor aboard will snap, with their cells; a cut span and an aboard-to-aboard span are not named; after an unlink the next read names it no more; with the warning switch off it names none, and the take-off still snaps the same spans. Red first on 0.2.0 (no warning). Planted: a warning that reads its own rule in place of PlanRemoval and names a cut span goes red (bars launch_names_wires_that_snap, launch_warning_forgets_unlinked_wire, launch_warning_switch_off)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "launch_names_wires_that_snap"
+  },
+  "sc_launch_warns_snapping_wires": {
+   "id": "sc_launch_warns_snapping_wires",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "entry": "GS5_launch_dialog_names_snapping_wires",
+   "entry_exists": false,
+   "new": true,
+   "observes": "a launch-ready gravship whose pole is wired to an anchor on the ground, plus a cut span and an aboard-to-aboard span as controls: the launch dialog's actual text names the ground anchor and its cell and names neither control; cancel, unlink the ground wire, open the dialog again: no wire named; relink, turn the warning switch off, open it again: no wire named. No flight: the dialog is cancelled each time",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "why_game": "the launch dialog is Odyssey's own window, drawn only in the running game",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "small list (design/concepts/GimmeSomeSlack/version/small_list.json); entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "launch_names_wires_that_snap",
+   "contract": {
+    "claim": "the launch dialog names the ground anchors whose wires will snap, forgets an unlinked wire, and is silent with its switch off",
+    "entry_point": "gravship_scene.py GS5: a staged launch-ready ship on the small list; the dialog opened by the launch gizmo",
+    "valid_opportunity": "the ship is launch-ready, the ground anchor's span to the ship pole is up, the controls stand as staged",
+    "success": "the three dialog reads are as the claim says",
+    "forbidden_effects": "the ship launches; a link changes that the scene did not change; a new error line in Player.log",
+    "end": "after the third dialog read, the dialog cancelled"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_FALLEN_CURVE_OFFLINE": {
+   "id": "T_FALLEN_CURVE_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest FallenTouchdown",
+   "observes": "the shipped fallen-wire shape on open and blocked ground, swept over wire lengths, directions, strand counts and shape seeds: on open ground no turn sharper than the check's limit at or after the touchdown; beside a wall a tight turn is allowed only where a blocked cell forces it; the shock cells equal the cells under the drawn shape, live and dead ends both, and the colonist re-stringing that wire is still exempt. Red first on 0.2.0 (lays that turn sharply where the ground path doubles back, polish.md 2026-11-24). Planted: the 0.2.0 touchdown put back goes red (bar fallen_wire_curves_onto_ground)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/SectionLayer_RM_AerialGround.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "fallen_wire_curves_onto_ground"
+  },
+  "sc_fallen_wire_curve_look": {
+   "id": "sc_fallen_wire_curve_look",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "entry": "FW_fallen_wire_curves_on_open_ground",
+   "entry_exists": false,
+   "new": true,
+   "observes": "two masts killed on the small list: one wire falls on open ground, one beside a wall that forces a turn; a capture of each at play zoom; a judge that did not make the change reads the open-ground wire as a loose cable with no bent-rod corner, and the walled one as turning only at the wall; the live end sparks and the dead end does not",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/SectionLayer_RM_AerialGround.cs"
+   ],
+   "why_game": "the look of the drawn cable at play zoom is decided by a picture of the running game",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation_aerial.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "fallen_wire_curves_onto_ground",
+   "contract": {
+    "claim": "a fallen wire lies on open ground like a loose cable; only a wall forces a tight turn",
+    "entry_point": "validation_aerial.py FW: two staged spans, each mast killed by the scene",
+    "valid_opportunity": "both wires fell, one on open ground and one beside the wall, and the camera frames each at play zoom",
+    "success": "the judge's reading as the claim says, on both captures",
+    "forbidden_effects": "a shock cell off the drawn wire; a new error line in Player.log",
+    "end": "after the two captures and the judge's reading"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_SHOCK_SWITCH_OFFLINE": {
+   "id": "T_SHOCK_SWITCH_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py",
+   "section": "shock switch",
+   "observes": "the shipped settings against saved values: fresh settings read switch on, reach All; a saved None loads as switch off, reach All; a saved Only downed lines or All loads as switch on with that reach; with the switch off ShockRule answers no shock for every crossing (floor end, fallen wire, deck cord); on again, the saved reach holds. Red first on 0.2.0 (no switch). Planted: a load that drops the reach on a switch flip goes red (bars shock_switch_plain, shock_reach_setting)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "shock_switch_plain"
+  },
+  "sc_every_switch_off": {
+   "id": "sc_every_switch_off",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "entry": "ST5_every_switch_off_vanilla_power",
+   "entry_exists": false,
+   "new": true,
+   "observes": "every feature switch of the mod off on a loaded colony of the small list: a battery, a generator, a lamp and a conduit line built by the scene; the lamp is powered over vanilla conduit, vanilla conduit and lamp art are drawn, no cord, span, strip or spark of the mod is drawn, and Player.log has no new error line; the switches restored after",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/GimmeSomeSlackMod.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+   ],
+   "why_game": "a loaded colony with real power nets runs only in the game",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/validation.py (game up on the gimmesomeslack tier, bridge held)",
+   "command_note": "entry ABSENT until Stage 3 writes it",
+   "built_in_stage": "3",
+   "for_bar": "every_switch_off_vanilla_power",
+   "contract": {
+    "claim": "with every switch off the colony plays as vanilla power",
+    "entry_point": "validation.py ST5 on a loaded small-list colony",
+    "valid_opportunity": "every switch read back off before the build",
+    "success": "the lamp lit over vanilla conduit, nothing of the mod drawn, no new error line",
+    "forbidden_effects": "a mod drawing with its switch off; an exception; a switch left off after the scene",
+    "end": "the switches restored"
+   },
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   }
+  },
+  "T_CORD_ENTRY_CENSUS": {
+   "id": "T_CORD_ENTRY_CENSUS",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py",
+   "observes": "the census of the cord-entry contract on the defs of Gimme Some Slack and FlowWorks: red for a powered item with pipe connections that declares no cord entry, and for a declaration that puts the cord on a pipe port (bar cord_enters_pipe_device_at_corner)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs",
+    "src/RimMandrake/FlowWorks/Defs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cord_entry_census.py",
+   "runs_today": {
+    "ran": true,
+    "result": "PASS",
+    "last": "green 13/13; red 13 on the base",
+    "why": "built for patch 0.2.1 (RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE); its maturation.py red-seen record is owed at Stage 3 if absent"
+   },
+   "built_in_stage": "3",
+   "for_bar": "cord_enters_pipe_device_at_corner"
+  },
+  "sc_cord_entry_pump": {
+   "id": "sc_cord_entry_pump",
+   "kind": "live_minimal",
+   "stage": "6",
+   "tier": "gimmesomeslack",
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
+   "entry": "cord_entry_pump_live",
+   "entry_exists": true,
+   "new": true,
+   "observes": "a FlowWorks pump with a conduit under it and a lead from a conduit beside it, and the vanilla Heater as the undeclared control: the pump's cord meets it at a corner on a diagonal and through no pipe port; the heater draws as before",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/CordEntry.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Core/SnapshotBlock.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/CordEntryExtension.cs"
+   ],
+   "why_game": "the drawn cord at a FlowWorks device needs both mods loaded and the cord layer drawn",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py (game up on a list with both mods, bridge held)",
+   "built_in_stage": "3",
+   "for_bar": "cord_enters_pipe_device_at_corner",
+   "runs_today": {
+    "ran": false,
+    "why": "live: this run is offline only",
+    "last_live": "MOD FAILURE on the first build, SUCCESS on b1c4092b41, Steve1 2026-11-29 (version/evidence/cord_entry_live_20261129/run3_build2_success.json)"
+   }
+  },
+  "T_KEEP_WIRES_OFF_OFFLINE": {
+   "id": "T_KEEP_WIRES_OFF_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "section": "AerialSelfTest GravshipLaunch",
+   "observes": "the keep-wires switch on the value that the one flight does not fly: with it off the aboard span is removed at take-off and the landing skips auto-link; the test also proves the game passes the switch's value into PlanRemoval (the call site reads AerialSettings.keepWiresOnGravship). Planted: a PlanRemoval that ignores the switch goes red, the real code green. Work that adds no bar: once it is green both ways, the gravship checks fly one ship once, keep wires on (study design/specs/2026-11-23-costly-test-acts/one_page.md)",
+   "reads": [
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs",
+    "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
+   ],
+   "new": true,
+   "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+   "runs_today": {
+    "ran": false,
+    "why": "specified at the 0.3.0 opening (2026-11-30); Stage 3 builds it and records it red first (maturation.py red-seen)"
+   },
+   "built_in_stage": "3",
+   "for_bar": "gravship_keeps_connections"
   }
  },
  "bars": [
@@ -9556,7 +9783,8 @@
    "proves_at": "6",
    "decides": [
     "T_SHOCK_RULE_OFFLINE",
-    "sc_shock_reach"
+    "sc_shock_reach",
+    "T_SHOCK_SWITCH_OFFLINE"
    ],
    "supports": [
     "T_DROPPED_CORDS_AERIAL_MASTER_OFFLINE",
@@ -9571,7 +9799,8 @@
    "offline_green_today": true,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
-   "any_decider_runnable_today": true
+   "any_decider_runnable_today": true,
+   "changed_in": "0.3.0 (the None value moves to shock_switch_plain)"
   },
   {
    "id": "cords_draw_under_things",
@@ -10528,14 +10757,16 @@
     "P_M21f_keep_wires_on_gravship_on_setting_state",
     "P_GS1_keep_wires_on_gravship_on_aboard_span_flies",
     "P_GS1_keep_wires_on_gravship_off_aboard_span_taken_down",
-    "P_GS3_auto_link_on_keep_wires_off_span_stays_down"
+    "P_GS3_auto_link_on_keep_wires_off_span_stays_down",
+    "T_KEEP_WIRES_OFF_OFFLINE"
    ],
    "held": [],
    "offline_decides": [],
    "offline_green_today": false,
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
-   "any_decider_runnable_today": true
+   "any_decider_runnable_today": true,
+   "changed_in": "0.3.0 work that adds no bar: one flight, keep wires on, once T_KEEP_WIRES_OFF_OFFLINE is green both ways; the bar's words do not change"
   },
   {
    "id": "owner_change_coils_wires",
@@ -10658,6 +10889,183 @@
    "every_decider_runnable_today": true,
    "any_test_runnable_today": true,
    "any_decider_runnable_today": true
+  },
+  {
+   "id": "launch_names_wires_that_snap",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "supports": [
+    "sc_ship_ground_wire_snaps"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_LAUNCH_WARNING_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "launch_warning_forgets_unlinked_wire",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_LAUNCH_WARNING_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "launch_warning_switch_off",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_LAUNCH_WARNING_OFFLINE",
+    "sc_launch_warns_snapping_wires"
+   ],
+   "supports": [
+    "T_SETTINGS_SWEEP_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_LAUNCH_WARNING_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "fallen_wire_curves_onto_ground",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_FALLEN_CURVE_OFFLINE",
+    "sc_fallen_wire_curve_look"
+   ],
+   "supports": [
+    "T_CORE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_FALLEN_CURVE_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "shock_switch_plain",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_SHOCK_SWITCH_OFFLINE",
+    "sc_shock_reach"
+   ],
+   "supports": [
+    "T_SETTINGS_SWEEP_OFFLINE"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_SHOCK_SWITCH_OFFLINE"
+   ],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "every_switch_off_vanilla_power",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "sc_every_switch_off"
+   ],
+   "supports": [
+    "T_SETTINGS_SWEEP_OFFLINE",
+    "sc_settings"
+   ],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [],
+   "offline_green_today": false,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": false,
+   "any_decider_runnable_today": false,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
+  },
+  {
+   "id": "cord_enters_pipe_device_at_corner",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_CORD_ENTRY_CENSUS",
+    "T_CORE",
+    "sc_cord_entry_pump"
+   ],
+   "supports": [],
+   "held": [
+    "OWNER.jsonl#OWNER:1796104415515303327"
+   ],
+   "offline_decides": [
+    "T_CORD_ENTRY_CENSUS",
+    "T_CORE"
+   ],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true,
+   "any_decider_runnable_today": true,
+   "new_in": "0.3.0",
+   "covered_by_leaves": []
   }
- ]
+ ],
+ "opened_0_3_0": {
+  "at": "2026-11-30",
+  "by": "Designer run RIMMANDRAKE_OPEN_SLACK_ZERO_THREE_SMALL_INCREMENT_HE_SAID_NOW",
+  "note": "rows marked new: true with built_in_stage 3 are specified, not built; Stage 3 builds each and records it red first (maturation.py red-seen). The cord rows were built for patch 0.2.1 and passed. The table's version field moves with VERSION.json at the lock.",
+  "scope": "his scope answer OWNER:1796104415515303327 (about 9:53 PM PST 2026-11-30): one small version that holds every entry of design/concepts/GimmeSomeSlack/version/next_version/scope_proposal_0.3.0.md that still has work"
+ }
 }
