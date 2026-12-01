@@ -1024,3 +1024,10 @@ Outcome: CLEAN
 - what: Read all three files whole and verified every assertion of `selftest_fw_join_girth.py` and `girth_fit.build` directly against `origin/main` PNG blobs (all 6 Scrapper/Industrial/Futuristic Flange and Coupler rings plus Modern Flange and Coupler match `build` pixel-for-pixel, fail on `orig/`, pass installed within `[1.3*BORE, pump]`, fail on the fat can-fail bound, and keep identical opaque columns). Marked all three files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: slim sparse checkout omits `*.png` on disk so `selftest_fw_join_girth.py` raises `FileNotFoundError` directly; verified exact pixel and geometry checks against `origin/main` git blobs.
+
+## RIMMANDRAKE_READ_FIX_20242A007A_WITH_FRESH_EYES   Tue Dec  1 10:34:42 PST 2026
+- files: src/RimMandrake/FlowWorks/Tools/selftest_fw_offline_art.py
+- result: CLEAN
+- what: Read `selftest_fw_offline_art.py` whole (733 lines) and verified `parity()` passes against C# (`LiquidJoinRule.cs`, `HoseMath.cs`) and `latest_live_art_sha()` matches the `origin/main` blobs for all 6 Modern hose reels, Modern pump, and all 4 sprinkler heads byte-for-byte. All sections retain can-fail controls, Modern reel C is pinned to the art ledger with a `firehose_reel.build` can-fail check, and `modern_blue_parts` skips reels cleanly. Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: slim sparse checkout omits `*.png` on disk so full pixel-render sections raise `FileNotFoundError`; verified `parity()` and art-ledger SHA matches directly against `origin/main` git blobs.
