@@ -1,12 +1,13 @@
 {
  "_view": {
-  "body_sha256": "b09b5260869124ac19ed29c6f9a61aa9020a7180589079a975d1973e830fb442",
+  "body_sha256": "d5db6d81d7c261f854d11d8a4d571a98087fba887ba5090d9e19810600cfb1ef",
   "reducer": 1,
   "shards": {
    "BACKFILL": 447574,
    "DISPATCH": 23308,
    "HOLDER.run-1794828190": 994,
    "HOLDER.run-1796106785": 5457,
+   "HOLDER.run-1796126506": 1164,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037
   }
@@ -922,11 +923,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1796106785",
-   "done": "Stage 3 batch: every_switch_off, cord_enters_pipe_device_at_corner, fallen_wire_curves_onto_ground and the three launch-warning bars built, red seen and run live; test table maker keeps hand-set fields; bars not runnable 7 -> 2 (journal 2026-11-30/12-01 entries); last publish 1ee76fdbb0",
-   "next": "Build T_SHOCK_SWITCH_OFFLINE and the plain shock switch (shock_switch_plain, shock_reach_setting), then remake the test table",
-   "ruled_out": "the FW live look cannot tell the planted no-unkink build on one scene; the offline sweep decides. T_FW_PIT_DRAW_CENSUS red is FlowWorks art he picked (filed)",
-   "ts": "2026-12-01T11:39:24Z"
+   "by": "HOLDER.run-1796126506",
+   "done": "Triage: PIPELINE DEFECT, no stall. Builder took not-runnable bars 7 -> 2; its table fix exposed shock_reach_setting, which progressed() misread as a rename. Rule fixed at 320ce19d60; last two bars filed as RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT.",
+   "next": "Build the plain shock switch and T_SHOCK_SWITCH_OFFLINE red first, then remake the test table (RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT)",
+   "ruled_out": "STOPPED EARLY and TOO BIG: the builder closed its 4-bar batch; shock_switch_plain was outside it and shock_reach_setting was falsely runnable before",
+   "ts": "2026-12-01T12:25:37Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1130,7 +1131,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 685,
+  "events": 687,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3588,7 +3589,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-01T12:02:30Z",
+   "last": "2026-12-01T12:25:37Z",
    "lease": "run-1796126506",
    "released": false,
    "token": 9
@@ -3608,6 +3609,7 @@
    "DISPATCH",
    "HOLDER.run-1794828190",
    "HOLDER.run-1796106785",
+   "HOLDER.run-1796126506",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890"
   ],

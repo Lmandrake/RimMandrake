@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":23308,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=dc899d2fdade92f19dee7cc17c7cad76993973b375eeaeeb489f4d0a93368a7d -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":447574,"DISPATCH":23308,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037} body_sha256=19329cf22bdb7ae18b9ad1b0ad88f6ab2e4f1f46988bcf0c68de260215fe3f11 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.3.0 · stage offline_build · 685 events in 6 shards · reducer 1
-holder lease run-1796126506, token 9, last active 2026-12-01T12:02:30Z
+version 0.3.0 · stage offline_build · 687 events in 7 shards · reducer 1
+holder lease run-1796126506, token 9, last active 2026-12-01T12:25:37Z
 holder session 18a0c1e9-d471-4254-a766-ca303b1027ec, context 709479 of ceiling 400000 — ROTATE DUE
 
-## Last checkpoint (HOLDER.run-1796106785, 2026-12-01T11:39:24Z)
-- done: Stage 3 batch: every_switch_off, cord_enters_pipe_device_at_corner, fallen_wire_curves_onto_ground and the three launch-warning bars built, red seen and run live; test table maker keeps hand-set fields; bars not runnable 7 -> 2 (journal 2026-11-30/12-01 entries); last publish 1ee76fdbb0
-- next: Build T_SHOCK_SWITCH_OFFLINE and the plain shock switch (shock_switch_plain, shock_reach_setting), then remake the test table
-- ruled out: the FW live look cannot tell the planted no-unkink build on one scene; the offline sweep decides. T_FW_PIT_DRAW_CENSUS red is FlowWorks art he picked (filed)
+## Last checkpoint (HOLDER.run-1796126506, 2026-12-01T12:25:37Z)
+- done: Triage: PIPELINE DEFECT, no stall. Builder took not-runnable bars 7 -> 2; its table fix exposed shock_reach_setting, which progressed() misread as a rename. Rule fixed at 320ce19d60; last two bars filed as RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT.
+- next: Build the plain shock switch and T_SHOCK_SWITCH_OFFLINE red first, then remake the test table (RIMMANDRAKE_BUILD_SLACK_SHOCK_SWITCH_TWO_BARS_LEFT)
+- ruled out: STOPPED EARLY and TOO BIG: the builder closed its 4-bar batch; shock_switch_plain was outside it and shock_reach_setting was falsely runnable before
 
 ## Open findings (83)
 (claimed fixes, awaiting a judge, on one line each with the oldest 40 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -352,6 +352,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 40 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars)
-- the full history: 685 events (views/history.md; never read whole)
+- the full history: 687 events (views/history.md; never read whole)
 
-cursor: t=2026-12-01T12:02:44Z.1796126564293308013 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T12:02:44Z.1796126564293308013 prints what changed after this packet)
+cursor: t=2026-12-01T12:25:37Z.1796127937667059824 (modledger.py since --mod GimmeSomeSlack t=2026-12-01T12:25:37Z.1796127937667059824 prints what changed after this packet)
