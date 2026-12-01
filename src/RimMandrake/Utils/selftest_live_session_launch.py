@@ -25,3 +25,25 @@ with patch.object(L,'running',return_value=True):
     assert L.wait_for_process(180,c.now,c.sleep)
     assert c.t==0
 print('PASS an already-created process is immediately ready for the bridge wait')
+
+with patch.object(L, "running", return_value=True), patch.object(L.game_instance, "stop", return_value=(1, "taskkill failed")), \
+        patch.object(L.time, "sleep", side_effect=AssertionError("waited after a refused stop")):
+    try:
+        L.stop_game()
+    except SystemExit as exc:
+        assert "taskkill failed" in str(exc)
+    else:
+        raise AssertionError("stop failure passed")
+
+cmd = ["--mod", "Fixture", "--tier", "fixture", "--plan", "fixture.py", "--deploy-mod", "Fixture"]
+with patch.object(sys, "argv", ["live_session.py", *cmd]), patch.object(L, "own_hold", return_value=True), \
+        patch.object(L, "stop_game"), patch.object(L.glob, "glob", return_value=["saved"]), \
+        patch.object(L, "sh", side_effect=[(0, "held"), (0, "composed"), (1, "deploy failed")]), \
+        patch.object(L, "launch_and_wait", side_effect=AssertionError("launched after failed deploy")):
+    try:
+        L.main()
+    except SystemExit as exc:
+        assert "deploy failed" in str(exc)
+    else:
+        raise AssertionError("failed deploy passed")
+print("PASS stop and deploy failures cannot start a proof")

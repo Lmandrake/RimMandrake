@@ -8,13 +8,11 @@ The lint (lint_calls.py) checks every literal bridge call against it, offline.
 REFRESH (only the bridge holder may run --live; --from-census is offline):
     python3 tool_schemas.py --from-census <file> [--supplement-csharp <dir>]
     python.exe tool_schemas.py --live [--supplement-csharp <dir>]
-    python3 tool_schemas.py --supplement-only <dir>     offline: last snapshot + C# [Tool]s (selftest_lint_calls
-                                                         fails while any source [Tool] is missing)
+    python3 tool_schemas.py --supplement-only <dir>     offline: last snapshot with current companion schemas
 `--list-tools` prints {"count": N, "tools": [{name, parameters:[{name,required}], inputSchema}]}.
 Required = parameters flagged required, plus inputSchema.required.
---supplement-csharp adds [Tool] methods a census lacks (a census can predate a DLL build);
-those entries carry "source": "csharp" and take required = parameters with no `= default`.
-A fresh --live refresh makes the supplement unnecessary; run it without the flag.
+--supplement-csharp replaces the companion's owned entries with declarations from the C# source.
+The last live census supplies schemas for the other providers.
 """
 import json
 import os
@@ -44,10 +42,11 @@ def build(census, source):
     return {"_source": source, "tools": dict(sorted(tools.items()))}
 
 
-def _skip_string(src, i):
-    """src[i] == '"'. Return index just past the literal (handles @"..." verbatim and \\ escapes)."""
+def _skip_literal(src, i):
+    """Index just past a string or character literal."""
     n = len(src)
-    if i > 0 and src[i - 1] == "@":
+    quote = src[i]
+    if quote == '"' and i > 0 and src[i - 1] == "@":
         i += 1
         while i < n:
             if src[i] == '"':
@@ -58,7 +57,7 @@ def _skip_string(src, i):
             i += 1
         return n
     i += 1
-    while i < n and src[i] != '"':
+    while i < n and src[i] != quote:
         i += 2 if src[i] == "\\" else 1
     return i + 1
 
@@ -69,14 +68,10 @@ def _balanced(src, i, open_c="(", close_c=")"):
     n = len(src)
     while i < n:
         c = src[i]
-        if c == '"':
-            i = _skip_string(src, i)
+        if c in ('"', "'"):
+            i = _skip_literal(src, i)
             continue
-        if c == "'":
-            i += 1
-            while i < n and src[i] != "'":
-                i += 2 if src[i] == "\\" else 1
-        elif c == open_c:
+        if c == open_c:
             depth += 1
         elif c == close_c:
             depth -= 1
@@ -90,8 +85,8 @@ def _split_top(text):
     parts, depth, cur, i, n = [], 0, [], 0, len(text)
     while i < n:
         c = text[i]
-        if c == '"':
-            j = _skip_string(text, i)
+        if c in ('"', "'"):
+            j = _skip_literal(text, i)
             cur.append(text[i:j])
             i = j
             continue
@@ -112,49 +107,62 @@ def _split_top(text):
 _SIG = re.compile(r"\b(?:public|internal)\s+(?:static\s+)?(?:async\s+)?[\w<>\[\],.? ]+?\s+\w+\s*\(")
 
 
+# Keep strings and characters intact while removing comments, including commented-out tool attributes.
+_LEX = re.compile(r"""//[^\n]*|/\*.*?\*/|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", re.S)
+_DEFAULT = re.compile(r"\bDefaultValue\s*=")
+COMPANION_NAMESPACES = ("jawa/", "deepfire/")
+
+
 def parse_csharp(src):
-    """[Tool("ns/name")] methods -> {name: {parameters, required}}. Required = no `= default`."""
+    """[Tool("ns/name")] methods -> {name: {parameters, required}}."""
+    src = _LEX.sub(lambda m: " " if m[0].startswith("/") else m[0], src)
     tools = {}
     for m in re.finditer(r'\[Tool\(\s*"([A-Za-z_]+/[A-Za-z0-9_]+)"', src):
         sig = _SIG.search(src, _balanced(src, src.index("(", m.start())))
         if not sig:
             continue
         end = _balanced(src, sig.end() - 1)
-        plist = re.sub(r"\s+", " ", src[sig.end():end - 1])
+        plist = src[sig.end():end - 1]
         params, required = [], []
         for part in _split_top(plist):
+            optional = False
             while part.startswith("["):
-                part = part[_balanced(part, 0, "[", "]"):].strip()
+                attr_end = _balanced(part, 0, "[", "]")
+                attr = part[:attr_end]
+                if attr.startswith("[ToolParameter"):
+                    optional |= bool(_DEFAULT.search(_LEX.sub(" ", attr)))
+                part = part[attr_end:].strip()
             decl = part.split("=", 1)[0].strip()
             if not decl or any(t in decl for t in _SKIP_TYPES):
                 continue
             name = decl.split()[-1]
             params.append(name)
-            if "=" not in part:
+            if "=" not in part and not optional:
                 required.append(name)
         tools[m.group(1)] = {"parameters": sorted(params), "required": sorted(required), "source": "csharp"}
     return tools
 
 
+def companion_entry(name, spec):
+    return name.startswith(COMPANION_NAMESPACES) or spec.get("source") == "csharp"
+
+
 def supplement_csharp(snap, directory):
-    added = []
+    declared = {}
     for fn in sorted(os.listdir(directory)):
-        if not fn.endswith(".cs"):
-            continue
-        with open(os.path.join(directory, fn), encoding="utf-8", errors="replace") as f:
-            for name, spec in parse_csharp(f.read()).items():
-                if name not in snap["tools"]:
-                    snap["tools"][name] = spec
-                    added.append(name)
-                else:
-                    # The census flags `required` false for our [Tool]s whose C# parameter has
-                    # no default (MEASURED: bill_list thingId), so merge: params = union
-                    # (source may be newer than the deployed DLL), required = C# no-default.
-                    cur = snap["tools"][name]
-                    cur["parameters"] = sorted(set(cur["parameters"]) | set(spec["parameters"]))
-                    cur["required"] = sorted(set(cur["required"]) | set(spec["required"]))
-    snap["tools"] = dict(sorted(snap["tools"].items()))
-    return added
+        if fn.endswith(".cs"):
+            with open(os.path.join(directory, fn), encoding="utf-8") as f:
+                declared.update(parse_csharp(f.read()))
+    if not declared:
+        raise ValueError("no companion [Tool] declarations found in %s" % directory)
+    before = snap["tools"]
+    other = {name: spec for name, spec in before.items() if not companion_entry(name, spec)}
+    for name, spec in declared.items():
+        if name in before and before[name].get("source") != "csharp" and name.startswith(COMPANION_NAMESPACES):
+            # The live census has seen this tool. The snapshot header describes the source of its shape.
+            spec.pop("source")
+    snap["tools"] = dict(sorted((other | declared).items()))
+    return sorted(declared.keys() - before.keys())
 
 
 def save(snap):
@@ -180,7 +188,7 @@ def main(argv):
         out = subprocess.run([sys.executable, CLIENT, "--list-tools"], capture_output=True, text=True, check=True).stdout
         snap = build(json.loads(out), "live bridge --list-tools, %s" % today)
     elif len(argv) >= 3 and argv[1] == "--supplement-only":
-        # offline refresh: keep the last live census, add/merge every [Tool] declared in the C# source
+        # offline refresh: keep the last live census for other providers
         snap = load()
         argv = argv[:1] + ["--supplement-csharp", argv[2]]
     else:
@@ -188,11 +196,9 @@ def main(argv):
         return 2
     if "--supplement-csharp" in argv:
         d = argv[argv.index("--supplement-csharp") + 1]
-        added = supplement_csharp(snap, d)
-        snap["_source"] += ("; +%d tools from C# [Tool] attributes in %s "
-                            "(source=csharp: not yet seen in a live census); for tools in both, "
-                            "params are the union and required adds every C# parameter with no default"
-                            % (len(added), d.replace("\\", "/")))
+        supplement_csharp(snap, d)
+        snap["_source"] = snap["_source"].split("; +", 1)[0].split("; companion schemas", 1)[0]
+        snap["_source"] += "; companion schemas from C# [Tool] declarations in " + d.replace("\\", "/")
     save(snap)
     print("wrote %s: %d tools (%s)" % (SNAPSHOT, len(snap["tools"]), snap["_source"]))
     return 0

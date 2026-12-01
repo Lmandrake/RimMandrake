@@ -62,8 +62,10 @@ def check_loaded_not_zombie(s):
         return Check("game_loaded", FAIL, "get_game_info answered with no ticksGame -- loaded-looking "
                      "ZOMBIE state (aborted load); success flags prove nothing")
     mi, err = _safe(s.call, "jawa/map_info")
-    if err or not (mi or {}).get("success") or not mi.get("sizeX") or not mi.get("sizeZ"):
-        return Check("game_loaded", FAIL, "ticksGame=%s but jawa/map_info gave no map (%s)" % (t1, err or mi))
+    if err or not isinstance(mi, dict):
+        return Check("game_loaded", UNMEASURED, "jawa/map_info unreadable: %s" % (err or mi))
+    if not mi.get("success") or not mi.get("sizeX") or not mi.get("sizeZ"):
+        return Check("game_loaded", FAIL, "ticksGame=%s but jawa/map_info gave no map (%s)" % (t1, mi))
     return Check("game_loaded", PASS, "ticksGame=%s map=%sx%s" % (t1, mi["sizeX"], mi["sizeZ"]))
 
 
@@ -95,27 +97,23 @@ def check_paused(s, fix=False, settle=0.15):
         a = _ticks(s)
         time.sleep(settle)
         b = _ticks(s)
-        return a, b
-    # _safe returns (None, err) when the probe raises: unpack only a real pair, so a
-    # transport error reads UNMEASURED instead of crashing the whole preflight.
-    r, err = _safe(probe)
-    a, b = r if r else (None, None)
-    if err or a is None or b is None:
-        return Check("paused", UNMEASURED, "ticksGame unreadable: %s" % err)
-    if a == b:
-        return Check("paused", PASS, "ticksGame frozen at %s over two reads" % a)
-    if not fix:
-        return Check("paused", FAIL, "ticksGame moved %s -> %s" % (a, b))
+        status = s.call("rimbridge/get_bridge_status")
+        state = (status or {}).get("state") or {}
+        paused = state.get("paused")
+        if a is None or b is None or type(paused) is not bool:
+            return Check("paused", UNMEASURED, "tick or pause state unreadable")
+        return Check("paused", PASS if paused and a == b else FAIL, "paused=%s; ticksGame %s -> %s" % (paused, a, b))
+
+    first, err = _safe(probe)
+    if err:
+        return Check("paused", UNMEASURED, "clock read failed: %s" % err)
+    if first.status != FAIL or not fix:
+        return first
     _, err = _safe(s.call, "rimworld/pause_game", pause=True)
     if err:
         return Check("paused", UNMEASURED, "pause_game raised: %s" % err)
-    r, err = _safe(probe)
-    a2, b2 = r if r else (None, None)
-    if err or a2 is None or b2 is None:
-        return Check("paused", UNMEASURED, "ticksGame unreadable after pause_game: %s" % err)
-    if a2 == b2:
-        return Check("paused", PASS, "was running; paused and PROVED frozen at %s" % a2)
-    return Check("paused", FAIL, "pause_game reported success but ticks still moving (%s -> %s)" % (a2, b2))
+    after, err = _safe(probe)
+    return after if err is None else Check("paused", UNMEASURED, "clock read after pause failed: %s" % err)
 
 
 def check_dev_god(s, need_dev=True, need_god=False, fix=False):
@@ -127,28 +125,24 @@ def check_dev_god(s, need_dev=True, need_god=False, fix=False):
         pr, perr = _safe(s.call, "jawa/prefs")
         if not perr and isinstance((pr or {}).get("after"), dict) and "devMode" in pr["after"]:
             info["devModeEnabled"] = pr["after"]["devMode"]
-    out, status = [], PASS
+    out, statuses = [], []
     for label, key, need in (("dev", "devModeEnabled", need_dev), ("god", "godMode", need_god)):
         if not need:
             continue
-        if key not in (info or {}):
-            return Check("dev_god_mode", UNMEASURED, "get_game_info has no %r field" % key)
-        if info[key]:
-            out.append("%s on" % label)
-        elif label == "god" and fix and "rimworld/set_god_mode" in s.tools:
-            _, serr = _safe(s.call, "rimworld/set_god_mode", enabled=True)
-            if serr:
-                return Check("dev_god_mode", UNMEASURED, "set_god_mode raised: %s" % serr)
-            again, _ = _safe(s.call, "rimworld/get_game_info")
-            if (again or {}).get(key):
-                out.append("god on (set + re-read)")
+        value = info.get(key)
+        if value is False and label == "god" and fix and "rimworld/set_god_mode" in s.tools:
+            _, err = _safe(s.call, "rimworld/set_god_mode", enabled=True)
+            if not err:
+                again, err = _safe(s.call, "rimworld/get_game_info")
+                value = (again or {}).get(key)
             else:
-                status = FAIL
-                out.append("god set_god_mode reported success, re-read says OFF")
-        else:
-            status = FAIL
-            out.append("%s OFF" % label)
-    return Check("dev_god_mode", status, "; ".join(out) or "not required")
+                value = None
+            if err:
+                out.append("god mode could not be set or read back: %s" % err)
+        statuses.append(PASS if value is True else FAIL if value is False else UNMEASURED)
+        out.append("%s %s" % (label, "on" if value is True else "OFF" if value is False else "unreadable"))
+    status = FAIL if FAIL in statuses else UNMEASURED if UNMEASURED in statuses else PASS
+    return Check("dev_god_mode", status, ", ".join(out) or "not required")
 
 
 def modlist_fingerprint(config_path=None):
@@ -163,6 +157,10 @@ def modlist_fingerprint(config_path=None):
     return hashlib.sha256("\n".join(ids).encode()).hexdigest(), ids
 
 
+def _package_id(value):
+    return value.lower().removesuffix("_steam")
+
+
 def check_modlist(expect_sha=None, expect_ids=(), config_path=None):
     """READ-ONLY. ModsConfig describes the NEXT load, not the running game
     (memory: modsconfig-describes-the-next-load) -- so a pass here is evidence about the
@@ -171,7 +169,8 @@ def check_modlist(expect_sha=None, expect_ids=(), config_path=None):
         sha, ids = modlist_fingerprint(config_path)
     except Exception as ex:
         return Check("modlist", UNMEASURED, "ModsConfig unreadable (%s: %s)" % (type(ex).__name__, ex))
-    missing = [i for i in (e.lower() for e in expect_ids) if i not in ids]
+    have = {_package_id(i) for i in ids}
+    missing = [i for i in expect_ids if _package_id(i) not in have]
     ev = "%d active, sha256 %s (disk = NEXT load, not proof of the running list)" % (len(ids), sha[:16])
     if missing:
         return Check("modlist", FAIL, "expected ids not active: %s; %s" % (missing, ev))
@@ -240,8 +239,8 @@ def check_needed_mods(s, need):
     ids, bad = _running_ids(s, "needed_mods")
     if bad:
         return bad
-    have = {i.lower() for i in ids}
-    lost = [i for i in need if i.lower() not in have]
+    have = {_package_id(i) for i in ids}
+    lost = [i for i in need if _package_id(i) not in have]
     if lost:
         return Check("needed_mods", UNMEASURED, "not in the running load: %s (running %d mods; this proof needs %d)"
                      % (", ".join(lost[:8]), len(ids), len(need)))
@@ -282,7 +281,10 @@ def check_running_list(s, list_path=None):
 
 def _tree(root, skip_big=("Textures",)):
     out = {}
-    for dp, dn, fn in os.walk(root):
+    def unreadable(error):
+        raise error
+
+    for dp, dn, fn in os.walk(root, onerror=unreadable):
         for f in fn:
             if f.endswith((".srchash", ".pdb")):
                 continue
@@ -355,7 +357,10 @@ def check_deployed(mod_dir, deployed_dir):
     if not os.path.isdir(deployed_dir):
         return Check("deployed_matches_repo", FAIL, "not deployed: %s" % deployed_dir)
     held = os.path.join(mod_dir, "DEPLOY_HOLD.txt")
-    a, b = _tree(mod_dir), _tree(deployed_dir)
+    try:
+        a, b = _tree(mod_dir), _tree(deployed_dir)
+    except OSError as ex:
+        return Check("deployed_matches_repo", UNMEASURED, "cannot read deploy tree: %s" % ex)
     # deploy_custom_mods.py never ships these (its `skip :` line), so their absence is not drift.
     a = {k: v for k, v in a.items()
          if not (set(k.replace("\\", "/").split("/")[:-1]) & _DEPLOY_SKIP_DIRS)
@@ -363,11 +368,13 @@ def check_deployed(mod_dir, deployed_dir):
     if os.path.isfile(held):
         hold = {l.strip() for l in open(held, encoding="utf-8", errors="replace") if l.strip()}
         a = {k: v for k, v in a.items() if k not in hold}
-    diff = sorted(k for k in a if a.get(k) != b.get(k))
-    diff = [k for k in diff if k != "DEPLOY_HOLD.txt"]
-    diff = _explain_deploy_transforms(mod_dir, diff, b)
+    extras = sorted(k for k in b.keys() - a.keys() if k.lower().endswith((".xml", ".dll")))
+    diff = sorted(k for k in a if k != "DEPLOY_HOLD.txt" and (k not in b or a[k] != b[k]))
+    diff = _explain_deploy_transforms(mod_dir, diff, b) + extras
     if diff:
         return Check("deployed_matches_repo", FAIL, "%d file(s) differ/missing, e.g. %s" % (len(diff), diff[:5]))
+    if any(a[k] is None or b.get(k) is None for k in a if k != "DEPLOY_HOLD.txt"):
+        return Check("deployed_matches_repo", UNMEASURED, "one or more files could not be read")
     return Check("deployed_matches_repo", PASS, "%d files identical (textures by size)" % len(a))
 
 
@@ -376,16 +383,19 @@ def check_area_clear(s, rect, allow_defs=()):
     if "jawa/list_things" not in s.tools:
         return Check("area_clear", UNMEASURED, "jawa/list_things absent")
     r, err = _safe(s.call, "jawa/list_things", rect=rect)
-    if err or "things" not in (r or {}):
+    if err or not isinstance(r, dict) or r.get("success") is not True or not isinstance(r.get("things"), list):
         return Check("area_clear", UNMEASURED, "list_things unreadable: %s %s" % (err, str(r)[:120]))
     p, err2 = _safe(s.call, "jawa/list_pawns", rect=rect)
-    if err2 or "pawns" not in (p or {}):
+    if err2 or not isinstance(p, dict) or p.get("success") is not True or not isinstance(p.get("pawns"), list):
         return Check("area_clear", UNMEASURED, "list_pawns unreadable: %s" % err2)
-    stray = [t.get("defName") for t in r["things"] if t.get("defName") not in allow_defs]
+    defs = [t.get("def") for t in r["things"] if isinstance(t, dict)]
+    stray = [name for name in defs if isinstance(name, str) and name not in allow_defs]
     if stray or p["pawns"]:
         return Check("area_clear", FAIL, "%d thing(s) %s, %d pawn(s) inside %s" % (
             len(stray), sorted(set(stray))[:6], len(p["pawns"]), rect))
-    return Check("area_clear", PASS, "rect %s empty (things+pawns)" % rect)
+    if r.get("isCompleteList") is not True or len(defs) != len(r["things"]) or not all(isinstance(name, str) for name in defs):
+        return Check("area_clear", UNMEASURED, "list_things returned an incomplete or unreadable census")
+    return Check("area_clear", PASS, "rect %s clear of pawns and unallowed things" % rect)
 
 
 def run_preflight(s, mod_dirs=(), expect_ids=(), expect_sha=None, need_dev=True, need_god=False,

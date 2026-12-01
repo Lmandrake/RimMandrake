@@ -24,6 +24,7 @@ import glob
 import os
 import re
 import shutil
+import shlex
 import subprocess
 import sys
 import time
@@ -60,11 +61,13 @@ def stop_game():
     if not running():
         return say("1 stop", "game not running")
     try:
-        game_instance.stop()
-    except game_instance.Blind as e:
+        rc, out = game_instance.stop()
+    except (game_instance.Blind, game_instance.Refused) as e:
         sys.exit("[1 stop] %s (nothing stopped)" % e)
-    t0 = time.time()
-    while running() and time.time() - t0 < 90:
+    if rc != 0:
+        sys.exit("[1 stop] %s" % out)
+    t0 = time.monotonic()
+    while running() and time.monotonic() - t0 < 90:
         time.sleep(2)
     if running():
         sys.exit("[1 stop] game still running after 90 s (not force-killing)")
@@ -90,23 +93,19 @@ def launch_and_wait(budget=None):
         budget = profile["process_to_bridge_deadline_s"]
     import logwait
     cursor = logwait.LogCursor(PLAYER_LOG)     # before the launch, so the last session's token cannot answer
-    if game_instance.current() != game_instance.DEFAULT:        # Steam's launch can only ever start game a
-        try:
-            rc, out = game_instance.launch()
-        except (game_instance.Refused, game_instance.Blind) as e:
-            sys.exit("[4 launch] %s" % e)
-        if rc != 0:
-            sys.exit("[4 launch] %s" % out)
-    else:       # through Steam, or directly when Steam refuses beside game b (RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B)
-        try:
-            game_instance.fire_a()
-        except (game_instance.Refused, game_instance.Blind) as e:
-            sys.exit("[4 launch] %s" % e)
+    game = game_instance.current()
+    try:
+        rc, out = game_instance.launch(game)
+    except (game_instance.Refused, game_instance.Blind) as e:
+        sys.exit("[4 launch] %s" % e)
+    if rc != 0:
+        sys.exit("[4 launch] %s" % out)
     if not wait_for_process(profile["launch_to_process_s"]):
         sys.exit("[4 launch] " + load_policy.deadline_exceeded(
             "waiting for Steam to create the game process", profile["launch_to_process_s"],
             profile["launch_to_process_s"]))
-    r = cursor.wait("Bridge token:", budget, abort=lambda: None if running() else "game process gone")
+    marker = "Bridge token:" if game == game_instance.DEFAULT else "%s %d" % (game_instance.PORT_LINE, game_instance.port(game))
+    r = cursor.wait(marker, budget, abort=lambda: None if running() else "game process gone")
     if r["ok"]:
         return say("4 launch", "bridge up after %d s" % r["waited_s"])
     sys.exit("[4 launch] %s" % r["why"])
@@ -133,14 +132,16 @@ def main():
     ap.add_argument("--extra", default="", help="extra args for the driver run")
     a = ap.parse_args()
 
-    rc, who = sh(["python3", "src/RimMandrake/rimflow/cli.py", "bridge", "who"], timeout=120)
-    if not own_hold(who):
+    host = game_instance.bridge_host_args(game_instance.current())
+    rc, who = sh(["python3", "src/RimMandrake/rimflow/cli.py", "bridge", "who", *host], timeout=120)
+    if rc != 0 or not own_hold(who):
         sys.exit("bridge is not held by %s: %s" % (my_holder(), who.strip()[:120]))
 
     if not a.no_restart:
         stop_game()
         pre = os.path.join(ROOT, "deployed", "config", "ModsConfig.pre-session.%s.xml" % time.strftime("%Y%m%dT%H%M%S"))
         if not glob.glob(os.path.join(ROOT, "deployed", "config", "ModsConfig.pre-session.*.xml")):
+            os.makedirs(os.path.dirname(pre), exist_ok=True)
             shutil.copy(MODSCONFIG, pre)
             say("2 tier", "pre-session list saved -> %s" % os.path.relpath(pre, ROOT))
         rc, out = sh(["python3", "src/RimMandrake/Utils/modset_builder.py", "--tier", a.tier, "--apply"], timeout=300)
@@ -151,7 +152,7 @@ def main():
                     [["python3", "src/RimMandrake/Utils/deploy_custom_mods.py", "--mod", m, "--apply"] for m in a.deploy_mod]:
             rc, out = sh(argv, timeout=600)
             tail = [l for l in out.splitlines() if l.strip()][-1:] or [""]
-            if rc not in (0, 1):
+            if rc != 0:
                 sys.exit("[3 deploy] %s failed:\n%s" % (" ".join(argv[2:]), out[-600:]))
             say("3 deploy", "%s -> %s" % (" ".join(argv[2:4]), tail[0].strip()[:100]))
         launch_and_wait()
@@ -164,13 +165,20 @@ def main():
         if rc != 0:
             sys.exit("[5 world] quicktest world did not reach Playing:\n" + out[-500:])
 
-    argv = ["python.exe", "src/RimMandrake/Utils/northstar_driver/cli.py", "run", "--mod", a.mod, "--plan", a.plan] + a.extra.split()
-    t0 = time.time()
-    rc, out = sh(argv, timeout=7000)
+    argv = ["python.exe", "src/RimMandrake/Utils/northstar_driver/cli.py", "run", "--mod", a.mod, "--plan", a.plan] + shlex.split(a.extra)
+    t0 = time.monotonic()
+    try:
+        rc, out = sh(argv, timeout=7000)
+    except subprocess.TimeoutExpired as e:
+        rc = 2
+        streams = [data.decode("utf-8", "replace") if isinstance(data, bytes) else (data or "")
+                   for data in (e.stdout, e.stderr)]
+        out = "\n".join(streams + [str(e)])
     log = os.path.join(ROOT, "Transient", "northstar", "%s_session_%s.log" % (a.mod, time.strftime("%Y%m%dT%H%M%S")))
     os.makedirs(os.path.dirname(log), exist_ok=True)
-    open(log, "w", encoding="utf-8").write(out)
-    say("6 run", "exit %s in %d s; log %s" % (rc, time.time() - t0, os.path.relpath(log, ROOT)))
+    with open(log, "w", encoding="utf-8") as f:
+        f.write(out)
+    say("6 run", "exit %s in %d s; log %s" % (rc, time.monotonic() - t0, os.path.relpath(log, ROOT)))
     for line in out.splitlines():
         if line.startswith("component ") or re.match(r"^\w+: (GREEN|NOT GREEN|REFUSED)", line):
             print(line[:300])

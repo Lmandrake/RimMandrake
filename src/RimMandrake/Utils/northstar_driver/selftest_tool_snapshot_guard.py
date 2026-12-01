@@ -44,9 +44,12 @@ if len(sys.argv) == 3 and sys.argv[1] == "--instance":
     sys.exit(1 if FAILS else 0)
 
 # --- the pure check
-check("fixture: absent tool is found", G.missing({"a.cs": CS}, set()) == [("jawa/new_thing", "a.cs")])
-check("fixture: present tool passes", G.missing({"a.cs": CS}, {"jawa/new_thing"}) == [])
-check("fixture: a file with no [Tool] passes", G.missing({"b.cs": "class Y {}"}, set()) == [])
+current = {"jawa/new_thing": {"parameters": ["defName", "count"], "required": ["defName"]}}
+check("fixture: absent tool is found", bool(G.drift({"a.cs": CS}, {})))
+check("fixture: current shape passes", G.drift({"a.cs": CS}, current) == [])
+check("fixture: a changed parameter is found", bool(G.drift({"a.cs": CS.replace("defName", "name")}, current)))
+check("fixture: a changed required argument is found", bool(G.drift({"a.cs": CS.replace("count = 1", "count")}, current)))
+check("fixture: removed tool is found", bool(G.drift({}, current, ("jawa/new_thing",))))
 
 # --- the real hook, in a throwaway repo
 tmp = tempfile.mkdtemp(prefix="tsguard_")
@@ -78,7 +81,7 @@ try:
     check("THE INSTANCE: a staged [Tool] without its snapshot entry is refused by pre-commit",
           r.returncode != 0 and "jawa/new_thing" in r.stderr, "(exit %d) %s" % (r.returncode, r.stderr[-200:]))
 
-    json.dump({"_source": "t", "tools": {"jawa/new_thing": {"parameters": [], "required": []}}}, open(snap_path, "w"))
+    json.dump({"_source": "t", "tools": current}, open(snap_path, "w"))
     open(os.path.join(tmp, "README"), "w").write("y\n")
     git("add", G.SNAP)
     r = git("-c", "core.hooksPath=" + hooks, "commit", "-qm", "add tool + snapshot", env=env)
@@ -89,6 +92,10 @@ try:
     check("a commit touching no companion .cs passes", r.returncode == 0, r.stderr[-200:])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+
+before = G.T.load(os.path.join(ROOT, G.SNAP))
+check("removed cond_watch is absent", "jawa/cond_watch" not in before["tools"])
+check("current cond_eval has no required tree argument", "tree" not in before["tools"]["jawa/cond_eval"]["required"])
 
 # --- the live tree: every [Tool] in source is in the committed snapshot (the nightly red's own clause, run here too)
 found = G.pair(os.path.join(ROOT, G.CS_DIR), os.path.join(ROOT, G.SNAP))

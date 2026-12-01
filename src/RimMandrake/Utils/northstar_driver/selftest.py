@@ -50,7 +50,44 @@ def _raises(exc, fn, *a):
     return False
 
 
+def reviewed_preflight():
+    from unittest.mock import patch
+
+    class Replies:
+        tools = {"jawa/list_things", "jawa/list_pawns"}
+
+        def __init__(self, **data):
+            self.data = data
+
+        def call(self, name, **args):
+            value = self.data[name.split("/")[-1]]
+            if isinstance(value, Exception):
+                raise value
+            return value
+
+    s = Replies(list_things={"success": True, "things": [{"def": "Fixture"}], "isCompleteList": True},
+                list_pawns={"success": True, "pawns": []})
+    check("allow list uses the measured thing def", pf.check_area_clear(s, "0,0,1,1", ["Fixture"]).status == PASS)
+    s.data["list_things"].update(things=[], isCompleteList=False)
+    check("a cropped thing census cannot pass clear", pf.check_area_clear(s, "0,0,1,1").status == UNMEASURED)
+    s = Replies(get_game_info={"ticksGame": 5, "devModeEnabled": False}, get_bridge_status={"state": {"paused": False}},
+                map_info=TimeoutError("busy"))
+    check("a stationary unpaused clock refuses", pf.check_paused(s, settle=0).status == FAIL)
+    check("known dev off wins over unread god mode", pf.check_dev_god(s, need_god=True).status == FAIL)
+    check("a map transport failure is unmeasured", pf.check_loaded_not_zombie(s).status == UNMEASURED)
+    with tempfile.TemporaryDirectory() as d:
+        from pathlib import Path
+        repo, game = Path(d, "repo"), Path(d, "game")
+        repo.mkdir()
+        game.mkdir()
+        (game / "Extra.xml").write_text("<Defs/>")
+        check("extra deployed XML is drift", pf.check_deployed(repo, game).status == FAIL)
+        with patch.object(pf, "_tree", return_value={"Defs.xml": None}):
+            check("two unreadable files cannot match", pf.check_deployed(repo, game).status == UNMEASURED)
+
+
 def main():
+    reviewed_preflight()
     c, cs = pre(rect="90,90,20,20")
     ok, bad, unk = pf.verdict(cs)
     check("clean site: every check PASS", all(x.status == PASS for x in cs), str([(x.name, x.status) for x in cs]))

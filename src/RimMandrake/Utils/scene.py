@@ -645,11 +645,11 @@ class Session(object):
 
         def step(phase, fn):
             try:
-                out.append((phase, fn()))
-                return True
+                line = fn()
             except Exception as e:  # one failed cleanup must leave the others a chance to run
-                out.append((phase, "NOT PUT BACK: %s: %s" % (type(e).__name__, str(e).split("\n")[0])))
-                return False
+                line = "NOT PUT BACK: %s: %s" % (type(e).__name__, str(e).split("\n")[0])
+            out.append((phase, line))
+            return line
 
         def end_session():
             state = None
@@ -688,7 +688,7 @@ class Session(object):
             return "driver lock: %s" % line
         if self._stations and self.bridge is not None:
             step("stage", lambda: names.put_back_stations(self))
-        ended = not self._insession or step("arm", end_session)
+        ended = not self._insession or not step("arm", end_session).startswith("NOT PUT BACK")
         if self._recorded and ended:
             step("arm", forget)
         if self._calmed and how == "close":

@@ -60,8 +60,10 @@ PLANTS = [
     ("an attach takes a live driver's session", "scene.py", "        if alive is not False and not (old is None", "        if False and not (old is None", "test_attach_refuses_driver_alive"),
     ("an attach leaves the older hand's run", "scene.py", "            if live:\n                self.hand.cancel(live)\n        if self._status()", "            if False:\n                self.hand.cancel(live)\n        if self._status()", "test_attach_pauses_a_running_game"),
     ("an abort releases the calm", "scene.py", 'if self._calmed and how == "close":', "if self._calmed:", "test_abort_writes_closing_record"),
-    ("a live driver's session is ended", "scene.py", "        if alive is not False:\n", "        if False:\n", "test_end_session_ends_a_dead_driver_only"),
-    ("another session's process is used", "scene.py", '        if (d["session"] or {}).get("id") != self.id:\n            raise Fault("SESSION_LOST"', '        if False:\n            raise Fault("SESSION_LOST"', "test_session_of_another_is_lost_not_used"),
+    ("a live driver's session is ended", "scene.py", '        if alive is not False and not (alive is None and active and st.get("leaseEnded") is True):',
+     "        if False:", "test_end_session_ends_a_dead_driver_only"),
+    ("another session's process is used", "scene.py", '            if (d["session"] or {}).get("id") != self.id:\n                raise Fault("SESSION_LOST"',
+     '            if False:\n                raise Fault("SESSION_LOST"', "test_session_of_another_is_lost_not_used"),
 ]
 
 
