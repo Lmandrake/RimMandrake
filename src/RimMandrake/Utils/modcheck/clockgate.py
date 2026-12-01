@@ -159,10 +159,12 @@ def has_safe_advance(session):
         # session and the bridge DROPS null fields, so requiring it sent every first-in-session run down the legacy
         # step_game_ticks path (GSS aerial 50 -> 137 s at 695812d5ec, MEASURED from bridge_calls.jsonl)
         ok = bool(r.get("success")) and "ticksGame" in r
-    except Exception:                                        # noqa: BLE001 - no tool = old companion: fall back
-        ok = False
+    except Exception:                                        # noqa: BLE001 - a blind probe says nothing about the next one
+        return False
+    if not ok:
+        return False
     try:
-        session._safe_advance_ok = ok
+        session._safe_advance_ok = True
     except Exception:                                        # noqa: BLE001
         pass
     return ok
@@ -341,7 +343,7 @@ def _note_resumed(r, done, why, ev):
     BENIGN_STOPS.append(row)
 
 
-def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exception=False):
+def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exception=False, timeout_ms=None):
     """Move the clock by ONE chunk of `ticks` (WATCH_WAIT_WIRE_SMALL_STEPS): through jawa/safe_advance (paused,
     <=60-tick sub-steps inside a frame budget, stopped by the vitals latch) when the companion has it, else the
     legacy rimworld/step_game_ticks. Returns the ticks the tool says it executed (None on the legacy path: callers
@@ -349,11 +351,14 @@ def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exce
     ticks = int(ticks)
     if ticks <= 0:
         return 0
-    if not has_safe_advance(session):
-        session.call("rimworld/step_game_ticks", ticks=ticks, pauseFirst=bool(pause_first))
+    if not pause_first or not has_safe_advance(session):
+        params = {"ticks": ticks, "pauseFirst": bool(pause_first)}
+        if timeout_ms is not None:
+            params["timeoutMs"] = timeout_ms
+        session.call("rimworld/step_game_ticks", **params)
         return None
     r = _unwrap(session.call(SAFE_ADVANCE, ticks=ticks, stopOn=stop_on, timeException=bool(time_exception),
-                             timeoutMs=max(60000, ticks * 100)))
+                             timeoutMs=timeout_ms if timeout_ms is not None else max(60000, ticks * 100)))
     done, resumes = 0, 0
     why, ev = _resume(session, r, stop_on)
     while why and resumes < BENIGN_RESUME_MAX and ticks - done - int(r.get("executed") or 0) > 0:
@@ -362,7 +367,7 @@ def advance_chunk(session, ticks, pause_first=True, stop_on="default", time_exce
         _note_resumed(r, done, why, ev)
         rest = ticks - done
         r = _unwrap(session.call(SAFE_ADVANCE, ticks=rest, stopOn=stop_on, timeException=bool(time_exception),
-                                 timeoutMs=max(60000, rest * 100)))
+                                 timeoutMs=timeout_ms if timeout_ms is not None else max(60000, rest * 100)))
         why, ev = _resume(session, r, stop_on)
     if why and ticks - done - int(r.get("executed") or 0) <= 0:
         # TESTENV_SWEPT_BRUISE_REPAIR_SLIPS_ITS_PASS (L1 2026-10-15): a resumable stop latched on the chunk's LAST tick
@@ -673,7 +678,10 @@ class Supervisor:
         self.reason = "wall-clock limit %.3fs expired" % self.wall_limit_s
         self.fired_in_thread = threading.current_thread()
         try:
-            self.on_expire()
+            try:
+                self.on_expire()
+            except Exception as e:
+                self.error = e
             if self.kill_worker is not None:
                 self.kill_worker()
         except Exception as e:

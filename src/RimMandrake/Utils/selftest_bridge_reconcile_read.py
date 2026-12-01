@@ -55,7 +55,7 @@ def clear():
 
 
 def marker(cid, tool, pid=DEAD_PID, status="in-flight", script="glow_tank_live.py", **kw):
-    rec = dict({"ev": "start", "cid": cid, "t": T_CALL, "tool": tool, "mutating": True, "pid": pid, "os": os.name,
+    rec = dict({"ev": "start", "cid": cid, "t": T_CALL, "sent_after": C._iso_epoch(T_CALL) + 0.2, "tool": tool, "mutating": True, "pid": pid, "os": os.name,
                 "pid_start": None, "script": script, "status": status}, **kw)
     C._inflight_write(rec)
     return rec
@@ -208,14 +208,14 @@ err = Fake([op(WORK, "Pending", "2026-11-06T12:29:00.0+00:00")]).attempt()
 case("ANY other operation begun since the call and not ended still refuses (a capability name could differ)",
      err and "still running" in err, err)
 clear()
-marker("m4", "rimworld/step_game_ticks")
+marker("m4", "rimworld/step_game_ticks", sent_after=None)
 err = Fake([op(STEP, "Completed", "2026-11-06T12:27:49.1+00:00")]).attempt()
-case("a row inside the slack of the marker's whole-second stamp is it", err is None
-     and last_reconciled().get("as") == "applied", (err, last_reconciled()))
+case("a whole-second marker cannot identify a same-tool row in the slack window",
+     err and "cannot distinguish" in err, err)
 clear()
 marker("m5", "rimworld/step_game_ticks")
 err = Fake([op(STEP, "Completed", "2026-11-06T12:40:00.0+00:00"), op(STEP, "Failed", "2026-11-06T12:30:00.0+00:00", False)]).attempt()
-case("of two rows since the call, the earliest answers", err is None and last_reconciled().get("as") == "partial", err)
+case("multiple eligible rows cannot identify a call", err and "cannot distinguish" in err, err)
 
 # 4 fails closed: an instrument that cannot see settles nothing
 for name, reply in (("no answer", C.RimBridgeError("timed out: deadline exceeded")),
@@ -421,6 +421,16 @@ clear()
 marker("e5", "jawa/prioritized_work", pid=os.getpid(), status="INDETERMINATE")   # a live writer: the journal cannot settle it
 err = Fake([SELF]).attempt()
 case("a marker with no endpoint still refuses a call to %s" % HERE, err and "e5" in err, err)
+clear()
+
+# A previous completed call is inside the old two-second window, but predates this marker.
+clear()
+late = op("rimworld.core/step-game-ticks", "Completed", started=T_CALL.replace("Z", ".100Z"))
+late["Metadata"] = {"requestedId": "rimworld/step_game_ticks"}
+marker("same_tool_prior", "rimworld/step_game_ticks", sent_after=C._iso_epoch(T_CALL) + 0.8)
+err = Fake([late]).attempt()
+case("a prior same-tool row cannot attest to a later call with a lost reply",
+     err is None and last_reconciled().get("as") == "moot", (err, last_reconciled()))
 clear()
 
 # 13 p1.F6: absent from a journal that has rolled past the call is UNMEASURED, not moot

@@ -168,6 +168,68 @@ def defect3():
     return good
 
 
+def reviewed_transport_edges():
+    good = []
+    for where in ("sendall", "recv"):
+        b = C.RimBridge(token="t")
+        sock = FakeSock([ConnectionResetError("reset")])
+
+        def reset(_):
+            raise ConnectionResetError("reset")
+
+        if where == "sendall":
+            sock.sendall = reset
+        b.sock = sock
+        try:
+            b._request("tools/call")
+        except Exception as ex:  # check the public exception type below
+            good.append(case("socket reset in " + where, isinstance(ex, C.RimBridgeError)
+                             and b.sock is None and b._deadline is None, repr(ex)))
+        else:
+            good.append(case("socket reset in " + where, False))
+    b = C.RimBridge(token="t")
+    b.sock = FakeSock([frame(None)])
+    try:
+        b._recv_raw()
+    except C.RimBridgeError:
+        good.append(case("non-object frame closes the stream", b.sock is None))
+    else:
+        good.append(case("non-object frame closes the stream", False))
+
+    b = C.RimBridge(token="t", timeout=30)
+    calls = []
+    b._param_index = {"rimworld/step_game_ticks": {"ticks", "pauseFirst", "timeoutMs"}}
+
+    def server(method, params=None):
+        args = params["arguments"]
+        calls.append((params["name"], args, b.timeout))
+        if args.get("action") == "status":
+            inner = {"success": True, "ticksGame": 7}
+        elif args.get("expectMapId") == 12:
+            inner = {"success": False, "state": "refused"}
+        else:
+            inner = {"success": True, "state": "done", "executed": args["ticks"]}
+        return {"content": [{"type": "text", "text": json.dumps(inner)}]}
+
+    b._request = server
+    step = "rimworld/step_game_ticks"
+    try:
+        b.call(step, {"ticks": 80, "timoutMs": 90000})
+    except C.RimBridgeError:
+        good.append(case("large steps validate parameters before sending", not calls))
+    else:
+        good.append(case("large steps validate parameters before sending", False))
+    result = b.call(step, {"ticks": 80, "timeoutMs": 90000, "expectMapId": 12})
+    inner, wrapped = C._reply_dict(result)
+    name, args, timeout = calls[-1]
+    good.append(case("large steps keep the guard, server timeout and result envelope",
+                     name == "jawa/safe_advance" and args.get("expectMapId") == 12 and args.get("timeoutMs") == 90000
+                     and wrapped and inner.get("success") is False, (calls, result)))
+    good.append(case("safe advance gives the server time to answer and restores socket timeout",
+                     timeout > 90 and b.timeout == 30, (timeout, b.timeout)))
+    return good
+
+
 def defect4():
     good = []
     clear_markers()
@@ -328,7 +390,7 @@ def defect7():
 
 
 def main():
-    good = defect1() + defect2() + defect3() + defect4() + defect5() + defect6() + defect7()
+    good = defect1() + defect2() + defect3() + reviewed_transport_edges() + defect4() + defect5() + defect6() + defect7()
     clear_markers()
     print("%d/%d ok" % (sum(good), len(good)))
     return 0 if all(good) else 1

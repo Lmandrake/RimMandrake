@@ -131,6 +131,20 @@ def main():
     r, _ = run(ok, ["Playing"], maps=[C.RimBridgeError("timed out waiting"), HAS_MAP], wait_s="30")
     check(r.get("success") is True, "a map_info that does not answer is retried, then a map -> success True")
 
+    # Each poll gets only the time still left after the preceding one.
+    b = C.RimBridge(token="t", timeout=600)
+    now, limits = [0.0], []
+    os.environ[C.LOAD_READY_WAIT_ENV] = "2"
+
+    def slow_poll(tool, **params):
+        limits.append(b.timeout)
+        now[0] += 1.5
+        return {"programState": "Playing"} if tool == "rimworld/get_game_info" else {"success": True}
+
+    b.call = slow_poll
+    b._settle_load_ready({}, dict(ok), clock=lambda: now[0])
+    check(limits == [2, 0.5] and b.timeout == 600, "load settlement clamps each poll and restores the caller timeout")
+
     print("\n%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

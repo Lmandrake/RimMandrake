@@ -579,7 +579,9 @@ def _moot_why(rec, starts):
     if cid in _ACTIVE or cid in _UNRESOLVED or rec.get("status") == "UNREADABLE marker":
         return None
     t = _iso_epoch(rec.get("t"))
-    if starts is not None and t is not None:
+    endpoint = rec.get("endpoint")
+    local = not endpoint or _local_host(endpoint.rpartition(":")[0])
+    if local and starts is not None and t is not None:
         if not starts:
             return "the game process it went to is gone: no %s runs" % GAME_PROCESS
         if all(s > t + GAME_START_SLACK_S for s in starts):
@@ -743,17 +745,23 @@ def _journal_settle(rec, ops, endpoint=None):
         return None, "its marker has no readable time"
     if not ops:
         return None, "UNMEASURED: the journal answered 0 rows, and this read itself should be one"
-    since = [o for o in ops if o["started"] >= t - GAME_START_SLACK_S and not o["capability"].startswith(JOURNAL_SKIP)]
+    precise = rec.get("sent_after")
+    local = not endpoint or _local_host(endpoint.rpartition(":")[0])
+    exact = local and type(precise) in (int, float) and t <= precise < t + 1
+    earliest = precise if exact else t - GAME_START_SLACK_S
+    since = [o for o in ops if o["started"] >= earliest and not o["capability"].startswith(JOURNAL_SKIP)]
     running = [o for o in since if o["status"] in OP_LIVE]
     if running:
         return None, "the game is still running %s (%s), begun since the call" % (running[0]["capability"], running[0]["status"])
     mine = [o for o in since if _journal_is_call(o, rec.get("tool"))]
     if mine:
-        op = min(mine, key=lambda o: o["started"])       # later mutations were refused, so the first one since is this call
+        if len(mine) != 1 or not exact:
+            return None, "the journal cannot distinguish this call from another invocation of %s" % rec.get("tool")
+        op = mine[0]
         return journal_verdict(op), "journal read (%s %s): operation %s %s %s, success=%s, writer pid %s (%s) gone" % (
             rec.get("tool"), rec.get("t"), op["id"], op["capability"], op["status"], op["success"], rec.get("pid"), rec.get("script"))
     oldest = min(o["started"] for o in ops)
-    if len(ops) >= JOURNAL_LIMIT and oldest >= t - GAME_START_SLACK_S:
+    if len(ops) >= JOURNAL_LIMIT and oldest >= earliest:
         return None, ("UNMEASURED: no operation of it among %d rows, but the journal is full and its oldest row began %s, "
                       "after the call: its row may have rolled off, so absent is not moot" % (len(ops), _ev_stamp(oldest)))
     return "moot", "journal read (%s %s): no operation of it among %d rows and none running since the call, writer pid %s (%s) gone" % (
@@ -1092,7 +1100,7 @@ class RimBridge:
         self.connect_timeout = connect_timeout
         self.client_name = client_name
         self.sock = None
-        self.buf = b""
+        self.buf = bytearray()
         # tool name -> set of declared argument keys. Populated lazily on the first
         # guarded call; None until then, and a tool absent from it is UNCHECKED,
         # never "has no parameters". See _declared_params.
@@ -1135,8 +1143,12 @@ class RimBridge:
             raise RimBridgeError(
                 "cannot reach the bridge at %s:%s (%s) - is RimWorld running "
                 "with RimBridgeServer enabled?" % (self.host, self.port, ex)) from ex
-        self.sock.settimeout(self.timeout)
-        self.welcome = self._hello()
+        try:
+            self.sock.settimeout(self.timeout)
+            self.welcome = self._hello()
+        except BaseException:
+            self.close()
+            raise
         self._session_started = time.time()
         self._session_calls = 0
         return self
@@ -1156,6 +1168,10 @@ class RimBridge:
             except OSError:
                 pass
             self.sock = None
+        self.buf = bytearray()
+        self.abandoned = set()
+        self._param_index = None
+        self._safe_advance_ok = None
 
     def __enter__(self):
         if self.sock is None:
@@ -1188,12 +1204,18 @@ class RimBridge:
         body = json.dumps(envelope, separators=(",", ":")).encode("utf-8")
         head = ("Content-Length: %d\r\nContent-Type: application/json\r\n\r\n"
                 % len(body)).encode("ascii")
-        self.sock.sendall(head + body)
+        try:
+            deadline = getattr(self, "_deadline", None)
+            self.sock.settimeout(deadline.remaining() if deadline is not None else self.timeout)
+            self.sock.sendall(head + body)
+        except OSError as ex:
+            self.close()
+            raise RimBridgeError("bridge send failed (%s); connection closed" % ex) from ex
 
     def _malformed(self, why):
         snippet = self.buf[:120]  # cut-ok: a snippet of a raw protocol buffer that may be megabytes; the buffer is the full text
         self.close()
-        self.buf = b""
+        self.buf = bytearray()
         raise RimBridgeError("malformed bridge frame (%s): %r; connection closed, any call in flight is INDETERMINATE"
                              % (why, snippet))
 
@@ -1208,7 +1230,7 @@ class RimBridge:
             self._fill()
         # the EARLIER separator ends this header: a later CRLF pair belongs to the body or the next frame
         sep = b"\n\n" if i_crlf < 0 or (0 <= i_lf < i_crlf) else b"\r\n\r\n"
-        head = self.buf.partition(sep)[0]
+        head = self.buf[:i_lf if sep == b"\n\n" else i_crlf]
         length = None
         for line in head.decode("ascii", "replace").splitlines():
             if line.lower().startswith("content-length:"):
@@ -1225,20 +1247,23 @@ class RimBridge:
             self._fill()
         body, self.buf = self.buf[start:start + length], self.buf[start + length:]
         try:
-            return json.loads(body.decode("utf-8"))
+            msg = json.loads(body.decode("utf-8"))
         except ValueError as ex:
             self._malformed("body is not UTF-8 JSON: %s" % ex)
+        if not isinstance(msg, dict):
+            self._malformed("JSON envelope is not an object")
+        return msg
 
     def _fill(self):
         dl = getattr(self, "_deadline", None)
-        if dl is not None:
-            left = dl.remaining()
-            if left <= 0:
-                self._timed_out(dl)
-            self.sock.settimeout(left)
-        else:
-            self.sock.settimeout(self.timeout)
         try:
+            if dl is not None:
+                left = dl.remaining()
+                if left <= 0:
+                    self._timed_out(dl)
+                self.sock.settimeout(left)
+            else:
+                self.sock.settimeout(self.timeout)
             chunk = self.sock.recv(65536)
         except socket.timeout as ex:
             if dl is not None:
@@ -1246,6 +1271,9 @@ class RimBridge:
             raise RimBridgeError(
                 "timed out after %ss waiting for the bridge; RimWorld may be in a "
                 "long event or the call may be frame-bound" % self.timeout) from ex
+        except OSError as ex:
+            self.close()
+            raise RimBridgeError("bridge receive failed (%s); connection closed" % ex) from ex
         if not chunk:
             self.close()
             raise RimBridgeError("bridge closed the connection")
@@ -1290,14 +1318,14 @@ class RimBridge:
         # fixed now; nothing arriving later moves it (timeout None = block, as socket.settimeout(None) always did)
         self._deadline = load_policy.Deadline(self.timeout) if self.timeout is not None else None
         self._events_at_send = len(self.events)
-        self._send({
-            "v": GABP_VERSION,
-            "id": rid,
-            "type": "request",
-            "method": method,
-            "params": params or {},
-        })
         try:
+            self._send({
+                "v": GABP_VERSION,
+                "id": rid,
+                "type": "request",
+                "method": method,
+                "params": params or {},
+            })
             msg = self._recv_response(rid)
         except RimBridgeError as ex:
             if str(ex).startswith("timed out"):
@@ -1420,14 +1448,33 @@ class RimBridge:
         if tool == "rimworld/step_game_ticks":
             import tickburst_step as TS
             p = params or {}
-            try:
-                n = int(p.get("ticks") or 1)
-            except (TypeError, ValueError):
-                n = 0
-            if n and TS.fast_wanted(n, p.get("pauseFirst", True)):
-                if getattr(self, "_gate_session", None) is None:
-                    self._gate_session = TS._GateSession(lambda t, **kw: self._call_one(t, kw, check=False))
-                return TS.advance(self._gate_session.call, n, session=self._gate_session, timeout_ms=p.get("timeoutMs"))
+            n = p.get("ticks")
+            # Additional keys and nonpositive/special timeouts keep the literal tool's contract.
+            known = {"ticks", "pauseFirst", "timeoutMs"} | RESERVED_ARGS
+            timeout_ms = p.get("timeoutMs")
+            if (type(p.get("ticks")) is int and TS.fast_wanted(n, p.get("pauseFirst", True))
+                    and p.get("pauseFirst", True) is True and not (p.keys() - known)
+                    and (timeout_ms is None or type(timeout_ms) is int and timeout_ms > 0)):
+                if check:
+                    unchecked = self.check_params(tool, p)
+                    if unchecked:
+                        print("[rimbridge_client] %s -> %s" % (tool, unchecked), file=sys.stderr)
+                guard = {k: p[k] for k in RESERVED_ARGS if k in p}
+                reply = None
+
+                def gated_call(name, **args):
+                    nonlocal reply
+                    if args.get("action") == "status":
+                        return self._call_one(name, args, check=False)
+                    reply = self._call_one(name, dict(args, **guard), check=False)
+                    return reply
+
+                gate = TS._GateSession(gated_call)
+                gate._safe_advance_ok = getattr(self, "_safe_advance_ok", None)
+                if TS._clockgate().has_safe_advance(gate):
+                    self._safe_advance_ok = gate._safe_advance_ok
+                    result = TS.advance(gated_call, n, session=gate, timeout_ms=timeout_ms)
+                    return _rewrap(reply, result, _reply_dict(reply)[1])
         return self._call_one(tool, params, check)
 
     def _call_one(self, tool, params=None, check=True):
@@ -1449,14 +1496,18 @@ class RimBridge:
                 print("[rimbridge_client] %s -> %s" % (tool, unchecked), file=sys.stderr)
         mutating = not self.looks_read_only(tool, params)
         crossed = None
-        clamp = None
+        call_timeout = self.timeout
+        server_ms = (params or {}).get("timeoutMs")
+        if (tool == "jawa/safe_advance" and (params or {}).get("action", "start") == "start"
+                and type(server_ms) is int and server_ms > 0 and call_timeout is not None):
+            call_timeout = max(call_timeout, server_ms / 1000 + self.connect_timeout)
         if mutating:
             crossed = _driver_crossing(self.host)
             if crossed and not os.environ.get(CROSS_ENV):
                 raise DriverHeldError("refusing %s: %s. Wait for `rimflow bridge who` to read free, or take the bridge; "
                                       "to cross him on purpose set %s=<why>" % (tool, crossed, CROSS_ENV))
             left = _deadline_left()
-            if left is not None and left < self.timeout + self.connect_timeout + DEADLINE_MARGIN_S:
+            if left is not None and (call_timeout is None or left < call_timeout + self.connect_timeout + DEADLINE_MARGIN_S):
                 # TESTQ_ROWS_MEASURE_THE_UNMEASURED_THIRD: the call's timeout is CLAMPED to the room left, and only a
                 # room under DEADLINE_MIN_CALL_S refuses. Refusing whenever the room was under the full timeout made
                 # a driver whose kill time is within one call timeout of its start (sprinkler_live: 600 s driver,
@@ -1471,7 +1522,9 @@ class RimBridge:
                                         "UNKNOWN-outcome marker"
                                         % (tool, max(left, 0), DEADLINE_ENV, os.environ.get(DEADLINE_ENV),
                                            DEADLINE_MIN_CALL_S, self.connect_timeout, DEADLINE_MARGIN_S))
-                clamp = room
+                call_timeout = room
+                if tool == "jawa/safe_advance" and type(server_ms) is int and server_ms > 0:
+                    params = dict(params, timeoutMs=min(server_ms, max(1, int((room - self.connect_timeout) * 1000))))
             # RIMMANDRAKE_SCOPE_BRIDGE_MARKER_TO_ITS_GAME_A_STOPS_B: the danger is a retry applying an unknown call twice
             # on ITS game. A call to another game cannot do that, so a marker recorded at another endpoint is left for
             # its own game and refuses nothing here (game a's dead FlowWorks call stopped every game-b mutation,
@@ -1491,7 +1544,9 @@ class RimBridge:
                     % (tool, len(pending), ", ".join("%s %s: %s" % (p.get("cid"), p.get("tool"), p.get("left_why"))
                                                      for p in pending[:3])))
         cid = uuid.uuid4().hex[:16]
-        start = {"ev": "start", "cid": cid, "run": _RUN_ID, "t": _ev_now(), "tool": tool,
+        sent_after = time.time()
+        start = {"ev": "start", "cid": cid, "run": _RUN_ID, "t": _ev_stamp(sent_after),
+                 "sent_after": sent_after, "tool": tool,
                  "args_sha256": _args_sha(params), "mutating": mutating, "pid": os.getpid(), "os": os.name,
                  "pid_start": _proc_start(os.getpid()),
                  "seat": os.environ.get("RIMFLOW_SEAT") or os.environ.get("AGENT_SEAT"),
@@ -1512,8 +1567,8 @@ class RimBridge:
         self._session_calls += 1
         full = self.timeout
         try:
-            if clamp is not None:
-                self._set_call_timeout(clamp)
+            if call_timeout != full:
+                self._set_call_timeout(call_timeout)
             out = self._request("tools/call", {"name": tool, "arguments": params or {}})
         except RimBridgeError as ex:
             answered = " failed: " in str(ex)          # the server replied with an error: outcome known
@@ -1547,7 +1602,7 @@ class RimBridge:
                 _mark_indeterminate(start, why)
             raise
         finally:
-            if clamp is not None:
+            if call_timeout != full:
                 self._set_call_timeout(full)
         # p1.F8: the success a tool answers sits inside the MCP content text; the outer dict alone read "ok" for it
         reply = _reply_dict(out)[0]
@@ -1563,7 +1618,7 @@ class RimBridge:
             out = self._settle_load_ready(params, out)
         return out
 
-    def _settle_load_ready(self, params, out, sleep=time.sleep, clock=time.time):
+    def _settle_load_ready(self, params, out, sleep=time.sleep, clock=time.monotonic):
         """BRIDGE_LOAD_FIX_READY_WHILE_INITIALIZING (live r8, 2026-10-26): the first load_game_ready after a cold launch
         answered success / game_loaded while programState stayed MapInitializing for minutes (a SmashTools
         DetachedMapComponentCache duplicate key thrown in Map.FinalizeLoading), so every later tick was refused. A success
@@ -1589,16 +1644,29 @@ class RimBridge:
             budget = max(0.0, min(budget, left - self.connect_timeout - DEADLINE_MARGIN_S))
         t0 = clock()
         st, err, no_map = None, None, False
-        while True:
+
+        def poll(tool):
+            remaining = budget - (clock() - t0)
+            if remaining <= 0:
+                raise RimBridgeError("load settlement deadline reached")
+            full = self.timeout
             try:
-                gi, _ = _reply_dict(self.call("rimworld/get_game_info", check=False))
+                # One unresponsive read must leave room for retries while the game initializes.
+                self._set_call_timeout(min(remaining, self.connect_timeout, full if full is not None else remaining))
+                return _reply_dict(self.call(tool, check=False))[0]
+            finally:
+                self._set_call_timeout(full)
+
+        while clock() - t0 < budget:
+            try:
+                gi = poll("rimworld/get_game_info")
                 st = _program_state(gi)
                 err = None
             except RimBridgeError as ex:          # a main thread busy finishing the load may not answer: keep waiting
                 st, err = None, str(ex)
             if st == "Playing":
                 try:
-                    mi, _ = _reply_dict(self.call("jawa/map_info", check=False))
+                    mi = poll("jawa/map_info")
                     no_map = not (isinstance(mi, dict) and mi.get("success") is True)
                     err = None if not no_map else "jawa/map_info: %s" % (
                         (mi.get("message") or mi.get("error")) if isinstance(mi, dict) else str(mi))
@@ -1609,9 +1677,7 @@ class RimBridge:
                     d["currentMapAfter"] = True
                     d["settledSeconds"] = round(clock() - t0, 1)
                     return _rewrap(out, d, wrapped)
-            if clock() - t0 >= budget:
-                break
-            sleep(LOAD_READY_POLL_S)
+            sleep(max(0.0, min(LOAD_READY_POLL_S, budget - (clock() - t0))))
         d["loadReplySuccess"] = True
         d["success"] = False
         d["stuckProgramState"] = st
@@ -1638,7 +1704,7 @@ class RimBridge:
         leaf = tool.split("/", 1)[-1]
         if tool == "jawa/static_call" and getattr(self, "static_reads", False):
             return read_only_static(params) is None
-        if tool in RUN_TOOLS and (params or {}).get("action") == "status":
+        if (tool in RUN_TOOLS or tool == "jawa/safe_advance") and (params or {}).get("action") == "status":
             return True
         return leaf.startswith(READ_ONLY_PREFIXES) or tool in READ_ONLY_TOOLS
 
@@ -1693,7 +1759,7 @@ def _journal_probe(args):
         return 2
     row = ended[0]
     marker = {"cid": "journal-probe", "tool": row["requested"], "pid": _DEAD_PID_PROBE, "os": os.name, "script": "journal-probe",
-              "t": _ev_stamp(row["started"])}
+              "t": _ev_stamp(row["started"]), "sent_after": row["started"]}
     verdict, note = _journal_settle(marker, ops)   # pure: writes no marker, no verdict, nothing to the game
     if verdict is None:
         print("UNMEASURED: %d rows parsed, settle not asked: %s" % (len(ops), note))

@@ -22,6 +22,7 @@ Every advance re-reads ticksGame before and after (never inferred from "executed
 TICKBURST_STEP_LOG when set, so the bench runner can join a proof's verdicts to how its clock moved.
 """
 import json
+import math
 import os
 import sys
 import time
@@ -92,16 +93,21 @@ def advance(call, n, session=None, timeout_ms=None, force_fast=False):
     cg = _clockgate()
     sess = session if session is not None else _GateSession(call)
     left, ex, path = n, 0, None
+    deadline = time.monotonic() + timeout_ms / 1000 if timeout_ms is not None and timeout_ms > 0 else None
     try:
         with one_tick_per_frame():          # advance_chunk's own legacy fallback is the literal tool
             while left > 0:
                 req = min(left, cg.SAFE_CHUNK_MAX)
-                e = cg.advance_chunk(sess, req, stop_on=SHARED_STOP_ON)
+                remaining_ms = timeout_ms if deadline is None else math.ceil((deadline - time.monotonic()) * 1000)
+                if deadline is not None and remaining_ms <= 0:
+                    raise cg.GovernorStop({"state": "timeout", "requested": req, "executed": 0})
+                e = cg.advance_chunk(sess, req, stop_on=SHARED_STOP_ON, timeout_ms=remaining_ms)
                 ex += int(e if e is not None else req)
                 left -= req
         path = "jawa/safe_advance" if sess._safe_advance_ok else STEP_TOOL
         out = {"success": True, "status": "completed"}
     except cg.GovernorStop as g:
+        ex += int(g.result.get("executed") or 0)
         out = {"success": False, "status": "stopped", "error": "safe_advance did not finish: %s" % (_short(getattr(g, "result", None) or {}),)}
         path = "jawa/safe_advance"
     SPLIT["fast_calls"] += 1

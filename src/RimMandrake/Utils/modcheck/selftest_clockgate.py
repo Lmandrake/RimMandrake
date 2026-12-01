@@ -311,10 +311,32 @@ def test_supervisor():
 
     def bad():
         raise RuntimeError("x")
-    with cg.Supervisor(0.02, bad) as sv3:
+    with cg.Supervisor(0.02, bad, kill_worker=lambda: killed.append(2)) as sv3:
         sv3.done.wait(2)
-    ok(sv3.expired and isinstance(sv3.error, RuntimeError),
-       "a failing on_expire is recorded, not lost")
+    ok(sv3.expired and isinstance(sv3.error, RuntimeError) and killed == [1, 2],
+       "a failing pause is recorded and the worker is still terminated")
+
+
+def test_advance_boundary():
+    class Session:
+        def __init__(self):
+            self.calls = []
+
+        def call(self, tool, **params):
+            self.calls.append((tool, params))
+            if params.get("action") == "status":
+                if len(self.calls) == 1:
+                    raise TimeoutError("busy frame")
+                return {"success": True, "ticksGame": 0}
+            return {"success": True, "state": "done", "executed": params["ticks"]}
+
+    session = Session()
+    ok(not cg.has_safe_advance(session) and cg.has_safe_advance(session),
+       "a transient status failure is probed again")
+    session = Session()
+    cg.advance_chunk(session, 80, pause_first=False)
+    ok(session.calls == [("rimworld/step_game_ticks", {"ticks": 80, "pauseFirst": False})],
+       "an unpaused step goes straight to the legacy tool")
 
 
 def test_ledger_roundtrip():
@@ -725,7 +747,7 @@ def main():
               test_overhead_counts_against_session_cap,
               test_refuses_before_spending,
               test_stall, test_lease, test_on_chunk_hook_and_abort,
-              test_verify_pause, test_supervisor, test_ledger_roundtrip, test_safe_advance_chunks):
+              test_verify_pause, test_supervisor, test_advance_boundary, test_ledger_roundtrip, test_safe_advance_chunks):
         try:
             t()
         except Exception as e:  # a crashing test is a failed check
