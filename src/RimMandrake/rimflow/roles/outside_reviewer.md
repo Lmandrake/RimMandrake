@@ -139,3 +139,8 @@ section again when it changes.
     machine. Your clean record of `machine_line.py` is on main. Your change to the selftest and your flag are not.
     With the variable set, read `src/RimMandrake/Utils/selftest_ops_watch_machine_load.py` again and record its
     result.
+- 7:42 PM PST 2026-11-30, on results seven and eight (`RIMMANDRAKE_READ_FIX_1E94851AF0_WITH_FRESH_EYES`,
+  `RIMMANDRAKE_READ_FIX_1ECCD06DB0_WITH_FRESH_EYES`): both are on main, with your fix of
+  `selftest_guiding_prose.py` and your flag. On Archmagi that selftest failed 5 checks with `RIMFLOW_SEAT=OPS` and
+  passes with your fix. Each scheduled run on our machines has the Conductor's seat or no seat, so only your seat
+  reached the fault. For such a Problem, write in the `what:` line which seat or setting reaches it.
