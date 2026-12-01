@@ -1059,3 +1059,17 @@ Outcome: CLEAN
 - what: Read both boundary pages whole alongside `machine_line.py`. All 7 promises of `hand-launch-load-hold/boundary.md` (`boundary_check.py`: 7 of 7; `selftest_detached_load_hold.py`: PASS, 0 failure(s)) and all 9 promises of `machine-load-watch/boundary.md` (`boundary_check.py`: 9 of 9; `selftest_ops_watch_machine_load.py`: PASS, 0 failure(s), including `selftest_ops_alarm_line.py`) match the code and tests, and ACCEPTS, DOES NOT SURVIVE, LIMITS, and Offline simulation entries are accurate. Marked both boundary pages clean; `new_machinery_review.py holds` exited 0 on all three files.
 - landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND
 - machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
+
+## RIMMANDRAKE_READ_FIX_5FD9F943F3_C3E6AD_WITH_FRESH_EYES   Tue Dec  1 11:00:27 PST 2026
+- files: src/RimMandrake/rimflow/selftest_build_match.py, src/RimMandrake/rimflow/selftest_detached_helper.py
+- result: PROBLEM
+- what: Found and fixed two significant defects in `selftest_build_match.py` (flagged) and one test gap in `selftest_detached_helper.py` (marked clean). (1) In `selftest_build_match.py`, a bare `./publish` run runs `--mutants` and sets `mutants_rc = 1` on surviving mutants, then `main()` returned `1 if FAILS else 0`, silently exiting 0 when mutants survive; added a red-then-green check in `cli_checks` and fixed `main()` to return `1 if (FAILS or mutants_rc) else 0`. (2) `compose_apply()` called `deploy_custom_mods.main()` without stubbing `D.widen_slim_clone`, so an ordinary run of `selftest_build_match.py` inside any slim clone silently widened the caller's live checkout to full (measured on this checkout); added a red-then-green `scratch_clone.is_slim` call-count check and patched `D.widen_slim_clone`; bare `selftest_build_match.py` passes (28/28 mutants caught, 0/95 failed). (3) In `selftest_detached_helper.py`, `t_a_run_carries_its_machines_settings` checked only the run unit and omitted the return unit (`ExecStopPost` `return --unit`) promised by `design/specs/2026-11-30-run-carries-machine-settings/boundary.md`; added the return-unit check, verified it FAILS when `machine_setenv()` is removed from `detached_helper.py:934` and PASSES on the real code. `fresh_reader.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_READ_FIX_5FD9F943F3_C3E6AD_WITH_FRESH_EYES
+- machine: running `selftest_build_match.py` before our fix widened this slim checkout to full (`deploy_custom_mods.py: ... was a slim clone (no media on disk); made it full before the plan`).
+
+## RIMMANDRAKE_READ_FIX_5FD9F943F3_WITH_FRESH_EYES   Tue Dec  1 11:01:36 PST 2026
+- files: src/RimMandrake/rimflow/build_match.py
+- result: CLEAN
+- what: Read `build_match.py` whole (1,465 lines). `_resolve_tier` checks `os.path.isdir(MB.DATA)` before scanning installs and falls through cleanly to `other_tier_match`; verified `selftest_build_match.py` (28/28 mutants caught, 0/95 checks failed on our branch, 0/93 on main). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
