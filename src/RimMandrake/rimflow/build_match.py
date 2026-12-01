@@ -429,7 +429,11 @@ def list_repo_mods(root, mod, tier=None):
     ours = {}                                   # packageId -> {mod, deps, composed}
     for t in SRC_TIERS:
         d = os.path.join(root, "src", t)
-        for n in sorted(os.listdir(d)) if os.path.isdir(d) else ():
+        try:
+            names = sorted(os.listdir(d)) if os.path.isdir(d) else ()
+        except OSError as e:                    # a folder there that cannot be listed: could not look, never a shorter list
+            raise ListUnreadable("%s: %s" % (d, e))
+        for n in names:
             about = os.path.join(d, n, "About", "About.xml")
             if os.path.isfile(about):
                 pid, deps = _read_deps(about)

@@ -244,9 +244,19 @@ def t_the_list_names_each_repo_mod():
             bad_compose = False      # a list with Baroque Biomes silently gone: the 2026-11-28 stale Pyrelands DLL
         except BM.ListUnreadable:
             bad_compose = True
+        # polish of design/specs/2026-11-29-deploy-small-list-mods/polish.md: a src/<tier> folder that cannot be listed
+        locked = os.path.join(t.root, "src", "RimMandrake")
+        os.chmod(locked, 0)
+        try:
+            BM.list_repo_mods(t.root, "GimmeSomeSlack")
+            bad_folder = False
+        except BM.ListUnreadable:
+            bad_folder = True
+        finally:
+            os.chmod(locked, 0o755)
     finally:
         t.close()
-    return ok and bad_file and bad_tier and lone and bad_compose
+    return ok and bad_file and bad_tier and lone and bad_compose and bad_folder
 
 
 def t_the_plan_reads_every_repo_mod_of_the_list():
