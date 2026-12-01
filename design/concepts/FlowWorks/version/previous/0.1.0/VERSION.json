@@ -1,0 +1,46 @@
+{
+ "mod": "FlowWorks",
+ "version": "0.1.0",
+ "state": "locked",
+ "locked_on": "2026-11-13",
+ "locked_by": "owner",
+ "owner_words": "Yes, lock the other four mods (owner, 2026-11-13 ~3:40 PM PST, typed to the Conductor; said of FlowWorks, Gimme Some Slack, Pyrelands, Pyrelands Mechanics)",
+ "bars_total": 56,
+ "bars_met": 52,
+ "judge_rounds": 1,
+ "tokens_spent": 3729543,
+ "locked_from_commit": "237b79116781821545f7ac58c23ed40bfc0250c4",
+ "measured_from": {
+  "bars_total": "the 56 ids of version/locked_bars.json (lock-bars, 2026-11-28T18:51:24Z; was 55)",
+  "bars_met": "tree.json coverage: the Arbiter signed the 59 bars of the lock covered 2026-11-05T09:03:46Z at tree_hash 572198fed9 and sheet_hash 68f9946f8e; 52 of those are still bars (4 wetting bars and 3 raid bars left); the 2 bars added 2026-11-14 and the 1 left by the 2026-11-23 split were never judged, so 52 of 55. The signature names the lock's hashes, not today's (version/bars.md)",
+  "judge_rounds": "one coverage signature (the Arbiter's, tree.json coverage); coverage_judge.rounds() reads 0 because that signing predates round recording and carried no charge",
+  "tokens_spent": "stage.json budget.spent (cap 500000); every Designer stage run, helper, review and judge charge on this concept",
+  "locked_from_commit": "origin/main when this version was entered, 2026-11-13; per-file blob hashes in bars.md"
+ },
+ "caveats": [
+  "stage.json read status 'blocked' (an OWNER HOLD pending this lock) until 2026-11-14; now 'locked', as Explosive Knockback's"
+ ],
+ "bars_added_after_lock": [
+  "inv_geyser_tub",
+  "inv_liquid_coating",
+  "moat_drains_and_burns"
+ ],
+ "bars_moved_to_next_version": [
+  "inv_irrigation",
+  "canal_wets_two_squares",
+  "wetting_is_not_flood",
+  "wetness_probe",
+  "moat_raid_sequence",
+  "raiders_fetch_their_fallen",
+  "inv_raider_fetch_fallen",
+  "raiders_shelter_only_where_they_can_climb_out",
+  "raiders_break_a_winch_and_escape"
+ ],
+ "scenes_moved_to_next_version": [
+  "sc_moat_raid",
+  "sc_trench_cover",
+  "sc_islands",
+  "sc_pit_trap_raid",
+  "sc_fetch_fallen"
+ ]
+}
