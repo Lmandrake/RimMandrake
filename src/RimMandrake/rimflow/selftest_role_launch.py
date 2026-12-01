@@ -421,7 +421,37 @@ def test_new_concept_not_orphan_swept():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-TESTS = (test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
+def test_codex_run_ignores_claude_daily_token_cap():
+    """A Codex run clears daily_token_cap on cfg so Claude's daily budget neither refuses it nor raises overspend_day."""
+    now = 1793200000
+    day = RL.day_of(now)
+    orig = RL.codex_reading
+    RL.codex_reading = lambda: {"state": "MEASURED", "account": None, "at": RL.iso(now),
+                                "runway": 10.0, "week_left": 80.0, "runway_m": "MEASURED", "week_left_m": "MEASURED"}
+    try:
+        for advisory in (False, True):
+            role = {"name": "Designer", "enabled": True, "instructions": "x.md", "seat": "DES", "clone": "/tmp/c",
+                    "model": "opus", "ledger_item": "ITEM_1", "run_token_cap": 4000000, "daily_token_cap": 8000000,
+                    "caps_advisory": advisory}
+            st = {"roles": {"Designer": {
+                "runs": [{"unit": "u1", "day": day, "at": now - 600, "state": "done", "tokens": 5000000,
+                          "token_unit": "weighted_v2", "budget": 4000000}],
+                "run_now": {"at": now - 10, "by": "BENCH", "why": "test codex", "mode": "run", "runner": "codex"}
+            }}}
+            acts = []
+            obs = {"ops": lambda: None, "account": lambda: "acc", "unit_state": lambda u: "inactive",
+                   "result": lambda r: {}, "off": lambda p: None}
+            RL.decide_roles({"roles": [role]}, st, obs, now, lambda **kw: acts.append(kw))
+            kinds = [a.get("kind") for a in acts if a.get("do") == "alarm"]
+            launched = [a for a in acts if a.get("do") == "role_launch"]
+            check(len(launched) == 1 and not kinds,
+                  "codex run (caps_advisory=%s) launches without Claude daily_token_cap refusal or overspend_day: "
+                  "launched=%d alarms=%r" % (advisory, len(launched), kinds))
+    finally:
+        RL.codex_reading = orig
+
+
+TESTS = (test_codex_run_ignores_claude_daily_token_cap, test_new_concept_not_orphan_swept, test_judge_stopped_run_charged_nothing, test_incident_run_cap_and_page, test_after_ready_covered_slot, test_ops_reading_points_not_mapping, test_stop_call_failed_is_not_ok, test_stop_reports_each_failure, test_failed_stop_reissued_each_tick,
          test_unit_state_and_scope_of, test_launch_result, test_launch_argv_shape, test_run_budget_usd_hard_stop, test_model_id, test_ops_reading,
          test_validate_role)
 

@@ -1826,7 +1826,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
             return
         budget = int(job["cap"] or 0)
         spent = spent_today(rs, now)
-        daily = role.get("daily_token_cap")           # 0 is a cap of zero; only absent (None) is no cap
+        daily = cfg.get("daily_token_cap")            # 0 is a cap of zero; only absent (None) is no cap
         if advisory:
             if daily is not None and spent + budget > daily:
                 overspend_day(name, rs, job.get("item") or cfg.get("ledger_item"), daily, spent, budget, now, act,

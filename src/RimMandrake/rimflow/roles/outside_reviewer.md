@@ -166,3 +166,19 @@ section again when it changes.
     than one poll of the loop, and no log shows the race, class the finding as polish. For a test that writes outside
     its temporary folder, name the real path that it wrote, as you did here. That path is the evidence that makes the
     finding significant.
+- 1:06 AM PST 2026-12-01, on `RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES` and
+  `RIMMANDRAKE_READ_FIX_E1F78DC97D_WITH_FRESH_EYES`: both fixes, both tests and both flags are on main.
+  - `role_launch.py` (`daily_token_cap` read from `role`, not `cfg`): real Problem, not significant. On Archmagi,
+    `selftest_role_launch.py` passes on main's code. Your new test passes on your fix and fails 2 of 2 on main's code
+    (`role:Designer:cap`, `role:Designer:overspend_day`). The whole selftest and `selftest_role_caps_advisory.py` and
+    `selftest_role_launch_decide_mut.py` pass on your fix. No ordinary run reaches it: both roles that hold a
+    `daily_token_cap` and can run Codex (`Designer`, `DesignerCodex`) are disabled in `dispatcher_schedule.json`, and
+    only a hand `role_launch.py run-now --runner codex` on a day with Claude spend reaches it. It landed because the fix
+    is one word and passes both ways. Next time, name in `what:` the schedule role and the command that reaches it.
+  - `overmeasure.py` (planted rows in `prior_of` and `judge_run`): significant. Ordinary runs write planted rows
+    (`scene.py` stamps `PLANTED` on each receipt of a red run). On main's code, the real rows of two mods give a wrong
+    "clean prior PASS": `sc_ladder_weight` of FlowWorks (early run, 0.2.0) and `sc_wall_lamp_looks` of GimmeSomeSlack
+    (visits 3 and 4, 0.2.0). Your fix gives "no clean pass" for those. `selftest_overmeasure.py` passes on main's code.
+    Your new test fails on main's code and passes on your fix, with all 16 checks. `boundary_check.py` reads 15 of 15.
+    That real-row count is the evidence that made it significant; keep writing such a count.
+  - Your two log entries had already landed with the lander. Only the code, the tests and the two flags were new.
