@@ -156,6 +156,16 @@ def sweeps():
     DM.MOVED_READINGS.clear()
     DM.MOVED_READINGS.update(keep_moved)
     check(p == [{"item": "I", "line": OLD.replace("OLD_PAGE", "NEW_PAGE")}], "a moved reading= path is swept at its new home")
+    # the run store moved to ~/rm/runs and the old link was removed (21f6576f92): the closed timer-guard promises still
+    # name the old path, and read absent (LIVE_RESTORE_TIMER_GUARD); they are swept where timers_guard now writes
+    import timers_guard as TG
+    keep_env = os.environ.pop("RM_TIMER_GUARD_READING", None)
+    TGP = "unit=timer-guard.timer reading=/home/mandrake/rm/relentless/store/timer_guard_reading max_age=1h"
+    p = DM.promises({"I": It(live=TGP)}, [])
+    check(p == [{"item": "I", "line": "unit=timer-guard.timer reading=%s max_age=1h" % TG.reading_file()}],
+          "the old timer-guard promise is swept at the guard's own reading: %r" % p)
+    if keep_env is not None:
+        os.environ["RM_TIMER_GUARD_READING"] = keep_env
     # the Dispatcher's journal is an event log: it sat quiet 30 to 94 min while the metronome beat each minute
     # (LIVE_RESTORE_RM_METRONOME); a promise on it is swept against the one line each tick writes
     JRN = "unit=rm-metronome.timer reading=/mnt/d/ClaudeWork/rimmandrake/dispatcher/journal.jsonl max_age=30m"

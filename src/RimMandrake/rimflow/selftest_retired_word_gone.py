@@ -71,6 +71,8 @@ ALLOW = (
     ("src/RimMandrake/rimflow/modledger_backfill.py", "relentless:", "strips the old note prefix when it mines old ledger text"),
     ("src/RimMandrake/rimflow/delivery_metrics.py", "rm-relentless-", "prices old runs from spend records keyed by their unit names"),
     ("src/RimMandrake/rimflow/proof_cost.py", "rm-relentless-stage-", "times old proof runs from their unit names"),
+    ("src/RimMandrake/Utils/deadman_check.py", "/home/mandrake/rm/relentless/store/timer_guard_reading",
+     "MOVED_READINGS: closed items' live lines name the guard's old reading path"),
 )
 
 
