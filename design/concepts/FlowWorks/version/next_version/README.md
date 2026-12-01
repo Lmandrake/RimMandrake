@@ -527,6 +527,42 @@ Each of these three ledger tickets held only an idea: nothing built, no failure,
   Nothing is installed until that building exists.
 - **Check:** look at the three designs on one cell, one after another.
 
+### The fountain's liquid: painted, frozen, burning, and a gauge of supply and wind
+- **He said, on the painterly liquid by Codex (about 8:22 PM PST 2026-11-30):** *"So the fountain is absolutely
+  amazing..."*
+- **He said, on the first previews of other liquids (about 8:33 PM PST 2026-11-30):** *"For the fountain, the frozen
+  one looks silly... A frozen fountain looks more like this please. [...] Chemfuel should be less viscous than water and
+  lighter too. Tar looks great, including when it's burning. Though we need to improve how the fire actually looks. Even
+  moreso for the chemfuel. Though I DO love how the flickering adds together at the top of the fountain currently. In
+  all of them, the little trickle of water pouring out the bottom looks dorky, it should be a V shape of tapering water
+  coming out and down. I wonder how they will also look at different water supply levels. It would be hilarious to have
+  a massive fountain shooting up from a huge pump... and we likely want to set a "maximum head" you can choose so your
+  fountain doesn't go ballistic in powerful colony networks. [...] The wind should be able to flow VERY hard: we are
+  going to make wind a real presence in the fire/air mod, much stronger and more powerful than we normally encounter in
+  Rimworld, and the fountain is a showpiece to help people read that without looking at a MPH meter somewhere."* His
+  whole words are the owner-said text on `RIMMANDRAKE_REFINE_FOUNTAIN_ICICLES_V_OUTLET_HARD_WIND`; his picture of a
+  frozen fountain is `references/frozen_fountain_his_reference_2026-11-30.png` beside this file.
+- **He said, on round two (about 8:59 PM PST 2026-11-30):** *"Fountains are a pass/go. Fantastic work!"*
+- **Pages:** `fountain_painterly_2026-11-30.md` (round one) and `fountain_round2_2026-11-30.md` (round two) beside
+  this file. The tools that draw the previews are in `src/RimMandrake/FlowWorks/art_source/Fountain/`.
+- **The player sees:**
+  - each liquid in the fountain reads as itself before its colour: water, thin light chemfuel, clumping mucus, oozing tar;
+  - a frozen fountain has snow on its upper surfaces, icicles below each lip and a glazed pool, and no arc of ice in the air;
+  - burning chemfuel and burning tar burn as tongues of flame, and the flicker of the flames adds together at the top;
+  - the front notch of the basin pours a V that tapers as it comes out and down;
+  - the jet rises with the supply, so a huge pump makes a massive fountain; a "maximum head" that the player sets on
+    each fountain keeps the jet at the chosen height in a powerful network;
+  - the wind bends the jets and carries the spray, up to a storm that carries spray several cells: the player reads the
+    strength of the wind from the fountain.
+- **What a builder must do:** no fountain building exists yet. The look above is a preview tool, not game art: the
+  building draws this liquid in the game (the cost of each part is in the round-two page). Maximum head is a setting on
+  each fountain. The numbers of the wind levels are Codex's placeholders; the design of the fire and air mod (Ignition)
+  sets the real ones, and FlowWorks reads the wind from it.
+- **Known and left:** on the spout pillar (design B) the side arcs of a huge pump land outside the basin, with and
+  without a maximum head; in the strongest wind the upwind arc crosses the pillar.
+- **Check:** in the game, a fountain on each liquid, frozen, lit, at a trickle and on a huge pump with and without a
+  maximum head, and in calm and in the strongest wind, each looked at beside a colonist.
+
 ### The hose reel in full deployment: the pipe hidden under the base, the hose paid out
 - **He said (2026-11-30, about 5:25 AM PST):** *"And we likely should re-examine the art of what the Reel looks like in
   full deployment: typically a Pipe will be installed into the Reel (draws beneath it's central base, so connection is
