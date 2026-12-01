@@ -795,3 +795,11 @@ His answer, about 10:14 PM PST: *"Yes ship in 0.2.0 (fountain). We're really goi
 - FlowWorks' part: each liquid declares its conductivity in its own def, against the contract that Gimme Some Slack owns.
   Gimme Some Slack's part (the zap through the liquid, and how the player sees it) is on
   `design/concepts/GimmeSomeSlack/version/next_version/README.md`.
+
+## The tar look joins the next walk (his words, 2026-12-01)
+
+- His words, about 9:45 AM PST 2026-12-01, on the old item `TAR_LOOK_TUNE_THICK_AND_SLOW` (the tar surface: a thick,
+  slow, glossy look, tuned live with him): "Tar look... WTF? I think this should be added to the next FlowWorks live
+  walk, right?"
+- A station owed to FlowWorks' next walk, work that adds no bar: one tar pool that he looks at and tunes at the game. The
+  item asks for a live look-tuning tool so that tuning costs no restart.
