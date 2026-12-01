@@ -921,6 +921,26 @@ def t_run_passes_the_data_root_to_cmd():
           (r.returncode, d, r.stderr[-300:]))
 
 
+def t_inherited_run_checks_the_game_and_hold():
+    from unittest.mock import patch
+    import game_lock as gl
+
+    lock = {"generation": 3, "seat": "BENCH"}
+    cases = (("b", "a", None, 75), ("b", "", None, 75), ("a", "a", "owner switch", 3))
+    for target, source, hold, expected in cases:
+        with patch.dict(os.environ, {gl.GEN_ENV: "3", gl.GAME_ENV: source, "RM_GAME_INSTANCE": target}), \
+             patch.object(gl, "lock_path", return_value="/planted"), \
+             patch.object(gl.driver_lock, "_read", return_value=(lock, None)), \
+             patch.object(gl.driver_lock, "_alive", return_value=(True, "alive")), \
+             patch.object(gl, "pipe_hold", return_value=(hold, None)), \
+             patch.object(gl, "claim", return_value={"ok": False, "code": 75, "line": "foreign"}), \
+             patch.object(gl.subprocess, "Popen") as popen:
+            popen.return_value.wait.return_value = 0
+            got = gl.run(target, "planted", ["fixture"])
+            check(got == expected and not popen.called,
+                  "inherited hold from %r refuses game %s with stop %s" % (source, target, hold), got)
+
+
 def main():
     t_a_query_answers_under_100_ms()        # first: the cases below spawn and kill dozens of processes
     t_one_record_per_game()
@@ -932,6 +952,7 @@ def main():
     t_run_aims_cmd_at_the_game_it_holds()
     t_run_names_in_wslenv_only_what_it_hands_on()
     t_run_passes_the_data_root_to_cmd()
+    t_inherited_run_checks_the_game_and_hold()
     t_his_hold_refuses_with_exit_3()
     t_the_flight_guard_refuses_creature_flyers_only()
     t_an_old_style_hold_is_seen_and_an_old_style_release_frees_it()

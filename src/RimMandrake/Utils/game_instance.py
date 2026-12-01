@@ -145,7 +145,7 @@ COPY_TIMEOUT_S = 1800   # danger: a copy that never ends holds the run (robocopy
 # What crosses from WSL to python.exe. .claude/settings.json sets the same list for every agent shell, so a game that is
 # only named (RM_GAME_INSTANCE=b) still reaches the tool (selftest_game_instance.py name_crosses checks the copy).
 _WSLENV = ("RM_GAME_INSTANCE", "RM_GAME_USERDATA/p", "RM_GAME_LOGDIR/p", "GABP_SERVER_PORT", "GABP_TOKEN",
-           "RIMFLOW_DRIVER_LOCK/p", "RM_INSTANCES_ROOT/p", "RM_GAME_A_LOGDIR/p")
+           "RIMFLOW_DRIVER_LOCK/p", "RM_INSTANCES_ROOT/p", "RM_GAME_A_LOGDIR/p", "RM_GAME_A_USERDATA/p")
 _SAVE_RE = re.compile(r'"-savedatafolder=([^"]*)"|-savedatafolder="([^"]*)"|-savedatafolder=([^\s"]+)', re.I)
 
 
@@ -304,13 +304,9 @@ def hold_refusal(name, despite=None):
     rf = os.path.join(REPO, "src", "RimMandrake", "rimflow")
     if rf not in sys.path:
         sys.path.insert(0, rf)
-    import control
-    try:
-        if not os.path.exists(control.db_path()):
-            return None
-        why = control.game_held(name)
-    except control.Unreadable as e:
-        why = "the control store could not be read, so a hold on %s cannot be ruled out: %s" % (_n(name), e)
+    import game_lock
+    why, cause = game_lock.pipe_hold(name)
+    why = why or cause
     if why and despite:
         sys.stderr.write("game_instance: %s is held (%s); acting anyway: %s\n" % (_n(name), why, despite))
         return None
@@ -358,6 +354,9 @@ def env(name=None):
     a_log = os.environ.get("RM_GAME_A_LOGDIR") or os.environ.get("RM_GAME_LOGDIR", "")
     if a_log.strip() and not _under_root(a_log):
         out["RM_GAME_A_LOGDIR"] = a_log
+    a_data = os.environ.get("RM_GAME_A_USERDATA") or os.environ.get("RM_GAME_USERDATA", "")
+    if a_data.strip() and not _under_root(a_data):
+        out["RM_GAME_A_USERDATA"] = a_data
     out["WSLENV"] = ":".join(wslenv)
     return out
 

@@ -70,38 +70,38 @@ def srchash_worktree(repo_root):
 
 def srchash_at(repo_root, rev):
     """The hash of the companion sources in the git tree at `rev`, or None when git cannot read it."""
-    r = subprocess.run(["git", "-C", repo_root, "ls-tree", "-r", "-z", rev, "--", SRC_REL],
-                       capture_output=True, timeout=120)
-    if r.returncode:
-        return None
-    entries = []
-    for rec in r.stdout.split(b"\0"):
-        if not rec:
-            continue
-        meta, path = rec.split(b"\t", 1)
-        mode, typ, oid = meta.split()
-        rel = path.decode("utf-8", "surrogateescape")[len(SRC_REL) + 1:]
-        if typ == b"blob" and wanted(rel):
-            entries.append((rel, oid.decode()))
-    if not entries:
-        return None
-    p = subprocess.Popen(["git", "-C", repo_root, "cat-file", "--batch"], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE)
-    files = {}
     try:
+        r = subprocess.run(["git", "-C", repo_root, "ls-tree", "-r", "-z", rev, "--", SRC_REL],
+                           capture_output=True, timeout=120, check=True)
+        entries = []
+        for rec in r.stdout.split(b"\0"):
+            if not rec:
+                continue
+            meta, path = rec.split(b"\t", 1)
+            _, typ, oid = meta.split()
+            rel = path.decode("utf-8", "surrogateescape")[len(SRC_REL) + 1:]
+            if typ == b"blob" and wanted(rel):
+                entries.append((rel, oid))
+        if not entries:
+            return None
+        batch = subprocess.run(["git", "-C", repo_root, "cat-file", "--batch"],
+                               input=b"".join(oid + b"\n" for _, oid in entries),
+                               capture_output=True, timeout=120, check=True)
+        from io import BytesIO
+        data = BytesIO(batch.stdout)
+        files = {}
         for rel, oid in entries:
-            p.stdin.write(oid.encode() + b"\n")
-            p.stdin.flush()
-            head = p.stdout.readline().split()
-            if len(head) != 3 or head[1] != b"blob":
+            head = data.readline().split()
+            if len(head) != 3 or head[:2] != [oid, b"blob"]:
                 return None
             size = int(head[2])
-            files[rel] = p.stdout.read(size)
-            p.stdout.read(1)
-    finally:
-        p.stdin.close()
-        p.wait(timeout=60)
-    return digest(files)
+            blob = data.read(size)
+            if len(blob) != size or data.read(1) != b"\n":
+                return None
+            files[rel] = blob
+        return None if data.read(1) else digest(files)
+    except (OSError, subprocess.SubprocessError, ValueError, OverflowError):
+        return None
 
 
 def embedded(blob):
@@ -157,10 +157,13 @@ def verdict(dll, repo_root, rev, want=None, cover=False):
     out = {"dll": dll, "dll_sha256": None, "embedded": None, "want": want, "build_commit": None}
     if out["want"] is None:
         out["want"] = srchash_at(repo_root, rev)
-    if not os.path.isfile(dll):
+    try:
+        with open(dll, "rb") as f:
+            blob = f.read()
+    except FileNotFoundError:
         return dict(out, state="MISSING")
-    with open(dll, "rb") as f:
-        blob = f.read()
+    except OSError as e:
+        return dict(out, state="UNMEASURED", reason=str(e))
     out.update(dll_sha256=hashlib.sha256(blob).hexdigest(), embedded=embedded(blob), build_commit=build_commit(blob))
     if out["want"] is None:
         return dict(out, state="UNMEASURED")

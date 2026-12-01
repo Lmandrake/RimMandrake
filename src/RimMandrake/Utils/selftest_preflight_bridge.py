@@ -473,11 +473,21 @@ def t_uninstalled():
     check('--only writes its --json and leaves last_preflight.json alone', wrote == ['mine.json'], repr(wrote))
 
 
+def t_reviewed_preflight_lease():
+    from unittest.mock import patch
+    common = {"game": "a", "state": "HELD", "seat": "BENCH", "alive": True, "line": "held by BENCH"}
+    for extra in (dict(code=75, mine=False), dict(code=3, mine=True, pipe_hold="owner"), dict(code=2, mine=True)):
+        with patch.object(pf.game_lock, "query", return_value=dict(common, **extra)), \
+             patch.object(pf.game_lock, "mine", return_value=(1, "foreign")):
+            check("lease requires the actual driver and a readable open switch",
+                  pf.c_bridge_lease({"seat": "BENCH", "live": False}).status != "PASS")
+
+
 def main():
     import io
     import contextlib
     for t in (t_verdict, t_modsconfig, t_live, t_manifest, t_deploy_staged, t_review_w10, t_review_w11, t_dependency_loadfolders, t_live_mod_list,
-              t_uninstalled):
+              t_uninstalled, t_reviewed_preflight_lease):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             before = len(RESULTS)

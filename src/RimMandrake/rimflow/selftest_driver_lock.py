@@ -221,6 +221,11 @@ def fence_cases():
         D.process_alive = lambda i: alive.get(i.get("pid"), False)
         D.release(path, "FOUNDRY", B)
         a_gen = D.acquire(path, "BENCH", "A holds", A)["generation"]
+        r = D.release(path, "FOUNDRY", B, force="repair an unreadable lock", expect=None)
+        good.append(case("a force judged on an unreadable lock cannot clear a newly readable holder",
+                         not r["ok"] and _holder(path) == ("BENCH", a_gen), r))
+        if not os.path.exists(path):
+            D.acquire(path, "BENCH", "A holds", A)
         # a crashed process's fence is broken after FENCE_STALE_S; a fresh one is waited on
         with open(D._fence_path(path), "w") as fh:
             fh.write("crashed")

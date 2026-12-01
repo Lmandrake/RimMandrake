@@ -17,6 +17,7 @@ import io
 import os
 import shutil
 import sys
+from unittest.mock import patch
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,9 +60,10 @@ def clean_waits_for_stage_lock(B, tmp):
     if W is None or not B.STAGED:
         check(False, "clean_waits_for_stage_lock", "build.py is not on the staged route here (needs WSL)")
         return
-    saved = (W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop)
+    saved = (W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT)
     try:
         W.BUILD_ROOT, W.LOCK_DIR = os.path.join(tmp, "stage_root"), os.path.join(tmp, "locks")
+        B.REPO_ROOT = tmp
         B.ARTIFACT_DIR = os.path.join(tmp, "clone_art")          # never the clone's real artifacts
         B.src_hash_prop = lambda: "-p:JawaSrcHash=selftest"
         calls = []
@@ -82,7 +84,7 @@ def clean_waits_for_stage_lock(B, tmp):
         check(survived and not os.path.isdir(stage_art) and not os.path.isdir(B.ARTIFACT_DIR) and calls,
               "clean_waits_for_stage_lock", (survived, os.path.isdir(stage_art), calls))
     finally:
-        W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop = saved
+        W.BUILD_ROOT, W.LOCK_DIR, W.stage_build, B.ARTIFACT_DIR, B.src_hash_prop, B.REPO_ROOT = saved
 
 
 def foreign_checkout_status(B, tmp):
@@ -281,9 +283,17 @@ def main():
 
         # 5. a foreign bridge hold refuses; the flag passes it
         reset()
+        hold["holder"] = "BENCH"
+        with patch.dict(os.environ, {"RIMFLOW_SEAT": "BENCH"}):
+            code, out = run(B, dll)
+        check(code is not None and open(target, "rb").read() == old, "another BENCH process cannot deploy", out[-300:])
+
         hold["holder"] = "OWNER"
         code, out = run(B, dll)
         check(code not in (None, 0) and open(target, "rb").read() == old, "foreign_bridge_hold_refuses", (code, out[-200:]))
+        code, out = run(B, dll, ignore_hold=True)
+        check(code is not None and open(target, "rb").read() == old, "OWNER cannot be bypassed by deploy")
+        hold["holder"] = "BENCH"
         try:
             code, out = run(B, dll, ignore_hold=True)
         except TypeError as e:

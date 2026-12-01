@@ -102,6 +102,17 @@ def run(env, pol, kill_existing=True, log=print):
         return r
 
 
+def _observe_processes(env):
+    try:
+        return env.list_game_procs()
+    except game_instance.Blind:
+        return None
+
+
+def _new_processes(procs, since):
+    return [p for p in procs if p["start"] is not None and p["start"] >= since - SLACK_S]
+
+
 def _run(env, pol, kill_existing, log, r):
     def done(verdict, why=""):
         r["verdict"] = verdict
@@ -121,10 +132,15 @@ def _run(env, pol, kill_existing, log, r):
             env.kill_pid(p["pid"])
         step("killed %s" % [p["pid"] for p in old])
         t_k = env.now()
-        while env.list_game_procs():
+        while True:
+            remaining = _observe_processes(env)
+            if remaining == []:
+                break
             if env.now() - t_k > pol["kill_existing_grace_s"]:
+                if remaining is None:
+                    return done("LAUNCHER_ERROR", "could not confirm the old process exited")
                 return done("KILL_FAILED", "pids %s survived %ds" % (
-                    [p["pid"] for p in env.list_game_procs()], pol["kill_existing_grace_s"]))
+                    [p["pid"] for p in remaining], pol["kill_existing_grace_s"]))
             env.sleep(POLL_S)
 
     # 2. archive the old log so no old line can ever be read as this run's
@@ -141,13 +157,16 @@ def _run(env, pol, kill_existing, log, r):
     step("launched")
     proc = None
     while proc is None:
-        new = [p for p in env.list_game_procs() if p["start"] >= t0 - SLACK_S]
+        observed = _observe_processes(env)
+        new = _new_processes(observed or [], t0)
         if len(new) > 1:
             return done("DUPLICATE_PROCESS", "pids %s" % [p["pid"] for p in new])
         if new:
             proc = new[0]
             break
         if env.now() - t0 > pol["launch_to_process_s"]:
+            if observed is None or any(p["start"] is None for p in observed):
+                return done("LAUNCHER_ERROR", "could not identify the newly launched process")
             return _no_process(env, pol, t0, r, done, step)
         env.sleep(POLL_S)
     r["pid"], r["proc_start"] = proc["pid"], proc["start"]
@@ -157,10 +176,11 @@ def _run(env, pol, kill_existing, log, r):
     r["warned"] = False
     token = text = None
     while True:
-        procs = env.list_game_procs()
-        mine = [p for p in procs if p["pid"] == proc["pid"] and abs(p["start"] - proc["start"]) < 1]
-        others = [p for p in procs if p["pid"] != proc["pid"]]
-        if not mine:
+        procs = _observe_processes(env)
+        mine = [p for p in procs or [] if p["pid"] == proc["pid"]]
+        others = [p for p in procs or [] if p["pid"] != proc["pid"]]
+        if procs is not None and (not mine or (
+                mine[0]["start"] is not None and abs(mine[0]["start"] - proc["start"]) >= 1)):
             return done("PROCESS_EXITED", "pid %s gone %ds after launch" % (proc["pid"], env.now() - t0))
         if others:
             return done("DUPLICATE_PROCESS", "pids %s alongside %s" % ([p["pid"] for p in others], proc["pid"]))
@@ -171,7 +191,7 @@ def _run(env, pol, kill_existing, log, r):
                 return done("MODS_RESET", "this run's log says '%s' - RimWorld fell back to a reduced list; read "
                             "the FIRST exception: %s" % (RESET_MARK, r["first_exception"]))
             token = _token(text)
-            if token:
+            if token and mine and mine[0]["start"] is not None:
                 break
         el = env.now() - proc["start"]
         if el > pol["process_to_bridge_warn_s"] and not r["warned"]:
@@ -180,23 +200,33 @@ def _run(env, pol, kill_existing, log, r):
                 "with belt_watchdog; nothing is killed" % (el, pol["process_to_bridge_warn_s"]))
         if el > pol["process_to_bridge_deadline_s"]:
             r["first_exception"] = _first_exception(text)
+            if not mine or mine[0]["start"] is None:
+                return done("LAUNCHER_ERROR", "could not read pid %s while waiting for the bridge" % proc["pid"])
             return done("DEADLINE_ALIVE", "deadline exceeded: no bridge token after %ds (absolute limit %ds); game "
                         "process ALIVE (pid %s); attempt ended, process LEFT RUNNING - run belt_watchdog for evidence "
                         "before any kill" % (el, pol["process_to_bridge_deadline_s"], proc["pid"]))
         env.sleep(POLL_S)
     r["token_seen"] = token
-    r["port"] = _port(text) or 5174
+    r["port"] = _port(text) or game_instance.port()
     step("token")
 
-    # 5. the listener belongs to our process
-    owner = env.listener_pid(r["port"])
-    r["listener_pid"] = owner
-    if owner != proc["pid"]:
-        return done("LISTENER_NOT_OURS", "port %s listener pid %s, game pid %s" % (r["port"], owner, proc["pid"]))
-
-    # 6. the dispatcher answers a trivial call
+    # 5 and 6 share one readiness budget. A transient listener read is not proof of a foreign listener.
     t_d = env.now()
     while True:
+        owner = env.listener_pid(r["port"])
+        r["listener_pid"] = owner
+        if owner is not None and owner != proc["pid"]:
+            return done("LISTENER_NOT_OURS", "port %s listener pid %s, game pid %s" % (r["port"], owner, proc["pid"]))
+        if owner == proc["pid"]:
+            break
+        if env.now() - t_d > pol["bridge_to_dispatcher_s"]:
+            return done("LISTENER_NOT_OURS", "could not identify the listener on port %s" % r["port"])
+        env.sleep(POLL_S)
+
+    while True:
+        ps = _observe_processes(env)
+        if ps is not None and not any(p["pid"] == proc["pid"] for p in ps):
+            return done("PROCESS_EXITED", "pid %s exited before the bridge answered" % proc["pid"])
         ok, detail = env.ping(r["port"], token)
         if ok:
             break
@@ -234,7 +264,8 @@ def _no_process(env, pol, t0, r, done, step):
     r["late_watch_s"] = pol["late_arrival_watch_s"]
     t_w = env.now()
     while env.now() - t_w <= pol["late_arrival_watch_s"]:
-        late = [p for p in env.list_game_procs() if p["start"] >= t0 - SLACK_S]
+        observed = _observe_processes(env)
+        late = _new_processes(observed or [], t0)
         if late:
             for p in late:
                 env.kill_pid(p["pid"])
@@ -242,12 +273,16 @@ def _no_process(env, pol, t0, r, done, step):
             r["late_pids_killed"] += [x for x in pids if x not in r["late_pids_killed"]]
             step("late game %s killed" % pids)
             t_k = env.now()
-            while [p for p in env.list_game_procs() if p["pid"] in pids]:
+            while True:
+                observed = _observe_processes(env)
+                survivors = [p["pid"] for p in observed or [] if p["pid"] in pids]
+                if observed is not None and not survivors:
+                    break
                 if env.now() - t_k > pol["kill_existing_grace_s"]:
-                    return done("LATE_PROCESS_ALIVE", "%s; then game pid(s) %s arrived late, were sent a kill %ds after the launch and "
-                                "survived kill for %ds - a game IS running" % (
-                                    why, [p["pid"] for p in env.list_game_procs() if p["pid"] in pids],
-                                    t_k - t0, pol["kill_existing_grace_s"]))
+                    if observed is None:
+                        return done("LAUNCHER_ERROR", "could not confirm the late process exited")
+                    return done("LATE_PROCESS_ALIVE", "%s; late game pid(s) %s survived kill for %ds" %
+                                (why, survivors, pol["kill_existing_grace_s"]))
                 env.sleep(POLL_S)
         env.sleep(POLL_S)
     if r["late_pids_killed"]:
@@ -258,8 +293,9 @@ def _no_process(env, pol, t0, r, done, step):
 # ---------------------------------------------------------------------------------------------- the real world
 
 def _ps(cmd, timeout=60):
-    p = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", cmd],
-                       capture_output=True, text=True, timeout=timeout)
+    exe = shutil.which("powershell.exe") or "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+    p = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-Command", cmd],
+                       capture_output=True, text=True, timeout=timeout, check=True)
     return p.stdout.replace("\r", "")
 
 
@@ -268,19 +304,23 @@ class RealEnv:
         import game_paths
         self.log_path = game_paths.PLAYER_LOG
         self.modsconfig = game_paths.MODS_CONFIG
-        self.archive_dir = os.path.join(SCRATCH, "playerlog_archive")
+        self.archive_dir = os.path.join(SCRATCH, "playerlog_archive", game_instance.current())
+        self.wall_offset = time.time() - time.monotonic()
 
     def now(self):
-        return time.time()
+        return time.monotonic()
 
     def sleep(self, s):
         time.sleep(s)
 
     def list_game_procs(self):
-        return game_instance.procs()    # Blind becomes LAUNCHER_ERROR: never "no game", never a kill on a guess
+        return [dict(p, start=None if p["start"] is None else p["start"] - self.wall_offset)
+                for p in game_instance.procs()]
 
     def kill_pid(self, pid):
-        subprocess.run(["taskkill.exe", "/PID", str(pid), "/F"], capture_output=True, timeout=60)
+        rc, out = game_instance.stop(pid, force=True, purpose="launch_ready replaces the old process")
+        if rc:
+            raise RuntimeError(out)
 
     def archive_log(self):
         if not os.path.exists(self.log_path):
@@ -298,20 +338,27 @@ class RealEnv:
             return
         # game a: through Steam, or directly when Steam answers WaitingPrevProcess beside another game
         # (RIMMANDRAKE_LAUNCH_BOTH_GAMES_STEAM_REFUSES_A_BESIDE_B); the wait for the process stays this launcher's
+        why = game_instance.bridge_refusal(game_instance.DEFAULT, "launch_ready")
+        if why:
+            raise game_instance.Refused(why)
         game_instance.fire_a()
 
     def read_log(self):
         try:
             mt = os.path.getmtime(self.log_path)
             with open(self.log_path, encoding="utf-8", errors="replace") as fh:
-                return fh.read(), mt
+                return fh.read(), mt - self.wall_offset
         except OSError:
             return None, None
 
     def listener_pid(self, port):
-        out = _ps("Get-NetTCPConnection -LocalPort %d -State Listen -ErrorAction SilentlyContinue | "
-                  "Select-Object -ExpandProperty OwningProcess" % int(port)).split()
-        return int(out[0]) if out and out[0].isdigit() else None
+        try:
+            out = _ps("Get-NetTCPConnection -LocalPort %d -State Listen -ErrorAction SilentlyContinue | "
+                      "Select-Object -ExpandProperty OwningProcess" % int(port)).split()
+            owners = {int(pid) for pid in out}
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return None
+        return next(iter(owners)) if len(owners) == 1 else None
 
     def ping(self, port, token):
         try:

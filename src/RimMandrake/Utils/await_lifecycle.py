@@ -90,7 +90,7 @@ def phase_of(call, settle=False, new_map_of=None):
             st = _open(call("rimbridge/get_bridge_status")).get("state") or {}
         except Exception as ex:  # noqa: BLE001
             return "settling", dict(ui, statusError=str(ex))
-        if not st.get("automationReady") or st.get("longEventPending"):
+        if not isinstance(st, dict) or not st.get("automationReady") or st.get("longEventPending"):
             return "settling", dict(ui, bridgeState=st)
     if new_map_of is not None:
         try:
@@ -120,6 +120,7 @@ def await_lifecycle(call, state="map_ready", deadline_s=120.0, start=False, poll
         raise ValueError("state must be one of %s, not %r" % (", ".join(STATES), state))
     t0 = clock()
     polls, started, phase, ui = 0, False, None, {}
+    start_error = None
     while True:
         phase, ui = phase_of(call, settle and state == "map_ready", new_map_of if state == "map_ready" else None)
         polls += 1
@@ -127,12 +128,22 @@ def await_lifecycle(call, state="map_ready", deadline_s=120.0, start=False, poll
         if _reached(state, phase):
             return Lifecycle(True, state, phase, "reached %s after %.1fs" % (state, waited), waited, polls,
                              started, ui)
-        if start and not started and phase == "menu" and state != "menu":
+        if start and not started and phase == "menu" and state != "menu" and waited < deadline_s:
+            from rimbridge_client import (DeadlineError, DriverHeldError, IndeterminateError, RetiredToolError,
+                                          UnknownParameterError)
             started = True
+            params = dict(START_PARAMS, timeoutMs=min(START_PARAMS["timeoutMs"], max(1, int((deadline_s - waited) * 1000))))
             try:
-                call("rimworld/start_debug_game_ready", **START_PARAMS)
-            except Exception as ex:  # noqa: BLE001  a start that times out may still be loading: keep polling
-                ui = dict(ui, startError=str(ex))
+                reply = _open(call("rimworld/start_debug_game_ready", **params))
+                if reply.get("success") is False:
+                    start_error = str(reply.get("error") or reply.get("message") or reply)
+                    return Lifecycle(False, state, phase, "start refused: " + start_error, clock() - t0,
+                                     polls, started, dict(ui, startError=start_error))
+            except (DeadlineError, DriverHeldError, IndeterminateError, RetiredToolError, UnknownParameterError) as ex:
+                return Lifecycle(False, state, phase, "start refused: %s" % ex, clock() - t0,
+                                 polls, started, dict(ui, startError=str(ex)))
+            except Exception as ex:  # a lost reply may mean the game began loading
+                start_error = str(ex)
             continue
         if waited >= deadline_s:
             why = {"menu": "the game is at the main menu" + ("" if start else " (start=False)"),
@@ -142,14 +153,17 @@ def await_lifecycle(call, state="map_ready", deadline_s=120.0, start=False, poll
                    "settling": "a map is up but the bridge is not settled: %s" % ui.get("bridgeState", ui),
                    "old_map": "the map is still the old one (mapId %r)" % ui.get("mapId", new_map_of),
                    "map_ready": "a map is up, but %s was wanted" % state}.get(phase, phase)
+            if start_error:
+                ui = dict(ui, startError=start_error)
+                why += " (start: %s)" % start_error
             return Lifecycle(False, state, phase, "timeout after %.0fs waiting for %s: %s" % (waited, state, why),
                              waited, polls, started, ui)
-        sleep(poll_s)
+        sleep(min(poll_s, max(0, deadline_s - waited)))
 
 
 def await_leaving(call, state="playing", deadline_s=30.0, poll_s=0.5, clock=None, sleep=None):
     """Wait until the game NO LONGER reads `state` (menu | playing | map_ready). -> Lifecycle, ok once it left;
-    `state` in the result is "left <state>". A bridge that drops counts as having left (a load is under way)."""
+    `state` in the result is "left <state>". Wait through an unreadable state without inferring departure."""
     clock, sleep = clock or time.monotonic, sleep or time.sleep
     if state not in STATES:
         raise ValueError("state must be one of %s, not %r" % (", ".join(STATES), state))
@@ -159,10 +173,12 @@ def await_leaving(call, state="playing", deadline_s=30.0, poll_s=0.5, clock=None
         phase, ui = phase_of(call)
         polls += 1
         waited = clock() - t0
-        if not _reached(state, phase):
+        readable = phase != "unreachable" and (state != "map_ready" or "gameInfoError" not in ui)
+        reached = ui.get("programState") == "Playing" if state == "playing" else _reached(state, phase)
+        if readable and not reached:
             return Lifecycle(True, "left " + state, phase, "left %s after %.1fs (now %s)" % (state, waited, phase),
                              waited, polls, False, ui)
         if waited >= deadline_s:
             return Lifecycle(False, "left " + state, phase, "timeout after %.0fs: still %s" % (waited, phase),
                              waited, polls, False, ui)
-        sleep(poll_s)
+        sleep(min(poll_s, max(0, deadline_s - waited)))

@@ -58,7 +58,7 @@ _READER = ("import re,sys\n"
            "for p in sys.argv[1:]:\n"
            "    try:\n"
            "        b=open(p,'rb').read()\n"
-           "    except OSError:\n"
+           "    except FileNotFoundError:\n"
            "        print('absent'); continue\n"
            "    m=re.search(rb'%s\\x40([0-9a-f]{64})',b)\n"
            "    print(m.group(1).decode() if m else 'none')\n" % CI.META_KEY)
@@ -84,7 +84,7 @@ def probe():
     try:
         # budget: danger=a hung ssh holds the testq tick; its reach leaves no record; no record of its run
         r = subprocess.run(M.SSH + [cmd], capture_output=True, text=True, timeout=120)
-    except subprocess.TimeoutExpired:
+    except (subprocess.TimeoutExpired, OSError):
         return None
     lines = r.stdout.split()
     if r.returncode or len(lines) != 2 or not all(x in ("none", "absent") or (len(x) == 64 and set(x) <= set("0123456789abcdef"))
@@ -122,52 +122,68 @@ def stage(want):
     if rc:
         return "sync_test_mods.companion refused: " + out.getvalue().strip()[-300:]
     got = probe()
-    if not got or want not in got.values():
-        return "pushed, but SteveDesktop does not read back %s: %s" % (want[:12], got)
+    if not got or got.get("inbox") != want:
+        return "pushed, but SteveDesktop's inbox does not read back %s: %s" % (want[:12], got)
     return None
 
 
-def decide(now):
+def decide(now, recheck=False):
     """-> the record of this pass (run's body; the record carries `at`, the epoch this state and want began)."""
     prev = state() or {}
-    sha = subprocess.run(["git", "-C", M.REPO, "rev-parse", "--short", "origin/main"], capture_output=True, text=True,
-                         timeout=60).stdout.strip()
-    want = wanted()
+    try:
+        sha = subprocess.run(["git", "-C", M.REPO, "rev-parse", "--short", "origin/main"], capture_output=True, text=True,
+                             timeout=60, check=True).stdout.strip()
+        want = wanted()
+    except (OSError, subprocess.SubprocessError) as e:
+        return {"state": "unmeasured", "want": None, "reason": str(e)}
     rec = {"want": want, "sha": sha}
     if want is None:
         return dict(rec, state="unmeasured", reason="cannot hash %s at origin/main in %s" % (CI.SRC_REL, M.REPO))
-    if prev.get("state") == "staged" and prev.get("want") == want and not os.path.exists(T.q(RECHECK)):
-        return dict(rec, state="staged", how="unchanged", staged_at=prev.get("staged_at"))
+    if prev.get("state") == "staged" and prev.get("inbox") == want and not recheck:
+        return dict(rec, inbox=want, state="staged", how="unchanged", staged_at=prev.get("staged_at"))
     got = probe()
     if got is None:
         return dict(rec, state="unread", reason="could not read SteveDesktop over ssh")
     rec.update(got)
-    if want in got.values():
+    if got.get("inbox") == want:
         return dict(rec, state="staged", how="present", staged_at=S.utcnow())
     if prev.get("state") == "failed" and prev.get("want") == want and now - (prev.get("tried") or 0) < RETRY_S:
         return dict(rec, state="failed", reason=prev.get("reason"), tried=prev.get("tried"), log=T.q(LOG))
-    if CI.srchash_worktree(M.REPO) != want:
+    try:
+        here = CI.srchash_worktree(M.REPO)
+    except OSError as e:
+        return dict(rec, state="unmeasured", reason="cannot read companion source: %s" % e)
+    if here != want:
         return dict(rec, state="behind", reason="%s is not at origin/main's companion sources" % M.REPO)
     why = stage(want)
     if why:
         T.log("companion_stage: %s FAILED: %s" % (want[:12], why))
         return dict(rec, state="failed", reason=why, tried=now, log=T.q(LOG))
     T.log("companion_stage: staged %s (origin/main %s)" % (want[:12], sha))
-    got = probe() or got
-    rec.update(got)
-    return dict(rec, state="staged", how="built", staged_at=S.utcnow())
+    return dict(rec, inbox=want, state="staged", how="built", staged_at=S.utcnow())
 
 
 def run_pass(now=None):
     now = time.time() if now is None else now
     prev = state() or {}
-    ask = os.path.exists(T.q(RECHECK))
-    rec = decide(now)
-    if ask and "inbox" in rec:  # this pass READ SteveDesktop (an unread or unmeasured pass keeps the ask)
-        try:
-            os.remove(T.q(RECHECK))
-        except FileNotFoundError:
-            pass
+    path = T.q(RECHECK)
+    claimed = "%s.reading.%d" % (path, os.getpid())
+    try:
+        os.replace(path, claimed)
+        recheck = True
+    except FileNotFoundError:
+        recheck = False
+    rec = None
+    try:
+        rec = decide(now, recheck=recheck)
+    finally:
+        if recheck:
+            if rec is None or "inbox" not in rec:
+                try:
+                    os.link(claimed, path)  # keep the ask unless a newer one arrived during the probe
+                except FileExistsError:
+                    pass
+            os.unlink(claimed)
     same = (prev.get("state"), prev.get("want")) == (rec["state"], rec["want"])
     rec.update(ts=S.utcnow(), epoch=now, since=prev.get("since", now) if same else now)
     S.dump(rec, T.q(STATE))

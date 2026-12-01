@@ -7,8 +7,7 @@
   - `rimflow next` (cli._apply_grant_preflight). While the state is not OK, it withholds items whose needs are in
     `hold_needs`, so a seat (and the Dispatcher's --peek) is routed to other work instead of bouncing a live ticket.
 
-`expiresUtc` is not read. The companion ignores it since f3c90ff50c, and all four games load a companion at or after
-that commit (handshake read 2026-11-24, item RIMMANDRAKE_REMOVE_GRANT_EXPIRY_CHECKS_ONCE_FOUR_COMPANIONS_REDEPLOYED).
+An old expiresUtc does not expire the grant. The companion still validates its format when present.
 
 States, per design/RimMandrake/companion_handshake.md:
   OK          profile in test_profiles
@@ -19,7 +18,11 @@ This never writes the grant.
 
     python3 src/RimMandrake/rimflow/companion_grant.py [--json]     exit 0 OK, 1 LAPSED, 2 UNMEASURED
 """
-import json, os, sys
+from datetime import datetime
+import json
+import math
+import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONF_PATH = os.path.join(HERE, "companion_grant.json")
@@ -54,7 +57,36 @@ def load_conf(path=CONF_PATH):
 
 
 def profile_path(conf):
-    return os.environ.get("RM_COMPANION_PROFILE") or conf["profile_file"]
+    pinned = os.environ.get("RM_COMPANION_PROFILE")
+    if pinned:
+        return pinned
+    if os.environ.get("RM_GAME_USERDATA") or os.environ.get("RM_GAME_INSTANCE") or os.name == "nt":
+        utils = os.path.join(os.path.dirname(HERE), "Utils")
+        if utils not in sys.path:
+            sys.path.insert(0, utils)
+        import game_paths
+        return os.path.join(game_paths.LOCALLOW, "JawaBench", "companion_profile.json")
+    return conf["profile_file"]
+
+
+def _flat(pairs):
+    """The companion accepts one flat object with unique keys and JSON scalar values."""
+    values = {}
+    for k, v in pairs:
+        if k in values or isinstance(v, (dict, list)) or (type(v) is float and not math.isfinite(v)):
+            raise ValueError("invalid flat profile field: %s" % k)
+        values[k] = v
+    return values
+
+
+def _valid_expiry(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
 
 
 def read(path=None, conf=None):
@@ -67,7 +99,7 @@ def read(path=None, conf=None):
         return out
     try:
         with open(path, encoding="utf-8") as f:
-            d = json.load(f)
+            d = json.load(f, object_pairs_hook=_flat)
     except FileNotFoundError:
         out["why"] = "no grant file: the companion runs campaign"
         return out
@@ -76,6 +108,10 @@ def read(path=None, conf=None):
         return out
     if not isinstance(d, dict):
         out["why"] = "grant file is not a JSON object: the companion runs campaign"
+        return out
+    if ("expiresUtc" in d and not _valid_expiry(d["expiresUtc"])) or (
+            "campaignSaves" in d and not isinstance(d["campaignSaves"], str)):
+        out["why"] = "invalid expiresUtc or campaignSaves field"
         return out
     out["profile"] = d.get("profile")
     if d.get("profile") not in conf["test_profiles"]:
@@ -87,7 +123,10 @@ def read(path=None, conf=None):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    g = read()
+    try:
+        g = read()
+    except (OSError, ValueError) as e:
+        g = {"state": "UNMEASURED", "profile": None, "file": CONF_PATH, "why": str(e)}
     if "--json" in argv:
         print(json.dumps(g, indent=1))
     else:

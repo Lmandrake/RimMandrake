@@ -108,10 +108,9 @@ def aim(name=None):
     global GAME, GAME_ROOT, BRIDGETOOLS_ROOT, DEPLOY_DIR
     gi = _gi()
     GAME = gi.check_name(name or gi.current())
-    if GAME != "a":
-        GAME_ROOT = gi._native(gi.game_dir(GAME))
-        BRIDGETOOLS_ROOT = os.path.join(GAME_ROOT, "BridgeTools")
-        DEPLOY_DIR = os.path.join(BRIDGETOOLS_ROOT, "JawaBench")
+    GAME_ROOT = gi._native(gi.game_dir(GAME))
+    BRIDGETOOLS_ROOT = os.path.join(GAME_ROOT, "BridgeTools")
+    DEPLOY_DIR = os.path.join(BRIDGETOOLS_ROOT, "JawaBench")
     return DEPLOY_DIR
 
 # Anything in this list appearing in the output folder is a build error, not a
@@ -155,6 +154,16 @@ def verify_src_hash(dll):
     print("source hash embedded: %s (companion_identity.py checks it on every lane)" % got[:16])
 
 
+_REFERENCE_DIRS = (
+    ("ORACLE_MOD_DIR", "OracleModDir", "Oracle/Assemblies", "RimMandrakeOracle.dll"),
+    ("RIMDEFDUMP_MOD_DIR", "RimDefDumpModDir", "RimDefDump/1.6/Assemblies", "RimDefDump.dll"),
+    ("DROIDWORKS_MOD_DIR", "DroidworksModDir", "Droidworks/Assemblies", None),
+    ("INHABITED_MOD_DIR", "InhabitedModDir", "Inhabited/Assemblies", None),
+    ("GSS_MOD_DIR", "GssModDir", "GimmeSomeSlack/Assemblies", None),
+    ("FLOWWORKS_MOD_DIR", "FlowWorksModDir", "FlowWorks/Assemblies", None),
+)
+
+
 def build_staged(clean, gm):
     """ext4 clone: stage on D:, build with dotnet.exe there, copy the bundle back."""
     rel_art = os.path.relpath(ARTIFACT_DIR, REPO_ROOT)
@@ -184,12 +193,7 @@ def build_staged(clean, gm):
                     break
         # our own mods: the game's copy, else the DLL committed in the repo (a compile reference only, Private=false)
         mods = os.path.join(sa, "common", "RimWorld", "Mods")
-        for env, prop, folder, dll in (("ORACLE_MOD_DIR", "OracleModDir", "Oracle/Assemblies", "RimMandrakeOracle.dll"),
-                                       ("RIMDEFDUMP_MOD_DIR", "RimDefDumpModDir", "RimDefDump/1.6/Assemblies", "RimDefDump.dll"),
-                                       ("DROIDWORKS_MOD_DIR", "DroidworksModDir", "Droidworks/Assemblies", None),
-                                       ("INHABITED_MOD_DIR", "InhabitedModDir", "Inhabited/Assemblies", None),
-                                       ("GSS_MOD_DIR", "GssModDir", "GimmeSomeSlack/Assemblies", None),
-                                       ("FLOWWORKS_MOD_DIR", "FlowWorksModDir", "FlowWorks/Assemblies", None)):
+        for env, prop, folder, dll in _REFERENCE_DIRS:
             if os.environ.get(env):
                 continue
             here = os.path.join(mods, folder)
@@ -197,14 +201,14 @@ def build_staged(clean, gm):
             if os.path.isdir(here) and (dll is None or os.path.isfile(os.path.join(here, dll))):
                 extra.append("-p:%s=%s" % (prop, winbuild.win(here)))
             elif dll and os.path.isfile(os.path.join(repo, dll)):
-                extra.append("-p:%s=%s" % (prop, winbuild.win(repo)))
-    for env, prop in (("ORACLE_MOD_DIR", "OracleModDir"), ("INHABITED_MOD_DIR", "InhabitedModDir"), ("GSS_MOD_DIR", "GssModDir"),
-                      ("FLOWWORKS_MOD_DIR", "FlowWorksModDir")):
+                extra_dirs.append(repo)
+                late.append((prop, repo))
+    for env, prop, _, _ in _REFERENCE_DIRS:
         v = os.environ.get(env)
         if not v:
             continue
         if os.path.realpath(v).startswith(os.path.realpath(REPO_ROOT) + os.sep):
-            extra_dirs.append(v)                 # a repo dir: stage it and point at the staged copy
+            extra_dirs.append(v)
             late.append((prop, v))
         else:
             extra.append("-p:%s=%s" % (prop, v if ":" in v else winbuild.win(v)))
@@ -239,22 +243,18 @@ def build(clean, gm):
     # The whole build is under a second, so there is nothing to save here.
     cmd = [DOTNET, "build", PROJECT, "-c", "Release", "--nologo",
            "--no-incremental", "-p:JawaGmTools=%s" % ("true" if gm else "false"), src_hash_prop()]
-    # The Oracle reference defaults to the DEPLOYED game copy, which lags the repo
-    # whenever the shutdown deploy is still owed (it broke this build 2026-09-09,
-    # missing OracleSettings.claudeCliPath). ORACLE_MOD_DIR overrides it.
-    if os.environ.get("ORACLE_MOD_DIR"):
-        cmd.append("-p:OracleModDir=%s" % os.environ["ORACLE_MOD_DIR"])
-    # Same trap, same fix, for Inhabited (SETTLEMENT_VISIT_LOOP_1): the deployed
-    # Mods\Inhabited\Assemblies\Inhabited.dll lags the repo whenever a companion
-    # tool adds a new call into RimMandrake.Inhabited and the game is up (so the
-    # mod DLL cannot be redeployed this session). INHABITED_MOD_DIR overrides it
-    # to point at the repo's own build output (src/RimMandrake/Inhabited/Assemblies)
-    # instead, which building Inhabited.csproj writes to WITHOUT touching the
-    # live game's Mods folder.
-    if os.environ.get("INHABITED_MOD_DIR"):
-        cmd.append("-p:InhabitedModDir=%s" % os.environ["INHABITED_MOD_DIR"])
-    # GSS and FlowWorks (the hose moved there at the hose port): same trap, same override
-    for env, prop in (("GSS_MOD_DIR", "GssModDir"), ("FLOWWORKS_MOD_DIR", "FlowWorksModDir")):
+    steamapps = os.environ.get("RM_STEAMAPPS")
+    if steamapps:
+        cmd.append("-p:RimWorldDir=%s" % os.path.join(steamapps, "common", "RimWorld"))
+        for prop, mod, dll in (("RimBridgeSdkDir", "3727949765", "RimBridgeServer.Sdk.dll"),
+                               ("HarmonyDir", "2009463077", "0Harmony.dll")):
+            for root in (os.path.join(steamapps, "workshop", "content", "294100"),
+                         os.path.join(steamapps, "common", "RimWorld", "Mods")):
+                d = os.path.join(root, mod, "1.6", "Assemblies")
+                if os.path.isfile(os.path.join(d, dll)):
+                    cmd.append("-p:%s=%s" % (prop, d))
+                    break
+    for env, prop, _, _ in _REFERENCE_DIRS:
         if os.environ.get(env):
             cmd.append("-p:%s=%s" % (prop, os.environ[env]))
     r = sh(cmd, capture_output=True, text=True)
@@ -427,40 +427,21 @@ def game_running():
 
 
 def bridge_holder():
-    """-> the seat holding game a's driver lock (model.game_a_lock_record), or None when free or unreadable (said aloud,
-    UNMEASURED). A named game's bridge is its own driver lock: another live driver on it holds it; game a's lock is not b's."""
-    if GAME != "a":
-        try:
-            held = _gi().live_holder(GAME)
-            return ("another live driver of %s (%s)" % (_game_name(), held)) if held else None
-        except Exception as e:  # noqa: BLE001
-            print("  bridge hold check UNMEASURED (%s: %s)" % (type(e).__name__, e))
-            return None
+    """The foreign holder, an unreadable-lock reason, or None for free or our process tree."""
     try:
+        _gi()  # makes the repo's game helpers importable even under Windows Python
         sys.path.insert(0, os.path.join(REPO_ROOT, "src", "RimMandrake", "rimflow"))
-        import model
-        d = model.game_a_lock_record()       # game a's driver lock, the one record (game_lock.py)
-        if d and d.get("holder") != "OWNER" and _held_by_my_take(model, d):
+        import game_lock
+        q = game_lock.query(GAME, pipe=False)
+        if q["code"] == game_lock.EX_FREE:
             return None
-        return d.get("holder") if d else None
-    except Exception as e:  # noqa: BLE001
-        print("  bridge hold check UNMEASURED (%s: %s)" % (type(e).__name__, e))
-        return None
-
-
-def _held_by_my_take(model, d):
-    """Game a's live holder is this build's own take: it inherited the take (RM_HOST_GUARD_GEN, host_guard._reentrant)
-    or the holder is this process or an ancestor (game_lock.in_my_tree). The in-game visit's repair holds the lock and
-    runs this build as its child; seat names cannot tell that take from another run's, since every detached run is
-    BENCH (RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_EIGHT). His OWNER hold is never ours."""
-    import game_lock
-    import host_guard
-    try:
-        return bool(host_guard._reentrant(model.game_a_lock_path()) is not None
-                    or game_lock.in_my_tree(d.get("identity")))
-    except Exception as e:  # noqa: BLE001  could not look: the hold stands
-        print("  own-take check UNMEASURED (%s: %s); the hold stands" % (type(e).__name__, e))
-        return False
+        if q["code"] == game_lock.EX_HELD and (q.get("mine") or game_lock.mine(GAME)[0] == game_lock.EX_FREE):
+            return None
+        if q["code"] == game_lock.EX_BLIND:
+            return "UNMEASURED: " + q["line"]
+        return q.get("seat") or q["line"]
+    except Exception as e:
+        return "UNMEASURED: %s: %s" % (type(e).__name__, e)
 
 
 def _my_seat():
@@ -581,10 +562,10 @@ def plan_deploy(dll, apply_it, allow_removal=False, ignore_hold=False):
     if game_running():
         sys.exit("\nCANNOT DEPLOY WHILE RIMWORLD IS RUNNING (the process list shows it). Nothing was written.")
     holder = bridge_holder()
-    if holder and holder != _my_seat() and not ignore_hold:
+    if holder and (holder == "OWNER" or holder.startswith("UNMEASURED:") or not ignore_hold):
         sys.exit("\nREFUSING TO DEPLOY: the bridge is held by %s (this seat: %s). Swapping the companion under a\n"
-                 "  held session changes its tools at its next restart. Take the bridge first, or pass\n"
-                 "  --ignore-bridge-hold on purpose." % (holder, _my_seat() or "unset"))
+                 "  held session changes its tools at its next restart. Take the bridge first."
+                 % (holder, _my_seat() or "unset"))
     os.makedirs(DEPLOY_DIR, exist_ok=True)
     # x.B2/x.B3: write the bytes already read and checked (never a re-read of the path) to a temp file beside the
     # target, then one atomic replace; any failure leaves the old DLL untouched and removes the temp file.
@@ -700,7 +681,7 @@ def main(argv=None):
                          "cause is an old checkout or --no-gm rather than an "
                          "intent to reduce the companion.")
     ap.add_argument("--ignore-bridge-hold", action="store_true",
-                    help="deploy although another seat (or the OWNER) holds the bridge. Refused by default.")
+                    help="deploy although another worker holds the bridge. The OWNER hold still applies.")
     ap.add_argument("--allow-dirty", action="store_true",
                     help="permit --apply from a checkout whose companion sources have uncommitted changes. "
                          "Refused by default: in a shared seat clone those are usually a peer's edits.")

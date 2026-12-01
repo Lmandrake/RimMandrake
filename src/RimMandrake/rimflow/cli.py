@@ -4184,7 +4184,8 @@ def _driver_release(seat, force=None, expect=None):
     dl = _archmagi_lock_path()
     if not dl:
         return
-    r = driver_lock.release(dl, seat, driver_lock.my_identity(), force=force, expect=expect)
+    judged = {"expect": expect} if expect is not None else {}
+    r = driver_lock.release(dl, seat, driver_lock.my_identity(), force=force, **judged)
     if not r["ok"]:
         print("⚠️  %s - the driver lock stays; another take is refused while its holder process lives" % r["why"])
     return r

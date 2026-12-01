@@ -210,19 +210,47 @@ def _read_lock(path):
         time.sleep(0.05)
 
 
+def _pipe_hold_wsl(g):
+    """Windows Python reads the WSL-local store through its own distro."""
+    from time_budget import CALL_S
+
+    distro = driver_lock._wsl_distro()
+    cmd = ["wsl.exe"] + (["-d", distro] if distro else [])
+    script = (
+        "import json,sys; sys.path.insert(0,sys.argv[1]); "
+        "from game_lock import pipe_hold; print(json.dumps(pipe_hold(sys.argv[2])))"
+    )
+    try:
+        # WSL stores its SQLite WAL on ext4. Open it from Linux, even when this script is on D:.
+        if HERE.lower().startswith(driver_lock._UNC):
+            directory = "/" + HERE[2:].split("\\", 2)[2].replace("\\", "/")
+        else:
+            directory = subprocess.run([*cmd, "--exec", "wslpath", "-u", HERE], capture_output=True,
+                                       text=True, check=True, timeout=CALL_S).stdout.strip()
+        started = subprocess.run([*cmd, "--exec", "python3", "-c", script, directory, g], capture_output=True,
+                                 text=True, check=True, timeout=CALL_S)
+        why, cause = json.loads(started.stdout)
+        return why, cause
+    except (OSError, subprocess.SubprocessError, ValueError) as e:
+        return None, "could not read the WSL control store: %s" % e
+
+
 def pipe_hold(g):
-    """-> (why or None, cause or None): his `./pipe off game:<g>` switch (control.game_held). A store that does not
-    exist holds nothing (a hold is only ever written into it); one that cannot be read is a cause, not a "no"."""
+    """-> (why or None, cause or None) for the game's live pipe switch."""
+    if os.name == "nt" and not os.environ.get("RM_CONTROL_DB"):
+        return _pipe_hold_wsl(g)
     try:
         import control
-    except Exception as e:  # noqa: BLE001  (an import that fails is an instrument that cannot see)
+    except Exception as e:  # an import that fails is an unreadable instrument
         return None, "the control store's code could not load: %s: %s" % (type(e).__name__, e)
     try:
-        if not os.path.exists(control.db_path()):
-            return None, None
-        return control.game_held(g), None
-    except control.Unreadable as e:
-        return None, "the control store could not be read, so `pipe off game:%s` cannot be ruled out: %s" % (g, e)
+        path = control.db_path()
+        os.stat(path)
+        return control.game_held(g, p=path), None
+    except FileNotFoundError:
+        return None, None
+    except (OSError, control.Unreadable) as e:
+        return None, "the control store could not be read, so pipe off game:%s cannot be ruled out: %s" % (g, e)
 
 
 def _local(ts):
@@ -319,6 +347,8 @@ def line(r):
         out = "%s: HIS HOLD: %s" % (n, "; ".join(parts))
     elif st == "HELD":
         out = "%s: HELD by %s" % (n, who)
+        if r.get("pipe_hold"):
+            out += "; pipe off game:%s: %s" % (n, r["pipe_hold"])
     else:
         out = "%s: FREE%s" % (n, " (%s)" % r["note"] if r.get("note") else "")
     if r.get("cause") and st != "UNKNOWN":
@@ -341,6 +371,21 @@ def default_seat():
     return (os.environ.get("RIMFLOW_SEAT") or "BENCH").strip().upper()
 
 
+def _admission(g, purpose, seat, flyer, despite, with_owner):
+    hold, cause = pipe_hold(g)
+    if cause:
+        return _res(False, EX_BLIND, g, "COULD NOT LOOK: " + cause)
+    if hold:
+        despite = despite or ("with the owner: %s" % with_owner if with_owner else None)
+        if not despite:
+            return _res(False, EX_HIS, g, "HIS HOLD: pipe off game:%s: %s (what passes: `./pipe on game:%s --why "
+                        "\"...\"`)" % (game_names.show(g), hold, game_names.show(g)))
+        sys.stderr.write("game_lock: %s is held (%s); acting anyway: %s\n" % (game_names.show(g), hold, despite))
+    if (flyer or flight_purpose(purpose)) and seat != "OWNER" and not with_owner:
+        return _res(False, EX_HIS, g, "HIS HOLD: a flyer's flight is his act, never claimed without him present")
+    return None
+
+
 def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
@@ -360,18 +405,9 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     if not path:
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: no lock path on this machine (data root missing, or a test "
                     "ledger without RIMFLOW_DRIVER_LOCK / RM_INSTANCES_ROOT)")
-    hold, cause = pipe_hold(g)
-    if cause:
-        return _res(False, EX_BLIND, g, "COULD NOT LOOK: " + cause)
-    if hold:
-        if with_owner:
-            despite = despite or "with the owner: %s" % with_owner
-        if not despite:
-            return _res(False, EX_HIS, g, "HIS HOLD: pipe off game:%s: %s (what passes: `./pipe on game:%s --why "
-                        "\"...\"`)" % (game_names.show(g), hold, game_names.show(g)))
-        sys.stderr.write("game_lock: %s is held (%s); acting anyway: %s\n" % (game_names.show(g), hold, despite))
-    if (flyer or flight_purpose(purpose)) and seat != "OWNER" and not with_owner:
-        return _res(False, EX_HIS, g, "HIS HOLD: a flyer's flight is his act, never claimed without him present")
+    refused = _admission(g, purpose, seat, flyer, despite, with_owner)
+    if refused:
+        return refused
     cur, problem = _read_lock(path)
     if problem and not force:
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s (look at it, then --force \"<why>\" "
@@ -414,13 +450,13 @@ def release(g, force=None, seat=None, path=None):
         return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
                     "RELEASED" if r["ok"] else "NOT RELEASED: %s" % r["why"])
     if cur is not None and not force:
-        alive, how = _alive_fast(cur)
+        alive, how = driver_lock._alive(cur)
         if not alive and cur.get("seat") != "OWNER":
             return _res(True, EX_FREE, g, "already FREE (its last holder, %s, is gone)" % how)
         return _res(False, EX_HIS if cur.get("seat") == "OWNER" else EX_HELD, g,
                     "NOT RELEASED: held by %s (%s), not this process tree; --force \"<why>\" cuts it, recorded" % (
                         cur.get("seat"), how), holder=cur)
-    r = _host_guard().release(seat, force=force, identity=driver_lock.my_identity(), path=path)
+    r = _host_guard().release(seat, force=force, identity=driver_lock.my_identity(), path=path, expect=cur)
     return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
                 "RELEASED (forced: %s)" % force if r["ok"] else "NOT RELEASED: %s" % r["why"])
 
@@ -477,8 +513,10 @@ def aim_env(g, env):
     if g == "a":
         for k in _AIM_KEYS:
             env.pop(k, None)
-        if (env.get("RM_GAME_A_LOGDIR") or "").strip():
-            env["RM_GAME_LOGDIR"] = env["RM_GAME_A_LOGDIR"]     # game a's own log folder (SteveDesktop sets one)
+        for name in ("RM_GAME_LOGDIR", "RM_GAME_USERDATA"):
+            original = env.get(name.replace("RM_GAME_", "RM_GAME_A_"))
+            if original:
+                env[name] = original
         return env
     saved = os.environ.get("WSLENV")
     try:
@@ -520,6 +558,7 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
     """Hold game g for CMD's life: the holder is THIS process, so the lock frees when CMD ends however it ends (exit,
     crash, SIGTERM or SIGINT forwarded and then released; SIGKILL of this process: its process is gone, so the game
     reads FREE at once). Children inherit the take (RM_HOST_GUARD_GEN). -> CMD's exit code, or a refusal's."""
+    g = check_game(g)
     me = _host_guard().self_identity()
     path = lock_path(g)
     child = None
@@ -536,12 +575,17 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
                 pass
 
     # The lock can be seen before Popen returns. Catch signals before publishing it and forward them once CMD exists.
-    olds = {s: signal.signal(s, forward) for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)}
+    signals = [signal.SIGTERM, signal.SIGINT]
+    if hasattr(signal, "SIGHUP"):
+        signals.append(signal.SIGHUP)
+    olds = {s: signal.signal(s, forward) for s in signals}
     try:
         inherited = None
-        if path and os.environ.get(GEN_ENV):
+        inherited_game = os.environ.get(GAME_ENV, "").strip().lower()
+        if path and os.environ.get(GEN_ENV) and inherited_game == g:
             cur, _p = driver_lock._read(path)
-            if cur and str(cur.get("generation")) == os.environ[GEN_ENV] and driver_lock._alive(cur)[0]:
+            if (cur and cur.get("seat") != "OWNER" and str(cur.get("generation")) == os.environ[GEN_ENV]
+                    and driver_lock._alive(cur)[0]):
                 inherited = cur.get("generation")
         if inherited is None:
             r = claim(g, purpose, seat=seat, force=force, flyer=flyer, identity=me, with_owner=with_owner)
@@ -553,6 +597,10 @@ def run(g, purpose, cmd, seat=None, force=None, flyer=False, with_owner=None):
             if not release_ours:
                 inherited = gen
         else:
+            refusal = _admission(g, purpose, (seat or default_seat()).upper(), flyer, None, with_owner)
+            if refusal:
+                sys.stderr.write(refusal["line"] + "\n")
+                return refusal["code"]
             gen = inherited
         env = aim_env(g, dict(os.environ))
         env[GEN_ENV] = str(gen)

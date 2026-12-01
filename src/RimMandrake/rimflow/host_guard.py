@@ -265,7 +265,10 @@ def acquire(seat, purpose, force=None, identity=None, path=None, owner_cleared=N
     return r
 
 
-def release(seat, force=None, identity=None, path=None, owner_cleared=None):
+_EXPECT_CURRENT = object()
+
+
+def release(seat, force=None, identity=None, path=None, owner_cleared=None, expect=_EXPECT_CURRENT):
     path = path or lock_path()
     if not path:
         return {"ok": False, "why": "no driver lock path on this machine"}
@@ -273,12 +276,14 @@ def release(seat, force=None, identity=None, path=None, owner_cleared=None):
     if not force:                      # without force only the holder's own identity releases: nothing to measure
         return driver_lock.release(path, seat, identity)
     cur, _problem = driver_lock._read(path)
+    if expect is not _EXPECT_CURRENT and cur != expect:
+        return {"ok": False, "why": "driver lock changed before release, nothing released"}
     refusal, owner_cleared, measured_hb = _owner_gate(cur, seat, identity, owner_cleared)
     if refusal:
         return {"ok": False, "why": refusal + "; --force does not cut it"}
     # judged again inside the fence, on the lock about to go: a newer OWNER hold is never deleted by this check
     return driver_lock.release(path, seat, identity, force=force, spare_owner=not owner_cleared,
-                               owner_heartbeat=measured_hb)
+                               owner_heartbeat=measured_hb, expect=cur)
 
 
 def export_take(gen):

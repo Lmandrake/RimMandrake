@@ -308,27 +308,29 @@ def main():
     check(T.companion_hold() is None and T.fill_plan("Mock", 1, 200, now=now)["verdict"] == "pick",
           "and the filler picks again")
 
-    # ---------------------------------------------- already there: the game copy is enough
+    # ---------------------------------------------- already there in one game: the other game still needs the inbox
     commit(tool, "class C {}\n")
     CI.write_fixture(os.path.join(steve, "game", "BridgeTools", "JawaBench", CI.DLL_NAME), C.wanted())
+    state = C.state()
+    S.dump(dict(state, want=C.wanted(), game=C.wanted()), state_file())
     rec = C.run_pass()
-    check(rec["state"] == "staged" and rec["how"] == "present" and count("count") == 2,
-          "a game copy already FRESH: nothing built or sent: %s" % rec)
+    check(rec["state"] == "staged" and rec["how"] == "built" and rec["inbox"] == C.wanted() and count("count") == 3,
+          "Steve1's fresh copy does not replace staging the common inbox: %s" % rec)
 
     # ---------------------------------------------- failures hold, and say so
     commit(tool, "class D {}\n")
     open(flags["fail"], "w").close()
     rec = C.run_pass()
-    check(rec["state"] == "failed" and "build.py exit 1" in rec["reason"] and count("count") == 3, "a failed build: %s" % rec)
+    check(rec["state"] == "failed" and "build.py exit 1" in rec["reason"] and count("count") == 4, "a failed build: %s" % rec)
     check("failed" in (T.companion_hold() or ""), "a failed build holds the filler")
     rec = C.run_pass()
-    check(rec["state"] == "failed" and count("count") == 3, "not rebuilt every tick")
+    check(rec["state"] == "failed" and count("count") == 4, "not rebuilt every tick")
     since = rec["since"]
     ls = W.lane_state(time.time(), ["Mock"])
     check(ls["state"] == "IDLE_EMPTY" and "filler held" in ls["reason"] and ls["fault_at"] == since + W.COMPANION_GRACE_S,
           "the steward reads a held filler as a fault after a grace: %s" % ls["reason"][:60])
     rec = C.run_pass(time.time() + C.RETRY_S + 1)
-    check(rec["state"] == "failed" and count("count") == 4, "retried after RETRY_S")
+    check(rec["state"] == "failed" and count("count") == 5, "retried after RETRY_S")
     os.remove(flags["fail"])
     open(flags["wrong"], "w").close()
     rec = C.run_pass(time.time() + 2 * C.RETRY_S + 2)

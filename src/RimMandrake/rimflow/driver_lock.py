@@ -585,7 +585,10 @@ def heartbeat(path, identity):
         return False
 
 
-def release(path, seat, identity, force=None, spare_owner=False, owner_heartbeat=None, expect=None):
+_ANY_LOCK = object()
+
+
+def release(path, seat, identity, force=None, spare_owner=False, owner_heartbeat=None, expect=_ANY_LOCK):
     """spare_owner: a forced release still refuses a held OWNER lock (owner_held); owner_heartbeat: the heartbeat of the
     lock of his a caller's verdict measured - any other OWNER lock was not cleared. Both are judged INSIDE the fence, on
     the lock about to be removed (a check on an earlier unfenced read could delete a newer OWNER hold)."""
@@ -599,11 +602,11 @@ def release(path, seat, identity, force=None, spare_owner=False, owner_heartbeat
         return {"ok": False, "why": "driver lock contended: %s" % e}
 
 
-def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=None, expect=None):
+def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=None, expect=_ANY_LOCK):
     cur, problem = _read(path)
     if cur is None and not problem:
         return {"ok": True, "why": "already free"}
-    if expect is not None and cur != expect:          # a forced release frees only the very lock its caller judged
+    if expect is not _ANY_LOCK and cur != expect:     # None describes an unreadable lock, never a live holder
         return {"ok": False, "why": "driver lock changed under the release (now %s generation %s): nothing released"
                 % ((cur or {}).get("seat"), (cur or {}).get("generation"))}
     if cur is not None and cur.get("seat") == "OWNER" and seat != "OWNER" \
@@ -627,7 +630,7 @@ def _release(path, seat, identity, force, spare_owner=False, owner_heartbeat=Non
     except FileNotFoundError:
         return {"ok": True, "why": "already free"}
     took, _p = _read(aside)
-    if cur is not None and took != cur:
+    if took != cur:
         restored = False
         try:
             if took is not None:

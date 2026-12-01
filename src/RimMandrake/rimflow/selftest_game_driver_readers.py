@@ -355,8 +355,10 @@ def t_fixtures():
     check(pf == "FAIL" and rows[0]["state"] == "HELD" and rows[0]["who"] == "OPERATIONS" and rows[1]["state"] == "FREE",
           "held ArchBig, free ArchSmall: preflight FAIL; query_all reads both games", rows)
 
-    pf, rows = compare("ArchBig held by this seat", a=lock_body("BENCH", s.pid), why_differs=blind())
-    check(pf == "PASS", "a hold of this seat: PASS")
+    pf, rows = compare("ArchBig held by another process on this seat", a=lock_body("BENCH", s.pid), why_differs=blind({
+        "preflight, glance printed": "the seat name did not identify this process",
+    }))
+    check(pf == "FAIL", "another process on this seat cannot pass preflight")
 
     pf, rows = compare("free ArchBig, held ArchSmall", b=lock_body("OPERATIONS", s.pid), why_differs=blind())
     check(rows[1]["state"] == "HELD" and rows[1]["who"] == "OPERATIONS",
@@ -411,8 +413,8 @@ def t_fixtures():
     check(pf == "FAIL" and rows[0]["state"] == "HIS_HOLD", "a free game under his pipe hold: FAIL, HIS_HOLD", rows)
 
     pf, rows = compare("pipe off game:ArchBig, held by this seat", a=lock_body("BENCH", s.pid), pipe_a="his walk",
-                       why_differs=blind())
-    check(pf == "PASS", "the holder's own preflight under his pipe hold: PASS (the Conductor drives his walk)")
+                       why_differs=blind({"preflight, glance printed": PIPE_HIDDEN + " even with the same seat name"}))
+    check(pf == "FAIL", "the pipe hold refuses preflight even with the same seat name")
 
     pf, rows = compare("a control store that cannot be read, game free", control_bad=True, why_differs={
         "preflight, glance printed": "a store that cannot be read cannot rule out his pipe hold",

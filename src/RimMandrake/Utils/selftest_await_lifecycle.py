@@ -199,5 +199,32 @@ f = Seq(ui=["Entry"])
 r = A.await_leaving(f, "menu", deadline_s=3, poll_s=1.0, clock=f.clock, sleep=f.sleep)
 check("await_leaving(menu) holds while at the menu", not r.ok and r.phase == "menu", repr(r))
 
+from rimbridge_client import DriverHeldError
+
+
+class RefusedStart(Fake):
+    def __call__(self, tool, **params):
+        if tool == "rimworld/start_debug_game_ready":
+            raise DriverHeldError("its driver is held")
+        return super().__call__(tool, **params)
+
+
+f = RefusedStart([("Entry", 0)])
+r = A.await_lifecycle(f, start=True, deadline_s=10, clock=f.clock, sleep=f.sleep)
+check("the known start refusal returns immediately and keeps its cause",
+      not r.ok and r.waited_s == 0 and "its driver is held" in r.reason, repr(r))
+
+
+class BlindInfo(Seq):
+    def __call__(self, tool, **params):
+        if tool == "rimworld/get_game_info":
+            raise TimeoutError("busy")
+        return super().__call__(tool, **params)
+
+
+f = BlindInfo(ui=["Playing"])
+r = A.await_leaving(f, "playing", deadline_s=2, poll_s=1, clock=f.clock, sleep=f.sleep)
+check("a blind game info call does not prove departure from Playing", not r.ok, repr(r))
+
 print("RESULT %s (%d failures)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
 sys.exit(1 if FAILS else 0)

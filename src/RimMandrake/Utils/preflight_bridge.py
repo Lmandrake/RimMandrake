@@ -39,13 +39,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-import bridge_holder  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'rimflow'))
 import game_lock  # noqa: E402  (who drives each game: its driver lock, the one record)
 import game_paths as gp  # noqa: E402
@@ -100,7 +100,8 @@ def _flush_print(*a, **k):
 
 def run_checks(checks, ctx, fail_fast=True, out=_flush_print):
     rows, stop = [], None
-    for c in sorted(checks, key=lambda c: (c.cost_s, c.cid)):
+    prerequisites = {"O02": -3, "O01": -2, "L01": -1} if ctx.get("live") else {}
+    for c in sorted(checks, key=lambda c: (prerequisites.get(c.cid, c.cost_s), c.cid)):
         if stop:
             res = Result('SKIPPED', 'fail-fast after %s' % stop)
             dt = 0.0
@@ -148,6 +149,8 @@ def intended(ctx):
     if ctx.get('modset'):
         import modset_builder as mb
         ids, missing, refusals = mb.resolve_tier(ctx['modset'], mb.scan())
+        if missing or refusals:
+            raise ValueError("tier %s: missing %r, refused %r" % (ctx["modset"], missing, refusals))
         return [x.lower() for x in ids], 'modset_builder tier %s' % ctx['modset']
     try:
         import modmanifest                                    # MOD_MANIFEST_BUILD_THREE_LISTS_ONE_TRUTH
@@ -205,16 +208,14 @@ def c_bridge_lease(ctx):
         r = game_lock.query(game_lock.current_game())
     except Exception as e:  # noqa: BLE001  (a lock reader that cannot run is an instrument that cannot see)
         return UNM('the driver lock could not be read: %s: %s' % (type(e).__name__, e))
-    if r['state'] == 'UNKNOWN':
+    if r['code'] == game_lock.EX_BLIND:
         return UNM(r['line'])
-    holder = (r.get('seat') or '') if (r.get('alive') or r.get('owner_hold')) else ''
-    seat = bridge_holder.identity(ctx['seat'].upper())
-    if holder and (r.get('mine') or holder.upper().startswith(seat)):
-        return PASS('held by this seat: ' + r['line'])
-    if holder:
-        return FAIL('held by another seat: %s (game_lock.py query; do offline work)' % r['line'])
-    if r.get('pipe_hold'):
-        return FAIL('%s (./pipe show; do offline work)' % r['line'])
+    if r['code'] == game_lock.EX_HIS:
+        return FAIL(r['line'])
+    if r['code'] == game_lock.EX_HELD:
+        if r.get('mine') or game_lock.mine(r['game'])[0] == game_lock.EX_FREE:
+            return PASS('held by this driver: ' + r['line'])
+        return FAIL('held by another driver: %s (game_lock.py query; do offline work)' % r['line'])
     if r['code'] != game_lock.EX_FREE:
         return UNM(r['line'])
     take = ' -- take it before launching: game_lock.py claim %s --for "<what>"' % game_lock.game_names.show(r['game'])
@@ -495,39 +496,39 @@ def c_src_killers(ctx):
 
 def c_def_lint(ctx):
     """The patched-tree lint. Cached by content; a miss costs ~1-5 min, run only with --deep."""
-    want_src = ctx.get('want_src', '')
-    if want_src.startswith('snapshot'):
-        mc = os.path.join(MODLISTS, TIER_FILES.get(ctx['tier'], ''))
-    elif want_src.startswith('manifest.'):
-        mc = os.path.join(MODLISTS, want_src)
-    else:                                                       # --modset: the lint needs a file; lint what the
-        mc = gp.MODS_CONFIG                                     # next load will actually read
-    if not os.path.isfile(mc):
-        return UNM('no list file to lint: %s' % mc)
-    rel = os.path.relpath(mc, REPO) if mc.startswith(REPO) else None
-    out_json = os.path.join(SCRATCH, 'effective_def_lint_last.json')
+    try:
+        ids, source = intended(ctx)
+    except (OSError, ValueError) as e:
+        return UNM("could not resolve the intended list: %s" % e)
+    if not ids:
+        return UNM("the intended list was empty")
     os.makedirs(SCRATCH, exist_ok=True)
-    if sys.platform.startswith('linux') and shutil.which('python.exe') and rel:
-        win_json = rm_win("scratch", "preflight", "effective_def_lint_last.json")
-        cmd = ['python.exe', 'src/RimMandrake/Utils/effective_def_lint.py', rel.replace(os.sep, '/'), '--json', win_json]
-    else:
-        cmd = [sys.executable, os.path.join(HERE, 'effective_def_lint.py'), mc, '--json', out_json]
-    if not ctx['deep']:
-        cmd.append('--cache-only')
-    try:                                # a run that crashes before writing must not leave the LAST run's report to read
-        os.remove(out_json)
-    except FileNotFoundError:
-        pass
-    try:
-        p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=1500)
-    except subprocess.TimeoutExpired:
-        return UNM('effective_def_lint timed out (25 min)')
-    if p.returncode == 4 and 'CACHE-MISS' in p.stdout:
-        return UNM('effective_def_lint has no cached result for this exact content; run with --deep (~1-5 min)')
-    try:
-        rep = json.load(open(out_json))
-    except (OSError, ValueError):
-        return UNM('effective_def_lint wrote no report (exit %s): %s' % (p.returncode, (p.stderr or p.stdout)))
+    with tempfile.TemporaryDirectory(dir=SCRATCH, prefix="def_lint_") as work:
+        mc = os.path.join(work, "ModsConfig.xml")
+        root = ET.Element("ModsConfigData")
+        active = ET.SubElement(root, "activeMods")
+        for package in ids:
+            ET.SubElement(active, "li").text = package
+        ET.ElementTree(root).write(mc, encoding="utf-8", xml_declaration=True)
+        out_json = os.path.join(work, "result.json")
+        script = os.path.join(HERE, 'effective_def_lint.py')
+        if sys.platform.startswith('linux') and shutil.which('python.exe') and _win(mc) != mc:
+            cmd = ['python.exe', os.path.relpath(script, REPO), _win(mc), '--json', _win(out_json)]
+        else:
+            cmd = [sys.executable, script, mc, '--json', out_json]
+        if not ctx['deep']:
+            cmd.append('--cache-only')
+        try:
+            p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=1500)
+        except subprocess.TimeoutExpired:
+            return UNM('effective_def_lint timed out (25 min)')
+        if p.returncode == 4 and 'CACHE-MISS' in p.stdout:
+            return UNM('effective_def_lint has no cached result for this exact content; run with --deep (~1-5 min)')
+        try:
+            with open(out_json, encoding="utf-8") as f:
+                rep = json.load(f)
+        except (OSError, ValueError):
+            return UNM('effective_def_lint wrote no report (exit %s): %s' % (p.returncode, (p.stderr or p.stdout)))
     crash = [(n, f['mod'], f['def'], f['detail']) for n, c in rep['checks'].items() for f in c['findings']
              if f['sev'] == 'crash']
     failed = [n for n, c in rep['checks'].items() if c['status'] == 'FAIL']
@@ -539,6 +540,9 @@ def c_def_lint(ctx):
                                                                    summary), crash=crash[:30], failed=failed)
     if failed:
         return FAIL('no crash path, but error findings in %s | %s' % (failed, summary), failed=failed)
+    unread = [n for n, c in rep['checks'].items() if c['status'] == 'UNMEASURED']
+    if unread or p.returncode != 0:
+        return UNM('%s: lint could not measure %s (exit %s) | %s' % (source, unread, p.returncode, summary))
     return PASS('clean | ' + summary)
 
 
@@ -744,11 +748,13 @@ def deployed_trees(dirs, exclude):
     natively; the same walk over drvfs took >14 min for ~110 mods); in-process otherwise."""
     if not (sys.platform.startswith('linux') and shutil.which('python.exe')):
         return {d: (_tree_sha(d, exclude) if os.path.isdir(d) else None) for d in dirs}
-    req = os.path.join(SCRATCH, 'emit_req.json')
     os.makedirs(SCRATCH, exist_ok=True)
-    json.dump({'dirs': [_win(d) for d in dirs], 'exclude': sorted(exclude)}, open(req, 'w'))
-    p = subprocess.run(['python.exe', 'src/RimMandrake/Utils/preflight_bridge.py', '--emit-trees', _win(req)],
-                       cwd=REPO, capture_output=True, text=True, timeout=1200)
+    with tempfile.TemporaryDirectory(dir=SCRATCH, prefix="deploy_trees_") as work:
+        req = os.path.join(work, 'emit_req.json')
+        with open(req, 'w', encoding="utf-8") as f:
+            json.dump({'dirs': [_win(d) for d in dirs], 'exclude': sorted(exclude)}, f)
+        p = subprocess.run(['python.exe', 'src/RimMandrake/Utils/preflight_bridge.py', '--emit-trees', _win(req)],
+                           cwd=REPO, capture_output=True, text=True, timeout=1200)
     if p.returncode != 0:
         raise RuntimeError('python.exe tree walk failed: %s' % (p.stderr or p.stdout))
     got = json.loads(p.stdout)
@@ -871,9 +877,12 @@ def main(argv=None):
     for p in filter(None, [a.json, None if a.only else LAST_REPORT]):
         try:
             os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
-            json.dump(report, open(p, 'w'), indent=1, default=str)
-        except OSError:
-            pass
+            with open(p, 'w', encoding="utf-8") as f:
+                json.dump(report, f, indent=1, default=str)
+        except OSError as e:
+            if p == a.json:
+                print('could not write the requested report %s: %s' % (p, e), file=sys.stderr)
+                return code or 2
     return code
 
 

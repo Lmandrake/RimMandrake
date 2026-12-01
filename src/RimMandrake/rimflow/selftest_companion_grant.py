@@ -51,19 +51,23 @@ def rd(path=P):
     return cg.read(path=path, conf=CONF)
 
 
-put({"profile": "test", "expiresUtc": ISO(NOW + 75 * 3600), "campaignSaves": ["x"]})
+put({"profile": "test", "expiresUtc": ISO(NOW + 75 * 3600), "campaignSaves": "x"})
 g = rd()
 ok("test profile -> OK", g["state"], "OK")
 ok("reading names its file and profile", (g["file"], g["profile"]), (P, "test"))
 ok("reading carries no expiry", ("hours_left" in g, "expires" in g), (False, False))
+for bad in ('{"profile":"test","campaignSaves":["x"]}', '{"profile":"test","expiresUtc":null}',
+            '{"profile":"test","profile":"test"}'):
+    with open(P, "w", encoding="utf-8") as f:
+        f.write(bad)
+    ok("invalid companion profile fields lapse", rd()["state"], "LAPSED")
 put({"profile": "gm", "expiresUtc": ISO(NOW + 75 * 3600)})
 ok("gm is test's alias -> OK", rd()["state"], "OK")
-# the companion ignores expiresUtc since f3c90ff50c: an old, absent or malformed one never lapses a test grant
+# An old ISO timestamp does not expire a test grant.
 for label, body in (("expired", {"profile": "test", "expiresUtc": ISO(NOW - 3600)}),
                     ("years past", {"profile": "test", "expiresUtc": "2020-01-01T00:00:00Z"}),
                     ("no expiresUtc", {"profile": "test"}),
-                    ("unparseable expiresUtc", {"profile": "test", "expiresUtc": "Tuesday"}),
-                    ("null expiresUtc", {"profile": "test", "expiresUtc": None})):
+                    ("ISO date at midnight", {"profile": "test", "expiresUtc": "2026-11-01"})):
     put(body)
     ok("%s expiresUtc on a test profile -> OK" % label, rd()["state"], "OK")
 for label, body in (("torn json", "{torn"), ("not an object", "[1]"), ("campaign profile", {"profile": "campaign",

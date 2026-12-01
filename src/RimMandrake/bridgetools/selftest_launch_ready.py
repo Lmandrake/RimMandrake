@@ -220,6 +220,25 @@ def main():
     good.append(case("belt_watchdog's load threshold comes from the policy",
                      belt_watchdog.LOAD_BUDGET_S == belt_watchdog._PROFILE["process_to_bridge_warn_s"]))
 
+    f = Fake()
+    listener = f.listener_pid
+    read = iter([None])
+    f.listener_pid = lambda port: next(read, listener(port))
+    r = L.run(f, POL, log=lambda *a: None)
+    good.append(case("a listener that is briefly unreadable can still be identified", r["verdict"] == "READY", r))
+
+    f = Fake()
+    procs = f.list_game_procs
+
+    def unstamped():
+        rows = procs()
+        if rows and f.t - f.launched < 8:
+            return [dict(p, start=None) for p in rows]
+        return rows
+
+    f.list_game_procs = unstamped
+    r = L.run(f, POL, log=lambda *a: None)
+    good.append(case("a process with an unmeasured start is polled without guessing", r["verdict"] == "READY", r))
     print("%d/%d" % (sum(good), len(good)))
     return 0 if all(good) else 1
 
