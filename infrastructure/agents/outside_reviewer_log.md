@@ -607,3 +607,33 @@ Outcome: CLEAN
   - Verified `cord_entry_pump_live` imports (`validation`, `await_lifecycle`) and `ports`/`corners`/`outside`/`entries`/`judge` geometry helpers offline
 - Verdict: CLEAN
 - Clean marks recorded: all 3 files; `fresh_reader.py holds b1c4092b41 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_B299382EB5_WITH_FRESH_EYES
+- Time: 2026-11-30 23:30 PST
+- Fix SHA: b299382eb5f4
+- Files checked:
+  - src/RimMandrake/TheForge/selftest_drifters_shade_dash.py (read whole, 75 lines)
+  - src/RimMandrake/TheForge/Defs/ThingDefs_Races/RM_Bulloo.xml (read whole, 312 lines)
+  - src/RimMandrake/TheForge/Defs/ThingDefs_Races/RM_FleetFlier.xml (read whole, 167 lines)
+  - src/RimMandrake/TheForge/Defs/ThingDefs_Races/RM_TheForgeNatives.xml (read whole, 605 lines)
+  - src/RimUtinni/UtinniPatches/Defs/ThingDefs_Races/RUT_FleetFlier.xml (read whole, 209 lines)
+- Checks run:
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/TheForge/selftest_drifters_shade_dash.py` -> 4 drifter def(s); PASS (rc=0)
+  - Verified `TheForge` and `CreatureBehaviors` are both composed into `mandrake.rm.biomes` (`Biomes.compose.json`), and both `RM_JobGiver_SunEscape` and `RM_JobGiver_ShadeHop` route through `RM_ShadeHop.Eligible` checking `RM_SunDashExtension.exempt`
+- Verdict: CLEAN
+- Clean marks recorded: all 5 files; `fresh_reader.py holds b299382eb5f4 ...` rc=0.
+
+## RIMMANDRAKE_READ_FIX_B6D6DD90B7_WITH_FRESH_EYES
+- Time: 2026-11-30 23:32 PST
+- Fix SHA: b6d6dd90b7
+- Files checked:
+  - src/RimMandrake/rimflow/designer_stage.py (read whole, 4016 lines)
+  - src/RimMandrake/rimflow/selftest_conductor_acts.py (read whole, 240 lines)
+  - design/specs/2026-11-19-conductor-acts/boundary.md (read whole, 52 lines)
+- Checks run:
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_conductor_acts.py` -> ALL PASS (rc=0)
+  - `RM_DOOR_NO_LIVE_READS=1 python3 src/RimMandrake/rimflow/selftest_designer_repin.py` -> PASS (rc=0)
+  - `boundary_check.py design/specs/2026-11-19-conductor-acts/boundary.md --tests src/RimMandrake/rimflow/selftest_conductor_acts.py` -> promises covered 9 of 9
+  - `selftest_designer_stage.py` -> all stage/validation checks PASS (only `wiring()` failed on macOS read-only `/mnt`)
+- Verdict: CLEAN
+- Clean marks recorded: all 3 files; `fresh_reader.py holds b6d6dd90b7 ...` rc=0.
