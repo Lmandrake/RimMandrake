@@ -44,6 +44,7 @@ RESET = {
 }
 # field -> why it is safe across games
 LISTED = {
+    "Aerial/AerialMath.cs::FallenPolish": "a delegate to the static FallenUnkink.Polish, bound once by reflection at class load: holds no game object",
     "Aerial/AerialLineProfiles.cs::pipeSag": "FlowWorks registers its pipe-pole readers once at mod load: process-wide by design",
     "Aerial/AerialLineProfiles.cs::pipeMaxSpan": "FlowWorks' pipe-pole reader, registered at mod load",
     "Aerial/AerialLineProfiles.cs::pipeOn": "FlowWorks' pipe-pole switch reader, registered at mod load",

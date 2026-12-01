@@ -544,7 +544,10 @@ GPT_PRERELEASE_FIX_SHAPES = [
     # dropped deck cords bite with overhead lines off); the old shape pinned the superseded whole-check gate and held T_GATE red from that fix on
     ("C2 aerial master gates the shock check", "Aerial/RM_FallenWireShock.cs", "kind == LineKind.DownedSpan && !AerialSettings.enabled"),
     ("C2 shock reach None gates the shock check", "Aerial/RM_FallenWireShock.cs", "contacts.Count == 0 || AerialSettings.shockReach == ShockReach.None"),
-    ("C3 contacts from the grounded part only", "Aerial/RM_FallenWireShock.cs", "AerialMath.GroundPts(l)"),
+    # 0.3.0 (bar fallen_wire_curves_onto_ground): the contacts are every cell the drawn ground wire crosses, AerialMath.GroundCells, which
+    # starts at the touchdown as GroundPts did; the rule (never the hanging part) is the same, pinned on both sides
+    ("C3 contacts from the grounded part only", "Aerial/RM_FallenWireShock.cs", "AerialMath.GroundCells(l)"),
+    ("C3 ground cells start at the touchdown", "Aerial/AerialMath.cs", "for (int i = l.GroundFrom; i < l.Pts.Count; i++)\n            {\n                P2 a = l.Pts[i]"),
     ("C6 knockback leaves the wire", "Aerial/RM_FallenWireShock.cs", "AerialMath.KnockbackDir("),
     ("D3 master off: lamps draw vanilla art", "Aerial/ConduitStylePicker.cs", "class Patch_Thing_Graphic_LampMasterOff"),
     ("D3 master off: no new GSS style", "Aerial/ConduitStylePicker.cs", "if (!GimmeSomeSlackSettings.enabled) { if (ConduitStylePicker.IsOurStyle(__result)) __result = null; return; }"),

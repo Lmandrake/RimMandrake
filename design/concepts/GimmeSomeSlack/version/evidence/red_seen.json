@@ -38,6 +38,19 @@
   "rc": 1,
   "test_blob": "6e775c4fa68782228a1b973db59446e053304467"
  },
+ "T_GATE": {
+  "at": "2026-12-01T10:36:14Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate",
+  "file": "src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py",
+  "last": "GATE_JSON {\"red\": [\"validation:O7_gpt_read_fixes\", \"validation:O3_core_selftest\"], \"steps\": {\"validation_offline\": {\"rows\": 9, \"not_pass\": [\"O7_gpt_read_fixes\", \"O3_core_selftest\"], \"statuses\": {\"O8_lamp_mast_vanilla_register\": \"PASS\", \"O7_gpt_read_fixes\": \"FAIL\", \"O1_mod_files\": \"PASS\", \"O2_settings_defaults\": \"PASS\", \"O5_style_art_sane\": \"PASS\", \"O6_review_round1\": \"PASS\", \"O3_core_selftest\": \"FAIL\", \"O3n_selftest_can_fail\": \"PASS\", \"O4_python_oracle\": \"PASS\"}, \"wall_s\": 503.8}, \"matrix_selftest\": {\"exit\": 0, \"fail\": [], \"summary\": [\"63/63 checks passed (19 negative controls among them)\"], \"wall_s\": 9.1}, \"human_review_plan\": {\"exit\": 0, \"tail\": [\"layout ok: 31 stations (1-11 style gallery) + art board M + free area; key sheet -> /home/mandrake/rm/runs/clones/RIMMANDRAKE_AUTOBUILD_GIMMESOMESLACK_SEVEN_BARS_LEFT.det/Transient/mc_human_review\"], \"wall_s\": 0.1}, \"selftest_human_review\": {\"exit\": 0, \"tail\": [\"41/41 checks passed\"], \"wall_s\": 0.1}, \"selftest_proof_all\": {\"exit\": 0, \"tail\": [\"settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}\"], \"wall_s\": 23.3}, \"selftest_gss_stub_art_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.6}, \"selftest_gss_statics_census\": {\"exit\": 0, \"tail\": [\"PASS\"], \"wall_s\": 0.1}, \"design_spec\": {\"exit\": 0, \"tail\": [\"wrote /mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\"], \"wall_s\": 0.4}}, \"spec_posix\": \"/mnt/d/ClaudeWork/rimmandrake/scratch/gss_proof/scenes_design.json\", \"spec_win\": \"D:\\\\ClaudeWork\\\\rimmandrake\\\\scratch\\\\gss_proof\\\\scenes_design.json\"}",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs\n@@ -901,7 +901,7 @@\n         {\n             if (l.GroundFrom < 0) yield break;\n             var seen = new HashSet<long>();\n-            for (int i = l.GroundFrom; i < l.Pts.Count; i++)\n+            for (int i = 0; i < l.Pts.Count; i++)   // planted: the hanging part shocks too\n             {\n                 P2 a = l.Pts[i], b = i + 1 < l.Pts.Count ? l.Pts[i + 1] : l.Pts[i];\n                 int x0 = (int)Math.Floor(Math.Min(a.X, b.X)), x1 = (int)Math.Floor(Math.Max(a.X, b.X));\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs"
+  ],
+  "patch_sha": "28c974a145ea429b",
+  "rc": 1,
+  "test_blob": "e4b7504cc7d2a59bdaddd5dd82d58dea7efba16f"
+ },
  "T_H_PLAYTEST_RUNNER": {
   "at": "2026-11-20T15:51:20Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py",
