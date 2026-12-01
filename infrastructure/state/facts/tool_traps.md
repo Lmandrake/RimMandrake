@@ -467,6 +467,6 @@ By tool family: Git, publish and clones (3) · Ledger, rimflow, handoffs and les
   and read `status` to confirm that the run started.
 
 - **`agy -p "<prompt>"` before its login.** The Antigravity CLI (`~/.local/bin/agy`) does not print "not signed in" in
-  print mode. It waits with no output until a wrapping `timeout` kills it (rc 124, measured 2026-12-01). To read the
+  print mode. The CLI waits with no output until a wrapping `timeout` kills it (rc 124, measured 2026-12-01). To read the
   login state, run `agy models`: it exits 1 with "Please sign in". Start no bare `agy` in a script: it opens the
   sign-in flow.
