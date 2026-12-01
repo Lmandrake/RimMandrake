@@ -17,6 +17,8 @@ ROWS = ["SC_doorway_run_is_one_cord", "SC_cut_never_powered_both_dead", "SC_cut_
         "SC_floor_end_live_shocks", "SC_floor_end_dead_spares", "SC_floor_end_cord_behind_spares", "SC_floor_end_unfinished_run_bites",
         "SC_floor_end_bites_aerial_master_off", "SC_floor_end_every_end_over_spark_budget", "SC_floor_end_fixer_spared_other_builder_shocked",
         "SC_shock_reach_default_all", "SC_shock_reach_three_values", "SC_shock_reach_deck_cord_per_value",
+        # 0.3.0 (bar shock_switch_plain): the plain "Live wires can shock" switch, on by default; off and on again keeps the reach
+        "SC_shock_switch_default_on", "SC_shock_switch_off_keeps_reach",
         # sc_cords_under_items (bar cords_draw_under_things, owner by card 2026-11-14)
         "SC_under_battery_dry", "SC_under_item_stack_dry", "SC_under_furniture_dry", "SC_under_junction_piece_dry", "SC_under_liquid_pit",
         # end_kind_and_slope (RIMMANDRAKE_FIX_SLACK_CORD_ENDS_OWNER_CAUGHT_TWO, owner look 2026-11-16)
@@ -493,7 +495,26 @@ def floor_end_shock(B, V, rows):
     B.ap("set:fallenWireKnockback=2")
 
 
-DECK_WANT = {"All": True, "OnlyDownedLines": True, "None": False}
+DECK_WANT = {"All": True, "OnlyDownedLines": True, "Off": False}   # "Off": the 0.3.0 switch off (it was the reach None)
+
+
+def _set_shock(B, v):
+    """One shock setting by its scene name: "Off" turns the plain switch off and leaves the reach as it is; a reach name
+    ("All", "OnlyDownedLines") turns the switch on with that reach (0.3.0, bars shock_switch_plain and shock_reach_setting).
+    Planted controls (the can-fail), from the environment: GSS_PLANT_SHOCK=ignored puts the switch straight back on (a switch that
+    does nothing: the Off rows read FAIL); GSS_PLANT_SHOCK=dropreach resets the reach to All as the switch goes off (a switch that
+    forgets the reach: SC_shock_switch_off_keeps_reach reads FAIL)."""
+    import os
+    plant = os.environ.get("GSS_PLANT_SHOCK") or ""
+    if v == "Off":
+        r = B.ap("set:shockOn=False")
+        if plant == "ignored":
+            r = B.ap("set:shockOn=True")
+        elif plant == "dropreach":
+            B.ap("set:shockReach=All")
+        return r
+    B.ap("set:shockOn=True")
+    return B.ap("set:shockReach=%s" % v)
 
 
 def _colonists(B):
@@ -518,7 +539,7 @@ def _rescue(B, before):
 def deck_verdict(seen):
     """SC_shock_reach_deck_cord_per_value from one collapse per value -> status. seen[value] = {"fell": the deck's live cord really
     fell (FlowWorks dropped its cords and the net split once), "shocked": the colonist standing on a fallen square carries the shock}.
-    The cord a collapsed deck drops is a downed line: it bites under All and Only downed lines, never under None. A value whose
+    The cord a collapsed deck drops is a downed line: it bites under All and Only downed lines, never with the switch off. A value whose
     collapse did not drop a live cord measures nothing."""
     if set(seen) != set(DECK_WANT) or any(not isinstance(v, dict) or v.get("fell") is not True or not isinstance(v.get("shocked"), bool) for v in seen.values()):
         return "UNMEASURED"
@@ -528,7 +549,7 @@ def deck_verdict(seen):
 def deck_cord_per_value(B, V, run_collapse=None):
     """The FlowWorks half of sc_shock_reach, on tier gimmesomeslack_flowworks: FlowWorks' own lines_proof row COLLAPSE_CORD_SHOCKS_ONCE
     (a powered cord across a timber deck, the span collapsed by the production CollapseSpan, a colonist on a fallen square) run once
-    per shockReach value on its own plot, read by its counters and the colonist's health, not by that row's own verdict (which
+    per shock setting (each reach, and the switch off) on its own plot, read by its counters and the colonist's health, not by that row's own verdict (which
     expects a shock, the default). Without FlowWorks the row is UNMEASURED SITE with this driver named."""
     probe = B.call("jawa/flowworks_excavation_drive", x=2, z=2, deepenLevels=0, setBodyWaterM=-1) or {}
     if probe.get("success") is False or "error" in probe:
@@ -553,7 +574,7 @@ def deck_cord_per_value(B, V, run_collapse=None):
     before = _colonists(B)
     try:
         for i, v in enumerate(DECK_WANT):
-            B.ap("set:shockReach=%s" % v)
+            _set_shock(B, v)
             B.ticks(8)
             r = run_collapse((150 + 25 * i, 120)) or {}
             _rescue(B, before)
@@ -563,38 +584,55 @@ def deck_cord_per_value(B, V, run_collapse=None):
             hed = d.get("hediffs")
             seen[v] = {"fell": bool(fell), "shocked": ("RM_FallenWireShock" in hed) if isinstance(hed, list) else None, "shocks": d.get("shocks")}
     finally:
-        B.ap("set:shockReach=All")
+        _set_shock(B, "All")
     st = deck_verdict(seen)
     return st, ("MOD" if st != "UNMEASURED" else "SITE"), {"seen": seen, "want": DECK_WANT, "collapseRows": raw}
 
 
 def shock_reach(B, V, rows):
-    """sc_shock_reach (leaf shock_reach_setting): the default is All; per value, the floor end bites only under All, a live fallen
-    wire under All and Only downed lines, nothing under None; no restart between values. The FlowWorks deck cord half runs on
-    the gimmesomeslack_flowworks tier (FlowWorks' lines_proof collapse row, under each value)."""
+    """sc_shock_reach (leaves shock_reach_setting, shock_switch_plain): the defaults are switch on, reach All; per setting, the floor
+    end bites only under All, a live fallen wire under All and Only downed lines, nothing with the switch off; switched on again,
+    the reach chosen before holds (read back and bitten); no restart between settings. The FlowWorks deck cord half runs on the
+    gimmesomeslack_flowworks tier (FlowWorks' lines_proof collapse row, under each setting)."""
     x, z = SC0
-    got = B.call("jawa/mod_settings_field", typeName="RimMandrake.GimmeSomeSlack.Aerial.AerialSettings", action="get", field="shockReach") or {}
+    tn = "RimMandrake.GimmeSomeSlack.Aerial.AerialSettings"
+    got = B.call("jawa/mod_settings_field", typeName=tn, action="get", field="shockReach") or {}
+    on0 = B.call("jawa/mod_settings_field", typeName=tn, action="get", field="shockOn") or {}
     V.row(rows, "SC_shock_reach_default_all", "PASS" if str(got.get("value")) == "All" else "FAIL" if got.get("value") else "UNMEASURED",
           "MOD" if got.get("value") else "HARNESS", {"read": got, "note": "read before any poke; a fresh settings file is a SITE fact"})
+    V.row(rows, "SC_shock_switch_default_on", "PASS" if str(on0.get("value")) == "True" else "FAIL" if on0.get("value") is not None else "UNMEASURED",
+          "MOD" if on0.get("value") is not None else "HARNESS", {"read": on0, "note": "read before any poke; a fresh settings file is a SITE fact"})
     _site(B, V)
     B.ap("set:fallenWireKnockback=0")
     ends = _cut_run(B, V, z)
     _, _, live, tip = _span(B, V, (x + 2, z + 14), (x + 16, z + 14), (x + 2, z + 20))
     if not ((ends.get((x + 5, z)) or {}).get("registryLive") is True and live and tip):
-        V.row(rows, "SC_shock_reach_three_values", "UNMEASURED", "SITE", {"floorEnd": ends.get((x + 5, z)), "wireLive": live, "tip": tip})
+        for rid in ("SC_shock_reach_three_values", "SC_shock_switch_off_keeps_reach"):
+            V.row(rows, rid, "UNMEASURED", "SITE", {"floorEnd": ends.get((x + 5, z)), "wireLive": live, "tip": tip})
     else:
-        want = {"All": (True, True), "OnlyDownedLines": (False, True), "None": (False, False)}
-        seen, ran = {}, True
-        for v, (floor, wire) in want.items():
-            B.ap("set:shockReach=%s" % v)
-            B.ticks(8)
+        def trials():
             tf, tw = _trial(B, (x + 5, z)), _trial(B, tip)
-            ran = ran and "error" not in tf and "error" not in tw
-            seen[v] = {"floorEnd": tf.get("shocked"), "fallenWire": tw.get("shocked")}
+            return {"floorEnd": tf.get("shocked"), "fallenWire": tw.get("shocked")}, "error" not in tf and "error" not in tw
+        want = {"All": (True, True), "OnlyDownedLines": (False, True), "Off": (False, False)}
+        seen, ran = {}, True
+        for v, (floor, wire) in want.items():   # Off follows OnlyDownedLines: the switch leaves that reach in place
+            _set_shock(B, v)
+            B.ticks(8)
+            seen[v], r = trials()
+            ran = ran and r
         ok = all(seen[v] == {"floorEnd": f, "fallenWire": w} for v, (f, w) in want.items())
         V.row(rows, "SC_shock_reach_three_values", ("PASS" if ok else "FAIL") if ran else "UNMEASURED", "MOD" if ran else "HARNESS",
               {"seen": seen, "want": {v: {"floorEnd": f, "fallenWire": w} for v, (f, w) in want.items()}})
-    B.ap("set:shockReach=All")
+        # on again with no reach poked: the reach chosen before the switch went off (Only downed lines) must hold
+        B.ap("set:shockOn=True")
+        B.ticks(8)
+        back = B.call("jawa/mod_settings_field", typeName=tn, action="get", field="shockReach") or {}
+        after, r = trials()
+        held = str(back.get("value")) == "OnlyDownedLines" and after == {"floorEnd": False, "fallenWire": True}
+        V.row(rows, "SC_shock_switch_off_keeps_reach", ("PASS" if held else "FAIL") if r and back.get("value") is not None else "UNMEASURED",
+              "MOD" if r and back.get("value") is not None else "HARNESS",
+              {"reachRead": back, "seen": after, "want": {"reach": "OnlyDownedLines", "floorEnd": False, "fallenWire": True}})
+    _set_shock(B, "All")
     B.ap("set:fallenWireKnockback=2")
     st, cause, detail = deck_cord_per_value(B, V)
     V.row(rows, "SC_shock_reach_deck_cord_per_value", st, cause, detail)

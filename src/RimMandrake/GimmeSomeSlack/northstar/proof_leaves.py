@@ -177,6 +177,9 @@ ROW_LEAVES = dict(_MATRIX, **{
     "SC_floor_end_fixer_spared_other_builder_shocked": ["floor_end_shocks_crossers"],
     "SC_shock_reach_default_all": ["shock_reach_setting"],
     "SC_shock_reach_three_values": ["shock_reach_setting"],
+    # 0.3.0: the switch rows; the record bar shock_switch_plain (no tree leaf) is decided by sc_shock_reach in the test table
+    "SC_shock_switch_default_on": ["shock_reach_setting"],
+    "SC_shock_switch_off_keeps_reach": ["shock_reach_setting"],
     "SC_shock_reach_deck_cord_per_value": ["shock_reach_setting"],
     "SC_dead_wire_lights_no_fuel": ["live_wire_lights_fuel"],
     # sc_cords_under_items (scene_rows.cords_under_items, 2026-11-14): bar cords_draw_under_things is an inventory row, not a leaf; its rows cite

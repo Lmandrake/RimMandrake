@@ -39,6 +39,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// cord, is not a contact.</summary>
         public static (int x, int z) EndCell(double tipX, double tipZ) => ((int)Math.Floor(tipX), (int)Math.Floor(tipZ));
 
+        /// <summary>GSS 0.3.0 (bars shock_switch_plain, shock_reach_setting): the reach in force under the plain "Live wires can
+        /// shock" switch. Off: None, so nothing bites. On: the reach the player chose. The switch never writes the reach, so on
+        /// again the chosen reach holds. Every game half reads the setting through this.</summary>
+        public static ShockReach Now(bool on, ShockReach reach) => on ? reach : ShockReach.None;
+
+        /// <summary>A loaded settings file -> (switch, reach). A 0.2.0 file that chose None has no switch key (the switch loads its
+        /// default, on) and loads as switch off, reach All. Any other reach loads as saved, under the saved switch.</summary>
+        public static (bool on, ShockReach reach) Loaded(bool savedOn, ShockReach savedReach) =>
+            savedReach == ShockReach.None ? (false, ShockReach.All) : (savedOn, savedReach);
+
+        /// <summary>The reach values the Mod Settings window offers under the switch. None is the switch, not a reach.</summary>
+        public static readonly ShockReach[] Choices = { ShockReach.All, ShockReach.OnlyDownedLines };
+
         /// <summary>The setting by its saved or probe-set name ("None", "OnlyDownedLines", "All"); anything else is null.</summary>
         public static ShockReach? Parse(string s) =>
             Enum.TryParse(s, false, out ShockReach r) && Enum.IsDefined(typeof(ShockReach), r) && !int.TryParse(s, out _) ? r : (ShockReach?)null;

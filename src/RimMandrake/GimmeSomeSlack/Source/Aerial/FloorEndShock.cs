@@ -29,7 +29,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static void RebuildContacts(Map map, RM_MapComponent_CordGraph g, Dictionary<int, IntVec3> contacts)
         {
             contacts.Clear();
-            if (!ShockRule.KindBites(AerialSettings.shockReach, LineKind.FloorEnd)) { lastContacts = 0; return; }
+            if (!ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd)) { lastContacts = 0; return; }
             foreach (CordEnd e in g.AllEnds())
             {
                 if (g.EndLive(e.NetCell) != true) continue;
@@ -52,7 +52,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 bool live = g.EndLive(new Cell(kv.Value.x, kv.Value.z)) == true;
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
-                    if (things[i] is Pawn p && ShockRule.Takes(AerialSettings.shockReach, LineKind.FloorEnd, live, p.RaceProps.IsFlesh, p.Dead,
+                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd, live, p.RaceProps.IsFlesh, p.Dead,
                                                                RM_FallenWireShock.AlreadyOut(p), FixingThisEnd(p, kv.Value)))
                         (hit ??= new List<(Pawn, IntVec3)>()).Add((p, kv.Value));
             }

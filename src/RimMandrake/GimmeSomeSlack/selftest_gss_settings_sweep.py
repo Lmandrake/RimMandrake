@@ -45,7 +45,7 @@ INFRA = {
     "Patch_MapDrawer_MapMeshDirty_MarkStale": "bookkeeping: marks a dirtied section stale for the cord layer; draws nothing, holds no state",
 }
 # derived values that are not settings
-NOT_SETTINGS = {"fallenWireShock": "derived mirror of shockReach != None (AerialSettings.SyncDerived)", "Range": "a property: Clamp(maxSpan)"}
+NOT_SETTINGS = {"fallenWireShock": "derived mirror of ShockRule.Now(shockOn, shockReach) != None (AerialSettings.SyncDerived)", "Range": "a property: Clamp(maxSpan)"}
 
 
 def read(p):

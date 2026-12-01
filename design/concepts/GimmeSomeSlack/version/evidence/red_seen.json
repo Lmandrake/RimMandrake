@@ -194,6 +194,45 @@
   "rc": 1,
   "test_blob": "c1d29774595ccbf53c8886b0e2d157202ecedc1d"
  },
+ "T_SETTINGS_SWEEP_OFFLINE": {
+  "at": "2026-12-01T12:45:54Z",
+  "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py",
+  "last": "FAIL",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs\n@@ -67,6 +67,7 @@\n         /// or sparking cord end shocks anyone, and the reach above is kept, so on again it holds. The reach in force is\n         /// ShockRule.Now(shockOn, shockReach). A 0.2.0 file that chose None loads as this switch off, reach All (ShockRule.Loaded).</summary>\n         public static bool shockOn = true;\n+        public static bool plantedUnread = true;\n         /// <summary>DERIVED, not a setting: ShockRule.Now(shockOn, shockReach) != None, refreshed by <see cref=\"SyncDerived\"/> (load, reset, the window,\n         /// every contact rebuild). Kept so readers of the old on/off name (FlowWorks lines_proof.py) read the truth; a write to\n         /// it is overwritten at the next sync. Not saved, not drawn, not in the shipped-defaults table.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+  ],
+  "patch_sha": "7faf6f71b931fc67",
+  "rc": 1,
+  "test_blob": "f0e13fe274ab8a46c67c0a6ba6cc2425730070f3"
+ },
+ "T_SHOCK_RULE_OFFLINE": {
+  "at": "2026-12-01T13:03:03Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ShockRuleChecks.cs",
+  "last": "5998/6002 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs\n@@ -52,7 +52,7 @@\n                 bool live = g.EndLive(new Cell(kv.Value.x, kv.Value.z)) == true;\n                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);\n                 for (int i = 0; i < things.Count; i++)\n-                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd, live, p.RaceProps.IsFlesh, p.Dead,\n+                    if (things[i] is Pawn p && ShockRule.Takes(AerialSettings.shockReach, LineKind.FloorEnd, live, p.RaceProps.IsFlesh, p.Dead,\n                                                                RM_FallenWireShock.AlreadyOut(p), FixingThisEnd(p, kv.Value)))\n                         (hit ??= new List<(Pawn, IntVec3)>()).Add((p, kv.Value));\n             }\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/FloorEndShock.cs"
+  ],
+  "patch_sha": "3f53c33acbafc560",
+  "rc": 1,
+  "test_blob": "c81434395e2c524fdbf5c00218bd4b4529720e8e"
+ },
+ "T_SHOCK_SWITCH_OFFLINE": {
+  "at": "2026-12-01T12:54:37Z",
+  "command": "python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py",
+  "file": "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/ShockSwitchChecks.cs",
+  "last": "6002/6003 checks passed",
+  "patch": "--- a/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs\n+++ b/src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs\n@@ -42,7 +42,7 @@\n         /// <summary>GSS 0.3.0 (bars shock_switch_plain, shock_reach_setting): the reach in force under the plain \"Live wires can\n         /// shock\" switch. Off: None, so nothing bites. On: the reach the player chose. The switch never writes the reach, so on\n         /// again the chosen reach holds. Every game half reads the setting through this.</summary>\n-        public static ShockReach Now(bool on, ShockReach reach) => on ? reach : ShockReach.None;\n+        public static ShockReach Now(bool on, ShockReach reach) => reach;\n \n         /// <summary>A loaded settings file -> (switch, reach). A 0.2.0 file that chose None has no switch key (the switch loads its\n         /// default, on) and loads as switch off, reach All. Any other reach loads as saved, under the saved switch.</summary>\n",
+  "patch_files": [
+   "src/RimMandrake/GimmeSomeSlack/Source/Aerial/ShockRule.cs"
+  ],
+  "patch_sha": "6be0185755111589",
+  "rc": 1,
+  "test_blob": "7b42dfa8cdc2796b235d2111ca79ae559a7d2e10"
+ },
  "T_STUB_ART_CENSUS": {
   "at": "2026-11-24T05:07:36Z",
   "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_stub_art_census.py",

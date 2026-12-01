@@ -85,8 +85,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(Regex.IsMatch(settings, @"shockReach = ShockReach\.All;") && Regex.Matches(settings, @"RadioButton\(").Count >= 2,
                   "reset restores All; the window draws radio buttons");
             foreach (string why in FloorBindingFaults(floor)) Check(false, "FloorEndShock: " + why);
-            Check(FloorBindingFaults(floor).Length == 0, "FloorEndShock feeds ShockRule.Takes(shockReach, FloorEnd, ...) from every live end");
-            Check(Regex.IsMatch(fallen, @"ShockRule\.Takes\(AerialSettings\.shockReach,"), "RM_FallenWireShock feeds ShockRule.Takes the setting");
+            Check(FloorBindingFaults(floor).Length == 0, "FloorEndShock feeds ShockRule.Takes(ShockRule.Now(shockOn, shockReach), FloorEnd, ...) from every live end");
+            Check(Regex.IsMatch(fallen, @"ShockRule\.Takes\(ShockRule\.Now\(AerialSettings\.shockOn, AerialSettings\.shockReach\),"), "RM_FallenWireShock feeds ShockRule.Takes the setting (the switch and the reach)");
             Check(Regex.IsMatch(fallen, @"LineKind\.DroppedCord") && Regex.IsMatch(fallen, @"LineKind\.DownedSpan"),
                   "RM_FallenWireShock tells a dropped FlowWorks cord from a fallen span");
             PlantedBindingIsCaught(floor);
@@ -95,7 +95,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         internal static string[] FloorBindingFaults(string src)
         {
             var f = new System.Collections.Generic.List<string>();
-            if (!Regex.IsMatch(src, @"ShockRule\.Takes\(AerialSettings\.shockReach, LineKind\.FloorEnd,")) f.Add("does not call ShockRule.Takes(AerialSettings.shockReach, LineKind.FloorEnd, ...)");
+            if (!Regex.IsMatch(src, @"ShockRule\.Takes\(ShockRule\.Now\(AerialSettings\.shockOn, AerialSettings\.shockReach\), LineKind\.FloorEnd,")) f.Add("does not call ShockRule.Takes(ShockRule.Now(shockOn, shockReach), LineKind.FloorEnd, ...)");
             if (src.Contains("SparkEnds(")) f.Add("reads the spark budget's SparkEnds(): an end outside maxSparkingEnds would not bite");
             if (src.Contains("maxSparkingEnds")) f.Add("reads maxSparkingEnds");
             if (Regex.IsMatch(src, @"AerialSettings\.enabled")) f.Add("reads the aerial master switch: floor ends must bite with it off");
@@ -110,7 +110,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (floor.Length == 0) return;
             string[] plants =
             {
-                floor.Replace("ShockRule.Takes(AerialSettings.shockReach, LineKind.FloorEnd,", "ShockRule.Takes(ShockReach.All, LineKind.FloorEnd,"),
+                floor.Replace("ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.FloorEnd,", "ShockRule.Takes(ShockReach.All, LineKind.FloorEnd,"),
                 floor.Replace("foreach (CordEnd e in g.AllEnds())", "foreach (CordEnd e in g.SparkEnds())"),
                 floor + "\n// planted: if (!AerialSettings.enabled) return;",
                 floor.Replace("TargetJoinsEnd(", "TargetJoinsAnything("),

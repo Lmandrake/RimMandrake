@@ -58,17 +58,22 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static bool warnSnapAtLaunch = true;
         /// <summary>How far shock reaches (owner 2026-11-06: "Every sparking end shocks, but settable in settings to those three
         /// options: None, only downed lines, or all."): All = sparking floor-cord ends (FloorEndShock) and downed lines (fallen
-        /// spans, FlowWorks' dropped deck cords: RM_FallenWireShock); Only downed lines = the latter; None = nothing. A shock
+        /// spans, FlowWorks' dropped deck cords: RM_FallenWireShock); Only downed lines = the latter. Since 0.3.0 None is the switch
+        /// shockOn (below), not a reach the window offers; a 0.2.0 file that saved None loads as the switch off. A shock
         /// knocks out whoever it hits, colonists included, lethal only to a weak heart (FALLEN_WIRE_SHOCK_1). Floor ends do not
         /// read the aerial master switch. The rule is ShockRule.Takes.</summary>
         public static ShockReach shockReach = ShockReach.All;
-        /// <summary>DERIVED, not a setting: shockReach != None, refreshed by <see cref="SyncDerived"/> (load, reset, the window,
+        /// <summary>GSS 0.3.0 (bar shock_switch_plain): the plain "Live wires can shock" switch, on by default. Off: no live wire
+        /// or sparking cord end shocks anyone, and the reach above is kept, so on again it holds. The reach in force is
+        /// ShockRule.Now(shockOn, shockReach). A 0.2.0 file that chose None loads as this switch off, reach All (ShockRule.Loaded).</summary>
+        public static bool shockOn = true;
+        /// <summary>DERIVED, not a setting: ShockRule.Now(shockOn, shockReach) != None, refreshed by <see cref="SyncDerived"/> (load, reset, the window,
         /// every contact rebuild). Kept so readers of the old on/off name (FlowWorks lines_proof.py) read the truth; a write to
         /// it is overwritten at the next sync. Not saved, not drawn, not in the shipped-defaults table.</summary>
         public static bool fallenWireShock = true;
 
         /// <summary>Refresh the derived <see cref="fallenWireShock"/> from <see cref="shockReach"/>.</summary>
-        public static void SyncDerived() { fallenWireShock = shockReach != ShockReach.None; }
+        public static void SyncDerived() { fallenWireShock = ShockRule.Now(shockOn, shockReach) != ShockReach.None; }
         /// <summary>FALLEN_WIRE_SHOCK_1 (X-7): a live end lying in spilled fuel can light it.</summary>
         public static bool fallenWireIgnites = true;
         /// <summary>Cells a shock throws a pawn back, 0-3. PROVISIONAL.</summary>
@@ -105,6 +110,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref keepWiresOnGravship, "keepWiresOnGravship", true);
             Scribe_Values.Look(ref warnSnapAtLaunch, "warnSnapAtLaunch", true);
             Scribe_Values.Look(ref shockReach, "shockReach", ShockReach.All);
+            Scribe_Values.Look(ref shockOn, "shockOn", true);
+            if (Scribe.mode == LoadSaveMode.LoadingVars) (shockOn, shockReach) = ShockRule.Loaded(shockOn, shockReach);
             Scribe_Values.Look(ref fallenWireIgnites, "fallenWireIgnites", true);
             Scribe_Values.Look(ref fallenWireKnockback, "fallenWireKnockback", 2);
             Scribe_Values.Look(ref wireDownAlert, "wireDownAlert", true);
@@ -135,6 +142,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             keepWiresOnGravship = true;
             warnSnapAtLaunch = true;
             shockReach = ShockReach.All;
+            shockOn = true;
             SyncDerived();
             fallenWireIgnites = true;
             fallenWireKnockback = 2;
@@ -218,24 +226,29 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 list.GapLine();
             }
 
-            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "shockReach", "fallenWireKnockback", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
+            if (Group(list, "Damage, shock and alerts", RimMandrake.Shared.SettingScope.Now, new[] { "explosionsCut", "kineticSway", "shockOn", "shockReach", "fallenWireKnockback", "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange" }))
             {
             list.CheckboxLabeled("Explosions cut wires (the halves hang and spark)", ref explosionsCut);
             list.CheckboxLabeled("Kinetic blasts (Kinetic Arms push waves) swing wires instead of cutting them", ref kineticSway,
                 "A push wave never cuts a wire. Off: the wires ignore it.");
-            // one shock choice, three values (owner 2026-11-06); read with the overhead-lines master off: floor ends still bite
-            list.Label((TaggedString)"Live lines shock whoever crosses them:", -1f,
+            // the plain switch, then the reach under it (0.3.0: the owner's three values of 2026-11-06, None moved to the switch);
+            // read with the overhead-lines master off: floor ends still bite
+            list.CheckboxLabeled("Live wires can shock", ref shockOn,
                 "Anyone, colonists included, who crosses a live line is thrown back and knocked out for a couple of hours. Only a " +
                 "weak heart (artery blockage, a heart attack, or a damaged heart) is killed. A dead line is harmless, and so is the " +
-                "colonist rebuilding that very conduit or re-stringing that very wire. Applies now.");
-            foreach (ShockReach r in new[] { ShockReach.All, ShockReach.OnlyDownedLines, ShockReach.None })
+                "colonist rebuilding that very conduit or re-stringing that very wire. Off: no live wire or sparking cord end shocks " +
+                "anyone, and the reach below is kept for when you switch it on again. Applies now.");
+            using (Dependent(list, "shockReach", "fallenWireKnockback"))
+            {
+            list.Label("   How far shock reaches:");
+            foreach (ShockReach r in ShockRule.Choices)
                 if (list.RadioButton(r == ShockReach.All ? "All: sparking cord ends on the floor, and downed lines"
-                                     : r == ShockReach.OnlyDownedLines ? "Only downed lines: fallen overhead wires, and a Flow Works deck cord a collapse dropped"
-                                     : "None", shockReach == r, 12f))
+                                     : "Only downed lines: fallen overhead wires, and a Flow Works deck cord a collapse dropped", shockReach == r, 12f))
                     shockReach = r;
-            SyncDerived();
             list.Label("Shock throws the victim back: " + fallenWireKnockback + " cell(s)");
             fallenWireKnockback = Mathf.RoundToInt(list.Slider(fallenWireKnockback, 0f, 3f));
+            }
+            SyncDerived();
             using (Dependent(list, "fallenWireIgnites", "wireDownAlert", "cutWiresOnOwnerChange"))
             {
             list.CheckboxLabeled("Live fallen wires light spilled fuel", ref fallenWireIgnites,
@@ -302,8 +315,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             .Declare("tapsEnabled", "tapRate", "tapEvents")
             .Declare("tapEvents", "theftGoodwill")
             .Declare("theftGoodwill", "theftGoodwillPerDay", "theftSightRange")
-            .Independent("maxSpan", "maxStrands", "keepWiresOnGravship", "warnSnapAtLaunch", "explosionsCut", "kineticSway", "shockReach", "fallenWireKnockback")
-            .Name("enabled", "Aerial power lines (master switch)").Name("shockReach", "Live lines shock whoever crosses them")
+            .Declare("shockOn", "shockReach", "fallenWireKnockback")
+            .Independent("maxSpan", "maxStrands", "keepWiresOnGravship", "warnSnapAtLaunch", "explosionsCut", "kineticSway", "shockOn")
+            .Name("enabled", "Aerial power lines (master switch)").Name("shockOn", "Live wires can shock")
             .Name("tapsEnabled", "Allow power-tap clamps").Name("tapEvents", "Taps have consequences").Name("theftGoodwill", "Caught theft drains goodwill");
 
         private static object GetField(string n) => typeof(AerialSettings).GetField(n, BindingFlags.Public | BindingFlags.Static)?.GetValue(null);

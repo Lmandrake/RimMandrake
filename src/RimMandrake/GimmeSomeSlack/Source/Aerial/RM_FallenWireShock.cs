@@ -62,7 +62,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             tips.Clear();
             dropped?.Clear();
             AerialSettings.SyncDerived();
-            if (!ShockRule.KindBites(AerialSettings.shockReach, LineKind.DownedSpan) && !AerialSettings.fallenWireIgnites) return;
+            if (!ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan) && !AerialSettings.fallenWireIgnites) return;
             // the overhead-lines master governs our own spans only: another mod's dropped cord is not an overhead line, so
             // ExternalContacts runs with the master off (blind challenge 2026-11-15, RIMMANDRAKE_UNGATE_GSS_DROPPED_CORDS_FROM_OVERHEAD_MASTER)
             if (AerialSettings.enabled)
@@ -151,7 +151,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // GPT pre-release C2: the master switch still counts for our own spans (below; contacts are also dropped at once on any lay change);
             // a dropped cord bites with the overhead-lines master off; our own span contacts may still be listed for a moment after
             // the master is switched off, so those are skipped here
-            if (contacts.Count == 0 || AerialSettings.shockReach == ShockReach.None) return;
+            if (contacts.Count == 0 || ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach) == ShockReach.None) return;
             ResolveDefs();
             if (shockDef == null) return;
             List<Pawn> hit = null;
@@ -163,7 +163,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 List<Thing> things = map.thingGrid.ThingsListAtFast(c);
                 for (int i = 0; i < things.Count; i++)
                 {
-                    if (things[i] is Pawn p && ShockRule.Takes(AerialSettings.shockReach, kind, true, p.RaceProps.IsFlesh, p.Dead, AlreadyOut(p), OnOwnCut(p, map, c)))
+                    if (things[i] is Pawn p && ShockRule.Takes(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), kind, true, p.RaceProps.IsFlesh, p.Dead, AlreadyOut(p), OnOwnCut(p, map, c)))
                         (hit ??= new List<Pawn>()).Add(p);
                 }
             }

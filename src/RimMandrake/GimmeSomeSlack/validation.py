@@ -543,7 +543,9 @@ GPT_PRERELEASE_FIX_SHAPES = [
     # the master gates GSS's own downed spans only since the blind cycle-1 fix 6d2aeb9c3f (RIMMANDRAKE_UNGATE_GSS_DROPPED_CORDS_FROM_OVERHEAD_MASTER: FlowWorks'
     # dropped deck cords bite with overhead lines off); the old shape pinned the superseded whole-check gate and held T_GATE red from that fix on
     ("C2 aerial master gates the shock check", "Aerial/RM_FallenWireShock.cs", "kind == LineKind.DownedSpan && !AerialSettings.enabled"),
-    ("C2 shock reach None gates the shock check", "Aerial/RM_FallenWireShock.cs", "contacts.Count == 0 || AerialSettings.shockReach == ShockReach.None"),
+    # 0.3.0 (bar shock_switch_plain): the reach in force is ShockRule.Now(shockOn, shockReach), None with the switch off; same gate
+    ("C2 shock reach None gates the shock check", "Aerial/RM_FallenWireShock.cs",
+     "contacts.Count == 0 || ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach) == ShockReach.None"),
     # 0.3.0 (bar fallen_wire_curves_onto_ground): the contacts are every cell the drawn ground wire crosses, AerialMath.GroundCells, which
     # starts at the touchdown as GroundPts did; the rule (never the hanging part) is the same, pinned on both sides
     ("C3 contacts from the grounded part only", "Aerial/RM_FallenWireShock.cs", "AerialMath.GroundCells(l)"),

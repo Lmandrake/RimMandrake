@@ -65,6 +65,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             if (sd >= 0) return SceneDump.Run(args[sd + 1], args[sd + 2]);
             int slc = Array.IndexOf(args, "--slope-census");
             if (slc >= 0) return SceneDump.Census(args[slc + 1], slc + 2 < args.Length && int.TryParse(args[slc + 2], out int scn) ? scn : 120);
+            if (args.Contains("--shock-only")) { ShockRuleChecks.Run(); ShockSwitchChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (shock only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--live-sweep-only")) { LiveEndSweepChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (live end sweep only)"); return fails == 0 ? 0 : 1; }
             int sld = Array.IndexOf(args, "--switchlamp-dump");   // the lamp's pixels for tools/switch_lamp_mock.py: <dir>/lens_<state>.rgba, halo_<state>.rgba
             if (sld >= 0)
@@ -168,6 +169,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             DripLoopChecks.Run();          // design 2.5 drip loops (TheftChecks.cs)
             SwitchFlipChecks.Run();        // GSS_SWITCHES_PROVE_TWENTY_UNFLIPPED aerial half: SwitchFlipChecks.cs
             ShockRuleChecks.Run();         // T_SHOCK_RULE_OFFLINE, floor-end shock + the three-value setting: ShockRuleChecks.cs + ../Aerial/ShockRule.cs
+            ShockSwitchChecks.Run();       // T_SHOCK_SWITCH_OFFLINE (0.3.0), the plain "Live wires can shock" switch: ShockSwitchChecks.cs + ../Aerial/ShockRule.cs
             MotionBucketChecks.SparkRidesTail();
             MotionBucketChecks.Run();      // CORD_GRAPH_TOPOLOGY_REVISION_1 perf half: MotionBucketChecks.cs
             ConduitTargetChecks.Run();     // design 5 per-def conduit toggles (MotionBucketChecks.cs)

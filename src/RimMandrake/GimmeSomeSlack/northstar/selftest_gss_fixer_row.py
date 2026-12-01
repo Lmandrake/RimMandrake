@@ -73,11 +73,11 @@ def main():
     check((st, cause) == ("UNMEASURED", "SITE"), "driver: one builder on the map is unmeasured (site) (%s %s)" % (st, cause))
     st, cause, _ = scene_rows.fixer_and_other_builder(Bridge(place=False), None, *args)
     check((st, cause) == ("UNMEASURED", "HARNESS"), "driver: a refused blueprint is unmeasured (harness), never a pass (%s %s)" % (st, cause))
-    # SC_shock_reach_deck_cord_per_value: the FlowWorks deck cord under each shockReach value
+    # SC_shock_reach_deck_cord_per_value: the FlowWorks deck cord under each reach, and with the 0.3.0 switch off ("Off")
     def dk(a, o, n, fell=True):
-        return {"All": {"fell": fell, "shocked": a}, "OnlyDownedLines": {"fell": True, "shocked": o}, "None": {"fell": True, "shocked": n}}
-    check(scene_rows.deck_verdict(dk(True, True, False)) == "PASS", "deck cord: bites under All and Only downed lines, not under None: passes")
-    check(scene_rows.deck_verdict(dk(True, True, True)) == "FAIL", "planted: a deck cord that bites under None fails")
+        return {"All": {"fell": fell, "shocked": a}, "OnlyDownedLines": {"fell": True, "shocked": o}, "Off": {"fell": True, "shocked": n}}
+    check(scene_rows.deck_verdict(dk(True, True, False)) == "PASS", "deck cord: bites under All and Only downed lines, not with the switch off: passes")
+    check(scene_rows.deck_verdict(dk(True, True, True)) == "FAIL", "planted: a deck cord that bites with the switch off fails")
     check(scene_rows.deck_verdict(dk(True, False, False)) == "FAIL", "planted: a deck cord that spares under Only downed lines fails")
     check(scene_rows.deck_verdict(dk(False, True, False)) == "FAIL", "planted: a deck cord that spares under All fails")
     check(scene_rows.deck_verdict(dk(True, True, False, fell=False)) == "UNMEASURED", "a collapse that dropped no live cord measures nothing")
@@ -85,7 +85,10 @@ def main():
 
     class Fw:
         def __init__(self, loaded=True):
-            self.loaded, self.value = loaded, "All"
+            self.loaded, self.value, self.on = loaded, "All", True
+
+        def bites(self):
+            return self.on and self.value != "None"
 
         def call(self, tool, **kw):
             return {"success": True} if self.loaded else {"success": False, "error": "unknown tool"}
@@ -93,16 +96,18 @@ def main():
         def ap(self, cmd):
             if cmd.startswith("set:shockReach="):
                 self.value = cmd.split("=", 1)[1]
+            if cmd.startswith("set:shockOn="):
+                self.on = cmd.split("=", 1)[1] == "True"
             return {"success": True}
 
         def ticks(self, n):
             pass
     fw = Fw()
     st, cause, d = scene_rows.deck_cord_per_value(fw, None, run_collapse=lambda o: {"status": "PASS", "detail": {
-        "cordsDropped": 4, "liveFalls60": 1, "liveHalves": 1, "shocks": 0 if fw.value == "None" else 1, "hediffs": [] if fw.value == "None" else ["RM_FallenWireShock"]}})
-    check((st, cause) == ("PASS", "MOD") and fw.value == "All", "deck driver: three collapses read per value pass, and the setting is put back to All (%s %s %s)" % (st, cause, fw.value))
+        "cordsDropped": 4, "liveFalls60": 1, "liveHalves": 1, "shocks": 1 if fw.bites() else 0, "hediffs": ["RM_FallenWireShock"] if fw.bites() else []}})
+    check((st, cause) == ("PASS", "MOD") and fw.value == "All" and fw.on, "deck driver: three collapses read per setting pass, and the switch and reach are put back on, All (%s %s %s %s)" % (st, cause, fw.value, fw.on))
     st, _, _ = scene_rows.deck_cord_per_value(fw, None, run_collapse=lambda o: {"detail": {"cordsDropped": 4, "liveFalls60": 1, "liveHalves": 1, "hediffs": ["RM_FallenWireShock"]}})
-    check(st == "FAIL", "deck driver, planted: a mod that shocks under None fails (%s)" % st)
+    check(st == "FAIL", "deck driver, planted: a mod that shocks with the switch off fails (%s)" % st)
     st, cause, _ = scene_rows.deck_cord_per_value(Fw(loaded=False), None)
     check((st, cause) == ("UNMEASURED", "SITE"), "deck driver: without FlowWorks unmeasured (site) (%s %s)" % (st, cause))
     print("PASS" if not fails else "FAIL: %d" % len(fails))

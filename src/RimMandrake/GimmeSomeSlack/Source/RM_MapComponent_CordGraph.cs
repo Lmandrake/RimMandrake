@@ -573,10 +573,11 @@ namespace RimMandrake.GimmeSomeSlack
 
         private void EndShock()
         {
-            if (endShockBuilds != Builds || endShockReach != Aerial.AerialSettings.shockReach)
+            Aerial.ShockReach reachNow = Aerial.ShockRule.Now(Aerial.AerialSettings.shockOn, Aerial.AerialSettings.shockReach);
+            if (endShockBuilds != Builds || endShockReach != reachNow)
             {
                 endShockBuilds = Builds;
-                endShockReach = Aerial.AerialSettings.shockReach;   // a changed setting applies at once, no restart
+                endShockReach = reachNow;   // a changed setting (the switch or the reach) applies at once, no restart
                 Aerial.FloorEndShock.RebuildContacts(map, this, endShockCells);
             }
             if (endShockCells.Count > 0) Aerial.FloorEndShock.CheckPawns(map, this, endShockCells);

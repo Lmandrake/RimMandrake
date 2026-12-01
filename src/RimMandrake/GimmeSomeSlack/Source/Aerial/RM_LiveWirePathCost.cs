@@ -35,7 +35,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             if (map == null) return;
             if (!byMap.TryGetValue(map.uniqueID, out HashSet<int> cur)) byMap[map.uniqueID] = cur = new HashSet<int>();
-            bool on = ShockRule.KindBites(AerialSettings.shockReach, LineKind.DownedSpan);
+            bool on = ShockRule.KindBites(ShockRule.Now(AerialSettings.shockOn, AerialSettings.shockReach), LineKind.DownedSpan);
             var changed = new List<int>();
             foreach (int i in cur) if (!on || !contacts.ContainsKey(i)) changed.Add(i);
             if (on) foreach (int i in contacts.Keys) if (!cur.Contains(i)) changed.Add(i);

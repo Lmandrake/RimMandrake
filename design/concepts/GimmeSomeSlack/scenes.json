@@ -361,7 +361,8 @@
    "id": "sc_shock_reach",
    "kind": "acceptance",
    "requirement": [
-    "shock_reach_setting"
+    "shock_reach_setting",
+    "shock_switch_plain"
    ],
    "staged_by": "script",
    "entry_point": "src/RimMandrake/GimmeSomeSlack/validation.py::scene_shock_reach",
@@ -370,15 +371,16 @@
     "quicktest colony with FlowWorks loaded: a live floor-cord end, a live fallen wire, and a FlowWorks bridge deck collapsed with a powered power cord dropped into the hole, its contact registered by FlowWorks' external live-wire source (asserted live, asserted the source returns its cells)",
     "a fresh GSS settings file (asserted default)"
    ],
-   "action": "read the shock reach default; for None, Only downed lines and All in turn, without a restart: one hauler crosses the floor end, another the fallen wire, another the dropped deck cord",
-   "expect": "the default reads All; All: all three haulers shocked; Only downed lines: the fallen-wire and deck-cord haulers shocked, the floor-end hauler not; None: none shocked",
+   "action": "read the shock switch and reach defaults; for All and Only downed lines (switch on), then the switch off (the reach left at Only downed lines), without a restart: one hauler crosses the floor end, another the fallen wire, another the dropped deck cord; then the switch on again with no reach poked: read the reach and cross again",
+   "expect": "the defaults read switch on, reach All; All: all three haulers shocked; Only downed lines: the fallen-wire and deck-cord haulers shocked, the floor-end hauler not; switch off: none shocked; on again: the reach reads Only downed lines and the fallen-wire hauler is shocked, the floor-end hauler not",
    "control": {
     "case": "the same three passes with all three sources switched off",
     "expect": "no one is shocked under any value",
     "rules_out": "the setting appearing to work because shock comes from something other than the live ends"
    },
    "restore": "restore terrain, walls, conduit, masts and things on the scene rect from the snapshot recorded at scene-begin; put power, factions, goodwill and every poked setting back to its prior value",
-   "hold": "immediate"
+   "hold": "immediate",
+   "changed_in_0_3_0": "the None value is the plain switch off (bar shock_switch_plain); the reach cases stay; a row reads the reach kept through off and on. Planted controls: GSS_PLANT_SHOCK=ignored (a switch that does nothing) and GSS_PLANT_SHOCK=dropreach (a switch that resets the reach) each read FAIL"
   },
   {
    "id": "sc_restring",
