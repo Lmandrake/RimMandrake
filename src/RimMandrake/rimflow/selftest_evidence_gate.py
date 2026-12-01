@@ -487,11 +487,11 @@ def cli_end_to_end():
     ledger, items = os.path.join(root, "events.jsonl"), os.path.join(root, "items")
     os.makedirs(os.path.join(items, "closed"))
 
-    def cli(*args, relentless=True):
+    def cli(*args, with_root=True):
         env = {k: v for k, v in os.environ.items()
                if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID", "RIMFLOW_GITINDEX", "RM_RUNS_ROOT")}
         env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT="BENCH", AGENT_SEAT="BENCH")
-        if relentless:
+        if with_root:
             env["RM_RUNS_ROOT"] = root
         r = subprocess.run([sys.executable, CLI, *args], cwd=REPO, env=env, capture_output=True, text=True, timeout=120)
         return r.returncode, r.stdout + r.stderr
@@ -536,7 +536,7 @@ def cli_end_to_end():
           and rows[-1]["gate_reasons"] == ["live"] and rows[-1]["item"] == "LIVE_4_PROBE_FIXTURE",
           "cli: a close the live gate refuses is logged refuse (%s)" % (rows[-1:] and rows[-1]["gate"]))
     # EVIDENCE_SHADOW_FIX_REPORT_NEVER_READS_ZERO: the row records who closed, through the real flags
-    for iid, flags, want in (("BYSUP_5_PROBE_FIXTURE", ("--why", "relentless: blind check passed"), G.RELENTLESS_CLOSE),
+    for iid, flags, want in (("BYSUP_5_PROBE_FIXTURE", ("--why", "relentless: blind check passed"), G.TICK_CLOSE),
                              ("BYHAND_6_PROBE_FIXTURE", ("--why", "closed on the relentless record"), G.SEAT_CLOSE),
                              ("BYOWNER_7_PROBE_FIXTURE", ("--owner-said", "close it"), G.OWNER_CLOSE)):
         item(iid, b, "WEAK")
@@ -556,7 +556,7 @@ def cli_end_to_end():
     os.rmdir(os.path.join(sd, G.SHADOW))
     item("NOROOT_3_PROBE_FIXTURE", b, "PASS")
     passed("NOROOT_3_PROBE_FIXTURE", b)
-    rc, out = cli("close", "NOROOT_3_PROBE_FIXTURE", "--sha", b, relentless=False)
+    rc, out = cli("close", "NOROOT_3_PROBE_FIXTURE", "--sha", b, with_root=False)
     check(rc == 0 and not os.path.exists(os.path.join(sd, G.SHADOW)) and "evidence shadow" not in out,
           "cli: a throwaway ledger without RM_RUNS_ROOT writes no shadow row")
     # the instance: selftest_relentless_nocode_close.py under a worker, whose env holds the REAL root, closed a fixture named
@@ -721,7 +721,7 @@ def window():
             check(True, "window: %r names nothing: refused" % bad)
     sd = store("window")
     with open(os.path.join(sd, G.SHADOW), "w") as f:
-        f.write(json.dumps(_row("X", "2026-11-06T18:00:00Z", True, closed_by=G.RELENTLESS_CLOSE)) + "\n")
+        f.write(json.dumps(_row("X", "2026-11-06T18:00:00Z", True, closed_by=G.TICK_CLOSE)) + "\n")
     rc, out = quiet(G.main, ["--store-dir", sd, "report", "--since", "nonsense"])
     check(rc == 2 and out.startswith("UNMEASURED") and "DISAGREE" not in out,
           "window: a --since that names nothing is UNMEASURED, never the whole log")
@@ -729,7 +729,7 @@ def window():
 
 def scope():
     """Clause 2: who closed; an owner close is its own line."""
-    check(G.closed_by(False, "relentless: blind check passed") == G.RELENTLESS_CLOSE, "scope: the supervisor's words are a Relentless close")
+    check(G.closed_by(False, "relentless: blind check passed") == G.TICK_CLOSE, "scope: the supervisor's words are a Relentless close")
     check(G.closed_by(False, "closed as falsified on the relentless record") == G.SEAT_CLOSE,
           "scope: a hand close that mentions relentless is a seat close (the 2026-11-06 ARTEVAL words)")
     check(G.closed_by(True, "relentless: blind check passed") == G.OWNER_CLOSE, "scope: his authority wins")
@@ -742,12 +742,12 @@ def scope():
         {"event": "note", "id": "N", "sha": "ab" * 5, "seat": "OWNER", "ts": "2026-11-06T21:12:06Z"}])
     at = "2026-11-06T21:12:05Z"
     check([G.closer(_row(i, at), closes) for i in "OCSRN"]
-          == [G.OWNER_CLOSE, G.OWNER_CLOSE, G.SEAT_CLOSE, G.RELENTLESS_CLOSE, G.UNRECORDED],
+          == [G.OWNER_CLOSE, G.OWNER_CLOSE, G.SEAT_CLOSE, G.TICK_CLOSE, G.UNRECORDED],
           "scope: an older row reads its closer from the ledger, and no close event is unrecorded")
     check(G.closer(_row("O", "2026-11-06T21:13:00Z"), closes) == G.UNRECORDED, "scope: a close older than the row is not its closer")
     check(G.closer(_row("O", at, sha="cd" * 20), closes) == G.UNRECORDED, "scope: another sha's close is not its closer")
     check(G.closer(_row("O", at, closed_by=G.SEAT_CLOSE), closes) == G.SEAT_CLOSE, "scope: the row's own field wins")
-    rs = [_row("A", at, closed_by=G.RELENTLESS_CLOSE), _row("O", at, True, closed_by=G.OWNER_CLOSE), _row("L", at, True),
+    rs = [_row("A", at, closed_by=G.TICK_CLOSE), _row("O", at, True, closed_by=G.OWNER_CLOSE), _row("L", at, True),
           _row("H", at, True, closed_by=G.SEAT_CLOSE), _row("U", at, True)]
     closes = G.ledger_closes([{"event": "close", "id": "L", "sha": "ab" * 5, "seat": "OWNER", "ts": at}])
     s = G.summary(rs, None, closes)
@@ -772,7 +772,7 @@ def unrunnable():
     check(not ok and [G.reason_class(w) for w in why] == ["run not green"],
           "unrunnable: a Marker PASS on an unrunnable box run rejects, on the run alone (%s)" % why)
     check(G.green([dict(run, verdict=G.SKIPPED), mark], EXAM)[0], "unrunnable: the declared route, `skipped`, still accepts")
-    s = G.summary([_row("U", "2026-11-06T19:55:54Z", True, closed_by=G.RELENTLESS_CLOSE, reasons=[why[0]])])
+    s = G.summary([_row("U", "2026-11-06T19:55:54Z", True, closed_by=G.TICK_CLOSE, reasons=[why[0]])])
     check(s["disagree"] == 1 and s["by_class"] == {"gate accept / record reject: run not green": 1},
           "unrunnable: the gate's accept stays a counted disagreement")
 
@@ -803,10 +803,10 @@ def rescore_cohorts():
     with open(os.path.join(sd, G.SHADOW), "w") as f:
         for r in (_row("OWNER_ROW", at, True, closed_by=G.OWNER_CLOSE, reasons=why),
                   _row("OWNER_OLD_ROW", at, True, reasons=why),
-                  _row("GONE_ROW", at, True, closed_by=G.RELENTLESS_CLOSE, reasons=why),
-                  _row("WEDGED_ROW", at, True, closed_by=G.RELENTLESS_CLOSE, reasons=["no run: none"]),
-                  _row("NORUN_ROW", at, True, closed_by=G.RELENTLESS_CLOSE, reasons=["no run: none"]),
-                  _row("UNRUN_ROW", at, True, closed_by=G.RELENTLESS_CLOSE, reasons=["run not green: x"])):
+                  _row("GONE_ROW", at, True, closed_by=G.TICK_CLOSE, reasons=why),
+                  _row("WEDGED_ROW", at, True, closed_by=G.TICK_CLOSE, reasons=["no run: none"]),
+                  _row("NORUN_ROW", at, True, closed_by=G.TICK_CLOSE, reasons=["no run: none"]),
+                  _row("UNRUN_ROW", at, True, closed_by=G.TICK_CLOSE, reasons=["run not green: x"])):
             f.write(json.dumps(r) + "\n")
     closes = G.ledger_closes([{"event": "close", "id": "OWNER_OLD_ROW", "sha": sha, "seat": "OWNER", "ts": at}])
     rep, bad = G.rescore(snap, REPO, closes)
@@ -836,7 +836,7 @@ def _log(sd, *lines):
 
 def malformed():
     sd = store("bad_rows")
-    good = _row("GOOD_ROW", "2026-11-06T18:00:00Z", True, closed_by=G.RELENTLESS_CLOSE, reasons=["no run: x"])
+    good = _row("GOOD_ROW", "2026-11-06T18:00:00Z", True, closed_by=G.TICK_CLOSE, reasons=["no run: x"])
     _log(sd, json.dumps(good), "5", "null", "[1, 2]", '"text"', "{torn", "",
          json.dumps({k: v for k, v in good.items() if k != "item"}),
          json.dumps({k: v for k, v in good.items() if k != "gate"}),

@@ -85,9 +85,9 @@ def main():
                                 "id": "OLD_LINE_KEEP_ITS_BENCH", "title": "an old BENCH line", "kind": "task",
                                 "for": "BENCH", "target": "v1", "needs": "offline"}) + "\n")
 
-        def rf(relentless, *a):
+        def rf(old_holder, *a):
             e = dict(base, RIMFLOW_SEAT="BENCH")
-            if relentless:
+            if old_holder:
                 e.update(RIMFLOW_BRIDGE_SEAT="RELENTLESS", RIMFLOW_BRIDGE_SEAT_IN_TEST="1")
             r = subprocess.run([sys.executable, CLI, *a], env=e, capture_output=True, text=True, timeout=120, cwd=tmp)
             return r.returncode, r.stdout + r.stderr

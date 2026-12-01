@@ -36,7 +36,7 @@ import model  # noqa: E402
 import wrapup  # noqa: E402
 
 FAILS = []
-W = wrapup.RELENTLESS_START_WHY
+W = wrapup.TICK_START_WHY
 ME, OTHER = "a5166def-0000-4000-8000-000000000001", "b7777777-0000-4000-8000-000000000002"
 SINCE = 1793750400      # 2026-11-04T00:00:00Z
 
@@ -67,9 +67,6 @@ def stamp_cases():
     check("session" not in e, "stamp: a malformed id is not stamped")
     e = cli._stamp_session({"event": "claim", "seat": "BENCH", "id": "X"}, {})
     check("session" not in e, "stamp: no session id, no stamp")
-    e = cli._stamp_session({"event": "start", "seat": "BENCH", "id": "X"},
-                           dict(base, RIMFLOW_BRIDGE_SEAT="RELENTLESS"))
-    check("session" not in e, "stamp: a Relentless process never stamps a window's session")
     check("session" in model.UNIVERSAL_FIELDS, "model: session is a universal field")
 
 

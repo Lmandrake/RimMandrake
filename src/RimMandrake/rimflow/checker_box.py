@@ -26,7 +26,7 @@ pos = []
 while a:
     x = a.pop(0)
     if x in ("--defect", "--unreached", "--propose", "--control") and a:
-        y = " ".join(a.pop(0).split())      # the reader's own normalisation (relentless_wall.clean_list): agree on it
+        y = " ".join(a.pop(0).split())      # the reader's own normalisation: agree on it
         if y:
             {"--defect": defects, "--unreached": unreached, "--propose": proposals, "--control": controls}[x].append(y)
     else:

@@ -2958,7 +2958,7 @@ def tt_texts(now, rules, ctx):
         for _ct, _n, _all, anyp, msg in git_window(since, rules["process_regex"], now=now):
             if not msg:
                 continue
-            seat = "BENCH" if anyp else "RELENTLESS"
+            seat = "BENCH" if anyp else "UNMARKED"
             if seat in seats:
                 texts.setdefault("commits." + seat, []).append(msg)
     except Exception as e:  # noqa: BLE001

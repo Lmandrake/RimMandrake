@@ -77,7 +77,7 @@ DEFAULT_DIR_WINDOWS = "D:\\ClaudeWork\\rimmandrake\\wrapup"     # a python.exe h
 #  - an item the Relentless supervisor started (relentless.py ledger_start writes this why, under the BENCH key it
 #    shares with the Conductor) is carried by the supervisor, whichever window's session happened to span it.
 SEAT_CLONES_DEFAULT = "/home/mandrake/rm/bench"     # = mirror.SEAT_CLONES
-RELENTLESS_START_WHY = "relentless supervisor takes the item"       # the retired relentless.ledger_start (old events)
+TICK_START_WHY = "relentless supervisor takes the item"     # READ ONLY: the why of the retired build tick's starts (old events)
 DEBT_AGE_S = 6 * 3600       # a debt older than this stands whoever owes it: an owner no wrap-up can name still shows
 # RELAPSE_WRAPUP_FIX_DIED_TWICE: every relapse of the wrap-up alarm (2026-11-05/06) was setting debts owed to a game
 # process that had since exited, voided by hand each time. Every debt is in-process state: DebugSettings, the loaded
@@ -473,7 +473,7 @@ def own_event(e, seat, session=None):
     if session and e.get("session"):
         return e["session"] == session
     return (e.get("seat") == seat and not e.get("role_unit")
-            and (e.get("why") or "") != RELENTLESS_START_WHY)
+            and (e.get("why") or "") != TICK_START_WHY)
 
 
 def claims_of(evs, states, seat, since, session=None):

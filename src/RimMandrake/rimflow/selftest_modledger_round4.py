@@ -163,7 +163,7 @@ DATES = {"abcd2001": "2026-11-15T02:00:00Z", "abcd2002": "2026-11-15T16:52:00Z",
          "abcd3009": "2026-10-24T09:00:00Z", "abcd4001": "2026-11-15T09:00:00Z"}
 B.SUBJECT_OF = lambda root_, sha: SUBJ.get(sha)
 B.COMMITS = lambda root_: sorted((DATES[s], s, SUBJ[s]) for s in SUBJ)
-B.RELENTLESS_STORE = store
+B.RUN_STORE = store
 
 ANS = {
     T["cut"]: {"traps": [{"text": "The blind pass ran the FixtureMod selftest in a degraded environment. The pass is "

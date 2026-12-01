@@ -169,8 +169,8 @@ CURRENT_TODAY = 4           # today's lines per question
 WORK_ORDER_RE = re.compile(r"(?i)^maturation pipeline: take\b|\bblind (?:offline )?challenge cycle \d+\b")
 # --- the round-3 judge's rules (verdicts D:\ClaudeWork\rimmandrake\conductor\mining_samples\<Mod>_round3.judge.json):
 # every WRONG entry was a trap later work overtook, so a trap is mined only while it is still true today ---
-RELENTLESS_STORE = None     # the relentless store (run_store.store_dir()); the selftest stands a fixture in here
-STORE_MIN = 150             # a ledger text this long may be the cut copy of a text the relentless store holds whole
+RUN_STORE = None     # the run store (run_store.store_dir()); the selftest stands a fixture in here
+STORE_MIN = 150             # a ledger text this long may be the cut copy of a text the run store holds whole
 # rule 4: a ticket whose every spec path is pipeline code belongs to no mod (a mod's own selftest under Utils/ does)
 PIPE_PATH_RE = re.compile(r"^src/RimMandrake/(?:rimflow|Utils)/")
 # rule 2: a limit that later work can lift ('cannot be staged', 'until it is reworded', 'no X exists')
@@ -194,12 +194,12 @@ _STOP = set("this that with from have been were what when then than they them th
 
 
 def _store_dir():
-    if RELENTLESS_STORE:
-        return RELENTLESS_STORE
+    if RUN_STORE:
+        return RUN_STORE
     try:
         import run_store
         return run_store.store_dir()
-    except Exception:                    # no relentless on this host: nothing is read whole
+    except Exception:                    # no run store on this host: nothing is read whole
         return None
 
 
@@ -207,7 +207,7 @@ _STORE_TEXTS = {}
 
 
 def store_texts(name):
-    """-> the long texts the relentless item store holds for a ticket (its blind check's reasons, its candidate's
+    """-> the long texts the run store holds for a ticket (its blind check's reasons, its candidate's
     evidence, its receipts): the whole of what the ledger copies cut at ~300 chars (the round-3 judge, GSS 119)."""
     if name in _STORE_TEXTS:
         return _STORE_TEXTS[name]
@@ -230,7 +230,7 @@ def store_texts(name):
 
 
 def whole(name, text):
-    """A ledger text the relentless store holds whole (its tail a cut prefix of a store text): -> its lead and the
+    """A ledger text the run store holds whole (its tail a cut prefix of a store text): -> its lead and the
     store's whole text; else the text as it is."""
     t = " ".join(str(text or "").split())
     if len(t) < STORE_MIN:

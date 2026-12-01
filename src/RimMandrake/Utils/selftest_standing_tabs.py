@@ -106,7 +106,7 @@ def t_no_rimmandrake_fleet_page():
     assert not os.path.exists(os.path.join(HERE, "fleet" + "_now.py"))
 
 
-def t_no_relentless_page_or_board():
+def t_no_retired_status_page_or_board():
     """running_now.py's page, its phone copy, its fleet cache and the status board are removed: no live file names one."""
     pat = ("RELENTLESS" + "_NOW|\\brunning" + "_now\\b|running" + "_fleet|\\brm-running\\b|STATUS" + "_BOARD\\b|"
            "(?<!FlowWorks_)\\bstatus" + "_board\\b")
@@ -123,7 +123,7 @@ def t_no_relentless_page_or_board():
 
 
 def main():
-    tests = [t_no_relentless_page_or_board, t_no_rimmandrake_fleet_page, t_two_tabs_in_order, t_missing_page_named_others_open, t_folder_from_rmpaths,
+    tests = [t_no_retired_status_page_or_board, t_no_rimmandrake_fleet_page, t_two_tabs_in_order, t_missing_page_named_others_open, t_folder_from_rmpaths,
              t_never_fullscreen_never_steal_focus, t_dry_run_opens_nothing,
              t_maturation_page_reloads_and_shows_build_time]
     failed = 0

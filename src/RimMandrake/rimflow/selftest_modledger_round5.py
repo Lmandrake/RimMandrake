@@ -193,7 +193,7 @@ B.SUBJECT_OF = lambda root_, sha: (GIT.get(sha) or (None, None))[1]
 B.COMMITS = lambda root_: sorted((d, s, subj) for s, (d, subj, _b, _f) in GIT.items())
 B.COMMIT_DATE = lambda root_, sha: (GIT.get(sha) or (None,))[0]
 B.COMMIT_INFO = lambda root_: {s: (b, f) for s, (_d, _s, b, f) in GIT.items()}
-B.RELENTLESS_STORE = tempfile.mkdtemp(prefix="modledger_r5_store_")
+B.RUN_STORE = tempfile.mkdtemp(prefix="modledger_r5_store_")
 
 
 def tr(text, where):
@@ -330,6 +330,6 @@ check("currency: a statement either of two reader passes found false is false (E
 shutil.rmtree(os.path.dirname(_rp), ignore_errors=True)
 
 shutil.rmtree(root, ignore_errors=True)
-shutil.rmtree(B.RELENTLESS_STORE, ignore_errors=True)
+shutil.rmtree(B.RUN_STORE, ignore_errors=True)
 print("selftest_modledger_round5: %d failure%s" % (len(FAIL), "" if len(FAIL) == 1 else "s"))
 sys.exit(1 if FAIL else 0)

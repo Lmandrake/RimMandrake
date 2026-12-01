@@ -84,8 +84,8 @@ SKIPPED = "skipped"         # relentless_boxrun: the contract measures outside t
 BOOKKEEPING = ("infrastructure/state/ledger/", "infrastructure/state/items/", "infrastructure/state/queue/",
                "infrastructure/state/code_review/")      # relentless.BOOKKEEPING, not imported (cli.py stays light)
 WORK_DEPTH = 60             # commits naming the item read under the candidate (relentless.WORK_SHA_DEPTH)
-RELENTLESS_WHY = "relentless"       # relentless.py closes with --why "relentless: blind check passed"
-RELENTLESS_CLOSE = "relentless"     # closed_by: the supervisor's close (the words begin "relentless:", see closed_by)
+TICK_WHY = "relentless"             # READ ONLY: the retired build tick closed with --why "<this>: blind check passed"
+TICK_CLOSE = "tick"                 # closed_by of an old close by the retired build tick (its why begins TICK_WHY + ":")
 OWNER_CLOSE = "owner"               # closed_by: his authority; out of the predicate's scope
 SEAT_CLOSE = "seat"                 # closed_by: a seat's hand close, still judged
 UNRECORDED = "unrecorded"           # closed_by: a row older than the field, and the ledger holds no close to read it from
@@ -364,11 +364,11 @@ def _pre_record(sd, st, first_at=READ_INDEX):
 
 
 def closed_by(owner, why):
-    """Pure. owner: the close carries his authority. why: the close's --why. The prefix, never `RELENTLESS_WHY in why`:
+    """Pure. owner: the close carries his authority. why: the close's --why. The prefix, never `TICK_WHY in why`:
     a hand close may well mention "the relentless record"."""
     if owner:
         return OWNER_CLOSE
-    return RELENTLESS_CLOSE if str(why or "").startswith(RELENTLESS_WHY + ":") else SEAT_CLOSE
+    return TICK_CLOSE if str(why or "").startswith(TICK_WHY + ":") else SEAT_CLOSE
 
 
 def ledger_closes(events):
@@ -771,7 +771,7 @@ def build_corpus(events, sd, audits):
     """events: model.read(). -> the corpus dict. One row per item: its last Relentless close."""
     last = {}
     for e in events:
-        if e.get("event") == "close" and RELENTLESS_WHY in str(e.get("why", "")):
+        if e.get("event") == "close" and TICK_WHY in str(e.get("why", "")):
             if e["id"] not in last or str(e.get("ts")) >= str(last[e["id"]].get("ts")):
                 last[e["id"]] = e
     out, seen = [], set()
@@ -819,7 +819,7 @@ def build_corpus(events, sd, audits):
                         "class": "false", "kind": "WEAK close (close_audits narrow_weak)"})
             seen.add(a["item"])
     return {"built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "closes": out,
-            "how": "evidence_gate.py corpus build: real Relentless closes, records reconstructed from the store (module doc)"}
+            "how": "evidence_gate.py corpus build: real closes of the retired build tick, records reconstructed from the run store (module doc)"}
 
 
 def write_corpus(path, corpus):
@@ -852,7 +852,7 @@ def _closes_for(rs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--store-dir", help="the Relentless store dir (default: $RM_RUNS_ROOT/store)")
+    ap.add_argument("--store-dir", help="the run store dir (default: $RM_RUNS_ROOT/store)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("report", help="the shadow's disagreement count toward the sample")
     r.add_argument("--json", action="store_true")

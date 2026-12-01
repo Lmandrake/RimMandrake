@@ -554,7 +554,7 @@ try:
     del os.environ["RM_WRAPUP_SEAT_CLONES"]
     check(wrapup.is_seat_clone("/home/mandrake/rm/bench") and not wrapup.is_seat_clone("/home/mandrake/rm/foundry/"),
           "W17 the default seat clone is bench alone (the foundry clone is deleted)")
-    W = wrapup.RELENTLESS_START_WHY
+    W = wrapup.TICK_START_WHY
     evs = [{"seat": "BENCH", "event": "start", "id": "SUP", "why": W, "ts": "2026-11-04T01:00:00Z"},
            {"seat": "BENCH", "event": "claim", "id": "MINE", "why": "x", "ts": "2026-11-04T01:00:00Z"},
            {"seat": "BENCH", "event": "start", "id": "THEN", "why": W, "ts": "2026-11-04T01:00:00Z"},
@@ -566,7 +566,7 @@ try:
     got = [i for i, _ in wrapup.claims_of(evs, states, "BENCH", since)]
     check(got == ["MINE", "THEN"], "W17 the supervisor's start is carried; a window's own claim is filed: %r" % got)
     check(W == "relentless supervisor takes the item",
-          "W17 RELENTLESS_START_WHY is the retired supervisor's exact start why (its old ledger events still replay)")
+          "W17 TICK_START_WHY is the retired supervisor's exact start why (its old ledger events still replay)")
 finally:
     shutil.rmtree(TMP, ignore_errors=True)
 
