@@ -1129,3 +1129,10 @@ Outcome: CLEAN
 - what: Read `old_rulings_census_accept.py` (241 lines) whole. Verified `--selfcheck` (PASS 11/11) and bare run (`the census HOLDS (0 fault(s))`). Marked clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_B77E4E3144_WITH_FRESH_EYES   Tue Dec  1 11:22:40 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/Source/Core/CordBuilder.cs
+- result: CLEAN
+- what: Read `CordBuilder.cs` (6,050 lines) whole. Ran `selftest_gimmesomeslack.py` (`6020/6020 checks passed`, including 5,120 fuzz cases) and `selftest_gss_cord_entry_census.py` (`GREEN: 13 pipe devices declared port-clear, 0 faults`). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
