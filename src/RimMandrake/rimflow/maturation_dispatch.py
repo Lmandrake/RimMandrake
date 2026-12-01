@@ -739,7 +739,11 @@ _STOP_RUN = re.compile(r"^run (\S+) ended and ")
 def progressed(w, ids, fp_now):
     """-> (progress?, why). RIMMANDRAKE_DERIVE_CHECKS_FROM_LOCKED_BARS: progress is a refused bar resolved, by ids, not
     a fall in the count: no id may appear that was not refused before (a rename), and a resolved bar whose checks are
-    unchanged is a flag flipped. A watch with no ids (an older state) falls back to the count."""
+    unchanged is a flag flipped. A watch with no ids (an older state) falls back to the count.
+    RIMMANDRAKE_SPARE_EXPOSED_BAR_FROM_RENAME_STOP_SLACK_STALLED: a new id is a rename only when the watch's table
+    (its `fp`, one entry per bar) never held it. A bar it held that is newly refused (a table fix showed it was never
+    runnable) is no rename: the run still progressed when the refused count fell and a resolved bar's checks moved.
+    The count must fall, so two runs that trade refusals never pass as progress."""
     was, before = w.get("refused"), w.get("ids")
     n = len(ids) if isinstance(ids, list) else None
     if not isinstance(before, list) or not isinstance(ids, list):
@@ -747,17 +751,22 @@ def progressed(w, ids, fp_now):
         return ok, "the refused bars went %s -> %s%s" % (was, n, "" if ok else ", not down")
     new = sorted(set(ids) - set(before))
     gone = sorted(set(before) - set(ids))
-    if new:
+    fp0 = w.get("fp") or {}
+    renamed = [b for b in new if b not in fp0]
+    if renamed:
         return False, "refused bar(s) %s appeared that were not refused before (a rename is not progress)" % ", ".join(
-            new[:6])
+            renamed[:6])
     if not gone:
         return False, "the refused bars went %s -> %s, none resolved" % (was, n)
-    fp0 = w.get("fp") or {}
+    if new and not len(ids) < len(before):
+        return False, "refused bar(s) %s appeared as %s resolved: the refused bars went %s -> %s, not down" % (
+            ", ".join(new[:6]), ", ".join(gone[:6]), was, n)
     flipped = [b for b in gone if fp0.get(b) and (fp_now or {}).get(b) == fp0.get(b)]
     if flipped and len(flipped) == len(gone):
         return False, "bar(s) %s turned runnable with their checks unchanged (a flag flipped, not a check built)" % (
             ", ".join(flipped[:6]))
-    return True, "refused bars resolved: %s" % ", ".join(gone[:6])
+    return True, "refused bars resolved: %s%s" % (", ".join(gone[:6]), (
+        "; newly refused, already bars of the table: %s" % ", ".join(new[:6])) if new else "")
 
 
 def control_env(mod, stage):

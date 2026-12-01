@@ -392,6 +392,21 @@ def main():
             f.write(st_keep)
         pr = MD.progressed({"ids": ["b1", "b2"], "refused": 2}, ["b1", "b9"], {})
         ok(pr[0] is False and "rename" in pr[1], "a renamed refused bar (b2 -> b9) is not progress (%s)" % pr[1])
+        # RIMMANDRAKE_SPARE_EXPOSED_BAR_FROM_RENAME_STOP_SLACK_STALLED: GimmeSomeSlack's builder took 7 refused bars to
+        # 2, its table-maker fix exposing shock_reach_setting, a bar the table already held, as never runnable; the
+        # tick read that one bar as a rename and stopped the mod. A bar the watch's table already held is no rename.
+        fp0 = {"b1": "1", "b2": "2", "b3": "3", "b4": "4", "b5": "5"}
+        moved = {"b1": "1x", "b2": "2x", "b3": "3x", "b4": "4", "b5": "5"}
+        pr = MD.progressed({"ids": ["b1", "b2", "b3"], "refused": 3, "fp": fp0}, ["b4"], moved)
+        ok(pr[0] is True, "bars resolved with their checks built while an existing bar is newly refused is "
+           "progress (%s)" % pr[1])
+        pr = MD.progressed({"ids": ["b1", "b2"], "refused": 2, "fp": fp0}, ["b1", "b9"], dict(moved, b9="9"))
+        ok(pr[0] is False and "rename" in pr[1], "an id the watch's table never held is still a rename (%s)" % pr[1])
+        pr = MD.progressed({"ids": ["b1", "b2"], "refused": 2, "fp": fp0}, ["b4", "b5"], moved)
+        ok(pr[0] is False, "newly refused bars that leave the count where it was are no progress (%s)" % pr[1])
+        pr = MD.progressed({"ids": ["b1", "b2", "b3"], "refused": 3, "fp": fp0}, ["b4"], fp0)
+        ok(pr[0] is False and "flag flipped" in pr[1], "resolutions that only flipped flags are no progress beside "
+           "a newly refused bar (%s)" % pr[1])
         # then the check is built: the bar's decider gains a command, so its fingerprint moves
         for t in flip.get("decides") or []:
             tt["tests"].setdefault(t, {})
