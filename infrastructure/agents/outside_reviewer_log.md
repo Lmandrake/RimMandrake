@@ -882,3 +882,61 @@ Outcome: CLEAN
   - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py` — R1 PASS (no proof names in release DLL), D1 PASS (69 names each reach Build case), C1 PASS (15 restore captures each invoked), R2/S1 PASS, G1 PASS; P1 returned RC 2 (`UNMEASURED, not a pass or a fail`) on macOS because `wslpath` is absent
 - Notes: Read `selftest_explosiveknockback_proofgate.py` whole (214 lines). Hang guard (`BUILD_HANG_GUARD_S = 5400`) catches `TimeoutExpired` and cleanly yields UNMEASURED rather than crashing; `#Strings` heap parser and static/runtime checks are solid. No bugs found.
 - Clean marks recorded: `src/RimMandrake/ExplosiveKnockback/selftest_explosiveknockback_proofgate.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e51741d5986c` exits 0.
+
+## RIMMANDRAKE_READ_FIX_E5A78912E6_WITH_FRESH_EYES
+- Date: 2026-12-01 01:00 PST
+- Fix commit: e5a78912e6
+- Files read:
+  - `src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs`
+  - `src/RimMandrake/GimmeSomeSlack/Source/Aerial/RM_FallenWireShock.cs`
+  - `src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialProbe.cs`
+  - `src/RimMandrake/GimmeSomeSlack/validation_aerial.py`
+- Verdict: CLEAN
+- Checks run:
+  - `/opt/homebrew/bin/dotnet run -c Release --project src/RimMandrake/GimmeSomeSlack/Source/SelfTest/RimMandrakeGimmeSomeSlack.SelfTest.csproj` — PASS (`DOTNET_RC=0`)
+  - `python3 -m py_compile src/RimMandrake/GimmeSomeSlack/validation_aerial.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3` on `selftest_gss_aerial_probe_batch.py`, `selftest_gss_dropped_cords_ignore_aerial_master.py`, `selftest_gss_kinetic_sway.py`, `selftest_gss_restring_proof.py`, `selftest_gss_shock_outlives_wire.py`, `selftest_gss_shock_outlives_wire_binding.py`, `selftest_gss_weakclose_guards.py` — ALL PASS (`selftest_gss_explode_parse.py` requires Windows `dotnet.exe` unavailable on macOS)
+- Notes: Read all 4 files whole (`AerialMath.cs` 1438 lines, `RM_FallenWireShock.cs` 368 lines, `AerialProbe.cs` 358 lines, `validation_aerial.py` 2142 lines). Verified `RoundTouchdown`, `UnkinkFallen`, `GroundCells`/`ClipsCell`, `RM_FallenWireShock.RebuildContacts`/`CheckPawns`, `AerialProbe.FallenPts`, and `validation_aerial.py::FW_fallen_wire_curves_on_open_ground` + `kink_turns`/`grid_walk`. No bugs found.
+- Clean marks recorded: all 4 files (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e5a78912e6` exits 0.
+
+## RIMMANDRAKE_READ_FIX_E5EFDBDF3D_WITH_FRESH_EYES
+- Date: 2026-12-01 01:05 PST
+- Fix commit: e5efdbdf3d3990a9fa44508b52728282a00f4a8a
+- Files read:
+  - `src/RimMandrake/FlowWorks/northstar/walk_map.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/FlowWorks/northstar/walk_map.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/FlowWorks/northstar/walk_map.py --dry-run` — PASS (`85 stations in 7 areas`, exit 0)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/FlowWorks/northstar/selftest_pit_superdeep_walk.py` — PASS (`OK selftest_pit_superdeep_walk`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/FlowWorks/northstar/selftest_walk_map.py` — 30/31 PASS (only the FlowWorks 0.2.0 `walk_principles.py` vs `bars.json` coverage check reports 24 newly locked bars not yet in `walk_principles.py`; all `walk_map.py` layout, hose, ladder-weight, partial-map, and look-label assertions PASS)
+- Notes: Read `walk_map.py` whole (1064 lines). Clean staging, `WalkStage.kitted` adult-age/gear/pack/arm setup, `row_hose` pool intake + full pipe tank, `row_ladder_weight`, `staging_order`/`renumber`, and partial-map look-label guards. No bugs found.
+- Clean marks recorded: `src/RimMandrake/FlowWorks/northstar/walk_map.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds e5efdbdf3d3990a9fa44508b52728282a00f4a8a` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F10C0ED5A3_WITH_FRESH_EYES
+- Date: 2026-12-01 01:07 PST
+- Fix commit: f10c0ed5a3
+- Files read:
+  - `src/RimMandrake/DivingInteraction/validation.py`
+  - `src/RimMandrake/DivingInteraction/selftest_seabed_twins.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/DivingInteraction/validation.py src/RimMandrake/DivingInteraction/selftest_seabed_twins.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/DivingInteraction/selftest_seabed_twins.py` — ALL OK (plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - Verified `validation.floor_fish_carryover_checks()` -> `[]` and `validation.layer_hatch_drift()` -> `[]`
+- Notes: Read both files whole (`validation.py` 589 lines, `selftest_seabed_twins.py` 77 lines). `layer_hatch_drift` enforces exact step parity with hatch twins modulo the two layer-only steps (`RM_SeabedLifeReassert`, `RM_SeabedAnimalsGated`), and `selftest_seabed_twins.py` proves 4 planted mutations fail with proper temp cleanup. No bugs found.
+- Clean marks recorded: `src/RimMandrake/DivingInteraction/validation.py`, `src/RimMandrake/DivingInteraction/selftest_seabed_twins.py` (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f10c0ed5a3` exits 0.
+
+## RIMMANDRAKE_READ_FIX_F184ADA209_WITH_FRESH_EYES
+- Date: 2026-12-01 01:10 PST
+- Fix commit: f184ada2099
+- Files read:
+  - `src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py`
+  - `src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py`
+- Verdict: CLEAN
+- Checks run:
+  - `python3 -m py_compile src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py` — PASS
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/acceptance/control_acts_export_breaks_accept.py` — PASS (`8 of 8 breaks rejected`, plain & `RM_DOOR_NO_LIVE_READS=1`)
+  - `RM_UNDER_SELFTEST=1 python3 src/RimMandrake/rimflow/acceptance/probe_result_promise_breaks_accept.py` — PASS (`7 of 7 breaks rejected`, plain & `RM_DOOR_NO_LIVE_READS=1`)
+- Notes: Read both files whole (142 and 119 lines). Both isolate copies in temp dirs, filter `LIVE_SETTINGS`, verify unbroken baselines before mutating, check exact-once match counts, and clean up temp dirs in `finally`. No bugs found.
+- Clean marks recorded: both files (`infrastructure/state/code_review/OUTSIDE_REVIEWER.jsonl`). `fresh_reader.py holds f184ada2099` exits 0.
