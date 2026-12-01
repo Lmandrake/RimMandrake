@@ -27,10 +27,15 @@ UTILS = HERE.parent / "Utils"
 sys.path.insert(0, str(UTILS))
 
 import control as C
+import game_names
 import judge_certificate as JC
+import land_door
 import mod_owner_hold as H
 import publish as P
 import rerun_relation as RR
+import selftest_settings_screens as settings_screens
+import selftest_static_game_state as static_game_state
+import shared_lists
 import time_budget
 
 
@@ -87,6 +92,18 @@ def receipt_path(mod, ident):
 
 def standalone(mod, path):
     return bool(re.fullmatch(re.escape(concept(mod)) + r"/checks/selftest_[a-z0-9_]+\.py", path))
+
+
+def refuse_pipeline(paths, cfg):
+    if cfg is None:
+        raise Refused("The pipeline path list is missing. Use ./publish after repairing it")
+    hits = land_door.pipeline_hits(paths, cfg)
+    if hits:
+        raise Refused(f"Pipeline paths: {', '.join(hits)}. Land them with ./publish -m \"<change>\" <paths>")
+
+
+def pipeline_at(root, commit):
+    return shared_lists.read_pipeline_tests_at(lambda *args: P.run(str(root), *args, check=False), commit)
 
 
 def png_size(data):
@@ -254,7 +271,8 @@ def plan(root, mod, base, candidate):
     relation = RR.relate(str(root), mod, tests, {tid: {"mod_sha": base} for tid in tests}, new=candidate)
     deciders = {tid for bar in bars if isinstance(bar, dict) for tid in (bar.get("offline_decides") or [])}
     selected = {}
-    watch = {loc, RR.mod_root(mod), *(f"src/RimMandrake/rimflow/{name}.py" for name in
+    watch = {loc, RR.mod_root(mod), shared_lists.PIPELINE_DIR,
+             *(f"src/RimMandrake/rimflow/{name}.py" for name in
                                     ("tweak", "mod_owner_hold", "rerun_relation", "judge_certificate"))}
     for tid, spec in tests.items():
         row = relation["rows"][tid]
@@ -298,9 +316,10 @@ def plan(root, mod, base, candidate):
 
 def check_drift(root, draft, upstream):
     moved = changes(root, draft.base, upstream)
+    scoped = check_names(root, draft.base, draft.candidate, draft.paths)
     for path in moved:
         table = path.startswith("design/concepts/") and path.endswith(("/test_table.json", "/exercises.json"))
-        if table or any(RR.covers(p, path) for p in draft.watch):
+        if table or any(RR.covers(p, path) for p in draft.watch) or (scoped and scoped_input(path, scoped)):
             raise Refused(f"{path} changed after this Tweak was measured. Sync and rerun the same Tweak")
 
 
@@ -510,20 +529,109 @@ def run_one(root, name, spec, *, red=False):
             "seconds": round(time.monotonic() - start, 3)}
 
 
-def candidate_commit(root, parent, paths, scratch):
+def candidate_commit(root, parent, paths, scratch, message="Tweak candidate"):
     with tempfile.TemporaryDirectory(prefix="rm-tweak-index-", dir=scratch) as temp:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(temp, "index")))
         git(root, "read-tree", parent, env=env)
-        git(root, "add", "--sparse", "--", *paths, env=env)
+        git(root, "--literal-pathspecs", "add", "--sparse", "--", *paths, env=env)
         tree = git(root, "write-tree", env=env).decode().strip()
-        return git(root, "commit-tree", tree, "-p", parent, "-m", "Tweak candidate").decode().strip()
+        message = P.with_maker_trailers(str(root), message) if message != "Tweak candidate" else message
+        return git(root, "commit-tree", tree, "-p", parent, "-m", message, env=env).decode().strip()
+
+
+@contextmanager
+def input_checkout(root, commit, includes):
+    """Materialize only named inputs, with the candidate's Git index for tracked-file checks."""
+    with tempfile.TemporaryDirectory(prefix="rm-tweak-inputs-", dir=root / ".git") as room:
+        target = Path(room, "tree")
+        git(root, "clone", "-q", "--shared", "--no-checkout", str(root), str(target))
+        git(target, "update-ref", "--no-deref", "HEAD", commit)
+        git(target, "read-tree", commit)
+        tracked = git(target, "ls-files", "-z").split(b"\0")
+        needed = b"".join(p + b"\0" for p in tracked if p and includes(os.fsdecode(p)))
+        git(target, "checkout-index", "-z", "--stdin", data=needed)
+        yield target
+
+
+def proof_inputs(draft, path):
+    return path in draft.paths or any(RR.covers(dep, path) for spec in draft.checks.values()
+                                      for dep in check_paths(draft.mod, spec))
 
 
 def proof_runs(root, draft):
     if not draft.checks:
         return {}
-    with P.full_head_tree(str(root), draft.candidate, "Tweak offline proof", lands=False) as checkout:
-        return {name: run_one(Path(checkout), name, spec) for name, spec in draft.checks.items()}
+    with input_checkout(root, draft.candidate, lambda p: proof_inputs(draft, p)) as checkout:
+        return {name: run_one(checkout, name, spec) for name, spec in draft.checks.items()}
+
+
+DOOR_CHECKS = {
+    "static_game_state": "selftest_static_game_state.py",
+    "settings_screens": "selftest_settings_screens.py",
+    "launch_gate": "modcheck/selftest_launch_gate.py",
+    "standin_shadowed": "art/selftest_standin_shadowed.py",
+    "drawn_art_ruled": "art/selftest_drawn_art_ruled.py",
+}
+SETTINGS = {(mod.split("#")[0], row[0]) for mod, row in settings_screens.MODS.items()}
+SETTINGS.update({("FlowWorks", "RimMandrakeFlowWorksMod.cs"), ("BiomesShell", "RM_BiomesMod.cs")})
+STATIC_REGRESSIONS = {row[0] for row in static_game_state.REGRESSIONS}
+
+
+def check_names(root, base, tip, paths):
+    cs = [p for p in paths if p.endswith(".cs")]
+    names = []
+    if any(p in STATIC_REGRESSIONS or (
+            any(p.startswith(d + "/") for d in static_game_state.ROOTS)
+            and not static_game_state.SKIP_DIRS.intersection(p.split("/")[:-1])) for p in cs):
+        names.append("static_game_state")
+    if any(len(parts) >= 5 and parts[0] == "src" and parts[3] == "Source"
+           and (parts[2], "/".join(parts[4:])) in SETTINGS for parts in (p.split("/") for p in cs)):
+        names.append("settings_screens")
+    census = [p for p in cs if p.startswith("src/") and "selftest" not in p.lower()
+              and not {"obj", "tests", "Scenario"}.intersection(p.split("/")[:-1])]
+    if census:
+        patch = git(root, "--literal-pathspecs", "diff", "--no-ext-diff", "--no-textconv", "--no-color",
+                    "-U0", base, tip, "--", *census)
+        if re.search(rb"(?m)^[+-]\s*namespace\s+[A-Za-z_]\w*", patch):
+            names.append("launch_gate")
+    if any("/Textures/" in p and p.lower().endswith(".png") for p in paths):
+        names.extend(("standin_shadowed", "drawn_art_ruled"))
+    return names
+
+
+def scoped_input(path, names):
+    if path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/")):
+        return True
+    if not path.startswith("src/"):
+        return "drawn_art_ruled" in names and path.startswith(
+            ("infrastructure/state/art/", "infrastructure/state/delegated/"))
+    if "static_game_state" in names and (
+            path in STATIC_REGRESSIONS or (path.endswith(".cs") and
+                                          any(path.startswith(d + "/") for d in static_game_state.ROOTS))):
+        return True
+    if "settings_screens" in names and (path.endswith((".cs", ".csproj")) or
+                                         "/Languages/English/Keyed/" in path and path.endswith(".xml")):
+        return True
+    if "launch_gate" in names and path.endswith(".cs"):
+        return True
+    return "standin_shadowed" in names and (
+        path.endswith((".cs", ".xml")) or "/Textures/" in path and path.lower().endswith(".png"))
+
+
+def scoped_checks(root, draft):
+    for path in draft.paths:
+        if path.lower().endswith(".xml"):
+            try:
+                ET.fromstring(blob(root, draft.candidate, path))
+            except ET.ParseError as exc:
+                raise Refused(f"{path}: malformed XML ({exc}). Repair the XML and rerun ./tweak") from exc
+            print(f"PASS XML {path}", flush=True)
+    names = check_names(root, draft.base, draft.candidate, draft.paths)
+    if names:
+        with input_checkout(root, draft.candidate, lambda p: scoped_input(p, names)) as checkout:
+            for name in names:
+                path = "src/RimMandrake/Utils/" + DOOR_CHECKS[name]
+                run_one(checkout, name, {"file": path, "command": "python3 " + path})
 
 
 def apply_patch(root, patch, allowed):
@@ -598,8 +706,7 @@ def draft_repair(work, draft, verdict):
     check = verdict["check"]
     if check not in new.checks:
         full(f"The reader asks for an unapproved check {check}")
-    with P.full_head_tree(str(work), repaired, "Tweak planted regression", lands=False) as checkout:
-        tree = Path(checkout)
+    with input_checkout(work, repaired, lambda p: proof_inputs(new, p)) as tree:
         apply_patch(tree, verdict["plant"], allowed)
         try:
             run_one(tree, check, new.checks[check], red=True)
@@ -627,12 +734,58 @@ def fence(root, work, draft, recpath, receipt, head, upstream):
 
 def land(root, work, draft, row, message):
     recpath = receipt_path(draft.mod, row["id"])
+    cfg = P.pipeline_cfg(str(work))
+    refuse_pipeline([*draft.paths, recpath], cfg)
+    scoped_checks(work, draft)
     receipt = (json.dumps(row, indent=2, ensure_ascii=False) + "\n").encode()
     dest = work / recpath
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(receipt)
-    return P.publish(str(work), [*draft.paths, recpath], f"tweak: {message}",
-                     push_fence=lambda head, up: fence(root, work, draft, recpath, receipt, head, up))
+    paths = [*draft.paths, recpath]
+    tip = candidate_commit(work, draft.base, paths, work / ".git", f"tweak: {message}")
+    # This checkout belongs to the Tweak alone. The temporary index supplied
+    # the commit, so updating the branch and index leaves the reviewed files in place.
+    git(work, "reset", "-q", "--mixed", tip)
+    sha = P.land(str(work), push_fence=lambda head, up: fence(root, work, draft, recpath, receipt, head, up))
+    print(f"PUBLISHED {sha}", flush=True)
+    return sha
+
+
+DEPLOY_TOOL = "src/RimMandrake/Utils/deploy_custom_mods.py"
+deploy_process = subprocess.run
+
+
+def deploy_inputs(root, sha, mod):
+    import biomes_compose
+
+    manifest = blob(root, sha, "src/" + biomes_compose.MANIFEST_REL)
+    manifest = json.loads(manifest) if manifest else None
+    members = biomes_compose.composed_entries(manifest) if manifest else []
+    folded = any(entry["source"] == mod for entry in members)
+    payload = {RR.mod_root(mod)}
+    if folded:
+        payload.update(RR.mod_root(entry["source"]) for entry in members)
+        payload.add(RR.mod_root(manifest["shell"]["source"]))
+
+    def inputs(path):
+        return (path.startswith(("src/RimMandrake/Utils/", "src/RimMandrake/rimflow/",
+                                 "infrastructure/state/modlists/"))
+                or path == "src/" + biomes_compose.MANIFEST_REL
+                or (path.startswith("src/") and path.endswith(".xml"))
+                or any(RR.covers(folder, path) for folder in payload))
+
+    return (["--compose", "biomes"] if folded else ["--mod", mod]), inputs
+
+
+def deploy(root, sha, mod, game):
+    options, inputs = deploy_inputs(root, sha, mod)
+    with input_checkout(root, sha, inputs) as tree:
+        argv = [sys.executable, DEPLOY_TOOL, "--instance", game, *options]
+        for flags in ([], ["--apply"]):
+            result = deploy_process([*argv, *flags], cwd=tree, timeout=JC.RUN_TIMEOUT_S)
+            if result.returncode:
+                act = "apply" if flags else "plan"
+                raise Refused(f"{mod} already published at {sha}; {game} deploy {act} failed")
 
 
 def run(root, args):
@@ -644,6 +797,7 @@ def run(root, args):
     if "\n" in args.message or not args.message.strip():
         raise Refused("Give the Tweak a one-line subject")
     paths = P.rel_paths(str(root), args.paths, os.getcwd())
+    game = game_names.show(game_names.letter(args.deploy)) if args.deploy else None
     with mod_lock(mod):
         base = rev(root, "HEAD")
         if git(root, "diff", "--cached", "--name-only", "-z"):
@@ -659,7 +813,15 @@ def run(root, args):
         prior = receipt_at(root, mod, ident, upstream)
         if prior:
             print(f"Tweak {ident[:10]} already published for {mod}")
+            if game:
+                sha = git(root, "log", "-1", "--format=%H", upstream, "--", receipt_path(mod, ident)).decode().strip()
+                stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
+                require_idle(root, mod, stage)
+                if changes(root, sha, upstream, RR.mod_root(mod), "src/RimMandrake/Biomes.compose.json"):
+                    raise Refused(f"{mod} already published at {sha}; deploy the current mod from a synced clone")
+                deploy(root, sha, mod, game)
             return
+        refuse_pipeline(paths, pipeline_at(root, upstream))
         if git(root, "merge-base", "--is-ancestor", base, upstream, missing=True) is None:
             raise Refused("This clone has unpublished commits. Publish those separately, then rerun the Tweak")
         stage = read_json(root, upstream, concept(mod) + "/version/stage_record.json").get("stage")
@@ -712,7 +874,10 @@ def run(root, args):
             sha = land(root, work, draft, row, args.message)
             landed = True
             print(f"TWEAK {ident[:10]} · {runs} offline check run(s) · {len(readers)} blind read(s) · "
-                  f"1 publish · {(time.monotonic() - start) / 60:.2f} min · {sha}", flush=True)
+                  f"1 publish · {time.monotonic() - start:.2f} s · {sha}", flush=True)
+            if game:
+                require_idle(work, mod, draft.stage)
+                deploy(work, sha, mod, game)
         finally:
             if landed and not git(work, "status", "--porcelain") and not git(work, "log", "origin/main..HEAD", "--oneline"):
                 shutil.rmtree(work)
@@ -725,6 +890,7 @@ def main(argv=None):
     parser.add_argument("mod")
     parser.add_argument("-m", "--message", required=True)
     parser.add_argument("--maker", choices=("codex", "gemini"), default="codex")
+    parser.add_argument("--deploy", metavar="GAME", help="plan and apply the landed change to the named game's Mods folder")
     parser.add_argument("paths", nargs="+")
     args = parser.parse_intermixed_args(argv)
     P.install_term_handlers()

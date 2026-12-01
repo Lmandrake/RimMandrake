@@ -3746,8 +3746,17 @@ Recorded on `RIMMANDRAKE_READ_REPORT_CARDS_PAGE_THEN_BRING_HIM_ITS_SUMMARY`.
   sends the changed patch to one blind reader. The reader fixes significant findings test first. One fresh reader
   reads the repair. The completed inline read is the review record for a mod Tweak.
 - The Design Version, pass tag, stage, exam and walk stations stand. The program publishes a receipt alongside the
-  edit with the ordinary publish checks. The status page and optional gathered walk read that receipt. Deeper check
+  edit through its scoped door. It runs the mod checks that the change touches, one at a time, and uses the shared
+  push lock and Git guards. Pipeline files use `./publish`. Optional `--deploy <Game>` plans and applies the landed
+  mod files. The status page and optional gathered walk read that receipt. Deeper check
   notes in the receipt have no priority or run of their own.
 - An eligible idea of his with one new bar and station uses fast add. Live evidence, failed bars, changed promises,
   larger functionality and mixed Work Bundles use the full pipeline.
-- His words, the design and the boundary are in `design/specs/2026-12-01-tweak-process/`.
+At about 2:56 PM PST on 2026-12-01:
+
+> We need the Publish door examined by Gemini too: if we do the FULL publish door for Tweaks, that
+> will destroy our savings. That publish test suite is lethal. I would rather NOT use any full-test publish route and
+> just get it on the game. Push back if you must, but you CANNOT run hundreds of tests that drive the system to load
+> 7/core every time we want to tweak something, you simply cannot
+
+The design and boundary are in `design/specs/2026-12-01-tweak-process/`.

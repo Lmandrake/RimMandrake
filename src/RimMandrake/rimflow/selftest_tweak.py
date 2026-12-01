@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Offline fixtures for the Tweak boundary."""
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import tweak as T
@@ -213,23 +214,126 @@ def take_lock(root):
         pass
 
 
-def t_publish_door_still_runs():
-    # The real publish entry point selects the ordinary door even when a caller supplies a push fence.
+def t_scoped_door_lands_only_tweak_and_receipt():
     from unittest.mock import patch
-    import publish as P
-    with fixture() as (root, _):
-        called = []
-        with patch.object(P, "plant_door"), patch.object(P, "landing_rev", return_value="HEAD"), \
-                patch.object(P, "_changed_since_origin", return_value=[TEST]), \
-                patch.object(P, "_door_with_form_repair", side_effect=P.Refuse("planted red door")), \
-                patch.object(P, "land", side_effect=lambda *a, **k: called.append("pushed")):
+    with fixture() as (root, base):
+        remote = root / ".git" / "origin.git"
+        git(root, "init", "-q", "--bare", str(remote))
+        git(root, "remote", "add", "origin", str(remote))
+        git(root, "push", "-q", "origin", "HEAD:refs/heads/main")
+        hook = root / ".git/hooks/pre-push"
+        hook.write_text('#!/bin/sh\necho called >> .git/push-proof\n')
+        hook.chmod(0o755)
+        new = tune(root)
+        draft = T.plan(root, MOD, base, new)
+        row = {"id": "test"}
+        with patch.object(T.P, "door_checks", side_effect=AssertionError("ordinary door")), \
+                patch.object(T.P, "full_head_tree", side_effect=AssertionError("full tree")), \
+                patch.object(T.P, "pipeline_cfg", return_value={}), \
+                patch.object(T.C, "txn", return_value=nullcontext()), \
+                patch.object(T, "control_read"):
+            with patch.object(T, "scoped_checks", side_effect=T.Refused("planted XML failure")):
+                refuses(lambda: T.land(root, root, draft, row, "Fixture"), "planted XML failure")
+            assert git(root, "rev-parse", "origin/main") == base
+            with patch.object(T, "scoped_checks"):
+                sha = T.land(root, root, draft, row, "Fixture")
+            assert git(remote, "rev-parse", "refs/heads/main") == sha
+            assert sorted(T.changes(root, base, sha)) == sorted([DEF, T.receipt_path(MOD, "test")])
+            assert (root / ".git/push-proof").read_text() == "called\n"
+
+
+def t_scoped_checks_follow_inputs():
+    from unittest.mock import patch
+    with fixture() as (root, base):
+        settings = "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
+        other = "src/RimMandrake/GimmeSomeSlack/Source/Other.cs"
+        selftest = "src/RimMandrake/GimmeSomeSlack/Source/SelfTest/Test.cs"
+        unrelated = "src/RimMandrake/Unknown/Source/Other.cs"
+        png = SOURCE + "/Textures/Example.png"
+        for path in (settings, other, selftest, unrelated, png):
+            put(root, path, "namespace Old;\n")
+        base = commit(root, "inputs", settings, other, selftest, unrelated, png)
+        put(root, other, "namespace New;\n")
+        new = commit(root, "namespace", other)
+        assert T.check_names(root, base, new, [other]) == ["static_game_state", "launch_gate"]
+        assert T.check_names(root, base, new, [settings]) == ["static_game_state", "settings_screens"]
+        assert T.check_names(root, base, new, [selftest, unrelated]) == []
+        assert T.check_names(root, base, new, [png]) == ["standin_shadowed", "drawn_art_ruled"]
+        candidate = tune(root)
+        with patch.object(T, "run_one", side_effect=AssertionError("unrelated subprocess")):
+            T.scoped_checks(root, T.plan(root, MOD, new, candidate))
+        put(root, DEF, "<broken>")
+        broken = commit(root, "malformed", DEF)
+        draft = T.Plan(MOD, "0.2.0", "passed", new, broken, [DEF], {}, {}, set(), [])
+        refuses(lambda: T.scoped_checks(root, draft), DEF)
+
+
+def t_pipeline_paths_use_ordinary_publish():
+    listed = SOURCE + "/Tools/listed.py"
+    any_change = SOURCE + "/Tools/watched.py"
+    cfg = {"pipeline_files": [listed], "tests": [{"any_change": True, "inputs": [any_change]}]}
+    assert T.standalone(MOD, f"{CONCEPT}/checks/selftest_probe.py")
+    T.refuse_pipeline([f"{CONCEPT}/checks/selftest_probe.py"], cfg)
+    for path in (listed, any_change):
+        refuses(lambda: T.refuse_pipeline([path], cfg), path)
+        refuses(lambda: T.refuse_pipeline([path], cfg), "./publish")
+
+
+def t_deploy_reads_the_landed_change():
+    from unittest.mock import patch
+    with fixture() as (root, base):
+        new = tune(root)
+        with patch.object(T, "deploy_inputs", return_value=(["--mod", MOD], lambda p: p == DEF)):
+            calls = []
+
+            def inspect(argv, *, cwd, **kwargs):
+                assert git(cwd, "rev-parse", "HEAD") == base
+                assert (cwd / DEF).read_bytes() == T.blob(root, base, DEF)
+                assert argv[-4:] == ["--instance", "ArchSmall", "--mod", MOD] or argv[-1] == "--apply"
+                calls.append(argv[-1] == "--apply")
+                return subprocess.CompletedProcess(argv, 0)
+
+            with patch.object(T, "deploy_process", side_effect=inspect):
+                T.deploy(root, base, MOD, "ArchSmall")
+            assert calls == [False, True]
+            with patch.object(T, "deploy_process", return_value=subprocess.CompletedProcess([], 1)) as run:
+                refuses(lambda: T.deploy(root, new, MOD, "ArchSmall"), "already published")
+            assert run.call_count == 1
+
+
+def mutants():
+    from unittest.mock import patch
+
+    land, deploy = T.land, T.deploy
+
+    def land_without_checks(*args):
+        with patch.object(T, "scoped_checks"):
+            return land(*args)
+
+    def deploy_without_plan(*args):
+        run = T.deploy_process
+
+        def apply_only(argv, **kwargs):
+            if argv[-1] == "--apply":
+                return run(argv, **kwargs)
+            return subprocess.CompletedProcess(argv, 0)
+
+        with patch.object(T, "deploy_process", side_effect=apply_only):
+            return deploy(*args)
+
+    for test, plant in (
+        (t_scoped_door_lands_only_tweak_and_receipt, patch.object(T, "land", land_without_checks)),
+        (t_scoped_checks_follow_inputs, patch.object(T, "SETTINGS", set())),
+        (t_pipeline_paths_use_ordinary_publish, patch.object(T.land_door, "pipeline_hits", return_value=[])),
+        (t_deploy_reads_the_landed_change, patch.object(T, "deploy", deploy_without_plan)),
+    ):
+        with plant:
             try:
-                P.publish(str(root), [], None, push_fence=lambda *a: None)
-            except P.Refuse as exc:
-                assert "planted red door" in str(exc)
+                test()
+            except AssertionError:
+                print("RED planted fault", test.__name__)
             else:
-                raise AssertionError("passed a red publish door")
-        assert not called
+                raise AssertionError("plant survived: " + test.__name__)
 
 
 def main():
@@ -240,7 +344,10 @@ def main():
         t_significant_repair_gets_one_fresh_read,
         t_one_receipt_without_a_ticket,
         t_holds_and_parallel_writers_fence_publish,
-        t_publish_door_still_runs,
+        t_scoped_door_lands_only_tweak_and_receipt,
+        t_scoped_checks_follow_inputs,
+        t_pipeline_paths_use_ordinary_publish,
+        t_deploy_reads_the_landed_change,
     )
     for test in tests:
         test()
@@ -249,3 +356,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if "--mutants" in sys.argv:
+        mutants()

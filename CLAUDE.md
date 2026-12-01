@@ -772,6 +772,8 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 - Land a Tweak with `./tweak <Mod> -m "<change>" <edited paths…>`.
   A Tweak runs the related offline checks and one blind review of the change. A review repair gets one fresh read.
+- The Tweak door checks changed mod inputs in sequence and uses the Git push guards. It takes no tree-check slot.
+  Use `./publish` for pipeline files. Use `--deploy <Game>` to plan and copy the landed mod to that game's Mods folder.
 - A Tweak adds zero bars and keeps the version, stage and walk state. Its receipt is in the mod's folder. A gathered
   walk is optional. Deeper checks stay in the receipt for a later large change.
 - Take an eligible new bar and station through fast add. Take failed bars, higher-risk changes and live evidence
