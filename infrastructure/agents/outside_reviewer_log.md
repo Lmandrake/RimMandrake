@@ -1045,3 +1045,10 @@ Outcome: CLEAN
 - what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CFB526BCE7_BLIND   Tue Dec  1 10:48:39 PST 2026
+- files: design/specs/2026-11-29-check-rows-carry-time/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-29-check-rows-carry-time/boundary.md` and `src/RimMandrake/rimflow/selftest_check_rows_carry_time.py` whole. All 5 promises match their named tests (`boundary_check.py`: 5 of 5; `selftest_check_rows_carry_time.py`: 5 of 5 passed), and ACCEPTS, DOES NOT SURVIVE, and UNCHANGED entries match the real writers (`visit-row`, `live-row`, `visit_rows.write`, `ingame_brief_text`, `share_lines`). Marked clean; `new_machinery_review.py holds` exited 0.
+- landed: branch outside-review/RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CFB526BCE7_BLIND
+- machine: Work Desktop; `./publish` unavailable on macOS (same refusal as PREFLIGHT), so landed on branch per `outside_reviewer.md`.
