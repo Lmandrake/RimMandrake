@@ -208,14 +208,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             base.PostDeSpawn(map, mode);
             bool killed = mode == DestroyMode.KillFinalize || mode == DestroyMode.KillFinalizeLeavingsOnly;
-            var spans = links.Where(l => l.other != null).Select(l => (l.other.thingIDNumber, l.state)).ToList();
+            var spans = LaunchSpans();
             HashSet<int> aboard = mode == DestroyMode.WillReplace ? GravshipAboardIds() : null;
             RemovalPlan plan = AerialMath.PlanRemoval(thingIDNumber, killed, spans, aboard, AerialSettings.keepWiresOnGravship);
+            // the spans that snap because the ship takes off: the launch dialog names exactly these (AerialMath.LaunchWarning)
+            List<int> snapped = AerialMath.SnappedAtLaunch(plan, aboard, killed);
             // the ship's own half of each snapped span: kept as an offset from this anchor, laid again where the ship lands
             launchSnapped.Clear();
             if (aboard != null)
                 foreach (SpanLink l in links)
-                    if (l.other != null && l.state == SpanState.Up && plan.Grounded.Contains(l.other.thingIDNumber))
+                    if (l.other != null && l.state == SpanState.Up && snapped.Contains(l.other.thingIDNumber))
                         launchSnapped.Add(new FallenCord
                         {
                             wires = WiresBetween(this, l.other),
@@ -247,7 +249,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         f.toward = Position;
                     }
             }
-            if (plan.Grounded.Count > 0 && plan.Fallen.Count > 0) NotifyGroundedAtLaunch(plan.Fallen.Count);   // only a span that was up snaps
+            if (snapped.Count > 0) NotifyGroundedAtLaunch(snapped.Count);   // only a span that was up snaps
             // GS-1: spans to partners flying with us are kept. Cable lying at our foot is cleared either way: its
             // 'toward' cell is a map cell, meaningless after the ship lands somewhere else.
             links.RemoveAll(l => l.other == null || !plan.Kept.Contains(l.other.thingIDNumber));
@@ -263,6 +265,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             comp?.Notify_SpansChanged();
         }
+
+        /// <summary>This anchor's spans as the take-off plans them (partner id, state; a dangling link is skipped). The launch
+        /// dialog (LaunchWireWarning) reads the same list.</summary>
+        public List<(int, SpanState)> LaunchSpans() => links.Where(l => l.other != null).Select(l => (l.other.thingIDNumber, l.state)).ToList();
 
         /// <summary>GS-1 (decompiled 1.6, GravshipUtility.GenerateGravship): the engine sets generatingGravship and
         /// Current.Game.Gravship, then despawns every ship thing with DestroyMode.WillReplace and respawns the SAME

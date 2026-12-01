@@ -53,6 +53,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static float theftSightRange = 12f;
         /// <summary>GS-1: a span with both anchors aboard a launching gravship lands still strung.</summary>
         public static bool keepWiresOnGravship = true;
+        /// <summary>GSS 0.3.0 (bar launch_warning_switch_off): the launch confirm dialog names each ground anchor whose wire to
+        /// the ship will snap (LaunchWireWarning). Off: the dialog names nothing; the take-off snaps the same wires either way.</summary>
+        public static bool warnSnapAtLaunch = true;
         /// <summary>How far shock reaches (owner 2026-11-06: "Every sparking end shocks, but settable in settings to those three
         /// options: None, only downed lines, or all."): All = sparking floor-cord ends (FloorEndShock) and downed lines (fallen
         /// spans, FlowWorks' dropped deck cords: RM_FallenWireShock); Only downed lines = the latter; None = nothing. A shock
@@ -100,6 +103,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Scribe_Values.Look(ref theftGoodwillPerDay, "theftGoodwillPerDay", 2);
             Scribe_Values.Look(ref theftSightRange, "theftSightRange", 12f);
             Scribe_Values.Look(ref keepWiresOnGravship, "keepWiresOnGravship", true);
+            Scribe_Values.Look(ref warnSnapAtLaunch, "warnSnapAtLaunch", true);
             Scribe_Values.Look(ref shockReach, "shockReach", ShockReach.All);
             Scribe_Values.Look(ref fallenWireIgnites, "fallenWireIgnites", true);
             Scribe_Values.Look(ref fallenWireKnockback, "fallenWireKnockback", 2);
@@ -129,6 +133,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             theftGoodwillPerDay = 2;
             theftSightRange = 12f;
             keepWiresOnGravship = true;
+            warnSnapAtLaunch = true;
             shockReach = ShockReach.All;
             SyncDerived();
             fallenWireIgnites = true;
@@ -162,7 +167,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             searchQuery = RimMandrake.Shared.SettingsKitDrawer.SearchBox(list, searchQuery);
             RimMandrake.Shared.SettingsKitMastersDrawer.ResetAllButton(list, "Gimme Some Slack (both tabs)", GimmeSomeSlackSettings.ResetEverything);
 
-            if (Group(list, "Overhead power lines", RimMandrake.Shared.SettingScope.Now, new[] { "enabled", "maxSpan", "sag", "autoLink", "maxStrands", "dripLoops", "keepWiresOnGravship" }))
+            if (Group(list, "Overhead power lines", RimMandrake.Shared.SettingScope.Now, new[] { "enabled", "maxSpan", "sag", "autoLink", "maxStrands", "dripLoops", "keepWiresOnGravship", "warnSnapAtLaunch" }))
             {
             list.CheckboxLabeled("Aerial power lines (master switch)", ref enabled,
                 "Masts, lamp masts and wall brackets carry power over open ground on sagging overhead wires. Off: they leave the " +
@@ -187,6 +192,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             list.CheckboxLabeled("Wires strung between two anchors on a gravship stay up through the flight", ref keepWiresOnGravship,
                 "On: a wire with both anchors aboard lands still strung and still carrying power. Off: every wire between two anchors on the " +
                 "ship is taken down and coiled at launch. Either way, a wire from the ship to an anchor left on the ground snaps at launch, with a message.");
+            list.CheckboxLabeled("Warn before wires snap at launch", ref warnSnapAtLaunch,
+                "On: the launch confirmation names each anchor left on the ground whose wire to the ship will snap, with its map cell, so " +
+                "you can unlink it first. Off: the confirmation names none. The wires snap at launch either way.");
                 list.GapLine();
             }
 
@@ -294,7 +302,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             .Declare("tapsEnabled", "tapRate", "tapEvents")
             .Declare("tapEvents", "theftGoodwill")
             .Declare("theftGoodwill", "theftGoodwillPerDay", "theftSightRange")
-            .Independent("maxSpan", "maxStrands", "keepWiresOnGravship", "explosionsCut", "kineticSway", "shockReach", "fallenWireKnockback")
+            .Independent("maxSpan", "maxStrands", "keepWiresOnGravship", "warnSnapAtLaunch", "explosionsCut", "kineticSway", "shockReach", "fallenWireKnockback")
             .Name("enabled", "Aerial power lines (master switch)").Name("shockReach", "Live lines shock whoever crosses them")
             .Name("tapsEnabled", "Allow power-tap clamps").Name("tapEvents", "Taps have consequences").Name("theftGoodwill", "Caught theft drains goodwill");
 

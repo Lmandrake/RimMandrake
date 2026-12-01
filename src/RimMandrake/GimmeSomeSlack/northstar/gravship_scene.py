@@ -2,7 +2,9 @@
 """gravship_scene.py -- does a span strung on a gravship stay up through the flight, and do its cords come with it? (sc_gravship,
 keepWiresOnGravship; a live launch on a scratch quicktest, the origin map is destroyed.)
 
-    python.exe src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on|off|off_autolink [--shot NAME] [--out RESULT.json]
+    python.exe src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on|off|off_autolink|launch_warning [--shot NAME] [--out RESULT.json]
+
+launch_warning is GS5 (sc_launch_warns_snapping_wires): no flight; the launch confirmation is opened and cancelled three times (see gs5_scene).
 
 Flies bridgetools/prove_gravship.py's own ship (its recipe knows every engine gate), staged as scenes.json sc_gravship asks: two wall
 brackets on walls aboard joined by a span, a battery and two consumers (lamps) on one floor run (one net, asserted before the launch),
@@ -18,6 +20,7 @@ MOD when measured, HARNESS when the scene could not ask) and the control's (ROW_
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -142,12 +145,208 @@ def snap_verdict(before, left_behind, stump):
     return ("PASS" if left_behind == 1 and stump == 1 else "FAIL"), "MOD", d
 
 
+# -- GS5, sc_launch_warns_snapping_wires (GSS 0.3.0, bars launch_names_wires_that_snap, launch_warning_forgets_unlinked_wire,
+# launch_warning_switch_off). No flight: the dialog is opened by jawa/static_call on GravshipUtility.PreLaunchConfirmation (the
+# method the launch gizmo calls) with a no-op launch action, read back and closed by jawa/window_list_close every time.
+GS5_ROW = "sc_launch_warns_snapping_wires"
+WARN_HEAD = "Overhead wires from the ship to these anchors on the ground will snap at take-off"   # LaunchWireWarning.cs
+TAG = re.compile(r"</?color[^>]*>")
+NAMED = re.compile(r"^\s*-\s*(.*?) at \((-?\d+), (-?\d+)\)\s*$")     # AerialMath.LaunchSnapLine, under ToLineList("  - ")
+
+
+def wire_warning(text):
+    """(header present, [(label, x, z)]) of the dialog's wire warning: the item lines right under the header."""
+    if WARN_HEAD not in (text or ""):
+        return False, []
+    out = []
+    for ln in text.split(WARN_HEAD, 1)[1].split("\n")[1:]:
+        m = NAMED.match(ln)
+        if not m:
+            break
+        out.append((m.group(1), int(m.group(2)), int(m.group(3))))
+    return True, out
+
+
+def read_verdict(read, want, forbid, label=None):
+    """'' when the read names exactly `want` (cells) and none of `forbid`, else why not. An empty `want` asks for no header."""
+    head, items = read
+    cells = [(x, z) for _, x, z in items]
+    if not want:
+        return "" if not head else "the dialog names wires %s; it should name none" % (cells,)
+    if not head:
+        return "no wire warning in the dialog; it should name %s" % (want,)
+    bad = [c for c in cells if c in forbid]
+    if bad:
+        return "the dialog names %s, which must never be named" % (bad,)
+    if sorted(cells) != sorted(want) or len(cells) != len(set(cells)):
+        return "the dialog names %s; it should name %s once each" % (cells, want)
+    if label and any(l.lower() != label.lower() for l, _, _ in items):
+        return "the named anchor reads %s; its label is %r" % ([l for l, _, _ in items], label)
+    return ""
+
+
+def link_set(census, ids):
+    return sorted((q["id"], l.get("other"), l.get("state")) for q in census.get("anchors") or [] if q["id"] in ids
+                  for l in q.get("links") or [])
+
+
+def gs5_main(a):
+    started = time.strftime("%Y-%m-%dT%H:%M:%S")
+    det = {"setting": "warnSnapAtLaunch", "opened_by": "jawa/static_call GravshipUtility.PreLaunchConfirmation(engine, noop): no flight"}
+    rc = None
+    try:
+        rc = gs5_scene(det)
+    except SystemExit as e:
+        det["error"] = "staging refused (prove_gravship need() exit %s): see the FAIL: line above" % (e.code,)
+        rc = 2
+    except Exception as e:   # noqa: BLE001  (a crash is a verdict too: written, then raised)
+        det["error"] = "%s: %s" % (type(e).__name__, e)
+        raise
+    finally:
+        st, cl = {0: ("PASS", "MOD"), 1: ("FAIL", "MOD")}.get(rc, ("UNMEASURED", "HARNESS"))
+        print("GS5 %s: %s" % (st, det.get("whyNot") or det.get("unmeasured") or det.get("error") or "every read as asked"))
+        if a.out:
+            with open(a.out, "w", encoding="utf-8") as f:
+                json.dump({"mod": "GimmeSomeSlack", "script": "gravship_scene.py", "mode": "live", "started": started,
+                           "rows": [{"id": GS5_ROW, "status": st, "class": cl, "detail": det}]}, f, indent=1, default=str)
+            print("wrote", a.out)
+    return rc
+
+
+def gs5_scene(det):
+    src = open(PROVE, encoding="utf-8").read()
+    head = src.split("# -- 4b. colonists aboard", 1)[0]
+    g = {"__file__": PROVE, "__name__": "prove_gravship_scene"}
+    # a fresh quicktest; authors and fuels the ship; a neighbour tile wouldLaunch; a dry run moves nothing. No flight, so the
+    # colonists' walk aboard (4b) is not staged: it gates a launch, not the dialog (live 2026-12-01: 0 colonists reached the pad)
+    exec(compile(head, PROVE, "exec"), g)
+    import run_live as RL
+    import validation_core as VC
+    B = RL.LiveBridge()
+    X, Z = g["X"], g["Z"]
+    det["launchTarget"] = g.get("target")
+
+    def close():
+        B.call("jawa/window_list_close", action="close", typeName="Dialog_MessageBox", closeAll=True, doCloseSound=False)
+
+    def no_flight():
+        s = B.call("jawa/gravship_status")
+        return {k: s.get(k) for k in ("engineCount", "cutsceneInProgress", "travelling", "landingConfirmationPending")}
+
+    try:
+        B.call("rimworld/set_god_mode", enabled=True)
+        B.ap("set:autoLink=False")
+        B.ap("set:keepWiresOnGravship=True")
+        B.ap("set:warnSnapAtLaunch=True")
+        A, C, P = (X + 1, Z + 14), (X + 5, Z + 17), (X + 18, Z + 14)         # aboard: the ship is the 20x20 substructure at X, Z
+        G1, G2 = (X + 1, Z + 24), (X + 18, Z + 24)                            # on the ground, south of the pad
+        for gx, gz in (G1, G2):
+            B.call("jawa/destroy_batch", rects="%d,%d,3,3" % (gx - 1, gz - 1), categories="Plant,Item,Filth,Building")
+            B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,3,3" % (gx - 1, gz - 1))
+        for c in (A, C, P, G1, G2):
+            B.ap("place:RM_AerialMast:Industrial:%d,%d:god" % c)
+        B.ticks(3)
+        apos = {(q["x"], q["z"]): q["id"] for q in B.ap("census").get("anchors") or []}
+        ida, idc, idp, ig1, ig2 = ids = [apos.get(c) for c in (A, C, P, G1, G2)]
+        det["cells"] = {"shipPole": A, "aboardPartner": C, "cutShipPole": P, "ground": G1, "cutGround": G2}
+        det["ids"] = ids
+        if None in ids:
+            det["unmeasured"] = "a mast did not build: %s at %s" % (ids, sorted(apos))
+            return 2
+        lk = [B.ap("link:%d,%d" % p).get("verdict") for p in ((ida, ig1), (ida, idc), (idp, ig2))]
+        cut = B.ap("cut:%d,%d" % (idp, ig2)).get("done")
+        B.call("rimworld/set_god_mode", enabled=False)
+        B.ticks(2)
+        staged = link_set(B.ap("census"), ids)
+        want = sorted([(ida, ig1, "Up"), (ig1, ida, "Up"), (ida, idc, "Up"), (idc, ida, "Up"), (idp, ig2, "Cut"), (ig2, idp, "Cut")])
+        det["staging"] = {"linkVerdicts": lk, "cut": cut, "links": staged}
+        print("staged links", staged, "verdicts", lk, "cut", cut)
+        if staged != want:
+            det["unmeasured"] = "the staged links are not the scene's: %s, want %s" % (staged, want)
+            return 2
+        mast = [t for t in B.call("jawa/list_things", defName="RM_AerialMast", limit=20).get("things") or [] if (t.get("x"), t.get("z")) == G1]
+        label = (mast[0].get("label") if mast else None) or None
+        eng = [t for t in B.call("jawa/list_things", defName="GravEngine", limit=20).get("things") or []
+               if abs(t.get("x", -99) - (X + 10)) <= 2 and abs(t.get("z", -99) - (Z + 10)) <= 2]
+        if not eng:
+            det["unmeasured"] = "no grav engine stood at %d,%d" % (X + 10, Z + 10)
+            return 2
+        engine = eng[0].get("id") or eng[0].get("thingId")
+        det["engine"], det["groundLabel"] = engine, label
+        tap = VC.LogTap(B)
+        reads, why = [], []
+
+        def read(name, want_cells, expect_links):
+            close()
+            r = B.call("jawa/static_call", type="RimWorld.GravshipUtility", method="PreLaunchConfirmation", args="%s|noop" % engine)
+            try:
+                rows = (B.call("jawa/window_list_close", action="list") or {}).get("windows") or []
+            finally:
+                close()                                  # the launch dialog is cancelled on every path out of the read
+            boxes = [w for w in rows if str(w.get("type", "")).endswith("Dialog_MessageBox")]
+            text = TAG.sub("", boxes[-1].get("text") or "") if boxes else None
+            got = wire_warning(text)
+            now = link_set(B.ap("census"), ids)
+            fl = no_flight()
+            v = read_verdict(got, want_cells, {A, C, P, G2}, label)
+            if not (r or {}).get("success") or text is None:
+                raise RuntimeError("UNMEASURED %s: no launch confirmation came (call %s, windows %s)" % (name, str(r)[:200], [w.get("type") for w in rows][:8]))
+            if now != expect_links:
+                v = (v + "; " if v else "") + "links changed that the scene did not change: %s, want %s" % (now, expect_links)
+            if fl.get("engineCount") != 1 or fl.get("cutsceneInProgress") or fl.get("travelling") or fl.get("landingConfirmationPending"):
+                v = (v + "; " if v else "") + "the ship left or is leaving: %s" % (fl,)
+            reads.append({"read": name, "named": got[1], "header": got[0], "want": want_cells, "links": now, "flight": fl,
+                          "whyNot": v, "textTail": (text or "")[-600:]})
+            print("%s: header %s named %s want %s forbidden-hit %d of %d named | %s" % (
+                name, got[0], [(x, z) for _, x, z in got[1]], want_cells, sum((x, z) in {A, C, P, G2} for _, x, z in got[1]),
+                len(got[1]), v or "ok"))
+            if v:
+                why.append("%s: %s" % (name, v))
+        try:
+            read("read1_named", [G1], staged)
+            unl = B.ap("unlink:%d,%d" % (ida, ig1)).get("done")
+            after_unlink = [l for l in staged if {l[0], l[1]} != {ida, ig1}]
+            read("read2_after_unlink", [], after_unlink)
+            B.call("rimworld/set_god_mode", enabled=True)
+            relink = B.ap("link:%d,%d" % (ida, ig1)).get("verdict")
+            B.call("rimworld/set_god_mode", enabled=False)
+            B.ap("set:warnSnapAtLaunch=False")
+            read("read3_switch_off", [], staged)
+            det["unlink"], det["relink"] = unl, relink
+        except RuntimeError as e:
+            det["unmeasured"] = str(e)
+            det["reads"] = reads
+            return 2
+        errs = [e for e in tap.since() if str(e.get("Level", "")).lower() in ("error", "exception")]
+        det["newErrors"] = [str(e.get("Message", ""))[:300] for e in errs][:10]
+        det["logLost"] = tap.lost
+        print("log: %d new error lines (limit 0), %d journal entries lost" % (len(errs), tap.lost))
+        if errs:
+            why.append("new error lines in the log: %s" % det["newErrors"][:3])
+        if tap.lost:
+            det["unmeasured"] = "the log journal lost %d entries: the error read is blind" % tap.lost
+            det["reads"] = reads
+            return 2
+        det["reads"], det["whyNot"] = reads, "; ".join(why)
+        det["verdict"] = "FAIL" if why else "PASS"
+        return 1 if why else 0
+    finally:
+        for f in (close, lambda: B.call("rimworld/set_god_mode", enabled=False), lambda: B.ap("set:warnSnapAtLaunch=True"),
+                  lambda: B.ap("set:keepWiresOnGravship=True"), lambda: B.ap("set:autoLink=True")):
+            try:
+                f()
+            except Exception as e:   # noqa: BLE001  (restore what can be restored)
+                print("restore failed: %s" % e)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("on", "off", "off_autolink"))
+    ap.add_argument("mode", choices=("on", "off", "off_autolink", "launch_warning"))
     ap.add_argument("--shot", default=None)
     ap.add_argument("--out", default=None, help="write the verdict row as a result JSON here")
     a = ap.parse_args()
+    if a.mode == "launch_warning":
+        return gs5_main(a)
     started = time.strftime("%Y-%m-%dT%H:%M:%S")
     det = {"setting": "keepWiresOnGravship", "value": a.mode == "on"}
     rc = None

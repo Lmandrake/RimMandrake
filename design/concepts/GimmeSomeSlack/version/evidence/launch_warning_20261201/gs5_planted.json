@@ -1,0 +1,247 @@
+{
+ "mod": "GimmeSomeSlack",
+ "script": "gravship_scene.py",
+ "mode": "live",
+ "started": "2026-12-01T00:47:58",
+ "rows": [
+  {
+   "id": "sc_launch_warns_snapping_wires",
+   "status": "FAIL",
+   "class": "MOD",
+   "detail": {
+    "setting": "warnSnapAtLaunch",
+    "opened_by": "jawa/static_call GravshipUtility.PreLaunchConfirmation(engine, noop): no flight",
+    "launchTarget": 100481,
+    "cells": {
+     "shipPole": [
+      31,
+      54
+     ],
+     "aboardPartner": [
+      35,
+      57
+     ],
+     "cutShipPole": [
+      48,
+      54
+     ],
+     "ground": [
+      31,
+      64
+     ],
+     "cutGround": [
+      48,
+      64
+     ]
+    },
+    "ids": [
+     16387,
+     16388,
+     16389,
+     16390,
+     16391
+    ],
+    "staging": {
+     "linkVerdicts": [
+      "Ok",
+      "Ok",
+      "Ok"
+     ],
+     "cut": true,
+     "links": [
+      [
+       16387,
+       16388,
+       "Up"
+      ],
+      [
+       16387,
+       16390,
+       "Up"
+      ],
+      [
+       16388,
+       16387,
+       "Up"
+      ],
+      [
+       16389,
+       16391,
+       "Cut"
+      ],
+      [
+       16390,
+       16387,
+       "Up"
+      ],
+      [
+       16391,
+       16389,
+       "Cut"
+      ]
+     ]
+    },
+    "engine": "GravEngine16377",
+    "groundLabel": "Scrap power mast",
+    "unlink": true,
+    "relink": "Ok",
+    "newErrors": [],
+    "logLost": 0,
+    "reads": [
+     {
+      "read": "read1_named",
+      "named": [
+       [
+        "Scrap power mast",
+        31,
+        64
+       ],
+       [
+        "Scrap power mast",
+        48,
+        64
+       ]
+      ],
+      "header": true,
+      "want": [
+       [
+        31,
+        64
+       ]
+      ],
+      "links": [
+       [
+        16387,
+        16388,
+        "Up"
+       ],
+       [
+        16387,
+        16390,
+        "Up"
+       ],
+       [
+        16388,
+        16387,
+        "Up"
+       ],
+       [
+        16389,
+        16391,
+        "Cut"
+       ],
+       [
+        16390,
+        16387,
+        "Up"
+       ],
+       [
+        16391,
+        16389,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "the dialog names [(48, 64)], which must never be named",
+      "textTail": "to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Marta Padilla\n  - Alla Waters\n  - Rick 'Rex' Merced\n\nWarning: The following will be left behind:\n  - Savanna\n\nWarning: Overhead wires from the ship to these anchors on the ground will snap at take-off (unlink them first to keep the wire):\n  - Scrap power mast at (31, 64)\n  - Scrap power mast at (48, 64)"
+     },
+     {
+      "read": "read2_after_unlink",
+      "named": [
+       [
+        "Scrap power mast",
+        48,
+        64
+       ]
+      ],
+      "header": true,
+      "want": [],
+      "links": [
+       [
+        16387,
+        16388,
+        "Up"
+       ],
+       [
+        16388,
+        16387,
+        "Up"
+       ],
+       [
+        16389,
+        16391,
+        "Cut"
+       ],
+       [
+        16391,
+        16389,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "the dialog names wires [(48, 64)]; it should name none",
+      "textTail": "Are you sure you want to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Marta Padilla\n  - Alla Waters\n  - Rick 'Rex' Merced\n\nWarning: The following will be left behind:\n  - Savanna\n\nWarning: Overhead wires from the ship to these anchors on the ground will snap at take-off (unlink them first to keep the wire):\n  - Scrap power mast at (48, 64)"
+     },
+     {
+      "read": "read3_switch_off",
+      "named": [],
+      "header": false,
+      "want": [],
+      "links": [
+       [
+        16387,
+        16388,
+        "Up"
+       ],
+       [
+        16387,
+        16390,
+        "Up"
+       ],
+       [
+        16388,
+        16387,
+        "Up"
+       ],
+       [
+        16389,
+        16391,
+        "Cut"
+       ],
+       [
+        16390,
+        16387,
+        "Up"
+       ],
+       [
+        16391,
+        16389,
+        "Cut"
+       ]
+      ],
+      "flight": {
+       "engineCount": 1,
+       "cutsceneInProgress": false,
+       "travelling": false,
+       "landingConfirmationPending": false
+      },
+      "whyNot": "",
+      "textTail": "Are you sure you want to launch?\n\nYour current map, as well as anything not on gravship substructure, will be permanently lost. The launch process is destructive, meaning you won't be able to return. Build a grav anchor to prevent this map from being destroyed.\n\nWarning: The following people will be left behind:\n  - Marta Padilla\n  - Alla Waters\n  - Rick 'Rex' Merced\n\nWarning: The following will be left behind:\n  - Savanna"
+     }
+    ],
+    "whyNot": "read1_named: the dialog names [(48, 64)], which must never be named; read2_after_unlink: the dialog names wires [(48, 64)]; it should name none",
+    "verdict": "FAIL"
+   }
+  }
+ ]
+}

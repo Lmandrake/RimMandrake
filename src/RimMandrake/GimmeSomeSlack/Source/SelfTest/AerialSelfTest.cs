@@ -51,6 +51,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Round3();
             PipeKind();
             Drops();
+            LaunchWarning();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
 
@@ -397,6 +398,144 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             C(off.Kept.Count == 0 && off.Reseed.Count == 3 && off.Fallen.Count == 0, "no launch (a dismantle): every span taken down, nothing falls");
             RemovalPlan boom = AerialMath.PlanRemoval(1, true, spans, aboard);
             C(boom.Kept.Count == 0 && boom.Fallen.Count == 2, "killed during a launch: spans fall exactly as any kill");
+        }
+
+        // ------------------------------------------------------------------ launch warning (GSS 0.3.0, T_LAUNCH_WARNING_OFFLINE)
+        /// <summary>Bars launch_names_wires_that_snap, launch_warning_forgets_unlinked_wire, launch_warning_switch_off. The launch
+        /// confirm dialog names each ground anchor whose overhead wire to the ship snaps at take-off, with its cell. The dialog and
+        /// the take-off share one decision: PlanRemoval at a launch, read by AerialMath.SnappedAtLaunch. A cut span and a span
+        /// with both ends aboard are never named. The switch AerialSettings.warnSnapAtLaunch silences the dialog only.</summary>
+        private static void LaunchWarning()
+        {
+            // T_LAUNCH_WARNING_OFFLINE prints every reading, pass or fail
+            void R(bool ok, string msg) { Console.WriteLine("  T_LAUNCH_WARNING_OFFLINE " + (ok ? "ok   " : "FAIL ") + msg); C(ok, msg); }
+            // a fake map: ids 1..3 aboard, 10..13 on the ground; cells are arbitrary but distinct
+            var cell = new Dictionary<int, (int x, int z)> { [1] = (20, 30), [2] = (25, 30), [3] = (20, 26), [10] = (20, 40), [11] = (25, 41), [12] = (14, 26), [13] = (8, 26) };
+            var aboardIds = new HashSet<int> { 1, 2, 3 };
+            List<LaunchAnchor> Map(params (int a, int b, SpanState st)[] edges) =>
+                cell.Keys.OrderBy(k => k).Select(k => new LaunchAnchor
+                {
+                    Id = k, X = cell[k].x, Z = cell[k].z, Aboard = aboardIds.Contains(k),
+                    Spans = edges.Where(e => e.a == k || e.b == k).Select(e => (e.a == k ? e.b : e.a, e.st)).ToList(),
+                }).ToList();
+            // what the take-off does, read straight from PlanRemoval (the take-off's own call), for every aboard anchor
+            List<int> TakeOff(List<LaunchAnchor> m, bool keep) =>
+                m.Where(a => a.Aboard).SelectMany(a => AerialMath.PlanRemoval(a.Id, false, a.Spans, aboardIds, keep).Fallen.Select(f => f.Survivor))
+                 .Distinct().OrderBy(x => x).ToList();
+            string Ids(IEnumerable<int> xs) => "[" + string.Join(",", xs) + "]";
+            string Named(List<LaunchSnap> w) => "[" + string.Join(",", w.Select(n => $"{n.Ground}@({n.X},{n.Z})")) + "]";
+
+            var full = new[]
+            {
+                (1, 10, SpanState.Up),     // ship pole to a ground anchor: snaps, named
+                (3, 10, SpanState.Up),     // a second ship pole to the same ground anchor: named once
+                (3, 12, SpanState.Up),     // a third ship-to-ground span: named
+                (2, 11, SpanState.Cut),    // control: already cut, drops nothing new
+                (1, 2, SpanState.Up),      // control: both ends aboard
+                (2, 3, SpanState.Cut),     // control: both ends aboard, cut
+                (12, 13, SpanState.Up),    // control: both ends on the ground
+            };
+            foreach (bool keep in new[] { true, false })
+            {
+                List<LaunchAnchor> m = Map(full);
+                List<LaunchSnap> w = AerialMath.LaunchWarning(m, keep, true);
+                List<int> named = w.Select(n => n.Ground).ToList();
+                R(named.SequenceEqual(new[] { 10, 12 }), $"launch warning (keep wires {keep}): names exactly the ground anchors 10 and 12, once each (read {Named(w)})");
+                R(w.All(n => (n.X, n.Z) == cell[n.Ground]), $"launch warning (keep wires {keep}): each named anchor carries its own map cell (read {Named(w)})");
+                R(!named.Contains(11) && !named.Any(aboardIds.Contains) && !named.Contains(13),
+                  $"launch warning (keep wires {keep}): never names the cut span's anchor 11, an aboard anchor, or ground-to-ground 13 (read {Ids(named)})");
+                R(named.SequenceEqual(TakeOff(m, keep)), $"launch warning (keep wires {keep}): names exactly what the take-off snaps (warning {Ids(named)}, take-off {Ids(TakeOff(m, keep))})");
+                R(w.All(n => n.Aboard == 1 || n.Aboard == 3), $"launch warning (keep wires {keep}): each name carries the ship anchor it hangs from (read {string.Join(",", w.Select(n => n.Aboard))})");
+
+                // launch_warning_forgets_unlinked_wire: the player unlinks 1-10 and 3-10 between two dialogs
+                List<LaunchSnap> after = AerialMath.LaunchWarning(Map(full.Where(e => e.Item2 != 10).ToArray()), keep, true);
+                R(after.Select(n => n.Ground).SequenceEqual(new[] { 12 }), $"after unlinking anchor 10 (keep wires {keep}) it is no longer named (read {Named(after)})");
+                List<LaunchSnap> half = AerialMath.LaunchWarning(Map(full.Where(e => !(e.Item1 == 1 && e.Item2 == 10)).ToArray()), keep, true);
+                R(half.Select(n => n.Ground).SequenceEqual(new[] { 10, 12 }), $"unlinking only 1-10 (keep wires {keep}) still names 10: its span to 3 still snaps (read {Named(half)})");
+                List<LaunchSnap> cutNow = AerialMath.LaunchWarning(Map(full.Select(e => e.Item1 == 3 && e.Item2 == 12 ? (3, 12, SpanState.Cut) : e).ToArray()), keep, true);
+                R(cutNow.Select(n => n.Ground).SequenceEqual(new[] { 10 }), $"cutting 3-12 before the dialog (keep wires {keep}) drops 12 from the warning (read {Named(cutNow)})");
+
+                // launch_warning_switch_off: the dialog names nothing; the take-off plan snaps the same spans
+                List<LaunchSnap> silent = AerialMath.LaunchWarning(m, keep, false);
+                R(silent.Count == 0, $"switch off (keep wires {keep}): the warning names nothing (read {Named(silent)})");
+                R(TakeOff(m, keep).SequenceEqual(new[] { 10, 12 }), $"switch off (keep wires {keep}): the take-off still snaps 10 and 12 (read {Ids(TakeOff(m, keep))})");
+            }
+
+            // the take-off's own reading of a plan: the stumps and the message come from SnappedAtLaunch
+            var spans = new List<(int, SpanState)> { (10, SpanState.Up), (11, SpanState.Cut), (2, SpanState.Up) };
+            RemovalPlan launch = AerialMath.PlanRemoval(1, false, spans, aboardIds, true);
+            R(Ids(AerialMath.SnappedAtLaunch(launch, aboardIds, false)) == "[10]", $"take-off: SnappedAtLaunch reads only the up span to the ground (read {Ids(AerialMath.SnappedAtLaunch(launch, aboardIds, false))})");
+            RemovalPlan dismantle = AerialMath.PlanRemoval(1, false, spans, null, true);
+            R(AerialMath.SnappedAtLaunch(dismantle, null, false).Count == 0, "no launch (aboard unknown): nothing snaps at launch");
+            RemovalPlan boom = AerialMath.PlanRemoval(1, true, spans, aboardIds, true);
+            R(AerialMath.SnappedAtLaunch(boom, aboardIds, true).Count == 0, $"killed during a launch: no launch snap, the spans fall as any kill ({boom.Fallen.Count} fall)");
+
+            // a partner the dialog cannot place (no anchor entry): still named, as the take-off still snaps it, with cell -1
+            var lone = new List<LaunchAnchor> { new LaunchAnchor { Id = 1, X = 5, Z = 5, Aboard = true, Spans = new List<(int, SpanState)> { (99, SpanState.Up) } } };
+            List<LaunchSnap> lw = AerialMath.LaunchWarning(lone, true, true);
+            R(lw.Count == 1 && lw[0].Ground == 99 && lw[0].X == -1 && lw[0].Z == -1, $"a partner with no anchor entry is named with an unknown cell (read {Named(lw)})");
+            R(AerialMath.LaunchSnapLine("small power mast", 14, 26) == "small power mast at (14, 26)", $"the dialog line reads '{AerialMath.LaunchSnapLine("small power mast", 14, 26)}'");
+
+            // the whole range: every map of 2 + 2 anchors, every aboard subset, every pair none/up/cut, both keep values, switch on and off
+            int cases = 0, bad = 0; string firstBad = null;
+            int[] ids4 = { 1, 2, 3, 4 };
+            var pairs = new List<(int, int)>();
+            for (int i = 0; i < 4; i++) for (int j = i + 1; j < 4; j++) pairs.Add((ids4[i], ids4[j]));
+            for (int sub = 0; sub < 16; sub++)
+                for (int code = 0; code < 729; code++)
+                    foreach (bool keep in new[] { true, false })
+                        foreach (bool warn in new[] { true, false })
+                        {
+                            cases++;
+                            var on = new HashSet<int>(ids4.Where((id, k) => (sub >> k & 1) == 1));
+                            var edges = new List<(int a, int b, SpanState st)>();
+                            int c = code;
+                            foreach ((int a, int b) in pairs) { int v = c % 3; c /= 3; if (v > 0) edges.Add((a, b, v == 1 ? SpanState.Up : SpanState.Cut)); }
+                            var m = ids4.Select(k => new LaunchAnchor
+                            {
+                                Id = k, X = k * 3, Z = k * 7, Aboard = on.Contains(k),
+                                Spans = edges.Where(e => e.a == k || e.b == k).Select(e => (e.a == k ? e.b : e.a, e.st)).ToList(),
+                            }).ToList();
+                            // the bar, written out: a ground anchor with an UP span to an aboard anchor, when the switch is on
+                            var want = warn ? edges.Where(e => e.st == SpanState.Up && on.Contains(e.a) != on.Contains(e.b))
+                                                   .Select(e => on.Contains(e.a) ? e.b : e.a).Distinct().OrderBy(x => x).ToList() : new List<int>();
+                            List<LaunchSnap> got = AerialMath.LaunchWarning(m, keep, warn);
+                            var takeOff = m.Where(a => a.Aboard).SelectMany(a => AerialMath.SnappedAtLaunch(AerialMath.PlanRemoval(a.Id, false, a.Spans, on, keep), on, false)).Distinct().OrderBy(x => x).ToList();
+                            var wantTakeOff = edges.Where(e => e.st == SpanState.Up && on.Contains(e.a) != on.Contains(e.b))
+                                                   .Select(e => on.Contains(e.a) ? e.b : e.a).Distinct().OrderBy(x => x).ToList();
+                            bool ok = got.Select(n => n.Ground).SequenceEqual(want) && got.All(n => n.X == n.Ground * 3 && n.Z == n.Ground * 7)
+                                      && takeOff.SequenceEqual(wantTakeOff);
+                            if (!ok) { bad++; if (firstBad == null) firstBad = $"aboard {Ids(on)} edges {string.Join(" ", edges.Select(e => $"{e.a}-{e.b}:{e.st}"))} keep {keep} warn {warn}: named {Named(got)} want {Ids(want)}, take-off {Ids(takeOff)} want {Ids(wantTakeOff)}"; }
+                        }
+            R(bad == 0 && cases == 16 * 729 * 4, $"range sweep: {cases} maps (16 aboard sets x 729 span sets x keep x switch), {bad} wrong, limit 0{(firstBad == null ? "" : "; first " + firstBad)}");
+
+            // where the Verse-bound halves make the decision: the dialog patch, the take-off and the setting
+            string dir = SwitchFlipChecks.AerialSourceDir();
+            R(dir != null, "found Source/Aerial for the launch warning bindings");
+            if (dir == null) return;
+            string patchPath = Path.Combine(dir, "LaunchWireWarning.cs");
+            string patch = File.Exists(patchPath) ? File.ReadAllText(patchPath) : "";
+            string anchor = File.ReadAllText(Path.Combine(dir, "CompAerialAnchor.cs"));
+            string settings = File.ReadAllText(Path.Combine(dir, "AerialSettings.cs"));
+            string math = File.ReadAllText(Path.Combine(dir, "AerialMath.cs"));
+            string csproj = File.ReadAllText(Path.Combine(Path.GetDirectoryName(dir), "RimMandrake_GimmeSomeSlack.csproj"));
+            R(Regex.IsMatch(patch, @"\[HarmonyPatch\(typeof\(GravshipUtility\),\s*nameof\(GravshipUtility\.PreLaunchConfirmation\)\)\]") &&
+              Regex.IsMatch(patch, @"\[RimMandrake\.Shared\.PatchFeature\(""Warn before wires snap at launch"",\s*typeof\(AerialSettings\),\s*""warnSnapAtLaunch""\)\]") &&
+              csproj.Contains(@"<Compile Include=""Aerial\LaunchWireWarning.cs"" />"),
+              $"the dialog patch postfixes GravshipUtility.PreLaunchConfirmation under the warnSnapAtLaunch switch and is compiled (patch file {(patch.Length > 0 ? "found" : "MISSING")})");
+            R(Regex.IsMatch(patch, @"AerialMath\.LaunchWarning\([^;]*AerialSettings\.keepWiresOnGravship,\s*AerialSettings\.warnSnapAtLaunch\)") &&
+              Regex.IsMatch(patch, @"bringAlongOnGravship\s*&&\s*engine\.OnValidSubstructure\(") && patch.Contains(".LaunchSpans()"),
+              "the dialog asks AerialMath.LaunchWarning with the live keep-wires and warn settings, Gravship.AddThing's aboard rule and the take-off's own span list");
+            string warnBody = Regex.Match(math, @"public static List<LaunchSnap> LaunchWarning\([\s\S]*?\n        \}").Value;
+            R(warnBody.Contains("PlanRemoval(") && warnBody.Contains("SnappedAtLaunch(") && !warnBody.Contains("SpanState.Up"),
+              "AerialMath.LaunchWarning decides by PlanRemoval and SnappedAtLaunch, with no span rule of its own");
+            R(Regex.IsMatch(anchor, @"var spans = LaunchSpans\(\);") && Regex.IsMatch(anchor, @"List<int> snapped = AerialMath\.SnappedAtLaunch\(plan, aboard, killed\);") &&
+              Regex.IsMatch(anchor, @"if \(l\.other != null && l\.state == SpanState\.Up && snapped\.Contains\(l\.other\.thingIDNumber\)\)") && anchor.Contains("if (snapped.Count > 0) NotifyGroundedAtLaunch(snapped.Count);"),
+              "the take-off lays its stumps and its message from the same SnappedAtLaunch reading");
+            R(settings.Contains("public static bool warnSnapAtLaunch = true;") && settings.Contains(@"Scribe_Values.Look(ref warnSnapAtLaunch, ""warnSnapAtLaunch"", true);") &&
+              Regex.IsMatch(settings, @"keepWiresOnGravship = true;\s*warnSnapAtLaunch = true;\s*shockReach = ShockReach\.All;") && Regex.IsMatch(settings, @"""keepWiresOnGravship"",\s*""warnSnapAtLaunch""\s*\}") &&
+              settings.Contains(@"""Warn before wires snap at launch""") && Regex.IsMatch(settings, @"Independent\([^)]*""warnSnapAtLaunch"""),
+              "Mod Settings: 'Warn before wires snap at launch' under Overhead lines, on by default, saved, reset to on, independent of the master switch");
         }
 
         // The offline suite also checks where the Verse-bound paths make these decisions.

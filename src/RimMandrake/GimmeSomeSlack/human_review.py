@@ -1021,6 +1021,7 @@ SETTINGS = [
     ("aerial", "maxStrands", "3", "wires per span, 1 to this", "6, 22"),
     ("aerial", "dripLoops", "False", "drip loops at the insulators", "6"),
     ("aerial", "keepWiresOnGravship", "True", "wires on a launched gravship stay strung", "no station (needs a gravship launch)"),
+    ("aerial", "warnSnapAtLaunch", "True", "the launch confirmation names each ground anchor whose wire to the ship will snap", "no station (needs a launch-ready gravship: scene GS5)"),
     ("aerial", "sway", "Auto", "wire sway: Auto / CPU (always) / Off", "6, 21 (unpause)"),
     ("aerial", "swayStrength", "1.0", "wire sway strength", "6, 21"),
     ("aerial", "swayLook", "Gust", "how pole wires swing: Pendulum, Rope or Gust", "6, 21"),

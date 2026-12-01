@@ -95,6 +95,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
     /// toward the dead anchor's cell (TowardDead).</summary>
     public struct FallenSpec { public int Survivor; public bool TowardDead; }
 
+    /// <summary>GSS 0.3.0 launch warning: one anchor on the map at the launch confirm dialog. Aboard = it would fly
+    /// (Gravship.AddThing's rule, read by the dialog patch). Spans = the take-off's own span list (CompAerialAnchor.LaunchSpans).</summary>
+    public class LaunchAnchor
+    {
+        public int Id, X, Z;
+        public bool Aboard;
+        public List<(int, SpanState)> Spans = new List<(int, SpanState)>();
+    }
+
+    /// <summary>One ground anchor whose wire to the ship snaps at take-off: its id and cell (-1 when the dialog has no entry
+    /// for it), and the first ship anchor (lowest id) it hangs from.</summary>
+    public struct LaunchSnap { public int Ground, Aboard, X, Z; }
+
     public class RemovalPlan
     {
         /// <summary>Every anchor whose net must be rebuilt (the despawn gap, design 2.2).</summary>
@@ -482,6 +495,41 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             return plan;
         }
+
+        /// <summary>The take-off's reading of a removal plan: the ground anchors whose UP span to the leaving anchor snaps
+        /// because the ship takes off. Empty outside a launch (aboard null) and for a kill during the launch (those spans fall
+        /// as any kill). The take-off (CompAerialAnchor.PostDeSpawn: stumps and message) and the dialog (LaunchWarning) both read
+        /// this, so the warning names exactly what the take-off snaps.</summary>
+        public static List<int> SnappedAtLaunch(RemovalPlan plan, ICollection<int> aboard, bool killed) =>
+            aboard == null || killed ? new List<int>() : plan.Fallen.Select(f => f.Survivor).Distinct().ToList();
+
+        /// <summary>GSS 0.3.0 (bars launch_names_wires_that_snap, launch_warning_forgets_unlinked_wire, launch_warning_switch_off):
+        /// what the launch confirm dialog names. Each aboard anchor is planned exactly as the take-off plans it (PlanRemoval with
+        /// the anchors aboard, not killed); every ground anchor that SnappedAtLaunch reads is named once, by id order, with its cell.
+        /// A cut span, a span with both ends aboard and a span with both ends on the ground are never named. warn off: nothing is
+        /// named (the take-off is unchanged: it never reads warn).</summary>
+        public static List<LaunchSnap> LaunchWarning(IList<LaunchAnchor> anchors, bool keepAboard, bool warn)
+        {
+            var named = new List<LaunchSnap>();
+            if (!warn || anchors == null) return named;
+            var aboard = new HashSet<int>(anchors.Where(a => a.Aboard).Select(a => a.Id));
+            var byId = new Dictionary<int, LaunchAnchor>();
+            foreach (LaunchAnchor a in anchors) if (!byId.ContainsKey(a.Id)) byId[a.Id] = a;
+            foreach (LaunchAnchor ship in anchors.Where(a => a.Aboard).OrderBy(a => a.Id))
+            {
+                RemovalPlan plan = PlanRemoval(ship.Id, false, ship.Spans, aboard, keepAboard);
+                foreach (int g in SnappedAtLaunch(plan, aboard, false))
+                {
+                    if (named.Any(n => n.Ground == g)) continue;
+                    bool known = byId.TryGetValue(g, out LaunchAnchor ga);
+                    named.Add(new LaunchSnap { Ground = g, Aboard = ship.Id, X = known ? ga.X : -1, Z = known ? ga.Z : -1 });
+                }
+            }
+            return named.OrderBy(n => n.Ground).ToList();
+        }
+
+        /// <summary>One line of the dialog's list: the anchor's label and its map cell.</summary>
+        public static string LaunchSnapLine(string label, int x, int z) => $"{label} at ({x}, {z})";
 
         /// <summary>Link, unlink, cut, re-string: both ends are re-seeded.</summary>
         public static List<int> ReseedOnLinkChange(int a, int b) => a == b ? new List<int> { a } : new List<int> { a, b };
