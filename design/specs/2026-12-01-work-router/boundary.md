@@ -28,6 +28,9 @@ remaining rows into a details section. JSON holds the full available detail.
 
 - **stale_readings_are_labeled.** Age and stale status are explicit. The recorded percentage stays distinct from usable room.
 - **unread_sources_keep_their_reasons.** Failed reads have COULD NOT LOOK with a cause and no invented count.
+- **unread_inputs_do_not_look_empty_on_the_page.** Unread meter, plan facts and host notices keep their source causes. Routes and spend show when the view is incomplete and keep the readable rows. An unread Workshop lane leaves the wait reading unavailable in JSON and on the page.
+- **missing_gemini_marker_is_an_empty_read.** A missing local sign-in marker means no route has sign-in evidence. A refused read names its cause.
+- **allowance_names_unread_inputs.** The page names missing inputs when they prevent the plan from choosing a step. It also shows when no active plan step applies.
 - **daily_allowance_keeps_the_weekly_pool.** Today and tomorrow use the plan's leave lines across Pacific midnight, schedule changes and resets. A reset needs a new sample.
 - **codex_orders_never_fall_back_to_claude.** An explicit Codex order is a Codex route or a wait.
 - **shadow_routes_use_ready_work_and_reported_room.** Proven test work gives Codex first call, read-only work can use signed-in Gemini, and other work uses the permitted live Claude account on a host with room.

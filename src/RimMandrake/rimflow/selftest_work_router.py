@@ -4,6 +4,8 @@ import contextlib
 import copy
 import io
 import json
+from pathlib import Path
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -49,14 +51,106 @@ def t_stale_readings_are_labeled():
     check.assertTrue(stale)
     check.assertEqual((reading["age_min"], reading["last_left"], reading["left"]), (64, 56, None))
 
-# Red first with a reader that returned an empty dict on a refused file.
 def t_unread_sources_keep_their_reasons():
     def bad():
         raise PermissionError("fixture lane denied")
     errors = {}
-    check.assertIsNone(R.read_source(errors, "Claude lane", bad))
+    answer = R.read_source(errors, "Claude lane", bad)
+    check.assertEqual((answer.kind, answer.cause), ("could_not_look", "PermissionError: fixture lane denied"))
     check.assertIn("fixture lane denied", errors.get("Claude lane", ""))
     check.assertIn("COULD NOT LOOK", R.render(dict(snapshot(), errors=errors)))
+
+
+def t_unread_inputs_do_not_look_empty_on_the_page():
+    sources = {
+        "Claude meter": (R, "claude_readings"),
+        "Account plan facts": (R.AP, "gather"),
+        "SteveDesktop account notice": (R, "object_file"),
+        "Detached records": (R, "detached_records"),
+        "Detached projection": (R, "run_rows"),
+        "Codex run records": (Path, "iterdir"),
+        "Outside reviewer log": (R, "gemini_runs"),
+        "Claude lane": (R.LD, "saved_status"),
+    }
+    with contextlib.ExitStack() as stack:
+        for obj, name, value in (
+            (R.AP, "clock", NOW), (R.AP, "plan_in_force", (R.AP.first_plan(), None)),
+            (R, "claude_readings", {}), (R, "codex_reading", (meter(56), False)),
+            (R.AP, "gather", {"live": "steven", "rows": {}, "entry": {}}),
+            (R.AP, "can_use", (R.AP.OK, "fixture gate")),
+            (R, "object_file", {"account": "steven", "at": NOW}),
+            (R, "gemini_account", None), (R.LD, "load_now", SimpleNamespace(ok=True, value=1)),
+            (R.LD, "saved_status", {"at": NOW, "items": {}}),
+            (R.CL, "saved_status", {"items": {"T": {"job": "/fixture/job"}}}),
+            (R.LD, "load_cfg", {}), (R.LD, "sdir", "/fixture"),
+            (R.model, "read", []), (R.model, "replay", SimpleNamespace(items={})),
+            (R, "offer_rows", []), (R, "detached_records", []), (R, "gemini_runs", []),
+            (Path, "iterdir", []),
+        ):
+            stack.enter_context(patch.object(obj, name, return_value=value))
+        page = R.render(R.collect())
+        check.assertIn("0 recorded live or ended today", page)
+        check.assertIn("0 shadow rows, 0 recorded waits", page)
+        for source, (obj, name) in sources.items():
+            with check.subTest(source=source), patch.object(obj, name, side_effect=PermissionError("fixture denied")):
+                s = R.collect()
+                page = R.render(s)
+                error_source = "Detached records" if source == "Detached projection" else source
+                check.assertIn(f"{error_source} COULD NOT LOOK", page)
+                check.assertIn("fixture denied", s["errors"][error_source])
+                if source == "Claude meter":
+                    check.assertIn("| Gemini agy | COULD NOT LOOK |", page)
+                elif source == "Account plan facts":
+                    check.assertEqual(s["machines"][R.ARCH]["gate_why"], s["errors"][source])
+                elif source == "SteveDesktop account notice":
+                    check.assertEqual(s["machines"][R.STEVE]["gate_why"], s["errors"][source])
+                elif source == "Claude lane":
+                    check.assertIn("**Shadow plan and waits** · COULD NOT LOOK (shadow rows), COULD NOT LOOK (recorded waits)", page)
+                else:
+                    check.assertIn("**Routes** · COULD NOT LOOK", page)
+                    check.assertIn("Recorded spend on runs ended today · COULD NOT LOOK", page)
+        readable_run = dict(item="VISIBLE", unit="r", status="finished", ended=NOW - 1)
+        with patch.object(R, "detached_records", return_value=[readable_run]), \
+                patch.object(R, "gemini_runs", side_effect=PermissionError("fixture log denied")):
+            page = R.render(R.collect())
+        check.assertIn("**Routes** · COULD NOT LOOK for all sources · 1 recorded live or ended today", page)
+        check.assertIn("VISIBLE", page)
+
+    with patch.object(R, "object_file", return_value={"updated": NOW}):
+        errors = {}
+        result = R.read_source(errors, "Claude meter", R.claude_readings, NOW)
+        check.assertEqual(result.kind, "could_not_look")
+        check.assertIn("no account readings map", errors["Claude meter"])
+
+
+def t_missing_gemini_marker_is_an_empty_read():
+    with patch.object(Path, "stat", side_effect=FileNotFoundError("no marker")):
+        check.assertEqual(R.gemini_account().kind, "empty")
+    errors = {}
+    with patch.object(Path, "stat", side_effect=PermissionError("marker denied")):
+        check.assertEqual(R.read_source(errors, "Gemini sign-in", R.gemini_account).kind, "could_not_look")
+    check.assertIn("Gemini sign-in COULD NOT LOOK: PermissionError: marker denied",
+                   R.render(dict(snapshot(), errors=errors)))
+
+
+def t_allowance_names_unread_inputs():
+    plan = R.AP.first_plan()
+    step = next(s for s in plan["steps"] if s["use"] == "steven")
+    plan["steps"] = [dict(step, **{"leave": "entry-5", "when": None, "from": None, "ends": None,
+                                  "ends_at_reset_of": None, "schedule": None})]
+    days = R.allowance(plan, {"steven": meter()}, {}, "steven", NOW)
+    for periods in days:
+        check.assertIn("COULD NOT LOOK: no switch-in level for steven", R.allowance_cell(periods))
+    plan["steps"][0]["from"] = R.AP.iso(R.day_start(NOW, 3))
+    days = R.allowance(plan, {"steven": meter(reset=None)}, {}, "steven", NOW)
+    for periods in days:
+        check.assertEqual(R.allowance_cell(periods), "no active plan step")
+    plan["steps"][0].update({"from": R.AP.iso(NOW - 60), "ends_at_reset_of": "system"})
+    days = R.allowance(plan, {"steven": meter()}, {}, "steven", NOW)
+    check.assertIn("COULD NOT LOOK: no reset reading for system", R.allowance_cell(days[0]))
+    plan["steps"][0].update(ends_at_reset_of=None, when="left:system > 0")
+    days = R.allowance(plan, {"steven": meter()}, {}, "steven", NOW)
+    check.assertIn("condition are unmeasured", R.allowance_cell(days[0]))
 
 # Red first with no line intervals, so neither the dated change nor the reset appeared.
 def t_daily_allowance_keeps_the_weekly_pool():
@@ -139,7 +233,8 @@ def t_commands_only_read_and_render():
     with patch.object(R.DH.os, "makedirs", side_effect=AssertionError("a status reader made a directory")), \
             patch.object(R.DH.os, "listdir", side_effect=FileNotFoundError("missing fixture")):
         errors = {}
-        check.assertIsNone(R.read_source(errors, "Detached records", R.detached_records, errors))
+        check.assertEqual(R.read_source(errors, "Detached records", R.detached_records, errors).kind,
+                          "could_not_look")
         check.assertIn("missing fixture", errors["Detached records"])
 
 
@@ -147,6 +242,9 @@ def main():
     tests = (
         t_stale_readings_are_labeled,
         t_unread_sources_keep_their_reasons,
+        t_unread_inputs_do_not_look_empty_on_the_page,
+        t_missing_gemini_marker_is_an_empty_read,
+        t_allowance_names_unread_inputs,
         t_daily_allowance_keeps_the_weekly_pool,
         t_codex_orders_never_fall_back_to_claude,
         t_shadow_routes_use_ready_work_and_reported_room,

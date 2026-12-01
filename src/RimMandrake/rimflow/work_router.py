@@ -28,6 +28,7 @@ import model
 import new_machinery_review as NMR
 import order_signals
 import outside_review_lander as OR
+import probe_result as PR
 import role_launch as RL
 
 CNL = "COULD NOT LOOK"
@@ -43,10 +44,20 @@ def number(value):
 
 def read_source(errors, source, fn, *args):
     try:
-        return fn(*args)
+        answer = fn(*args)
     except (Exception, SystemExit) as exc:  # a source failure must leave the other readings visible
-        errors[source] = f"{CNL} ({type(exc).__name__}): {exc}"
-        return None
+        answer = PR.could_not_look(f"{type(exc).__name__}: {exc}")
+    if not isinstance(answer, PR.Answer):
+        answer = PR.value(answer)
+    if not answer.ok:
+        errors[source] = str(answer)
+    return answer
+
+
+def read_value(errors, source, fn, *args):
+    """Project readable values. The source's cause stays in errors for the page."""
+    answer = read_source(errors, source, fn, *args)
+    return answer.value if answer.ok else None
 
 
 def object_file(path):
@@ -94,7 +105,38 @@ def plan_env(readings, entry, at):
         row = readings.get(account, {})
         return row.get("left") if row.get("reset") is None or at < row["reset"] else None
 
-    return AP.Env(at, left, reset, age=lambda a: readings.get(a, {}).get("age_min"), entry=entry.get)
+    return AP.Env(at, left, reset, age=lambda a: readings.get(a, {}).get("age_min"),
+                  entry=entry.get if entry is not None else None)
+
+
+def allowance_rule(policy, account, env):
+    rule = AP.rule_of(policy, account, env)
+    if rule is not None:
+        return rule
+    # rule_of returns None when no step grants permission, including steps with unread inputs.
+    for step in policy["steps"]:
+        if step["use"] != account:
+            continue
+        dated = dict(step, when=None)
+        pool = step.get("ends_at_reset_of")
+        reset_unread = pool and env.reset(pool) is None and AP.stamp(step.get("ends")) is None
+        if reset_unread:
+            dated["ends_at_reset_of"] = None
+        if not AP.step_alive(dated, env):
+            continue
+        condition = AP.truth(AP.parse(step["when"]), env, account) if step.get("when") else True
+        if condition is False:
+            continue
+        if reset_unread:
+            cause = f"no reset reading for {pool} to place {step['name']}"
+        elif condition is None:
+            cause = f"inputs to {step['name']} condition are unmeasured"
+        elif AP.line_of_step(policy, step, account, env) is None:
+            cause = f"no switch-in level for {account}"
+        else:
+            continue
+        return dict(line=None, note=str(PR.could_not_look(cause)))
+    return dict(line=None, note="no active plan step")
 
 
 def allowance(policy, readings, entry, account, now):
@@ -120,7 +162,7 @@ def allowance(policy, readings, entry, account, now):
             if at is None or at >= starts[-1]:
                 continue
             rule = AP.line_of_step(policy, step, account, plan_env(readings, entry, at))
-            schedule = (rule or {}).get("schedule")
+            schedule = rule.get("schedule") if rule is not None else None
             if schedule:
                 cuts.update(p["at"] for p in schedule["points"] if not p["outside"])
 
@@ -130,16 +172,17 @@ def allowance(policy, readings, entry, account, now):
         periods = []
         for lo, hi in zip(boundaries, boundaries[1:]):
             env = plan_env(readings, entry, lo + min(0.001, (hi - lo) / 2))
-            rule = AP.rule_of(policy, account, env) or {}
-            last = AP.rule_of(policy, account, plan_env(readings, entry, hi - min(0.001, (hi - lo) / 2))) or {}
-            line, line_end = rule.get("line"), last.get("line")
+            rule = allowance_rule(policy, account, env)
+            last = allowance_rule(policy, account, plan_env(readings, entry, hi - min(0.001, (hi - lo) / 2)))
+            line, line_end = rule["line"], last["line"]
             await_meter = reset is not None and lo >= reset
             left = env.left(account)
             room = round(max(0, left - line), 2) if number(left) and number(line) else None
             period = dict(start=lo, end=hi, line=line, line_end=line_end, room_pts=room, await_meter=await_meter,
-                          step=rule.get("step"), conditional=lo > now and room is not None, note=rule.get("note"))
+                          step=rule.get("step"), conditional=lo > now and room is not None,
+                          note=rule.get("note"), end_note=last.get("note"))
             if (periods and periods[-1]["line"] == periods[-1]["line_end"] == line == line_end
-                    and all(periods[-1][k] == period[k] for k in ("step", "await_meter", "note"))):
+                    and all(periods[-1][k] == period[k] for k in ("step", "await_meter", "note", "end_note"))):
                 periods[-1]["end"] = hi
             else:
                 periods.append(period)
@@ -148,12 +191,13 @@ def allowance(policy, readings, entry, account, now):
 
 
 def claude_readings(now):
-    rows = AU.read_now(now)
-    if rows.get("updated") is None and not rows.get("accounts"):
-        # The public meter folds I/O failures into an empty view. Recover the file's actual error.
-        object_file(AU.DATA_DIR / "latest.json")
-        raise ValueError("account_usage returned no timestamp or account readings")
-    return rows["accounts"]
+    # Use the meter's row reader after checking the publication it normally defaults.
+    path = AU.DATA_DIR / "latest.json"
+    published = object_file(path)
+    rows = published.get("accounts")
+    if not isinstance(rows, dict):
+        raise ValueError(f"{path} has no account readings map")
+    return {name: AU.derive_record(row, now) for name, row in rows.items()}
 
 
 def codex_reading(now):
@@ -181,33 +225,35 @@ def codex_reading(now):
 
 def account_rows(policy, frame, raw, codex, stale, now, errors):
     names = AP.claude_accounts(policy) if policy else AP.claude_accounts(AP.first_plan())
-    meters = {name: AP.reading(raw.get(name), now) for name in names}
+    meters = {name: AP.reading(raw.get(name) if raw is not None else None, now) for name in names}
     meters["codex"] = codex
     accounts = {}
+    # The account plan only supplies entry levels for steps with a switch-in reserve.
+    entry = frame.get("entry") if frame is not None else None
     for name, reading in meters.items():
         is_codex = name == "codex"
-        sample = stale if is_codex else (raw.get(name) or {}).get("stale", False)
+        source = raw.get(name) if raw is not None else None
+        sample = stale if is_codex else source is not None and source.get("stale", False)
         row = account_row("Codex" if is_codex else "Claude", reading, sample)
         if is_codex and "Codex meter" in errors:
             row["why"] = errors["Codex meter"]
         elif is_codex:
             row["reset_approximate"] = reading.get("reset_approximate", False)
         elif not is_codex:
-            source = raw.get(name) or {}
             if "Claude meter" in errors:
                 row["why"] = errors["Claude meter"]
-            row["session"] = {key: source.get(f"session_{key}") for key in ("pct_left", "resets_at")}
-            row["model_weeks"] = source.get("model_weeks")
+            row["session"] = {key: source.get(f"session_{key}") if source is not None else None
+                              for key in ("pct_left", "resets_at")}
+            row["model_weeks"] = source.get("model_weeks") if source is not None else None
         if policy and name in policy["accounts"]:
-            entry = frame.get("entry") or {}
-            rule = AP.rule_of(policy, name, plan_env(meters, entry, now)) or {}
+            rule = allowance_rule(policy, name, plan_env(meters, entry, now))
             row.update(line=rule.get("line"), step=rule.get("step"), line_note=rule.get("note"),
                        periods=allowance(policy, meters, entry, name, now))
         accounts[name] = row
-    gemini = raw.get("agy")
-    accounts["agy"] = account_row("Gemini", AP.reading(gemini, now), bool((gemini or {}).get("stale")))
+    gemini = raw.get("agy") if raw is not None else None
+    accounts["agy"] = account_row("Gemini", AP.reading(gemini, now), gemini is not None and gemini.get("stale"))
     if gemini is None:
-        accounts["agy"]["why"] = "no Antigravity quota reading"
+        accounts["agy"]["why"] = errors.get("Claude meter", "no Antigravity quota reading")
     return accounts
 
 
@@ -217,17 +263,18 @@ def gemini_account():
     try:
         marker.stat()
     except FileNotFoundError:
-        return None
-    return "agy" if shutil.which("agy") else None
+        # Without the marker there is no local sign-in evidence for this route.
+        return PR.empty()
+    return PR.value("agy") if shutil.which("agy") else PR.empty()
 
 
 def machines_of(dispatch, cfg, frame, policy, now, errors):
     machines = {}
     published = (dispatch or {}).get("machines") or {}
     arch_load = LD.load_now()
-    local = {"account": frame.get("live"), "at": now}
-    remote = read_source(errors, f"{STEVE} account notice", object_file,
-                         AP.plan_dir() / "machine.stevedesktop.json") or {}
+    local = {"account": frame.get("live"), "at": now} if frame is not None else None
+    remote = read_value(errors, f"{STEVE} account notice", object_file,
+                        AP.plan_dir() / "machine.stevedesktop.json")
     gemini = read_source(errors, f"{ARCH} Gemini sign-in", gemini_account)
     for host, notice in ((ARCH, local), (STEVE, remote)):
         row = published.get(host) or {}
@@ -236,8 +283,10 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         free = max(0, limit - live) if number(live) and number(limit) else None
         if number(row.get("pool_more")) and free is not None:
             free = min(free, row["pool_more"])
-        account = notice.get("account")
-        if not account or notice.get("could_not_look"):
+        notice_source = "Account plan facts" if host == ARCH else f"{STEVE} account notice"
+        notice_gap = errors.get(notice_source)
+        account = notice.get("account") if notice is not None else None
+        if notice is not None and (not account or notice.get("could_not_look")):
             cause = frame.get("live_why") if host == ARCH else notice.get("message")
             errors[f"{host} account"] = f"{CNL}: {cause or 'no live account was reported'}"
             account = None
@@ -250,22 +299,23 @@ def machines_of(dispatch, cfg, frame, policy, now, errors):
         if host == ARCH:
             over, why, blind = LD.machine_load(cfg or {}, load, row.get("cores") or os.cpu_count())
             load_open = None if blind or cfg is None or load is None else not over
-            decision = (read_source(errors, f"{host} account gate", AP.can_use, policy, frame, account)
+            decision = (read_value(errors, f"{host} account gate", AP.can_use, policy, frame, account)
                         if policy and account else None)
-            verdict, gate_why = decision or (None, None)
+            verdict, gate_why = decision if decision is not None else (None, notice_gap)
             gate = None if verdict in (None, AP.COULD_NOT_LOOK) else verdict == AP.OK
         else:
             load_open, why = None, None
             refusal = AP.notice_refusal(notice, now)
-            gate_why = refusal or row.get("gate_why")
+            gate_why = notice_gap or refusal or row.get("gate_why")
             gate = (False if refusal else row.get("gate")) if AP.fresh_record(notice, now) else None
-        if gate is None:
+        if gate is None and not notice_gap:
             errors.setdefault(f"{host} account gate", f"{CNL}: {gate_why or 'no current plan decision'}")
-        machines[host] = dict(live_account=account, account_at=LP.epoch(notice.get("at")), load=load,
+        machines[host] = dict(live_account=account, account_at=LP.epoch(notice.get("at")) if notice is not None else None, load=load,
                               load_line=row.get("machine_line"), load_open=load_open, load_why=why,
                               live=live, free_slots=free, slots_at=(dispatch or {}).get("at"), slots_stale=not recent,
                               account_stale=host == STEVE and not AP.fresh_record(notice, now),
-                              gate=gate, gate_why=gate_why, gemini_account=gemini if host == ARCH else None)
+                              gate=gate, gate_why=gate_why,
+                              gemini_account=gemini.value if host == ARCH and gemini.kind == "value" else None)
     return machines
 
 
@@ -327,7 +377,8 @@ def offer_rows(items, status, state, cfg, now, errors):
         if rec.get("state") in ("sent", "built", "landing") or view.get("decision") in ("codex_sent", "codex_live", "launched"):
             continue
         it = items[iid]
-        order, read_only = read_source(unread_orders, iid, ticket_order, it) or (None, False)
+        decision = read_value(unread_orders, iid, ticket_order, it)
+        order, read_only = decision if decision is not None else (None, False)
         facts = dict(title=it.title, effect=it.effect, verdict=LP.lane_verdict(view.get("decision"), bool(it.effect)),
                      needs=it.needs, home=(it.home or {}).get("home"))
         kind = CL.kind_of(facts)
@@ -442,13 +493,19 @@ def run_rows(records, reasons, now, errors):
 
 
 def codex_runs(state, reasons, now, errors):
-    if state is None:
-        return []
-    tracked = {str(Path(r["job"])): r for r in (state.get("items") or {}).values() if r.get("job")}
+    items = state.get("items")
+    if items is None:
+        # A saved Codex lane can omit items until its first tracked job.
+        items = {}
+    tracked = {str(Path(r["job"])): r for r in items.values() if r.get("job")}
     path = Path(LD.sdir(create=False)) / "codex_lane/jobs"
-    if not tracked and not path.exists():
-        return []
-    jobs = read_source(errors, "Codex run records", lambda: sorted(path.iterdir())) or []
+    try:
+        jobs = sorted(path.iterdir())
+    except FileNotFoundError:
+        if tracked:
+            raise
+        # The lane creates its jobs directory when it sends its first job.
+        jobs = []
     rows = []
     for job in jobs:
         rec = tracked.get(str(job), {})
@@ -466,7 +523,7 @@ def codex_runs(state, reasons, now, errors):
             continue
         if not sent and not finished_today(end, now):
             continue
-        launch = read_source(errors, f"Codex run {job.name}", object_file, job / "job.json")
+        launch = read_value(errors, f"Codex run {job.name}", object_file, job / "job.json")
         if launch is None:
             continue
         result = CL.result_of(job) if end is not None else None
@@ -522,48 +579,61 @@ def gemini_runs(now):
 def collect():
     now = AP.clock()
     errors = {}
-    loaded = read_source(errors, "Account plan", AP.plan_in_force)
-    policy, plan_note = loaded if loaded else (None, None)
+    loaded = read_value(errors, "Account plan", AP.plan_in_force)
+    policy, plan_note = loaded if loaded is not None else (None, None)
     if policy is None and plan_note:
         errors["Account plan"] = f"{CNL}: {plan_note.removeprefix(CNL + ': ')}"
     elif plan_note:
         errors["Account plan file"] = f"{CNL}: {plan_note}"
-    raw = read_source(errors, "Claude meter", claude_readings, now) or {}
-    codex, stale = read_source(errors, "Codex meter", codex_reading, now) or (AP.reading(None, now), False)
-    frame = read_source(errors, "Account plan facts", AP.gather, now, False) or {}
-    frame.update(now=now, rows=raw, codex=codex)
+    raw = read_value(errors, "Claude meter", claude_readings, now)
+    codex_meter = read_value(errors, "Codex meter", codex_reading, now)
+    codex, stale = codex_meter if codex_meter is not None else (AP.reading(None, now), False)
+    frame = read_value(errors, "Account plan facts", AP.gather, now, False)
+    if frame is not None:
+        frame = dict(frame, now=now, rows=raw, codex=codex)
     accounts = account_rows(policy, frame, raw, codex, stale, now, errors)
-    burn = read_source(errors, "Burn Mode", AP.burn_mode, policy, frame) if policy else None
-    dispatch = read_source(errors, "Claude lane", LD.saved_status)
-    state = read_source(errors, "Codex lane", CL.saved_status)
-    cfg = read_source(errors, "Dispatcher settings", LD.load_cfg)
+    burn = (read_value(errors, "Burn Mode", AP.burn_mode, policy, frame)
+            if policy and frame is not None and raw is not None else None)
+    dispatch = read_value(errors, "Claude lane", LD.saved_status)
+    state = read_value(errors, "Codex lane", CL.saved_status)
+    cfg = read_value(errors, "Dispatcher settings", LD.load_cfg)
     machines = machines_of(dispatch, cfg, frame, policy, now, errors)
-    cl_state = read_source(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
-    evs = read_source(errors, "Ticket ledger (checkout)", model.read)
-    world = read_source(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
+    cl_state = read_value(errors, "Claude lane", claude_lane, dispatch) if dispatch is not None else None
+    evs = read_value(errors, "Ticket ledger (checkout)", model.read)
+    world = read_value(errors, "Ticket ledger (checkout)", model.replay, evs) if evs is not None else None
     items = world.items if world is not None else None
     outside = outside_tickets(items) if items is not None else None
-    offers = (read_source(errors, "Ready offers", offer_rows, items, dispatch, state, cfg, now, errors)
+    offers = (read_value(errors, "Ready offers", offer_rows, items, dispatch, state, cfg, now, errors)
               if items is not None and cl_state is not None else None)
     if offers is None:
         errors.setdefault("Ready offers", f"{CNL}: needs both the ticket ledger and a full Claude lane reading")
-    lane_rows = (dispatch or {}).get("items") or {}
-    reasons = {r["unit"]: r["why"] for r in lane_rows.values()
+    lane_rows = dispatch["items"] if cl_state is not None else None
+    reasons = {r["unit"]: r["why"] for r in (lane_rows.values() if lane_rows is not None else ())
                if r.get("unit") and r.get("why") and r.get("decision") in ("launched", "codex_sent", "codex_landing")}
-    records = read_source(errors, "Detached records", detached_records, errors) or []
-    for rec in records:
-        if rec.get("status") in ACTIVE:
-            rec["observed"] = DH.unit_reading(rec, now=now)
-    runs = read_source(errors, "Detached records", run_rows, records, reasons, now, errors) or []
-    runs.extend(read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors) or [])
-    runs.extend(read_source(errors, "Outside reviewer log", gemini_runs, now) or [])
+    records = read_value(errors, "Detached records", detached_records, errors)
+    runs = []
+    if records is not None:
+        for rec in records:
+            if rec.get("status") in ACTIVE:
+                rec["observed"] = DH.unit_reading(rec, now=now)
+        detached = read_source(errors, "Detached records", run_rows, records, reasons, now, errors)
+        if detached.ok:
+            runs.extend(detached.value)
+    if state is not None:
+        codex_records = read_source(errors, "Codex run records", codex_runs, state, reasons, now, errors)
+        if codex_records.ok:
+            runs.extend(codex_records.value)
+    gemini_records = read_source(errors, "Outside reviewer log", gemini_runs, now)
+    if gemini_records.ok:
+        runs.extend(gemini_records.value)
     runs.sort(key=lambda r: (r.get("ended") or r.get("at") or 0, r["item"]), reverse=True)
-    waits = [{"item": i, "state": r.get("decision"), "why": r.get("why"), "until": LP.epoch(r.get("hold_until"))}
-             for i, r in lane_rows.items() if r.get("stage") == "waiting" or
-             r.get("decision") in ("codex_waits", "codex_parked", "codex_built", "slots_full", "machine_load", "pool_full")]
+    waits = None if lane_rows is None else [
+        {"item": i, "state": r.get("decision"), "why": r.get("why"), "until": LP.epoch(r.get("hold_until"))}
+        for i, r in lane_rows.items() if r.get("stage") == "waiting" or
+        r.get("decision") in ("codex_waits", "codex_parked", "codex_built", "slots_full", "machine_load", "pool_full")]
     return dict(schema=1, at=now, accounts=accounts, machines=machines,
                 policy={"revision": policy.get("rev") if policy else None, "note": plan_note}, burn_mode=burn,
-                lanes={"Claude": cl_state, "Codex": read_source(errors, "Codex lane", codex_lane, state, cfg),
+                lanes={"Claude": cl_state, "Codex": read_value(errors, "Codex lane", codex_lane, state, cfg),
                        "Outside reviewer": {"open": len(outside), "tickets": outside} if outside is not None else None},
                 offers=offers, runs=runs, waits=waits, errors=errors)
 
@@ -585,9 +655,12 @@ def allowance_cell(periods):
     out = []
     for idx, row in enumerate(periods):
         line = row["line"]
-        detail = f"{line:g}% line" if number(line) else "line unknown"
-        if number(row["line_end"]) and row["line_end"] != line:
+        detail = f"{line:g}% line" if number(line) else compact(row.get("note")) or "line unknown"
+        if number(line) and number(row["line_end"]) and row["line_end"] != line:
             detail = f"{line:g}→{row['line_end']:g}% line"
+        for note in dict.fromkeys((row.get("note"), row.get("end_note"))):
+            if note and note.startswith(CNL) and compact(note) != detail:
+                detail += f", {compact(note)}"
         if len(periods) > 1:
             key, at = ("to", row["end"]) if idx == 0 else ("from", row["start"])
             detail += f" {key} {pac(at, '%H:%M')}"
@@ -633,7 +706,7 @@ def codex_idle(snapshot, shadow):
     return "Codex idle · " + why
 
 
-def spend_line(runs, now):
+def spend_line(runs, now, incomplete=False):
     spend = defaultdict(int)
     unknown = 0
     for rec in runs:
@@ -646,8 +719,11 @@ def spend_line(runs, now):
         pool = rec["account"] or f"{rec['provider']} / unattributed"
         spend[pool] += tokens
     parts = [f"{pool} {tokens:,} weighted tokens" for pool, tokens in sorted(spend.items())]
-    parts.append(f"{unknown} run(s) UNMEASURED" if unknown else UNMEASURED if not spend else "")
-    return "Recorded spend on runs ended today · " + " · ".join(filter(None, parts))
+    if unknown:
+        parts.append(f"{unknown} run(s) UNMEASURED")
+    if incomplete:
+        parts.append(f"{CNL} for complete spend")
+    return "Recorded spend on runs ended today · " + (" · ".join(parts) if parts else UNMEASURED)
 
 
 def count_text(counts):
@@ -701,7 +777,10 @@ def render(snapshot):
             reset = "≈ " + reset
         out.append(f"| {row['provider']} {name} | {meter_cell(row)} | "
                    f"{allowance_cell(days[0])} | {allowance_cell(days[1])} | {reset} |")
-    out.extend(["", spend_line(snapshot["runs"], now)])
+    errors, runs, waits = snapshot["errors"], snapshot["runs"], snapshot["waits"]
+    incomplete = any(source in ("Detached records", "Codex lane", "Outside reviewer log")
+                     or source.startswith("Codex run ") for source in errors)
+    out.extend(["", spend_line(runs, now, incomplete)])
     for name, host in snapshot["machines"].items():
         out.append(f"- {machine_line(name, host)}")
     lanes = snapshot["lanes"]
@@ -713,18 +792,23 @@ def render(snapshot):
             if row.get("state") == "on"}
     if risk:
         out.append("- At risk before reset · " + " · ".join(f"{name} {pts:g} pts" for name, pts in risk.items()))
-    runs, shadow = snapshot["runs"], plan(snapshot)
+    shadow = plan(snapshot)
     shown_runs = route_preview(runs)
-    out += ["", f"**Routes** · {len(runs)} recorded live or ended today"]
+    route_count = f"{len(runs)} recorded live or ended today"
+    if incomplete:
+        route_count = f"{CNL} for all sources" + (f" · {route_count}" if runs else "")
+    out += ["", f"**Routes** · {route_count}"]
     out.extend(route_line(row) for row in shown_runs)
-    out += ["", f"**Shadow plan and waits** · {len(shadow)} shadow rows, {len(snapshot['waits'])} recorded waits"]
+    offer_count = f"{CNL} (shadow rows)" if snapshot["offers"] is None else f"{len(shadow)} shadow rows"
+    wait_count = f"{CNL} (recorded waits)" if waits is None else f"{len(waits)} recorded waits"
+    out += ["", f"**Shadow plan and waits** · {offer_count}, {wait_count}"]
     idle = codex_idle(snapshot, shadow)
     if idle:
         out.append(f"- {idle}")
     out.extend(shadow_line(row) for row in shadow[:SCREEN_ROWS])
-    if snapshot["waits"]:
+    if waits:
         by_state = defaultdict(list)
-        for row in snapshot["waits"]:
+        for row in waits:
             by_state[row["state"] or UNMEASURED].append(row)
         states = sorted(by_state, key=lambda key: (key != "codex_waits", -len(by_state[key]), key))
         for state in states[:2]:
@@ -733,9 +817,9 @@ def render(snapshot):
             until = f" to {pac(wait['until'])}" if wait["until"] else ""
             label = f"{len(group)} {state.replace('_', ' ')}{until}"
             out.append(f"- {label} · e.g. {compact(wait['why'], 85) or UNMEASURED}")
-    if snapshot["errors"]:
+    if errors:
         out += ["", "**Read gaps** · " + " · ".join(f"{name} {compact(why, 100)}"
-                                                    for name, why in sorted(snapshot["errors"].items()))]
+                                                    for name, why in sorted(errors.items()))]
     detail = []
     if len(runs) > len(shown_runs):
         detail += ["", "**Recorded routes**", ""]
@@ -743,10 +827,10 @@ def render(snapshot):
     if len(shadow) > SCREEN_ROWS:
         detail += ["", "**More shadow decisions**", ""]
         detail.extend(shadow_line(row) for row in shadow[SCREEN_ROWS:])
-    if snapshot["waits"]:
+    if waits:
         detail += ["", "**Recorded waits**", ""]
         detail.extend(f"- {row['item']} · {row['state']} · {compact(row['why'], 200) or UNMEASURED}"
-                      for row in snapshot["waits"])
+                      for row in waits)
     if detail:
         out += ["", "<details>", "<summary>Route, shadow and wait details</summary>", *detail, "", "</details>"]
     return "\n".join(out) + "\n"

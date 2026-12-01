@@ -1,29 +1,30 @@
-# Work router · Tue Dec 01 11:12 PST
+# Work router · Tue Dec 01 11:29 PST
 
 | Account | Meter | Today Tue Dec 01 | Tomorrow Wed Dec 02 | Next reset |
 | --- | --- | --- | --- | --- |
-| Claude steven | 39% LEFT (MEASURED 2.3m) | 20% line, 19 pts | 20% line to 06:00, 19 pts if unchanged / 10% line from 06:00, 29 pts if unchanged / 52% line from 13:59, await fresh meter | Wed 13:59 PST |
-| Claude system | 6% LEFT (MEASURED 2.3m) | 5% line to 11:59, 1 pts / 1% line from 11:59, 5 pts if unchanged | 1% line to 11:59, 5 pts if unchanged / 1% line from 11:59, await fresh meter | Wed 11:59 PST |
-| Claude lukas | 1% LEFT (MEASURED 2.3m) | 1% line, 0 pts | 1% line to 15:00, 0 pts if unchanged / 1% line from 15:00, await fresh meter | Wed 15:00 PST |
-| Codex codex | 52% LEFT (MEASURED 2.2m) | 0% line to 13:40, 52 pts / 25% line from 13:40, await fresh meter | 25% line, await fresh meter | ≈ Tue 13:40 PST |
+| Claude steven | 39% LEFT (MEASURED 0.7m) | 20% line, 19 pts | 20% line to 06:00, 19 pts if unchanged / 10% line from 06:00, 29 pts if unchanged / 52% line from 13:59, await fresh meter | Wed 13:59 PST |
+| Claude system | 5% LEFT (MEASURED 0.7m) | 5% line to 11:59, 0 pts / 1% line from 11:59, 4 pts if unchanged | 1% line to 11:59, 4 pts if unchanged / 1% line from 11:59, await fresh meter | Wed 11:59 PST |
+| Claude lukas | 1% LEFT (MEASURED 0.7m) | 1% line, 0 pts | 1% line to 15:00, 0 pts if unchanged / 1% line from 15:00, await fresh meter | Wed 15:00 PST |
+| Codex codex | 51% LEFT (MEASURED 4.3m) | 0% line to 13:37, 51 pts / 25% line from 13:37, await fresh meter | 25% line, await fresh meter | ≈ Tue 13:37 PST |
 | Gemini agy | UNMEASURED | UNMEASURED | UNMEASURED | UNMEASURED |
 
-Recorded spend on runs ended today · Claude / unattributed 47,909,199 weighted tokens · 47 run(s) UNMEASURED
-- Archmagi · system · load 5.5 · 1 free Claude slots
+Recorded spend on runs ended today · Claude / unattributed 47,909,199 weighted tokens · 53 run(s) UNMEASURED
+- Archmagi · system · load 14.2 · 1 free Claude slots
 - SteveDesktop · system · load COULD NOT LOOK · 6 free Claude slots
-- Lanes · Codex built 5, failed 13, gone 3, landing 19, sent 6, stopped 1, void_seen 2 · Claude 0 ready, 0 running · Outside reviewer 43 open
-- At risk before reset · codex 51 pts
+- Lanes · Codex built 6, failed 13, gone 13, landing 19, stopped 1, void_seen 3 · Claude 0 ready, 0 running · Outside reviewer 43 open
+- At risk before reset · codex 50 pts
 
-**Routes** · 85 recorded live or ended today
-- Tue 11:10 · RIMMANDRAKE_READ_ROUTER_DESIGN_THIRD_BY_FABLE_HE_ORDERED · Archmagi / Claude / UNMEASURED · finished · route reason UNMEASURED
-- Tue 11:07 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0EF68B1A15_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line …
+**Routes** · 92 recorded live or ended today
+- Tue 11:17 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:12 · RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES · Archmagi / Claude / UNMEASURED · recorded live · route reason UNMEASURED
 - Tue 10:41 · RIMMANDRAKE_READ_FIX_39465832B1_WITH_FRESH_EYES · UNMEASURED / Gemini / UNMEASURED · reported · route reason UNMEASURED
 
-**Shadow plan and waits** · 12 shadow rows, 87 recorded waits
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- 11 codex waits · e.g. Codex has room; it waits for a Codex review slot (6 of 6 live)
+**Shadow plan and waits** · 3 shadow rows, 79 recorded waits
+- Codex idle · ready work waits for Codex room
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND · WAIT · wait for a Claude host with room on its plan account
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND · WAIT · wait for a Claude host with room on its plan account
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_E1F78DC97D_BLIND · WAIT · wait for a Claude host with room on its plan account
+- 2 codex waits · e.g. Codex has room; it waits: load average 19.0 on 14 cores is at or over the machine's …
 - 21 off · e.g. game work is paused: the owner's orders of 2026-11-27 and of 6:12 AM PST 2026-11-29 …
 
 **Read gaps** · Archmagi detached status COULD NOT LOOK: only the stored running state is available for some units · SteveDesktop load COULD NOT LOOK: the dispatcher publishes no remote load
@@ -33,13 +34,20 @@ Recorded spend on runs ended today · Claude / unattributed 47,909,199 weighted 
 
 **Recorded routes**
 
+- Tue 11:17 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:16 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:15 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:15 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:14 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:13 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND · Archmagi / Codex / codex · void · route reason UNMEASURED
+- Tue 11:12 · RIMMANDRAKE_BIND_PROVIDER_ORDER_ON_EVERY_STARTER_BOTH_MACHINES · Archmagi / Claude / UNMEASURED · recorded live · route reason UNMEASURED
 - Tue 11:10 · RIMMANDRAKE_READ_ROUTER_DESIGN_THIRD_BY_FABLE_HE_ORDERED · Archmagi / Claude / UNMEASURED · finished · route reason UNMEASURED
-- Tue 11:07 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0EF68B1A15_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
-- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_748CF08C86_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
-- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D68EC34FE5_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
-- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CA672F28D9_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
-- Tue 11:04 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
-- Tue 11:04 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_00AE2B3FD7_BLIND · Archmagi / Codex / codex · built · Codex has room (yes: codex has 52% left, over its 0% line (reset day: the line is lifted)); Claude room: another account can take over: system live at 7% (line 5%, warning at 5%): it stays, about 1.6 h to…: Codex reviews its files by roles/code_review.md; one Sonnet judge records the read
+- Tue 11:07 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_0EF68B1A15_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_748CF08C86_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D68EC34FE5_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:05 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CA672F28D9_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:04 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
+- Tue 11:04 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_00AE2B3FD7_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
 - Tue 10:56 · RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4F5ABC8ACE_BLIND · Archmagi / Codex / codex · built · route reason UNMEASURED
 - Tue 10:55 · RIMMANDRAKE_RUN_GEMINI_REVIEWER_ON_ARCHMAGI_BY_TIMER_NOT_BY_HAND · SteveDesktop / Claude / UNMEASURED · finished · route reason UNMEASURED
 - Tue 10:55 · RIMMANDRAKE_CALIBRATE_DROID_WAVEFORMS_TO_REAL_SAMPLES_FIRST · SteveDesktop / Claude / UNMEASURED · finished · route reason UNMEASURED
@@ -119,36 +127,16 @@ Recorded spend on runs ended today · Claude / unattributed 47,909,199 weighted 
 - Tue 00:10 · RIMMANDRAKE_READ_FIX_CE4E9B70EF_WITH_FRESH_EYES · UNMEASURED / Gemini / UNMEASURED · reported · route reason UNMEASURED
 - Tue 00:04 · RIMMANDRAKE_READ_FIX_CA4EE835B9_WITH_FRESH_EYES · UNMEASURED / Gemini / UNMEASURED · reported · route reason UNMEASURED
 
-**More shadow decisions**
-
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A8FB58B625_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D4E856DAA0_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_E1F78DC97D_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_EA8B167ACE_BLIND · WOULD Archmagi / Gemini / agy · read-only work and this machine has Gemini sign-in evidence
-
 **Recorded waits**
 
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_069A4DE447_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4F5ABC8ACE_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A682F1F922_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C5F228DD30_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_CFB526BCE7_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_A8FB58B625_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_B11AFA4BE1_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_7C83494D4D_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_D4E856DAA0_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
-- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_E1F78DC97D_BLIND · codex_waits · Codex has room; it waits for a Codex review slot (6 of 6 live)
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_21F6576F92_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_2663746989_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_4C21710CE6_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_6591EA9AC2_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_907198BC0D_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_C050347EC0_BLIND · codex_built · Codex read the files; the Sonnet judge waits for the code review pause to lift: code review is paused: his card answer of 6:22 AM PST 2026-11-29: 'Pause until the reset': fix reviews are held until t…
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_924630A91E_BLIND · codex_waits · Codex has room; it waits: load average 19.0 on 14 cores is at or over the machine's line of 14 (1 per core); nothing starts on this machine
+- RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_E1F78DC97D_BLIND · codex_waits · Codex has room; it waits: load average 19.0 on 14 cores is at or over the machine's line of 14 (1 per core); nothing starts on this machine
 - SEAT_BENCH_RENAME_WORD_OUTLIVED_ITS_WORKSHOP · routed · a part is routed to conductor: Step 3 is HELD by the owner (2026-11-03: '3 hold for later ... Let's not break ourselves for name correctness'); seat machinery is the Conductor's to decide since 2026-…
 - RELAPSE_DISK_FIX_DIED_TWICE · routed · a part is routed to conductor: pick alarm_load_per_core in src/RimMandrake/rimflow/list_dispatch.json (a looser alarm limit on the subject of his order of 6:25 AM PST 2026-11-29, "Load limit."). Reco…
 - SUNSHADE_MIGRATE_MOVE_NOT_CHANGE · off · game work is paused: the owner's orders of 2026-11-27 and of 6:12 AM PST 2026-11-29 ('let's return to one mod at a time'), then his orders of 3:27 PM PST 2026-11-29 ('Re enable whatever is needed to …
