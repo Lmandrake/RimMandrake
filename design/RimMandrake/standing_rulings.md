@@ -811,7 +811,9 @@ The rule:
     repair of a check or scene does not touch the mod.
   - The guard that replaces distrust: a repaired check counts only when three things are true in that sitting.
     - The check is seen to FAIL on a planted fault (or on a state that is known bad).
-    - The check is seen to PASS on the real build.
+    - A builder or driver sees PASS on the real build. A judge that repairs a wrong check shows a PASS and a
+      FAIL at relevant thresholds. In making the check fair, the judge ignores whether the evidence in hand will
+      pass or fail (§A stage is a report card).
     - Both readings are recorded beside the row.
     - A needed check whose repair cannot be shown both ways stays not counted (UNMEASURED), never PASS. That check keeps
       an owner: the run that found it, or a filed item with the evidence. "Not counted" is for that case only.
@@ -2428,7 +2430,8 @@ that."*
   `design/specs/2026-11-18-pipeline-control-surface/03-merged.md`, Rulings 1).
   - The stage ceiling counts what the mod cost on its merits. A void run's spend stays measured and is shown apart as void
     spend (`void_tokens`). The system-fault alarm catches a fault loop.
-  - The old killed-run refund is retired with it. Nothing is charged, so there is nothing to give back.
+  - The 2026-12-01 card limits a system kill's credit to the tokens of the act in flight. Earlier recorded
+    work stays counted. The older rule still covers the other voids.
   - A ceiling release that a **void_system** run spent is given back (the Conductor's decision of 2026-11-18 1:05 PM PST,
     delegated by evidence-for-ask, in his digest; he may overrule). A hand void leaves the release spent.
 - The census of every counter, and of what is not yet reached:
@@ -2594,8 +2597,10 @@ destroy my account uselessly."*
   - A refusal without them is refused itself. The judge is asked again once. Such a refusal never counts against the item
     and never goes back to the builder.
   - Two malformed answers mark the brief FAILED.
-- **A flawed or unattainable criterion goes to the neutral fixer** (`roles/criteria_fixer.md`, `refusal_contract.py
-  repair`), never to the builder.
+- **The judge repairs a wrong check or scene it finds.** It makes a fair test, ignores the outcome on the
+  evidence in hand, and shows that it can pass and fail at relevant thresholds (§A stage is a report card).
+  The neutral route (`roles/criteria_fixer.md`, `refusal_contract.py repair`) is available for repairs that
+  must be handed off under the existing rules.
   - `diffguard` refuses any undeclared loosen.
   - The neutral fixer never repairs an owner bar (a `## north star` line, or anything tagged L4, the level of the
     owner's own review). A change to an owner
@@ -2616,7 +2621,8 @@ destroy my account uselessly."*
   - The coverage judge's `criterion_verdict` is kept as its opinion (`judge_criterion_verdict`).
   - The binding one comes from a second reader that did not judge (`coverage_judge.second_read`, one fresh Opus call).
     With no second read, the refusal is stored and shown only.
-  - A judge that confesses its own criterion flawed still reaches the neutral fixer.
+  - A judge that finds its check flawed repairs the check under the rule above. The coverage judge's binding
+    second read still applies.
 
 Spec: `design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md`. Item:
 `RIMMANDRAKE_BIND_REFUSALS_TO_FIXES_NO_CEREMONY_LOOPS`.
@@ -3043,7 +3049,8 @@ His words (Wed 2026-11-18):
   we're doing it right."* ~11:02 AM PST *"we are going to have. System that is instantly responsive by the time we are
   done here. This is not beyond our technology to achieve."*
 - By card (asked 11:04 AM, answered by 11:25 AM PST): a void run's spend does not count toward the stage ceiling. That
-  spend is shown apart. The system-fault meter and its alarm catch a fault loop.
+  spend is shown apart. The system-fault meter and its alarm catch a fault loop. For the later system-kill
+  ruling see §A stage is a report card.
 - By the same card, a stop is three specific commands: *"Each of these should be specific commands. "Stop work
   immediately and write where you are." "Stop work at the next easy spot and write where you are." "STOP NOW without
   write." Defaults for the system are nice, sure... should be Stop work at the next easy spot and write where you are"
@@ -3659,7 +3666,7 @@ and their outputs are in `design/specs/2026-12-01-stages-are-report-cards/measur
 
 What he ruled:
 
-- A stage of the Maturation Pipeline is a report card. Its exit condition is a check, and a program reads it. A run
+- A stage of the full pipeline is a report card for every mod version. A program reads its exit check. A run
   can complete a card at any time, in any order that the conditions allow.
 - A run does not end because a card is complete. A complete card is not a reason to start a new run, to read the mod
   again or to load the game again.
@@ -3678,7 +3685,7 @@ What he ruled:
   fix is validated by a judge that did not make it.
 
 What the ruling does not change: the eight stages, their names and their order; the locked bars; each stage's exit
-condition; one blind round for each mod version, on new tests only; his walk and his other four acts; his holds and
+condition; one blind round for each full-pipeline mod version, on new tests only; his walk and his other four acts; his holds and
 stops; the account plan; the model of each role; one driver for each game.
 
 What is a design and not yet his ruling, and what is built:
@@ -3689,18 +3696,7 @@ What is a design and not yet his ruling, and what is built:
   does not converge; where the loop applies; when the context is reloaded; what his hold does to a live run; who
   completes a card; the judge's room; one writer of a file; when a game is held; and four that the merge of the blind
   review added). Each one is open to his word.
-- Three questions are his, and the design keeps his standing ruling for each one until he answers (§12 of the design,
-  and `one_page.md` there):
-  - who repairs a check that a judge finds wrong. His ruling of 2026-11-12 stands (§A refusal carries its path to
-    pass): a flawed criterion goes to a neutral fixer that is independent of the judge. So the judge of a loop fixes a
-    fault of the mod only;
-  - whether a look ever goes back to a bar that his walk passed. His words of about 10:47 PM PST 2026-11-30 stand:
-    only what is new or changed is judged again;
-  - what a kill gives back to the stage ceiling (the limit on the weighted tokens that one mod may spend at one
-    stage). A void run is a run that was killed, timed out or never started, or that the owner or the Conductor
-    stopped. His card of 2026-11-18 takes the tokens of a void run off the stage ceiling. For a run of a whole version the
-    design takes off only the tokens from the run's last recorded act (a check run, a look, a published fix or a
-    progress note) to the kill.
+- The four later answers appear below. Their implementation is in the design's build plan.
 - §10 of the design names each standing rule that the build will change, with what replaces it. Until a build ticket
   of §14 lands, the tick and the launchers do what they did: a run for each stage, a steward run at a boundary, a
   judge that starts cold. No agent changes that by hand.
@@ -3709,3 +3705,42 @@ What is a design and not yet his ruling, and what is built:
 - The outside review of the design is `reviews.md` in the design folder. The blind review is `blind_review.md`
   there (verdict: sound after nine changes); the design's author merged it once on 2026-12-01, and `reviews.md` says
   what was done with each finding.
+
+### The four answers of 2026-12-01
+
+Recorded on `RIMMANDRAKE_READ_REPORT_CARDS_PAGE_THEN_BRING_HIM_ITS_SUMMARY`.
+
+**Repair of a wrong check** (OWNER:1796148014582474586)
+
+> (2) because I do not believe Judges are going to start biasing themselves towards passing. They have been told to find problems and proof. If they deduce a test cannot be satisfied, that prevents them from doing their job. So they will mend the test accordingly. When they fix the test, they should be instructed to IGNORE whether the new test will succeed or fail based on the presented evidence... just make a fair test by correcting the flaws and show that it can now pass and fail at relevant thresholds of evidence. That's it. There's nothing wrong with that.
+
+**Pixels and a walked bar** (OWNER:1796148031558928125)
+
+> (2) NO and that's because pixels are unreliable. Too much change that doesn't matter. Let the user find it later through play.
+
+**Spend credit after a kill** (selected card option and its description) (OWNER:1796148048785014417)
+
+> Only the act in flight (Recommended)
+> Why: the kill wasted only the step it interrupted. The tokens of that one step come back; what the run recorded before stays counted. Cost: a little bookkeeping per step. Recommended: it keeps your 2026-11-18 intent without letting the limit refill.
+
+**Report cards and small changes** (OWNER:1796148204000093024)
+
+> Here's what I see. We already know there are two "classes" of change to code. The Full/Nominal case is when we're adding functionality, possibly even adding new bars, fixing past failing bars or their related content. That's what the pipeline is for. That's what these report cards are for. To A) handle the delta-change case so we don't drown in full coverage tests, and B) to try and eliminate the "death/rebirth" startup costs also known as over-ticketing. We had that BAKED IN to our judging cycle unavoidably before. So I wanted to extend the concept of keeping live context open and instant feedback between agents as much as possible, to remove this machine-level shutdown/restart inertia. I still think that's a good idea, and that's why we should build these cards. I don't think they have to be for first version mods only. The delta concept should help here just fine (first version not impacted by delta of course). BUT there are the second class of change to code. Polish. Tuning. Art tweaks. Very small capabilities that essentially have little to no risk and can easily be confirmed offline. It's the concept of "carried risk." What's the acceptable level of risk? It must be proportional to the consequence of failure. Very small consequence/likelihood, very little evidence required. THAT is when I start to say "No actually we don't need yet another blind review of this minor tweak... make it, and go on. It will be covered by later reviews farther down the road or during gameplay." We don't handle these well right now. We put them back through the pipeline. If we're combining them with a Work Bundle with meaty items, so we pile in the smaller changes alongside, that makes sense and the current pipeline handles that too. If they're ONLY little polish changes, it's no good. The pipeline is total waste and overkill. SO, we need a VERY slimmed down review process after these small changes, with deferred deep checking left as notes for some later big change to look back on without priority or its own run. Make sense?
+
+- A judge that finds a wrong check repairs it. Ignore the result on the evidence in hand when making that check
+  fair. Show that the check can pass and fail at relevant thresholds.
+- Keep an untouched walked bar out of another look when a shared drawing change could only change its pixels.
+  Play can reveal a change there.
+- A system kill credits only the act in flight to its stage ceiling.
+- Build the cards for all versions. A later version uses the delta. See §A small change can land after an offline
+  check for standalone changes with little carried risk.
+
+## A small change can land after an offline check — owner, 2026-12-01
+
+- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
+  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
+  evidence to the consequence of failure.
+- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
+  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
+- Substantial functionality, new bars and repairs to failed bars or their related content use the full
+  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.

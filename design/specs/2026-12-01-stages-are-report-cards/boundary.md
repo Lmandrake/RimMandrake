@@ -71,14 +71,17 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-circle-that-leaves-no-test-and-no-common-file.** Two fixes that undo each other through different files, of
   which neither left a test that a program can run, are seen only by the card's spend line.
 - **a-shared-drawing-file-and-a-bar-that-owes-no-look.** A change to a file that a picture is drawn with, and that
-  the bar's check does not read, does not make a look owed for a bar that his walk passed. His walk sees that picture
-  next (`design.md` §12, his question).
+  the bar's check does not read, does not make a look owed for a bar that his walk passed. Play may reveal the change.
 - **the-bridge-cannot-say-which-build-is-loaded.** Then the look at a live game reads the load time against the
   deploy time; if neither can be read, the look reads COULD NOT LOOK and is not taken.
 
 ## PROMISES
 
 ### The cards and the tick
+
+- **report-cards-use-the-delta-across-versions.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
+  A first version starts with its applicable checks. Later versions carry applicable earlier evidence and run the
+  checks that the change touches.
 
 - **a-complete-card-ends-no-run.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
   With a builder run live on a mod and the exit reading of its Offline build card met, `decide` launches nothing on
@@ -113,9 +116,8 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A run that recorded two more acts after its stop order, and is still live, is cut from outside; the cut voids only
   the act in flight.
 - **a-kill-gives-back-only-the-attempt-in-flight.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
-  For a killed run that recorded acts, the tokens up to its last recorded act (a row, a look, a published fix, a
-  progress note) stay counted at their stage; only the tokens after that act are taken off the ceiling. (The case: a
-  run killed at hour 10 after 40M weighted does not get the whole ceiling as its next cap.)
+  After a system kill, only the interrupted act's tokens are credited to its stage. The tokens of completed
+  acts stay counted on their stages.
 - **the-rows-of-a-killed-run-stand.** (PLANNED: RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT)
   The rows that a killed run recorded with their build identity still count for their cards; the look, the scene run
   or the fix that was in flight is void and counts as no trial.
@@ -217,7 +219,7 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   A verdict records the commit; at a live game also the game, the build that the game has loaded and the game tick
   at the start and the end of the look.
 - **a-picture-look-counts-on-the-build-that-it-saw.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
-  A passed look at a picture or at a live game on build A does not count on build B when a deployed file of the mod
+  For a line item in scope, a look on build A does not count on build B when a deployed file of the mod
   or a mod of its list changed, also when no file that the line item's check reads changed. (The case: a shared GUI
   style def.)
 - **a-fix-that-a-look-has-read-gets-no-fresh-reader-ticket.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_BESIDE_LISTED_ROOM_PROGRAM_EVIDENCE)
@@ -237,10 +239,9 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **the-judge-fixes-a-fault-of-the-mod-test-first.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
   After a sealed REFUSE whose `criterion_verdict` is sound, the same judge session is continued as the fixer; its
   fix counts only with a test that was red on the judged commit and is green on the fix.
-- **a-flawed-criterion-goes-to-the-neutral-fixer.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
-  After a sealed REFUSE whose `criterion_verdict` is flawed or unattainable, the neutral fixer is started for that
-  criterion; the judge is not continued as a fixer, the builder gets no fix to make, and a fork judges again after
-  the repair. (The case: a judge that would rewrite the check that it refused on.)
+- **the-judge-repairs-the-check-it-finds-wrong.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  The judge that finds a wrong check or scene repairs it. The presented evidence's result does not determine the
+  repair. The judge shows a PASS and a FAIL at relevant thresholds.
 - **the-fixer-publishes-from-a-clone-not-from-the-room.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
   The fixer step names a clone from the pool as the fixer's second working folder; a publish from the room is
   refused.
@@ -248,17 +249,16 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
   While a fixer holds a line item, a publish by the builder run of a file that the line item reads is handed back
   with its path to pass; a publish of another file lands.
 - **the-next-look-judges-the-published-commit.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
-  The look after a fix is a fork (or a cold start) on the commit that `./publish` printed; its scope is every line
+  The look after a mod fix is a fork (or a cold start) on the commit that `./publish` printed; its scope is every line
   item touched since the last judged commit, the builder's changes included; its packet names no Problem of the look
   before.
 - **a-fix-that-breaks-an-earlier-fix-stops-both-line-items.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
   When a fix turns red the test that an earlier fix of this version left, and the fixer classes it a real return,
   the loop stops on the line items of both fixes with one NEEDS CONDUCTOR line; the other line items go on. (The
   case: bar A wants alphabetical order, bar B wants the order of entry.)
-- **a-test-classed-wrong-stops-nothing-and-owes-a-look.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
-  When the fixer classes the red test of an earlier fix as wrong for the new behaviour, no line item stops; the
-  repaired test owes a look, and its row does not count before that look passes. (The case: a test that pins the
-  text "No target".)
+- **a-test-classed-wrong-stops-no-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
+  When the fixer classes the red test of an earlier fix as wrong for the new behaviour, no line item stops.
+  Repair the check and show both outcomes at relevant thresholds. (The case: a test that pins the text "No target".)
 - **the-same-key-again-stops-its-line-item.** (PLANNED: RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS)
   When a look refuses with the key (line item, input or scene id, class of the observed result) that an earlier fix
   of the same line item claimed to repair, the loop stops on that line item with one NEEDS CONDUCTOR line; two
@@ -338,6 +338,18 @@ planted verdicts, a fake game lock and a folder that stands in for a room. No te
 - **a-check-run-again-only-for-a-new-session-is-over.** (PLANNED: RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS)
   A check that a segment ran after a reload, with a clean pass of the segment before and no change that touches it,
   files the fixed over-measure ticket.
+
+### Short offline review for small changes
+
+- **small-change-evidence-follows-carried-risk.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
+  The short review admits eligible low-risk polish, tuning, art tweaks and very small capabilities that can be
+  confirmed offline. The evidence required is in proportion to the consequence of failure.
+- **a-standalone-small-change-lands-after-offline-confirmation.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
+  An eligible standalone change lands after offline confirmation, with no blind round or pipeline pass of its own.
+- **a-small-change-in-a-mixed-bundle-rides-the-pipeline.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
+  Small changes in a Work Bundle with larger work go through the pipeline with the bundle.
+- **a-later-large-change-reads-the-deferred-notes.** (PLANNED: RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW)
+  Leave deep checking as notes for a later large change to read. The notes have no priority or run of their own.
 
 ## LIMITS (each one with its danger and its evidence)
 

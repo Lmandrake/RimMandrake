@@ -450,6 +450,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - The pipeline tick (`maturation_dispatch.py tick`, a timed run) classes such a run `void_system`. To void any run
     by hand, use `maturation_dispatch.py void <unit> --why "..."`. `unvoid` reverses a void.
   - Do not refuse to void a run because the record is frozen or append-only.
+  - A system kill credits only the tokens of the act in flight to its stage limit. Earlier recorded work stays counted.
 - **The pipeline fixes its own defects.** This rule applies to any agent or program in the Maturation Pipeline. It
   covers defects in the pipeline's own machinery: code, tools, records, tests and the status page.
   - When the fix is known and the defect passes test 1 (§Touching code has a cost), file the ticket with its
@@ -495,7 +496,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 ## After a change, only the checks that the change touches run again
 
 - This rule applies at every stage: the offline certificate, a blind cycle, an in-game visit, the walk build match,
-  the nightly and `./publish`.
+  the nightly and `./publish`. A first version starts with all its applicable checks.
 - A check relates to a change when the change touches something that the check reads or exercises. Only those checks
   run again.
 - A row made on an earlier build still counts when nothing that its check reads or exercises changed. Do not send a
@@ -559,8 +560,9 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   - "A failure happened" does not make a wrong check worth the fix by itself. The failure was the check's.
   - The agent that classes a check wrong repairs it in the same sitting and runs it again. "My verdict must stay
     independent" and a long task do not excuse a wrong check or scene. The repair does not touch the mod.
-  - A repaired check counts only after it is seen to FAIL on a planted fault (or a state known bad) and PASS on the
-    real build, in that sitting, with both readings beside the row. A needed check whose repair cannot be shown both
+  - When a judge repairs a check, ignore whether the evidence in hand will pass or fail. Show that the fair check
+    can pass and fail at relevant thresholds. For other sitting repairs, the check is seen to FAIL on a planted fault
+    or known-bad state and to PASS on the real build. Record both readings beside the row. A needed check whose repair cannot be shown both
     ways stays not counted (UNMEASURED), never PASS, and keeps an owner.
   - When the mod is wrong and the judge or driver can fix it, fix it in the sitting: a before/after test (red on the
     parent, green on the fix), the fix, and the check shown passing. Then one fresh reader, a run that did not make the
@@ -725,7 +727,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 ## Each mod version gets one blind round, on new tests only
 
-- The blind challenge (Stages 4 and 5) runs one round for each mod version.
+- The full pipeline runs one blind round (Stages 4 and 5) for each mod version.
 - The round challenges only the checks of the bars that are new or changed in that version.
 - A first version has only new bars, so its round covers every check.
 - When the previous version cannot be read, every bar is in scope.
@@ -736,7 +738,7 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 
 ## A stage is a report card; a run does not end for a stage
 
-- A stage of the Maturation Pipeline is a report card. Its exit condition is a check, and a program reads it.
+- Use report cards in the full pipeline for every mod version. Each card has an exit check that a program reads.
 - A complete card is not a reason to end a run or to start a new run. A complete card is also not a reason to read
   the mod again or to load the game again.
 - One builder run holds a mod version from its first build card until its cards are complete or the run meets a real
@@ -750,14 +752,13 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
 - A judge is a separate context that is started beside the run. The run does not end to make room for the judge.
 - A judge that refuses a mod for a fault of the mod fixes the fault, test first. A new judge that saw nothing of the
   fix or of the fixer's reasoning then validates the result. For a mod, the loop repeats until a judge passes the work.
-- A fault of the criterion goes to the neutral fixer, never to the judge that refused. The neutral fixer is a fresh
-  run that repairs acceptance criteria and is neither the judge nor the builder (`roles/criteria_fixer.md`). The
-  criterion is the bar's words, and the check or the scene that decides the bar (§A fault of form, "A refusal carries
-  its path to pass").
+- The judge that finds a wrong check or scene repairs it in the same sitting. Make the check fair, ignore its
+  outcome on the evidence in hand, and show PASS and FAIL at relevant thresholds (§Touching code has a cost).
 - For pipeline code, the rule of §Code is clean stays. One fresh reader reads a fix once. If that reader also fixes a
   significant thing, the file is flagged and nobody reads it again.
 - A look by a judge is owed only for a bar that is new, changed or touched. No look goes back to a bar that an
-  earlier walk passed and that nothing touched (§After a change, only the checks that the change touches run again).
+  earlier walk passed and that nothing touched. A possible pixel change from a shared drawing file is not a
+  reason to look again at such a bar. Let play reveal that change.
 - The new judge may be a fork of a prepared judge session. A prepared judge session has read its brief, the bars and
   the rules, and holds no evidence of the work.
 - Rigor does not change. No builder judges its own work. No judge has an exchange with the builder before its decision.
@@ -765,6 +766,18 @@ provenance (`design/RimMandrake/standing_rulings.md` §The root CLAUDE.md holds 
   only what is built. Do not do an unbuilt part by hand.
 - Design: `design/specs/2026-12-01-stages-are-report-cards/design.md`. Full text:
   `design/RimMandrake/standing_rulings.md` §A stage is a report card.
+
+## A small change can land after an offline check
+
+- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
+  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
+  evidence to the consequence of failure.
+- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
+  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
+- Substantial functionality, new bars and repairs to failed bars or their related content use the full
+  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.
+- The design records the build of this route in `design/specs/2026-12-01-stages-are-report-cards/design.md` §14.
+- Full text: `design/RimMandrake/standing_rulings.md` §A small change can land after an offline check.
 
 ## A version heavy in visuals or UI offers him an early look
 

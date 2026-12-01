@@ -4,41 +4,16 @@ For Mandrake. The full design: `design.md` in this folder. Nothing here is built
 Figures say **measured** or **guess**. Tokens are weighted tokens. This page was written again on 2026-12-01 after the
 blind review (`blind_review.md`: sound after nine changes; all nine are merged).
 
-## Three questions that are yours
+## Your answers of 2026-12-01
 
-Each one is a place where the design met a ruling of yours. The design keeps your standing ruling until you answer.
-
-**1. Who repairs a check that a judge finds wrong?**
-
-- Your words: tonight, "Each judge that fails a mod also fixes it." On 2026-11-12: a flawed criterion goes to "a
-  neutral fixer ... independent of the Judge itself so as not to bias towards pass = success". On 2026-11-20: "The
-  agent that classes a check wrong repairs it in the same sitting".
-- What the design does: the judge of a loop fixes the **mod**. A wrong **check, scene or bar text** goes to the
-  neutral fixer, and then a new judge looks. A builder that repairs a check of its own mod owes a look by a new judge.
-- Evidence for this reading: a judge that rewrites the check that it refused on can make its own refusal go away.
-  On 2026-11-16 the Contagion judge marked all 25 of its own criteria sound.
-- The other choice: the refusing judge also repairs the check, with both readings shown (red on a planted fault, green
-  on the build). It saves one run each time a check is wrong.
-
-**2. Does a look ever go back to a bar that your walk passed?**
-
-- Your words (10:47 PM, 2026-11-30): "only about things that actually changed ... Don't burn my tokens on things we
-  already knew."
-- What the design does: a look is owed only for a bar that is new, changed or touched. The first look at the live
-  game of Gimme Some Slack 0.3.0 reads its new and changed bars. It does not read the bars that you passed at 0.2.0.
-- The edge: a change to a shared drawing file (a UI style) can change the picture of an old bar, and the old bar's
-  check does not read that file. Then no judge sees that picture before your walk.
-- Evidence: your walk sent FlowWorks back twice for faults of draw and UI after every check had passed.
-- The other choice: a change to a shared drawing file makes every bar about what the player sees owe a look again
-  (about one fork for each such bar).
-
-**3. What does a killed run give back to the spend limit of its stage?**
-
-- Your card of 2026-11-18: a run that the system killed is taken off the stage's spend limit.
-- The problem: a run for a whole version, killed at hour 10 after 40M tokens, would get all 40M back, and its next
-  launch would get the whole limit again.
-- What the design does: only the tokens of the act that was in flight at the kill are given back. What the run
-  recorded before that stays counted.
+- The judge who finds a wrong check repairs it. Make a fair test without regard to the result on the evidence
+  in hand. Show that it can pass and fail at relevant thresholds.
+- Possible pixel changes are not a reason to revisit an untouched bar you already walked. Play can reveal those
+  changes.
+- After a system kill, give back only the tokens of the act in flight to its stage limit.
+- Build report cards for every version. A first version starts with its applicable checks, and later work uses
+  the delta. Give standalone changes with little carried risk a short review. Confirm them offline and leave any
+  deeper checking as notes for a later large change. Small changes bundled with larger work use the full pipeline.
 
 ## What changed after the blind review
 
@@ -49,11 +24,11 @@ words:
 |---|---|
 | The judge's room would have held earlier verdicts (the mod's `polish.md`, old blind cycles, the names of planted faults). Or, without them, it held shared code as it was at the lock, not as judged. | The room is a plain folder with an allowed list of files, taken from the judged commit. Nothing else gets in. |
 | At the live game the builder chose and timed the pictures. It could hand in the pictures of an older build, or leave one out, or change the scene during the look. | The program takes every picture that the scene names, stamped with the loaded build and the game tick. The program holds the game for the look. |
-| "The judge fixes" went against your ruling of 2026-11-12 on flawed criteria. | Your question 1. The judge fixes the mod only. A new kind of look must be calibrated before its refusal starts a fix. |
-| The build order was not safe for the live mod: a run for a whole version could not be stopped by your hold, got its whole spend limit back after a kill, and was never read for progress. | The first build ticket carries all three. Your question 3. |
+| "The judge fixes" went against your ruling of 2026-11-12 on flawed criteria. | Your answer assigns repair of a wrong check to the judge that finds it. A new kind of look must be calibrated before its refusal starts a fix. |
+| The build order was not safe for the live mod: a run for a whole version could not be stopped by your hold, got its whole spend limit back after a kill, and was never read for progress. | The first build ticket carries all three. Your answer credits only the interrupted act. |
 | "The same fault came back" had no rule that a program could apply. Two bars about looks could undo each other up to the spend limit (250M). | A refusal carries a short key that a program compares. A new stop: two bars that take turns (A, B, A) on one file stop both. |
-| A look at the live game would have judged bars that your walk passed. | Your question 2. |
-| The builder could repair its own check with no judge reading the repair. | A repaired check owes a look by a new judge before it counts. |
+| A look at the live game would have judged bars that your walk passed. | A possible picture change does not reopen an untouched walked bar. |
+| The builder could repair its own check with no judge reading the repair. | A check the builder repaired owes a look by a new judge before it counts. |
 | In the blind round, the judge that must write its tests from the bars alone had the code in its room. | That judge's room holds the bars, the kernels and the settings only. The code comes in after its tests are committed. |
 | A pass on a picture could count on a later build after a change that altered the picture. | A look at a picture counts on the build that it saw. |
 
@@ -120,8 +95,7 @@ from the raw readings: they hold.
 
 ## The other choices that the design took for you
 
-The reviewer read each of the first nine against the evidence and called each one supported (the first one for a
-fault of the mod only: your question 1).
+The blind reviewer read each of the first nine choices against the evidence.
 
 1. **The refusing judge fixes a fault of the mod.** The builder answers its questions, and is its hands at the game.
 2. **The loop has no count of rounds.** It stops when it goes in a circle (a fix breaks an earlier fix; the same
@@ -138,7 +112,7 @@ fault of the mod only: your question 1).
 7. **A program completes a card.** No steward run confirms a reading that a program made.
 8. **One writer of a file at a time.** While a judge fixes, the builder does not publish those files.
 9. **A game is held only while the next act needs it.** A look takes no run slot of its own.
-10. **A repaired check owes a look** (new with the merge).
+10. **A check the builder repairs owes a look** (from the prior design review).
 11. **The program, not the builder, takes the pictures for a look at the live game** (new with the merge).
 12. **A look at a picture counts on the build that it saw** (new with the merge).
 13. **A fix that a judge has read gets no fresh-reader ticket** (new with the merge).

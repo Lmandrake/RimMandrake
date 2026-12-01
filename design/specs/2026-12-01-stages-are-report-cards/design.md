@@ -84,7 +84,8 @@ All typed to the Conductor. Each one is on the ledger as an OWNER note, word for
 
 ## 2. The design in ten lines
 
-1. A stage is a card. A program reads whether a card is complete. A complete card ends no run and starts no run.
+1. Use report cards in the full pipeline for each mod version. A program reads whether a card is complete.
+   A complete card ends no run and starts no run.
 2. One builder run holds a mod version from the locked bars to "ready for his walk": it builds, tests offline, takes
    a free game, tests in the game and repairs, in one context.
 3. The builder run writes down what it learns as it goes. When its context is large, a fresh session of the same run
@@ -92,14 +93,15 @@ All typed to the Conductor. Each one is on the ledger as an OWNER note, word for
 4. When a card owes a judge, the run calls one program. The program builds what the judge is given, starts the judge
    in its own room, and returns the verdict. The builder writes no word of what the judge reads. Each verdict names
    the exact build that it judged.
-5. A judge passes the work or refuses it. A judge that refuses a fault of the mod then becomes the fixer: it may ask
-   the builder, and it makes the fix, test first. A fault of the criterion (the bar's words, its check or its scene)
-   goes to the neutral fixer, as he ruled on 2026-11-12.
-6. A new judge then validates the result. The new judge is a fork of a prepared judge session: it holds its brief
+5. A judge passes the work or refuses it. A judge that refuses a fault of the mod becomes the fixer and fixes it
+   test first. A judge that finds a wrong check or scene makes it fair without considering the result on the
+   evidence in hand. It shows both outcomes at relevant thresholds.
+6. A new judge validates a fix of the mod. The new judge is a fork of a prepared judge session: it holds its brief
    and rules, and nothing of the work, of the earlier judge or of the fix. The loop repeats until a judge passes. It
    stops without a pass only when it goes in a circle: a fix breaks an earlier fix, or the same fault comes back.
 7. After any change, only the checks and the looks that the change touches run again. No look goes back to a bar that
-   an earlier walk passed and nothing touched. A program flags a run or a look that does more, and files the fix.
+   an earlier walk passed and nothing touched, including when a shared drawing change might shift its pixels.
+   A program flags a run or a look that does more, and files the fix.
 8. The run stops only for a real reason: his hold, a `pipe off`, the account line, the spend line of a card, a system
    failure, or nothing left but his acts. A full context, a complete card and a judge at work are not stops.
 9. The tick reads cards. It starts a run only for a mod that has none, and a judge only when a card owes one and no
@@ -304,7 +306,8 @@ its reading was made on (§8). What a look "read" depends on its kind:
   can change the picture of a panel whose check never reads that def. So such a look counts on the build that it
   saw. It counts on a later build only when no deployed file of the mod and no mod of its list changed (the build
   match). This holds for the line items that owe a look. A bar that owes no look (his walk passed it and no change
-  touched it by the delta rule) is not looked at again; §12 puts that edge to him.
+  touched its check or bar) gets no look just because a shared drawing change could shift its pixels. Play can
+  reveal the change (§12).
 
 The call takes seconds to start (measured on one case: about 15 s from the launch of a fork to its first answer).
 The tick is only the backstop: when a card owes a look and no run asked for one (the run died, or a hand moved the
@@ -339,8 +342,8 @@ reasoning. This design keeps the step and moves the writing to the program (§10
  look n ──▶ PASS ──▶ the look is done; its verdict stands until a change touches what it read
         └─▶ REFUSE (each Problem a record of the refusal contract, with its key)
                │  the verdict is sealed first
-               ├─ the criterion is flawed or unattainable ──▶ the neutral fixer repairs the criterion
-               │                                              (never the judge, never the builder) ──▶ look n+1
+               ├─ a check or scene is wrong ──▶ its judge makes the check fair and shows both outcomes
+               │                                on relevant cases
                ▼  the criterion is sound: a fault of the mod
         judge n becomes the fixer: it may now ask the builder; it writes the failing test, then the fix
                │  at a live game the builder, who holds the game, deploys and stages at the fixer's word
@@ -352,16 +355,14 @@ reasoning. This design keeps the step and moves the writing to the program (§10
 - **A refusal counts only with its concrete case.** A Problem names this input and this wrong result, and the fixer
   shows it red before the fix (the rule of `standing_rulings.md` §Touching code has a cost). A finding with no
   concrete case is polish: one line, no loop.
-- **The judge fixes a fault of the mod, and only that.** His words of 12:19 AM: "Each judge that fails a mod also
+- **The judge fixes a fault of the mod.** His words of 12:19 AM: "Each judge that fails a mod also
   fixes it". The judge has the fault in its context, and its context is small. It asks the builder what it needs to
   know. Where only the builder has the hands (the game), the builder acts at the fixer's word.
-- **A fault of the criterion goes to the neutral fixer.** His ruling of 2026-11-12 stands: "If they are found to be
-  flawed, we need a process to immediately bring a neutral fixer in to repair them independent of the Judge itself so
-  as not to bias towards pass = success". In a loop, the criterion is what the judge holds the work to: the bar's
-  words, and the check or the scene that decides the bar. A refusal whose `criterion_verdict` is flawed or
-  unattainable goes to the neutral fixer (`roles/criteria_fixer.md`), and then a fork judges again. The judge does not
-  rewrite the check that it refused on. The neutral fixer never changes an owner bar, as today. §12 puts to him the
-  one place where two of his rulings meet here.
+- **The judge that finds a wrong check repairs it.** Make the check measure what the bar asks. Ignore whether the
+  presented evidence will pass or fail. Show that the repaired check can pass and fail at relevant thresholds.
+  A change to the bar itself stays under the existing authority rules. See `roles/criteria_fixer.md` for the
+  existing handoff route.
+
 - **The fixer is never a judge again.** After its decision, judge n may talk with the builder. From that moment its
   session is used up as a judge: it is never forked and never asked for a second verdict.
 - **What look n+1 reads.** "All once, then changes" (his card of 2026-11-13): the first look of a scope reads all of
@@ -389,7 +390,7 @@ one:
    turns one of them red, the fixer first classes the red test, as any failed check is classed: the earlier test is
    wrong for the new, correct behaviour (a test that pins the text "No target" when the right text is now "No target
    in range"), or the mod went back to a state that the loop already left. A test that is classed wrong is repaired
-   and owes a look as a repaired check. A real return stops the loop on the line items of both fixes. Case: bar A
+   with the fair-test rule in §5. A real return stops the loop on the line items of both fixes. Case: bar A
    wants a list in alphabetical order, bar B wants it in the order of entry.
 2. **The same fault comes back.** A refusal carries the key of its fault (line item, input or scene id, class of the
    observed result). The program compares keys, not words. A look that refuses with a key that an earlier fix of
@@ -565,7 +566,8 @@ alone, and his walk. The third is the calibration of each look's brief through f
 
 ## 7. The delta rule at every step
 
-His order: evidence is gathered for the delta only. In this design that order reads the same at each step:
+The report cards serve every version that uses the full pipeline. A first version has no earlier version to
+compare and starts with its applicable checks. After a change, the delta determines which checks run again:
 
 | step | what is measured after a change | what is not |
 |---|---|---|
@@ -587,6 +589,31 @@ the earlier pass of each bar that he walked), and the checks that a segment ran 
 only because the session is new is over). The other direction has no flag and needs none: the program, not the run,
 computes the scope of a look, and a card's exit reads a look for each owed line item, so a scope that is too small
 leaves the card open.
+
+---
+
+### 7.1 A small change can land after an offline check
+
+- A standalone change can use a short offline review when it is polish, tuning, an art tweak or a very small
+  capability, failure has little consequence and likelihood, and an offline check can confirm it. Match the
+  evidence to the consequence of failure.
+- Make the change, confirm it offline and land it. It needs no blind round or pipeline pass of its own.
+  Leave deeper checks as notes for a later large change. The notes have no priority or run of their own.
+- Substantial functionality, new bars and repairs to failed bars or their related content use the full
+  pipeline. Small changes bundled with larger work go through the pipeline with the bundle.
+
+The size of the risk decides the route. The number of lines or files is not a measure of that risk. A low-risk
+tweak that needs a live check does not qualify for this offline review.
+
+The polish rule in `CLAUDE.md` and `fixer_rule.py` cover doing nearby work and fixing faults, respectively. A
+deferred review note covers deeper checking of work already landed. Fast add is the existing route for the
+owner's eligible idea with a new bar and a walk station. The separate Slack sitting trial
+(`RIMMANDRAKE_WRITE_SITTING_LANE_IF_SLACK_WALK_TRIAL_HOLDS`) supplied a proposal for a general lane.
+This design uses the short offline review for eligible changes. The trial has its own record and hold.
+
+**Build choices still open.** The mod's next-version list is one candidate location for deferred notes.
+The build must decide who records them, what they contain, and how a later large change finds and uses them.
+The build must also resolve how the short review fits the existing fresh-reader ticket and art workflows.
 
 ---
 
@@ -663,12 +690,9 @@ Each 60 s the tick, for each advancing mod:
 - **A void voids the attempt in flight, not the run's finished work.** A killed run leaves rows that it recorded
   with their build identity; those rows stand, because a verdict about a mod reads the mod. The look, the scene run
   or the fix that was in flight is void and spends no trial. A fork that died is forked again.
-- **A kill gives back the tokens of the attempt in flight, and no more.** His card of 2026-11-18 takes a void run
-  off the ceiling. Today `void_units` takes the whole of a run that was killed before it wrote a result. For a run
-  of a whole version that would give back everything: a run killed at hour 10, after 40M weighted, would hand all 40M
-  back to the ceiling, and the next launch would get the whole ceiling again as its cap. So the void is counted from
-  the last act that the run recorded before the kill (its last row, look, published fix or progress note) to the
-  kill. The tokens before that act stay on their cards. §12 puts this reading of his card to him.
+- **A system kill credits only the act in flight.** Charge the tokens of completed acts to their stages. Return
+  only the tokens of the interrupted act to its stage limit. The build must decide how to attribute tokens to
+  acts and handle missing readings. See §12 for the answer.
 - **A reload spends nothing.** It is not a trial, a turn, a look or a cycle.
 - **A look that is taken again for a fault of ours is not a system failure.** A look whose game tick or scene
   fingerprint moved, or that the blindness check refused, is taken again once. Its tokens count on its card. A
@@ -737,7 +761,7 @@ from "about 30%" to 20% to 30%):
 3. The preparation of a judge is paid again when two looks of one kind are more than an hour apart. The in-game
    visits of Gimme Some Slack 0.2.0 started at 13:13, 22:35 and 04:24.
 4. Each look fills a room: a copy of the allowed files (seconds and megabytes, not tokens).
-5. The look at each repaired check is new (§4).
+5. The look at a check that the builder repaired is new (§4).
 
 What the figures say plainly:
 
@@ -777,15 +801,15 @@ Rows that the blind review added:
 
 | rule that stands today | where it stands | what this design does with it |
 |---|---|---|
-| "If they are found to be flawed, we need a process to immediately bring a neutral fixer in to repair them independent of the Judge itself"; "Only a CALIBRATED brief's refusal has a consequence"; every refusal holds `would_pass`, `smallest_fix` and `criterion_verdict`; "The third refusal of one clause triggers repair" | `standing_rulings.md` §A refusal carries its path to pass (his ruling of 2026-11-12); `refusal_contract.py` | **Kept, all four.** The judge of a loop fixes a fault of the mod only. A flawed or unattainable criterion goes to the neutral fixer. A look's brief is calibrated before its refusal starts a fix. The verdict of a look is a record of the contract. The third refusal of one bar sends its criterion to the neutral fixer and raises the alarm (§5). |
-| "The agent that classes a check wrong repairs it in the same sitting and runs it again." | root `CLAUDE.md` §Touching code has a cost (his ruling of 2026-11-20) | **Narrowed in two places.** A judge of a loop that finds the check wrong does not repair the check: the neutral fixer does (the row above). A builder that repairs a check of its own mod still repairs it in the sitting, and the repaired check then owes a look by a fork before its row counts (§4). A driver or a judge that is not the maker and not in a loop repairs as today. |
+| "If they are found to be flawed, we need a process to immediately bring a neutral fixer in to repair them independent of the Judge itself"; "Only a CALIBRATED brief's refusal has a consequence"; every refusal holds `would_pass`, `smallest_fix` and `criterion_verdict`; "The third refusal of one clause triggers repair" | `standing_rulings.md` §A refusal carries its path to pass (his ruling of 2026-11-12); `refusal_contract.py` | The judge that finds a wrong check makes it fair and shows that it can pass and fail at relevant thresholds. A look's brief is calibrated before its refusal starts a fix. The verdict of a look is a record of the contract. The third refusal of one bar sends its criterion to the neutral fixer and raises the alarm (§5). |
+| "The agent that classes a check wrong repairs it in the same sitting and runs it again." | root `CLAUDE.md` §Touching code has a cost (his ruling of 2026-11-20) | The judge that finds a wrong check repairs it and ignores whether the evidence in hand will pass or fail. A builder that repairs a check of its own mod still repairs it in the sitting, and the repaired check then owes a look by a fork before its row counts (§4). A driver or a judge that is not the maker and not in a loop repairs as today. |
 | "A run that fixes code files the fresh reader of its fix as a ticket ... the ticket lane launches the reader"; `fast_add.py status` closes a fast add when "the fresh reader ticket is filed" | root `CLAUDE.md` §Code is clean, §A fast add; `fresh_reader.py`, `fast_add.py` | A fix that a look has read gets no ticket: the sealed verdict of the look is the record of the fresh read. `fresh_reader.py file` files nothing for a fix that has that verdict. `fast_add.py status` counts the verdict as it counts the ticket. Without this, each fix would be read twice. |
-| The run starts the judge beside the game with its own Agent tool, and the builder writes what the judge gets; "never a third look at the same picture" | `roles/builder.md`, "The fresh judge beside the game"; root `CLAUDE.md` §A fresh judge may judge beside the live game; `standing_rulings.md` §A fresh judge beside the live game | The step stays. The program writes what the judge gets and takes the evidence (§5). The stop level is reworded so that it is not read as a count of rounds: "never a second look at a picture that did not change". |
-| A void run is taken off the stage ceiling whole | his card of 2026-11-18; `maturation_dispatch.py` (`void_units`) | The tokens of the attempt in flight are taken off, counted from the last act that the run recorded (§8). |
+| The run starts the judge beside the game with its own Agent tool, and the builder writes what the judge gets; "never a third look at the same picture" | `roles/builder.md`, "The fresh judge beside the game"; root `CLAUDE.md` §A fresh judge may judge beside the live game; `standing_rulings.md` §A fresh judge beside the live game | The step stays. The program writes what the judge gets and takes the evidence (§5). The existing sighting and repair limits apply. |
+| A void run is taken off the stage ceiling whole | his card of 2026-11-18; `maturation_dispatch.py` (`void_units`) | For a system kill, only the interrupted act is credited to its stage (§8). |
 | A hold, a `pipe off` and the stage ceiling stop the next launch | `maturation_dispatch.py` (`decide`, `ceiling_gate`) | Each one also writes a stop order that reaches the live run (§8). |
 | The tick judges progress when a run ends | `maturation_dispatch.py` (`decide`, the `stopped` reading) | The tick reads progress at each reload and each hour of a live run (§8). |
 | A fix inside a mod's stage is made by the fixer role on its model | `infrastructure/agents/Agent_Policy.md` | The policy does not change. In a loop, the fix that a fixer run made is made by the judge, on the judge's model (Opus). |
-| The list of real stops; "The loop repeats until a judge passes the work" | root `CLAUDE.md` §A stage is a report card (written by the design run) | Corrected with this merge: the spend line is on the list; the loop is said for a mod, with the neutral fixer for a criterion and "no third read" for pipeline code. |
+| The list of real stops; "The loop repeats until a judge passes the work" | root `CLAUDE.md` §A stage is a report card (written by the design run) | Corrected with this merge: the spend line is on the list; the loop is said for a mod, with the fair-test rule for a wrong check and "no third read" for pipeline code. |
 
 **No text keeps the old rule after the build.** Each row of this section is a text. The ticket that makes a row
 true rewrites the row's text in the same publish as its code, and its tests read the new text where a test pins the
@@ -810,37 +834,24 @@ the model of each role (`infrastructure/agents/Agent_Policy.md`); one driver for
 
 ---
 
-## 12. The choices that this design took for him, and the three that are now his
+## 12. His four answers and the choices in this design
 
-Each choice is the obvious reading of his words or of a standing rule. The blind reviewer read each one against the
-evidence (`blind_review.md`, "CHOICES TAKEN FOR THE OWNER"). Three of them touch his own rulings: the design keeps the
-ruling that stands, and the question goes to him on `one_page.md` with its evidence.
+His verbatim answers from 2026-12-01 are in `design/RimMandrake/standing_rulings.md`, §A stage is a report card.
 
-**Questions that are his (the design keeps his standing ruling until he answers):**
+- The judge that finds a wrong check repairs it and demonstrates both outcomes at relevant thresholds. Ignore
+  the likely result on the presented evidence while making the test fair.
+- A possible pixel change does not send a look back to an untouched bar that his walk passed. Let play reveal it.
+- A system kill credits only the act in flight to its stage limit.
+- Build these cards for every version, with the delta after the first. A standalone change with little carried
+  risk gets a short offline review. Small changes in a larger Work Bundle use the full pipeline.
 
-- **Who repairs a check that a judge finds wrong.** Two rulings of his meet. 2026-11-12: a flawed criterion goes to
-  "a neutral fixer ... independent of the Judge itself so as not to bias towards pass = success". 2026-11-20: "The
-  agent that classes a check wrong repairs it in the same sitting". And tonight: "Each judge that fails a mod also
-  fixes it." The design reads them so: the judge of a loop fixes the **mod**; a wrong **check, scene or bar text** goes
-  to the neutral fixer; a builder that repairs its own check owes a look. Evidence for the stricter reading: on
-  2026-11-16 the Contagion judge marked all 25 of its own criteria sound; a judge that rewrites the check that it
-  refused on can make its own refusal go away. The cost: one more run (the neutral fixer) each time a check is wrong.
-- **Whether a look ever goes back to a bar that his walk passed.** His words of 10:47 PM bind: "only about things that
-  actually changed". So no look reads a bar that his earlier walk passed and that no change touched. The edge: a
-  shared drawing file (a GUI style def) can change the picture of such a bar, and the bar's check does not read that
-  file, so the delta rule does not see the touch. By the design that picture is first seen again at his walk.
-  Evidence: the reviewer's case, and FlowWorks, which his walk sent back twice for faults of draw and UI after every
-  check had passed. The other choice: a change to a shared drawing file makes every look bar of the mod owe a look
-  again (more looks, about one fork each).
-- **What a kill gives back.** His card of 2026-11-18 takes a void run off the stage ceiling. For a run of a whole
-  version that reading gives back everything that the run spent. The design gives back the tokens of the attempt in
-  flight only, counted from the run's last recorded act (§8). Evidence: a run killed at hour 10 after 40M weighted
-  would get the whole ceiling again as its next cap (`holder_cap`).
+The prior blind review of the design is in `blind_review.md`. The following are design choices recorded in that
+review.
 
 **Choices that the reviewer read as supported:**
 
 1. **The refusing judge makes the fix of a fault of the mod.** The builder answers its questions and is its hands at
-   the game. (The fault of a criterion is the first question above.)
+   the game.
 2. **The loop has no count of rounds.** It stops when a fix breaks an earlier fix, when the same fault comes back,
    when two line items take turns, on the card's spend line, or on a real stop. The counts of his ruling of
    2026-11-12 stay as they are (§5).
@@ -888,8 +899,7 @@ promise on `boundary.md` names the ticket that builds it as `(PLANNED: <ticket>)
 while the page still holds its mark. The run that builds a ticket writes the tests of its promises in
 `src/RimMandrake/rimflow/selftest_report_cards.py`, sees each one red on a planted fault, and removes its marks;
 `./publish` refuses a page whose promise has no mark and no test (`boundary_check.py`). Each ticket also rewrites the
-texts of the rules that it changes, in the same publish as its code. The build waits for the Conductor's read of this
-merge (`RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`).
+texts of the rules that it changes, in the same publish as its code. The reading gate is recorded on `RIMMANDRAKE_LAUNCH_BLIND_REVIEW_OF_PIPELINE_DESIGN_WHEN_FABLE_ENDS`.
 
 **The rule of the order.** After each ticket lands, the pipeline is whole for a mod that is live on it. The blind
 review found that the first order was not: a run kept alive across cards, with nothing else built, could not be
@@ -900,11 +910,11 @@ keeps a run alive carries those three parts itself.
    (`RIMMANDRAKE_COMPLETE_CARDS_IN_ONE_RUN_STOPS_REACH_IT`). In one publish:
    - `maturation.py` writes a card's completion, with its commit, when the exit reading is met; no steward run for a
      reading that a program made; the tick starts no second builder run and ends none for a card; the builder's brief
-     tells the run to go on to the next open card;
+     tells the run to go on to the next open card. Apply the cards to every full-pipeline version and the
+     delta after the first.
    - the stop order: his hold, a `pipe off` and a passed spend line reach the live run at its next turn, and a run
      that does not take the order is cut;
-   - the kill: only the tokens of the attempt in flight are taken off the ceiling, counted from the run's last
-     recorded act;
+   - a system kill credits only the tokens of the act in flight to its stage ceiling;
    - progress: the tick reads a live run at each reload and each hour.
    - Until ticket 2 lands, a card that owes a judge gets the judge from today's launchers (the tick's blind judge, the
      fresh-reader ticket, the builder's Agent tool at the game). Nothing waits for the new judge program.
@@ -919,18 +929,18 @@ keeps a run alive carries those three parts itself.
    by the program, the packet from allowed fields, the evidence taken by the program with the loaded build and the
    game tick, the game's lock held for the look, a fork or a cold start, the verdict as a record of the refusal
    contract with its key, sealed); the calibration gate; a fork's spend read from `usage`; no fresh-reader ticket for
-   a fix that a look has read. First users: the fresh read of a fix and the look at a repaired check.
+   a fix that a look has read. First users: the fresh read of a fix and the look at a check the builder repaired.
    - Texts: root `CLAUDE.md` §Touching code has a cost ("A resume never crosses a blind boundary", with the fork
      line) and §Code is clean ("files the fresh reader of its fix as a ticket"); the fast add's close condition
      (`fast_add.py status`, root `CLAUDE.md` §A fast add); the blind rule in `left_open_continue.py`;
      `design/specs/2026-11-25-sleep-and-resume/findings.md` rule 1; `roles/builder.md` "The fresh judge beside the
      game" (who writes what the judge gets) with root `CLAUDE.md` §A fresh judge may judge beside the live game.
 3. **The judge loop and its stops** (`RIMMANDRAKE_BUILD_JUDGE_LOOP_MOD_FIXER_NEUTRAL_CRITERION_KEYS`). The record of
-   rounds on a line item; after a sealed refusal, the judge as the fixer of a fault of the mod, and the neutral fixer
-   for a criterion; one writer of a file at a time, and the fixer's clone; the fork that validates the published
+   rounds on a line item; the judge fixes a fault of the mod and repairs a wrong check it finds under §5.
+   One writer holds each file at a time. Use the fixer's clone and a fork to validate a published mod
    commit; the three stops that a program reads (a fix breaks an earlier fix, with the fixer's classing first; the
-   same key again; two line items take turns); the standing counts of 2026-11-12; the look that a repaired check
-   owes; the blind card's exit reads a repair as validated by its fork.
+   same key again; two line items take turns); the standing counts of 2026-11-12; the look a check the builder repaired
+   owes. The blind card reads the validation for a mod fix.
    - Texts: root `CLAUDE.md` §Each mod version gets one blind round ("One fresh reader validates each mod repair"),
      §Touching code has a cost ("A blind judge that sees a fault fixes the fault"; "The agent that classes a check
      wrong repairs it"), §A fresh judge may judge beside the live game and `roles/builder.md` ("never a third look
@@ -956,6 +966,10 @@ keeps a run alive carries those three parts itself.
    his pass at the walk of the last version counts as the earlier pass; a check run again only for a new session is
    over.
    - Texts: `design/specs/2026-11-30-overmeasure/boundary.md`.
+
+7. **Build the short offline review** (proposed `RIMMANDRAKE_LAND_SMALL_CHANGES_WITH_OFFLINE_REVIEW`).
+   Route eligible standalone changes and mixed Work Bundles as described in §7.1. Give the deferred notes a
+   durable home and a reader in a later large change.
 
 Ticket 1 alone makes his ruling of 12:16 AM true for Gimme Some Slack 0.3.0, and safe: the run goes on past a
 complete card, and a hold, a kill and a stall are each read on that run. Ticket 2 brings the fork to the fresh read of
