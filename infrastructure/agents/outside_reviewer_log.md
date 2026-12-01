@@ -1080,3 +1080,10 @@ Outcome: CLEAN
 - what: Read all three selftests whole. Verified `selftest_swim_shore_reach.py --pins-only` (PASS, 12/12 mutants red), `selftest_thermostat_subnotch.py` (PASS, 13/13 pins and 16/16 mutants killed), and `selftest_stock_wrapper_deadline.py` (PASS, 21 files plus planted red caught). Marked all three clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_7538900C76_2C9E12_WITH_FRESH_EYES   Tue Dec  1 11:06:31 PST 2026
+- files: src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialMath.cs, src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs, src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py
+- result: CLEAN
+- what: `AerialMath.cs` was already marked clean; read `AerialSettings.cs` (421 lines) and `gravship_scene.py` (539 lines) whole. Verified `selftest_gss_settings_sweep.py` (PASS), `selftest_gravship_scene_exit.py` (PASS, 5 cases), and `py_compile`. Marked `AerialSettings.cs` and `gravship_scene.py` clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
