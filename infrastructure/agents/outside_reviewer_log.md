@@ -1017,3 +1017,10 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`). `./sync --dry-run` (RC=0, IN SYNC 618960492), open ticket list (RC=0, 22 open fresh-read tickets, 19 new; 25 open blind new-machinery tickets; 341 BARE rulings), brief print for `RIMMANDRAKE_READ_FIX_1C63F8658F_WITH_FRESH_EYES` (RC=0), `fresh_reader.py holds` (RC=1, DIRTY), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN, 6 of 6 promises), and `./publish --help` (RC=0) all ran cleanly.
 - landed: main
 - machine: Archmagi (WSL Linux; slim sparse checkout excluding image/audio binaries; all preflight commands ran cleanly)
+
+## RIMMANDRAKE_READ_FIX_1C63F8658F_WITH_FRESH_EYES   Tue Dec  1 10:33:00 PST 2026
+- files: src/RimMandrake/FlowWorks/art_source/JoinsGirth/girth_fit_looks.py, src/RimMandrake/FlowWorks/art_source/ModernStyle/girth_fit.py, src/RimMandrake/FlowWorks/Tools/selftest_fw_join_girth.py
+- result: CLEAN
+- what: Read all three files whole and verified every assertion of `selftest_fw_join_girth.py` and `girth_fit.build` directly against `origin/main` PNG blobs (all 6 Scrapper/Industrial/Futuristic Flange and Coupler rings plus Modern Flange and Coupler match `build` pixel-for-pixel, fail on `orig/`, pass installed within `[1.3*BORE, pump]`, fail on the fat can-fail bound, and keep identical opaque columns). Marked all three files clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: slim sparse checkout omits `*.png` on disk so `selftest_fw_join_girth.py` raises `FileNotFoundError` directly; verified exact pixel and geometry checks against `origin/main` git blobs.
