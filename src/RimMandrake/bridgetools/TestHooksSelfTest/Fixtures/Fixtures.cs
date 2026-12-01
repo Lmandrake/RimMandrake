@@ -1,5 +1,6 @@
 // Fixtures.cs - the fixture mods of selftest_test_hooks.py, one source for seven builds (Fixture.props, the FIX_* defines). Each
 // build is its own assembly; A and B hold the SAME type names, so that two mods' hooks are seen not to collide.
+// Deliberately not in the parent TestHooksSelfTest project. The child fixture projects compile it through Fixture.props.
 using System.Collections.Generic;
 #if !FIX_NONE
 using RimMandrake.Shared.TestHooks;
