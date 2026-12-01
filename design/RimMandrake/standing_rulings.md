@@ -3559,7 +3559,7 @@ build run did it by its own choice (ArchSmall, the fallen-wire scene, 11:51 PM P
 - A run that holds a game with a scene staged, and has a thing in it to judge, starts a fresh judge then: a run that
   did not make the work. The game is not reloaded and the scene is not staged again.
 - The fresh judge gets the captures, the state reads and the bar. Before its decision, the fresh judge gets none of
-  the builder's reasoning, theory or verdict, and has no exchange with the builder. This is his one condition.
+  the builder's reasoning, theory or verdict, and has no exchange with the builder: the owner's one condition.
 - After its decision, a judge that refuses may ask the builder questions, find the fix and make it in the same game,
   test first. A new fresh judge checks each repair, under the same condition.
 - The builder keeps the game for the whole of this, and releases it when the last judge has decided.
