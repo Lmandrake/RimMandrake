@@ -1038,3 +1038,10 @@ Outcome: CLEAN
 - what: Read `AerialMath.cs` (1504 lines) and `FallenUnkink.cs` (43 lines) whole. Ran `python3 src/RimMandrake/Utils/selftest_gimmesomeslack.py --aerial-only`: `255/255 checks passed` (RC=0), including `FallenPolishHooked`, `T_FALLEN_CURVE_OFFLINE` (open-ground kinks 0, wall unforced kinks 0, shock cells match `GroundCells`), `T_LAUNCH_WARNING_OFFLINE` (46,656-map sweep, 0 wrong), and `T_REJOIN_CLEARS_CUT_OFFLINE` (5,832-case sweep, 0 wrong). Marked both files clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+## RIMMANDRAKE_READ_FIX_39465832B1_WITH_FRESH_EYES   Tue Dec  1 10:41:00 PST 2026
+- files: src/RimMandrake/rimflow/signal_watch.py, src/RimMandrake/Utils/systemd/rm-scratch-reap.service
+- result: CLEAN
+- what: Read `signal_watch.py` (257 lines), `rm-scratch-reap.service` (20 lines), `design/specs/2026-12-01-reap-archive-root-once/boundary.md`, and `selftest_signal_watch.py` whole. Verified `boundary_check.py` (5 of 5 promises), `selftest_signal_watch.py` (14/14), `selftest_scratch_reap_unit_priority.py` (ALL PASS, `MemoryHigh=2G` with danger comment), `selftest_scratch_reap_archive_root_once.py` (ALL PASS), and `time_budget_lint.py` (RESULT: GREEN). Marked both files clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: nothing
