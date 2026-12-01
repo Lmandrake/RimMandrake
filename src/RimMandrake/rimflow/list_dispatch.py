@@ -2173,6 +2173,23 @@ def listed(effect, acc, shape_due, route, lane_cause, walk_wait, take=False):
     return bool(effect or acc or shape_due or route or lane_cause is not None or walk_wait or take)
 
 
+def runs_check(d, paused, cnl):
+    """-> True when gather reads the gate facts of ticket facts `d` and runs its check: a row that may launch (a check,
+    due for Shape, or a judge route, whose launch passes every gate too, the owner's hold and the chain depth included).
+    No check runs where the lane may not act, with one exception: a review ticket that only his code review pause
+    switches off, which the Codex lane reads under the pause (codex_lane.review_pause; item
+    RIMMANDRAKE_BURN_CODEX_LANE_FULL_RATE_IT_SAT_IDLE_SEVEN_HOURS: on 2026-12-01 23 such tickets read no verdict and the
+    Codex lane sent nothing)."""
+    mwd = d.get("mod_work") or {}
+    if (not (d.get("effect") or d.get("shape_due") or d.get("judge")) or paused or cnl
+            or mwd.get("mod") or mwd.get("unreadable")):
+        return False
+    if d.get("off"):
+        import codex_lane as CL
+        return bool(CL.review_pause(d))
+    return True
+
+
 def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
     import list_effect as LE
     now = time.time() if now is None else now
@@ -2356,11 +2373,7 @@ def gather(st, now=None, root=None, load_lag_s=None, keep=False, run_many=None):
                                              "title": d.get("title"), "effect": d.get("effect")})
         if cnl:
             d["off_unreadable"] = cnl
-        mwd = d.get("mod_work") or {}
-        # the gate facts below are read for each row that may launch: a check, due for Shape, or a judge route (whose
-        # launch passes every gate too, the owner's hold and the chain depth included); no check runs where the lane may not act
-        if (not (d.get("effect") or d.get("shape_due") or d.get("judge")) or paused or d["off"] or cnl
-                or mwd.get("mod") or mwd.get("unreadable")):
+        if not runs_check(d, paused, cnl):
             continue
         go.append(iid)
     # each check once, in parallel under a bound, a kept result where its reads are unchanged: the list_effect timer

@@ -652,6 +652,16 @@ def t_a_codex_review_of_new_machinery_ends_in_a_landed_result():
     fxo6 = Fx()
     LD.tick(cfg(), True, fx=fxo6.tick_fx({"R": review_item()}), now=NOW + 600)
     assert len(fxo6.landers) == 1, ("no judge once the pause lifted", fxo6.landers)
+    # the tick's facts run the check of a review ticket that only the code review pause switches off, so the lane
+    # reads it fails (list_dispatch.gather ran no check for an `off` ticket: on 2026-12-01 all 23 such tickets read
+    # "its check does not fail now" and the lane sent nothing); any other switch, or a mod's review, runs none
+    assert LD.runs_check(dict(review_item(), off=paused), False, None), "a paused review ticket's check is not run"
+    for d, why in ((dict(review_item(), off="game work is paused: x"), "game pause"),
+                   (dict(item(), off=paused), "a build under the review pause"),
+                   (dict(review_item(), off=paused, mod_work={"mod": "FlowWorks"}), "a mod's review"),
+                   (dict(review_item()), "a global pause")):
+        assert not LD.runs_check(d, why == "a global pause", None), why
+    assert LD.runs_check(dict(item()), False, None) and not LD.runs_check(dict(item()), False, "could not look")
     # a fresh reader ticket stays with the Claude lane (t_a_fresh_reader_ticket_stays_with_the_claude_lane); a review
     # ticket of one mod's work waits for that mod's pipeline
     assert not CL.eligible(review_item(home="mod:FlowWorks"), CL.check_rx(cfg()), NOW)[0]
