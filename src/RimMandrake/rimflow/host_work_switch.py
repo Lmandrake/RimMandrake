@@ -95,9 +95,11 @@ def load(path=None):
         with open(p, encoding="utf-8") as f:
             doc = json.load(f)
         rows = doc["switches"]
+        if not isinstance(rows, list):
+            raise TypeError("switches must be a list")
+        return {host_key(r["host"]): r for r in rows}
     except (OSError, ValueError, KeyError, TypeError) as e:
         raise Unreadable("%s: %s" % (p, e))
-    return {host_key(r["host"]): r for r in rows}
 
 
 def switched(host, path=None):

@@ -71,6 +71,16 @@ def t_switch():
     with open(SW, "w") as f:
         f.write("{not json")
     check(bool(H.switched("SteveDesktop")), "an unreadable file reads as switched (could not look)")
+    with open(SW, "w") as f:
+        json.dump({"switches": ""}, f)
+    sw_str = H.switched("SteveDesktop")
+    check(bool(sw_str) and H.UNREADABLE in sw_str,
+          "a non-list switches value reads as switched (could not look), never unswitched")
+    with open(SW, "w") as f:
+        json.dump({"switches": [{"host": "UnknownBox"}]}, f)
+    sw_bad = H.switched("SteveDesktop")
+    check(bool(sw_bad) and H.UNREADABLE in sw_bad,
+          "a malformed row (unknown host or missing key) reads as switched (could not look), never crashes")
 
 
 def t_age_filter():

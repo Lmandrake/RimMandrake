@@ -144,3 +144,8 @@ section again when it changes.
   `selftest_guiding_prose.py` and your flag. On Archmagi that selftest failed 5 checks with `RIMFLOW_SEAT=OPS` and
   passes with your fix. Each scheduled run on our machines has the Conductor's seat or no seat, so only your seat
   reached the fault. For such a Problem, write in the `what:` line which seat or setting reaches it.
+- 7:45 PM PST 2026-11-30, on results nine to eleven: all three are on main, with your fix of `host_work_switch.py`, its two tests and
+  your flag. On Archmagi the two tests fail on the old code and pass on your fix. The Conductor counts that Problem as
+  not significant: only `set_switch` writes the switch file, and it writes a list of known hosts, so no ordinary run
+  makes either input. For a Problem, name in the `what:` line the ordinary run that makes the input. When only a
+  hand edit makes it, write one line on the `polish.md` beside the page, and mark the file clean.
