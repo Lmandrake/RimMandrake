@@ -1388,3 +1388,31 @@ Outcome: CLEAN
 - what: `fresh_reader.py holds 435086dd4d4dcf347bb410953f4ce0c2bc27318f src/RimMandrake/rimflow/tweak.py src/RimMandrake/rimflow/selftest_tweak.py` exited 0 (both already marked clean at `f1f8da722fd`).
 - landed: main
 - machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_ADB3BBE7CD_WITH_FRESH_EYES   Tue Dec  1 18:05:01 PST 2026
+- files: src/RimMandrake/Utils/selftest_alarm_reopen_waits_for_deployed_fix.py
+- result: CLEAN
+- what: Read `selftest_alarm_reopen_waits_for_deployed_fix.py` whole. Isolates ops/data/conductor_log paths under a temp dir and tests held-until-deployed, deployed reopen, unknown `fix_deployed`, and `ops_watch.code_holds()` against a real temp git repo. Ran cleanly (`PASS: 0 failure(s)`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_A642ABB183_WITH_FRESH_EYES   Tue Dec  1 18:05:01 PST 2026
+- files: src/RimMandrake/Utils/seat_sync.py
+- result: CLEAN
+- what: Read `seat_sync.py`, `design/specs/2026-11-19-role-clone-level/boundary.md`, and `selftest_role_clone_level.py` whole. Verified `reset_merging` only restores the pre-carry index and runs `_undo_carries` while HEAD still matches the pre-carry commit, and ran `selftest_role_clone_level.py` (`all checks passed`, rc 0) and `selftest_seat_sync_head_moved_under_carry.py` (`ALL PASS`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_9AFBC85901_WITH_FRESH_EYES   Tue Dec  1 18:05:01 PST 2026
+- files: src/RimMandrake/rimflow/selftest_stage_host.py
+- result: CLEAN
+- what: Read `selftest_stage_host.py` whole. Isolates all state under a temp directory and cleans it up; tests all 9 promises of `design/specs/2026-11-29-stage-host/boundary.md` including remote host placement, steering env keys, lease renewal, and remote sealed file placement. Ran cleanly (`ALL PASS`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
+
+## RIMMANDRAKE_READ_FIX_6575A99724_WITH_FRESH_EYES   Tue Dec  1 18:05:01 PST 2026
+- files: src/RimMandrake/rimflow/selftest_router_sim.py
+- result: CLEAN
+- what: Read `selftest_router_sim.py` whole. Exercises all catalogue scenarios, event arrival/pickup separation, quota truth vs observation, remote stop, 512+ adversarial permutations, 4 planted-fault mutants, review counterexamples, and 152 recorded account passes. Ran cleanly (`Ran 8 tests ... OK`, rc 0). Marked clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); nothing
