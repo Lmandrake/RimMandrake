@@ -68,7 +68,8 @@ def main(argv):
     rc = lint_mod_defs.run("ExplosiveGrowth", [a for a in argv if a != "--quiet"] + (["--quiet"] if quiet else []))
     if rc == 2:
         return 2
-    mod = os.path.join(SRC, "RimMandrake", "ExplosiveGrowth")
+    default_mod = os.path.join(SRC, "RimMandrake", "ExplosiveGrowth")
+    mod = default_mod
     if "--mod-dir" in argv:
         mod = argv[argv.index("--mod-dir") + 1]
     camp = os.path.join(SRC, "RimUtinni", "UtinniPatches", "Defs", "ExplosiveGrowth")
@@ -77,14 +78,20 @@ def main(argv):
     W = lambda c, m: warns.append(f"WARN  {c}: {m}")
     known = all_defnames()
     top_names = set()
-    gt = open(os.path.join(mod, "Source", "RM_GrowthTop.cs"), encoding="utf-8-sig").read()
+    with open(os.path.join(mod, "Source", "RM_GrowthTop.cs"), encoding="utf-8-sig") as fh:
+        gt = fh.read()
     enum = {n: int(v) for n, v in re.findall(r"^\s*(\w+)\s*=\s*(\d+)\s*,", gt.split("enum RM_GrowthTop")[1].split("}")[0], flags=re.M)}
     top_names = set(enum)
     rosters = glob.glob(os.path.join(mod, "Defs", "**", "*.xml"), recursive=True) + glob.glob(os.path.join(camp, "**", "*.xml"), recursive=True)
     # rosters other mods ship (the engine unions every one it loads, e.g. LeaningScrub's venomvine exemptions)
+    skip_default = os.path.abspath(default_mod) + os.sep
     for p in glob.glob(os.path.join(SRC, "*", "*", "Defs", "ExplosiveGrowth", "*.xml")):
-        if p not in rosters and "RM_ExplosiveGrowthRosterDef" in open(p, encoding="utf-8", errors="replace").read():
-            rosters.append(p)
+        if os.path.abspath(p).startswith(skip_default):
+            continue
+        if p not in rosters:
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                if "RM_ExplosiveGrowthRosterDef" in fh.read():
+                    rosters.append(p)
     nrows = nroster = nplausible = 0
     exempt_all, rows_by_roster = set(), {}
     for p in sorted(rosters):
@@ -171,13 +178,14 @@ def main(argv):
         print("LINT UNMEASURED: no RM_ExplosiveGrowthRosterDef found")
         return 2
 
-    # the campaign roster must not contradict the RM roster silently: count overriding rows
+    # no two loaded rosters may contradict each other silently: warn on every overriding pair
     names = sorted(rows_by_roster)
-    if len(names) >= 2:
-        a, b = rows_by_roster[names[0]], rows_by_roster[names[1]]
-        diff = [p for p in set(a) & set(b) if a[p] != b[p]]
-        for p in sorted(diff):
-            W("eg-roster-rows", f"{p} is {a[p]} in {names[0]} and {b[p]} in {names[1]} (the later-loaded def wins)")
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = rows_by_roster[names[i]], rows_by_roster[names[j]]
+            diff = [p for p in set(a) & set(b) if a[p] != b[p]]
+            for p in sorted(diff):
+                W("eg-roster-rows", f"{p} is {a[p]} in {names[i]} and {b[p]} in {names[j]} (the later-loaded def wins)")
 
     # numbering
     kt = open(os.path.join(mod, "Source", "Kernel", "RM_ExplosiveGrowthKernel.cs"), encoding="utf-8-sig").read()
@@ -280,7 +288,26 @@ def plant_check():
             print(("CAUGHT  " if hit else "MISSED  ") + name + ("  " + hit[0] if hit else ""))
             caught += bool(hit)
     print(f"{caught}/{len(PLANTS)} planted defects caught")
-    return 0 if defnames_ok and caught == len(PLANTS) else 1
+
+    # Cross-roster contradiction check across >2 rosters (Core vs Campaign with Cauldron/LeaningScrub also loaded)
+    with tempfile.TemporaryDirectory() as td:
+        dst = os.path.join(td, "ExplosiveGrowth")
+        shutil.copytree(mod, dst, ignore=shutil.ignore_patterns("__pycache__", "Assemblies", "bin", "obj", "SelfTest"))
+        rf = os.path.join(dst, "Defs", "ExplosiveGrowth", "RM_ExplosiveGrowthRoster.xml")
+        with open(rf, encoding="utf-8") as fh:
+            rt = fh.read()
+        old_row = "<li><plant>RM_HeatsinkFungus</plant><top>None</top></li>"
+        new_row = "<li><plant>RM_HeatsinkFungus</plant><top>Burst</top></li>"
+        with open(rf, "w", encoding="utf-8") as fh:
+            fh.write(rt.replace(old_row, new_row, 1))
+        rc = subprocess.run([sys.executable, os.path.abspath(__file__), "--mod-dir", dst],
+                            capture_output=True, text=True, timeout=120)
+        contra_hit = [l for l in (rc.stdout + rc.stderr).splitlines()
+                      if l.startswith("WARN  eg-roster-rows:") and "RM_HeatsinkFungus" in l]
+    contra_ok = bool(contra_hit)
+    print(("PASS  cross-roster contradiction Core vs Campaign  " + contra_hit[0]) if contra_ok else
+          "FAIL  cross-roster contradiction Core vs Campaign: no WARN emitted")
+    return 0 if defnames_ok and caught == len(PLANTS) and contra_ok else 1
 
 
 if __name__ == "__main__":
