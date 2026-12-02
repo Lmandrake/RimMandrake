@@ -28,9 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(HERE, "check_canon.py")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 
-HIT, CLEAN = True, False
+HIT, ADVISORY, CLEAN = "hit", "advisory", "clean"
 
-# (name, markdown, expect_hit, rule key expected in the output or None)
+# (name, markdown, expect, rule key expected in the output or None)
 CASES = [
     # ---- must FIRE: the values the 2026-08-20 audit found asserted live ---------
     ("water 25%", "Water is ~25% of tiles, accept 22-28%.", HIT, "water"),
@@ -46,7 +46,7 @@ CASES = [
     # worldgen-only patch cannot reach a frozen save. A rule that fires on correct
     # prose is worse than none, so this one flags for a human and never gates.
     ("our terminator -37 is advisory", "Our painted terminator runs -37 C.",
-     CLEAN, None),
+     ADVISORY, "terminator"),
     ("lake cut", "`Lake` cut, `Ocean` kept.", HIT, "lake"),
     ("tiles 21873", "The planet grid is 21873 tiles.", HIT, "tiles"),
 
@@ -102,7 +102,7 @@ CASES = [
      CLEAN, None),
 
     # ---- advisory never fails the build -----------------------------------------
-    ("undated mod count is advisory only", "The stack is 562 mods.", CLEAN, None),
+    ("undated mod count is advisory only", "The stack is 562 mods.", ADVISORY, "modlist_undated"),
 
     # ---- the modlist rule's own false positives ----------------------------------
     # ⚠️ Advisory means it never blocks, which makes noise MORE dangerous rather than
@@ -122,12 +122,12 @@ CASES = [
     ("a count of PLANTS is not a count of mods",
      "a literal growDays for every plant — 566 of them across dozens of mods", CLEAN, None),
     ("…but a bare undated count still flags",
-     "measured against the 573-mod stack.", CLEAN, "modlist_undated"),
+     "measured against the 573-mod stack.", ADVISORY, "modlist_undated"),
     # ⚠️ Phrased WITHOUT "was" on purpose. The first draft of this case read "the stack
     # was 573 mods", which the HISTORICAL rule correctly exempts — the test was wrong,
     # not the checker. A past-tense count is documenting, which is exactly what we want.
     ("…and so does the space-separated form",
-     "the stack runs 573 mods today.", CLEAN, "modlist_undated"),
+     "the stack runs 573 mods today.", ADVISORY, "modlist_undated"),
 ]
 
 
@@ -201,23 +201,28 @@ def main():
     if subprocess.run([sys.executable, "-c", "import yaml"],
                       capture_output=True).returncode:
         print("SKIP — PyYAML not installed, so nothing was measured.\n"
-              "⚠️ UNMEASURED is not PASSED.", file=sys.stderr)
+              "UNMEASURED, not a pass or a fail", file=sys.stderr)
         return 2
 
     frozen_root = _frozen_canon_root()
     remaking_root = _remaking_canon_root()
     fails = 0
     try:
-        for name, md, expect_hit, key in CASES:
+        for name, md, expect, key in CASES:
             code, out = run(md, project_dir=frozen_root)
-            # exit 1 = a hard contradiction. Advisory hits print but still exit 0.
-            got_hit = code == 1
-            ok = got_hit == expect_hit and (not key or ("[%s]" % key) in out)
+            # exit 1 = a hard contradiction. Advisory hits print but still exit 0; exit 2 = error.
+            if expect == HIT:
+                ok = code == 1 and (not key or ("[%s]" % key) in out)
+            elif expect == ADVISORY:
+                ok = (code == 0 and "0 contradiction(s)" in out
+                      and "0 advisory." not in out and (not key or ("[%s]" % key) in out))
+            else:
+                ok = code == 0 and "0 contradiction(s), 0 advisory." in out
             print("%-5s %s" % ("ok" if ok else "FAIL", name))
             if not ok:
                 fails += 1
-                print("        exit=%s expected_hit=%s\n        %s"
-                      % (code, expect_hit, out.strip().replace("\n", "\n        ")[:600]))
+                print("        exit=%s expected=%s\n        %s"
+                      % (code, expect, out.strip().replace("\n", "\n        ")[:600]))
 
         # ⭐ Locks in suspend_planet_rules() itself: a real hit on a planet-derived
         # fact, against a canon reading `remaking`, must print but NOT block.
