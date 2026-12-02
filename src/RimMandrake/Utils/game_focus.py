@@ -152,11 +152,13 @@ def focus_game(timeout_s=5, attempts=4, pause_s=3):
     return None
 
 
-def focus_script():
+def focus_script(proc=None):
     """The foreground script aimed at this process's game (game_instance.py); with two games up, Get-Process by name
     gives an array and $p.MainWindowHandle two handles. Its Blind is a RuntimeError, as the caller's other refusals are."""
-    import game_instance
-    return _FOCUS_PS.replace("@GAME@", game_instance.ps_process())
+    if proc is None:
+        import game_instance
+        proc = game_instance.ps_process()
+    return _FOCUS_PS.replace("@GAME@", proc)
 
 
 _FOCUS_PS = _PS_HELPER + r'''
@@ -181,18 +183,21 @@ $now = Get-Fg
 
 
 def _focus_game_once():
-    res = _ps(focus_script())
+    import game_instance
+    proc = game_instance.ps_process()
+    res = _ps(focus_script(proc))
     if res.startswith("ERR|"):
         raise RuntimeError(res[4:])
-    parts = res.split("|")
+    parts = res.split("|", 2)
     if len(parts) < 3:
         raise RuntimeError("unexpected focus helper output: %r" % res)
     prev_handle, _, now_title = parts[0], parts[1], parts[2]
     if not is_game_title(now_title):
         # MEASURED live 2026-10-01: with the owner active in Chrome the AttachThreadInput route is refused every time;
-        # a synthetic Alt tap (WScript SendKeys '%') followed by AppActivate is accepted.
-        _ps("$w=New-Object -ComObject WScript.Shell; $w.SendKeys('%'); Start-Sleep -Milliseconds 100; "
-            "[void]$w.AppActivate('RimWorld by Ludeon Studios'); Start-Sleep -Milliseconds 400")
+        # a synthetic Alt tap (WScript SendKeys '%') followed by AppActivate is accepted. Activate by this instance's
+        # PID ($p.Id) rather than the shared window title so two concurrent RimWorld instances cannot cross.
+        _ps("$p = %s; if ($p) { $w=New-Object -ComObject WScript.Shell; $w.SendKeys('%%'); "
+            "Start-Sleep -Milliseconds 100; [void]$w.AppActivate($p.Id); Start-Sleep -Milliseconds 400 }" % proc)
         now_title = foreground_title()
     if not is_game_title(now_title):
         raise RuntimeError(
