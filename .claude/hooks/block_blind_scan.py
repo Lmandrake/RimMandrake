@@ -120,10 +120,15 @@ INSTRUMENTS = (
 )
 
 #: Flags that consume the next token, so a pattern is never mistaken for a path.
-TAKES_ARG = {"-e", "--regexp", "-f", "--file", "-m", "--max-count",
+TAKES_ARG = {"-e", "--regexp", "--expression", "-f", "--file", "-m", "--max-count",
              "--include", "--exclude", "--exclude-dir", "-A", "-B", "-C",
              "--after-context", "--before-context", "--context", "-d",
              "--devices", "--binary-files", "-t", "--type", "-g", "--glob"}
+
+#: Flags that supply the search pattern/script themselves, so the first
+#: positional argument is a target file, not a pattern to skip.
+PATTERN_FLAGS = {"-e", "--regexp", "--expression", "-f", "--file"}
+PATTERN_EQ_PREFIXES = ("--regexp=", "--expression=", "--file=")
 
 REDIR = re.compile(r"^(<<-?|<|>>|>|\d*>&?\d*)")
 
@@ -276,7 +281,13 @@ def _paths_in(args, tool, cwd):
     while j < len(args):
         t = args[j]
         if t in TAKES_ARG:
+            if t in PATTERN_FLAGS:
+                skip_pattern = False
             j += 2
+            continue
+        if t.startswith(PATTERN_EQ_PREFIXES) or (t.startswith(("-e", "-f")) and len(t) > 2):
+            skip_pattern = False
+            j += 1
             continue
         if t.startswith("-") or REDIR.match(t):
             j += 1

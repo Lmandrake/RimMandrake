@@ -123,6 +123,24 @@ def t_a_pattern_is_never_mistaken_for_a_path():
     allowed("grep --include=*.rws -rn foo src/")
 
 
+def t_a_pattern_flag_does_not_skip_the_target():
+    """When -e/-f/--regexp/--expression supplies the pattern, the first positional
+    token is the target file, not a second pattern to skip."""
+    denied("grep -e Desert '/x/Saves/Ash.rws'")
+    denied("grep -e foo -e bar '/x/Saves/Ash.rws'")
+    denied("grep --regexp=Desert '/x/Saves/Ash.rws'")
+    denied("grep -eDesert '/x/Saves/Ash.rws'")
+    denied("grep -f pats.txt '/x/Saves/Ash.rws'")
+    denied("grep --file=pats.txt '/x/Saves/Ash.rws'")
+    denied("grep -e 'Ash.rws' '/x/Saves/Ash.rws'")
+    denied("sed -e 's/a/b/' '/x/Saves/Ash.rws'")
+    denied("sed --expression='s/a/b/' '/x/Saves/Ash.rws'")
+    denied("awk -f prog.awk '/x/Saves/Ash.rws'")
+    allowed("grep -e 'Ash.rws' notes.txt")
+    allowed("grep --regexp=Ash.rws notes.txt")
+    allowed("sed -e 's/save.rws/x/' notes.txt")
+
+
 def t_non_scanners_are_untouched():
     for cmd in ("ls -la '/x/Saves/Ash.rws'",
                 "cp '/x/Saves/Ash.rws' /backup/",
@@ -358,6 +376,7 @@ def main():
         t_a_heredoc_body_cannot_swallow_what_follows_it,
         t_a_line_continuation_joins_one_command,
         t_a_non_bash_tool_is_ignored,
+        t_a_pattern_flag_does_not_skip_the_target,
         t_a_pattern_is_never_mistaken_for_a_path,
         t_a_quoted_separator_is_not_a_command_of_its_own,
         t_a_refusal_always_names_the_instrument_to_use_instead,
