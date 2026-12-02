@@ -559,8 +559,10 @@ if Suite is not None:
         return str(v)
 
     def _same(got, want):
-        if got is None and str(want) == "":
-            return True        # an empty-string setting reads back null (2026-10-07)
+        if got is None:
+            return want == ""  # an empty-string setting reads back null (2026-10-07); never match None to "None"/False
+        if want is None:
+            return False
         if str(got).strip().lower() == str(want).strip().lower():
             return True
         try:
@@ -588,14 +590,17 @@ if Suite is not None:
         return g.get("value")
 
     _SNAP = {}
+    _RESTORE_FAILED = []
 
     def _snapshot(t):
         """Record every settings field's PRIOR value once, before the first write of the run (the owner's values,
         not the shipped defaults) -- restore and the final check use these."""
         if t.session is None or _SNAP:
             return
-        for f in SD:
-            _SNAP[f] = _get(t, f)
+        _RESTORE_FAILED.clear()
+        for f, (ty, _) in SD.items():
+            v = _get(t, f)
+            _SNAP[f] = "" if (v is None and ty == "string") else v
 
     def _ok(r, what):
         if not isinstance(r, dict) or r.get("success") is False:
@@ -664,7 +669,8 @@ if Suite is not None:
                             _put(t, field, _SNAP.get(field, default))
                         except Exception as e:
                             print("[tb] RESTORE FAILED %s: %s" % (field, e), file=sys.stderr, flush=True)
-                            t.restore_failed = getattr(t, "restore_failed", []) + [field]
+                            if field not in _RESTORE_FAILED:
+                                _RESTORE_FAILED.append(field)
         chain.__doc__ = "Write alt, read back, write default, read back (numeric compare) for %s." % field
         return chain
 
@@ -957,8 +963,8 @@ if Suite is not None:
                 bad = [(f, _get(t, f), want[f]) for f in SD if not _same(_get(t, f), want[f])]
                 if bad:
                     _fail("settings left off their pre-run value by an earlier arm: %s" % bad)
-                if getattr(t, "restore_failed", None):
-                    _fail("restore failed for: %s" % t.restore_failed)
+                if _RESTORE_FAILED:
+                    _fail("restore failed for: %s" % list(_RESTORE_FAILED))
 else:
     suite = None
 
