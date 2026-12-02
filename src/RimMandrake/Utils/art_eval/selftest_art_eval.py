@@ -261,6 +261,97 @@ def cap_checks():
               (rec.get("decision"), rec.get("reasons"), got))
 
 
+def race_replay_checks():
+    """race.replay_worker must locate card.json at R.spec_key(rec) (where runner.run writes it for candidate rows
+    produced by race.worker) and still fall back to rec['subject'] for historical pre-spec_key runs."""
+    import contextlib
+    import io
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    from PIL import Image
+    import race
+    import runner as RN
+
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        img = td / "plant.png"
+        Image.new("RGBA", (64, 64), (90, 120, 60, 255)).save(img)
+        spec_path = td / "RM_ReplayPlant.json"
+        spec_path.write_text(json.dumps({
+            "subject": "RM_ReplayPlant", "candidate": "B", "template": "plant", "module": "bush",
+            "invented": True, "owner_kept": False, "images": {"single": str(img), "scale": str(img)},
+        }))
+        rows_path = td / "rows.jsonl"
+        rows_path.write_text(json.dumps({"spec": str(spec_path), "expect": "ACCEPT"}) + "\n")
+
+        items = P.checklist_for(P.load_template("plant"), "bush", P.card_facts({"invented": True}))
+        weak_opus = json.dumps(opus_reply(items, findings=[{"code": "STYLE_CARTOON", "confidence": 0.5,
+                                                            "where": "single", "seen": "soft", "fix": "matte"}],
+                                          overall="weak"))
+        regen_gpt = json.dumps({"schema": "rm-art-eval/gpt@v1", "verdict": "regen", "findings": [],
+                                "concerns": [{"id": "K1", "answer": "confirmed", "evidence": "glossy finish visible"}]})
+        accept_gpt = json.dumps({"schema": "rm-art-eval/gpt@v1", "verdict": "strong_accept", "findings": [],
+                                 "concerns": [{"id": "K1", "answer": "refuted",
+                                               "evidence": "matte natural-history brushwork with no glossy highlights"}]})
+
+        class WeakMock(RN.Reviewers):
+            def opus(self, prompt, card_dir):
+                return weak_opus, {"models_reported": ["mock-opus"]}
+
+            def gpt(self, prompt, images, work):
+                return regen_gpt, {"model_reported": "mock-gpt"}
+
+            def regen(self, prompt, work):
+                return "", {"skipped": "race"}
+
+        # Produce a real race worker output using race.spec_of + worker's subject naming + RN.run
+        s = race.spec_of({"spec": str(spec_path), "expect": "ACCEPT"})
+        s["subject"] = s["subject"] + ("__" + s["candidate"] if s.get("candidate") else "")
+        state_dir = td / "state"
+        work_root = td / "work"
+        gpt_calls = []
+
+        def fake_call_gpt(prompt, images, work):
+            gpt_calls.append(work)
+            return accept_gpt, {"model_reported": "mock-gpt-replay"}
+
+        with patch.object(race, "STATE", state_dir), patch.object(RN, "STATE", state_dir), \
+                patch.object(RN, "storage_root", return_value=work_root), \
+                patch.object(RN, "call_gpt", side_effect=fake_call_gpt):
+            RN.run([s], race.run_id("src", "incumbent", "opus", 0), rev=WeakMock(), test=True,
+                   work_root=work_root / "runs", state_root=state_dir / "runs")
+            with contextlib.redirect_stderr(io.StringIO()):
+                race.replay_worker("src", "incumbent", "dst", "v2", 0, 1, [str(rows_path)])
+            out_dec = state_dir / "runs" / race.run_id("dst", "v2", "opus", 0) / "decisions.jsonl"
+            rec = json.loads([l for l in out_dec.read_text().splitlines() if l.strip()][0])
+            check("race replay_worker finds spec_key card_dir for candidate rows and replays GPT",
+                  rec["decision"] == "ACCEPT" and len(gpt_calls) == 1 and rec.get("replay_of") == "src/incumbent",
+                  (rec.get("decision"), rec.get("reasons"), len(gpt_calls)))
+
+            # Legacy pre-spec_key card_dir layout (runs/<run>/<rec['subject']>/card.json) still works
+            legacy_src = work_root / "runs" / race.run_id("src", "incumbent", "opus", 0)
+            (legacy_src / RN.spec_key(rec)).rename(legacy_src / rec["subject"])
+            # Also verify _decisions_one and replay_worker tolerate trailing blank lines
+            src_dec = state_dir / "runs" / race.run_id("src", "incumbent", "opus", 0) / "decisions.jsonl"
+            src_dec.write_text(src_dec.read_text() + "\n")
+            gpt_calls.clear()
+            with contextlib.redirect_stderr(io.StringIO()):
+                race.replay_worker("src", "incumbent", "dstlegacy", "v2", 0, 1, [str(rows_path)])
+            out_leg = state_dir / "runs" / race.run_id("dstlegacy", "v2", "opus", 0) / "decisions.jsonl"
+            rec_leg = json.loads([l for l in out_leg.read_text().splitlines() if l.strip()][0])
+            check("race replay_worker falls back to legacy subject card_dir",
+                  rec_leg["decision"] == "ACCEPT" and len(gpt_calls) == 1,
+                  (rec_leg.get("decision"), rec_leg.get("reasons")))
+
+            # cmd_replay refuses a non-incumbent variant with no =<dir> (matches cmd_run)
+            try:
+                race.cmd_replay(SimpleNamespace(race="dstbad", src_races="src", src_variant="incumbent",
+                                                variant=["missingdir"], shards=1, budget=5, rows=[str(rows_path)]))
+                check("race cmd_replay refuses non-incumbent variant without overlay dir", False)
+            except SystemExit as ex:
+                check("race cmd_replay refuses non-incumbent variant without overlay dir", "name=" in str(ex), str(ex))
+
+
 def tuning_checks():
     """Pipeline tuning 2026-10-24 (owner: "Remember to update the pipeline tuning, and fully enact."): his column
     picks as shadow data, the canvas gate, stopped series, one round per picture, and the measured-policy hooks
@@ -1530,6 +1621,7 @@ def run_checks():
 
     tuning_checks()
     cap_checks()
+    race_replay_checks()
     departures_checks()
     regression_resume_mixes_plant_versions()
     raw_reviews_missing_from_run_record()

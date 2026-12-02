@@ -204,7 +204,7 @@ def replay_worker(src_races: str, src_variant: str, out_race: str, name: str, k:
     out.mkdir(parents=True, exist_ok=True)
     done = set()
     if (out / "decisions.jsonl").is_file():
-        done = {json.loads(l)["subject"] for l in (out / "decisions.jsonl").read_text().splitlines()}
+        done = {json.loads(l)["subject"] for l in (out / "decisions.jsonl").read_text().splitlines() if l.strip()}
     for i, key in enumerate(keys):
         if i % shards != k:
             continue
@@ -212,9 +212,9 @@ def replay_worker(src_races: str, src_variant: str, out_race: str, name: str, k:
         if rec["subject"] in done:
             continue
         if rec.get("opus") and rec["opus"]["band"] == "WEAK" and rec.get("gpt"):
-            card_dir = R.storage_root() / "runs" / rec["_run"] / rec["subject"]
-            if not (card_dir / "card.json").is_file():
-                card_dir = None
+            run_work = R.storage_root() / "runs" / rec["_run"]
+            card_dir = next((d for d in (run_work / R.spec_key(rec), run_work / rec["subject"])
+                             if (d / "card.json").is_file()), None)
             if card_dir is None:
                 rec.update(decision="HOLD_ERROR", reasons=[f"replay: no card dir for {rec['subject']}"])
             else:
@@ -256,9 +256,11 @@ def cmd_replay(a):
     procs = []
     for v in a.variant:
         name, _, d = v.partition("=")
+        if name != "incumbent" and not d:
+            raise SystemExit(f"variant {v!r}: give name=<references dir>")
         env = dict(os.environ); env.pop("ART_EVAL_REFS", None)
         if d:
-            env["ART_EVAL_REFS"] = str(merged_refs(a.race, name, Path(d)))
+            env["ART_EVAL_REFS"] = str(merged_refs(a.race, name, Path(d)).resolve())
         for k in range(a.shards):
             cmd = [sys.executable, __file__, "_replay", a.src_races, a.src_variant, a.race, name, str(k), str(a.shards)] + a.rows
             procs.append((f"{name}/s{k}", subprocess.Popen(cmd, env=env, cwd=str(HERE), start_new_session=True)))
@@ -286,6 +288,8 @@ def _decisions_one(race: str) -> dict:
     for f in sorted((STATE / "runs").glob(f"race_{race}_*/decisions.jsonl")):
         variant, family = f.parent.name[len(f"race_{race}_"):].rsplit("_s", 1)[0].rsplit("_", 1)
         for line in f.read_text().splitlines():
+            if not line.strip():
+                continue
             r = json.loads(line)
             r.setdefault("_run", f.parent.name)          # the run whose card directory this decision judged
             out.setdefault((variant, family), {})[r["subject"].replace("__", ":", 1)] = r
