@@ -110,6 +110,26 @@ try:
             builtins.open, SR.os.path.exists = real_open, real_exists
         check(got[0] == "unknown", "Linux with no /proc: unknown, not gone (%s)" % (got,))
         check(SR._proc_read(2 ** 22 + 12345)[0] == "gone", "Linux control: a pid that does not exist reads gone")
+
+    # _schedule() with a missing or corrupt control store must return {} (not raise SettingUnreadable)
+    keep_env = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_SEAT_RESTART_SCHEDULE", "RM_UNDER_SELFTEST")}
+    try:
+        os.environ.pop("RM_SEAT_RESTART_SCHEDULE", None)
+        os.environ.pop("RM_UNDER_SELFTEST", None)
+        os.environ["RM_CONTROL_DB"] = os.path.join(TMP, "missing.db")
+        check(SR._schedule() == {}, "_schedule: missing control store -> {} (no crash)")
+        bad_db = os.path.join(TMP, "corrupt.db")
+        with open(bad_db, "w", encoding="utf-8") as fh:
+            fh.write("not a sqlite db")
+        os.environ["RM_CONTROL_DB"] = bad_db
+        check(SR._schedule() == {}, "_schedule: corrupt control store -> {} (no crash)")
+        check(SR.peer_names() == [], "peer_names: corrupt control store -> [] (tx_summary never crashes)")
+    finally:
+        for k, v in keep_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 finally:
     SR._proc_read = REAL
     child.kill()

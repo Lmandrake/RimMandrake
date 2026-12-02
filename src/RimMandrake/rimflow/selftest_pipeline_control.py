@@ -328,6 +328,33 @@ def test_switches(root):
         os.environ["RM_OWNER_HOLD_FILE"] = hold
 
 
+def test_show_reads_owner_holds_from_store_without_selftest_fixture(root):
+    """After Step 3 emptied mod_owner_hold.json into a pointer doc, production `pipe show` (with neither
+    RM_OWNER_HOLD_FILE nor RM_UNDER_SELFTEST set, and argv[0] not a selftest) must read owner holds from
+    the control store, never printing `owner hold list: UNMEASURED`."""
+    import subprocess
+    import control as C
+    import control_settings as CS
+    db = os.path.join(root, "show_store.db")
+    C.init(db)
+    CS.seed_fixture_store(db, seed_owner_holds=False)
+    C.hold_owner("Gx", "owner hold in store", date="2026-12-01", p=db)
+    env = dict(os.environ)
+    env["RM_CONTROL_DB"] = db
+    env.pop("RM_OWNER_HOLD_FILE", None)
+    env.pop("RM_UNDER_SELFTEST", None)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "pipeline_control.py"), "show"],
+                       capture_output=True, text=True, env=env, timeout=30)
+    out = r.stdout.strip().splitlines()
+    text = r.stdout + r.stderr
+    check(r.returncode == 0 and "owner hold list: UNMEASURED" not in text,
+          "pipe show reads owner holds from control store without RM_UNDER_SELFTEST", out)
+    check(any(l.startswith("Gx ") and "HELD" in l for l in out),
+          "pipe show renders store-backed owner hold as HELD, not ?", out)
+    check(any(l.startswith("Fx ") and "ON" in l for l in out),
+          "pipe show renders unheld mod as ON, not ?", out)
+
+
 def test_tick_switch(root):
     """The tick itself: an item, stage or all switch turns a launch into control_off, classed held."""
     import pipeline_control as PC
@@ -687,6 +714,7 @@ def main():
         t_every_limit_read_goes_through_the_store()
         t_one_line_each_with_its_undo()
         test_switches(root)
+        test_show_reads_owner_holds_from_store_without_selftest_fixture(root)
         test_tick_switch(root)
         test_speed()
         test_journal_replay_and_damage(root)

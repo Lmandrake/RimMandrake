@@ -154,7 +154,29 @@ def test_retired_foundry_tile_is_removed():
     check("Mine" in names and "Mine" in schemes, "a hand-made profile and scheme stay")
 
 
+def test_restart_seats_unreadable_control_store():
+    """restart_seats() promises: Unreadable -> none (the plain launch line, as before)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        keep = {k: os.environ.get(k) for k in ("RM_CONTROL_DB", "RM_UNDER_SELFTEST")}
+        try:
+            os.environ.pop("RM_UNDER_SELFTEST", None)
+            os.environ["RM_CONTROL_DB"] = os.path.join(td, "missing.db")
+            check(W.restart_seats() == set(), "restart_seats: missing control store -> empty set")
+            bad = os.path.join(td, "corrupt.db")
+            open(bad, "w").write("not sqlite")
+            os.environ["RM_CONTROL_DB"] = bad
+            check(W.restart_seats() == set(), "restart_seats: corrupt control store -> empty set")
+        finally:
+            for k, v in keep.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+
 if __name__ == "__main__":
+    test_restart_seats_unreadable_control_store()
     test_only_touches_only_named_tiles()
     test_plain_path_has_first_prompt()
     test_tab_closes_only_when_fleet_stopped()

@@ -313,8 +313,12 @@ def restart_seats(path=None):
             rimflow = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rimflow"))
             if rimflow not in sys.path:
                 sys.path.insert(0, rimflow)
+            import control as C
             import dispatcher as D
-            sr = D.load_schedule().get("seat_restart") or {}
+            try:
+                sr = D.load_schedule().get("seat_restart") or {}
+            except (C.Unreadable, C.Refused, D.ScheduleInvalid):
+                return set()
         else:
             with open(settings_path(path), encoding="utf-8") as f:
                 sr = json.load(f).get("seat_restart") or {}
