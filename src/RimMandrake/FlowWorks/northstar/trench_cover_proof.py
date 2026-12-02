@@ -203,7 +203,7 @@ def run(B, V, a, out, stamp=None):
             row("TRENCH_site", "UNMEASURED", "SITE", {"why": "site not ready / not playing"})
             return 2
         bad = [f for f, v in (("trenchCoverEnabled", True), ("trenchCoverStrength", 1.0), ("trenchCoverCap", 0.9))
-               if sset(f, v).get("success") is False]
+               if sset(f, v).get("success") is not True]
         if bad:        # an unset knob would read the owner's value, not the proof's: nothing below could be trusted
             row("TRENCH_settings", "UNMEASURED", "HARNESS", {"why": "mod_settings_field set refused", "fields": bad})
             return 2
@@ -254,7 +254,9 @@ def run(B, V, a, out, stamp=None):
         res["colony_left"] = leave_a_colonist(B, P(0, -3))     # just south of the plot, outside the cleared rect
         save()
     measured = [r for r in rows if r["class"] != "OWED" and r["id"] != "TRENCH_site_ready"]
-    return 0 if measured and all(r["status"] == "PASS" for r in measured) else 1
+    if any(r["status"] == "FAIL" for r in measured):
+        return 1
+    return 0 if measured and all(r["status"] == "PASS" for r in measured) else 2
 
 
 if __name__ == "__main__":
