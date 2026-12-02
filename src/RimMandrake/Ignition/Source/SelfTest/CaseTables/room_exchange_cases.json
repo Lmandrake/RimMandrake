@@ -1,0 +1,195 @@
+{
+  "barn_cases": [
+    {
+      "door_open": true,
+      "expected_head_reaches_harm_36000": false,
+      "expected_layers_3600": [
+        0.01591029969713964,
+        0.04046841300597615,
+        0.09354811468770273
+      ],
+      "expected_layers_36000": [
+        0.15249095462137413,
+        0.15773097116261747,
+        0.2135123216191966
+      ],
+      "hearth_cells": [
+        [
+          99,
+          116,
+          0.24
+        ]
+      ],
+      "hearths": 1,
+      "name": "open_one_hearth",
+      "room_door": [
+        110,
+        117
+      ],
+      "room_hi": [
+        110,
+        128
+      ],
+      "room_lo": [
+        86,
+        107
+      ],
+      "room_outside": [
+        111,
+        117
+      ]
+    },
+    {
+      "door_open": false,
+      "expected_head_reaches_harm_36000": true,
+      "expected_layers_3600": [
+        0.019496055360275096,
+        0.05163033631622515,
+        0.09822710876067546
+      ],
+      "expected_layers_36000": [
+        0.47079516265520677,
+        0.5158249027231397,
+        0.5371266651465086
+      ],
+      "hearth_cells": [
+        [
+          99,
+          116,
+          0.24
+        ]
+      ],
+      "hearths": 1,
+      "name": "shut_one_hearth",
+      "room_door": [
+        110,
+        117
+      ],
+      "room_hi": [
+        110,
+        128
+      ],
+      "room_lo": [
+        86,
+        107
+      ],
+      "room_outside": [
+        111,
+        117
+      ]
+    },
+    {
+      "door_open": true,
+      "expected_head_reaches_harm_36000": true,
+      "expected_layers_3600": [
+        0.03448730178653059,
+        0.08691250996586135,
+        0.1757391261467178
+      ],
+      "expected_layers_36000": [
+        0.30664924133667076,
+        0.31697137137426273,
+        0.39551877947661607
+      ],
+      "hearth_cells": [
+        [
+          99,
+          116,
+          0.48
+        ]
+      ],
+      "hearths": 2,
+      "name": "open_two_hearths",
+      "room_door": [
+        110,
+        117
+      ],
+      "room_hi": [
+        110,
+        128
+      ],
+      "room_lo": [
+        86,
+        107
+      ],
+      "room_outside": [
+        111,
+        117
+      ]
+    }
+  ],
+  "burned_door_case": {
+    "expected_head_below_harm": true,
+    "expected_layers_36000": [
+      0.15249095462137413,
+      0.15773097116261747,
+      0.2135123216191966
+    ]
+  },
+  "east_wall_breach_case": {
+    "breach_cell": [
+      110,
+      120
+    ],
+    "end_tick": 3600,
+    "expected_layers_3600": [
+      0.01819174988055295,
+      0.04736258584024793,
+      0.09650296360219918
+    ],
+    "expected_outside_density_3600": 0.005445596233498912,
+    "probe_outside": [
+      111,
+      120
+    ],
+    "wind": {
+      "bearing_deg": 0.0,
+      "strength": 6.0
+    }
+  },
+  "harm_threshold": 0.18,
+  "outside_plume_ingress_cases": [
+    {
+      "door_open": false,
+      "end_tick": 2400,
+      "expected_layers": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_outside_door_density": 0.27995905043123953,
+      "name": "sealed_clean_shelters",
+      "outside_hearth": [
+        113,
+        117,
+        1.5
+      ],
+      "wind": {
+        "bearing_deg": 180.0,
+        "strength": 6.0
+      }
+    },
+    {
+      "door_open": true,
+      "end_tick": 2400,
+      "expected_layers": [
+        0.0096199095564209,
+        0.02634769050444752,
+        0.0
+      ],
+      "expected_outside_door_density": 0.27855534175302843,
+      "name": "open_door_admits_outside_plume",
+      "outside_hearth": [
+        113,
+        117,
+        1.5
+      ],
+      "wind": {
+        "bearing_deg": 180.0,
+        "strength": 6.0
+      }
+    }
+  ],
+  "schema": "ignition_room_exchange_cases_v1",
+  "source": "design/specs/2026-12-01-ignition-engine-proof/sim/rooms.py"
+}

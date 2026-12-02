@@ -1,0 +1,426 @@
+{
+  "phase_trace": {
+    "bias_seed": 777,
+    "gust_seed": 888,
+    "initial_phase_bias": 0.1,
+    "initial_phase_gust": 0.2,
+    "initial_phase_lull": 0.3,
+    "prevailing_bearing_deg": 110.0,
+    "prevailing_bias": 0.35,
+    "prevailing_enabled": true,
+    "rate_bias_per_tick": 0.015,
+    "rate_gust_per_tick": 0.085,
+    "rate_lull_per_tick": 0.04,
+    "steps": [
+      {
+        "expected": {
+          "bearing_deg": 59.287710095504785,
+          "is_calm": false,
+          "strength": 8.832503109021223,
+          "vx": 4.5110008526290395,
+          "vy": 7.593680430361133
+        },
+        "phase_bias": 0.25,
+        "phase_gust": 1.05,
+        "phase_lull": 0.7,
+        "tick": 10
+      },
+      {
+        "expected": {
+          "bearing_deg": 57.49967364296413,
+          "is_calm": false,
+          "strength": 6.374087773581066,
+          "vx": 3.4248254851315845,
+          "vy": 5.375831595363534
+        },
+        "phase_bias": 0.4,
+        "phase_gust": 1.9000000000000001,
+        "phase_lull": 1.1,
+        "tick": 20
+      },
+      {
+        "expected": {
+          "bearing_deg": 55.80800621960853,
+          "is_calm": false,
+          "strength": 2.900415658920836,
+          "vx": 1.6299402079431127,
+          "vy": 2.399105231756946
+        },
+        "phase_bias": 0.55,
+        "phase_gust": 2.75,
+        "phase_lull": 1.5,
+        "tick": 30
+      },
+      {
+        "expected": {
+          "bearing_deg": 54.256644544878725,
+          "is_calm": false,
+          "strength": 1.0467231517090445,
+          "vx": 0.6114491322456098,
+          "vy": 0.849564191217948
+        },
+        "phase_bias": 0.7000000000000001,
+        "phase_gust": 3.6,
+        "phase_lull": 1.9,
+        "tick": 40
+      },
+      {
+        "expected": {
+          "bearing_deg": 52.88664711584593,
+          "is_calm": false,
+          "strength": 0.31113430230725764,
+          "vx": 0.18773652445140046,
+          "vy": 0.24811197363112628
+        },
+        "phase_bias": 0.8500000000000001,
+        "phase_gust": 4.45,
+        "phase_lull": 2.3,
+        "tick": 50
+      },
+      {
+        "expected": {
+          "bearing_deg": 51.73524122838461,
+          "is_calm": true,
+          "strength": 0.0,
+          "vx": 0.0,
+          "vy": 0.0
+        },
+        "phase_bias": 1.0,
+        "phase_gust": 5.300000000000001,
+        "phase_lull": 2.6999999999999997,
+        "tick": 60
+      },
+      {
+        "expected": {
+          "bearing_deg": 50.834954837313504,
+          "is_calm": true,
+          "strength": 0.0,
+          "vx": 0.0,
+          "vy": 0.0
+        },
+        "phase_bias": 1.15,
+        "phase_gust": 6.15,
+        "phase_lull": 3.0999999999999996,
+        "tick": 70
+      },
+      {
+        "expected": {
+          "bearing_deg": 50.212852911508975,
+          "is_calm": false,
+          "strength": 0.10319948245903156,
+          "vx": 0.06604120205680268,
+          "vy": 0.07930127874570828
+        },
+        "phase_bias": 1.2999999999999998,
+        "phase_gust": 7.0,
+        "phase_lull": 3.4999999999999996,
+        "tick": 80
+      },
+      {
+        "expected": {
+          "bearing_deg": 49.889895598439985,
+          "is_calm": false,
+          "strength": 0.7731093879224931,
+          "vx": 0.4980823081407453,
+          "vy": 0.5912800859246653
+        },
+        "phase_bias": 1.4499999999999997,
+        "phase_gust": 7.85,
+        "phase_lull": 3.8999999999999995,
+        "tick": 90
+      },
+      {
+        "expected": {
+          "bearing_deg": 49.880432781357094,
+          "is_calm": false,
+          "strength": 1.8427563937923968,
+          "vx": 1.1874442514121102,
+          "vy": 1.409158357549318
+        },
+        "phase_bias": 1.5999999999999996,
+        "phase_gust": 8.7,
+        "phase_lull": 4.3,
+        "tick": 100
+      },
+      {
+        "expected": {
+          "bearing_deg": 50.19184655280175,
+          "is_calm": false,
+          "strength": 2.650672216466153,
+          "vx": 1.6970107772631384,
+          "vy": 2.036226318707807
+        },
+        "phase_bias": 1.7499999999999996,
+        "phase_gust": 9.549999999999999,
+        "phase_lull": 4.7,
+        "tick": 110
+      },
+      {
+        "expected": {
+          "bearing_deg": 50.824349808884435,
+          "is_calm": false,
+          "strength": 3.7091124945282274,
+          "vx": 2.34304601535675,
+          "vy": 2.8753523031076154
+        },
+        "phase_bias": 1.8999999999999995,
+        "phase_gust": 10.399999999999999,
+        "phase_lull": 5.1000000000000005,
+        "tick": 120
+      }
+    ],
+    "weather_bearing_deg": 40.0,
+    "weather_strength": 8.0
+  },
+  "samples": [
+    {
+      "bias_seed": 101,
+      "expected": {
+        "bearing_deg": 350.6060467167531,
+        "is_calm": false,
+        "strength": 0.8925622334729719,
+        "vx": 0.8805924319023481,
+        "vy": -0.14568565302928213
+      },
+      "gust_seed": 202,
+      "local_sources": [],
+      "name": "ordinary_east_no_prevailing",
+      "phase_bias": 0.25,
+      "phase_gust": 0.8,
+      "phase_lull": 0.3,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 50,
+      "query_y": 50,
+      "weather_bearing_deg": 0.0,
+      "weather_strength": 6.0
+    },
+    {
+      "bias_seed": 101,
+      "expected": {
+        "bearing_deg": 31.403198660620017,
+        "is_calm": false,
+        "strength": 0.8775666459212768,
+        "vx": 0.7490221837895424,
+        "vy": 0.45726249160046395
+      },
+      "gust_seed": 202,
+      "local_sources": [],
+      "name": "ordinary_oblique_27deg",
+      "phase_bias": 1.1,
+      "phase_gust": 1.4,
+      "phase_lull": 0.2,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 50,
+      "query_y": 50,
+      "weather_bearing_deg": 27.0,
+      "weather_strength": 6.0
+    },
+    {
+      "bias_seed": 101,
+      "expected": {
+        "bearing_deg": 57.77175926334101,
+        "is_calm": false,
+        "strength": 0.8775666459212766,
+        "vx": 0.46800040794101344,
+        "vy": 0.7423603142683237
+      },
+      "gust_seed": 202,
+      "local_sources": [],
+      "name": "prevailing_bias_south_pull",
+      "phase_bias": 1.1,
+      "phase_gust": 1.4,
+      "phase_lull": 0.2,
+      "prevailing_bearing_deg": 90.0,
+      "prevailing_bias": 0.45,
+      "prevailing_enabled": true,
+      "query_x": 50,
+      "query_y": 50,
+      "weather_bearing_deg": 27.0,
+      "weather_strength": 6.0
+    },
+    {
+      "bias_seed": 101,
+      "expected": {
+        "bearing_deg": 38.94923778236074,
+        "is_calm": false,
+        "strength": 4.5648829211432105,
+        "vx": 3.55012411931293,
+        "vy": 2.869629735909767
+      },
+      "gust_seed": 202,
+      "local_sources": [],
+      "name": "true_calm_lull_zero_vector",
+      "phase_bias": 0.5,
+      "phase_gust": 0.5,
+      "phase_lull": 2.95,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 50,
+      "query_y": 50,
+      "weather_bearing_deg": 45.0,
+      "weather_strength": 6.0
+    },
+    {
+      "bias_seed": 303,
+      "expected": {
+        "bearing_deg": 154.60322213970568,
+        "is_calm": false,
+        "strength": 29.100076545657465,
+        "vx": -26.28782807926084,
+        "vy": 12.480566887699812
+      },
+      "gust_seed": 404,
+      "local_sources": [],
+      "name": "gale_strong_gust",
+      "phase_bias": 0.0,
+      "phase_gust": 1.57,
+      "phase_lull": 0.0,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 50,
+      "query_y": 50,
+      "weather_bearing_deg": 135.0,
+      "weather_strength": 22.0
+    },
+    {
+      "bias_seed": 7,
+      "expected": {
+        "bearing_deg": 89.94171258200954,
+        "is_calm": false,
+        "strength": 2.500226040545146,
+        "vx": 0.0025434979050419737,
+        "vy": 2.5002247467854697
+      },
+      "gust_seed": 13,
+      "local_sources": [
+        {
+          "active": true,
+          "bearing_deg": 90.0,
+          "kind": "fan",
+          "radius": 8.0,
+          "strength": 5.0,
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "name": "fan_inside_radius",
+      "phase_bias": 0.0,
+      "phase_gust": 0.0,
+      "phase_lull": 0.0,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 54,
+      "query_y": 50,
+      "weather_bearing_deg": 0.0,
+      "weather_strength": 2.0
+    },
+    {
+      "bias_seed": 7,
+      "expected": {
+        "bearing_deg": 5.0496149117235145,
+        "is_calm": true,
+        "strength": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "gust_seed": 13,
+      "local_sources": [
+        {
+          "active": true,
+          "bearing_deg": 90.0,
+          "kind": "fan",
+          "radius": 8.0,
+          "strength": 5.0,
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "name": "fan_outside_radius_no_leak",
+      "phase_bias": 0.0,
+      "phase_gust": 0.0,
+      "phase_lull": 0.0,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 62,
+      "query_y": 50,
+      "weather_bearing_deg": 0.0,
+      "weather_strength": 2.0
+    },
+    {
+      "bias_seed": 7,
+      "expected": {
+        "bearing_deg": 5.0496149117235145,
+        "is_calm": true,
+        "strength": 0.0,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "gust_seed": 13,
+      "local_sources": [
+        {
+          "active": false,
+          "bearing_deg": 90.0,
+          "kind": "fan",
+          "radius": 8.0,
+          "strength": 5.0,
+          "x": 50,
+          "y": 50
+        }
+      ],
+      "name": "fan_unpowered_zero_drive",
+      "phase_bias": 0.0,
+      "phase_gust": 0.0,
+      "phase_lull": 0.0,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 52,
+      "query_y": 50,
+      "weather_bearing_deg": 0.0,
+      "weather_strength": 2.0
+    },
+    {
+      "bias_seed": 19,
+      "expected": {
+        "bearing_deg": 180.00034703549807,
+        "is_calm": false,
+        "strength": 2.6665980703367533,
+        "vx": -2.6665980702878396,
+        "vy": -1.6151350018938795e-05
+      },
+      "gust_seed": 29,
+      "local_sources": [
+        {
+          "active": true,
+          "bearing_deg": 0.0,
+          "kind": "fire_inflow",
+          "radius": 15.0,
+          "strength": 4.0,
+          "x": 60,
+          "y": 50
+        }
+      ],
+      "name": "fire_inflow_draws_toward_hot_center",
+      "phase_bias": 0.0,
+      "phase_gust": 0.0,
+      "phase_lull": 0.0,
+      "prevailing_bearing_deg": 0.0,
+      "prevailing_bias": 0.0,
+      "prevailing_enabled": false,
+      "query_x": 65,
+      "query_y": 50,
+      "weather_bearing_deg": 0.0,
+      "weather_strength": 1.5
+    }
+  ],
+  "schema": "ignition_wind_cases_v1",
+  "source": "reference wind composition kernel matching plan.md Wind section"
+}

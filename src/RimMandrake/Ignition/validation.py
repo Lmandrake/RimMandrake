@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""validation.py -- first functional script for RimMandrake: Ignition (mandrake.rm.ignition).
+
+Entry point referenced by design/concepts/Ignition/scenes.json and
+design/concepts/Ignition/version/test_table.json (`sc_turning_wind` .. `sc_whole_fire`, `sc_air_and_escape`).
+
+Offline modes (no RimWorld required):
+  python3 src/RimMandrake/Ignition/validation.py             # STATIC checks
+  python3 src/RimMandrake/Ignition/validation.py --mock      # stage all 19 scenes via mock driver
+  python3 src/RimMandrake/Ignition/validation.py --criteria  # print L0/L1/L2/L4 validation ladder
+
+Live mode (Archmagi / Windows with RimWorld + bridge):
+  python3 src/RimMandrake/Ignition/validation.py --scene <scene_id>
+  (Returns UNMEASURED with exit 1 when no live RimWorld bridge is attached.)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+SCENES_JSON = REPO / "design" / "concepts" / "Ignition" / "scenes.json"
+ABOUT_XML = HERE / "About" / "About.xml"
+CSPROJ = HERE / "Source" / "RimMandrake_Ignition.csproj"
+KERNEL_DIR = HERE / "Source" / "Kernel"
+SETTINGS_DATA_CS = KERNEL_DIR / "RM_IgnitionSettingsData.cs"
+SETTINGS_UI_CS = HERE / "Source" / "RM_IgnitionSettings.cs"
+
+# Ordered registry of all 19 scenes from design/concepts/Ignition/scenes.json:
+# (scene_id, kind, bar_or_features, primary_setting_toggle)
+SCENES = [
+    ("sc_turning_wind", "acceptance", ("turning_wind",), "windEnabled"),
+    ("sc_fire_edge", "acceptance", ("fire_edge",), "movingFireEnabled"),
+    ("sc_embers", "acceptance", ("embers",), "movingFireEnabled"),
+    ("sc_fire_weather", "acceptance", ("fire_weather",), "fireWeatherEnabled"),
+    ("sc_fire_orders", "acceptance", ("fire_orders",), "fireOrdersEnabled"),
+    ("sc_hot_wall", "acceptance", ("hot_wall",), "hotWallsEnabled"),
+    ("sc_plumes", "acceptance", ("plumes",), "smokeAndVentilationEnabled"),
+    ("sc_shelter", "acceptance", ("shelter",), "smokeAndVentilationEnabled"),
+    ("sc_breathing", "acceptance", ("breathing",), "breathingAndEyesEnabled"),
+    ("sc_cover", "acceptance", ("cover",), "smokeCoverEnabled"),
+    ("sc_fan", "acceptance", ("fan",), "gasDriftAndFansEnabled"),
+    ("sc_blast", "acceptance", ("blast",), "blastAftermathEnabled"),
+    ("sc_ash", "acceptance", ("ash",), "ashEnabled"),
+    ("sc_black", "acceptance", ("black",), "movingFireEnabled"),
+    ("sc_red_sun", "acceptance", ("red_sun",), "redSunEnabled"),
+    ("sc_shimmer", "acceptance", ("shimmer",), "shimmerEnabled"),
+    ("sc_settings", "acceptance", ("settings",), None),
+    ("sc_whole_fire", "acceptance", ("whole_fire",), None),
+    ("sc_air_and_escape", "interaction", ("plumes", "breathing", "black", "shelter"), "smokeAndVentilationEnabled"),
+]
+
+# Expected major feature toggles (plan.md §Settings, save and load; all default ON).
+EXPECTED_FEATURE_TOGGLES = (
+    "windEnabled",
+    "movingFireEnabled",
+    "fireWeatherEnabled",
+    "fireOrdersEnabled",
+    "hotWallsEnabled",
+    "smokeAndVentilationEnabled",
+    "breathingAndEyesEnabled",
+    "smokeCoverEnabled",
+    "gasDriftAndFansEnabled",
+    "blastAftermathEnabled",
+    "ashEnabled",
+    "redSunEnabled",
+    "shimmerEnabled",
+)
+
+CRITERIA = [
+    ("IG.sim", "L0", "Kept Python simulator passes (28/28 tests in design/specs/2026-12-01-ignition-engine-proof/sim)"),
+    ("IG.tables", "L0", "All 5 kernel case tables match kept Python simulator (generate_case_tables.py --check)"),
+    ("IG.kernels", "L0", "Pure C# kernel harness passes all 7 suites (wind, fire_edge, embers, plumes, rooms, contracts, settings)"),
+    ("IG.static", "L0", "validation.py STATIC + --mock PASS (About.xml, 19 scenes, csproj, Verse-free kernels, settings parity)"),
+    ("IG.build", "L1", "RimMandrake_Ignition.csproj builds cleanly on Windows/Archmagi (winbuild.py Ignition) with zero red errors on small list"),
+    ("IG.scenes", "L2", "All 19 Stage-6 live scenes pass on Ignition small list via bridge"),
+    ("IG.walk", "L4", "Owner walk (sc_whole_fire + early look) passes"),
+]
+
+_DATA_FIELD_RX = re.compile(r"public\s+(bool|float|int)\s+(\w+)\s*=\s*([^;]+);")
+_UI_FIELD_RX = re.compile(r"public\s+static\s+(bool|float|int)\s+(\w+)\s*=\s*([^;]+);")
+_SCRIBE_RX = re.compile(r'Scribe_Values\.Look\(\s*ref\s+(\w+)\s*,\s*"(\w+)"')
+_FORBIDDEN_USING_RX = re.compile(r"^\s*using\s+(Verse|UnityEngine|RimWorld)\b", re.M)
+
+
+def _camel(pascal: str) -> str:
+    return pascal[0].lower() + pascal[1:] if pascal else pascal
+
+
+def static_checks() -> list[str]:
+    findings: list[str] = []
+
+    # 1. About.xml checks
+    if not ABOUT_XML.is_file():
+        findings.append(f"missing About.xml at {ABOUT_XML}")
+    else:
+        root = ET.parse(ABOUT_XML).getroot()
+        pid = (root.findtext("packageId") or "").strip()
+        name = (root.findtext("name") or "").strip()
+        if pid != "mandrake.rm.ignition":
+            findings.append(f"About.xml packageId={pid!r}, expected 'mandrake.rm.ignition'")
+        if name != "RimMandrake: Ignition":
+            findings.append(f"About.xml name={name!r}, expected 'RimMandrake: Ignition'")
+        versions = [el.text.strip() for el in root.findall("./supportedVersions/li") if el.text]
+        if "1.6" not in versions:
+            findings.append(f"About.xml supportedVersions missing '1.6' (found {versions})")
+        deps = {el.text.strip().lower() for el in root.findall("./modDependencies/li/packageId") if el.text}
+        for req_dep in (
+            "ludeon.rimworld",
+            "ludeon.rimworld.royalty",
+            "ludeon.rimworld.ideology",
+            "ludeon.rimworld.biotech",
+            "ludeon.rimworld.anomaly",
+            "ludeon.rimworld.odyssey",
+            "brrainz.harmony",
+            "mandrake.rm.movingdunes",
+        ):
+            if req_dep not in deps:
+                findings.append(f"About.xml missing required dependency {req_dep}")
+
+    # 2. Scenes parity with design/concepts/Ignition/scenes.json
+    if not SCENES_JSON.is_file():
+        findings.append(f"missing scenes.json at {SCENES_JSON}")
+    else:
+        spec = json.loads(SCENES_JSON.read_text(encoding="utf-8"))
+        spec_ids = [s["id"] for s in spec.get("scenes", [])]
+        reg_ids = [s[0] for s in SCENES]
+        missing_in_script = [sid for sid in spec_ids if sid not in reg_ids]
+        extra_in_script = [sid for sid in reg_ids if sid not in spec_ids]
+        if missing_in_script:
+            findings.append(f"scenes.json scenes missing from validation.py: {missing_in_script}")
+        if extra_in_script:
+            findings.append(f"validation.py has unknown scenes not in scenes.json: {extra_in_script}")
+        if len(reg_ids) != len(set(reg_ids)):
+            findings.append("duplicate scene IDs in validation.py SCENES")
+
+    # 3. Pure kernel isolation (no Verse/UnityEngine/RimWorld usings)
+    kernel_files = sorted(KERNEL_DIR.glob("*.cs")) if KERNEL_DIR.is_dir() else []
+    if len(kernel_files) < 6:
+        findings.append(f"expected >= 6 pure kernel files in {KERNEL_DIR}, found {len(kernel_files)}")
+    for kf in kernel_files:
+        text = kf.read_text(encoding="utf-8")
+        m = _FORBIDDEN_USING_RX.search(text)
+        if m:
+            findings.append(f"pure kernel {kf.name} imports forbidden namespace: {m.group(1)}")
+
+    # 4. csproj Compile list covers all production Source/*.cs and Source/Kernel/*.cs
+    if not CSPROJ.is_file():
+        findings.append(f"missing csproj at {CSPROJ}")
+    else:
+        csproj_text = CSPROJ.read_text(encoding="utf-8")
+        included = {
+            m.replace("\\", "/")
+            for m in re.findall(r'<Compile\s+Include="([^"]+)"', csproj_text)
+        }
+        prod_cs = []
+        for cs in sorted((HERE / "Source").rglob("*.cs")):
+            rel = cs.relative_to(HERE / "Source").as_posix()
+            if rel.startswith(("SelfTest/", "obj/", "bin/")):
+                continue
+            prod_cs.append(rel)
+        for rel in prod_cs:
+            if rel not in included:
+                findings.append(f"RimMandrake_Ignition.csproj missing <Compile Include=\"{rel}\" />")
+
+    # 5. Settings parity between RM_IgnitionSettingsData.cs and RM_IgnitionSettings.cs
+    if not SETTINGS_DATA_CS.is_file() or not SETTINGS_UI_CS.is_file():
+        findings.append("missing settings source file(s)")
+    else:
+        data_text = SETTINGS_DATA_CS.read_text(encoding="utf-8")
+        ui_text = SETTINGS_UI_CS.read_text(encoding="utf-8")
+        data_fields = {_camel(m.group(2)): (m.group(1), m.group(3).strip()) for m in _DATA_FIELD_RX.finditer(data_text)}
+        ui_fields = {m.group(2): (m.group(1), m.group(3).strip()) for m in _UI_FIELD_RX.finditer(ui_text)}
+        scribed = {m.group(1): m.group(2) for m in _SCRIBE_RX.finditer(ui_text)}
+
+        for toggle in EXPECTED_FEATURE_TOGGLES:
+            if toggle not in data_fields:
+                findings.append(f"RM_IgnitionSettingsData.cs missing toggle {toggle}")
+            elif data_fields[toggle][1] != "true":
+                findings.append(f"RM_IgnitionSettingsData.cs toggle {toggle} default is {data_fields[toggle][1]!r}, expected 'true'")
+            if toggle not in ui_fields:
+                findings.append(f"RM_IgnitionSettings.cs missing toggle {toggle}")
+            elif ui_fields[toggle][1] != "true":
+                findings.append(f"RM_IgnitionSettings.cs toggle {toggle} default is {ui_fields[toggle][1]!r}, expected 'true'")
+            if toggle not in scribed:
+                findings.append(f"RM_IgnitionSettings.cs missing Scribe_Values.Look for {toggle}")
+
+        for name, (ftype, _) in data_fields.items():
+            if name not in ui_fields:
+                findings.append(f"RM_IgnitionSettings.cs missing field {name} ({ftype}) from RM_IgnitionSettingsData")
+            if name not in scribed:
+                findings.append(f"RM_IgnitionSettings.cs missing Scribe_Values.Look for {name}")
+
+        # Verify every scene's primary toggle exists
+        for sid, _, _, toggle in SCENES:
+            if toggle is not None and toggle not in ui_fields:
+                findings.append(f"scene {sid} references unknown settings toggle {toggle}")
+
+    return findings
+
+
+def run_mock() -> int:
+    spec = json.loads(SCENES_JSON.read_text(encoding="utf-8"))
+    by_id = {s["id"]: s for s in spec.get("scenes", [])}
+    missing = []
+    staged = 0
+    for sid, kind, reqs, toggle in SCENES:
+        row = by_id.get(sid)
+        if not row:
+            missing.append(sid)
+            continue
+        if not row.get("action") or not row.get("expect") or not row.get("control"):
+            missing.append(f"{sid}(incomplete spec)")
+            continue
+        staged += 1
+        print(f"MOCK STAGE {sid:20s} kind={kind:11s} toggle={toggle or 'all':28s} reqs={','.join(reqs)}")
+
+    if missing:
+        print(f"MOCK: FAIL ({len(missing)} scene(s) failed: {missing})")
+        return 1
+    print(f"MOCK: PASS ({staged}/{len(SCENES)} scenes staged)")
+    return 0
+
+
+def run_live_scene(scene_id: str) -> int:
+    known = {s[0] for s in SCENES}
+    if scene_id not in known:
+        print(f"ERROR: unknown Ignition scene {scene_id!r}. Use --list-scenes to inspect registered scenes.")
+        return 2
+    print(f"UNMEASURED: live RimWorld bridge execution for scene '{scene_id}' requires Archmagi (Windows) with built Ignition assembly and live game.")
+    return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="RimMandrake: Ignition first functional script")
+    ap.add_argument("--static", action="store_true", help="run offline static validation (default)")
+    ap.add_argument("--mock", action="store_true", help="stage every scene through offline mock driver")
+    ap.add_argument("--scene", help="run a live scene against RimWorld bridge (Archmagi only)")
+    ap.add_argument("--list-scenes", action="store_true", help="list all registered scenes")
+    ap.add_argument("--criteria", action="store_true", help="print L0/L1/L2/L4 validation criteria")
+    args = ap.parse_args(argv)
+
+    if args.list_scenes:
+        for sid, kind, reqs, toggle in SCENES:
+            print(f"{sid}\t{kind}\t{','.join(reqs)}\t{toggle or 'all'}")
+        return 0
+
+    if args.criteria:
+        for cid, level, text in CRITERIA:
+            print(f"{cid} {level}: {text}")
+        return 0
+
+    if args.scene:
+        return run_live_scene(args.scene)
+
+    if args.mock:
+        return run_mock()
+
+    findings = static_checks()
+    if findings:
+        for f in findings:
+            print(f"FINDING: {f}")
+        print(f"STATIC: FAIL ({len(findings)} finding(s))")
+        return 1
+    print(f"STATIC: PASS (0 findings; {len(SCENES)} scenes, {len(EXPECTED_FEATURE_TOGGLES)} feature toggles checked)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

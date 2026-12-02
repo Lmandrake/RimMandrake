@@ -1,0 +1,367 @@
+// Pure C# continuous ember flight and landing kernel ported from
+// design/specs/2026-12-01-ignition-engine-proof/sim/embers.py.
+// Every active fire sheds embers in calm and wind; flights track live wind, survive source extinction
+// and save/load round-trips, and resolve ignition once on touchdown using current target fuel & dryness.
+// Zero Verse/UnityEngine dependencies.
+using System;
+using System.Collections.Generic;
+
+namespace RimMandrake.Ignition
+{
+    public struct EmberFlight
+    {
+        public long Serial;
+        public Cell2 Source;
+        public int LaunchedTick;
+        public int LandsTick;
+        public double Heat;
+        public double ScatterX;
+        public double ScatterY;
+        public double WindXAtLaunch;
+        public double WindYAtLaunch;
+        public double Roll;
+        public string Cause;
+        public string ActorId;
+
+        public double RemainingHeat => Heat * Math.Exp(-(LandsTick - LaunchedTick) / (120.0 + 60.0 * Heat));
+    }
+
+    public struct EmberPosition
+    {
+        public double X;
+        public double Y;
+        public double Height;
+
+        public EmberPosition(double x, double y, double height)
+        {
+            X = x;
+            Y = y;
+            Height = height;
+        }
+    }
+
+    public struct EmberLanding
+    {
+        public EmberFlight Flight;
+        public Cell2 Target;
+        public bool Lit;
+
+        public bool CanLight(double flammability)
+        {
+            return Flight.Roll < RM_EmberKernel.IgnitionChance(Flight.RemainingHeat, flammability);
+        }
+    }
+
+    public struct EmberSourceSchedule
+    {
+        public int WhenTick;
+        public Cell2 Cell;
+        public double BornTick;
+    }
+
+    public struct EmberSnapshot
+    {
+        public double DriftScale;
+        public double WindX;
+        public double WindY;
+        public long NextSerial;
+        public ulong RngState;
+        public List<EmberFlight> Flights;
+        public List<EmberSourceSchedule> Sources;
+    }
+
+    public sealed class RM_EmberKernel
+    {
+        public const int EmissionIntervalTicks = IgnitionMath.TicksPerSecond;
+
+        public double DriftScale { get; }
+        public double WindX { get; set; }
+        public double WindY { get; set; }
+        public DeterministicRng Rng { get; private set; }
+        public Dictionary<long, EmberFlight> Flights { get; } = new Dictionary<long, EmberFlight>();
+        public HashSet<Cell2> Spots { get; } = new HashSet<Cell2>();
+
+        private readonly MinHeap<EmberSourceSchedule> _sources;
+        private readonly MinHeap<ArrivalEntry> _arrivals;
+        private long _nextSerial;
+
+        private struct ArrivalEntry
+        {
+            public int LandsTick;
+            public long Serial;
+        }
+
+        public RM_EmberKernel(ulong seed = 10011UL, double driftScale = 1.0)
+        {
+            DriftScale = driftScale;
+            Rng = new DeterministicRng(seed);
+            _sources = new MinHeap<EmberSourceSchedule>(CompareSource);
+            _arrivals = new MinHeap<ArrivalEntry>(CompareArrival);
+        }
+
+        private static int CompareSource(EmberSourceSchedule a, EmberSourceSchedule b)
+        {
+            int c = a.WhenTick.CompareTo(b.WhenTick);
+            if (c != 0) return c;
+            c = a.Cell.CompareTo(b.Cell);
+            if (c != 0) return c;
+            return a.BornTick.CompareTo(b.BornTick);
+        }
+
+        private static int CompareArrival(ArrivalEntry a, ArrivalEntry b)
+        {
+            int c = a.LandsTick.CompareTo(b.LandsTick);
+            return c != 0 ? c : a.Serial.CompareTo(b.Serial);
+        }
+
+        public bool HasAirborneFlights => Flights.Count > 0;
+
+        /// <summary>Exact port of sim/embers.py::source_heat.</summary>
+        public static double SourceHeat(BurnRecord burn, double dryness, double tick)
+        {
+            FuelCatalog.TryGetProfile(burn.Fuel, out FuelProfile profile);
+            FuelCatalog.TryGetProfile(FuelKind.Dry, out FuelProfile dryProfile);
+            double maturity = -IgnitionMath.ExpM1(-(tick - burn.Born) / 1500.0);
+            double fuelHeat = 0.6 + 0.4 * profile.Duration / dryProfile.Duration;
+            double remainingFuel = -IgnitionMath.ExpM1(-(burn.Ends - tick) / 240.0);
+            double size = burn.StartsAt + (1.75 - burn.StartsAt) * maturity;
+            return fuelHeat * (0.08 + 0.92 * dryness) * size * remainingFuel;
+        }
+
+        /// <summary>Exact port of sim/embers.py::ember_rate.</summary>
+        public static double EmberRate(double heat, double windStrength)
+        {
+            return (0.45 + 0.55 * heat) * (1.0 + 0.055 * windStrength);
+        }
+
+        /// <summary>Exact port of sim/embers.py::flight_seconds.</summary>
+        public static double FlightSeconds(double heat)
+        {
+            return 0.15 + 0.73 * heat;
+        }
+
+        /// <summary>Exact port of sim/embers.py::drift_speed.</summary>
+        public static double DriftSpeed(double windStrength)
+        {
+            if (windStrength <= 0.0) return 0.0;
+            return 10.5 * Math.Pow(windStrength / 24.0, 3.1);
+        }
+
+        /// <summary>Exact port of sim/embers.py::drift.</summary>
+        public static Vec2 DriftStep(WindSample wind)
+        {
+            double speed = DriftSpeed(wind.Strength) * IgnitionMath.StepTicks / IgnitionMath.TicksPerSecond;
+            Vec2 wv = wind.UnitVector;
+            return new Vec2(wv.X * speed, wv.Y * speed);
+        }
+
+        /// <summary>Exact port of sim/embers.py::ignition_chance.</summary>
+        public static double IgnitionChance(double heat, double flammability)
+        {
+            if (heat <= 0.0 || flammability <= 0.0) return 0.0;
+            double h2 = heat * heat;
+            return -IgnitionMath.ExpM1(-0.95 * h2 * h2 * flammability);
+        }
+
+        /// <summary>Exact port of sim/embers.py::EmberField.coordinates.</summary>
+        public static EmberPosition Coordinates(EmberFlight flight, double tick, double windX, double windY)
+        {
+            double span = flight.LandsTick - flight.LaunchedTick;
+            double part = span > 0.0 ? (tick - flight.LaunchedTick) / span : 1.0;
+            double height = (1.0 - part) * (0.15 + 4.0 * part * (0.25 + 0.7 * flight.Heat));
+            double x = flight.Source.X + windX - flight.WindXAtLaunch + part * flight.ScatterX;
+            double y = flight.Source.Y + windY - flight.WindYAtLaunch + part * flight.ScatterY;
+            return new EmberPosition(x, y, height);
+        }
+
+        public EmberPosition PositionOf(EmberFlight flight, double tick)
+        {
+            return Coordinates(flight, tick, WindX, WindY);
+        }
+
+        /// <summary>Exact port of sim/embers.py::EmberField.project.</summary>
+        public EmberPosition ProjectLanding(EmberFlight flight, double currentTick, WindSample steadyWind)
+        {
+            Vec2 d = DriftStep(steadyWind);
+            double steps = (flight.LandsTick - currentTick) / IgnitionMath.StepTicks * DriftScale;
+            return Coordinates(flight, flight.LandsTick, WindX + steps * d.X, WindY + steps * d.Y);
+        }
+
+        public void RegisterFireSource(int currentTick, Cell2 cell, BurnRecord burn)
+        {
+            int phases = EmissionIntervalTicks / IgnitionMath.StepTicks;
+            int raw = (53 * cell.X + 97 * cell.Y) % phases;
+            if (raw < 0) raw += phases;
+            int phase = 1 + raw;
+            _sources.Push(new EmberSourceSchedule
+            {
+                WhenTick = currentTick + phase * IgnitionMath.StepTicks,
+                Cell = cell,
+                BornTick = burn.Born,
+            });
+        }
+
+        public EmberFlight Launch(int currentTick, Cell2 source, double heat, string cause = "ember", string actorId = "unknown")
+        {
+            double duration = FlightSeconds(heat) * Rng.Uniform(0.70, 1.30);
+            int durationTicks = (int)Math.Ceiling(duration * IgnitionMath.TicksPerSecond / IgnitionMath.StepTicks) * IgnitionMath.StepTicks;
+            if (durationTicks < IgnitionMath.StepTicks) durationTicks = IgnitionMath.StepTicks;
+
+            long serial = _nextSerial++;
+            var flight = new EmberFlight
+            {
+                Serial = serial,
+                Source = source,
+                LaunchedTick = currentTick,
+                LandsTick = currentTick + durationTicks,
+                Heat = heat,
+                ScatterX = Rng.Uniform(-0.88, 0.88),
+                ScatterY = Rng.Uniform(-0.88, 0.88),
+                WindXAtLaunch = WindX,
+                WindYAtLaunch = WindY,
+                Roll = Rng.NextDouble(),
+                Cause = string.IsNullOrEmpty(cause) ? "ember" : cause,
+                ActorId = string.IsNullOrEmpty(actorId) ? "unknown" : actorId,
+            };
+            Flights[serial] = flight;
+            _arrivals.Push(new ArrivalEntry { LandsTick = flight.LandsTick, Serial = serial });
+            return flight;
+        }
+
+        /// <summary>Inject a specific flight (used by tests and reload fixtures).</summary>
+        public void AddFlight(EmberFlight flight)
+        {
+            if (flight.Serial >= _nextSerial) _nextSerial = flight.Serial + 1;
+            Flights[flight.Serial] = flight;
+            _arrivals.Push(new ArrivalEntry { LandsTick = flight.LandsTick, Serial = flight.Serial });
+        }
+
+        public void Step(
+            IIgnitionMap map,
+            RM_FireEdgeKernel fireEdge,
+            int currentTick,
+            WindSample windBefore,
+            WindSample windNow,
+            RM_IgnitionSettingsData settings = null,
+            Action<EmberLanding> onLanding = null,
+            Func<EmberFlight, double, double> ignitionChanceOverride = null)
+        {
+            // Embers ride the movingFireEnabled switch (plan.md §Settings).
+            // When OFF, launch no new embers and let any already-airborne flights clear safely without igniting.
+            bool enabled = settings == null || settings.MovingFireEnabled;
+
+            if (_sources.Count == 0 && _arrivals.Count == 0)
+                return;
+
+            Vec2 driftDelta = DriftStep(windBefore);
+            WindX += driftDelta.X * DriftScale;
+            WindY += driftDelta.Y * DriftScale;
+
+            while (_arrivals.Count > 0 && _arrivals.Peek().LandsTick <= currentTick)
+            {
+                ArrivalEntry entry = _arrivals.Pop();
+                if (!Flights.TryGetValue(entry.Serial, out EmberFlight flight))
+                    continue;
+                Flights.Remove(entry.Serial);
+
+                EmberPosition pos = PositionOf(flight, currentTick);
+                var target = new Cell2(
+                    (int)Math.Round(pos.X, MidpointRounding.ToEven),
+                    (int)Math.Round(pos.Y, MidpointRounding.ToEven));
+
+                bool lit = false;
+                if (enabled && fireEdge.IsAvailable(map, target))
+                {
+                    double flam = IgnitionMath.FlammabilityAt(map, target);
+                    double chance = ignitionChanceOverride != null
+                        ? ignitionChanceOverride(flight, flam)
+                        : IgnitionChance(flight.RemainingHeat, flam);
+                    if (flight.Roll < chance)
+                    {
+                        lit = fireEdge.Light(
+                            map,
+                            target,
+                            currentTick,
+                            windNow,
+                            0.1,
+                            flight.Cause,
+                            flight.ActorId,
+                            (cell, burn) => RegisterFireSource(currentTick, cell, burn));
+                        if (lit)
+                            Spots.Add(target);
+                    }
+                }
+
+                onLanding?.Invoke(new EmberLanding { Flight = flight, Target = target, Lit = lit });
+            }
+
+            while (_sources.Count > 0 && _sources.Peek().WhenTick <= currentTick)
+            {
+                EmberSourceSchedule sched = _sources.Pop();
+                if (!enabled)
+                    continue;
+                if (!fireEdge.Fires.TryGetValue(sched.Cell, out BurnRecord burn) || burn.Born != sched.BornTick)
+                    continue;
+
+                double heat = SourceHeat(burn, map.DrynessAt(sched.Cell), sched.WhenTick);
+                double stop = Math.Exp(-EmberRate(heat, windNow.Strength) * EmissionIntervalTicks / IgnitionMath.TicksPerSecond);
+                double draw = Rng.NextDouble();
+                while (draw > stop)
+                {
+                    Launch(currentTick, sched.Cell, heat, burn.Cause, burn.ActorId);
+                    draw *= Rng.NextDouble();
+                }
+
+                if (sched.WhenTick + EmissionIntervalTicks < burn.Ends)
+                {
+                    _sources.Push(new EmberSourceSchedule
+                    {
+                        WhenTick = sched.WhenTick + EmissionIntervalTicks,
+                        Cell = sched.Cell,
+                        BornTick = sched.BornTick,
+                    });
+                }
+            }
+        }
+
+        public EmberSnapshot SaveState()
+        {
+            var flights = new List<EmberFlight>(Flights.Values);
+            flights.Sort((a, b) => a.Serial.CompareTo(b.Serial));
+            return new EmberSnapshot
+            {
+                DriftScale = DriftScale,
+                WindX = WindX,
+                WindY = WindY,
+                NextSerial = _nextSerial,
+                RngState = Rng.State,
+                Flights = flights,
+                Sources = _sources.SnapshotItems(),
+            };
+        }
+
+        public void LoadState(EmberSnapshot snap)
+        {
+            WindX = snap.WindX;
+            WindY = snap.WindY;
+            _nextSerial = snap.NextSerial;
+            Rng = new DeterministicRng(snap.RngState);
+
+            Flights.Clear();
+            _arrivals.Clear();
+            if (snap.Flights != null)
+            {
+                for (int i = 0; i < snap.Flights.Count; i++)
+                {
+                    EmberFlight f = snap.Flights[i];
+                    Flights[f.Serial] = f;
+                    _arrivals.Push(new ArrivalEntry { LandsTick = f.LandsTick, Serial = f.Serial });
+                }
+            }
+
+            _sources.Clear();
+            if (snap.Sources != null)
+                _sources.RebuildFrom(snap.Sources);
+        }
+    }
+}

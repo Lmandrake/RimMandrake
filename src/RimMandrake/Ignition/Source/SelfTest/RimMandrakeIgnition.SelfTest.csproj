@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Offline pure-C# kernel test harness for RimMandrake: Ignition (T_KERNEL_AND_CENSUS).
+    Plain net8.0, ZERO RimWorld/Verse/UnityEngine references: ../Kernel/*.cs are the PRODUCTION
+    files compiled directly. A `using Verse;` in any kernel file breaks this build immediately.
+    Run via:
+      python3 src/RimMandrake/Ignition/selftest_ignition.py
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RimMandrakeIgnition.SelfTest</AssemblyName>
+    <RootNamespace>RimMandrake.Ignition.SelfTest</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Kernel\RM_IgnitionTypes.cs" />
+    <Compile Include="..\Kernel\RM_IgnitionSettingsData.cs" />
+    <Compile Include="..\Kernel\RM_WindKernel.cs" />
+    <Compile Include="..\Kernel\RM_FireEdgeKernel.cs" />
+    <Compile Include="..\Kernel\RM_EmberKernel.cs" />
+    <Compile Include="..\Kernel\RM_PlumeKernel.cs" />
+    <Compile Include="..\Kernel\RM_RoomExchangeKernel.cs" />
+    <Compile Include="..\Kernel\RM_IgnitionContractsKernel.cs" />
+    <Compile Include="FakeWorld.cs" />
+    <Compile Include="KernelTests.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

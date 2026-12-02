@@ -1,0 +1,90 @@
+// Pure C# Mod Settings data model for RimMandrake.Ignition (zero Verse/Unity dependencies).
+// Mirrors every on/off switch and tuning control in design/concepts/Ignition/plan.md §Settings, save and load.
+// Defaults equal the shipped behaviour (all major feature toggles ON).
+// With all toggles OFF, every kernel still runs cleanly as a deterministic safe baseline / no-op.
+using System;
+
+namespace RimMandrake.Ignition
+{
+    public sealed class RM_IgnitionSettingsData
+    {
+        // Plain on/off switches (all default ON per plan.md §Settings, save and load).
+        // Embers ride movingFireEnabled ("Embers ride the moving fire switch. When fire is on, every fire has them.")
+        public bool WindEnabled = true;
+        public bool MovingFireEnabled = true;
+        public bool FireWeatherEnabled = true;
+        public bool FireOrdersEnabled = true;
+        public bool HotWallsEnabled = true;
+        public bool SmokeAndVentilationEnabled = true;
+        public bool BreathingAndEyesEnabled = true;
+        public bool SmokeCoverEnabled = true;
+        public bool GasDriftAndFansEnabled = true;
+        public bool BlastAftermathEnabled = true;
+        public bool AshEnabled = true;
+        public bool RedSunEnabled = true;
+        public bool ShimmerEnabled = true;
+
+        // Tuning controls (defaults equal the shipped behaviour).
+        public float WindStrengthScale = 1.0f;
+        public bool PrevailingBearingOverrideEnabled = false;
+        public float PrevailingBearingDegrees = 0.0f;
+        public float PrevailingBearingBias = 0.35f;
+        public float SmokeDangerScale = 1.0f;
+        public float VentilationScale = 1.0f;
+        public float ShimmerStrength = 1.0f;
+
+        public static RM_IgnitionSettingsData ShippedDefaults()
+        {
+            return new RM_IgnitionSettingsData();
+        }
+
+        public static RM_IgnitionSettingsData AllOff()
+        {
+            return new RM_IgnitionSettingsData
+            {
+                WindEnabled = false,
+                MovingFireEnabled = false,
+                FireWeatherEnabled = false,
+                FireOrdersEnabled = false,
+                HotWallsEnabled = false,
+                SmokeAndVentilationEnabled = false,
+                BreathingAndEyesEnabled = false,
+                SmokeCoverEnabled = false,
+                GasDriftAndFansEnabled = false,
+                BlastAftermathEnabled = false,
+                AshEnabled = false,
+                RedSunEnabled = false,
+                ShimmerEnabled = false,
+                WindStrengthScale = 1.0f,
+                PrevailingBearingOverrideEnabled = false,
+                PrevailingBearingDegrees = 0.0f,
+                PrevailingBearingBias = 0.35f,
+                SmokeDangerScale = 1.0f,
+                VentilationScale = 1.0f,
+                ShimmerStrength = 0.0f,
+            };
+        }
+
+        public RM_IgnitionSettingsData Clone()
+        {
+            return (RM_IgnitionSettingsData)MemberwiseClone();
+        }
+
+        public bool AnyFeatureEnabled()
+        {
+            return WindEnabled
+                || MovingFireEnabled
+                || FireWeatherEnabled
+                || FireOrdersEnabled
+                || HotWallsEnabled
+                || SmokeAndVentilationEnabled
+                || BreathingAndEyesEnabled
+                || SmokeCoverEnabled
+                || GasDriftAndFansEnabled
+                || BlastAftermathEnabled
+                || AshEnabled
+                || RedSunEnabled
+                || ShimmerEnabled;
+        }
+    }
+}
