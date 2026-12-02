@@ -10,6 +10,8 @@
 .gatecheck_*/
 # --- PINS (managed by transient_pin.py; edit with it, one pin per line) ---
 !/PUSH_REFUSALS_7DAY_2026-11-06.md
+!/WB-FeverWood/RM_Brathek_north.png
+!/WB-FeverWood/RM_Brathek_north_reseat_card.png
 !/afk_2026-10-17/titanoslime_gates_result.json
 !/apply83_entry_count_2026-11-19.txt
 !/art_enact_2026-10-19.md
