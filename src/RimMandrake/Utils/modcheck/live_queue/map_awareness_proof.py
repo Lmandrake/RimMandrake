@@ -217,6 +217,8 @@ def v_A7(d):
 
 def v_A8(d):
     row = d.get("row")
+    if not row and (d.get("tool") or {}).get("fired") is False:
+        return 1, "%s returned false but the installed recorder journaled no row" % (d.get("def") or "incident")
     if not row:
         return 2, "no worker-false incident found among %s: %s" % (FAIL_CANDIDATES, d.get("why"))
     f = []
@@ -571,7 +573,7 @@ def g_A8(L):
             rows = [r for r in L.journal_since(seq) if r.get("def") == cand]
             if rows:
                 return {"row": rows[-1], "tool": t}
-            return {"why": "%s did not fire but has no journal row" % cand, "row": None}
+            return {"why": "%s did not fire but has no journal row" % cand, "row": None, "tool": t, "def": cand}
     return {"why": "; ".join(tried)}
 
 
