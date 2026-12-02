@@ -228,6 +228,7 @@ def main(argv=None):
         a.river = a.river or "%d,%d,%d,%d" % (ox + 30, oz, ox + 40, oz)
         a.lake = a.lake or "%d,%d,%d,%d" % (ox + 30, oz + 10, ox + 50, oz + 10)
         a.sea = a.sea or "%d,%d,%d,%d" % (ox + 30, oz + 20, ox + 36, oz + 20)
+    site_failed = False
     if not a.mock:
         # the plots must be bare, undug, unroofed ground: on a fresh rainforest map every BUILD was refused 'must start on
         # solid, undug ground with nothing built on it' (trees/plants on the anchors) - live 2026-10-19, first live run
@@ -240,7 +241,8 @@ def main(argv=None):
             V.prepare_site(B, rect, site_rows, "suspension_site")
         bad = [r for r in site_rows if r.get("status") not in (None, "PASS")]
         if bad:
-            row("SB_site_ready", "UNMEASURED", {"rect": rect, "site": bad[:3]})
+            row("SB_site_ready", "UNMEASURED", {"rect": rect, "site": bad[:3]}, cls="SITE")
+            site_failed = True
             only = set()            # unprepared ground: every section would measure the site, not the mod (review 2026-10-20)
     ctx = dict(args=a, B=B, P=P, xz=xz, row=row, proof=proof, stage=stage, dig=dig, spawn=spawn, pawns_by_id=pawns_by_id, ticks=ticks, settle_reach=settle_reach, ox=ox, oz=oz)
     for name in SECTIONS:
@@ -255,6 +257,9 @@ def main(argv=None):
         mock_bad = [r["id"] for r in rows if r["detail"].get("mock") != "PASS" and not r["detail"].get("owed")]
         print("MOCK: suspension bridge proof: %d rows, mock verdicts not PASS: %s -> %s" % (len(rows), mock_bad or "none", out))
         return 1 if mock_bad else 0
+    if site_failed:
+        print("suspension bridge proof: site not prepared -> UNMEASURED (exit 2) -> %s" % out)
+        return 2
     print("suspension bridge proof: %d rows, %d FAIL -> %s" % (len(rows), len(bad), out))
     return 1 if bad else 0
 
@@ -1147,7 +1152,7 @@ class FakeBridge(object):
             self.knock = getattr(self, "knock", 0) + 1
             return "KNOCK trials=20 fell=%d railed=%s edge=True" % ((5, "False") if self.knock == 1 else (0, "True"))
         if m == "ProofSwing":
-            z = FakeBridge.ox + 12
+            z = FakeBridge.floor_z + 12
             return "SWING " + " ".join("%d,%d@%d" % (FakeBridge.ox + i, z, 100 + 20 * i) for i in range(1, 5))
         if m == "ProofVanillaBridge":
             return "VANILLA accepted=False reason=Use a suspension bridge over dug ground"

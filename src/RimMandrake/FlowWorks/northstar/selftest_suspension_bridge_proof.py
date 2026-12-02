@@ -149,6 +149,37 @@ def main():
         got = verdicts("jetstays", "jetty", static=lambda self, m, a: ostat(self, m, a).replace("SPAN none", "SPAN tier=steel load=1 rating=120 state=Over decks=2") if m == "ProofSpan" else ostat(self, m, a))
         if got.get("JET_overload_drops_whole_at_root") != "FAIL":
             fails.append("over-correction: jetty Over but decks stand reads %s, want FAIL" % got.get("JET_overload_drops_whole_at_root"))
+        # non-square --origin (ox != oz): FakeBridge.ProofSwing must use floor_z, not ox
+        orig_out = os.path.join(d, "asym_origin.json")
+        rc_asym, _ = run(["--mock", orig_out, "--origin", "120,140", "--only", "posts"])
+        if rc_asym != 0:
+            fails.append("--mock --origin 120,140 --only posts exited %s, want 0" % rc_asym)
+        # unprepared live site: prepare_site failing skips all sections and must exit 2 (UNMEASURED), never 0 (PASS)
+        import types
+        import driver_stamp as _ds
+        fake_ph = types.ModuleType("proof_hose")
+        fake_ph.PB = lambda: SBP.FakeBridge()
+        saved_ph = sys.modules.get("proof_hose")
+        saved_st = _ds.stamp
+        saved_v = (SBP.V._wait_playing, SBP.V.site_calm, SBP.V.prepare_site)
+        sys.modules["proof_hose"] = fake_ph
+        _ds.stamp = lambda res, call: None
+        SBP.V._wait_playing = lambda B, leave_s=0: (True, None)
+        SBP.V.site_calm = lambda B: {"ok": True}
+        SBP.V.prepare_site = lambda B, rect, rows, rid: rows.append({"id": rid, "status": "UNMEASURED", "why": "blocked"})
+        site_out = os.path.join(d, "site_fail.json")
+        try:
+            rc_site, _ = run([site_out, "--only", "posts"])
+        finally:
+            if saved_ph is None:
+                sys.modules.pop("proof_hose", None)
+            else:
+                sys.modules["proof_hose"] = saved_ph
+            _ds.stamp = saved_st
+            SBP.V._wait_playing, SBP.V.site_calm, SBP.V.prepare_site = saved_v
+        site_rows_out = json.load(open(site_out, encoding="utf-8"))["rows"]
+        if rc_site != 2 or [r["id"] for r in site_rows_out] != ["SB_site_ready"] or site_rows_out[0]["status"] != "UNMEASURED":
+            fails.append("unprepared site: rc=%s rows=%s, want rc=2 with only SB_site_ready UNMEASURED" % (rc_site, site_rows_out))
     # UND_crush reads harm by (def, part), count and severity, never by the hediff count (visit 7: 6 before, 6 after)
     H = lambda d, p, s=0.5: {"def": d, "part": p, "severity": s}  # noqa: E731
     base = [H("Scratch", "Finger"), H("Cut", "Finger"), H("Scar", "Torso"), H("Bruise", "Leg"), H("Cut", "Arm"), H("Gunshot", "Hand")]
