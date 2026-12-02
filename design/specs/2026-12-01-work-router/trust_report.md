@@ -1,6 +1,8 @@
 # Work router trust report
 
-The ticket remains open. The offline tests run the router, Workshop send lock, pickup checks and end reconciler. They supply their own clock, load, allowance, transport and outcome records. The live acceptance condition is a clean eight-ticket soak through both machines and both providers. The soak section gives the observed reading.
+Eight distinct production tickets reached published outcomes through the whole-job router on Archmagi and SteveDesktop. Each had a successful runner receipt, one Conductor end notice and a returned clone. The [completed soak](#completed-soak) lists the exact attempts. The Work Desktop route has an offline pickup and return reading. Its live readiness and pickup remain unmeasured.
+
+The offline tests run the router, Workshop send lock, pickup checks and end reconciler with their own clock, load, allowance, transport and outcome records. The December 1 and Round 2 records below describe the work at each checkpoint.
 
 ## Round 2 regressions
 
@@ -89,6 +91,10 @@ The hold repair landed at `442f50800e2c`. On Archmagi the live ledger and contro
 The core route landed at `9724a14dc642`, receipt and transfer recovery at `679f38da8368`, the live screen, replay and watcher exclusion check at `e6512b2d76f3`, and the 60-hour guard at `15f47539451e`. The core used the publish door's selected dependency suite. The later code commits kept whole-tree checks and cite their directly run scoped suites in their publication trailers.
 
 The mutation run reinstated the word hold and load void, skipped the queue drain, end line, showing copy and file release, hid the Work Desktop destination, skipped the authority round trip and same-key retry, opened the load brake, removed the screen and replay rows, and restored the old deadline. Each matching check failed through its own assertion.
+
+The first run's original red outputs and mutation runs are in
+`/home/mandrake/rm/runs/conductor_jobs/d50db20fc4304c278a57f718b661fce2/events.jsonl`
+on SteveDesktop.
 
 ## Offline state sweep
 
@@ -212,7 +218,7 @@ The 02:12 PST census returned 91 offers including provider orders, 27 with check
 - The Conductor reads the result. This is his intended job at the end.
 - A real `pipe off item:<ID>` from before the router is still the authority of whoever set it. A route uses the Workshop's own claim for its job-owned exclusion. An equivalent control-store switch needs an atomic acquire-if-absent operation and a pickup exemption scoped to the owning attempt. The held `control.py` and starter files are outside this job's edit scope.
 - Work Desktop needs to publish `whole_job_room.json` with protocol 1, a fresh epoch, measured load and cores, and readiness. Protocol 1 means the worker can recheck current authority before taking a job, respect the declared file block, and publish `jobs/<attempt>/receipt.json` with the matching attempt and lifecycle state. `DONE.md` carries the result. Its worker has a separate assigned ticket.
-- SteveDesktop needs the Antigravity CLI installed on its user PATH and its operator to complete Antigravity CLI sign-in in that WSL user session so the sign-in marker exists.
+- The owner's December 2 order reserves SteveDesktop for Codex. Gemini runs on Archmagi or on Work Desktop when its worker reports room.
 - This run returned its own pre-existing hands-off block with the report. Its legacy launch preceded the router's automatic file custody.
 
 ### Round 2 custody and worker evidence
@@ -229,3 +235,57 @@ The 02:12 PST census returned 91 offers including provider orders, 27 with check
 - A transfer that times out stays pending for the applied tick. The offline recovery test saves state between the timeout and resumed transfer and shows that file custody and the item claim have already returned.
 - The result reader recovered three ember image paths (MEASURED) from the old SteveDesktop result. The published `fetch_showing` ran from Archmagi, read one of them from SteveDesktop over SSH into a temporary directory, and matched all 54,176 bytes (MEASURED by file length and SHA-256) against the existing Archmagi copy. That is live transport evidence for a historical showing.
 - A destination's reported load and a later pickup are different observations. The router retains the machine's original line. The evening trace has no paired CPU readings by job kind.
+
+## Completed soak
+
+The final census includes the Conductor's subsequent production sends after the two dedicated soak jobs.
+Each row below is a distinct ticket. The machine named in the end notice held a successful `done.json`
+with a freed clone. Archmagi recorded exactly one `slender job ended` notice for that unit and named the
+same result file. Each work commit is an ancestor of production `origin/main`. Its ledger close names
+that commit or a later commit that contains it.
+
+| Ticket | Host and provider | Unit suffix | Work on main | End, PST |
+| --- | --- | --- | --- | --- |
+| `RIMMANDRAKE_FIX_CARD_CAPTURE_FIXTURE_ON_STEVEDESKTOP` | SteveDesktop, Codex | `15952a7f573c4a88bc33ff981dba33a6` | `ade5abca8089` | 01:23:54 |
+| `RIMMANDRAKE_SKIP_FLAGGED_FILES_IN_SYNCHRONOUS_FRESH_READS` | Archmagi, Codex | `09fa2f5cdea148d9b89070961f732317` | `ae2d238be4e2` | 02:45:43 |
+| `RIMMANDRAKE_PRESERVE_UNREADABLE_LEDGER_WHEN_FILTERING_CLAIMS` | SteveDesktop, Codex | `bd4c2e20ca754ba6b48419f1ab73f2be` | `8fb86009d8f9` | 03:11:41 |
+| `RIMMANDRAKE_STOP_LAUNCHING_RUNS_THE_MOD_OFF_STOP_ENDS_AT_ONCE` | SteveDesktop, Codex | `38db1449842a421ea47588ae6d515f63` | `1b7d94056c72` | 05:31:01 |
+| `RIMMANDRAKE_ADMIT_CLAUDE_MODELS_THROUGH_AGY_LANE_REFUSES_OPUS` | Archmagi, Gemini | `26f3588b769f407ab44086c8c785dab7` | `c10c91066974` | 09:54:14 |
+| `RIMMANDRAKE_FIX_BRIDGE_REVIEW_PYTHON_FINDINGS_UNREAD_SINCE_DEC_ONE` | Archmagi, Gemini | `57f39f121da0432492d19703a996a52b` | `8e3831ede2f3` | 11:46:25 |
+| `RIMMANDRAKE_LAND_HOLD_READ_DOOR_CLIENT_BRANCH_BY_READER` | SteveDesktop, Codex | `165300b9ee604954a7b79ba963d29518` | `fd98a0b59ddb` | 12:10:06 |
+| `RIMMANDRAKE_FIX_CONTROL_STORE_REVIEW_FINDINGS_UNREAD_SINCE_DEC_ONE` | Archmagi, Gemini | `27ce1a80ae614abbb7565381b90d96a4` | `1f79ce434dff` | 12:37:43 |
+
+All three Gemini receipts record `gemini-4-neon-high`. These eight verify the production route on both
+WSL hosts. The earlier check-only restarts, the test-remote build, ongoing art parents and the scratch
+reaper installation are outside this count. The later SteveDesktop receipt confirms that the
+previously unresolved `bd4c2e20` attempt completed on the same identity after the snapshot repair
+`d2e37b7721`.
+
+The source records are the `done.json` files under `/home/mandrake/rm/runs/conductor_jobs/<unit suffix>/`
+on the named host, the ledger closure events and Archmagi's
+`/mnt/d/ClaudeWork/rimmandrake/conductor/log.md`. The cross-host verification is in
+`/home/mandrake/rm/runs/conductor_jobs/18e8ba545e734d3d988eea6f7e31d788/soak_evidence.json`
+on SteveDesktop.
+
+## December 2 follow-up regressions
+
+| Promise | Red before the repair | Passing reading |
+| --- | --- | --- |
+| `pinned_provider_unavailable_refuses_before_claim` | An explicit SteveDesktop Gemini send returned `queued` with no attempt and could never start. | The pinned send refuses before a claim. A confirmed missing provider on a permitted pinned WSL host also refuses. Load, disk and unread probes retain the wait. |
+| `withdraw_releases_only_an_unstarted_route` | `withdraw --help` exited 2 and the lane had no withdrawal command. | The command on either host goes through the Archmagi Workshop lock. A queued direct route with no outstanding attempt returns its file block and claim. A sent attempt and a failed file release preserve custody. |
+| `idle_worker_advertises_whole_job_room` | An ordinary Work Desktop worker pass reported `idle` and the router could read no room file. | The idle pass publishes a protocol 1 load and core reading after sign-in, sync, stop and hold checks. It refreshes the measured notice before it expires. The test reads the landed notice through the router's real reader. |
+
+The December 2 offline rerun covers the original 840 regions. The idle Work Desktop change
+landed at `45167a0b8b50`. The worker suite passed 34 checks and the whole-worker suite passed
+9, including publication to a local Git origin with a fake load reading. Archmagi could read
+the worker status at 12:45 PST and found no published `whole_job_room.json`. A live Work Desktop
+pickup requires a fresh notice from its own process. Its user session and launchd state were
+unreadable from the allowed direction of the channel.
+
+The two withdrawal regressions passed on the local repair. An independently prepared Work Desktop
+branch `5c9090520007` covers the same issue. Its assigned reader is landing that branch, so the local
+overlap was held back. The production withdrawal evidence belongs to that landing.
+
+Workshop custody and file-block release are exercised in the regression tests and produced automatic
+returns in the soak. The proposed control-store item switch with an attempt token is a further
+coordination change. The soak did not exercise that contract.
