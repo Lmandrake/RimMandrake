@@ -41,6 +41,10 @@ check("setting off: UNMEASURED", W.travel_free_verdict(T("PITTRAVEL pawn=x free=
 check("thrown: duck clean, person hurt: PASS", W.thrown_verdict([], ["Bruise"], True)[0] == "PASS")
 check("can-fail thrown: duck hurt: FAIL", W.thrown_verdict(["Bruise"], ["Bruise"], True)[0] == "FAIL")
 check("thrown control unhurt = blind read: UNMEASURED", W.thrown_verdict([], [], True)[0] == "UNMEASURED")
+check("thrown: duck RM_PitExposure only is not a fall injury: PASS",
+      W.thrown_verdict(["RM_PitExposure"], ["Bruise", "RM_PitExposure"], True) == ("PASS", "MOD"))
+check("thrown: control RM_PitExposure only = blind read: UNMEASURED/HARNESS",
+      W.thrown_verdict([], ["RM_PitExposure"], True) == ("UNMEASURED", "HARNESS"))
 check("tanks: held, nothing moved: PASS", W.tanks_verdict([10, 40, 80], [10, 40, 80], [100, 100, 100])[0] == "PASS")
 check("can-fail tanks: leveled: FAIL", W.tanks_verdict([10, 40, 80], [40, 40, 50], [100, 100, 100])[0] == "FAIL")
 check("can-fail tanks: units lost: FAIL", W.tanks_verdict([10, 40, 80], [40, 40, 40], [100, 100, 100])[0] == "FAIL")
@@ -93,6 +97,8 @@ EXPECT = {"": {}, "no_worker": {"COVER_DECON_DROPS_RIDER": ("UNMEASURED", "SITE"
           "port_shared": {"PORTS_ONE_HOSE_PER_SIDE": ("FAIL", "MOD")},
           "corner_couples": {"PORTS_CORNER_REFUSED": ("FAIL", "MOD")},
           "no_lay": {"PORTS_ONE_HOSE_PER_SIDE": ("UNMEASURED", "SITE"), "PORTS_CORNER_REFUSED": ("UNMEASURED", "SITE")}}
+check("every FakeBridge fault has an expectation",
+      sorted((set(EXPECT) - {""}) | {"no_proofs"}) == sorted(W.FakeBridge.FAULTS))
 tmp = tempfile.mkdtemp()
 for fault, want in EXPECT.items():
     out = os.path.join(tmp, "wg_%s.json" % (fault or "clean"))
@@ -101,14 +107,20 @@ for fault, want in EXPECT.items():
     import io
     with contextlib.redirect_stdout(io.StringIO()):
         W.main(argv)
-    got = {r["id"]: (r["detail"].get("mock"), r["class"]) for r in json.load(open(out))["rows"]}
+    with open(out, encoding="utf-8") as fh:
+        res_rows = json.load(fh)["rows"]
+    got = {r["id"]: (r["detail"].get("mock"), r["class"]) for r in res_rows}
     bad = {k: v for k, v in got.items() if v[0] != "PASS"}
-    check("mock %-14s -> %s" % (fault or "clean", want or "all PASS"), bad == want and all(r["status"] == "SKIP" for r in json.load(open(out))["rows"]))
+    check("mock %-14s -> %s" % (fault or "clean", want or "all PASS"),
+          len(res_rows) == len(W.ROW_IDS) and bad == want and all(r["status"] == "SKIP" for r in res_rows))
 out = os.path.join(tmp, "wg_np.json")
 with contextlib.redirect_stdout(io.StringIO()):
     W.main(["--mock", out, "--mock-faults", "no_proofs"])
+with open(out, encoding="utf-8") as fh:
+    np_rows = json.load(fh)["rows"]
 check("no_proofs: every row UNMEASURED/HARNESS, none FAIL",
-      all(r["detail"].get("mock") == "UNMEASURED" and r["class"] == "HARNESS" for r in json.load(open(out))["rows"]))
+      len(np_rows) == len(W.ROW_IDS)
+      and all(r["detail"].get("mock") == "UNMEASURED" and r["class"] == "HARNESS" for r in np_rows))
 
 # ---- the PONDS rig geometry (P4, 2026-10-22: three belt runs read linked=False, moves=0 on the tank layout)
 check("pond rig: the shipped layout makes one link (no problems)", W.pond_rig_problems(W.POND_RIG) == [])
