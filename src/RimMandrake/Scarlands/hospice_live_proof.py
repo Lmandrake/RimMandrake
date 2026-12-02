@@ -55,9 +55,12 @@ def swap_live(c):
     extra = r.get("extra")
     if not isinstance(extra, dict) or not extra.get("thingClass"):
         raise Blind("get_def %s carries no ThingDef extra block: %r" % (CRADLE, str(r)[:200]))
-    exts = extra.get("modExtensions") or []
+    if "modExtensions" not in extra:
+        raise Blind("get_def %s extra lacks modExtensions key: %r" % (CRADLE, str(r)[:200]))
+    raw_exts = extra["modExtensions"]
+    exts = [] if raw_exts is None else raw_exts
     if not isinstance(exts, list):
-        raise Blind("get_def %s modExtensions is not a list: %r" % (CRADLE, exts))
+        raise Blind("get_def %s modExtensions is not a list: %r" % (CRADLE, raw_exts))
     return SWAP_EXT in exts
 
 
