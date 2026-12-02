@@ -18,6 +18,7 @@ donor key      the donor's packageId (case-insensitive) or its display name, fro
                design/RimMandrake/mod_archive/ALL_ORIGINAL_MODS.tsv (PatchOperationFindMod matches NAMES).
 gate           a PatchOperationFindMod whose <mods> names a donor key -- the ops under <match> are gated -- or
                any patch element carrying MayRequire / MayRequireAnyOf naming a donor packageId.
+               A FindMod alternative naming the mod that ships a targeted copy keeps that def's patch active.
 hit            a gated op whose xpath names defName="X" (or Name="X") for an X our absorbed copy of THAT donor
                defines. Exit 1 on any hit not in ALLOW. Lifecycle (ACTIVE / retired) is reported, not used:
                a live donor's gate is the same latent leak, it just has not fired yet.
@@ -31,6 +32,7 @@ import argparse
 import csv
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -84,8 +86,10 @@ def _parse(path):
 
 
 def absorbed_copies(src=SRC):
-    """{donor_pid_lower: {"names": set, "files": [rel]}} from files stamped 'Absorbed from <pid>'."""
+    """Group stamped defs and source files by donor, with names also indexed by copy owner."""
     out = {}
+    src_root = Path(src).absolute()
+    owner_names = {}
     for path in _xml_files(src, want_patches=False):
         head = _head(path)
         m = ABSORBED_RE.search(head)
@@ -104,8 +108,18 @@ def absorbed_copies(src=SRC):
                 names.add(el.get("Name").strip())
         if not names:
             continue
-        rec = out.setdefault(m.group(1).lower(), {"names": set(), "files": []})
+        rec = out.setdefault(m.group(1).lower(), {"names": set(), "files": [], "namesByOwner": {}})
         rec["names"] |= names
+        for parent in Path(path).absolute().parents:
+            if parent not in owner_names:
+                about = _parse(parent / "About" / "About.xml")
+                owner_names[parent] = about.findtext("name", "").strip() if about is not None else ""
+            owner = owner_names[parent]
+            if owner:
+                rec["namesByOwner"].setdefault(owner, set()).update(names)
+                break
+            if parent == src_root:
+                break
         rec["files"].append(os.path.relpath(path, REPO).replace("\\", "/"))
     return out
 
@@ -134,7 +148,7 @@ def _xpath_names(el):
 
 
 def _gates(root, keys_by_pid):
-    """Yield (donor_pid, kind, element) for every donor-keyed gate in one patch file."""
+    """Yield each donor-keyed gate with its FindMod alternatives, if any."""
     name_to_pid = {}
     for pid, keys in keys_by_pid.items():
         for k in keys:
@@ -146,11 +160,9 @@ def _gates(root, keys_by_pid):
             listed = [(li.text or "").strip() for li in (mods if mods is not None else [])]
             match = el.find("match")
             pids = [name_to_pid.get(t) or name_to_pid.get(t.lower()) for t in listed]
-            # FindMod is an OR: one listed name that is not a donor (our copy's own mod, as
-            # RM_LanternDeepGatePyrinth.xml lists "RimMandrake: Pyrinth") keeps the gate alive.
-            if match is not None and pids and all(pids):
-                for hit in dict.fromkeys(pids):
-                    yield hit, "PatchOperationFindMod(%s)" % " | ".join(listed), match
+            if match is not None:
+                for hit in dict.fromkeys(pid for pid in pids if pid):
+                    yield hit, "PatchOperationFindMod(%s)" % " | ".join(listed), match, listed
         for attr in ("MayRequire", "MayRequireAnyOf"):
             v = el.get(attr)
             if not v:
@@ -158,7 +170,7 @@ def _gates(root, keys_by_pid):
             for p in v.split(","):
                 p = p.strip().lower()
                 if p in keys_by_pid:
-                    yield p, "%s=%s" % (attr, v), el
+                    yield p, "%s=%s" % (attr, v), el, ()
 
 
 def scan(src=SRC, tsv=MODS_TSV, allow=None, owed=None, repo=REPO):
@@ -181,8 +193,12 @@ def scan(src=SRC, tsv=MODS_TSV, allow=None, owed=None, repo=REPO):
         patch_files += 1
         rel = os.path.relpath(path, repo).replace("\\", "/")
         seen = set()
-        for pid, kind, el in _gates(root, keys_by_pid):
-            owned = sorted(_xpath_names(el) & copies[pid]["names"])
+        for pid, kind, el, alternatives in _gates(root, keys_by_pid):
+            copy = copies[pid]
+            owned_names = _xpath_names(el) & copy["names"]
+            for alternative in alternatives:
+                owned_names.difference_update(copy["namesByOwner"].get(alternative, ()))
+            owned = sorted(owned_names)
             if not owned or (pid, kind, tuple(owned)) in seen:
                 continue
             seen.add((pid, kind, tuple(owned)))

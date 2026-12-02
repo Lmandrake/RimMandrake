@@ -5,9 +5,9 @@
 
 1. Synthetic trees in a temp dir: a donor-keyed FindMod (by display name) and a donor-keyed MayRequire over
    absorbed defNames are RED; the pre-fix RUT_LanternDeepGateKyber.xml shape is RED; a def-keyed
-   PatchOperationConditional is GREEN; a FindMod that also lists a non-donor name (our copy's mod) is GREEN;
+   PatchOperationConditional is GREEN; a FindMod that also lists the copy owner is GREEN, while an unrelated optional mod leaves it RED;
    a gate over a defName the copy does not own is GREEN; an OWED row is reported not red, and a stale OWED
-   row is red; an empty tree is UNMEASURED (exit 2).
+   row is red; each missing input is independently UNMEASURED (exit 2).
 2. The repo: exit 0, no hit, nothing owed (OWED empty), and RUT_LanternDeepGateKyber.xml is neither hit nor owed.
 """
 import contextlib
@@ -77,6 +77,9 @@ def tree(tmp, patches, absorbed=True):
     src = os.path.join(tmp, "src")
     os.makedirs(os.path.join(src, "Mod", "Defs"), exist_ok=True)
     os.makedirs(os.path.join(src, "Mod", "Patches"), exist_ok=True)
+    os.makedirs(os.path.join(src, "Mod", "About"), exist_ok=True)
+    with open(os.path.join(src, "Mod", "About", "About.xml"), "w", encoding="utf-8") as fh:
+        fh.write('<ModMetaData><name>Jawa Armoury Rebalance</name></ModMetaData>')
     if absorbed:
         with open(os.path.join(src, "Mod", "Defs", "Absorbed.xml"), "w", encoding="utf-8") as fh:
             fh.write(ABSORBED if absorbed is True else absorbed)
@@ -114,7 +117,10 @@ def synthetic():
     r = run({"cond.xml": CONDITIONAL})
     check(not r["hits"] and r["patchFiles"] == 1, "def-keyed Conditional must be green: %r" % r)
     r = run({"or.xml": FINDMOD % (lis(DONOR_NAME, "Jawa Armoury Rebalance"), REPLACE % "Force_CrystalFormation_Small")})
-    check(not r["hits"], "FindMod that also lists a non-donor name keeps the gate alive, must be green: %r" % r["hits"])
+    check(not r["hits"], "FindMod that also lists the copy owner must be green: %r" % r["hits"])
+    r = run({"optional.xml": FINDMOD % (lis(DONOR_NAME, "Other Mod"), REPLACE % "Force_CrystalFormation_Small")})
+    check(len(r["hits"]) == 1 and r["hits"][0]["donor"] == DONOR,
+          "an unrelated optional mod cannot keep the donor gate alive, must hit: %r" % r["hits"])
     r = run({"other.xml": FINDMOD % (lis(DONOR_NAME), REPLACE % "Force_SomethingNotOurs")})
     check(not r["hits"], "gate over a def the copy does not own must be green: %r" % r["hits"])
     r = run({"old.xml": OLD_KYBER_GATE}, owed={("src/Mod/Patches/old.xml", DONOR): "ITEM_X"})
@@ -145,11 +151,17 @@ def repo():
 
 
 def unmeasured():
-    with tempfile.TemporaryDirectory() as tmp:
-        src, tsv = tree(tmp, {}, absorbed=False)
-        with contextlib.redirect_stdout(io.StringIO()):
-            code = L.main(["--src", src, "--tsv", tsv])
-        check(code == 2, "empty tree must be UNMEASURED (exit 2), got %s" % code)
+    for missing in ("absorbed copy", "patch files", "donor rows"):
+        with tempfile.TemporaryDirectory() as tmp:
+            patches = {} if missing == "patch files" else {"cond.xml": CONDITIONAL}
+            src, tsv = tree(tmp, patches, absorbed=missing != "absorbed copy")
+            if missing == "donor rows":
+                with open(tsv, "w", encoding="utf-8") as fh:
+                    fh.write(TSV.splitlines()[0] + "\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = L.main(["--src", src, "--tsv", tsv])
+            check(code == 2, "missing only %s must be UNMEASURED (exit 2), got %s" % (missing, code))
+
 
 
 def main():
