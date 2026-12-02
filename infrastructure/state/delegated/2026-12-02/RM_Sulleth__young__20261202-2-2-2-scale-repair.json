@@ -1,0 +1,103 @@
+{
+  "subject": "RM_Sulleth__young",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "3a8d3d8057451f33433ab81a1bb5deb1fb432ecfdba57b580071aaef101160b1",
+    "east.png": "9d81e2fc138516f6f3e61408ea77bfc99743f1b0f8c631b54f46a635ae037dec",
+    "north.png": "8221f576e6927973d48919d44eeb404f01617b5a4fe798a348bdf4cdefce813e",
+    "scale.png": "bbf66a958be9a88036cf4907b6a8fbd1d331a53ce9b9ee7e5b1a35c38e23151a",
+    "siblings.png": "85ddf703799d0f6d9f7f2d8b9927fa6817e25b85e2089c0043add8937f0df016",
+    "facings.png": "9b4a77b884531c246379a164c7b1c4f07eac4900a8e1bef84449f6610ed7bf5a"
+  },
+  "source_sha256": {
+    "south": "3a8d3d8057451f33433ab81a1bb5deb1fb432ecfdba57b580071aaef101160b1",
+    "east": "1c9943569209e79d5fa45e89a09a64d26cc42992a104cedd242d4f54a6ba32f8",
+    "north": "8221f576e6927973d48919d44eeb404f01617b5a4fe798a348bdf4cdefce813e",
+    "scale": "f3bd9f4b98b2f37e1f5dae7477fc0d5a94ba4bd2ca5b969160f6c1109caef970",
+    "siblings_south": "720096a091f1dea63ac8903336079c7bb1d8d7d6883d2e638f20eac305a56117",
+    "siblings_east": "e5fdb3073944f198c8ac5837f9355f20bb0ba74d5b2db55d40b65e454a9bf032",
+    "siblings_north": "4fe0f7a2e25ebe90e8af44398432a5a1304a530aae9177181a7b6b29919d053e"
+  },
+  "independent_judge": {
+    "subject": "RM_Sulleth__young",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "Broad juvenile muzzle and paired eyes face the viewer between short forelegs.",
+      "east": "Right-facing profile shows a proportionally larger head, shorter legs and the adult's low grazing posture.",
+      "north": "Rounded barred hindquarters frame a centered tail, with no face visible.",
+      "sibling_canon": "End-view heights track the adult's proportions and share the profile's hoof line. Violet hide, lime bars and olive lower legs carry through from the adult. The card reports no library canon.",
+      "play_zoom": "At 32 px/cell the barred back and lowered head remain distinct against the ground. The juvenile reads substantially smaller beside the human.",
+      "departures": {
+        "long_low_body": "The east torso remains long and low on short juvenile legs.",
+        "dusky_violet_hide": "Violet remains the base color across all three facings.",
+        "lime_green_flank_bars": "Broad lime bars cross the east flank and appear at the shoulders and rump in the end views.",
+        "forward_neck": "The east neck reaches forward and down beneath the shoulder line."
+      }
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}

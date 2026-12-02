@@ -1,0 +1,97 @@
+{
+  "subject": "RM_Yammeth__variant",
+  "decision": "ACCEPT",
+  "reasons": [
+    "facing truth UNMEASURED (UNRESOLVED) — judged by the models alone",
+    "opus band GOOD (model said good); blocking []; polish []"
+  ],
+  "prompt_versions": {
+    "preamble": {
+      "tag": "preamble@v4",
+      "sha": "8152460bf403"
+    },
+    "opus_first_pass": {
+      "tag": "opus_first_pass@v3",
+      "sha": "d22c4731f175"
+    },
+    "gpt_targeted_second_look": {
+      "tag": "gpt_targeted_second_look@v2",
+      "sha": "4640d0366117"
+    },
+    "regen_prompt_edit": {
+      "tag": "regen_prompt_edit@v2",
+      "sha": "209449ec62fc"
+    },
+    "departures_brief": {
+      "tag": "departures_brief@v3",
+      "sha": "50b4722465fb"
+    },
+    "template": {
+      "tag": "creature@v5",
+      "sha": "78b1bec5ec52"
+    },
+    "severity": {
+      "tag": "severity@v6",
+      "sha": "6f57c598324b"
+    }
+  },
+  "image_sha256": {
+    "south.png": "889b4b59e3a8f7ba36e239d72f2b211166a2a4671d828b878e8f7e0f719e6055",
+    "east.png": "139162be7d9ece73d0ebadbe01a6654e95bb8bf0106d19600d2ea1059bd62c74",
+    "north.png": "cca7081462f828c89fa20d7e5904c672ab21803e8936e419cba42d483f0b537c",
+    "scale.png": "874b4e48772b813568a0315cb82f08d7f233d049230af65b4664baa174b24767",
+    "siblings.png": "d3c755bab455e1ed996c6cb679deb3260ff8194c1b3611f7011d9793e17a639f",
+    "facings.png": "e70ddcec76c261a08d4068c031237e94f6a51ed341a5473de77e4a30dc325120"
+  },
+  "source_sha256": {
+    "south": "58daab48473a2b871b673c055b9dacda39a8f0db7424444c0460fe5453eff094",
+    "east": "ef087040302aa0ea1a6c4d48afe36247a9de3bfe0d6d40353591d212cfb03082",
+    "north": "2c9eeabf8525ca32307ec252cd69322e5797b622903e20ee07f509086c0bc2bf",
+    "scale": "845b449084ec3e315206c664393c53925e63ef77cf4113e40b0935789d036cd3",
+    "siblings_south": "03555f27c0d22372d6d6a5c71848fbdda268df938961b61838d5f96a57be108c",
+    "siblings_east": "3601ff8203913163c81d1820b83ffe92fd1a65ac1801ca7b0c42f36398738fb0",
+    "siblings_north": "3fc8029386feab424dd1cb8f9a64dc1c1f50ddfe47da38937a7e5e3bdec7fa3d"
+  },
+  "independent_judge": {
+    "subject": "RM_Yammeth__variant",
+    "verdict": "KEEP",
+    "observed": {
+      "south": "The open mouth and teal throat sac face forward between two pairs of membranes.",
+      "east": "The right-facing head projects above the inflated sac, with teal-and-orange membranes layered in profile.",
+      "north": "The closed back of the head sits between both membrane pairs, with the sides of the sac visible.",
+      "sibling_canon": "The adult shares the four-membrane silhouette and inflated sac. The teal-and-orange paint distinguishes this look from the adult's magenta and yellow. There is no library entry.",
+      "play_zoom": "The wing mass and teal sac read separately at the small scale."
+    },
+    "checklist": {
+      "SOUTH_FRONT": "ok",
+      "NORTH_REAR": "ok",
+      "NO_OVERHEAD": "ok",
+      "SAME_SIZE": "ok",
+      "SAME_ANIMAL": "ok",
+      "SIGNATURE": "ok",
+      "ALIEN": "ok",
+      "DEPARTURES": "ok",
+      "STYLE": "ok",
+      "OURS": "ok",
+      "ALPHA": "ok",
+      "OWNER_NOTES": "ok",
+      "SCALE": "ok",
+      "LEGIBLE": "ok"
+    },
+    "findings": []
+  },
+  "judge_model": {
+    "opus": [
+      {
+        "models_reported": [
+          "gpt-6.2-sol"
+        ],
+        "transport": "independent Codex art judge"
+      }
+    ],
+    "independent": {
+      "model_reported": "gpt-6.2-sol"
+    }
+  },
+  "brief": "design/RimMandrake/art_judge_brief.md"
+}
