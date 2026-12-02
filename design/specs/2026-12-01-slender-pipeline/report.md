@@ -87,10 +87,10 @@ Three is a small sample. First versions took far longer (FlowWorks 0.1.0: a span
 | step | today | decision | after | backed by | workstream in `plan.md` |
 |---|---|---|---|---|---|
 | his scope answer opens the version | his schedule | KEEP | the same | both | none |
-| design, exam and coverage: ten or more cold runs before any code | 6.6 h in the week; the split for one version is not measured | CHANGE: one warm Designer session with one blind judge beside it | not estimated | Gemini only | Designer chain (after the first slender version; his answer is open) |
+| design, exam and coverage: ten or more cold runs before any code | 6.6 h in the week; the split for one version is not measured | CHANGE: one warm Designer session with one blind judge beside it | not estimated | Gemini only | Designer chain (after the first slender version passes) |
 | lock and preflight, each confirmed by a cold steward run | 0.3 to 4.7 h | CUT the steward runs; a program reads the exit | minutes | both | Cards, then Pass and walk |
 | offline build: builder, tests seen red first, fixers | 4 to 15.5 h, in 2 to 7 cold runs | KEEP the work; one run holds the version across its stages; a run resumes after an account switch | the same work, fewer cold starts | both | Cards; Warm runs |
-| fresh read of each fix | 2.3 h median, 8.8 h mean, almost all of it a queue | CHANGE: the reader starts beside the fixing run; no ticket; every fix is still read | 3 to 5 minutes | both for the move; Fable for "every fix" (his answer is open) | Read beside |
+| fresh read of each fix | 2.3 h median, 8.8 h mean, almost all of it a queue | CHANGE: the reader starts beside the fixing run; no ticket; every fix is still read | 3 to 5 minutes | both for the move; Fable and his answer for "every fix" | Read beside |
 | blind round on the new bars | 2.7 to 2.8 h | KEEP; the judge is a fork of a prepared session | the same | both | Cards (built) |
 | in-game acceptance | about 12 h; 55% of a version's tokens | CHANGE: only the checks that the change touches; a first version still runs all; a fresh judge beside the live game; a fix in the sitting | 1 to 2 h for an increment | both | In-game delta; Cards |
 | waiting between stages | 12 to 18 h | CUT: one run carries the version | about 1 h | both | Cards |
@@ -110,7 +110,7 @@ Three is a small sample. First versions took far longer (FlowWorks 0.1.0: a span
 | shape run | 19 minutes to reach it; 65 shape-only runs | CUT as a run of its own; shape is the first step of the working run | 0 | both | Shape |
 | runs that only re-read old tickets | 64 run-hours | CUT; the working run filters an old ticket first; a program drops what it can prove dead | 0 | Fable | Shape |
 | the work: page, failing test, fix | 29 to 47 min median, with a cold start of about 6 min | KEEP; less rule text to load | a few minutes less | both | Rules (his crystallize run) |
-| tool hooks: 18 processes on each shell command | not measured for one command | CHANGE: one gate process; a check goes only if a test shows that another check repeats it | not estimated | Gemini only | Hooks (a trial on one machine; his answer is open) |
+| tool hooks: 18 processes on each shell command | not measured for one command | CHANGE: one gate process; a check goes only if a test shows that another check repeats it | not estimated | Gemini only | Hooks (a trial on SteveDesktop first) |
 | landing on main | 10 min median, up to 34 | CHANGE: only the checks that the change touches (built today); a form lint repairs or prints and never refuses; the whole set runs nightly | 1 to 4.5 min | both | Door form |
 | fresh read of the fix | 2.3 to 2.5 h median | as in the mod table | minutes | both | Read beside |
 | blind review of new machinery, a second ticket | 12.4 h median | CHANGE: the read beside the run covers a new file too; no second kind of ticket | minutes | both | Read beside |
@@ -137,11 +137,11 @@ Neither audit proposes a change to the Tweak. Both use it as the model for the r
 
 | point | Gemini | Fable | the fused decision |
 |---|---|---|---|
-| which fixes get a fresh read | mod code and core state machines only; tests, lints and small fixes get none | every fix | every fix, until a month of records says otherwise: beside the run a read costs minutes, so a cut buys little time. Open for his answer. |
+| which fixes get a fresh read | mod code and core state machines only; tests, lints and small fixes get none | every fix | every fix, until a month of records says otherwise: beside the run a read costs minutes, so a cut buys little time. His answer by card, about 6:00 PM PST 2026-12-01: read every fix. |
 | what comes first | warm sessions, and routine work on a cheaper model | the queue | time first: the cuts that take run-hours off the machine and hours out of a mod version |
 | the size of the gain | 24% to 36% of the spend; fixes on main 5 times faster; a work ticket 30% to 40% faster | 17% to 22% of the spend; the list 2 to 3 times faster; a mod version about 2 times faster | both are estimates; `plan.md` measures the same readings before and after |
-| the Designer chain | collapse it to one warm session | silent | after the first slender version passes; open for his answer |
-| the tool hooks | one gate | silent | a trial on one machine first; open for his answer |
+| the Designer chain | collapse it to one warm session | silent | after the first slender version passes (his answer by card) |
+| the tool hooks | one gate | silent | a trial on SteveDesktop first (his answer by card) |
 
 ## What neither audit measured
 
