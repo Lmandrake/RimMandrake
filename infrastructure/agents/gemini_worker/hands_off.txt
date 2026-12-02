@@ -3,15 +3,6 @@
 # A block binds every job EXCEPT the job that the block names. That job, and each blind judge or reader that it starts
 # to check its own work, may change the files of its block: a judge that finds a fault there fixes it, test first.
 #
-# NOTICE to every job of the slender pipeline plan (the Conductor, about 7:14 PM PST 2026-12-01). A cold reader read the plan
-# against the code: design/specs/2026-12-01-slender-pipeline/cold_read_archmagi.md (30 lines). READ IT BEFORE YOUR NEXT
-# LANDING. Each finding has a file, a line, an input and a wrong result. Answer the findings that name your workstream
-# in your work (fix, or say on your page why the finding is wrong), test first:
-#   Gates: section 1 findings 1 and 2 (a claim with no lease event starts a second run; the run-end line and the
-#     SteveDesktop relay check), and section 2 line 2.
-#   Pass and walk: finding 4 and section 2 line 1 (maturation_autonomy.py holds the bounce from his walk and the cold
-#     stewards; that file is yours for those functions when the Cards job has ended).
-#
 # Codex job cards_wiring on Archmagi (the report-cards code into the live launch path), since 8:32 PM PST 2026-12-01
 src/RimMandrake/rimflow/maturation_dispatch.py
 src/RimMandrake/rimflow/control.py
@@ -22,21 +13,9 @@ src/RimMandrake/rimflow/left_open_continue.py
 src/RimMandrake/rimflow/roles/builder.md
 src/RimMandrake/Utils/publish.py
 design/specs/2026-12-01-cards-wiring/*
-# Codex job pass_and_walk on Archmagi (his pass from any stage, the walk brief, the in-game card exit), since 8:32 PM PST 2026-12-01
-src/RimMandrake/rimflow/maturation.py
-src/RimMandrake/rimflow/maturation_autonomy.py
-src/RimMandrake/rimflow/maturation_hands.py
-src/RimMandrake/Utils/walk_stage.py
 # Gemini job on Archmagi for RIMMANDRAKE_BADGE_MOD_LEVELS_ON_MATURATION_NOW_EMOJI_LAPS (level badges on the page), since about 9:10 PM PST 2026-12-01
 src/RimMandrake/Utils/maturation_now.py
 src/RimMandrake/Utils/selftest_maturation_now.py
-# The slender pipeline plan (design/specs/2026-12-01-slender-pipeline/plan.md, "The workstreams") started these at 5:57 PM PST 2026-12-01:
-# Codex job gates_slim on SteveDesktop
-src/RimMandrake/rimflow/filing_gate.py
-src/RimMandrake/rimflow/run_end_wake.py
-src/RimMandrake/rimflow/seat_restart.py
-src/RimMandrake/Utils/deadman_check.py
-src/RimMandrake/rimflow/cli.py
 # The owner's crystallize run from the Work Desktop holds CLAUDE.md, the lessons and the skills tonight.
 # The Gemini worker on the Work Desktop, by tickets that the Conductor marked at about 7:25 PM PST 2026-12-01
 # (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
