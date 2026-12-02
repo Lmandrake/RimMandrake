@@ -2199,11 +2199,136 @@ def t_holder_checkpoint_reads_its_earlier_dispatch_grant():
     check(checkpoint and checkpoint["scene_save"] == "fixture-save", "the holder checkpoint keeps its grant")
 
 
+def t_a_despite_load_launch_notes_the_item_in_the_ledger():
+    """RIMMANDRAKE_RECORD_DESPITE_LOAD_LAUNCH_IN_LEDGER_NOT_RUN_FILE_ONLY: a launch started over the machine's load
+    line with --despite-load ALSO writes (and publishes) one ledger `note` event on the run's item holding the reason
+    and all three load readings (1m/5m/15m). A normal launch without --despite-load, a failed launch, and a refused
+    blank-reason launch write no note. A ledger-note failure warns without failing an already-started run."""
+    import contextlib
+    import io
+    import machine_line as ML
+
+    item = "SOME_ITEM_TO_BUILD"
+    reason = "urgent publish fix cannot wait for Archmagi load"
+    line, _, _ = ML.line_of(14)
+    over = {"load1": round(line + 3.0, 1), "load5": round(line + 0.9, 1), "load15": round(line + 0.5, 1), "cores": 14}
+    under = {"load1": round(max(0.5, line - 2.0), 1), "load5": round(max(0.5, line - 3.0), 1),
+             "load15": round(max(0.5, line - 4.0), 1), "cores": 14}
+    real_cli = os.path.join(HERE, "cli.py")
+
+    def run_case(extra_argv, reading, systemd_rc=0, note_rc=None):
+        root = tempfile.mkdtemp(prefix="despite_load_", dir=TMP)
+        state = os.path.join(root, "state")
+        clone = os.path.join(root, "clone")
+        _bounded(clone)
+        led = os.path.join(root, "ledger")
+        ev_dir = os.path.join(led, "events")
+        os.makedirs(ev_dir, exist_ok=True)
+        items_dir = os.path.join(root, "items")
+        os.makedirs(items_dir, exist_ok=True)
+        bench_shard = os.path.join(ev_dir, "BENCH.jsonl")
+        with open(bench_shard, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps({"seat": "BENCH", "event": "file", "id": item, "title": "t", "kind": "fix",
+                                 "for": "BENCH", "ts": "2026-12-02T20:00:00Z", "tsn": 1796241600000000000},
+                                separators=(",", ":")) + "\n")
+
+        note_calls = []
+        sysd_calls = []
+
+        def fake_runner(argv, **kw):
+            if argv[:2] in (["git", "fetch"], ["git", "grep"]):
+                return fake_origin_git(argv, kw)
+            if len(argv) >= 4 and argv[1].endswith("cli.py") and argv[2] == "note":
+                note_calls.append((list(argv), dict(kw)))
+                if note_rc is not None:
+                    return R(note_rc, "WRITTEN, NOT PUBLISHED: simulated push failure")
+                # Run the real cli.py note against the isolated temp ledger (without --publish pushing to origin)
+                exec_argv = [sys.executable, real_cli] + [a for a in argv[2:] if a != "--publish"]
+                env = dict(os.environ, RIMFLOW_LEDGER=os.path.join(led, "events.jsonl"), RIMFLOW_ITEMS=items_dir)
+                r = subprocess.run(exec_argv, cwd=root, capture_output=True, text=True, env=env, timeout=30)
+                return r
+            sysd_calls.append((list(argv), dict(kw)))
+            return R(systemd_rc, "systemd-run failed" if systemd_rc else "")
+
+        saved = (DH.launch, DH.LOAD_READER, DH.PARK_READER, os.environ["RM_DISPATCHER_STATE"])
+        os.environ["RM_DISPATCHER_STATE"] = state
+        DH.LOAD_READER = lambda: dict(reading)
+        DH.PARK_READER = lambda: {}
+
+        def wrapped_launch(*a, **k):
+            k["runner"] = fake_runner
+            k["known"] = {item}
+            k["admit"] = None
+            return DH.OWN_LAUNCH(*a, **k)
+
+        DH.launch = wrapped_launch
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                try:
+                    rc = DH.main(["launch", "--seat", "BENCH", "--item", item, "--brief", "Do the work.",
+                                  "--model", "sonnet", "--budget-usd", "5", "--clone", clone] + extra_argv)
+                except SystemExit as e:
+                    rc = e.code
+        finally:
+            DH.launch, DH.LOAD_READER, DH.PARK_READER, os.environ["RM_DISPATCHER_STATE"] = saved
+
+        events = [json.loads(ln) for ln in open(bench_shard, encoding="utf-8") if ln.strip()]
+        notes = [e for e in events if e.get("event") == "note" and e.get("id") == item]
+        rdir = DH.runs_dir(state, create=False)
+        units = [f[:-5] for f in os.listdir(rdir) if f.endswith(".json")] if os.path.isdir(rdir) else []
+        rec = DH.read_record(units[0], state) if units else None
+        return rc, buf.getvalue(), sysd_calls, note_calls, notes, rec, clone
+
+    # 1. --despite-load over the line: launches AND leaves one `note` event on the item with reason + 3 load readings
+    rc, text, sysd, ncalls, notes, rec, clone = run_case(["--despite-load", reason], over)
+    check(rc == 0 and len(sysd) == 1, "despite-load: launch succeeded (rc %s, %d systemd calls)" % (rc, len(sysd)))
+    check(len(ncalls) == 1 and ncalls[0][1].get("cwd") == clone and "--publish" in ncalls[0][0]
+          and ncalls[0][0][2:4] == ["note", item],
+          "despite-load: one cli.py note --publish call on the item from the clone (%r)" % (ncalls,))
+    nt = (notes[0].get("text") or "") if notes else ""
+    check(len(notes) == 1 and reason in nt,
+          "despite-load: ledger holds one `note` event on %s whose text holds the reason (%d notes, %r)"
+          % (item, len(notes), nt[:200]))
+    check(all(("%.1f" % over[k]) in nt for k in ("load1", "load5", "load15")) and "14 cores" in nt
+          and "--despite-load" in nt,
+          "despite-load: ledger note text holds all three load readings (1m/5m/15m) and cores (%r)" % (nt[:200],))
+
+    # 2. Normal launch without --despite-load: no ledger note
+    rc2, _text2, sysd2, ncalls2, notes2, _rec2, _c2 = run_case([], under)
+    check(rc2 == 0 and len(sysd2) == 1 and ncalls2 == [] and notes2 == [],
+          "despite-load: normal launch without --despite-load writes no ledger note (rc %s, %d calls, %d notes)"
+          % (rc2, len(ncalls2), len(notes2)))
+
+    # 3. Failed launch with --despite-load: systemd-run fails -> no ledger note
+    rc3, _text3, _sysd3, ncalls3, notes3, _rec3, _c3 = run_case(["--despite-load", reason], over, systemd_rc=1)
+    check(rc3 == 1 and ncalls3 == [] and notes3 == [],
+          "despite-load: failed launch writes no ledger note (rc %s, %d calls, %d notes)"
+          % (rc3, len(ncalls3), len(notes3)))
+
+    # 4. Refused blank --despite-load: held -> no launch and no ledger note
+    rc4, _text4, sysd4, ncalls4, notes4, _rec4, _c4 = run_case(["--despite-load", "   "], over)
+    check(rc4 == 2 and sysd4 == [] and ncalls4 == [] and notes4 == [],
+          "despite-load: blank reason is held and writes no ledger note (rc %s)" % rc4)
+
+    # 5. Ledger note failure does not fail an already-started run, records status and warns in output
+    rc5, text5, sysd5, ncalls5, _notes5, rec5, _c5 = run_case(["--despite-load", reason], over, note_rc=4)
+    check(rc5 == 0 and len(sysd5) == 1 and len(ncalls5) == 1 and (rec5 or {}).get("status") == "running"
+          and "failed" in ((rec5 or {}).get("despite_load_note") or "").lower()
+          and "despite-load" in text5.lower() and "exit 4" in text5.lower(),
+          "despite-load: note failure keeps running launch rc 0, records status and warns (rc %s, status %r, rec_note %r)"
+          % (rc5, (rec5 or {}).get("status"), (rec5 or {}).get("despite_load_note")))
+
+
 def main():
     t_holder_checkpoint_reads_its_earlier_dispatch_grant()
     if sys.argv[1:] == ["--cards-only"]:
         t_live_builder_reloads_under_one_unit()
         return bool(FAILS)
+    if sys.argv[1:] == ["--despite-load-only"]:
+        t_a_despite_load_launch_notes_the_item_in_the_ledger()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     t_live_builder_reloads_under_one_unit()
     test_clone_shape()
     test_refuse()
@@ -2250,6 +2375,7 @@ def main():
     t_a_returned_clone_takes_its_lock_file_with_it()
     t_a_return_step_says_failed_only_for_a_failure()
     t_a_launch_never_holds_an_unlinked_lock_file()
+    t_a_despite_load_launch_notes_the_item_in_the_ledger()
     print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 

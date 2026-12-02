@@ -2404,6 +2404,10 @@ def _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, 
         else:
             rec["status"] = "running"
             write_record(rec, root)
+        if rec.get("despite_load"):
+            load_warn = record_despite_load_note(rec, unit, clone, root, runner)
+            if load_warn:
+                notes.append(load_warn)
         return 0, ("DETACHED %s\n  item %s, model %s, bound %s, $%g\n  clone %s (%s)\n  record %s\n"
                    "  it ends with a note on %s and a line in the Conductor log; `detached_helper.py status` lists runs%s"
                    % (unit, item, model, ("%d s" % max_s) if max_s else "none", budget, clone, how, record_path(unit, root), item,
@@ -3356,11 +3360,60 @@ def env_of(args):
 LOAD_READER = None      # a test's stand-in for machine_line.read_local (a reading dict, or {"could_not_look": why})
 
 
+def despite_load_note_text(unit, why, load_reading):
+    """-> ledger note text for a launch started over the machine's load line with --despite-load
+    (RIMMANDRAKE_RECORD_DESPITE_LOAD_LAUNCH_IN_LEDGER_NOT_RUN_FILE_ONLY)."""
+    if isinstance(load_reading, dict) and all(k in load_reading for k in ("load1", "load5", "load15")):
+        load_str = "1 min %.1f, 5 min %.1f, 15 min %.1f" % (
+            float(load_reading["load1"]), float(load_reading["load5"]), float(load_reading["load15"]))
+        cores = load_reading.get("cores")
+        if cores:
+            load_str += " on %d cores" % int(cores)
+    else:
+        load_str = "UNMEASURED (%s)" % (load_reading,)
+    return "DETACHED run %s launched with --despite-load (%s): %s" % (unit, load_str, why)
+
+
+def record_despite_load_note(rec, unit, clone, root, runner):
+    """Write and publish one ledger `note` event on `rec['item']` recording a `--despite-load` launch with its reason
+    and three load readings. Never fails an already-started run: records status on the run record and returns a warning
+    line on failure (None on success)."""
+    why = (rec.get("despite_load") or "").strip()
+    if not why:
+        return None
+    cli = os.path.join(clone, "src", "RimMandrake", "rimflow", "cli.py")
+    text = despite_load_note_text(unit, why, rec.get("load_at_launch"))
+    argv = ["python3", cli, "note", rec["item"], "--text", text, "--seat", rec["seat"],
+            "--why", "detached launch over load line", "--publish"]
+    warn = None
+    try:
+        r = runner(argv, cwd=clone, capture_output=True, text=True, timeout=21600, stdin=subprocess.DEVNULL)  # budget: class=publish
+    except (OSError, subprocess.SubprocessError) as e:
+        status = "failed (%s: %s)" % (type(e).__name__, e)
+        warn = "WARNING: --despite-load ledger note %s" % status
+    else:
+        out = ((r.stdout or "") + (r.stderr or "")).strip()
+        if r.returncode == 0:
+            m = re.search(r"PUBLISHED ([0-9a-f]{7,40})", out)
+            status = "published " + m.group(1)[:10] if m else "ok"
+        else:
+            tail = " | ".join(ln.strip() for ln in out.splitlines()[-2:]) or "no output"
+            status = "failed (exit %d: %s)" % (r.returncode, tail)
+            warn = "WARNING: --despite-load ledger note %s" % status
+    latest = read_record(unit, root) or rec
+    latest["despite_load_note"] = status
+    try:
+        write_record(latest, root)
+    except OSError:
+        pass
+    return warn
+
+
 def hand_load_hold(args, reader=None):
     """-> (held text or None, note or None, extra fields for the run's record). A hand launch (no --by-program) on this
     machine holds while its load is at or over the machine's line (machine_line.hand_hold: list_dispatch.json
-    machine_load_per_core times the cores, the lane gate's own line); --despite-load WHY launches anyway and the record
-    keeps WHY and the reading. A program's launch passed its own load gate and is never held here. A load that cannot be
+    machine_load_per_core times the cores, the lane gate's own line); --despite-load WHY launches anyway, keeps WHY and
+    the reading on the run record, and writes one ledger note on the item (record_despite_load_note). A program's launch passed its own load gate and is never held here. A load that cannot be
     read is said and the launch goes on. With no stand-in reader, a test's stand-in launch() reads no machine.
     Page: design/specs/2026-11-29-hand-launch-load-hold/boundary.md."""
     import machine_line as ML
@@ -3515,7 +3568,8 @@ def main(argv=None):
                         "lets the run's own claim of that one ticket pass (start_check.py)")
     a.add_argument("--despite-load", metavar="WHY",
                    help="a hand launch over the machine's load line (list_dispatch.json machine_load_per_core times the "
-                        "cores) is held; WHY starts it anyway and is kept on the run record")
+                        "cores) is held; WHY starts it anyway, is kept on the run record, and writes one ledger note "
+                        "on the item with WHY and the three load readings")
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
