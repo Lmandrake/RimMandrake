@@ -102,6 +102,9 @@ def offline():
     xml = _read("src/RimUtinni/UtinniPatches/Defs/IncidentDefs/RUT_JawaReturnTow.xml")
     if "<workerClass>RimMandrake.LongShade.IncidentWorker_RM_HullTow</workerClass>" not in xml or "<li>RUT_Jawa_</li>" not in xml:
         bad.append("RUT_JawaReturnTow no longer names the worker or the RUT_Jawa_ prefix")
+    me = _read("src/RimMandrake/LongShade/prove_jawatow.py")
+    if ("type=PROBE, method=method, " + 'args=arg or "x")') not in me:
+        bad.append('the driver can send args="" to jawa/static_call, which reads it as ZERO arguments (every probe method takes one)')
     # verdict logic: a good record passes every clause; each break fails exactly its clause
     g = judge(_good())
     bad += ["judge fails %s on a good record: %s" % (c, w) for c, (ok, w) in g.items() if not ok]
@@ -130,8 +133,9 @@ def _scene():
     from scenes import scenelib as S  # noqa: E402
     from await_lifecycle import await_lifecycle  # noqa: E402
 
-    def static(method, arg=""):
-        r = S.call("jawa/static_call", type=PROBE, method=method, args=arg)
+    def static(method, arg="x"):
+        # never args="": jawa/static_call reads "" as ZERO arguments; every RM_HullTowProof method takes one string
+        r = S.call("jawa/static_call", type=PROBE, method=method, args=arg or "x")
         return str((r or {}).get("result", "")) if isinstance(r, dict) else str(r)
 
     lc = await_lifecycle(S.call, "map_ready", deadline_s=400, start=True)
@@ -203,7 +207,7 @@ def live(clause):
 def main(argv):
     if "--offline" in argv:
         return offline()
-    if "--clause" in argv and argv[argv.index("--clause") + 1] in CLAUSES:
+    if "--clause" in argv and argv.index("--clause") + 1 < len(argv) and argv[argv.index("--clause") + 1] in CLAUSES:
         return live(argv[argv.index("--clause") + 1])
     print(__doc__)
     return 2
