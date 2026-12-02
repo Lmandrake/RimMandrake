@@ -19,12 +19,13 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
 - **the-mod-packet-contains-no-result-or-lock-history.** Mod test tables contribute test definitions and the test
   files declared to read the fix. The packet drops lock history and test runs.
 - **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.
+- **flagged-files-are-skipped.** A flag on the current bytes or on older bytes excludes the path from the synchronous read. The command keeps reading eligible paths in a mixed request. A request with no eligible paths succeeds without starting a reader.
 - **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
 - **a-second-fix-ends-the-read.** Once the decision is sealed, the same session gains tools to repair, test first, and publish. The separate completion record binds the original decision and the published repair. A significant repair flags its changed file. A test gap keeps the file clean and shows red on a planted fault. Either completed outcome clears the debt. The completion receipt covers changed paths in the reader's own repair and stops a third read.
 
 - **the-stop-guard-reports-only-unread-fixes-made-here.** Stop names the beside command for this session’s published
   fixes that still owe a read, including executable tests in design folders. A built DLL and its stamp
-  travel with the fix and the reader sees the source. A Tweak receipt or an existing sealed read clears the debt.
+  travel with the fix and the reader sees the source. A flag, a Tweak receipt or an existing sealed read clears the debt.
   The Stop handler works while the producer is alive. The existing role briefs call the reader before finishing.
   Bundle finish has no filing or launch step.
 

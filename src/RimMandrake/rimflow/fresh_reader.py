@@ -198,6 +198,11 @@ def covered_elsewhere(root, sha, path):
         raise beside.CouldNotLook(str(error)) from error
 
 
+def _paths_to_read(root, store, sha, paths):
+    return [path for path in paths if not beside.completed(store, sha, [path])
+            and not flag_kind(path) and not covered_elsewhere(root, sha, path)]
+
+
 def current_completed(root, path):
     """Does the current file have a sealed read of its landed bytes?"""
     rel = ":(literal)" + path
@@ -239,8 +244,7 @@ def unread_fix_commands(root, store, session):
             continue
         names = beside.git(root, "-c", "core.quotePath=false", "diff-tree", "--root", "--no-commit-id",
                           "--name-only", "-r", "-z", "--diff-filter=ACMRT", sha).split("\0")
-        paths = [p for p in names if is_code(p) and not beside.completed(store, sha, [p])
-                 and not covered_elsewhere(root, sha, p)]
+        paths = _paths_to_read(root, store, sha, (path for path in names if is_code(path)))
         if paths:
             commands.append(shlex.join(["python3", "src/RimMandrake/rimflow/fresh_reader.py", "read", "--fix", sha, *paths]))
     return list(reversed(commands))
@@ -271,10 +275,9 @@ def read_published(root, sha, paths):
     root = Path(root)
     full = beside.published_sha(root, sha)
     store = beside.record_store()
-    owed = [path for path in paths if not beside.completed(store, full, [path])
-            and not covered_elsewhere(root, full, path)]
+    owed = _paths_to_read(root, store, full, paths)
     if not owed:
-        print("Fresh read already complete.")
+        print("No paths need a fresh read.")
         return 0
     beside.check_stops(owed)
     directory = beside.read_fix(root, store, full, owed, lambda packet: beside.read_with_codex(store, packet),

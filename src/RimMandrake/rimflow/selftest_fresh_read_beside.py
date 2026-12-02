@@ -108,11 +108,31 @@ class ReaderTests(unittest.TestCase):
                     patch.object(self.module, "record_store", return_value=self.store), \
                     patch.object(self.module, "check_stops"), \
                     patch.object(self.module, "read_fix", side_effect=lambda *a, **k: seen.append("read")), \
+                    patch.object(FR, "flag_kind", return_value=None), \
                     patch.object(FR, "reader_tickets", side_effect=AssertionError("a fresh read touched the queue")):
                 with contextlib.redirect_stdout(io.StringIO()):
                     command = "file" if maker == "claude" else "read"
                     self.assertEqual(FR.main([command, "--fix", self.sha, *self.paths]), 0)
             self.assertEqual(seen, ["read"])
+
+    def test_flagged_files_are_skipped(self):
+        flags = {"code.py": "older", "selftest_example.py": "present"}
+        unflagged = "other.py"
+        for eligible in ([], [unflagged]):
+            with self.subTest(eligible=eligible), \
+                    patch.object(FR, "flag_kind", side_effect=flags.get), \
+                    patch.object(self.module, "record_store", return_value=self.store), \
+                    patch.object(self.module, "check_stops") as check_stops, \
+                    patch.object(self.module, "read_fix") as read_fix, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(FR.read_published(self.root, self.sha, [*flags, *eligible]), 0)
+                if eligible:
+                    check_stops.assert_called_once_with(eligible)
+                    read_fix.assert_called_once()
+                    self.assertEqual(read_fix.call_args.args[3], eligible)
+                else:
+                    check_stops.assert_not_called()
+                    read_fix.assert_not_called()
 
     def test_a_fix_cannot_be_read_in_its_maker_session(self):
         self.git("commit", "--allow-empty", "-qm", "Fix", "-m", "Made-in-session: writer")
@@ -216,11 +236,12 @@ class ReaderTests(unittest.TestCase):
         sha = self.git("rev-parse", "HEAD")
         self.git("update-ref", "refs/remotes/origin/main", sha)
         self.assertEqual(FR.unread_fix_commands(self.root, self.store, "other-session"), [])
-        with patch.object(FR, "covered_elsewhere", return_value=False):
+        with patch.object(FR, "covered_elsewhere", return_value=False), \
+                patch.object(FR, "flag_kind", side_effect={"code.py": "older"}.get):
             commands = FR.unread_fix_commands(self.root, self.store, "test-session")
-            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {sha} code.py {check}"])
-            self.module.read_fix(self.root, self.store, sha, ["code.py", check],
-                                 lambda _: ("new-reader", {p: {"decision": "PASS"} for p in ["code.py", check]}))
+            self.assertEqual(commands, [f"python3 src/RimMandrake/rimflow/fresh_reader.py read --fix {sha} {check}"])
+            self.module.read_fix(self.root, self.store, sha, [check],
+                                 lambda _: ("new-reader", {check: {"decision": "PASS"}}))
             self.assertEqual(FR.unread_fix_commands(self.root, self.store, "test-session"), [])
 
 
@@ -234,6 +255,10 @@ def t_the_mod_packet_contains_no_result_or_lock_history():
 
 def t_the_command_reads_beside_any_provider():
     return ReaderTests("test_the_command_reads_beside_any_provider")
+
+
+def t_flagged_files_are_skipped():
+    return ReaderTests("test_flagged_files_are_skipped")
 
 
 def t_only_a_sealed_decision_counts():
@@ -254,6 +279,7 @@ def main():
         ReaderTests("test_pages_are_selected_at_the_fix_commit"),
         t_the_mod_packet_contains_no_result_or_lock_history(),
         t_the_command_reads_beside_any_provider(),
+        t_flagged_files_are_skipped(),
         t_only_a_sealed_decision_counts(),
         ReaderTests("test_a_fix_cannot_be_read_in_its_maker_session"),
         t_a_second_fix_ends_the_read(),
