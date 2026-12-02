@@ -37,6 +37,17 @@ def main():
     check("pure: missing = C, D in order", m == [c, d])
     check("pure: edited B is a conflict", conf == [edited_b])
     check("pure: torn line reported", bad == ["{torn"])
+    # same-second events with distinct tsn (matches ledger_lint.identity since 2026-11-23): distinct events, NOT conflict;
+    # an edit in place keeps its tsn and stays a conflict
+    t1 = json.dumps({"seat": "CONDUCTOR", "event": "bridge", "state": "taken", "purpose": "one",
+                     "ts": "2026-11-23T07:59:34Z", "tsn": 1795420774376240112})
+    t2 = json.dumps({"seat": "CONDUCTOR", "event": "bridge", "state": "taken", "purpose": "two",
+                     "ts": "2026-11-23T07:59:34Z", "tsn": 1795420774144853679})
+    t1_edit = json.dumps({"seat": "CONDUCTOR", "event": "bridge", "state": "taken", "purpose": "EDITED",
+                          "ts": "2026-11-23T07:59:34Z", "tsn": 1795420774376240112})
+    m_tsn, conf_tsn, bad_tsn = ls.missing_lines("\n".join([t1, t2, t1_edit]) + "\n", t1 + "\n")
+    check("pure: same-second event with distinct tsn is rescued (not CONFLICT)", m_tsn == [t2])
+    check("pure: same-second edit keeping its tsn is still CONFLICT", conf_tsn == [t1_edit] and bad_tsn == [])
 
     with tempfile.TemporaryDirectory() as tmp:
         origin = os.path.join(tmp, "origin.git")
@@ -86,6 +97,19 @@ def main():
             rc = ls.main(["--seat", "FOUNDRY", "--seat-clone", seat])
         left = os.listdir(os.path.join(tmp, "scratch", "FOUNDRY"))
         check("temp clone removed after the run (rc %s, left %s)" % (rc, left), rc == 0 and left == [])
+        # brand-new seat shard absent from origin/main: run(--apply) creates and commits it
+        new_rel = "infrastructure/state/ledger/events/NEWSEAT.jsonl"
+        new_ev = json.dumps({"seat": "NEWSEAT", "event": "note", "id": "N", "ts": "2026-11-23T08:00:00Z", "tsn": 1})
+        with open(os.path.join(seat, new_rel), "w") as fh:
+            fh.write(new_ev + "\n")
+        try:
+            r_new = ls.run("NEWSEAT", seat, fresh, apply=True, out=quiet)
+            shown_new = subprocess.run(["git", "-C", origin, "show", "main:" + new_rel],
+                                       capture_output=True, text=True).stdout
+            check("brand-new shard absent from origin/main is rescued",
+                  r_new["missing"] == 1 and bool(r_new["pushed"]) and shown_new == new_ev + "\n")
+        except RuntimeError as ex:
+            check("brand-new shard absent from origin/main is rescued (%s)" % ex, False)
 
     print("selftest_ledger_sync: %d failure(s)" % len(fails))
     return 1 if fails else 0
