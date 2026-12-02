@@ -102,6 +102,15 @@ def main():
     check(st.get("state") == "OPEN" and f2.count("N") == 0, "pause covering the fault keeps the episode (no 'active again' note)")
     TG.check(NOW + 2200, None, ids2, {"rm-b.timer": "active"}, set())
 
+    # an unrelated held/paused timer staying inactive must NOT prevent a recovered episode from clearing
+    f3 = []
+    ids3 = set()
+    TG.check(NOW + 2300, lambda t, c: (f3.extend(x["name"] for x in t), {x["name"]: None for x in t})[1], ids3,
+             {"rm-b.timer": "inactive", "rm-held.timer": "inactive"}, {"rm-held.timer"})
+    st = TG.check(NOW + 2400, lambda t, c: (f3.append("N"), {x["name"]: None for x in t})[1], ids3,
+                  {"rm-b.timer": "active", "rm-held.timer": "inactive"}, {"rm-held.timer"})
+    check(st == {} and f3.count("N") == 1, "recovered episode clears even while another covered timer stays inactive (%s, %s)" % (st, f3))
+
     # the real id reader, as the unit runs it: every other case hands check() its ids, so a missing reader crashed only live
     TG.state_file().unlink(missing_ok=True)
     st = TG.check(NOW + 3000, None, None, {"rm-b.timer": "inactive"}, False)
