@@ -411,8 +411,18 @@ check("11 live A2 proves the load, then reads river edges",
 #     run it first, and the proof file names live-mods so the round restages on a list holding the tier's mods.
 import test_site_tier_gate as TG  # noqa: E402
 
-import modset_builder as _MB  # noqa: E402  (section 7 fakes T.tier_ids; resolve the real tier here)
-_ids, _miss, _ref = _MB.resolve_tier("fw_gss_sitting", _MB.scan())
+import modset_builder as _MB  # noqa: E402  (section 7 fakes T.tier_ids; resolve offline against a synthetic catalog)
+def _fake_mod(pid, deps=()):
+    return {"packageId": pid, "name": pid, "deps": list(deps), "after": [], "before": [], "dir": "/x/" + pid}
+_OFFLINE_INSTALLED = {
+    p: _fake_mod(p)
+    for p in (_MB.CORE,) + _MB.DLC_IDS + (_MB.HARMONY, _MB.BRIDGE, _MB.ZOOM, _MB.CHERRY, _MB.CHARACTER_EDITOR,
+                                          "oskarpotocki.vanillafactionsexpanded.core", "mandrake.rm.luminouspigment")
+}
+_OFFLINE_INSTALLED["mandrake.rm.flowworks"] = _fake_mod("mandrake.rm.flowworks", [_MB.HARMONY])
+_OFFLINE_INSTALLED["mandrake.rm.gimmesomeslack"] = _fake_mod("mandrake.rm.gimmesomeslack", [_MB.HARMONY])
+_OFFLINE_INSTALLED["mandrake.rm.biomes"] = _fake_mod("mandrake.rm.biomes", [_MB.HARMONY, "mandrake.rm.luminouspigment"])
+_ids, _miss, _ref = _MB.resolve_tier("fw_gss_sitting", _OFFLINE_INSTALLED)
 _TL = [i.lower() for i in _ids]
 check("12 fw_gss_sitting resolves", _TL and not _miss and not _ref, (_miss, _ref))
 _W = TG.tier_want("fw_gss_sitting")
