@@ -1493,3 +1493,11 @@ Outcome: CLEAN
 - what: Read all eight files whole. Verified game-matched `PolicySnapshot`, deviation transfer and rollback, `FireRaid` awareness scope, native thread probe, batch settings and mailbox guards, `RandTrace` policy docs, and weak label references. Ran `selftest_deviation_record.py` (21/21 PASS); prior runs of `selftest_run_life_cycle.py`, `selftest_review_policy.py`, and `selftest_review_tools.py` cover these bytes. Marked all eight clean; `fresh_reader.py holds` exited 0.
 - landed: main
 - machine: nothing
+
+
+## RIMMANDRAKE_READ_FIX_205732FCB3_WITH_FRESH_EYES   Tue Dec  1 18:18:15 PST 2026
+- files: src/RimMandrake/Utils/northstar_driver/tool_schemas.json, src/RimMandrake/Utils/selftest_settings_fields_batch.py, src/RimMandrake/Utils/selftest_static_game_state.py, src/RimMandrake/Utils/wrapup_debt.py, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchAwarenessCore.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalm.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfile.cs, src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchCalmProfileCore.cs
+- result: CLEAN
+- what: Read all seven newly marked files whole (`tool_schemas.json` already clean at `514ad2f361`). Verified `wrapup_debt.py` skips mailbox-flagged settings changes; `JawaBenchAwarenessCore.cs` keys game identity via `WeakReference<object>`; `JawaBenchCalm.cs` tracks `_armGame` via `WeakReference` and checks `_letterMap` against live `Find.Maps`; `JawaBenchCalmProfile.cs` and `JawaBenchCalmProfileCore.cs` handle `AwaitingGame`, `SuspendForLoad`, and `Rearm` carrying unused exceptions. Ran `selftest_settings_fields_batch.py` (`ALL OK`, rc 0) and `selftest_static_game_state.py` (`168/168 PASS`, rc 0); judged C# calm profile files by full read because `selftest_calm_profile.py` requires `wslpath`. Marked all seven clean; `fresh_reader.py holds` exited 0.
+- landed: main
+- machine: Work Desktop (macOS); `selftest_calm_profile.py` failed with `FileNotFoundError: [Errno 2] No such file or directory: 'wslpath'`
