@@ -113,13 +113,34 @@ def _vhash():
     return h.hexdigest()[:16]
 
 
-def live_result():
+def _has_crash(res):
+    return isinstance(res, dict) and any(k.endswith(".<CRASH>") and k.split(".")[0] in ("site", "sandswim") for k in res)
+
+
+def _cache_usable(entry, clause=None, now=None, vhash=None):
+    """True when a cached entry matches this script/validation hash, is within CACHE_S, did not crash, and actually
+    measured `clause` (an UNMEASURED entry for `clause` is never reused, so a retried run talks to the game)."""
+    if not isinstance(entry, dict):
+        return False
+    if entry.get("vhash") != (vhash if vhash is not None else _vhash()):
+        return False
+    if (now if now is not None else time.time()) - entry.get("at", 0) >= CACHE_S:
+        return False
+    res = entry.get("res")
+    if not isinstance(res, dict) or _has_crash(res) or surprised(res):
+        return False
+    if clause is not None and judge(res, clause)[0] == 2:
+        return False
+    return True
+
+
+def live_result(clause=None):
     import rmpaths
     path = str(rmpaths.rm_path("scratch", "prove_sandswim.json"))
     try:
         with open(path, encoding="utf-8") as fh:
             c = json.load(fh)
-        if c.get("vhash") == _vhash() and time.time() - c.get("at", 0) < CACHE_S:
+        if _cache_usable(c, clause=clause):
             print("[prove] reusing the run of %s (%s)" % (time.ctime(c["at"]), path), file=sys.stderr)
             return c["res"]
     except (OSError, ValueError):
@@ -130,7 +151,7 @@ def live_result():
     runner.ensure_playing_map()
     with Session(lock=None, focus=False) as s:
         res = run_past_surprises(lambda: run_chains(V, s, runner._default_anchor(s)))
-    if surprised(res):
+    if surprised(res) or _has_crash(res):
         return res
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
@@ -178,6 +199,13 @@ def selftest():
         bad.append("a surprise-ended run was not run again")
     if not surprised(run_past_surprises(lambda: hit)):
         bad.append("run_past_surprises hid a surprise that never cleared")
+    vh, now = _vhash(), time.time()
+    if not _cache_usable({"vhash": vh, "at": now, "res": healthy}, clause="A1", now=now, vhash=vh):
+        bad.append("healthy cache entry was rejected")
+    if _cache_usable({"vhash": vh, "at": now, "res": {"site.<CRASH>": ["CRASH", "err"]}}, clause="A1", now=now, vhash=vh):
+        bad.append("crashed cache entry must not be reused")
+    if _cache_usable({"vhash": vh, "at": now, "res": run(["no_submerge"])}, clause="A3", now=now, vhash=vh):
+        bad.append("UNMEASURED cache entry must not be reused for the unmeasured clause")
     for b in bad:
         print("  BAD:", b)
     print("prove_sandswim selftest: %d clauses, %s" % (len(CLAUSES), "FAIL" if bad else "ok"))
@@ -197,7 +225,7 @@ def main(argv=None):
         finally:
             sys.stderr = err
     try:
-        res = live_result()
+        res = live_result(a.clause)
     except Exception as ex:
         print("UNMEASURED: %s: %s" % (type(ex).__name__, ex))
         return 2
