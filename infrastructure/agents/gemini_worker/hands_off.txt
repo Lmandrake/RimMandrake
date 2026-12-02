@@ -44,3 +44,6 @@ src/RimMandrake/rimflow/cli.py
 # (RIMMANDRAKE_REPAIR_REFUSED_CLOSE_IN_SAME_RUN_NOT_COLD_CLOSE_FIX). This block binds every job but that worker.
 src/RimMandrake/rimflow/list_dispatch.py
 src/RimMandrake/rimflow/list_effect.py
+# Codex job delta_breadth on Archmagi, since 8:19 PM PST 2026-12-01 (RIMMANDRAKE_MEASURE_INGAME_DELTA_BREADTH_SLACK_PLAN_STILL_225_OF_226):
+# it measures why the in-game delta carries almost nothing, and may narrow the relation in this one file.
+src/RimMandrake/rimflow/rerun_relation.py
