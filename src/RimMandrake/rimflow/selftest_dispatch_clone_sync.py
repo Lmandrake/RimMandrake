@@ -234,10 +234,21 @@ def t_sync_clone_moves_past_a_deleted_file():
         _peer_writes(fx, gone, "v1\n", "fixture: add the file that goes missing")
         _peer_writes(fx, edited, "v1\n", "fixture: add the file edited in the clone")
         fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        ML.grant(fx.root, fx.mod, "L2")
+        mine = [e["id"] for e in ML.read(fx.root, fx.mod) if e.get("_shard") == "DISPATCH"][-1]
+        fx.git(fx.root, "add", fx.rel)
+        ok(fx.git(fx.root, "commit", "-q", "-m", "fixture: local ledger commit") is not None,
+           "fixture: the tick has a local ledger commit")
+        # The commit's bytes have landed, but under a different SHA, as seat_sync requires.
+        fx.git(fx.peer, "fetch", "-q", fx.root, "HEAD")
+        ok(fx.git(fx.peer, "cherry-pick", "-x", "FETCH_HEAD") is not None,
+           "fixture: the peer replays the local ledger commit")
         os.remove(os.path.join(fx.root, gone))
         _peer_writes(fx, gone, "v2 from origin\n", "fixture: origin changes the missing file")
-        # (a plain `git pull --ff-only` re-creates a deleted file; on Archmagi the clone was 4 local commits ahead, so
-        # only seat_sync could move it, and seat_sync's carry refuses a deletion: "no merge is defined")
+        pull = fx.git(fx.root, "pull", "-q", "--ff-only", "origin", "main")
+        ahead, behind = fx.git(fx.root, "rev-list", "--left-right", "--count", "HEAD...origin/main").split()
+        ok(pull is None and int(ahead) > 0 and int(behind) > 0,
+           "fixture: the diverged clone refuses git pull --ff-only (ahead %s, behind %s)" % (ahead, behind))
         got = MD.sync_clone(fx.root)
         print("     sync_clone -> %s" % got)
         fx.git(fx.root, "fetch", "-q", "origin", "main")
@@ -249,6 +260,8 @@ def t_sync_clone_moves_past_a_deleted_file():
         except OSError as e:
             now = "missing: %s" % e
         ok(now == "v2 from origin\n", "sync_clone_moves_past_a_deleted_file: the file holds origin's bytes (%r)" % now)
+        ok(any(e["id"] == mine for e in ML.read(fx.root, fx.mod)),
+           "sync_clone_moves_past_a_deleted_file: the clone keeps the local ledger entry")
         ok(not fx.git(fx.root, "status", "--porcelain", "--", gone),
            "sync_clone_moves_past_a_deleted_file: the file is clean after")
         with open(os.path.join(fx.root, edited), "w", encoding="utf-8") as fh:
