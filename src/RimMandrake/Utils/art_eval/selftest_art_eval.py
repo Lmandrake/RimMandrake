@@ -756,6 +756,33 @@ def load_spec_checks():
         check("load_spec leaves a value that is no path", im["n"] == 3 and root, im["n"])
 
 
+def policy_regression_checks():
+    pol = P.load_policy()
+    swim = P.card_facts({"invented": True, "module": "swimmer"})
+    serpentine_swim = swim | {"body_plan:serpentine"}
+    for code, facts in (("F_SOUTH_NOT_FRONT", swim), ("F_TOPDOWN", swim),
+                        ("F_TOPDOWN", serpentine_swim)):
+        reply = opus_reply([], findings=[{"code": code, "confidence": 0.9}])
+        band, _ = P.opus_band(reply, [], facts, pol)
+        check(f"swimmer: {code} prevents auto-accept for {sorted(facts)}", band == "REALLY_BAD", band)
+    check("a non-swimmer serpentine creature keeps its overhead allowance",
+          P.severity("F_TOPDOWN", {"body_plan:serpentine"}, pol) == "polish")
+
+    first = {"code": "F_NORTH_FACE", "confidence": 0.5, "where": "tile 1", "fix": "rear view"}
+    second = dict(first, where="tile 2", fix="hide the eyes")
+    _, detail = P.opus_band(opus_reply([], findings=[first, second]), [], swim, pol)
+    concerns = P.concerns_from(detail)
+    for evidence, expected in (("fine", {"rear view", "hide the eyes"}),
+                               ("the first tile shows the tail and haunches", {"hide the eyes"})):
+        reply = {"verdict": "strong_accept", "concerns": [
+            {"id": concerns[0]["id"], "answer": "refuted", "evidence": evidence}]}
+        outcome, gpt_detail = P.gpt_outcome(reply, concerns, swim, pol)
+        findings = P.regen_findings(detail, gpt_detail, reply)
+        fixes = {finding["fix"] for finding in findings}
+        check(f"regen keeps each unsettled fix with evidence {evidence!r}",
+              outcome == "REGEN" and fixes == expected, (outcome, fixes))
+
+
 def main():
     from unittest.mock import patch
     import round_series as RS
@@ -772,6 +799,7 @@ def main():
 
 def run_checks():
     load_spec_checks()
+    policy_regression_checks()
     pol = P.load_policy()
     check("policy version", pol["version"].startswith("severity@"), pol.get("version"))
     for t in P.TEMPLATES:
@@ -793,8 +821,6 @@ def run_checks():
     # the owner, 2026-12-02, of the fish front/back redraws: "I don't mind the diagonal nature of the front/back images."
     swim = P.card_facts({"invented": True, "module": "swimmer"})
     walk = P.card_facts({"invented": True, "module": "walker"})
-    check("topdown polish on a swimmer", P.severity("F_TOPDOWN", swim, pol) == "polish")
-    check("south-not-front polish on a swimmer", P.severity("F_SOUTH_NOT_FRONT", swim, pol) == "polish")
     check("south-not-front blocks a walker", P.severity("F_SOUTH_NOT_FRONT", walk, pol) == "blocking")
     check("topdown blocks a walker card", P.severity("F_TOPDOWN", walk, pol) == "blocking")
     check("a north face still blocks a swimmer", P.severity("F_NORTH_FACE", swim, pol) == "blocking")

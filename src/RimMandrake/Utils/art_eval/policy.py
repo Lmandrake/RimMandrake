@@ -148,6 +148,8 @@ def severity(code: str, facts: set, policy: dict, confidence=None) -> str:
     c = policy["codes"].get(code)
     if c is None:
         return "blocking"
+    if c["default"] == "blocking" and any(cond in facts for cond in c.get("polish_unless", [])):
+        return "blocking"
     if c["default"] == "blocking" and any(cond in facts for cond in c.get("polish_when", [])):
         return "polish"
     floor = c.get("polish_below_confidence")
@@ -370,12 +372,12 @@ def cap_regen(decision: str, prior_rounds: int, max_rounds: int) -> tuple[str, i
 
 def regen_findings(opus_detail: dict, gpt_detail: dict | None, gpt_reply: dict | None) -> list:
     """The findings a regeneration must fix: Opus's blocking ones that GPT did not refute, plus GPT's own."""
-    refuted = set()
-    if gpt_reply:
-        refuted = {c.get("id") for c in gpt_reply.get("concerns") or [] if isinstance(c, dict) and c.get("answer") == "refuted"}
-    ks = concerns_from(opus_detail) if gpt_reply else []
-    refuted_codes = {k["code"] for k in ks if k["id"] in refuted}
-    out = [f for f in opus_detail["blocking"] + opus_detail["gross"] if f["code"] not in refuted_codes]
+    blocking = opus_detail["blocking"]
+    if gpt_reply and gpt_detail is not None:
+        # concerns_from numbers blocking findings in order, before any checklist concerns.
+        unsettled = set(gpt_detail["unsettled"])
+        blocking = [finding for i, finding in enumerate(blocking, 1) if f"K{i}" in unsettled]
+    out = blocking + opus_detail["gross"]
     if gpt_detail:
         out += gpt_detail["blocking"]
     return out

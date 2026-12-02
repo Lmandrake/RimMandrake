@@ -16,25 +16,27 @@ Rules of the table:
   (Dactillion), an overhead view on a wall-clinger (Sillik), "wants more variants". Recorded, never a regen on
   its own.
 - `polish_when` lists card facts that demote a blocking code for that subject only. Each demotion is the
-  owner's observed tolerance from the pilot, cited.
+  owner's observed tolerance, cited. A matching `polish_unless` fact keeps the code blocking.
 - **gross** codes (`X_*`) are blocking and also make the Opus band `really_bad` at any confidence.
 - `X_INPUT` is not a severity: an incomplete card never reaches a model (decision `HOLD_INPUT`).
+
+The owner accepted diagonal fish front and rear views on 2026-12-02. Keep the required front or rear readable
+when the body turns diagonally. A tilted side view, reversed facing, or straight overhead view still fails.
 
 A new code, or a code moved between columns, is a **criteria change**: add a row to the criteria ledger
 (`criteria_ledger.md`), bump `version`, and re-run the regression set before the new version decides anything.
 
 ```json policy
 {
-  "version": "severity@v6",
+  "version": "severity@v7",
   "high_confidence": 0.8,
   "codes": {
     "F_NORTH_FACE":        {"brief": "C1", "default": "blocking", "means": "north shows a face or eyes; north is the rear"},
-    "F_SOUTH_NOT_FRONT":   {"brief": "C1", "default": "blocking", "means": "south is not a front view (profile, rear, overhead)",
-                            "polish_when": ["module:swimmer"],
-                            "why_polish": "owner, 2026-12-02, of the fish front/back redraws: 'I don't mind the diagonal nature of the front/back images.' (Vizhik A)"},
-    "F_TOPDOWN":           {"brief": "C1", "default": "blocking", "means": "a facing is an overhead view, not the game camera",
-                            "polish_when": ["body_plan:wall_clinger", "body_plan:serpentine", "module:swimmer"],
-                            "why_polish": "owner kept Sillik (overhead wall-clinger), Weeping Stones 2026-10-10; swimmer: owner, 2026-12-02, of the fish front/back redraws, 'I don't mind the diagonal nature of the front/back images.'"},
+    "F_SOUTH_NOT_FRONT":   {"brief": "C1", "default": "blocking", "means": "south shows a profile, rear, or overhead view with no clear front. For a swimmer, a diagonal view with a clear front satisfies the front checklist"},
+    "F_TOPDOWN":           {"brief": "C1", "default": "blocking", "means": "a facing is an overhead view instead of the game camera. For a swimmer, an elevated diagonal view satisfies the overhead checklist if it still clearly shows the required front or rear",
+                            "polish_when": ["body_plan:wall_clinger", "body_plan:serpentine"],
+                            "polish_unless": ["module:swimmer"],
+                            "why_polish": "owner kept Sillik (overhead wall-clinger), Weeping Stones 2026-10-10"},
     "F_SIZE_JUMP":         {"brief": "C2", "default": "blocking", "means": "one facing markedly bigger or smaller"},
     "F_INCONSISTENT":      {"brief": "C2", "default": "blocking", "means": "facings disagree on anatomy/palette, or a structure does not turn with the body"},
     "F_MISSING":           {"brief": "C2", "default": "blocking", "means": "a facing the template needs is absent"},
