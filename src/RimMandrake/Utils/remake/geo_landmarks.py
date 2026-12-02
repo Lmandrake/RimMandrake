@@ -259,9 +259,10 @@ def ledger_item_exists(root=LEDGER):
 
 
 # ---- the checks -------------------------------------------------------------------------------------------
-def check(spec_rows, tiles, nb, stones, n_tiles=PLANET_TILES, item_exists=None, planet=None):
+def check(spec_rows, tiles, nb, stones, n_tiles=PLANET_TILES, item_exists=None, planet=None, stones_measured=True):
     """Return a list of failure strings (empty = PASS). `stones` maps defName -> info or None.
-    `planet` (optional): {'biome': [..], 'landmark_tiles': set()} read from the save."""
+    `planet` (optional): {'biome': [..], 'landmark_tiles': set()} read from the save.
+    When `stones_measured` is False (def db unavailable), an unresolved non-src stone is UNMEASURED, never 'absent'."""
     item_exists = item_exists or ledger_item_exists()
     fails = []
     ids, names, owner_of = set(), set(), {}
@@ -303,14 +304,14 @@ def check(spec_rows, tiles, nb, stones, n_tiles=PLANET_TILES, item_exists=None, 
         if not now:
             fails.append("%s no stones_now" % tag)
         for s in now:
-            if stones.get(s) is None:
+            if stones.get(s) is None and stones_measured:
                 fails.append("%s stone %s does not resolve (stones_now takes only existing defs)" % (tag, s))
         # RM_PreciousCaves.cs:846 picks a NON-resource natural rock from the list; give it one.
         if now and all(stones.get(s) is not None for s in now) and all(stones[s]["resource"] for s in now):
             fails.append("%s every stone_now is a resource rock; RM_PreciousCaves needs a plain one" % tag)
         owed = r["owed_item"].strip()
         for s in planned:
-            if stones.get(s) is None:
+            if stones.get(s) is None and stones_measured:
                 if not owed:
                     fails.append("%s planned stone %s does not exist and no owed_item names who builds it" % (tag, s))
         if owed and not item_exists(owed):
@@ -390,7 +391,7 @@ def cmd_check(a):
         rc = fingerprint(planet)
         if rc:
             return rc
-    fails = check(spec, tiles, nb, stones, planet=planet)
+    fails = check(spec, tiles, nb, stones, planet=planet, stones_measured=measured)
     geo = read_geo()
     for r in spec:
         ts = tiles.get(r["id"], [])
@@ -405,6 +406,11 @@ def cmd_check(a):
         for f in fails:
             print("FAIL " + f)
         return 1
+    unverified = sorted(n for n, v in stones.items() if v is None)
+    if not measured and unverified:
+        print("UNMEASURED: %d landmarks, %d tiles; def db unavailable so %d non-src stone(s) unverified: %s" % (
+            len(spec), sum(len(v) for v in tiles.values()), len(unverified), ", ".join(unverified)))
+        return 2
     print("PASS: %d landmarks, %d tiles, %d stones resolved%s" % (
         len(spec), sum(len(v) for v in tiles.values()), sum(1 for v in stones.values() if v),
         "" if planet else " (no --save: planet checks skipped)"))
@@ -518,6 +524,58 @@ def cmd_selftest(_a):
             ok = "UNMEASURED" in str(e)
         print("%s an absent ledger refuses as UNMEASURED instead of calling every owed item dead" % ("ok  " if ok else "FAIL"))
         n_fail += 0 if ok else 1
+    # an unavailable def db (stones_measured=False) is UNMEASURED, never 'absent'
+    unmeasured_stones = {"Granite": None, "RM_Basalt": None, "RM_Plate": {"resource": True}}
+    ok = (check(good, t_good, nb, unmeasured_stones, item_exists=live, stones_measured=False) == []
+          and any("not a live item" in f for f in check([dict(good[0], owed_item="DEAD")], t_good, nb,
+                                                        unmeasured_stones, item_exists=live, stones_measured=False))
+          and any("resource rock" in f for f in check([dict(good[0], stones_now="RM_Plate")], t_good, nb,
+                                                      unmeasured_stones, item_exists=live, stones_measured=False)))
+    print("%s unavailable def db does not report non-src stones as absent, while real defects still fail"
+          % ("ok  " if ok else "FAIL"))
+    n_fail += 0 if ok else 1
+    with tempfile.TemporaryDirectory() as d:
+        import contextlib, io
+        sp = os.path.join(d, "spec.csv")
+        tp = tiles_path(sp)
+        with open(sp, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=SPEC_FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerow(dict(good[0], centre_tile="0", label_tile="1"))
+        with open(tp, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=["id", "tile"], lineterminator="\n")
+            w.writeheader()
+            for t in t_good["RM_Geo_Alpha"]:
+                w.writerow({"id": "RM_Geo_Alpha", "tile": t})
+        orig_res, orig_nb, orig_geo, orig_live = resolve_stones, read_neighbours, read_geo, ledger_item_exists
+        try:
+            globals()["read_neighbours"] = lambda path=NEIGHBOURS: nb
+            globals()["read_geo"] = lambda path=TILES_GEO: {i: (0.0, 0.0) for i in range(20)}
+            globals()["ledger_item_exists"] = lambda root=LEDGER: live
+            globals()["resolve_stones"] = lambda names, src=None, dump=None: (
+                {n: None for n in names}, False)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc_unm = cmd_check(argparse.Namespace(spec=sp, save=None, dump=None))
+            out_unm = buf.getvalue()
+            ok = rc_unm == 2 and "UNMEASURED" in out_unm and "FAIL " not in out_unm and "PASS:" not in out_unm
+            print("%s cmd_check with unavailable def db returns UNMEASURED (rc=2), never PASS or false FAIL"
+                  % ("ok  " if ok else "FAIL"))
+            n_fail += 0 if ok else 1
+            globals()["resolve_stones"] = lambda names, src=None, dump=None: (
+                {n: {"resource": False, "where": "src"} for n in names}, False)
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                rc_src = cmd_check(argparse.Namespace(spec=sp, save=None, dump=None))
+            ok = rc_src == 0 and "PASS:" in buf2.getvalue()
+            print("%s cmd_check passes when def db is unavailable but every stone resolved in src/"
+                  % ("ok  " if ok else "FAIL"))
+            n_fail += 0 if ok else 1
+        finally:
+            globals()["resolve_stones"] = orig_res
+            globals()["read_neighbours"] = orig_nb
+            globals()["read_geo"] = orig_geo
+            globals()["ledger_item_exists"] = orig_live
     # sanity probes: the real resolvers can see what exists
     src = src_rocks()
     for n in ("RM_LanternstoneWall", "RM_CathedralDeckPlate"):
